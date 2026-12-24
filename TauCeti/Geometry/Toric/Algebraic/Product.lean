@@ -9,30 +9,33 @@ public import Mathlib.AlgebraicGeometry.Pullbacks
 public import TauCeti.Algebra.Bialgebra.MonoidAlgebra.Product
 public import TauCeti.Geometry.Toric.Algebraic.AffineScheme
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of affine toric schemes
 
-The affine scheme of a product cone is the fibre product over `Spec ℂ` of the affine schemes
-of the factors. Its coordinate ring is their tensor product: a tensor of two monomials becomes
-the monomial of the sum of the two pulled-back characters. The two projections agree with
-the toric morphisms induced by the lattice projections, so these toric morphisms exhibit the
-affine scheme of a product cone, and in particular the dense torus of a product lattice, as a
-fibre product (`TauCeti.Toric.isPullback_affineToricSchemeMap_fst_snd` and
-`TauCeti.Toric.isPullback_affineToricSchemeMap_fst_snd_bot`).
+The affine scheme of a product cone is the fibre product over $`\operatorname{Spec} \mathbb{C}` of
+the affine schemes of the factors. Its coordinate ring is their tensor product: a tensor of two
+monomials becomes the monomial of the sum of the two pulled-back characters. The two projections
+agree with the toric morphisms induced by the lattice projections, so these toric morphisms exhibit
+the affine scheme of a product cone, and in particular the dense torus of a product lattice, as a
+fibre product ({forward}`TauCeti.Toric.isPullback_affineToricSchemeMap_fst_snd` and
+{forward}`TauCeti.Toric.isPullback_affineToricSchemeMap_fst_snd_bot`).
 
-The construction uses `dualSemigroupProdEquiv`, `TauCeti.MonoidAlgebra.prodTensorBialgEquiv`,
-and `AlgebraicGeometry.pullbackSpecIso`. No regularity, rationality,
-or finite-generation hypothesis on the cones is required. These affine comparisons provide
-the local product description for toric fan schemes. The scheme-level comparison uses lattices
-in `Type`, so the affine spectra and `Spec ℂ` belong to the same universe, as for the complex
-structure morphisms of toric fan schemes; the character and coordinate-ring comparisons remain
-universe-polymorphic.
+The construction uses {name}`TauCeti.Toric.dualSemigroupProdEquiv`,
+{name}`TauCeti.MonoidAlgebra.prodTensorBialgEquiv`, and {name}`AlgebraicGeometry.pullbackSpecIso`.
+No regularity, rationality, or finite-generation hypothesis on the cones is required. These affine
+comparisons provide the local product description for toric fan schemes. The scheme-level comparison
+uses lattices in {lean}`Type`, so the affine spectra and $`\operatorname{Spec} \mathbb{C}` belong to
+the same universe, as for the complex structure morphisms of toric fan schemes; the character and
+coordinate-ring comparisons remain universe-polymorphic.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section
@@ -144,7 +147,7 @@ variable {N N' : Type} {V V' : Type*} [AddCommGroup N] [AddCommGroup N']
   (σ : PointedCone ℝ V) (τ : PointedCone ℝ V')
 
 /-- The affine toric scheme of a product cone is canonically the fibre product of the
-factor affine toric schemes over `Spec ℂ`. -/
+factor affine toric schemes over $`\operatorname{Spec} \mathbb{C}`. -/
 noncomputable def affineToricSchemeProdIso :
     affineToricScheme (hi.prod hi') (σ.prod τ) ≅
       pullback
@@ -213,7 +216,8 @@ theorem affineToricSchemeProdIso_inv_snd :
   rw [← affineToricSchemeProdIso_hom_snd, Iso.inv_hom_id_assoc]
 
 /-- The toric morphisms of the two lattice projections exhibit the affine toric scheme of a product
-cone as the fibre product of the factor affine toric schemes over `Spec ℂ`. -/
+cone as the fibre product of the factor affine toric schemes over $`\operatorname{Spec} \mathbb{C}`.
+-/
 theorem isPullback_affineToricSchemeMap_fst_snd :
     IsPullback
       (affineToricSchemeMap (σ := σ.prod τ) (τ := σ)
@@ -234,8 +238,8 @@ theorem isPullback_affineToricSchemeMap_fst_snd :
     (affineToricSchemeProdIso hi hi' σ τ) (affineToricSchemeProdIso_hom_fst hi hi' σ τ)
     (affineToricSchemeProdIso_hom_snd hi hi' σ τ)
 
-/-- The toric morphisms of the two lattice projections exhibit the dense torus of a product
-lattice as the fibre product of the dense tori of the factors over `Spec ℂ`. -/
+/-- The toric morphisms of the two lattice projections exhibit the dense torus of a product lattice
+as the fibre product of the dense tori of the factors over $`\operatorname{Spec} \mathbb{C}`. -/
 theorem isPullback_affineToricSchemeMap_fst_snd_bot :
     IsPullback
       (affineToricSchemeMap (σ := ⊥) (τ := ⊥) (hi.prod hi') hi (AddMonoidHom.fst N N')

@@ -13,66 +13,74 @@ import TauCeti.Algebra.Order.Ring.Int.Mul
 import TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Spherical
 import TauCeti.AlgebraicTopology.UniversalCover.Torus.HigherHomotopy
 import TauCeti.Geometry.Manifold.DeRham.SimplyConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Spherical areas of a product with a torus
 
-Let `T = ∀ i : ι ⊕ ι, AddCircle (p i)` be a torus with its standard symplectic form
-`ω_T = ∑ j, dt_(inl j) ∧ dt_(inr j)` (`TauCeti.torusSymplecticForm`), and let `S` be a connected
-oriented boundaryless surface carrying a two-form `σ`, such as the round sphere `S²(a)` with `a`
-times its Fubini–Study form. This file computes the area `∫_C u^*(pr₁^*σ + pr₂^*ω_T)` of a smooth
-map `u : C → S × T` from a compact oriented boundaryless simply connected surface `C`, for
-instance the Riemann sphere `OnePoint ℂ`:
+Let $`T = \prod_{i : \iota \oplus \iota} \operatorname{AddCircle}(p_i)` be a torus with its standard
+symplectic form $`\omega_T = \sum_j dt_{\operatorname{inl}(j)} \wedge dt_{\operatorname{inr}(j)}`
+({name}`TauCeti.torusSymplecticForm`), and let $`S` be a connected oriented boundaryless surface
+carrying a two-form $`\sigma`, such as the round sphere $`S^2(a)` with $`a` times its Fubini–Study
+form. This file computes the area $`\int_C u^*(pr_1^*\sigma + pr_2^*\omega_T)` of a smooth map
+$`u : C \to S \times T` from a compact oriented boundaryless simply connected surface $`C`, for
+instance the Riemann sphere {lean}`OnePoint ℂ`:
 
-`∫_C u^*(pr₁^*σ + pr₂^*ω_T) = deg(pr₁ ∘ u) · ∫_S σ`
+$`\int_C u^*(pr_1^*\sigma + pr_2^*\omega_T) = \deg(pr_1 \circ u) \cdot \int_S \sigma`
 
-(`TauCeti.integralTopForm_mpullback_prod_torusSymplecticForm_eq_degree_mul`). So all spherical
-areas of `S × T` are integer multiples of the area `∫_S σ` of the first factor
-(`TauCeti.exists_integralTopForm_mpullback_prod_torusSymplecticForm_eq_intCast_mul`), and a
-positive spherical area is at least `∫_S σ`
-(`TauCeti.integralTopForm_le_integralTopForm_mpullback_prod_torusSymplecticForm`). This is the
-area gap of `S²(a) × T²ⁿ⁻²` in Gromov's proof of the nonsqueezing theorem: every sphere of
-positive area there, such as a nonconstant pseudoholomorphic sphere for a tame almost complex
-structure, has area at least `a`.
+({forward}`TauCeti.integralTopForm_mpullback_prod_torusSymplecticForm_eq_degree_mul`). So all
+spherical areas of $`S \times T` are integer multiples of the area $`\int_S \sigma` of the first
+factor
+({forward}`TauCeti.exists_integralTopForm_mpullback_prod_torusSymplecticForm_eq_intCast_mul`), and a
+positive spherical area is at least $`\int_S \sigma`
+({forward}`TauCeti.integralTopForm_le_integralTopForm_mpullback_prod_torusSymplecticForm`). This is
+the area gap of $`S^2(a) \times T^{2n-2}` in Gromov's proof of the nonsqueezing theorem: every
+sphere of positive area there, such as a nonconstant pseudoholomorphic sphere for a tame almost
+complex structure, has area at least $`a`.
 
-The area splits as the sum of the areas of the two components `pr₁ ∘ u` and `pr₂ ∘ u`
-(`TauCeti.integralTopForm_mpullback_prod`, in
-`TauCeti.Geometry.Symplectic.Manifold.Prod.Area`). The first is `deg(pr₁ ∘ u) · ∫_S σ` by the
-degree formula. The second vanishes because `C` is simply connected
-(`TauCeti.integralTopForm_mpullback_torusSymplecticForm_eq_zero`): the pullbacks of the closed
-one-forms `dt_i` are closed, hence exact on `C`, say `w^* dt_i = d gᵢ`, so each term
-`w^*(dt_i ∧ dt_j) = d (gᵢ w^* dt_j)` is exact
-(`TauCeti.mpullback_torusSymplecticForm_mem_exactForms`), and exact top forms integrate to zero on
-a closed manifold. This replaces the homotopy-theoretic input `π₂(T) = 0` by the vanishing of
-`H¹_dR(C)`.
+The area splits as the sum of the areas of the two components $`pr_1 \circ u` and $`pr_2 \circ u`
+({name}`TauCeti.integralTopForm_mpullback_prod`, in
+{module}`TauCeti.Geometry.Symplectic.Manifold.Prod.Area`). The first is
+$`\deg(pr_1 \circ u) \cdot \int_S \sigma` by the degree formula. The second vanishes because $`C` is
+simply connected ({forward}`TauCeti.integralTopForm_mpullback_torusSymplecticForm_eq_zero`): the
+pullbacks of the closed one-forms $`dt_i` are closed, hence exact on $`C`, say $`w^* dt_i = d g_i`,
+so each term $`w^*(dt_i \wedge dt_j) = d(g_i \, w^* dt_j)` is exact
+({forward}`TauCeti.mpullback_torusSymplecticForm_mem_exactForms`), and exact top forms integrate to
+zero on a closed manifold. This replaces the homotopy-theoretic input $`\pi_2(T) = 0` by the
+vanishing of $`H^1_{dR}(C)`.
 
-The homotopy-theoretic form of the area gap holds for any homomorphism `ω` from the second
-integral homology group, such as integration of a closed two-form, and is proved for `Sⁿ⁺¹ × Y`
-with `Y` path-connected and `πₙ₊₁(Y)` trivial in
-`TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Spherical`: the value of `ω` on a spherical class is
-an integer multiple of `a = ω [S² × {y}]` (`TauCeti.exists_apply_eq_zsmul_apply_sphereSliceClass`),
-and if `a > 0`, every positive value of `ω` on a spherical class is at least `a`
-(`TauCeti.apply_sphereSliceClass_le`). For a product `Tᵏ` of circles both hypotheses are found by
-instance resolution, the second by `AddCircle.subsingleton_homotopyGroup_pi`, so these statements
-apply to `S² × Tᵏ` directly. The example at the end of this file checks this.
+The homotopy-theoretic form of the area gap holds for any homomorphism $`\omega` from the second
+integral homology group, such as integration of a closed two-form, and is proved for
+$`S^{n+1} \times Y` with $`Y` path-connected and $`\pi_{n+1}(Y)` trivial in
+{module}`TauCeti.AlgebraicTopology.Homotopy.Hurewicz.Spherical`: the value of $`\omega` on a
+spherical class is an integer multiple of $`a = \omega [S^2 \times \{y\}]`
+({name}`TauCeti.exists_apply_eq_zsmul_apply_sphereSliceClass`), and if $`a > 0`, every positive
+value of $`\omega` on a spherical class is at least $`a`
+({name}`TauCeti.apply_sphereSliceClass_le`). For a product $`T^k` of circles both hypotheses are
+found by instance resolution, the second by {name}`AddCircle.subsingleton_homotopyGroup_pi`, so
+these statements apply to $`S^2 \times T^k` directly. The example at the end of this file checks
+this.
 
 ## Main results
 
-* `TauCeti.mpullback_torusSymplecticForm_mem_exactForms`: the torus form pulls back to an exact
-  form on a simply connected manifold.
-* `TauCeti.integralTopForm_mpullback_torusSymplecticForm_eq_zero`: maps from a closed simply
-  connected surface to a torus have zero symplectic area.
-* `TauCeti.integralTopForm_mpullback_prod_torusSymplecticForm_eq_degree_mul`: the area of a map
-  to `S × T` is the degree of its first component times `∫_S σ`.
-* `TauCeti.exists_integralTopForm_mpullback_prod_torusSymplecticForm_eq_intCast_mul`,
-  `TauCeti.integralTopForm_le_integralTopForm_mpullback_prod_torusSymplecticForm`: spherical areas
-  are integer multiples of `∫_S σ`, and positive ones are at least `∫_S σ`.
+* {forward}`TauCeti.mpullback_torusSymplecticForm_mem_exactForms`: the torus form pulls back to an
+  exact form on a simply connected manifold.
+* {forward}`TauCeti.integralTopForm_mpullback_torusSymplecticForm_eq_zero`: maps from a closed
+  simply connected surface to a torus have zero symplectic area.
+* {forward}`TauCeti.integralTopForm_mpullback_prod_torusSymplecticForm_eq_degree_mul`: the area of a
+  map to $`S \times T` is the degree of its first component times $`\int_S \sigma`.
+* {forward}`TauCeti.exists_integralTopForm_mpullback_prod_torusSymplecticForm_eq_intCast_mul`,
+  {forward}`TauCeti.integralTopForm_le_integralTopForm_mpullback_prod_torusSymplecticForm`:
+  spherical areas are integer multiples of $`\int_S \sigma`, and positive ones are at least
+  $`\int_S \sigma`.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through `S² × T^(2n-2)`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through $`S^2 \times T^{2n-2}`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 9.3 (the proof of the nonsqueezing theorem).
 -/
 
@@ -92,9 +100,10 @@ variable {E H C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 variable [T2Space C] {ι : Type*} [Fintype ι] {p : ι ⊕ ι → ℝ} [∀ i, Fact (0 < p i)]
 
-/-- **The torus form pulls back to an exact form on a simply connected manifold.** Along a smooth
-map `w` from a simply connected manifold to the torus, each closed one-form `dt_i` pulls back to an
-exact one, so every term `w^*(dt_(inl j) ∧ dt_(inr j))` of `w^* ω_T` is exact. -/
+/-- *The torus form pulls back to an exact form on a simply connected manifold.* Along a smooth map
+{lean}`w` from a simply connected manifold to the torus, each closed one-form $`dt_i` pulls back to
+an exact one, so every term $`w^*(dt_{\operatorname{inl}(j)} \wedge dt_{\operatorname{inr}(j)})` of
+$`w^* \omega_T` is exact. -/
 theorem mpullback_torusSymplecticForm_mem_exactForms [SimplyConnectedSpace C]
     {w : C → ∀ i, AddCircle (p i)} (hw : ContMDiff I (ModelWithCorners.pi fun _ ↦ 𝓘(ℝ)) ∞ w) :
     SmoothForm.mpullback w hw (torusSymplecticForm p) ∈ exactForms I C 2 := by
@@ -110,8 +119,8 @@ theorem mpullback_torusSymplecticForm_mem_exactForms [SimplyConnectedSpace C]
   -- `h` is stated in degree `1 + 1`, which reduces to `2`.
   exact h
 
-/-- **Spheres in a torus have zero area.** A smooth map `w` from a compact oriented boundaryless
-simply connected surface to the torus satisfies `∫_C w^* ω_T = 0`. -/
+/-- *Spheres in a torus have zero area.* A smooth map {lean}`w` from a compact oriented boundaryless
+simply connected surface to the torus satisfies $`\int_C w^* \omega_T = 0`. -/
 theorem integralTopForm_mpullback_torusSymplecticForm_eq_zero [BoundarylessManifold I C]
     [CompactSpace C] [SimplyConnectedSpace C] (o : Manifold.Orientation I C (Fin 2))
     {w : C → ∀ i, AddCircle (p i)} (hw : ContMDiff I (ModelWithCorners.pi fun _ ↦ 𝓘(ℝ)) ∞ w) :
@@ -132,10 +141,11 @@ variable {E' H' S : Type*} [NormedAddCommGroup E'] [NormedSpace ℝ E'] [FiniteD
   (hu : ContMDiff I (J.prod (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ))) ∞ u)
 include hσ
 
-/-- **The area of a sphere in `S × T` is the degree of its first component times `∫_S σ`.** For a
-smooth map `u` from a compact oriented boundaryless simply connected surface `C` to the product
-of a connected oriented boundaryless surface `S` with the torus `T`, and a compactly supported
-two-form `σ` on `S`, `∫_C u^*(pr₁^*σ + pr₂^*ω_T) = deg(pr₁ ∘ u) · ∫_S σ`. -/
+/-- *The area of a sphere in $`S \times T` is the degree of its first component times
+$`\int_S \sigma`.* For a smooth map {lean}`u` from a compact oriented boundaryless simply connected
+surface {lean}`C` to the product of a connected oriented boundaryless surface {lean}`S` with the
+torus $`T`, and a compactly supported two-form {lean}`σ` on {lean}`S`,
+$`\int_C u^*(pr_1^*\sigma + pr_2^*\omega_T) = \deg(pr_1 \circ u) \cdot \int_S \sigma`. -/
 theorem integralTopForm_mpullback_prod_torusSymplecticForm_eq_degree_mul :
     integralTopForm o (SmoothForm.mpullback u hu (σ.prod (torusSymplecticForm p))).val =
       degree o o' (Prod.fst ∘ u) * integralTopForm o' σ.val := by
@@ -144,19 +154,20 @@ theorem integralTopForm_mpullback_prod_torusSymplecticForm_eq_degree_mul :
   exact integralTopForm_mpullback_eq_degree_mul o o' (contMDiff_fst.comp hu)
     (contMDiff_fst.comp hu).continuous.isProperMap (SmoothForm.isSmoothForm _) hσ
 
-/-- **Spherical areas of `S × T` are integer multiples of `∫_S σ`.** For a smooth map `u` from a
-compact oriented boundaryless simply connected surface to the product of a connected oriented
-boundaryless surface `S` with the torus, the area `∫_C u^*(pr₁^*σ + pr₂^*ω_T)` lies in
-`ℤ · ∫_S σ`. -/
+/-- *Spherical areas of $`S \times T` are integer multiples of $`\int_S \sigma`.* For a smooth map
+{lean}`u` from a compact oriented boundaryless simply connected surface to the product of a
+connected oriented boundaryless surface {lean}`S` with the torus, the area
+$`\int_C u^*(pr_1^*\sigma + pr_2^*\omega_T)` lies in $`\mathbb{Z} \cdot \int_S \sigma`. -/
 theorem exists_integralTopForm_mpullback_prod_torusSymplecticForm_eq_intCast_mul :
     ∃ m : ℤ, integralTopForm o (SmoothForm.mpullback u hu (σ.prod (torusSymplecticForm p))).val =
       m * integralTopForm o' σ.val :=
   ⟨_, integralTopForm_mpullback_prod_torusSymplecticForm_eq_degree_mul o o' hσ hu⟩
 
-/-- **A positive spherical area of `S × T` is at least `∫_S σ`.** For a smooth map `u` from a
-compact oriented boundaryless simply connected surface to the product of a connected oriented
-boundaryless surface `S` with the torus, if `∫_C u^*(pr₁^*σ + pr₂^*ω_T)` is positive then it is
-at least `∫_S σ`: it is a positive integer multiple of `∫_S σ`. -/
+/-- *A positive spherical area of $`S \times T` is at least $`\int_S \sigma`.* For a smooth map
+{lean}`u` from a compact oriented boundaryless simply connected surface to the product of a
+connected oriented boundaryless surface {lean}`S` with the torus, if
+$`\int_C u^*(pr_1^*\sigma + pr_2^*\omega_T)` is positive then it is at least $`\int_S \sigma`: it is
+a positive integer multiple of $`\int_S \sigma`. -/
 theorem integralTopForm_le_integralTopForm_mpullback_prod_torusSymplecticForm
     (hpos : 0 < integralTopForm o
       (SmoothForm.mpullback u hu (σ.prod (torusSymplecticForm p))).val) :

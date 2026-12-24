@@ -9,65 +9,72 @@ public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Separation
 public import TauCeti.Geometry.Toric.Analytic.Cone.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Cone.TorusAction.Basic
 public import TauCeti.Topology.ZeroPattern
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit strata of a regular affine toric cone
 
-The face `F` of a regular toric cone determines a stratum of its affine complex points.  A point
+The face $`F` of a regular toric cone determines a stratum of its affine complex points.  A point
 belongs to this stratum precisely when a monomial is nonzero at the point exactly when its
-character vanishes on `F`.  This description is intrinsic: it uses neither an extending basis nor
+character vanishes on $`F`.  This description is intrinsic: it uses neither an extending basis nor
 a numbering of the rays.
 
 In regular coordinates, the stratum has the familiar form: the coordinate indexed by a ray is
-zero exactly when that ray belongs to `F`; every complementary coordinate is already invertible.
+zero exactly when that ray belongs to $`F`; every complementary coordinate is already invertible.
 This identifies the strata with the coordinate pieces of the mixed chart.  In particular, every
 stratum is nonempty and locally closed, the strata are pairwise disjoint and cover the affine
 chart, and their closure order is the reverse of the face order.
 
 The strata are exactly the orbits of the coordinate-free complex torus.  Each stratum contains a
-distinguished point, taking the value `1` on the monomials of the characters vanishing on `F` and
-`0` on all others; the torus preserves every stratum, and in regular coordinates it moves the
+distinguished point, taking the value $`1` on the monomials of the characters vanishing on $`F` and
+$`0` on all others; the torus preserves every stratum, and in regular coordinates it moves the
 distinguished point to any other point of its stratum by rescaling the nonzero coordinates.  This
 is the orbit–cone correspondence for the affine chart: faces of the cone correspond bijectively to
-torus orbits, reversing the closure order.  The stabilizer of the distinguished point of `F` is the
-subtorus of torus points trivial on the characters vanishing on `F`: those characters are
-differences of characters of the dual semigroup vanishing on `F`, because `F` is cut out by a
+torus orbits, reversing the closure order.  The stabilizer of the distinguished point of $`F` is the
+subtorus of torus points trivial on the characters vanishing on $`F`: those characters are
+differences of characters of the dual semigroup vanishing on $`F`, because $`F` is cut out by a
 single character of the dual semigroup.
 
 ## Main declarations
 
-* `TauCeti.Toric.affineConeOrbit`: the intrinsic stratum associated to a face.
-* `TauCeti.Toric.mem_affineConeOrbit_iff_coneChartEquiv`: its coordinate zero-pattern.
-* `TauCeti.Toric.closure_affineConeOrbit_eq_setOf_coneChartEquiv_fst_eq_zero`: the coordinate
-  form of its closure.
-* `TauCeti.Toric.closure_affineConeOrbit_toricRay_eq_setOf_coneChartEquiv_fst_eq_zero`: the
+* {forward}`TauCeti.Toric.affineConeOrbit`: the intrinsic stratum associated to a face.
+* {forward}`TauCeti.Toric.mem_affineConeOrbit_iff_coneChartEquiv`: its coordinate zero-pattern.
+* {forward}`TauCeti.Toric.closure_affineConeOrbit_eq_setOf_coneChartEquiv_fst_eq_zero`: the
+  coordinate form of its closure.
+* {forward}`TauCeti.Toric.closure_affineConeOrbit_toricRay_eq_setOf_coneChartEquiv_fst_eq_zero`: the
   closure of the orbit of a ray is a coordinate hyperplane.
-* `TauCeti.Toric.isLocallyClosed_affineConeOrbit`: every affine-cone orbit is locally closed.
-* `TauCeti.Toric.closure_affineConeOrbit`: the intrinsic union formula for its closure.
-* `TauCeti.Toric.affineConeOrbit_subset_closure_iff`: face inclusion is the reverse closure order.
-* `TauCeti.Toric.distinguishedPoint`: the distinguished point of the stratum of a face, with
-  `TauCeti.Toric.distinguishedPoint_apply_single` computing it on monomials and
-  `TauCeti.Toric.coneChartEquiv_distinguishedPoint_fst` and
-  `TauCeti.Toric.coneChartEquiv_distinguishedPoint_snd` computing its regular coordinates.
-* `TauCeti.Toric.smul_mem_affineConeOrbit_iff`: the torus preserves every stratum.
-* `TauCeti.Toric.affineConeOrbit_eq_orbit` and `TauCeti.Toric.orbit_eq_affineConeOrbit`: every
-  stratum is a single torus orbit.
-* `TauCeti.Toric.faceEquivOrbitRelQuotient`: the orbit–cone correspondence between the faces of a
-  regular cone and the torus orbits in its affine chart.
-* `TauCeti.Toric.mem_stabilizer_distinguishedPoint_iff`: the stabilizer of the distinguished point
-  of a face is the subtorus of torus points trivial on the characters vanishing on that face.
-* `TauCeti.Toric.affineConeOrbitHomeomorph`: complementary nonzero ray coordinates and torus
-  coordinates parametrize an affine orbit with its subspace topology.
-* `TauCeti.Toric.isManifold_affineConeOrbitChartedSpace`: these coordinates give the orbit a
-  complex-manifold structure.
-* `TauCeti.Toric.contMDiff_affineConeOrbitAmbient`: the defining orbit chart is holomorphic.
-* `TauCeti.Toric.contMDiff_subtypeVal_affineConeOrbit`: the inclusion of an affine orbit in its
-  cone chart is holomorphic.
+* {forward}`TauCeti.Toric.isLocallyClosed_affineConeOrbit`: every affine-cone orbit is locally
+  closed.
+* {forward}`TauCeti.Toric.closure_affineConeOrbit`: the intrinsic union formula for its closure.
+* {forward}`TauCeti.Toric.affineConeOrbit_subset_closure_iff`: face inclusion is the reverse closure
+  order.
+* {forward}`TauCeti.Toric.distinguishedPoint`: the distinguished point of the stratum of a face,
+  with {forward}`TauCeti.Toric.distinguishedPoint_apply_single` computing it on monomials and
+  {forward}`TauCeti.Toric.coneChartEquiv_distinguishedPoint_fst` and
+  {forward}`TauCeti.Toric.coneChartEquiv_distinguishedPoint_snd` computing its regular coordinates.
+* {forward}`TauCeti.Toric.smul_mem_affineConeOrbit_iff`: the torus preserves every stratum.
+* {forward}`TauCeti.Toric.affineConeOrbit_eq_orbit` and
+  {forward}`TauCeti.Toric.orbit_eq_affineConeOrbit`: every stratum is a single torus orbit.
+* {forward}`TauCeti.Toric.faceEquivOrbitRelQuotient`: the orbit–cone correspondence between the
+  faces of a regular cone and the torus orbits in its affine chart.
+* {forward}`TauCeti.Toric.mem_stabilizer_distinguishedPoint_iff`: the stabilizer of the
+  distinguished point of a face is the subtorus of torus points trivial on the characters vanishing
+  on that face.
+* {forward}`TauCeti.Toric.affineConeOrbitHomeomorph`: complementary nonzero ray coordinates and
+  torus coordinates parametrize an affine orbit with its subspace topology.
+* {forward}`TauCeti.Toric.isManifold_affineConeOrbitChartedSpace`: these coordinates give the orbit
+  a complex-manifold structure.
+* {forward}`TauCeti.Toric.contMDiff_affineConeOrbitAmbient`: the defining orbit chart is
+  holomorphic.
+* {forward}`TauCeti.Toric.contMDiff_subtypeVal_affineConeOrbit`: the inclusion of an affine orbit in
+  its cone chart is holomorphic.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§2.1–2.2 and §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2 and Theorem 3.2.6.
+* W. Fulton, _Introduction to Toric Varieties_, §§2.1–2.2 and §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2 and Theorem 3.2.6.
 -/
 
 public section
@@ -80,10 +87,11 @@ namespace TauCeti.Toric
 variable {N V ι : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} {σ : PointedCone ℝ V} {s : ℕ}
 
-/-- The stratum of the affine toric chart associated to a face `F`.  Its points are those for
+/-- The stratum of the affine toric chart associated to a face {lean}`F`. Its points are those for
 which a monomial is nonzero exactly when the corresponding character vanishes identically on
-`F`.  This is the coordinate-free description of the stratum attached to `F`; for a regular cone,
-`affineConeOrbit_eq_orbit` identifies it with the torus orbit of `distinguishedPoint hi F`. -/
+{lean}`F`. This is the coordinate-free description of the stratum attached to {lean}`F`; for a
+regular cone, {forward}`affineConeOrbit_eq_orbit` identifies it with the torus orbit of
+{lean}`distinguishedPoint hi F`. -/
 def affineConeOrbit (hi : IsIntegralLattice i) (F : σ.Face) :
     Set (AffineSemigroupComplexPoint (dualSemigroup hi σ)) :=
   {x | ∀ m : dualSemigroup hi σ,
@@ -100,8 +108,8 @@ theorem mem_affineConeOrbit (hi : IsIntegralLattice i) (F : σ.Face)
         ∀ y, y ∈ F → hi.realCharacter (m : N →+ ℤ) y = 0 :=
   Iff.rfl
 
-/-- In regular coordinates, a point belongs to the orbit of `F` exactly when its ray coordinate
-is zero precisely at the rays contained in `F`. -/
+/-- In regular coordinates, a point belongs to the orbit of {lean}`F` exactly when its ray
+coordinate is zero precisely at the rays contained in {lean}`F`. -/
 theorem mem_affineConeOrbit_iff_coneChartEquiv (hi : IsIntegralLattice i)
     (hσ : IsRegularCone i σ) {b : Module.Basis (ToricRay σ ⊕ ι) ℤ N}
     (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ))) (F : σ.Face)
@@ -139,8 +147,8 @@ theorem mem_affineConeOrbit_iff_coneChartEquiv (hi : IsIntegralLattice i)
     · intro hm ρ hρ hz
       exact Finsupp.mem_support_iff.mp hρ (hm ρ ((hx ρ).mp hz))
 
-/-- Under any extending-basis chart, the intrinsic orbit of `F` is the inverse image of the
-coordinate stratum attached to the rays of `F`. -/
+/-- Under any extending-basis chart, the intrinsic orbit of {lean}`F` is the inverse image of the
+coordinate stratum attached to the rays of {lean}`F`. -/
 theorem preimage_zeroPatternSet_eq_affineConeOrbit (hi : IsIntegralLattice i)
     (hσ : IsRegularCone i σ) {b : Module.Basis (ToricRay σ ⊕ ι) ℤ N}
     (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ))) (F : σ.Face) :
@@ -157,8 +165,8 @@ section DistinguishedPoint
 
 open AffineSemigroupComplexPoint
 
-/-- A character in the dual semigroup of `σ` is nonnegative on every face of `σ`, so the sum of
-two such characters vanishes on a face exactly when both summands do. -/
+/-- A character in the dual semigroup of {lean}`σ` is nonnegative on every face of {lean}`σ`, so the
+sum of two such characters vanishes on a face exactly when both summands do. -/
 private theorem forall_realCharacter_add_eq_zero_iff (hi : IsIntegralLattice i) (F : σ.Face)
     (m m' : dualSemigroup hi σ) :
     (∀ y, y ∈ F → hi.realCharacter ((m + m' : dualSemigroup hi σ) : N →+ ℤ) y = 0) ↔
@@ -173,10 +181,10 @@ private theorem forall_realCharacter_add_eq_zero_iff (hi : IsIntegralLattice i) 
   · exact ((add_eq_zero_iff_of_nonneg (hnonneg m y hy) (hnonneg m' y hy)).1 (h y hy)).2
 
 open Classical in
-/-- The distinguished point of the stratum of a face `F`: the complex point taking the value `1`
-on the monomials of the characters that vanish on `F`, and `0` on all other monomials. It lies in
-`affineConeOrbit hi F`, and for the smallest face it is the distinguished point `default` of the
-dense torus. -/
+/-- The distinguished point of the stratum of a face {lean}`F`: the complex point taking the value
+$`1` on the monomials of the characters that vanish on {lean}`F`, and $`0` on all other monomials.
+It lies in {lean}`affineConeOrbit hi F`, and for the smallest face it is the distinguished point
+{name}`default` of the dense torus. -/
 noncomputable def distinguishedPoint (hi : IsIntegralLattice i) (F : σ.Face) :
     AffineSemigroupComplexPoint (dualSemigroup hi σ) :=
   MonoidAlgebra.lift ℂ ℂ (Multiplicative (dualSemigroup hi σ))
@@ -188,8 +196,8 @@ noncomputable def distinguishedPoint (hi : IsIntegralLattice i) (F : σ.Face) :
         split_ifs <;> simp_all }
 
 open Classical in
-/-- The distinguished point of `F` takes the value `1` on the monomial of a character vanishing on
-`F`, and `0` on the monomial of any other character. -/
+/-- The distinguished point of {lean}`F` takes the value $`1` on the monomial of a character
+vanishing on {lean}`F`, and $`0` on the monomial of any other character. -/
 @[simp]
 theorem distinguishedPoint_apply_single (hi : IsIntegralLattice i) (F : σ.Face)
     (m : dualSemigroup hi σ) :
@@ -250,8 +258,8 @@ theorem isLocallyClosed_affineConeOrbit (hi : IsIntegralLattice i)
     (by simpa only [coe_coneChartHomeomorph hi hσ.toIsToricCone hb g] using
       (coneChartHomeomorph hi hσ.toIsToricCone hb g).continuous)
 
-/-- The closure of the orbit of `F` consists of the points whose coordinates at all rays of `F`
-vanish; coordinates at other rays may vanish as well. -/
+/-- The closure of the orbit of {lean}`F` consists of the points whose coordinates at all rays of
+{lean}`F` vanish; coordinates at other rays may vanish as well. -/
 theorem closure_affineConeOrbit_eq_setOf_coneChartEquiv_fst_eq_zero
     (hi : IsIntegralLattice i)
     (hσ : IsRegularCone i σ)
@@ -295,8 +303,8 @@ theorem closure_affineConeOrbit_toricRay_eq_setOf_coneChartEquiv_fst_eq_zero
     hσ.faceOrderIso_toricRay hi ρ]
   simp
 
-/-- A point of the orbit of `G` lies in the closure of the orbit of `F` exactly when `F` is a
-face of `G`. -/
+/-- A point of the orbit of {lean}`G` lies in the closure of the orbit of {lean}`F` exactly when
+{lean}`F` is a face of {lean}`G`. -/
 theorem mem_closure_affineConeOrbit_iff_le (hi : IsIntegralLattice i)
     (hσ : IsRegularCone i σ) (F G : σ.Face)
     (g : AddGeneratingFamily (dualSemigroup hi σ) s)
@@ -318,8 +326,8 @@ theorem mem_closure_affineConeOrbit_iff_le (hi : IsIntegralLattice i)
     exact ((mem_affineConeOrbit_iff_coneChartEquiv hi hσ hb G x).mp hx ρ).mpr
       ((hσ.faceOrderIso hi).monotone h hρ)
 
-/-- The closure of the orbit stratum of `F` is the union of the strata indexed by faces
-containing `F`. -/
+/-- The closure of the orbit stratum of {lean}`F` is the union of the strata indexed by faces
+containing {lean}`F`. -/
 theorem closure_affineConeOrbit (hi : IsIntegralLattice i) (hσ : IsRegularCone i σ)
     (F : σ.Face) (g : AddGeneratingFamily (dualSemigroup hi σ) s) :
     let _ := affinePointTopology g
@@ -662,9 +670,9 @@ section TorusOrbit
 
 open AffineSemigroupComplexPoint
 
-/-- Every character of the dual semigroup vanishes on the smallest face of `σ`, its lineality
-space, so the distinguished point of that face is the distinguished point `default` of the dense
-torus. -/
+/-- Every character of the dual semigroup vanishes on the smallest face of {lean}`σ`, its lineality
+space, so the distinguished point of that face is the distinguished point {name}`default` of the
+dense torus. -/
 @[simp]
 theorem distinguishedPoint_bot (hi : IsIntegralLattice i) :
     distinguishedPoint hi (⊥ : σ.Face) = default := by
@@ -693,8 +701,8 @@ variable (hi : IsIntegralLattice i) (hσ : IsRegularCone i σ)
 include hσ
 
 open Classical in
-/-- In the chart of an extending basis, the ray coordinates of the distinguished point of `F`
-vanish at the rays of `F` and equal `1` at all other rays. -/
+/-- In the chart of an extending basis, the ray coordinates of the distinguished point of {lean}`F`
+vanish at the rays of {lean}`F` and equal $`1` at all other rays. -/
 theorem coneChartEquiv_distinguishedPoint_fst (F : σ.Face) (ρ : ToricRay σ) :
     (coneChartEquiv hi hσ.toIsToricCone hb (distinguishedPoint hi F)).1 ρ =
       if ρ ∈ hσ.faceOrderIso hi F then 0 else 1 := by
@@ -709,7 +717,7 @@ theorem coneChartEquiv_distinguishedPoint_fst (F : σ.Face) (ρ : ToricRay σ) :
   · exact h01.resolve_left (mt h.1 hρ)
 
 /-- In the chart of an extending basis, the torus coordinates of the distinguished point of every
-face are equal to `1`. -/
+face are equal to $`1`. -/
 @[simp]
 theorem coneChartEquiv_distinguishedPoint_snd (F : σ.Face) :
     (coneChartEquiv hi hσ.toIsToricCone hb (distinguishedPoint hi F)).2 = 1 := by
@@ -721,8 +729,8 @@ theorem coneChartEquiv_distinguishedPoint_snd (F : σ.Face) :
 
 end Chart
 
-/-- The stratum of a face `F` of a regular cone is a single torus orbit, namely the orbit of the
-distinguished point of `F`. -/
+/-- The stratum of a face {lean}`F` of a regular cone is a single torus orbit, namely the orbit of
+the distinguished point of {lean}`F`. -/
 theorem affineConeOrbit_eq_orbit (hi : IsIntegralLattice i) (hσ : IsRegularCone i σ)
     (F : σ.Face) :
     affineConeOrbit hi F = MulAction.orbit (ComplexTorus N) (distinguishedPoint hi F) := by
@@ -748,7 +756,7 @@ theorem affineConeOrbit_eq_orbit (hi : IsIntegralLattice i) (hσ : IsRegularCone
   · rintro _ ⟨T, rfl⟩
     exact (smul_mem_affineConeOrbit_iff hi F T).2 (distinguishedPoint_mem_affineConeOrbit hi F)
 
-/-- The torus orbit of any point of the stratum of a face `F` of a regular cone is that whole
+/-- The torus orbit of any point of the stratum of a face {lean}`F` of a regular cone is that whole
 stratum. -/
 theorem orbit_eq_affineConeOrbit (hi : IsIntegralLattice i) (hσ : IsRegularCone i σ)
     {F : σ.Face} {x : AffineSemigroupComplexPoint (dualSemigroup hi σ)}
@@ -758,9 +766,10 @@ theorem orbit_eq_affineConeOrbit (hi : IsIntegralLattice i) (hσ : IsRegularCone
   exact (MulAction.orbit_eq_iff (G := ComplexTorus N)).2 hx
 
 /-- The orbit–cone correspondence for the affine chart of a regular cone: the faces of the cone
-correspond bijectively to the torus orbits in its complex points, a face `F` corresponding to the
-orbit of its distinguished point, which is the stratum `affineConeOrbit hi F`. By
-`affineConeOrbit_subset_closure_iff`, the correspondence reverses the closure order. -/
+correspond bijectively to the torus orbits in its complex points, a face $`F` corresponding to the
+orbit of its distinguished point, which is the stratum {name}`affineConeOrbit` of {lean}`hi` and
+$`F`. By {name}`affineConeOrbit_subset_closure_iff`, the correspondence reverses the closure order.
+-/
 noncomputable def faceEquivOrbitRelQuotient (hi : IsIntegralLattice i) (hσ : IsRegularCone i σ) :
     σ.Face ≃ MulAction.orbitRel.Quotient (ComplexTorus N)
       (AffineSemigroupComplexPoint (dualSemigroup hi σ)) :=
@@ -812,8 +821,8 @@ theorem faceEquivOrbitRelQuotient_symm_mk (hi : IsIntegralLattice i) (hσ : IsRe
   rw [MulAction.orbitRel_apply, ← MulAction.orbit_eq_iff, orbit_eq_affineConeOrbit hi hσ hx,
     ← affineConeOrbit_eq_orbit hi hσ F]
 
-/-- The stabilizer of the distinguished point of a face `F` of a regular cone is the subtorus of
-torus points that are trivial on the sublattice of characters vanishing on `F`. -/
+/-- The stabilizer of the distinguished point of a face {lean}`F` of a regular cone is the subtorus
+of torus points that are trivial on the sublattice of characters vanishing on {lean}`F`. -/
 theorem mem_stabilizer_distinguishedPoint_iff (hi : IsIntegralLattice i) (hσ : IsRegularCone i σ)
     (F : σ.Face) (T : ComplexTorus N) :
     T ∈ MulAction.stabilizer (ComplexTorus N) (distinguishedPoint hi F) ↔

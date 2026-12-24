@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Toric.Algebraic.Examples.AffineRay
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.ClassGroup
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.GradedCone
 public import TauCeti.Geometry.Toric.Algebraic.Fan.OppositeRays
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fan of the projective line
@@ -17,23 +20,23 @@ The positive and negative rays in the standard rank-one lattice, together with t
 zero face, form a complete regular fan. Its two maximal affine charts are the standard affine
 lines used to construct the projective line.
 
-The two rays of the fan, with primitive generators `1` and `-1`, index the boundary points `0`
-and `∞`. Identifying a character `u` with the integer `u 1`, the divisor of `u` has coefficients
-`(u 1, -u 1)`, and the character weights of the divisor with coefficients `a₊` at `0` and `a₋` at
-`∞` are the integers in `[-a₊, a₋]`. For `d • D₋` these are `0, 1, …, d`, the exponents of the
-monomial sections of `O(d)`; they are empty exactly when the degree `a₊ + a₋` is negative.
-Likewise the graded cone of that divisor consists of the pairs `(u, j)` with
-`-j a₊ ≤ u 1 ≤ j a₋`; for `D₋` it is the cone `0 ≤ u 1 ≤ j`, whose degree-`j` points are the
-weights of the sections of `O(j)`.
+The two rays of the fan, with primitive generators $`1` and $`-1`, index the boundary points $`0`
+and $`\infty`. Identifying a character $`u` with the integer $`u(1)`, the divisor of $`u` has
+coefficients $`(u(1), -u(1))`, and the character weights of the divisor with coefficients $`a_+` at
+$`0` and $`a_-` at $`\infty` are the integers in $`[-a_+, a_-]`. For $`d \cdot D_-` these are
+$`0, 1, \ldots, d`, the exponents of the monomial sections of $`O(d)`; they are empty exactly when
+the degree $`a_+ + a_-` is negative. Likewise the graded cone of that divisor consists of the pairs
+$`(u, j)` with $`-j a_+ \le u 1 \le j a_-`; for $`D_-` it is the cone $`0 \le u 1 \le j`, whose
+degree-$`j` points are the weights of the sections of $`O(j)`.
 
-Two invariant divisors have the same class exactly when they have the same degree `a₊ + a₋`, so the
-class group of the fan is `ℤ` (`TauCeti.Toric.projectiveLineFanClassGroupAddEquivInt`), of rank
-`2 - 1 = 1`.
+Two invariant divisors have the same class exactly when they have the same degree $`a_+ + a_-`, so
+the class group of the fan is $`\mathbb{Z}`
+({forward}`TauCeti.Toric.projectiveLineFanClassGroupAddEquivInt`), of rank $`2 - 1 = 1`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -134,11 +137,11 @@ theorem finrank_span_negativeRayCone :
   rw [negativeRayCone_def]
   exact PointedCone.finrank_span_coe_hull_singleton (neg_ne_zero.2 one_ne_zero)
 
-/-- The positive ray of the projective-line fan, the boundary point `0`. -/
+/-- The positive ray of the projective-line fan, the boundary point $`0`. -/
 def projectiveLinePositiveRay : projectiveLineFan.Ray :=
   ⟨⟨affineRayCone, affineRayCone_mem_projectiveLineFan⟩, finrank_span_affineRayCone⟩
 
-/-- The negative ray of the projective-line fan, the boundary point `∞`. -/
+/-- The negative ray of the projective-line fan, the boundary point $`\infty`. -/
 def projectiveLineNegativeRay : projectiveLineFan.Ray :=
   ⟨⟨negativeRayCone, negativeRayCone_mem_projectiveLineFan⟩, finrank_span_negativeRayCone⟩
 
@@ -172,7 +175,7 @@ theorem projectiveLinePositiveRay_ne_negativeRay :
   rw [toCone_projectiveLineNegativeRay, mem_negativeRayCone_iff] at h1
   norm_num at h1
 
-/-- The primitive generator of the positive ray is `1`. -/
+/-- The primitive generator of the positive ray is $`1`. -/
 @[simp]
 theorem primitiveGenerator_projectiveLinePositiveRay :
     projectiveLinePositiveRay.primitiveGenerator = 1 := by
@@ -182,7 +185,7 @@ theorem primitiveGenerator_projectiveLinePositiveRay :
   rw [toCone_projectiveLinePositiveRay, intCast_finOne_one, affineRayCone_def]
   exact PointedCone.subset_hull rfl
 
-/-- The primitive generator of the negative ray is `-1`. -/
+/-- The primitive generator of the negative ray is $`-1`. -/
 @[simp]
 theorem primitiveGenerator_projectiveLineNegativeRay :
     projectiveLineNegativeRay.primitiveGenerator = -1 := by
@@ -192,8 +195,9 @@ theorem primitiveGenerator_projectiveLineNegativeRay :
   rw [toCone_projectiveLineNegativeRay, map_neg, intCast_finOne_one, negativeRayCone_def]
   exact PointedCone.subset_hull rfl
 
-/-- On the projective line, identifying a character `u` with `u 1`, the character weights of the
-divisor with coefficients `a₊` at `0` and `a₋` at `∞` are the integers in `[-a₊, a₋]`. -/
+/-- On the projective line, identifying a character {lean}`u` with {lean}`u 1`, the character
+weights of the divisor with coefficients $`a_+` at $`0` and $`a_-` at $`\infty` are the integers in
+$`[-a_+, a_-]`. -/
 theorem mem_divisorWeights_projectiveLineFan (a : projectiveLineFan.Ray → ℤ)
     (u : (Fin 1 → ℤ) →+ ℤ) :
     u ∈ projectiveLineFan.divisorWeights a ↔
@@ -223,9 +227,9 @@ theorem divisorWeights_projectiveLineFan_nonempty_iff (a : projectiveLineFan.Ray
       mul_one]
     omega
 
-/-- On the projective line, identifying a character `u` with `u 1`, the graded cone of the divisor
-with coefficients `a₊` at `0` and `a₋` at `∞` consists of the pairs `(u, j)` with
-`-j a₊ ≤ u 1 ≤ j a₋`. -/
+/-- On the projective line, identifying a character {lean}`u` with {lean}`u 1`, the graded cone of
+the divisor with coefficients $`a_+` at $`0` and $`a_-` at $`\infty` consists of the pairs $`(u, j)`
+with $`-j a_+ \le u 1 \le j a_-`. -/
 theorem mk_mem_gradedDivisorCone_projectiveLineFan {R : Type*} [CommRing R] [PartialOrder R]
     [IsOrderedRing R] (a : projectiveLineFan.Ray → ℤ) (u : (Fin 1 → ℤ) →+ R) (j : R) :
     (u, j) ∈ projectiveLineFan.gradedDivisorCone R a ↔
@@ -238,8 +242,8 @@ theorem mk_mem_gradedDivisorCone_projectiveLineFan {R : Type*} [CommRing R] [Par
     · simpa [neg_le_iff_add_nonneg] using h.1
     · simpa [neg_add_eq_sub] using h.2
 
-/-- On the projective line, the graded cone of the divisor `D₋ = ∞` consists of the pairs `(u, j)`
-with `0 ≤ u 1 ≤ j`. -/
+/-- On the projective line, the graded cone of the divisor $`D_- = \infty` consists of the pairs
+$`(u, j)` with $`0 \le u 1 \le j`. -/
 theorem mk_mem_gradedDivisorCone_projectiveLineFan_of_eq {R : Type*} [CommRing R]
     [PartialOrder R] [IsOrderedRing R] {a : projectiveLineFan.Ray → ℤ}
     (hpos : a projectiveLinePositiveRay = 0) (hneg : a projectiveLineNegativeRay = 1)
@@ -249,7 +253,7 @@ theorem mk_mem_gradedDivisorCone_projectiveLineFan_of_eq {R : Type*} [CommRing R
   simp
 
 /-- On the projective line two invariant divisors have the same class exactly when they have the
-same degree `a₊ + a₋`. -/
+same degree $`a_+ + a_-`. -/
 theorem divisorClass_projectiveLineFan_eq_iff {a b : projectiveLineFan.Ray → ℤ} :
     projectiveLineFan.divisorClass a = projectiveLineFan.divisorClass b ↔
       a projectiveLinePositiveRay + a projectiveLineNegativeRay =
@@ -280,8 +284,8 @@ theorem finrank_classGroup_projectiveLineFan :
   rw [hcard, Module.finrank_fin_fun] at h
   omega
 
-/-- The class group of the projective-line fan is isomorphic to `ℤ` via the degree `a₊ + a₋` of an
-invariant divisor. -/
+/-- The class group of the projective-line fan is isomorphic to $`\mathbb{Z}` via the degree
+$`a_+ + a_-` of an invariant divisor. -/
 noncomputable def projectiveLineFanClassGroupAddEquivInt : projectiveLineFan.ClassGroup ≃+ ℤ :=
   AddEquiv.ofBijective
     (ClassGroup.lift (v := Fan.Ray.primitiveGenerator)
@@ -296,8 +300,8 @@ noncomputable def projectiveLineFanClassGroupAddEquivInt : projectiveLineFan.Cla
     fun d ↦ ⟨projectiveLineFan.divisorClass (Pi.single projectiveLinePositiveRay d), by
       simp [projectiveLinePositiveRay_ne_negativeRay.symm]⟩⟩
 
-/-- `projectiveLineFanClassGroupAddEquivInt` sends the class of an invariant divisor to its degree
-`a₊ + a₋`. -/
+/-- {name}`projectiveLineFanClassGroupAddEquivInt` sends the class of an invariant divisor to its
+degree $`a_+ + a_-`. -/
 @[simp]
 theorem projectiveLineFanClassGroupAddEquivInt_divisorClass (a : projectiveLineFan.Ray → ℤ) :
     projectiveLineFanClassGroupAddEquivInt (projectiveLineFan.divisorClass a) =
@@ -306,8 +310,8 @@ theorem projectiveLineFanClassGroupAddEquivInt_divisorClass (a : projectiveLineF
     (LinearMap.proj (R := ℤ) (φ := fun _ ↦ ℤ) projectiveLinePositiveRay +
       LinearMap.proj (R := ℤ) (φ := fun _ ↦ ℤ) projectiveLineNegativeRay) _ a
 
-/-- The inverse of `projectiveLineFanClassGroupAddEquivInt` sends an integer degree `d` to the
-class of `d · D₊`. -/
+/-- The inverse of {name}`projectiveLineFanClassGroupAddEquivInt` sends an integer degree {lean}`d`
+to the class of $`d \cdot D_+`. -/
 @[simp]
 theorem projectiveLineFanClassGroupAddEquivInt_symm_apply (d : ℤ) :
     projectiveLineFanClassGroupAddEquivInt.symm d =

@@ -13,66 +13,77 @@ public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Holonom
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Connection.Trivial
 public import TauCeti.Geometry.Manifold.FiberBundle.Principal.Curvature.Central
 public import TauCeti.Geometry.Symplectic.Prequantization.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact prequantum circle bundle
 
-Let `θ` be a real one-form on a manifold `M` and `ℏ` a real number; for an exact symplectic
-manifold, `σ = -dθ` is the symplectic form and `0 < ℏ`. On the trivial principal circle bundle
-`M × U(1)`, with `U(1)` acting by right multiplication, this file constructs the prequantum
-connection
+Let $`\theta` be a real one-form on a manifold $`M` and {forward_lean}`ℏ` a real number; for an
+exact symplectic manifold, $`\sigma = -d\theta` is the symplectic form and {forward_lean}`0 < ℏ`. On
+the trivial principal circle bundle $`M \times U(1)`, with $`U(1)` acting by right multiplication,
+this file constructs the prequantum connection
 
-`a = dt - π^* θ / ℏ`
+$`a = dt - \pi^* \theta / \hbar`
 
-(`TauCeti.exactPrequantumConnectionForm`). Here the Lie algebra of the circle is identified with
-`ℝ` through the generator `ξ = d(exp)₀(1)` of `t ↦ exp (i t)`. Its fundamental vector field `V`
-for the right action of `U(1)` is the vertical generator of the bundle. Here `dt` is the trivial
-connection `pr₂^* θ_MC`, the pullback of the Maurer–Cartan form along the fibre coordinate, and
-`π^* θ / ℏ` stands for the pullback of `(θ / ℏ) ξ`. Thus `a` is the trivial connection translated
-by a form from the base, and it is a connection form
-(`TauCeti.isConnectionForm_exactPrequantumConnectionForm`): `a(V) = 1` in this normalization.
+({forward}`TauCeti.exactPrequantumConnectionForm`). Here the Lie algebra of the circle is identified
+with $`\mathbb{R}` through the generator $`\xi = d(\exp)_0(1)` of $`t \mapsto \exp(i t)`. Its
+fundamental vector field $`V` for the right action of $`U(1)` is the vertical generator of the
+bundle. Here $`dt` is the trivial connection $`\operatorname{pr}_2^* \theta_{MC}`, the pullback of
+the Maurer–Cartan form along the fibre coordinate, and $`\pi^* \theta / \hbar` stands for the
+pullback of $`(\theta / \hbar) \xi`. Thus $`a` is the trivial connection translated by a form from
+the base, and it is a connection form
+({forward}`TauCeti.isConnectionForm_exactPrequantumConnectionForm`): $`a(V) = 1` in this
+normalization.
 
-* **Local potentials.** Along the section `x ↦ (x, g x)` of a smooth map `g : M → U(1)`, the
-  connection pulls back to `(λ_g - θ / ℏ) ξ`, where `g⁻¹ dg = i λ_g`
-  (`TauCeti.mpullback_graph_exactPrequantumConnectionForm`). Along the unit section it is
-  `-(θ / ℏ) ξ`: the principal potential is `A = -θ / ℏ`
-  (`TauCeti.mpullback_graph_one_exactPrequantumConnectionForm`).
-* **Curvature.** The Lie algebra of the circle is abelian, so the curvature of `a` is `da`. When
-  `dθ = -σ` it is `π^* (σ / ℏ) ξ` (`TauCeti.gaugeCurvature_exactPrequantumConnectionForm`), and
-  the real curvature form on the base, read with a functional taking the value `1` on `ξ`, is
-  `σ / ℏ` (`TauCeti.curvaturePairing_exactPrequantumConnectionForm`). This is `da = π^* (σ / ℏ)`.
-* **Change of primitive.** Replacing `θ` by `θ + β` translates `a` by `-π^* β / ℏ`
-  (`TauCeti.exactPrequantumConnectionForm_add`).
-* **Parallel transport and holonomy.** The horizontal lift of a `C²` path `γ` through
-  `(γ s, z)` is `t ↦ (γ t, z exp (i ∫_s^t θ / ℏ))`
-  (`TauCeti.horizontalLift_exactPrequantumConnectionForm`). Its fibre coordinate is `z` times the
-  inverse of the transport phase `exp (-i ∫_s^t θ / ℏ)` of the exact prequantum line
-  (`TauCeti.exactPrequantumTransport`). Hence on a loop the principal holonomy is the inverse of
-  the line holonomy (`TauCeti.holonomy_exactPrequantumConnectionForm`).
+* *Local potentials.* Along the section $`x \mapsto (x, g x)` of a smooth map $`g : M \to U(1)`, the
+  connection pulls back to $`(\lambda_g - \theta / \hbar) \xi`, where $`g^{-1} dg = i \lambda_g`
+  ({forward}`TauCeti.mpullback_graph_exactPrequantumConnectionForm`). Along the unit section it is
+  $`-(\theta / \hbar) \xi`: the principal potential is {forward_lean}`A = -θ / ℏ`
+  ({forward}`TauCeti.mpullback_graph_one_exactPrequantumConnectionForm`).
+* *Curvature.* The Lie algebra of the circle is abelian, so the curvature of $`a` is $`da`. When
+  $`d\theta = -\sigma` it is $`\pi^* (\sigma / \hbar) \xi`
+  ({forward}`TauCeti.gaugeCurvature_exactPrequantumConnectionForm`), and the real curvature form on
+  the base, read with a functional taking the value $`1` on $`\xi`, is $`\sigma / \hbar`
+  ({forward}`TauCeti.curvaturePairing_exactPrequantumConnectionForm`). This is
+  $`da = \pi^* (\sigma / \hbar)`.
+* *Change of primitive.* Replacing $`\theta` by $`\theta + \beta` translates $`a` by
+  $`-\pi^* \beta / \hbar` ({forward}`TauCeti.exactPrequantumConnectionForm_add`).
+* *Parallel transport and holonomy.* The horizontal lift of a $`C^2` path $`\gamma` through
+  $`(\gamma s, z)` is $`t \mapsto (\gamma(t), z \exp(i \int_s^t \theta / \hbar))`
+  ({forward}`TauCeti.horizontalLift_exactPrequantumConnectionForm`). Its fibre coordinate is $`z`
+  times the inverse of the transport phase $`\exp(-i \int_s^t \theta / \hbar)` of the exact
+  prequantum line ({name}`TauCeti.exactPrequantumTransport`). Hence on a loop the principal holonomy
+  is the inverse of the line holonomy ({forward}`TauCeti.holonomy_exactPrequantumConnectionForm`).
 
 The proof of the horizontal lift checks that the explicit curve is horizontal: along
-`u ↦ z exp (i φ u)` the Maurer–Cartan form is `φ' ξ`, and with `φ = ∫_s^· θ / ℏ` this cancels the
-term `(θ(γ') / ℏ) ξ` from the base. Uniqueness of horizontal lifts
-(`TauCeti.PrincipalBundle.IsConnectionForm.eq_horizontalLift`) identifies it with the horizontal
-lift.
+$`u \mapsto z \exp(i \varphi(u))` the Maurer–Cartan form is $`\varphi' \xi`, and with
+$`\varphi = \int_s^{\cdot} \theta / \hbar` this cancels the term $`(\theta(\gamma') / \hbar) \xi`
+from the base. Uniqueness of horizontal lifts
+({name}`TauCeti.PrincipalBundle.IsConnectionForm.eq_horizontalLift`) identifies it with the
+horizontal lift.
 
 This is the circle-bundle form of the exact prequantum line of Schottenloher, *Lecture Notes on
 Geometric Quantization*, version 15.6, Example 7.3 and Remark 7.4, pp. 96–97, with the conjugate
-line convention and curvature scale `1/ℏ` of `TauCeti.exactPrequantumConnection`.
+line convention and curvature scale {forward_lean}`1/ℏ` of
+{name}`TauCeti.exactPrequantumConnection`.
 
 ## Main definitions
 
-* `TauCeti.exactPrequantumConnectionForm θ ℏ`: the connection `dt - π^* θ / ℏ` on `M × U(1)`.
+* {forward}`TauCeti.exactPrequantumConnectionForm` θ ℏ: the connection $`dt - \pi^* \theta / \hbar`
+  on $`M \times U(1)`.
 
 ## Main results
 
-* `TauCeti.isConnectionForm_exactPrequantumConnectionForm`: it is a connection form.
-* `TauCeti.mpullback_graph_exactPrequantumConnectionForm`: its local potentials.
-* `TauCeti.gaugeCurvature_exactPrequantumConnectionForm`,
-  `TauCeti.curvaturePairing_exactPrequantumConnectionForm`: its curvature is `σ / ℏ`.
-* `TauCeti.horizontalLift_exactPrequantumConnectionForm`: its horizontal lifts.
-* `TauCeti.holonomy_exactPrequantumConnectionForm`: its holonomy is the inverse of the transport
-  phase of the exact prequantum line.
+* {forward}`TauCeti.isConnectionForm_exactPrequantumConnectionForm`: it is a connection form.
+* {forward}`TauCeti.mpullback_graph_exactPrequantumConnectionForm`: its local potentials.
+* {forward}`TauCeti.gaugeCurvature_exactPrequantumConnectionForm`,
+  {forward}`TauCeti.curvaturePairing_exactPrequantumConnectionForm`: its curvature is
+  $`\sigma / \hbar`.
+* {forward}`TauCeti.horizontalLift_exactPrequantumConnectionForm`: its horizontal lifts.
+* {forward}`TauCeti.holonomy_exactPrequantumConnectionForm`: its holonomy is the inverse of the
+  transport phase of the exact prequantum line.
 -/
 
 public section
@@ -102,11 +113,11 @@ local notation "D" => ManifoldTotalSpace.diffeomorphProd ∞ M Circle I (𝓡 1)
 
 variable (θ : SmoothForm I M ℝ 1) (ℏ : ℝ)
 
-/-- The **exact prequantum connection** `a = dt - π^* θ / ℏ` on the trivial circle bundle
-`M × U(1)`: the trivial connection, translated by the pullback of `-(θ / ℏ) ξ`, where `ξ` is the
-generator of `t ↦ exp (i t)`. For `σ = -dθ` its curvature is `π^* (σ / ℏ) ξ`
-(`TauCeti.gaugeCurvature_exactPrequantumConnectionForm`). The formula is defined at all real
-scales, with Lean's totalized inverse. -/
+/-- The *exact prequantum connection* $`a = dt - \pi^* \theta / \hbar` on the trivial circle bundle
+$`M \times U(1)`: the trivial connection, translated by the pullback of $`-(\theta / \hbar) \xi`,
+where $`\xi` is the generator of $`t \mapsto \exp(i t)`. For $`\sigma = -d\theta` its curvature is
+$`\pi^* (\sigma / \hbar) \xi` ({forward}`TauCeti.gaugeCurvature_exactPrequantumConnectionForm`). The
+formula is defined at all real scales, with Lean's totalized inverse. -/
 def exactPrequantumConnectionForm : SmoothForm (I.prod (𝓡 1)) P 𝔲₁ 1 :=
   PrincipalBundle.trivialConnectionForm M Circle I (𝓡 1) -
     SmoothForm.mpullback (ManifoldTotalSpace.proj Circle (Bundle.Trivial M Circle))
@@ -114,7 +125,7 @@ def exactPrequantumConnectionForm : SmoothForm (I.prod (𝓡 1)) P 𝔲₁ 1 :=
       (SmoothForm.mapCoeff ι₁ (ℏ⁻¹ • θ))
 
 /-- The exact prequantum connection is the trivial connection minus the pullback of
-`(θ / ℏ) ξ`. -/
+$`(\theta / \hbar) \xi`. -/
 theorem exactPrequantumConnectionForm_def :
     exactPrequantumConnectionForm θ ℏ =
       PrincipalBundle.trivialConnectionForm M Circle I (𝓡 1) -
@@ -129,8 +140,8 @@ theorem isConnectionForm_exactPrequantumConnectionForm :
   rw [exactPrequantumConnectionForm_def, sub_eq_add_neg, ← map_neg]
   exact PrincipalBundle.isConnectionForm_trivialConnectionForm.add_mpullback_proj _
 
-/-- **Change of primitive.** Adding `β` to the primitive translates the exact prequantum
-connection by `-π^* β / ℏ`. -/
+/-- *Change of primitive.* Adding {lean}`β` to the primitive translates the exact prequantum
+connection by $`-\pi^* \beta / \hbar`. -/
 theorem exactPrequantumConnectionForm_add (β : SmoothForm I M ℝ 1) :
     exactPrequantumConnectionForm (θ + β) ℏ =
       exactPrequantumConnectionForm θ ℏ -
@@ -141,9 +152,9 @@ theorem exactPrequantumConnectionForm_add (β : SmoothForm I M ℝ 1) :
     map_add, sub_add_eq_sub_sub]
 
 variable {θ ℏ} in
-/-- **Local potentials.** Along the section `x ↦ (x, g x)` of a smooth map `g : M → U(1)`, the
-exact prequantum connection pulls back to `(λ_g - θ / ℏ) ξ`, where `λ_g` is the real logarithmic
-derivative of `g`, `g⁻¹ dg = i λ_g`. -/
+/-- *Local potentials.* Along the section $`x \mapsto (x, g x)` of a smooth map $`g : M \to U(1)`,
+the exact prequantum connection pulls back to $`(\lambda_g - \theta / \hbar) \xi`, where
+$`\lambda_g` is the real logarithmic derivative of {lean}`g`, $`g^{-1} dg = i \lambda_g`. -/
 theorem mpullback_graph_exactPrequantumConnectionForm (g : C^∞⟮I, M; 𝓡 1, Circle⟯) :
     SmoothForm.mpullback (fun x ↦ (D).symm (x, g x))
         ((D).symm.contMDiff.comp (contMDiff_id.prodMk g.contMDiff))
@@ -165,8 +176,8 @@ theorem mpullback_graph_exactPrequantumConnectionForm (g : C^∞⟮I, M; 𝓡 1,
   exact g.mpullback_leftMaurerCartanForm_circle
 
 variable {θ ℏ} in
-/-- **The principal potential.** Along the unit section `x ↦ (x, 1)`, the exact prequantum
-connection pulls back to `-(θ / ℏ) ξ`. -/
+/-- *The principal potential.* Along the unit section $`x \mapsto (x, 1)`, the exact prequantum
+connection pulls back to $`-(\theta / \hbar) \xi`. -/
 theorem mpullback_graph_one_exactPrequantumConnectionForm :
     SmoothForm.mpullback (fun x ↦ (D).symm (x, 1))
         ((D).symm.contMDiff.comp (contMDiff_id.prodMk contMDiff_const))
@@ -178,9 +189,9 @@ theorem mpullback_graph_one_exactPrequantumConnectionForm :
   exact h
 
 variable {θ ℏ} in
-/-- **The curvature of the exact prequantum connection.** If `dθ = -σ`, the curvature of `a` is
-`π^* (σ / ℏ) ξ`. The bracket `β` of the Lie algebra of the circle vanishes, so the curvature is
-`da`, and the trivial connection is flat. -/
+/-- *The curvature of the exact prequantum connection.* If $`d\theta = -\sigma`, the curvature of
+$`a` is $`\pi^* (\sigma / \hbar) \xi`. The bracket {lean}`β` of the Lie algebra of the circle
+vanishes, so the curvature is $`da`, and the trivial connection is flat. -/
 theorem gaugeCurvature_exactPrequantumConnectionForm {β : 𝔲₁ →L[ℝ] 𝔲₁ →L[ℝ] 𝔲₁}
     (hβ : ∀ a b : GroupLieAlgebra (𝓡 1) Circle, β a b = ⁅a, b⁆) {σ : SmoothForm I M ℝ 2}
     (hθ : mextDerivₗ I 1 θ = -σ) :
@@ -196,10 +207,10 @@ theorem gaugeCurvature_exactPrequantumConnectionForm {β : 𝔲₁ →L[ℝ] �
     map_neg, map_neg, zero_sub, neg_neg]
 
 variable {θ ℏ} in
-/-- **The curvature on the base.** If `dθ = -σ`, the real curvature form on the base of the exact
-prequantum connection, read with a functional `L` on the Lie algebra taking the value `1` on the
-generator `ξ` of `t ↦ exp (i t)`, is `σ / ℏ`: in the real normalization `a(V) = 1`, this is
-`da = π^* (σ / ℏ)`. -/
+/-- *The curvature on the base.* If $`d\theta = -\sigma`, the real curvature form on the base of the
+exact prequantum connection, read with a functional {lean}`L` on the Lie algebra taking the value
+$`1` on the generator $`\xi` of $`t \mapsto \exp(i t)`, is $`\sigma / \hbar`: in the real
+normalization $`a(V) = 1`, this is $`da = \pi^* (\sigma / \hbar)`. -/
 theorem curvaturePairing_exactPrequantumConnectionForm [I.Boundaryless]
     {β : 𝔲₁ →L[ℝ] 𝔲₁ →L[ℝ] 𝔲₁}
     (hβ : ∀ a b : GroupLieAlgebra (𝓡 1) Circle, β a b = ⁅a, b⁆) {σ : SmoothForm I M ℝ 2}
@@ -220,9 +231,9 @@ theorem curvaturePairing_exactPrequantumConnectionForm [I.Boundaryless]
 
 /-! ### Horizontal lifts and holonomy -/
 
-/-- Along a curve `γ`, the form `(θ / ℏ) ξ` on the velocity is `θ(γ') / ℏ` times the generator.
-The point `x` and the vector `w` are abstracted, because the tangent spaces at equal points are
-only definitionally equal. -/
+/-- Along a curve {lean}`γ`, the form $`(\theta / \hbar) \xi` on the velocity is
+$`\theta(\gamma') / \hbar` times the generator. The point {lean}`x` and the vector {lean}`w` are
+abstracted, because the tangent spaces at equal points are only definitionally equal. -/
 private theorem mapCoeff_smul_apply_mfderiv {γ : ℝ → M} {u : ℝ} (v : TangentSpace 𝓘(ℝ, ℝ) u)
     (x : M) (w : TangentSpace I x) (hx : x = γ u) (hw : w = mfderiv 𝓘(ℝ, ℝ) I γ u v) :
     (SmoothForm.mapCoeff ι₁ (ℏ⁻¹ • θ)).val x ![w] =
@@ -241,9 +252,9 @@ private theorem mapCoeff_smul_apply_mfderiv {γ : ℝ → M} {u : ℝ} (v : Tang
   rw [div_eq_inv_mul, ContinuousLinearMap.one_def, ContinuousLinearMap.coe_id']
   exact smul_eq_mul _ _
 
-/-- The curve `t ↦ (γ t, z exp (i φ t))` with `φ' = θ(γ') / ℏ` is horizontal for the exact
-prequantum connection: the Maurer–Cartan term of its fibre coordinate cancels the term from the
-base. -/
+/-- The curve $`t \mapsto (\gamma(t), z \exp(i \varphi(t)))` with
+$`\varphi' = \theta(\gamma') / \hbar` is horizontal for the exact prequantum connection: the
+Maurer–Cartan term of its fibre coordinate cancels the term from the base. -/
 private theorem isHorizontalMap_exactPrequantumConnectionForm {γ : ℝ → M} {φ : ℝ → ℝ}
     (hφ : ∀ u, HasDerivAt φ (θ.val (γ u) ![Manifold.curveVelocity I γ u] / ℏ) u) (z : Circle)
     (hp : MDifferentiable 𝓘(ℝ, ℝ) (I.prod (𝓡 1)) fun t ↦ (D).symm (γ t, z * Circle.exp (φ t))) :
@@ -281,9 +292,10 @@ private theorem isHorizontalMap_exactPrequantumConnectionForm {γ : ℝ → M} {
     (mapCoeff_smul_apply_mfderiv θ ℏ v _ _ (congrFun hproj u) rfl).symm
 
 variable {θ ℏ} in
-/-- **Horizontal lifts on the exact prequantum circle bundle.** The horizontal lift of a `C²` path
-`γ` through `(γ s, z)` is `t ↦ (γ t, z exp (i ∫_s^t θ / ℏ))`: the fibre coordinate is multiplied by
-the inverse of the transport phase of the exact prequantum line. -/
+/-- *Horizontal lifts on the exact prequantum circle bundle.* The horizontal lift of a $`C^2` path
+{lean}`γ` through {lean}`(γ s, z)` is $`t \mapsto (\gamma(t), z \exp(i \int_s^t \theta / \hbar))`:
+the fibre coordinate is multiplied by the inverse of the transport phase of the exact prequantum
+line. -/
 theorem horizontalLift_exactPrequantumConnectionForm {γ : ℝ → M}
     (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ) (s : ℝ) (z : Circle) (t : ℝ) :
     PrincipalBundle.horizontalLift (exactPrequantumConnectionForm θ ℏ) γ s ((D).symm (γ s, z)) t =
@@ -311,9 +323,9 @@ theorem horizontalLift_exactPrequantumConnectionForm {γ : ℝ → M}
   rw [← hlift, exactPrequantumTransport_def, Circle.exp_neg, inv_inv]
 
 variable {θ ℏ} in
-/-- **Holonomy of the exact prequantum connection.** On a loop, the holonomy of the principal
-connection is the inverse `exp (i ∮ θ / ℏ)` of the line holonomy `exp (-i ∮ θ / ℏ)` of the exact
-prequantum line. -/
+/-- *Holonomy of the exact prequantum connection.* On a loop, the holonomy of the principal
+connection is the inverse $`\exp(i \oint \theta / \hbar)` of the line holonomy
+$`\exp(-i \oint \theta / \hbar)` of the exact prequantum line. -/
 theorem holonomy_exactPrequantumConnectionForm {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ, ℝ) I 2 γ)
     {s t : ℝ} (hts : γ t = γ s) (z : Circle) :
     PrincipalBundle.holonomy (exactPrequantumConnectionForm θ ℏ) γ s t ((D).symm (γ s, z)) =

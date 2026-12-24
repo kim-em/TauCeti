@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Overlap
 
+set_option doc.verso true
+
 /-!
 # Cocycle of analytic toric chart overlaps
 
@@ -16,8 +18,8 @@ charts as open complex subspaces.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section

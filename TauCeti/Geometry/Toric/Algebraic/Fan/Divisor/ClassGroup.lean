@@ -7,68 +7,74 @@ module
 
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.Weights
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class group of a fan
 
-An invariant divisor `D = ∑ a_ρ D_ρ` on the toric variety `X_Σ` of a fan `Σ` is recorded by its
-integer ray coefficients `a : Σ(1) → ℤ`, and the divisor of the character `χ ^ u` has coefficients
-`u v_ρ` (`TauCeti.Toric.Fan.characterDivisor`). Over every field `k` the divisor class group of
-`X_Σ` has the presentation
+An invariant divisor $`D = \sum a_{\rho} D_{\rho}` on the toric variety $`X_{\Sigma}` of a fan
+$`\Sigma` is recorded by its integer ray coefficients $`a : \Sigma(1) \to \mathbb{Z}`, and the
+divisor of the character $`\chi^u` has coefficients $`u v_{\rho}`
+({name}`TauCeti.Toric.Fan.characterDivisor`). Over every field $`k` the divisor class group of
+$`X_{\Sigma}` has the presentation
 
-  `M → ℤ ^ Σ(1) → Cl(X_Σ) → 0`,
+  $`M \to \mathbb{Z}^{\Sigma}(1) \to \operatorname{Cl}(X_{\Sigma}) \to 0`,
 
-the first map sending `u` to the coefficients of the divisor of `χ ^ u` (Cox–Little–Schenck,
+the first map sending $`u` to the coefficients of the divisor of $`\chi^u` (Cox–Little–Schenck,
 Theorem 4.1.3; Fulton, §3.4). The cokernel of the first map depends only on the fan, so it is the
-same group for every coefficient field. This file defines that cokernel, the class group of the
-fan, as the class group `TauCeti.Toric.ClassGroup` of the family of primitive ray generators, and
+same group for every coefficient field. This file defines that cokernel, the class group of the fan,
+as the class group {name}`TauCeti.Toric.ClassGroup` of the family of primitive ray generators, and
 proves the facts about it that are independent of any scheme; its identification with the divisor
 class group of the toric scheme is not part of this file:
 
 * an invariant divisor has zero class exactly when its coefficients are those of the divisor of a
   character, and two invariant divisors have the same class exactly when they differ by the
   divisor of a character (this holds for every family of vectors, see
-  `TauCeti.Toric.divisorClass_eq_zero_iff`);
+  {name}`TauCeti.Toric.divisorClass_eq_zero_iff`);
 * for a complete fan the character map is injective, since a character vanishing on every ray of
-  a complete fan vanishes, so the class group has rank `#Σ(1) - rank N`;
+  a complete fan vanishes, so the class group has rank $`\#\Sigma(1) - \operatorname{rank} N`;
 * if some cone of the fan is regular and spans the ambient space, the class group is torsion-free:
-  the primitive generators of the rays of that cone form a lattice basis, so if `k • a` is the
-  divisor of `χ ^ u` then `u` is divisible by `k`. Every complete fan has a cone spanning the
+  the primitive generators of the rays of that cone form a lattice basis, so if $`k \cdot a` is the
+  divisor of $`\chi^u` then $`u` is divisible by $`k`. Every complete fan has a cone spanning the
   ambient space, because a real vector space is not a finite union of proper subspaces; hence the
   class group of a complete regular fan is free abelian of finite rank, and no nonzero divisor
   class is killed by a nonzero integer.
 
 Without completeness neither conclusion holds: the zero cone in rank one has no rays, so its
-character map `ℤ → 0` is not injective, and the regular fan with the two separate rays spanned by
-`(1, 0)` and `(1, 2)` in `ℤ ^ 2` has class group `ℤ / 2`.
+character map $`\mathbb{Z} \to 0` is not injective, and the regular fan with the two separate rays
+spanned by $`(1, 0)` and $`(1, 2)` in $`\mathbb{Z}^2` has class group $`\mathbb{Z} / 2`.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.ClassGroup`: the integer ray coefficients modulo the divisors of characters.
-* `TauCeti.Toric.Fan.divisorClass`: the class of an invariant divisor. Both are instances of the
-  class group of a family of vectors, so `TauCeti.Toric.divisorClass_eq_zero_iff`,
-  `TauCeti.Toric.divisorClass_eq_divisorClass_iff`, the exactness
-  `TauCeti.Toric.exact_characterDivisor_divisorClass` and the universal property
-  `TauCeti.Toric.ClassGroup.lift`, `TauCeti.Toric.ClassGroup.hom_ext` apply to them.
-* `TauCeti.Toric.Fan.subsingleton_classGroup_of_isEmpty_ray` and
-  `TauCeti.Toric.Fan.subsingleton_classGroup_ofCone`: a fan without rays, or the fan of a single
-  regular cone, has trivial class group.
-* `TauCeti.Toric.Fan.finrank_classGroup_add_finrank_of_injective`,
-  `TauCeti.Toric.Fan.IsComplete.characterDivisor_injective` and
-  `TauCeti.Toric.Fan.IsComplete.finrank_classGroup_add_finrank`: when the character map is injective
-  (in particular for a complete fan), the class group has rank `#Σ(1) - rank N`.
-* `TauCeti.Toric.Fan.isTorsionFree_classGroup_of_isRegularCone` and
-  `TauCeti.Toric.Fan.free_classGroup_of_isRegularCone`: a fan with a regular cone spanning the
-  ambient space has torsion-free, hence free, class group.
-* `TauCeti.Toric.Fan.IsComplete.isTorsionFree_classGroup` and
-  `TauCeti.Toric.Fan.IsComplete.free_classGroup`: the class group of a complete regular fan is
-  torsion-free, hence free.
+* {forward}`TauCeti.Toric.Fan.ClassGroup`: the integer ray coefficients modulo the divisors of
+  characters.
+* {forward}`TauCeti.Toric.Fan.divisorClass`: the class of an invariant divisor. Both are instances
+  of the class group of a family of vectors, so {name}`TauCeti.Toric.divisorClass_eq_zero_iff`,
+  {name}`TauCeti.Toric.divisorClass_eq_divisorClass_iff`, the exactness
+  {name}`TauCeti.Toric.exact_characterDivisor_divisorClass` and the universal property
+  {name}`TauCeti.Toric.ClassGroup.lift`, {name}`TauCeti.Toric.ClassGroup.hom_ext` apply to them.
+* {forward}`TauCeti.Toric.Fan.subsingleton_classGroup_of_isEmpty_ray` and
+  {forward}`TauCeti.Toric.Fan.subsingleton_classGroup_ofCone`: a fan without rays, or the fan of a
+  single regular cone, has trivial class group.
+* {forward}`TauCeti.Toric.Fan.finrank_classGroup_add_finrank_of_injective`,
+  {forward}`TauCeti.Toric.Fan.IsComplete.characterDivisor_injective` and
+  {forward}`TauCeti.Toric.Fan.IsComplete.finrank_classGroup_add_finrank`: when the character map is
+  injective (in particular for a complete fan), the class group has rank
+  $`\#\Sigma(1) - \operatorname{rank} N`.
+* {forward}`TauCeti.Toric.Fan.isTorsionFree_classGroup_of_isRegularCone` and
+  {forward}`TauCeti.Toric.Fan.free_classGroup_of_isRegularCone`: a fan with a regular cone spanning
+  the ambient space has torsion-free, hence free, class group.
+* {forward}`TauCeti.Toric.Fan.IsComplete.isTorsionFree_classGroup` and
+  {forward}`TauCeti.Toric.Fan.IsComplete.free_classGroup`: the class group of a complete regular fan
+  is torsion-free, hence free.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Theorem 4.1.3 and Proposition 4.2.5.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4
+* W. Fulton, _Introduction to Toric Varieties_, §3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Theorem 4.1.3 and Proposition 4.2.5.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4
   and the proof of Proposition 8.7.
 -/
 
@@ -89,16 +95,16 @@ variable (Phi : Fan i)
 /-! ### The class group and the class of a divisor -/
 
 /-- The class group of a fan: the integer ray coefficients of invariant divisors modulo the
-coefficients of the divisors of characters, that is, the class group `TauCeti.Toric.ClassGroup` of
-the primitive ray generators. It is defined from the fan alone. By the exact sequence
-`M → ℤ ^ Σ(1) → Cl(X_{Σ,k}) → 0` (Cox–Little–Schenck, Theorem 4.1.3) it is the divisor class group
-of the toric variety `X_{Σ,k}` over every field `k`; that comparison with the scheme is not proved
-here. -/
+coefficients of the divisors of characters, that is, the class group
+{name}`TauCeti.Toric.ClassGroup` of the primitive ray generators. It is defined from the fan alone.
+By the exact sequence $`M \to \mathbb{Z}^{\Sigma}(1) \to \operatorname{Cl}(X_{\Sigma,k}) \to 0`
+(Cox–Little–Schenck, Theorem 4.1.3) it is the divisor class group of the toric variety
+$`X_{\Sigma,k}` over every field $`k`; that comparison with the scheme is not proved here. -/
 abbrev ClassGroup : Type _ :=
   Toric.ClassGroup (Ray.primitiveGenerator (Phi := Phi))
 
-/-- The class of the invariant divisor with integer ray coefficients `a`: the map
-`TauCeti.Toric.divisorClass` of the primitive ray generators. -/
+/-- The class of the invariant divisor with integer ray coefficients $`a`: the map
+{name}`TauCeti.Toric.divisorClass` of the primitive ray generators. -/
 abbrev divisorClass : (Phi.Ray → ℤ) →ₗ[ℤ] Phi.ClassGroup :=
   Toric.divisorClass Ray.primitiveGenerator
 
@@ -148,8 +154,8 @@ theorem IsComplete.finrank_classGroup_add_finrank (hPhi : Phi.IsComplete) :
 
 /-- If a fan has a regular cone whose real span is the whole ambient space, its class group is
 torsion-free: the primitive generators of the rays of that cone form a lattice basis, so if
-`k • a` is the divisor of `χ ^ u` with `k ≠ 0`, then `u` is divisible by `k` and `a` is itself the
-divisor of a character. -/
+$`k \cdot a` is the divisor of $`\chi^u` with $`k \ne 0`, then $`u` is divisible by $`k` and $`a` is
+itself the divisor of a character. -/
 theorem isTorsionFree_classGroup_of_isRegularCone {σ : PointedCone ℝ V} (hσ : σ ∈ Phi.cones)
     (hreg : IsRegularCone i σ) (hspan : Submodule.span ℝ (σ : Set V) = ⊤) :
     IsTorsionFree ℤ Phi.ClassGroup := by

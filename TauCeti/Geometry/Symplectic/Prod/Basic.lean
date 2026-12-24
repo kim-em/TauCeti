@@ -9,43 +9,55 @@ public import Mathlib.LinearAlgebra.Prod
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import TauCeti.Geometry.Symplectic.Rescale
 public import TauCeti.Geometry.Symplectic.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of almost complex structures and symplectic forms
 
-Given almost complex structures `J₁` on `V` and `J₂` on `W`, the product `V × W` carries the
-direct-sum almost complex structure acting componentwise, `(v, w) ↦ (J₁ v, J₂ w)`. Likewise two
-symplectic forms `ω₁`, `ω₂` assemble into the direct-sum symplectic form
-`(ω₁ ⊕ ω₂)((v₁, w₁), (v₂, w₂)) = ω₁(v₁, v₂) + ω₂(w₁, w₂)`. This file builds both, records their
-basic API, and proves the payoff: a direct sum of tame (respectively compatible) pairs is again
-tame (respectively compatible).
+Given almost complex structures $`J_1` on $`V` and $`J_2` on $`W`, the product $`V \times W` carries
+the direct-sum almost complex structure acting componentwise, $`(v, w) \mapsto (J_1 v, J_2 w)`.
+Likewise two symplectic forms $`\omega_1`, $`\omega_2` assemble into the direct-sum symplectic form
+$`(\omega_1 \oplus \omega_2)((v_1, w_1), (v_2, w_2)) = \omega_1(v_1, v_2) + \omega_2(w_1, w_2)`.
+This file builds both, records their basic API, and proves the payoff: a direct sum of tame
+(respectively compatible) pairs is again tame (respectively compatible).
 
 This is the pointwise linear algebra of product symplectic manifolds: the standard model and every
-fiberwise compatibility argument decomposes over a direct sum. It complements the *doubling*
-structure `TauCeti.AlmostComplexStructure.product` on `V × V` (which mixes the two coordinates,
-`(x, y) ↦ (-y, x)`); the construction here is the componentwise direct sum instead, following
-Mathlib's `LinearMap.prodMap` naming convention.
+fiberwise compatibility argument decomposes over a direct sum. It complements the _doubling_
+structure {name}`TauCeti.AlmostComplexStructure.product` on $`V \times V` (which mixes the two
+coordinates, $`(x, y) \mapsto (-y, x)`); the construction here is the componentwise direct sum
+instead, following Mathlib's {name}`LinearMap.prodMap` naming convention.
 
 ## Main declarations
 
-* `TauCeti.AlmostComplexStructure.prod`: the direct-sum almost complex structure
-  `(v, w) ↦ (J₁ v, J₂ w)` on `V × W`.
-* `TauCeti.AlmostComplexStructure.isComplexLinearMap_inl` / `isComplexLinearMap_inr` /
-  `isComplexLinearMap_fst` / `isComplexLinearMap_snd`: the structural maps of the product are
-  complex-linear for the direct-sum structure.
-* `TauCeti.AlmostComplexStructure.transport_prod`: transport distributes over the direct sum.
-* `TauCeti.IsComplexLinearMap.prod` and `TauCeti.IsComplexLinearMap.prodMap`: complex-linearity is
-  preserved by pairing maps with a common source and by product maps into the direct sum.
-* `TauCeti.SymplecticForm.prod`: the direct-sum symplectic form on `V × W`.
-* `TauCeti.SymplecticForm.twistedProd`: the twisted product form `ω₁ ⊖ ω₂` on `V × W`, the
-  direct sum with the second factor negated.
-* `TauCeti.SymplecticForm.prod_invariant`, `prod_tames`, `prod_compatible`: a direct sum of
+* {forward}`TauCeti.AlmostComplexStructure.prod`: the direct-sum almost complex structure
+  $`(v, w) \mapsto (J_1 v, J_2 w)` on $`V \times W`.
+* {forward}`TauCeti.AlmostComplexStructure.isComplexLinearMap_inl` /
+  {forward (full := TauCeti.AlmostComplexStructure.isComplexLinearMap_inr)}`isComplexLinearMap_inr`
+  /
+  {forward (full := TauCeti.AlmostComplexStructure.isComplexLinearMap_fst)}`isComplexLinearMap_fst`
+  /
+  {forward (full := TauCeti.AlmostComplexStructure.isComplexLinearMap_snd)}`isComplexLinearMap_snd`:
+  the structural maps of the product are complex-linear for the direct-sum structure.
+* {forward}`TauCeti.AlmostComplexStructure.transport_prod`: transport distributes over the direct
+  sum.
+* {forward}`TauCeti.IsComplexLinearMap.prod` and {forward}`TauCeti.IsComplexLinearMap.prodMap`:
+  complex-linearity is preserved by pairing maps with a common source and by product maps into the
+  direct sum.
+* {forward}`TauCeti.SymplecticForm.prod`: the direct-sum symplectic form on $`V \times W`.
+* {forward}`TauCeti.SymplecticForm.twistedProd`: the twisted product form
+  $`\omega_1 \ominus \omega_2` on $`V \times W`, the direct sum with the second factor negated.
+* {forward}`TauCeti.SymplecticForm.prod_invariant`,
+  {forward (full := TauCeti.SymplecticForm.prod_tames)}`prod_tames`,
+  {forward (full := TauCeti.SymplecticForm.prod_compatible)}`prod_compatible`: a direct sum of
   invariant / tame / compatible pairs is invariant / tame / compatible.
-* `TauCeti.SymplecticForm.twistedProd_tames`, `twistedProd_compatible`: the twisted product
-  `ω₁ ⊖ ω₂` is tamed by, or compatible with, `J₁ ⊕ (-J₂)` when `J₁` and `J₂` are by `ω₁` and
-  `ω₂`.
+* {forward}`TauCeti.SymplecticForm.twistedProd_tames`,
+  {forward (full := TauCeti.SymplecticForm.twistedProd_compatible)}`twistedProd_compatible`: the
+  twisted product $`\omega_1 \ominus \omega_2` is tamed by, or compatible with, $`J_1 \oplus (-J_2)`
+  when $`J_1` and $`J_2` are by $`\omega_1` and $`\omega_2`.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Section 2.1, where products of compatible triples model split symplectic vector spaces.
 -/
 
@@ -62,11 +74,11 @@ section Prod
 variable [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
 variable [AddCommGroup V'] [Module ℝ V'] [AddCommGroup W'] [Module ℝ W']
 
-/-- The direct-sum almost complex structure on `V × W`, acting componentwise by
-`(v, w) ↦ (J₁ v, J₂ w)`.
+/-- The direct-sum almost complex structure on $`V \times W`, acting componentwise by
+$`(v, w) \mapsto (J_1 v, J_2 w)`.
 
 This is the componentwise direct sum, distinct from the doubling structure
-`AlmostComplexStructure.product` on `V × V`. -/
+{name}`AlmostComplexStructure.product` on $`V \times V`. -/
 def prod (J₁ : AlmostComplexStructure V) (J₂ : AlmostComplexStructure W) :
     AlmostComplexStructure (V × W) where
   toLinearMap := J₁.toLinearMap.prodMap J₂.toLinearMap
@@ -203,8 +215,8 @@ lemma prodBilin_nondegenerate (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm
       simpa using this
     exact Prod.ext h1 h2
 
-/-- The direct-sum symplectic form on `V × W`, given by
-`(ω₁ ⊕ ω₂)((v₁, w₁), (v₂, w₂)) = ω₁(v₁, v₂) + ω₂(w₁, w₂)`. -/
+/-- The direct-sum symplectic form on $`V \times W`, given by
+$`(\omega_1 \oplus \omega_2)((v_1, w_1), (v_2, w_2)) = \omega_1(v_1, v_2) + \omega_2(w_1, w_2)`. -/
 def prod (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) : SymplecticForm (V × W) where
   toBilinForm := prodBilin ω₁ ω₂
   isAlt := prodBilin_isAlt ω₁ ω₂
@@ -214,11 +226,12 @@ def prod (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) : SymplecticForm 
 lemma prod_apply (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) (p q : V × W) :
     ω₁.prod ω₂ p q = ω₁ p.1 q.1 + ω₂ p.2 q.2 := rfl
 
-/-- The twisted product symplectic form `ω₁ ⊖ ω₂` on `V × W`, given by
-`(ω₁ ⊖ ω₂)((v₁, w₁), (v₂, w₂)) = ω₁(v₁, v₂) - ω₂(w₁, w₂)`.
+/-- The twisted product symplectic form $`\omega_1 \ominus \omega_2` on $`V \times W`, given by
+$`(\omega_1 \ominus \omega_2)((v_1, w_1), (v_2, w_2)) = \omega_1(v_1, v_2) - \omega_2(w_1, w_2)`.
 
-It is the direct sum `prod` of `ω₁` with the negation `ω₂.rescale (-1)` of `ω₂`; the body is
-`@[no_expose]`, so downstream code uses it through `twistedProd_apply` rather than by unfolding. -/
+It is the direct sum {name}`prod` of {lean}`ω₁` with the negation {lean}`ω₂.rescale (-1)` of
+{lean}`ω₂`; the body is {attr}`@[no_expose]`, so downstream code uses it through
+{forward}`twistedProd_apply` rather than by unfolding. -/
 @[no_expose]
 noncomputable def twistedProd (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) :
     SymplecticForm (V × W) :=
@@ -232,15 +245,16 @@ lemma twistedProd_apply (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) (p
 
 variable {J₁ : AlmostComplexStructure V} {J₂ : AlmostComplexStructure W}
 
-/-- The bilinear form `(ω₁ ⊕ ω₂)(·, (J₁ ⊕ J₂) ·)` is the direct sum of the factorwise associated
-forms. -/
+/-- The bilinear form $`(\omega_1 \oplus \omega_2)(\cdot, (J_1 \oplus J_2) \cdot)` is the direct sum
+of the factorwise associated forms. -/
 @[simp]
 lemma prod_associatedBilinForm_apply (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W)
     (p q : V × W) :
     (ω₁.prod ω₂).associatedBilinForm (J₁.prod J₂) p q =
       ω₁.associatedBilinForm J₁ p.1 q.1 + ω₂.associatedBilinForm J₂ p.2 q.2 := rfl
 
-/-- `(ω₁ ⊕ ω₂)(p, (J₁ ⊕ J₂) p) = ω₁(p.1, J₁ p.1) + ω₂(p.2, J₂ p.2)`. -/
+/-- $`(\omega_1 \oplus \omega_2)(p, (J_1 \oplus J_2)(p))
+= \omega_1(p_1, J_1(p_1)) + \omega_2(p_2, J_2(p_2))`. -/
 lemma prod_apply_prod_self (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) (p : V × W) :
     ω₁.prod ω₂ p (J₁.prod J₂ p) = ω₁ p.1 (J₁ p.1) + ω₂ p.2 (J₂ p.2) := rfl
 
@@ -277,14 +291,15 @@ lemma prod_compatible (h₁ : ω₁.Compatible J₁) (h₂ : ω₂.Compatible J�
   Compatible.of_tames (prod_invariant h₁.invariant h₂.invariant)
     (prod_tames h₁.tames h₂.tames)
 
-/-- A twisted product `ω₁ ⊖ ω₂` is tamed by the direct sum `J₁ ⊕ (-J₂)` of a structure tamed by
-`ω₁` and the negative of a structure tamed by `ω₂`. -/
+/-- A twisted product $`\omega_1 \ominus \omega_2` is tamed by the direct sum $`J_1 \oplus (-J_2)`
+of a structure tamed by {lean}`ω₁` and the negative of a structure tamed by {lean}`ω₂`. -/
 lemma twistedProd_tames (h₁ : ω₁.Tames J₁) (h₂ : ω₂.Tames J₂) :
     (twistedProd ω₁ ω₂).Tames (J₁.prod (-J₂)) :=
   prod_tames h₁ (h₂.rescale_neg_of_neg (by norm_num))
 
-/-- A twisted product `ω₁ ⊖ ω₂` is compatible with the direct sum `J₁ ⊕ (-J₂)` of a structure
-compatible with `ω₁` and the negative of a structure compatible with `ω₂`. -/
+/-- A twisted product $`\omega_1 \ominus \omega_2` is compatible with the direct sum
+$`J_1 \oplus (-J_2)` of a structure compatible with {lean}`ω₁` and the negative of a structure
+compatible with {lean}`ω₂`. -/
 lemma twistedProd_compatible (h₁ : ω₁.Compatible J₁) (h₂ : ω₂.Compatible J₂) :
     (twistedProd ω₁ ω₂).Compatible (J₁.prod (-J₂)) :=
   prod_compatible h₁ (h₂.rescale_neg_of_neg (by norm_num))

@@ -21,57 +21,64 @@ import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 import TauCeti.Geometry.Manifold.DifferentialForm.Integration.Regularity
 import TauCeti.Geometry.Manifold.Instances.OnePoint.Tangent.Basic
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pseudoholomorphic spheres through a standard ball have area at least `π r²`
+# Pseudoholomorphic spheres through a standard ball have area at least $`\pi r^2`
 
-Let `σ` be a smooth two-form taming a smooth almost complex structure `J` on a manifold `M`, and
-let `φ` be a partial diffeomorphism from a complex inner product space `E`, such as `ℂⁿ`, into
-`M`, defined on the ball `B(c, r)`. Suppose that on this ball `φ` pulls `σ` back to the standard
-symplectic form `Im ⟪v, w⟫` of `E`, and that `J` is standard there: `dφ (i v) = J (dφ v)`. This is
-the situation of Gromov's proof of the nonsqueezing theorem, where `φ` is a symplectic embedding
-of a ball into `S²(a) × T²ⁿ⁻²` and `J` is chosen to extend the pushed-forward standard structure.
+Let $`\sigma` be a smooth two-form taming a smooth almost complex structure $`J` on a manifold $`M`,
+and let $`\varphi` be a partial diffeomorphism from a complex inner product space $`E`, such as
+$`\mathbb{C}^n`, into $`M`, defined on the ball $`B(c, r)`. Suppose that on this ball $`\varphi`
+pulls $`\sigma` back to the standard symplectic form $`\operatorname{Im} \langle v, w \rangle` of
+$`E`, and that $`J` is standard there: $`d\varphi(i v) = J(d\varphi(v))`. This is the situation of
+Gromov's proof of the nonsqueezing theorem, where $`\varphi` is a symplectic embedding of a ball
+into $`S^2(a) \times T^{2n-2}` and $`J` is chosen to extend the pushed-forward standard structure.
 
-This file proves that every smooth `J`-holomorphic sphere `u : OnePoint ℂ → M` through the centre
-`φ c` has symplectic area `∫ u^*σ` at least `π r²`
-(`TauCeti.pi_mul_sq_le_integralTopForm_mpullback`), provided that `u` is not constant. The area
-is taken over the Riemann sphere with the orientation of its complex structure.
+This file proves that every smooth $`J`-holomorphic sphere
+$`u : \operatorname{OnePoint}(\mathbb{C}) \to M` through the centre $`\varphi c` has symplectic area
+$`\int u^*\sigma` at least $`\pi r^2` ({forward}`TauCeti.pi_mul_sq_le_integralTopForm_mpullback`),
+provided that $`u` is not constant. The area is taken over the Riemann sphere with the orientation
+of its complex structure.
 
-The proof reads `u` in the affine coordinate `ℂ ⊆ OnePoint ℂ`, where the area is the planar
-integral of the density `σ(∂ₓu, ∂ᵧu)`
-(`TauCeti.SmoothTwoForm.integralTopForm_mpullback_eq_integral_eval₂`).
+The proof reads $`u` in the affine coordinate
+$`\mathbb{C} \subseteq \operatorname{OnePoint}(\mathbb{C})`, where the area is the planar integral
+of the density $`\sigma(\partial_x u, \partial_y u)`
+({name}`TauCeti.SmoothTwoForm.integralTopForm_mpullback_eq_integral_eval₂`).
 
-* **Outside the ball.** The density is nonnegative everywhere, since `∂ᵧu = J ∂ₓu` and `σ` tames
-  `J`.
-* **Inside the ball.** Over the open set `U` of points `z` with `u z ∈ φ(B(c, r))`, the map
-  `w = φ⁻¹ ∘ u` is holomorphic, because `dφ` intertwines `i` with `J`. Since `φ` pulls `σ` back
-  to `Im ⟪·, ·⟫`, the density there is `Im ⟪w', i w'⟫ = ‖w'‖²`.
-* **Monotonicity.** If `u ∞` lies outside `φ(B(c, r))`, the sets
-  `{z ∈ U | ‖w z - c‖ ≤ t}`, `t < r`, are the preimages under `u` of the images under `φ` of the
-  closed balls of radius `t` about `c`. These images are compact and avoid `u ∞`, so the sets are
-  compact subsets of `ℂ`. The monotonicity theorem for holomorphic curves
-  (`TauCeti.ofReal_pi_mul_sq_le_setLIntegral_enorm_deriv_sq`) then bounds the area of `w` over `U`
-  below by `π r²`, also when `u` is critical at the centre
-  (`TauCeti.pi_mul_sq_le_integralTopForm_mpullback_of_apply_infty_notMem`).
-* **Moving `∞` out of the ball.** A nonconstant sphere does not lie in `φ(B(c, r))`: read through
-  `φ⁻¹` it would be a bounded entire function, constant by Liouville's theorem. Precomposing `u`
-  with a Möbius transformation sending `∞` to a point mapped outside the ball does not change the
-  area, since a Möbius transformation has mapping degree one.
+* *Outside the ball.* The density is nonnegative everywhere, since $`\partial_y u = J \partial_x u`
+  and $`\sigma` tames $`J`.
+* *Inside the ball.* Over the open set $`U` of points $`z` with $`u z \in \varphi(B(c, r))`, the map
+  $`w = \varphi^{-1} \circ u` is holomorphic, because $`d\varphi` intertwines $`i` with $`J`. Since
+  $`\varphi` pulls $`\sigma` back to $`\operatorname{Im} \langle \cdot, \cdot \rangle`, the density
+  there is $`\operatorname{Im} \langle w', i w' \rangle = \|w'\|^2`.
+* *Monotonicity.* If $`u \infty` lies outside $`\varphi(B(c, r))`, the sets
+  $`\{z \in U \mid \|w(z) - c\| \le t\}`, $`t < r`, are the preimages under $`u` of the images under
+  $`\varphi` of the closed balls of radius $`t` about $`c`. These images are compact and avoid
+  $`u \infty`, so the sets are compact subsets of $`\mathbb{C}`. The monotonicity theorem for
+  holomorphic curves ({name}`TauCeti.ofReal_pi_mul_sq_le_setLIntegral_enorm_deriv_sq`) then bounds
+  the area of $`w` over $`U` below by $`\pi r^2`, also when $`u` is critical at the centre
+  ({forward}`TauCeti.pi_mul_sq_le_integralTopForm_mpullback_of_apply_infty_notMem`).
+* *Moving $`\infty` out of the ball.* A nonconstant sphere does not lie in $`\varphi(B(c, r))`: read
+  through $`\varphi^{-1}` it would be a bounded entire function, constant by Liouville's theorem.
+  Precomposing $`u` with a Möbius transformation sending $`\infty` to a point mapped outside the
+  ball does not change the area, since a Möbius transformation has mapping degree one.
 
 ## Main results
 
-* `TauCeti.pi_mul_sq_le_integralTopForm_mpullback`: a nonconstant pseudoholomorphic sphere
-  through `φ c` has area at least `π r²`.
-* `TauCeti.pi_mul_sq_le_integralTopForm_mpullback_of_apply_infty_notMem`: the same bound for a
-  sphere mapping `∞` outside `φ(B(c, r))`, the form in which the affine coordinate sees the whole
-  preimage of the ball.
+* {forward}`TauCeti.pi_mul_sq_le_integralTopForm_mpullback`: a nonconstant pseudoholomorphic sphere
+  through $`\varphi c` has area at least $`\pi r^2`.
+* {forward}`TauCeti.pi_mul_sq_le_integralTopForm_mpullback_of_apply_infty_notMem`: the same bound
+  for a sphere mapping $`\infty` outside $`\varphi(B(c, r))`, the form in which the affine
+  coordinate sees the whole preimage of the ball.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
   307–347, §0.3.A (the nonsqueezing theorem).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 9.3 (the proof of nonsqueezing through the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 9.3 (the proof of nonsqueezing through the
   monotonicity of the area of a holomorphic sphere in a standard ball).
 -/
 
@@ -90,7 +97,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E]
   {σ : SmoothTwoForm I M} {J : SmoothAlmostComplexStructure I M}
   {φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞} {c : E} {r : ℝ} {u : OnePoint ℂ → M}
 
-/-- The derivative of `u` read through the inverse of `φ`, as a real-linear map on `ℂ`. -/
+/-- The derivative of {lean}`u` read through the inverse of {lean}`φ`, as a real-linear map on
+$`\mathbb{C}`. -/
 private def symmDeriv (φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (u : OnePoint ℂ → M) (z : ℂ) :
     ℂ →L[ℝ] E :=
   (mvfderiv I φ.symm (u (z : OnePoint ℂ))).comp (mfderiv 𝓘(ℝ, ℂ) I u (z : OnePoint ℂ))
@@ -100,8 +108,8 @@ private theorem symmDeriv_apply (z v : ℂ) :
     symmDeriv φ u z v = mvfderiv I φ.symm (u z) (mfderiv 𝓘(ℝ, ℂ) I u z v) := rfl
 
 omit [IsManifold I ∞ M] in
-/-- Near a point whose image lies in the target of `φ`, the map `φ⁻¹ ∘ u` on `ℂ` has derivative
-`TauCeti.symmDeriv`. -/
+/-- Near a point whose image lies in the target of {lean}`φ`, the map $`\varphi^{-1} \circ u` on
+$`\mathbb{C}` has derivative {name}`TauCeti.symmDeriv`. -/
 private theorem hasFDerivAt_symm_comp (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) {z : ℂ}
     (hz : u (z : OnePoint ℂ) ∈ φ.target) :
     HasFDerivAt (fun z : ℂ ↦ φ.symm (u (z : OnePoint ℂ))) (symmDeriv φ u z) z := by
@@ -113,14 +121,14 @@ private theorem hasFDerivAt_symm_comp (hu : ContMDiff 𝓘(ℝ, ℂ) I ∞ u) {z
   exact hasMFDerivAt_iff_hasFDerivAt.1 h
 
 /-- The Cauchy–Riemann equation of a pseudoholomorphic sphere in the affine coordinate: its
-derivative maps `i` to `J` of the image of `1`. -/
+derivative maps $`i` to {lean}`J` of the image of $`1`. -/
 private theorem mfderiv_apply_I_eq (hhol : IsPseudoholomorphic
       (SmoothAlmostComplexStructure.ofComplexManifold ℂ (OnePoint ℂ)) J u) (z : ℂ) :
     mfderiv 𝓘(ℝ, ℂ) I u z Complex.I = J (u z) (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ)) := by
   simpa using (hhol.isPseudoholomorphicAt z).mfderiv_apply_commute (1 : ℂ)
 
-/-- Where `dφ` intertwines `i` with `J`, the inverse differential carries a pair `(b, J b)` of
-tangent vectors at a point `φ x` to a pair `(a, i a)`. -/
+/-- Where $`d\varphi` intertwines $`i` with {lean}`J`, the inverse differential carries a pair
+$`(b, J b)` of tangent vectors at a point {lean}`φ x` to a pair $`(a, i a)`. -/
 private theorem mfderiv_symm_apply_eq_I_smul
     (hJ : ∀ x ∈ ball c r, ∀ v : E,
       mfderiv 𝓘(ℝ, E) I φ x (Complex.I • v) = J (φ x) (mfderiv 𝓘(ℝ, E) I φ x v))
@@ -135,8 +143,9 @@ private theorem mfderiv_symm_apply_eq_I_smul
     φ.mfderiv_symm_apply_mfderiv_apply (by simp) (hball hx)]
   exact φ.mfderiv_symm_apply_mfderiv_apply (by simp) (hball hx) _
 
-/-- Where `φ` pulls `σ` back to `Im ⟪·, ·⟫` and `dφ` intertwines `i` with `J`, the density
-`σ(b, J b)` at a point `φ x` is the squared norm of the vector `dφ⁻¹ b`. -/
+/-- Where {lean}`φ` pulls {lean}`σ` back to $`\operatorname{Im} \langle \cdot, \cdot \rangle` and
+$`d\varphi` intertwines $`i` with {lean}`J`, the density $`\sigma(b, J b)` at a point {lean}`φ x` is
+the squared norm of the vector $`d\varphi^{-1} b`. -/
 private theorem eval₂_apply_eq_norm_mvfderiv_symm_sq
     (hσ : ∀ x ∈ ball c r, ∀ v w : E,
       σ.eval₂ (φ x) (mfderiv 𝓘(ℝ, E) I φ x v) (mfderiv 𝓘(ℝ, E) I φ x w) = (⟪v, w⟫_ℂ).im)
@@ -154,8 +163,8 @@ private theorem eval₂_apply_eq_norm_mvfderiv_symm_sq
     inner_self_eq_norm_sq_to_K]
   simp [← Complex.ofReal_pow]
 
-/-- Over the points mapped into `φ(B(c, r))`, the map `φ⁻¹ ∘ u` on `ℂ` is holomorphic, with
-derivative `dφ⁻¹ (∂ₓu)`. -/
+/-- Over the points mapped into $`\varphi(B(c, r))`, the map $`\varphi^{-1} \circ u` on
+$`\mathbb{C}` is holomorphic, with derivative $`d\varphi^{-1}(\partial_x u)`. -/
 private theorem hasDerivAt_symm_comp (hball : ball c r ⊆ φ.source)
     (hJ : ∀ x ∈ ball c r, ∀ v : E,
       mfderiv 𝓘(ℝ, E) I φ x (Complex.I • v) = J (φ x) (mfderiv 𝓘(ℝ, E) I φ x v))
@@ -170,8 +179,8 @@ private theorem hasDerivAt_symm_comp (hball : ball c r ⊆ φ.source)
     exact mfderiv_symm_apply_eq_I_smul hJ hball hx hxz _
   exact (h₁.complexOfReal_hasFDerivAt h₂).hasDerivAt
 
-/-- A pseudoholomorphic sphere whose image lies in `φ(B(c, r))` is constant: read through `φ⁻¹`
-it is a bounded entire function, constant by Liouville's theorem. -/
+/-- A pseudoholomorphic sphere whose image lies in $`\varphi(B(c, r))` is constant: read through
+$`\varphi^{-1}` it is a bounded entire function, constant by Liouville's theorem. -/
 private theorem exists_apply_notMem_image [T2Space M] (hball : ball c r ⊆ φ.source)
     (hJ : ∀ x ∈ ball c r, ∀ v : E,
       mfderiv 𝓘(ℝ, E) I φ x (Complex.I • v) = J (φ x) (mfderiv 𝓘(ℝ, E) I φ x v))
@@ -196,8 +205,8 @@ private theorem exists_apply_notMem_image [T2Space M] (hball : ball c r ⊆ φ.s
   rw [hconst] at h
   exact h rfl
 
-/-- The area density `σ(∂ₓu, ∂ᵧu) = σ(∂ₓu, J ∂ₓu)` of a pseudoholomorphic sphere `u` in the affine
-coordinate. -/
+/-- The area density $`\sigma(\partial_x u, \partial_y u) = \sigma(\partial_x u, J \partial_x u)` of
+a pseudoholomorphic sphere {lean}`u` in the affine coordinate. -/
 private def areaDensity (σ : SmoothTwoForm I M) (J : SmoothAlmostComplexStructure I M)
     (u : OnePoint ℂ → M) (z : ℂ) : ℝ :=
   σ.eval₂ (u z) (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ)) (J (u z) (mfderiv 𝓘(ℝ, ℂ) I u z (1 : ℂ)))
@@ -219,10 +228,10 @@ private theorem integrable_areaDensity_and_integralTopForm_eq (hu : ContMDiff �
     SmoothTwoForm.integralTopForm_mpullback_eq_integral_eval₂ hu⟩
 
 omit [IsManifold I ∞ M] in
-/-- If `u ∞` lies outside `φ(B(c, r))`, the points of `ℂ` mapped into the image under `φ` of the
-closed ball of radius `t < r` about `c` form a compact set: the preimage of a compact set under
-`u`, avoiding `∞`. They are the points of the preimage of `φ(B(c, r))` at which `φ⁻¹ ∘ u` lies
-within `t` of `c`. -/
+/-- If $`u \infty` lies outside $`\varphi(B(c, r))`, the points of $`\mathbb{C}` mapped into the
+image under {lean}`φ` of the closed ball of radius $`t < r` about {lean}`c` form a compact set: the
+preimage of a compact set under {lean}`u`, avoiding $`\infty`. They are the points of the preimage
+of $`\varphi(B(c, r))` at which $`\varphi^{-1} \circ u` lies within {lean}`t` of {lean}`c`. -/
 private theorem isCompact_sep_norm_symm_sub_le [FiniteDimensional ℂ E] [T2Space M]
     (hball : ball c r ⊆ φ.source) (hu : Continuous u) (hinf : u OnePoint.infty ∉ φ '' ball c r)
     {t : ℝ} (ht : t < r) :
@@ -249,11 +258,12 @@ private theorem isCompact_sep_norm_symm_sub_le [FiniteDimensional ℂ E] [T2Spac
   | infty => exact absurd (image_mono (closedBall_subset_ball ht) hy) hinf
   | coe z => exact mem_range_self z
 
-/-- **Pseudoholomorphic spheres through a standard ball have area at least `π r²`.** Let `σ` tame
-`J`, and let `φ` be a partial diffeomorphism from a complex inner product space `E` into `M`,
-defined on the ball `B(c, r)`, which pulls `σ` back to `Im ⟪·, ·⟫` and intertwines `i` with `J`
-on that ball. Let `u` be a smooth `J`-holomorphic sphere through `φ c` with `u ∞` outside
-`φ(B(c, r))`. Then the symplectic area of `u` is at least `π r²`. -/
+/-- *Pseudoholomorphic spheres through a standard ball have area at least $`\pi r^2`.* Let {lean}`σ`
+tame {lean}`J`, and let {lean}`φ` be a partial diffeomorphism from a complex inner product space
+{lean}`E` into {lean}`M`, defined on the ball $`B(c, r)`, which pulls {lean}`σ` back to
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` and intertwines $`i` with {lean}`J` on that ball.
+Let {lean}`u` be a smooth {lean}`J`-holomorphic sphere through {lean}`φ c` with $`u \infty` outside
+$`\varphi(B(c, r))`. Then the symplectic area of {lean}`u` is at least $`\pi r^2`. -/
 theorem pi_mul_sq_le_integralTopForm_mpullback_of_apply_infty_notMem [FiniteDimensional ℂ E]
     [T2Space M]
     (hσJ : σ.Tames J) (hball : ball c r ⊆ φ.source)
@@ -309,11 +319,12 @@ theorem pi_mul_sq_le_integralTopForm_mpullback_of_apply_infty_notMem [FiniteDime
       _ ≤ ∫⁻ z, ENNReal.ofReal (areaDensity σ J u z) := setLIntegral_le_lintegral _ _
   exact (ENNReal.ofReal_le_ofReal_iff (integral_nonneg hD0)).1 (hmono.trans hle)
 
-/-- **Pseudoholomorphic spheres through a standard ball have area at least `π r²`.** Let `σ` tame
-`J`, and let `φ` be a partial diffeomorphism from a complex inner product space `E` into `M`,
-defined on the ball `B(c, r)`, which pulls `σ` back to `Im ⟪·, ·⟫` and intertwines `i` with `J`
-on that ball. Then every nonconstant smooth `J`-holomorphic sphere `u` through `φ c` has
-symplectic area `∫ u^*σ` at least `π r²`. -/
+/-- *Pseudoholomorphic spheres through a standard ball have area at least $`\pi r^2`.* Let {lean}`σ`
+tame {lean}`J`, and let {lean}`φ` be a partial diffeomorphism from a complex inner product space
+{lean}`E` into {lean}`M`, defined on the ball $`B(c, r)`, which pulls {lean}`σ` back to
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` and intertwines $`i` with {lean}`J` on that ball.
+Then every nonconstant smooth {lean}`J`-holomorphic sphere {lean}`u` through {lean}`φ c` has
+symplectic area $`\int u^*\sigma` at least $`\pi r^2`. -/
 theorem pi_mul_sq_le_integralTopForm_mpullback [FiniteDimensional ℂ E] [T2Space M]
     (hσJ : σ.Tames J) (hball : ball c r ⊆ φ.source)
     (hσ : ∀ x ∈ ball c r, ∀ v w : E,

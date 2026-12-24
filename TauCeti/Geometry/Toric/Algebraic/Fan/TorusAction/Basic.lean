@@ -8,40 +8,49 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Directed
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Over
 public import TauCeti.Geometry.Toric.Algebraic.TorusAction.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus action on the toric scheme of a fan
 
-The dense torus `T = Spec ℂ[M]` of the integral character lattice `M` acts on every affine toric
-chart `U_σ = Spec ℂ[σ^∨ ∩ M]` through the character-grading coaction, and these affine actions
-commute with restriction to faces (`TauCeti.Toric.affineToricSchemeActionFaceMap_comp_action`).
-This file glues them to an action `T ×_{Spec ℂ} X_Φ ⟶ X_Φ` on the toric scheme `X_Φ` of a finite
-fan `Φ`. No regularity is required.
+The dense torus $`T = \operatorname{Spec} \mathbb{C}[M]` of the integral character lattice $`M` acts
+on every affine toric chart $`U_{\sigma} = \operatorname{Spec} \mathbb{C}[\sigma^\vee \cap M]`
+through the character-grading coaction, and these affine actions commute with restriction to faces
+({name}`TauCeti.Toric.affineToricSchemeActionFaceMap_comp_action`). This file glues them to an
+action $`T \times_{\operatorname{Spec} \mathbb{C}} X_{\Phi} \longrightarrow X_{\Phi}` on the toric
+scheme $`X_{\Phi}` of a finite fan $`\Phi`. No regularity is required.
 
-The fibre product `T ×_{Spec ℂ} X_Φ` is covered by the open subschemes `T ×_{Spec ℂ} U_σ`. The
-affine toric open cover of `X_Φ` is locally directed, so its pullback along the projection
-`T ×_{Spec ℂ} X_Φ ⟶ X_Φ` is a locally directed open cover as well, and morphisms out of
-`T ×_{Spec ℂ} X_Φ` glue as soon as they are compatible with the face maps
-(`AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected`).
+The fibre product $`T \times_{\operatorname{Spec} \mathbb{C}} X_{\Phi}` is covered by the open
+subschemes $`T \times_{\operatorname{Spec} \mathbb{C}} U_{\sigma}`. The affine toric open cover of
+$`X_{\Phi}` is locally directed, so its pullback along the projection
+$`T \times_{\operatorname{Spec} \mathbb{C}} X_{\Phi} \longrightarrow X_{\Phi}` is a locally directed
+open cover as well, and morphisms out of $`T \times_{\operatorname{Spec} \mathbb{C}} X_{\Phi}` glue
+as soon as they are compatible with the face maps
+({name}`AlgebraicGeometry.Scheme.OpenCover.glueMorphismsOfLocallyDirected`).
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.algebraicRealizationAction`: the torus action on the toric scheme of a fan.
-* `TauCeti.Toric.Fan.algebraicRealizationActionChartMap_comp_algebraicRealizationAction`: on
-  `T ×_{Spec ℂ} U_σ`, it is the affine torus action followed by the chart inclusion.
-* `TauCeti.Toric.Fan.algebraicRealizationActionChartMap_hom_ext`: morphisms out of
-  `T ×_{Spec ℂ} X_Φ` are determined on the charts `T ×_{Spec ℂ} U_σ`.
-* `TauCeti.Toric.Fan.algebraicRealizationAction_comp_algebraicRealizationStructureMap`: the action
-  is a morphism over `Spec ℂ`.
-* `TauCeti.Toric.Fan.algebraicRealizationUnitSection_comp_algebraicRealizationAction`: the
+* {forward}`TauCeti.Toric.Fan.algebraicRealizationAction`: the torus action on the toric scheme of a
+  fan.
+* {forward}`TauCeti.Toric.Fan.algebraicRealizationActionChartMap_comp_algebraicRealizationAction`:
+  on $`T \times_{\operatorname{Spec} \mathbb{C}} U_{\sigma}`, it is the affine torus action followed
+  by the chart inclusion.
+* {forward}`TauCeti.Toric.Fan.algebraicRealizationActionChartMap_hom_ext`: morphisms out of
+  $`T \times_{\operatorname{Spec} \mathbb{C}} X_{\Phi}` are determined on the charts
+  $`T \times_{\operatorname{Spec} \mathbb{C}} U_{\sigma}`.
+* {forward}`TauCeti.Toric.Fan.algebraicRealizationAction_comp_algebraicRealizationStructureMap`: the
+  action is a morphism over $`\operatorname{Spec} \mathbb{C}`.
+* {forward}`TauCeti.Toric.Fan.algebraicRealizationUnitSection_comp_algebraicRealizationAction`: the
   identity of the torus acts trivially.
-* `TauCeti.Toric.Fan.algebraicRealizationActionChartMap_comp_algebraicRealizationAction_bot`: on
-  the dense torus itself, the action is the multiplication of the torus.
+* {forward}`TauCeti.Toric.Fan.algebraicRealizationActionChartMap_comp_algebraicRealizationAction_bot`:
+  on the dense torus itself, the action is the multiplication of the torus.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3--1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3--1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
 -/
 
 public section
@@ -87,8 +96,8 @@ theorem algebraicRealizationActionChartMap_comp_snd (σ : Φ.cones) :
 
 variable (Φ) in
 /-- The pullback of the affine toric open cover to the product of the dense torus with the toric
-scheme. Its member indexed by `σ` is isomorphic to the product of the dense torus with the chart of
-`σ`, through `actionCoverRestriction`. -/
+scheme. Its member indexed by $`\sigma` is isomorphic to the product of the dense torus with the
+chart of $`\sigma`, through {forward}`TauCeti.Toric.Fan.actionCoverRestriction`. -/
 private noncomputable abbrev actionCover :
     (pullback
       (Spec.map (CommRingCat.ofHom (algebraMap ℂ
@@ -209,7 +218,8 @@ theorem affineToricSchemeActionFaceMap_comp_algebraicRealizationActionChartMap
 
 variable (Φ)
 
-/-- The torus action on the toric scheme of a fan is a morphism over `Spec ℂ`. -/
+/-- The torus action on the toric scheme of a fan is a morphism over
+$`\operatorname{Spec} \mathbb{C}`. -/
 @[reassoc]
 theorem algebraicRealizationAction_comp_algebraicRealizationStructureMap :
     Φ.algebraicRealizationAction ≫ Φ.algebraicRealizationStructureMap =
@@ -218,7 +228,7 @@ theorem algebraicRealizationAction_comp_algebraicRealizationStructureMap :
   simp [affineToricChartι_comp_algebraicRealizationStructureMap,
     affineToricSchemeAction_comp_specMap_algebraMap]
 
-/-- The glued torus action as a morphism of schemes over `Spec ℂ`. -/
+/-- The glued torus action as a morphism of schemes over $`\operatorname{Spec} \mathbb{C}`. -/
 noncomputable def algebraicRealizationActionOver :
     (affineToricScheme Φ.lattice (⊥ : PointedCone ℝ V)).asOver (Spec (.of ℂ)) ⊗
       Φ.algebraicRealization.asOver (Spec (.of ℂ)) ⟶
@@ -232,7 +242,8 @@ noncomputable def algebraicRealizationActionOver :
         pullback.condition.symm)
   simpa only [OverClass.asOver, algebraicRealization_over, specOverSpec_over] using f
 
-/-- Forgetting the base from the action over `Spec ℂ` gives the glued action morphism. -/
+/-- Forgetting the base from the action over $`\operatorname{Spec} \mathbb{C}` gives the glued
+action morphism. -/
 theorem algebraicRealizationActionOver_left :
     Φ.algebraicRealizationActionOver.left = Φ.algebraicRealizationAction := (rfl)
 

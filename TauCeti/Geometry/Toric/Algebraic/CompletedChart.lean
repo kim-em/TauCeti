@@ -11,73 +11,82 @@ public import TauCeti.RingTheory.AdicCompletion.AlgHom
 import TauCeti.Algebra.Group.Submonoid.Membership
 import TauCeti.RingTheory.AdicCompletion.Regular.Basic
 import TauCeti.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions of regular toric charts along the boundary
 
-Let `A_R = R[(ι →₀ ℕ) × Q]` be the coordinate ring of a regular toric chart, so that for
-`Q = κ →₀ ℤ` it is `R[x_1, …, x_r, y_1^{±1}, …, y_s^{±1}]`, and let `t = x_1 ⋯ x_r` be the boundary
-monomial, which cuts out the union of the boundary divisors. This file describes the `t`-adic
-completion `Â_R = lim_h A_R ⧸ (t)^h` by its coefficients, over an arbitrary commutative ring `R`
-(possibly zero or nonreduced), when there is at least one ray (`r > 0`).
+Let $`A_R =` {forward_lean}`R[(ι →₀ ℕ) × Q]` be the coordinate ring of a regular toric chart, so
+that for $`Q = \kappa \to_0 \mathbb{Z}` it is
+$`R[x_1, \ldots, x_r, y_1^{\pm1}, \ldots, y_s^{\pm1}]`, and let $`t = x_1 \cdots x_r` be the
+boundary monomial, which cuts out the union of the boundary divisors. This file describes the
+$`t`-adic completion $`\hat{A}_R = \lim_h A_R / (t)^h` by its coefficients, over an arbitrary
+commutative ring $`R` (possibly zero or nonreduced), when there is at least one ray ($`r > 0`).
 
-For each `h`, the quotient `A_R ⧸ (t)^h` has the monomial basis of the exponents `(a, b)` with some
-`a_i < h` (`TauCeti.Toric.boundaryPowQuotientBasis`). Every exponent `(a, b)` has `a_i < h` once
-`h > a_i` for one `i`, and the transition maps keep these coordinates, so every element `x` of the
-completion has a well-defined coefficient family `c_{a,b}(x)`
-(`TauCeti.Toric.completedChartCoeff`). The coefficients of `x` at the exponents with some `a_i < h`
-are those of any representative of the image of `x` in `A_R ⧸ (t)^h`
-(`TauCeti.Toric.completedChartCoeff_eq_coeff`), so for each `h` only finitely many of them are
-nonzero.
+For each $`h`, the quotient $`A_R / (t)^h` has the monomial basis of the exponents $`(a, b)` with
+some $`a_i < h` ({name}`TauCeti.Toric.boundaryPowQuotientBasis`). Every exponent $`(a, b)` has
+$`a_i < h` once $`h > a_i` for one $`i`, and the transition maps keep these coordinates, so every
+element $`x` of the completion has a well-defined coefficient family $`c_{a,b}(x)`
+({forward}`TauCeti.Toric.completedChartCoeff`). The coefficients of $`x` at the exponents with some
+$`a_i < h` are those of any representative of the image of $`x` in $`A_R / (t)^h`
+({forward}`TauCeti.Toric.completedChartCoeff_eq_coeff`), so for each $`h` only finitely many of them
+are nonzero.
 
-* `TauCeti.Toric.completedChartCoeffEquiv`: the completion is `R`-linearly isomorphic to the
-  families `c : (ι →₀ ℕ) × Q → R` such that, for each `h`, only finitely many nonzero `c_{a,b}`
-  have some `a_i < h`, that is, have `a` outside the diagonal tail `(h, …, h) + ℕ^r`
-  (`TauCeti.Toric.completedChartFamilies`).
-* `TauCeti.Toric.completedChartCoeff_mul`: multiplication in the completion is the convolution of
-  coefficient families: the coefficient of a product at `(a, b)` is the `finsum`, over the
-  decompositions `(a, b) = p₁ + p₂`, of the products of the coefficients.
-* `TauCeti.Toric.completedChartCoeff_of` and `TauCeti.Toric.completedChartCoeff_one`: an element
-  of `A_R`, in particular `1`, keeps its coefficients in the completion.
+* {forward}`TauCeti.Toric.completedChartCoeffEquiv`: the completion is $`R`-linearly isomorphic to
+  the families $`c` of type {forward_lean}`(ι →₀ ℕ) × Q → R` such that, for each $`h`, only finitely
+  many nonzero $`c_{a,b}` have some $`a_i < h`, that is, have $`a` outside the diagonal tail
+  $`(h, \ldots, h) + \mathbb{N}^r` ({forward}`TauCeti.Toric.completedChartFamilies`).
+* {forward}`TauCeti.Toric.completedChartCoeff_mul`: multiplication in the completion is the
+  convolution of coefficient families: the coefficient of a product at $`(a, b)` is the
+  {name}`finsum`, over the decompositions $`(a, b) = p_1 + p_2`, of the products of the
+  coefficients.
+* {forward}`TauCeti.Toric.completedChartCoeff_of` and
+  {forward}`TauCeti.Toric.completedChartCoeff_one`: an element of $`A_R`, in particular $`1`, keeps
+  its coefficients in the completion.
 
-Sections with finite poles along the boundary live in the localization `Â_R[1/t]` of the
-completion at the image `t̂` of the boundary monomial (`TauCeti.Toric.completedBoundaryMonomial`):
-complete first, then invert `t`.
+Sections with finite poles along the boundary live in the localization $`\hat{A}_R[1/t]` of the
+completion at the image $`\hat{t}` of the boundary monomial
+({forward}`TauCeti.Toric.completedBoundaryMonomial`): complete first, then invert $`t`.
 
-* `TauCeti.Toric.completedChartCoeff_completedBoundaryMonomial_pow_mul`: multiplication by `t^k`
-  shifts the coefficients by `(k, …, k)` in the ray directions, and the coefficients of `t^k * x`
-  vanish at the exponents with some `a_i < k`. Hence `t̂` is a nonzerodivisor
-  (`TauCeti.Toric.isRegular_completedBoundaryMonomial`), and `Â_R` embeds into `Â_R[1/t]`.
-* `TauCeti.Toric.completedChartLaurentCoeffEquiv`: every element of `Â_R[1/t]` is `x / t^m` for a
-  single `m`, and its coefficient family on the Laurent exponents `(ι →₀ ℤ) × Q` is that of `x`
-  moved by `(-m, …, -m)` (`TauCeti.Toric.completedChartLaurentCoeff_mk'`). This identifies
-  `Â_R[1/t]` `R`-linearly with the families `c : (ι →₀ ℤ) × Q → R` such that, for each `h : ℤ`,
-  only finitely many nonzero `c_{a,b}` have some `a_i < h`
-  (`TauCeti.Toric.completedChartLaurentFamilies`). Taking `h = 0`, such a family has only finitely
-  many nonzero coefficients with a negative ray coordinate, which is why one denominator suffices.
-* `TauCeti.Toric.completedChartLaurentCoeff_mul`: multiplication in `Â_R[1/t]` is again the
-  convolution of coefficient families.
-* `TauCeti.Toric.completedChartLaurentCoeff_algebraMap` and
-  `TauCeti.Toric.completedChartLaurentCoeff_one`: an element of `Â_R`, in particular `1`, keeps its
-  coefficients in `Â_R[1/t]`.
+* {forward}`TauCeti.Toric.completedChartCoeff_completedBoundaryMonomial_pow_mul`: multiplication by
+  $`t^k` shifts the coefficients by $`(k, \ldots, k)` in the ray directions, and the coefficients of
+  $`t^k \cdot x` vanish at the exponents with some $`a_i < k`. Hence $`\hat{t}` is a nonzerodivisor
+  ({forward}`TauCeti.Toric.isRegular_completedBoundaryMonomial`), and $`\hat{A}_R` embeds into
+  $`\hat{A}_R[1/t]`.
+* {forward}`TauCeti.Toric.completedChartLaurentCoeffEquiv`: every element of $`\hat{A}_R[1/t]` is
+  $`x / t^m` for a single $`m`, and its coefficient family on the Laurent exponents
+  {forward_lean}`(ι →₀ ℤ) × Q` is that of $`x` moved by $`(-m, \ldots, -m)`
+  ({forward}`TauCeti.Toric.completedChartLaurentCoeff_mk'`). This identifies $`\hat{A}_R[1/t]`
+  $`R`-linearly with the families $`c` of type {forward_lean}`(ι →₀ ℤ) × Q → R` such that, for each
+  $`h : \mathbb{Z}`, only finitely many nonzero $`c_{a,b}` have some $`a_i < h`
+  ({forward}`TauCeti.Toric.completedChartLaurentFamilies`). Taking $`h = 0`, such a family has only
+  finitely many nonzero coefficients with a negative ray coordinate, which is why one denominator
+  suffices.
+* {forward}`TauCeti.Toric.completedChartLaurentCoeff_mul`: multiplication in $`\hat{A}_R[1/t]` is
+  again the convolution of coefficient families.
+* {forward}`TauCeti.Toric.completedChartLaurentCoeff_algebraMap` and
+  {forward}`TauCeti.Toric.completedChartLaurentCoeff_one`: an element of $`\hat{A}_R`, in particular
+  $`1`, keeps its coefficients in $`\hat{A}_R[1/t]`.
 
 The admissibility condition is finiteness outside every diagonal tail; it is not the condition
-defining the full power series ring. For `r = 1` and no torus directions every family is admitted,
-as for `R⟦x⟧`; for `r = 2` the family of `∑ x_1^n x_2^n` is admitted while
-the family of `∑ x_1^n` is not, since it is infinite modulo `x_1 x_2`. For `r = 0` the boundary
-monomial is `1`, the completion is zero, and no coefficient description holds; this is why a ray
-is required. For `r = 1` and no torus directions the families of `Â_R[1/t]` are those of the
-Laurent series ring `R((x))`. The order matters: inverting `x` before completing would give the
-completion of `R[x, x⁻¹]` along the unit ideal `(x)`, which is zero.
+defining the full power series ring. For $`r = 1` and no torus directions every family is admitted,
+as for $`R[[x]]`; for $`r = 2` the family of $`\sum x_1^n x_2^n` is admitted while the family of
+$`\sum x_1^n` is not, since it is infinite modulo $`x_1 x_2`. For $`r = 0` the boundary monomial is
+$`1`, the completion is zero, and no coefficient description holds; this is why a ray is required.
+For $`r = 1` and no torus directions the families of $`\hat{A}_R[1/t]` are those of the Laurent
+series ring $`R((x))`. The order matters: inverting $`x` before completing would give the completion
+of $`R[x, x^{-1}]` along the unit ideal $`(x)`, which is zero.
 
 These completed regular charts are the formal neighbourhoods of the boundary of toroidal
-compactifications on which Fourier–Jacobi and `q`-expansions live.
+compactifications on which Fourier–Jacobi and $`q`-expansions live.
 
 ## References
 
 * M. Dimitrov, *Compactifications arithmétiques des variétés de Hilbert et formes modulaires de
-  Hilbert pour Γ₁(c, n)*, in *Geometric Aspects of Dwork Theory*, de Gruyter, 2004, §2.
-* K.-W. Lan, *Arithmetic Compactifications of PEL-Type Shimura Varieties*, London Mathematical
+  Hilbert pour Γ₁(c, n)*, in _Geometric Aspects of Dwork Theory_, de Gruyter, 2004, §2.
+* K.-W. Lan, _Arithmetic Compactifications of PEL-Type Shimura Varieties_, London Mathematical
   Society Monographs 36, Princeton University Press, 2013, §6.2.
 -/
 
@@ -91,9 +100,9 @@ section Semiring
 
 variable (R : Type*) [Semiring R] (ι : Type*) (Q : Type*)
 
-/-- The coefficient families of the completion of a regular chart along its boundary: the
-families `c : (ι →₀ ℕ) × Q → R` such that, for every `h`, only finitely many exponents `(a, b)`
-with some `a_i < h` carry a nonzero coefficient. -/
+/-- The coefficient families of the completion of a regular chart along its boundary: the families
+$`c` of type {forward_lean}`(ι →₀ ℕ) × Q → R` such that, for every $`h`, only finitely many
+exponents $`(a, b)` with some $`a_i < h` carry a nonzero coefficient. -/
 def completedChartFamilies : Submodule R ((ι →₀ ℕ) × Q → R) where
   carrier := {c | ∀ h : ℕ, {p : (ι →₀ ℕ) × Q | (∃ i, p.1 i < h) ∧ c p ≠ 0}.Finite}
   zero_mem' h := by simp
@@ -105,8 +114,8 @@ def completedChartFamilies : Submodule R ((ι →₀ ℕ) × Q → R) where
 
 variable {R ι Q}
 
-/-- A family lies in `TauCeti.Toric.completedChartFamilies` exactly when, for every `h`, only
-finitely many exponents with some `a_i < h` carry a nonzero coefficient. -/
+/-- A family lies in {name}`TauCeti.Toric.completedChartFamilies` exactly when, for every $`h`, only
+finitely many exponents with some $`a_i < h` carry a nonzero coefficient. -/
 @[simp]
 theorem mem_completedChartFamilies_iff {c : (ι →₀ ℕ) × Q → R} :
     c ∈ completedChartFamilies R ι Q ↔
@@ -116,8 +125,9 @@ theorem mem_completedChartFamilies_iff {c : (ι →₀ ℕ) × Q → R} :
 
 variable (R ι Q) in
 /-- The coefficient families of the completion of a regular chart along its boundary with the
-boundary monomial inverted: the families `c : (ι →₀ ℤ) × Q → R` such that, for every `h`, only
-finitely many exponents `(a, b)` with some `a_i < h` carry a nonzero coefficient. -/
+boundary monomial inverted: the families $`c` of type {forward_lean}`(ι →₀ ℤ) × Q → R` such that,
+for every $`h`, only finitely many exponents $`(a, b)` with some $`a_i < h` carry a nonzero
+coefficient. -/
 def completedChartLaurentFamilies : Submodule R ((ι →₀ ℤ) × Q → R) where
   carrier := {c | ∀ h : ℤ, {p : (ι →₀ ℤ) × Q | (∃ i, p.1 i < h) ∧ c p ≠ 0}.Finite}
   zero_mem' h := by simp
@@ -127,8 +137,8 @@ def completedChartLaurentFamilies : Submodule R ((ι →₀ ℤ) × Q → R) whe
     · exact Or.inl ⟨hp, hcp⟩
   smul_mem' r c hc h := (hc h).subset fun p ⟨hp, hrc⟩ ↦ ⟨hp, fun h0 ↦ hrc (by simp [h0])⟩
 
-/-- A family lies in `TauCeti.Toric.completedChartLaurentFamilies` exactly when, for every `h`,
-only finitely many exponents with some `a_i < h` carry a nonzero coefficient. -/
+/-- A family lies in {name}`TauCeti.Toric.completedChartLaurentFamilies` exactly when, for every
+$`h`, only finitely many exponents with some $`a_i < h` carry a nonzero coefficient. -/
 @[simp]
 theorem mem_completedChartLaurentFamilies_iff {c : (ι →₀ ℤ) × Q → R} :
     c ∈ completedChartLaurentFamilies R ι Q ↔
@@ -138,7 +148,7 @@ theorem mem_completedChartLaurentFamilies_iff {c : (ι →₀ ℤ) × Q → R} :
 
 open Classical in
 /-- The finitely supported truncation of an admissible family to the exponents with some
-`a_i < h`. -/
+$`a_i < h`. -/
 private noncomputable def truncation (c : completedChartFamilies R ι Q) (h : ℕ) :
     AddMonoidAlgebra R ((ι →₀ ℕ) × Q) :=
   ofCoeff <| Finsupp.ofSupportFinite (fun p ↦ if ∃ i, p.1 i < h then c.val p else 0) <|
@@ -169,7 +179,7 @@ private theorem isAdicCauchy_truncation (c : completedChartFamilies R ι Q) :
   simp [coeff_truncation, hm, hn]
 
 variable (R ι Q) in
-/-- The boundary monomial `t = x_1 ⋯ x_r` as an element of the completion of the regular chart
+/-- The boundary monomial $`t = x_1 \cdots x_r` as an element of the completion of the regular chart
 along the boundary. -/
 noncomputable def completedBoundaryMonomial :
     AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)) :=
@@ -178,8 +188,8 @@ noncomputable def completedBoundaryMonomial :
 theorem completedBoundaryMonomial_def :
     completedBoundaryMonomial R ι Q = AdicCompletion.of _ _ (boundaryMonomial R ι Q) := (rfl)
 
-/-- The image of the completed boundary monomial in `R[(ι →₀ ℕ) × Q] ⧸ (t)^h` is the class of
-the boundary monomial. -/
+/-- The image of the completed boundary monomial in {lean}`R[(ι →₀ ℕ) × Q]` modulo $`(t)^h` is the
+class of the boundary monomial. -/
 @[simp]
 theorem evalₐ_completedBoundaryMonomial (h : ℕ) :
     evalₐ _ h (completedBoundaryMonomial R ι Q) = Ideal.Quotient.mk _ (boundaryMonomial R ι Q) :=
@@ -187,10 +197,10 @@ theorem evalₐ_completedBoundaryMonomial (h : ℕ) :
 
 variable [Nonempty ι]
 
-/-- The coefficient family of an element `x` of the completion of the regular chart
-`R[(ι →₀ ℕ) × Q]` along the boundary monomial: the coefficient at `(a, b)` is the coordinate at
-`(a, b)` of the image of `x` in `R[(ι →₀ ℕ) × Q] ⧸ (t)^h`, for any `h` exceeding some `a_i`
-(`TauCeti.Toric.completedChartCoeff_apply`). -/
+/-- The coefficient family of an element $`x` of the completion of the regular chart
+{lean}`R[(ι →₀ ℕ) × Q]` along the boundary monomial: the coefficient at $`(a, b)` is the coordinate
+at $`(a, b)` of the image of $`x` in {lean}`R[(ι →₀ ℕ) × Q]` modulo $`(t)^h`, for any $`h` exceeding
+some $`a_i` ({forward}`TauCeti.Toric.completedChartCoeff_apply`). -/
 noncomputable def completedChartCoeff :
     AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)) →ₗ[R]
       ((ι →₀ ℕ) × Q → R) :=
@@ -201,8 +211,8 @@ noncomputable def completedChartCoeff :
       (boundaryPowQuotientBasis (p.1 (Classical.arbitrary ι) + 1)).repr.toLinearMap ∘ₗ
         (evalₐ _ _).toLinearMap.restrictScalars R
 
-/-- The coefficient of `x` at an exponent `p` with some `a_i < h` is the coordinate at `p` of the
-image of `x` in `R[(ι →₀ ℕ) × Q] ⧸ (t)^h`. -/
+/-- The coefficient of {lean}`x` at an exponent {lean}`p` with some $`a_i < h` is the coordinate at
+{lean}`p` of the image of {lean}`x` in {lean}`R[(ι →₀ ℕ) × Q]` modulo $`(t)^h`. -/
 theorem completedChartCoeff_apply (x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q})
       (AddMonoidAlgebra R ((ι →₀ ℕ) × Q))) {h : ℕ} (p : {p : (ι →₀ ℕ) × Q // ∃ i, p.1 i < h}) :
     completedChartCoeff x p =
@@ -219,8 +229,9 @@ theorem completedChartCoeff_apply (x : AdicCompletion (Ideal.span {boundaryMonom
   rw [h₀, ← factor_evalₐ hle₀, ← factor_evalₐ hle, boundaryPowQuotientBasis_repr_factor hle₀,
     boundaryPowQuotientBasis_repr_factor hle]
 
-/-- The coefficient of `x` at an exponent `p` with `a_i < h` for some `i` is the coefficient at `p`
-of any representative of the image of `x` in `R[(ι →₀ ℕ) × Q] ⧸ (t)^h`. -/
+/-- The coefficient of {lean}`x` at an exponent {lean}`p` with $`a_i < h` for some {lean}`i` is the
+coefficient at {lean}`p` of any representative of the image of {lean}`x` in
+{lean}`R[(ι →₀ ℕ) × Q]` modulo $`(t)^h`. -/
 theorem completedChartCoeff_eq_coeff {x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q})
       (AddMonoidAlgebra R ((ι →₀ ℕ) × Q))} {h : ℕ} {f : AddMonoidAlgebra R ((ι →₀ ℕ) × Q)}
     (hf : evalₐ (Ideal.span {boundaryMonomial R ι Q}) h x = Ideal.Quotient.mk _ f)
@@ -245,8 +256,8 @@ theorem completedChartCoeff_one :
   exact completedChartCoeff_eq_coeff (by rw [map_one, map_one])
     (Nat.lt_succ_self (p.1 (Classical.arbitrary ι)))
 
-/-- For each `h`, only finitely many coefficients of an element of the completion at exponents
-with some `a_i < h` are nonzero. -/
+/-- For each {lean}`h`, only finitely many coefficients of an element of the completion at exponents
+with some $`a_i < h` are nonzero. -/
 theorem completedChartCoeff_mem_completedChartFamilies
     (x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q))) :
     completedChartCoeff x ∈ completedChartFamilies R ι Q := by
@@ -275,11 +286,12 @@ theorem exists_completedChartCoeff_eq {c : (ι →₀ ℕ) × Q → R}
     coeff_truncation, ite_eq_left ⟨_, hp⟩]
 
 variable (R ι Q) in
-/-- **Coefficients of a completed regular chart.** For at least one ray, the completion of the
-regular chart `R[(ι →₀ ℕ) × Q]` along the boundary monomial `t = x_1 ⋯ x_r` is `R`-linearly
-isomorphic, by taking coefficients, to the families `c : (ι →₀ ℕ) × Q → R` such that for every
-`h` only finitely many exponents with some `a_i < h` carry a nonzero coefficient. Multiplication
-corresponds to convolution (`TauCeti.Toric.completedChartCoeff_mul`). -/
+/-- *Coefficients of a completed regular chart.* For at least one ray, the completion of the regular
+chart {lean}`R[(ι →₀ ℕ) × Q]` along the boundary monomial $`t = x_1 \cdots x_r` is
+{lean}`R`-linearly isomorphic, by taking coefficients, to the families $`c` of type
+{forward_lean}`(ι →₀ ℕ) × Q → R` such that for every $`h` only finitely many exponents with some
+$`a_i < h` carry a nonzero coefficient. Multiplication corresponds to convolution
+({forward}`TauCeti.Toric.completedChartCoeff_mul`). -/
 noncomputable def completedChartCoeffEquiv :
     AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)) ≃ₗ[R]
       completedChartFamilies R ι Q :=
@@ -301,8 +313,8 @@ theorem completedChartCoeff_completedChartCoeffEquiv_symm (c : completedChartFam
     completedChartCoeff ((completedChartCoeffEquiv R ι Q).symm c) = c := by
   rw [← coe_completedChartCoeffEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- **Multiplication in a completed regular chart is convolution.** The coefficient of a product
-at `p` is the `finsum`, over the decompositions `p = p₁ + p₂`, of the products of the
+/-- *Multiplication in a completed regular chart is convolution.* The coefficient of a product
+at {lean}`p` is the {name}`finsum`, over the decompositions $`p = p_1 + p_2`, of the products of the
 coefficients. -/
 theorem completedChartCoeff_mul (x y : AdicCompletion (Ideal.span {boundaryMonomial R ι Q})
       (AddMonoidAlgebra R ((ι →₀ ℕ) × Q))) (p : (ι →₀ ℕ) × Q) :
@@ -343,8 +355,9 @@ theorem completedChartCoeff_mul (x y : AdicCompletion (Ideal.span {boundaryMonom
 
 /-! ### Multiplication by the boundary monomial -/
 
-/-- Multiplication by `t^k` in the completion shifts the coefficients by `k` in every ray
-direction: the coefficient of `t^k * x` at `(a + (k, …, k), b)` is that of `x` at `(a, b)`. -/
+/-- Multiplication by $`t^k` in the completion shifts the coefficients by {lean}`k` in every ray
+direction: the coefficient of $`t^k \cdot x` at $`(a + (k, \ldots, k), b)` is that of {lean}`x` at
+$`(a, b)`. -/
 theorem completedChartCoeff_completedBoundaryMonomial_pow_mul (k : ℕ)
     (x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)))
     (p : (ι →₀ ℕ) × Q) :
@@ -361,7 +374,7 @@ theorem completedChartCoeff_completedBoundaryMonomial_pow_mul (k : ℕ)
   intro q _
   simp [Prod.ext_iff]
 
-/-- The coefficients of `t^k * x` vanish at every exponent with some `a_i < k`. -/
+/-- The coefficients of $`t^k \cdot x` vanish at every exponent with some $`a_i < k`. -/
 theorem completedChartCoeff_completedBoundaryMonomial_pow_mul_eq_zero_of_lt {k : ℕ}
     (x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)))
     {p : (ι →₀ ℕ) × Q} {i : ι} (hp : p.1 i < k) :
@@ -379,8 +392,8 @@ theorem isRegular_completedBoundaryMonomial : IsRegular (completedBoundaryMonomi
 
 /-! ### Inverting the boundary monomial -/
 
-/-- Dividing by `t^m` moves the monomial with exponent `(a, b)` to the exponent
-`(a - (m, …, m), b)`. -/
+/-- Dividing by $`t^m` moves the monomial with exponent $`(a, b)` to the exponent
+$`(a - (m, \ldots, m), b)`. -/
 private noncomputable def laurentShift (m : ℕ) (p : (ι →₀ ℕ) × Q) : (ι →₀ ℤ) × Q :=
   (p.1.mapRange (↑) Nat.cast_zero - ∑ i, Finsupp.single i (m : ℤ), p.2)
 
@@ -423,7 +436,7 @@ private theorem exists_laurentShift_eq {m : ℕ} {p : (ι →₀ ℤ) × Q} (hp 
   ⟨(Finsupp.equivFunOnFinite.symm fun i ↦ (p.1 i + m).toNat, p.2),
     Prod.ext (Finsupp.ext fun i ↦ by simp; have := hp i; omega) rfl⟩
 
-/-- The coefficients of `x / t^m`, for `x` in the completion. -/
+/-- The coefficients of $`x / t^m`, for $`x` in the completion. -/
 private noncomputable def laurentCoeff (m : ℕ) :
     AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)) →ₗ[R]
       ((ι →₀ ℤ) × Q → R) :=
@@ -441,7 +454,7 @@ private theorem laurentCoeff_of_not_exists {m : ℕ}
     laurentCoeff m x p = 0 := by
   simp [laurentCoeff, Function.extend_apply' _ _ _ hp]
 
-/-- The coefficients of `x / t^m` vanish at every exponent with some `a_i < -m`. -/
+/-- The coefficients of $`x / t^m` vanish at every exponent with some $`a_i < -m`. -/
 private theorem laurentCoeff_eq_zero_of_lt {m : ℕ}
     (x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)))
     {p : (ι →₀ ℤ) × Q} {i : ι} (hp : p.1 i < -m) :
@@ -449,8 +462,8 @@ private theorem laurentCoeff_eq_zero_of_lt {m : ℕ}
   laurentCoeff_of_not_exists x fun ⟨q, hq⟩ ↦
     (neg_le_laurentShift_fst m q i).not_gt (hq ▸ hp)
 
-/-- The coefficients of `x / t^m` are the family that agrees with those of `x` along the shift
-`laurentShift m` and vanishes off its range. -/
+/-- The coefficients of $`x / t^m` are the family that agrees with those of {lean}`x` along the
+shift {name}`laurentShift` at $`m` and vanishes off its range. -/
 private theorem laurentCoeff_eq_iff {m : ℕ}
     {x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q))}
     {c : (ι →₀ ℤ) × Q → R} :
@@ -465,7 +478,7 @@ private theorem laurentCoeff_eq_iff {m : ℕ}
     rw [laurentCoeff_laurentShift, h₁]
   · rw [laurentCoeff_of_not_exists x hp, h₂ p hp]
 
-/-- A nonzero coefficient of `x / t^m` sits at a shifted exponent. -/
+/-- A nonzero coefficient of $`x / t^m` sits at a shifted exponent. -/
 private theorem exists_laurentShift_eq_of_laurentCoeff_ne_zero {m : ℕ}
     {x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q))}
     {p : (ι →₀ ℤ) × Q} (h : laurentCoeff m x p ≠ 0) :
@@ -500,7 +513,7 @@ private theorem laurentCoeff_mul_pow (m k : ℕ)
 
 omit [Nonempty ι] in
 /-- The completion embeds into its localization at the boundary monomial: completing along the
-boundary and then inverting `t` loses nothing. -/
+boundary and then inverting $`t` loses nothing. -/
 theorem algebraMap_localizationAway_completedBoundaryMonomial_injective :
     Function.Injective (algebraMap (AdicCompletion (Ideal.span {boundaryMonomial R ι Q})
       (AddMonoidAlgebra R ((ι →₀ ℕ) × Q))) (Localization.Away (completedBoundaryMonomial R ι Q))) :=
@@ -508,7 +521,7 @@ theorem algebraMap_localizationAway_completedBoundaryMonomial_injective :
     isRegular_completedBoundaryMonomial.mem_nonZeroDivisors
 
 /-- The coefficients of an element of the localization, read off from any presentation
-`x / t^m` (`laurentCoeffAway_mk'`). -/
+$`x / t^m` ({forward}`TauCeti.Toric.laurentCoeffAway_mk'`). -/
 private noncomputable def laurentCoeffAway
     (z : Localization.Away (completedBoundaryMonomial R ι Q)) : (ι →₀ ℤ) × Q → R :=
   laurentCoeff
@@ -527,11 +540,12 @@ private theorem laurentCoeffAway_mk' (x : AdicCompletion (Ideal.span {boundaryMo
   exact laurentCoeff_eq_of_pow_mul_eq
     (algebraMap_localizationAway_completedBoundaryMonomial_injective hz)
 
-/-- The coefficient family of an element of the localization `Â_R[1/t]` of the completion of the
-regular chart `R[(ι →₀ ℕ) × Q]` along its boundary at the boundary monomial `t`, indexed by the
-Laurent exponents `(ι →₀ ℤ) × Q`: the coefficient of `x / t^m` at `(a - (m, …, m), b)` is that of
-`x` at `(a, b)` (`TauCeti.Toric.completedChartLaurentCoeff_mk'`), and it vanishes at the exponents
-with some `a_i < -m` (`TauCeti.Toric.completedChartLaurentCoeff_mk'_eq_zero_of_lt`). -/
+/-- The coefficient family of an element of the localization $`\hat{A}_R[1/t]` of the completion of
+the regular chart {lean}`R[(ι →₀ ℕ) × Q]` along its boundary at the boundary monomial $`t`, indexed
+by the Laurent exponents {lean}`(ι →₀ ℤ) × Q`: the coefficient of $`x / t^m` at
+$`(a - (m, \ldots, m), b)` is that of $`x` at $`(a, b)`
+({forward}`TauCeti.Toric.completedChartLaurentCoeff_mk'`), and it vanishes at the exponents with
+some $`a_i < -m` ({forward}`TauCeti.Toric.completedChartLaurentCoeff_mk'_eq_zero_of_lt`). -/
 noncomputable def completedChartLaurentCoeff :
     Localization.Away (completedBoundaryMonomial R ι Q) →ₗ[R] ((ι →₀ ℤ) × Q → R) where
   toFun := laurentCoeffAway
@@ -555,7 +569,8 @@ private theorem completedChartLaurentCoeff_mk'_eq_laurentCoeff
         (Submonoid.pow (completedBoundaryMonomial R ι Q) m)) = laurentCoeff m x :=
   laurentCoeffAway_mk' x m
 
-/-- The coefficient of `x / t^m` at `(a - (m, …, m), b)` is the coefficient of `x` at `(a, b)`. -/
+/-- The coefficient of $`x / t^m` at $`(a - (m, \ldots, m), b)` is the coefficient of {lean}`x` at
+$`(a, b)`. -/
 @[simp]
 theorem completedChartLaurentCoeff_mk'
     (x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)))
@@ -569,7 +584,7 @@ theorem completedChartLaurentCoeff_mk'
   -- The exponent on the left is `laurentShift m (a, b)` by definition.
   exact laurentCoeff_laurentShift m x (a, b)
 
-/-- The coefficients of `x / t^m` vanish at every exponent with some `a_i < -m`. -/
+/-- The coefficients of $`x / t^m` vanish at every exponent with some $`a_i < -m`. -/
 theorem completedChartLaurentCoeff_mk'_eq_zero_of_lt
     (x : AdicCompletion (Ideal.span {boundaryMonomial R ι Q}) (AddMonoidAlgebra R ((ι →₀ ℕ) × Q)))
     {m : ℕ} {p : (ι →₀ ℤ) × Q} {i : ι} (hp : p.1 i < -m) :
@@ -625,8 +640,8 @@ theorem completedChartLaurentCoeff_one :
   exact ⟨fun q ↦ by rw [← hzero, Finsupp.single_apply_left (laurentShift_injective 0)],
     fun p hp ↦ Finsupp.single_eq_of_ne fun h ↦ hp ⟨0, hzero.trans h.symm⟩⟩
 
-/-- For each `h`, only finitely many coefficients of an element of the localization at exponents
-with some `a_i < h` are nonzero. -/
+/-- For each {lean}`h`, only finitely many coefficients of an element of the localization at
+exponents with some $`a_i < h` are nonzero. -/
 theorem completedChartLaurentCoeff_mem_completedChartLaurentFamilies
     (z : Localization.Away (completedBoundaryMonomial R ι Q)) :
     completedChartLaurentCoeff z ∈ completedChartLaurentFamilies R ι Q := by
@@ -652,7 +667,7 @@ theorem completedChartLaurentCoeff_injective :
   rw [hx, IsLocalization.mk'_zero]
 
 /-- Every admissible Laurent family is the coefficient family of an element of the localization:
-its finitely many exponents with a negative ray coordinate admit a single denominator `t^m`. -/
+its finitely many exponents with a negative ray coordinate admit a single denominator $`t^m`. -/
 theorem exists_completedChartLaurentCoeff_eq {c : (ι →₀ ℤ) × Q → R}
     (hc : c ∈ completedChartLaurentFamilies R ι Q) :
     ∃ z, completedChartLaurentCoeff (R := R) (ι := ι) (Q := Q) z = c := by
@@ -680,12 +695,13 @@ theorem exists_completedChartLaurentCoeff_eq {c : (ι →₀ ℤ) × Q → R}
     fun p hp ↦ by_contra fun hcp ↦ hp (exists_laurentShift_eq (hm p hcp))⟩
 
 variable (R ι Q) in
-/-- **Coefficients of a completed regular chart with the boundary inverted.** For at least one
-ray, the localization `Â_R[1/t]` of the completion `Â_R` of the regular chart `R[(ι →₀ ℕ) × Q]`
-along the boundary, at the boundary monomial `t = x_1 ⋯ x_r`, is `R`-linearly isomorphic, by
-taking coefficients, to the families `c : (ι →₀ ℤ) × Q → R` such that for every `h` only finitely
-many exponents with some `a_i < h` carry a nonzero coefficient. Multiplication corresponds to
-convolution (`TauCeti.Toric.completedChartLaurentCoeff_mul`). -/
+/-- *Coefficients of a completed regular chart with the boundary inverted.* For at least one ray,
+the localization $`\hat{A}_R[1/t]` of the completion $`\hat{A}_R` of the regular chart
+{lean}`R[(ι →₀ ℕ) × Q]` along the boundary, at the boundary monomial $`t = x_1 \cdots x_r`, is
+{lean}`R`-linearly isomorphic, by taking coefficients, to the families $`c` of type
+{forward_lean}`(ι →₀ ℤ) × Q → R` such that for every $`h` only finitely many exponents with some
+$`a_i < h` carry a nonzero coefficient. Multiplication corresponds to convolution
+({forward}`TauCeti.Toric.completedChartLaurentCoeff_mul`). -/
 noncomputable def completedChartLaurentCoeffEquiv :
     Localization.Away (completedBoundaryMonomial R ι Q) ≃ₗ[R] completedChartLaurentFamilies R ι Q :=
   .ofBijective (completedChartLaurentCoeff.codRestrict _
@@ -708,8 +724,8 @@ theorem completedChartLaurentCoeff_completedChartLaurentCoeffEquiv_symm
     completedChartLaurentCoeff ((completedChartLaurentCoeffEquiv R ι Q).symm c) = c := by
   rw [← coe_completedChartLaurentCoeffEquiv_apply, LinearEquiv.apply_symm_apply]
 
-/-- Only pairs of shifted exponents contribute to the convolution of the coefficients of `x / t^m`
-and `y / t^n`. -/
+/-- Only pairs of shifted exponents contribute to the convolution of the coefficients of $`x / t^m`
+and $`y / t^n`. -/
 private theorem finsum_laurentCoeff_mul_eq (m n : ℕ)
     (x y : AdicCompletion (Ideal.span {boundaryMonomial R ι Q})
       (AddMonoidAlgebra R ((ι →₀ ℕ) × Q))) (p : (ι →₀ ℤ) × Q) :
@@ -742,9 +758,9 @@ private theorem finsum_laurentCoeff_mul_eq (m n : ℕ)
   rw [finsum_mem_inter_support, finsum_mem_inter_support] at key
   exact key
 
-/-- **Multiplication in a completed regular chart with the boundary inverted is convolution.** The
-coefficient of a product at `p` is the `finsum`, over the decompositions `p = p₁ + p₂`, of the
-products of the coefficients. -/
+/-- *Multiplication in a completed regular chart with the boundary inverted is convolution.* The
+coefficient of a product at {lean}`p` is the {name}`finsum`, over the decompositions
+$`p = p_1 + p_2`, of the products of the coefficients. -/
 theorem completedChartLaurentCoeff_mul (z w : Localization.Away (completedBoundaryMonomial R ι Q))
     (p : (ι →₀ ℤ) × Q) :
     completedChartLaurentCoeff (z * w) p =

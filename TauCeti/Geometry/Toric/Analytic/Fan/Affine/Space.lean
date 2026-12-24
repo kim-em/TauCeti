@@ -9,34 +9,38 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.AffineSpace.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Affine.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Character
 public import TauCeti.Geometry.Toric.Analytic.Fan.ProjectiveSpace.Charts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic realization of affine space
 
-For an integral basis `b` indexed by a finite type `ι`, the analytic realization of the fan of
-affine space is complex affine space `ι → ℂ`. The coordinate indexed by `j` is the holomorphic
-character function of the coordinate character `b.coord j`, and in these coordinates every
-character monomial is the ordinary monomial whose exponents are its pairings with the basis
-vectors. The identification is a biholomorphism, for the complex structure glued from the
-affine charts of the fan, and torus translation scales each coordinate by the corresponding
-character value.
+For an integral basis $`b` indexed by a finite type $`\iota`, the analytic realization of the fan of
+affine space is complex affine space $`\iota \to \mathbb{C}`. The coordinate indexed by $`j` is the
+holomorphic character function of the coordinate character {name}`Module.Basis.coord` $`j` of $`b`,
+and in these coordinates every character monomial is the ordinary monomial whose exponents are its
+pairings with the basis vectors. The identification is a biholomorphism, for the complex structure
+glued from the affine charts of the fan, and torus translation scales each coordinate by the
+corresponding character value.
 
 The comparison factors through the maximal affine chart of the orthant, whose coordinates are
 the homogeneous ratios of the corresponding chart of projective space.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.affineSpaceHomeomorph`: the analytic realization of the fan of affine space
-  is homeomorphic to `ι → ℂ`, with the character functions of `b.coord j` as coordinates.
-* `TauCeti.Toric.Fan.analyticCharacter_affineSpaceHomeomorph_symm`: in these coordinates,
+* {forward}`TauCeti.Toric.Fan.affineSpaceHomeomorph`: the analytic realization of the fan of affine
+  space is homeomorphic to $`\iota \to \mathbb{C}`, with the character functions of the coordinate
+  functionals {name}`Module.Basis.coord` of the basis as coordinates.
+* {forward}`TauCeti.Toric.Fan.analyticCharacter_affineSpaceHomeomorph_symm`: in these coordinates,
   character functions are ordinary monomials.
-* `TauCeti.Toric.Fan.affineSpaceHomeomorph_smul`: the torus acts by scaling coordinates.
-* `TauCeti.Toric.Fan.affineSpaceDiffeomorph`: the identification is a biholomorphism.
+* {forward}`TauCeti.Toric.Fan.affineSpaceHomeomorph_smul`: the torus acts by scaling coordinates.
+* {forward}`TauCeti.Toric.Fan.affineSpaceDiffeomorph`: the identification is a biholomorphism.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.1, 1.3 and 1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.1, 1.3 and 1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section
@@ -55,7 +59,8 @@ include hi in
 private theorem isRegularCone_orthant : IsRegularCone i (projectiveSpaceCone b i {none}ᶜ) :=
   isRegularCone_projectiveSpaceCone b hi (by simp)
 
-/-- The coordinates of the chart of the orthant, as homogeneous ratios `X_j / X_none`. -/
+/-- The coordinates of the chart of the orthant, as homogeneous ratios
+$`X_j / X_{\operatorname{none}}`. -/
 private noncomputable abbrev orthantCoordinates :
     (affineSpace b hi).analyticAffineChartDiagram.obj (affineSpaceMaximalCone b hi) ≃ₜ
       ({k : Option ι // k ≠ none} → ℂ) :=
@@ -64,15 +69,15 @@ private noncomputable abbrev orthantCoordinates :
 
 open Classical in
 variable (ι) in
-/-- The coordinates of the orthant chart, indexed by `{k : Option ι // k ≠ none}`, are indexed
-by `ι`. -/
+/-- The coordinates of the orthant chart, indexed by {lean}`{k : Option ι // k ≠ none}`, are indexed
+by {lean}`ι`. -/
 private noncomputable abbrev orthantIndexEquiv : ι ≃ {k : Option ι // k ≠ none} :=
   Equiv.optionSubtype none ⟨Equiv.refl (Option ι), rfl⟩
 
 open Classical in
-/-- The analytic realization of the fan of affine space is homeomorphic to `ι → ℂ`. The
-coordinate indexed by `j` is the character function of `b.coord j`, by
-`affineSpaceHomeomorph_apply`. -/
+/-- The analytic realization of the fan of affine space is homeomorphic to $`\iota \to \mathbb{C}`.
+The coordinate indexed by $`j` is the character function of {lean}`b.coord` applied to $`j`, by
+{forward}`affineSpaceHomeomorph_apply`. -/
 noncomputable def affineSpaceHomeomorph :
     (affineSpace b hi).analyticRealization (isRegular_affineSpace b hi) ≃ₜ (ι → ℂ) :=
   ((analyticOfConeHomeomorph hi (isRegularCone_orthant b hi)).symm.trans
@@ -95,7 +100,8 @@ private theorem affineSpaceHomeomorph_analyticAffineChartι
   exact projectiveSpacePointHomeomorph_apply b hi none _ x _
 
 open Classical in
-/-- The inverse of `affineSpaceHomeomorph`, through the maximal affine chart of the orthant. -/
+/-- The inverse of {name}`affineSpaceHomeomorph`, through the maximal affine chart of the orthant.
+-/
 private theorem affineSpaceHomeomorph_symm_apply (z : ι → ℂ) :
     (affineSpaceHomeomorph b hi).symm z =
       (affineSpace b hi).analyticAffineChartι (isRegular_affineSpace b hi)
@@ -109,7 +115,7 @@ private theorem affineSpaceHomeomorph_symm_apply (z : ι → ℂ) :
   simp [Homeomorph.piCongrLeft_apply_apply]
 
 /-- The coordinates of the analytic realization of the fan of affine space are the character
-functions of the coordinate characters `b.coord j`. -/
+functions of the coordinate characters {lean}`b.coord j`. -/
 @[simp]
 theorem affineSpaceHomeomorph_apply
     (x : (affineSpace b hi).analyticRealization (isRegular_affineSpace b hi)) (j : ι) :
@@ -122,7 +128,7 @@ theorem affineSpaceHomeomorph_apply
   congr 3
   exact Subtype.ext (by simp)
 
-/-- In the coordinates of `affineSpaceHomeomorph`, the character function of a character
+/-- In the coordinates of {name}`affineSpaceHomeomorph`, the character function of a character
 nonnegative on the orthant is the ordinary monomial whose exponents are the pairings of the
 character with the basis vectors. -/
 theorem analyticCharacter_affineSpaceHomeomorph_symm (m : IntegralCharacter N)
@@ -144,8 +150,8 @@ theorem affineSpaceHomeomorph_smul (t : ComplexTorus N)
       (t (b.coord j).toAddMonoidHom : ℂ) * affineSpaceHomeomorph b hi x j := by
   simp only [affineSpaceHomeomorph_apply, analyticCharacter_smul]
 
-/-- The identification of affine space with `ι → ℂ` is holomorphic: its coordinates are
-holomorphic character functions. -/
+/-- The identification of affine space with $`\iota \to \mathbb{C}` is holomorphic: its coordinates
+are holomorphic character functions. -/
 theorem contMDiff_affineSpaceHomeomorph (n : ℕ∞ω) :
     let _ := (affineSpace b hi).analyticChartedSpace (isRegular_affineSpace b hi)
     ContMDiff 𝓘(ℂ, Fin (Module.finrank ℤ N) → ℂ) 𝓘(ℂ, ι → ℂ) n (affineSpaceHomeomorph b hi) := by
@@ -156,7 +162,8 @@ theorem contMDiff_affineSpaceHomeomorph (n : ℕ∞ω) :
     (coord_mem_dualSemigroup_affineSpace b hi j) n).congr fun x ↦
       affineSpaceHomeomorph_apply b hi x j
 
-/-- The inverse of the identification of affine space with `ι → ℂ` is holomorphic. -/
+/-- The inverse of the identification of affine space with $`\iota \to \mathbb{C}` is holomorphic.
+-/
 theorem contMDiff_affineSpaceHomeomorph_symm (n : ℕ∞ω) :
     let _ := (affineSpace b hi).analyticChartedSpace (isRegular_affineSpace b hi)
     ContMDiff 𝓘(ℂ, ι → ℂ) 𝓘(ℂ, Fin (Module.finrank ℤ N) → ℂ) n
@@ -186,9 +193,9 @@ theorem contMDiff_affineSpaceHomeomorph_symm (n : ℕ∞ω) :
   -- chart topology.
   rfl
 
-/-- The analytic realization of the fan of affine space is biholomorphic to `ι → ℂ`, for the
-complex structure glued from its affine charts. The underlying homeomorphism is
-`affineSpaceHomeomorph`. -/
+/-- The analytic realization of the fan of affine space is biholomorphic to $`\iota \to \mathbb{C}`,
+for the complex structure glued from its affine charts. The underlying homeomorphism is
+{name}`affineSpaceHomeomorph`. -/
 noncomputable def affineSpaceDiffeomorph (n : ℕ∞ω) :
     let _ := (affineSpace b hi).analyticChartedSpace (isRegular_affineSpace b hi)
     Diffeomorph 𝓘(ℂ, Fin (Module.finrank ℤ N) → ℂ) 𝓘(ℂ, ι → ℂ)
@@ -198,7 +205,7 @@ noncomputable def affineSpaceDiffeomorph (n : ℕ∞ω) :
     contMDiff_toFun := contMDiff_affineSpaceHomeomorph b hi n
     contMDiff_invFun := contMDiff_affineSpaceHomeomorph_symm b hi n }
 
-/-- The affine-space biholomorphism has `affineSpaceHomeomorph` as its underlying
+/-- The affine-space biholomorphism has {name}`affineSpaceHomeomorph` as its underlying
 homeomorphism. -/
 @[simp]
 theorem affineSpaceDiffeomorph_toHomeomorph (n : ℕ∞ω) :
@@ -207,7 +214,7 @@ theorem affineSpaceDiffeomorph_toHomeomorph (n : ℕ∞ω) :
   let _ := (affineSpace b hi).analyticChartedSpace (isRegular_affineSpace b hi)
   rfl
 
-/-- The affine-space biholomorphism is `affineSpaceHomeomorph`. -/
+/-- The affine-space biholomorphism is {name}`affineSpaceHomeomorph`. -/
 @[simp]
 theorem affineSpaceDiffeomorph_apply (n : ℕ∞ω)
     (x : (affineSpace b hi).analyticRealization (isRegular_affineSpace b hi)) :

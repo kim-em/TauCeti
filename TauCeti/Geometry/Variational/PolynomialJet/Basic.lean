@@ -8,23 +8,27 @@ module
 public import Mathlib.Algebra.MvPolynomial.Derivation
 public import Mathlib.Data.Finsupp.Weight
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial jets and total derivatives
 
-`TauCeti.PolynomialJet R ι α` is the polynomial algebra on base coordinates indexed by `ι`
-and field coordinates indexed by a field label `α` and a symmetric multi-index `ι →₀ ℕ`.
-The multi-index records multiplicities, so mixed derivatives have a single coordinate.
-Base coordinates are included: total differentiation differentiates position-dependent
+{forward}`TauCeti.PolynomialJet` R ι α is the polynomial algebra on base coordinates indexed by
+$`\iota` and field coordinates indexed by a field label $`\alpha` and a symmetric multi-index
+{forward_lean}`ι →₀ ℕ`. The multi-index records multiplicities, so mixed derivatives have a single
+coordinate. Base coordinates are included: total differentiation differentiates position-dependent
 polynomial coefficients as well as field coordinates.
 
-`PolynomialJet.totalDeriv i` sends `xⱼ` to the Kronecker delta and `uᵃ_I` to
-`uᵃ_(I+eᵢ)`. These derivations commute. The subalgebra `PolynomialJet.stage R ι α r`
-contains precisely the expressions using field jets through order `r`, with unrestricted
-polynomial dependence on the base coordinates. Every expression belongs to a stage, and a
-total derivative raises its stage by at most one. The maps `PolynomialJet.stageDeriv` commute
-with stage inclusions and satisfy the raised-stage Leibniz and commutation laws. In general a
-total derivative does not preserve its input stage.
+{forward (full := TauCeti.PolynomialJet.totalDeriv)}`PolynomialJet.totalDeriv` $`i` sends $`x_j` to
+the Kronecker delta and $`u^a_I` to $`u^a_{I+e_i}`. These derivations commute. The subalgebra
+{forward (full := TauCeti.PolynomialJet.stage)}`PolynomialJet.stage` R ι α r contains precisely the
+expressions using field jets through order $`r`, with unrestricted polynomial dependence on the base
+coordinates. Every expression belongs to a stage, and a total derivative raises its stage by at most
+one. The maps {forward (full := TauCeti.PolynomialJet.stageDeriv)}`PolynomialJet.stageDeriv` commute
+with stage inclusions and satisfy the raised-stage Leibniz and commutation laws. In general a total
+derivative does not preserve its input stage.
 
 The evaluation theorem characterizes algebra maps that intertwine total differentiation
 with derivations on a target algebra. This is the algebraic chain rule for evaluating jet
@@ -33,11 +37,11 @@ jet bundle, differential forms, or convergence of infinite series is asserted he
 
 ## References
 
-* I. M. Anderson, *The Variational Bicomplex* (1989), Chapter 1, §A, for symmetric jet
+* I. M. Anderson, _The Variational Bicomplex_ (1989), Chapter 1, §A, for symmetric jet
   coordinates and total derivatives.
 
-The construction uses Mathlib's `MvPolynomial.mkDerivation`, its generator extensionality,
-and `MvPolynomial.supported` for the finite-order subalgebras.
+The construction uses Mathlib's {name}`MvPolynomial.mkDerivation`, its generator extensionality,
+and {name}`MvPolynomial.supported` for the finite-order subalgebras.
 -/
 
 public section
@@ -46,7 +50,7 @@ namespace TauCeti
 
 /-- Polynomial expressions in base coordinates and symmetric field-jet coordinates.
 The coefficient ring consists of constants; polynomial base dependence is represented by
-the `Sum.inl` variables. -/
+the {name}`Sum.inl` variables. -/
 abbrev PolynomialJet (R ι α : Type*) [CommSemiring R] :=
   MvPolynomial (ι ⊕ (α × (ι →₀ ℕ))) R
 
@@ -217,7 +221,7 @@ theorem totalDeriv_comm (i j : ι) (p : PolynomialJet R ι α) :
     simp only [Derivation.leibniz, smul_eq_mul, map_add, hp, hv]
     ring
 
-/-- Commuting total derivatives give the same map from stage `r` to stage `r + 2`. -/
+/-- Commuting total derivatives give the same map from stage {lean}`r` to stage $`r + 2`. -/
 theorem stageDeriv_comm (i j : ι) (r : ℕ) (p : stage R ι α r) :
     stageDeriv i (r + 1) (stageDeriv j r p) =
       stageDeriv j (r + 1) (stageDeriv i r p) := by
@@ -228,9 +232,9 @@ section Map
 
 variable {S β : Type*} [CommSemiring S]
 
-/-- Total differentiation commutes with changing the coefficients along a ring homomorphism `f`
-while relabelling the fields along `σ`, which fixes the base coordinates and sends `uᵃ_I` to
-`u^(σ a)_I`. -/
+/-- Total differentiation commutes with changing the coefficients along a ring homomorphism
+{lean}`f` while relabelling the fields along {lean}`σ`, which fixes the base coordinates and sends
+$`u^a_I` to $`u^{\sigma a}_I`. -/
 theorem totalDeriv_eval₂Hom_relabel (f : R →+* S) (σ : α → β) (i : ι)
     (p : PolynomialJet R ι α) :
     totalDeriv i (eval₂Hom (C.comp f) (fun v ↦ X (Sum.map id (Prod.map σ id) v)) p) =

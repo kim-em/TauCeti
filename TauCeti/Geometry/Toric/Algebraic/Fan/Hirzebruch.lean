@@ -6,56 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fan of a Hirzebruch surface
 
-Let `b = (e₁, e₂)` be an integral basis of a lattice `N` of rank two and let `k` be an integer.
-The fan of the Hirzebruch surface `H_k` has the four ray generators
+Let $`b = (e_1, e_2)` be an integral basis of a lattice $`N` of rank two and let $`k` be an integer.
+The fan of the Hirzebruch surface $`H_k` has the four ray generators
 
-`e₁`, `e₂`, `-e₂`, `-e₁ - k e₂`,
+$`e_1`, $`e_2`, $`-e_2`, $`-e_1 - k e_2`,
 
-indexed by `Fin 4` in this order (`TauCeti.Toric.hirzebruchGenerator`). In the cyclic order
-`e₁, e₂, -e₁ - k e₂, -e₂` of the rays around the origin, consecutive rays span its four
-two-dimensional cones, so its cones are the cones spanned by the generators indexed by a set `S`
-that contains neither of the two pairs `{1, 2}` and `{0, 3}` of nonadjacent rays
-(`TauCeti.Toric.HirzebruchAdmissible`, `TauCeti.Toric.Fan.hirzebruch`). For `k = 0` the rays are
-`±e₁` and `±e₂`, the rays of the fan of `ℙ¹ × ℙ¹`. Changing the sign of `k` gives an isomorphic
-fan, through the reflection `e₂ ↦ -e₂`; with the generator `-e₁ - k e₂` the rays are the inward
-facet normals of the Hirzebruch trapezoid, the moment polytope of `H_k`.
+indexed by {lean}`Fin 4` in this order ({forward}`TauCeti.Toric.hirzebruchGenerator`). In the cyclic
+order $`e_1, e_2, -e_1 - k e_2, -e_2` of the rays around the origin, consecutive rays span its four
+two-dimensional cones, so its cones are the cones spanned by the generators indexed by a set $`S`
+that contains neither of the two pairs {lean}`({1, 2} : Set (Fin 4))` and
+{lean}`({0, 3} : Set (Fin 4))` of nonadjacent rays ({forward}`TauCeti.Toric.HirzebruchAdmissible`,
+{forward}`TauCeti.Toric.Fan.hirzebruch`). For $`k = 0` the rays are $`\pm e_1` and $`\pm e_2`, the
+rays of the fan of $`\mathbb{P}^1 \times \mathbb{P}^1`. Changing the sign of $`k` gives an
+isomorphic fan, through the reflection $`e_2 \mapsto -e_2`; with the generator $`-e_1 - k e_2` the
+rays are the inward facet normals of the Hirzebruch trapezoid, the moment polytope of $`H_k`.
 
 A point of a cone of the fan is a nonnegative combination of its generators with coefficients
-`c₀, c₁, c₂, c₃`, and since no cone contains a pair of nonadjacent rays, `c₀ c₃ = 0` and
-`c₁ c₂ = 0`. In the coordinates of `b` the point is `(c₀ - c₃) e₁ + (c₁ - c₂ - k c₃) e₂`, so the
-first coordinate determines `c₀` and `c₃`, and then the second determines `c₁` and `c₂`. Hence the
-coefficients are determined by the point, and two cones meet in the cone of the intersection of
-their index sets (`TauCeti.Toric.hirzebruchCone_inf`). Each pair of adjacent generators is an
-integral basis, since its determinant in the basis `b` is `±1`, so every cone is regular. The fan
-is complete: according to the signs of the first coordinate `x₁` of a point and of `x₂` or
-`x₂ - k x₁`, the point lies in one of the four two-dimensional cones.
+$`c_0, c_1, c_2, c_3`, and since no cone contains a pair of nonadjacent rays, $`c_0 c_3 = 0` and
+$`c_1 c_2 = 0`. In the coordinates of $`b` the point is
+$`(c_0 - c_3) e_1 + (c_1 - c_2 - k c_3) e_2`, so the first coordinate determines $`c_0` and $`c_3`,
+and then the second determines $`c_1` and $`c_2`. Hence the coefficients are determined by the
+point, and two cones meet in the cone of the intersection of their index sets
+({forward}`TauCeti.Toric.hirzebruchCone_inf`). Each pair of adjacent generators is an integral
+basis, since its determinant in the basis $`b` is $`\pm1`, so every cone is regular. The fan is
+complete: according to the signs of the first coordinate $`x_1` of a point and of $`x_2` or
+$`x_2 - k x_1`, the point lies in one of the four two-dimensional cones.
 
 ## Main declarations
 
-* `TauCeti.Toric.hirzebruchGenerator`: the ray generators of the fan of a Hirzebruch surface.
-* `TauCeti.Toric.HirzebruchAdmissible`: the index sets containing no pair of nonadjacent rays.
-* `TauCeti.Toric.hirzebruchCone`: the cone spanned by the generators indexed by a set.
-* `TauCeti.Toric.mem_hirzebruchCone_iff`: membership in such a cone.
-* `TauCeti.Toric.hirzebruchCone_inf`: the intersection of two cones is the cone of the
+* {forward}`TauCeti.Toric.hirzebruchGenerator`: the ray generators of the fan of a Hirzebruch
+  surface.
+* {forward}`TauCeti.Toric.HirzebruchAdmissible`: the index sets containing no pair of nonadjacent
+  rays.
+* {forward}`TauCeti.Toric.hirzebruchCone`: the cone spanned by the generators indexed by a set.
+* {forward}`TauCeti.Toric.mem_hirzebruchCone_iff`: membership in such a cone.
+* {forward}`TauCeti.Toric.hirzebruchCone_inf`: the intersection of two cones is the cone of the
   intersection of their index sets.
-* `TauCeti.Toric.hirzebruchCone_le_iff` and `TauCeti.Toric.hirzebruchCone_inj`: a cone determines
-  its index set.
-* `TauCeti.Toric.isRegularCone_hirzebruchCone`: each cone is regular.
-* `TauCeti.Toric.linearIndepOn_hirzebruchGenerator` and `TauCeti.Toric.isFaceOf_hirzebruchCone`:
-  the generators of a cone are linearly independent, and those indexed by a subset span a face.
-* `TauCeti.Toric.Fan.hirzebruch`: the fan of a Hirzebruch surface.
-* `TauCeti.Toric.Fan.isRegular_hirzebruch` and `TauCeti.Toric.Fan.isComplete_hirzebruch`: it is
-  regular and complete.
+* {forward}`TauCeti.Toric.hirzebruchCone_le_iff` and {forward}`TauCeti.Toric.hirzebruchCone_inj`: a
+  cone determines its index set.
+* {forward}`TauCeti.Toric.isRegularCone_hirzebruchCone`: each cone is regular.
+* {forward}`TauCeti.Toric.linearIndepOn_hirzebruchGenerator` and
+  {forward}`TauCeti.Toric.isFaceOf_hirzebruchCone`: the generators of a cone are linearly
+  independent, and those indexed by a subset span a face.
+* {forward}`TauCeti.Toric.Fan.hirzebruch`: the fan of a Hirzebruch surface.
+* {forward}`TauCeti.Toric.Fan.isRegular_hirzebruch` and
+  {forward}`TauCeti.Toric.Fan.isComplete_hirzebruch`: it is regular and complete.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Section 1.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Graduate Studies in Mathematics 124,
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Graduate Studies in Mathematics 124,
   American Mathematical Society, 2011, Example 3.1.16.
 -/
 
@@ -70,8 +78,8 @@ variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N �
 
 /-! ### The ray generators -/
 
-/-- The ray generators `e₁`, `e₂`, `-e₂`, `-e₁ - k e₂` of the fan of the Hirzebruch surface `H_k`,
-for an integral basis `b = (e₁, e₂)`. -/
+/-- The ray generators $`e_1`, $`e_2`, $`-e_2`, $`-e_1 - k e_2` of the fan of the Hirzebruch surface
+$`H_k`, for an integral basis $`b = (e_1, e_2)`. -/
 noncomputable def hirzebruchGenerator : Fin 4 → N :=
   ![b 0, b 1, -b 1, -b 0 - k • b 1]
 
@@ -87,7 +95,8 @@ theorem hirzebruchGenerator_two : hirzebruchGenerator b k 2 = -b 1 := (rfl)
 @[simp]
 theorem hirzebruchGenerator_three : hirzebruchGenerator b k 3 = -b 0 - k • b 1 := (rfl)
 
-/-- A linear combination of the real ray generators, written in the real vectors given by `b`. -/
+/-- A linear combination of the real ray generators, written in the real vectors given by {lean}`b`.
+-/
 private theorem sum_smul_hirzebruchGenerator (c : Fin 4 → ℝ) :
     ∑ j, c j • i (hirzebruchGenerator b k j) =
       (c 0 - c 3) • i (b 0) + (c 1 - c 2 - k * c 3) • i (b 1) := by
@@ -124,9 +133,10 @@ private theorem eq_of_sum_smul_hirzebruchGenerator_eq (hli : LinearIndependent �
 
 /-! ### Admissible index sets -/
 
-/-- A set `S` of indices of the ray generators of the fan of a Hirzebruch surface is admissible
-when it contains neither of the pairs `{1, 2}` and `{0, 3}` of nonadjacent rays. The admissible
-sets index the cones of the fan. -/
+/-- A set {lean}`S` of indices of the ray generators of the fan of a Hirzebruch surface is
+admissible when it contains neither of the pairs {lean}`({1, 2} : Set (Fin 4))` and
+{lean}`({0, 3} : Set (Fin 4))` of nonadjacent rays. The admissible sets index the cones of the fan.
+-/
 def HirzebruchAdmissible (S : Set (Fin 4)) : Prop :=
   (1 ∉ S ∨ 2 ∉ S) ∧ (0 ∉ S ∨ 3 ∉ S)
 
@@ -141,9 +151,9 @@ theorem HirzebruchAdmissible.mono {S T : Set (Fin 4)} (hTS : T ⊆ S)
 
 /-! ### The cones -/
 
-/-- The cone of the fan of a Hirzebruch surface spanned by the ray generators indexed by `S`. It is
-a cone of the fan when `S` contains neither of the pairs `{1, 2}` and `{0, 3}` of nonadjacent
-rays. -/
+/-- The cone of the fan of a Hirzebruch surface spanned by the ray generators indexed by {lean}`S`.
+It is a cone of the fan when {lean}`S` contains neither of the pairs {lean}`({1, 2} : Set (Fin 4))`
+and {lean}`({0, 3} : Set (Fin 4))` of nonadjacent rays. -/
 noncomputable def hirzebruchCone (i : N →+ V) (S : Set (Fin 4)) : PointedCone ℝ V :=
   PointedCone.hull ℝ (i '' (hirzebruchGenerator b k '' S))
 
@@ -156,8 +166,8 @@ private theorem hirzebruchCone_eq_hull (S : Set (Fin 4)) :
       PointedCone.hull ℝ ((fun j ↦ i (hirzebruchGenerator b k j)) '' S) := by
   rw [hirzebruchCone_def, Set.image_image]
 
-/-- A point lies in the cone of the fan of a Hirzebruch surface indexed by `S` exactly when it is a
-nonnegative combination of the ray generators with coefficients vanishing outside `S`. -/
+/-- A point lies in the cone of the fan of a Hirzebruch surface indexed by {lean}`S` exactly when it
+is a nonnegative combination of the ray generators with coefficients vanishing outside {lean}`S`. -/
 theorem mem_hirzebruchCone_iff {S : Set (Fin 4)} {x : V} :
     x ∈ hirzebruchCone b k i S ↔ ∃ c : Fin 4 → ℝ, (∀ j ∉ S, c j = 0) ∧ (∀ j, 0 ≤ c j) ∧
       ∑ j, c j • i (hirzebruchGenerator b k j) = x := by
@@ -171,7 +181,7 @@ theorem hirzebruchCone_mono {S T : Set (Fin 4)} (h : S ⊆ T) :
     hirzebruchCone b k i S ≤ hirzebruchCone b k i T :=
   Submodule.span_mono (image_mono (image_mono h))
 
-/-- **Intersections of cones.** Two cones of the fan of a Hirzebruch surface, indexed by sets
+/-- *Intersections of cones.* Two cones of the fan of a Hirzebruch surface, indexed by sets
 containing no pair of nonadjacent rays, meet in the cone of the intersection of their index
 sets. -/
 theorem hirzebruchCone_inf (hli : LinearIndependent ℝ fun j ↦ i (b j)) {S T : Set (Fin 4)}
@@ -191,8 +201,8 @@ theorem hirzebruchCone_inf (hli : LinearIndependent ℝ fun j ↦ i (b j)) {S T 
   · exact hcS j hj
   · exact hdT j hj
 
-/-- A cone of the fan of a Hirzebruch surface lies in the cone indexed by a set `T` containing no
-pair of nonadjacent rays exactly when its index set is contained in `T`. -/
+/-- A cone of the fan of a Hirzebruch surface lies in the cone indexed by a set {lean}`T` containing
+no pair of nonadjacent rays exactly when its index set is contained in {lean}`T`. -/
 theorem hirzebruchCone_le_iff (hli : LinearIndependent ℝ fun j ↦ i (b j)) {S T : Set (Fin 4)}
     (hT : HirzebruchAdmissible T) :
     hirzebruchCone b k i S ≤ hirzebruchCone b k i T ↔ S ⊆ T := by
@@ -210,8 +220,8 @@ theorem hirzebruchCone_le_iff (hli : LinearIndependent ℝ fun j ↦ i (b j)) {S
   by_contra hjT
   simpa [← hcd] using hdT j hjT
 
-/-- A cone of the fan of a Hirzebruch surface indexed by a set `S` containing no pair of
-nonadjacent rays coincides with the cone indexed by `T` exactly when `S = T`. -/
+/-- A cone of the fan of a Hirzebruch surface indexed by a set {lean}`S` containing no pair of
+nonadjacent rays coincides with the cone indexed by {lean}`T` exactly when $`S = T`. -/
 @[simp]
 theorem hirzebruchCone_inj (hli : LinearIndependent ℝ fun j ↦ i (b j)) {S T : Set (Fin 4)}
     (hS : HirzebruchAdmissible S) :
@@ -222,7 +232,7 @@ theorem hirzebruchCone_inj (hli : LinearIndependent ℝ fun j ↦ i (b j)) {S T 
   exact ((hirzebruchCone_le_iff b k hli (hS.mono hTS)).1 h.le).antisymm hTS
 
 /-- A set of indices containing no pair of nonadjacent rays lies in a pair of adjacent ones, and
-the generators of such a pair form an integral basis: their determinant in `b` is `±1`. -/
+the generators of such a pair form an integral basis: their determinant in {lean}`b` is $`\pm1`. -/
 private theorem exists_basis_hirzebruchGenerator {S : Set (Fin 4)}
     (hS : HirzebruchAdmissible S) :
     ∃ (c : Module.Basis (Fin 2) ℤ N) (g : Fin 2 → Fin 4),
@@ -291,8 +301,8 @@ theorem linearIndepOn_hirzebruchGenerator (hli : LinearIndependent ℝ fun j ↦
   ext j
   fin_cases j <;> simp <;> linarith
 
-/-- For sets `S ⊆ T` of indices, with `T` containing no pair of nonadjacent rays, the cone indexed
-by `S` is a face of the cone indexed by `T`. -/
+/-- For sets $`S \subseteq T` of indices, with {lean}`T` containing no pair of nonadjacent rays, the
+cone indexed by {lean}`S` is a face of the cone indexed by {lean}`T`. -/
 theorem isFaceOf_hirzebruchCone (hli : LinearIndependent ℝ fun j ↦ i (b j)) {S T : Set (Fin 4)}
     (hT : HirzebruchAdmissible T) (hST : S ⊆ T) :
     (hirzebruchCone b k i S).IsFaceOf (hirzebruchCone b k i T) := by
@@ -314,10 +324,10 @@ theorem isFaceOf_hirzebruchCone (hli : LinearIndependent ℝ fun j ↦ i (b j)) 
 
 namespace Fan
 
-/-- The fan of the Hirzebruch surface `H_k` attached to an integral basis `b = (e₁, e₂)` of an
-integral lattice of rank two: its rays are spanned by `e₁`, `e₂`, `-e₂` and `-e₁ - k e₂`
-(`TauCeti.Toric.hirzebruchGenerator`), and its cones by the families of them containing neither
-of the pairs of nonadjacent rays `e₂, -e₂` and `e₁, -e₁ - k e₂`. -/
+/-- The fan of the Hirzebruch surface $`H_k` attached to an integral basis $`b = (e_1, e_2)` of an
+integral lattice of rank two: its rays are spanned by $`e_1`, $`e_2`, $`-e_2` and $`-e_1 - k e_2`
+({name}`TauCeti.Toric.hirzebruchGenerator`), and its cones by the families of them containing
+neither of the pairs of nonadjacent rays $`e_2, -e_2` and $`e_1, -e_1 - k e_2`. -/
 noncomputable def hirzebruch (hi : IsIntegralLattice i) : Fan i where
   lattice := hi
   cones := hirzebruchCone b k i '' {S | HirzebruchAdmissible S}

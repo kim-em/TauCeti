@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Character
 public import TauCeti.Geometry.Toric.Analytic.Fan.Product.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters of product toric realizations
 
-An integral character `m` of the product lattice `N × N'` decomposes componentwise through its
-restrictions `m ∘ inl` and `m ∘ inr` to the two lattice factors:
-`m = (m.comp inl).comp fst + (m.comp inr).comp snd`. When these restrictions are nonnegative on the
-cones of two regular fans `Φ` and `Ψ`, the character is nonnegative on the cones of `Φ.prod Ψ`,
-and under the canonical product homeomorphism its holomorphic character function is the product
-of the character functions of the two restrictions. This is the character formula of the product
-of two toric realizations, alongside the corresponding orbit formula
-`TauCeti.Toric.Fan.image_analyticProdHomeomorph_analyticConeOrbit_prodCone`.
+An integral character $`m` of the product lattice $`N \times N'` decomposes componentwise through
+its restrictions $`m \circ \operatorname{inl}` and $`m \circ \operatorname{inr}` to the two lattice
+factors:
+$`m = (m \circ \operatorname{inl}) \circ \operatorname{fst} + (m \circ \operatorname{inr}) \circ \operatorname{snd}`.
+When these restrictions are nonnegative on the cones of two regular fans $`\Phi` and $`\Psi`, the
+character is nonnegative on the cones of the product fan $`\Phi \times \Psi`, and under the
+canonical product homeomorphism its holomorphic character function is the product of the character
+functions of the two restrictions. This is the character formula of the product of two toric
+realizations, alongside the corresponding orbit formula
+{name (scope := "TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Product")}`TauCeti.Toric.Fan.image_analyticProdHomeomorph_analyticConeOrbit_prodCone`.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticCharacter_prod`: the character function of the product realization
-  at a point is the product of the factor character functions at its two components.
-* `TauCeti.Toric.Fan.analyticCharacter_analyticProdHomeomorph_symm`: the same formula, evaluated
-  at the point of the product realization with prescribed components.
+* {forward}`TauCeti.Toric.Fan.analyticCharacter_prod`: the character function of the product
+  realization at a point is the product of the factor character functions at its two components.
+* {forward}`TauCeti.Toric.Fan.analyticCharacter_analyticProdHomeomorph_symm`: the same formula,
+  evaluated at the point of the product realization with prescribed components.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section
@@ -64,8 +69,8 @@ theorem analyticCharacter_prod (x : (Φ.prod Ψ).analyticRealization (IsRegular.
   exact (AddMonoidHom.coprod_unique m).symm
 
 /-- The character function of a character of the product lattice, at the point of the product
-realization with components `a` and `b`, is the product of the character functions of its two
-restrictions at `a` and `b`. -/
+realization with components {lean}`a` and {lean}`b`, is the product of the character functions of
+its two restrictions at {lean}`a` and {lean}`b`. -/
 theorem analyticCharacter_analyticProdHomeomorph_symm (a : Φ.analyticRealization hΦ)
     (b : Ψ.analyticRealization hΨ) :
     (Φ.prod Ψ).analyticCharacter (IsRegular.prod Φ Ψ hΦ hΨ) m

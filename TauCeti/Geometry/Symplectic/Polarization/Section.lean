@@ -9,50 +9,57 @@ public import TauCeti.Geometry.Symplectic.Polarization.Observable
 public import TauCeti.Geometry.Symplectic.Prequantization.Operator
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polarized sections
 
-Let `∇` be a connection on a vector bundle over `M` and `P` a distribution on `M`. A section `s`
-is **polarized** along `P`, or covariantly constant along `P`, when `∇_Z s = 0` on `U` for every
-vector field `Z` which is smooth and tangent to `P` on an open set `U`
-(`CovariantDerivative.IsPolarizedSection`). In geometric quantization `P` is a polarization of a
-symplectic manifold and `∇` the connection of a prequantum line; the polarized sections are the
-candidate quantum states, and the observables that act on them are the functions whose Hamiltonian
-vector fields preserve `P`.
+Let $`\nabla` be a connection on a vector bundle over $`M` and $`P` a distribution on $`M`. A
+section $`s` is *polarized* along $`P`, or covariantly constant along $`P`, when $`\nabla_Z s = 0`
+on $`U` for every vector field $`Z` which is smooth and tangent to $`P` on an open set $`U`
+({forward}`CovariantDerivative.IsPolarizedSection`). In geometric quantization $`P` is a
+polarization of a symplectic manifold and $`\nabla` the connection of a prequantum line; the
+polarized sections are the candidate quantum states, and the observables that act on them are the
+functions whose Hamiltonian vector fields preserve $`P`.
 
 * The condition is tested on local vector fields, but for a smooth distribution it is equivalent to
-  the pointwise condition `∇_v s = 0` for every `v ∈ P x`, since each such `v` extends to a local
-  smooth field tangent to `P` (`CovariantDerivative.isPolarizedSection_iff_forall_mem`).
+  the pointwise condition $`\nabla_v s = 0` for every $`v \in P x`, since each such $`v` extends to
+  a local smooth field tangent to $`P`
+  ({forward}`CovariantDerivative.isPolarizedSection_iff_forall_mem`).
 * Polarized differentiable sections are closed under addition, negation, subtraction, constant
-  scalar multiplication and multiplication by the basic functions of `P`
-  (`CovariantDerivative.IsPolarizedSection.add`, `CovariantDerivative.IsPolarizedSection.neg`,
-  `CovariantDerivative.IsPolarizedSection.sub`, `CovariantDerivative.IsPolarizedSection.const_smul`,
-  `CovariantDerivative.IsPolarizedSection.smul_of_mem_basicFunctions`), so they form a submodule
-  `CovariantDerivative.polarizedSections`. On the trivial complex line they are closed under
-  complex scalars when the connection commutes with them
-  (`CovariantDerivative.IsPolarizedSection.complex_const_smul`), and form the complex vector space
-  `CovariantDerivative.complexPolarizedSections`.
-* **Observables preserve polarized sections.** Let `σ` be nondegenerate, `ℏ ≠ 0`, and let `∇` be
-  a connection on the trivial complex line commuting with complex scalars and with curvature
-  `R(X, Y) = -(i/ℏ) σ(X, Y)`. If the Hamiltonian vector field of a smooth function `f` preserves
-  `P`, then the prequantum operator `Q_f = iℏ ∇_{X_f} + f` sends `C²` polarized sections to
-  polarized sections (`TauCeti.SmoothTwoForm.isPolarizedSection_prequantumOperator`). For a local
-  field `Z` tangent to `P`,
-  `∇_Z (Q_f s) = iℏ (R(Z, X_f) s + ∇_{X_f} ∇_Z s + ∇_{[Z, X_f]} s) + f ∇_Z s + Z(f) s`,
-  where `∇_Z s` vanishes near the point, `[Z, X_f] = -[X_f, Z]` is again tangent to `P`, and
-  `iℏ R(Z, X_f) s = -Z(f) s` cancels the last term. This applies to the exact prequantum line
-  `d + iθ/ℏ` with `σ = -dθ`
-  (`TauCeti.SmoothTwoForm.isPolarizedSection_prequantumOperator_exactPrequantumConnection`).
+  scalar multiplication and multiplication by the basic functions of $`P`
+  ({forward}`CovariantDerivative.IsPolarizedSection.add`,
+  {forward}`CovariantDerivative.IsPolarizedSection.neg`,
+  {forward}`CovariantDerivative.IsPolarizedSection.sub`,
+  {forward}`CovariantDerivative.IsPolarizedSection.const_smul`,
+  {forward}`CovariantDerivative.IsPolarizedSection.smul_of_mem_basicFunctions`), so they form a
+  submodule {forward}`CovariantDerivative.polarizedSections`. On the trivial complex line they are
+  closed under complex scalars when the connection commutes with them
+  ({forward}`CovariantDerivative.IsPolarizedSection.complex_const_smul`), and form the complex
+  vector space {forward}`CovariantDerivative.complexPolarizedSections`.
+* *Observables preserve polarized sections.* Let $`\sigma` be nondegenerate, {forward_lean}`ℏ ≠ 0`,
+  and let $`\nabla` be a connection on the trivial complex line commuting with complex scalars and
+  with curvature $`R(X, Y) = -(i/\hbar) \sigma(X, Y)`. If the Hamiltonian vector field of a smooth
+  function $`f` preserves $`P`, then the prequantum operator $`Q_f = i\hbar \nabla_{X_f} + f` sends
+  $`C^2` polarized sections to polarized sections
+  ({forward}`TauCeti.SmoothTwoForm.isPolarizedSection_prequantumOperator`). For a local field $`Z`
+  tangent to $`P`,
+  $`\nabla_Z (Q_f s) = i\hbar (R(Z, X_f) s + \nabla_{X_f} \nabla_Z s + \nabla_{[Z, X_f]} s) + f \nabla_Z s + Z(f) s`,
+  where $`\nabla_Z s` vanishes near the point, $`[Z, X_f] = -[X_f, Z]` is again tangent to $`P`, and
+  $`i\hbar R(Z, X_f) s = -Z(f) s` cancels the last term. This applies to the exact prequantum line
+  $`d + i\theta/\hbar` with $`\sigma = -d\theta`
+  ({forward}`TauCeti.SmoothTwoForm.isPolarizedSection_prequantumOperator_exactPrequantumConnection`).
 * For a coisotropic distribution, such as a real polarization, the Hamiltonian vector field of a
-  basic function `a` is tangent to `P`, so `Q_a` acts on polarized sections by multiplication by
-  `a` (`TauCeti.SmoothTwoForm.prequantumOperator_eq_mul_of_mem_basicFunctions`).
+  basic function $`a` is tangent to $`P`, so $`Q_a` acts on polarized sections by multiplication by
+  $`a` ({forward}`TauCeti.SmoothTwoForm.prequantumOperator_eq_mul_of_mem_basicFunctions`).
 
 ## References
 
-* M. Schottenloher, *Lecture Notes on Geometric Quantization*, version 15.6, Definition 10.1,
+* M. Schottenloher, _Lecture Notes on Geometric Quantization_, version 15.6, Definition 10.1,
   p. 141, and Section 9.
-* N. M. J. Woodhouse, *Geometric Quantization*, second edition, Oxford, 1992, Sections 5.4 and 8.4.
+* N. M. J. Woodhouse, _Geometric Quantization_, second edition, Oxford, 1992, Sections 5.4 and 8.4.
 -/
 
 public section
@@ -75,9 +82,9 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜]
   [∀ x, ContinuousSMul 𝕜 (V x)] [FiberBundle F V]
 
 variable (cov : _root_.CovariantDerivative I F V) (P : Π x : M, Submodule 𝕜 (TangentSpace I x)) in
-/-- A section `s` is **polarized** along the distribution `P`, or covariantly constant along `P`,
-when `∇_Z s = 0` on `U` for every vector field `Z` which is smooth and tangent to `P` on an open
-set `U`. -/
+/-- A section {lean}`s` is *polarized* along the distribution {lean}`P`, or covariantly constant
+along {lean}`P`, when $`\nabla_Z s = 0` on $`U` for every vector field $`Z` which is smooth and
+tangent to {lean}`P` on an open set $`U`. -/
 def IsPolarizedSection (s : Π x : M, V x) : Prop :=
   ∀ ⦃U : Set M⦄, IsOpen U → ∀ ⦃Z : Π x : M, TangentSpace I x⦄, CMDiff[U] ∞ (T% Z) →
     (∀ x ∈ U, Z x ∈ P x) → ∀ x ∈ U, cov s x (Z x) = 0
@@ -118,7 +125,7 @@ theorem isPolarizedSection_iff_forall_mem {k : ℕ} (hP : IsContMDiffDistributio
     cov.IsPolarizedSection P s ↔ ∀ x, ∀ v ∈ P x, cov s x v = 0 :=
   ⟨fun hs _ _ hv ↦ hs.apply_eq_zero_of_mem hP hv, isPolarizedSection_of_forall_mem⟩
 
-/-- A section polarized along `P` is polarized along every smaller distribution. -/
+/-- A section polarized along {lean}`P` is polarized along every smaller distribution. -/
 theorem IsPolarizedSection.mono (hs : cov.IsPolarizedSection P s) (h : ∀ x, P' x ≤ P x) :
     cov.IsPolarizedSection P' s :=
   fun _ hU _ hZ hZP x hx ↦ hs hU hZ (fun y hy ↦ h y (hZP y hy)) x hx
@@ -147,8 +154,9 @@ theorem IsPolarizedSection.neg (hs : cov.IsPolarizedSection P s) (hs' : MDiff (T
     cov.IsPolarizedSection P (-s) := by
   simpa using hs.const_smul hs' (-1)
 
-/-- The product of a basic function of `P` and a differentiable polarized section is polarized:
-`∇_Z (a s) = a ∇_Z s + Z(a) s`, where `Z(a) = 0` for `Z` tangent to `P`. -/
+/-- The product of a basic function of {lean}`P` and a differentiable polarized section is
+polarized: $`\nabla_Z (a s) = a \nabla_Z s + Z(a) s`, where $`Z(a) = 0` for {lean}`Z` tangent to
+{lean}`P`. -/
 theorem IsPolarizedSection.smul_of_mem_basicFunctions (hs : cov.IsPolarizedSection P s)
     (hs' : MDiff (T% s)) {a : C^∞⟮I, M; 𝕜⟯} (ha : a ∈ basicFunctions I P) :
     cov.IsPolarizedSection P (⇑a • s) := by
@@ -171,14 +179,15 @@ theorem IsPolarizedSection.sub (hs : cov.IsPolarizedSection P s) (ht : cov.IsPol
   simpa [sub_eq_add_neg] using hs.add (ht.neg ht') hs' (mdifferentiable_neg_section ht')
 
 variable (cov P) in
-/-- The differentiable sections polarized along `P`, as a `𝕜`-submodule of all sections. -/
+/-- The differentiable sections polarized along {lean}`P`, as a {lean}`𝕜`-submodule of all sections.
+-/
 def polarizedSections : Submodule 𝕜 (Π x : M, V x) where
   carrier := {s | MDiff (T% s) ∧ cov.IsPolarizedSection P s}
   add_mem' hs ht := ⟨mdifferentiable_add_section hs.1 ht.1, hs.2.add ht.2 hs.1 ht.1⟩
   zero_mem' := ⟨mdifferentiable_zeroSection 𝕜 V, isPolarizedSection_zero⟩
   smul_mem' a _ hs := ⟨mdifferentiable_smul_const_section hs.1, hs.2.const_smul hs.1 a⟩
 
-/-- A section lies in `polarizedSections` exactly when it is differentiable and polarized. -/
+/-- A section lies in {name}`polarizedSections` exactly when it is differentiable and polarized. -/
 @[simp]
 theorem mem_polarizedSections_iff :
     s ∈ cov.polarizedSections P ↔ MDiff (T% s) ∧ cov.IsPolarizedSection P s :=
@@ -206,8 +215,8 @@ theorem _root_.CovariantDerivative.IsPolarizedSection.complex_const_smul
   rw [hc, Pi.smul_apply, smul_apply, hs hU hZ hZP x hx, smul_zero]
 
 variable (cov P) in
-/-- On the trivial complex line, the differentiable sections polarized along `P` form a complex
-vector space when the connection commutes with complex scalars. -/
+/-- On the trivial complex line, the differentiable sections polarized along {lean}`P` form a
+complex vector space when the connection commutes with complex scalars. -/
 noncomputable def _root_.CovariantDerivative.complexPolarizedSections
     (hc : ∀ (c : ℂ) (t : M → ℂ), cov (c • t) = c • cov t) : Submodule ℂ (M → ℂ) where
   toAddSubmonoid := (cov.polarizedSections P).toAddSubmonoid
@@ -216,8 +225,9 @@ noncomputable def _root_.CovariantDerivative.complexPolarizedSections
       mdifferentiableAt_const.mul (Trivial.mdifferentiableAt_section_iff.1 (hs.1 x)),
     hs.2.complex_const_smul hc c⟩
 
-/-- A function lies in `complexPolarizedSections` exactly when it is differentiable and
-polarized. -/
+/-- A function lies in
+{name (full := CovariantDerivative.complexPolarizedSections)}`complexPolarizedSections` exactly when
+it is differentiable and polarized. -/
 @[simp]
 theorem _root_.CovariantDerivative.mem_complexPolarizedSections_iff
     (hc : ∀ (c : ℂ) (t : M → ℂ), cov (c • t) = c • cov t) :
@@ -227,11 +237,12 @@ theorem _root_.CovariantDerivative.mem_complexPolarizedSections_iff
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Observables preserve polarized sections.** Let `σ` be nondegenerate, `ℏ ≠ 0`, and let `∇`
-be a `C¹` connection on the trivial complex line which commutes with complex scalars and has
-curvature `R(X, Y) s = -(i/ℏ) σ(X, Y) s`. If the Hamiltonian vector field of a smooth function
-`f` preserves the distribution `P`, then the prequantum operator `Q_f = iℏ ∇_{X_f} + f` sends a
-`C²` section polarized along `P` to a section polarized along `P`. -/
+/-- *Observables preserve polarized sections.* Let {lean}`σ` be nondegenerate, {lean}`ℏ ≠ 0`, and
+let $`\nabla` be a $`C^1` connection on the trivial complex line which commutes with complex scalars
+and has curvature $`R(X, Y) s = -(i/\hbar) \sigma(X, Y) s`. If the Hamiltonian vector field of a
+smooth function {lean}`f` preserves the distribution {lean}`P`, then the prequantum operator
+$`Q_f = i\hbar \nabla_{X_f} + f` sends a $`C^2` section polarized along {lean}`P` to a section
+polarized along {lean}`P`. -/
 theorem isPolarizedSection_prequantumOperator (hσ : σ.IsNondegenerate) (hℏ : ℏ ≠ 0)
     [CovariantDerivative.ContMDiffCovariantDerivative cov 1]
     (hc : ∀ (c : ℂ) (t : M → ℂ), cov (c • t) = c • cov t)
@@ -280,10 +291,12 @@ theorem isPolarizedSection_prequantumOperator (hσ : σ.IsNondegenerate) (hℏ :
   field_simp
   linear_combination (mvfderiv I f x (Z x) : ℂ) * s x * Complex.I_sq
 
-/-- **Observables preserve polarized sections of the exact prequantum line.** If `σ` is
-nondegenerate, `σ = -dθ` and `ℏ ≠ 0`, then for a smooth function `f` whose Hamiltonian vector
-field preserves the distribution `P`, the prequantum operator of the connection `d + iθ/ℏ` sends a
-`C²` section polarized along `P` to a section polarized along `P`. -/
+/-- *Observables preserve polarized sections of the exact prequantum line.* If {lean}`σ` is
+nondegenerate, $`\sigma = -d\theta` and {lean}`ℏ ≠ 0`, then for a smooth function {lean}`f` whose
+Hamiltonian vector field preserves the distribution {lean}`P`, the prequantum operator of the
+connection $`d + i\theta/\hbar` sends a $`C^2` section polarized along {lean}`P` to a section
+polarized along {lean}`P`.
+-/
 theorem isPolarizedSection_prequantumOperator_exactPrequantumConnection (hσ : σ.IsNondegenerate)
     (hℏ : ℏ ≠ 0) (θ : SmoothForm I M ℝ 1) (hθ : ∀ x, mextDeriv θ.val x = -σ.val x)
     (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hfP : σ.PreservesDistribution P f)
@@ -296,10 +309,10 @@ theorem isPolarizedSection_prequantumOperator_exactPrequantumConnection (hσ : �
     (fun x _ _ hX hY ↦ curvatureOperator_exactPrequantumConnection_of_mextDeriv_eq_neg θ σ ℏ
       (hθ x) hX hY (hs x)) hf hfP hs hsP
 
-/-- **Basic functions act on polarized sections by multiplication.** For a coisotropic
-distribution `P` of a nondegenerate two-form, such as a real polarization, the Hamiltonian vector
-field of a basic function `a` is tangent to `P`, so `Q_a s = a s` for every section `s` polarized
-along `P`. -/
+/-- *Basic functions act on polarized sections by multiplication.* For a coisotropic distribution
+{lean}`P` of a nondegenerate two-form, such as a real polarization, the Hamiltonian vector field of
+a basic function {lean}`a` is tangent to {lean}`P`, so $`Q_a s = a s` for every section {lean}`s`
+polarized along {lean}`P`. -/
 theorem prequantumOperator_eq_mul_of_mem_basicFunctions (hσ : σ.IsNondegenerate)
     (hP : ∀ x, (hσ.symplecticFormAt x).IsCoisotropic (P x)) {a : C^∞⟮I, M; ℝ⟯}
     (ha : a ∈ basicFunctions I P) (hsP : cov.IsPolarizedSection P s) (x : M) :

@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.Naturality
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Holomorphic
 
+set_option doc.verso true
+
 /-!
 # The complex manifold of algebraic toric complex points
 
@@ -24,8 +26,8 @@ a fan morphism is holomorphic. The comparison intertwines this map with the anal
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section

@@ -19,16 +19,17 @@ set_option doc.verso true
 /-!
 # The standard symplectic torus is aspherical but not atoroidal
 
-Let `T = ∀ i : ι ⊕ ι, AddCircle (p i)` be a torus with its standard symplectic form
-`ω_T = ∑ j, dt_(inl j) ∧ dt_(inr j)` ({name}`TauCeti.torusSymplecticForm`). This file shows that
-$`\omega_T` satisfies the area condition of symplectic asphericity, in both of its formulations, but
-not that of symplectic atoroidality:
+Let $`T = \prod_{i : \iota \oplus \iota} \operatorname{AddCircle}(p(i))` be a torus with its
+standard symplectic form
+$`\omega_T = \sum_j dt_{\operatorname{inl} j} \wedge dt_{\operatorname{inr} j}`
+({name}`TauCeti.torusSymplecticForm`). This file shows that $`\omega_T` satisfies the area condition
+of symplectic asphericity, in both of its formulations, but not that of symplectic atoroidality:
 
 * $`\omega_T` is weakly exact ({forward}`TauCeti.isWeaklyExact_torusSymplecticForm`) and vanishes on
   spheres ({forward}`TauCeti.vanishesOnSpheres_torusSymplecticForm`). The covering map
   $`\pi : (\iota \to \mathbb{C}) \to T` ({name}`TauCeti.complexPiTorusCover`) pulls $`\omega_T` back
   to the constant form $`\omega_0` of complex coordinate space, which is exact, with primitive
-  `λₓ(v) = ω₀(x, v) / 2` ({name}`TauCeti.SymplecticForm.radialPrimitive`,
+  $`\lambda_x(v) = \omega_0(x, v) / 2` ({name}`TauCeti.SymplecticForm.radialPrimitive`,
   {name}`TauCeti.SymplecticForm.mextDeriv_radialPrimitive`). Spheres in $`T` lift to spheres in
   $`\iota \to \mathbb{C}` ({name}`TauCeti.IsWeaklyExact.of_mpullback`,
   {name}`TauCeti.VanishesOnSpheres.of_mpullback`), over which exact forms integrate to zero.
@@ -37,8 +38,9 @@ not that of symplectic atoroidality:
   With the area condition, this is symplectic asphericity of $`T`.
 * As soon as $`\iota` is nonempty, $`\omega_T` does not vanish on tori
   ({forward}`TauCeti.not_vanishesOnTori_torusSymplecticForm`). The coordinate torus of the $`j`-th
-  pair of circles, the image under $`\pi` of `(s, t) ↦ (s p_(inl j) + i t p_(inr j)) e_j` on the
-  unit square, has area `p_(inl j) p_(inr j) ≠ 0`
+  pair of circles, the image under $`\pi` of
+  $`(s, t) \mapsto (s\, p_{\operatorname{inl} j} + i\, t\, p_{\operatorname{inr} j})\, e_j` on the
+  unit square, has area $`p_{\operatorname{inl} j}\, p_{\operatorname{inr} j} \ne 0`
   ({forward}`TauCeti.rectangleIntegral_torusSymplecticForm_coordinateTorus`). For the square torus
   $`T^2 = \mathbb{R}^2 / \mathbb{Z}^2` with $`\omega = dx \land dy` this is the identity map, of
   area $`1`. Since exact two-forms vanish on tori, $`\omega_T` is not exact
@@ -141,9 +143,10 @@ section CoordinateTorus
 
 variable [DecidableEq ι]
 
-/-- The linear map `(s, t) ↦ (s p_(inl j) + i t p_(inr j)) e_j` of the plane into
-$`\iota \to \mathbb{C}`, whose image of the unit square is a fundamental domain of the coordinate
-torus of the {lean}`j`-th pair of circles. -/
+/-- The linear map
+$`(s, t) \mapsto (s\, p_{\operatorname{inl} j} + i\, t\, p_{\operatorname{inr} j})\, e_j` of the
+plane into $`\iota \to \mathbb{C}`, whose image of the unit square is a fundamental domain of the
+coordinate torus of the {lean}`j`-th pair of circles. -/
 private def coordPlane (j : ι) : ℝ × ℝ →L[ℝ] ι → ℂ :=
   (ContinuousLinearMap.fst ℝ ℝ ℝ).smulRight (Pi.single j (p (.inl j) : ℂ)) +
     (ContinuousLinearMap.snd ℝ ℝ ℝ).smulRight (Pi.single j (p (.inr j) * I))
@@ -157,9 +160,9 @@ private theorem coordPlane_apply (j : ι) (z : ℝ × ℝ) :
   · simp [coordPlane, hk]
 
 /-- The *coordinate torus* of the {lean}`j`-th pair of circles,
-`(s, t) ↦ π((s p_(inl j) + i t p_(inr j)) e_j)`: it winds once around the circle `inl j` as $`s`
-runs over $`[0, 1]`, once around the circle `inr j` as $`t` does, and is constant in the other
-circles. -/
+$`(s, t) \mapsto \pi((s\, p_{\operatorname{inl} j} + i\, t\, p_{\operatorname{inr} j})\, e_j)`: it
+winds once around the circle {lean}`(Sum.inl j : ι ⊕ ι)` as $`s` runs over $`[0, 1]`, once around
+the circle {lean}`(Sum.inr j : ι ⊕ ι)` as $`t` does, and is constant in the other circles. -/
 def coordinateTorus (j : ι) (z : ℝ × ℝ) : ∀ i, AddCircle (p i) :=
   complexPiTorusCover p (Pi.single j (⟨z.1 * p (.inl j), z.2 * p (.inr j)⟩ : ℂ))
 
@@ -200,7 +203,8 @@ theorem contMDiff_coordinateTorus (j : ι) :
   exact (contMDiff_complexPiTorusCover p).comp (coordPlane p j).contDiff.contMDiff
 
 /-- *The area of a coordinate torus*: the integral of $`\omega_T` over the coordinate torus of the
-{lean}`j`-th pair of circles is the product `p_(inl j) p_(inr j)` of their periods. -/
+{lean}`j`-th pair of circles is the product $`p_{\operatorname{inl} j}\, p_{\operatorname{inr} j}`
+of their periods. -/
 theorem rectangleIntegral_torusSymplecticForm_coordinateTorus (j : ι) :
     rectangleIntegral (torusSymplecticForm p).val (coordinateTorus p j) (0, 0) (1, 1) =
       p (.inl j) * p (.inr j) := by

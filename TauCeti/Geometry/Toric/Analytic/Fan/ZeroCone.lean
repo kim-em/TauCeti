@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Affine.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Character
 public import TauCeti.Geometry.Toric.Analytic.Fan.TorusAction.Holomorphic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic zero-cone fan and the dense torus are the complex torus
@@ -30,17 +33,17 @@ realization is a biholomorphism onto its open image.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticZeroConeDiffeomorph`: the realization of the zero-cone fan is
+* {forward}`TauCeti.Toric.Fan.analyticZeroConeDiffeomorph`: the realization of the zero-cone fan is
   biholomorphic to the complex torus.
-* `TauCeti.Toric.Fan.isLocalDiffeomorph_analyticTorusι`: the canonical torus inclusion is a local
-  biholomorphism.
-* `TauCeti.Toric.Fan.analyticTorusPartialDiffeomorph`: the canonical torus inclusion as a
+* {forward}`TauCeti.Toric.Fan.isLocalDiffeomorph_analyticTorusι`: the canonical torus inclusion is a
+  local biholomorphism.
+* {forward}`TauCeti.Toric.Fan.analyticTorusPartialDiffeomorph`: the canonical torus inclusion as a
   biholomorphism from the complex torus onto the analytic dense torus.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.1 and 1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.1 and 1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1 and 3.1.
 -/
 
 public section

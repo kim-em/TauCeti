@@ -11,46 +11,52 @@ public import TauCeti.AlgebraicGeometry.Modules.Tilde.Pushforward
 public import TauCeti.Geometry.Toric.Algebraic.BaseChange.Fan
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.Sections
 import TauCeti.AlgebraicGeometry.Modules.Restriction.Pushforward
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sheaf of an invariant divisor on a toric scheme
 
-Let `Φ` be a finite fan and `D = ∑ a_ρ D_ρ` an invariant divisor with integer ray coefficients. On
-the affine chart `Spec R[P_σ]` of a cone `σ`, the monomial sections of `D` form the
-`R[P_σ]`-module `S_σ(D) ⊆ R[M]` of Laurent polynomials supported on the characters `u` with
-`u v_ρ ≥ -a_ρ` for the rays `ρ` of `σ` (`TauCeti.Toric.Fan.coneDivisorSections`). Restriction to a
-face `τ ≤ σ` keeps the coefficients and is the localization of `S_σ(D)` at the monomial exposing
-`τ` (`TauCeti.Toric.Fan.isLocalizedModule_coneDivisorSectionsRestrictOverChart`). This file glues
-the associated sheaves `S_σ(D)~` along these restrictions into the quasi-coherent sheaf `O(D)` on
-the toric scheme `X_{Φ,R}` over an arbitrary commutative ring `R`. No regularity of the cones is
-assumed, so on a singular chart `O(D)` need not be invertible; over a regular fan every integer
-invariant divisor is Cartier and `S_σ(D)` is free of rank one over `R[P_σ]`
-(`TauCeti.Toric.Fan.coneDivisorSectionsCartierEquiv`).
+Let $`\Phi` be a finite fan and $`D = \sum a_{\rho} D_{\rho}` an invariant divisor with integer ray
+coefficients. On the affine chart $`\operatorname{Spec} R[P_{\sigma}]` of a cone $`\sigma`, the
+monomial sections of $`D` form the $`R[P_{\sigma}]`-module $`S_{\sigma}(D) \subseteq R[M]` of
+Laurent polynomials supported on the characters $`u` with $`u v_{\rho} \ge -a_{\rho}` for the rays
+$`\rho` of $`\sigma` ({name}`TauCeti.Toric.Fan.coneDivisorSections`). Restriction to a face
+$`\tau \le \sigma` keeps the coefficients and is the localization of $`S_{\sigma}(D)` at the
+monomial exposing $`\tau`
+({name}`TauCeti.Toric.Fan.isLocalizedModule_coneDivisorSectionsRestrictOverChart`). This file glues
+the associated sheaves $`\widetilde{S_{\sigma}(D)}` along these restrictions into the quasi-coherent
+sheaf $`O(D)` on the toric scheme $`X_{\Phi,R}` over an arbitrary commutative ring $`R`. No
+regularity of the cones is assumed, so on a singular chart $`O(D)` need not be invertible; over a
+regular fan every integer invariant divisor is Cartier and $`S_{\sigma}(D)` is free of rank one over
+$`R[P_{\sigma}]` ({name}`TauCeti.Toric.Fan.coneDivisorSectionsCartierEquiv`).
 
-The gluing uses `TauCeti.ModulesGlueData` on the diagram of affine charts whose colimit is
-`X_{Φ,R}`. The transition morphisms `S_σ(D)~ ⟶ (Spec R[P_τ] → Spec R[P_σ])_* S_τ(D)~` are induced
-by face restriction (`TauCeti.AlgebraicGeometry.tildeToPushforward`). They are compatible with
-identities and composites because face restrictions are, and they are bijective over the image of
-the face chart because face restriction is a localization. Hence the restriction of `O(D)` to the
-chart of `σ` is `S_σ(D)~`.
+The gluing uses {name}`TauCeti.ModulesGlueData` on the diagram of affine charts whose colimit is
+$`X_{\Phi,R}`. The transition morphisms
+$`\widetilde{S_{\sigma}(D)} \longrightarrow (\operatorname{Spec} R[P_{\tau}] \to \operatorname{Spec} R[P_{\sigma}])_* \widetilde{S_{\tau}(D)}`
+are induced by face restriction ({name}`TauCeti.AlgebraicGeometry.tildeToPushforward`). They are
+compatible with identities and composites because face restrictions are, and they are bijective over
+the image of the face chart because face restriction is a localization. Hence the restriction of
+$`O(D)` to the chart of $`\sigma` is $`\widetilde{S_{\sigma}(D)}`.
 
 The cones and the ambient real vector space live in the universe of the coefficient ring and the
 lattice, as the gluing of modules requires a diagram indexed by a category in that universe.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.divisorSheafGlueData`: the gluing datum of the sheaves `S_σ(D)~` on the affine
-  charts.
-* `TauCeti.Toric.Fan.divisorSheaf`: the sheaf `O(D)` on `X_{Φ,R}`.
-* `TauCeti.Toric.Fan.restrictDivisorSheafIso`: the restriction of `O(D)` to the chart of `σ` is
-  `S_σ(D)~`.
-* `TauCeti.Toric.Fan.isQuasicoherent_divisorSheaf`: `O(D)` is quasi-coherent.
+* {forward}`TauCeti.Toric.Fan.divisorSheafGlueData`: the gluing datum of the sheaves
+  $`\widetilde{S_{\sigma}(D)}` on the affine charts.
+* {forward}`TauCeti.Toric.Fan.divisorSheaf`: the sheaf $`O(D)` on $`X_{\Phi,R}`.
+* {forward}`TauCeti.Toric.Fan.restrictDivisorSheafIso`: the restriction of $`O(D)` to the chart of
+  $`\sigma` is $`\widetilde{S_{\sigma}(D)}`.
+* {forward}`TauCeti.Toric.Fan.isQuasicoherent_divisorSheaf`: $`O(D)` is quasi-coherent.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Proposition 4.3.3.
-* W. Fulton, *Introduction to Toric Varieties*, §3.3.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Proposition 4.3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §3.3.
 -/
 
 public section
@@ -105,8 +111,8 @@ theorem coneDivisorSectionsRestrictHom_cartierEquiv {σ τ : Φ.cones} {a : Φ.R
   rw [← RingHom.comp_apply, ← mapDomainRingHom_comp, AddSubmonoid.subtype_comp_inclusion]
 
 variable (Φ) in
-/-- The gluing datum of the sheaves `S_σ(D)~` on the affine charts of a fan, along the morphisms
-induced by face restriction of monomial sections. -/
+/-- The gluing datum of the sheaves $`\widetilde{S_{\sigma}(D)}` on the affine charts of a fan,
+along the morphisms induced by face restriction of monomial sections. -/
 -- Expose the datum so that its charts and transition morphisms reduce in statements about the
 -- glued sheaf.
 @[expose] def divisorSheafGlueData (a : Φ.Ray → ℤ) : ModulesGlueData (Φ.affineChartDiagram R) where
@@ -130,14 +136,14 @@ induced by face restriction of monomial sections. -/
           ((coe_coneDivisorSectionsRestrictHom_apply R _ _).trans
             (coe_coneDivisorSectionsRestrictHom_apply R _ x)).symm)
 
-/-- The module of the gluing datum on the chart of `σ` is `S_σ(D)~`. -/
+/-- The module of the gluing datum on the chart of {lean}`σ` is $`\widetilde{S_{\sigma}(D)}`. -/
 @[simp]
 theorem divisorSheafGlueData_obj (a : Φ.Ray → ℤ) (σ : Φ.cones) :
     (Φ.divisorSheafGlueData R a).obj σ = tilde (Φ.coneDivisorSectionsModuleCat R σ a) :=
   (rfl)
 
-/-- The transition morphism of the gluing datum along `τ ≤ σ` is induced by face restriction of
-monomial sections. -/
+/-- The transition morphism of the gluing datum along $`\tau \le \sigma` is induced by face
+restriction of monomial sections. -/
 theorem divisorSheafGlueData_map (a : Φ.Ray → ℤ) {τ σ : Φ.cones} (f : τ ⟶ σ) :
     (Φ.divisorSheafGlueData R a).map f =
       TauCeti.AlgebraicGeometry.tildeToPushforward (chartRestrictRingHom R (leOfHom f))
@@ -176,8 +182,9 @@ theorem bijective_divisorSheafGlueData_map_app (a : Φ.Ray → ℤ) {τ σ : Φ.
     (TauCeti.AlgebraicGeometry.bijective_tildeToPushforward_app (chartRestrictRingHom R (leOfHom f))
       (coneDivisorSectionsRestrictHom R (leOfHom f) a) _ hW')
 
-/-- The transition morphism of the gluing datum sends the section of a monomial section over an
-open of the chart of `σ` to the section of its restriction to the chart of `τ` over the preimage. -/
+/-- The transition morphism of the gluing datum sends the section of a monomial section over an open
+of the chart of {lean}`σ` to the section of its restriction to the chart of {lean}`τ` over the
+preimage. -/
 theorem divisorSheafGlueData_map_toOpen (a : Φ.Ray → ℤ) {τ σ : Φ.cones} (f : τ ⟶ σ)
     (U : ((Φ.affineChartDiagram R).obj σ).Opens) (x : Φ.coneDivisorSections R σ a) :
     dsimp% only [sheafCompose_obj_obj, Functor.comp_obj, CommRingCat.forgetToRingCat_obj]
@@ -189,16 +196,17 @@ theorem divisorSheafGlueData_map_toOpen (a : Φ.Ray → ℤ) {τ σ : Φ.cones} 
     (spec_map_chartRestrictRingHom R f) (coneDivisorSectionsRestrictHom R (leOfHom f) a) U x
 
 variable (Φ) in
-/-- The sheaf `O(D)` of the invariant divisor with integer ray coefficients `a` on the toric scheme
-`X_{Φ,R}`: the glued sheaf of the modules `S_σ(D)~` of monomial sections on the affine charts. -/
+/-- The sheaf $`O(D)` of the invariant divisor with integer ray coefficients {lean}`a` on the toric
+scheme $`X_{\Phi,R}`: the glued sheaf of the modules $`\widetilde{S_{\sigma}(D)}` of monomial
+sections on the affine charts. -/
 -- Expose the glued sheaf so that the projections and the gluing of morphisms of
 -- `TauCeti.ModulesGlueData` apply to it.
 @[expose] def divisorSheaf (a : Φ.Ray → ℤ) : (Φ.finiteFanScheme R).Modules :=
   (Φ.divisorSheafGlueData R a).glued
 
 variable (Φ) in
-/-- **The sheaf `O(D)` on an affine chart**: its restriction to the affine chart of `σ` is the sheaf
-associated with the module `S_σ(D)` of monomial sections on that chart. -/
+/-- *The sheaf $`O(D)` on an affine chart*: its restriction to the affine chart of {lean}`σ` is the
+sheaf associated with the module $`S_{\sigma}(D)` of monomial sections on that chart. -/
 def restrictDivisorSheafIso (a : Φ.Ray → ℤ) (σ : Φ.cones) :
     (Φ.divisorSheaf R a).restrict (Φ.affineChartι R σ) ≅
       tilde (Φ.coneDivisorSectionsModuleCat R σ a) :=
@@ -223,7 +231,7 @@ theorem restrictDivisorSheafIso_hom_app_apply (a : Φ.Ray → ℤ) (σ : Φ.cone
   rw [restrictDivisorSheafIso_hom]
   exact (Φ.divisorSheafGlueData R a).restrictGluedHom_app_apply σ W s
 
-/-- The projections defining the chart isomorphisms of `O(D)` commute with face restriction. -/
+/-- The projections defining the chart isomorphisms of $`O(D)` commute with face restriction. -/
 theorem restrictDivisorSheafIso_hom_naturality {σ τ : Φ.cones} (a : Φ.Ray → ℤ) (f : τ ⟶ σ) :
     ((Scheme.Modules.restrictFunctorCongr
         (Φ.specMap_chartRestrictRingHom_comp_affineChartι R (leOfHom f))).app
@@ -248,7 +256,7 @@ theorem restrictDivisorSheafIso_hom_naturality {σ τ : Φ.cones} (a : Φ.Ray �
   exact Scheme.Modules.restrictAdjunction_homEquiv_symm_comp_pushforward_map
     (Φ.specMap_chartRestrictRingHom_comp_affineChartι R (leOfHom f)) (D.π σ) y
 
-/-- The sheaf `O(D)` is quasi-coherent. -/
+/-- The sheaf $`O(D)` is quasi-coherent. -/
 instance isQuasicoherent_divisorSheaf (a : Φ.Ray → ℤ) :
     (Φ.divisorSheaf R a).IsQuasicoherent := by
   refine ((Φ.divisorSheaf R a).isQuasicoherent_iff_of_iSup_eq_top

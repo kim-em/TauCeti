@@ -12,18 +12,20 @@ import TauCeti.GroupTheory.Amenable.Abelian
 import TauCeti.GroupTheory.Amenable.Extension
 import TauCeti.LinearAlgebra.AffineSpace.AffineEquiv
 
+set_option doc.verso true
+
 /-!
 # Amenability of the affine group of a line
 
 The affine self-equivalences of a commutative ring are amenable for every group topology.
-Their linear parts commute, and the kernel of `AffineEquiv.linearHom` consists of
-translations, supplied by `AffineEquiv.constVAddHom`. The extension theorem therefore
+Their linear parts commute, and the kernel of {name}`AffineEquiv.linearHom` consists of
+translations, supplied by {name}`AffineEquiv.constVAddHom`. The extension theorem therefore
 applies to these two native homomorphisms with the discrete topology, and amenability
 passes to every group topology. In particular, this gives the amenability
 of the point stabilizers in the projective linear group of a field.
 
 The closure of amenability under extensions is Proposition G.2.2 of Bekka,
-de la Harpe and Valette, *Kazhdan's Property (T)*.
+de la Harpe and Valette, _Kazhdan's Property (T)_.
 -/
 
 public section

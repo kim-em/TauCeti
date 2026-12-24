@@ -8,41 +8,46 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Hirzebruch
 public import TauCeti.Geometry.Toric.Delzant.Hirzebruch
 public import TauCeti.Geometry.Toric.Delzant.NormalFan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal fan of a Hirzebruch trapezoid
 
-For an integer `k` and reals `0 < b`, `0 < a` with `k b < a`, the Hirzebruch trapezoid
+For an integer $`k` and reals $`0 < b`, $`0 < a` with $`k b < a`, the Hirzebruch trapezoid
 
-`Δ = {x ∈ (ℝ²)* | 0 ≤ x(e₁), 0 ≤ x(e₂) ≤ b, x(e₁) + k x(e₂) ≤ a}`
+$`\Delta = \{x \in (\mathbb{R}^2)^* \mid 0 \le x(e_1),\ 0 \le x(e_2) \le b,\ x(e_1) + k x(e_2) \le a\}`
 
-in the standard lattice `ℤ² ⊂ ℝ²` is a Delzant polytope (`TauCeti.Toric.isDelzant_hirzebruch`),
-the moment polytope of the Hirzebruch surface `H_k`. This file proves that its normal fan
-(`TauCeti.Toric.IsDelzant.normalFan`) is the fan `TauCeti.Toric.Fan.hirzebruch` of the Hirzebruch
-surface `H_k` for the standard basis of `ℤ²` (`TauCeti.Toric.normalFan_hirzebruch`). This is the
-combinatorial side of the comparison between the symplectic toric manifold that Delzant's
-construction attaches to `Δ` and the toric variety of that fan.
+in the standard lattice $`\mathbb{Z}^2 \subset \mathbb{R}^2` is a Delzant polytope
+({name}`TauCeti.Toric.isDelzant_hirzebruch`), the moment polytope of the Hirzebruch surface $`H_k`.
+This file proves that its normal fan ({name}`TauCeti.Toric.IsDelzant.normalFan`) is the fan
+{name}`TauCeti.Toric.Fan.hirzebruch` of the Hirzebruch surface $`H_k` for the standard basis of
+$`\mathbb{Z}^2` ({forward}`TauCeti.Toric.normalFan_hirzebruch`). This is the combinatorial side of
+the comparison between the symplectic toric manifold that Delzant's construction attaches to
+$`\Delta` and the toric variety of that fan.
 
-The ray generators `e₁`, `e₂`, `-e₂`, `-e₁ - k e₂` of the fan are the inward facet normals of `Δ`
-(`TauCeti.Toric.hirzebruchGenerator_basisFun`), so the normal cone at a point of `Δ` is the cone of
-the fan indexed by the facets through that point (`TauCeti.Toric.normalCone_hirzebruch`). The
-opposite edges `{x(e₂) = 0}` and `{x(e₂) = b}` of `Δ` never meet, and neither do `{x(e₁) = 0}` and
-`{x(e₁) + k x(e₂) = a}`, so these index sets contain no pair of nonadjacent rays. Conversely every
-such index set lies in the set of facets through one of the four vertices, whose normal cone has
-the corresponding cone as a face.
+The ray generators $`e_1`, $`e_2`, $`-e_2`, $`-e_1 - k e_2` of the fan are the inward facet normals
+of $`\Delta` ({forward}`TauCeti.Toric.hirzebruchGenerator_basisFun`), so the normal cone at a point
+of $`\Delta` is the cone of the fan indexed by the facets through that point
+({forward}`TauCeti.Toric.normalCone_hirzebruch`). The opposite edges $`\{x(e_2) = 0\}` and
+$`\{x(e_2) = b\}` of $`\Delta` never meet, and neither do $`\{x(e_1) = 0\}` and
+$`\{x(e_1) + k x(e_2) = a\}`, so these index sets contain no pair of nonadjacent rays. Conversely
+every such index set lies in the set of facets through one of the four vertices, whose normal cone
+has the corresponding cone as a face.
 
 ## Main results
 
-* `TauCeti.Toric.normalCone_hirzebruch`: the normal cone at a point is the cone of the fan indexed
-  by the facets through it.
-* `TauCeti.Toric.normalFan_hirzebruch`: the normal fan of the Hirzebruch trapezoid is the fan of
-  the Hirzebruch surface.
+* {forward}`TauCeti.Toric.normalCone_hirzebruch`: the normal cone at a point is the cone of the fan
+  indexed by the facets through it.
+* {forward}`TauCeti.Toric.normalFan_hirzebruch`: the normal fan of the Hirzebruch trapezoid is the
+  fan of the Hirzebruch surface.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Sections 1.1 and 1.5.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Graduate Studies in Mathematics 124,
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Graduate Studies in Mathematics 124,
   American Mathematical Society, 2011, Example 3.1.16 and Section 2.3.
 -/
 
@@ -54,8 +59,9 @@ namespace TauCeti.Toric
 
 variable {k : ℤ} {a b : ℝ}
 
-/-- For the standard basis of `ℤ²`, the ray generators of the fan of a Hirzebruch surface are the
-inward facet normals `(1, 0)`, `(0, 1)`, `(0, -1)`, `(-1, -k)` of the Hirzebruch trapezoid. -/
+/-- For the standard basis of $`\mathbb{Z}^2`, the ray generators of the fan of a Hirzebruch surface
+are the inward facet normals $`(1, 0)`, $`(0, 1)`, $`(0, -1)`, $`(-1, -k)` of the Hirzebruch
+trapezoid. -/
 theorem hirzebruchGenerator_basisFun (k : ℤ) :
     hirzebruchGenerator (Pi.basisFun ℤ (Fin 2)) k = hirzebruchNormal k := by
   ext j l
@@ -71,8 +77,9 @@ theorem normalCone_hirzebruch (x : StrongDual ℝ (Fin 2 → ℝ)) :
           (hirzebruchSupport a b) x) := by
   rw [normalCone_def, hirzebruchCone_def, hirzebruchGenerator_basisFun, image_image]
 
-/-- A set of facets of the Hirzebruch trapezoid containing neither of the pairs `{1, 2}` and
-`{0, 3}` of opposite edges passes through one of the four vertices. -/
+/-- A set of facets of the Hirzebruch trapezoid containing neither of the pairs
+{lean}`({1, 2} : Set (Fin 4))` and {lean}`({0, 3} : Set (Fin 4))` of opposite edges passes through
+one of the four vertices. -/
 private theorem exists_subset_activeSet_hirzebruch (hb : 0 < b) (ha : 0 < a) (hab : k * b < a)
     {S : Set (Fin 4)} (hS : HirzebruchAdmissible S) :
     ∃ x ∈ facetPolyhedron ((Int.castAddHom ℝ).compLeft (Fin 2)) (hirzebruchNormal k)
@@ -114,9 +121,10 @@ private theorem exists_subset_activeSet_hirzebruch (hb : 0 < b) (ha : 0 < a) (ha
     · exact absurd hj h₂
     · exact absurd hj h₃
 
-/-- **The normal fan of a Hirzebruch trapezoid.** For `0 < b`, `0 < a` and `k b < a`, the normal
-fan of the trapezoid `{0 ≤ x(e₁), 0 ≤ x(e₂) ≤ b, x(e₁) + k x(e₂) ≤ a}` in the lattice `ℤ²` is the
-fan of the Hirzebruch surface `H_k`, with rays `e₁`, `e₂`, `-e₂`, `-e₁ - k e₂`. -/
+/-- *The normal fan of a Hirzebruch trapezoid.* For $`0 < b`, $`0 < a` and $`k b < a`, the normal
+fan of the trapezoid $`\{0 \le x(e_1),\ 0 \le x(e_2) \le b,\ x(e_1) + k x(e_2) \le a\}` in the
+lattice $`\mathbb{Z}^2` is the fan of the Hirzebruch surface $`H_k`, with rays $`e_1`, $`e_2`,
+$`-e_2`, $`-e_1 - k e_2`. -/
 theorem normalFan_hirzebruch (hb : 0 < b) (ha : 0 < a) (hab : k * b < a) :
     (isDelzant_hirzebruch hb ha hab).normalFan (isIntegralLattice_intCast 2) =
       Fan.hirzebruch (Pi.basisFun ℤ (Fin 2)) k (isIntegralLattice_intCast 2) := by

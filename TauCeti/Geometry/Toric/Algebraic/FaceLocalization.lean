@@ -9,23 +9,26 @@ public import Mathlib.AlgebraicGeometry.OpenImmersion
 public import TauCeti.Algebra.MonoidAlgebra.Localization
 public import TauCeti.Geometry.Toric.Algebraic.AffineScheme
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face localizations of affine toric schemes
 
-A character `m` in the dual semigroup of a cone `σ` is nonnegative on `σ`, so it cuts out the face
-`σ ⊓ ker m` of `σ` (`PointedCone.isFaceOf_inf_ker`). The inclusion of that face into `σ` induces
-the restriction map from the coordinate ring of `σ` to the coordinate ring of the face. When `σ`
-is finitely generated, this map is the localization away from the monomial of `m`: the dual
-semigroup of the face is obtained from that of `σ` by adjoining `-m`
-(`TauCeti.Toric.dualSemigroup_inf_ker_eq_sup`). On spectra, the affine toric scheme of the face is
-therefore the basic open subscheme of the affine toric scheme of `σ` where the monomial of `m`
-does not vanish, and the induced morphism is an open immersion.
+A character $`m` in the dual semigroup of a cone $`\sigma` is nonnegative on $`\sigma`, so it cuts
+out the face $`\sigma \sqcap \ker m` of $`\sigma` ({name}`PointedCone.isFaceOf_inf_ker`). The
+inclusion of that face into $`\sigma` induces the restriction map from the coordinate ring of
+$`\sigma` to the coordinate ring of the face. When $`\sigma` is finitely generated, this map is the
+localization away from the monomial of $`m`: the dual semigroup of the face is obtained from that of
+$`\sigma` by adjoining $`-m` ({name}`TauCeti.Toric.dualSemigroup_inf_ker_eq_sup`). On spectra, the
+affine toric scheme of the face is therefore the basic open subscheme of the affine toric scheme of
+$`\sigma` where the monomial of $`m` does not vanish, and the induced morphism is an open immersion.
 
 Every face of a lattice-rational cone is cut out by such a character
-(`TauCeti.Toric.IsLatticeRational.exists_mem_dualSemigroup_inf_ker_eq`). Thus every face inclusion
-of a lattice-rational cone induces a localization at a single monomial and an open immersion of
-affine toric schemes.
+({name}`TauCeti.Toric.IsLatticeRational.exists_mem_dualSemigroup_inf_ker_eq`). Thus every face
+inclusion of a lattice-rational cone induces a localization at a single monomial and an open
+immersion of affine toric schemes.
 
 These open immersions are the maps along which the affine toric schemes of a fan are glued.
 The canonical face maps introduced here satisfy identity and composition laws, so successive
@@ -34,36 +37,37 @@ functoriality needed for the overlap and cocycle maps in fan gluing.
 
 ## Main declarations
 
-* `TauCeti.Toric.isLocalization_away_affineCoordinateRingMap_inf_ker`: the coordinate ring of the
-  face `σ ⊓ ker m` is the localization of the coordinate ring of `σ` away from the monomial of
-  `m`.
-* `TauCeti.Toric.isOpenImmersion_affineToricSchemeMap_inf_ker`: the affine toric scheme of the
-  face is an open subscheme of the affine toric scheme of `σ`.
-* `TauCeti.Toric.faceAffineCoordinateRingMap` and
-  `TauCeti.Toric.faceAffineToricSchemeMap`: the canonical restriction map and affine-scheme
+* {forward}`TauCeti.Toric.isLocalization_away_affineCoordinateRingMap_inf_ker`: the coordinate ring
+  of the face $`\sigma \sqcap \ker m` is the localization of the coordinate ring of $`\sigma` away
+  from the monomial of $`m`.
+* {forward}`TauCeti.Toric.isOpenImmersion_affineToricSchemeMap_inf_ker`: the affine toric scheme of
+  the face is an open subscheme of the affine toric scheme of $`\sigma`.
+* {forward}`TauCeti.Toric.faceAffineCoordinateRingMap` and
+  {forward}`TauCeti.Toric.faceAffineToricSchemeMap`: the canonical restriction map and affine-scheme
   morphism attached to a face inclusion, with identity and composition laws; and
-  `TauCeti.Toric.faceAffineToricSchemeMap_eq_affineToricSchemeMap`: the affine-scheme
+  {forward}`TauCeti.Toric.faceAffineToricSchemeMap_eq_affineToricSchemeMap`: the affine-scheme
   characterization of the canonical face morphism.
-* `TauCeti.Toric.IsLatticeRational.exists_isLocalization_away_faceAffineCoordinateRingMap` and
-  `TauCeti.Toric.IsLatticeRational.isOpenImmersion_faceAffineToricSchemeMap`: for a face `τ` of a
-  lattice-rational cone `σ`, the coordinate ring of `τ` is the localization of that of `σ` away
-  from a single monomial, and the affine toric scheme of `τ` is an open subscheme of that of `σ`.
-* `TauCeti.Toric.range_faceAffineToricSchemeMap` and
-  `TauCeti.Toric.IsLatticeRational.range_faceAffineToricSchemeMap_inf`: the image of the affine
-  toric scheme of a face is a basic open set; for faces of a lattice-rational cone the image of
-  their intersection is the intersection of their images.
-* `TauCeti.Toric.preimage_range_faceAffineToricSchemeMap_inf_ker`: the inverse image, under the
-  affine toric morphism of a cone map, of the open subscheme of the face cut out by a character is
-  the open subscheme of the face cut out by the pulled-back character.
-* `TauCeti.Toric.Fan.affineToricChart`, `TauCeti.Toric.Fan.affineToricOverlap`,
-  `TauCeti.Toric.Fan.affineToricOverlapLeft` and `TauCeti.Toric.Fan.affineToricOverlapRight`: the
-  affine toric charts of a fan and the two maps from their pairwise overlap; these maps are open
-  immersions for every fan.
+* {forward}`TauCeti.Toric.IsLatticeRational.exists_isLocalization_away_faceAffineCoordinateRingMap`
+  and {forward}`TauCeti.Toric.IsLatticeRational.isOpenImmersion_faceAffineToricSchemeMap`: for a
+  face $`\tau` of a lattice-rational cone $`\sigma`, the coordinate ring of $`\tau` is the
+  localization of that of $`\sigma` away from a single monomial, and the affine toric scheme of
+  $`\tau` is an open subscheme of that of $`\sigma`.
+* {forward}`TauCeti.Toric.range_faceAffineToricSchemeMap` and
+  {forward}`TauCeti.Toric.IsLatticeRational.range_faceAffineToricSchemeMap_inf`: the image of the
+  affine toric scheme of a face is a basic open set; for faces of a lattice-rational cone the image
+  of their intersection is the intersection of their images.
+* {forward}`TauCeti.Toric.preimage_range_faceAffineToricSchemeMap_inf_ker`: the inverse image, under
+  the affine toric morphism of a cone map, of the open subscheme of the face cut out by a character
+  is the open subscheme of the face cut out by the pulled-back character.
+* {forward}`TauCeti.Toric.Fan.affineToricChart`, {forward}`TauCeti.Toric.Fan.affineToricOverlap`,
+  {forward}`TauCeti.Toric.Fan.affineToricOverlapLeft` and
+  {forward}`TauCeti.Toric.Fan.affineToricOverlapRight`: the affine toric charts of a fan and the two
+  maps from their pairwise overlap; these maps are open immersions for every fan.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.3.
+* W. Fulton, _Introduction to Toric Varieties_, §1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.3.
 -/
 
 public section
@@ -81,8 +85,8 @@ variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N �
 
 variable {τ υ : PointedCone ℝ V}
 
-/-- A face inclusion `τ ≼ σ` induces the restriction map from the coordinate ring of `σ`
-to the coordinate ring of `τ`. -/
+/-- A face inclusion {lean}`τ.IsFaceOf σ` induces the restriction map from the coordinate ring of
+{lean}`σ` to the coordinate ring of {lean}`τ`. -/
 noncomputable def faceAffineCoordinateRingMap (hi : IsIntegralLattice i)
     (hτσ : τ.IsFaceOf σ) : affineCoordinateRing hi σ →ₐ[ℂ] affineCoordinateRing hi τ :=
   affineCoordinateRingMap hi hi (AddMonoidHom.id N) LinearMap.id (fun _ ↦ rfl)
@@ -171,9 +175,9 @@ theorem faceAffineToricSchemeMap_comp (hi : IsIntegralLattice i)
 
 /-! ### Localizations and open immersions -/
 
-/-- For a character `m` in the dual semigroup of a finitely generated cone `σ`, the restriction
-map from the coordinate ring of `σ` to that of the face `σ ⊓ ker m` is the localization away from
-the monomial of `m`. -/
+/-- For a character {lean}`m` in the dual semigroup of a finitely generated cone {lean}`σ`, the
+restriction map from the coordinate ring of {lean}`σ` to that of the face $`\sigma \sqcap \ker m` is
+the localization away from the monomial of {lean}`m`. -/
 theorem isLocalization_away_affineCoordinateRingMap_inf_ker (hi : IsIntegralLattice i)
     (hσ : σ.FG) (m : dualSemigroup hi σ) :
     letI := (affineCoordinateRingMap
@@ -215,8 +219,9 @@ theorem isLocalization_away_affineCoordinateRingMap_inf_ker (hi : IsIntegralLatt
     apply Subtype.ext
     simp [hf]
 
-/-- For a character `m` in the dual semigroup of a finitely generated cone `σ`, the morphism from
-the affine toric scheme of the face `σ ⊓ ker m` to that of `σ` is an open immersion. -/
+/-- For a character {lean}`m` in the dual semigroup of a finitely generated cone {lean}`σ`, the
+morphism from the affine toric scheme of the face $`\sigma \sqcap \ker m` to that of {lean}`σ` is an
+open immersion. -/
 theorem isOpenImmersion_affineToricSchemeMap_inf_ker {N : Type u} [AddCommGroup N]
     {i : N →+ V} (hi : IsIntegralLattice i) (hσ : σ.FG) (m : dualSemigroup hi σ) :
     IsOpenImmersion (affineToricSchemeMap
@@ -249,9 +254,9 @@ private theorem range_faceAffineToricSchemeMap_of_eq (hi : IsIntegralLattice i) 
   rw [faceAffineToricSchemeMap_def]
   exact PrimeSpectrum.localization_away_comap_range _ _
 
-/-- For a character `m` in the dual semigroup of a finitely generated cone `σ`, the image of the
-affine toric scheme of the face `σ ⊓ ker m` in that of `σ` is the basic open set where the
-monomial of `m` does not vanish. -/
+/-- For a character {lean}`m` in the dual semigroup of a finitely generated cone {lean}`σ`, the
+image of the affine toric scheme of the face $`\sigma \sqcap \ker m` in that of {lean}`σ` is the
+basic open set where the monomial of {lean}`m` does not vanish. -/
 theorem range_faceAffineToricSchemeMap (hi : IsIntegralLattice i) (hσ : σ.FG)
     (m : dualSemigroup hi σ) :
     Set.range (faceAffineToricSchemeMap hi
@@ -260,10 +265,10 @@ theorem range_faceAffineToricSchemeMap (hi : IsIntegralLattice i) (hσ : σ.FG)
         Set (PrimeSpectrum (affineCoordinateRing hi σ))) :=
   range_faceAffineToricSchemeMap_of_eq hi hσ _ m rfl
 
-/-- Let a compatible map of lattices carry a finitely generated cone `σ` into a finitely generated
-cone `ρ`, and let `m` be a character in the dual semigroup of `ρ`. The inverse image of the open
-subscheme of the face `ρ ⊓ ker m` is the open subscheme of the face of `σ` cut out by the
-pullback of `m`. -/
+/-- Let a compatible map of lattices carry a finitely generated cone {lean}`σ` into a finitely
+generated cone {lean}`ρ`, and let {lean}`m` be a character in the dual semigroup of {lean}`ρ`. The
+inverse image of the open subscheme of the face $`\rho \sqcap \ker m` is the open subscheme of the
+face of {lean}`σ` cut out by the pullback of {lean}`m`. -/
 theorem preimage_range_faceAffineToricSchemeMap_inf_ker {N N' : Type u} {V' : Type*}
     [AddCommGroup N] [AddCommGroup N'] [AddCommGroup V'] [Module ℝ V']
     {i : N →+ V} {i' : N' →+ V'} {ρ : PointedCone ℝ V'}
@@ -288,9 +293,9 @@ namespace IsLatticeRational
 
 variable {τ : PointedCone ℝ V}
 
-/-- For a face `τ` of a lattice-rational cone `σ`, the restriction map from the coordinate ring
-of `σ` to that of `τ` is the localization away from the monomial of a character in the dual
-semigroup of `σ`. -/
+/-- For a face {lean}`τ` of a lattice-rational cone {lean}`σ`, the restriction map from the
+coordinate ring of {lean}`σ` to that of {lean}`τ` is the localization away from the monomial of a
+character in the dual semigroup of {lean}`σ`. -/
 theorem exists_isLocalization_away_faceAffineCoordinateRingMap (hi : IsIntegralLattice i)
     (hσ : IsLatticeRational i σ) (hτ : τ.IsFaceOf σ) :
     ∃ m : dualSemigroup hi σ,
@@ -302,8 +307,8 @@ theorem exists_isLocalization_away_faceAffineCoordinateRingMap (hi : IsIntegralL
   rw [faceAffineCoordinateRingMap]
   exact isLocalization_away_affineCoordinateRingMap_inf_ker hi hσ.fg ⟨m, hm⟩
 
-/-- For a face `τ` of a lattice-rational cone `σ`, the morphism from the affine toric scheme of
-`τ` to that of `σ` is an open immersion. -/
+/-- For a face {lean}`τ` of a lattice-rational cone {lean}`σ`, the morphism from the affine toric
+scheme of {lean}`τ` to that of {lean}`σ` is an open immersion. -/
 theorem isOpenImmersion_faceAffineToricSchemeMap {N : Type u} [AddCommGroup N] {i : N →+ V}
     (hi : IsIntegralLattice i) (hσ : IsLatticeRational i σ) (hτ : τ.IsFaceOf σ) :
     IsOpenImmersion (faceAffineToricSchemeMap hi hτ) := by
@@ -312,9 +317,9 @@ theorem isOpenImmersion_faceAffineToricSchemeMap {N : Type u} [AddCommGroup N] {
   convert isOpenImmersion_affineToricSchemeMap_inf_ker hi hσ.fg ⟨m, hm⟩ using 1
   exact (affineToricSchemeMap_def ..).symm
 
-/-- For two faces `τ` and `υ` of a lattice-rational cone `σ`, the image of the affine toric
-scheme of `τ ⊓ υ` in that of `σ` is the intersection of the images of the affine toric schemes
-of `τ` and of `υ`. -/
+/-- For two faces {lean}`τ` and {lean}`υ` of a lattice-rational cone {lean}`σ`, the image of the
+affine toric scheme of $`\tau \sqcap \upsilon` in that of {lean}`σ` is the intersection of the
+images of the affine toric schemes of {lean}`τ` and of {lean}`υ`. -/
 theorem range_faceAffineToricSchemeMap_inf (hi : IsIntegralLattice i)
     (hσ : IsLatticeRational i σ) {υ : PointedCone ℝ V} (hτ : τ.IsFaceOf σ) (hυ : υ.IsFaceOf σ) :
     Set.range (faceAffineToricSchemeMap hi (hτ.inf_left hυ)) =
@@ -360,14 +365,16 @@ noncomputable def affineToricOverlapRight (σ τ : Φ.cones) :
   faceAffineToricSchemeMap Φ.lattice
     (Φ.inf_isFaceOf_right σ.property τ.property)
 
-/-- The left overlap leg is the face map of the inclusion `σ ⊓ τ ≼ σ`. -/
+/-- The left overlap leg is the face map of the inclusion
+{lean}`((σ : PointedCone ℝ V) ⊓ τ).IsFaceOf σ`. -/
 @[simp]
 theorem affineToricOverlapLeft_def (σ τ : Φ.cones) :
     Φ.affineToricOverlapLeft σ τ =
       faceAffineToricSchemeMap Φ.lattice (Φ.inf_isFaceOf_left σ.property τ.property) := by
   rw [affineToricOverlapLeft]
 
-/-- The right overlap leg is the face map of the inclusion `σ ⊓ τ ≼ τ`. -/
+/-- The right overlap leg is the face map of the inclusion
+{lean}`((σ : PointedCone ℝ V) ⊓ τ).IsFaceOf τ`. -/
 @[simp]
 theorem affineToricOverlapRight_def (σ τ : Φ.cones) :
     Φ.affineToricOverlapRight σ τ =

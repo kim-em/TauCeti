@@ -11,92 +11,105 @@ public import TauCeti.Geometry.Symplectic.Liouville.Radial.Basic
 public import TauCeti.Geometry.Toric.Delzant.Quotient.Symplectic
 
 import TauCeti.Geometry.Manifold.GroupAction.Quotient.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic class of a Delzant quotient by facet curvature classes
 
-Let `i : N →+ V` be an integral lattice and `(u, c)` the facet presentation of a Delzant polytope
-`Δ = {y | c_j ≤ ⟨y, u_j⟩}`, with level `Z ⊆ ℂ^ι`, kernel torus `N_Δ ⊆ (ℝ / 2πℤ)^ι` acting on `Z`
-through the rotations `z_j ↦ exp(-i θ_j) z_j`, Delzant quotient `M_Δ = Z / N_Δ`, projection
-`π : Z → M_Δ` and symplectic form `ω_Δ` (`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`),
-characterized by `π^* ω_Δ = i^* ω` for the standard form `ω` of `ℂ^ι`. This file computes the de
-Rham class of `ω_Δ` in terms of the facets:
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice and $`(u, c)` the
+facet presentation of a Delzant polytope $`\Delta = \{y \mid c_j \le \langle y, u_j \rangle\}`, with
+level $`Z \subseteq \mathbb{C}^{\iota}`, kernel torus
+$`N_{\Delta} \subseteq (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acting on $`Z` through the rotations
+$`z_j \mapsto \exp(-i \theta_j) z_j`, Delzant quotient $`M_{\Delta} = Z / N_{\Delta}`, projection
+$`\pi : Z \to M_{\Delta}` and symplectic form $`\omega_{\Delta}`
+({name}`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`), characterized by
+$`\pi^* \omega_{\Delta} = i^* \omega` for the standard form $`\omega` of $`\mathbb{C}^{\iota}`. This
+file computes the de Rham class of $`\omega_{\Delta}` in terms of the facets:
 
-`[ω_Δ] = -Σ_j c_j [F_j]`
+$`[\omega_{\Delta}] = -\Sigma_j c_j [F_j]`
 
-(`TauCeti.Toric.IsDelzant.deRhamCohomology_mk_delzantQuotientSymplecticForm`), where `F_j` is the
-curvature form of a connection of the `j`-th facet.
+({forward}`TauCeti.Toric.IsDelzant.deRhamCohomology_mk_delzantQuotientSymplecticForm`), where $`F_j`
+is the curvature form of a connection of the $`j`-th facet.
 
-* **Facet connection forms.** The kernel torus acts on the coordinate `z_j` through the facet
-  character `χ_j(θ) = exp(-i θ_j)`. A connection form of the facet `j`
-  (`TauCeti.Toric.IsDelzant.IsFacetConnectionForm`) is a one-form `a` on `Z`, invariant under
-  `N_Δ`, pairing the fundamental vector field `ξ_Z` of each `ξ` in the Lie algebra of `N_Δ` with
-  `-t_j`, where `t ∈ 𝔫 = ker β_ℝ` are the angle velocities of `ξ`
-  (`TauCeti.Toric.facetAngleVelocity`); this is the differential of
-  `χ_j` divided by `i`. Such forms exist
-  (`TauCeti.Toric.IsDelzant.exists_isFacetConnectionForm`): pair a connection form of the
-  principal `N_Δ`-bundle `Z → M_Δ` with the covector `ξ ↦ t_j`.
-* **Curvature forms.** For a facet connection form `a`, Cartan's formula shows that `da` kills the
-  orbit directions, so `da = π^* F` for a unique closed two-form `F` on `M_Δ`
-  (`IsFacetConnectionForm.existsUnique_mpullback_delzantQuotientMk_eq_mextDerivₗ`, in the
-  namespace `TauCeti.Toric.IsDelzant`).
-  Two connection forms of one facet differ by the pullback of a one-form `γ` on `M_Δ`, and their
-  curvature forms by `dγ`, so the class `[F_j]` does not depend on the connection
-  (`TauCeti.Toric.IsDelzant.IsFacetConnectionForm.deRhamCohomology_mk_eq`).
-* **The symplectic class.** On `ℂ^ι` the radial Liouville form `λ_z(v) = ω(z, v) / 2` satisfies
-  `dλ = ω` and is invariant under the rotations. On the level it pairs `ξ_Z` with
-  `-Σ_j t_j |z_j|² / 2 = Σ_j c_j t_j`, since the moment map `Σ_j t_j (|z_j|² / 2 + c_j)` of `t ∈ 𝔫`
-  vanishes on `Z`. So `λ + Σ_j c_j a_j` kills the orbit directions and descends to a one-form `γ`
-  on `M_Δ`, and comparing pullbacks along `π` gives
-  `ω_Δ = -Σ_j c_j F_j + dγ`
-  (`TauCeti.Toric.IsDelzant.exists_delzantQuotientSymplecticForm_eq_neg_sum_add_mextDerivₗ`).
-* **Linear relations.** For every linear functional `ℓ` on `V`, `Σ_j ℓ(i(u_j)) [F_j] = 0`
-  (`TauCeti.Toric.IsDelzant.sum_smul_deRhamCohomology_mk_eq_zero`), because the angle velocities
-  of the kernel torus satisfy `Σ_j t_j i(u_j) = 0`. These are the real forms of the linear
-  relations `Σ_j m(u_j) D_j = 0` between the integral facet classes
-  (`TauCeti.Toric.IsDelzant.sum_zsmul_facetClass_eq_zero`).
+* *Facet connection forms.* The kernel torus acts on the coordinate $`z_j` through the facet
+  character $`\chi_j(\theta) = \exp(-i \theta_j)`. A connection form of the facet $`j`
+  ({forward}`TauCeti.Toric.IsDelzant.IsFacetConnectionForm`) is a one-form $`a` on $`Z`, invariant
+  under $`N_{\Delta}`, pairing the fundamental vector field $`\xi_Z` of each $`\xi` in the Lie
+  algebra of $`N_{\Delta}` with $`-t_j`, where $`t \in \mathfrak{n} = \ker \beta_{\mathbb{R}}` are
+  the angle velocities of $`\xi` ({name}`TauCeti.Toric.facetAngleVelocity`); this is the
+  differential of $`\chi_j` divided by $`i`. Such forms exist
+  ({forward}`TauCeti.Toric.IsDelzant.exists_isFacetConnectionForm`): pair a connection form of the
+  principal $`N_{\Delta}`-bundle $`Z \to M_{\Delta}` with the covector $`\xi \mapsto t_j`.
+* *Curvature forms.* For a facet connection form $`a`, Cartan's formula shows that $`da` kills the
+  orbit directions, so $`da = \pi^* F` for a unique closed two-form $`F` on $`M_{\Delta}`
+  ({forward (full := TauCeti.Toric.IsDelzant.IsFacetConnectionForm.existsUnique_mpullback_delzantQuotientMk_eq_mextDerivₗ)}`IsFacetConnectionForm.existsUnique_mpullback_delzantQuotientMk_eq_mextDerivₗ`,
+  in the namespace {name}`TauCeti.Toric.IsDelzant`). Two connection forms of one facet differ by the
+  pullback of a one-form $`\gamma` on $`M_{\Delta}`, and their curvature forms by $`d\gamma`, so the
+  class $`[F_j]` does not depend on the connection
+  ({forward}`TauCeti.Toric.IsDelzant.IsFacetConnectionForm.deRhamCohomology_mk_eq`).
+* *The symplectic class.* On $`\mathbb{C}^{\iota}` the radial Liouville form
+  $`\lambda_z(v) = \omega(z, v) / 2` satisfies $`d\lambda = \omega` and is invariant under the
+  rotations. On the level it pairs $`\xi_Z` with $`-\Sigma_j t_j |z_j|^2 / 2 = \Sigma_j c_j t_j`,
+  since the moment map $`\Sigma_j t_j (|z_j|^2 / 2 + c_j)` of $`t \in \mathfrak{n}` vanishes on
+  $`Z`. So $`\lambda + \Sigma_j c_j a_j` kills the orbit directions and descends to a one-form
+  $`\gamma` on $`M_{\Delta}`, and comparing pullbacks along $`\pi` gives
+  $`\omega_{\Delta} = -\Sigma_j c_j F_j + d\gamma`
+  ({forward}`TauCeti.Toric.IsDelzant.exists_delzantQuotientSymplecticForm_eq_neg_sum_add_mextDerivₗ`).
+* *Linear relations.* For every linear functional $`\mathcal{l}` on $`V`,
+  $`\Sigma_j \mathcal{l}(i(u_j)) [F_j] = 0`
+  ({forward}`TauCeti.Toric.IsDelzant.sum_smul_deRhamCohomology_mk_eq_zero`), because the angle
+  velocities of the kernel torus satisfy $`\Sigma_j t_j i(u_j) = 0`. These are the real forms of the
+  linear relations $`\Sigma_j m(u_j) D_j = 0` between the integral facet classes
+  ({name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.FacetLine")}`TauCeti.Toric.IsDelzant.sum_zsmul_facetClass_eq_zero`).
 
 The argument is the Delzant-quotient, facet-by-facet case of
-`TauCeti.SmoothTwoForm.deRhamCohomology_mk_eq_of_mextDeriv_eq` and
-`TauCeti.SmoothTwoForm.exists_eq_add_mextDerivₗ_of_mextDeriv_eq`, which are stated for the orbit
-space `MulAction.orbitRel.Quotient`: an invariant primitive plus connection-type forms descends to
-a one-form `γ`, giving `ω = F + dγ` and then the class. The descent steps are the instances for
-`π : Z → M_Δ` of the descent lemmas along submersions whose fibres are orbits
-(`Manifold.IsSubmersion.existsUnique_mpullback_eq` and its companions), the general form of
-`ProperSMul.existsUnique_mpullback_quotientMk_eq`; the descent of `ω_Δ` itself is
-`TauCeti.Toric.IsDelzant.isBasic_mpullback_coe_delzantLevel`.
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ExactClass")}`TauCeti.SmoothTwoForm.deRhamCohomology_mk_eq_of_mextDeriv_eq`
+and
+{name (scope := "TauCeti.Geometry.Symplectic.Manifold.DuistermaatHeckman.ExactClass")}`TauCeti.SmoothTwoForm.exists_eq_add_mextDerivₗ_of_mextDeriv_eq`,
+which are stated for the orbit space {name}`MulAction.orbitRel.Quotient`: an invariant primitive
+plus connection-type forms descends to a one-form $`\gamma`, giving $`\omega = F + d\gamma` and then
+the class. The descent steps are the instances for $`\pi : Z \to M_{\Delta}` of the descent lemmas
+along submersions whose fibres are orbits ({name}`Manifold.IsSubmersion.existsUnique_mpullback_eq`
+and its companions), the general form of {name}`ProperSMul.existsUnique_mpullback_quotientMk_eq`;
+the descent of $`\omega_{\Delta}` itself is
+{name}`TauCeti.Toric.IsDelzant.isBasic_mpullback_coe_delzantLevel`.
 
-The form `F_j` is the curvature of the connection that `a` defines on the facet line
-`L_j = Z ×_{χ_j} ℂ`, whose first Chern class is the facet class `D_j`
-(`TauCeti.Toric.IsDelzant.facetClass`). Combined with the Chern–Weil comparison `[F_j] = 2π D_j`
-in real cohomology, which is not part of this file, the identity above is the formula
-`[ω_Δ] = -2π Σ_j c_j D_j` for the symplectic class of a symplectic toric manifold. For the
-interval `[0, a]`, with normals `±1` and support constants `0, -a`, it reads `[ω_Δ] = a [F_2]`,
-where the coordinate `z_2` vanishes at the single fixed point over the vertex `a`.
+The form $`F_j` is the curvature of the connection that $`a` defines on the facet line
+$`L_j = Z \times_{\chi_j} \mathbb{C}`, whose first Chern class is the facet class $`D_j`
+({name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.FacetLine")}`TauCeti.Toric.IsDelzant.facetClass`).
+Combined with the Chern–Weil comparison $`[F_j] = 2\pi D_j` in real cohomology, which is not part of
+this file, the identity above is the formula $`[\omega_{\Delta}] = -2\pi \Sigma_j c_j D_j` for the
+symplectic class of a symplectic toric manifold. For the interval $`[0, a]`, with normals $`\pm1`
+and support constants $`0, -a`, it reads $`[\omega_{\Delta}] = a [F_2]`, where the coordinate $`z_2`
+vanishes at the single fixed point over the vertex $`a`.
 
 ## Main definitions
 
-* `TauCeti.Toric.IsDelzant.IsFacetConnectionForm`: a connection form of a facet, on the level.
+* {forward}`TauCeti.Toric.IsDelzant.IsFacetConnectionForm`: a connection form of a facet, on the
+  level.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.exists_isFacetConnectionForm`: facet connection forms exist.
-* `TauCeti.Toric.IsDelzant.exists_delzantQuotientSymplecticForm_eq_neg_sum_add_mextDerivₗ`:
-  `ω_Δ = -Σ_j c_j F_j + dγ`.
-* `TauCeti.Toric.IsDelzant.deRhamCohomology_mk_delzantQuotientSymplecticForm`:
-  `[ω_Δ] = -Σ_j c_j [F_j]`.
-* `TauCeti.Toric.IsDelzant.IsFacetConnectionForm.deRhamCohomology_mk_eq`: the curvature class of
-  a facet does not depend on the connection.
-* `TauCeti.Toric.IsDelzant.sum_smul_deRhamCohomology_mk_eq_zero`: `Σ_j ℓ(i(u_j)) [F_j] = 0`.
+* {forward}`TauCeti.Toric.IsDelzant.exists_isFacetConnectionForm`: facet connection forms exist.
+* {forward}`TauCeti.Toric.IsDelzant.exists_delzantQuotientSymplecticForm_eq_neg_sum_add_mextDerivₗ`:
+  $`\omega_{\Delta} = -\Sigma_j c_j F_j + d\gamma`.
+* {forward}`TauCeti.Toric.IsDelzant.deRhamCohomology_mk_delzantQuotientSymplecticForm`:
+  $`[\omega_{\Delta}] = -\Sigma_j c_j [F_j]`.
+* {forward}`TauCeti.Toric.IsDelzant.IsFacetConnectionForm.deRhamCohomology_mk_eq`: the curvature
+  class of a facet does not depend on the connection.
+* {forward}`TauCeti.Toric.IsDelzant.sum_smul_deRhamCohomology_mk_eq_zero`:
+  $`\Sigma_j \mathcal{l}(i(u_j)) [F_j] = 0`.
 
 ## References
 
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1 and Appendix 2 (the symplectic class of a toric manifold from the
-  reduction of `ℂ^d`).
+  reduction of $`\mathbb{C}^d`).
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 29 and 30.
 -/
 
@@ -123,9 +136,9 @@ include hΔ hi
 
 /-! ### The projection onto the Delzant quotient -/
 
-/-- A two-form on `M_Δ` whose pullback along `π : Z → M_Δ` is exact is closed: the instance of
-`Manifold.IsSubmersion.isClosed_of_mpullback_eq_mextDerivₗ` for the atlases of the level and of
-the Delzant quotient, which are not global instances. -/
+/-- A two-form on $`M_{\Delta}` whose pullback along $`\pi : Z \to M_{\Delta}` is exact is closed:
+the instance of {name}`Manifold.IsSubmersion.isClosed_of_mpullback_eq_mextDerivₗ` for the atlases of
+the level and of the Delzant quotient, which are not global instances. -/
 theorem mem_closedForms_of_mpullback_delzantQuotientMk_eq_mextDerivₗ
     {α : letI := hΔ.delzantLevelChartedSpace hi
       haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -154,12 +167,14 @@ theorem mem_closedForms_of_mpullback_delzantQuotientMk_eq_mextDerivₗ
 
 /-! ### Facet connection forms -/
 
-/-- **Connection forms of a facet.** A one-form `a` on the level `Z` is a connection form for the
-facet `j` when it is invariant under the kernel torus `N_Δ` and pairs the fundamental vector field
-`ξ_Z` of each `ξ` in the Lie algebra of `N_Δ` with `-t_j`, where `t ∈ ℝ^ι` are the angle velocities
-of `ξ` in the torus `(ℝ / 2πℤ)^ι`. Since `N_Δ` acts on the coordinate `z_j` through the facet
-character `χ_j(θ) = exp(-i θ_j)`, whose differential is `-i t_j`, such forms correspond to the
-connections of the facet line `L_j = Z ×_{χ_j} ℂ`; that correspondence is not used here. -/
+/-- *Connection forms of a facet.* A one-form {lean}`a` on the level $`Z` is a connection form for
+the facet {lean}`j` when it is invariant under the kernel torus $`N_{\Delta}` and pairs the
+fundamental vector field $`\xi_Z` of each $`\xi` in the Lie algebra of $`N_{\Delta}` with $`-t_j`,
+where $`t \in \mathbb{R}^{\iota}` are the angle velocities of $`\xi` in the torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`. Since $`N_{\Delta}` acts on the coordinate $`z_j` through
+the facet character $`\chi_j(\theta) = \exp(-i \theta_j)`, whose differential is $`-i t_j`, such
+forms correspond to the connections of the facet line $`L_j = Z \times_{\chi_j} \mathbb{C}`; that
+correspondence is not used here. -/
 structure IsFacetConnectionForm (j : ι)
     (a : letI := hΔ.delzantLevelChartedSpace hi
       haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -172,7 +187,8 @@ structure IsFacetConnectionForm (j : ι)
     haveI := hΔ.contMDiffSMul_kernelTorus hi
     ∀ g : kernelTorus i u, SmoothForm.mpullback (fun z : delzantLevel i u c ↦ g • z)
       (ContMDiffSMul.contMDiff_const_smul (I := 𝓘(ℝ, kernelTorusLieAlgebra i u)) g) a = a
-  /-- A facet connection form pairs `ξ_Z` with minus the `j`-th angle velocity of `ξ`. -/
+  /-- A facet connection form pairs $`\xi_Z` with minus the {lean}`j`-th angle velocity of
+  {lean}`ξ`. -/
   apply_fundamentalVectorField : letI := hΔ.delzantLevelChartedSpace hi
     letI := (kernelTorusData i u hi).chartedSpace
     haveI := (kernelTorusData i u hi).lieGroup
@@ -181,9 +197,9 @@ structure IsFacetConnectionForm (j : ι)
       (I := 𝓘(ℝ, kernelTorusLieAlgebra i u)) (G := kernelTorus i u) ξ z] =
       -facetAngleVelocity u hi j ξ
 
-/-- **Facet connection forms exist.** Every facet has a connection form, for instance the pairing
-of the covector `ξ ↦ t_j` with a connection form of the principal `N_Δ`-bundle `Z → M_Δ`, read
-on `Z`. -/
+/-- *Facet connection forms exist.* Every facet has a connection form, for instance the pairing of
+the covector $`\xi \mapsto t_j` with a connection form of the principal $`N_{\Delta}`-bundle
+$`Z \to M_{\Delta}`, read on $`Z`. -/
 theorem exists_isFacetConnectionForm (j : ι) :
     letI := hΔ.delzantLevelChartedSpace hi
     haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -208,8 +224,9 @@ theorem exists_isFacetConnectionForm (j : ι) :
   exact ⟨a, fun g ↦ hinv g (Representation.mem_stabilizer.2 (by
     simp [coadjointRepresentation_eq_one])), fun z ξ ↦ ha z ξ⟩
 
-/-- **The curvature form of a facet connection.** For a connection form `a` of a facet, `da` is the
-pullback along `π : Z → M_Δ` of a unique two-form on `M_Δ`, the curvature form of `a`. -/
+/-- *The curvature form of a facet connection.* For a connection form {lean}`a` of a facet, $`da` is
+the pullback along $`\pi : Z \to M_{\Delta}` of a unique two-form on $`M_{\Delta}`, the curvature
+form of {lean}`a`. -/
 theorem IsFacetConnectionForm.existsUnique_mpullback_delzantQuotientMk_eq_mextDerivₗ {j : ι}
     {a : letI := hΔ.delzantLevelChartedSpace hi
       haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -241,9 +258,10 @@ theorem IsFacetConnectionForm.existsUnique_mpullback_delzantQuotientMk_eq_mextDe
 /-! ### The Liouville form of the level -/
 
 omit [FiniteDimensional ℝ V] hΔ hi in
-/-- On the level, the radial primitive `λ_z(v) = ω(z, v) / 2` of `ℂ^ι` pairs the generator of the
-rotations by the angles `t ∈ 𝔫` with `Σ_j c_j t_j`: it is `-Σ_j t_j |z_j|² / 2`, and the moment map
-`Σ_j t_j (|z_j|² / 2 + c_j)` vanishes on the level. -/
+/-- On the level, the radial primitive $`\lambda_z(v) = \omega(z, v) / 2` of $`\mathbb{C}^{\iota}`
+pairs the generator of the rotations by the angles $`t \in \mathfrak{n}` with $`\Sigma_j c_j t_j`:
+it is $`-\Sigma_j t_j |z_j|^2 / 2`, and the moment map $`\Sigma_j t_j (|z_j|^2 / 2 + c_j)` vanishes
+on the level. -/
 private theorem two_inv_mul_stdSymplecticForm_weightGenerator_neg (z : delzantLevel i u c)
     {t : ι → ℝ} (ht : t ∈ LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))) :
     2⁻¹ * stdSymplecticForm (z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι)
@@ -257,8 +275,8 @@ private theorem two_inv_mul_stdSymplecticForm_weightGenerator_neg (z : delzantLe
   simp only [Finset.mul_sum, ← Finset.sum_add_distrib, ← Finset.sum_sub_distrib, add_zero]
   exact Finset.sum_eq_zero fun j _ ↦ by ring
 
-/-- The Liouville form of the level is invariant under the kernel torus, which acts on `ℂ^ι` by
-rotations, linear symplectic maps. -/
+/-- The Liouville form of the level is invariant under the kernel torus, which acts on
+$`\mathbb{C}^{\iota}` by rotations, linear symplectic maps. -/
 private theorem mpullback_smul_mpullback_coe_radialPrimitive (g : kernelTorus i u) :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := (kernelTorusData i u hi).chartedSpace
@@ -279,8 +297,8 @@ private theorem mpullback_smul_mpullback_coe_radialPrimitive (g : kernelTorus i 
     R.contMDiff (funext fun z ↦ coe_kernelTorus_smul g z),
     stdSymplecticForm.mpullback_radialPrimitive R (stdSymplecticForm_torusRotation _)]
 
-/-- The Liouville form of the level pairs the fundamental vector field `ξ_Z` of the kernel torus
-with `Σ_j c_j t_j`, where `t` are the angle velocities of `ξ`. -/
+/-- The Liouville form of the level pairs the fundamental vector field $`\xi_Z` of the kernel torus
+with $`\Sigma_j c_j t_j`, where $`t` are the angle velocities of {lean}`ξ`. -/
 private theorem mpullback_coe_radialPrimitive_apply_fundamentalVectorField
     (z : delzantLevel i u c) (ξ : letI := (kernelTorusData i u hi).chartedSpace
       GroupLieAlgebra 𝓘(ℝ, kernelTorusLieAlgebra i u) (kernelTorus i u)) :
@@ -306,9 +324,10 @@ private theorem mpullback_coe_radialPrimitive_apply_fundamentalVectorField
 
 /-! ### The symplectic form by facet curvatures -/
 
-/-- **The symplectic form of the Delzant quotient by facet curvatures.** For connection forms
-`a_j` of the facets, with curvature forms `F_j` on `M_Δ`, `π^* F_j = d a_j`, the symplectic form
-of `M_Δ` is `ω_Δ = -Σ_j c_j F_j + dγ` for a one-form `γ` on `M_Δ`. -/
+/-- *The symplectic form of the Delzant quotient by facet curvatures.* For connection forms $`a_j`
+of the facets, with curvature forms $`F_j` on $`M_{\Delta}`, $`\pi^* F_j = d a_j`, the symplectic
+form of $`M_{\Delta}` is $`\omega_{\Delta} = -\Sigma_j c_j F_j + d\gamma` for a one-form $`\gamma`
+on $`M_{\Delta}`. -/
 theorem exists_delzantQuotientSymplecticForm_eq_neg_sum_add_mextDerivₗ
     {a : ι → letI := hΔ.delzantLevelChartedSpace hi
       haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -365,7 +384,7 @@ theorem exists_delzantQuotientSymplecticForm_eq_neg_sum_add_mextDerivₗ
 
 /-! ### The symplectic class by facet curvature classes -/
 
-/-- The class of minus a linear combination of closed two-forms on `M_Δ` is minus the linear
+/-- The class of minus a linear combination of closed two-forms on $`M_{\Delta}` is minus the linear
 combination of their classes. -/
 private theorem deRhamCohomology_mk_neg_sum_smul (r : ι → ℝ)
     {F : ι → letI := hΔ.delzantQuotientChartedSpace hi
@@ -395,9 +414,9 @@ private theorem deRhamCohomology_mk_neg_sum_smul (r : ι → ℝ)
   rw [h, map_neg, map_sum]
   simp only [map_smul]
 
-/-- **The symplectic class of the Delzant quotient by facet curvature classes.** In de Rham
-cohomology, `[ω_Δ] = -Σ_j c_j [F_j]` for the curvature forms `F_j` of any connection forms of the
-facets. -/
+/-- *The symplectic class of the Delzant quotient by facet curvature classes.* In de Rham
+cohomology, $`[\omega_{\Delta}] = -\Sigma_j c_j [F_j]` for the curvature forms $`F_j` of any
+connection forms of the facets. -/
 theorem deRhamCohomology_mk_delzantQuotientSymplecticForm
     {a : ι → letI := hΔ.delzantLevelChartedSpace hi
       haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -433,9 +452,9 @@ theorem deRhamCohomology_mk_delzantQuotientSymplecticForm
 
 /-! ### Independence of the connection and linear relations -/
 
-/-- **The curvature class does not depend on the connection.** For two connection forms `a`, `a'`
-of the same facet, with curvature forms `F`, `F'`, the difference `a' - a` is the pullback of a
-one-form `γ` on `M_Δ`, and `F' = F + dγ`. -/
+/-- *The curvature class does not depend on the connection.* For two connection forms {lean}`a`,
+{lean}`a'` of the same facet, with curvature forms {lean}`F`, {lean}`F'`, the difference $`a' - a`
+is the pullback of a one-form $`\gamma` on $`M_{\Delta}`, and $`F' = F + d\gamma`. -/
 theorem IsFacetConnectionForm.exists_mpullback_eq_sub_and_eq_add_mextDerivₗ {j : ι}
     {a a' : letI := hΔ.delzantLevelChartedSpace hi
       haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -484,9 +503,9 @@ theorem IsFacetConnectionForm.exists_mpullback_eq_sub_and_eq_add_mextDerivₗ {j
     ha.mpullback_smul ha'.mpullback_smul (fun z ξ ↦ ha.apply_fundamentalVectorField z ξ)
     (fun z ξ ↦ ha'.apply_fundamentalVectorField z ξ) hF hF'
 
-/-- **Linear relations between the facet curvature forms.** For connection forms `a_j` of the
-facets with curvature forms `F_j` and every linear functional `ℓ` on `V`, the form
-`Σ_j ℓ(i(u_j)) F_j` is exact. -/
+/-- *Linear relations between the facet curvature forms.* For connection forms $`a_j` of the
+facets with curvature forms $`F_j` and every linear functional {lean}`ℓ` on {lean}`V`, the form
+$`\Sigma_j \mathcal{l}(i(u_j)) F_j` is exact. -/
 theorem exists_sum_smul_eq_mextDerivₗ (ℓ : Module.Dual ℝ V)
     {a : ι → letI := hΔ.delzantLevelChartedSpace hi
       haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -541,8 +560,8 @@ theorem exists_sum_smul_eq_mextDerivₗ (ℓ : Module.Dual ℝ V)
     (by simp only [map_sum, map_smul, hF])
   exact ⟨b, by rw [hb, zero_add]⟩
 
-/-- **Linear relations between the facet curvature classes.** For every linear functional `ℓ` on
-`V`, `Σ_j ℓ(i(u_j)) [F_j] = 0` in de Rham cohomology. -/
+/-- *Linear relations between the facet curvature classes.* For every linear functional {lean}`ℓ` on
+{lean}`V`, $`\Sigma_j \mathcal{l}(i(u_j)) [F_j] = 0` in de Rham cohomology. -/
 theorem sum_smul_deRhamCohomology_mk_eq_zero (ℓ : Module.Dual ℝ V)
     {a : ι → letI := hΔ.delzantLevelChartedSpace hi
       haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -571,7 +590,7 @@ theorem sum_smul_deRhamCohomology_mk_eq_zero (ℓ : Module.Dual ℝ V)
   simp only [hb, exactForms_succ]
   exact neg_mem (LinearMap.mem_range_self _ b)
 
-/-- **The curvature class does not depend on the connection**: two connection forms of the same
+/-- *The curvature class does not depend on the connection*: two connection forms of the same
 facet have curvature forms with the same de Rham class. -/
 theorem IsFacetConnectionForm.deRhamCohomology_mk_eq {j : ι}
     {a a' : letI := hΔ.delzantLevelChartedSpace hi

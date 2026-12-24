@@ -8,59 +8,64 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Regular
 public import TauCeti.Geometry.Toric.Analytic.Fan.DenseTorus
 public import TauCeti.Geometry.Toric.Analytic.Fan.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of the analytic realization of a regular fan
 
 A nonempty regular fan has compact analytic realization exactly when it is complete, that is,
-when its cones cover the ambient real vector space `V`.
+when its cones cover the ambient real vector space $`V`.
 
-Both directions read the absolute values of characters on the dense torus. For a torus point `t`,
-the numbers `-log ‖t m‖` are additive in the character `m`, so they are the values at a single
-point `w` of `V` of the real extensions of the characters
-(`TauCeti.Toric.IsIntegralLattice.exists_realCharacter_apply_eq`). When `w` lies in a cone `σ`,
-every character of the dual semigroup of `σ` has absolute value at most `1` at `t`, so `t` lies in
-the image of the compact part of the chart of `σ` where all monomials are bounded by `1`
-(`TauCeti.Toric.isCompact_setOf_forall_norm_apply_single_le_one`). For a complete fan these
-finitely many compact sets cover the dense torus, and hence its closure, the whole realization.
+Both directions read the absolute values of characters on the dense torus. For a torus point $`t`,
+the numbers $`-\log \|t m\|` are additive in the character $`m`, so they are the values at a single
+point $`w` of $`V` of the real extensions of the characters
+({name}`TauCeti.Toric.IsIntegralLattice.exists_realCharacter_apply_eq`). When $`w` lies in a cone
+$`\sigma`, every character of the dual semigroup of $`\sigma` has absolute value at most $`1` at
+$`t`, so $`t` lies in the image of the compact part of the chart of $`\sigma` where all monomials
+are bounded by $`1` ({name}`TauCeti.Toric.isCompact_setOf_forall_norm_apply_single_le_one`). For a
+complete fan these finitely many compact sets cover the dense torus, and hence its closure, the
+whole realization.
 
-Conversely, given `w` in `V`, the torus points `t k` with `‖t k m‖ = exp (-k ⟨m, w⟩)` have a
-cluster point in a compact realization, which lies in the chart of some cone `σ`. Near that
-point every character of the dual semigroup of `σ` is bounded, which forces `0 ≤ ⟨m, w⟩` for
-each of them, and a regular cone is cut out by its dual semigroup
-(`TauCeti.Toric.IsRegularCone.mem_iff_forall_realCharacter_nonneg`), so `w ∈ σ`.
+Conversely, given $`w` in $`V`, the torus points $`t(k)` with
+$`\|t k m\| = \exp (-k \langle m, w\rangle)` have a cluster point in a compact realization, which
+lies in the chart of some cone $`\sigma`. Near that point every character of the dual semigroup of
+$`\sigma` is bounded, which forces $`0 \le \langle m, w\rangle` for each of them, and a regular cone
+is cut out by its dual semigroup
+({name}`TauCeti.Toric.IsRegularCone.mem_iff_forall_realCharacter_nonneg`), so $`w \in \sigma`.
 
 The converse needs the fan to be nonempty: the realization of the empty fan is empty, hence
 compact, but the empty fan is not complete.
 
 ## Main declarations
 
-* `TauCeti.Toric.IsIntegralLattice.exists_complexTorus_norm_eq`: for every `v` in `V`, a torus
-  point at which every character `m` has absolute value `exp (-⟨m, v⟩)`.
-* `TauCeti.Toric.IsIntegralLattice.exists_realCharacter_apply_eq_neg_log_norm`: for every torus
-  point `t`, a point of `V` at which every character `m` takes the value `-log ‖t m‖`.
-* `TauCeti.Toric.Fan.isCompact_image_analyticAffineChartι_setOf_forall_norm_apply_single_le_one`:
-  the part of a chart where every monomial has absolute value at most `1` is compact, and
-  `TauCeti.Toric.Fan.isCompact_image_analyticAffineChartι_setOf_forall_norm_apply_single_toFun_le`:
+* {forward}`TauCeti.Toric.IsIntegralLattice.exists_complexTorus_norm_eq`: for every $`v` in $`V`, a
+  torus point at which every character $`m` has absolute value $`\exp (-\langle m, v\rangle)`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.exists_realCharacter_apply_eq_neg_log_norm`: for every
+  torus point $`t`, a point of $`V` at which every character $`m` takes the value $`-\log \|t m\|`.
+* {forward}`TauCeti.Toric.Fan.isCompact_image_analyticAffineChartι_setOf_forall_norm_apply_single_le_one`:
+  the part of a chart where every monomial has absolute value at most $`1` is compact, and
+  {forward}`TauCeti.Toric.Fan.isCompact_image_analyticAffineChartι_setOf_forall_norm_apply_single_toFun_le`:
   so is the part where the monomials of a generating family are bounded by any constant, and
-  `TauCeti.Toric.Fan.isOpen_image_analyticAffineChartι_setOf_forall_norm_apply_single_toFun_lt`:
+  {forward}`TauCeti.Toric.Fan.isOpen_image_analyticAffineChartι_setOf_forall_norm_apply_single_toFun_lt`:
   the part where they are strictly bounded is open.
-* `TauCeti.Toric.Fan.mem_of_mapClusterPt_analyticTorusι`: if the torus points along the ray
-  through `w` cluster at a point of the chart of a cone `σ`, then `w ∈ σ`.
-* `TauCeti.Toric.Fan.compactSpace_analyticRealization_of_isComplete`: the realization of a
+* {forward}`TauCeti.Toric.Fan.mem_of_mapClusterPt_analyticTorusι`: if the torus points along the ray
+  through $`w` cluster at a point of the chart of a cone $`\sigma`, then $`w \in \sigma`.
+* {forward}`TauCeti.Toric.Fan.compactSpace_analyticRealization_of_isComplete`: the realization of a
   complete regular fan is compact.
-* `TauCeti.Toric.Fan.isComplete_of_compactSpace_analyticRealization`: a nonempty regular fan with
-  compact realization is complete.
-* `TauCeti.Toric.Fan.compactSpace_analyticRealization_iff_isComplete`: the two conditions are
-  equivalent for a nonempty regular fan.
-* `TauCeti.Toric.Fan.compactSpace_analyticRealization_iff_isEmpty_or_isComplete`: without the
-  nonemptiness hypothesis, the realization is compact exactly when the fan has no cones or is
+* {forward}`TauCeti.Toric.Fan.isComplete_of_compactSpace_analyticRealization`: a nonempty regular
+  fan with compact realization is complete.
+* {forward}`TauCeti.Toric.Fan.compactSpace_analyticRealization_iff_isComplete`: the two conditions
+  are equivalent for a nonempty regular fan.
+* {forward}`TauCeti.Toric.Fan.compactSpace_analyticRealization_iff_isEmpty_or_isComplete`: without
+  the nonemptiness hypothesis, the realization is compact exactly when the fan has no cones or is
   complete.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.4.
 -/
 
 public section
@@ -74,8 +79,8 @@ universe u
 variable {N V : Type u} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} (Φ : Fan i) (hΦ : Φ.IsRegular)
 
-/-- For every point `v` of `V` there is a torus point at which every integral character `m` has
-absolute value `exp (-⟨m, v⟩)`. -/
+/-- For every point {lean}`v` of {lean}`V` there is a torus point at which every integral character
+$`m` has absolute value $`\exp (-\langle m, v\rangle)`. -/
 theorem _root_.TauCeti.Toric.IsIntegralLattice.exists_complexTorus_norm_eq
     (h : IsIntegralLattice i) (v : V) :
     ∃ t : ComplexTorus N, ∀ m, ‖((t m : ℂˣ) : ℂ)‖ = Real.exp (-h.realCharacter m v) := by
@@ -90,8 +95,8 @@ theorem _root_.TauCeti.Toric.IsIntegralLattice.exists_complexTorus_norm_eq
               ring }, fun m ↦ ?_⟩
   simp [Complex.norm_exp]
 
-/-- Conversely, every torus point `t` has a point `w` of `V` at which every integral character
-`m` takes the value `-log ‖t m‖`. -/
+/-- Conversely, every torus point {lean}`t` has a point $`w` of {lean}`V` at which every integral
+character $`m` takes the value $`-\log \|t m\|`. -/
 theorem _root_.TauCeti.Toric.IsIntegralLattice.exists_realCharacter_apply_eq_neg_log_norm
     (h : IsIntegralLattice i) (t : ComplexTorus N) :
     ∃ w : V, ∀ m, h.realCharacter m w = -Real.log ‖((t m : ℂˣ) : ℂ)‖ :=
@@ -103,8 +108,8 @@ theorem _root_.TauCeti.Toric.IsIntegralLattice.exists_realCharacter_apply_eq_neg
           Real.log_mul (norm_ne_zero_iff.2 (t a).ne_zero) (norm_ne_zero_iff.2 (t b).ne_zero)]
         ring }
 
-/-- The part of the chart of a cone `σ` where every monomial has absolute value at most `1` is a
-compact subset of the realization. -/
+/-- The part of the chart of a cone {lean}`σ` where every monomial has absolute value at most $`1`
+is a compact subset of the realization. -/
 theorem isCompact_image_analyticAffineChartι_setOf_forall_norm_apply_single_le_one
     (σ : Φ.cones) :
     IsCompact (Φ.analyticAffineChartι hΦ σ ''
@@ -116,9 +121,9 @@ theorem isCompact_image_analyticAffineChartι_setOf_forall_norm_apply_single_le_
   exact @IsCompact.image _ _ (Φ.analyticAffineChart σ).str _ _ _ h
     (Φ.analyticAffineChartι hΦ σ).hom.continuous
 
-/-- For a finite generating family `g` of the dual semigroup of a cone `σ`, the part of the chart
-of `σ` where the monomials of `g` have absolute value at most `R` is a compact subset of the
-realization. -/
+/-- For a finite generating family {lean}`g` of the dual semigroup of a cone {lean}`σ`, the part of
+the chart of {lean}`σ` where the monomials of {lean}`g` have absolute value at most {lean}`R` is a
+compact subset of the realization. -/
 theorem isCompact_image_analyticAffineChartι_setOf_forall_norm_apply_single_toFun_le
     (σ : Φ.cones) {r : ℕ} (g : AddGeneratingFamily (dualSemigroup Φ.lattice σ.val) r) (R : ℝ) :
     IsCompact (Φ.analyticAffineChartι hΦ σ ''
@@ -130,8 +135,9 @@ theorem isCompact_image_analyticAffineChartι_setOf_forall_norm_apply_single_toF
   exact @IsCompact.image _ _ (Φ.analyticAffineChart σ).str _ _ _ h
     (Φ.analyticAffineChartι hΦ σ).hom.continuous
 
-/-- For a finite generating family `g` of the dual semigroup of a cone `σ`, the part of the chart
-of `σ` where the monomials of `g` have absolute value less than `R` is open in the realization. -/
+/-- For a finite generating family {lean}`g` of the dual semigroup of a cone {lean}`σ`, the part of
+the chart of {lean}`σ` where the monomials of {lean}`g` have absolute value less than {lean}`R` is
+open in the realization. -/
 theorem isOpen_image_analyticAffineChartι_setOf_forall_norm_apply_single_toFun_lt
     (σ : Φ.cones) {r : ℕ} (g : AddGeneratingFamily (dualSemigroup Φ.lattice σ.val) r) (R : ℝ) :
     IsOpen (Φ.analyticAffineChartι hΦ σ ''
@@ -147,9 +153,9 @@ theorem isOpen_image_analyticAffineChartι_setOf_forall_norm_apply_single_toFun_
   rw [← Φ.analyticAffineChart_str_eq σ g] at h
   exact (Φ.isOpenEmbedding_analyticAffineChartι hΦ σ).isOpenMap _ h
 
-/-- A torus point at which every character of the dual semigroup of a cone `σ` has absolute value
-at most `1` lies in the part of the chart of `σ` where every monomial has absolute value at
-most `1`. -/
+/-- A torus point at which every character of the dual semigroup of a cone {lean}`σ` has absolute
+value at most $`1` lies in the part of the chart of {lean}`σ` where every monomial has absolute
+value at most $`1`. -/
 theorem analyticTorusι_mem_image_setOf_forall_norm_apply_single_le_one
     (hΦ0 : Nonempty Φ.cones) {σ : Φ.cones} {t : ComplexTorus N}
     (ht : ∀ m : dualSemigroup Φ.lattice σ.val, ‖((t m : ℂˣ) : ℂ)‖ ≤ 1) :
@@ -161,7 +167,7 @@ theorem analyticTorusι_mem_image_setOf_forall_norm_apply_single_le_one
   exact ht s
 
 /-- For a complete fan, every point of the dense torus lies in the chart of some cone at a point
-where every monomial has absolute value at most `1`. -/
+where every monomial has absolute value at most $`1`. -/
 private theorem analyticTorusι_mem_iUnion_image (hc : Φ.IsComplete) (hΦ0 : Nonempty Φ.cones)
     (t : ComplexTorus N) :
     Φ.analyticTorusι hΦ hΦ0 t ∈ ⋃ σ : Φ.cones, Φ.analyticAffineChartι hΦ σ ''
@@ -197,8 +203,8 @@ theorem compactSpace_analyticRealization_of_isComplete (hc : Φ.IsComplete) :
   exact closure_minimal (range_subset_iff.2 (Φ.analyticTorusι_mem_iUnion_image hΦ hc hΦ0))
     (isCompact_iUnion hK).isClosed
 
-/-- If a point of the chart of a cone `σ` is a cluster point of a family of torus points, then
-each character of the dual semigroup of `σ` is frequently bounded on that family. -/
+/-- If a point of the chart of a cone {lean}`σ` is a cluster point of a family of torus points, then
+each character of the dual semigroup of {lean}`σ` is frequently bounded on that family. -/
 private theorem exists_frequently_norm_lt_of_mapClusterPt (hΦ0 : Nonempty Φ.cones)
     {ι : Type*} {l : Filter ι} {t : ι → ComplexTorus N} {σ : Φ.cones}
     {y : (Φ.analyticAffineChartDiagram).obj σ}
@@ -229,8 +235,9 @@ private theorem exists_frequently_norm_lt_of_mapClusterPt (hΦ0 : Nonempty Φ.co
   rwa [AffineSemigroupComplexPoint.ambient_smul_apply_single, default_apply_single,
     mul_one] at hz'
 
-/-- Let `t k` be torus points at which every integral character `m` has absolute value
-`exp (-k ⟨m, w⟩)`. If they cluster at a point of the chart of a cone `σ`, then `w ∈ σ`. -/
+/-- Let $`t(k)` be torus points at which every integral character $`m` has absolute value
+$`\exp (-k \langle m, w\rangle)`. If they cluster at a point of the chart of a cone {lean}`σ`, then
+$`w \in \sigma`. -/
 theorem mem_of_mapClusterPt_analyticTorusι (hΦ0 : Nonempty Φ.cones) {w : V}
     {t : ℕ → ComplexTorus N}
     (ht : ∀ (k : ℕ) m, ‖((t k m : ℂˣ) : ℂ)‖ = Real.exp (-Φ.lattice.realCharacter m ((k : ℝ) • w)))
@@ -269,17 +276,17 @@ theorem isComplete_of_compactSpace_analyticRealization (hΦ0 : Nonempty Φ.cones
 /-- A nonempty regular fan has compact analytic realization exactly when it is complete. The
 nonemptiness hypothesis is necessary: the realization of the empty fan is empty, hence compact,
 while the empty fan is not complete. See
-`TauCeti.Toric.Fan.compactSpace_analyticRealization_iff_isEmpty_or_isComplete` for the form
+{forward}`TauCeti.Toric.Fan.compactSpace_analyticRealization_iff_isEmpty_or_isComplete` for the form
 without it. -/
 theorem compactSpace_analyticRealization_iff_isComplete (hΦ0 : Nonempty Φ.cones) :
     CompactSpace (Φ.analyticRealization hΦ) ↔ Φ.IsComplete :=
   ⟨fun _ ↦ Φ.isComplete_of_compactSpace_analyticRealization hΦ hΦ0,
     Φ.compactSpace_analyticRealization_of_isComplete hΦ⟩
 
-/-- A regular fan has compact analytic realization exactly when it has no cones or is complete.
-The two cases are exclusive, since a complete fan is nonempty
-(`TauCeti.Toric.Fan.IsComplete.nonempty_cones`): fans with no cones, such as the empty subfan of
-any fan, are exactly the fans with compact realization that are not complete. -/
+/-- A regular fan has compact analytic realization exactly when it has no cones or is complete. The
+two cases are exclusive, since a complete fan is nonempty
+({name}`TauCeti.Toric.Fan.IsComplete.nonempty_cones`): fans with no cones, such as the empty subfan
+of any fan, are exactly the fans with compact realization that are not complete. -/
 theorem compactSpace_analyticRealization_iff_isEmpty_or_isComplete :
     CompactSpace (Φ.analyticRealization hΦ) ↔ IsEmpty Φ.cones ∨ Φ.IsComplete := by
   rcases isEmpty_or_nonempty Φ.cones with hΦ0 | hΦ0

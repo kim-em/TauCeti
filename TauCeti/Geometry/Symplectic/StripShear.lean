@@ -8,23 +8,28 @@ module
 public import Mathlib.LinearAlgebra.Transvection.Basic
 public import Mathlib.Topology.Algebra.Module.Determinant
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The shear of the strip with twist `c`
+# The shear of the strip with twist $`c`
 
-Let `R_c(x, y) = (x + c y, y)` be the shear of the plane `ℝ × ℝ` with twist `c`
-(`TauCeti.stripShear c`), the transvection `p ↦ p + p.2 • (c, 0)` of Mathlib's
-`LinearEquiv.transvection` (`TauCeti.toLinearEquiv_stripShear`). For `c > 0` it is a positive
-twist map: writing `X` for the first component of a map, `R_c` has `∂ₓ X = 1 > 0` and
-`∂_y X = c > 0`. Its inverse is `R_(-c)` (`TauCeti.stripShear_symm`), shears compose by adding
-their twists (`TauCeti.stripShear_trans_stripShear`), and `R_c` has determinant `1`
-(`TauCeti.det_stripShear`). It fixes the line `y = 0` pointwise, maps the line `y = 1` into
-itself, and commutes with the deck translation `(x, y) ↦ (x + 1, y)` of the strip `ℝ × [0, 1]`
-over the closed annulus (`TauCeti.stripShear_add_fst`).
+Let $`R_c(x, y) = (x + c y, y)` be the shear of the plane $`\mathbb{R} \times \mathbb{R}` with twist
+$`c` ({forward_lean}`TauCeti.stripShear c`), the transvection $`p \mapsto p + p_2 \cdot (c, 0)` of
+Mathlib's {name}`LinearEquiv.transvection` ({forward}`TauCeti.toLinearEquiv_stripShear`). For
+$`c > 0` it is a positive twist map: writing $`X` for the first component of a map, $`R_c` has
+$`\partial_x X = 1 > 0` and $`\partial_y X = c > 0`. Its inverse is $`R_{-c}`
+({forward}`TauCeti.stripShear_symm`), shears compose by adding their twists
+({forward}`TauCeti.stripShear_trans_stripShear`), and $`R_c` has determinant $`1`
+({forward}`TauCeti.det_stripShear`). It fixes the line $`y = 0` pointwise, maps the line $`y = 1`
+into itself, and commutes with the deck translation $`(x, y) \mapsto (x + 1, y)` of the strip
+$`\mathbb{R} \times [0, 1]` over the closed annulus ({forward}`TauCeti.stripShear_add_fst`).
 
 ## Main definitions
 
-* `TauCeti.stripShear c`: the shear `(x, y) ↦ (x + c y, y)` as a continuous linear equivalence.
+* {forward_lean}`TauCeti.stripShear c`: the shear $`(x, y) \mapsto (x + c y, y)` as a continuous
+  linear equivalence.
 -/
 
 public section
@@ -33,13 +38,14 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The **shear** `R_c(x, y) = (x + c y, y)` of the plane `ℝ × ℝ`, with twist `c`: the
-transvection `p ↦ p + p.2 • (c, 0)`. -/
+/-- The *shear* $`R_c(x, y) = (x + c y, y)` of the plane $`\mathbb{R} \times \mathbb{R}`, with twist
+{lean}`c`: the transvection {lean}`fun p : ℝ × ℝ => p + p.2 • ((c, 0) : ℝ × ℝ)`. -/
 def stripShear (c : ℝ) : (ℝ × ℝ) ≃L[ℝ] ℝ × ℝ :=
   (LinearEquiv.transvection (f := LinearMap.snd ℝ ℝ ℝ) (v := (c, (0 : ℝ)))
     (LinearMap.snd_apply _ _ _ _)).toContinuousLinearEquiv
 
-/-- The shear with twist `c` is Mathlib's transvection `p ↦ p + p.2 • (c, 0)`. -/
+/-- The shear with twist {lean}`c` is Mathlib's transvection
+{lean}`fun p : ℝ × ℝ => p + p.2 • ((c, 0) : ℝ × ℝ)`. -/
 theorem toLinearEquiv_stripShear (c : ℝ) :
     (stripShear c).toLinearEquiv = LinearEquiv.transvection (f := LinearMap.snd ℝ ℝ ℝ)
       (v := (c, (0 : ℝ))) (LinearMap.snd_apply _ _ _ _) :=
@@ -49,7 +55,7 @@ theorem toLinearEquiv_stripShear (c : ℝ) :
 theorem stripShear_apply (c : ℝ) (p : ℝ × ℝ) : stripShear c p = (p.1 + c * p.2, p.2) := by
   simp [stripShear, LinearMap.transvection.apply, Prod.ext_iff, mul_comm]
 
-/-- The inverse of the shear with twist `c` is the shear with twist `-c`. -/
+/-- The inverse of the shear with twist {lean}`c` is the shear with twist $`-c`. -/
 theorem stripShear_symm (c : ℝ) : (stripShear c).symm = stripShear (-c) := by
   apply ContinuousLinearEquiv.toLinearEquiv_injective
   rw [ContinuousLinearEquiv.toLinearEquiv_symm, toLinearEquiv_stripShear, toLinearEquiv_stripShear,
@@ -78,7 +84,7 @@ theorem stripShear_zero : stripShear 0 = ContinuousLinearEquiv.refl ℝ (ℝ × 
   rw [toLinearEquiv_stripShear]
   exact LinearEquiv.transvection.of_right_eq_zero (LinearMap.snd ℝ ℝ ℝ)
 
-/-- The shear preserves area: like every transvection, it has determinant `1`. -/
+/-- The shear preserves area: like every transvection, it has determinant $`1`. -/
 @[simp]
 theorem det_stripShear (c : ℝ) : (stripShear c : ℝ × ℝ →L[ℝ] ℝ × ℝ).det = 1 := by
   -- Both coercions of `stripShear c` to a linear map agree pointwise.
@@ -88,8 +94,8 @@ theorem det_stripShear (c : ℝ) : (stripShear c : ℝ × ℝ →L[ℝ] ℝ × �
   rw [ContinuousLinearMap.det, h, toLinearEquiv_stripShear, ← LinearEquiv.coe_det,
     LinearEquiv.transvection.det_eq_one, Units.val_one]
 
-/-- The shear commutes with the horizontal translations `(x, y) ↦ (x + a, y)`, in particular with
-the deck translation of the strip. -/
+/-- The shear commutes with the horizontal translations $`(x, y) \mapsto (x + a, y)`, in particular
+with the deck translation of the strip. -/
 theorem stripShear_add_fst (c a : ℝ) (p : ℝ × ℝ) :
     stripShear c (p + (a, 0)) = stripShear c p + (a, 0) := by
   ext <;> simp only [stripShear_apply, Prod.fst_add, Prod.snd_add, add_zero]; ring

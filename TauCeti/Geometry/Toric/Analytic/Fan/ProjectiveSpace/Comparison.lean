@@ -9,32 +9,35 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.ProjectiveSpace.Transition
 public import TauCeti.Topology.ComplexProjectiveSpace.Charts
 import TauCeti.Geometry.Toric.Analytic.Fan.Topology
 public import Mathlib.Analysis.Normed.Module.Normalize
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toric projective space and the sphere quotient
 
 The analytic realization of the standard projective-space fan is homeomorphic to complex
 projective space, modelled by the circle quotient of the unit sphere. The comparison sends
-the chart normalized at `k` to its homogeneous-coordinate vector. Conversely, a unit vector
-whose `k`th coordinate is nonzero gives the affine ratios `X_j / X_k`. These formulas hold
+the chart normalized at $`k` to its homogeneous-coordinate vector. Conversely, a unit vector
+whose $`k`th coordinate is nonzero gives the affine ratios $`X_j / X_k`. These formulas hold
 also on coordinate hyperplanes and in dimension zero.
 
 The comparison uses the affine homogeneous-coordinate charts and their ratio transitions.
-The sphere quotient is `TauCeti.ComplexProjectiveSpace`, and normalization uses Mathlib's
-`NormedSpace.normalize`.
+The sphere quotient is {name}`TauCeti.ComplexProjectiveSpace`, and normalization uses Mathlib's
+{name}`NormedSpace.normalize`.
 
 The comparison matches the toric charts with the standard affine opens of the sphere quotient:
-the maximal cone omitting the ray `k` corresponds to the affine open where `X_k` is nonzero, and
-on it the homogeneous ratios `X_j / X_k` are the toric homogeneous coordinates
-(`TauCeti.Toric.preimage_projectiveSpaceHomeomorph_affineOpen`,
-`TauCeti.Toric.ratio_projectiveSpaceHomeomorph_analyticAffineChartι`,
-`TauCeti.Toric.affineChart_projectiveSpaceHomeomorph_analyticAffineChartι`, and
-`TauCeti.Toric.projectiveSpaceHomeomorph_symm_eq_of_mem_affineOpen`).
+the maximal cone omitting the ray $`k` corresponds to the affine open where $`X_k` is nonzero, and
+on it the homogeneous ratios $`X_j / X_k` are the toric homogeneous coordinates
+({forward}`TauCeti.Toric.preimage_projectiveSpaceHomeomorph_affineOpen`,
+{forward}`TauCeti.Toric.ratio_projectiveSpaceHomeomorph_analyticAffineChartι`,
+{forward}`TauCeti.Toric.affineChart_projectiveSpaceHomeomorph_analyticAffineChartι`, and
+{forward}`TauCeti.Toric.projectiveSpaceHomeomorph_symm_eq_of_mem_affineOpen`).
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section
@@ -212,7 +215,7 @@ private theorem projectivePoint_injective : Function.Injective (projectivePoint 
   exact mk_eq_of_spherePoint_eq b hi v w (by simpa only [projectivePoint_mk] using h)
 
 /-- The homogeneous coordinates of an affine toric projective chart, arranged as a vector
-in `ℂⁿ⁺¹`. The normalizing coordinate is one, so this vector never vanishes. -/
+in $`\mathbb{C}^{n+1}`. The normalizing coordinate is one, so this vector never vanishes. -/
 noncomputable def projectiveSpaceHomogeneousVector (k : Option (Fin n))
     (x : AffineSemigroupComplexPoint (dualSemigroup hi (projectiveSpaceCone b i {k}ᶜ))) :
     EuclideanSpace ℂ (Fin (n + 1)) :=
@@ -323,8 +326,8 @@ theorem projectiveSpaceHomeomorph_apply_chart (k : Option (Fin n))
   rw [Homeomorph.symm_apply_apply, projectiveSpaceHomeomorph_symm_apply, projectivePoint_mk]
   exact (spherePoint_homogeneousSphere b hi k x).symm
 
-/-- On the toric chart of the maximal cone omitting `k`, the homogeneous ratios `X_j / X_k` of the
-comparison with the sphere quotient are the normalized toric homogeneous coordinates. -/
+/-- On the toric chart of the maximal cone omitting {lean}`k`, the homogeneous ratios $`X_j / X_k`
+of the comparison with the sphere quotient are the normalized toric homogeneous coordinates. -/
 @[simp]
 theorem ratio_projectiveSpaceHomeomorph_analyticAffineChartι (k : Option (Fin n))
     (x : AffineSemigroupComplexPoint (dualSemigroup hi (projectiveSpaceCone b i {k}ᶜ)))
@@ -341,8 +344,9 @@ theorem ratio_projectiveSpaceHomeomorph_analyticAffineChartι (k : Option (Fin n
     mul_one]
   exact mul_div_cancel_left₀ _ (Complex.ofReal_ne_zero.mpr (inv_ne_zero hn))
 
-/-- On the toric chart of the maximal cone omitting `k`, the standard affine chart of the sphere
-quotient where `X_k` is nonzero reads the comparison as the toric homogeneous coordinates. -/
+/-- On the toric chart of the maximal cone omitting {lean}`k`, the standard affine chart of the
+sphere quotient where $`X_k` is nonzero reads the comparison as the toric homogeneous coordinates.
+-/
 theorem affineChart_projectiveSpaceHomeomorph_analyticAffineChartι (k : Option (Fin n))
     (x : AffineSemigroupComplexPoint (dualSemigroup hi (projectiveSpaceCone b i {k}ᶜ))) :
     ComplexProjectiveSpace.affineChart ((finSuccEquiv n).symm k)
@@ -355,8 +359,8 @@ theorem affineChart_projectiveSpaceHomeomorph_analyticAffineChartι (k : Option 
   rw [ComplexProjectiveSpace.affineChart_apply]
   exact ratio_projectiveSpaceHomeomorph_analyticAffineChartι b hi k x _
 
-/-- The standard affine open of complex projective space where the homogeneous coordinate `k` is
-nonzero corresponds to the toric chart of the maximal cone omitting the ray `k`. -/
+/-- The standard affine open of complex projective space where the homogeneous coordinate {lean}`k`
+is nonzero corresponds to the toric chart of the maximal cone omitting the ray {lean}`k`. -/
 theorem preimage_projectiveSpaceHomeomorph_affineOpen (k : Option (Fin n)) :
     projectiveSpaceHomeomorph b hi ⁻¹'
         ComplexProjectiveSpace.affineOpen ((finSuccEquiv n).symm k) =
@@ -376,9 +380,9 @@ theorem preimage_projectiveSpaceHomeomorph_affineOpen (k : Option (Fin n)) :
     rw [Equiv.apply_symm_apply, projectiveSpaceHomogeneousCoordinate_self] at h
     exact (ComplexProjectiveSpace.mem_affineOpen_iff _ _).2 (ne_of_eq_of_ne h one_ne_zero)
 
-/-- On the standard affine open where `X_k` is nonzero, the inverse comparison is the point of
-the toric chart of the maximal cone omitting `k` with toric coordinates the homogeneous ratios
-`X_j / X_k`. -/
+/-- On the standard affine open where $`X_k` is nonzero, the inverse comparison is the point of
+the toric chart of the maximal cone omitting {lean}`k` with toric coordinates the homogeneous ratios
+$`X_j / X_k`. -/
 theorem projectiveSpaceHomeomorph_symm_eq_of_mem_affineOpen (k : Option (Fin n))
     {p : ComplexProjectiveSpace n}
     (hp : p ∈ ComplexProjectiveSpace.affineOpen ((finSuccEquiv n).symm k)) :

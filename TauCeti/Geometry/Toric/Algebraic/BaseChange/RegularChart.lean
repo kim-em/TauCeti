@@ -15,42 +15,50 @@ public import TauCeti.Geometry.Toric.Algebraic.Boundary
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Regular
 import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.RingHom.Etale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular toric charts, smoothness, and boundary coordinates
 
 This file connects regular toric cones and regular fans with smooth schemes and relative algebraic
-normal crossings charts. Over any commutative ring `R`, an extending lattice basis of a regular
-cone identifies the affine chart ring `R[P_σ]` with the monoid algebra `R[ℕ^r × ℤ^l]` and sends
-ray ideals to coordinate hyperplane ideals.
+normal crossings charts. Over any commutative ring $`R`, an extending lattice basis of a regular
+cone identifies the affine chart ring $`R[P_{\sigma}]` with the monoid algebra
+$`R[\mathbb{N}^r \times \mathbb{Z}^l]` and sends ray ideals to coordinate hyperplane ideals.
 
 ## Main definitions
 
-* `TauCeti.Toric.regularChartRingEquiv`: the `R`-algebra equivalence identifying `R[P_σ]` with
-  `R[(ToricRay σ →₀ ℕ) × (ι →₀ ℤ)]` induced by an extending lattice basis.
-* `TauCeti.Toric.regularAlgebraicChart`: the relative `SmoothPair.AlgebraicChart` over a field `K`
-  on the regular affine chart `Spec K[P_σ]` for the product of the ray ideals.
+* {forward}`TauCeti.Toric.regularChartRingEquiv`: the $`R`-algebra equivalence identifying
+  $`R[P_{\sigma}]` with
+  $`R[(\operatorname{ToricRay}(\sigma) \to_0 \mathbb{N}) \times (\iota \to_0 \mathbb{Z})]` induced
+  by an extending lattice basis.
+* {forward}`TauCeti.Toric.regularAlgebraicChart`: the relative
+  {name (full := TauCeti.SmoothPair.AlgebraicChart)}`SmoothPair.AlgebraicChart` over a field $`K` on
+  the regular affine chart $`\operatorname{Spec} K[P_{\sigma}]` for the product of the ray ideals.
 
 ## Main theorems
 
-* `TauCeti.Toric.IsRegularCone.smoothOfRelativeDimension_affineChart` and
-  `TauCeti.Toric.Fan.IsRegular.smoothOfRelativeDimension_finiteFanSchemeToSpec`: regular toric
-  schemes are smooth of relative dimension `Module.finrank ℤ N` over `Spec R`.
-* `TauCeti.Toric.Fan.IsRegular.isRegular_finiteFanScheme`: over a regular ring `R`, a regular toric
-  scheme is regular.
-* `TauCeti.Toric.IsRegularCone.iInf_rayChartIdeal_eq_prod`: on a regular cone, the intersection of
-  the ray ideals equals their product.
+* {forward}`TauCeti.Toric.IsRegularCone.smoothOfRelativeDimension_affineChart` and
+  {forward}`TauCeti.Toric.Fan.IsRegular.smoothOfRelativeDimension_finiteFanSchemeToSpec`: regular
+  toric schemes are smooth of relative dimension $`\operatorname{finrank}_{\mathbb{Z}}(N)` over
+  $`\operatorname{Spec} R`.
+* {forward}`TauCeti.Toric.Fan.IsRegular.isRegular_finiteFanScheme`: over a regular ring $`R`, a
+  regular toric scheme is regular.
+* {forward}`TauCeti.Toric.IsRegularCone.iInf_rayChartIdeal_eq_prod`: on a regular cone, the
+  intersection of the ray ideals equals their product.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
 
 Related prior formalization of standard smoothness for regular toric charts appears in
-`QPainleve/Geometry/Toric/RegularChart.lean` in the QPainleve project
-(https://github.com/q-painleve-lean/QPainleve, Apache-2.0), which uses iterated Laurent
-extensions; the development here instead localizes the mixed polynomial ring at the product of
-the torus coordinates and constructs explicit étale `SmoothPair.AlgebraicChart` instances.
+[QPainleve/Geometry/Toric/RegularChart.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/Geometry/Toric/RegularChart.lean)
+in the QPainleve project (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), which uses
+iterated Laurent extensions; the development here instead localizes the mixed polynomial ring at the
+product of the torus coordinates and constructs explicit étale
+{name (full := TauCeti.SmoothPair.AlgebraicChart)}`SmoothPair.AlgebraicChart` instances.
 -/
 
 public section
@@ -67,29 +75,30 @@ variable (R : Type*) [CommSemiring R] {N V : Type*} [AddCommGroup N] [AddCommGro
   (hσ : IsToricCone i σ) {ι : Type*} {b : Module.Basis (ToricRay σ ⊕ ι) ℤ N}
   (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ)))
 
-/-- The `R`-algebra equivalence identifying the coordinate ring of a toric cone with a regular
-extending basis `b` to `R[(ToricRay σ →₀ ℕ) × (ι →₀ ℤ)]`. -/
+/-- The {lean}`R`-algebra equivalence identifying the coordinate ring of a toric cone with a regular
+extending basis {lean}`b` to {lean}`R[(ToricRay σ →₀ ℕ) × (ι →₀ ℤ)]`. -/
 noncomputable def regularChartRingEquiv :
     affineChartRing R hi σ ≃ₐ[R] AddMonoidAlgebra R ((ToricRay σ →₀ ℕ) × (ι →₀ ℤ)) :=
   AddMonoidAlgebra.domCongr R R (regularDualSemigroupEquiv hi hσ hb)
 
-/-- Applying `regularChartRingEquiv` to a monomial applies `regularDualSemigroupEquiv` to its
-character. -/
+/-- Applying {name}`regularChartRingEquiv` to a monomial applies {name}`regularDualSemigroupEquiv`
+to its character. -/
 @[simp]
 theorem regularChartRingEquiv_single (m : dualSemigroup hi σ) (r : R) :
     regularChartRingEquiv R hi hσ hb (single m r) =
       single (regularDualSemigroupEquiv hi hσ hb m) r :=
   AddMonoidAlgebra.domCongr_single (regularDualSemigroupEquiv hi hσ hb) m r
 
-/-- Applying `regularChartRingEquiv.symm` to a monomial applies `regularDualSemigroupEquiv.symm`. -/
+/-- Applying {lean}`(regularChartRingEquiv R hi hσ hb).symm` to a monomial applies
+{lean}`(regularDualSemigroupEquiv hi hσ hb).symm`. -/
 @[simp]
 theorem regularChartRingEquiv_symm_single (p : (ToricRay σ →₀ ℕ) × (ι →₀ ℤ)) (r : R) :
     (regularChartRingEquiv R hi hσ hb).symm (single p r) =
       single ((regularDualSemigroupEquiv hi hσ hb).symm p) r :=
   AddMonoidAlgebra.domCongr_single (regularDualSemigroupEquiv hi hσ hb).symm p r
 
-/-- Under `regularChartRingEquiv`, the ray ideal of `ρ` maps to the hyperplane ideal generated by
-`boundaryCoordinate ρ`. -/
+/-- Under {name}`regularChartRingEquiv`, the ray ideal of {lean}`ρ` maps to the hyperplane ideal
+generated by $`\operatorname{boundaryCoordinate}(\rho)`. -/
 theorem map_regularChartRingEquiv_rayChartIdeal (ρ : ToricRay σ) :
     Ideal.map (regularChartRingEquiv R hi hσ hb).toRingHom (rayChartIdeal hi hσ R ρ) =
       Ideal.span {boundaryCoordinate R (ι →₀ ℤ) ρ} := by
@@ -118,8 +127,8 @@ theorem map_regularChartRingEquiv_rayChartIdeal (ρ : ToricRay σ) :
     rwa [RingEquiv.coe_toRingHom, AlgEquiv.coe_toRingEquiv, regularChartRingEquiv_single,
       AddEquiv.apply_symm_apply] at hmap
 
-/-- Under `regularChartRingEquiv`, the supremum of ray ideals indexed by `J` maps to the ideal
-generated by the corresponding boundary coordinates. -/
+/-- Under {name}`regularChartRingEquiv`, the supremum of ray ideals indexed by {lean}`J` maps to the
+ideal generated by the corresponding boundary coordinates. -/
 theorem map_regularChartRingEquiv_biSup_rayChartIdeal (J : Set (ToricRay σ)) :
     Ideal.map (regularChartRingEquiv R hi hσ hb).toRingHom
         (⨆ ρ ∈ J, rayChartIdeal hi hσ R ρ) =
@@ -134,8 +143,8 @@ section Product
 variable (R : Type*) [CommSemiring R] {N V : Type*} [AddCommGroup N] [AddCommGroup V]
   [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i) {σ : PointedCone ℝ V}
 
-/-- Under `regularChartRingEquiv`, the product of all ray ideals maps to the principal ideal
-generated by `boundaryMonomial`. -/
+/-- Under {name}`regularChartRingEquiv`, the product of all ray ideals maps to the principal ideal
+generated by {name}`boundaryMonomial`. -/
 theorem map_regularChartRingEquiv_prod_rayChartIdeal (hσ : IsToricCone i σ)
     {ι : Type*} {b : Module.Basis (ToricRay σ ⊕ ι) ℤ N}
     (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ))) [Fintype (ToricRay σ)] :
@@ -167,8 +176,8 @@ section Smoothness
 variable (R : Type*) [CommRing R] {N V : Type*} [AddCommGroup N] [AddCommGroup V]
   [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i) {σ : PointedCone ℝ V}
 
-/-- The coordinate ring `R[P_σ]` of a regular cone is standard smooth over `R` of relative
-dimension `Module.finrank ℤ N`. -/
+/-- The coordinate ring $`R[P_{\sigma}]` of a regular cone is standard smooth over {lean}`R` of
+relative dimension {lean}`Module.finrank ℤ N`. -/
 theorem IsRegularCone.isStandardSmoothOfRelativeDimension_affineChartRing (hσ : IsRegularCone i σ) :
     Algebra.IsStandardSmoothOfRelativeDimension (Module.finrank ℤ N) R
       (affineChartRing R hi σ) := by
@@ -193,8 +202,8 @@ universe u
 variable (R : Type u) [CommRing R] {N : Type u} {V : Type*} [AddCommGroup N] [AddCommGroup V]
   [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i) {σ : PointedCone ℝ V}
 
-/-- The affine chart of a regular cone is smooth over `Spec R` of relative dimension
-`Module.finrank ℤ N`. -/
+/-- The affine chart of a regular cone is smooth over $`\operatorname{Spec} R` of relative dimension
+{lean}`Module.finrank ℤ N`. -/
 theorem IsRegularCone.smoothOfRelativeDimension_affineChart (hσ : IsRegularCone i σ) :
     SmoothOfRelativeDimension (Module.finrank ℤ N)
       (affineChart R hi σ ↘ Spec (.of R)) := by
@@ -207,8 +216,8 @@ theorem IsRegularCone.smoothOfRelativeDimension_affineChart (hσ : IsRegularCone
     ((RingHom.isStandardSmoothOfRelativeDimension_algebraMap (Module.finrank ℤ N)).mpr
       inferInstance)
 
-/-- A regular finite fan defines a toric scheme smooth over `Spec R` of relative dimension
-`Module.finrank ℤ N`. -/
+/-- A regular finite fan defines a toric scheme smooth over $`\operatorname{Spec} R` of relative
+dimension {lean}`Module.finrank ℤ N`. -/
 theorem Fan.IsRegular.smoothOfRelativeDimension_finiteFanSchemeToSpec {Φ : Fan i}
     (hΦ : Φ.IsRegular) :
     SmoothOfRelativeDimension (Module.finrank ℤ N) (Φ.finiteFanSchemeToSpec R) := by
@@ -226,13 +235,14 @@ theorem Fan.IsRegular.smoothOfRelativeDimension_finiteFanSchemeToSpec {Φ : Fan 
   rw [Φ.affineChartOpenCover_f R σ]
   exact hchart σ
 
-/-- A regular finite fan defines a smooth morphism `Φ.finiteFanScheme R ⟶ Spec R`. -/
+/-- A regular finite fan defines a smooth morphism
+{lean}`Φ.finiteFanScheme R ⟶ Spec (CommRingCat.of R)`. -/
 theorem Fan.IsRegular.smooth_finiteFanSchemeToSpec {Φ : Fan i} (hΦ : Φ.IsRegular) :
     Smooth (Φ.finiteFanSchemeToSpec R) :=
   let _ := hΦ.smoothOfRelativeDimension_finiteFanSchemeToSpec R
   SmoothOfRelativeDimension.smooth (Module.finrank ℤ N) _
 
-/-- Over a regular ring `R`, a regular finite fan defines a regular toric scheme. -/
+/-- Over a regular ring {lean}`R`, a regular finite fan defines a regular toric scheme. -/
 theorem Fan.IsRegular.isRegular_finiteFanScheme [IsRegularRing R] {Φ : Fan i}
     (hΦ : Φ.IsRegular) :
     TauCeti.AlgebraicGeometry.IsRegular (Φ.finiteFanScheme R) :=
@@ -248,8 +258,8 @@ variable (R : Type*) [CommSemiring R] {N V : Type*} [AddCommGroup N] [AddCommGro
   (hσ : IsToricCone i σ) {r l : ℕ} {b : Module.Basis (ToricRay σ ⊕ Fin l) ℤ N}
   (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ))) (e : Fin r ≃ ToricRay σ)
 
-/-- The coordinate homomorphism from `MvPolynomial (Fin (r + l)) R` to `R[P_σ]` induced by an
-extending basis `b` and ray enumeration `e`. -/
+/-- The coordinate homomorphism from {lean}`MvPolynomial (Fin (r + l)) R` to $`R[P_{\sigma}]`
+induced by an extending basis {lean}`b` and ray enumeration {lean}`e`. -/
 noncomputable def regularChartCoord :
     MvPolynomial (Fin (r + l)) R →ₐ[R] affineChartRing R hi σ :=
   ((regularChartRingEquiv R hi hσ hb).symm.toAlgHom).comp
@@ -257,7 +267,7 @@ noncomputable def regularChartCoord :
       (MvPolynomial.renameEquiv R (finSumFinEquiv.symm.trans
         (Equiv.sumCongr e (Equiv.refl (Fin l))))).toAlgHom)
 
-/-- Evaluation formula for `regularChartCoord`. -/
+/-- Evaluation formula for {name}`regularChartCoord`. -/
 theorem regularChartCoord_apply (p : MvPolynomial (Fin (r + l)) R) :
     regularChartCoord R hi hσ hb e p =
       (regularChartRingEquiv R hi hσ hb).symm
@@ -266,8 +276,8 @@ theorem regularChartCoord_apply (p : MvPolynomial (Fin (r + l)) R) :
             (Equiv.sumCongr e (Equiv.refl (Fin l)))) p)) :=
   (rfl)
 
-/-- The first `r` polynomial indeterminates map under `regularChartCoord` to the boundary
-coordinates of `e j`. -/
+/-- The first {lean}`r` polynomial indeterminates map under {name}`regularChartCoord` to the
+boundary coordinates of {lean}`e j`. -/
 @[simp]
 theorem regularChartCoord_X_castLE (j : Fin r) :
     regularChartCoord R hi hσ hb e (MvPolynomial.X (Fin.castLE (Nat.le_add_right r l) j)) =
@@ -277,8 +287,8 @@ theorem regularChartCoord_X_castLE (j : Fin r) :
   rw [hcast, regularChartCoord_apply]
   simp [finSumFinEquiv_symm_apply_castAdd, boundaryCoordinate_def]
 
-/-- The last `l` polynomial indeterminates map under `regularChartCoord` to the torus
-coordinates `y_j`. -/
+/-- The last {lean}`l` polynomial indeterminates map under {name}`regularChartCoord` to the torus
+coordinates $`y_j`. -/
 @[simp]
 theorem regularChartCoord_X_natAdd (j : Fin l) :
     regularChartCoord R hi hσ hb e (MvPolynomial.X (Fin.natAdd r j)) =
@@ -286,8 +296,8 @@ theorem regularChartCoord_X_natAdd (j : Fin l) :
   rw [regularChartCoord_apply]
   simp [finSumFinEquiv_symm_apply_natAdd]
 
-/-- The product of the first `r` polynomial indeterminates maps under `regularChartCoord` to the
-image of `boundaryMonomial`. -/
+/-- The product of the first {lean}`r` polynomial indeterminates maps under
+{name}`regularChartCoord` to the image of {name}`boundaryMonomial`. -/
 theorem regularChartCoord_prod_X_castLE [Fintype (ToricRay σ)] :
     regularChartCoord R hi hσ hb e
         (∏ j : Fin r, MvPolynomial.X (Fin.castLE (Nat.le_add_right r l) j)) =
@@ -307,7 +317,8 @@ variable (R : Type*) [CommRing R] {N V : Type*} [AddCommGroup N] [AddCommGroup V
   (hσ : IsToricCone i σ) {r l : ℕ} {b : Module.Basis (ToricRay σ ⊕ Fin l) ℤ N}
   (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ))) (e : Fin r ≃ ToricRay σ)
 
-/-- The coordinate homomorphism `regularChartCoord` is étale over any commutative ring `R`. -/
+/-- The coordinate homomorphism {name}`regularChartCoord` is étale over any commutative ring
+{lean}`R`. -/
 theorem etale_regularChartCoord :
     (regularChartCoord R hi hσ hb e).toRingHom.Etale := by
   have h1 : RingHom.Etale (MvPolynomial.renameEquiv R (finSumFinEquiv.symm.trans
@@ -330,8 +341,8 @@ variable (K : Type*) [Field K] {N V : Type*} [AddCommGroup N] [AddCommGroup V]
   (hσ : IsToricCone i σ) {r l : ℕ} {b : Module.Basis (ToricRay σ ⊕ Fin l) ℤ N}
   (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ))) (e : Fin r ≃ ToricRay σ)
 
-/-- A regular affine toric chart over a field `K` carries an explicit relative
-`SmoothPair.AlgebraicChart` for the product of all ray ideals. -/
+/-- A regular affine toric chart over a field {lean}`K` carries an explicit relative
+{name}`SmoothPair.AlgebraicChart` for the product of all ray ideals. -/
 -- Expose the body so that `r` and `n` reduce in `boundaryCoord`, as in `modelAlgebraicChart`.
 @[expose] noncomputable def regularAlgebraicChart [Fintype (ToricRay σ)] :
     SmoothPair.AlgebraicChart K (algebraMap K (affineChartRing K hi σ))
@@ -352,27 +363,27 @@ variable (K : Type*) [Field K] {N V : Type*} [AddCommGroup N] [AddCommGroup V]
       hmap, Ideal.map_span, Set.image_singleton]
     simp
 
-/-- The ambient dimension of `regularAlgebraicChart` is `r + l`. -/
+/-- The ambient dimension of {name}`regularAlgebraicChart` is $`r + l`. -/
 @[simp]
 theorem regularAlgebraicChart_n [Fintype (ToricRay σ)] :
     (regularAlgebraicChart K hi hσ hb e).n = r + l :=
   (rfl)
 
-/-- The number of boundary coordinates of `regularAlgebraicChart` is `r`. -/
+/-- The number of boundary coordinates of {name}`regularAlgebraicChart` is {lean}`r`. -/
 @[simp]
 theorem regularAlgebraicChart_r [Fintype (ToricRay σ)] :
     (regularAlgebraicChart K hi hσ hb e).r = r :=
   (rfl)
 
-/-- The coordinate map of `regularAlgebraicChart` agrees with `regularChartCoord`. -/
+/-- The coordinate map of {name}`regularAlgebraicChart` agrees with {name}`regularChartCoord`. -/
 @[simp]
 theorem regularAlgebraicChart_coord_apply [Fintype (ToricRay σ)]
     (p : MvPolynomial (Fin (r + l)) K) :
     (regularAlgebraicChart K hi hσ hb e).coord p = regularChartCoord K hi hσ hb e p :=
   (rfl)
 
-/-- The `j`-th boundary coordinate of `regularAlgebraicChart` is the image of
-`boundaryCoordinate (e j)` under `(regularChartRingEquiv K hi hσ hb).symm`. -/
+/-- The {lean}`j`-th boundary coordinate of {name}`regularAlgebraicChart` is the image of
+$`\operatorname{boundaryCoordinate}(e(j))` under {lean}`(regularChartRingEquiv K hi hσ hb).symm`. -/
 @[simp]
 theorem regularAlgebraicChart_boundaryCoord [Fintype (ToricRay σ)] (j : Fin r) :
     (regularAlgebraicChart K hi hσ hb e).boundaryCoord j =
@@ -381,8 +392,8 @@ theorem regularAlgebraicChart_boundaryCoord [Fintype (ToricRay σ)] (j : Fin r) 
   (SmoothPair.AlgebraicChart.boundaryCoord_def (regularAlgebraicChart K hi hσ hb e) j).trans
     (regularChartCoord_X_castLE K hi hσ hb e j)
 
-/-- The boundary generator of `regularAlgebraicChart` is the image of `boundaryMonomial` under
-`(regularChartRingEquiv K hi hσ hb).symm`. -/
+/-- The boundary generator of {name}`regularAlgebraicChart` is the image of {name}`boundaryMonomial`
+under {lean}`(regularChartRingEquiv K hi hσ hb).symm`. -/
 @[simp]
 theorem regularAlgebraicChart_generator [Fintype (ToricRay σ)] :
     (regularAlgebraicChart K hi hσ hb e).generator =
@@ -397,7 +408,8 @@ theorem regularAlgebraicChart_generator [Fintype (ToricRay σ)] :
       rw [← map_prod]
       exact regularChartCoord_prod_X_castLE K hi hσ hb e
 
-/-- The `j`-th boundary coordinate of `regularAlgebraicChart` generates the ray ideal of `e j`. -/
+/-- The {lean}`j`-th boundary coordinate of {name}`regularAlgebraicChart` generates the ray ideal of
+{lean}`e j`. -/
 theorem ideal_span_regularAlgebraicChart_boundaryCoord [Fintype (ToricRay σ)] (j : Fin r) :
     Ideal.span {(regularAlgebraicChart K hi hσ hb e).boundaryCoord j} =
       rayChartIdeal hi hσ K (e j) := by

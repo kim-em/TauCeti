@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.Point
 public import TauCeti.Geometry.Toric.Analytic.Fan.Compact
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Proper
 
+set_option doc.verso true
+
 /-!
 # Compactness and properness of the projective-line fan realization
 
@@ -20,8 +22,8 @@ the target realization is Hausdorff.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.3--3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.3--3.4.
 -/
 
 public section

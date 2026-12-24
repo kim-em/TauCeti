@@ -7,31 +7,39 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fan of two opposite rays
 
-For a primitive lattice vector `v` in an integral lattice `i : N →+ V`, the zero cone `⊥`
-together with the positive ray `ℝ≥0 v` and the negative ray `ℝ≥0 (-v)` form a finite regular fan
-`TauCeti.Toric.Fan.oppositeRays`. Its toric variety is a `ℙ¹`-bundle over the torus
-`(N / ℤv) ⊗ 𝔾_m`, covered by two affine charts corresponding to the two opposite rays and meeting
-in the dense torus chart of the zero cone.
+For a primitive lattice vector $`v` in an integral lattice $`i`, an additive group homomorphism from
+$`N` to $`V`, the zero cone $`\bot` together with the positive ray $`\mathbb{R}\ge0 v` and the
+negative ray $`\mathbb{R}\ge0 (-v)` form a finite regular fan
+{forward}`TauCeti.Toric.Fan.oppositeRays`. Its toric variety is a $`\mathbb{P}^1`-bundle over the
+torus $`(N / \mathbb{Z}v) \otimes \mathbb{G}_m`, covered by two affine charts corresponding to the
+two opposite rays and meeting in the dense torus chart of the zero cone.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.oppositeRays`: the regular fan `{⊥, rayCone i v, rayCone i (-v)}`.
-* `TauCeti.Toric.Fan.oppositeRays_neg`: replacing `v` by `-v` gives the same fan.
-* `TauCeti.Toric.Fan.isRegular_oppositeRays`: every cone of `oppositeRays hi hv` is regular.
-* `TauCeti.Toric.Fan.eq_bot_or_eq_rayCone_of_le` and
-  `TauCeti.Toric.Fan.eq_rayCone_of_rayCone_le`: cones of `oppositeRays hi hv` contained in or
-  containing `rayCone i v`.
-* `TauCeti.Toric.Fan.mem_dualSemigroup_oppositeRays_of_eval_eq_zero`: any character orthogonal to
-  `v` belongs to the dual semigroup of every cone in `oppositeRays hi hv`.
+* {forward}`TauCeti.Toric.Fan.oppositeRays`: the regular fan
+  $`\{\bot, \operatorname{rayCone}(i, v), \operatorname{rayCone}(i, -v)\}`.
+* {forward}`TauCeti.Toric.Fan.oppositeRays_neg`: replacing $`v` by $`-v` gives the same fan.
+* {forward}`TauCeti.Toric.Fan.isRegular_oppositeRays`: every cone of
+  {forward}`TauCeti.Toric.Fan.oppositeRays` applied to $`hi` and $`hv` is regular.
+* {forward}`TauCeti.Toric.Fan.eq_bot_or_eq_rayCone_of_le` and
+  {forward}`TauCeti.Toric.Fan.eq_rayCone_of_rayCone_le`: cones of
+  {forward}`TauCeti.Toric.Fan.oppositeRays` applied to $`hi` and $`hv` contained in or containing
+  $`\operatorname{rayCone}(i, v)`.
+* {forward}`TauCeti.Toric.Fan.mem_dualSemigroup_oppositeRays_of_eval_eq_zero`: any character
+  orthogonal to $`v` belongs to the dual semigroup of every cone in
+  {forward}`TauCeti.Toric.Fan.oppositeRays` applied to $`hi` and $`hv`.
 
 ## References
 
-* P. Hacking and S. Keel, *Mirror symmetry and cluster algebras*, Proc. ICM 2018, Vol. 2, §3.2.
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
+* P. Hacking and S. Keel, _Mirror symmetry and cluster algebras_, Proc. ICM 2018, Vol. 2, §3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
 -/
 
 public section
@@ -42,7 +50,9 @@ namespace Fan
 
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
 
-/-- The finite regular fan `{⊥, ℝ≥0 v, ℝ≥0 (-v)}` attached to a primitive lattice vector `v`. -/
+/-- The finite regular fan $`\{\bot, \mathbb{R}_{\ge 0} v, \mathbb{R}_{\ge 0} (-v)\}` attached to a
+primitive lattice vector {lean}`v`.
+-/
 def oppositeRays (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v) : Fan i where
   lattice := hi
   cones := {⊥, rayCone i v, rayCone i (-v)}
@@ -73,21 +83,21 @@ def oppositeRays (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v) : Fan i
       exact (isRegularCone_rayCone hi hv.neg).salient.bot_isFaceOf
     · simp [PointedCone.IsFaceOf.refl]
 
-/-- Membership in the cones of `oppositeRays hi hv`. -/
+/-- Membership in the cones of {lean}`oppositeRays hi hv`. -/
 @[simp]
 theorem mem_oppositeRays_cones_iff (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v)
     (σ : PointedCone ℝ V) :
     σ ∈ (oppositeRays hi hv).cones ↔ σ = ⊥ ∨ σ = rayCone i v ∨ σ = rayCone i (-v) :=
   Iff.rfl
 
-/-- Replacing `v` by `-v` yields the same fan. -/
+/-- Replacing {lean}`v` by $`-v` yields the same fan. -/
 theorem oppositeRays_neg (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v) :
     oppositeRays hi hv.neg = oppositeRays hi hv := by
   ext σ
   simp only [mem_oppositeRays_cones_iff, neg_neg]
   tauto
 
-/-- Every cone of `oppositeRays hi hv` is regular. -/
+/-- Every cone of {lean}`oppositeRays hi hv` is regular. -/
 theorem isRegular_oppositeRays (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v) :
     (oppositeRays hi hv).IsRegular := by
   rw [isRegular_iff]
@@ -97,22 +107,23 @@ theorem isRegular_oppositeRays (hi : IsIntegralLattice i) {v : N} (hv : IsPrimit
   · exact isRegularCone_rayCone hi hv
   · exact isRegularCone_rayCone hi hv.neg
 
-/-- The zero cone belongs to `oppositeRays`. -/
+/-- The zero cone belongs to {name}`oppositeRays`. -/
 theorem bot_mem_oppositeRays (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v) :
     (⊥ : PointedCone ℝ V) ∈ (oppositeRays hi hv).cones := by
   simp
 
-/-- The positive ray belongs to `oppositeRays`. -/
+/-- The positive ray belongs to {name}`oppositeRays`. -/
 theorem rayCone_mem_oppositeRays (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v) :
     rayCone i v ∈ (oppositeRays hi hv).cones := by
   simp
 
-/-- The negative ray belongs to `oppositeRays`. -/
+/-- The negative ray belongs to {name}`oppositeRays`. -/
 theorem rayCone_neg_mem_oppositeRays (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v) :
     rayCone i (-v) ∈ (oppositeRays hi hv).cones := by
   simp
 
-/-- The only cones of the opposite-ray fan below `rayCone i v` are itself and the zero cone. -/
+/-- The only cones of the opposite-ray fan below {lean}`rayCone i v` are itself and the zero cone.
+-/
 theorem eq_bot_or_eq_rayCone_of_le (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v)
     {σ : PointedCone ℝ V} (hσ : σ ∈ (oppositeRays hi hv).cones) (h : σ ≤ rayCone i v) :
     σ = ⊥ ∨ σ = rayCone i v := by
@@ -120,7 +131,7 @@ theorem eq_bot_or_eq_rayCone_of_le (hi : IsIntegralLattice i) {v : N} (hv : IsPr
   rw [rayCone_def] at hface ⊢
   exact hface.eq_bot_or_eq_of_hull_singleton (i v)
 
-/-- A cone of the opposite-ray fan containing `rayCone i v` equals that ray. -/
+/-- A cone of the opposite-ray fan containing {lean}`rayCone i v` equals that ray. -/
 theorem eq_rayCone_of_rayCone_le (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v)
     {σ : PointedCone ℝ V} (hσ : σ ∈ (oppositeRays hi hv).cones) (h : rayCone i v ≤ σ) :
     σ = rayCone i v := by
@@ -130,8 +141,8 @@ theorem eq_rayCone_of_rayCone_le (hi : IsIntegralLattice i) {v : N} (hv : IsPrim
   · exact (rayCone_ne_bot (hv.map_ne_zero hi.injective)
       (by rw [← rayCone_inf_rayCone_neg i v, inf_eq_left.mpr h])).elim
 
-/-- Any character `m` with `m v = 0` belongs to the dual semigroup of every cone in
-`oppositeRays hi hv`. -/
+/-- Any character {lean}`m` with {lean}`m v = 0` belongs to the dual semigroup of every cone in
+{lean}`oppositeRays hi hv`. -/
 theorem mem_dualSemigroup_oppositeRays_of_eval_eq_zero (hi : IsIntegralLattice i)
     {v : N} (hv : IsPrimitive v) {σ : PointedCone ℝ V}
     (hσ : σ ∈ (oppositeRays hi hv).cones) {m : N →+ ℤ} (hmv : m v = 0) :

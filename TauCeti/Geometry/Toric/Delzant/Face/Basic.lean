@@ -10,77 +10,84 @@ public import TauCeti.Analysis.Convex.Polyhedron.Boundary
 public import TauCeti.Analysis.Convex.Polyhedron.Direction
 import TauCeti.Analysis.Normed.Module.FiniteDimension
 import TauCeti.LinearAlgebra.AffineSpace.Span
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces of Delzant polytopes
 
-Let `Δ = {x ∈ V* | c j ≤ ⟨x, u j⟩ for every j}` be the polyhedron of a facet presentation
-`(u, c)` in an integral lattice `i : N →+ V`. For a set `s` of facets, the *face cut out by `s`*
-is the set of points of `Δ` lying on every facet in `s`,
+Let $`\Delta = \{x \in V^* \mid c(j) \le \langle x, u(j) \rangle \text{ for every } j\}` be the
+polyhedron of a facet presentation $`(u, c)` in an integral lattice $`i`, an additive group
+homomorphism from $`N` to $`V`. For a set $`s` of facets, the _face cut out by $`s`_ is the set of
+points of $`\Delta` lying on every facet in $`s`,
 
-`F_s = {x ∈ Δ | ⟨x, u j⟩ = c j for every j ∈ s}`
+$`F_s = \{x \in \Delta \mid \langle x, u(j) \rangle = c(j) \text{ for every } j \in s\}`
 
-(`TauCeti.Toric.facetFace i u c s`). These are exactly the faces of `Δ`: each `F_s` is an exposed
-subset of `Δ` (`TauCeti.Toric.isExposed_facetFace`), and every nonempty convex extreme subset of
-`Δ` is of this form (`TauCeti.Toric.exists_facetFace_eq_of_isExtreme`). In general different sets
-of facets can cut out the same face.
+({forward}`TauCeti.Toric.facetFace` applied to $`i`, $`u`, $`c` and $`s`). These are exactly the
+faces of $`\Delta`: each $`F_s` is an exposed subset of $`\Delta`
+({forward}`TauCeti.Toric.isExposed_facetFace`), and every nonempty convex extreme subset of
+$`\Delta` is of this form ({forward}`TauCeti.Toric.exists_facetFace_eq_of_isExtreme`). In general
+different sets of facets can cut out the same face.
 
 For a Delzant polytope the sets of facets give a faithful dictionary of the faces, which is the
-combinatorial input to the local models of symplectic toric manifolds over the faces of their
-moment polytopes. The key fact is that a Delzant polytope is *simple*: the normals of the facets
-through any point of `Δ` are among the normals at a vertex, so they are linearly independent
-over `ℤ` (`TauCeti.Toric.IsDelzant.linearIndepOn_activeSet`). Consequently, for every set `s` of
-facets with `F_s` nonempty:
+combinatorial input to the local models of symplectic toric manifolds over the faces of their moment
+polytopes. The key fact is that a Delzant polytope is _simple_: the normals of the facets through
+any point of $`\Delta` are among the normals at a vertex, so they are linearly independent over
+$`\mathbb{Z}` ({forward}`TauCeti.Toric.IsDelzant.linearIndepOn_activeSet`). Consequently, for every
+set $`s` of facets with $`F_s` nonempty:
 
-* the normals `u j`, `j ∈ s`, are linearly independent, and their real span, the Lie algebra of
-  the isotropy subtorus over the face, has dimension `#s`
-  (`TauCeti.Toric.IsDelzant.finrank_span_image_of_nonempty`);
-* some point of `Δ` lies on exactly the facets in `s`
-  (`TauCeti.Toric.IsDelzant.exists_activeSet_eq`): starting from any point of `F_s`, move
+* the normals $`u(j)`, $`j \in s`, are linearly independent, and their real span, the Lie algebra of
+  the isotropy subtorus over the face, has dimension $`\#s`
+  ({forward}`TauCeti.Toric.IsDelzant.finrank_span_image_of_nonempty`);
+* some point of $`\Delta` lies on exactly the facets in $`s`
+  ({forward}`TauCeti.Toric.IsDelzant.exists_activeSet_eq`): starting from any point of $`F_s`, move
   off the other facets through it along the edge basis of a vertex;
-* `F_s` determines `s`: `F_s ⊆ F_t` exactly when `t ⊆ s`
-  (`TauCeti.Toric.IsDelzant.facetFace_subset_facetFace_iff`), so every nonempty face of `Δ` is
-  `F_s` for a unique set `s` (`TauCeti.Toric.IsDelzant.existsUnique_facetFace_eq`);
-* `F_s` has codimension `#s`: its direction is the common kernel of the pairings with the normals
-  in `s` (`TauCeti.Toric.IsDelzant.vectorSpan_facetFace`), of dimension `dim V - #s`
-  (`TauCeti.Toric.IsDelzant.finrank_vectorSpan_facetFace_add_ncard`);
-* the relative interior of `F_s` is the set of points of `Δ` lying on exactly the facets in `s`
-  (`TauCeti.Toric.IsDelzant.mem_intrinsicInterior_facetFace_iff`). So the relative interiors of
-  the faces partition `Δ`, each point lying in the relative interior of the face cut out by its
-  active facets.
+* $`F_s` determines $`s`: $`F_s \subseteq F_t` exactly when $`t \subseteq s`
+  ({forward}`TauCeti.Toric.IsDelzant.facetFace_subset_facetFace_iff`), so every nonempty face of
+  $`\Delta` is $`F_s` for a unique set $`s`
+  ({forward}`TauCeti.Toric.IsDelzant.existsUnique_facetFace_eq`);
+* $`F_s` has codimension $`\#s`: its direction is the common kernel of the pairings with the normals
+  in $`s` ({forward}`TauCeti.Toric.IsDelzant.vectorSpan_facetFace`), of dimension $`\dim V - \#s`
+  ({forward}`TauCeti.Toric.IsDelzant.finrank_vectorSpan_facetFace_add_ncard`);
+* the relative interior of $`F_s` is the set of points of $`\Delta` lying on exactly the facets in
+  $`s` ({forward}`TauCeti.Toric.IsDelzant.mem_intrinsicInterior_facetFace_iff`). So the relative
+  interiors of the faces partition $`\Delta`, each point lying in the relative interior of the face
+  cut out by its active facets.
 
-In particular the vertices of a Delzant polytope are exactly its points lying on `dim V` facets
-(`TauCeti.Toric.IsDelzant.mem_extremePoints_iff_ncard_activeSet`).
+In particular the vertices of a Delzant polytope are exactly its points lying on $`\dim V` facets
+({forward}`TauCeti.Toric.IsDelzant.mem_extremePoints_iff_ncard_activeSet`).
 
 ## Main definitions
 
-* `TauCeti.Toric.facetFace i u c s`: the face of the facet polyhedron cut out by the facets in
-  `s`.
+* {forward}`TauCeti.Toric.facetFace` applied to $`i`, $`u`, $`c` and $`s`: the face of the facet
+  polyhedron cut out by the facets in $`s`.
 
 ## Main results
 
-* `TauCeti.Toric.isExposed_facetFace`, `TauCeti.Toric.exists_facetFace_eq_of_isExtreme`: the
-  sets `F_s` are the faces of the facet polyhedron.
-* `TauCeti.Toric.IsDelzant.linearIndepOn_activeSet`: a Delzant polytope is simple.
-  `TauCeti.Toric.IsDelzant.linearIndepOn_real_activeSet` is the same over `ℝ`, for the real
-  vectors `i (u j)` of an integral lattice.
-* `TauCeti.Toric.IsDelzant.exists_activeSet_eq`: a nonempty face `F_s` has a point lying on
-  exactly the facets in `s`.
-* `TauCeti.Toric.IsDelzant.facetFace_subset_facetFace_iff`,
-  `TauCeti.Toric.IsDelzant.existsUnique_facetFace_eq`: faces correspond to the sets of facets
-  with nonempty intersection, reversing inclusion.
-* `TauCeti.Toric.IsDelzant.finrank_vectorSpan_facetFace_add_ncard`: the face `F_s` has
-  codimension `#s`.
-* `TauCeti.Toric.IsDelzant.mem_intrinsicInterior_facetFace_iff`: the relative interior of `F_s`
-  consists of the points on exactly the facets in `s`.
+* {forward}`TauCeti.Toric.isExposed_facetFace`,
+  {forward}`TauCeti.Toric.exists_facetFace_eq_of_isExtreme`: the sets $`F_s` are the faces of the
+  facet polyhedron.
+* {forward}`TauCeti.Toric.IsDelzant.linearIndepOn_activeSet`: a Delzant polytope is simple.
+  {forward}`TauCeti.Toric.IsDelzant.linearIndepOn_real_activeSet` is the same over $`\mathbb{R}`,
+  for the real vectors $`i(u(j))` of an integral lattice.
+* {forward}`TauCeti.Toric.IsDelzant.exists_activeSet_eq`: a nonempty face $`F_s` has a point lying
+  on exactly the facets in $`s`.
+* {forward}`TauCeti.Toric.IsDelzant.facetFace_subset_facetFace_iff`,
+  {forward}`TauCeti.Toric.IsDelzant.existsUnique_facetFace_eq`: faces correspond to the sets of
+  facets with nonempty intersection, reversing inclusion.
+* {forward}`TauCeti.Toric.IsDelzant.finrank_vectorSpan_facetFace_add_ncard`: the face $`F_s` has
+  codimension $`\#s`.
+* {forward}`TauCeti.Toric.IsDelzant.mem_intrinsicInterior_facetFace_iff`: the relative interior of
+  $`F_s` consists of the points on exactly the facets in $`s`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 28.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
-* G. M. Ziegler, *Lectures on Polytopes*, Graduate Texts in Mathematics 152, Springer, 1995,
+* G. M. Ziegler, _Lectures on Polytopes_, Graduate Texts in Mathematics 152, Springer, 1995,
   Section 2.5 (simple polytopes).
 -/
 
@@ -98,8 +105,8 @@ variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace �
 /-! ### The face cut out by a set of facets -/
 
 variable (i u c) in
-/-- The face of the facet polyhedron cut out by a set `s` of facets: the points of the
-polyhedron lying on every facet in `s`. -/
+/-- The face of the facet polyhedron cut out by a set {lean}`s` of facets: the points of the
+polyhedron lying on every facet in {lean}`s`. -/
 def facetFace (s : Set ι) : Set (StrongDual ℝ V) :=
   facetPolyhedron i u c ∩ {x | s ⊆ activeSet (facetPairing i u) c x}
 
@@ -112,7 +119,8 @@ theorem mem_facetFace :
     x ∈ facetFace i u c s ↔ x ∈ facetPolyhedron i u c ∧ ∀ j ∈ s, x (i (u j)) = c j := by
   simp [facetFace, subset_def]
 
-/-- A point lies on the facet `j` when it lies in the polyhedron and on the hyperplane of `j`. -/
+/-- A point lies on the facet {lean}`j` when it lies in the polyhedron and on the hyperplane of
+{lean}`j`. -/
 theorem mem_facetFace_singleton {j : ι} :
     x ∈ facetFace i u c {j} ↔ x ∈ facetPolyhedron i u c ∧ x (i (u j)) = c j := by
   rw [mem_facetFace, forall_mem_singleton]
@@ -163,8 +171,9 @@ theorem isClosed_facetFace (s : Set ι) : IsClosed (facetFace i u c s) := by
 /-! ### Faces of the polyhedron -/
 
 variable (i u c) in
-/-- The facet constraint `c j ≤ ⟨x, u j⟩` written as `c j - ⟨x, u j⟩ ≤ 0`, for the general
-polyhedron API stated with nonpositive affine rows. -/
+/-- The facet constraint $`c j \le \langle x, u j\rangle` written as
+$`c j - \langle x, u j\rangle \le 0`, for the general polyhedron API stated with nonpositive affine
+rows. -/
 private def facetRow (j : ι) : StrongDual ℝ V →ᴬ[ℝ] ℝ :=
   ContinuousAffineMap.const ℝ (StrongDual ℝ V) (c j) -
     (ContinuousLinearMap.apply ℝ ℝ (i (u j))).toContinuousAffineMap
@@ -187,7 +196,7 @@ private theorem facetFace_eq_setOf_facetRow (s : Set ι) :
   exact and_congr_right fun _ ↦ forall₂_congr fun _ _ ↦ eq_comm
 
 /-- A facet not through a point of the polyhedron is strictly satisfied there: the general
-`lt_of_mem_polyhedron_of_notMem_activeSet` with the facet pairings evaluated. -/
+{name}`lt_of_mem_polyhedron_of_notMem_activeSet` with the facet pairings evaluated. -/
 private theorem lt_of_notMem_activeSet (hx : x ∈ facetPolyhedron i u c) {j : ι}
     (hj : j ∉ activeSet (facetPairing i u) c x) : c j < x (i (u j)) :=
   facetPairing_apply i u j x ▸
@@ -200,7 +209,7 @@ theorem isExposed_facetFace [Finite ι] (s : Set ι) :
   rw [hs, facetFace_eq_setOf_facetRow, facetPolyhedron_eq_setOf_facetRow]
   exact isExposed_setOf_active _ _
 
-/-- **Faces are cut out by facets.** Every nonempty convex extreme subset of a facet polyhedron,
+/-- *Faces are cut out by facets.* Every nonempty convex extreme subset of a facet polyhedron,
 in particular every nonempty face, is the face cut out by some set of facets. -/
 theorem exists_facetFace_eq_of_isExtreme [Finite ι] {F : Set (StrongDual ℝ V)}
     (hF : IsExtreme ℝ (facetPolyhedron i u c) F) (hconv : Convex ℝ F) (hne : F.Nonempty) :
@@ -216,15 +225,15 @@ namespace IsDelzant
 variable (hΔ : IsDelzant i u c)
 include hΔ
 
-/-- **Delzant polytopes are simple.** The normals of the facets through a point of a Delzant
+/-- *Delzant polytopes are simple.* The normals of the facets through a point of a Delzant
 polytope are linearly independent: they are among the normals at a vertex. -/
 theorem linearIndepOn_activeSet [FiniteDimensional ℝ V] (hx : x ∈ facetPolyhedron i u c) :
     LinearIndepOn ℤ u (activeSet (facetPairing i u) c x) := by
   obtain ⟨v, hvs, hsub⟩ := hΔ.exists_isSmoothVertex_activeSet_subset hx
   exact (isSmoothVertex_iff_linearIndepOn.1 hvs).1.mono hsub
 
-/-- The real vectors `i (u j)` given by the normals of the facets through a point of a Delzant
-polytope in an integral lattice are linearly independent over `ℝ`. -/
+/-- The real vectors $`i(u(j))` given by the normals of the facets through a point of a Delzant
+polytope in an integral lattice are linearly independent over $`\mathbb{R}`. -/
 theorem linearIndepOn_real_activeSet (hi : IsIntegralLattice i)
     (hx : x ∈ facetPolyhedron i u c) :
     LinearIndepOn ℝ (fun j ↦ i (u j)) (activeSet (facetPairing i u) c x) := by
@@ -238,7 +247,7 @@ theorem linearIndepOn_of_nonempty [FiniteDimensional ℝ V] (hs : (facetFace i u
   obtain ⟨x, hx, hxs⟩ := hs
   exact (hΔ.linearIndepOn_activeSet hx).mono hxs
 
-/-- At most `rank N` facets meet at a point of a Delzant polytope. -/
+/-- At most $`\operatorname{rank} N` facets meet at a point of a Delzant polytope. -/
 theorem ncard_activeSet_le [Finite ι] [FiniteDimensional ℝ V]
     (hx : x ∈ facetPolyhedron i u c) :
     (activeSet (facetPairing i u) c x).ncard ≤ Module.finrank ℤ N := by
@@ -246,9 +255,10 @@ theorem ncard_activeSet_le [Finite ι] [FiniteDimensional ℝ V]
   exact (ncard_le_ncard hsub (toFinite _)).trans hvs.ncard_activeSet.le
 
 /-- The real span of the normals of the facets cutting out a nonempty face has dimension the
-number of these facets. Its image in `V / 2π i(N)` is the face subtorus
-`TauCeti.Toric.faceSubtorus i u (2 * π) s`, the isotropy subtorus of a symplectic toric manifold
-over the relative interior of that face. -/
+number of these facets. Its image in $`V / 2\pi i(N)` is the face subtorus
+{name (scope := "TauCeti.Geometry.Toric.Delzant.Torus")}`TauCeti.Toric.faceSubtorus` of $`s`
+(with $`p = 2\pi`), the isotropy subtorus of a symplectic toric manifold over the relative
+interior of that face. -/
 theorem finrank_span_image_of_nonempty [Finite ι] (hi : IsIntegralLattice i)
     (hs : (facetFace i u c s).Nonempty) :
     Module.finrank ℝ (Submodule.span ℝ ((fun j ↦ i (u j)) '' s)) = s.ncard := by
@@ -264,8 +274,8 @@ theorem finrank_span_image_of_nonempty [Finite ι] (hi : IsIntegralLattice i)
     simpa [Function.comp_def, hb] using this
   rw [image_eq_range, finrank_span_eq_card hli, Fintype.card_eq_nat_card, Nat.card_coe_set_eq]
 
-/-- **Moving off the other facets.** A nonempty face `F_s` of a Delzant polytope has a point lying
-on exactly the facets in `s`. -/
+/-- *Moving off the other facets.* A nonempty face $`F_s` of a Delzant polytope has a point lying
+on exactly the facets in {lean}`s`. -/
 theorem exists_activeSet_eq [Finite ι] (hi : IsIntegralLattice i)
     (hs : (facetFace i u c s).Nonempty) :
     ∃ x ∈ facetPolyhedron i u c, activeSet (facetPairing i u) c x = s := by
@@ -304,8 +314,8 @@ theorem exists_activeSet_eq [Finite ι] (hi : IsIntegralLattice i)
     intro h
     linarith
 
-/-- **Faces determine their facets.** For a nonempty face `F_s` of a Delzant polytope,
-`F_s ⊆ F_t` exactly when `t ⊆ s`. -/
+/-- *Faces determine their facets.* For a nonempty face $`F_s` of a Delzant polytope,
+$`F_s \subseteq F_t` exactly when $`t \subseteq s`. -/
 theorem facetFace_subset_facetFace_iff [Finite ι] (hi : IsIntegralLattice i)
     (hs : (facetFace i u c s).Nonempty) :
     facetFace i u c s ⊆ facetFace i u c t ↔ t ⊆ s := by
@@ -319,7 +329,7 @@ theorem injOn_facetFace [Finite ι] (hi : IsIntegralLattice i) :
   ((hΔ.facetFace_subset_facetFace_iff hi ht).1 hst.ge).antisymm
     ((hΔ.facetFace_subset_facetFace_iff hi hs).1 hst.le)
 
-/-- **The face dictionary.** Every nonempty convex extreme subset of a Delzant polytope, in
+/-- *The face dictionary.* Every nonempty convex extreme subset of a Delzant polytope, in
 particular every nonempty face, is cut out by a unique set of facets. -/
 theorem existsUnique_facetFace_eq [Finite ι] (hi : IsIntegralLattice i)
     {F : Set (StrongDual ℝ V)} (hF : IsExtreme ℝ (facetPolyhedron i u c) F)
@@ -331,8 +341,8 @@ theorem existsUnique_facetFace_eq [Finite ι] (hi : IsIntegralLattice i)
 
 /-! ### Dimension and relative interior of a face -/
 
-/-- **The direction of a face.** The direction of a nonempty face `F_s` of a Delzant polytope is
-the common kernel of the pairings with the normals in `s`. -/
+/-- *The direction of a face.* The direction of a nonempty face $`F_s` of a Delzant polytope is
+the common kernel of the pairings with the normals in {lean}`s`. -/
 theorem vectorSpan_facetFace [Finite ι] (hi : IsIntegralLattice i)
     (hs : (facetFace i u c s).Nonempty) :
     vectorSpan ℝ (facetFace i u c s) = ⨅ j ∈ s, LinearMap.ker (facetPairing i u j) := by
@@ -358,8 +368,8 @@ theorem vectorSpan_facetFace [Finite ι] (hi : IsIntegralLattice i)
   rw [hface] at h
   simp only [h, AffineSubspace.direction_top, top_inf_eq, hlin]
 
-/-- **Faces of a Delzant polytope have the expected codimension.** A nonempty face `F_s` of a
-Delzant polytope has dimension `dim V - #s`. -/
+/-- *Faces of a Delzant polytope have the expected codimension.* A nonempty face $`F_s` of a
+Delzant polytope has dimension $`\dim V - \#s`. -/
 theorem finrank_vectorSpan_facetFace_add_ncard [Finite ι] (hi : IsIntegralLattice i)
     (hs : (facetFace i u c s).Nonempty) :
     Module.finrank ℝ (vectorSpan ℝ (facetFace i u c s)) + s.ncard = Module.finrank ℝ V := by
@@ -386,8 +396,8 @@ theorem finrank_vectorSpan_facetFace_add_ncard [Finite ι] (hi : IsIntegralLatti
     LinearMap.range_eq_top.2 hΦ, finrank_top, Module.finrank_fintype_fun_eq_card,
     Fintype.card_eq_nat_card, Nat.card_coe_set_eq, add_comm]
 
-/-- **Vertices of a Delzant polytope.** A point of a Delzant polytope is a vertex exactly when it
-lies on `dim V` facets. -/
+/-- *Vertices of a Delzant polytope.* A point of a Delzant polytope is a vertex exactly when it
+lies on $`\dim V` facets. -/
 theorem mem_extremePoints_iff_ncard_activeSet [Finite ι] (hi : IsIntegralLattice i)
     (hx : x ∈ facetPolyhedron i u c) :
     x ∈ (facetPolyhedron i u c).extremePoints ℝ ↔
@@ -397,8 +407,8 @@ theorem mem_extremePoints_iff_ncard_activeSet [Finite ι] (hi : IsIntegralLattic
     ← hΔ.finrank_span_image_of_nonempty hi ⟨x, mem_facetFace_activeSet hx⟩]
   exact ⟨fun h ↦ by rw [h, finrank_top], Submodule.eq_top_of_finrank_eq⟩
 
-/-- **The relative interior of a face.** The relative interior of a nonempty face `F_s` of a
-Delzant polytope consists of the points of the polytope lying on exactly the facets in `s`. -/
+/-- *The relative interior of a face.* The relative interior of a nonempty face $`F_s` of a
+Delzant polytope consists of the points of the polytope lying on exactly the facets in {lean}`s`. -/
 theorem mem_intrinsicInterior_facetFace_iff [Finite ι] (hi : IsIntegralLattice i)
     (hs : (facetFace i u c s).Nonempty) :
     x ∈ intrinsicInterior ℝ (facetFace i u c s) ↔

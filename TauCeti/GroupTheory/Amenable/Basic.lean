@@ -8,58 +8,66 @@ module
 public import TauCeti.Algebra.Order.Module.PositiveLinearMap
 public import TauCeti.GroupTheory.Amenable.Mean
 public import TauCeti.Topology.Algebra.Group.UCB.Additive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amenable topological groups
 
-A mean `m` on `TauCeti.UCB G` is *left invariant* when `m (L_g f) = m f` for every `g : G` and
-every `f`, where `(L_g f)(x) = f (g⁻¹ * x)` is the left translation. A topological group is
-*amenable* when `UCB G` carries a left-invariant mean. No separation, local compactness,
-countability or generation hypothesis is part of the definition. Left invariance, pushforward, and
-type-tag transport also apply to additive means `TauCeti.AddMean A` on `TauCeti.AddUCB A` for a
-topological additive group `A`; `TauCeti.AddAmenable A` is defined via
-`TauCeti.Amenable (Multiplicative A)`.
+A mean $`m` on {name}`TauCeti.UCB` $`G` is _left invariant_ when $`m(L_g(f)) = m(f)` for every
+$`g : G` and every $`f`, where $`(L_g(f))(x) = f(g^{-1} \cdot x)` is the left translation. A
+topological group is _amenable_ when {name}`TauCeti.UCB` $`G` carries a left-invariant mean. No
+separation, local compactness, countability or generation hypothesis is part of the definition. Left
+invariance, pushforward, and type-tag transport also apply to additive means {name}`TauCeti.AddMean`
+$`A` on {name}`TauCeti.AddUCB` $`A` for a topological additive group $`A`;
+{forward}`TauCeti.AddAmenable` $`A` is defined via {forward}`TauCeti.Amenable` of
+{name}`Multiplicative` $`A`.
 
-A mean `m` on `UCB G` pushes forward along a continuous homomorphism `φ : G →ₜ* H` to the mean
-`f ↦ m (f ∘ φ)` on `UCB H`. Since `(L_(φ g) f) ∘ φ = L_g (f ∘ φ)`, the pushforward of a
-left-invariant mean is invariant under translation by the range of `φ`, and, by continuity of
-`k ↦ m ((L_k f) ∘ φ)`, by its closure. So the pushforward along a homomorphism with dense range is
-left invariant. Hence amenability passes to the target of a continuous homomorphism with dense
-range, in particular to images under surjective continuous homomorphisms and quotients, and is
-invariant under isomorphisms of topological groups.
+A mean $`m` on {name}`TauCeti.UCB` $`G` pushes forward along a continuous homomorphism `φ : G →ₜ* H`
+to the mean $`f \mapsto m (f \circ \varphi)` on {name}`TauCeti.UCB` $`H`. Since
+$`(L_{\varphi g} f) \circ \varphi = L_g (f \circ \varphi)`, the pushforward of a left-invariant mean
+is invariant under translation by the range of $`\varphi`, and, by continuity of
+$`k \mapsto m ((L_k f) \circ \varphi)`, by its closure. So the pushforward along a homomorphism with
+dense range is left invariant. Hence amenability passes to the target of a continuous homomorphism
+with dense range, in particular to images under surjective continuous homomorphisms and quotients,
+and is invariant under isomorphisms of topological groups.
 
 ## Main definitions
 
-* `TauCeti.Mean.IsLeftInvariant`, `TauCeti.AddMean.IsLeftInvariant`: `m (L_g f) = m f` for all `g`
-  and `f`.
+* {forward}`TauCeti.Mean.IsLeftInvariant`, {forward}`TauCeti.AddMean.IsLeftInvariant`:
+  $`m(L_g(f)) = m(f)` for all $`g` and $`f`.
 * `TauCeti.Mean.map φ`, `TauCeti.AddMean.map φ`: the pushforward of means along a continuous
-  homomorphism `φ`.
-* `TauCeti.AddMean.equivMultiplicative`: the bijection `AddMean A ≃ Mean (Multiplicative A)`.
-* `TauCeti.Mean.equivAdditive`: the bijection `Mean G ≃ AddMean (Additive G)`.
-* `TauCeti.Amenable G`: `UCB G` carries a left-invariant mean.
-* `TauCeti.AddAmenable A`: `A` is an amenable additive topological group, defined via
-  `TauCeti.Amenable (Multiplicative A)` and paired with `TauCeti.Amenable` via `@[to_additive]`.
+  homomorphism $`\varphi`.
+* {forward}`TauCeti.AddMean.equivMultiplicative`: the bijection
+  `AddMean A ≃ Mean (Multiplicative A)`.
+* {forward}`TauCeti.Mean.equivAdditive`: the bijection `Mean G ≃ AddMean (Additive G)`.
+* {forward}`TauCeti.Amenable` $`G`: {name}`TauCeti.UCB` $`G` carries a left-invariant mean.
+* {forward}`TauCeti.AddAmenable` $`A`: $`A` is an amenable additive topological group, defined via
+  {forward}`TauCeti.Amenable` of {name}`Multiplicative` $`A` and paired with
+  {forward}`TauCeti.Amenable` via {attr}`@[to_additive]`.
 
 ## Main results
 
-* `TauCeti.Mean.convex_toContinuousLinearMap_image_setOf_isLeftInvariant`: the left-invariant
-  means form a convex set.
-* `TauCeti.Mean.IsLeftInvariant.map`, `TauCeti.AddMean.IsLeftInvariant.map`: pushforward along a
-  continuous homomorphism with dense range preserves left invariance.
-* `TauCeti.AddMean.isLeftInvariant_equivMultiplicative_iff`,
-  `TauCeti.Mean.isLeftInvariant_equivAdditive_iff`: the type-tag bijections preserve and reflect
-  left invariance.
-* `TauCeti.Amenable.of_denseRange`, `TauCeti.AddAmenable.of_denseRange`: amenability passes to the
-  target of a continuous homomorphism with dense range, in particular to images under surjective
-  continuous homomorphisms, ranges of continuous homomorphisms, and quotients.
-* `TauCeti.Amenable.of_le`, `TauCeti.AddAmenable.of_le`: amenability passes from a finer to a
-  coarser group topology.
-* `ContinuousMulEquiv.amenable_iff`, `ContinuousAddEquiv.addAmenable_iff`: amenability is
-  invariant under isomorphisms of topological groups.
+* {forward}`TauCeti.Mean.convex_toContinuousLinearMap_image_setOf_isLeftInvariant`: the
+  left-invariant means form a convex set.
+* {forward}`TauCeti.Mean.IsLeftInvariant.map`, {forward}`TauCeti.AddMean.IsLeftInvariant.map`:
+  pushforward along a continuous homomorphism with dense range preserves left invariance.
+* {forward}`TauCeti.AddMean.isLeftInvariant_equivMultiplicative_iff`,
+  {forward}`TauCeti.Mean.isLeftInvariant_equivAdditive_iff`: the type-tag bijections preserve and
+  reflect left invariance.
+* {forward}`TauCeti.Amenable.of_denseRange`, {forward}`TauCeti.AddAmenable.of_denseRange`:
+  amenability passes to the target of a continuous homomorphism with dense range, in particular to
+  images under surjective continuous homomorphisms, ranges of continuous homomorphisms, and
+  quotients.
+* {forward}`TauCeti.Amenable.of_le`, {forward}`TauCeti.AddAmenable.of_le`: amenability passes from a
+  finer to a coarser group topology.
+* {forward}`ContinuousMulEquiv.amenable_iff`, {forward}`ContinuousAddEquiv.addAmenable_iff`:
+  amenability is invariant under isomorphisms of topological groups.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G.1, and
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G.1, and
   Proposition G.2.2 for quotients.
 -/
 
@@ -77,8 +85,8 @@ variable {G H K : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 namespace AddMean
 
-/-- An additive mean `m` on `AddUCB A` is left invariant when `m (L_a f) = m f` for every `a` and
-`f`, where `(L_a f)(x) = f (-a + x)`. -/
+/-- An additive mean {lean}`m` on {lean}`AddUCB A` is left invariant when $`m(L_a(f)) = m(f)` for
+every $`a` and $`f`, where $`(L_a f)(x) = f (-a + x)`. -/
 def IsLeftInvariant (m : AddMean A) : Prop :=
   ∀ (a : A) (f : AddUCB A), m (AddUCB.leftTranslation a f) = m f
 
@@ -97,8 +105,8 @@ end AddMean
 
 namespace Mean
 
-/-- A mean `m` on `UCB G` is left invariant when `m (L_g f) = m f` for every `g` and `f`, where
-`(L_g f)(x) = f (g⁻¹ * x)`. -/
+/-- A mean {lean}`m` on {lean}`UCB G` is left invariant when $`m(L_g(f)) = m(f)` for every $`g` and
+$`f`, where $`(L_g(f))(x) = f(g^{-1} \cdot x)`. -/
 @[to_additive existing]
 def IsLeftInvariant (m : Mean G) : Prop :=
   ∀ (g : G) (f : UCB G), m (UCB.leftTranslation g f) = m f
@@ -114,7 +122,7 @@ theorem IsLeftInvariant.apply_leftTranslation {m : Mean G} (hm : m.IsLeftInvaria
     (f : UCB G) : m (UCB.leftTranslation g f) = m f :=
   hm g f
 
-/-- The left-invariant means on `UCB G` form a convex set of continuous linear functionals. -/
+/-- The left-invariant means on {lean}`UCB G` form a convex set of continuous linear functionals. -/
 theorem convex_toContinuousLinearMap_image_setOf_isLeftInvariant :
     Convex ℝ (toContinuousLinearMap '' {m : Mean G | m.IsLeftInvariant}) := by
   rintro _ ⟨m, hm, rfl⟩ _ ⟨n, hn, rfl⟩ a b ha hb hab
@@ -125,8 +133,8 @@ theorem convex_toContinuousLinearMap_image_setOf_isLeftInvariant :
     sub_self] at h
   exact sub_eq_zero.1 h
 
-/-- The pushforward `f ↦ m (f ∘ φ)` of a mean `m` on `UCB G` along a continuous homomorphism
-`φ : G →ₜ* H`, as a mean on `UCB H`. -/
+/-- The pushforward $`f \mapsto m (f \circ \varphi)` of a mean {lean}`m` on {lean}`UCB G` along a
+continuous homomorphism {lean}`φ : G →ₜ* H`, as a mean on {lean}`UCB H`. -/
 @[to_additive
   /-- The pushforward `f ↦ m (f ∘ φ)` of an additive mean `m` on `AddUCB G` along a continuous
   additive homomorphism `φ : G →ₜ+ H`, as an additive mean on `AddUCB H`. -/]
@@ -144,7 +152,8 @@ theorem map_apply (φ : G →ₜ* H) (m : Mean G) (f : UCB H) :
 theorem map_id (m : Mean G) : m.map (ContinuousMonoidHom.id G) = m :=
   ext fun f => by simp
 
-/-- Pushing forward along `φ` and then along `ψ` is pushing forward along `ψ ∘ φ`. -/
+/-- Pushing forward along {lean}`φ` and then along {lean}`ψ` is pushing forward along
+$`\psi \circ \varphi`. -/
 @[to_additive (attr := simp)
   /-- Pushing forward along `φ` and then along `ψ` is pushing forward along `ψ ∘ φ`. -/]
 theorem map_map (ψ : H →ₜ* K) (φ : G →ₜ* H) (m : Mean G) :
@@ -168,8 +177,8 @@ end Mean
 
 namespace AddMean
 
-/-- The pushforward of a left-invariant additive mean along `φ` is invariant under left translation
-by elements in the range of `φ`. -/
+/-- The pushforward of a left-invariant additive mean along {lean}`φ` is invariant under left
+translation by elements in the range of {lean}`φ`. -/
 theorem IsLeftInvariant.map_apply_leftTranslation {m : AddMean A} (hm : m.IsLeftInvariant)
     (φ : A →ₜ+ B) (a : A) (f : AddUCB B) :
     m.map φ (AddUCB.leftTranslation (φ a) f) = m.map φ f := by
@@ -189,8 +198,8 @@ end AddMean
 
 namespace Mean
 
-/-- The pushforward of a left-invariant mean along a continuous homomorphism `φ` is invariant under
-left translation by the elements `φ g` of the range of `φ`. -/
+/-- The pushforward of a left-invariant mean along a continuous homomorphism {lean}`φ` is invariant
+under left translation by the elements {lean}`φ g` of the range of {lean}`φ`. -/
 theorem IsLeftInvariant.map_apply_leftTranslation {m : Mean G} (hm : m.IsLeftInvariant)
     (φ : G →ₜ* H) (g : G) (f : UCB H) :
     m.map φ (UCB.leftTranslation (φ g) f) = m.map φ f := by
@@ -212,13 +221,13 @@ theorem IsLeftInvariant.map {m : Mean G} (hm : m.IsLeftInvariant) {φ : G →ₜ
 end Mean
 
 variable (G) in
-/-- A topological group `G` is amenable when `UCB G` carries a left-invariant mean. -/
+/-- A topological group {lean}`G` is amenable when {lean}`UCB G` carries a left-invariant mean. -/
 class Amenable : Prop where
-  /-- An amenable group has a left-invariant mean on `UCB G`. -/
+  /-- An amenable group has a left-invariant mean on {lean}`UCB G`. -/
   exists_isLeftInvariant : ∃ m : Mean G, m.IsLeftInvariant
 
 variable (G) in
-/-- A topological group is amenable exactly when `UCB G` carries a left-invariant mean. -/
+/-- A topological group is amenable exactly when {lean}`UCB G` carries a left-invariant mean. -/
 theorem amenable_iff : Amenable G ↔ ∃ m : Mean G, m.IsLeftInvariant :=
   ⟨fun h => h.exists_isLeftInvariant, fun h => ⟨h⟩⟩
 
@@ -266,9 +275,9 @@ namespace AddMean
 
 variable {A : Type*} [AddGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
 
-/-- Precomposition with `AddUCB.equivMultiplicative.symm` (and its inverse
-`AddUCB.equivMultiplicative`) identifies additive means on `AddUCB A` with means on
-`UCB (Multiplicative A)`. -/
+/-- Precomposition with {lean}`(AddUCB.equivMultiplicative (A := A)).symm` (and its inverse
+{name}`AddUCB.equivMultiplicative`) identifies additive means on {lean}`AddUCB A` with means on
+{lean}`UCB (Multiplicative A)`. -/
 def equivMultiplicative : AddMean A ≃ Mean (Multiplicative A) :=
   ((equivNormalizedPositiveLinearMap A).trans
     (AddUCB.equivMultiplicative.normalizedPositiveLinearMapCongrLeft
@@ -285,7 +294,7 @@ theorem equivMultiplicative_symm_apply (m : Mean (Multiplicative A)) (f : AddUCB
     equivMultiplicative.symm m f = m (AddUCB.equivMultiplicative f) := by
   simp [equivMultiplicative]
 
-/-- `equivMultiplicative` preserves and reflects left invariance. -/
+/-- {name}`equivMultiplicative` preserves and reflects left invariance. -/
 @[simp]
 theorem isLeftInvariant_equivMultiplicative_iff {m : AddMean A} :
     (equivMultiplicative m).IsLeftInvariant ↔ m.IsLeftInvariant := by
@@ -294,14 +303,14 @@ theorem isLeftInvariant_equivMultiplicative_iff {m : AddMean A} :
   exact ⟨fun h a f => by simpa using h (ofAdd a) (AddUCB.equivMultiplicative f),
     fun h g f => h g.toAdd (AddUCB.equivMultiplicative.symm f)⟩
 
-/-- `equivMultiplicative.symm` preserves and reflects left invariance. -/
+/-- {lean}`(equivMultiplicative (A := A)).symm` preserves and reflects left invariance. -/
 @[simp]
 theorem isLeftInvariant_equivMultiplicative_symm_iff {m : Mean (Multiplicative A)} :
     (equivMultiplicative.symm m).IsLeftInvariant ↔ m.IsLeftInvariant := by
   rw [← isLeftInvariant_equivMultiplicative_iff, Equiv.apply_symm_apply]
 
-/-- `equivMultiplicative` intertwines pushforward along `φ` and
-`ContinuousAddMonoidHom.toMultiplicative φ`. -/
+/-- {name}`equivMultiplicative` intertwines pushforward along {lean}`φ` and
+{lean}`ContinuousAddMonoidHom.toMultiplicative φ`. -/
 @[simp]
 theorem equivMultiplicative_map {B : Type*} [AddGroup B] [TopologicalSpace B]
     [IsTopologicalAddGroup B] (φ : A →ₜ+ B) (m : AddMean A) :
@@ -309,8 +318,8 @@ theorem equivMultiplicative_map {B : Type*} [AddGroup B] [TopologicalSpace B]
       (equivMultiplicative m).map (ContinuousAddMonoidHom.toMultiplicative φ) :=
   Mean.ext fun _ => by simp
 
-/-- `equivMultiplicative.symm` intertwines pushforward along
-`ContinuousAddMonoidHom.toMultiplicative φ` and `φ`. -/
+/-- {lean}`(equivMultiplicative (A := A)).symm` intertwines pushforward along
+{lean}`ContinuousAddMonoidHom.toMultiplicative φ` and {lean}`φ`. -/
 @[simp]
 theorem equivMultiplicative_symm_map {B : Type*} [AddGroup B] [TopologicalSpace B]
     [IsTopologicalAddGroup B] (φ : A →ₜ+ B) (m : Mean (Multiplicative A)) :
@@ -318,13 +327,15 @@ theorem equivMultiplicative_symm_map {B : Type*} [AddGroup B] [TopologicalSpace 
       (equivMultiplicative.symm m).map φ := by
   rw [Equiv.symm_apply_eq, equivMultiplicative_map, Equiv.apply_symm_apply]
 
-/-- `equivMultiplicative` sends additive evaluation at `a` to evaluation at `ofAdd a`. -/
+/-- {name}`equivMultiplicative` sends additive evaluation at {lean}`a` to evaluation at
+{lean}`ofAdd a`. -/
 @[simp]
 theorem equivMultiplicative_eval (a : A) :
     equivMultiplicative (eval A a) = Mean.eval (Multiplicative A) (ofAdd a) :=
   Mean.ext fun _ => by simp
 
-/-- `equivMultiplicative.symm` sends evaluation at `x` to additive evaluation at `x.toAdd`. -/
+/-- {lean}`(equivMultiplicative (A := A)).symm` sends evaluation at {lean}`x` to additive evaluation
+at {lean}`x.toAdd`. -/
 @[simp]
 theorem equivMultiplicative_symm_eval (x : Multiplicative A) :
     equivMultiplicative.symm (Mean.eval (Multiplicative A) x) = eval A x.toAdd := by
@@ -355,8 +366,9 @@ private theorem equivMultiplicativeAdditive_symm_apply (m : Mean (Multiplicative
       m.map (ContinuousMulEquiv.multiplicativeAdditive G).toContinuousMonoidHom :=
   (rfl)
 
-/-- Precomposition with `UCB.equivAdditive.symm` (and its inverse `UCB.equivAdditive`) identifies
-means on `UCB G` with additive means on `AddUCB (Additive G)`. -/
+/-- Precomposition with {lean}`(UCB.equivAdditive (G := G)).symm` (and its inverse
+{name}`UCB.equivAdditive`) identifies means on {lean}`UCB G` with additive means on
+{lean}`AddUCB (Additive G)`. -/
 def equivAdditive : Mean G ≃ AddMean (Additive G) :=
   (equivMultiplicativeAdditive G).trans (AddMean.equivMultiplicative (A := Additive G)).symm
 
@@ -383,7 +395,7 @@ theorem equivAdditive_symm_apply (m : AddMean (Additive G)) (f : UCB G) :
     UCB.equivAdditive_apply]
   exact congrArg _ (ContinuousMulEquiv.multiplicativeAdditive_apply _)
 
-/-- `equivAdditive` preserves and reflects left invariance. -/
+/-- {name}`equivAdditive` preserves and reflects left invariance. -/
 @[simp]
 theorem isLeftInvariant_equivAdditive_iff {m : Mean G} :
     (equivAdditive m).IsLeftInvariant ↔ m.IsLeftInvariant := by
@@ -395,21 +407,22 @@ theorem isLeftInvariant_equivAdditive_iff {m : Mean G} :
   have h := hm.map (φ := e.toContinuousMonoidHom) e.surjective.denseRange
   rwa [← equivMultiplicativeAdditive_symm_apply, Equiv.symm_apply_apply] at h
 
-/-- `equivAdditive.symm` preserves and reflects left invariance. -/
+/-- {lean}`(equivAdditive (G := G)).symm` preserves and reflects left invariance. -/
 @[simp]
 theorem isLeftInvariant_equivAdditive_symm_iff {m : AddMean (Additive G)} :
     (equivAdditive.symm m).IsLeftInvariant ↔ m.IsLeftInvariant := by
   rw [← isLeftInvariant_equivAdditive_iff, Equiv.apply_symm_apply]
 
-/-- `equivAdditive` intertwines pushforward along `φ` and `ContinuousMonoidHom.toAdditive φ`. -/
+/-- {name}`equivAdditive` intertwines pushforward along {lean}`φ` and
+{lean}`ContinuousMonoidHom.toAdditive φ`. -/
 @[simp]
 theorem equivAdditive_map {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (φ : G →ₜ* H) (m : Mean G) :
     equivAdditive (m.map φ) = (equivAdditive m).map (ContinuousMonoidHom.toAdditive φ) :=
   AddMean.ext fun _ => by simp
 
-/-- `equivAdditive.symm` intertwines pushforward along `ContinuousMonoidHom.toAdditive φ` and
-`φ`. -/
+/-- {lean}`(equivAdditive (G := G)).symm` intertwines pushforward along
+{lean}`ContinuousMonoidHom.toAdditive φ` and {lean}`φ`. -/
 @[simp]
 theorem equivAdditive_symm_map {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
     (φ : G →ₜ* H) (m : AddMean (Additive G)) :
@@ -417,13 +430,15 @@ theorem equivAdditive_symm_map {H : Type*} [Group H] [TopologicalSpace H] [IsTop
       (equivAdditive.symm m).map φ := by
   rw [Equiv.symm_apply_eq, equivAdditive_map, Equiv.apply_symm_apply]
 
-/-- `equivAdditive` sends evaluation at `g` to additive evaluation at `ofMul g`. -/
+/-- {name}`equivAdditive` sends evaluation at {lean}`g` to additive evaluation at {lean}`ofMul g`.
+-/
 @[simp]
 theorem equivAdditive_eval (g : G) :
     equivAdditive (eval G g) = AddMean.eval (Additive G) (ofMul g) :=
   AddMean.ext fun _ => by simp
 
-/-- `equivAdditive.symm` sends additive evaluation at `x` to evaluation at `x.toMul`. -/
+/-- {lean}`(equivAdditive (G := G)).symm` sends additive evaluation at {lean}`x` to evaluation at
+{lean}`x.toMul`. -/
 @[simp]
 theorem equivAdditive_symm_eval (x : Additive G) :
     equivAdditive.symm (AddMean.eval (Additive G) x) = eval G x.toMul := by
@@ -441,10 +456,10 @@ variable {A B : Type*} [AddGroup A] [TopologicalSpace A] [IsTopologicalAddGroup 
   [AddGroup B] [TopologicalSpace B] [IsTopologicalAddGroup B]
 
 variable (A) in
-/-- An additive topological group `A` is amenable when the topological group `Multiplicative A` is
-amenable. -/
+/-- An additive topological group {lean}`A` is amenable when the topological group
+{lean}`Multiplicative A` is amenable. -/
 class AddAmenable : Prop where
-  /-- `Multiplicative A` is amenable when `A` is additively amenable. -/
+  /-- {lean}`Multiplicative A` is amenable when {lean}`A` is additively amenable. -/
   amenable_multiplicative : Amenable (Multiplicative A)
 
 insert_to_additive_translation TauCeti.Amenable TauCeti.AddAmenable
@@ -456,12 +471,12 @@ instance {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G] [Amen
     AddAmenable (Additive G) :=
   ⟨(ContinuousMulEquiv.multiplicativeAdditive G).amenable_iff.2 ‹_›⟩
 
-/-- `Multiplicative A` is amenable if and only if `A` is additively amenable. -/
+/-- {lean}`Multiplicative A` is amenable if and only if {lean}`A` is additively amenable. -/
 @[simp]
 theorem amenable_multiplicative_iff : Amenable (Multiplicative A) ↔ AddAmenable A :=
   ⟨fun h => ⟨h⟩, fun h => h.amenable_multiplicative⟩
 
-/-- `Additive G` is additively amenable if and only if `G` is amenable. -/
+/-- {lean}`Additive G` is additively amenable if and only if {lean}`G` is amenable. -/
 @[simp]
 theorem addAmenable_additive_iff {G : Type*} [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] : AddAmenable (Additive G) ↔ Amenable G :=
@@ -469,7 +484,7 @@ theorem addAmenable_additive_iff {G : Type*} [Group G] [TopologicalSpace G]
     fun _ => inferInstance⟩
 
 variable (A) in
-/-- An additive topological group is amenable exactly when `AddUCB A` carries a left-invariant
+/-- An additive topological group is amenable exactly when {lean}`AddUCB A` carries a left-invariant
 additive mean. -/
 theorem addAmenable_iff : AddAmenable A ↔ ∃ m : AddMean A, m.IsLeftInvariant := by
   rw [← amenable_multiplicative_iff, amenable_iff]
@@ -479,7 +494,7 @@ theorem addAmenable_iff : AddAmenable A ↔ ∃ m : AddMean A, m.IsLeftInvariant
 attribute [to_additive existing addAmenable_iff] amenable_iff
 
 /-- An amenable additive topological group carries a left-invariant additive mean on
-`AddUCB A`. -/
+{lean}`AddUCB A`. -/
 theorem AddAmenable.exists_isLeftInvariant [AddAmenable A] :
     ∃ m : AddMean A, m.IsLeftInvariant :=
   (addAmenable_iff A).1 ‹_›

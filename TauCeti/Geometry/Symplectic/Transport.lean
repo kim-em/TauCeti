@@ -8,36 +8,44 @@ module
 public import Mathlib.Algebra.Module.Equiv.Basic
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import TauCeti.LinearAlgebra.Complex.LinearPart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting almost complex structures along linear equivalences
 
-A real-linear isomorphism `e : V ≃ₗ[ℝ] W` carries an almost complex structure `J` on `V` to
-one on `W` by conjugation, `w ↦ e (J (e.symm w))`. This file records that transport and its
-functoriality, and packages the statement that `e` itself is then a complex-linear isomorphism
-between `(V, J)` and `(W, J.transport e)`.
+A real-linear isomorphism $`e : V \simeq_{\mathbb{R}} W` carries an almost complex structure $`J` on
+$`V` to one on $`W` by conjugation, $`w \mapsto e(J(e^{-1}(w)))`. This file records that transport
+and its functoriality, and packages the statement that $`e` itself is then a complex-linear
+isomorphism between $`(V, J)` and $`W` with {forward}`TauCeti.AlmostComplexStructure.transport` of
+$`J` along $`e`.
 
-This is the pointwise linear algebra behind the corresponding bundle-level and `J`-holomorphic
+This is the pointwise linear algebra behind the corresponding bundle-level and $`J`-holomorphic
 naturality: an almost complex structure on a vector bundle is given fiberwise, and a change of
 trivialization acts on each fiber by exactly this conjugation. The capstone
-`isComplexLinearMap_arrowCongr_iff` says that complex-linearity of a linear map is preserved and
-reflected when both source and target are transported.
+{forward (full := TauCeti.isComplexLinearMap_arrowCongr_iff)}`isComplexLinearMap_arrowCongr_iff`
+says that complex-linearity of a linear map is preserved and reflected when both source and target
+are transported.
 
 ## Main declarations
 
-* `TauCeti.AlmostComplexStructure.transport`: the almost complex structure `e.conj J` on `W`,
-  obtained by conjugating `J` with `e : V ≃ₗ[ℝ] W`.
-* `TauCeti.AlmostComplexStructure.transport_refl` / `transport_trans`: functoriality of
-  transport in the linear equivalence.
-* `TauCeti.AlmostComplexStructure.isComplexLinearMap_transport`: the equivalence `e` is
-  complex-linear from `J` to `J.transport e`.
-* `TauCeti.IsComplexLinearMap.arrowCongr`: complex-linearity transports along a pair of linear
-  equivalences applied to the source and target.
-* `LinearEquiv.isComplexLinearMap_transport_symm_iff`: complex-linearity of `e ∘ F` is
-  complex-linearity of `F` for the structure carried back along `e`.
+* {forward}`TauCeti.AlmostComplexStructure.transport`: the almost complex structure
+  {name}`LinearEquiv.conj` of $`e` applied to $`J` on $`W`, obtained by conjugating $`J` with
+  $`e : V \simeq_{\mathbb{R}} W`.
+* {forward}`TauCeti.AlmostComplexStructure.transport_refl` /
+  {forward (full := TauCeti.AlmostComplexStructure.transport_trans)}`transport_trans`: functoriality
+  of transport in the linear equivalence.
+* {forward}`TauCeti.AlmostComplexStructure.isComplexLinearMap_transport`: the equivalence $`e` is
+  complex-linear from $`J` to {forward}`TauCeti.AlmostComplexStructure.transport` of $`J` along
+  $`e`.
+* {forward}`TauCeti.IsComplexLinearMap.arrowCongr`: complex-linearity transports along a pair of
+  linear equivalences applied to the source and target.
+* {forward}`LinearEquiv.isComplexLinearMap_transport_symm_iff`: complex-linearity of $`e \circ F` is
+  complex-linearity of $`F` for the structure carried back along $`e`.
 
-The conjugation `LinearEquiv.conj` and `LinearEquiv.arrowCongr` are reused from Mathlib; the
-almost complex structure layer is `TauCeti.AlmostComplexStructure`.
+The conjugation {name}`LinearEquiv.conj` and {name}`LinearEquiv.arrowCongr` are reused from Mathlib;
+the almost complex structure layer is {name}`TauCeti.AlmostComplexStructure`.
 -/
 
 public section
@@ -54,8 +62,8 @@ variable [AddCommGroup X] [Module ℝ X]
 
 /-- Transport an almost complex structure along a real-linear equivalence by conjugation.
 
-The transported endomorphism is `LinearEquiv.conj e` applied to `J`, equivalently
-`w ↦ e (J (e.symm w))`, and it satisfies the almost-complex square condition. -/
+The transported endomorphism is {lean}`LinearEquiv.conj e` applied to {lean}`J`, equivalently
+$`w \mapsto e(J(e^{-1}(w)))`, and it satisfies the almost-complex square condition. -/
 @[expose]
 def transport (J : AlmostComplexStructure V) (e : V ≃ₗ[ℝ] W) : AlmostComplexStructure W where
   toLinearMap := e.conj J.toLinearMap
@@ -70,9 +78,9 @@ lemma transport_toLinearMap (J : AlmostComplexStructure V) (e : V ≃ₗ[ℝ] W)
 lemma transport_apply (J : AlmostComplexStructure V) (e : V ≃ₗ[ℝ] W) (w : W) :
     J.transport e w = e (J (e.symm w)) := rfl
 
-/-- Transporting back along `e.symm` conjugates by `e` the other way round. This is
-`transport_apply` with `e.symm.symm` already simplified; it is not a simp lemma, since `simp`
-proves it from `transport_apply` and `LinearEquiv.symm_symm`. -/
+/-- Transporting back along {lean}`e.symm` conjugates by {lean}`e` the other way round. This is
+{name}`transport_apply` with {lean}`e.symm.symm` already simplified; it is not a simp lemma, since
+{tactic}`simp` proves it from {name}`transport_apply` and {name}`LinearEquiv.symm_symm`. -/
 lemma transport_symm_apply (J : AlmostComplexStructure W) (e : V ≃ₗ[ℝ] W) (v : V) :
     J.transport e.symm v = e.symm (J (e v)) := rfl
 
@@ -82,8 +90,8 @@ lemma transport_refl (J : AlmostComplexStructure V) :
     J.transport (LinearEquiv.refl ℝ V) = J :=
   toLinearMap_injective (LinearEquiv.conj_refl J.toLinearMap)
 
-/-- Transport is functorial: transporting along `e₁` then `e₂` is transporting along their
-composite. -/
+/-- Transport is functorial: transporting along {lean}`e₁` then {lean}`e₂` is transporting along
+their composite. -/
 @[simp]
 lemma transport_trans (J : AlmostComplexStructure V) (e₁ : V ≃ₗ[ℝ] W) (e₂ : W ≃ₗ[ℝ] X) :
     (J.transport e₁).transport e₂ = J.transport (e₁ ≪≫ₗ e₂) := by
@@ -91,12 +99,14 @@ lemma transport_trans (J : AlmostComplexStructure V) (e₁ : V ≃ₗ[ℝ] W) (e
   simp only [transport_toLinearMap]
   rw [← LinearEquiv.trans_apply, LinearEquiv.conj_trans]
 
-/-- Transporting forward along `e` and back along `e.symm` returns the original structure. -/
+/-- Transporting forward along {lean}`e` and back along {lean}`e.symm` returns the original
+structure. -/
 lemma transport_symm_transport (J : AlmostComplexStructure V) (e : V ≃ₗ[ℝ] W) :
     (J.transport e).transport e.symm = J :=
   toLinearMap_injective (e.conj_symm_conj J.toLinearMap)
 
-/-- Transporting back along `e.symm` and forward along `e` returns the original structure. -/
+/-- Transporting back along {lean}`e.symm` and forward along {lean}`e` returns the original
+structure. -/
 lemma transport_transport_symm (J : AlmostComplexStructure W) (e : V ≃ₗ[ℝ] W) :
     (J.transport e.symm).transport e = J :=
   toLinearMap_injective (e.conj_conj_symm J.toLinearMap)
@@ -108,7 +118,7 @@ lemma transport_neg (J : AlmostComplexStructure V) (e : V ≃ₗ[ℝ] W) :
   apply toLinearMap_injective
   simp only [transport_toLinearMap, neg_toLinearMap, map_neg]
 
-/-- A linear equivalence is complex-linear from `J` to its transport `J.transport e`. -/
+/-- A linear equivalence is complex-linear from {lean}`J` to its transport {lean}`J.transport e`. -/
 @[simp]
 lemma isComplexLinearMap_transport (J : AlmostComplexStructure V) (e : V ≃ₗ[ℝ] W) :
     IsComplexLinearMap J (J.transport e) e.toLinearMap := by
@@ -116,7 +126,7 @@ lemma isComplexLinearMap_transport (J : AlmostComplexStructure V) (e : V ≃ₗ[
   intro v
   simp
 
-/-- The inverse equivalence is complex-linear from `J.transport e` back to `J`. -/
+/-- The inverse equivalence is complex-linear from {lean}`J.transport e` back to {lean}`J`. -/
 @[simp]
 lemma isComplexLinearMap_symm_transport (J : AlmostComplexStructure V) (e : V ≃ₗ[ℝ] W) :
     IsComplexLinearMap (J.transport e) J e.symm.toLinearMap := by
@@ -144,9 +154,9 @@ lemma isComplexLinearMap_arrowCongr_iff {J : AlmostComplexStructure V₁}
     AlmostComplexStructure.transport_toLinearMap, AlmostComplexStructure.transport_toLinearMap,
     isComplexLinear_arrowCongr_iff]
 
-/-- Complex-linearity transports along a pair of linear equivalences: if `F` intertwines `J`
-and `J'`, then conjugating `F` by `eV` on the source and `eW` on the target intertwines the
-transported structures. -/
+/-- Complex-linearity transports along a pair of linear equivalences: if {lean}`F` intertwines
+{lean}`J` and {lean}`J'`, then conjugating {lean}`F` by {lean}`eV` on the source and {lean}`eW` on
+the target intertwines the transported structures. -/
 lemma IsComplexLinearMap.arrowCongr {J : AlmostComplexStructure V₁}
     {J' : AlmostComplexStructure W₁} {F : V₁ →ₗ[ℝ] W₁} (hF : IsComplexLinearMap J J' F)
     (eV : V₁ ≃ₗ[ℝ] V₂) (eW : W₁ ≃ₗ[ℝ] W₂) :
@@ -165,8 +175,8 @@ variable {V₁ W₁ W₂ : Type*}
 variable [AddCommGroup V₁] [Module ℝ V₁] [AddCommGroup W₁] [Module ℝ W₁]
 variable [AddCommGroup W₂] [Module ℝ W₂]
 
-/-- A map `F` is complex-linear for the structure `J'.transport e.symm`, carried back along a
-linear equivalence `e`, exactly when `e ∘ F` is complex-linear for `J'`. -/
+/-- A map {lean}`F` is complex-linear for the structure {lean}`J'.transport e.symm`, carried back
+along a linear equivalence {lean}`e`, exactly when $`e \circ F` is complex-linear for {lean}`J'`. -/
 lemma isComplexLinearMap_transport_symm_iff {J : AlmostComplexStructure V₁}
     {J' : AlmostComplexStructure W₂} {F : V₁ →ₗ[ℝ] W₁} (e : W₁ ≃ₗ[ℝ] W₂) :
     IsComplexLinearMap J (J'.transport e.symm) F ↔

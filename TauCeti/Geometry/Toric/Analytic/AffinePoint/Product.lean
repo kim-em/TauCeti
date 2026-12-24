@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Toric.Analytic.AffinePoint.Basic
 public import TauCeti.Algebra.Group.Prod
 public import Mathlib.Algebra.Group.Equiv.TypeTags
 
+set_option doc.verso true
+
 /-!
 # Complex points of a product semigroup
 
@@ -19,8 +21,8 @@ finite monomial generating families, and supplies the affine charts of products 
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section

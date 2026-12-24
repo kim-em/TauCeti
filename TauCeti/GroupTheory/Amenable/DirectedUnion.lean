@@ -10,6 +10,8 @@ public import TauCeti.GroupTheory.Amenable.WeakStar
 public import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 public import Mathlib.GroupTheory.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Directed unions of amenable subgroups
 
@@ -47,8 +49,8 @@ restricts to a function in the `UCB` space of each of them.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Proposition G.2.2.
-* A. Garrido, *An introduction to amenable groups*, Proposition 2.2.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Proposition G.2.2.
+* A. Garrido, _An introduction to amenable groups_, Proposition 2.2.
 -/
 
 public section
@@ -57,9 +59,9 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
-/-- A topological group `G` is amenable if, for a family of continuous homomorphisms
-`φ i : K i →ₜ* G` from amenable topological groups, every finite subset of `G` lies in the range of
-some `φ i`. -/
+/-- A topological group {lean}`G` is amenable if, for a family of continuous homomorphisms
+`φ i : K i →ₜ* G` from amenable topological groups, every finite subset of {lean}`G` lies in the
+range of some $`\varphi i`. -/
 theorem Amenable.of_forall_finset_subset_range {ι : Type*} {K : ι → Type*} [∀ i, Group (K i)]
     [∀ i, TopologicalSpace (K i)] [∀ i, IsTopologicalGroup (K i)] [∀ i, Amenable (K i)]
     (φ : ∀ i, K i →ₜ* G) (h : ∀ s : Finset G, ∃ i, (s : Set G) ⊆ Set.range (φ i)) :
@@ -73,7 +75,7 @@ theorem Amenable.of_forall_finset_subset_range {ι : Type*} {K : ι → Type*} [
   rw [← hk]
   exact hm.map_apply_leftTranslation (φ i) k p.2
 
-/-- The supremum `⨆ i, H i` of a directed family of amenable subgroups `H i` of a topological
+/-- The supremum {lean}`⨆ i, H i` of a directed family of amenable subgroups $`H_i` of a topological
 group is an amenable subgroup. It is the union of the family when the family is nonempty, and the
 trivial subgroup when it is empty. -/
 theorem amenable_iSup_of_directed {ι : Type*} {H : ι → Subgroup G}
@@ -111,9 +113,9 @@ section Additive
 
 variable {A : Type*} [AddGroup A] [TopologicalSpace A] [IsTopologicalAddGroup A]
 
-/-- An additive topological group `A` is amenable if, for a family of continuous additive
+/-- An additive topological group {lean}`A` is amenable if, for a family of continuous additive
 homomorphisms `φ i : K i →ₜ+ A` from amenable additive topological groups, every finite subset of
-`A` lies in the range of some `φ i`. -/
+{lean}`A` lies in the range of some $`\varphi i`. -/
 theorem AddAmenable.of_forall_finset_subset_range {ι : Type*} {K : ι → Type*}
     [∀ i, AddGroup (K i)] [∀ i, TopologicalSpace (K i)] [∀ i, IsTopologicalAddGroup (K i)]
     [∀ i, AddAmenable (K i)] (φ : ∀ i, K i →ₜ+ A)
@@ -127,7 +129,7 @@ theorem AddAmenable.of_forall_finset_subset_range {ι : Type*} {K : ι → Type*
 
 attribute [to_additive existing] Amenable.of_forall_finset_subset_range
 
-/-- The supremum `⨆ i, H i` of a directed family of amenable additive subgroups `H i` of an
+/-- The supremum {lean}`⨆ i, H i` of a directed family of amenable additive subgroups $`H_i` of an
 additive topological group is an amenable additive subgroup. -/
 theorem addAmenable_iSup_of_directed {ι : Type*} {H : ι → AddSubgroup A}
     (hH : Directed (· ≤ ·) H) [∀ i, AddAmenable (H i)] : AddAmenable ↥(⨆ i, H i) := by

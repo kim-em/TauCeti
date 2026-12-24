@@ -8,44 +8,51 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Character.Action
 public import TauCeti.Geometry.Toric.Analytic.Character.Basic
 public import TauCeti.Geometry.Toric.Analytic.Cone.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus action on the affine chart of a toric cone
 
-The coordinate-free complex torus `ComplexTorus N` of an integral lattice `N` consists of the
-invertible characters of the character lattice `N →+ ℤ`. The dual semigroup of a toric cone `σ`
-is a submonoid of that lattice, so the torus acts on the complex points of the affine toric scheme
-of `σ` by restricting characters to the dual semigroup and multiplying values on monomials.
+The coordinate-free complex torus $`\operatorname{ComplexTorus}(N)` of an integral lattice $`N`
+consists of the invertible characters of the character lattice $`\operatorname{Hom}(N, \mathbb{Z})`
+of additive group homomorphisms from $`N` to $`\mathbb{Z}`. The dual semigroup of a toric cone
+$`\sigma` is a submonoid of that lattice, so the torus acts on the complex points of the affine
+toric scheme of $`\sigma` by restricting characters to the dual semigroup and multiplying values on
+monomials.
 
 In the affine analytic chart attached to an integral basis extending the primitive ray generators
-of `σ`, the action is coordinatewise multiplication: a torus point multiplies the coordinate
+of $`\sigma`, the action is coordinatewise multiplication: a torus point multiplies the coordinate
 indexed by a basis vector by its value on the coordinate functional of that vector. The orbit of
-the distinguished point, at which every monomial takes the value `1`, is exactly the locus where
+the distinguished point, at which every monomial takes the value $`1`, is exactly the locus where
 all ray coordinates are nonzero; the torus acts freely on it, so it is a copy of the torus, and it
-is open and dense in the chart. This is the dense torus of the affine toric variety of `σ`.
+is open and dense in the chart. This is the dense torus of the affine toric variety of $`\sigma`.
 
 ## Main declarations
 
-* `TauCeti.Toric.coneChartEquiv_smul_fst` and `TauCeti.Toric.coneChartEquiv_smul_snd`: in the
-  chart of an extending basis the torus acts by coordinatewise multiplication.
-* `TauCeti.Toric.complexTorus_smul_default_injective`: the torus acts freely on the distinguished
-  point.
-* `TauCeti.Toric.mem_orbit_complexTorus_default_iff`: the torus orbit of the distinguished point is
-  the locus where every ray coordinate is nonzero.
-* `TauCeti.Toric.orbit_complexTorus_default_eq_orbit`: every invertible character of the dual
-  semigroup is the restriction of a torus point, so the torus orbit is the orbit under all
+* {forward}`TauCeti.Toric.coneChartEquiv_smul_fst` and
+  {forward}`TauCeti.Toric.coneChartEquiv_smul_snd`: in the chart of an extending basis the torus
+  acts by coordinatewise multiplication.
+* {forward}`TauCeti.Toric.complexTorus_smul_default_injective`: the torus acts freely on the
+  distinguished point.
+* {forward}`TauCeti.Toric.mem_orbit_complexTorus_default_iff`: the torus orbit of the distinguished
+  point is the locus where every ray coordinate is nonzero.
+* {forward}`TauCeti.Toric.orbit_complexTorus_default_eq_orbit`: every invertible character of the
+  dual semigroup is the restriction of a torus point, so the torus orbit is the orbit under all
   invertible characters of the dual semigroup.
-* `TauCeti.Toric.isOpen_orbit_complexTorus_default` and
-  `TauCeti.Toric.dense_orbit_complexTorus_default`: the dense torus of the chart is open and dense.
-* `TauCeti.Toric.zeroConeChartHomeomorphOfBasis`: any extending basis and finite generating
+* {forward}`TauCeti.Toric.isOpen_orbit_complexTorus_default` and
+  {forward}`TauCeti.Toric.dense_orbit_complexTorus_default`: the dense torus of the chart is open
+  and dense.
+* {forward}`TauCeti.Toric.zeroConeChartHomeomorphOfBasis`: any extending basis and finite generating
   family identify the affine chart of the zero cone with the coordinate-free complex torus.
-* `TauCeti.Toric.zeroConeChartHomeomorphOfBasis_apply`: this identification sends a torus point
-  to its translate of the distinguished point.
+* {forward}`TauCeti.Toric.zeroConeChartHomeomorphOfBasis_apply`: this identification sends a torus
+  point to its translate of the distinguished point.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1, 3.1 and 3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1, 3.1 and 3.2.
 -/
 
 public section
@@ -83,7 +90,7 @@ theorem coneChartEquiv_smul_snd (T : ComplexTorus N)
   Units.ext (by simp)
 
 include hσ hb in
-/-- The distinguished point has all chart coordinates equal to `1`. -/
+/-- The distinguished point has all chart coordinates equal to $`1`. -/
 @[simp]
 theorem coneChartEquiv_default :
     coneChartEquiv hi hσ hb (default : AffineSemigroupComplexPoint (dualSemigroup hi σ)) = 1 :=

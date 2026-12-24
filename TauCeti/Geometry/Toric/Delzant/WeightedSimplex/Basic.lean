@@ -13,95 +13,107 @@ import TauCeti.Analysis.Normed.Module.Dual.Pi
 import TauCeti.LinearAlgebra.Dimension.RankNullity
 import TauCeti.LinearAlgebra.FreeModule.Int
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted simplex as a rational simple polytope
 
-The moment polytope of the weighted projective space `ℙ(1, w₁, …, wₙ)`, for the residual torus
-`Tⁿ` rotating the last `n` homogeneous coordinates, is a *weighted simplex*. On `ℝ^κ` with its
-integral lattice `ℤ^κ` (`(Int.castAddHom ℝ).compLeft κ`), and for positive integer weights `w k`,
-the inward normals
+The moment polytope of the weighted projective space $`\mathbb{P}(1, w_1, \ldots, w_n)`, for the
+residual torus $`T^n` rotating the last $`n` homogeneous coordinates, is a _weighted simplex_. On
+$`\mathbb{R}^{\kappa}` with its integral lattice $`\mathbb{Z}^{\kappa}`
+({forward_lean}`(Int.castAddHom ℝ).compLeft κ`), and for positive integer weights $`w(k)`, the
+inward normals
 
-* `e k` for each `k : κ`, with support constant `0`, and
-* `-w = -∑ k, w k e k`, with support constant `-a`,
+* $`e_k` for each $`k : \kappa`, with support constant $`0`, and
+* $`-w = -\sum_k w(k)\, e_k`, with support constant $`-a`,
 
-(`TauCeti.Toric.weightedSimplexNormal w` and `TauCeti.Toric.simplexSupport a`, indexed by
-`Option κ`) cut out the simplex
+({forward}`TauCeti.Toric.weightedSimplexNormal` of $`w` and
+{forward_lean}`TauCeti.Toric.simplexSupport a`, indexed by {forward_lean}`Option κ`) cut out the
+simplex
 
-`{x ∈ (ℝ^κ)* | 0 ≤ x (e k) for every k, and ∑ k, w k x (e k) ≤ a}`
+$`\{x \in (\mathbb{R}^{\kappa})^* \mid 0 \le x(e_k) \text{ for every } k, \text{ and } \sum_k w(k)\, x(e_k) \le a\}`
 
-(`TauCeti.Toric.mem_facetPolyhedron_weightedSimplex_iff`). For all weights one it is the standard
-simplex, the polytope of `ℂPⁿ`, whose facets, vertices and Delzant property
-`TauCeti.Geometry.Toric.Delzant.Simplex` derives from the results here. Its vertices are `0`
-and the points `(a / w p) e p*`
-(`TauCeti.Toric.mem_extremePoints_facetPolyhedron_weightedSimplex_iff`), and at each vertex
-exactly `#κ` of the `#κ + 1` constraints are active: all but the slanted one at `0`
-(`TauCeti.Toric.activeSet_weightedSimplex_zero`), and all but the `p`-th coordinate facet at
-`(a / w p) e p*` (`TauCeti.Toric.activeSet_weightedSimplex_smul_proj`). So for `a > 0` and a
-primitive weight vector the presentation is rational simple
-(`TauCeti.Toric.isRationalSimple_weightedSimplex`): it is a labeled polytope in the sense of
-Lerman–Tolman for any positive labels.
+({forward}`TauCeti.Toric.mem_facetPolyhedron_weightedSimplex_iff`). For all weights one it is the
+standard simplex, the polytope of $`\mathbb{C}P^n`, whose facets, vertices and Delzant property
+{module -checked}`TauCeti.Geometry.Toric.Delzant.Simplex` derives from the results here. Its
+vertices are $`0` and the points $`(a / w(p))\, e_p^*`
+({forward}`TauCeti.Toric.mem_extremePoints_facetPolyhedron_weightedSimplex_iff`), and at each vertex
+exactly $`\#\kappa` of the $`\#\kappa + 1` constraints are active: all but the slanted one at $`0`
+({forward}`TauCeti.Toric.activeSet_weightedSimplex_zero`), and all but the $`p`-th coordinate facet
+at $`(a / w(p))\, e_p^*` ({forward}`TauCeti.Toric.activeSet_weightedSimplex_smul_proj`). So for
+$`a > 0` and a primitive weight vector the presentation is rational simple
+({forward}`TauCeti.Toric.isRationalSimple_weightedSimplex`): it is a labeled polytope in the sense
+of Lerman–Tolman for any positive labels.
 
-It is not a Delzant polytope unless all weights are one. At the vertex `0` the active normals are
-the coordinate vectors, which form a basis of `ℤ^κ`. At the vertex `(a / w p) e p*` they are `-w`
-and the `e k` with `k ≠ p`, which span the same sublattice as the vectors `w p e p` and `e k`,
-`k ≠ p` (`TauCeti.Toric.span_weightedSimplexNormal_compl_some`): the vertex cone lattice has index
-`w p` (`TauCeti.Toric.card_quotient_span_weightedSimplexNormal_compl_some`). With labels `m` on
-the facets, the structure group `ℤ^κ ⧸ labeledActiveLattice` over that vertex therefore has
-`(∏ m) · w p` elements, the product over the labels of the active facets
-(`TauCeti.Toric.card_quotient_labeledActiveLattice_weightedSimplex_smul_proj`), while over the
-vertex `0` it has the product of the labels of the coordinate facets
-(`TauCeti.Toric.card_quotient_labeledActiveLattice_weightedSimplex_zero`). In particular, with
-unit labels the structure group over the vertex `(a / w p) e p*` has order `w p`, the order of the
-isotropy of the corresponding orbifold point of `ℙ(1, w₁, …, wₙ)`.
+It is not a Delzant polytope unless all weights are one. At the vertex $`0` the active normals are
+the coordinate vectors, which form a basis of $`\mathbb{Z}^{\kappa}`. At the vertex
+$`(a / w(p))\, e_p^*` they are $`-w` and the $`e_k` with $`k \ne p`, which span the same sublattice
+as the vectors $`w(p)\, e_p` and $`e_k`, $`k \ne p`
+({forward}`TauCeti.Toric.span_weightedSimplexNormal_compl_some`): the vertex cone lattice has index
+$`w(p)` ({forward}`TauCeti.Toric.card_quotient_span_weightedSimplexNormal_compl_some`). With labels
+$`m` on the facets, the structure group $`\mathbb{Z}^{\kappa}` modulo
+{name}`TauCeti.Toric.labeledActiveLattice` over that vertex therefore has $`(\prod m) \cdot w(p)`
+elements, the product over the labels of the active facets
+({forward}`TauCeti.Toric.card_quotient_labeledActiveLattice_weightedSimplex_smul_proj`), while over
+the vertex $`0` it has the product of the labels of the coordinate facets
+({forward}`TauCeti.Toric.card_quotient_labeledActiveLattice_weightedSimplex_zero`). In particular,
+with unit labels the structure group over the vertex $`(a / w(p))\, e_p^*` has order $`w(p)`, the
+order of the isotropy of the corresponding orbifold point of $`\mathbb{P}(1, w_1, \ldots, w_n)`.
 
 Consequently every vertex cone is unimodular exactly when all weights are one
-(`TauCeti.Toric.forall_span_activeSet_weightedSimplex_eq_top_iff`), the weighted simplex is
-Delzant exactly then (`TauCeti.Toric.isDelzant_weightedSimplex_iff`), and its labeled presentation
-is Delzant exactly when all labels and all weights are one
-(`TauCeti.Toric.isDelzant_nsmul_weightedSimplex_iff`). The weighted simplex with unit labels and a
-weight `w p > 1` is thus a labeled polytope whose labels are all one but which is not Delzant: in
-Lerman–Tolman's smoothness criterion, unit labels do not suffice without unimodular vertex cones.
+({forward}`TauCeti.Toric.forall_span_activeSet_weightedSimplex_eq_top_iff`), the weighted simplex is
+Delzant exactly then ({forward}`TauCeti.Toric.isDelzant_weightedSimplex_iff`), and its labeled
+presentation is Delzant exactly when all labels and all weights are one
+({forward}`TauCeti.Toric.isDelzant_nsmul_weightedSimplex_iff`). The weighted simplex with unit
+labels and a weight $`w(p) > 1` is thus a labeled polytope whose labels are all one but which is not
+Delzant: in Lerman–Tolman's smoothness criterion, unit labels do not suffice without unimodular
+vertex cones.
 
 ## Main definitions
 
-* `TauCeti.Toric.weightedSimplexNormal w`: the normals `e k` and `-w` of the weighted simplex.
-* `TauCeti.Toric.simplexSupport a`: the support constants `0` and `-a`.
-* `TauCeti.Toric.weightedSimplexWeight w`: the weights `(1, w)` of the relation between the
-  normals, indexed by `Option κ`.
+* {forward}`TauCeti.Toric.weightedSimplexNormal` of $`w`: the normals $`e_k` and $`-w` of the
+  weighted simplex.
+* {forward_lean}`TauCeti.Toric.simplexSupport a`: the support constants $`0` and $`-a`.
+* {forward_lean}`TauCeti.Toric.weightedSimplexWeight w`: the weights $`(1, w)` of the relation
+  between the normals, indexed by {forward_lean}`Option κ`.
 
 ## Main results
 
-* `TauCeti.Toric.linearCombination_weightedSimplexNormal`: the combinations of the real normals.
-* `TauCeti.Toric.ker_linearCombination_weightedSimplexNormal`: the relations between the real
-  normals are the multiples of `(1, w)`.
-* `TauCeti.Toric.mem_facetPolyhedron_weightedSimplex_iff`: the polyhedron is the weighted simplex.
-* `TauCeti.Toric.isBounded_facetPolyhedron_weightedSimplex`: for positive weights it is bounded.
-* `TauCeti.Toric.exists_activeSet_weightedSimplex_eq_compl`: at a vertex all constraints but one
-  are active.
-* `TauCeti.Toric.mem_extremePoints_facetPolyhedron_weightedSimplex_iff`: for `a > 0` its vertices
-  are `0` and the points `(a / w p) e p*`.
-* `TauCeti.Toric.exists_activeSet_weightedSimplex_eq_none`,
-  `TauCeti.Toric.exists_activeSet_weightedSimplex_eq_some`: points lying on only one facet.
-* `TauCeti.Toric.isRationalSimple_weightedSimplex`: for `a > 0`, positive weights and a primitive
-  weight vector it is a rational simple polytope.
-* `TauCeti.Toric.span_weightedSimplexNormal_compl_some`,
-  `TauCeti.Toric.card_quotient_span_weightedSimplexNormal_compl_some`: the vertex cone lattice at
-  `(a / w p) e p*` and its index `w p`.
-* `TauCeti.Toric.card_quotient_labeledActiveLattice_weightedSimplex_zero`,
-  `TauCeti.Toric.card_quotient_labeledActiveLattice_weightedSimplex_smul_proj`: the orders of the
-  structure groups over the vertices.
-* `TauCeti.Toric.isDelzant_weightedSimplex_iff`: the weighted simplex is Delzant exactly when all
-  weights are one.
-* `TauCeti.Toric.isDelzant_nsmul_weightedSimplex_iff`: its labeled presentation is Delzant exactly
-  when all labels and all weights are one.
+* {forward}`TauCeti.Toric.linearCombination_weightedSimplexNormal`: the combinations of the real
+  normals.
+* {forward}`TauCeti.Toric.ker_linearCombination_weightedSimplexNormal`: the relations between the
+  real normals are the multiples of $`(1, w)`.
+* {forward}`TauCeti.Toric.mem_facetPolyhedron_weightedSimplex_iff`: the polyhedron is the weighted
+  simplex.
+* {forward}`TauCeti.Toric.isBounded_facetPolyhedron_weightedSimplex`: for positive weights it is
+  bounded.
+* {forward}`TauCeti.Toric.exists_activeSet_weightedSimplex_eq_compl`: at a vertex all constraints
+  but one are active.
+* {forward}`TauCeti.Toric.mem_extremePoints_facetPolyhedron_weightedSimplex_iff`: for $`a > 0` its
+  vertices are $`0` and the points $`(a / w(p))\, e_p^*`.
+* {forward}`TauCeti.Toric.exists_activeSet_weightedSimplex_eq_none`,
+  {forward}`TauCeti.Toric.exists_activeSet_weightedSimplex_eq_some`: points lying on only one facet.
+* {forward}`TauCeti.Toric.isRationalSimple_weightedSimplex`: for $`a > 0`, positive weights and a
+  primitive weight vector it is a rational simple polytope.
+* {forward}`TauCeti.Toric.span_weightedSimplexNormal_compl_some`,
+  {forward}`TauCeti.Toric.card_quotient_span_weightedSimplexNormal_compl_some`: the vertex cone
+  lattice at $`(a / w(p))\, e_p^*` and its index $`w(p)`.
+* {forward}`TauCeti.Toric.card_quotient_labeledActiveLattice_weightedSimplex_zero`,
+  {forward}`TauCeti.Toric.card_quotient_labeledActiveLattice_weightedSimplex_smul_proj`: the orders
+  of the structure groups over the vertices.
+* {forward}`TauCeti.Toric.isDelzant_weightedSimplex_iff`: the weighted simplex is Delzant exactly
+  when all weights are one.
+* {forward}`TauCeti.Toric.isDelzant_nsmul_weightedSimplex_iff`: its labeled presentation is Delzant
+  exactly when all labels and all weights are one.
 
 ## References
 
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, arXiv:dg-ga/9511008, Sections 1
   and 9 (labeled polytopes, and weighted projective spaces as toric orbifolds).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -115,8 +127,8 @@ namespace TauCeti.Toric
 
 variable {κ : Type*}
 
-/-- The support constants of the (weighted) simplex of size `a`: `-a` for the slanted facet,
-indexed by `none`, and `0` for the coordinate facets. -/
+/-- The support constants of the (weighted) simplex of size {lean}`a`: $`-a` for the slanted facet,
+indexed by {name}`none`, and $`0` for the coordinate facets. -/
 def simplexSupport (a : ℝ) : Option κ → ℝ
   | none => -a
   | some _ => 0
@@ -129,8 +141,9 @@ theorem simplexSupport_none (a : ℝ) : simplexSupport (κ := κ) a none = -a :=
 theorem simplexSupport_some (a : ℝ) (k : κ) : simplexSupport a (some k) = 0 :=
   (rfl)
 
-/-- The weights `(1, w)` of the weighted projective space `ℙ(1, w)`, indexed by `Option κ`: the
-weight `1` of the homogeneous coordinate `none` and the weight `w k` of the coordinate `some k`.
+/-- The weights $`(1, w)` of the weighted projective space $`\mathbb{P}(1, w)`, indexed by
+{lean}`Option κ`: the weight $`1` of the homogeneous coordinate {name}`none` and the weight $`w(k)`
+of the coordinate {forward_lean}`some k`.
 -/
 def weightedSimplexWeight (w : κ → ℕ) : Option κ → ℕ
   | none => 1
@@ -152,8 +165,9 @@ theorem weightedSimplexWeight_ne_zero {w : κ → ℕ} (hw : ∀ k, w k ≠ 0) (
 
 variable [DecidableEq κ]
 
-/-- The inward facet normals of the weighted simplex in `ℝ^κ` with weights `w`: the coordinate
-vectors `e k` of `ℤ^κ`, indexed by `some k`, and `-w = -∑ k, w k e k`, indexed by `none`. -/
+/-- The inward facet normals of the weighted simplex in $`\mathbb{R}^{\kappa}` with weights
+{lean}`w`: the coordinate vectors $`e_k` of $`\mathbb{Z}^{\kappa}`, indexed by
+{forward_lean}`some k`, and $`-w = -\sum_k w(k)\, e_k`, indexed by {name}`none`. -/
 def weightedSimplexNormal (w : κ → ℕ) : Option κ → κ → ℤ
   | none => -fun k ↦ (w k : ℤ)
   | some k => Pi.single k 1
@@ -170,8 +184,8 @@ theorem weightedSimplexNormal_some (w : κ → ℕ) (k : κ) :
 
 variable [Fintype κ] {w : κ → ℕ} {a : ℝ}
 
-/-- The combination `∑ o, t_o u_o` of the real normals of the weighted simplex is the vector
-`(t_(some k) - w k t_none)_k`. -/
+/-- The combination $`\sum_o t_o u_o` of the real normals of the weighted simplex is the vector
+$`(t_{\operatorname{some} k} - w(k)\, t_{\operatorname{none}})_k`. -/
 theorem linearCombination_weightedSimplexNormal (t : Option κ → ℝ) :
     Fintype.linearCombination ℝ
         (fun o ↦ (Int.castAddHom ℝ).compLeft κ (weightedSimplexNormal w o)) t =
@@ -180,8 +194,9 @@ theorem linearCombination_weightedSimplexNormal (t : Option κ → ℝ) :
   simp [Fintype.linearCombination_apply, Fintype.sum_option, Pi.single_apply, sub_eq_neg_add,
     mul_comm]
 
-/-- **The real normals of the weighted simplex span `ℝ^κ`**, since the coordinate vectors are among
-them. This is the hypothesis under which the Delzant quotient carries its reduced moment map. -/
+/-- *The real normals of the weighted simplex span $`\mathbb{R}^{\kappa}`*, since the coordinate
+vectors are among them. This is the hypothesis under which the Delzant quotient carries its reduced
+moment map. -/
 theorem surjective_linearCombination_weightedSimplexNormal :
     Function.Surjective (Fintype.linearCombination ℝ
       fun o ↦ (Int.castAddHom ℝ).compLeft κ (weightedSimplexNormal w o)) := fun v ↦
@@ -189,17 +204,17 @@ theorem surjective_linearCombination_weightedSimplexNormal :
     rw [linearCombination_weightedSimplexNormal]
     simp⟩
 
-/-- **The normals of the weighted simplex generate `ℤ^κ`**, since the coordinate vectors are among
-them. This is the hypothesis under which the kernel torus is connected. -/
+/-- *The normals of the weighted simplex generate $`\mathbb{Z}^{\kappa}`*, since the coordinate
+vectors are among them. This is the hypothesis under which the kernel torus is connected. -/
 theorem surjective_linearCombination_int_weightedSimplexNormal :
     Function.Surjective (Fintype.linearCombination ℤ (weightedSimplexNormal w)) := fun n ↦
   ⟨fun o ↦ o.elim 0 n, by
     ext k
     simp [Fintype.linearCombination_apply, Fintype.sum_option, Pi.single_apply]⟩
 
-/-- **The relation between the normals of the weighted simplex.** The relations between the real
-normals `e k` and `-w` of the weighted simplex are the multiples of `-w + ∑ k, w k e k = 0`, with
-the weights `(1, w)`. -/
+/-- *The relation between the normals of the weighted simplex.* The relations between the real
+normals $`e_k` and $`-w` of the weighted simplex are the multiples of $`-w + \sum_k w(k)\, e_k = 0`,
+with the weights $`(1, w)`. -/
 theorem ker_linearCombination_weightedSimplexNormal :
     LinearMap.ker (Fintype.linearCombination ℝ
         fun o ↦ (Int.castAddHom ℝ).compLeft κ (weightedSimplexNormal w o)) =
@@ -211,7 +226,9 @@ theorem ker_linearCombination_weightedSimplexNormal :
   ext k
   simp
 
-/-- The functional on `ℝ^κ` taking the value `y k` on the coordinate vector `e k`. -/
+/-- The functional on $`\mathbb{R}^{\kappa}` taking the value $`y(k)` on the coordinate vector
+$`e_k`.
+-/
 private def coordFunctional (y : κ → ℝ) : StrongDual ℝ (κ → ℝ) :=
   ∑ k, y k • ContinuousLinearMap.proj k
 
@@ -222,8 +239,9 @@ private theorem coordFunctional_apply_single (y : κ → ℝ) (m : κ) :
 -- The two characterisations below have `high` priority so that `simp` reaches the coordinate
 -- forms before the general `mem_facetPolyhedron` and `mem_activeSet` unfold their left-hand sides.
 
-/-- **The weighted simplex.** The polyhedron cut out by the normals `e k` and `-w` with support
-constants `0` and `-a` is `{x | 0 ≤ x (e k) for every k, and ∑ k, w k x (e k) ≤ a}`. -/
+/-- *The weighted simplex.* The polyhedron cut out by the normals $`e_k` and $`-w` with support
+constants $`0` and $`-a` is
+$`\{x \mid 0 \le x(e_k) \text{ for every } k, \text{ and } \sum_k w(k)\, x(e_k) \le a\}`. -/
 @[simp high]
 theorem mem_facetPolyhedron_weightedSimplex_iff {x : StrongDual ℝ (κ → ℝ)} :
     x ∈ facetPolyhedron ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w)
@@ -232,21 +250,21 @@ theorem mem_facetPolyhedron_weightedSimplex_iff {x : StrongDual ℝ (κ → ℝ)
   simp [Option.forall, x.apply_eq_sum_smul_single ((Int.castAddHom ℝ).compLeft κ fun k ↦ (w k : ℤ)),
     and_comm]
 
-/-- The slanted facet `∑ k, w k x (e k) = a` of the weighted simplex. -/
+/-- The slanted facet $`\sum_k w(k)\, x(e_k) = a` of the weighted simplex. -/
 @[simp high]
 theorem none_mem_activeSet_weightedSimplex_iff {x : StrongDual ℝ (κ → ℝ)} :
     none ∈ activeSet (facetPairing ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w))
       (simplexSupport a) x ↔ ∑ k, (w k : ℝ) * x (Pi.single k 1) = a := by
   simp [x.apply_eq_sum_smul_single ((Int.castAddHom ℝ).compLeft κ fun k ↦ (w k : ℤ))]
 
-/-- The coordinate facet `x (e k) = 0` of the weighted simplex. -/
+/-- The coordinate facet $`x(e_k) = 0` of the weighted simplex. -/
 theorem some_mem_activeSet_weightedSimplex_iff {x : StrongDual ℝ (κ → ℝ)} {k : κ} :
     some k ∈ activeSet (facetPairing ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w))
       (simplexSupport a) x ↔ x (Pi.single k 1) = 0 := by
   simp
 
-/-- **The weighted simplex is bounded** for positive weights: its points have norm at most `|a|`,
-since the norm of a functional `x` on `ℝ^κ` is `∑ k, |x (e k)|`. -/
+/-- *The weighted simplex is bounded* for positive weights: its points have norm at most $`|a|`,
+since the norm of a functional $`x` on $`\mathbb{R}^{\kappa}` is $`\sum_k |x(e_k)|`. -/
 theorem isBounded_facetPolyhedron_weightedSimplex (hw : ∀ k, w k ≠ 0) (a : ℝ) :
     Bornology.IsBounded (facetPolyhedron ((Int.castAddHom ℝ).compLeft κ)
       (weightedSimplexNormal w) (simplexSupport a)) := by
@@ -261,8 +279,9 @@ theorem isBounded_facetPolyhedron_weightedSimplex (hw : ∀ k, w k ≠ 0) (a : �
     _ ≤ |a| := hxa.trans (le_abs_self a)
 
 omit [Fintype κ] in
-/-- Any two of the normals can be omitted by a nonzero functional on `ℝ^κ` vanishing on all the
-others: a coordinate, or the combination `w l e k* - w k e l*` of two coordinates. -/
+/-- Any two of the normals can be omitted by a nonzero functional on $`\mathbb{R}^{\kappa}`
+vanishing on all the others: a coordinate, or the combination $`w(l)\, e_k^* - w(k)\, e_l^*` of two
+coordinates. -/
 private theorem exists_ne_zero_forall_apply_weightedSimplexNormal_eq_zero (hw : ∀ k, w k ≠ 0)
     {o₁ o₂ : Option κ} (h : o₁ ≠ o₂) : ∃ f : StrongDual ℝ (κ → ℝ), f ≠ 0 ∧ ∀ o, o ≠ o₁ → o ≠ o₂ →
       f ((Int.castAddHom ℝ).compLeft κ (weightedSimplexNormal w o)) = 0 := by
@@ -312,7 +331,7 @@ theorem exists_activeSet_weightedSimplex_eq_compl (hw : ∀ k, w k ≠ 0) (ha : 
   obtain ⟨f, hf, hf₀⟩ := exists_ne_zero_forall_apply_weightedSimplexNormal_eq_zero hw h₁
   exact hf (hker f fun j hj ↦ hf₀ j (fun h ↦ h₂ (h ▸ hj)) fun h ↦ ho (h ▸ hj))
 
-/-- The facets of the weighted simplex active at the vertex `0`: the coordinate facets. -/
+/-- The facets of the weighted simplex active at the vertex $`0`: the coordinate facets. -/
 theorem activeSet_weightedSimplex_zero (ha : a ≠ 0) :
     activeSet (facetPairing ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w))
       (simplexSupport a) 0 = {none}ᶜ := by
@@ -321,8 +340,8 @@ theorem activeSet_weightedSimplex_zero (ha : a ≠ 0) :
   | none => simpa using ha.symm
   | some k => simp
 
-/-- The facets of the weighted simplex active at the vertex `(a / w p) e p*`: all of them except
-the coordinate facet `x (e p) = 0`. -/
+/-- The facets of the weighted simplex active at the vertex $`(a / w(p))\, e_p^*`: all of them
+except the coordinate facet $`x(e_p) = 0`. -/
 theorem activeSet_weightedSimplex_smul_proj (ha : a ≠ 0) {p : κ} (hp : w p ≠ 0) :
     activeSet (facetPairing ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w))
       (simplexSupport a) ((a / w p) • ContinuousLinearMap.proj p) = {some p}ᶜ := by
@@ -337,8 +356,8 @@ theorem activeSet_weightedSimplex_smul_proj (ha : a ≠ 0) {p : κ} (hp : w p �
       Pi.single_eq_same, mul_one, mul_div_cancel₀ a (Nat.cast_ne_zero.2 hp)]
   | some k => simp [Pi.single_apply, ha, hp, eq_comm]
 
-/-- At a vertex of the weighted simplex the inactive constraint determines the vertex: it is `0`
-when the slanted facet is inactive and `(a / w p) e p*` when the facet `x (e p) = 0` is. -/
+/-- At a vertex of the weighted simplex the inactive constraint determines the vertex: it is $`0`
+when the slanted facet is inactive and $`(a / w(p))\, e_p^*` when the facet $`x(e_p) = 0` is. -/
 private theorem eq_zero_or_eq_smul_proj_of_mem_extremePoints_weightedSimplex (hw : ∀ k, w k ≠ 0)
     (ha : 0 < a) {x : StrongDual ℝ (κ → ℝ)}
     (hx : x ∈ (facetPolyhedron ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w)
@@ -363,8 +382,8 @@ private theorem eq_zero_or_eq_smul_proj_of_mem_extremePoints_weightedSimplex (hw
       field_simp
     · simpa [Pi.single_apply, hk] using hzero fun h ↦ hk (Option.some_injective _ h)
 
-/-- **The vertices of the weighted simplex.** For `a > 0` and positive weights, the vertices are
-`0` and the points `(a / w k) e k*`, where `e k*` is the `k`-th coordinate functional. -/
+/-- *The vertices of the weighted simplex.* For $`a > 0` and positive weights, the vertices are
+$`0` and the points $`(a / w(k))\, e_k^*`, where $`e_k^*` is the $`k`-th coordinate functional. -/
 theorem mem_extremePoints_facetPolyhedron_weightedSimplex_iff (hw : ∀ k, w k ≠ 0) (ha : 0 < a)
     {x : StrongDual ℝ (κ → ℝ)} :
     x ∈ (facetPolyhedron ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w)
@@ -406,7 +425,8 @@ theorem mem_extremePoints_facetPolyhedron_weightedSimplex_iff (hw : ∀ k, w k �
     · simpa [hkp] using hp
     · simpa using hk k hkp
 
-/-- At every vertex of the weighted simplex exactly `#κ = rank ℤ^κ` constraints are active. -/
+/-- At every vertex of the weighted simplex exactly
+$`\#\kappa = \operatorname{rank} \mathbb{Z}^{\kappa}` constraints are active. -/
 theorem ncard_activeSet_weightedSimplex (hw : ∀ k, w k ≠ 0) (ha : a ≠ 0)
     {x : StrongDual ℝ (κ → ℝ)} (hx : x ∈ (facetPolyhedron ((Int.castAddHom ℝ).compLeft κ)
       (weightedSimplexNormal w) (simplexSupport a)).extremePoints ℝ) :
@@ -416,9 +436,9 @@ theorem ncard_activeSet_weightedSimplex (hw : ∀ k, w k ≠ 0) (ha : a ≠ 0)
   rw [ho, ncard_compl, ncard_singleton, Nat.card_eq_fintype_card, Fintype.card_option,
     Nat.add_sub_cancel, Module.finrank_fintype_fun_eq_card]
 
-/-- **A point only on the slanted facet.** For `a > 0`, nonempty `κ` and positive weights, the
-point of the weighted simplex with coordinates `x (e k) = a / (#κ w k)` lies on the facet
-`∑ k, w k x (e k) = a` and on no other facet. -/
+/-- *A point only on the slanted facet.* For $`a > 0`, nonempty {lean}`κ` and positive weights, the
+point of the weighted simplex with coordinates $`x(e_k) = a / (\#\kappa\, w(k))` lies on the facet
+$`\sum_k w(k)\, x(e_k) = a` and on no other facet. -/
 theorem exists_activeSet_weightedSimplex_eq_none [Nonempty κ] (ha : 0 < a) (hw : ∀ k, w k ≠ 0) :
     ∃ x ∈ facetPolyhedron ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w)
         (simplexSupport a),
@@ -441,10 +461,10 @@ theorem exists_activeSet_weightedSimplex_eq_none [Nonempty κ] (ha : 0 < a) (hw 
     | none => simp only [none_mem_activeSet_weightedSimplex_iff, hsum, mem_singleton_iff]
     | some k => simp [coordFunctional_apply_single, ha.ne', hn.ne', (hw₀ k).ne']
 
-/-- **A point only on a coordinate facet.** For `b > 0` with `(∑ m, w m - w k) b < a`, the point
-of the weighted simplex of size `a` with the coordinate `x (e k) = 0` and all other coordinates
-equal to `b` lies on the facet `x (e k) = 0` and on no other facet. Its weighted coordinate sum is
-`(∑ m, w m - w k) b`. -/
+/-- *A point only on a coordinate facet.* For $`b > 0` with $`(\sum_m w(m) - w(k))\, b < a`, the
+point of the weighted simplex of size {lean}`a` with the coordinate $`x(e_k) = 0` and all other
+coordinates equal to {lean}`b` lies on the facet $`x(e_k) = 0` and on no other facet. Its weighted
+coordinate sum is $`(\sum_m w(m) - w(k))\, b`. -/
 theorem exists_activeSet_weightedSimplex_eq_some {b : ℝ} (hb : 0 < b) (k : κ)
     (hba : (∑ m, (w m : ℝ) - w k) * b < a) :
     ∃ x ∈ facetPolyhedron ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w)
@@ -471,10 +491,11 @@ theorem exists_activeSet_weightedSimplex_eq_some {b : ℝ} (hb : 0 < b) (k : κ)
       exact hba.ne
     | some m => simp [coordFunctional_apply_single, hb.ne']
 
-/-- **The weighted simplex is rational simple.** For `a > 0`, nonempty `κ`, positive weights and
-a primitive weight vector `w`, the weighted simplex `{x | 0 ≤ x (e k), ∑ k, w k x (e k) ≤ a}` cut
-out by the normals `e k` and `-w` of `ℤ^κ` is a rational simple polytope: with positive labels on
-its facets it is a labeled polytope in the sense of Lerman–Tolman. -/
+/-- *The weighted simplex is rational simple.* For $`a > 0`, nonempty {lean}`κ`, positive weights
+and a primitive weight vector {lean}`w`, the weighted simplex
+$`\{x \mid 0 \le x(e_k), \sum_k w(k)\, x(e_k) \le a\}` cut out by the normals $`e_k` and $`-w` of
+$`\mathbb{Z}^{\kappa}` is a rational simple polytope: with positive labels on its facets it is a
+labeled polytope in the sense of Lerman–Tolman. -/
 theorem isRationalSimple_weightedSimplex [Nonempty κ] (ha : 0 < a) (hw : ∀ k, w k ≠ 0)
     (hprim : IsPrimitive fun k ↦ (w k : ℤ)) :
     IsRationalSimple ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w)
@@ -501,7 +522,7 @@ theorem isRationalSimple_weightedSimplex [Nonempty κ] (ha : 0 < a) (hw : ∀ k,
 
 omit [Fintype κ] in
 /-- The labeled normals other than the one of the slanted facet are the rescaled coordinate
-vectors `m (some k) e k`. -/
+vectors $`m(\operatorname{some} k)\, e_k`. -/
 private theorem image_nsmul_weightedSimplexNormal_compl_none [Finite κ] (m : Option κ → ℕ) :
     (fun o ↦ m o • weightedSimplexNormal w o) '' {none}ᶜ =
       range fun k ↦ m (some k) • Pi.basisFun ℤ κ k := by
@@ -514,7 +535,8 @@ private theorem image_nsmul_weightedSimplexNormal_compl_none [Finite κ] (m : Op
     exact ⟨some k, by simp, by simp⟩
 
 omit [Fintype κ] in
-/-- The normals other than `-w` are the coordinate vectors, which generate `ℤ^κ`. -/
+/-- The normals other than $`-w` are the coordinate vectors, which generate $`\mathbb{Z}^{\kappa}`.
+-/
 theorem span_weightedSimplexNormal_compl_none [Finite κ] :
     Submodule.span ℤ (weightedSimplexNormal w '' {none}ᶜ) = ⊤ := by
   have h := image_nsmul_weightedSimplexNormal_compl_none (w := w) 1
@@ -522,9 +544,9 @@ theorem span_weightedSimplexNormal_compl_none [Finite κ] :
   exact (congrArg (Submodule.span ℤ) h).trans (Pi.basisFun ℤ κ).span_eq
 
 omit [Fintype κ] in
-/-- **The vertex cone lattice at `(a / w p) e p*`.** The normals other than `e p`, namely `-w`
-and the `e k` with `k ≠ p`, span the sublattice of `ℤ^κ` spanned by `w p e p` and the `e k` with
-`k ≠ p`. -/
+/-- *The vertex cone lattice at $`(a / w(p))\, e_p^*`.* The normals other than $`e_p`, namely $`-w`
+and the $`e_k` with $`k \ne p`, span the sublattice of $`\mathbb{Z}^{\kappa}` spanned by
+$`w(p)\, e_p` and the $`e_k` with $`k \ne p`. -/
 theorem span_weightedSimplexNormal_compl_some [Finite κ] (p : κ) :
     Submodule.span ℤ (weightedSimplexNormal w '' {some p}ᶜ) =
       Submodule.span ℤ (range fun k ↦ (if k = p then w p else 1) • Pi.basisFun ℤ κ k) := by
@@ -564,16 +586,16 @@ theorem span_weightedSimplexNormal_compl_some [Finite κ] (p : κ) :
     · simpa [hk] using hS (o := some k) (by simpa using hk)
 
 omit [Fintype κ] in
-/-- **The vertex cone lattice at `(a / w p) e p*` has index `w p`.** -/
+/-- *The vertex cone lattice at $`(a / w(p))\, e_p^*` has index {lean}`w p`.* -/
 theorem card_quotient_span_weightedSimplexNormal_compl_some [Finite κ] (p : κ) :
     Nat.card ((κ → ℤ) ⧸ Submodule.span ℤ (weightedSimplexNormal w '' {some p}ᶜ)) = w p := by
   have := Fintype.ofFinite κ
   rw [span_weightedSimplexNormal_compl_some, (Pi.basisFun ℤ κ).card_quotient_span_range_nsmul]
   simp
 
-/-- **The structure group over the vertex `0`.** With labels `m` on the facets of the weighted
-simplex, the quotient of `ℤ^κ` by the labeled lattice of the vertex `0` has the product of the
-labels of the coordinate facets as its `Nat.card`. -/
+/-- *The structure group over the vertex $`0`.* With labels {lean}`m` on the facets of the weighted
+simplex, the quotient of $`\mathbb{Z}^{\kappa}` by the labeled lattice of the vertex $`0` has the
+product of the labels of the coordinate facets as its {name}`Nat.card`. -/
 theorem card_quotient_labeledActiveLattice_weightedSimplex_zero (ha : a ≠ 0)
     (m : Option κ → ℕ) :
     Nat.card ((κ → ℤ) ⧸ labeledActiveLattice ((Int.castAddHom ℝ).compLeft κ)
@@ -581,11 +603,12 @@ theorem card_quotient_labeledActiveLattice_weightedSimplex_zero (ha : a ≠ 0)
   rw [labeledActiveLattice_def, activeSet_weightedSimplex_zero ha,
     image_nsmul_weightedSimplexNormal_compl_none, (Pi.basisFun ℤ κ).card_quotient_span_range_nsmul]
 
-/-- **The structure group over the vertex `(a / w p) e p*`.** With labels `m` on the facets of the
-weighted simplex of size `a > 0` with positive weights, the quotient of `ℤ^κ` by the labeled
-lattice of the vertex `(a / w p) e p*` has `Nat.card` equal to the product of the labels of the
-active facets, all but `some p`, times the weight `w p`. With unit labels it has `w p` elements
-(`TauCeti.Toric.card_quotient_span_weightedSimplexNormal_compl_some`). -/
+/-- *The structure group over the vertex $`(a / w(p))\, e_p^*`.* With labels {lean}`m` on the facets
+of the weighted simplex of size $`a > 0` with positive weights, the quotient of
+$`\mathbb{Z}^{\kappa}` by the labeled lattice of the vertex $`(a / w(p))\, e_p^*` has
+{name}`Nat.card` equal to the product of the labels of the active facets, all but {lean}`some p`,
+times the weight {lean}`w p`. With unit labels it has {lean}`w p` elements
+({name}`TauCeti.Toric.card_quotient_span_weightedSimplexNormal_compl_some`). -/
 theorem card_quotient_labeledActiveLattice_weightedSimplex_smul_proj
     (hi : IsIntegralLattice ((Int.castAddHom ℝ).compLeft κ)) (hw : ∀ k, w k ≠ 0) (ha : 0 < a)
     (m : Option κ → ℕ) (p : κ) :
@@ -603,8 +626,8 @@ theorem card_quotient_labeledActiveLattice_weightedSimplex_smul_proj
     show ({some p}ᶜ : Set (Option κ)) = ↑(Finset.univ.erase (some p)) by ext; simp,
     finprod_mem_coe_finset]
 
-/-- **Unimodular vertex cones.** For `a > 0` and positive weights, the normals active at every
-vertex of the weighted simplex generate `ℤ^κ` exactly when all weights are one. -/
+/-- *Unimodular vertex cones.* For $`a > 0` and positive weights, the normals active at every
+vertex of the weighted simplex generate $`\mathbb{Z}^{\kappa}` exactly when all weights are one. -/
 theorem forall_span_activeSet_weightedSimplex_eq_top_iff (hw : ∀ k, w k ≠ 0) (ha : 0 < a) :
     (∀ x ∈ (facetPolyhedron ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w)
         (simplexSupport a)).extremePoints ℝ,
@@ -626,9 +649,11 @@ theorem forall_span_activeSet_weightedSimplex_eq_top_iff (hw : ∀ k, w k ≠ 0)
 
 /-! ### Delzant weighted simplices -/
 
-/-- **The weighted simplex is Delzant exactly when all weights are one**, for `a > 0`, nonempty
-`κ` and positive weights. Then it is the standard simplex, the moment polytope of `ℂPⁿ`; otherwise
-the vertex cone at `(a / w p) e p*` with `w p > 1` has index `w p` and is not unimodular. -/
+/-- *The weighted simplex is Delzant exactly when all weights are one*, for $`a > 0`, nonempty
+{lean}`κ` and positive weights. Then it is the standard simplex, the moment polytope of
+$`\mathbb{C}P^n`; otherwise the vertex cone at $`(a / w(p))\, e_p^*` with $`w(p) > 1` has index
+$`w(p)` and is not unimodular.
+-/
 theorem isDelzant_weightedSimplex_iff [Nonempty κ] (ha : 0 < a) (hw : ∀ k, w k ≠ 0) :
     IsDelzant ((Int.castAddHom ℝ).compLeft κ) (weightedSimplexNormal w) (simplexSupport a) ↔
       ∀ k, w k = 1 := by
@@ -638,11 +663,11 @@ theorem isDelzant_weightedSimplex_iff [Nonempty κ] (ha : 0 < a) (hw : ∀ k, w 
   obtain ⟨k⟩ := ‹Nonempty κ›
   exact isPrimitive_def.2 ⟨LinearMap.proj k, by simp [h]⟩
 
-/-- **Labeled weighted simplices.** For `a > 0`, nonempty `κ`, positive weights with a primitive
-weight vector and positive labels `m`, the labeled presentation `(m o • u o, m o * c o)` of the
-weighted simplex is Delzant exactly when all labels and all weights are one. In Lerman–Tolman's
-smoothness criterion both conditions are needed: with unit labels and a weight `w p > 1`, the
-labeled weighted simplex is not Delzant. -/
+/-- *Labeled weighted simplices.* For $`a > 0`, nonempty {lean}`κ`, positive weights with a
+primitive weight vector and positive labels {lean}`m`, the labeled presentation
+$`(m(o) \cdot u(o), m(o) \cdot c(o))` of the weighted simplex is Delzant exactly when all labels and
+all weights are one. In Lerman–Tolman's smoothness criterion both conditions are needed: with unit
+labels and a weight $`w(p) > 1`, the labeled weighted simplex is not Delzant. -/
 theorem isDelzant_nsmul_weightedSimplex_iff [Nonempty κ] (ha : 0 < a) (hw : ∀ k, w k ≠ 0)
     (hprim : IsPrimitive fun k ↦ (w k : ℤ)) {m : Option κ → ℕ} (hm : ∀ o, m o ≠ 0) :
     IsDelzant ((Int.castAddHom ℝ).compLeft κ) (fun o ↦ m o • weightedSimplexNormal w o)

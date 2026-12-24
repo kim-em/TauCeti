@@ -8,33 +8,37 @@ module
 public import TauCeti.GroupTheory.Amenable.Discrete
 public import TauCeti.GroupTheory.Amenable.Finite
 public import TauCeti.Topology.ContinuousMap.Bounded.AddContent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Means and finitely additive probabilities on discrete groups
 
 A mean on a discrete group gives a finitely additive probability on all subsets by evaluating
-characteristic functions. `TauCeti.Mean.toContent` bundles this probability as an `AddContent`,
-not as a countably additive measure. Its values are finite, and their real parts recover the
-mean on characteristic functions. More generally, the mean of a finite linear combination of
-characteristic functions is the corresponding linear combination of content values.
+characteristic functions. {forward}`TauCeti.Mean.toContent` bundles this probability as an
+{name}`MeasureTheory.AddContent`, not as a countably additive measure. Its values are finite, and
+their real parts recover the mean on characteristic functions. More generally, the mean of a finite
+linear combination of characteristic functions is the corresponding linear combination of content
+values.
 
 Every finitely additive probability on all subsets arises from exactly one mean
-(`TauCeti.Mean.contentEquiv`), by integrating bounded functions against it. The construction
-commutes with pushforward along arbitrary maps between discrete groups, and a mean is left
-invariant exactly when its probability is. Hence a discrete group is amenable exactly when it
+({forward}`TauCeti.Mean.contentEquiv`), by integrating bounded functions against it. The
+construction commutes with pushforward along arbitrary maps between discrete groups, and a mean is
+left invariant exactly when its probability is. Hence a discrete group is amenable exactly when it
 admits a left-invariant finitely additive probability on all subsets
-(`TauCeti.amenable_iff_exists_invariantContent`).
+({forward}`TauCeti.amenable_iff_exists_invariantContent`).
 
-Point evaluation gives the Dirac probability (`TauCeti.Mean.toContent_eval`). On a finite group
-the uniform mean gives normalized counting, `ν s = |s| / |G|` (`TauCeti.Mean.toContent_uniform`),
-stated with `Nat.card` so that no `Fintype` instance is involved. This is the only left-invariant
-finitely additive probability on all subsets of a finite group
-(`MeasureTheory.addContent_eq_natCard_div_natCard`). On a group with one element the uniform mean
-is point evaluation, and its content is the Dirac probability.
+Point evaluation gives the Dirac probability ({forward}`TauCeti.Mean.toContent_eval`). On a finite
+group the uniform mean gives normalized counting, $`\nu s = |s| / |G|`
+({forward}`TauCeti.Mean.toContent_uniform`), stated with {name}`Nat.card` so that no {name}`Fintype`
+instance is involved. This is the only left-invariant finitely additive probability on all subsets
+of a finite group ({name}`MeasureTheory.addContent_eq_natCard_div_natCard`). On a group with one
+element the uniform mean is point evaluation, and its content is the Dirac probability.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Theorem 1.15, in discrete scope.
+* A. Garrido, _An introduction to amenable groups_, Theorem 1.15, in discrete scope.
 -/
 
 public section
@@ -57,7 +61,8 @@ def toContent (m : Mean G) : AddContent ℝ≥0∞ (univ : Set (Set G)) :=
   ((boundedContinuousFunctionEquiv G m).val.toLinearMap.toAddContent).ofReal
     (fun s _ => PositiveLinearMap.toAddContent_nonneg _ s)
 
-/-- A content value is the mean of the characteristic function, converted to `ℝ≥0∞`. -/
+/-- A content value is the mean of the characteristic function, converted to
+$`\mathbb{R}\ge0\infty`. -/
 theorem toContent_apply (m : Mean G) (s : Set G) :
     m.toContent s = ENNReal.ofReal
       (m ((UCB.discreteAlgEquiv G).symm
@@ -88,7 +93,7 @@ theorem toReal_toContent (m : Mean G) (s : Set G) :
     boundedContinuousFunctionEquiv_apply] using
     PositiveLinearMap.toAddContent_nonneg (boundedContinuousFunctionEquiv G m).val s
 
-/-- The original real content is recovered by taking real values of `toContent`. -/
+/-- The original real content is recovered by taking real values of {name}`toContent`. -/
 theorem toContent_toReal (m : Mean G) :
     m.toContent.toReal (fun s _ => m.toContent_ne_top s) =
       (boundedContinuousFunctionEquiv G m).val.toLinearMap.toAddContent := by
@@ -137,13 +142,13 @@ theorem IsLeftInvariant.toContent_smul {m : Mean G} (hm : m.IsLeftInvariant)
     (g : G) (s : Set G) : m.toContent (g • s) = m.toContent s :=
   (isLeftInvariant_iff_toContent_smul m).1 hm g s
 
-/-- The content of evaluation at `x` is the Dirac probability at `x`. -/
+/-- The content of evaluation at {lean}`x` is the Dirac probability at {lean}`x`. -/
 @[simp]
 theorem toContent_eval (x : G) (s : Set G) : (eval G x).toContent s = s.indicator 1 x := by
   by_cases hx : x ∈ s <;> simp [toContent_apply, hx]
 
 /-- On a finite group, the content of the uniform mean is normalized counting,
-`ν s = |s| / |G|`. -/
+$`\nu s = |s| / |G|`. -/
 @[simp]
 theorem toContent_uniform [Finite G] (s : Set G) :
     (uniform G).toContent s = Nat.card s / Nat.card G :=
@@ -201,7 +206,7 @@ theorem Amenable.exists_invariantContent [Amenable G] :
   exact ⟨m.toContent, m.toContent_univ, hm.toContent_smul⟩
 
 variable (G) in
-/-- **Discrete amenability by finitely additive probabilities.** A discrete group is amenable
+/-- *Discrete amenability by finitely additive probabilities.* A discrete group is amenable
 exactly when it admits a left-invariant finitely additive probability on all subsets. -/
 theorem amenable_iff_exists_invariantContent :
     Amenable G ↔ ∃ ν : AddContent ℝ≥0∞ (univ : Set (Set G)),

@@ -11,26 +11,30 @@ public import Mathlib.AlgebraicGeometry.Morphisms.IsIso
 public import TauCeti.AlgebraicGeometry.Scheme.LocallyDirected
 public import TauCeti.Geometry.Toric.Algebraic.FaceLocalization
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Category.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The toric scheme of a finite fan
 
 The affine toric schemes of the cones of a fan form a diagram indexed by the cones ordered by
-inclusion: an inclusion `τ ≤ σ` of cones of a fan is a face inclusion, and it acts by the face
-morphism from the affine toric scheme of `τ` to that of `σ`. Every face morphism is an open
-immersion. Moreover, the images of the charts of two faces `τ` and `υ` of a cone `σ` meet exactly
-in the image of the chart of `τ ⊓ υ`, which is again a cone of the fan, so the diagram is locally
-directed in the sense of `CategoryTheory.Functor.IsLocallyDirected`.
+inclusion: an inclusion $`\tau \le \sigma` of cones of a fan is a face inclusion, and it acts by the
+face morphism from the affine toric scheme of $`\tau` to that of $`\sigma`. Every face morphism is
+an open immersion. Moreover, the images of the charts of two faces $`\tau` and $`\upsilon` of a cone
+$`\sigma` meet exactly in the image of the chart of $`\tau \sqcap \upsilon`, which is again a cone
+of the fan, so the diagram is locally directed in the sense of
+{name}`CategoryTheory.Functor.IsLocallyDirected`.
 
 Integral supporting characters identify every face morphism with localization at a single
 monomial, including for singular cones. Thus the algebraic construction requires no regularity
 hypothesis. The empty fan is allowed as well.
 
-Mathlib glues such a diagram of open immersions along the overlaps of its members
-(`AlgebraicGeometry.Scheme.IsLocallyDirected`), and identifies the result with the colimit of the
-diagram. This colimit is the toric scheme of the fan. Each affine toric chart is an open
-subscheme of it, the charts cover it, and two points of the charts of `σ` and `τ` are identified
-exactly when they come from a common point of the chart of `σ ⊓ τ`.
+Mathlib glues such a diagram of open immersions along the overlaps of its members (Mathlib's
+local-directedness condition on such diagrams), and identifies the result with the colimit of the
+diagram. This colimit is the toric scheme of the fan. Each affine toric chart is an open subscheme
+of it, the charts cover it, and two points of the charts of $`\sigma` and $`\tau` are identified
+exactly when they come from a common point of the chart of $`\sigma \sqcap \tau`.
 
 A morphism of fans sends the chart of each cone into the chart of its least target cone. These
 affine chart maps agree with the face localizations, so they descend through the colimit to a
@@ -38,33 +42,34 @@ morphism of the associated toric schemes.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.affineToricDiagram`: the diagram of affine toric charts of a fan.
-* `TauCeti.Toric.Fan.isLocallyDirected_affineToricDiagram`: the chart diagram of every fan is
-  locally directed.
-* `TauCeti.Toric.Fan.algebraicRealization`: the toric scheme of a finite fan, the colimit of its
-  diagram of affine toric charts.
-* `TauCeti.Toric.Fan.affineToricChartι`: the open immersion of an affine toric chart into the
+* {forward}`TauCeti.Toric.Fan.affineToricDiagram`: the diagram of affine toric charts of a fan.
+* {forward}`TauCeti.Toric.Fan.isLocallyDirected_affineToricDiagram`: the chart diagram of every fan
+  is locally directed.
+* {forward}`TauCeti.Toric.Fan.algebraicRealization`: the toric scheme of a finite fan, the colimit
+  of its diagram of affine toric charts.
+* {forward}`TauCeti.Toric.Fan.affineToricChartι`: the open immersion of an affine toric chart into
+  the toric scheme.
+* {forward}`TauCeti.Toric.Fan.exists_affineToricChartι_apply_eq`: the affine toric charts cover the
   toric scheme.
-* `TauCeti.Toric.Fan.exists_affineToricChartι_apply_eq`: the affine toric charts cover the toric
+* {forward}`TauCeti.Toric.Fan.isIso_affineToricChartι_of_forall_le`: when every cone of the fan is a
+  face of one cone, the chart of that cone is the whole toric scheme; in particular for the fan of
+  the faces of a single cone, {forward}`TauCeti.Toric.Fan.isIso_affineToricChartι_ofCone`.
+* {forward}`TauCeti.Toric.Fan.affineToricOpenCover`: the cone-indexed affine open cover of the toric
   scheme.
-* `TauCeti.Toric.Fan.isIso_affineToricChartι_of_forall_le`: when every cone of the fan is a face
-  of one cone, the chart of that cone is the whole toric scheme; in particular for the fan of the
-  faces of a single cone, `TauCeti.Toric.Fan.isIso_affineToricChartι_ofCone`.
-* `TauCeti.Toric.Fan.affineToricOpenCover`: the cone-indexed affine open cover of the toric
-  scheme.
-* `TauCeti.Toric.Fan.affineToricChartι_eq_affineToricChartι_iff`: points of two
+* {forward}`TauCeti.Toric.Fan.affineToricChartι_eq_affineToricChartι_iff`: points of two
   charts are identified exactly along the chart of the intersection of the two cones.
-* `TauCeti.Toric.FanHom.affineToricChartMap`: the affine chart map attached to a fan morphism.
-* `TauCeti.Toric.FanHom.algebraicMap`: the morphism of toric schemes induced by a morphism of
-  finite fans, obtained by descending the compatible chart maps.
-* `TauCeti.Toric.FanCat.algebraicRealization`: the toric scheme functor on bundled fans. The
-  identity and composition laws `TauCeti.Toric.FanHom.algebraicMap_id` and
-  `TauCeti.Toric.FanHom.algebraicMap_comp` are derived from it.
+* {forward}`TauCeti.Toric.FanHom.affineToricChartMap`: the affine chart map attached to a fan
+  morphism.
+* {forward}`TauCeti.Toric.FanHom.algebraicMap`: the morphism of toric schemes induced by a morphism
+  of finite fans, obtained by descending the compatible chart maps.
+* {forward}`TauCeti.Toric.FanCat.algebraicRealization`: the toric scheme functor on bundled fans.
+  The identity and composition laws {forward}`TauCeti.Toric.FanHom.algebraicMap_id` and
+  {forward}`TauCeti.Toric.FanHom.algebraicMap_comp` are derived from it.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -81,7 +86,8 @@ variable {N : Type u} {V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ 
 /-! ### The diagram of affine toric charts -/
 
 /-- The diagram of affine toric charts of a fan, indexed by its cones ordered by inclusion. An
-inclusion `τ ≤ σ` acts by the face morphism from the chart of `τ` to the chart of `σ`. -/
+inclusion $`\tau \le \sigma` acts by the face morphism from the chart of $`\tau` to the chart of
+$`\sigma`. -/
 @[expose] noncomputable def affineToricDiagram : Φ.cones ⥤ Scheme where
   obj σ := Φ.affineToricChart σ
   map {τ σ} f := faceAffineToricSchemeMap Φ.lattice (Φ.isFaceOf_of_le σ.property τ.property
@@ -110,9 +116,9 @@ theorem isOpenImmersion_affineToricDiagram_map {τ σ : Φ.cones} (f : τ ⟶ σ
   rw [affineToricDiagram_map]
   exact (Φ.isToricCone σ.property).rational.isOpenImmersion_faceAffineToricSchemeMap _ _
 
-/-- The diagram of affine toric charts of a fan is locally directed: if points of the
-charts of two faces `τ` and `υ` of a cone `σ` have the same image in the chart of `σ`, they come
-from a common point of the chart of `τ ⊓ υ`. -/
+/-- The diagram of affine toric charts of a fan is locally directed: if points of the charts of two
+faces $`\tau` and $`\upsilon` of a cone $`\sigma` have the same image in the chart of $`\sigma`,
+they come from a common point of the chart of $`\tau \sqcap \upsilon`. -/
 theorem isLocallyDirected_affineToricDiagram :
     (Φ.affineToricDiagram ⋙ Scheme.forget).IsLocallyDirected :=
   haveI := fun {τ σ : Φ.cones} (f : τ ⟶ σ) ↦ isOpenImmersion_affineToricDiagram_map f
@@ -254,8 +260,9 @@ theorem exists_affineToricChartι_apply_eq (x : Φ.algebraicRealization) :
   haveI := isLocallyDirected_affineToricDiagram (Φ := Φ)
   Scheme.IsLocallyDirected.ι_jointly_surjective Φ.affineToricDiagram x
 
-/-- Points of the affine toric charts of two cones `σ` and `τ` of a finite fan have the same
-image in the toric scheme exactly when they come from a common point of the chart of `σ ⊓ τ`. -/
+/-- Points of the affine toric charts of two cones {lean}`σ` and {lean}`τ` of a finite fan have the
+same image in the toric scheme exactly when they come from a common point of the chart of
+$`\sigma \sqcap \tau`. -/
 theorem affineToricChartι_eq_affineToricChartι_iff
     {σ τ : Φ.cones} (x : Φ.affineToricChart σ) (y : Φ.affineToricChart τ) :
     Φ.affineToricChartι σ x = Φ.affineToricChartι τ y ↔
@@ -285,7 +292,8 @@ theorem range_affineToricChartι_inter_range_affineToricChartι (σ τ : Φ.cone
     · exact ⟨Φ.affineToricOverlapRight σ τ w, by
         rw [← Scheme.Hom.comp_apply, Φ.affineToricOverlapRight_comp_affineToricChartι]⟩
 
-/-- If every cone of a fan is a face of `σ`, the chart of `σ` covers the whole toric scheme. -/
+/-- If every cone of a fan is a face of {lean}`σ`, the chart of {lean}`σ` covers the whole toric
+scheme. -/
 theorem affineToricChartι_surjective_of_forall_le {σ : Φ.cones} (h : ∀ τ : Φ.cones, τ ≤ σ) :
     Function.Surjective (Φ.affineToricChartι σ) := by
   intro x
@@ -293,15 +301,15 @@ theorem affineToricChartι_surjective_of_forall_le {σ : Φ.cones} (h : ∀ τ :
   exact ⟨faceAffineToricSchemeMap Φ.lattice (Φ.isFaceOf_of_le σ.property τ.property (h τ)) y, by
     rw [← Scheme.Hom.comp_apply, faceAffineToricSchemeMap_comp_affineToricChartι]⟩
 
-/-- If every cone of a fan is a face of `σ`, the toric scheme of the fan is the affine toric
-scheme of `σ`: the chart inclusion of `σ` is an isomorphism. -/
+/-- If every cone of a fan is a face of {lean}`σ`, the toric scheme of the fan is the affine toric
+scheme of {lean}`σ`: the chart inclusion of {lean}`σ` is an isomorphism. -/
 theorem isIso_affineToricChartι_of_forall_le {σ : Φ.cones} (h : ∀ τ : Φ.cones, τ ≤ σ) :
     IsIso (Φ.affineToricChartι σ) :=
   have : Surjective (Φ.affineToricChartι σ) := ⟨Φ.affineToricChartι_surjective_of_forall_le h⟩
   (isIso_iff_isOpenImmersion_and_surjective _).2 ⟨inferInstance, inferInstance⟩
 
-/-- The toric scheme of the fan of the faces of a toric cone `σ` is the affine toric scheme of
-`σ`: the chart inclusion of `σ` is an isomorphism. -/
+/-- The toric scheme of the fan of the faces of a toric cone {lean}`σ` is the affine toric scheme of
+{lean}`σ`: the chart inclusion of {lean}`σ` is an isomorphism. -/
 instance isIso_affineToricChartι_ofCone {σ : PointedCone ℝ V} (hi : IsIntegralLattice i)
     (hσ : IsToricCone i σ) :
     IsIso ((ofCone hi hσ).affineToricChartι ⟨σ, (mem_ofCone_cones hi hσ).2 (.refl σ)⟩) :=
@@ -325,8 +333,9 @@ theorem affineToricOpenCover_f (σ : Φ.cones) :
 /-- The cones of a fan index its affine toric open cover, ordered by inclusion. -/
 instance : Category Φ.affineToricOpenCover.I₀ := inferInstanceAs (Category Φ.cones)
 
-/-- The affine toric open cover is locally directed: its transition maps are the face morphisms,
-and the overlap of the charts of `σ` and `τ` is covered by the chart of `σ ⊓ τ`. -/
+/-- The affine toric open cover is locally directed: its transition maps are the face morphisms, and
+the overlap of the charts of $`\sigma` and $`\tau` is covered by the chart of $`\sigma \sqcap \tau`.
+-/
 noncomputable instance : Φ.affineToricOpenCover.LocallyDirected where
   trans f := Φ.affineToricDiagram.map f
   trans_id σ := Φ.affineToricDiagram.map_id σ
@@ -427,9 +436,9 @@ theorem affineToricChartι_comp_algebraicMap (f : FanHom Φ Ψ) (σ : Φ.cones) 
   rw [← Fan.affineToricCocone_ι_app]
   exact Φ.isColimitAffineToricCocone.fac f.algebraicMapCocone σ)
 
-/-- If the cone `τ` of the target fan contains the image of `σ`, then on the chart of `σ` the
-global algebraic map is the affine toric map into the chart of `τ`, followed by that chart's
-inclusion. -/
+/-- If the cone {lean}`τ` of the target fan contains the image of {lean}`σ`, then on the chart of
+{lean}`σ` the global algebraic map is the affine toric map into the chart of {lean}`τ`, followed by
+that chart's inclusion. -/
 theorem affineToricChartι_comp_algebraicMap_of_mapsTo (f : FanHom Φ Ψ) (σ : Φ.cones)
     (τ : Ψ.cones) (hmaps : Set.MapsTo f.realMap (σ.val : Set V) (τ.val : Set V')) :
     Φ.affineToricChartι σ ≫ f.algebraicMap =

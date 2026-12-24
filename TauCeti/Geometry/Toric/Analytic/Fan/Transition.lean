@@ -7,20 +7,23 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Overlap
 
+set_option doc.verso true
+
 /-!
 # Transitions between the overlap loci of analytic toric charts
 
-The two overlap loci of a pair of cones are open subspaces of the two affine charts, and the
-overlap homeomorphisms of `TauCeti.Toric.Fan.analyticOverlapHomeomorph` are homeomorphisms
-between them. This file views each transition as a morphism of the overlap loci, so that the
-`TopCat.GlueData` of the analytic fan can be built from the same transitions that are already
-recorded on the analytic charts. A transition acts as the overlap homeomorphism it is built
-from, and its identity and inverse laws are recorded here as equations of morphisms.
+The two overlap loci of a pair of cones are open subspaces of the two affine charts, and the overlap
+homeomorphisms of {name}`TauCeti.Toric.Fan.analyticOverlapHomeomorph` are homeomorphisms between
+them. This file views each transition as a morphism of the overlap loci, so that the
+{name (scope := "Mathlib.Topology.Gluing")}`TopCat.GlueData` of the analytic fan can be built from
+the same transitions that are already recorded on the analytic charts. A transition acts as the
+overlap homeomorphism it is built from, and its identity and inverse laws are recorded here as
+equations of morphisms.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.6.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §2.6.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section

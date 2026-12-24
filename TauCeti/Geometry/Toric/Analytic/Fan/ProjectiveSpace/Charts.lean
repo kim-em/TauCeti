@@ -10,11 +10,13 @@ public import TauCeti.Geometry.Toric.Analytic.Cone.Manifold
 public import Mathlib.Geometry.Manifold.Diffeomorph
 import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Finiteness
 
+set_option doc.verso true
+
 /-!
 # Homogeneous coordinates on affine charts of toric projective space
 
-The maximal cone omitting the ray `k` has a complex-point chart homeomorphic to `ℂ^n`.
-The coordinate indexed by `j ≠ k` is evaluation of the character of `X_j / X_k`.
+The maximal cone omitting the ray $`k` has a complex-point chart homeomorphic to $`\mathbb{C}^n`.
+The coordinate indexed by $`j \ne k` is evaluation of the character of $`X_j / X_k`.
 Conversely every character monomial is the product of these coordinates with exponents given
 by its pairings with the rays. This description holds on the whole affine chart, including
 its coordinate hyperplanes, and for any finite semigroup generating family. The identification
@@ -24,13 +26,13 @@ coordinates adjoin the constant normalizing coordinate one; they determine the a
 These explicit affine coordinates are needed to compare the gluing of the projective-space fan
 with the usual homogeneous-coordinate construction of complex projective space.
 
-The homeomorphisms specialize `TauCeti.Toric.regularAffinePointHomeomorph` using the explicit
+The homeomorphisms specialize {name}`TauCeti.Toric.regularAffinePointHomeomorph` using the explicit
 homogeneous-coordinate splitting of the dual semigroup.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section
@@ -56,7 +58,7 @@ private theorem projectiveSpaceMixedSemigroupEquiv_chartCharacter (k : Option ι
   classical
   simp [projectiveSpaceMixedSemigroupEquiv]
 
-/-- The complex-point chart omitting the ray `k`, in the homogeneous ratios `X_j / X_k`.
+/-- The complex-point chart omitting the ray {lean}`k`, in the homogeneous ratios $`X_j / X_k`.
 The topology may be defined using any finite generating family of its dual semigroup. -/
 noncomputable def projectiveSpacePointHomeomorph (k : Option ι) {r : ℕ}
     (g : AddGeneratingFamily (dualSemigroup hi (projectiveSpaceCone b i {k}ᶜ)) r) :

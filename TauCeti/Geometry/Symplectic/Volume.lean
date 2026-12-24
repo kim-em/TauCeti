@@ -13,40 +13,46 @@ import TauCeti.LinearAlgebra.Alternating.TopDegree
 import TauCeti.LinearAlgebra.Basis.Fin
 import TauCeti.Topology.Algebra.Module.Alternating.Basic
 import TauCeti.Topology.Algebra.Module.Alternating.TopDegree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The top power of a linear two-form
 
-A real two-form `ω` on a vector space `E` of dimension `2 n` is nondegenerate exactly when its top
-wedge power `ωⁿ` is nonzero (`ContinuousAlternatingMap.wedgePow_ne_zero_iff`). Nondegeneracy is
-stated elementwise: the only vector `v` with `ω(v, w) = 0` for every `w` is zero.
+A real two-form $`\omega` on a vector space $`E` of dimension $`2 n` is nondegenerate exactly when
+its top wedge power $`\omega^n` is nonzero
+({forward}`ContinuousAlternatingMap.wedgePow_ne_zero_iff`). Nondegeneracy is stated elementwise: the
+only vector $`v` with $`\omega(v, w) = 0` for every $`w` is zero.
 
-If `ω` is nondegenerate, a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` exists and `ωⁿ` takes the value
-`n!` on it. Conversely, if `ι_v ω = 0` for a nonzero vector `v`, then the power rule
-`ι_v (ωⁿ) = n (ι_v ω ∧ ωⁿ⁻¹)` gives `ι_v (ωⁿ) = 0`, and a top-degree form with a nonzero vector in
-its kernel vanishes.
+If $`\omega` is nondegenerate, a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` exists and
+$`\omega^n` takes the value $`n!` on it. Conversely, if $`\iota_v \omega = 0` for a nonzero vector
+$`v`, then the power rule $`\iota_v (\omega^n) = n (\iota_v \omega \wedge \omega^{n-1})` gives
+$`\iota_v (\omega^n) = 0`, and a top-degree form with a nonzero vector in its kernel vanishes.
 
 This is the linear volume criterion for symplectic forms. It is the pointwise statement behind
-the nonvanishing of the symplectic volume form `σⁿ / n!` of a nondegenerate two-form on a
+the nonvanishing of the symplectic volume form $`\sigma^n / n!` of a nondegenerate two-form on a
 manifold, and the step from the symplectic to the contact volume criterion.
 
-The normalized top power `ωⁿ / n!` is multiplicative on direct sums
-(`ContinuousAlternatingMap.wedgePow_fst_add_snd_apply_append`). Let `ω₁` and `ω₂` be two-forms on
-real vector spaces `V` and `W`, of any dimension, and let `ω = pr₁^* ω₁ + pr₂^* ω₂` on `V × W`. On
-the family `(u₁, 0), …, (u₂ₙ, 0), (0, w₁), …, (0, w₂ₘ)` the form `ω^(n + m) / (n + m)!` takes
-the value `(ω₁ⁿ / n!)(u) · (ω₂ᵐ / m!)(w)`. If `u` or `w` is linearly dependent, both sides vanish;
-otherwise the forms restrict to the spans of `u` and `w`, of dimensions `2 n` and `2 m`. There, if
-one of the forms is degenerate, both sides vanish. Otherwise a Darboux basis of `ω` is the
-concatenation of Darboux bases of `ω₁` and `ω₂`, on which all three normalized powers take the
-value `1`, and both sides transform by the same determinant under the block-diagonal change of
-basis to `u` and `w`. This is the pointwise statement behind
-the multiplicativity of the Liouville measure on products of symplectic manifolds.
+The normalized top power $`\omega^n / n!` is multiplicative on direct sums
+({forward}`ContinuousAlternatingMap.wedgePow_fst_add_snd_apply_append`). Let $`\omega_1` and
+$`\omega_2` be two-forms on real vector spaces $`V` and $`W`, of any dimension, and let
+$`\omega = \operatorname{pr}_1^* \omega_1 + \operatorname{pr}_2^* \omega_2` on $`V \times W`. On the
+family $`(u_1, 0), \ldots, (u_{2n}, 0), (0, w_1), \ldots, (0, w_{2m})` the form
+$`\omega^{n + m} / (n + m)!` takes the value $`(\omega_1^n / n!)(u) \cdot (\omega_2^m / m!)(w)`. If
+$`u` or $`w` is linearly dependent, both sides vanish; otherwise the forms restrict to the spans of
+$`u` and $`w`, of dimensions $`2 n` and $`2 m`. There, if one of the forms is degenerate, both sides
+vanish. Otherwise a Darboux basis of $`\omega` is the concatenation of Darboux bases of $`\omega_1`
+and $`\omega_2`, on which all three normalized powers take the value $`1`, and both sides transform
+by the same determinant under the block-diagonal change of basis to $`u` and $`w`. This is the
+pointwise statement behind the multiplicativity of the Liouville measure on products of symplectic
+manifolds.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
-  Press, 2017, Section 2.1 and Chapter 3 (the volume form `ωⁿ / n!`).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
+  Press, 2017, Section 2.1 and Chapter 3 (the volume form $`\omega^n / n!`).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Chapter 1.
 -/
 
@@ -59,9 +65,10 @@ namespace ContinuousAlternatingMap
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [FiniteDimensional ℝ E]
   {n : ℕ}
 
-/-- **The volume criterion for linear symplectic forms.** On a real vector space of dimension
-`2 n`, a two-form `ω` is nondegenerate, in the sense that the only vector `v` with `ω(v, w) = 0`
-for every `w` is zero, exactly when its top wedge power `ωⁿ` is nonzero. -/
+/-- *The volume criterion for linear symplectic forms.* On a real vector space of dimension $`2 n`,
+a two-form {lean}`ω` is nondegenerate, in the sense that the only vector $`v` with
+$`\omega(v, w) = 0` for every $`w` is zero, exactly when its top wedge power $`\omega^n` is nonzero.
+-/
 theorem wedgePow_ne_zero_iff (hn : finrank ℝ E = 2 * n) (ω : E [⋀^Fin 2]→L[ℝ] ℝ) :
     ω.wedgePow n ≠ 0 ↔ ∀ v, (∀ w, ω ![v, w] = 0) → v = 0 := by
   constructor
@@ -95,9 +102,9 @@ section Prod
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [TopologicalSpace V] [FiniteDimensional ℝ V]
   [AddCommGroup W] [Module ℝ W] [TopologicalSpace W] [FiniteDimensional ℝ W] {m : ℕ}
 
-/-- If the top power of `pr₁^* ω₁ + pr₂^* ω₂` is nonzero, both `ω₁` and `ω₂` are nondegenerate: a
-vector `v` in the kernel of `ω₁` or of `ω₂` gives the vector `(v, 0)` or `(0, v)` in the kernel of
-the sum. -/
+/-- If the top power of $`\operatorname{pr}_1^* \omega_1 + \operatorname{pr}_2^* \omega_2` is
+nonzero, both {lean}`ω₁` and {lean}`ω₂` are nondegenerate: a vector $`v` in the kernel of {lean}`ω₁`
+or of {lean}`ω₂` gives the vector $`(v, 0)` or $`(0, v)` in the kernel of the sum. -/
 private theorem nondegenerate_of_wedgePow_fst_add_snd_ne_zero (hn : finrank ℝ V = 2 * n)
     (hm : finrank ℝ W = 2 * m) (ω₁ : V [⋀^Fin 2]→L[ℝ] ℝ) (ω₂ : W [⋀^Fin 2]→L[ℝ] ℝ)
     (h : (ω₁.compContinuousLinearMap (ContinuousLinearMap.fst ℝ V W) +
@@ -110,8 +117,9 @@ private theorem nondegenerate_of_wedgePow_fst_add_snd_ne_zero (hn : finrank ℝ 
   · rw [compContinuousLinearMap_fst_add_snd_apply, hv, ω₂.map_coord_zero 0 rfl, add_zero]
   · rw [compContinuousLinearMap_fst_add_snd_apply, hv, ω₁.map_coord_zero 0 rfl, zero_add]
 
-/-- `ContinuousAlternatingMap.wedgePow_fst_add_snd_apply_append` on spaces `V` and `W` of
-dimensions `2 n` and `2 m`, where Darboux bases of nondegenerate summands are available. -/
+/-- {forward}`ContinuousAlternatingMap.wedgePow_fst_add_snd_apply_append` on spaces {lean}`V` and
+{lean}`W` of dimensions $`2 n` and $`2 m`, where Darboux bases of nondegenerate summands are
+available. -/
 private theorem wedgePow_fst_add_snd_apply_append_of_finrank (hn : finrank ℝ V = 2 * n)
     (hm : finrank ℝ W = 2 * m) (ω₁ : V [⋀^Fin 2]→L[ℝ] ℝ) (ω₂ : W [⋀^Fin 2]→L[ℝ] ℝ)
     (u : Fin (2 * n) → V) (w : Fin (2 * m) → W) :
@@ -165,15 +173,18 @@ private theorem wedgePow_fst_add_snd_apply_append_of_finrank (hn : finrank ℝ V
   simpa using key
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] in
-/-- **The normalized top power of a direct sum of two-forms.** For two-forms `ω₁` on `V` and `ω₂`
-on `W`, with no finiteness assumption, the form `ω = pr₁^* ω₁ + pr₂^* ω₂` on `V × W` satisfies
+/-- *The normalized top power of a direct sum of two-forms.* For two-forms {lean}`ω₁` on {lean}`V`
+and {lean}`ω₂` on {lean}`W`, with no finiteness assumption, the form
+$`\omega = \operatorname{pr}_1^* \omega_1 + \operatorname{pr}_2^* \omega_2` on $`V \times W`
+satisfies
 
-`(ω^(n + m) / (n + m)!)((u, 0), (0, w)) = (ω₁ⁿ / n!)(u) · (ω₂ᵐ / m!)(w)`,
+$`(\omega^{n + m} / (n + m)!)((u, 0), (0, w)) = (\omega_1^n / n!)(u) \cdot (\omega_2^m / m!)(w)`,
 
-where `((u, 0), (0, w))` lists the vectors `(uᵢ, 0)` and then the vectors `(0, wⱼ)`. No
-nondegeneracy is assumed. If `u` or `w` is linearly dependent, both sides vanish; otherwise the
-forms restrict to the spans of `u` and `w`, of dimensions `2 n` and `2 m`, where a degenerate
-summand makes both sides vanish and Darboux bases of nondegenerate summands concatenate. -/
+where $`((u, 0), (0, w))` lists the vectors $`(u_i, 0)` and then the vectors $`(0, w_j)`. No
+nondegeneracy is assumed. If {lean}`u` or {lean}`w` is linearly dependent, both sides vanish;
+otherwise the forms restrict to the spans of {lean}`u` and {lean}`w`, of dimensions $`2 n` and
+$`2 m`, where a degenerate summand makes both sides vanish and Darboux bases of nondegenerate
+summands concatenate. -/
 theorem wedgePow_fst_add_snd_apply_append (ω₁ : V [⋀^Fin 2]→L[ℝ] ℝ) (ω₂ : W [⋀^Fin 2]→L[ℝ] ℝ)
     (u : Fin (2 * n) → V) (w : Fin (2 * m) → W) :
     ((n + m).factorial : ℝ)⁻¹ *

@@ -9,6 +9,9 @@ public import Mathlib.Basic.Real.Basic
 public import TauCeti.Geometry.Convex.Cone.Basic
 public import TauCeti.Geometry.Convex.Cone.Face.Basic
 public import TauCeti.Geometry.Convex.Cone.Face.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rays of toric cones
@@ -21,34 +24,37 @@ pointed cone.
 
 ## Main declarations
 
-* `TauCeti.Toric.ToricRay`: the one-dimensional faces of a pointed cone.
-* `TauCeti.Toric.ToricRay.finite_of_fg`: a finitely generated pointed cone, and hence a toric
-  cone, has finitely many rays.
-* `TauCeti.Toric.ToricRay.exists_mem_ne_zero`: every ray contains a nonzero point.
-* `TauCeti.Toric.ToricRay.eq_hull_singleton`: every nonzero point of a salient ray generates
-  that ray.
-* `TauCeti.Toric.ToricRay.toPointedCone_le_toPointedCone_iff`: in a salient cone, a ray
+* {forward}`TauCeti.Toric.ToricRay`: the one-dimensional faces of a pointed cone.
+* {forward}`TauCeti.Toric.ToricRay.finite_of_fg`: a finitely generated pointed cone, and hence a
+  toric cone, has finitely many rays.
+* {forward}`TauCeti.Toric.ToricRay.exists_mem_ne_zero`: every ray contains a nonzero point.
+* {forward}`TauCeti.Toric.ToricRay.eq_hull_singleton`: every nonzero point of a salient ray
+  generates that ray.
+* {forward}`TauCeti.Toric.ToricRay.toPointedCone_le_toPointedCone_iff`: in a salient cone, a ray
   contained in another ray equals it.
-* `TauCeti.Toric.ToricRay.instIsEmptyBot`: the zero cone has no rays.
-* `TauCeti.Toric.ToricRay.faceEmbedding` and `TauCeti.Toric.ToricRay.range_faceEmbedding`: the
-  rays of a face of a cone are exactly the rays of the cone contained in that face.
-* `TauCeti.Toric.ToricRay.faceFinset`: the finite set of rays of a cone contained in a finitely
-  generated face.
-* `TauCeti.Toric.ToricRay.hullSingleton` and `TauCeti.Toric.ToricRay.eq_hullSingleton`: the cone
-  spanned by a nonzero vector is its own only ray.
-* `TauCeti.Toric.ToricRay.map_fst_eq_bot_of_map_snd_ne_bot`,
-  `TauCeti.Toric.ToricRay.prodRayFst`, `TauCeti.Toric.ToricRay.prodRaySnd`,
-  `TauCeti.Toric.ToricRay.prodInl`, `TauCeti.Toric.ToricRay.prodInr` and
-  `TauCeti.Toric.ToricRay.prodSplit`: the rays of a product of salient cones are exactly the rays
-  of the two factors.
-* `TauCeti.Toric.rayCone`, `TauCeti.Toric.rayConeRay`, and
-  `TauCeti.Toric.rayCone_inf_rayCone_neg`: the pointed cone `ℝ≥0 v` spanned by a lattice vector `v`,
-  viewed as a `ToricRay` when nonzero, and disjointness of opposite ray cones.
+* {forward}`TauCeti.Toric.ToricRay.instIsEmptyBot`: the zero cone has no rays.
+* {forward}`TauCeti.Toric.ToricRay.faceEmbedding` and
+  {forward}`TauCeti.Toric.ToricRay.range_faceEmbedding`: the rays of a face of a cone are exactly
+  the rays of the cone contained in that face.
+* {forward}`TauCeti.Toric.ToricRay.faceFinset`: the finite set of rays of a cone contained in a
+  finitely generated face.
+* {forward}`TauCeti.Toric.ToricRay.hullSingleton` and
+  {forward}`TauCeti.Toric.ToricRay.eq_hullSingleton`: the cone spanned by a nonzero vector is its
+  own only ray.
+* {forward}`TauCeti.Toric.ToricRay.map_fst_eq_bot_of_map_snd_ne_bot`,
+  {forward}`TauCeti.Toric.ToricRay.prodRayFst`, {forward}`TauCeti.Toric.ToricRay.prodRaySnd`,
+  {forward}`TauCeti.Toric.ToricRay.prodInl`, {forward}`TauCeti.Toric.ToricRay.prodInr` and
+  {forward}`TauCeti.Toric.ToricRay.prodSplit`: the rays of a product of salient cones are exactly
+  the rays of the two factors.
+* {forward}`TauCeti.Toric.rayCone`, {forward}`TauCeti.Toric.rayConeRay`, and
+  {forward}`TauCeti.Toric.rayCone_inf_rayCone_neg`: the pointed cone $`\mathbb{R}\ge0 v` spanned by
+  a lattice vector $`v`, viewed as a {forward (full := TauCeti.Toric.ToricRay)}`ToricRay` when
+  nonzero, and disjointness of opposite ray cones.
 
 ## References
 
-The ray description is from §1.2 of W. Fulton, *Introduction to Toric Varieties*, and §1.2 of
-D. Cox, J. Little and H. Schenck, *Toric Varieties*.
+The ray description is from §1.2 of W. Fulton, _Introduction to Toric Varieties_, and §1.2 of
+D. Cox, J. Little and H. Schenck, _Toric Varieties_.
 -/
 
 public section
@@ -66,9 +72,10 @@ namespace ToricRay
 /-- The pointed cone underlying a ray. -/
 abbrev toPointedCone (ρ : ToricRay σ) : PointedCone ℝ V := ρ.val.toPointedCone
 
-/-- Rays are viewed as sets of vectors: membership `x ∈ ρ` and the coercion `(ρ : Set V)` both
-refer to the pointed cone `ρ.toPointedCone` underlying the ray, and two rays with the same
-points are equal. -/
+/-- Rays are viewed as sets of vectors: membership $`x \in \rho` and the coercion
+{forward_lean}`(ρ : Set V)` both refer to the pointed cone
+{lean}`fun ρ : ToricRay σ => ρ.toPointedCone` underlying the ray, and two rays with the same points
+are equal. -/
 instance : SetLike (ToricRay σ) V where
   coe ρ := ρ.toPointedCone
   coe_injective _ρ _τ h := Subtype.ext (PointedCone.Face.ext fun x ↦ Set.ext_iff.mp h x)
@@ -92,7 +99,7 @@ theorem exists_mem_ne_zero (ρ : ToricRay σ) : ∃ x : V, x ∈ ρ ∧ x ≠ 0 
   exact Submodule.exists_mem_ne_zero_of_ne_bot ρ.toPointedCone_ne_bot
 
 /-- Every nonzero point of a salient ray generates it as a pointed cone. Only the ray itself has
-to be salient; for a ray of a salient ambient cone this follows from `ConvexCone.Salient.anti`
+to be salient; for a ray of a salient ambient cone this follows from {name}`ConvexCone.Salient.anti`
 along the face inclusion. -/
 theorem eq_hull_singleton (ρ : ToricRay σ) (hρ : (ρ.toPointedCone : ConvexCone ℝ V).Salient)
     {x : V} (hx : x ∈ ρ) (hx0 : x ≠ 0) : ρ.toPointedCone = PointedCone.hull ℝ {x} := by
@@ -128,8 +135,8 @@ instance instIsEmptyBot : IsEmpty (ToricRay (⊥ : PointedCone ℝ V)) where
 
 /-! ### Rays of a face -/
 
-/-- A ray of a face `τ` of a cone `σ` is a ray of `σ`: a face of a face is a face, and
-one-dimensionality of the span does not mention the ambient cone. -/
+/-- A ray of a face {lean}`τ` of a cone {lean}`σ` is a ray of {lean}`σ`: a face of a face is a face,
+and one-dimensionality of the span does not mention the ambient cone. -/
 def faceEmbedding (hτ : τ.IsFaceOf σ) : ToricRay τ ↪ ToricRay σ where
   toFun ρ := ⟨⟨ρ.toPointedCone, ρ.val.isFaceOf.trans hτ⟩, ρ.property⟩
   inj' ρ ρ' h := by
@@ -146,8 +153,9 @@ theorem toPointedCone_faceEmbedding (hτ : τ.IsFaceOf σ) (ρ : ToricRay τ) :
 theorem mem_faceEmbedding (hτ : τ.IsFaceOf σ) (ρ : ToricRay τ) {x : V} :
     x ∈ faceEmbedding hτ ρ ↔ x ∈ ρ := (Iff.rfl)
 
-/-- The rays of a face `τ` of `σ` are exactly the rays of `σ` that are contained in `τ`: a face of
-`σ` contained in `τ` is a face of `τ`, and one-dimensionality does not mention the ambient cone. -/
+/-- The rays of a face {lean}`τ` of {lean}`σ` are exactly the rays of {lean}`σ` that are contained
+in {lean}`τ`: a face of {lean}`σ` contained in {lean}`τ` is a face of {lean}`τ`, and
+one-dimensionality does not mention the ambient cone. -/
 @[simp]
 theorem range_faceEmbedding (hτ : τ.IsFaceOf σ) :
     Set.range (faceEmbedding hτ) = {ρ : ToricRay σ | ρ.toPointedCone ≤ τ} := by
@@ -162,7 +170,7 @@ theorem range_faceEmbedding (hτ : τ.IsFaceOf σ) :
 /-! ### The ray spanned by a vector -/
 
 /-- The cone spanned by a nonzero vector is a ray of itself, and by
-`TauCeti.Toric.ToricRay.eq_hullSingleton` its only one. -/
+{forward}`TauCeti.Toric.ToricRay.eq_hullSingleton` its only one. -/
 def hullSingleton {x : V} (hx : x ≠ 0) : ToricRay (PointedCone.hull ℝ {x}) :=
   ⟨⟨PointedCone.hull ℝ {x}, PointedCone.IsFaceOf.refl _⟩,
     PointedCone.finrank_span_coe_hull_singleton hx⟩
@@ -398,10 +406,11 @@ theorem mem_prodInr (hσ : (σ : ConvexCone ℝ V).Salient) (ρ : ToricRay τ) {
     x ∈ prodInr hσ ρ ↔ x.1 = 0 ∧ x.2 ∈ ρ := (Iff.rfl)
 
 open Classical in
-/-- The decomposition of the rays of a product of salient cones: the rays of `σ.prod τ` are
+/-- The decomposition of the rays of a product of salient cones: the rays of {lean}`σ.prod τ` are
 exactly the rays of the two factors, a ray of a factor corresponding to its product with the zero
 cone. The two cases of the forward map are computed by
-`TauCeti.Toric.ToricRay.prodSplit_eq_inl` and `TauCeti.Toric.ToricRay.prodSplit_eq_inr`. -/
+{forward}`TauCeti.Toric.ToricRay.prodSplit_eq_inl` and
+{forward}`TauCeti.Toric.ToricRay.prodSplit_eq_inr`. -/
 noncomputable def prodSplit (hσ : (σ : ConvexCone ℝ V).Salient)
     (hτ : (τ : ConvexCone ℝ V').Salient) : ToricRay (σ.prod τ) ≃ ToricRay σ ⊕ ToricRay τ where
   toFun G := if h : PointedCone.map (LinearMap.snd ℝ V V') G.toPointedCone = ⊥ then
@@ -468,25 +477,27 @@ theorem finite_of_fg (hσ : σ.FG) : Finite (ToricRay σ) := by
   let _ := PointedCone.FG.finite_face hσ
   infer_instance
 
-/-- The rays of a cone `σ` contained in a finitely generated face `τ`, as a finite set: the image of
-the rays of `τ` under `faceEmbedding`. -/
+/-- The rays of a cone {lean}`σ` contained in a finitely generated face {lean}`τ`, as a finite set:
+the image of the rays of {lean}`τ` under {name}`faceEmbedding`. -/
 noncomputable def faceFinset (hτ : τ.IsFaceOf σ) (hfg : τ.FG) : Finset (ToricRay σ) :=
   have := finite_of_fg hfg
   (Set.finite_range (faceEmbedding hτ)).toFinset
 
-/-- A ray of `σ` lies in `faceFinset` of a face `τ` exactly when it is contained in `τ`. -/
+/-- A ray of {lean}`σ` lies in {name}`faceFinset` of a face {lean}`τ` exactly when it is contained
+in {lean}`τ`. -/
 @[simp]
 theorem mem_faceFinset (hτ : τ.IsFaceOf σ) (hfg : τ.FG) {ρ : ToricRay σ} :
     ρ ∈ faceFinset hτ hfg ↔ ρ.toPointedCone ≤ τ := by
   rw [faceFinset, Set.Finite.mem_toFinset, range_faceEmbedding, Set.mem_ofPred_eq]
 
-/-- A ray of a face `τ` of `σ`, viewed as a ray of `σ`, lies in `faceFinset` of `τ`. -/
+/-- A ray of a face {lean}`τ` of {lean}`σ`, viewed as a ray of {lean}`σ`, lies in {name}`faceFinset`
+of {lean}`τ`. -/
 theorem faceEmbedding_mem_faceFinset (hτ : τ.IsFaceOf σ) (hfg : τ.FG) (ρ : ToricRay τ) :
     faceEmbedding hτ ρ ∈ faceFinset hτ hfg :=
   (mem_faceFinset hτ hfg).2 ρ.val.isFaceOf.le
 
-/-- For faces `υ ≤ τ ≤ σ`, the rays of `σ` contained in `υ` are the rays of `τ` contained in `υ`,
-viewed as rays of `σ`. -/
+/-- For faces $`\upsilon \le \tau \le \sigma`, the rays of {lean}`σ` contained in {lean}`υ` are the
+rays of {lean}`τ` contained in {lean}`υ`, viewed as rays of {lean}`σ`. -/
 theorem faceFinset_eq_map {υ : PointedCone ℝ V} (hτ : τ.IsFaceOf σ) (hυτ : υ.IsFaceOf τ)
     (hυσ : υ.IsFaceOf σ) (hfg : υ.FG) :
     faceFinset hυσ hfg = (faceFinset hυτ hfg).map (faceEmbedding hτ) := by
@@ -508,7 +519,7 @@ section RayCone
 
 variable {N : Type*} [AddCommGroup N]
 
-/-- The pointed cone `ℝ≥0 v` spanned by the image of a lattice vector `v`. -/
+/-- The pointed cone $`\mathbb{R}\ge0 v` spanned by the image of a lattice vector {lean}`v`. -/
 def rayCone (i : N →+ V) (v : N) : PointedCone ℝ V :=
   PointedCone.hull ℝ {i v}
 
@@ -516,42 +527,43 @@ def rayCone (i : N →+ V) (v : N) : PointedCone ℝ V :=
 theorem rayCone_def (i : N →+ V) (v : N) : rayCone i v = PointedCone.hull ℝ {i v} :=
   (rfl)
 
-/-- A vector belongs to `rayCone i v` iff it is a nonnegative real multiple of `i v`. -/
+/-- A vector belongs to {lean}`rayCone i v` iff it is a nonnegative real multiple of {lean}`i v`. -/
 @[simp]
 theorem mem_rayCone_iff (i : N →+ V) (v : N) (x : V) :
     x ∈ rayCone i v ↔ ∃ r : ℝ, 0 ≤ r ∧ r • i v = x :=
   PointedCone.mem_hull_singleton
 
-/-- The lattice generator `i v` lies in `rayCone i v`. -/
+/-- The lattice generator {lean}`i v` lies in {lean}`rayCone i v`. -/
 theorem mem_rayCone_self (i : N →+ V) (v : N) : i v ∈ rayCone i v :=
   (mem_rayCone_iff i v (i v)).mpr ⟨1, zero_le_one, one_smul _ _⟩
 
-/-- The cone `rayCone i v` as a `ToricRay` of itself when `i v ≠ 0`. -/
+/-- The cone {lean}`rayCone i v` as a {name}`ToricRay` of itself when {lean}`i v ≠ 0`. -/
 def rayConeRay {i : N →+ V} {v : N} (hiv : i v ≠ 0) : ToricRay (rayCone i v) :=
   ToricRay.hullSingleton hiv
 
-/-- The underlying cone of `rayConeRay` is `rayCone i v`. -/
+/-- The underlying cone of {name}`rayConeRay` is {lean}`rayCone i v`. -/
 theorem toPointedCone_rayConeRay {i : N →+ V} {v : N} (hiv : i v ≠ 0) :
     (rayConeRay hiv).toPointedCone = rayCone i v :=
   ToricRay.toPointedCone_hullSingleton hiv
 
-/-- Membership in `rayConeRay hiv` is membership in the underlying cone `rayCone i v`. -/
+/-- Membership in {lean}`rayConeRay hiv` is membership in the underlying cone {lean}`rayCone i v`.
+-/
 @[simp]
 theorem mem_rayConeRay {i : N →+ V} {v : N} (hiv : i v ≠ 0) {x : V} :
     x ∈ rayConeRay hiv ↔ x ∈ rayCone i v :=
   ToricRay.mem_hullSingleton hiv
 
-/-- The pointed cone `rayCone i v` is salient. -/
+/-- The pointed cone {lean}`rayCone i v` is salient. -/
 theorem salient_rayCone (i : N →+ V) (v : N) :
     ((rayCone i v : PointedCone ℝ V) : ConvexCone ℝ V).Salient :=
   PointedCone.salient_hull_singleton (i v)
 
-/-- The zero cone is a face of `rayCone i v`. -/
+/-- The zero cone is a face of {lean}`rayCone i v`. -/
 theorem bot_isFaceOf_rayCone (i : N →+ V) (v : N) :
     (⊥ : PointedCone ℝ V).IsFaceOf (rayCone i v) :=
   (salient_rayCone i v).bot_isFaceOf
 
-/-- When `i v ≠ 0`, `rayCone i v` is not the zero cone. -/
+/-- When {lean}`i v ≠ 0`, {lean}`rayCone i v` is not the zero cone. -/
 theorem rayCone_ne_bot {i : N →+ V} {v : N} (hiv : i v ≠ 0) : rayCone i v ≠ ⊥ := by
   intro h
   have hmem : i v ∈ (⊥ : PointedCone ℝ V) := h ▸ mem_rayCone_self i v
@@ -567,7 +579,7 @@ theorem rayCone_inf_rayCone_neg (i : N →+ V) (v : N) :
   by_contra hx₀
   exact salient_rayCone i v x hx.1 (by simpa using hx₀) hneg
 
-/-- When `i v ≠ 0`, the negative and positive ray cones are distinct. -/
+/-- When {lean}`i v ≠ 0`, the negative and positive ray cones are distinct. -/
 theorem rayCone_neg_ne_rayCone {i : N →+ V} {v : N} (hiv : i v ≠ 0) :
     rayCone i (-v) ≠ rayCone i v := fun h ↦
   rayCone_ne_bot hiv (by rw [← rayCone_inf_rayCone_neg i v, h, inf_idem])

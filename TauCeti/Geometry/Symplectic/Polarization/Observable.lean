@@ -10,61 +10,68 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.LieAlgebra
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 import TauCeti.Geometry.Manifold.VectorField.LieBracket
 import TauCeti.Geometry.Symplectic.Hamiltonian.Involutive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Observables preserving a polarization
 
-In geometric quantization only the functions whose Hamiltonian flows preserve the polarization
-`P` are quantized directly on the polarized sections. Infinitesimally, the Hamiltonian vector field
-`X_f` of `f` **preserves** a distribution `P` when `[X_f, Y]` is tangent to `P` for every smooth
-local vector field `Y` tangent to `P`, that is `[X_f, Γ_loc(P)] ⊆ Γ_loc(P)`
-(`TauCeti.SmoothTwoForm.PreservesDistribution`).
+In geometric quantization only the functions whose Hamiltonian flows preserve the polarization $`P`
+are quantized directly on the polarized sections. Infinitesimally, the Hamiltonian vector field
+$`X_f` of $`f` *preserves* a distribution $`P` when $`[X_f, Y]` is tangent to $`P` for every smooth
+local vector field $`Y` tangent to $`P`, that is
+$`[X_f, \Gamma_{\mathrm{loc}}(P)] \subseteq \Gamma_{\mathrm{loc}}(P)`
+({forward}`TauCeti.SmoothTwoForm.PreservesDistribution`).
 
-* For any distribution `P` of a symplectic manifold, the smooth functions preserving `P` form a
+* For any distribution $`P` of a symplectic manifold, the smooth functions preserving $`P` form a
   Lie subalgebra of the Poisson Lie algebra containing the constants
-  (`TauCeti.SmoothTwoForm.observableLieSubalgebra`). Bracket closure comes from
-  `X_{{f, g}} = -[X_f, X_g]` and the Jacobi identity
-  `[[X_f, X_g], Y] = [X_f, [X_g, Y]] - [X_g, [X_f, Y]]` for vector fields.
-* For a real polarization `P`, or more generally an involutive distribution with coisotropic
-  fibres, the Hamiltonian vector field of a basic function `a` (`TauCeti.basicFunctions`, `da`
-  vanishes on `P`) is tangent to `P`, since `σ(X_a, v) = da(v)` vanishes on `P` and `P^σ ⊆ P`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_mem_of_mem_basicFunctions`). By
-  involutivity basic functions preserve `P`.
-* For such `P`, the observables form a module over the basic functions under pointwise
-  multiplication (`TauCeti.SmoothTwoForm.IsNondegenerate.observableSubmodule`):
-  by `X_{af} = a X_f + f X_a` and the Leibniz rule for the Lie bracket,
-  `[X_{af}, Y] = a [X_f, Y] - Y(a) X_f + f [X_a, Y] - Y(f) X_a`, where `Y(a) = 0` and the other
-  three vectors lie in `P`.
+  ({forward}`TauCeti.SmoothTwoForm.observableLieSubalgebra`). Bracket closure comes from
+  $`X_{\{f, g\}} = -[X_f, X_g]` and the Jacobi identity
+  $`[[X_f, X_g], Y] = [X_f, [X_g, Y]] - [X_g, [X_f, Y]]` for vector fields.
+* For a real polarization $`P`, or more generally an involutive distribution with coisotropic
+  fibres, the Hamiltonian vector field of a basic function $`a` ({name}`TauCeti.basicFunctions`,
+  $`da` vanishes on $`P`) is tangent to $`P`, since $`\sigma(X_a, v) = da(v)` vanishes on $`P` and
+  $`P^{\sigma} \subseteq P`
+  ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_mem_of_mem_basicFunctions`).
+  By involutivity basic functions preserve $`P`.
+* For such $`P`, the observables form a module over the basic functions under pointwise
+  multiplication ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.observableSubmodule`):
+  by $`X_{af} = a X_f + f X_a` and the Leibniz rule for the Lie bracket,
+  $`[X_{af}, Y] = a [X_f, Y] - Y(a) X_f + f [X_a, Y] - Y(f) X_a`, where $`Y(a) = 0` and the other
+  three vectors lie in $`P`.
 
 Nothing here asserts closure of the observables under pointwise multiplication, which fails in
-general: for the vertical polarization `P = span{∂_p}` of `T*ℝ`, `p` preserves `P` but `p²` does
-not, since `[X_{p²}, ∂_p] = -2 ∂_q`.
+general: for the vertical polarization $`P = \operatorname{span}\{\partial_p\}` of
+$`T\cdot\mathbb{R}`, $`p` preserves $`P` but $`p^2` does not, since
+$`[X_{p^2}, \partial_p] = -2 \partial_q`.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.PreservesDistribution σ P f`: the Hamiltonian vector field of `f`
-  preserves `P`.
-* `TauCeti.SmoothTwoForm.observableLieSubalgebra σ P hσ`: the Lie subalgebra of the Poisson Lie
-  algebra of functions preserving `P`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.observableSubmodule`: for an involutive distribution `P`
-  with coisotropic fibres, such as a real polarization, the functions preserving `P` as a module
-  over the basic functions of `P`.
+* {forward}`TauCeti.SmoothTwoForm.PreservesDistribution`, applied to $`\sigma`, $`P` and $`f`:
+  the Hamiltonian vector field of $`f` preserves $`P`.
+* {forward}`TauCeti.SmoothTwoForm.observableLieSubalgebra`, applied to $`\sigma`, $`P` and a proof
+  that $`\sigma` is symplectic: the Lie subalgebra of the Poisson Lie algebra of functions
+  preserving $`P`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.observableSubmodule`: for an involutive
+  distribution $`P` with coisotropic fibres, such as a real polarization, the functions preserving
+  $`P` as a module over the basic functions of $`P`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.PreservesDistribution.poissonBracket`: the Poisson bracket of two
-  functions preserving `P` preserves `P`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.preservesDistribution_of_mem_basicFunctions`: basic
-  functions preserve an involutive coisotropic distribution, such as a real polarization.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.preservesDistribution_mul_of_mem_basicFunctions`: the
-  product of a basic function and a function preserving such a distribution preserves it.
-* `SmoothTwoForm.symm_poissonLieAlgebraEquiv_mem_observableLieSubalgebra_of_mem_basicFunctions`
-  (in `TauCeti`): basic functions are observables.
+* {forward}`TauCeti.SmoothTwoForm.PreservesDistribution.poissonBracket`: the Poisson bracket of two
+  functions preserving $`P` preserves $`P`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.preservesDistribution_of_mem_basicFunctions`:
+  basic functions preserve an involutive coisotropic distribution, such as a real polarization.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.preservesDistribution_mul_of_mem_basicFunctions`:
+  the product of a basic function and a function preserving such a distribution preserves it.
+* {forward (full := TauCeti.SmoothTwoForm.symm_poissonLieAlgebraEquiv_mem_observableLieSubalgebra_of_mem_basicFunctions)}`SmoothTwoForm.symm_poissonLieAlgebraEquiv_mem_observableLieSubalgebra_of_mem_basicFunctions`
+  (in the namespace TauCeti): basic functions are observables.
 
 ## References
 
-* M. Schottenloher, *Geometric Quantization*, lecture notes, version 15.6, Section 9.
-* N. M. J. Woodhouse, *Geometric Quantization*, 2nd ed., Oxford, 1992, Sections 5.7 and 8.4.
+* M. Schottenloher, _Geometric Quantization_, lecture notes, version 15.6, Section 9.
+* N. M. J. Woodhouse, _Geometric Quantization_, 2nd ed., Oxford, 1992, Sections 5.7 and 8.4.
 -/
 
 public section
@@ -83,9 +90,9 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 /-! ### Hamiltonians preserving a distribution -/
 
 variable (σ P) in
-/-- The Hamiltonian vector field of `f` **preserves** the distribution `P` when its Lie bracket
-with every smooth vector field tangent to `P` on an open set is tangent to `P` on that set:
-`[X_f, Γ_loc(P)] ⊆ Γ_loc(P)`. -/
+/-- The Hamiltonian vector field of {lean}`f` *preserves* the distribution {lean}`P` when its Lie
+bracket with every smooth vector field tangent to {lean}`P` on an open set is tangent to {lean}`P`
+on that set: $`[X_f, \Gamma_{\mathrm{loc}}(P)] \subseteq \Gamma_{\mathrm{loc}}(P)`. -/
 def PreservesDistribution (f : M → ℝ) : Prop :=
   ∀ ⦃U : Set M⦄, IsOpen U → ∀ ⦃Y : Π x : M, TangentSpace I x⦄, CMDiff[U] ∞ (T% Y) →
     (∀ x ∈ U, Y x ∈ P x) → ∀ x ∈ U, mlieBracket I (σ.hamiltonianVectorField f) Y x ∈ P x
@@ -108,7 +115,7 @@ theorem preservesDistribution_zero : σ.PreservesDistribution P 0 :=
 
 namespace PreservesDistribution
 
-/-- A constant multiple of a function preserving `P` preserves `P`. -/
+/-- A constant multiple of a function preserving {lean}`P` preserves {lean}`P`. -/
 theorem const_smul (hf : σ.PreservesDistribution P f) (c : ℝ) :
     σ.PreservesDistribution P (c • f) := by
   intro U hU Y hY hYP x hx
@@ -117,14 +124,14 @@ theorem const_smul (hf : σ.PreservesDistribution P f) (c : ℝ) :
   rw [hX, mlieBracket_const_smul_left_field]
   exact Submodule.smul_mem _ c (hf hU hY hYP x hx)
 
-/-- The opposite of a function preserving `P` preserves `P`. -/
+/-- The opposite of a function preserving {lean}`P` preserves {lean}`P`. -/
 theorem neg (hf : σ.PreservesDistribution P f) : σ.PreservesDistribution P (-f) := by
   simpa using hf.const_smul (-1)
 
 variable [FiniteDimensional ℝ E] (hσ : σ.IsNondegenerate)
 include hσ
 
-/-- The sum of two `C²` functions preserving `P` preserves `P`. -/
+/-- The sum of two $`C^2` functions preserving {lean}`P` preserves {lean}`P`. -/
 theorem add (hf2 : ContMDiff I 𝓘(ℝ) 2 f) (hg2 : ContMDiff I 𝓘(ℝ) 2 g)
     (hf : σ.PreservesDistribution P f) (hg : σ.PreservesDistribution P g) :
     σ.PreservesDistribution P (f + g) := by
@@ -141,9 +148,10 @@ end PreservesDistribution
 
 variable [FiniteDimensional ℝ E]
 
-/-- **Bracket closure.** For a symplectic form, the Poisson bracket of two smooth functions
-preserving a distribution `P` preserves `P`: `X_{{f, g}} = -[X_f, X_g]`, and by the Jacobi identity
-`[[X_f, X_g], Y] = [X_f, [X_g, Y]] - [X_g, [X_f, Y]]` is tangent to `P` whenever `Y` is. -/
+/-- *Bracket closure.* For a symplectic form, the Poisson bracket of two smooth functions preserving
+a distribution {lean}`P` preserves {lean}`P`: $`X_{\{f, g\}} = -[X_f, X_g]`, and by the Jacobi
+identity $`[[X_f, X_g], Y] = [X_f, [X_g, Y]] - [X_g, [X_f, Y]]` is tangent to {lean}`P` whenever
+{lean}`Y` is. -/
 theorem PreservesDistribution.poissonBracket (hσ : σ.IsSymplectic) (hfs : ContMDiff I 𝓘(ℝ) ∞ f)
     (hgs : ContMDiff I 𝓘(ℝ) ∞ g) (hf : σ.PreservesDistribution P f)
     (hg : σ.PreservesDistribution P g) :
@@ -170,8 +178,9 @@ theorem PreservesDistribution.poissonBracket (hσ : σ.IsSymplectic) (hfs : Cont
 /-! ### The Lie algebra of observables -/
 
 variable (σ P) in
-/-- The **observables** of a distribution `P` of a symplectic manifold: the smooth functions whose
-Hamiltonian vector fields preserve `P`, as a Lie subalgebra of the Poisson Lie algebra. -/
+/-- The *observables* of a distribution {lean}`P` of a symplectic manifold: the smooth functions
+whose Hamiltonian vector fields preserve {lean}`P`, as a Lie subalgebra of the Poisson Lie algebra.
+-/
 def observableLieSubalgebra (hσ : σ.IsSymplectic) : LieSubalgebra ℝ (σ.PoissonLieAlgebra hσ) where
   carrier := {f | σ.PreservesDistribution P (σ.poissonLieAlgebraEquiv hσ f)}
   add_mem' {f g} hf hg := by
@@ -189,7 +198,8 @@ def observableLieSubalgebra (hσ : σ.IsSymplectic) : LieSubalgebra ℝ (σ.Pois
     exact hf.poissonBracket hσ (σ.poissonLieAlgebraEquiv hσ f).contMDiff
       (σ.poissonLieAlgebraEquiv hσ g).contMDiff hg
 
-/-- A function is an observable of `P` when its Hamiltonian vector field preserves `P`. -/
+/-- A function is an observable of {lean}`P` when its Hamiltonian vector field preserves {lean}`P`.
+-/
 @[simp]
 theorem mem_observableLieSubalgebra_iff {hσ : σ.IsSymplectic} {f : σ.PoissonLieAlgebra hσ} :
     f ∈ σ.observableLieSubalgebra P hσ ↔
@@ -204,16 +214,17 @@ theorem const_mem_observableLieSubalgebra (hσ : σ.IsSymplectic) (c : ℝ) :
 
 /-! ### Basic functions and the module of observables
 
-The results of this section hold for an involutive distribution `P` whose fibres are coisotropic,
-`P_x^σ ⊆ P_x`. A real polarization is such a distribution
-(`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.isCoisotropic`,
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.isInvolutive`). -/
+The results of this section hold for an involutive distribution $`P` whose fibres are coisotropic,
+$`P_x^{\sigma} \subseteq P_x`. A real polarization is such a distribution
+({name (scope := "TauCeti.Geometry.Symplectic.Polarization.Basic")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.isCoisotropic`,
+{name (scope := "TauCeti.Geometry.Symplectic.Polarization.Basic")}`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.isInvolutive`).
+-/
 
 namespace IsNondegenerate
 
 variable {hσ : σ.IsNondegenerate}
 
-/-- **The Hamiltonian vector field of a basic function is tangent to a coisotropic distribution**,
+/-- *The Hamiltonian vector field of a basic function is tangent to a coisotropic distribution*,
 for instance a real polarization. -/
 theorem hamiltonianVectorField_mem_of_mem_basicFunctions {x : M}
     (hPx : (hσ.symplecticFormAt x).IsCoisotropic (P x)) {a : C^∞⟮I, M; ℝ⟯}
@@ -221,7 +232,7 @@ theorem hamiltonianVectorField_mem_of_mem_basicFunctions {x : M}
   hσ.hamiltonianVectorField_mem_of_forall_mvfderiv_eq_zero hPx fun _ hv ↦
     mvfderiv_apply_eq_zero_of_mem_basicFunctions ha hv
 
-/-- **Basic functions preserve an involutive coisotropic distribution**, for instance a real
+/-- *Basic functions preserve an involutive coisotropic distribution*, for instance a real
 polarization. The Hamiltonian vector field of a basic function is tangent to the distribution, so
 involutivity makes its bracket with a vector field tangent to the distribution tangent to it. -/
 theorem preservesDistribution_of_mem_basicFunctions
@@ -232,11 +243,11 @@ theorem preservesDistribution_of_mem_basicFunctions
     (hY.mdifferentiableOn (by simp))
     (fun y _ ↦ hamiltonianVectorField_mem_of_mem_basicFunctions (hP y) ha) hYP hx
 
-/-- **The observables of an involutive coisotropic distribution are a module over its basic
-functions.** For a real polarization these are the observables and the basic functions of
-geometric quantization. The product of a basic function `a` and a function `f` preserving the
-distribution preserves it: `[X_{af}, Y] = a [X_f, Y] - Y(a) X_f + f [X_a, Y] - Y(f) X_a`, where
-`Y(a) = 0` and the three other vectors lie in the distribution. -/
+/-- *The observables of an involutive coisotropic distribution are a module over its basic
+functions.* For a real polarization these are the observables and the basic functions of geometric
+quantization. The product of a basic function {lean}`a` and a function {lean}`f` preserving the
+distribution preserves it: $`[X_{af}, Y] = a [X_f, Y] - Y(a) X_f + f [X_a, Y] - Y(f) X_a`, where
+$`Y(a) = 0` and the three other vectors lie in the distribution. -/
 theorem preservesDistribution_mul_of_mem_basicFunctions
     (hP : ∀ x, (hσ.symplecticFormAt x).IsCoisotropic (P x)) (hPi : IsInvolutiveDistribution I P)
     {a f : C^∞⟮I, M; ℝ⟯} (ha : a ∈ basicFunctions I P)
@@ -260,9 +271,9 @@ theorem preservesDistribution_mul_of_mem_basicFunctions
     (add_mem (Submodule.smul_mem _ _ hXaP) (Submodule.smul_mem _ _ hbrP))
 
 variable (hσ) in
-/-- The **module of observables** of an involutive distribution `P` with coisotropic fibres, such
-as a real polarization: the smooth functions whose Hamiltonian vector fields preserve `P`, as a
-module over the basic functions of `P` under pointwise multiplication. -/
+/-- The *module of observables* of an involutive distribution {lean}`P` with coisotropic fibres,
+such as a real polarization: the smooth functions whose Hamiltonian vector fields preserve
+{lean}`P`, as a module over the basic functions of {lean}`P` under pointwise multiplication. -/
 def observableSubmodule (hP : ∀ x, (hσ.symplecticFormAt x).IsCoisotropic (P x))
     (hPi : IsInvolutiveDistribution I P) : Submodule (basicFunctions I P) C^∞⟮I, M; ℝ⟯ where
   carrier := {f | σ.PreservesDistribution P f}
@@ -286,8 +297,8 @@ theorem mem_observableSubmodule_iff {hP : ∀ x, (hσ.symplecticFormAt x).IsCois
 
 end IsNondegenerate
 
-/-- For an involutive distribution `P` with coisotropic fibres, such as a real polarization of a
-symplectic form, the basic functions of `P` are observables of `P`. -/
+/-- For an involutive distribution {lean}`P` with coisotropic fibres, such as a real polarization of
+a symplectic form, the basic functions of {lean}`P` are observables of {lean}`P`. -/
 theorem symm_poissonLieAlgebraEquiv_mem_observableLieSubalgebra_of_mem_basicFunctions
     (hσ : σ.IsSymplectic) (hP : ∀ x, (hσ.isNondegenerate.symplecticFormAt x).IsCoisotropic (P x))
     (hPi : IsInvolutiveDistribution I P) {a : C^∞⟮I, M; ℝ⟯} (ha : a ∈ basicFunctions I P) :

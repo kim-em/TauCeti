@@ -9,59 +9,65 @@ public import TauCeti.Geometry.Convex.Cone.ErrorBound
 public import TauCeti.Geometry.Toric.Analytic.Fan.Compact
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Orbit
 public import Mathlib.Topology.Maps.Proper.CompactlyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cone-by-cone properness criterion for analytic toric maps
 
-Let `f : Φ → Ψ` be a morphism of regular fans with real-linear map `f_ℝ`, and let `τ` be a cone
-of `Ψ`. The source cones `σ` with `f_ℝ σ ⊆ τ` are exactly those whose charts the analytic map
-sends into the chart of `τ`, and their union always lies in the inverse image `f_ℝ⁻¹ τ`. The
-support condition for `τ` asks that the two sets be equal. This file proves that, for a nonempty
-source fan, the analytic map is proper exactly when the support condition holds for every target
-cone.
+Let $`f : \Phi \to \Psi` be a morphism of regular fans with real-linear map $`f_{\mathbb{R}}`, and
+let $`\tau` be a cone of $`\Psi`. The source cones $`\sigma` with
+$`f_{\mathbb{R}} \sigma \subseteq \tau` are exactly those whose charts the analytic map sends into
+the chart of $`\tau`, and their union always lies in the inverse image $`f_{\mathbb{R}}^{-1} \tau`.
+The support condition for $`\tau` asks that the two sets be equal. This file proves that, for a
+nonempty source fan, the analytic map is proper exactly when the support condition holds for every
+target cone.
 
 For the necessity of the support condition, the proof follows the one for compact realizations
-(`TauCeti.Toric.Fan.isComplete_of_compactSpace_analyticRealization`). Given `w` with `f_ℝ w ∈ τ`,
-the torus points `t k` at which each character `m` has absolute value `exp (-k ⟨m, w⟩)` are sent
-by the analytic map to torus points at which every character of the dual semigroup of `τ` has
-absolute value at most `1`. These lie in a compact part of the chart of `τ`, so properness gives
-a cluster point `p` of the `t k`. The image of `p` lies in the chart of `τ`, so `p` lies in the
-orbit of a source cone `σ` with `f_ℝ σ ⊆ τ`, hence in the chart of `σ`, and then `w ∈ σ`.
+({name}`TauCeti.Toric.Fan.isComplete_of_compactSpace_analyticRealization`). Given $`w` with
+$`f_{\mathbb{R}} w \in \tau`, the torus points $`t(k)` at which each character $`m` has absolute
+value $`\exp (-k \langle m, w\rangle)` are sent by the analytic map to torus points at which every
+character of the dual semigroup of $`\tau` has absolute value at most $`1`. These lie in a compact
+part of the chart of $`\tau`, so properness gives a cluster point $`p` of the $`t(k)`. The image of
+$`p` lies in the chart of $`\tau`, so $`p` lies in the orbit of a source cone $`\sigma` with
+$`f_{\mathbb{R}} \sigma \subseteq \tau`, hence in the chart of $`\sigma`, and then $`w \in \sigma`.
 
 For the sufficiency, every compact subset of the target realization is covered by finitely many
-parts of charts, of cones `τ`, where the generators of the dual semigroup of `τ` have absolute
-value less than some `R`. The torus points `t` mapped into such a part are those for which the
-point `w` of `V` with `⟨m, w⟩ = -log ‖t m‖` satisfies `-log R ≤ ⟨m, f_ℝ w⟩` for the generators
-`m`. By Hoffman's error bound (`TauCeti.exists_forall_abs_apply_sub_le_of_forall_neg_le`) such a
-`w` is within bounded distance of a point of `f_ℝ⁻¹ τ`, which by the support condition lies in a
-source cone `σ` mapped into `τ`. So `t` lies in a part of the chart of `σ` where the generators of
-the dual semigroup of `σ` are bounded by a constant depending only on `R`. These finitely many
-compact sets contain the torus points of the open preimage, hence its closure.
+parts of charts, of cones $`\tau`, where the generators of the dual semigroup of $`\tau` have
+absolute value less than some $`R`. The torus points $`t` mapped into such a part are those for
+which the point $`w` of $`V` with $`\langle m, w\rangle = -\log \|t m\|` satisfies
+$`-\log R \le \langle m, f_{\mathbb{R}} w\rangle` for the generators $`m`. By Hoffman's error bound
+({name}`TauCeti.exists_forall_abs_apply_sub_le_of_forall_neg_le`) such a $`w` is within bounded
+distance of a point of $`f_{\mathbb{R}}^{-1} \tau`, which by the support condition lies in a source
+cone $`\sigma` mapped into $`\tau`. So $`t` lies in a part of the chart of $`\sigma` where the
+generators of the dual semigroup of $`\sigma` are bounded by a constant depending only on $`R`.
+These finitely many compact sets contain the torus points of the open preimage, hence its closure.
 
 The nonemptiness hypothesis is necessary for the criterion: the empty subfan of a nonempty fan
-has a proper inclusion, but `0` lies in the inverse image of every ambient cone and in no cone of
+has a proper inclusion, but $`0` lies in the inverse image of every ambient cone and in no cone of
 the empty subfan. Sufficiency holds without it.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanHom.preimage_realMap_eq_iUnion_of_isProperMap`: if the analytic map of a
-  morphism of regular fans with nonempty source is proper, then for every target cone `τ` the
-  inverse image of `τ` is the union of the source cones mapped into `τ`.
-* `TauCeti.Toric.FanHom.isProperMap_analyticMap_of_preimage_realMap_subset`: conversely, if for
-  every target cone `τ` the inverse image of `τ` is covered by the source cones mapped into `τ`,
-  then the analytic map is proper.
-* `TauCeti.Toric.FanHom.isProperMap_analyticMap_iff`: the cone-by-cone properness criterion for a
-  nonempty source fan.
-* `TauCeti.Toric.FanHom.isProperMap_analyticMap_of_isEmpty` and
-  `TauCeti.Toric.FanHom.not_forall_preimage_realMap_eq_iUnion_of_isEmpty`: a map out of a fan with
-  no cones is proper but, for a nonempty target, fails the support condition.
-* `TauCeti.Toric.FanHom.isProperMap_analyticMap_iff_isEmpty_or`: the criterion for an arbitrary
-  source fan.
+* {forward}`TauCeti.Toric.FanHom.preimage_realMap_eq_iUnion_of_isProperMap`: if the analytic map of
+  a morphism of regular fans with nonempty source is proper, then for every target cone $`\tau` the
+  inverse image of $`\tau` is the union of the source cones mapped into $`\tau`.
+* {forward}`TauCeti.Toric.FanHom.isProperMap_analyticMap_of_preimage_realMap_subset`: conversely, if
+  for every target cone $`\tau` the inverse image of $`\tau` is covered by the source cones mapped
+  into $`\tau`, then the analytic map is proper.
+* {forward}`TauCeti.Toric.FanHom.isProperMap_analyticMap_iff`: the cone-by-cone properness criterion
+  for a nonempty source fan.
+* {forward}`TauCeti.Toric.FanHom.isProperMap_analyticMap_of_isEmpty` and
+  {forward}`TauCeti.Toric.FanHom.not_forall_preimage_realMap_eq_iUnion_of_isEmpty`: a map out of a
+  fan with no cones is proper but, for a nonempty target, fails the support condition.
+* {forward}`TauCeti.Toric.FanHom.isProperMap_analyticMap_iff_isEmpty_or`: the criterion for an
+  arbitrary source fan.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.4.
 -/
 
 public section
@@ -77,11 +83,11 @@ variable {N N' V V' : Type u} [AddCommGroup N] [AddCommGroup N']
   {i : N →+ V} {i' : N' →+ V'} {Φ : Fan i} {Ψ : Fan i'}
   (f : FanHom Φ Ψ) (hΦ : Φ.IsRegular) (hΨ : Ψ.IsRegular)
 
-/-- If the analytic map of a morphism of regular fans with nonempty source is proper, then for
-every target cone `τ` the inverse image of `τ` under the real-linear map is the union of the
-source cones mapped into `τ`. The nonemptiness hypothesis is necessary: the inclusion of the
-empty subfan is proper, but `0` lies in the inverse image of every cone and in no cone of the
-empty fan. -/
+/-- If the analytic map of a morphism of regular fans with nonempty source is proper, then for every
+target cone {lean}`τ` the inverse image of {lean}`τ` under the real-linear map is the union of the
+source cones mapped into {lean}`τ`. The nonemptiness hypothesis is necessary: the inclusion of the
+empty subfan is proper, but $`0` lies in the inverse image of every cone and in no cone of the empty
+fan. -/
 theorem preimage_realMap_eq_iUnion_of_isProperMap (hΦ0 : Nonempty Φ.cones)
     (hf : IsProperMap (f.analyticMap hΦ hΨ)) (τ : Ψ.cones) :
     f.realMap ⁻¹' (τ.val : Set V') =
@@ -120,8 +126,8 @@ theorem preimage_realMap_eq_iUnion_of_isProperMap (hΦ0 : Nonempty Φ.cones)
   exact mem_iUnion₂.2 ⟨σ, hστ, Φ.mem_of_mapClusterPt_analyticTorusι hΦ hΦ0 ht hp⟩
 
 /-- Under the support condition, the part of the realization of the source fan that the analytic
-map sends into the part of the chart of a target cone `τ` where the generators of the dual
-semigroup of `τ` have absolute value less than `R` is contained in a compact set. -/
+map sends into the part of the chart of a target cone {lean}`τ` where the generators of the dual
+semigroup of {lean}`τ` have absolute value less than {lean}`R` is contained in a compact set. -/
 private theorem exists_isCompact_preimage_analyticMap_subset (hΦ0 : Nonempty Φ.cones)
     (h : ∀ τ : Ψ.cones, f.realMap ⁻¹' (τ.val : Set V') ⊆
       ⋃ σ : Φ.cones, ⋃ (_ : σ.val.map f.realMap ≤ τ.val), (σ.val : Set V))
@@ -188,9 +194,9 @@ private theorem exists_isCompact_preimage_analyticMap_subset (hΦ0 : Nonempty Φ
   rw [map_sub, hw] at hk
   linarith [(abs_le.1 hk).1]
 
-/-- If, for every target cone `τ`, the inverse image of `τ` under the real-linear map is covered by
-the source cones mapped into `τ`, then the analytic map of a morphism of regular fans is proper.
-The inverse inclusion always holds. -/
+/-- If, for every target cone $`\tau`, the inverse image of $`\tau` under the real-linear map is
+covered by the source cones mapped into $`\tau`, then the analytic map of a morphism of regular fans
+is proper. The inverse inclusion always holds. -/
 theorem isProperMap_analyticMap_of_preimage_realMap_subset
     (h : ∀ τ : Ψ.cones, f.realMap ⁻¹' (τ.val : Set V') ⊆
       ⋃ σ : Φ.cones, ⋃ (_ : σ.val.map f.realMap ≤ τ.val), (σ.val : Set V)) :
@@ -224,12 +230,12 @@ theorem isProperMap_analyticMap_of_preimage_realMap_subset
   obtain ⟨p, hp, hxp⟩ := mem_iUnion₂.1 (hF hx)
   exact mem_iUnion₂.2 ⟨p, hp, hLU p hxp⟩
 
-/-- **The cone-by-cone properness criterion.** The analytic map of a morphism of regular fans
-with nonempty source is proper exactly when, for every target cone `τ`, the inverse image of `τ`
-under the real-linear map is the union of the source cones mapped into `τ`. The nonemptiness
-hypothesis is necessary: the inclusion of the empty subfan is proper, but `0` lies in the inverse
+/-- *The cone-by-cone properness criterion.* The analytic map of a morphism of regular fans with
+nonempty source is proper exactly when, for every target cone $`\tau`, the inverse image of $`\tau`
+under the real-linear map is the union of the source cones mapped into $`\tau`. The nonemptiness
+hypothesis is necessary: the inclusion of the empty subfan is proper, but $`0` lies in the inverse
 image of every cone and in no cone of the empty fan. See
-`TauCeti.Toric.FanHom.isProperMap_analyticMap_iff_isEmpty_or` for the form without it. -/
+{forward}`TauCeti.Toric.FanHom.isProperMap_analyticMap_iff_isEmpty_or` for the form without it. -/
 theorem isProperMap_analyticMap_iff (hΦ0 : Nonempty Φ.cones) :
     IsProperMap (f.analyticMap hΦ hΨ) ↔ ∀ τ : Ψ.cones, f.realMap ⁻¹' (τ.val : Set V') =
       ⋃ σ : Φ.cones, ⋃ (_ : σ.val.map f.realMap ≤ τ.val), (σ.val : Set V) :=
@@ -242,11 +248,11 @@ theorem isProperMap_analyticMap_of_isEmpty [IsEmpty Φ.cones] :
     IsProperMap (f.analyticMap hΦ hΨ) :=
   (f.analyticMap hΦ hΨ).hom.continuous.isProperMap
 
-/-- A morphism from a fan with no cones to a nonempty fan fails the cone-by-cone support
-condition: `0` lies in the inverse image of every target cone, and in no source cone. Together
-with `TauCeti.Toric.FanHom.isProperMap_analyticMap_of_isEmpty`, this shows that the
-nonemptiness hypothesis of `TauCeti.Toric.FanHom.isProperMap_analyticMap_iff` cannot be dropped;
-the inclusion of the empty subfan of a nonempty fan is such a morphism. -/
+/-- A morphism from a fan with no cones to a nonempty fan fails the cone-by-cone support condition:
+$`0` lies in the inverse image of every target cone, and in no source cone. Together with
+{name}`TauCeti.Toric.FanHom.isProperMap_analyticMap_of_isEmpty`, this shows that the nonemptiness
+hypothesis of {name}`TauCeti.Toric.FanHom.isProperMap_analyticMap_iff` cannot be dropped; the
+inclusion of the empty subfan of a nonempty fan is such a morphism. -/
 theorem not_forall_preimage_realMap_eq_iUnion_of_isEmpty [IsEmpty Φ.cones]
     (hΨ0 : Nonempty Ψ.cones) :
     ¬ ∀ τ : Ψ.cones, f.realMap ⁻¹' (τ.val : Set V') =
@@ -256,11 +262,12 @@ theorem not_forall_preimage_realMap_eq_iUnion_of_isEmpty [IsEmpty Φ.cones]
   rw [h τ] at h0
   simp at h0
 
-/-- **The cone-by-cone properness criterion**, for an arbitrary source fan. The analytic map of
-a morphism of regular fans is proper exactly when the source fan has no cones or, for every target
-cone `τ`, the inverse image of `τ` under the real-linear map is the union of the source cones
-mapped into `τ`. By `TauCeti.Toric.FanHom.not_forall_preimage_realMap_eq_iUnion_of_isEmpty`, the
-first case cannot be absorbed into the second when the target fan is nonempty. -/
+/-- *The cone-by-cone properness criterion*, for an arbitrary source fan. The analytic map of a
+morphism of regular fans is proper exactly when the source fan has no cones or, for every target
+cone $`\tau`, the inverse image of $`\tau` under the real-linear map is the union of the source
+cones mapped into $`\tau`. By
+{name}`TauCeti.Toric.FanHom.not_forall_preimage_realMap_eq_iUnion_of_isEmpty`, the first case cannot
+be absorbed into the second when the target fan is nonempty. -/
 theorem isProperMap_analyticMap_iff_isEmpty_or :
     IsProperMap (f.analyticMap hΦ hΨ) ↔ IsEmpty Φ.cones ∨ ∀ τ : Ψ.cones,
       f.realMap ⁻¹' (τ.val : Set V') =

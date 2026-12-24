@@ -10,44 +10,53 @@ public import TauCeti.Geometry.Variational.PolynomialJet.Euler
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous.Derivation
 import TauCeti.Data.Finsupp.Multiset
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Field degree and the nonlinearity of Euler expressions
 
-The **field degree** of a polynomial jet expression counts field-jet coordinates `uᵃ_I` only:
-it is the weighted degree for the weight `PolynomialJet.fieldWeight`, which gives every field
-coordinate weight `1` and every base coordinate `xⱼ` weight `0`. An expression is homogeneous of
-field degree `0` exactly when it involves no field coordinates, that is, when it is a polynomial
-in the base coordinates alone (`PolynomialJet.isWeightedHomogeneous_fieldWeight_zero_iff`).
+The *field degree* of a polynomial jet expression counts field-jet coordinates $`u^a_I` only: it is
+the weighted degree for the weight
+{forward (full := TauCeti.PolynomialJet.fieldWeight)}`PolynomialJet.fieldWeight`, which gives every
+field coordinate weight $`1` and every base coordinate $`x_j` weight $`0`. An expression is
+homogeneous of field degree $`0` exactly when it involves no field coordinates, that is, when it is
+a polynomial in the base coordinates alone
+({forward (full := TauCeti.PolynomialJet.isWeightedHomogeneous_fieldWeight_zero_iff)}`PolynomialJet.isWeightedHomogeneous_fieldWeight_zero_iff`).
 
 Total derivatives preserve field degree, and partial derivatives in field coordinates lower it by
-one, so the Euler operator `E_a(L) = ∑_I (-D)_I (∂L/∂uᵃ_I)` lowers it by one: the field-degree
-`m` component of `E_a(L)` is the Euler expression of the field-degree `m + 1` component of `L`
-(`PolynomialJet.weightedHomogeneousComponent_euler`), and `E_a` vanishes on expressions of field
-degree `0`. The degree bounds for total derivatives and the Euler operator hold more generally for
-every weight `Sum.elim 0 fun aI ↦ c aI.1` that gives each field-jet coordinate `uᵃ_I` a weight
-`c a` depending only on its field label (`PolynomialJet.isWeightedHomogeneous_sumElim_euler`).
+one, so the Euler operator $`E_a(L) = \sum_I (-D)_I (\partial L/\partial u^a_I)` lowers it by one:
+the field-degree $`m` component of $`E_a(L)` is the Euler expression of the field-degree $`m + 1`
+component of $`L`
+({forward (full := TauCeti.PolynomialJet.weightedHomogeneousComponent_euler)}`PolynomialJet.weightedHomogeneousComponent_euler`),
+and $`E_a` vanishes on expressions of field degree $`0`. The degree bounds for total derivatives and
+the Euler operator hold more generally for every weight
+{forward_lean (ns := TauCeti.PolynomialJet)}`(Sum.elim 0 fun aI ↦ (c : α → ℕ) aI.1 : ι ⊕ (α × (ι →₀ ℕ)) → ℕ)`
+that gives each field-jet coordinate $`u^a_I` a weight $`c(a)` depending only on its field label
+({forward (full := TauCeti.PolynomialJet.isWeightedHomogeneous_sumElim_euler)}`PolynomialJet.isWeightedHomogeneous_sumElim_euler`).
 
 ## Main results
 
-* `PolynomialJet.euler_eq_add_of_weightedTotalDegree_le_two`: if `L` has field degree at most
-  two, then `E_a(L) = E_a(L₁) + E_a(L₂)`, where `L₁` and `L₂` are the field-degree `1` and `2`
-  components of `L`. The first term is a polynomial in the base coordinates (the linear source
-  term) and the second is homogeneous linear in the field jets, so `E_a(L)` is affine-linear in
-  the field jets.
-* `PolynomialJet.isWeightedHomogeneous_euler_one_iff`: for such `L`, `E_a(L)` is homogeneous
-  linear exactly when its linear source term `E_a(L₁)` vanishes.
-* `PolynomialJet.euler_aeval_mul_totalDeriv`: for every one-variable polynomial `g`,
-  `E(g(u) Dᵢu) = 0`. With `g = u²` the density `u² Dᵢu` has field degree three while its Euler
-  expression vanishes, so a field degree above two does not by itself give a nonlinear Euler
-  expression.
+* {forward (full := TauCeti.PolynomialJet.euler_eq_add_of_weightedTotalDegree_le_two)}`PolynomialJet.euler_eq_add_of_weightedTotalDegree_le_two`:
+  if $`L` has field degree at most two, then $`E_a(L) = E_a(L_1) + E_a(L_2)`, where $`L_1` and
+  $`L_2` are the field-degree $`1` and $`2` components of $`L`. The first term is a polynomial in
+  the base coordinates (the linear source term) and the second is homogeneous linear in the field
+  jets, so $`E_a(L)` is affine-linear in the field jets.
+* {forward (full := TauCeti.PolynomialJet.isWeightedHomogeneous_euler_one_iff)}`PolynomialJet.isWeightedHomogeneous_euler_one_iff`:
+  for such $`L`, $`E_a(L)` is homogeneous linear exactly when its linear source term $`E_a(L_1)`
+  vanishes.
+* {forward (full := TauCeti.PolynomialJet.euler_aeval_mul_totalDeriv)}`PolynomialJet.euler_aeval_mul_totalDeriv`:
+  for every one-variable polynomial $`g`, $`E(g(u) D_iu) = 0`. With $`g = u^2` the density
+  $`u^2 D_iu` has field degree three while its Euler expression vanishes, so a field degree above
+  two does not by itself give a nonlinear Euler expression.
 
 These are identities of polynomial jet expressions over an arbitrary commutative ring, in the
 polynomial linear-field model.
 
 ## References
 
-* P. J. Olver, *Applications of Lie Groups to Differential Equations*, 2nd ed. (1993), §4.1.
+* P. J. Olver, _Applications of Lie Groups to Differential Equations_, 2nd ed. (1993), §4.1.
 -/
 
 public section
@@ -63,8 +72,9 @@ noncomputable section
 variable {R ι α : Type*}
 
 variable (ι α) in
-/-- The field-degree weight on the variables of `PolynomialJet R ι α`: base coordinates have
-weight `0` and field-jet coordinates have weight `1`. -/
+/-- The field-degree weight on the variables {lean}`ι ⊕ (α × (ι →₀ ℕ))` of a
+{name}`PolynomialJet`: base coordinates have weight $`0` and field-jet coordinates have weight
+$`1`. -/
 def fieldWeight : ι ⊕ (α × (ι →₀ ℕ)) → ℕ :=
   Sum.elim 0 1
 
@@ -76,8 +86,9 @@ theorem fieldWeight_inl (j : ι) : fieldWeight ι α (Sum.inl j) = 0 :=
 theorem fieldWeight_inr (aI : α × (ι →₀ ℕ)) : fieldWeight ι α (Sum.inr aI) = 1 :=
   (rfl)
 
-/-- The field weight is the weight `Sum.elim 0 fun aI ↦ c aI.1` for the constant field-label
-weight `c = 1`. -/
+/-- The field weight is the weight
+{forward_lean}`(Sum.elim 0 fun aI ↦ (c : α → ℕ) aI.1 : ι ⊕ (α × (ι →₀ ℕ)) → ℕ)`
+for the constant field-label weight $`c = 1`. -/
 theorem fieldWeight_eq_sumElim :
     fieldWeight ι α = Sum.elim (0 : ι → ℕ) fun aI ↦ (1 : α → ℕ) aI.1 :=
   (rfl)
@@ -86,7 +97,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- An expression has field degree `0` exactly when it is a polynomial in the base coordinates. -/
+/-- An expression has field degree $`0` exactly when it is a polynomial in the base coordinates. -/
 theorem isWeightedHomogeneous_fieldWeight_zero_iff {p : PolynomialJet R ι α} :
     p.IsWeightedHomogeneous (fieldWeight ι α) 0 ↔ p ∈ supported R (Set.range Sum.inl) := by
   rw [isWeightedHomogeneous_zero_iff_forall_mem_vars, mem_supported]
@@ -95,9 +106,10 @@ theorem isWeightedHomogeneous_fieldWeight_zero_iff {p : PolynomialJet R ι α} :
 
 /-! ### Weights depending only on the field label
 
-The lemmas below hold for every weight `Sum.elim 0 fun aI ↦ c aI.1`, which gives the base
-coordinates weight `0` and each field-jet coordinate `uᵃ_I` the weight `c a` of its field label,
-whatever the jet order `I`. The field weight is the case `c = 1`. -/
+The lemmas below hold for every weight
+{forward_lean}`(Sum.elim 0 fun aI ↦ (c : α → ℕ) aI.1 : ι ⊕ (α × (ι →₀ ℕ)) → ℕ)`, which gives
+the base coordinates weight $`0` and each field-jet coordinate $`u^a_I` the weight $`c(a)` of its
+field label, whatever the jet order $`I`. The field weight is the case $`c = 1`. -/
 
 /-- Total derivatives of the coordinates have the weight of the coordinate, for a weight depending
 only on the field label. -/
@@ -142,7 +154,7 @@ section CommRing
 
 variable [CommRing R] [Fintype ι]
 
-/-- The Euler operator vanishes on expressions of field degree `0`. -/
+/-- The Euler operator vanishes on expressions of field degree $`0`. -/
 theorem euler_eq_zero_of_isWeightedHomogeneous_zero (a : α)
     {L : PolynomialJet R ι α} (hL : L.IsWeightedHomogeneous (fieldWeight ι α) 0) :
     euler a L = 0 := by
@@ -162,9 +174,9 @@ theorem isWeightedHomogeneous_sumElim_iteratedTotalDeriv (c : α → ℕ) (I : �
     rw [iteratedTotalDeriv_add_single_one]
     exact isWeightedHomogeneous_sumElim_totalDeriv c i ih
 
-/-- For a weight depending only on the field label, the transpose `ℓ_gᵗ(F)_a` of the
-linearization of an expression `g` of degree `m + c a`, applied to an expression `F` of degree `k`,
-has degree `m + k`. -/
+/-- For a weight depending only on the field label, the transpose $`\mathcal{l}_g^t(F)_a` of the
+linearization of an expression {lean}`g` of degree {lean}`m + c a`, applied to an expression
+{lean}`F` of degree {lean}`k`, has degree $`m + k`. -/
 theorem isWeightedHomogeneous_sumElim_linearizationTranspose (c : α → ℕ) {a : α}
     {g F : PolynomialJet R ι α} {m k : ℕ}
     (hg : g.IsWeightedHomogeneous (Sum.elim 0 fun aI ↦ c aI.1) (m + c a))
@@ -175,8 +187,8 @@ theorem isWeightedHomogeneous_sumElim_linearizationTranspose (c : α → ℕ) {a
     (fun _ _ ↦ add_mem) fun J ↦ Submodule.smul_mem _ _ ?_
   exact isWeightedHomogeneous_sumElim_iteratedTotalDeriv c J ((hg.pderiv (by simp)).mul hF)
 
-/-- For a weight depending only on the field label, the Euler operator `E_a` lowers the degree by
-the weight `c a` of the field label `a`. -/
+/-- For a weight depending only on the field label, the Euler operator $`E_a` lowers the degree by
+the weight {lean}`c a` of the field label {lean}`a`. -/
 theorem isWeightedHomogeneous_sumElim_euler (c : α → ℕ) (a : α) {L : PolynomialJet R ι α} {m : ℕ}
     (hL : L.IsWeightedHomogeneous (Sum.elim 0 fun aI ↦ c aI.1) (m + c a)) :
     (euler a L).IsWeightedHomogeneous (Sum.elim 0 fun aI ↦ c aI.1) m := by
@@ -197,8 +209,8 @@ theorem isWeightedHomogeneous_euler (a : α) {L : PolynomialJet R ι α} {m : �
   rw [fieldWeight_eq_sumElim] at hL ⊢
   exact isWeightedHomogeneous_sumElim_euler 1 a (by rwa [Pi.one_apply])
 
-/-- The field-degree `m` component of the Euler expression `E_a(L)` is the Euler expression of
-the field-degree `m + 1` component of `L`. -/
+/-- The field-degree {lean}`m` component of the Euler expression $`E_a(L)` is the Euler expression
+of the field-degree $`m + 1` component of {lean}`L`. -/
 theorem weightedHomogeneousComponent_euler (a : α) (m : ℕ) (L : PolynomialJet R ι α) :
     weightedHomogeneousComponent (fieldWeight ι α) m (euler a L) =
       euler a (weightedHomogeneousComponent (fieldWeight ι α) (m + 1) L) := by
@@ -216,8 +228,8 @@ theorem weightedHomogeneousComponent_euler (a : α) (m : ℕ) (L : PolynomialJet
       · rw [euler_eq_zero_of_isWeightedHomogeneous_zero a hd, map_zero]
       · exact (isWeightedHomogeneous_euler a hd).weightedHomogeneousComponent_ne m (by omega)
 
-/-- The field degree of the Euler expression `E_a(L)` is at most the field degree of `L` minus
-one. -/
+/-- The field degree of the Euler expression $`E_a(L)` is at most the field degree of {lean}`L`
+minus one. -/
 theorem weightedTotalDegree_euler_le (a : α) (L : PolynomialJet R ι α) :
     (euler a L).weightedTotalDegree (fieldWeight ι α) ≤
       L.weightedTotalDegree (fieldWeight ι α) - 1 := by
@@ -232,11 +244,11 @@ theorem weightedTotalDegree_euler_le (a : α) (L : PolynomialJet R ι α) :
   rw [weightedHomogeneousComponent_eq_zero _ _ (by omega), map_zero] at hc
   exact mem_support_iff.1 hd (by simpa using hc)
 
-/-- **Field degree at most two gives an affine-linear Euler expression.** If `L` has field degree
-at most two, then `E_a(L) = E_a(L₁) + E_a(L₂)` for its field-degree `1` and `2` components `L₁` and
-`L₂`. The linear source term `E_a(L₁)` has field degree `0`, so it is a polynomial in the base
-coordinates (`isWeightedHomogeneous_fieldWeight_zero_iff`), and `E_a(L₂)` has field degree `1`
-(`isWeightedHomogeneous_euler`). -/
+/-- *Field degree at most two gives an affine-linear Euler expression.* If {lean}`L` has field
+degree at most two, then $`E_a(L) = E_a(L_1) + E_a(L_2)` for its field-degree $`1` and $`2`
+components $`L_1` and $`L_2`. The linear source term $`E_a(L_1)` has field degree $`0`, so it is a
+polynomial in the base coordinates ({name}`isWeightedHomogeneous_fieldWeight_zero_iff`), and
+$`E_a(L_2)` has field degree $`1` ({name}`isWeightedHomogeneous_euler`). -/
 theorem euler_eq_add_of_weightedTotalDegree_le_two (a : α) {L : PolynomialJet R ι α}
     (hL : L.weightedTotalDegree (fieldWeight ι α) ≤ 2) :
     euler a L = euler a (weightedHomogeneousComponent (fieldWeight ι α) 1 L) +
@@ -250,9 +262,9 @@ theorem euler_eq_add_of_weightedTotalDegree_le_two (a : α) {L : PolynomialJet R
   simp [Finset.sum_range_succ, euler_eq_zero_of_isWeightedHomogeneous_zero a
     (weightedHomogeneousComponent_isWeightedHomogeneous _ _)]
 
-/-- For `L` of field degree at most two, the Euler expression `E_a(L)` is homogeneous linear in
-the field jets exactly when its linear source term `E_a(L₁)` vanishes, where `L₁` is the
-field-degree `1` component of `L`. -/
+/-- For {lean}`L` of field degree at most two, the Euler expression $`E_a(L)` is homogeneous linear
+in the field jets exactly when its linear source term $`E_a(L_1)` vanishes, where $`L_1` is the
+field-degree $`1` component of {lean}`L`. -/
 theorem isWeightedHomogeneous_euler_one_iff (a : α) {L : PolynomialJet R ι α}
     (hL : L.weightedTotalDegree (fieldWeight ι α) ≤ 2) :
     (euler a L).IsWeightedHomogeneous (fieldWeight ι α) 1 ↔
@@ -271,10 +283,10 @@ theorem isWeightedHomogeneous_euler_one_iff (a : α) {L : PolynomialJet R ι α}
     rw [h, zero_add]
     exact h₁
 
-/-- **A nonlinear density with vanishing Euler expression.** For every one-variable polynomial
-`g` and every jet coordinate `u = uᵃ_J`, the density `g(u) Dᵢu` has Euler expression zero for every
-field component `b`. For `g = u²` and `J = 0` the density `u² Dᵢu = Dᵢ(u³/3)` has field degree
-three. -/
+/-- *A nonlinear density with vanishing Euler expression.* For every one-variable polynomial
+{lean}`g` and every jet coordinate $`u = u^a_J`, the density $`g(u) D_iu` has Euler expression zero
+for every field component {lean}`b`. For $`g = u^2` and $`J = 0` the density
+$`u^2 D_iu = D_i(u^3/3)` has field degree three. -/
 theorem euler_aeval_mul_totalDeriv (a b : α) (J : ι →₀ ℕ) (i : ι) (g : Polynomial R) :
     euler b (Polynomial.aeval (X (Sum.inr (a, J)) : PolynomialJet R ι α) g *
       totalDeriv i (X (Sum.inr (a, J)))) = 0 := by

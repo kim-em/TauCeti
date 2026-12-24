@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Manifold.MFDeriv.Submersion
 public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.NormalForm
 
+set_option doc.verso true
+
 /-!
 # Transverse local equations for the toric boundary
 
@@ -22,8 +24,8 @@ The statement includes points in the dense torus, where the family of equations 
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§2.1 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2 and §4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§2.1 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2 and §4.1.
 -/
 
 public section

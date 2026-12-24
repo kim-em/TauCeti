@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Equiv
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Orbit
 
+set_option doc.verso true
+
 /-!
 # Naturality of toric boundary components
 
@@ -19,12 +21,13 @@ preimage. Thus the intrinsic boundary family is compatible with toric isomorphis
 restriction to invariant open subspaces, including the empty subfan.
 
 The statements use the canonical maps of analytic realizations. The ray correspondence is
-`FanEquiv.rayEquiv` for isomorphisms and `Fan.subfanRayEmbedding` for open subfans.
+{name (full := TauCeti.Toric.FanEquiv.rayEquiv)}`FanEquiv.rayEquiv` for isomorphisms and
+{name (full := TauCeti.Toric.Fan.subfanRayEmbedding)}`Fan.subfanRayEmbedding` for open subfans.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§2.1 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.2--3.3 and 4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§2.1 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.2--3.3 and 4.1.
 -/
 
 public section

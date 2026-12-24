@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transport of toric rays along lattice equivalences
@@ -20,17 +23,18 @@ lattice and its ambient real vector space in particular coordinates.
 
 ## Main declarations
 
-* `TauCeti.Toric.ToricRay.map`: the image ray under a real-linear equivalence.
-* `TauCeti.Toric.ToricRay.mapLinearEquiv`: the induced equivalence between the ray types.
-* `TauCeti.Toric.IsPrimitiveGenerator.map_equiv`: transport of an arbitrary primitive generator
-  under compatible integral and real equivalences.
-* `TauCeti.Toric.primitiveGenerator_map_equiv`: naturality of the canonical primitive generator.
+* {forward}`TauCeti.Toric.ToricRay.map`: the image ray under a real-linear equivalence.
+* {forward}`TauCeti.Toric.ToricRay.mapLinearEquiv`: the induced equivalence between the ray types.
+* {forward}`TauCeti.Toric.IsPrimitiveGenerator.map_equiv`: transport of an arbitrary primitive
+  generator under compatible integral and real equivalences.
+* {forward}`TauCeti.Toric.primitiveGenerator_map_equiv`: naturality of the canonical primitive
+  generator.
 
 ## References
 
 The construction is the invariance of primitive ray generators under a lattice isomorphism; see
-W. Fulton, *Introduction to Toric Varieties*, §1.2, and D. Cox, J. Little and H. Schenck,
-*Toric Varieties*, §1.2.
+W. Fulton, _Introduction to Toric Varieties_, §1.2, and D. Cox, J. Little and H. Schenck,
+_Toric Varieties_, §1.2.
 -/
 
 public section

@@ -19,118 +19,132 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Algebra.AddCircle
 import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel torus of a facet presentation
 
-Let `i : N →+ V` be an integral lattice and `u : ι → N` a finite family of facet normals, as in
-the Delzant construction of a symplectic toric manifold from its moment polytope. The normals
-define the map of lattices
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice and
+$`u : \iota \to N` a finite family of facet normals, as in the Delzant construction of a symplectic
+toric manifold from its moment polytope. The normals define the map of lattices
 
-`β : ℤ^ι → N`, `k ↦ ∑ j, k j • u j` (`Fintype.linearCombination ℤ u`),
+$`\beta : \mathbb{Z}^{\iota} \to N`, $`k \mapsto \sum_j k(j) \cdot u(j)`
+({name}`Fintype.linearCombination` over $`\mathbb{Z}` applied to $`u`),
 
-and its real extension `β_ℝ : ℝ^ι → V`, `t ↦ ∑ j, t j • i (u j)`, which agree on integral
-vectors (`Fintype.linearCombination_intCast`). For a period `p`, the map `β_ℝ` descends to
-a continuous homomorphism of quotient groups
+and its real extension $`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`,
+$`t \mapsto \sum_j t(j) \cdot i(u(j))`, which agree on integral vectors
+({name}`Fintype.linearCombination_intCast`). For a period $`p`, the map $`\beta_{\mathbb{R}}`
+descends to a continuous homomorphism of quotient groups
 
-`π : (ℝ / pℤ)^ι → V / p i(N)` (`TauCeti.Toric.facetTorusHom i u p`,
-`TauCeti.Toric.continuous_facetTorusHom`).
+$`\pi : (\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` ({forward}`TauCeti.Toric.facetTorusHom`
+applied to $`i`, $`u`, $`p`, {forward}`TauCeti.Toric.continuous_facetTorusHom`).
 
-For `p ≠ 0` and an integral lattice `i`, both quotients are tori. With the normalization
-`p = 2π` used for symplectic toric manifolds, the target is the torus whose Lie algebra is `V`,
-with integral cocharacters `N`, and `π` is the homomorphism of tori induced by `β`. For `p = 0`
-the quotients are the vector groups `ℝ^ι` and `V`, and `π` is `β_ℝ` itself.
+For $`p \ne 0` and an integral lattice $`i`, both quotients are tori. With the normalization
+$`p = 2\pi` used for symplectic toric manifolds, the target is the torus whose Lie algebra is $`V`,
+with integral cocharacters $`N`, and $`\pi` is the homomorphism of tori induced by $`\beta`. For
+$`p = 0` the quotients are the vector groups $`\mathbb{R}^{\iota}` and $`V`, and $`\pi` is
+$`\beta_{\mathbb{R}}` itself.
 
-Suppose that `β` is surjective, which holds for the normals of a Delzant polytope
-(`TauCeti.Toric.IsDelzant.surjective_linearCombination`) since the normals at a vertex form a
-lattice basis. Then the lattice sequence `0 → ker β → ℤ^ι → N → 0` is exact, and:
+Suppose that $`\beta` is surjective, which holds for the normals of a Delzant polytope
+({forward}`TauCeti.Toric.IsDelzant.surjective_linearCombination`) since the normals at a vertex form
+a lattice basis. Then the lattice sequence $`0 \to \ker \beta \to \mathbb{Z}^{\iota} \to N \to 0` is
+exact, and:
 
-* when `i(N)` spans `V`, as it does for an integral lattice, `β_ℝ` is surjective
-  (`TauCeti.Toric.surjective_linearCombination_real`), so its kernel `𝔫 = ker β_ℝ` has
-  dimension `#ι - dim V` (`TauCeti.Toric.finrank_ker_linearCombination_real_add_finrank`), and
-  `π` is surjective (`TauCeti.Toric.surjective_facetTorusHom`);
-* the kernel of `π` is the image of `𝔫` in `(ℝ / pℤ)^ι`
-  (`TauCeti.Toric.coe_ker_facetTorusHom`). An element `[t]` of the kernel has `β_ℝ t = p i(n)`
-  for some `n ∈ N`; writing `n = β k` and replacing `t` by `t - p k` gives a representative in
-  `𝔫`. Hence the kernel is connected (`TauCeti.Toric.isConnected_ker_facetTorusHom`).
+* when $`i(N)` spans $`V`, as it does for an integral lattice, $`\beta_{\mathbb{R}}` is surjective
+  ({forward}`TauCeti.Toric.surjective_linearCombination_real`), so its kernel
+  $`\mathfrak{n} = \ker \beta_{\mathbb{R}}` has dimension $`\#\iota - \dim V`
+  ({forward}`TauCeti.Toric.finrank_ker_linearCombination_real_add_finrank`), and $`\pi` is
+  surjective ({forward}`TauCeti.Toric.surjective_facetTorusHom`);
+* the kernel of $`\pi` is the image of $`\mathfrak{n}` in $`(\mathbb{R} / p\mathbb{Z})^{\iota}`
+  ({forward}`TauCeti.Toric.coe_ker_facetTorusHom`). An element $`[t]` of the kernel has
+  $`\beta_{\mathbb{R}} t = p i(n)` for some $`n \in N`; writing $`n = \beta k` and replacing $`t` by
+  $`t - p k` gives a representative in $`\mathfrak{n}`. Hence the kernel is connected
+  ({forward}`TauCeti.Toric.isConnected_ker_facetTorusHom`).
 
-So for `p ≠ 0` and an integral lattice, the kernel of `π` is the connected subtorus `N_Δ` with
-Lie algebra `𝔫` whose action on `ℂ^ι` is reduced in the Delzant construction; for `p = 0` it is
-the vector subgroup `𝔫` itself. Without surjectivity of `β` the kernel of `π` can be
-disconnected: the normal `2` in `ℤ` gives the map `θ ↦ 2θ` of circles, whose kernel has two
-points.
+So for $`p \ne 0` and an integral lattice, the kernel of $`\pi` is the connected subtorus
+$`N_{\Delta}` with Lie algebra $`\mathfrak{n}` whose action on $`\mathbb{C}^{\iota}` is reduced in
+the Delzant construction; for $`p = 0` it is the vector subgroup $`\mathfrak{n}` itself. Without
+surjectivity of $`\beta` the kernel of $`\pi` can be disconnected: the normal $`2` in $`\mathbb{Z}`
+gives the map $`\theta \mapsto 2\theta` of circles, whose kernel has two points.
 
-More generally, let `s` be a set of facets whose normals have linearly independent images, and
-consider the elements of the kernel of `π` whose coordinates off `s` vanish. Let `L` be the
-sublattice spanned by the normals in `s` and `S ⊇ L` its saturation, the lattice vectors whose
-images lie in the real span of theirs (`TauCeti.Toric.facetSaturation`). For `p ≠ 0` and an
-injective `i`, a vector `n ∈ S` with `i n = Σ_(j ∈ s) t_j i (u j)` gives the angles `[p t_j]`, and
-this identifies `S ⧸ L` with that group (`TauCeti.Toric.facetSaturationQuotientAddEquiv`); its
-order is the index of `L` in `S` (`TauCeti.Toric.natCard_ker_facetTorusHom_inf_pi_eq_relIndex`).
-When the normals in `s` form a lattice basis, `S = L` and the group is trivial, recovering
-`TauCeti.Toric.eq_zero_of_mem_ker_facetTorusHom`; the normal `2` in `ℤ` has `S = ℤ` and `L = 2ℤ`,
-so the group has two elements.
+More generally, let $`s` be a set of facets whose normals have linearly independent images, and
+consider the elements of the kernel of $`\pi` whose coordinates off $`s` vanish. Let $`L` be the
+sublattice spanned by the normals in $`s` and $`S \supseteq L` its saturation, the lattice vectors
+whose images lie in the real span of theirs ({forward}`TauCeti.Toric.facetSaturation`). For
+$`p \ne 0` and an injective $`i`, a vector $`n \in S` with $`i(n) = \sum_{j \in s} t_j \, i(u(j))`
+gives the angles $`[p t_j]`, and this identifies $`S / L` with that group
+({forward}`TauCeti.Toric.facetSaturationQuotientAddEquiv`); its order is the index of $`L` in $`S`
+({forward}`TauCeti.Toric.natCard_ker_facetTorusHom_inf_pi_eq_relIndex`). When the normals in $`s`
+form a lattice basis, $`S = L` and the group is trivial, recovering
+{forward}`TauCeti.Toric.eq_zero_of_mem_ker_facetTorusHom`; the normal $`2` in $`\mathbb{Z}` has
+$`S = \mathbb{Z}` and $`L = 2\mathbb{Z}`, so the group has two elements.
 
 ## Main definitions
 
-* `TauCeti.Toric.facetTorusHom i u p`: the homomorphism `(ℝ / pℤ)^ι → V / p i(N)`,
-  `[t] ↦ [∑ j, t j • i (u j)]`, a homomorphism of tori when `p ≠ 0`.
-* `TauCeti.Toric.faceSubtorus i u p s`: the image in `V / p i(N)` of the real span of the normals
-  of the facets in `s`.
-* `TauCeti.Toric.facetSaturation i u s`: the saturation of the sublattice spanned by the normals
-  of the facets in `s`.
-* `TauCeti.Toric.facetSaturationQuotientAddEquiv`: for linearly independent normals in `s`, the
-  isomorphism of `S ⧸ L` with the elements of the kernel of `π` vanishing off `s`.
-* `TauCeti.Toric.IsSmoothVertex.vertexTorusHom`: at a smooth vertex `x` with active facets `A`,
-  the homomorphism `(ℝ / pℤ)^ι → (ℝ / pℤ)^A` reading `π` in the lattice basis of the active
-  normals.
-* `TauCeti.Toric.IsSmoothVertex.vertexTorusEquiv`: the residual torus `(ℝ / pℤ)^ι / ker π` as the
-  standard torus `(ℝ / pℤ)^A`, sending `φ` to the class of its extension by zero.
+* {forward}`TauCeti.Toric.facetTorusHom` applied to $`i`, $`u`, $`p`: the homomorphism
+  $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)`,
+  $`[t] \mapsto [\sum_j t(j) \cdot i(u(j))]`, a homomorphism of tori when $`p \ne 0`.
+* {forward}`TauCeti.Toric.faceSubtorus` applied to $`i`, $`u`, $`p`, $`s`: the image in
+  $`V / p\, i(N)` of the real span of the normals of the facets in $`s`.
+* {forward}`TauCeti.Toric.facetSaturation` applied to $`i`, $`u`, $`s`: the saturation of the
+  sublattice spanned by the normals of the facets in $`s`.
+* {forward}`TauCeti.Toric.facetSaturationQuotientAddEquiv`: for linearly independent normals in
+  $`s`, the isomorphism of $`S / L` with the elements of the kernel of $`\pi` vanishing off $`s`.
+* {forward}`TauCeti.Toric.IsSmoothVertex.vertexTorusHom`: at a smooth vertex $`x` with active facets
+  $`A`, the homomorphism $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to (\mathbb{R} / p\mathbb{Z})^{A}`
+  reading $`\pi` in the lattice basis of the active normals.
+* {forward}`TauCeti.Toric.IsSmoothVertex.vertexTorusEquiv`: the residual torus
+  $`(\mathbb{R} / p\mathbb{Z})^{\iota} / \ker \pi` as the standard torus
+  $`(\mathbb{R} / p\mathbb{Z})^{A}`, sending $`\varphi` to the class of its extension by zero.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.surjective_linearCombination`: the normals of a Delzant polytope
+* {forward}`TauCeti.Toric.IsDelzant.surjective_linearCombination`: the normals of a Delzant polytope
   generate the lattice.
-* `TauCeti.Toric.continuous_facetTorusHom`: the homomorphism `π` is continuous.
-* `TauCeti.Toric.coe_ker_facetTorusHom`: the kernel of `π` is the image of the kernel of `β_ℝ`.
-* `TauCeti.Toric.isConnected_ker_facetTorusHom`,
-  `TauCeti.Toric.IsDelzant.isConnected_ker_facetTorusHom`: the kernel of `π` is connected.
-* `TauCeti.Toric.mem_ker_facetTorusHom_iff_of_ker_eq_span_singleton`: when the relations between
-  the real normals are the multiples of a single `W`, as for a simplex, the kernel of `π` is the
-  weighted circle `{(W j • φ)_j}`.
-* `TauCeti.Toric.surjective_facetTorusHom`, `TauCeti.Toric.IsDelzant.surjective_facetTorusHom`:
-  `π` is surjective.
-* `TauCeti.Toric.exists_facetTorusHom_eq`: every element of `V / p i(N)` is the image under `π`
-  of the classes of real angles.
-* `TauCeti.Toric.facetTorusHom_comp_equiv`, `TauCeti.Toric.ker_facetTorusHom_comp_left`:
-  relabelling the facets relabels the angles, and a compatible change of lattice does not change
-  the kernel of `π`.
-* `TauCeti.Toric.eq_zero_of_mem_ker_facetTorusHom`: the kernel of `π` meets the coordinate
-  subtorus of a lattice basis of normals trivially.
-* `TauCeti.Toric.mem_ker_facetTorusHom_iff_of_basis`,
-  `TauCeti.Toric.IsSmoothVertex.ker_vertexTorusHom`: the kernel of `π` in the coordinates of a
-  lattice basis, and at a smooth vertex.
-* `TauCeti.Toric.natCard_ker_facetTorusHom_inf_pi_eq_relIndex`: for linearly independent normals
-  in `s`, the elements of the kernel of `π` vanishing off `s` are as many as the index of `L` in
-  `S`.
-* `TauCeti.Toric.IsIntegralLattice.facetSaturation_singleton`: the saturation of a primitive
-  normal is the line it spans.
-* `TauCeti.Toric.exists_basis_iff_forall_eq_zero_of_mem_ker_facetTorusHom`: conversely, for
-  `p ≠ 0`, normals spanning `V` whose coordinate subtorus meets the kernel of `π` trivially form a
-  lattice basis.
-* `TauCeti.Toric.IsIntegralLattice.isClosed_ker_facetTorusHom`: for an integral lattice, the
-  kernel of `π` is closed.
-* `TauCeti.Toric.mem_faceSubtorus_iff_exists_facetTorusHom_eq`: the face subtorus of `s` is the
-  image under `π` of the angles supported on `s`.
-* `TauCeti.Toric.faceSubtorus_eq_bot_iff`, `TauCeti.Toric.faceSubtorus_eq_top_iff`: for a
-  countable lattice, the face subtorus is trivial exactly when its normals vanish, and is the
-  whole torus exactly when they span `V`.
+* {forward}`TauCeti.Toric.continuous_facetTorusHom`: the homomorphism $`\pi` is continuous.
+* {forward}`TauCeti.Toric.coe_ker_facetTorusHom`: the kernel of $`\pi` is the image of the kernel of
+  $`\beta_{\mathbb{R}}`.
+* {forward}`TauCeti.Toric.isConnected_ker_facetTorusHom`,
+  {forward}`TauCeti.Toric.IsDelzant.isConnected_ker_facetTorusHom`: the kernel of $`\pi` is
+  connected.
+* {forward}`TauCeti.Toric.mem_ker_facetTorusHom_iff_of_ker_eq_span_singleton`: when the relations
+  between the real normals are the multiples of a single $`W`, as for a simplex, the kernel of
+  $`\pi` is the weighted circle $`\{(W(j) \cdot \varphi)_j\}`.
+* {forward}`TauCeti.Toric.surjective_facetTorusHom`,
+  {forward}`TauCeti.Toric.IsDelzant.surjective_facetTorusHom`: $`\pi` is surjective.
+* {forward}`TauCeti.Toric.exists_facetTorusHom_eq`: every element of $`V / p\, i(N)` is the image
+  under $`\pi` of the classes of real angles.
+* {forward}`TauCeti.Toric.facetTorusHom_comp_equiv`,
+  {forward}`TauCeti.Toric.ker_facetTorusHom_comp_left`: relabelling the facets relabels the angles,
+  and a compatible change of lattice does not change the kernel of $`\pi`.
+* {forward}`TauCeti.Toric.eq_zero_of_mem_ker_facetTorusHom`: the kernel of $`\pi` meets the
+  coordinate subtorus of a lattice basis of normals trivially.
+* {forward}`TauCeti.Toric.mem_ker_facetTorusHom_iff_of_basis`,
+  {forward}`TauCeti.Toric.IsSmoothVertex.ker_vertexTorusHom`: the kernel of $`\pi` in the
+  coordinates of a lattice basis, and at a smooth vertex.
+* {forward}`TauCeti.Toric.natCard_ker_facetTorusHom_inf_pi_eq_relIndex`: for linearly independent
+  normals in $`s`, the elements of the kernel of $`\pi` vanishing off $`s` are as many as the index
+  of $`L` in $`S`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.facetSaturation_singleton`: the saturation of a
+  primitive normal is the line it spans.
+* {forward}`TauCeti.Toric.exists_basis_iff_forall_eq_zero_of_mem_ker_facetTorusHom`: conversely, for
+  $`p \ne 0`, normals spanning $`V` whose coordinate subtorus meets the kernel of $`\pi` trivially
+  form a lattice basis.
+* {forward}`TauCeti.Toric.IsIntegralLattice.isClosed_ker_facetTorusHom`: for an integral lattice,
+  the kernel of $`\pi` is closed.
+* {forward}`TauCeti.Toric.mem_faceSubtorus_iff_exists_facetTorusHom_eq`: the face subtorus of $`s`
+  is the image under $`\pi` of the angles supported on $`s`.
+* {forward}`TauCeti.Toric.faceSubtorus_eq_bot_iff`,
+  {forward}`TauCeti.Toric.faceSubtorus_eq_top_iff`: for a countable lattice, the face subtorus is
+  trivial exactly when its normals vanish, and is the whole torus exactly when they span $`V`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 29.
 -/
 
@@ -149,8 +163,8 @@ variable {ι N V : Type*} [Fintype ι] [AddCommGroup N] [AddCommGroup V] [Module
 
 variable {i u}
 
-/-- If the normals generate the lattice and the lattice spans `V`, the real extension `β_ℝ` of
-the lattice map is surjective. -/
+/-- If the normals generate the lattice and the lattice spans {lean}`V`, the real extension
+$`\beta_{\mathbb{R}}` of the lattice map is surjective. -/
 theorem surjective_linearCombination_real (hi : Submodule.span ℝ (Set.range i) = ⊤)
     (hu : Function.Surjective (Fintype.linearCombination ℤ u)) :
     Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)) := by
@@ -161,8 +175,8 @@ theorem surjective_linearCombination_real (hi : Submodule.span ℝ (Set.range i)
   rw [← Fintype.linearCombination_intCast (R := ℝ), ← Fintype.range_linearCombination]
   exact LinearMap.mem_range_self _ _
 
-/-- If the normals generate the lattice and the lattice spans `V`, the kernel `𝔫` of `β_ℝ` has
-dimension `#ι - dim V`. -/
+/-- If the normals generate the lattice and the lattice spans {lean}`V`, the kernel $`\mathfrak{n}`
+of $`\beta_{\mathbb{R}}` has dimension $`\#\iota - \dim V`. -/
 theorem finrank_ker_linearCombination_real_add_finrank (hi : Submodule.span ℝ (Set.range i) = ⊤)
     (hu : Function.Surjective (Fintype.linearCombination ℤ u)) :
     Module.finrank ℝ (LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))) +
@@ -177,22 +191,22 @@ theorem finrank_ker_linearCombination_real_add_finrank (hi : Submodule.span ℝ 
 
 variable (i u) (p : ℝ)
 
-/-- The homomorphism of quotient groups `(ℝ / pℤ)^ι → V / p i(N)` induced by the normals `u`,
-`[t] ↦ [∑ j, t j • i (u j)]`. For `p ≠ 0` and an integral lattice `i` it is a homomorphism of
-tori. -/
+/-- The homomorphism of quotient groups $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)`
+induced by the normals {lean}`u`, $`[t] \mapsto [\sum_j t(j) \cdot i(u(j))]`. For $`p \ne 0` and an
+integral lattice {lean}`i` it is a homomorphism of tori. -/
 def facetTorusHom : (ι → AddCircle p) →+ V ⧸ (p • i).range :=
   ∑ j, (QuotientAddGroup.map (AddSubgroup.zmultiples p) (p • i).range
       (LinearMap.toSpanSingleton ℝ V (i (u j))).toAddMonoidHom
       (AddSubgroup.zmultiples_le.2 ⟨u j, by simp⟩)).comp (Pi.evalAddMonoidHom _ j)
 
-/-- The homomorphism `facetTorusHom` on classes of real vectors. -/
+/-- The homomorphism {name}`facetTorusHom` on classes of real vectors. -/
 @[simp]
 theorem facetTorusHom_coe (t : ι → ℝ) :
     facetTorusHom i u p (fun j ↦ (t j : AddCircle p)) =
       ((Fintype.linearCombination ℝ (fun j ↦ i (u j)) t : V) : V ⧸ (p • i).range) := by
   simp [facetTorusHom, Fintype.linearCombination_apply, QuotientAddGroup.mk_sum]
 
-/-- The homomorphism `facetTorusHom` is continuous. -/
+/-- The homomorphism {name}`facetTorusHom` is continuous. -/
 theorem continuous_facetTorusHom [TopologicalSpace V] [IsTopologicalAddGroup V]
     [ContinuousSMul ℝ V] : Continuous (facetTorusHom i u p) := by
   simp only [facetTorusHom, AddMonoidHom.coe_finsetSum, Finset.sum_fn]
@@ -204,9 +218,9 @@ theorem continuous_facetTorusHom [TopologicalSpace V] [IsTopologicalAddGroup V]
 
 variable {i u p}
 
-/-- **The kernel torus.** If the normals generate the lattice, the kernel of the homomorphism
-`(ℝ / pℤ)^ι → V / p i(N)` is the image of the kernel `𝔫` of `β_ℝ`. For `p ≠ 0` and an integral
-lattice `i` this is a subtorus. -/
+/-- *The kernel torus.* If the normals generate the lattice, the kernel of the homomorphism
+$`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` is the image of the kernel $`\mathfrak{n}` of
+$`\beta_{\mathbb{R}}`. For $`p \ne 0` and an integral lattice {lean}`i` this is a subtorus. -/
 theorem coe_ker_facetTorusHom (hu : Function.Surjective (Fintype.linearCombination ℤ u)) :
     ((facetTorusHom i u p).ker : Set (ι → AddCircle p)) =
       (fun (t : ι → ℝ) j ↦ (t j : AddCircle p)) ''
@@ -229,8 +243,8 @@ theorem coe_ker_facetTorusHom (hu : Function.Surjective (Fintype.linearCombinati
     rw [SetLike.mem_coe, LinearMap.mem_ker] at ht
     rw [SetLike.mem_coe, AddMonoidHom.mem_ker, facetTorusHom_coe, ht, QuotientAddGroup.mk_zero]
 
-/-- **The kernel torus is connected.** If the normals generate the lattice, the kernel of the
-homomorphism `(ℝ / pℤ)^ι → V / p i(N)` is connected. -/
+/-- *The kernel torus is connected.* If the normals generate the lattice, the kernel of the
+homomorphism $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` is connected. -/
 theorem isConnected_ker_facetTorusHom
     (hu : Function.Surjective (Fintype.linearCombination ℤ u)) :
     IsConnected ((facetTorusHom i u p).ker : Set (ι → AddCircle p)) := by
@@ -238,9 +252,10 @@ theorem isConnected_ker_facetTorusHom
   exact ((Submodule.convex _).isConnected ⟨0, Submodule.zero_mem _⟩).image _
     (continuous_pi fun j ↦ (AddCircle.continuous_mk' p).comp (continuous_apply j)).continuousOn
 
-/-- **The kernel torus of a simplex is the weighted circle.** If the normals generate the lattice
-and the relations between the real normals are the multiples of `W`, an angle `θ ∈ (ℝ / pℤ)^ι`
-lies in the kernel of `facetTorusHom` exactly when `θ = (W j • φ)_j` for some `φ ∈ ℝ / pℤ`. -/
+/-- *The kernel torus of a simplex is the weighted circle.* If the normals generate the lattice and
+the relations between the real normals are the multiples of {lean}`W`, an angle
+$`\theta \in (\mathbb{R} / p\mathbb{Z})^{\iota}` lies in the kernel of {name}`facetTorusHom` exactly
+when $`\theta = (W j \cdot \varphi)_j` for some $`\varphi \in \mathbb{R} / p\mathbb{Z}`. -/
 theorem mem_ker_facetTorusHom_iff_of_ker_eq_span_singleton {W : ι → ℕ}
     (hW : LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j)) =
       ℝ ∙ fun j ↦ (W j : ℝ))
@@ -260,8 +275,8 @@ theorem mem_ker_facetTorusHom_iff_of_ker_eq_span_singleton {W : ι → ℕ}
     exact ⟨s • fun j ↦ (W j : ℝ), Submodule.smul_mem _ _ (Submodule.mem_span_singleton_self _),
       hcoe s⟩
 
-/-- If the normals span `V` over `ℝ`, every element of `V / p i(N)` is the class
-`facetTorusHom [θ]` of some real angles `θ`. -/
+/-- If the normals span {lean}`V` over $`\mathbb{R}`, every element of $`V / p\, i(N)` is the class
+$`\operatorname{facetTorusHom}([\theta])` of some real angles $`\theta`. -/
 theorem exists_facetTorusHom_eq (hu : Submodule.span ℝ (Set.range fun j ↦ i (u j)) = ⊤)
     (q : V ⧸ (p • i).range) :
     ∃ θ : ι → ℝ, facetTorusHom i u p (fun j ↦ (θ j : AddCircle p)) = q := by
@@ -271,8 +286,8 @@ theorem exists_facetTorusHom_eq (hu : Submodule.span ℝ (Set.range fun j ↦ i 
     exact Submodule.mem_top
   exact ⟨t, facetTorusHom_coe i u p t⟩
 
-/-- If the normals generate the lattice and the lattice spans `V`, the homomorphism
-`(ℝ / pℤ)^ι → V / p i(N)` is surjective. -/
+/-- If the normals generate the lattice and the lattice spans {lean}`V`, the homomorphism
+$`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` is surjective. -/
 theorem surjective_facetTorusHom (hi : Submodule.span ℝ (Set.range i) = ⊤)
     (hu : Function.Surjective (Fintype.linearCombination ℤ u)) :
     Function.Surjective (facetTorusHom i u p) := by
@@ -281,10 +296,12 @@ theorem surjective_facetTorusHom (hi : Submodule.span ℝ (Set.range i) = ⊤)
     exact surjective_linearCombination_real hi hu
   exact fun q ↦ let ⟨_, h⟩ := exists_facetTorusHom_eq hspan q; ⟨_, h⟩
 
-/-- **The kernel torus in lattice coordinates.** Let `b` be a basis of the integral lattice `N`,
-and write `u j = Σ_k a_(j k) b k` with integers `a_(j k)`. An element `θ` of `(ℝ / pℤ)^ι` lies in
-the kernel of `(ℝ / pℤ)^ι → V / p i(N)` exactly when `Σ_j a_(j k) θ_j = 0` in `ℝ / pℤ` for every
-`k`: these are the coordinates of `facetTorusHom θ` in the basis `i ∘ b`. -/
+/-- *The kernel torus in lattice coordinates.* Let {lean}`b` be a basis of the integral lattice
+{lean}`N`, and write $`u j = \Sigma_k a_{j k} b k` with integers $`a_{j k}`. An element {lean}`θ` of
+$`(\mathbb{R} / p\mathbb{Z})^{\iota}` lies in the kernel of
+$`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` exactly when $`\Sigma_j a_{j k} \theta_j = 0`
+in $`\mathbb{R} / p\mathbb{Z}` for every $`k`: these are the coordinates of
+{lean}`facetTorusHom i u p θ` in the basis $`i \circ b`. -/
 theorem mem_ker_facetTorusHom_iff_of_basis (hi : IsIntegralLattice i) {κ : Type*} [Finite κ]
     (b : Module.Basis κ ℤ N) {θ : ι → AddCircle p} :
     θ ∈ (facetTorusHom i u p).ker ↔ ∀ k, ∑ j, b.repr (u j) k • θ j = 0 := by
@@ -313,9 +330,10 @@ theorem mem_ker_facetTorusHom_iff_of_basis (hi : IsIntegralLattice i) {κ : Type
     rw [hx, ← hm, map_smul, smul_apply, hrepr, b.repr_sum_self]
     simp [zsmul_eq_mul, mul_comm]
 
-/-- **The kernel torus meets a coordinate subtorus of a lattice basis trivially.** Suppose that
-the normals `u j` with `j ∈ s` form a basis of the integral lattice `N`. An element of the kernel
-of `(ℝ / pℤ)^ι → V / p i(N)` whose coordinates outside `s` vanish is zero. -/
+/-- *The kernel torus meets a coordinate subtorus of a lattice basis trivially.* Suppose that the
+normals $`u(j)` with $`j \in s` form a basis of the integral lattice {lean}`N`. An element of the
+kernel of $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` whose coordinates outside {lean}`s`
+vanish is zero. -/
 theorem eq_zero_of_mem_ker_facetTorusHom (hi : IsIntegralLattice i) {s : Set ι}
     (hs : ∃ b : Module.Basis s ℤ N, ∀ j, b j = u j) {θ : ι → AddCircle p}
     (hθ : θ ∈ (facetTorusHom i u p).ker) (hθs : ∀ j ∉ s, θ j = 0) : θ = 0 := by
@@ -328,8 +346,10 @@ theorem eq_zero_of_mem_ker_facetTorusHom (hi : IsIntegralLattice i) {s : Set ι}
       (fun j _ ↦ hθs j) (Finset.mem_univ _)).symm.trans (hθ ⟨j, hj⟩)
   · exact hθs j hj
 
-/-- If the only element of the kernel of `(ℝ / pℤ)^ι → V / p i(N)` supported on `s` is zero, then
-real angles supported on `s` whose combination of normals lies in `p i(N)` lie in `pℤ`. -/
+/-- If the only element of the kernel of $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)`
+supported on {lean}`s` is zero, then real angles supported on {lean}`s` whose combination of normals
+lies in $`p\, i(N)` lie in $`p\mathbb{Z}`.
+-/
 private theorem exists_eq_intCast_mul_of_forall_mem_ker {s : Set ι}
     (h : ∀ θ ∈ (facetTorusHom i u p).ker, (∀ j ∉ s, θ j = 0) → θ = 0) {t : ι → ℝ}
     (hts : ∀ j ∉ s, t j = 0)
@@ -341,9 +361,10 @@ private theorem exists_eq_intCast_mul_of_forall_mem_ker {s : Set ι}
   obtain ⟨k, hk⟩ := (AddCircle.coe_eq_zero_iff p).1 (congrFun h0 j)
   exact ⟨k, by rw [← hk, zsmul_eq_mul]⟩
 
-/-- For `p ≠ 0`, if the only element of the kernel of `(ℝ / pℤ)^ι → V / p i(N)` supported on `s`
-is zero, then the normals in `s` are linearly independent: a real relation `r` among them would
-give the elements `[t • r]` of the kernel for all real `t`. -/
+/-- For $`p \ne 0`, if the only element of the kernel of
+$`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` supported on {lean}`s` is zero, then the
+normals in {lean}`s` are linearly independent: a real relation $`r` among them would give the
+elements $`[t \cdot r]` of the kernel for all real $`t`. -/
 private theorem linearIndepOn_of_forall_mem_ker (hp : p ≠ 0) {s : Set ι}
     (h : ∀ θ ∈ (facetTorusHom i u p).ker, (∀ j ∉ s, θ j = 0) → θ = 0) :
     LinearIndepOn ℤ u s := by
@@ -364,9 +385,10 @@ private theorem linearIndepOn_of_forall_mem_ker (hp : p ≠ 0) {s : Set ι}
     omega
   exact LinearIndependent.of_comp i.toIntLinearMap (hR.restrict_scalars' ℤ)
 
-/-- For `p ≠ 0`, if the normals in `s` span `V` over `ℝ` and the only element of the kernel of
-`(ℝ / pℤ)^ι → V / p i(N)` supported on `s` is zero, then the normals in `s` generate `N`: the
-real coordinates of a lattice vector in these normals are integers. -/
+/-- For $`p \ne 0`, if the normals in {lean}`s` span {lean}`V` over $`\mathbb{R}` and the only
+element of the kernel of $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` supported on
+{lean}`s` is zero, then the normals in {lean}`s` generate {lean}`N`: the real coordinates of a
+lattice vector in these normals are integers. -/
 private theorem span_eq_top_of_forall_mem_ker (hi : IsIntegralLattice i) (hp : p ≠ 0)
     {s : Set ι} (hs : Submodule.span ℝ ((fun j ↦ i (u j)) '' s) = ⊤)
     (h : ∀ θ ∈ (facetTorusHom i u p).ker, (∀ j ∉ s, θ j = 0) → θ = 0) :
@@ -397,12 +419,12 @@ private theorem span_eq_top_of_forall_mem_ker (hi : IsIntegralLattice i) (hp : p
   · rw [show k j = 0 by exact_mod_cast (hlk j).symm.trans (hls j hj), zero_smul]
     exact Submodule.zero_mem _
 
-/-- **Lattice bases of normals, through the kernel torus.** Let `p ≠ 0` and suppose that the
-normals `u j` with `j ∈ s` span `V` over `ℝ`. They form a basis of the integral lattice `N`
-exactly when the only element of the kernel of `(ℝ / pℤ)^ι → V / p i(N)` whose coordinates
-outside `s` vanish is zero. The forward direction is
-`TauCeti.Toric.eq_zero_of_mem_ker_facetTorusHom`, which needs neither `p ≠ 0` nor the spanning
-hypothesis. -/
+/-- *Lattice bases of normals, through the kernel torus.* Let $`p \ne 0` and suppose that the
+normals $`u(j)` with $`j \in s` span {lean}`V` over $`\mathbb{R}`. They form a basis of the integral
+lattice {lean}`N` exactly when the only element of the kernel of
+$`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` whose coordinates outside {lean}`s` vanish is
+zero. The forward direction is {name}`TauCeti.Toric.eq_zero_of_mem_ker_facetTorusHom`, which needs
+neither $`p \ne 0` nor the spanning hypothesis. -/
 theorem exists_basis_iff_forall_eq_zero_of_mem_ker_facetTorusHom (hi : IsIntegralLattice i)
     (hp : p ≠ 0) {s : Set ι} (hs : Submodule.span ℝ ((fun j ↦ i (u j)) '' s) = ⊤) :
     (∃ b : Module.Basis s ℤ N, ∀ j, b j = u j) ↔
@@ -417,9 +439,10 @@ theorem exists_basis_iff_forall_eq_zero_of_mem_ker_facetTorusHom (hi : IsIntegra
 /-! ### Labelled normals -/
 
 variable (i u p) in
-/-- **Labelling the normals multiplies the angles.** For the labelled normals `m j • u j`, the
-homomorphism `(ℝ / pℤ)^ι → V / p i(N)` is the homomorphism of the normals `u` composed with the
-multiplication `θ ↦ (m j • θ j)_j` of each angle by its label. -/
+/-- *Labelling the normals multiplies the angles.* For the labelled normals $`m j \cdot u j`, the
+homomorphism $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` is the homomorphism of the
+normals {lean}`u` composed with the multiplication $`\theta \mapsto (m j \cdot \theta j)_j` of each
+angle by its label. -/
 theorem facetTorusHom_nsmul_apply (m : ι → ℕ) (θ : ι → AddCircle p) :
     facetTorusHom i (fun j ↦ m j • u j) p θ = facetTorusHom i u p fun j ↦ m j • θ j := by
   choose t ht using fun j ↦ QuotientAddGroup.mk_surjective (θ j)
@@ -430,11 +453,12 @@ theorem facetTorusHom_nsmul_apply (m : ι → ℕ) (θ : ι → AddCircle p) :
   congr 1
   simp only [Fintype.linearCombination_apply, map_nsmul, smul_assoc, smul_comm (t _)]
 
-/-- **The labelled kernel torus on a coordinate subtorus of a lattice basis.** Suppose that the
-normals `u j` with `j ∈ s` form a basis of the integral lattice `N`. An element `θ` of
-`(ℝ / pℤ)^ι` whose coordinates outside `s` vanish lies in the kernel of the homomorphism of the
-labelled normals `m j • u j` exactly when `m j • θ j = 0` for every `j`. For unit labels this is
-`TauCeti.Toric.eq_zero_of_mem_ker_facetTorusHom`. -/
+/-- *The labelled kernel torus on a coordinate subtorus of a lattice basis.* Suppose that the
+normals $`u(j)` with $`j \in s` form a basis of the integral lattice {lean}`N`. An element {lean}`θ`
+of $`(\mathbb{R} / p\mathbb{Z})^{\iota}` whose coordinates outside {lean}`s` vanish lies in the
+kernel of the homomorphism of the labelled normals $`m j \cdot u j` exactly when
+$`m j \cdot \theta j = 0` for every $`j`. For unit labels this is
+{name}`TauCeti.Toric.eq_zero_of_mem_ker_facetTorusHom`. -/
 theorem mem_ker_facetTorusHom_nsmul_iff (hi : IsIntegralLattice i) {s : Set ι}
     (hs : ∃ b : Module.Basis s ℤ N, ∀ j, b j = u j) (m : ι → ℕ) {θ : ι → AddCircle p}
     (hθs : ∀ j ∉ s, θ j = 0) :
@@ -451,23 +475,24 @@ section Saturation
 
 omit [Fintype ι] in
 variable (i u) in
-/-- The **saturation** of the sublattice spanned by the normals `u j`, `j ∈ s`: the lattice
+/-- The *saturation* of the sublattice spanned by the normals $`u(j)`, $`j \in s`: the lattice
 vectors whose images lie in the real span of the images of these normals
-(`TauCeti.Toric.mem_facetSaturation`). It is the sublattice `TauCeti.Toric.coneSublattice` of the
-cone spanned by these images, so it is saturated, and it contains the sublattice the normals span
-(`TauCeti.Toric.span_le_facetSaturation`). -/
+({forward}`TauCeti.Toric.mem_facetSaturation`). It is the sublattice
+{name}`TauCeti.Toric.coneSublattice` of the cone spanned by these images, so it is saturated, and it
+contains the sublattice the normals span ({forward}`TauCeti.Toric.span_le_facetSaturation`). -/
 abbrev facetSaturation (s : Set ι) : AddSubgroup N :=
   coneSublattice i (PointedCone.hull ℝ ((fun j ↦ i (u j)) '' s))
 
 omit [Fintype ι] in
-/-- A lattice vector lies in the saturation of the normals in `s` exactly when its image lies in
-the real span of their images. `simp` proves it through `TauCeti.Toric.mem_coneSublattice`. -/
+/-- A lattice vector lies in the saturation of the normals in {lean}`s` exactly when its image lies
+in the real span of their images. {tactic}`simp` proves it through
+{name}`TauCeti.Toric.mem_coneSublattice`. -/
 theorem mem_facetSaturation {s : Set ι} {n : N} :
     n ∈ facetSaturation i u s ↔ i n ∈ Submodule.span ℝ ((fun j ↦ i (u j)) '' s) := by
   rw [facetSaturation, mem_coneSublattice, Submodule.span_span_of_tower]
 
 omit [Fintype ι] in
-/-- The sublattice spanned by the normals in `s` lies in its saturation. -/
+/-- The sublattice spanned by the normals in {lean}`s` lies in its saturation. -/
 theorem span_le_facetSaturation (s : Set ι) :
     (Submodule.span ℤ (u '' s)).toAddSubgroup ≤ facetSaturation i u s := by
   intro n hn
@@ -482,14 +507,15 @@ theorem span_le_facetSaturation (s : Set ι) :
   | smul k n _ hn => simpa using Submodule.smul_of_tower_mem _ k hn
 
 omit [Fintype ι] in
-/-- If the normals in `s` span `V` over `ℝ`, their saturation is the whole lattice. -/
+/-- If the normals in {lean}`s` span {lean}`V` over $`\mathbb{R}`, their saturation is the whole
+lattice. -/
 theorem facetSaturation_eq_top {s : Set ι}
     (hs : Submodule.span ℝ ((fun j ↦ i (u j)) '' s) = ⊤) : facetSaturation i u s = ⊤ := by
   ext n
   simp [hs]
 
 omit [Fintype ι] in
-/-- Rescaling the normals in `s` by nonzero labels does not change their saturation. -/
+/-- Rescaling the normals in {lean}`s` by nonzero labels does not change their saturation. -/
 theorem facetSaturation_nsmul {m : ι → ℕ} {s : Set ι} (hm : ∀ j ∈ s, m j ≠ 0) :
     facetSaturation i (fun j ↦ m j • u j) s = facetSaturation i u s := by
   have hspan : Submodule.span ℝ ((fun j ↦ i (m j • u j)) '' s) =
@@ -507,8 +533,9 @@ theorem facetSaturation_nsmul {m : ι → ℕ} {s : Set ι} (hm : ∀ j ∈ s, m
   rw [mem_facetSaturation, mem_facetSaturation, hspan]
 
 omit [Fintype ι] in
-/-- **The saturation of a primitive normal.** For an integral lattice, the lattice vectors whose
-images are real multiples of the image of a primitive normal `u j` are its integer multiples. -/
+/-- *The saturation of a primitive normal.* For an integral lattice, the lattice vectors whose
+images are real multiples of the image of a primitive normal {lean}`u j` are its integer multiples.
+-/
 theorem IsIntegralLattice.facetSaturation_singleton {V : Type*} [NormedAddCommGroup V]
     [NormedSpace ℝ V] {i : N →+ V} (hi : IsIntegralLattice i) {j : ι} (hj : IsPrimitive (u j)) :
     facetSaturation i u {j} = AddSubgroup.zmultiples (u j) := by
@@ -528,7 +555,7 @@ theorem IsIntegralLattice.facetSaturation_singleton {V : Type*} [NormedAddCommGr
 variable {p : ℝ} {s : Set ι} (hu : LinearIndepOn ℝ (fun j ↦ i (u j)) s)
 
 omit [Fintype ι] in
-/-- The real coefficients of `i n` in the normals `i (u j)`, `j ∈ s`, extended by zero. -/
+/-- The real coefficients of {lean}`i n` in the normals $`i(u(j))`, $`j \in s`, extended by zero. -/
 private def saturationCoeff (n : facetSaturation i u s) : ι →₀ ℝ :=
   Finsupp.embDomain (Function.Embedding.subtype (· ∈ s))
     (hu.linearIndependent.repr
@@ -550,7 +577,7 @@ private theorem saturationCoeff_eq_zero {n : facetSaturation i u s} {j : ι} (hj
     saturationCoeff hu n j = 0 :=
   Finsupp.embDomain_of_notMem_range _ _ _ (by simpa using hj)
 
-/-- The coefficients recombine the normals into `i n`. -/
+/-- The coefficients recombine the normals into {lean}`i n`. -/
 private theorem linearCombination_saturationCoeff (n : facetSaturation i u s) :
     Fintype.linearCombination ℝ (fun j ↦ i (u j)) (saturationCoeff hu n) = i n := by
   have h := (Finsupp.linearCombination_eq_fintype_linearCombination_apply ℝ
@@ -560,8 +587,8 @@ private theorem linearCombination_saturationCoeff (n : facetSaturation i u s) :
   rw [saturationCoeff, h]
   exact hu.linearIndependent.linearCombination_repr _
 
-/-- Real coefficients supported on `s` that recombine the normals into `i n` are the
-coefficients `saturationCoeff`. -/
+/-- Real coefficients supported on {lean}`s` that recombine the normals into {lean}`i n` are the
+coefficients {name}`saturationCoeff`. -/
 private theorem saturationCoeff_eq_of_linearCombination {n : facetSaturation i u s}
     {t : ι → ℝ} (hts : ∀ j ∉ s, t j = 0)
     (ht : Fintype.linearCombination ℝ (fun j ↦ i (u j)) t = i n) :
@@ -587,11 +614,11 @@ private theorem saturationCoeff_eq_of_linearCombination {n : facetSaturation i u
 
 omit [Fintype ι] in
 variable (p) in
-/-- The angles `[p t_j]` of a lattice vector `n` of the saturation of the normals in `s`, where
-`t` are the real coefficients of `i n` in these normals, extended by zero. It maps onto the
-elements of the kernel torus vanishing off `s` (`TauCeti.Toric.exists_facetSaturationAngleHom_eq`),
-and its kernel is the sublattice spanned by the normals
-(`TauCeti.Toric.facetSaturationAngleHom_eq_zero_iff`). -/
+/-- The angles $`[p t_j]` of a lattice vector $`n` of the saturation of the normals in {lean}`s`,
+where $`t` are the real coefficients of $`i(n)` in these normals, extended by zero. It maps onto the
+elements of the kernel torus vanishing off {lean}`s`
+({forward}`TauCeti.Toric.exists_facetSaturationAngleHom_eq`), and its kernel is the sublattice
+spanned by the normals ({forward}`TauCeti.Toric.facetSaturationAngleHom_eq_zero_iff`). -/
 def facetSaturationAngleHom : facetSaturation i u s →+ (ι → AddCircle p) where
   toFun n j := ((p * saturationCoeff hu n j : ℝ) : AddCircle p)
   map_zero' := by
@@ -601,15 +628,16 @@ def facetSaturationAngleHom : facetSaturation i u s →+ (ι → AddCircle p) wh
     funext j
     simp [saturationCoeff_add, mul_add]
 
-/-- The angles of `n` are the classes of `p` times the coefficients of `i n`: `θ j = [p t_j]`
-where `Σ_j t_j i (u j) = i n` and `t_j = 0` off `s`. -/
+/-- The angles of {lean}`n` are the classes of {lean}`p` times the coefficients of {lean}`i n`:
+$`\theta j = [p t_j]` where $`\sum_j t_j \, i(u(j)) = i(n)` and $`t_j = 0` off {lean}`s`. -/
 theorem facetSaturationAngleHom_apply_of_linearCombination {n : facetSaturation i u s}
     {t : ι → ℝ} (hts : ∀ j ∉ s, t j = 0)
     (ht : Fintype.linearCombination ℝ (fun j ↦ i (u j)) t = i n) (j : ι) :
     facetSaturationAngleHom p hu n j = ((p * t j : ℝ) : AddCircle p) := by
   simp [facetSaturationAngleHom, saturationCoeff_eq_of_linearCombination hu hts ht]
 
-/-- The angles of a lattice vector of the saturation lie in the kernel torus and vanish off `s`.
+/-- The angles of a lattice vector of the saturation lie in the kernel torus and vanish off
+{lean}`s`.
 -/
 theorem facetSaturationAngleHom_mem (n : facetSaturation i u s) :
     facetSaturationAngleHom p hu n ∈
@@ -625,9 +653,9 @@ theorem facetSaturationAngleHom_mem (n : facetSaturation i u s) :
   · simp [facetSaturationAngleHom, saturationCoeff_eq_zero hu hj]
 
 omit [Fintype ι] in
-/-- **The kernel of the angle map.** For `p ≠ 0` and an injective lattice map, the angles of a
+/-- *The kernel of the angle map.* For $`p \ne 0` and an injective lattice map, the angles of a
 lattice vector of the saturation vanish exactly when it lies in the sublattice spanned by the
-normals in `s`. -/
+normals in {lean}`s`. -/
 theorem facetSaturationAngleHom_eq_zero_iff [Finite ι] (hp : p ≠ 0)
     (hi : Function.Injective i) {n : facetSaturation i u s} :
     facetSaturationAngleHom p hu n = 0 ↔ (n : N) ∈ Submodule.span ℤ (u '' s) := by
@@ -663,8 +691,8 @@ theorem facetSaturationAngleHom_eq_zero_iff [Finite ι] (hp : p ≠ 0)
       hkn', Pi.zero_apply, AddCircle.coe_eq_zero_iff]
     exact ⟨k j, by rw [zsmul_eq_mul, mul_comm]⟩
 
-/-- **The image of the angle map.** Every element of the kernel torus whose coordinates off `s`
-vanish is the family of angles of a lattice vector of the saturation of the normals in `s`. -/
+/-- *The image of the angle map.* Every element of the kernel torus whose coordinates off {lean}`s`
+vanish is the family of angles of a lattice vector of the saturation of the normals in {lean}`s`. -/
 theorem exists_facetSaturationAngleHom_eq {θ : ι → AddCircle p}
     (hθ : θ ∈ (facetTorusHom i u p).ker ⊓ AddSubgroup.pi sᶜ fun _ ↦ ⊥) :
     ∃ n, facetSaturationAngleHom p hu n = θ := by
@@ -708,11 +736,12 @@ theorem exists_facetSaturationAngleHom_eq {θ : ι → AddCircle p}
     (fun j hj ↦ by simp [hts j hj]) hn']
   simp [mul_inv_cancel_left₀ hp]
 
-/-- **The kernel torus over a set of facets.** For `p ≠ 0`, an injective lattice map and normals
-`u j`, `j ∈ s`, whose images are linearly independent over `ℝ`, the elements of the kernel of
-`(ℝ / pℤ)^ι → V / p i(N)` whose coordinates off `s` vanish form a group isomorphic to `S ⧸ L`,
-where `S` is the saturation of the sublattice `L` spanned by these normals: an element `n` of `S`
-gives the angles `[p t_j]`, `t` its real coefficients in the normals. -/
+/-- *The kernel torus over a set of facets.* For $`p \ne 0`, an injective lattice map and normals
+$`u(j)`, $`j \in s`, whose images are linearly independent over $`\mathbb{R}`, the elements of the
+kernel of $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` whose coordinates off {lean}`s`
+vanish form a group isomorphic to $`S / L`, where $`S` is the saturation of the sublattice $`L`
+spanned by these normals: an element $`n` of $`S` gives the angles $`[p t_j]`, $`t` its real
+coefficients in the normals. -/
 def facetSaturationQuotientAddEquiv (hp : p ≠ 0) (hi : Function.Injective i) :
     facetSaturation i u s ⧸
         (Submodule.span ℤ (u '' s)).toAddSubgroup.addSubgroupOf (facetSaturation i u s) ≃+
@@ -728,8 +757,8 @@ def facetSaturationQuotientAddEquiv (hp : p ≠ 0) (hi : Function.Injective i) :
       let ⟨n, hn⟩ := exists_facetSaturationAngleHom_eq hu θ.property
       ⟨n, Subtype.ext hn⟩)
 
-/-- The isomorphism `TauCeti.Toric.facetSaturationQuotientAddEquiv` sends the class of `n` to its
-angles. -/
+/-- The isomorphism {name}`TauCeti.Toric.facetSaturationQuotientAddEquiv` sends the class of
+{lean}`n` to its angles. -/
 @[simp]
 theorem coe_facetSaturationQuotientAddEquiv_mk (hp : p ≠ 0) (hi : Function.Injective i)
     (n : facetSaturation i u s) :
@@ -741,10 +770,10 @@ theorem coe_facetSaturationQuotientAddEquiv_mk (hp : p ≠ 0) (hi : Function.Inj
   (rfl)
 
 include hu in
-/-- **The order of the kernel torus over a set of facets.** Under the hypotheses of
-`TauCeti.Toric.facetSaturationQuotientAddEquiv`, the elements of the kernel torus whose
-coordinates off `s` vanish are as many as the index of the sublattice spanned by the normals in
-`s` in its saturation (`0` when this index is infinite). -/
+/-- *The order of the kernel torus over a set of facets.* Under the hypotheses of
+{name}`TauCeti.Toric.facetSaturationQuotientAddEquiv`, the elements of the kernel torus whose
+coordinates off {lean}`s` vanish are as many as the index of the sublattice spanned by the normals
+in {lean}`s` in its saturation ($`0` when this index is infinite). -/
 theorem natCard_ker_facetTorusHom_inf_pi_eq_relIndex (hp : p ≠ 0) (hi : Function.Injective i) :
     Nat.card ((facetTorusHom i u p).ker ⊓ AddSubgroup.pi sᶜ fun _ ↦ ⊥ :
         AddSubgroup (ι → AddCircle p)) =
@@ -761,9 +790,9 @@ variable {ι' N' V' : Type*} [Fintype ι'] [AddCommGroup N'] [AddCommGroup V'] [
   {i' : N' →+ V'} {p : ℝ}
 
 variable (i u p) in
-/-- **Relabelling the facets.** Listing the normals along a bijection `e : ι' ≃ ι` turns the
-homomorphism `(ℝ / pℤ)^ι → V / p i(N)` into its composite with the relabelling `θ ↦ θ ∘ e.symm`
-of angles. -/
+/-- *Relabelling the facets.* Listing the normals along a bijection $`e : \iota' \simeq \iota` turns
+the homomorphism $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` into its composite with the
+relabelling {lean}`fun θ : ι' → AddCircle p ↦ θ ∘ e.symm` of angles. -/
 theorem facetTorusHom_comp_equiv (e : ι' ≃ ι) (θ : ι' → AddCircle p) :
     facetTorusHom i (u ∘ e) p θ = facetTorusHom i u p (θ ∘ e.symm) := by
   obtain ⟨t, rfl⟩ := AddCircle.exists_pi_coe_eq θ
@@ -773,9 +802,9 @@ theorem facetTorusHom_comp_equiv (e : ι' ≃ ι) (θ : ι' → AddCircle p) :
   simp only [Fintype.linearCombination_apply, Function.comp_apply]
   exact congrArg _ (Fintype.sum_equiv e _ _ fun j ↦ by simp)
 
-/-- **Changing the lattice.** For a surjective map of lattices `f` and an injective linear map `g`
-with `g ∘ i = i' ∘ f`, the homomorphism of tori of the mapped normals `f ∘ u` has the same kernel
-as that of `u`. -/
+/-- *Changing the lattice.* For a surjective map of lattices {lean}`f` and an injective linear map
+{lean}`g` with $`g \circ i = i' \circ f`, the homomorphism of tori of the mapped normals
+$`f \circ u` has the same kernel as that of {lean}`u`. -/
 theorem ker_facetTorusHom_comp_left {f : N → N'} {g : V →ₗ[ℝ] V'} (hf : Function.Surjective f)
     (hg : Function.Injective g) (hfg : ∀ n, g (i n) = i' (f n)) :
     (facetTorusHom i' (fun j ↦ f (u j)) p).ker = (facetTorusHom i u p).ker := by
@@ -801,9 +830,9 @@ section Closed
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {i : N →+ V}
 
-/-- **The kernel torus is closed.** For an integral lattice `i`, the kernel of the homomorphism
-`(ℝ / pℤ)^ι → V / p i(N)` is a closed subgroup; for `p ≠ 0` it is therefore a compact subgroup of
-the torus `(ℝ / pℤ)^ι`. -/
+/-- *The kernel torus is closed.* For an integral lattice {lean}`i`, the kernel of the homomorphism
+$`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` is a closed subgroup; for $`p \ne 0` it is
+therefore a compact subgroup of the torus $`(\mathbb{R} / p\mathbb{Z})^{\iota}`. -/
 theorem IsIntegralLattice.isClosed_ker_facetTorusHom (hi : IsIntegralLattice i) (u : ι → N)
     (p : ℝ) : IsClosed ((facetTorusHom i u p).ker : Set (ι → AddCircle p)) := by
   have h0 : IsClosed ({0} : Set (V ⧸ (p • i).range)) := by
@@ -822,14 +851,15 @@ section FaceSubtorus
 omit [Fintype ι]
 
 variable (i u p) in
-/-- The *face subtorus* of a set `s` of facets: the image in `V / p i(N)` of the real span of the
-normals `i (u j)`, `j ∈ s`. For `p ≠ 0` and an integral lattice `i`, these normals are lattice
-vectors, so this is the subtorus of the torus `V / p i(N)` whose Lie algebra is their span. -/
+/-- The _face subtorus_ of a set {lean}`s` of facets: the image in $`V / p\, i(N)` of the real span
+of the normals $`i(u(j))`, $`j \in s`. For $`p \ne 0` and an integral lattice {lean}`i`, these
+normals are lattice vectors, so this is the subtorus of the torus $`V / p\, i(N)` whose Lie algebra
+is their span. -/
 def faceSubtorus (s : Set ι) : AddSubgroup (V ⧸ (p • i).range) :=
   (Submodule.span ℝ ((fun j ↦ i (u j)) '' s)).toAddSubgroup.map (QuotientAddGroup.mk' _)
 
-/-- A class lies in the face subtorus of `s` exactly when it is the class of a vector in the span
-of the normals `i (u j)`, `j ∈ s`. -/
+/-- A class lies in the face subtorus of {lean}`s` exactly when it is the class of a vector in the
+span of the normals $`i(u(j))`, $`j \in s`. -/
 @[simp]
 theorem mem_faceSubtorus {s : Set ι} {q : V ⧸ (p • i).range} :
     q ∈ faceSubtorus i u p s ↔
@@ -837,8 +867,8 @@ theorem mem_faceSubtorus {s : Set ι} {q : V ⧸ (p • i).range} :
   simp [faceSubtorus]
 
 variable [Fintype ι] in
-/-- The face subtorus of `s` is the image, under the homomorphism `facetTorusHom`, of the angles
-supported on `s`. -/
+/-- The face subtorus of {lean}`s` is the image, under the homomorphism {name}`facetTorusHom`, of
+the angles supported on {lean}`s`. -/
 theorem mem_faceSubtorus_iff_exists_facetTorusHom_eq {s : Set ι} {q : V ⧸ (p • i).range} :
     q ∈ faceSubtorus i u p s ↔
       ∃ t : ι → ℝ, (∀ j ∉ s, t j = 0) ∧ facetTorusHom i u p (fun j ↦ (t j : AddCircle p)) = q := by
@@ -865,8 +895,8 @@ variable (i u p) in
 theorem faceSubtorus_empty : faceSubtorus i u p ∅ = ⊥ := by
   simp [faceSubtorus]
 
-/-- **Trivial face subtori.** For a countable lattice, the face subtorus of `s` is trivial exactly
-when the normals `i (u j)`, `j ∈ s`, vanish. -/
+/-- *Trivial face subtori.* For a countable lattice, the face subtorus of {lean}`s` is trivial
+exactly when the normals $`i(u(j))`, $`j \in s`, vanish. -/
 theorem faceSubtorus_eq_bot_iff [Countable N] {s : Set ι} :
     faceSubtorus i u p s = ⊥ ↔ ∀ j ∈ s, i (u j) = 0 := by
   refine ⟨fun h j hj ↦ ?_, fun h ↦ ?_⟩
@@ -884,8 +914,8 @@ theorem faceSubtorus_eq_bot_iff [Countable N] {s : Set ι} :
   · rw [faceSubtorus, Submodule.span_eq_bot.2 (by rintro _ ⟨j, hj, rfl⟩; exact h j hj)]
     simp
 
-/-- **Face subtori filling the torus.** For a countable lattice, the face subtorus of `s` is the
-whole of `V / p i(N)` exactly when the normals `i (u j)`, `j ∈ s`, span `V`. -/
+/-- *Face subtori filling the torus.* For a countable lattice, the face subtorus of {lean}`s` is the
+whole of $`V / p\, i(N)` exactly when the normals $`i(u(j))`, $`j \in s`, span {lean}`V`. -/
 theorem faceSubtorus_eq_top_iff [Countable N] {s : Set ι} :
     faceSubtorus i u p s = ⊤ ↔ Submodule.span ℝ ((fun j ↦ i (u j)) '' s) = ⊤ := by
   refine ⟨fun h ↦ ?_, fun h ↦ ?_⟩
@@ -926,8 +956,8 @@ theorem IsSmoothVertex.surjective_linearCombination (hx : IsSmoothVertex i u c x
   rintro _ ⟨j, rfl⟩
   exact ⟨j, (hx.basis_apply j).symm⟩
 
-/-- At a smooth vertex of a presentation in an integral lattice, the real extension `β_ℝ` of the
-lattice map is surjective. -/
+/-- At a smooth vertex of a presentation in an integral lattice, the real extension
+$`\beta_{\mathbb{R}}` of the lattice map is surjective. -/
 theorem IsSmoothVertex.surjective_linearCombination_real (hx : IsSmoothVertex i u c x)
     (hi : IsIntegralLattice i) :
     Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)) :=
@@ -938,10 +968,10 @@ namespace IsSmoothVertex
 variable (hx : IsSmoothVertex i u c x)
 
 variable (p) in
-/-- The homomorphism `facetTorusHom` read in the coordinates of the lattice basis formed by the
-normals active at a smooth vertex `x`: writing `u j = Σ_(k ∈ A) a_(j k) u_k`, it sends `θ` to
-`(Σ_j a_(j k) θ_j)_(k ∈ A)`. Its kernel is the kernel torus
-(`TauCeti.Toric.IsSmoothVertex.ker_vertexTorusHom`). -/
+/-- The homomorphism {name}`facetTorusHom` read in the coordinates of the lattice basis formed by
+the normals active at a smooth vertex {lean}`x`: writing $`u j = \Sigma_{k \in A} a_{j k} u_k`, it
+sends $`\theta` to $`(\Sigma_j a_{j k} \theta_j)_{k \in A}`. Its kernel is the kernel torus
+({forward}`TauCeti.Toric.IsSmoothVertex.ker_vertexTorusHom`). -/
 def vertexTorusHom : (ι → AddCircle p) →+ (activeSet (facetPairing i u) c x → AddCircle p) where
   toFun θ k := ∑ j, hx.basis.repr (u j) k • θ j
   map_zero' := by ext; simp
@@ -952,20 +982,20 @@ theorem vertexTorusHom_apply (θ : ι → AddCircle p) (k : activeSet (facetPair
     hx.vertexTorusHom p θ k = ∑ j, hx.basis.repr (u j) k • θ j :=
   (rfl)
 
-/-- The homomorphism `vertexTorusHom` is continuous. -/
+/-- The homomorphism {name}`vertexTorusHom` is continuous. -/
 theorem continuous_vertexTorusHom : Continuous (hx.vertexTorusHom p) :=
   continuous_pi fun _ ↦ continuous_finsetSum _ fun j _ ↦
     (continuous_zsmul _).comp (continuous_apply j)
 
-/-- The kernel of `vertexTorusHom` is the kernel torus. -/
+/-- The kernel of {name}`vertexTorusHom` is the kernel torus. -/
 theorem ker_vertexTorusHom (hi : IsIntegralLattice i) :
     (hx.vertexTorusHom p).ker = (facetTorusHom i u p).ker := by
   ext θ
   rw [mem_ker_facetTorusHom_iff_of_basis hi hx.basis, AddMonoidHom.mem_ker, funext_iff]
   simp only [vertexTorusHom_apply, Pi.zero_apply]
 
-/-- `vertexTorusHom` is the identity on the angles supported on the active facets: it sends the
-extension by zero of `φ : (ℝ / pℤ)^A` back to `φ`. -/
+/-- {name}`vertexTorusHom` is the identity on the angles supported on the active facets: it sends
+the extension by zero of $`\varphi : (\mathbb{R} / p\mathbb{Z})^{A}` back to {lean}`φ`. -/
 @[simp]
 theorem vertexTorusHom_extend (φ : activeSet (facetPairing i u) c x → AddCircle p) :
     hx.vertexTorusHom p (Function.extend Subtype.val φ 0) = φ := by
@@ -975,10 +1005,11 @@ theorem vertexTorusHom_extend (φ : activeSet (facetPairing i u) c x → AddCirc
     (Finset.mem_univ _), Subtype.val_injective.extend_apply]
 
 variable (p) in
-/-- **The residual torus at a smooth vertex.** The homomorphism `vertexTorusHom` identifies the
-residual torus `(ℝ / pℤ)^ι / N_Δ` with the standard torus `(ℝ / pℤ)^A` on the facets active at
-`x`. Its inverse, this equivalence, sends `φ` to the class of the extension of `φ` by zero
-(`TauCeti.Toric.IsSmoothVertex.vertexTorusEquiv_apply`). -/
+/-- *The residual torus at a smooth vertex.* The homomorphism {name}`vertexTorusHom` identifies the
+residual torus $`(\mathbb{R} / p\mathbb{Z})^{\iota} / N_\Delta` with the standard torus
+$`(\mathbb{R} / p\mathbb{Z})^{A}` on the facets active at {lean}`x`. Its inverse, this equivalence,
+sends $`\varphi` to the class of the extension of $`\varphi` by zero
+({forward}`TauCeti.Toric.IsSmoothVertex.vertexTorusEquiv_apply`). -/
 def vertexTorusEquiv (hi : IsIntegralLattice i) :
     (activeSet (facetPairing i u) c x → AddCircle p) ≃+
       (ι → AddCircle p) ⧸ (facetTorusHom i u p).ker :=
@@ -1025,18 +1056,18 @@ theorem surjective_linearCombination :
   let ⟨x, hx⟩ := hΔ.extremePoints_nonempty
   (hΔ.isSmoothVertex x hx).surjective_linearCombination
 
-/-- The kernel of the homomorphism `facetTorusHom` of a Delzant polytope is connected. -/
+/-- The kernel of the homomorphism {name}`facetTorusHom` of a Delzant polytope is connected. -/
 theorem isConnected_ker_facetTorusHom (p : ℝ) :
     IsConnected ((facetTorusHom i u p).ker : Set (ι → AddCircle p)) :=
   Toric.isConnected_ker_facetTorusHom hΔ.surjective_linearCombination
 
-/-- The homomorphism `facetTorusHom` of a Delzant polytope is surjective. -/
+/-- The homomorphism {name}`facetTorusHom` of a Delzant polytope is surjective. -/
 theorem surjective_facetTorusHom (hi : IsIntegralLattice i) (p : ℝ) :
     Function.Surjective (facetTorusHom i u p) :=
   Toric.surjective_facetTorusHom hi.span_range_eq_top hΔ.surjective_linearCombination
 
-/-- The kernel `𝔫` of `β_ℝ` for a Delzant polytope with `d` facets in a space of dimension `n`
-has dimension `d - n`. -/
+/-- The kernel $`\mathfrak{n}` of $`\beta_{\mathbb{R}}` for a Delzant polytope with $`d` facets in a
+space of dimension $`n` has dimension $`d - n`. -/
 theorem finrank_ker_linearCombination_real_add_finrank (hi : IsIntegralLattice i) :
     Module.finrank ℝ (LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))) +
       Module.finrank ℝ V = Fintype.card ι :=

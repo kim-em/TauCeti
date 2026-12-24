@@ -11,61 +11,77 @@ public import TauCeti.Topology.Algebra.Projectivization
 import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Algebra.Group.Pi.Lemmas
 import TauCeti.Geometry.Toric.Delzant.WeightedSimplex.Isotropy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Delzant quotient of the standard simplex is complex projective space
 
-Let `Δ_a` be the standard simplex `{y | 0 ≤ y (e k) for every k, and ∑ k, y (e k) ≤ a}` of size
-`a > 0` in `(ℝ^κ)*`, presented by the normals `e k` and `-1` of `ℤ^κ` with support constants `0`
-and `-a` (`TauCeti.Toric.simplexNormal`, `TauCeti.Toric.simplexSupport`). Its facets are indexed
-by `Option κ`, so Delzant's construction (`TauCeti.Toric.DelzantQuotient`) takes place in
-`ℂ^(Option κ)`, with real coordinates `z_o = q_o + i p_o`. This file identifies the result with
-the complex projective space `ℙ ℂ (Option κ → ℂ) = ℂPⁿ`, `n = #κ`, the basic example of a
-symplectic toric manifold.
+Let $`\Delta_a` be the standard simplex
+$`\{y \mid 0 \le y(e(k)) \text{ for every } k, \text{ and } \sum_k y(e(k)) \le a\}` of size $`a > 0`
+in $`(\mathbb{R}^{\kappa})^*`, presented by the normals $`e(k)` and $`-1` of $`\mathbb{Z}^{\kappa}`
+with support constants $`0` and $`-a` ({name}`TauCeti.Toric.simplexNormal`,
+{name}`TauCeti.Toric.simplexSupport`). Its facets are indexed by {forward_lean}`Option κ`, so
+Delzant's construction ({name}`TauCeti.Toric.DelzantQuotient`) takes place in
+$`\mathbb{C}^{\operatorname{Option}(\kappa)}`, with real coordinates $`z_o = q_o + i p_o`. This file
+identifies the result with the complex projective space
+$`\mathbb{P}_{\mathbb{C}}(\operatorname{Option}(\kappa) \to \mathbb{C}) = \mathbb{C}P^n`,
+$`n = \#\kappa`, the basic example of a symplectic toric manifold.
 
-* **The level is a sphere.** The zero level of the moment map of the kernel torus is the sphere
-  `‖q‖² + ‖p‖² = 2a` of `ℂ^(Option κ)` (`TauCeti.Toric.mem_delzantLevel_simplex_iff`). Indeed the
-  real normals satisfy the single relation `-1 + ∑ k, e k = 0`, and the moment map component along
-  it is `∑ o, |z_o|² / 2 - a`.
-* **The kernel torus is the diagonal circle.** An angle `θ ∈ (ℝ / 2πℤ)^(Option κ)` lies in the
-  kernel of `(ℝ / 2πℤ)^(Option κ) → ℝ^κ / 2πℤ^κ` exactly when all its coordinates agree
-  (`TauCeti.Toric.mem_ker_facetTorusHom_simplex_iff`), so it acts on `ℂ^(Option κ)` by a scalar
-  `e^(-iφ)`. Both are the case of unit weights of the weighted sphere and weighted circle
-  (`TauCeti.Toric.mem_delzantLevel_weightedSimplex_iff`,
-  `TauCeti.Toric.mem_ker_facetTorusHom_weightedSimplex_iff`).
-* **The quotient is `ℂPⁿ`.** Hence `z ↦ [z]` descends to a continuous bijection from the Delzant
-  quotient to `ℙ ℂ (Option κ → ℂ)`: two points of the sphere span the same complex line exactly
-  when they differ by a unit scalar, and every line meets the sphere. As the Delzant quotient is
-  compact and projective space is Hausdorff, this is a homeomorphism
-  (`TauCeti.Toric.DelzantQuotient.simplexHomeomorph`). The argument is the one identifying the
-  sphere model `TauCeti.ComplexProjectiveSpace` with `ℙ ℂ (Fin (n + 1) → ℂ)`
-  (`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`), carried out on the Delzant level,
-  a sphere of radius `√(2a)` in real coordinates, with the kernel torus in place of the circle.
-* **The moment map.** Under this homeomorphism the reduced moment map of the residual torus is
-  `[v] ↦ (a |v_(some k)|² / ∑ o, |v_o|²)_k`, the diagonal of `a` times the orthogonal projector
-  onto the line `[v]`, with the entry of the homogeneous coordinate `none` dropped
-  (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_simplexHomeomorph_symm_mk_apply`). Its image
-  is the simplex `Δ_a` (`TauCeti.Toric.DelzantQuotient.range_reducedMomentMap`).
+* *The level is a sphere.* The zero level of the moment map of the kernel torus is the sphere
+  $`\|q\|^2 + \|p\|^2 = 2a` of $`\mathbb{C}^{\operatorname{Option}(\kappa)}`
+  ({forward}`TauCeti.Toric.mem_delzantLevel_simplex_iff`). Indeed the real normals satisfy the
+  single relation $`-1 + \sum_k e(k) = 0`, and the moment map component along it is
+  $`\sum_o |z_o|^2 / 2 - a`.
+* *The kernel torus is the diagonal circle.* An angle
+  $`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\operatorname{Option}(\kappa)}` lies in the kernel of
+  $`(\mathbb{R} / 2\pi\mathbb{Z})^{\operatorname{Option}(\kappa)} \to \mathbb{R}^{\kappa} / 2\pi\mathbb{Z}^{\kappa}`
+  exactly when all its coordinates agree
+  ({forward}`TauCeti.Toric.mem_ker_facetTorusHom_simplex_iff`), so it acts on
+  $`\mathbb{C}^{\operatorname{Option}(\kappa)}` by a scalar $`e^{-i\varphi}`. Both are the case of
+  unit weights of the weighted sphere and weighted circle
+  ({name}`TauCeti.Toric.mem_delzantLevel_weightedSimplex_iff`,
+  {name}`TauCeti.Toric.mem_ker_facetTorusHom_weightedSimplex_iff`).
+* *The quotient is $`\mathbb{C}P^n`.* Hence $`z \mapsto [z]` descends to a continuous bijection from
+  the Delzant quotient to $`\mathbb{P}_{\mathbb{C}}(\operatorname{Option}(\kappa) \to \mathbb{C})`:
+  two points of the sphere span the same complex line exactly when they differ by a unit scalar, and
+  every line meets the sphere. As the Delzant quotient is compact and projective space is Hausdorff,
+  this is a homeomorphism ({forward}`TauCeti.Toric.DelzantQuotient.simplexHomeomorph`). The argument
+  is the one identifying the sphere model
+  {name (scope := "TauCeti.Topology.ComplexProjectiveSpace.Basic")}`TauCeti.ComplexProjectiveSpace`
+  with $`\mathbb{P}_{\mathbb{C}}(\operatorname{Fin}(n + 1) \to \mathbb{C})`
+  ({name (scope := "TauCeti.Topology.ComplexProjectiveSpace.Projectivization")}`TauCeti.ComplexProjectiveSpace.homeomorphProjectivization`),
+  carried out on the Delzant level, a sphere of radius $`\sqrt{2a}` in real coordinates, with the
+  kernel torus in place of the circle.
+* *The moment map.* Under this homeomorphism the reduced moment map of the residual torus is
+  $`[v] \mapsto \left(a |v_{\operatorname{some}(k)}|^2 / \sum_o |v_o|^2\right)_k`, the diagonal of
+  $`a` times the orthogonal projector onto the line $`[v]`, with the entry of the homogeneous
+  coordinate {name}`none` dropped
+  ({forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_simplexHomeomorph_symm_mk_apply`). Its
+  image is the simplex $`\Delta_a` ({name}`TauCeti.Toric.DelzantQuotient.range_reducedMomentMap`).
 
-The convention is the one of `TauCeti.Toric.DelzantQuotient`: the torus acts by
-`z_o ↦ e^(-iθ_o) z_o` and the moment map is `⟨μ(z), t⟩ = ∑ o, t_o (|z_o|² / 2 + c_o)`.
+The convention is the one of {name}`TauCeti.Toric.DelzantQuotient`: the torus acts by
+$`z_o \mapsto e^{-i\theta_o} z_o` and the moment map is
+$`\langle \mu(z), t \rangle = \sum_o t_o \left(|z_o|^2 / 2 + c_o\right)`.
 
 ## Main results
 
-* `TauCeti.Toric.mem_delzantLevel_simplex_iff`: the level of `Δ_a` is the sphere of radius
-  `√(2a)`.
-* `TauCeti.Toric.mem_ker_facetTorusHom_simplex_iff`: the kernel torus of `Δ_a` is the diagonal
-  circle.
-* `TauCeti.Toric.DelzantQuotient.simplexHomeomorph`: the Delzant quotient of `Δ_a` is homeomorphic
-  to `ℂPⁿ`, by `[z] ↦ [z]`.
-* `TauCeti.Toric.DelzantQuotient.reducedMomentMap_simplexHomeomorph_symm_mk_apply`: the moment map
-  of `ℂPⁿ` is `[v] ↦ (a |v_(some k)|² / ∑ o, |v_o|²)_k`.
+* {forward}`TauCeti.Toric.mem_delzantLevel_simplex_iff`: the level of $`\Delta_a` is the sphere of
+  radius $`\sqrt{2a}`.
+* {forward}`TauCeti.Toric.mem_ker_facetTorusHom_simplex_iff`: the kernel torus of $`\Delta_a` is the
+  diagonal circle.
+* {forward}`TauCeti.Toric.DelzantQuotient.simplexHomeomorph`: the Delzant quotient of $`\Delta_a` is
+  homeomorphic to $`\mathbb{C}P^n`, by $`[z] \mapsto [z]`.
+* {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_simplexHomeomorph_symm_mk_apply`: the
+  moment map of $`\mathbb{C}P^n` is
+  $`[v] \mapsto \left(a |v_{\operatorname{some}(k)}|^2 / \sum_o |v_o|^2\right)_k`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 29 (Delzant's construction).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -83,9 +99,9 @@ variable {κ : Type*} [Fintype κ] [DecidableEq κ] {a : ℝ}
 
 /-! ### The level and the kernel torus of the simplex -/
 
-/-- **The level of the standard simplex is a sphere.** A point `z = q + i p` of `ℂ^(Option κ)`
-lies on the zero level of the moment map of the kernel torus of the simplex of size `a` exactly
-when `‖q‖² + ‖p‖² = 2a`. -/
+/-- *The level of the standard simplex is a sphere.* A point $`z = q + i p` of
+$`\mathbb{C}^{\operatorname{Option}(\kappa)}` lies on the zero level of the moment map of the kernel
+torus of the simplex of size {lean}`a` exactly when $`\|q\|^2 + \|p\|^2 = 2a`. -/
 theorem mem_delzantLevel_simplex_iff
     {x : EuclideanSpace ℝ (Option κ) × EuclideanSpace ℝ (Option κ)} :
     x ∈ delzantLevel ((Int.castAddHom ℝ).compLeft κ) (simplexNormal κ) (simplexSupport a) ↔
@@ -95,9 +111,9 @@ theorem mem_delzantLevel_simplex_iff
     Fintype.sum_option]
   simp only [Pi.one_apply, Nat.cast_one, one_mul]
 
-/-- **The kernel torus of the standard simplex is the diagonal circle.** An angle
-`θ ∈ (ℝ / 2πℤ)^(Option κ)` lies in the kernel of `facetTorusHom` for the standard simplex exactly
-when all its coordinates agree. -/
+/-- *The kernel torus of the standard simplex is the diagonal circle.* An angle
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\operatorname{Option}(\kappa)}` lies in the kernel of
+{name}`facetTorusHom` for the standard simplex exactly when all its coordinates agree. -/
 theorem mem_ker_facetTorusHom_simplex_iff {θ : Option κ → AddCircle (2 * π)} :
     θ ∈ (facetTorusHom ((Int.castAddHom ℝ).compLeft κ) (simplexNormal κ) (2 * π)).ker ↔
       ∀ o, θ o = θ none := by
@@ -106,8 +122,8 @@ theorem mem_ker_facetTorusHom_simplex_iff {θ : Option κ → AddCircle (2 * π)
 
 /-! ### Complex coordinates -/
 
-/-- On the level of the simplex of size `a > 0`, the complex coordinates `q_o + i p_o`
-(`TauCeti.complexEuclideanEquivRealProd`) do not all vanish. -/
+/-- On the level of the simplex of size $`a > 0`, the complex coordinates $`q_o + i p_o`
+({name}`TauCeti.complexEuclideanEquivRealProd`) do not all vanish. -/
 theorem complexEuclideanEquivRealProd_symm_ne_zero_of_mem_delzantLevel_simplex (ha : 0 < a)
     {x : EuclideanSpace ℝ (Option κ) × EuclideanSpace ℝ (Option κ)}
     (hx : x ∈ delzantLevel ((Int.castAddHom ℝ).compLeft κ) (simplexNormal κ) (simplexSupport a)) :
@@ -119,8 +135,8 @@ theorem complexEuclideanEquivRealProd_symm_ne_zero_of_mem_delzantLevel_simplex (
     Finset.sum_const_zero] at hx
   linarith
 
-/-- If the complex coordinates of a point of the level of the simplex of size `a` are `c • v`, then
-`‖c‖² ∑ o, |v_o|² = 2a`. -/
+/-- If the complex coordinates of a point of the level of the simplex of size {lean}`a` are
+$`c \cdot v`, then $`\|c\|^2 \sum_o |v_o|^2 = 2a`. -/
 private theorem norm_sq_mul_sum_norm_sq_eq_of_smul_eq
     {x : EuclideanSpace ℝ (Option κ) × EuclideanSpace ℝ (Option κ)}
     (hx : x ∈ delzantLevel ((Int.castAddHom ℝ).compLeft κ) (simplexNormal κ) (simplexSupport a))
@@ -175,8 +191,8 @@ private theorem mk_eq_mk_iff_mk_complexEuclideanEquivRealProd_symm_eq (ha : 0 < 
       simpa [hnorm] using Complex.norm_mul_cos_add_sin_mul_I c
     rw [hcexp, ← congrFun hc o, Pi.smul_apply, smul_eq_mul]
 
-/-- Every complex line of `ℂ^(Option κ)` meets the level of the simplex of size `a > 0`, the sphere
-`‖z‖² = 2a`. -/
+/-- Every complex line of $`\mathbb{C}^{\operatorname{Option}(\kappa)}` meets the level of the
+simplex of size $`a > 0`, the sphere $`\|z\|^2 = 2a`. -/
 private theorem exists_mk_complexEuclideanEquivRealProd_symm_eq (ha : 0 < a)
     (p : ℙ ℂ (Option κ → ℂ)) :
     ∃ x : delzantLevel ((Int.castAddHom ℝ).compLeft κ) (simplexNormal κ) (simplexSupport a),
@@ -206,9 +222,10 @@ private theorem exists_mk_complexEuclideanEquivRealProd_symm_eq (ha : 0 < a)
   conv_rhs => rw [← p.mk_rep]
   exact (Projectivization.mk_eq_mk_iff' ℂ _ _ _ hv).2 ⟨r, hxv.symm⟩
 
-/-- **The Delzant quotient of the standard simplex is complex projective space.** For `a > 0`,
-the map `[z] ↦ [z]` from the Delzant quotient of the simplex of size `a`, the quotient of the
-sphere `‖z‖² = 2a` of `ℂ^(Option κ)` by the diagonal circle, to `ℙ ℂ (Option κ → ℂ) = ℂPⁿ` is a
+/-- *The Delzant quotient of the standard simplex is complex projective space.* For $`a > 0`, the
+map $`[z] \mapsto [z]` from the Delzant quotient of the simplex of size {lean}`a`, the quotient of
+the sphere $`\|z\|^2 = 2a` of $`\mathbb{C}^{\operatorname{Option}(\kappa)}` by the diagonal circle,
+to $`\mathbb{P}_{\mathbb{C}}(\operatorname{Option}(\kappa) \to \mathbb{C}) = \mathbb{C}P^n` is a
 homeomorphism. -/
 def simplexHomeomorph (ha : 0 < a) :
     DelzantQuotient ((Int.castAddHom ℝ).compLeft κ) (simplexNormal κ) (simplexSupport a) ≃ₜ
@@ -235,7 +252,9 @@ def simplexHomeomorph (ha : 0 < a) :
       exact ⟨mk x, (lift_mk _ _ x).trans hx⟩⟩)
     (continuous_lift hf (Projectivization.continuous_mk (by fun_prop) _))
 
-/-- The homeomorphism `simplexHomeomorph` sends the class of `z = q + i p` to the line `[z]`. -/
+/-- The homeomorphism {name}`simplexHomeomorph` sends the class of $`z = q + i p` to the line
+$`[z]`.
+-/
 @[simp]
 theorem simplexHomeomorph_mk (ha : 0 < a)
     (x : delzantLevel ((Int.castAddHom ℝ).compLeft κ) (simplexNormal κ) (simplexSupport a)) :
@@ -244,8 +263,8 @@ theorem simplexHomeomorph_mk (ha : 0 < a)
         (complexEuclideanEquivRealProd_symm_ne_zero_of_mem_delzantLevel_simplex ha x.property) :=
   lift_mk _ _ x
 
-/-- The inverse of `simplexHomeomorph` sends the line `[z]` of `z = q + i p` to the class of
-`(q, p)`. -/
+/-- The inverse of {name}`simplexHomeomorph` sends the line $`[z]` of $`z = q + i p` to the class of
+$`(q, p)`. -/
 @[simp]
 theorem simplexHomeomorph_symm_mk (ha : 0 < a)
     (x : delzantLevel ((Int.castAddHom ℝ).compLeft κ) (simplexNormal κ) (simplexSupport a)) :
@@ -255,10 +274,11 @@ theorem simplexHomeomorph_symm_mk (ha : 0 < a)
       mk x :=
   (simplexHomeomorph ha).symm_apply_eq.2 (simplexHomeomorph_mk ha x).symm
 
-/-- **The moment map of `ℂPⁿ`.** Under `simplexHomeomorph`, the reduced moment map of the residual
-torus sends the line `[v]` of `ℂ^(Option κ)` to the covector with coordinates
-`a |v_(some k)|² / ∑ o, |v_o|²`, the diagonal entries of `a` times the orthogonal projector onto
-`[v]`, with the entry of the coordinate `none` dropped. -/
+/-- *The moment map of $`\mathbb{C}P^n`.* Under {name}`simplexHomeomorph`, the reduced moment map of
+the residual torus sends the line $`[v]` of $`\mathbb{C}^{\operatorname{Option}(\kappa)}` to the
+covector with coordinates $`a |v_{\operatorname{some}(k)}|^2 / \sum_o |v_o|^2`, the diagonal entries
+of {lean}`a` times the orthogonal projector onto $`[v]`, with the entry of the coordinate
+{name}`none` dropped. -/
 theorem reducedMomentMap_simplexHomeomorph_symm_mk_apply (ha : 0 < a) {v : Option κ → ℂ}
     (hv : v ≠ 0) (k : κ) :
     reducedMomentMap (i := (Int.castAddHom ℝ).compLeft κ) (u := simplexNormal κ)

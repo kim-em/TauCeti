@@ -11,46 +11,54 @@ public import Mathlib.LinearAlgebra.FreeModule.Basic
 public import Mathlib.RingTheory.Finiteness.Basic
 import Mathlib.LinearAlgebra.Dimension.Localization
 import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class group of a family of ray vectors
 
-Let `v : ι → N` be a family of vectors in a lattice `N`, such as the primitive generators of the
-rays of a fan. An invariant divisor `D = ∑ a_j D_j` is recorded by its integer coefficients
-`a : ι → ℤ`, and the divisor of the character `χ ^ u`, for `u : N →+ ℤ`, has coefficients
-`u (v j)` (`TauCeti.Toric.characterDivisor`). The class group of `v` is the cokernel of the
+Let $`v : \iota \to N` be a family of vectors in a lattice $`N`, such as the primitive generators of
+the rays of a fan. An invariant divisor $`D = \sum a_j D_j` is recorded by its integer coefficients
+$`a : \iota \to \mathbb{Z}`, and the divisor of the character $`\chi^u`, for $`u`, an additive group
+homomorphism from $`N` to $`\mathbb{Z}`, has coefficients $`u(v(j))`
+({forward}`TauCeti.Toric.characterDivisor`). The class group of $`v` is the cokernel of the
 character map
 
-  `M → ℤ ^ ι → ClassGroup v → 0`,
+  $`M \to \mathbb{Z}^{\iota} \to \operatorname{ClassGroup}(v) \to 0`,
 
-the presentation of the divisor class group of a toric variety (Cox–Little–Schenck,
-Theorem 4.1.3). This file defines it and its universal property; the fan
-(`TauCeti.Toric.Fan.ClassGroup`) and the ray cycle of a smooth complete toric surface
-(`TauCeti.Toric.RayCycle`) both use it. For a finite family of vectors in a finite-rank free lattice
-`N`, when the divisors of characters determine the character (for instance when the vectors `v j`
-span `N` rationally), the class group has rank `#ι - rank N`.
+the presentation of the divisor class group of a toric variety (Cox–Little–Schenck, Theorem 4.1.3).
+This file defines it and its universal property; the fan
+({name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.ClassGroup")}`TauCeti.Toric.Fan.ClassGroup`)
+and the ray cycle of a smooth complete toric surface
+({name (scope := "TauCeti.Geometry.Toric.Algebraic.Surface.RayCycle")}`TauCeti.Toric.RayCycle`) both
+use it. For a finite family of vectors in a finite-rank free lattice $`N`, when the divisors of
+characters determine the character (for instance when the vectors $`v(j)` span $`N` rationally), the
+class group has rank $`\#\iota - \operatorname{rank} N`.
 
 ## Main declarations
 
-* `TauCeti.Toric.characterDivisor`: the coefficients `u (v j)` of the divisor of a character.
-* `TauCeti.Toric.ClassGroup`: the integer coefficients modulo the divisors of characters.
-* `TauCeti.Toric.divisorClass`: the class of an invariant divisor, with
-  `TauCeti.Toric.divisorClass_eq_zero_iff`, `TauCeti.Toric.divisorClass_eq_divisorClass_iff` and
-  the exactness `TauCeti.Toric.exact_characterDivisor_divisorClass`.
-* `TauCeti.Toric.ClassGroup.lift` and `TauCeti.Toric.ClassGroup.hom_ext`: the universal property
-  of the class group as the cokernel of the character map.
-* `TauCeti.Toric.ClassGroup.congr`: an equivalence of index sets compatible with the families
-  identifies their class groups.
+* {forward}`TauCeti.Toric.characterDivisor`: the coefficients $`u(v(j))` of the divisor of a
+  character.
+* {forward}`TauCeti.Toric.ClassGroup`: the integer coefficients modulo the divisors of characters.
+* {forward}`TauCeti.Toric.divisorClass`: the class of an invariant divisor, with
+  {forward}`TauCeti.Toric.divisorClass_eq_zero_iff`,
+  {forward}`TauCeti.Toric.divisorClass_eq_divisorClass_iff` and the exactness
+  {forward}`TauCeti.Toric.exact_characterDivisor_divisorClass`.
+* {forward}`TauCeti.Toric.ClassGroup.lift` and {forward}`TauCeti.Toric.ClassGroup.hom_ext`: the
+  universal property of the class group as the cokernel of the character map.
+* {forward}`TauCeti.Toric.ClassGroup.congr`: an equivalence of index sets compatible with the
+  families identifies their class groups.
 * For a finite family of vectors, Mathlib's finiteness instances make the class group a finitely
-  generated `ℤ`-module.
-* `TauCeti.Toric.finrank_classGroup_add_finrank_of_injective`: for a finite family in a
+  generated $`\mathbb{Z}`-module.
+* {forward}`TauCeti.Toric.finrank_classGroup_add_finrank_of_injective`: for a finite family in a
   finite-rank free lattice with an injective character map, the class group has rank
-  `#ι - rank N`.
+  $`\#\iota - \operatorname{rank} N`.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Theorem 4.1.3.
-* W. Fulton, *Introduction to Toric Varieties*, §3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Theorem 4.1.3.
+* W. Fulton, _Introduction to Toric Varieties_, §3.4.
 -/
 
 public section
@@ -61,22 +69,22 @@ namespace TauCeti.Toric
 
 variable {ι N : Type*} [AddCommGroup N] (v : ι → N)
 
-/-- The coefficients of the divisor of the character `χ ^ u` along the invariant divisors of a
-family of ray vectors `v`: the coefficient at `j` is `u (v j)`. -/
+/-- The coefficients of the divisor of the character $`\chi^u` along the invariant divisors of a
+family of ray vectors {lean}`v`: the coefficient at $`j` is $`u(v(j))`. -/
 def characterDivisor : (N →+ ℤ) →ₗ[ℤ] (ι → ℤ) :=
   LinearMap.pi fun j ↦ (AddMonoidHom.eval (v j)).toIntLinearMap
 
-/-- The coefficient of the divisor of a character `u` at `j` is `u (v j)`. -/
+/-- The coefficient of the divisor of a character {lean}`u` at {lean}`j` is {lean}`u (v j)`. -/
 @[simp]
 theorem characterDivisor_apply (u : N →+ ℤ) (j : ι) : characterDivisor v u j = u (v j) := by
   simp [characterDivisor]
 
-/-- The class group of a family of ray vectors `v`: the integer coefficients of invariant divisors
-modulo the coefficients of the divisors of characters. -/
+/-- The class group of a family of ray vectors {lean}`v`: the integer coefficients of invariant
+divisors modulo the coefficients of the divisors of characters. -/
 abbrev ClassGroup : Type _ :=
   (ι → ℤ) ⧸ LinearMap.range (characterDivisor v)
 
-/-- The class of the invariant divisor with integer coefficients `a`. -/
+/-- The class of the invariant divisor with integer coefficients $`a`. -/
 def divisorClass : (ι → ℤ) →ₗ[ℤ] ClassGroup v :=
   Submodule.mkQ _
 
@@ -110,8 +118,9 @@ theorem divisorClass_eq_divisorClass_iff {a b : ι → ℤ} :
   rw [← sub_eq_zero, ← map_sub, divisorClass_eq_zero_iff]
   exact exists_congr fun u ↦ by rw [eq_comm, sub_eq_iff_eq_add']
 
-/-- The presentation `M → ℤ ^ ι → ClassGroup v → 0` is exact at `ℤ ^ ι`: the invariant divisors of
-zero class are exactly the divisors of characters. -/
+/-- The presentation $`M \to \mathbb{Z}^{\iota} \to \operatorname{ClassGroup}(v) \to 0` is exact at
+$`\mathbb{Z}^{\iota}`: the invariant divisors of zero class are exactly the divisors of characters.
+-/
 theorem exact_characterDivisor_divisorClass :
     Function.Exact (characterDivisor v) (divisorClass v) := fun _ ↦
   divisorClass_eq_zero_iff
@@ -134,7 +143,7 @@ theorem ClassGroup.lift_divisorClass (f : (ι → ℤ) →ₗ[ℤ] A)
     ClassGroup.lift f hf (divisorClass v a) = f a := by
   rw [ClassGroup.lift, divisorClass_apply, Submodule.liftQ_apply]
 
-/-- Composing a lifted map with `divisorClass` recovers the original map on divisors. -/
+/-- Composing a lifted map with {name}`divisorClass` recovers the original map on divisors. -/
 @[simp]
 theorem ClassGroup.lift_comp_divisorClass (f : (ι → ℤ) →ₗ[ℤ] A)
     (hf : ∀ u, f (characterDivisor v u) = 0) :
@@ -148,9 +157,9 @@ theorem ClassGroup.hom_ext {f g : ClassGroup v →ₗ[ℤ] A}
     (h : f ∘ₗ divisorClass v = g ∘ₗ divisorClass v) : f = g :=
   Submodule.linearMap_qext _ h
 
-/-- An equivalence `e : ι ≃ ι'` of index sets carrying the family `v` to `w`, in the sense that
-`w (e j) = v j`, identifies the class groups by reindexing the coefficients of divisors along
-`e`. -/
+/-- An equivalence $`e : \iota \simeq \iota'` of index sets carrying the family {lean}`v` to
+{lean}`w`, in the sense that {lean}`∀ j, w (e j) = v j`, identifies the class groups by reindexing
+the coefficients of divisors along {lean}`e`. -/
 def ClassGroup.congr {ι' : Type*} {w : ι' → N} (e : ι ≃ ι') (h : ∀ j, w (e j) = v j) :
     ClassGroup v ≃ₗ[ℤ] ClassGroup w :=
   Submodule.Quotient.equiv _ _ (LinearEquiv.funCongrLeft ℤ ℤ e.symm) <| by
@@ -171,7 +180,7 @@ theorem ClassGroup.congr_divisorClass {ι' : Type*} {w : ι' → N} (e : ι ≃ 
   exact congrArg Submodule.Quotient.mk (funext fun j ↦ LinearMap.funLeft_apply _ _ _ _ j)
 
 /-- The inverse identification of class groups along an equivalence of index sets reindexes the
-coefficients of a divisor back along `e`. -/
+coefficients of a divisor back along {lean}`e`. -/
 @[simp]
 theorem ClassGroup.congr_symm_divisorClass {ι' : Type*} {w : ι' → N} (e : ι ≃ ι')
     (h : ∀ j, w (e j) = v j) (b : ι' → ℤ) :

@@ -13,58 +13,71 @@ import Mathlib.MeasureTheory.Measure.Haar.InnerProductSpace
 import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.MeasureTheory.Constructions.HaarToSphere
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman density of a weighted circle action
 
-Let `a, b` be natural numbers with `a > 0`. The circle acts on `ℂ²` by the weighted rotations
-`u • (z₁, z₂) = (u ^ a z₁, u ^ b z₂)` (`TauCeti.Toric.weightedRotation`), with moment map
-`H(z) = (a |z₁|² + b |z₂|²) / 2` (`TauCeti.Toric.weightedNormSq a b z / 2`) for the symplectic form
-`dx₁ ∧ dy₁ + dx₂ ∧ dy₂`. Its symplectic volume is Lebesgue measure on `ℂ²`, which is the measure the
-statements below use. The reduced space at a level `ε > 0` is the orbit space of the ellipsoid
-`E_ε = H⁻¹(ε)`, with its weighted area measure `ν_ε` (`TauCeti.Toric.weightedReducedMeasure a b ε`).
+Let $`a, b` be natural numbers with $`a > 0`. The circle acts on $`\mathbb{C}^2` by the weighted
+rotations $`u \cdot (z_1, z_2) = (u^a z_1, u^b z_2)` ({name}`TauCeti.Toric.weightedRotation`), with
+moment map $`H(z) = (a |z_1|^2 + b |z_2|^2) / 2`
+({forward_lean}`TauCeti.Toric.weightedNormSq a b z / 2`) for the symplectic form
+$`dx_1 \land dy_1 + dx_2 \land dy_2`. Its symplectic volume is Lebesgue measure on $`\mathbb{C}^2`,
+which is the measure the statements below use. The reduced space at a level $`\varepsilon > 0` is
+the orbit space of the ellipsoid $`E_{\varepsilon} = H^{-1}(\varepsilon)`, with its weighted area
+measure $`\nu_{\varepsilon}` ({name}`TauCeti.Toric.weightedReducedMeasure` at $`a, b, \varepsilon`).
 This measure weights each orbit by the inverse order of its full stabilizer, so when
-`g = gcd(a, b) > 1` the ineffective generic stabilizer `ℤ / g` is counted.
+$`g = \gcd(a, b) > 1` the ineffective generic stabilizer $`\mathbb{Z} / g` is counted.
 
-This file proves that Lebesgue measure on `ℂ²` disintegrates over `H` into the reduced measures
-times the orbit period `2π`. For every measurable function `F` on `ℂ²` that descends to functions
-`G ε` on the reduced spaces,
+This file proves that Lebesgue measure on $`\mathbb{C}^2` disintegrates over $`H` into the reduced
+measures times the orbit period $`2\pi`. For every measurable function $`F` on $`\mathbb{C}^2` that
+descends to functions $`G \varepsilon` on the reduced spaces,
 
-`∫ F = ∫_{ε > 0} 2π ∫ G ε dν_ε dε`
+$`\int F = \int_{\varepsilon > 0} 2\pi \int G(\varepsilon) \, d\nu_{\varepsilon} \, d\varepsilon`
 
-(`TauCeti.Toric.lintegral_eq_setLIntegral_lintegral_weightedReducedMeasure`). Such an `F` is
-invariant under the weighted rotations, and conversely every invariant `F` descends, by
-`Quotient.lift`. Taking `F = φ ∘ H` shows that the **Duistermaat–Heckman measure**
-`H_* (Lebesgue)` has density `2π ν_ε(E_ε / S¹)` on the chamber `(0, ∞)` of regular values
-(`TauCeti.Toric.map_volume_weightedNormSq_div_two`): the density at `ε` is the orbit period times
-the area of the reduced space. For `b > 0`, with `ν_ε(E_ε / S¹) = 2π ε / (a b)`
-(`TauCeti.Toric.weightedReducedMeasure_univ`), this is the density `(2π)² ε / (a b)` that
-`TauCeti.map_volume_sum_mul_half_sq_add_sq` computes in real coordinates. For the weights `(k, k)`
-the full-isotropy area is `2π ε / k²`
-(`TauCeti.Toric.map_commonFactorOrbitHomeomorph_weightedReducedMeasure`), and it is this area, not
-the area `2π ε / k` of the effective quotient, that gives the density: the finite generic
-stabilizer enters the density through the reduced measure.
+({forward}`TauCeti.Toric.lintegral_eq_setLIntegral_lintegral_weightedReducedMeasure`). Such an $`F`
+is invariant under the weighted rotations, and conversely every invariant $`F` descends, by
+{name}`Quotient.lift`. Taking $`F = \varphi \circ H` shows that the *Duistermaat–Heckman measure*
+$`H_* (\mathrm{Lebesgue})` has density $`2\pi \nu_{\varepsilon}(E_{\varepsilon} / S^1)` on the
+chamber $`(0, \infty)` of regular values
+({forward}`TauCeti.Toric.map_volume_weightedNormSq_div_two`): the density at $`\varepsilon` is the
+orbit period times the area of the reduced space. For $`b > 0`, with
+$`\nu_{\varepsilon}(E_{\varepsilon} / S^1) = 2\pi \varepsilon / (a b)`
+({name}`TauCeti.Toric.weightedReducedMeasure_univ`), this is the density
+$`(2\pi)^2 \varepsilon / (a b)` that
+{name (scope := "TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Orthant")}`TauCeti.map_volume_sum_mul_half_sq_add_sq`
+computes in real coordinates. For the weights $`(k, k)` the full-isotropy area is
+$`2\pi \varepsilon / k^2`
+({name}`TauCeti.Toric.map_commonFactorOrbitHomeomorph_weightedReducedMeasure`), and it is this area,
+not the area $`2\pi \varepsilon / k` of the effective quotient, that gives the density: the finite
+generic stabilizer enters the density through the reduced measure.
 
-The proof computes in the coordinates of the slice over `z₁ ≠ 0`. A rotation moves every point with
-`z₁ ≠ 0` to one with `z₁ = ρ > 0`, and it preserves Lebesgue measure in `z₂`, so integrating first
-in `z₂` and then in polar coordinates in `z₁` gives `∫ F = 2π ∫_{ρ > 0} ∫ F(ρ, w) dw ρ dρ`. The
-substitution `ε = (a ρ² + b |w|²) / 2`, with `dε = a ρ dρ`, turns the integral in `ρ` into
-`a⁻¹ ∫_{ε > b |w|² / 2} F(√((2ε - b |w|²) / a), w) dε`, and exchanging the integrals in `ε` and
-`w` leaves, for each `ε`, the integral of `F` over the slice disc `b |w|² < 2ε` divided by `a`,
-which is the integral of `G ε` against `ν_ε`.
+The proof computes in the coordinates of the slice over $`z_1 \ne 0`. A rotation moves every point
+with $`z_1 \ne 0` to one with $`z_1 = \rho > 0`, and it preserves Lebesgue measure in $`z_2`, so
+integrating first in $`z_2` and then in polar coordinates in $`z_1` gives
+$`\int F = 2\pi \int_{\rho > 0} \int F(\rho, w) \, dw \, \rho \, d\rho`. The substitution
+$`\varepsilon = (a \rho^2 + b |w|^2) / 2`, with $`d\varepsilon = a \rho \, d\rho`, turns the
+integral in $`\rho` into
+$`a^{-1} \int_{\varepsilon > b |w|^2 / 2} F\left(\sqrt{(2\varepsilon - b |w|^2) / a}, w\right) d\varepsilon`,
+and exchanging the integrals in $`\varepsilon` and $`w` leaves, for each $`\varepsilon`, the
+integral of $`F` over the slice disc $`b |w|^2 < 2\varepsilon` divided by $`a`, which is the
+integral of $`G \varepsilon` against $`\nu_{\varepsilon}`.
 
 ## Main results
 
-* `TauCeti.Toric.lintegral_eq_setLIntegral_lintegral_weightedReducedMeasure`: Lebesgue measure on
-  `ℂ²` is `2π` times the reduced measures integrated over the levels of the moment map.
-* `TauCeti.Toric.map_volume_weightedNormSq_div_two`: the Duistermaat–Heckman measure of the weighted
-  circle action has density `2π ν_ε(E_ε / S¹)`.
+* {forward}`TauCeti.Toric.lintegral_eq_setLIntegral_lintegral_weightedReducedMeasure`: Lebesgue
+  measure on $`\mathbb{C}^2` is $`2\pi` times the reduced measures integrated over the levels of the
+  moment map.
+* {forward}`TauCeti.Toric.map_volume_weightedNormSq_div_two`: the Duistermaat–Heckman measure of the
+  weighted circle action has density $`2\pi \nu_{\varepsilon}(E_{\varepsilon} / S^1)`.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30 (the Duistermaat–Heckman measure, Theorem 30.3).
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230.
@@ -107,10 +120,10 @@ private theorem measurable_of_forall_mk_eq {F : ℂ × ℂ → ℝ≥0∞} (hF :
   rw [hGF]
   exact hF.comp measurable_subtypeVal
 
-/-- **Rotating `z₁` onto the positive real axis.** For a function invariant under the weighted
-rotations and `z₁ ≠ 0`, the integral of `F (z₁, ·)` over `ℂ` is the integral of `F (|z₁|, ·)`: the
-rotation by `u = exp(-i arg z₁ / a)` sends `z₁` to `|z₁|` and acts on the second coordinate by a
-rotation of `ℂ`, which preserves Lebesgue measure. -/
+/-- *Rotating {lean}`z₁` onto the positive real axis.* For a function invariant under the weighted
+rotations and $`z_1 \ne 0`, the integral of $`F (z_1, \cdot)` over $`\mathbb{C}` is the integral of
+$`F (|z_1|, \cdot)`: the rotation by $`u = \exp(-i \arg z_1 / a)` sends {lean}`z₁` to $`|z_1|` and
+acts on the second coordinate by a rotation of $`\mathbb{C}`, which preserves Lebesgue measure. -/
 private theorem lintegral_apply_prodMk_eq_norm [NeZero a] {F : ℂ × ℂ → ℝ≥0∞}
     (hinv : ∀ u z, F (weightedRotation a b u z) = F z) (z₁ : ℂ) :
     ∫⁻ z₂, F (z₁, z₂) = ∫⁻ w, F ((‖z₁‖ : ℂ), w) := by
@@ -130,9 +143,10 @@ private theorem lintegral_apply_prodMk_eq_norm [NeZero a] {F : ℂ × ℂ → �
         (rotation (u ^ b)).measurePreserving.lintegral_comp_emb
           (rotation (u ^ b)).toHomeomorph.measurableEmbedding fun w ↦ F ((‖z₁‖ : ℂ), w)
 
-/-- **The substitution `ε = (a ρ² + b |w|²) / 2`.** For fixed `w`, the radial integral of `F (ρ, w)`
-against `ρ dρ` is `a⁻¹` times the integral, over the levels `ε` above `b |w|² / 2`, of `F` at the
-slice point of `E_ε` over `w`. -/
+/-- *The substitution $`\varepsilon = (a \rho^2 + b |w|^2) / 2`.* For fixed {lean}`w`, the radial
+integral of $`F (\rho, w)` against $`\rho \, d\rho` is $`a^{-1}` times the integral, over the levels
+$`\varepsilon` above $`b |w|^2 / 2`, of {lean}`F` at the slice point of $`E_{\varepsilon}` over
+{lean}`w`. -/
 private theorem setLIntegral_Ioi_ofReal_mul_eq [NeZero a] (F : ℂ × ℂ → ℝ≥0∞) (w : ℂ) :
     ∫⁻ ρ in Ioi 0, ENNReal.ofReal ρ * F ((ρ : ℂ), w) =
       (a : ℝ≥0∞)⁻¹ * ∫⁻ ε in Ioi (b * ‖w‖ ^ 2 / 2), F (weightedSliceFst a b ε w) := by
@@ -175,10 +189,10 @@ private theorem setLIntegral_Ioi_ofReal_mul_eq [NeZero a] (F : ℂ × ℂ → �
     ← mul_assoc, ← mul_assoc, ENNReal.inv_mul_cancel (by exact_mod_cast NeZero.ne a)
       (ENNReal.natCast_ne_top a), one_mul]
 
-/-- **Lebesgue measure on `ℂ²` in the coordinates `(ρ, w)` of the slice over `z₁ ≠ 0`.** For a
-measurable function invariant under the weighted rotations,
-`∫ F = 2π ∫_w ∫_{ρ > 0} F(ρ, w) ρ dρ dw`: integrate first in `z₂`, after rotating `z₁` onto the
-positive real axis, then in polar coordinates in `z₁`. -/
+/-- *Lebesgue measure on $`\mathbb{C}^2` in the coordinates $`(\rho, w)` of the slice over
+$`z_1 \ne 0`.* For a measurable function invariant under the weighted rotations,
+$`\int F = 2\pi \int_w \int_{\rho > 0} F(\rho, w) \, \rho \, d\rho \, dw`: integrate first in
+$`z_2`, after rotating $`z_1` onto the positive real axis, then in polar coordinates in $`z_1`. -/
 private theorem lintegral_eq_ofReal_two_pi_mul_lintegral_setLIntegral_Ioi [NeZero a]
     {F : ℂ × ℂ → ℝ≥0∞} (hF : Measurable F) (hinv : ∀ u z, F (weightedRotation a b u z) = F z) :
     ∫⁻ z, F z =
@@ -201,10 +215,10 @@ private theorem lintegral_eq_ofReal_two_pi_mul_lintegral_setLIntegral_Ioi [NeZer
         rw [lintegral_lintegral_swap ((ENNReal.measurable_ofReal.comp measurable_fst).mul
           hFρ).aemeasurable]
 
-/-- **Exchanging the integrals over the levels and the slice discs.** A point `w` of `ℂ` lies in
-the slice disc `b |w|² < 2ε` of the level `ε` exactly when `ε > b |w|² / 2`, so integrating the
-slice points over these levels for each `w` is integrating over the slice disc of each level
-`ε > 0`. -/
+/-- *Exchanging the integrals over the levels and the slice discs.* A point $`w` of $`\mathbb{C}`
+lies in the slice disc $`b |w|^2 < 2\varepsilon` of the level $`\varepsilon` exactly when
+$`\varepsilon > b |w|^2 / 2`, so integrating the slice points over these levels for each $`w` is
+integrating over the slice disc of each level $`\varepsilon > 0`. -/
 private theorem lintegral_setLIntegral_Ioi_eq_setLIntegral_setLIntegral_weightedSliceDisc
     {F : ℂ × ℂ → ℝ≥0∞} (hF : Measurable F) :
     ∫⁻ w, ∫⁻ ε in Ioi (b * ‖w‖ ^ 2 / 2), F (weightedSliceFst a b ε w) =
@@ -228,17 +242,19 @@ private theorem lintegral_setLIntegral_Ioi_eq_setLIntegral_setLIntegral_weighted
         refine lintegral_congr fun w ↦ ?_
         simp [K, S, indicator, mem_weightedSliceDisc]
 
-/-- **Lebesgue measure on `ℂ²` disintegrates over the moment map into the reduced measures times
-the orbit period `2π`.** Let `F` be a measurable function on `ℂ²` that descends to a function `G ε`
-on the reduced space `E_ε / S¹` of every level `ε` of `H = (a |z₁|² + b |z₂|²) / 2`; such an `F` is
-exactly a measurable function invariant under the weighted rotations. Then
+/-- *Lebesgue measure on $`\mathbb{C}^2` disintegrates over the moment map into the reduced measures
+times the orbit period $`2\pi`.* Let {lean}`F` be a measurable function on $`\mathbb{C}^2` that
+descends to a function $`G \varepsilon` on the reduced space $`E_{\varepsilon} / S^1` of every level
+$`\varepsilon` of $`H = (a |z_1|^2 + b |z_2|^2) / 2`; such an {lean}`F` is exactly a measurable
+function invariant under the weighted rotations. Then
 
-`∫ F = ∫_{ε > 0} 2π ∫ G ε dν_ε dε`,
+$`\int F = \int_{\varepsilon > 0} 2\pi \int G(\varepsilon) \, d\nu_{\varepsilon} \, d\varepsilon`,
 
-where `ν_ε` is the weighted area measure of `E_ε / S¹`, which weights each orbit by the inverse
-order of its full stabilizer (`TauCeti.Toric.weightedReducedMeasure`). This holds for every
-positive weight `a` and every weight `b`, including weights with a common factor, where the action
-is not effective. -/
+where $`\nu_{\varepsilon}` is the weighted area measure of $`E_{\varepsilon} / S^1`, which weights
+each orbit by the inverse order of its full stabilizer
+({name}`TauCeti.Toric.weightedReducedMeasure`). This holds for every positive weight {lean}`a` and
+every weight {lean}`b`, including weights with a common factor, where the action is not effective.
+-/
 theorem lintegral_eq_setLIntegral_lintegral_weightedReducedMeasure [NeZero a]
     {F : ℂ × ℂ → ℝ≥0∞} (hF : Measurable F)
     (G : (ε : ℝ) → MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) → ℝ≥0∞)
@@ -260,10 +276,11 @@ theorem lintegral_eq_setLIntegral_lintegral_weightedReducedMeasure [NeZero a]
   refine lintegral_congr fun w ↦ ?_
   rw [weightedSliceChartFst_apply, hG]
 
-/-- **The Duistermaat–Heckman measure of the weighted circle action.** The moment map
-`H = (a |z₁|² + b |z₂|²) / 2` pushes Lebesgue measure on `ℂ²` forward to the measure on the chamber
-`(0, ∞)` whose density at `ε` is the orbit period `2π` times the weighted area `ν_ε(E_ε / S¹)` of
-the reduced space, with every orbit weighted by the inverse order of its full stabilizer. -/
+/-- *The Duistermaat–Heckman measure of the weighted circle action.* The moment map
+$`H = (a |z_1|^2 + b |z_2|^2) / 2` pushes Lebesgue measure on $`\mathbb{C}^2` forward to the measure
+on the chamber $`(0, \infty)` whose density at $`\varepsilon` is the orbit period $`2\pi` times the
+weighted area $`\nu_{\varepsilon}(E_{\varepsilon} / S^1)` of the reduced space, with every orbit
+weighted by the inverse order of its full stabilizer. -/
 theorem map_volume_weightedNormSq_div_two [NeZero a] :
     (volume : Measure (ℂ × ℂ)).map (fun z ↦ weightedNormSq a b z / 2) =
       (volume.restrict (Ioi 0)).withDensity fun ε ↦

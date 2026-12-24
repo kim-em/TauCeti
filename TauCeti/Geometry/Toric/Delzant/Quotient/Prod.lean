@@ -10,76 +10,88 @@ public import TauCeti.Geometry.Toric.Delzant.Prod
 public import TauCeti.Geometry.Toric.Delzant.Quotient.Symplectic
 
 import TauCeti.Geometry.Manifold.Submersion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Delzant quotient of a product of polytopes
 
-Let `i : N →+ V` and `i' : N' →+ V'` be lattices with facet presentations `(u, c)` and `(u', c')`
-of polytopes `Δ` and `Δ'`. Their product `Δ × Δ'` has the facet presentation
-`(prodNormal u u', Sum.elim c c')` in the product lattice `i × i' : N × N' →+ V × V'`
-(`TauCeti.Geometry.Toric.Delzant.Prod`). This file shows that Delzant's construction turns this
-product into the product of the Delzant quotients: the Delzant quotient of `Δ × Δ'` is
-`M_Δ × M_Δ'`, as smooth manifolds with the product torus action and the product moment map. For
-instance, presenting the rectangle `[0, a] × [0, b]` as the product of two intervals exhibits its
-Delzant quotient, the toric `S² × S²`, as the product of the Delzant quotients of the two
-intervals.
+Let the additive map $`i : N \to V` and the additive map $`i' : N' \to V'` be lattices with facet
+presentations $`(u, c)` and $`(u', c')` of polytopes $`\Delta` and $`\Delta'`. Their product
+$`\Delta \times \Delta'` has the facet presentation
+$`(\operatorname{prodNormal}(u, u'), \operatorname{Sum.elim}(c, c'))`
+({name}`TauCeti.Toric.prodNormal`, {name}`Sum.elim`) in the product lattice
+$`i \times i'`, an additive map from $`N \times N'` to $`V \times V'`
+({module}`TauCeti.Geometry.Toric.Delzant.Prod`). This file shows that Delzant's construction turns
+this product into the product of the Delzant quotients: the Delzant quotient of
+$`\Delta \times \Delta'` is $`M_{\Delta} \times M_{\Delta}'`, as smooth manifolds with the product
+torus action and the product moment map. For instance, presenting the rectangle
+$`[0, a] \times [0, b]` as the product of two intervals exhibits its Delzant quotient, the toric
+$`S^2 \times S^2`, as the product of the Delzant quotients of the two intervals.
 
-* **The level and the kernel torus.** Splitting the coordinates of `ℂ^(ι ⊕ ι')` along `ι ⊕ ι'`
-  (`TauCeti.Toric.sumCoordEquiv`) identifies the moment map of `(ℝ / 2πℤ)^(ι ⊕ ι')` with the sum
-  of the moment maps of the factors, and the kernel `𝔫` of `β_ℝ` with the product of the kernels
-  (`TauCeti.Toric.mem_ker_linearCombination_prodNormal_iff`).
-  So the level of the product presentation is the product of the levels
-  (`TauCeti.Toric.mem_delzantLevel_prod_iff`, `TauCeti.Toric.delzantLevelProdHomeomorph`), and the
-  kernel torus of the product is the product of the kernel tori
-  (`TauCeti.Toric.mem_ker_facetTorusHom_prod_iff`); the splitting intertwines the torus actions.
-* **The quotient.** Hence the identification of the levels descends to a homeomorphism
-  `M_(Δ × Δ') ≃ M_Δ × M_Δ'` (`TauCeti.Toric.DelzantQuotient.prodHomeomorph`). It intertwines the
-  residual torus of the product with the product of the residual tori
-  (`TauCeti.Toric.DelzantQuotient.prodHomeomorph_coe_vadd`), and carries the reduced moment map of
-  the product to the pair of the reduced moment maps of the factors, under
-  `V* × V'* ≃ (V × V')*` (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_eq_coprod`).
-* **Smoothness.** For Delzant presentations in integral lattices, the product presentation is
-  Delzant (`TauCeti.Toric.IsDelzant.prod`), and both identifications are diffeomorphisms for the
+* *The level and the kernel torus.* Splitting the coordinates of $`\mathbb{C}^{\iota \oplus \iota'}`
+  along $`\iota \oplus \iota'` ({forward}`TauCeti.Toric.sumCoordEquiv`) identifies the moment map of
+  $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota \oplus \iota'}` with the sum of the moment maps of the
+  factors, and the kernel $`\mathfrak{n}` of $`\beta_{\mathbb{R}}` with the product of the kernels
+  ({name}`TauCeti.Toric.mem_ker_linearCombination_prodNormal_iff`). So the level of the product
+  presentation is the product of the levels ({forward}`TauCeti.Toric.mem_delzantLevel_prod_iff`,
+  {forward}`TauCeti.Toric.delzantLevelProdHomeomorph`), and the kernel torus of the product is the
+  product of the kernel tori ({forward}`TauCeti.Toric.mem_ker_facetTorusHom_prod_iff`); the
+  splitting intertwines the torus actions.
+* *The quotient.* Hence the identification of the levels descends to a homeomorphism
+  $`M_{\Delta \times \Delta'} \simeq M_{\Delta} \times M_{\Delta}'`
+  ({forward}`TauCeti.Toric.DelzantQuotient.prodHomeomorph`). It intertwines the residual torus of
+  the product with the product of the residual tori
+  ({forward}`TauCeti.Toric.DelzantQuotient.prodHomeomorph_coe_vadd`), and carries the reduced moment
+  map of the product to the pair of the reduced moment maps of the factors, under
+  $`V^* \times V'^* \simeq (V \times V')^*`
+  ({forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_eq_coprod`).
+* *Smoothness.* For Delzant presentations in integral lattices, the product presentation is Delzant
+  ({name}`TauCeti.Toric.IsDelzant.prod`), and both identifications are diffeomorphisms for the
   atlases of the levels and of the quotient manifolds
-  (`TauCeti.Toric.IsDelzant.delzantLevelProdDiffeomorph`,
-  `TauCeti.Toric.IsDelzant.delzantQuotientProdDiffeomorph`). For the quotients, smoothness of a
-  map and of its inverse is read off the projections from the levels, which are surjective
+  ({forward}`TauCeti.Toric.IsDelzant.delzantLevelProdDiffeomorph`,
+  {forward}`TauCeti.Toric.IsDelzant.delzantQuotientProdDiffeomorph`). For the quotients, smoothness
+  of a map and of its inverse is read off the projections from the levels, which are surjective
   submersions.
-* **The symplectic forms.** The standard symplectic form of `ℂ^(ι ⊕ ι')` is the sum of the
-  standard forms of `ℂ^ι` and `ℂ^ι'` under the splitting
-  (`TauCeti.Toric.stdSymplecticForm_sumCoordEquiv`). So the diffeomorphism of the levels pulls the
-  product of the restricted forms back to the restricted form
-  (`TauCeti.Toric.IsDelzant.mpullback_delzantLevelProdDiffeomorph_prod`), and the diffeomorphism
-  of the quotients pulls the product form `ω_Δ ⊕ ω_Δ'` back to the reduced form `ω_(Δ × Δ')`
-  (`TauCeti.Toric.IsDelzant.mpullback_delzantQuotientProdDiffeomorph_prod`): the Delzant quotient
-  of a product is the symplectic product of the Delzant quotients.
+* *The symplectic forms.* The standard symplectic form of $`\mathbb{C}^{\iota \oplus \iota'}` is the
+  sum of the standard forms of $`\mathbb{C}^{\iota}` and $`\mathbb{C}^{\iota'}` under the splitting
+  ({forward}`TauCeti.Toric.stdSymplecticForm_sumCoordEquiv`). So the diffeomorphism of the levels
+  pulls the product of the restricted forms back to the restricted form
+  ({forward}`TauCeti.Toric.IsDelzant.mpullback_delzantLevelProdDiffeomorph_prod`), and the
+  diffeomorphism of the quotients pulls the product form $`\omega_{\Delta} \oplus \omega_{\Delta}'`
+  back to the reduced form $`\omega_{\Delta \times \Delta'}`
+  ({forward}`TauCeti.Toric.IsDelzant.mpullback_delzantQuotientProdDiffeomorph_prod`): the Delzant
+  quotient of a product is the symplectic product of the Delzant quotients.
 
 ## Main definitions
 
-* `TauCeti.Toric.delzantLevelProdHomeomorph`: the level of the product is the product of the
-  levels.
-* `TauCeti.Toric.DelzantQuotient.prodHomeomorph`: the Delzant quotient of the product is the
-  product of the Delzant quotients.
-* `TauCeti.Toric.IsDelzant.delzantLevelProdDiffeomorph`,
-  `TauCeti.Toric.IsDelzant.delzantQuotientProdDiffeomorph`: their smooth versions.
+* {forward}`TauCeti.Toric.delzantLevelProdHomeomorph`: the level of the product is the product of
+  the levels.
+* {forward}`TauCeti.Toric.DelzantQuotient.prodHomeomorph`: the Delzant quotient of the product is
+  the product of the Delzant quotients.
+* {forward}`TauCeti.Toric.IsDelzant.delzantLevelProdDiffeomorph`,
+  {forward}`TauCeti.Toric.IsDelzant.delzantQuotientProdDiffeomorph`: their smooth versions.
 
 ## Main results
 
-* `TauCeti.Toric.mem_ker_facetTorusHom_prod_iff`: the kernel torus of the product.
-* `TauCeti.Toric.DelzantQuotient.prodHomeomorph_coe_vadd`: equivariance for the residual tori.
-* `TauCeti.Toric.DelzantQuotient.reducedMomentMap_eq_coprod`,
-  `TauCeti.Toric.DelzantQuotient.reducedMomentMap_prodHomeomorph_symm`: the reduced moment map of
-  the product is the product of the reduced moment maps.
-* `TauCeti.Toric.IsDelzant.mpullback_delzantQuotientProdDiffeomorph_prod`: the identification
-  `M_(Δ × Δ') ≃ M_Δ × M_Δ'` is a symplectomorphism for the reduced forms and the product form.
+* {forward}`TauCeti.Toric.mem_ker_facetTorusHom_prod_iff`: the kernel torus of the product.
+* {forward}`TauCeti.Toric.DelzantQuotient.prodHomeomorph_coe_vadd`: equivariance for the residual
+  tori.
+* {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_eq_coprod`,
+  {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_prodHomeomorph_symm`: the reduced moment
+  map of the product is the product of the reduced moment maps.
+* {forward}`TauCeti.Toric.IsDelzant.mpullback_delzantQuotientProdDiffeomorph_prod`: the
+  identification $`M_{\Delta \times \Delta'} \simeq M_{\Delta} \times M_{\Delta}'` is a
+  symplectomorphism for the reduced forms and the product form.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 28–29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -101,9 +113,10 @@ section Lattice
 variable [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [Module ℝ V'] {i : N →+ V}
   {i' : N' →+ V'} {u : ι → N} {u' : ι' → N'}
 
-/-- **The kernel torus of a product.** An angle `θ ∈ (ℝ / pℤ)^(ι ⊕ ι')` lies in the kernel of the
-torus homomorphism of the product normals exactly when its restrictions `θ ∘ inl` and `θ ∘ inr` lie
-in the kernels for the two factors. -/
+/-- *The kernel torus of a product.* An angle
+$`\theta \in (\mathbb{R} / p\mathbb{Z})^{\iota \oplus \iota'}` lies in the kernel of the torus
+homomorphism of the product normals exactly when its restrictions {lean}`θ ∘ Sum.inl` and
+{lean}`θ ∘ Sum.inr` lie in the kernels for the two factors. -/
 theorem mem_ker_facetTorusHom_prod_iff {p : ℝ} {θ : ι ⊕ ι' → AddCircle p} :
     θ ∈ (facetTorusHom (i.prodMap i') (prodNormal u u') p).ker ↔
       θ ∘ .inl ∈ (facetTorusHom i u p).ker ∧ θ ∘ .inr ∈ (facetTorusHom i' u' p).ker := by
@@ -118,12 +131,15 @@ end Lattice
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup V'] [NormedSpace ℝ V']
   {i : N →+ V} {i' : N' →+ V'} {u : ι → N} {u' : ι' → N'} {c : ι → ℝ} {c' : ι' → ℝ}
 
-/-! ### Splitting the coordinates of `ℂ^(ι ⊕ ι')` -/
+/-! ### Splitting the coordinates of $`\mathbb{C}^{\iota \oplus \iota'}` -/
 
 variable (ι ι') in
-/-- The splitting `ℂ^(ι ⊕ ι') ≃ ℂ^ι × ℂ^ι'` of the coordinates of `ℂ^(ι ⊕ ι')`, in the real
-coordinates `z_j = q_j + i p_j` used for the Delzant level: the point `(q, p)` goes to the pair of
-its restrictions `((q ∘ inl, p ∘ inl), (q ∘ inr, p ∘ inr))`. -/
+/-- The splitting
+$`\mathbb{C}^{\iota \oplus \iota'} \simeq \mathbb{C}^{\iota} \times \mathbb{C}^{\iota'}` of the
+coordinates of $`\mathbb{C}^{\iota \oplus \iota'}`, in the real coordinates $`z_j = q_j + i p_j`
+used for the Delzant level: the point $`(q, p)` goes to the pair of its restrictions
+$`((q \circ \operatorname{inl}, p \circ \operatorname{inl}), (q \circ \operatorname{inr}, p \circ \operatorname{inr}))`.
+-/
 def sumCoordEquiv :
     (EuclideanSpace ℝ (ι ⊕ ι') × EuclideanSpace ℝ (ι ⊕ ι')) ≃L[ℝ]
       (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) × (EuclideanSpace ℝ ι' × EuclideanSpace ℝ ι') :=
@@ -164,8 +180,9 @@ theorem sumCoordEquiv_symm_apply_snd (y : (EuclideanSpace ℝ ι × EuclideanSpa
     ((sumCoordEquiv ι ι').symm y).2 j = Sum.elim y.1.2 y.2.2 j := by
   cases j <;> rfl
 
-/-- Splitting the coordinates intertwines the rotation by `θ ∈ (ℝ / 2πℤ)^(ι ⊕ ι')` with the
-rotations by its restrictions `θ ∘ inl` and `θ ∘ inr`. -/
+/-- Splitting the coordinates intertwines the rotation by
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota \oplus \iota'}` with the rotations by its
+restrictions {lean}`θ ∘ Sum.inl` and {lean}`θ ∘ Sum.inr`. -/
 theorem sumCoordEquiv_torusRotation (θ : ι ⊕ ι' → AddCircle (2 * π))
     (x : EuclideanSpace ℝ (ι ⊕ ι') × EuclideanSpace ℝ (ι ⊕ ι')) :
     sumCoordEquiv ι ι' (torusRotation θ x) =
@@ -173,9 +190,10 @@ theorem sumCoordEquiv_torusRotation (θ : ι ⊕ ι' → AddCircle (2 * π))
         torusRotation (θ ∘ .inr) (sumCoordEquiv ι ι' x).2) := by
   ext j <;> simp [torusRotation_apply_fst, torusRotation_apply_snd]
 
-/-- **The standard symplectic form splits along `ι ⊕ ι'`.** The standard symplectic form of
-`ℂ^(ι ⊕ ι')` is the sum of the standard symplectic forms of `ℂ^ι` and `ℂ^ι'` on the two parts of
-the splitting of the coordinates. -/
+/-- *The standard symplectic form splits along $`\iota \oplus \iota'`.* The standard symplectic form
+of $`\mathbb{C}^{\iota \oplus \iota'}` is the sum of the standard symplectic forms of
+$`\mathbb{C}^{\iota}` and $`\mathbb{C}^{\iota'}` on the two parts of the splitting of the
+coordinates. -/
 theorem stdSymplecticForm_sumCoordEquiv
     (x y : EuclideanSpace ℝ (ι ⊕ ι') × EuclideanSpace ℝ (ι ⊕ ι')) :
     stdSymplecticForm x y =
@@ -186,9 +204,9 @@ theorem stdSymplecticForm_sumCoordEquiv
     sumCoordEquiv_apply_snd_snd]
   ring
 
-/-- The standard symplectic form of `ℂ^(ι ⊕ ι')`, as a constant two-form, is the sum of the
-pullbacks of the standard forms of `ℂ^ι` and `ℂ^ι'` along the two parts of the splitting of the
-coordinates. -/
+/-- The standard symplectic form of $`\mathbb{C}^{\iota \oplus \iota'}`, as a constant two-form, is
+the sum of the pullbacks of the standard forms of $`\mathbb{C}^{\iota}` and $`\mathbb{C}^{\iota'}`
+along the two parts of the splitting of the coordinates. -/
 private theorem mpullback_fst_sumCoordEquiv_add_mpullback_snd_sumCoordEquiv :
     SmoothForm.mpullback
         ((ContinuousLinearMap.fst ℝ _ _).comp (sumCoordEquiv ι ι').toContinuousLinearMap)
@@ -210,8 +228,9 @@ private theorem mpullback_fst_sumCoordEquiv_add_mpullback_snd_sumCoordEquiv :
 
 /-! ### The level of a product -/
 
-/-- The moment map of `(ℝ / 2πℤ)^(ι ⊕ ι')` on `ℂ^(ι ⊕ ι')`, for the support constants
-`Sum.elim c c'`, is the sum of the moment maps of the two factors. -/
+/-- The moment map of $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota \oplus \iota'}` on
+$`\mathbb{C}^{\iota \oplus \iota'}`, for the support constants {lean}`Sum.elim c c'`, is the sum of
+the moment maps of the two factors. -/
 theorem delzantMomentMap_sumElim_apply (x : EuclideanSpace ℝ (ι ⊕ ι') × EuclideanSpace ℝ (ι ⊕ ι'))
     (t : ι ⊕ ι' → ℝ) :
     delzantMomentMap (Sum.elim c c') x t =
@@ -219,8 +238,8 @@ theorem delzantMomentMap_sumElim_apply (x : EuclideanSpace ℝ (ι ⊕ ι') × E
         delzantMomentMap c' (sumCoordEquiv ι ι' x).2 (t ∘ .inr) := by
   simp [Fintype.sum_sum_type]
 
-/-- A point of `ℂ^(ι ⊕ ι')` lies on the level of the product presentation exactly when its two
-parts lie on the levels of the factors. -/
+/-- A point of $`\mathbb{C}^{\iota \oplus \iota'}` lies on the level of the product presentation
+exactly when its two parts lie on the levels of the factors. -/
 @[simp]
 theorem mem_delzantLevel_prod_iff {x : EuclideanSpace ℝ (ι ⊕ ι') × EuclideanSpace ℝ (ι ⊕ ι')} :
     x ∈ delzantLevel (i.prodMap i') (prodNormal u u') (Sum.elim c c') ↔
@@ -234,7 +253,7 @@ theorem mem_delzantLevel_prod_iff {x : EuclideanSpace ℝ (ι ⊕ ι') × Euclid
   · simpa using h (Sum.elim 0 t) ⟨by simp, ht⟩
 
 variable (i i' u u' c c') in
-/-- **The level of a product.** Splitting the coordinates identifies the level of the product
+/-- *The level of a product.* Splitting the coordinates identifies the level of the product
 presentation with the product of the levels of the two factors. -/
 def delzantLevelProdHomeomorph :
     delzantLevel (i.prodMap i') (prodNormal u u') (Sum.elim c c') ≃ₜ
@@ -264,8 +283,9 @@ theorem coe_delzantLevelProdHomeomorph_symm (y : delzantLevel i u c × delzantLe
       (sumCoordEquiv ι ι').symm (y.1, y.2) :=
   (rfl)
 
-/-- The identification of the levels intertwines the action of `θ ∈ (ℝ / 2πℤ)^(ι ⊕ ι')` with the
-actions of its restrictions `θ ∘ inl` and `θ ∘ inr` on the two factors. -/
+/-- The identification of the levels intertwines the action of
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota \oplus \iota'}` with the actions of its
+restrictions {lean}`θ ∘ Sum.inl` and {lean}`θ ∘ Sum.inr` on the two factors. -/
 @[simp]
 theorem delzantLevelProdHomeomorph_vadd (θ : ι ⊕ ι' → AddCircle (2 * π))
     (x : delzantLevel (i.prodMap i') (prodNormal u u') (Sum.elim c c')) :
@@ -275,8 +295,8 @@ theorem delzantLevelProdHomeomorph_vadd (θ : ι ⊕ ι' → AddCircle (2 * π))
   ext : 1 <;> refine Subtype.ext ?_ <;>
     simp [sumCoordEquiv_torusRotation]
 
-/-- The inverse identification of the levels sends the actions of `θ` and `θ'` on the factors to
-the action of `Sum.elim θ θ'`. -/
+/-- The inverse identification of the levels sends the actions of {lean}`θ` and {lean}`θ'` on the
+factors to the action of {lean}`Sum.elim θ θ'`. -/
 @[simp]
 theorem delzantLevelProdHomeomorph_symm_vadd (θ : ι → AddCircle (2 * π))
     (θ' : ι' → AddCircle (2 * π)) (y : delzantLevel i u c) (y' : delzantLevel i' u' c') :
@@ -303,10 +323,10 @@ private theorem mk_delzantLevelProdHomeomorph_symm_vadd {θ : ι → AddCircle (
   exact mk_vadd_of_mem_ker hm _
 
 variable (i i' u u' c c') in
-/-- **The Delzant quotient of a product is the product of the Delzant quotients.** The
-identification of the level of the product presentation with the product of the levels descends
-to a homeomorphism `M_(Δ × Δ') ≃ M_Δ × M_Δ'`, sending the class of a point to the pair of classes
-of its two parts. -/
+/-- *The Delzant quotient of a product is the product of the Delzant quotients.* The identification
+of the level of the product presentation with the product of the levels descends to a homeomorphism
+$`M_{\Delta \times \Delta'} \simeq M_{\Delta} \times M_{\Delta}'`, sending the class of a point to
+the pair of classes of its two parts. -/
 def prodHomeomorph : DelzantQuotient (i.prodMap i') (prodNormal u u') (Sum.elim c c') ≃ₜ
     DelzantQuotient i u c × DelzantQuotient i' u' c' where
   toFun := lift (fun x ↦ (mk (delzantLevelProdHomeomorph i i' u u' c c' x).1,
@@ -350,9 +370,10 @@ theorem prodHomeomorph_symm_mk (y : delzantLevel i u c) (y' : delzantLevel i' u'
       mk ((delzantLevelProdHomeomorph i i' u u' c c').symm (y, y')) := by
   rw [Homeomorph.symm_apply_eq, prodHomeomorph_mk, Homeomorph.apply_symm_apply]
 
-/-- **The product homeomorphism is equivariant.** It intertwines the action of the class of
-`θ ∈ (ℝ / 2πℤ)^(ι ⊕ ι')` in the residual torus of the product with the actions of the classes of
-its restrictions `θ ∘ inl` and `θ ∘ inr` in the residual tori of the factors. -/
+/-- *The product homeomorphism is equivariant.* It intertwines the action of the class of
+$`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota \oplus \iota'}` in the residual torus of the
+product with the actions of the classes of its restrictions {lean}`θ ∘ Sum.inl` and
+{lean}`θ ∘ Sum.inr` in the residual tori of the factors. -/
 @[simp]
 theorem prodHomeomorph_coe_vadd (θ : ι ⊕ ι' → AddCircle (2 * π))
     (q : DelzantQuotient (i.prodMap i') (prodNormal u u') (Sum.elim c c')) :
@@ -374,9 +395,9 @@ variable [FiniteDimensional ℝ V] [FiniteDimensional ℝ V']
   (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
   (hβ' : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i' (u' j)))
 
-/-- **The reduced moment map of a product.** Under the product homeomorphism, the reduced moment
-map of `M_(Δ × Δ')` is the pair of the reduced moment maps of `M_Δ` and `M_Δ'`, under the
-identification `V* × V'* ≃ (V × V')*`. -/
+/-- *The reduced moment map of a product.* Under the product homeomorphism, the reduced moment map
+of $`M_{\Delta \times \Delta'}` is the pair of the reduced moment maps of $`M_{\Delta}` and
+$`M_{\Delta}'`, under the identification $`V^* \times V'^* \simeq (V \times V')^*`. -/
 @[simp]
 theorem reducedMomentMap_prodHomeomorph_symm
     (q : DelzantQuotient i u c × DelzantQuotient i' u' c') :
@@ -389,8 +410,9 @@ theorem reducedMomentMap_prodHomeomorph_symm
   rw [prodHomeomorph_symm_mk, reducedMomentMap_mk_eq_iff]
   rintro (j | j) <;> simp [reducedMomentMap_mk_apply]
 
-/-- The reduced moment map of `M_(Δ × Δ')` at `q` is the pair of the reduced moment maps of `M_Δ`
-and `M_Δ'` at the two components of the image of `q` under the product homeomorphism. -/
+/-- The reduced moment map of $`M_{\Delta \times \Delta'}` at {lean}`q` is the pair of the reduced
+moment maps of $`M_{\Delta}` and $`M_{\Delta}'` at the two components of the image of {lean}`q`
+under the product homeomorphism. -/
 theorem reducedMomentMap_eq_coprod
     (q : DelzantQuotient (i.prodMap i') (prodNormal u u') (Sum.elim c c')) :
     reducedMomentMap (i := i.prodMap i') (u := prodNormal u u') (c := Sum.elim c c')
@@ -410,10 +432,11 @@ namespace IsDelzant
 variable [FiniteDimensional ℝ V] [FiniteDimensional ℝ V'] (hΔ : IsDelzant i u c)
   (hΔ' : IsDelzant i' u' c') (hi : IsIntegralLattice i) (hi' : IsIntegralLattice i')
 
-/-- **The level of a product is diffeomorphic to the product of the levels.** For Delzant
-presentations in integral lattices, the identification `delzantLevelProdHomeomorph` of the level
-of the product presentation with the product of the levels is a smooth diffeomorphism, for the
-implicit-function atlases `TauCeti.Toric.IsDelzant.delzantLevelChartedSpace` of the three levels. -/
+/-- *The level of a product is diffeomorphic to the product of the levels.* For Delzant
+presentations in integral lattices, the identification {name}`delzantLevelProdHomeomorph` of the
+level of the product presentation with the product of the levels is a smooth diffeomorphism, for the
+implicit-function atlases {name}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace` of the three
+levels. -/
 def delzantLevelProdDiffeomorph :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := hΔ'.delzantLevelChartedSpace hi'
@@ -470,11 +493,11 @@ theorem coe_delzantLevelProdDiffeomorph_symm :
       (delzantLevelProdHomeomorph i i' u u' c c').symm :=
   (rfl)
 
-/-- **The Delzant quotient of a product is diffeomorphic to the product of the Delzant
-quotients.** For Delzant presentations in integral lattices, the homeomorphism
-`TauCeti.Toric.DelzantQuotient.prodHomeomorph` is a smooth diffeomorphism
-`M_(Δ × Δ') ≃ M_Δ × M_Δ'`, for the quotient manifold atlases
-`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace` of the three Delzant quotients. -/
+/-- *The Delzant quotient of a product is diffeomorphic to the product of the Delzant
+quotients.* For Delzant presentations in integral lattices, the homeomorphism
+{name}`TauCeti.Toric.DelzantQuotient.prodHomeomorph` is a smooth diffeomorphism
+$`M_{\Delta \times \Delta'} \simeq M_{\Delta} \times M_{\Delta}'`, for the quotient manifold atlases
+{name}`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace` of the three Delzant quotients. -/
 def delzantQuotientProdDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔ'.delzantQuotientChartedSpace hi'
@@ -537,10 +560,11 @@ theorem coe_delzantQuotientProdDiffeomorph_symm :
 
 /-! ### The symplectic forms -/
 
-/-- **The level of a product carries the product of the restricted forms.** The diffeomorphism
-`delzantLevelProdDiffeomorph` of the level of the product presentation onto the product of the
-levels pulls the product of the restrictions of the standard symplectic forms of `ℂ^ι` and `ℂ^ι'`
-back to the restriction of the standard symplectic form of `ℂ^(ι ⊕ ι')`. -/
+/-- *The level of a product carries the product of the restricted forms.* The diffeomorphism
+{name}`delzantLevelProdDiffeomorph` of the level of the product presentation onto the product of the
+levels pulls the product of the restrictions of the standard symplectic forms of
+$`\mathbb{C}^{\iota}` and $`\mathbb{C}^{\iota'}` back to the restriction of the standard symplectic
+form of $`\mathbb{C}^{\iota \oplus \iota'}`. -/
 theorem mpullback_delzantLevelProdDiffeomorph_prod :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := hΔ'.delzantLevelChartedSpace hi'
@@ -590,10 +614,12 @@ theorem mpullback_delzantLevelProdDiffeomorph_prod :
       (funext fun x ↦ coe_delzantLevelProdHomeomorph_snd x),
     ← map_add, mpullback_fst_sumCoordEquiv_add_mpullback_snd_sumCoordEquiv]
 
-/-- **The Delzant quotient of a product is the symplectic product of the Delzant quotients.** The
-diffeomorphism `M_(Δ × Δ') ≃ M_Δ × M_Δ'` of `delzantQuotientProdDiffeomorph` pulls the product
-form `ω_Δ ⊕ ω_Δ'` of the symplectic forms of the two Delzant quotients back to the symplectic form
-`ω_(Δ × Δ')` of the Delzant quotient of the product presentation. -/
+/-- *The Delzant quotient of a product is the symplectic product of the Delzant quotients.* The
+diffeomorphism $`M_{\Delta \times \Delta'} \simeq M_{\Delta} \times M_{\Delta}'` of
+{name}`delzantQuotientProdDiffeomorph` pulls the product form
+$`\omega_{\Delta} \oplus \omega_{\Delta}'` of the symplectic forms of the two Delzant quotients back
+to the symplectic form $`\omega_{\Delta \times \Delta'}` of the Delzant quotient of the product
+presentation. -/
 theorem mpullback_delzantQuotientProdDiffeomorph_prod :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔ'.delzantQuotientChartedSpace hi'
@@ -636,8 +662,9 @@ theorem mpullback_delzantQuotientProdDiffeomorph_prod :
     hΔ'.mpullback_delzantQuotientMk_delzantQuotientSymplecticForm hi',
     hΔ.mpullback_delzantLevelProdDiffeomorph_prod hΔ' hi hi']
 
-/-- The inverse diffeomorphism `M_Δ × M_Δ' ≃ M_(Δ × Δ')` pulls the symplectic form of the Delzant
-quotient of the product presentation back to the product form `ω_Δ ⊕ ω_Δ'`. -/
+/-- The inverse diffeomorphism $`M_{\Delta} \times M_{\Delta}' \simeq M_{\Delta \times \Delta'}`
+pulls the symplectic form of the Delzant quotient of the product presentation back to the product
+form $`\omega_{\Delta} \oplus \omega_{\Delta}'`. -/
 theorem mpullback_delzantQuotientProdDiffeomorph_symm_delzantQuotientSymplecticForm :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔ'.delzantQuotientChartedSpace hi'

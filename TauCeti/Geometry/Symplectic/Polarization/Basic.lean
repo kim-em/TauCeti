@@ -8,45 +8,48 @@ module
 public import TauCeti.Geometry.Manifold.Distribution.Diffeomorph
 public import TauCeti.Geometry.Symplectic.Lagrangian.Constructions
 public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real polarizations
 
-A **real polarization** of a symplectic manifold `(M, σ)` is a smooth distribution `P ⊆ TM`
-which is Lagrangian in every tangent space, `P_x^σ = P_x`, and involutive: the Lie bracket of two
-local vector fields tangent to `P` is again tangent to `P`. By the Frobenius theorem it is the
-tangent distribution of a foliation of `M` by Lagrangian submanifolds. Real polarizations are the
-choice of "half of the variables" of geometric quantization: the polarized sections of a
-prequantum line are those that are covariantly constant along `P`, and the observables that can be
-quantized on them are those whose Hamiltonian flows preserve `P`
-(`TauCeti.Geometry.Symplectic.Polarization.Observable`).
+A *real polarization* of a symplectic manifold $`(M, \sigma)` is a smooth distribution
+$`P \subseteq TM` which is Lagrangian in every tangent space, $`P_x^{\sigma} = P_x`, and involutive:
+the Lie bracket of two local vector fields tangent to $`P` is again tangent to $`P`. By the
+Frobenius theorem it is the tangent distribution of a foliation of $`M` by Lagrangian submanifolds.
+Real polarizations are the choice of "half of the variables" of geometric quantization: the
+polarized sections of a prequantum line are those that are covariantly constant along $`P`, and the
+observables that can be quantized on them are those whose Hamiltonian flows preserve $`P`
+({module -checked}`TauCeti.Geometry.Symplectic.Polarization.Observable`).
 
-The distribution is recorded, as in `TauCeti.IsContMDiffDistribution`, as a family of subspaces
-`P : Π x, Submodule ℝ (T_x M)`, and the three conditions are bundled in the predicate
-`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization`.
+The distribution is recorded, as in {name}`TauCeti.IsContMDiffDistribution`, as a family of
+subspaces $`P : \prod_{x} \operatorname{Submodule}_{\mathbb{R}}(T_x M)`, and the three conditions
+are bundled in the predicate {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization`.
 
 ## Main definitions
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization hσ P`: `P` is a real polarization of
-  the nondegenerate two-form `σ`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization` applied to hσ and $`P`: $`P`
+  is a real polarization of the nondegenerate two-form $`\sigma`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.two_mul_finrank`: a real polarization
-  has half the rank of the tangent bundle.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.eval₂_eq_zero`: `σ` vanishes on pairs of
-  vectors of `P`.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.comap_mfderiv`: the pullback of a real
-  polarization by a symplectomorphism is a real polarization.
-* `TauCeti.SymplecticForm.isRealPolarization_const`: on a finite-dimensional symplectic vector
-  space, a Lagrangian subspace taken at every point is a real polarization of the constant form.
-  For `ℝ²` with `ω = dq ∧ dp` and the line of the `p`-axis this is the vertical polarization of
-  `T*ℝ`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.two_mul_finrank`: a real
+  polarization has half the rank of the tangent bundle.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.eval₂_eq_zero`: $`\sigma`
+  vanishes on pairs of vectors of $`P`.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.IsRealPolarization.comap_mfderiv`: the pullback of
+  a real polarization by a symplectomorphism is a real polarization.
+* {forward}`TauCeti.SymplecticForm.isRealPolarization_const`: on a finite-dimensional symplectic
+  vector space, a Lagrangian subspace taken at every point is a real polarization of the constant
+  form. For $`\mathbb{R}^2` with $`\omega = dq \land dp` and the line of the $`p`-axis this is the
+  vertical polarization of $`T\cdot\mathbb{R}`.
 
 ## References
 
-* M. Schottenloher, *Geometric Quantization*, lecture notes, version 15.6, Definition 9.8.
-* N. M. J. Woodhouse, *Geometric Quantization*, 2nd ed., Oxford, 1992, Section 5.4.
+* M. Schottenloher, _Geometric Quantization_, lecture notes, version 15.6, Definition 9.8.
+* N. M. J. Woodhouse, _Geometric Quantization_, 2nd ed., Oxford, 1992, Section 5.4.
 -/
 
 public section
@@ -64,8 +67,8 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M] [IsManifold I ∞ M]
   {σ : SmoothTwoForm I M} (hσ : σ.IsNondegenerate)
 
-/-- A **real polarization** of a nondegenerate two-form `σ` is a smooth distribution `P` of
-constant rank which is Lagrangian for `σ` at every point and involutive. -/
+/-- A *real polarization* of a nondegenerate two-form {lean}`σ` is a smooth distribution {lean}`P`
+of constant rank which is Lagrangian for {lean}`σ` at every point and involutive. -/
 structure IsRealPolarization (P : Π x : M, Submodule ℝ (TangentSpace I x)) : Prop where
   /-- Each fibre of a real polarization is a Lagrangian subspace of the tangent space. -/
   isLagrangian (x : M) : (hσ.symplecticFormAt x).IsLagrangian (P x)
@@ -79,7 +82,7 @@ namespace IsRealPolarization
 variable {hσ} {P : Π x : M, Submodule ℝ (TangentSpace I x)} (hP : hσ.IsRealPolarization P)
 include hP
 
-/-- `σ` vanishes on pairs of vectors of a real polarization. -/
+/-- {lean}`σ` vanishes on pairs of vectors of a real polarization. -/
 theorem eval₂_eq_zero {x : M} {v w : TangentSpace I x} (hv : v ∈ P x) (hw : w ∈ P x) :
     SmoothBundleForm.eval₂ σ x v w = 0 := by
   rw [← symplecticFormAt_apply hσ]
@@ -89,7 +92,7 @@ theorem eval₂_eq_zero {x : M} {v w : TangentSpace I x} (hv : v ∈ P x) (hw : 
 theorem isCoisotropic (x : M) : (hσ.symplecticFormAt x).IsCoisotropic (P x) :=
   (hP.isLagrangian x).isCoisotropic
 
-/-- A real polarization has half the rank of the tangent bundle: `2 dim P_x = dim M`. -/
+/-- A real polarization has half the rank of the tangent bundle: $`2 \dim P_x = \dim M`. -/
 theorem two_mul_finrank [FiniteDimensional ℝ E] (x : M) :
     2 * finrank ℝ (P x) = finrank ℝ E :=
   (hP.isLagrangian x).two_mul_finrank
@@ -113,9 +116,10 @@ variable {E₂ H₂ M₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E�
   {I₂ : ModelWithCorners ℝ E₂ H₂} [TopologicalSpace M₂] [ChartedSpace H₂ M₂] [IsManifold I₂ ∞ M₂]
   {σ₂ : SmoothTwoForm I₂ M₂} {hσ₂ : σ₂.IsNondegenerate}
 
-/-- **Pullback of a real polarization by a symplectomorphism.** If a diffeomorphism `ψ` pulls `σ₂`
-back to `σ` and `P₂` is a real polarization of `σ₂`, then the pulled-back distribution
-`x ↦ dψ_x⁻¹(P₂ (ψ x))` is a real polarization of `σ`. -/
+/-- *Pullback of a real polarization by a symplectomorphism.* If a diffeomorphism {lean}`ψ` pulls
+{lean}`σ₂` back to {lean}`σ` and {lean}`P₂` is a real polarization of {lean}`σ₂`, then the
+pulled-back distribution $`x \mapsto d\psi_x^{-1}(P_2(\psi(x)))` is a real polarization of
+{lean}`σ`. -/
 theorem IsRealPolarization.comap_mfderiv [CompleteSpace E] [CompleteSpace E₂]
     {P₂ : Π y : M₂, Submodule ℝ (TangentSpace I₂ y)} (hP₂ : hσ₂.IsRealPolarization P₂)
     (ψ : M ≃ₘ⟮I, I₂⟯ M₂) (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ₂ = σ) :
@@ -148,9 +152,9 @@ namespace SymplecticForm
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimensional ℝ V]
 
-/-- **The linear model of a real polarization.** On a finite-dimensional symplectic vector space
-`(V, ω₀)`, a Lagrangian subspace `L`, taken at every point, is a real polarization of the constant
-symplectic form. -/
+/-- *The linear model of a real polarization.* On a finite-dimensional symplectic vector space
+$`(V, \omega_0)`, a Lagrangian subspace {lean}`L`, taken at every point, is a real polarization of
+the constant symplectic form. -/
 theorem isRealPolarization_const {ω₀ : SymplecticForm V} {L : Submodule ℝ V}
     (hL : ω₀.IsLagrangian L) :
     (isNondegenerate_constSmooth ω₀).IsRealPolarization (fun _ : V ↦ L) where

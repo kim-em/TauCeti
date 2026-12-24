@@ -9,37 +9,41 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.Over
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Product.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Product
 public import Mathlib.AlgebraicGeometry.PullbackCarrier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of toric fan schemes
 
-The scheme of a product fan has a canonical morphism to the fibre product of the two factor
-schemes over `Spec ℂ`. On the chart indexed by a pair of cones, this morphism is the affine
-product isomorphism followed by the product of the two chart inclusions. Thus the global
+The scheme of a product fan has a canonical morphism to the fibre product of the two factor schemes
+over $`\operatorname{Spec} \mathbb{C}`. On the chart indexed by a pair of cones, this morphism is
+the affine product isomorphism followed by the product of the two chart inclusions. Thus the global
 comparison is locally the standard tensor-product comparison for affine toric schemes.
 
 This is the local compatibility needed to identify the product-fan scheme with the fibre product
 globally: the product charts cover the source, while the corresponding fibre products of affine
 charts cover the target.
 
-The comparison is natural for toric maps: the toric map of a pairing of fan morphisms into a
-product fan corresponds to the pairing of their toric maps, and the toric map of a componentwise
-product of fan morphisms corresponds to the fibre product over `Spec ℂ` of their toric maps.
+The comparison is natural for toric maps: the toric map of a pairing of fan morphisms into a product
+fan corresponds to the pairing of their toric maps, and the toric map of a componentwise product of
+fan morphisms corresponds to the fibre product over $`\operatorname{Spec} \mathbb{C}` of their toric
+maps.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.algebraicProdComparison`: the canonical morphism from the product-fan
+* {forward}`TauCeti.Toric.Fan.algebraicProdComparison`: the canonical morphism from the product-fan
   scheme to the fibre product of the factor schemes.
-* `TauCeti.Toric.Fan.affineToricChartι_comp_algebraicProdComparison`: the comparison's formula
-  on every product affine chart.
-* `TauCeti.Toric.FanHom.algebraicMap_prod_comp_algebraicProdComparison` and
-  `TauCeti.Toric.FanHom.algebraicMap_prodMap_comp_algebraicProdComparison`: naturality of the
-  comparison for pairings and componentwise products of fan morphisms.
+* {forward}`TauCeti.Toric.Fan.affineToricChartι_comp_algebraicProdComparison`: the comparison's
+  formula on every product affine chart.
+* {forward}`TauCeti.Toric.FanHom.algebraicMap_prod_comp_algebraicProdComparison` and
+  {forward}`TauCeti.Toric.FanHom.algebraicMap_prodMap_comp_algebraicProdComparison`: naturality of
+  the comparison for pairings and componentwise products of fan morphisms.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -102,8 +106,8 @@ namespace Fan
 
 variable (Phi : Fan i) (Psi : Fan i')
 
-/-- The scheme of a product fan maps canonically to the fibre product of the two fan schemes
-over `Spec ℂ`, through the algebraic maps induced by the fan projections. -/
+/-- The scheme of a product fan maps canonically to the fibre product of the two fan schemes over
+$`\operatorname{Spec} \mathbb{C}`, through the algebraic maps induced by the fan projections. -/
 noncomputable def algebraicProdComparison :
     (Phi.prod Psi).algebraicRealization ⟶
       pullback Phi.algebraicRealizationStructureMap Psi.algebraicRealizationStructureMap :=
@@ -272,8 +276,8 @@ theorem algebraicMap_prod_comp_algebraicProdComparison (f : FanHom Omega Phi)
     simp only [Category.assoc, Fan.algebraicProdComparison_fst, Fan.algebraicProdComparison_snd,
       pullback.lift_fst, pullback.lift_snd, ← algebraicMap_comp, fst_comp_prod, snd_comp_prod]
 
-/-- The toric map of a componentwise product of fan morphisms is, through the comparisons with
-the fibre products, the fibre product of the two toric maps over `Spec ℂ`. -/
+/-- The toric map of a componentwise product of fan morphisms is, through the comparisons with the
+fibre products, the fibre product of the two toric maps over $`\operatorname{Spec} \mathbb{C}`. -/
 @[reassoc (attr := simp)]
 theorem algebraicMap_prodMap_comp_algebraicProdComparison (f : FanHom Phi Phi₁)
     (g : FanHom Psi Psi₁) :

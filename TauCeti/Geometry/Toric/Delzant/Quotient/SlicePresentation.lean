@@ -11,67 +11,77 @@ public import TauCeti.Geometry.Manifold.GroupAction.Slice.Cover
 public import TauCeti.Geometry.Symplectic.Manifold.SliceChart
 public import TauCeti.Geometry.Toric.Delzant.Quotient.Symplectic
 public import TauCeti.Topology.CategoryTheory.ActionGroupoid.Slice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic slice presentation of the quotient of a simple polytope
 
-Let `i : N →+ V` be an integral lattice and `(u, c)` a simple facet presentation of a polytope
-`Δ`, whose real normals span `V`. The kernel torus `N_Δ ⊆ (ℝ / 2πℤ)^ι` acts on the level
-`Z ⊆ ℂ^ι` of Delzant's construction properly and locally freely, with finite stabilizers that need
-not be trivial, so the Delzant quotient `M_Δ = Z / N_Δ` (`TauCeti.Toric.DelzantQuotient i u c`)
-is in general an orbifold rather than a manifold. Single orbifold charts at each point of `M_Δ`
-are `TauCeti.Toric.exists_slice_isSymplectic_mpullback`. This file glues all of them at once:
-it presents `M_Δ` by a proper étale Lie groupoid built from slices, and puts on that groupoid the
-restriction of the standard symplectic form `ω` of `ℂ^ι` as an invariant symplectic form.
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice and $`(u, c)` a
+simple facet presentation of a polytope $`\Delta`, whose real normals span $`V`. The kernel torus
+$`N_{\Delta} \subseteq (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acts on the level
+$`Z \subseteq \mathbb{C}^{\iota}` of Delzant's construction properly and locally freely, with finite
+stabilizers that need not be trivial, so the Delzant quotient $`M_{\Delta} = Z / N_{\Delta}`
+({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u` and $`c`) is in general an orbifold rather than
+a manifold. Single orbifold charts at each point of $`M_{\Delta}` are
+{name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.Orbifold")}`TauCeti.Toric.exists_slice_isSymplectic_mpullback`.
+This file glues all of them at once: it presents $`M_{\Delta}` by a proper étale Lie groupoid built
+from slices, and puts on that groupoid the restriction of the standard symplectic form $`\omega` of
+$`\mathbb{C}^{\iota}` as an invariant symplectic form.
 
-For a map `s : X → Z` whose slice map `(g, x) ↦ g • s x` is a local diffeomorphism
-`N_Δ × X → Z`, the pullback of the action groupoid `N_Δ ⋉ Z` along `s` has the points of `X` as
-objects and the elements `g ∈ N_Δ` with `g • s x = s y` as arrows from `x` to `y`. Every element
-of `N_Δ` carrying one slice point to another is kept, including those that act trivially on the
-slices, so the isotropy groups are the full stabilizers in `N_Δ`.
+For a map $`s : X \to Z` whose slice map $`(g, x) \mapsto g \cdot s x` is a local diffeomorphism
+$`N_{\Delta} \times X \to Z`, the pullback of the action groupoid $`N_{\Delta} \ltimes Z` along $`s`
+has the points of $`X` as objects and the elements $`g \in N_{\Delta}` with $`g \cdot s x = s y` as
+arrows from $`x` to $`y`. Every element of $`N_{\Delta}` carrying one slice point to another is
+kept, including those that act trivially on the slices, so the isotropy groups are the full
+stabilizers in $`N_{\Delta}`.
 
-* **Slices exist.** Countably many slices `s : Σ z : S, U z → Z`, modelled on the model space
-  `ProperSMul.QuotientModelSpace (kernelTorusLieAlgebra i u) _`, the space `ℝ^(dim Z - dim N_Δ)`
-  of the orbifold charts of `M_Δ`, sweep out `Z`: their slice
-  map is a local diffeomorphism and every orbit meets their image
-  (`TauCeti.Toric.exists_isLocalDiffeomorph_smul_sigma_delzantLevel`), because the kernel torus
-  acts locally freely (`TauCeti.Toric.isotropy_fundamental_kernelTorus_eq_bot`).
-* **The coarse space is `M_Δ`.** For slices meeting every orbit, the map sending the isomorphism
-  class of `x` to the class of `s x` in `M_Δ` is a homeomorphism from the coarse space of the
-  pullback groupoid onto the Delzant quotient
-  (`TauCeti.Toric.exists_homeomorph_isomorphismClasses_delzantQuotient`).
-* **The symplectic form.** The restriction `ω_Z` of `ω` to `Z` is invariant under `N_Δ` and its
-  null directions are the orbit directions. So for every slice family `s`, the form `s^* ω_Z` is an
-  invariant form of the pullback groupoid
-  (`TauCeti.Toric.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`) and a symplectic form
-  on `X` (`TauCeti.Toric.isSymplectic_mpullback_of_isLocalDiffeomorph_smul`).
+* *Slices exist.* Countably many slices $`s : \Sigma z : S, U z \to Z`, modelled on the model space
+  {name}`ProperSMul.QuotientModelSpace` of the kernel torus Lie algebra
+  {name (full := TauCeti.Toric.kernelTorusLieAlgebra)}`kernelTorusLieAlgebra`, the space
+  $`\mathbb{R}^{\dim Z - \dim N_{\Delta}}` of the orbifold charts of $`M_{\Delta}`, sweep out $`Z`:
+  their slice map is a local diffeomorphism and every orbit meets their image
+  ({forward}`TauCeti.Toric.exists_isLocalDiffeomorph_smul_sigma_delzantLevel`), because the kernel
+  torus acts locally freely ({name}`TauCeti.Toric.isotropy_fundamental_kernelTorus_eq_bot`).
+* *The coarse space is $`M_{\Delta}`.* For slices meeting every orbit, the map sending the
+  isomorphism class of $`x` to the class of $`s(x)` in $`M_{\Delta}` is a homeomorphism from the
+  coarse space of the pullback groupoid onto the Delzant quotient
+  ({forward}`TauCeti.Toric.exists_homeomorph_isomorphismClasses_delzantQuotient`).
+* *The symplectic form.* The restriction $`\omega_Z` of $`\omega` to $`Z` is invariant under
+  $`N_{\Delta}` and its null directions are the orbit directions. So for every slice family $`s`,
+  the form $`s^* \omega_Z` is an invariant form of the pullback groupoid
+  ({forward}`TauCeti.Toric.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`) and a
+  symplectic form on $`X`
+  ({forward}`TauCeti.Toric.isSymplectic_mpullback_of_isLocalDiffeomorph_smul`).
 
-Together: the pullback groupoid is a proper étale Lie groupoid presenting `M_Δ` and carrying the
-invariant symplectic form `s^* ω_Z` (`TauCeti.Toric.exists_isProperEtaleGroupoid_slice`). For a
-rational simple polytope with positive integer labels `m j` on its facets, the labeled presentation
-`(m j • u j, m j * c j)` is again simple and spanning
-(`TauCeti.Toric.IsRationalSimple.linearIndepOn_real_activeSet_nsmul`,
-`TauCeti.Toric.surjective_linearCombination_real_nsmul_iff`), so these results apply to it, and
-present Lerman–Tolman's symplectic toric orbifold with all of its finite isotropy.
+Together: the pullback groupoid is a proper étale Lie groupoid presenting $`M_{\Delta}` and carrying
+the invariant symplectic form $`s^* \omega_Z`
+({forward}`TauCeti.Toric.exists_isProperEtaleGroupoid_slice`). For a rational simple polytope with
+positive integer labels $`m(j)` on its facets, the labeled presentation
+$`(m(j) \cdot u(j), m(j) \cdot c(j))` is again simple and spanning
+({name}`TauCeti.Toric.IsRationalSimple.linearIndepOn_real_activeSet_nsmul`,
+{name}`TauCeti.Toric.surjective_linearCombination_real_nsmul_iff`), so these results apply to it,
+and present Lerman–Tolman's symplectic toric orbifold with all of its finite isotropy.
 
 ## Main results
 
-* `TauCeti.Toric.exists_isLocalDiffeomorph_smul_sigma_delzantLevel`: countably many slices sweep
-  out the level.
-* `TauCeti.Toric.exists_homeomorph_isomorphismClasses_delzantQuotient`: the coarse space of the
-  slice presentation is the Delzant quotient.
-* `TauCeti.Toric.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`,
-  `TauCeti.Toric.isSymplectic_mpullback_of_isLocalDiffeomorph_smul`: the restricted form is an
-  invariant symplectic form on the slice presentation.
-* `TauCeti.Toric.exists_isProperEtaleGroupoid_slice`: the Delzant quotient of a simple presentation
-  is presented by a proper étale Lie groupoid with an invariant symplectic form.
+* {forward}`TauCeti.Toric.exists_isLocalDiffeomorph_smul_sigma_delzantLevel`: countably many slices
+  sweep out the level.
+* {forward}`TauCeti.Toric.exists_homeomorph_isomorphismClasses_delzantQuotient`: the coarse space of
+  the slice presentation is the Delzant quotient.
+* {forward}`TauCeti.Toric.mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul`,
+  {forward}`TauCeti.Toric.isSymplectic_mpullback_of_isLocalDiffeomorph_smul`: the restricted form is
+  an invariant symplectic form on the slice presentation.
+* {forward}`TauCeti.Toric.exists_isProperEtaleGroupoid_slice`: the Delzant quotient of a simple
+  presentation is presented by a proper étale Lie groupoid with an invariant symplectic form.
 
 ## References
 
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, arXiv:dg-ga/9511008, Sections 2
   and 9.
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2 (the étale groupoid of a
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2 (the étale groupoid of a
   locally free proper action, built from slices).
 -/
 
@@ -95,11 +105,12 @@ variable {ι : Type u} {N V : Type*} [Fintype ι] [AddCommGroup N] [NormedAddCom
 
 /-! ### The coarse space -/
 
-/-- **The coarse space of the slice presentation is the Delzant quotient.** Let `s : X → Z` be a
-map into the level whose slice map `(g, x) ↦ g • s x` is a local homeomorphism `N_Δ × X → Z` and
-whose image meets every orbit of the kernel torus. Then the coarse space of the pullback of the
-action groupoid `N_Δ ⋉ Z` along `s`, its space of isomorphism classes, is homeomorphic to the
-Delzant quotient, by the homeomorphism sending the class of `x` to the class of `s x`. -/
+/-- *The coarse space of the slice presentation is the Delzant quotient.* Let $`s : X \to Z` be a
+map into the level whose slice map $`(g, x) \mapsto g \cdot s x` is a local homeomorphism
+$`N_{\Delta} \times X \to Z` and whose image meets every orbit of the kernel torus. Then the coarse
+space of the pullback of the action groupoid $`N_{\Delta} \ltimes Z` along {lean}`s`, its space of
+isomorphism classes, is homeomorphic to the Delzant quotient, by the homeomorphism sending the class
+of $`x` to the class of $`s(x)`. -/
 theorem exists_homeomorph_isomorphismClasses_delzantQuotient {X : Type u} [TopologicalSpace X]
     {s : X → delzantLevel i u c}
     (hs : IsLocalHomeomorph fun p : kernelTorus i u × X ↦ p.1 • s p.2)
@@ -125,11 +136,12 @@ variable (hΔ : ∀ y ∈ facetPolyhedron i u c,
 
 /-! ### Slices of the level -/
 
-/-- **Countably many slices sweep out the level** of a simple presentation. There are a countable
-set `S` of points of the level `Z`, open sets `U z` of `ℝ^(dim Z - dim N_Δ)` and
-a map `s` from the disjoint union `Σ z : S, U z` to `Z` such that the slice map
-`(g, x) ↦ g • s x` is a smooth local diffeomorphism `N_Δ × (Σ z : S, U z) → Z` and every point of
-`Z` is `g • s x` for some `g` in the kernel torus `N_Δ` and some `x`. -/
+/-- *Countably many slices sweep out the level* of a simple presentation. There are a countable set
+$`S` of points of the level $`Z`, open sets $`U(z)` of $`\mathbb{R}^{\dim Z - \dim N_{\Delta}}` and
+a map $`s` from the disjoint union $`\Sigma z : S, U z` to $`Z` such that the slice map
+$`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism
+$`N_{\Delta} \times (\Sigma z : S, U z) \to Z` and every point of $`Z` is $`g \cdot s x` for some
+$`g` in the kernel torus $`N_{\Delta}` and some $`x`. -/
 theorem exists_isLocalDiffeomorph_smul_sigma_delzantLevel :
     letI := delzantLevelChartedSpace hΔ hβ
     letI := (kernelTorusData i u hi).chartedSpace
@@ -174,12 +186,13 @@ variable {EX HX X : Type*} [NormedAddCommGroup EX] [NormedSpace ℝ EX] [Topolog
   {J : ModelWithCorners ℝ EX HX} [TopologicalSpace X] [ChartedSpace HX X] [IsManifold J ∞ X]
   {s : X → delzantLevel i u c}
 
-/-- **The restricted form is an invariant form of the slice presentation.** Let `s : X → Z` be a
-map into the level whose slice map `(g, x) ↦ g • s x` is a smooth local diffeomorphism
-`N_Δ × X → Z`, and give the total arrows of the pullback of `N_Δ ⋉ Z` along `s` the charts of `X`
-pulled back along the source. Then the restriction `ω_Z` of the standard symplectic form `ω` of
-`ℂ^ι` to the level, pulled back to `X` along `s`, is an invariant form of this presentation: its
-pullbacks along the source and the target of the arrows agree. -/
+/-- *The restricted form is an invariant form of the slice presentation.* Let $`s : X \to Z` be a
+map into the level whose slice map $`(g, x) \mapsto g \cdot s x` is a smooth local diffeomorphism
+$`N_{\Delta} \times X \to Z`, and give the total arrows of the pullback of $`N_{\Delta} \ltimes Z`
+along {lean}`s` the charts of {lean}`X` pulled back along the source. Then the restriction
+$`\omega_Z` of the standard symplectic form $`\omega` of $`\mathbb{C}^{\iota}` to the level, pulled
+back to {lean}`X` along {lean}`s`, is an invariant form of this presentation: its pullbacks along
+the source and the target of the arrows agree. -/
 theorem mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul :
     letI := delzantLevelChartedSpace hΔ hβ
     letI := (kernelTorusData i u hi).chartedSpace
@@ -228,10 +241,11 @@ theorem mpullback_mem_invariantForms_of_isLocalDiffeomorph_smul :
     (mpullback_smul_mpullback_coe_delzantLevel hΔ hβ hi) hvert
   rwa [SmoothForm.mpullback_mpullback] at key
 
-/-- **The restricted form is symplectic on the slices.** Let `s : X → Z` be a map from a
-boundaryless manifold into the level whose slice map `(g, x) ↦ g • s x` is a smooth local
-diffeomorphism `N_Δ × X → Z`. Then the restriction `ω_Z` of the standard symplectic form `ω` of
-`ℂ^ι` to the level, pulled back to `X` along `s`, is a symplectic form on `X`. -/
+/-- *The restricted form is symplectic on the slices.* Let $`s : X \to Z` be a map from a
+boundaryless manifold into the level whose slice map $`(g, x) \mapsto g \cdot s x` is a smooth local
+diffeomorphism $`N_{\Delta} \times X \to Z`. Then the restriction $`\omega_Z` of the standard
+symplectic form $`\omega` of $`\mathbb{C}^{\iota}` to the level, pulled back to {lean}`X` along
+{lean}`s`, is a symplectic form on {lean}`X`. -/
 theorem isSymplectic_mpullback_of_isLocalDiffeomorph_smul [CompleteSpace EX]
     [BoundarylessManifold J X] :
     letI := delzantLevelChartedSpace hΔ hβ
@@ -263,22 +277,24 @@ end Form
 
 /-! ### The slice presentation of the Delzant quotient -/
 
-/-- **The Delzant quotient of a simple presentation is presented as a symplectic orbifold.** Let
-`(u, c)` be a simple presentation in an integral lattice whose real normals span `V`. There are
-countably many slices `s : Σ z : S, U z → Z` of the level, modelled on `ℝ^(dim Z - dim N_Δ)`,
-whose slice map `(g, x) ↦ g • s x` is a smooth local diffeomorphism `N_Δ × (Σ z : S, U z) → Z`, such
-that the pullback of the action groupoid `N_Δ ⋉ Z` along `s`, with the charts of the objects pulled
-back to its arrows along the source,
+/-- *The Delzant quotient of a simple presentation is presented as a symplectic orbifold.* Let
+$`(u, c)` be a simple presentation in an integral lattice whose real normals span {lean}`V`. There
+are countably many slices $`s : \Sigma z : S, U z \to Z` of the level, modelled on
+$`\mathbb{R}^{\dim Z - \dim N_{\Delta}}`, whose slice map $`(g, x) \mapsto g \cdot s x` is a smooth
+local diffeomorphism $`N_{\Delta} \times (\Sigma z : S, U z) \to Z`, such that the pullback of the
+action groupoid $`N_{\Delta} \ltimes Z` along $`s`, with the charts of the objects pulled back to
+its arrows along the source,
 
 * is a proper étale Lie groupoid;
-* has coarse space homeomorphic to the Delzant quotient, by the map sending the class of `x` to
-  the class of `s x`;
-* carries the pullback `s^* ω_Z` along `s` of the restriction `ω_Z` of the standard symplectic
-  form `ω` of `ℂ^ι` to the level as an invariant form;
-* and `s^* ω_Z` is a symplectic form on the space of objects.
+* has coarse space homeomorphic to the Delzant quotient, by the map sending the class of $`x` to
+  the class of $`s(x)`;
+* carries the pullback $`s^* \omega_Z` along $`s` of the restriction $`\omega_Z` of the standard
+  symplectic form $`\omega` of $`\mathbb{C}^{\iota}` to the level as an invariant form;
+* and $`s^* \omega_Z` is a symplectic form on the space of objects.
 
-Its arrows from `x` to `y` are all the elements `g` of the kernel torus with `g • s x = s y`, so its
-isotropy groups are the finite stabilizers of the points of the level. -/
+Its arrows from $`x` to $`y` are all the elements $`g` of the kernel torus with
+$`g \cdot s x = s y`, so its isotropy groups are the finite stabilizers of the points of the level.
+-/
 theorem exists_isProperEtaleGroupoid_slice :
     letI := delzantLevelChartedSpace hΔ hβ
     letI := (kernelTorusData i u hi).chartedSpace

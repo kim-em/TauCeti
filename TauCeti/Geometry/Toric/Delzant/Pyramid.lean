@@ -13,81 +13,92 @@ public import TauCeti.Geometry.Toric.Delzant.Edge
 import Mathlib.MeasureTheory.Measure.Lebesgue.EqHaar
 import TauCeti.Analysis.Convex.Topology
 import TauCeti.MeasureTheory.Measure.Lebesgue.Cone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pyramid decompositions of polytopes
 
-Let `Δ = {x | c j ≤ ⟨x, u j⟩ for every j}` be a bounded polyhedron, for instance a Delzant
-polytope, and `x₀` an interior point of `Δ`, lying strictly inside every constraint, so that
-`d j = ⟨x₀, u j⟩ - c j > 0` for every `j`. The *pyramid* over the facet
-`F j = {x ∈ Δ | ⟨x, u j⟩ = c j}` with apex `x₀` is the union of the segments from `x₀` to the points
-of `F j`, Mathlib's `convexJoin ℝ {x₀} (F j)`. This file cuts `Δ` into these pyramids and computes
-their volumes in every rank. This is the pyramid formula for the volume of a polytope, which
-reduces the volume of a polytope to the volumes of its facets, and from which the volume of a
+Let $`\Delta = \{x \mid c j \le \langle x, u j\rangle \text{ for every } j\}` be a bounded
+polyhedron, for instance a Delzant polytope, and $`x_0` an interior point of $`\Delta`, lying
+strictly inside every constraint, so that $`d j = \langle x_0, u j\rangle - c j > 0` for every $`j`.
+The _pyramid_ over the facet $`F j = \{x \in \Delta \mid \langle x, u j\rangle = c j\}` with apex
+$`x_0` is the union of the segments from $`x_0` to the points of $`F j`, Mathlib's
+$`\operatorname{convexJoin}(\mathbb{R}, \{x_0\}, F j)`. This file cuts $`\Delta` into these pyramids
+and computes their volumes in every rank. This is the pyramid formula for the volume of a polytope,
+which reduces the volume of a polytope to the volumes of its facets, and from which the volume of a
 Delzant polygon is read off its edges.
 
-**The pyramids.** In the gauge coordinates `g j y = ⟨x₀ - y, u j⟩ / d j` the polytope is
-`{y | g j y ≤ 1 for every j}`, and the facet `F j` is where moreover `g j y = 1`. A point `y` of
-the segment from `x₀` to a point of `F j` has `g j y` equal to its parameter along the segment and
-`g k y` at most this parameter. Conversely a point of `Δ` at which `g j` is the largest gauge
-coordinate lies on the segment from `x₀` to the point `x₀ + (g j y)⁻¹ (y - x₀)` of `F j`, or is `x₀`
-itself when the largest gauge coordinate is not positive, since `Δ` is bounded. So the pyramid
-over a nonempty facet `F j` is the set of points of `Δ` at which `g j` is the largest gauge
-coordinate (`TauCeti.Toric.mem_convexJoin_facetFace_iff`).
+*The pyramids.* In the gauge coordinates $`g j y = \langle x_0 - y, u j\rangle / d j` the polytope
+is $`\{y \mid g j y \le 1 \text{ for every } j\}`, and the facet $`F j` is where moreover
+$`g j y = 1`. A point $`y` of the segment from $`x_0` to a point of $`F j` has $`g j y` equal to its
+parameter along the segment and $`g k y` at most this parameter. Conversely a point of $`\Delta` at
+which $`g j` is the largest gauge coordinate lies on the segment from $`x_0` to the point
+$`x_0 + (g j y)^{-1} (y - x_0)` of $`F j`, or is $`x_0` itself when the largest gauge coordinate is
+not positive, since $`\Delta` is bounded. So the pyramid over a nonempty facet $`F j` is the set of
+points of $`\Delta` at which $`g j` is the largest gauge coordinate
+({forward}`TauCeti.Toric.mem_convexJoin_facetFace_iff`).
 
-**The decomposition.** Every point of `Δ` has a largest gauge coordinate, so the pyramids cover
-`Δ`. Two pyramids over distinct facets `j ≠ k` meet inside the affine hyperplane `g j = g k`
-through `x₀`: the functional `g j - g k` is not zero when the facet `j` has a point lying on no
-other facet, as every facet of a Delzant polytope does. Hence the pyramids overlap in a null set
-for the lattice-normalized measure, and `vol(Δ) = ∑ j, vol(pyramid over F j)`
-(`TauCeti.Toric.dualMeasure_facetPolyhedron_eq_sum_dualMeasure_convexJoin`).
+*The decomposition.* Every point of $`\Delta` has a largest gauge coordinate, so the pyramids cover
+$`\Delta`. Two pyramids over distinct facets $`j \ne k` meet inside the affine hyperplane
+$`g j = g k` through $`x_0`: the functional $`g j - g k` is not zero when the facet $`j` has a point
+lying on no other facet, as every facet of a Delzant polytope does. Hence the pyramids overlap in a
+null set for the lattice-normalized measure, and
+$`\operatorname{vol}(\Delta) = \sum_j \operatorname{vol}(\text{pyramid over } F j)`
+({forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_eq_sum_dualMeasure_convexJoin`).
 
-**Pyramids in any rank.** Let the lattice `N` have rank `n + 1`, and let `b` be an integral basis
-of `N` whose first vector is `u j`, as the normals at any vertex of a Delzant polytope on `F j`
+*Pyramids in any rank.* Let the lattice $`N` have rank $`n + 1`, and let $`b` be an integral basis
+of $`N` whose first vector is $`u j`, as the normals at any vertex of a Delzant polytope on $`F j`
 provide. Its dual coordinates carry the lattice-normalized measure to Lebesgue measure, the first
-coordinate `⟨·, u j⟩` is constant on the hyperplane of `F j`, and the others,
-`⟨·, b (k + 1)⟩`, identify that hyperplane with `ℝⁿ`. In these coordinates the pyramid over
-`F j` is the cone with apex `x₀` over a subset of the hyperplane `{c j} × ℝⁿ`, of volume
-`|⟨x₀, u j⟩ - c j| vol(F j) / (n + 1)`, where `vol(F j)` is the Lebesgue measure of `F j` read in
-the coordinates `⟨·, b (k + 1)⟩`
-(`MeasureTheory.Measure.volume_prod_convexJoin_singleton_singleton_prod`,
-`TauCeti.Toric.dualMeasure_convexJoin_facetFace_eq_mul_volume`): the lattice distance of the apex
-from the hyperplane of the facet times the lattice-normalized volume of the facet, divided by the
-rank. When the vectors `b (k + 1)` map to an integral basis of the quotient lattice `N ⧸ ℤ u j`,
-this `vol(F j)` is the lattice-normalized volume of `F j` presented as a polyhedron of that
-quotient lattice (`TauCeti.Toric.volume_image_facetFace_eq_dualMeasure`).
+coordinate $`\langle\cdot, u j\rangle` is constant on the hyperplane of $`F j`, and the others,
+$`\langle\cdot, b (k + 1)\rangle`, identify that hyperplane with $`\mathbb{R}^n`. In these
+coordinates the pyramid over $`F j` is the cone with apex $`x_0` over a subset of the hyperplane
+$`\{c j\} \times \mathbb{R}^n`, of volume
+$`|\langle x_0, u j\rangle - c j| \operatorname{vol}(F j) / (n + 1)`, where
+$`\operatorname{vol}(F j)` is the Lebesgue measure of $`F j` read in the coordinates
+$`\langle\cdot, b (k + 1)\rangle`
+({name}`MeasureTheory.Measure.volume_prod_convexJoin_singleton_singleton_prod`,
+{forward}`TauCeti.Toric.dualMeasure_convexJoin_facetFace_eq_mul_volume`): the lattice distance of
+the apex from the hyperplane of the facet times the lattice-normalized volume of the facet, divided
+by the rank. When the vectors $`b(k + 1)` map to an integral basis of the quotient lattice
+$`N / \mathbb{Z} u j`, this $`\operatorname{vol}(F j)` is the lattice-normalized volume of $`F j`
+presented as a polyhedron of that quotient lattice
+({forward}`TauCeti.Toric.volume_image_facetFace_eq_dualMeasure`).
 
-**Polygons.** In rank two the facet `F j` through a vertex `v`, at which the facets `j` and `m`
-meet, is the edge `[v, w]` from `v` to the other end `w = v + t ε_m` of the edge leaving `v` off
-the facet `m` (`TauCeti.Toric.IsDelzant.edgeEnd`), with lattice length
-`t = ⟨w, u m⟩ - c m > 0`. Since `u j` and `u m` form a basis of the lattice, the edge read in the
-coordinate `⟨·, u m⟩` of its line is the interval `[c m, c m + t]`, of length `t`. So the pyramid
-over `F j` has area `|⟨x₀, u j⟩ - c j| t / 2`
-(`TauCeti.Toric.IsDelzant.dualMeasure_convexJoin_facetFace`): half the lattice length of the edge
-times the lattice distance of the apex from its line.
+*Polygons.* In rank two the facet $`F j` through a vertex $`v`, at which the facets $`j` and $`m`
+meet, is the edge $`[v, w]` from $`v` to the other end $`w = v + t \varepsilon_m` of the edge
+leaving $`v` off the facet $`m` ({name}`TauCeti.Toric.IsDelzant.edgeEnd`), with lattice length
+$`t = \langle w, u m\rangle - c m > 0`. Since $`u j` and $`u m` form a basis of the lattice, the
+edge read in the coordinate $`\langle\cdot, u m\rangle` of its line is the interval
+$`[c m, c m + t]`, of length $`t`. So the pyramid over $`F j` has area
+$`|\langle x_0, u j\rangle - c j| t / 2`
+({forward}`TauCeti.Toric.IsDelzant.dualMeasure_convexJoin_facetFace`): half the lattice length of
+the edge times the lattice distance of the apex from its line.
 
 ## Main results
 
-* `TauCeti.Toric.mem_convexJoin_facetFace_iff`: the pyramid over a facet is the set of points of
-  the polyhedron at which the gauge coordinate of that facet is the largest.
-* `TauCeti.Toric.dualMeasure_facetPolyhedron_eq_sum_dualMeasure_convexJoin`: the volume of a
-  bounded polyhedron whose facets each have a point on no other facet is the sum of the volumes of
+* {forward}`TauCeti.Toric.mem_convexJoin_facetFace_iff`: the pyramid over a facet is the set of
+  points of the polyhedron at which the gauge coordinate of that facet is the largest.
+* {forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_eq_sum_dualMeasure_convexJoin`: the volume of
+  a bounded polyhedron whose facets each have a point on no other facet is the sum of the volumes of
   the pyramids over its facets.
-* `TauCeti.Toric.dualMeasure_convexJoin_facetFace_eq_mul_volume`: the pyramid over a facet with
-  apex at lattice distance `d` from its hyperplane has volume `d vol(F j) / (n + 1)` in rank
-  `n + 1`, with `vol(F j)` the volume of the facet in the dual coordinates of its hyperplane.
-* `TauCeti.Toric.volume_image_facetFace_eq_dualMeasure`: that volume of the facet, read in the
-  coordinates `⟨·, b (k + 1)⟩` of its hyperplane, is the lattice-normalized volume of the facet
-  presented in the quotient lattice `N ⧸ ℤ u j`.
-* `TauCeti.Toric.IsDelzant.dualMeasure_convexJoin_facetFace`: in rank two, the pyramid over an
-  edge of lattice length `t`, with apex at lattice distance `d` from the line of the edge, has area
-  `d t / 2`.
+* {forward}`TauCeti.Toric.dualMeasure_convexJoin_facetFace_eq_mul_volume`: the pyramid over a facet
+  with apex at lattice distance $`d` from its hyperplane has volume
+  $`d \operatorname{vol}(F j) / (n + 1)` in rank $`n + 1`, with $`\operatorname{vol}(F j)` the
+  volume of the facet in the dual coordinates of its hyperplane.
+* {forward}`TauCeti.Toric.volume_image_facetFace_eq_dualMeasure`: that volume of the facet, read in
+  the coordinates $`\langle\cdot, b (k + 1)\rangle` of its hyperplane, is the lattice-normalized
+  volume of the facet presented in the quotient lattice $`N / \mathbb{Z} u j`.
+* {forward}`TauCeti.Toric.IsDelzant.dualMeasure_convexJoin_facetFace`: in rank two, the pyramid over
+  an edge of lattice length $`t`, with apex at lattice distance $`d` from the line of the edge, has
+  area $`d t / 2`.
 
 ## References
 
-* A. Barvinok, *Integer Points in Polyhedra*, Zurich Lectures in Advanced Mathematics, European
+* A. Barvinok, _Integer Points in Polyhedra_, Zurich Lectures in Advanced Mathematics, European
   Mathematical Society, 2008, Section 5 (the pyramid decomposition and volumes of polytopes).
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Section 5.3 (the volume of a polytope from its facets).
 -/
 
@@ -105,15 +116,16 @@ variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace �
 
 /-! ### Gauge coordinates -/
 
-/-- For `c k < ⟨x₀, u k⟩`, the constraint `c k ≤ ⟨y, u k⟩` says that the gauge coordinate
-`⟨x₀ - y, u k⟩ / (⟨x₀, u k⟩ - c k)` is at most one. -/
+/-- For $`c k < \langle x_0, u k\rangle`, the constraint $`c k \le \langle y, u k\rangle` says that
+the gauge coordinate $`\langle x_0 - y, u k\rangle / (\langle x_0, u k\rangle - c k)` is at most
+one. -/
 private theorem le_apply_iff_div_le_one {k : ι} (hk : c k < x₀ (i (u k))) :
     c k ≤ y (i (u k)) ↔ (x₀ - y) (i (u k)) / (x₀ (i (u k)) - c k) ≤ 1 := by
   rw [div_le_one (sub_pos.2 hk), sub_apply]
   constructor <;> intro h <;> linarith
 
-/-- A bounded polyhedron containing `x₀` contains no ray from `x₀`: if every constraint is
-nondecreasing from `x₀` towards `y`, then `y = x₀`. -/
+/-- A bounded polyhedron containing {lean}`x₀` contains no ray from {lean}`x₀`: if every constraint
+is nondecreasing from {lean}`x₀` towards {lean}`y`, then $`y = x_0`. -/
 private theorem eq_of_forall_apply_sub_le_zero (hb : Bornology.IsBounded (facetPolyhedron i u c))
     (hx₀ : x₀ ∈ facetPolyhedron i u c) (hy : ∀ k, (x₀ - y) (i (u k)) ≤ 0) : y = x₀ := by
   obtain ⟨R, hR⟩ := isBounded_iff_forall_norm_le.1 hb
@@ -138,11 +150,12 @@ private theorem eq_of_forall_apply_sub_le_zero (hb : Bornology.IsBounded (facetP
 
 /-! ### The pyramid decomposition -/
 
-/-- **The pyramid over a facet.** Let `x₀` be an interior point of a bounded polyhedron `Δ`, with
-`c k < ⟨x₀, u k⟩` for every `k`, and write `g k y = ⟨x₀ - y, u k⟩ / (⟨x₀, u k⟩ - c k)` for the
-gauge coordinates, so that `Δ` is the set where every `g k` is at most one. If the facet `j` is
-nonempty, the union of the segments from `x₀` to its points is the set of points of `Δ` at which
-`g j` is the largest gauge coordinate. -/
+/-- *The pyramid over a facet.* Let {lean}`x₀` be an interior point of a bounded polyhedron
+$`\Delta`, with $`c k < \langle x_0, u k\rangle` for every $`k`, and write
+$`g k y = \langle x_0 - y, u k\rangle / (\langle x_0, u k\rangle - c k)` for the gauge coordinates,
+so that $`\Delta` is the set where every $`g k` is at most one. If the facet {lean}`j` is nonempty,
+the union of the segments from {lean}`x₀` to its points is the set of points of $`\Delta` at which
+$`g j` is the largest gauge coordinate. -/
 theorem mem_convexJoin_facetFace_iff (hb : Bornology.IsBounded (facetPolyhedron i u c))
     (hx₀ : ∀ k, c k < x₀ (i (u k))) {j : ι} (hj : (facetFace i u c {j}).Nonempty) :
     y ∈ convexJoin ℝ {x₀} (facetFace i u c {j}) ↔ y ∈ facetPolyhedron i u c ∧
@@ -205,8 +218,8 @@ private theorem nonempty_facetFace_singleton {j : ι}
 variable [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)]
 
 /-- Pyramids over distinct facets meet in a null set: they meet inside the affine hyperplane through
-`x₀` on which the two gauge coordinates agree, a proper one since the facet `j` has a point on no
-other facet. -/
+{lean}`x₀` on which the two gauge coordinates agree, a proper one since the facet {lean}`j` has a
+point on no other facet. -/
 private theorem dualMeasure_convexJoin_inter_eq_zero (hi : IsIntegralLattice i)
     (hb : Bornology.IsBounded (facetPolyhedron i u c))
     (hirr : ∀ j, ∃ x ∈ facetPolyhedron i u c, activeSet (facetPairing i u) c x = {j})
@@ -244,11 +257,12 @@ private theorem dualMeasure_convexJoin_inter_eq_zero (hi : IsIntegralLattice i)
   rw [hneg, hneg, neg_div, neg_div]
   linarith
 
-/-- **The pyramid decomposition.** Let `Δ` be a bounded polyhedron in an integral lattice, each of
-whose facets has a point lying on no other facet, and let `x₀` be an interior point of `Δ`, with
-`c k < ⟨x₀, u k⟩` for every `k`. The volume of `Δ` is the sum over its facets `F j` of the volumes
-of the pyramids `convexJoin ℝ {x₀} (F j)` with apex `x₀`. This applies to every Delzant polytope
-(`TauCeti.Toric.IsDelzant`). -/
+/-- *The pyramid decomposition.* Let $`\Delta` be a bounded polyhedron in an integral lattice, each
+of whose facets has a point lying on no other facet, and let {lean}`x₀` be an interior point of
+$`\Delta`, with $`c k < \langle x_0, u k\rangle` for every $`k`. The volume of $`\Delta` is the sum
+over its facets $`F j` of the volumes of the pyramids
+$`\operatorname{convexJoin}(\mathbb{R}, \{x_0\}, F j)` with apex {lean}`x₀`. This applies to every
+Delzant polytope ({name}`TauCeti.Toric.IsDelzant`). -/
 theorem dualMeasure_facetPolyhedron_eq_sum_dualMeasure_convexJoin [Fintype ι] [Nonempty ι]
     (hi : IsIntegralLattice i) (hb : Bornology.IsBounded (facetPolyhedron i u c))
     (hirr : ∀ j, ∃ x ∈ facetPolyhedron i u c, activeSet (facetPairing i u) c x = {j})
@@ -279,8 +293,9 @@ theorem dualMeasure_facetPolyhedron_eq_sum_dualMeasure_convexJoin [Fintype ι] [
 /-! ### Pyramids in any rank -/
 
 omit [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)] in
-/-- For an integral basis `b` whose first vector is the normal `u j`, the coordinates of `y` in
-the dual basis are `⟨y, u j⟩` followed by the coordinates `⟨y, b (k + 1)⟩`. -/
+/-- For an integral basis {lean}`b` whose first vector is the normal {lean}`u j`, the coordinates of
+{lean}`y` in the dual basis are $`\langle y, u j\rangle` followed by the coordinates
+$`\langle y, b (k + 1)\rangle`. -/
 private theorem dualBasis_equivFun_eq_cons {n : ℕ} (hi : IsIntegralLattice i)
     (b : Basis (Fin (n + 1)) ℤ N) {j : ι} (hb : b 0 = u j) (y : StrongDual ℝ V) :
     (hi.dualBasis b).equivFun y = Fin.cons (y (i (u j))) (fun k : Fin n ↦ y (i (b k.succ))) := by
@@ -288,9 +303,10 @@ private theorem dualBasis_equivFun_eq_cons {n : ℕ} (hi : IsIntegralLattice i)
   refine Fin.cases ?_ (fun k ↦ ?_) k <;> simp [hi.dualBasis_equivFun, hb]
 
 omit [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)] in
-/-- A facet read in the dual coordinates `⟨·, b (k + 1)⟩` of its hyperplane, for an integral
-basis `b` whose first vector is its normal, is closed, hence measurable: it is the preimage of the
-facet under the continuous map sending `z` to the point with coordinates `(c j, z)`. -/
+/-- A facet read in the dual coordinates $`\langle\cdot, b (k + 1)\rangle` of its hyperplane, for an
+integral basis {lean}`b` whose first vector is its normal, is closed, hence measurable: it is the
+preimage of the facet under the continuous map sending $`z` to the point with coordinates
+$`(c j, z)`. -/
 private theorem measurableSet_image_facetFace {n : ℕ} (hi : IsIntegralLattice i)
     (b : Basis (Fin (n + 1)) ℤ N) {j : ι} (hb : b 0 = u j) :
     MeasurableSet ((fun y (k : Fin n) ↦ y (i (b k.succ))) '' facetFace i u c {j}) := by
@@ -310,17 +326,19 @@ private theorem measurableSet_image_facetFace {n : ℕ} (hi : IsIntegralLattice 
   exact ((isClosed_facetFace _).preimage (E.symm.toLinearMap.continuous_of_finiteDimensional.comp
     (continuous_const.finCons continuous_id))).measurableSet
 
-/-- **The volume of a pyramid over a facet.** Let `b` be an integral basis of the lattice `N`, of
-rank `n + 1`, whose first vector is the normal `u j` of the facet `F j`. In the dual coordinates
-`⟨·, b (k + 1)⟩`, `k < n`, the hyperplane `⟨·, u j⟩ = c j` of the facet is a copy of `ℝⁿ`, and
-for every apex `x₀` the pyramid `convexJoin ℝ {x₀} (F j)` has lattice-normalized volume
+/-- *The volume of a pyramid over a facet.* Let {lean}`b` be an integral basis of the lattice
+{lean}`N`, of rank $`n + 1`, whose first vector is the normal {lean}`u j` of the facet $`F j`. In
+the dual coordinates $`\langle\cdot, b (k + 1)\rangle`, $`k < n`, the hyperplane
+$`\langle\cdot, u j\rangle = c j` of the facet is a copy of $`\mathbb{R}^n`, and for every apex
+{lean}`x₀` the pyramid $`\operatorname{convexJoin}(\mathbb{R}, \{x_0\}, F j)` has lattice-normalized
+volume
 
-`|⟨x₀, u j⟩ - c j| vol(F j) / (n + 1)`,
+$`|\langle x_0, u j\rangle - c j| \operatorname{vol}(F j) / (n + 1)`,
 
-where `vol(F j)` is the Lebesgue measure of the facet read in these coordinates: the lattice
-distance of `x₀` from the hyperplane of the facet times the lattice-normalized volume of the facet,
-divided by the rank. No boundedness of the polyhedron is needed; if the facet has infinite volume,
-so does the pyramid, unless `x₀` lies on the hyperplane of the facet. -/
+where $`\operatorname{vol}(F j)` is the Lebesgue measure of the facet read in these coordinates: the
+lattice distance of {lean}`x₀` from the hyperplane of the facet times the lattice-normalized volume
+of the facet, divided by the rank. No boundedness of the polyhedron is needed; if the facet has
+infinite volume, so does the pyramid, unless {lean}`x₀` lies on the hyperplane of the facet. -/
 theorem dualMeasure_convexJoin_facetFace_eq_mul_volume {n : ℕ} (hi : IsIntegralLattice i)
     (b : Basis (Fin (n + 1)) ℤ N) {j : ι} (hb : b 0 = u j) (x₀ : StrongDual ℝ V) :
     hi.dualMeasure (convexJoin ℝ {x₀} (facetFace i u c {j})) =
@@ -373,12 +391,13 @@ theorem dualMeasure_convexJoin_facetFace_eq_mul_volume {n : ℕ} (hi : IsIntegra
 omit [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)] in
 variable {N' V' : Type*} [AddCommGroup N'] [NormedAddCommGroup V'] [NormedSpace ℝ V']
   {i' : N' →+ V'} {f : N →+ N'} {g : V →L[ℝ] V'} {j : ι} in
-/-- **The volume of a facet.** Present the facet `F j` in a quotient lattice `i' : N' →+ V'` as in
-`TauCeti.Toric.facetFace_eq_image_facetPolyhedron`, with `f (u j) = 0`, `g ∘ i = i' ∘ f` and a
-point `x₀` on `F j`. Let `b` be an integral basis of `N` indexed by `Fin (n + 1)` whose last
-vectors `b (k + 1)` map under `f` to an integral basis `b'` of `N'`. Read in the coordinates
-`⟨·, b (k + 1)⟩` of its hyperplane, `F j` has Lebesgue measure equal to the lattice-normalized
-volume of its quotient presentation. -/
+/-- *The volume of a facet.* Present the facet $`F j` in a quotient lattice {lean}`i' : N' →+ V'` as
+in {name}`TauCeti.Toric.facetFace_eq_image_facetPolyhedron`, with {lean}`f (u j) = 0`,
+$`g \circ i = i' \circ f` and a point {lean}`x₀` on $`F j`. Let {lean}`b` be an integral basis of
+{lean}`N` indexed by {lean}`Fin (n + 1)` whose last vectors $`b(k + 1)` map under {lean}`f` to an
+integral basis {lean}`b'` of {lean}`N'`. Read in the coordinates $`\langle\cdot, b (k + 1)\rangle`
+of its hyperplane, $`F j` has Lebesgue measure equal to the lattice-normalized volume of its
+quotient presentation. -/
 theorem volume_image_facetFace_eq_dualMeasure [Finite ι] [FiniteDimensional ℝ V']
     [MeasurableSpace (StrongDual ℝ V')] [BorelSpace (StrongDual ℝ V')] {n : ℕ}
     (hi' : IsIntegralLattice i') (b : Basis (Fin (n + 1)) ℤ N) (b' : Basis (Fin n) ℤ N')
@@ -407,12 +426,13 @@ include hΔ
 
 /-! ### Polygons -/
 
-/-- **The area of a pyramid over an edge.** Let `v` be a vertex of a Delzant polygon at which the
-facets `j` and `m` meet, and let `w` be the other end of the edge leaving `v` off the facet `m`,
-which runs along the facet `j` and has lattice length `t = ⟨w, u m⟩ - c m`. For every `x₀`, the
-triangle with apex `x₀` over this edge has area `|⟨x₀, u j⟩ - c j| t / 2` for the
-lattice-normalized measure: half its base, measured in the lattice, times the lattice distance of
-`x₀` from the line of the facet `j`. -/
+/-- *The area of a pyramid over an edge.* Let {lean}`v` be a vertex of a Delzant polygon at which
+the facets {lean}`j` and {lean}`m` meet, and let $`w` be the other end of the edge leaving {lean}`v`
+off the facet {lean}`m`, which runs along the facet {lean}`j` and has lattice length
+$`t = \langle w, u m\rangle - c m`. For every {lean}`x₀`, the triangle with apex {lean}`x₀` over
+this edge has area $`|\langle x_0, u j\rangle - c j| t / 2` for the lattice-normalized measure: half
+its base, measured in the lattice, times the lattice distance of {lean}`x₀` from the line of the
+facet {lean}`j`. -/
 theorem dualMeasure_convexJoin_facetFace [Finite ι] (hi : IsIntegralLattice i)
     (hn : finrank ℤ N = 2) (v : (facetPolyhedron i u c).extremePoints ℝ)
     (m : activeSet (facetPairing i u) c v) {j : ι} (hj : j ∈ activeSet (facetPairing i u) c v)

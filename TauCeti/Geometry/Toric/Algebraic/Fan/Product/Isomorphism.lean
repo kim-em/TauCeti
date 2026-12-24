@@ -10,36 +10,41 @@ public import Mathlib.AlgebraicGeometry.Morphisms.IsIso
 public import Mathlib.CategoryTheory.Limits.Constructions.Over.Products
 public import Mathlib.CategoryTheory.Limits.Preserves.Shapes.BinaryProducts
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Category.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The scheme of a product fan
 
-The canonical comparison from the scheme of a product fan to the fibre product of the factor
-schemes over `Spec ℂ` is an isomorphism. The affine products of cone charts cover the fibre
-product, and their intersections are the charts of the intersections of the factor cones.
-Consequently the existing affine product isomorphisms identify the global schemes, including
-when either fan is empty. No regularity hypothesis is needed.
+The canonical comparison from the scheme of a product fan to the fibre product of the factor schemes
+over $`\operatorname{Spec} \mathbb{C}` is an isomorphism. The affine products of cone charts cover
+the fibre product, and their intersections are the charts of the intersections of the factor cones.
+Consequently the existing affine product isomorphisms identify the global schemes, including when
+either fan is empty. No regularity hypothesis is needed.
 
-Categorically, the toric scheme functor over `Spec ℂ`, `TauCeti.Toric.FanCat.overRealization`,
-preserves binary products. The comparison isomorphism gives the pullback square of the fan
-projections, from which this preservation statement is derived. The two ambient real vector
-spaces share one universe, as objects of `TauCeti.Toric.FanCat` do.
+Categorically, the toric scheme functor over $`\operatorname{Spec} \mathbb{C}`,
+{name}`TauCeti.Toric.FanCat.overRealization`, preserves binary products. The comparison isomorphism
+gives the pullback square of the fan projections, from which this preservation statement is derived.
+The two ambient real vector spaces share one universe, as objects of {name}`TauCeti.Toric.FanCat`
+do.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanCat.preservesLimit_pair_overRealization`: the toric scheme functor over
-  `Spec ℂ` preserves binary products.
-* `TauCeti.Toric.Fan.isIso_algebraicProdComparison`: the product comparison is an isomorphism.
-* `TauCeti.Toric.Fan.algebraicProdIso`: the canonical product-fan scheme isomorphism.
-* `TauCeti.Toric.Fan.isPullback_fst_snd_algebraicMap`: the fan projections form a pullback
-  square over `Spec ℂ`.
-* `TauCeti.Toric.Fan.affineToricChartProdMap_comp_algebraicProdComparison_inv`: the inverse formula
-  on each product affine chart.
+* {forward}`TauCeti.Toric.FanCat.preservesLimit_pair_overRealization`: the toric scheme functor over
+  $`\operatorname{Spec} \mathbb{C}` preserves binary products.
+* {forward}`TauCeti.Toric.Fan.isIso_algebraicProdComparison`: the product comparison is an
+  isomorphism.
+* {forward}`TauCeti.Toric.Fan.algebraicProdIso`: the canonical product-fan scheme isomorphism.
+* {forward}`TauCeti.Toric.Fan.isPullback_fst_snd_algebraicMap`: the fan projections form a pullback
+  square over $`\operatorname{Spec} \mathbb{C}`.
+* {forward}`TauCeti.Toric.Fan.affineToricChartProdMap_comp_algebraicProdComparison_inv`: the inverse
+  formula on each product affine chart.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -100,7 +105,8 @@ private theorem injective_algebraicProdComparison :
     exact hz.trans hxy
   exact (ha ▸ ha').trans (hb ▸ hb').symm
 
-/-- The scheme of a product fan is the fibre product of the fan schemes over `Spec ℂ`. -/
+/-- The scheme of a product fan is the fibre product of the fan schemes over
+$`\operatorname{Spec} \mathbb{C}`. -/
 instance isIso_algebraicProdComparison : IsIso (Φ.algebraicProdComparison Ψ) := by
   have : Surjective (Φ.algebraicProdComparison Ψ) :=
     ⟨Φ.surjective_algebraicProdComparison Ψ⟩
@@ -114,7 +120,7 @@ instance isIso_algebraicProdComparison : IsIso (Φ.algebraicProdComparison Ψ) :
   exact (isIso_iff_isOpenImmersion_and_surjective _).mpr ⟨inferInstance, inferInstance⟩
 
 /-- The algebraic maps of the fan projections exhibit the product-fan scheme as a fibre
-product over `Spec ℂ`. -/
+product over $`\operatorname{Spec} \mathbb{C}`. -/
 theorem isPullback_fst_snd_algebraicMap :
     IsPullback (FanHom.fst Φ Ψ).algebraicMap (FanHom.snd Φ Ψ).algebraicMap
       Φ.algebraicRealizationStructureMap Ψ.algebraicRealizationStructureMap := by
@@ -129,7 +135,8 @@ end TauCeti.Toric.Fan
 
 namespace TauCeti.Toric.FanCat
 
-/-- The toric scheme functor over `Spec ℂ` carries the product fan to a binary product. -/
+/-- The toric scheme functor over $`\operatorname{Spec} \mathbb{C}` carries the product fan to a
+binary product. -/
 private noncomputable def isLimitMapProdFan (X Y : FanCat.{0, v}) :
     IsLimit (BinaryFan.mk (overRealization.map (prodFan X Y).fst)
       (overRealization.map (prodFan X Y).snd)) :=
@@ -142,7 +149,7 @@ private noncomputable def isLimitMapProdFan (X Y : FanCat.{0, v}) :
       (by ext; exact ((Category.id_comp _).trans (overRealization_map_ofHom_left
         (X := of (X.fan.prod Y.fan)) (FanHom.snd X.fan Y.fan))).symm))
 
-/-- The toric scheme functor over `Spec ℂ` preserves binary products. -/
+/-- The toric scheme functor over $`\operatorname{Spec} \mathbb{C}` preserves binary products. -/
 instance preservesLimit_pair_overRealization (X Y : FanCat.{0, v}) :
     PreservesLimit (pair X Y) overRealization :=
   preservesLimit_of_preserves_limit_cone (isLimitProdFan X Y)

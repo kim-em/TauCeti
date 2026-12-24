@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.GlueData
 public import TauCeti.Geometry.Toric.Analytic.Character.Action
 public import TauCeti.Topology.Category.TopCat.GlueData
 
+set_option doc.verso true
+
 /-!
 # The complex torus action on a fan realization
 
@@ -19,8 +21,8 @@ continuous for the monomial-embedding topology.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1–3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1–3.2.
 -/
 
 public section

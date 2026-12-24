@@ -7,23 +7,29 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Category.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Equiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fan equivalences as isomorphisms of bundled fans
 
-A fan equivalence gives an isomorphism in `TauCeti.Toric.FanCat`, compatibly with identities,
+A fan equivalence gives an isomorphism in {name}`TauCeti.Toric.FanCat`, compatibly with identities,
 inverses and composition of fan equivalences.
 
 ## Main definitions and results
 
-* `TauCeti.Toric.FanEquiv.toIso`: the isomorphism of bundled fans given by a fan equivalence.
-* `TauCeti.Toric.FanEquiv.toIso_refl`, `TauCeti.Toric.FanEquiv.toIso_symm` and
-  `TauCeti.Toric.FanEquiv.toIso_trans`: compatibility with the operations on fan equivalences.
+* {forward}`TauCeti.Toric.FanEquiv.toIso`: the isomorphism of bundled fans given by a fan
+  equivalence.
+* {forward}`TauCeti.Toric.FanEquiv.toIso_refl`, {forward}`TauCeti.Toric.FanEquiv.toIso_symm` and
+  {forward}`TauCeti.Toric.FanEquiv.toIso_trans`: compatibility with the operations on fan
+  equivalences.
 
 ## References
 
-The equivalence-to-isomorphism interface follows `LieEquiv.toLieAlgCatIso` in
-`TauCeti.Algebra.Category.LieAlgCat.Basic`.
+The equivalence-to-isomorphism interface follows
+{name (scope := "TauCeti.Algebra.Category.LieAlgCat.Basic")}`LieEquiv.toLieAlgCatIso` in
+{module -checked}`TauCeti.Algebra.Category.LieAlgCat.Basic`.
 -/
 
 public section

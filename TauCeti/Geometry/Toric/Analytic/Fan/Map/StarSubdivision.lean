@@ -10,38 +10,49 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Equiv
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Subdivision
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Subfan
 public import TauCeti.Geometry.Toric.Analytic.Fan.Subfan.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The blow-down of a star subdivision away from the exceptional divisor
 
-Let `Φ` be a regular fan, `σ` a nonzero cone of `Φ`, and `π` the analytic blow-down map from the
-realization of the star subdivision `Fan.starSubdivisionAlong Φ σ` to that of `Φ`. The preimage
-under `π` of the orbit closure `Z` of `σ` is the exceptional divisor `E`, the boundary component of
-the ray through the sum of the primitive generators of the rays of `σ`. This file proves that `π`
-restricts to a biholomorphism from the complement of `E` onto the complement of `Z`.
+Let $`\Phi` be a regular fan, $`\sigma` a nonzero cone of $`\Phi`, and $`\pi` the analytic blow-down
+map from the realization of the star subdivision of $`\Phi` along $`\sigma`
+({name (full := TauCeti.Toric.Fan.starSubdivisionAlong)}`Fan.starSubdivisionAlong`)
+to that of $`\Phi`. The preimage under $`\pi` of the orbit closure $`Z` of $`\sigma` is the
+exceptional divisor $`E`, the boundary component of the ray through the sum of the primitive
+generators of the rays of $`\sigma`. This file proves that $`\pi` restricts to a
+biholomorphism from the complement of $`E` onto the complement of $`Z`.
 
-Combinatorially, the complement of `Z` is the open subset of the open subfan of cones of `Φ` not
-containing `σ` (`Fan.range_subfanAnalyticMap_setOf_not_le`). Its preimage under `π` is the open
-subset of the preimage subfan, which consists of the same cones
-(`Fan.not_le_leastCone_starSubdivisionAlong_iff`), so the restriction of `π` is induced by the
-identity fan equivalence between the two subfans. The restriction square is a pullback
-(`FanHom.range_preimageSubfanAnalyticMap`) and both open-subfan embeddings are local
-biholomorphisms, so `π` is an injective local biholomorphism on the complement of `E`.
+Combinatorially, the complement of $`Z` is the open subset of the open subfan of cones of $`\Phi`
+not containing $`\sigma`
+({name (full := TauCeti.Toric.Fan.range_subfanAnalyticMap_setOf_not_le)}`Fan.range_subfanAnalyticMap_setOf_not_le`).
+Its preimage under $`\pi` is the open subset of the preimage subfan, which consists of the same
+cones
+({name (full := TauCeti.Toric.Fan.not_le_leastCone_starSubdivisionAlong_iff)}`Fan.not_le_leastCone_starSubdivisionAlong_iff`),
+so the restriction of $`\pi` is induced by the identity fan equivalence between the two subfans. The
+restriction square is a pullback
+({name (full := TauCeti.Toric.FanHom.range_preimageSubfanAnalyticMap)}`FanHom.range_preimageSubfanAnalyticMap`)
+and both open-subfan embeddings are local biholomorphisms, so $`\pi` is an injective local
+biholomorphism on the complement of $`E`.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.image_analyticMap_starSubdivisionAlong_compl`: `π` maps the complement of the
-  exceptional divisor onto the complement of the orbit closure of `σ`.
-* `TauCeti.Toric.Fan.injOn_analyticMap_starSubdivisionAlong_compl`: `π` is injective there.
-* `TauCeti.Toric.Fan.isLocalDiffeomorphOn_analyticMap_starSubdivisionAlong_compl`: `π` is a local
-  biholomorphism there.
-* `TauCeti.Toric.Fan.starSubdivisionAlongPartialDiffeomorph`: `π` as a biholomorphism from the
-  complement of the exceptional divisor onto the complement of the orbit closure of `σ`.
+* {forward}`TauCeti.Toric.Fan.image_analyticMap_starSubdivisionAlong_compl`: $`\pi` maps the
+  complement of the exceptional divisor onto the complement of the orbit closure of $`\sigma`.
+* {forward}`TauCeti.Toric.Fan.injOn_analyticMap_starSubdivisionAlong_compl`: $`\pi` is injective
+  there.
+* {forward}`TauCeti.Toric.Fan.isLocalDiffeomorphOn_analyticMap_starSubdivisionAlong_compl`: $`\pi`
+  is a local biholomorphism there.
+* {forward}`TauCeti.Toric.Fan.starSubdivisionAlongPartialDiffeomorph`: $`\pi` as a biholomorphism
+  from the complement of the exceptional divisor onto the complement of the orbit closure of
+  $`\sigma`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section
@@ -69,8 +80,8 @@ private theorem preimageCones_starSubdivisionAlong :
   · exact iff_of_false (fun h ↦ hC (FanHom.preimageCones_subset _ _ h))
       fun h ↦ hC (Φ.mem_starSubdivisionAlong_cones_of_not_le hΦ hσ h.1 h.2)
 
-/-- Over the cones of `Φ` not containing `σ`, the restriction of the blow-down is the identity
-fan equivalence between the preimage subfan and the subfan of those cones. -/
+/-- Over the cones of {lean}`Φ` not containing {lean}`σ`, the restriction of the blow-down is the
+identity fan equivalence between the preimage subfan and the subfan of those cones. -/
 private noncomputable def complFanEquiv :
     FanEquiv ((Φ.starSubdivisionAlong_isSubdivision hΦ hσ hσ0).toFanHom.preimageSubfan
         {C | C ∈ Φ.cones ∧ ¬σ ≤ C} (Φ.setOf_not_le_closedUnderFaces σ))
@@ -105,7 +116,7 @@ private theorem range_subfanAnalyticMap_preimageCones :
     preimage_analyticMap_closure_analyticConeOrbit_starSubdivisionAlong]
 
 /-- On the open subset of the preimage subfan, the blow-down is the map induced by the identity fan
-equivalence, followed by the open-subfan embedding of `Φ`. -/
+equivalence, followed by the open-subfan embedding of {lean}`Φ`. -/
 private theorem analyticMap_comp_subfanAnalyticMap :
     (Φ.starSubdivisionAlong_isSubdivision hΦ hσ hσ0).toFanHom.analyticMap
         (Φ.isRegular_starSubdivisionAlong hΦ hσ) hΦ ∘
@@ -142,8 +153,9 @@ private theorem nonempty_analyticRealization_starSubdivisionAlong (hσ0 : σ ≠
 
 /-! ### The blow-down away from the exceptional divisor -/
 
-/-- The blow-down of the star subdivision of a regular fan `Φ` along a nonzero cone `σ` maps the
-complement of the exceptional divisor onto the complement of the orbit closure of `σ`. -/
+/-- The blow-down of the star subdivision of a regular fan {lean}`Φ` along a nonzero cone {lean}`σ`
+maps the complement of the exceptional divisor onto the complement of the orbit closure of
+{lean}`σ`. -/
 theorem image_analyticMap_starSubdivisionAlong_compl :
     (Φ.starSubdivisionAlong_isSubdivision hΦ hσ hσ0).toFanHom.analyticMap
         (Φ.isRegular_starSubdivisionAlong hΦ hσ) hΦ ''
@@ -155,8 +167,8 @@ theorem image_analyticMap_starSubdivisionAlong_compl :
     (bijective_analyticMap_complFanEquiv Φ hΦ hσ hσ0).surjective.range_eq, image_univ,
     Φ.range_subfanAnalyticMap_setOf_not_le hΦ ⟨σ, hσ⟩]
 
-/-- The blow-down of the star subdivision of a regular fan `Φ` along a nonzero cone `σ` is
-injective on the complement of the exceptional divisor. -/
+/-- The blow-down of the star subdivision of a regular fan {lean}`Φ` along a nonzero cone {lean}`σ`
+is injective on the complement of the exceptional divisor. -/
 theorem injOn_analyticMap_starSubdivisionAlong_compl :
     InjOn ((Φ.starSubdivisionAlong_isSubdivision hΦ hσ hσ0).toFanHom.analyticMap
         (Φ.isRegular_starSubdivisionAlong hΦ hσ) hΦ)
@@ -170,9 +182,9 @@ theorem injOn_analyticMap_starSubdivisionAlong_compl :
   rintro _ ⟨a, rfl⟩ _ ⟨b, rfl⟩ h
   exact congrArg _ (hinj h)
 
-/-- The blow-down of the star subdivision of a regular fan `Φ` along a nonzero cone `σ` is a local
-biholomorphism on the complement of the exceptional divisor, for the complex manifold structures of
-the two realizations. -/
+/-- The blow-down of the star subdivision of a regular fan {lean}`Φ` along a nonzero cone {lean}`σ`
+is a local biholomorphism on the complement of the exceptional divisor, for the complex manifold
+structures of the two realizations. -/
 theorem isLocalDiffeomorphOn_analyticMap_starSubdivisionAlong_compl (n : ℕ∞ω) :
     letI := (Φ.starSubdivisionAlong hΦ hσ).analyticChartedSpace
       (Φ.isRegular_starSubdivisionAlong hΦ hσ)
@@ -204,9 +216,9 @@ theorem isLocalDiffeomorphOn_analyticMap_starSubdivisionAlong_compl (n : ℕ∞�
   exact (Diffeomorph.isLocalDiffeomorph _ a).comp (hg := Φ.isLocalDiffeomorph_subfanAnalyticMap hΦ
     _ (Φ.setOf_not_le_subset_cones σ) (Φ.setOf_not_le_closedUnderFaces σ) n _)
 
-/-- The blow-down of the star subdivision of a regular fan `Φ` along a nonzero cone `σ`, as a
-biholomorphism from the complement of the exceptional divisor onto the complement of the orbit
-closure of `σ`. -/
+/-- The blow-down of the star subdivision of a regular fan {lean}`Φ` along a nonzero cone {lean}`σ`,
+as a biholomorphism from the complement of the exceptional divisor onto the complement of the orbit
+closure of {lean}`σ`. -/
 noncomputable def starSubdivisionAlongPartialDiffeomorph (hσ0 : σ ≠ ⊥) (n : ℕ∞ω) :
     letI := (Φ.starSubdivisionAlong hΦ hσ).analyticChartedSpace
       (Φ.isRegular_starSubdivisionAlong hΦ hσ)
@@ -224,7 +236,8 @@ noncomputable def starSubdivisionAlongPartialDiffeomorph (hσ0 : σ ≠ ⊥) (n 
       ((Φ.starSubdivisionAlong hΦ hσ).isOpenEmbedding_subfanAnalyticMap _ _ _ _).isOpen_range)
     (Φ.injOn_analyticMap_starSubdivisionAlong_compl hΦ hσ hσ0)
 
-/-- The biholomorphism of `Fan.starSubdivisionAlongPartialDiffeomorph` is the blow-down map. -/
+/-- The biholomorphism of {name}`Fan.starSubdivisionAlongPartialDiffeomorph` is the blow-down map.
+-/
 @[simp]
 theorem coe_starSubdivisionAlongPartialDiffeomorph (n : ℕ∞ω) :
     ⇑(Φ.starSubdivisionAlongPartialDiffeomorph hΦ hσ hσ0 n) =
@@ -236,8 +249,8 @@ theorem coe_starSubdivisionAlongPartialDiffeomorph (n : ℕ∞ω) :
   have := nonempty_analyticRealization_starSubdivisionAlong Φ hΦ hσ hσ0
   exact IsLocalDiffeomorphOn.coe_partialDiffeomorphOfInjOn ..
 
-/-- The source of `Fan.starSubdivisionAlongPartialDiffeomorph` is the complement of the exceptional
-divisor. -/
+/-- The source of {name}`Fan.starSubdivisionAlongPartialDiffeomorph` is the complement of the
+exceptional divisor. -/
 @[simp]
 theorem starSubdivisionAlongPartialDiffeomorph_source (n : ℕ∞ω) :
     (Φ.starSubdivisionAlongPartialDiffeomorph hΦ hσ hσ0 n).source =
@@ -249,8 +262,8 @@ theorem starSubdivisionAlongPartialDiffeomorph_source (n : ℕ∞ω) :
   have := nonempty_analyticRealization_starSubdivisionAlong Φ hΦ hσ hσ0
   exact IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn_source ..
 
-/-- The target of `Fan.starSubdivisionAlongPartialDiffeomorph` is the complement of the orbit
-closure of `σ`. -/
+/-- The target of {name}`Fan.starSubdivisionAlongPartialDiffeomorph` is the complement of the orbit
+closure of {lean}`σ`. -/
 @[simp]
 theorem starSubdivisionAlongPartialDiffeomorph_target (n : ℕ∞ω) :
     (Φ.starSubdivisionAlongPartialDiffeomorph hΦ hσ hσ0 n).target =

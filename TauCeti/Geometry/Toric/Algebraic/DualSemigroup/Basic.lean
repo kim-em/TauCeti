@@ -10,39 +10,43 @@ public import TauCeti.Algebra.Group.Submonoid.Units
 public import TauCeti.Geometry.Convex.Cone.Saturation
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dual semigroups of toric cones
 
-An integral character of a lattice extends uniquely to a real-linear functional on the ambient
-real vector space (`TauCeti.Toric.IsIntegralLattice.realCharacter`). The dual semigroup of a cone
-consists of the integral characters whose real extensions are nonnegative on the cone. When the
-cone is rational polyhedral, this is the additive monoid whose semigroup algebra is the
-coordinate ring of the corresponding affine toric variety; the definition itself imposes no
-finiteness hypothesis on the cone.
+An integral character of a lattice extends uniquely to a real-linear functional on the ambient real
+vector space ({name}`TauCeti.Toric.IsIntegralLattice.realCharacter`). The dual semigroup of a cone
+consists of the integral characters whose real extensions are nonnegative on the cone. When the cone
+is rational polyhedral, this is the additive monoid whose semigroup algebra is the coordinate ring
+of the corresponding affine toric variety; the definition itself imposes no finiteness hypothesis on
+the cone.
 
-The construction is expressed as the inverse image of Mathlib's `PointedCone.dual`, so its order
-reversal and its behavior on cone hulls come directly from the convex-geometric duality API.
+The construction is expressed as the inverse image of Mathlib's {name}`PointedCone.dual`, so its
+order reversal and its behavior on cone hulls come directly from the convex-geometric duality API.
 Maps of lattices carrying one cone into another induce contravariant maps of dual semigroups.
 
 ## Main declarations
 
-* `TauCeti.Toric.dualSemigroup`: integral characters nonnegative on a cone.
-* `TauCeti.Toric.nsmulSaturated_dualSemigroup`: the dual semigroup of any cone is saturated under
-  positive natural multiples.
-* `TauCeti.Toric.isAddUnit_iff_eq_zero_of_span_eq_top`: the dual semigroup of a cone spanning
-  the ambient space is sharp.
-* `TauCeti.Toric.dualSemigroupMap`: the contravariant map induced by a compatible map of
+* {forward}`TauCeti.Toric.dualSemigroup`: integral characters nonnegative on a cone.
+* {forward}`TauCeti.Toric.nsmulSaturated_dualSemigroup`: the dual semigroup of any cone is saturated
+  under positive natural multiples.
+* {forward}`TauCeti.Toric.isAddUnit_iff_eq_zero_of_span_eq_top`: the dual semigroup of a cone
+  spanning the ambient space is sharp.
+* {forward}`TauCeti.Toric.dualSemigroupMap`: the contravariant map induced by a compatible map of
   lattices and cones.
-* `TauCeti.Toric.mem_dualSemigroup_rayCone_iff`,
-  `TauCeti.Toric.mem_dualSemigroup_rayCone_neg_iff`, and `TauCeti.Toric.rayCharacter`:
-  membership in the dual semigroups of ray cones `rayCone i v` and `rayCone i (-v)`, and
-  characters evaluating to `1` on `v`.
+* {forward}`TauCeti.Toric.mem_dualSemigroup_rayCone_iff`,
+  {forward}`TauCeti.Toric.mem_dualSemigroup_rayCone_neg_iff`, and
+  {forward}`TauCeti.Toric.rayCharacter`: membership in the dual semigroups of ray cones
+  $`\operatorname{rayCone}(i, v)` and $`\operatorname{rayCone}(i, -v)`, and characters evaluating to
+  $`1` on $`v`.
 
 ## References
 
-The construction follows §1.2 of W. Fulton, *Introduction to Toric Varieties*, and §1.2 of
-D. Cox, J. Little and H. Schenck, *Toric Varieties*.
+The construction follows §1.2 of W. Fulton, _Introduction to Toric Varieties_, and §1.2 of
+D. Cox, J. Little and H. Schenck, _Toric Varieties_.
 -/
 
 public section
@@ -94,7 +98,7 @@ theorem dualSemigroup_antitone (hi : IsIntegralLattice i) :
     Antitone (dualSemigroup hi) := fun _ _ h ↦ dualSemigroup_anti hi h
 
 /-- The dual semigroup of any cone is saturated under positive natural multiples: if a positive
-multiple of an integral character is nonnegative on `σ`, so is the character itself. -/
+multiple of an integral character is nonnegative on {lean}`σ`, so is the character itself. -/
 @[simp]
 theorem nsmulSaturated_dualSemigroup (hi : IsIntegralLattice i) (σ : PointedCone ℝ V) :
     (dualSemigroup hi σ).NSMulSaturated :=
@@ -120,7 +124,7 @@ theorem dualSemigroup_bot (hi : IsIntegralLattice i) :
   simp
 
 /-- The dual semigroup of the whole space is trivial: the dual cone of the whole space is zero
-(`PointedCone.dual_univ`), and real extension of integral characters is injective. -/
+({name}`PointedCone.dual_univ`), and real extension of integral characters is injective. -/
 @[simp]
 theorem dualSemigroup_top (hi : IsIntegralLattice i) :
     dualSemigroup hi (⊤ : PointedCone ℝ V) = ⊥ := by
@@ -131,9 +135,9 @@ theorem dualSemigroup_top (hi : IsIntegralLattice i) :
     LinearMap.ext fun x ↦ LinearMap.congr_fun hfg x, Submodule.zero_eq_bot,
     Submodule.mem_bot, ← map_zero hi.realCharacter] at h
 
-/-- The dual semigroup of the whole space has a single element, so the complex monoid algebra
-of the corresponding affine toric chart is `ℂ` (`MonoidAlgebra.uniqueAlgEquiv`), and the chart
-is a point. -/
+/-- The dual semigroup of the whole space has a single element, so the complex monoid algebra of the
+corresponding affine toric chart is $`\mathbb{C}` ({name}`MonoidAlgebra.uniqueAlgEquiv`), and the
+chart is a point. -/
 instance subsingleton_dualSemigroup_top (hi : IsIntegralLattice i) :
     Subsingleton (dualSemigroup hi (⊤ : PointedCone ℝ V)) :=
   ⟨fun a b ↦ Subtype.ext <| by
@@ -157,24 +161,26 @@ theorem mem_dualSemigroup_hull_image (hi : IsIntegralLattice i) (s : Set N)
   rw [dualSemigroup_def, PointedCone.mem_latticePoints, PointedCone.dual_hull]
   simp
 
-/-- An integral character lies in the dual semigroup of `rayCone i v` iff `0 ≤ m v`. -/
+/-- An integral character lies in the dual semigroup of {lean}`rayCone i v` iff {lean}`0 ≤ m v`. -/
 @[simp high]
 theorem mem_dualSemigroup_rayCone_iff (hi : IsIntegralLattice i) (v : N) (m : N →+ ℤ) :
     m ∈ dualSemigroup hi (rayCone i v) ↔ 0 ≤ m v := by
   rw [rayCone_def, ← Set.image_singleton, mem_dualSemigroup_hull_image]
   simp
 
-/-- An integral character lies in the dual semigroup of `rayCone i (-v)` iff `m v ≤ 0`. -/
+/-- An integral character lies in the dual semigroup of {lean}`rayCone i (-v)` iff {lean}`m v ≤ 0`.
+-/
 theorem mem_dualSemigroup_rayCone_neg_iff (hi : IsIntegralLattice i) (v : N) (m : N →+ ℤ) :
     m ∈ dualSemigroup hi (rayCone i (-v)) ↔ m v ≤ 0 := by
   rw [mem_dualSemigroup_rayCone_iff, map_neg, neg_nonneg]
 
-/-- A character `e : N →+ ℤ` with `e v = 1` viewed in `dualSemigroup hi (rayCone i v)`. -/
+/-- A character {lean}`e : N →+ ℤ` with {lean}`e v = 1` viewed in
+{lean}`dualSemigroup hi (rayCone i v)`. -/
 noncomputable def rayCharacter (hi : IsIntegralLattice i) {v : N} (e : N →+ ℤ) (he : e v = 1) :
     dualSemigroup hi (rayCone i v) :=
   ⟨e, (mem_dualSemigroup_rayCone_iff hi v e).mpr (by omega)⟩
 
-/-- The underlying character of `rayCharacter` is `e`. -/
+/-- The underlying character of {name}`rayCharacter` is {lean}`e`. -/
 @[simp]
 theorem rayCharacter_val (hi : IsIntegralLattice i) {v : N} (e : N →+ ℤ) (he : e v = 1) :
     (rayCharacter hi e he : N →+ ℤ) = e := by
@@ -212,8 +218,8 @@ theorem coe_dualSemigroupMap (hi : IsIntegralLattice i) (hi' : IsIntegralLattice
   ext n
   simp [dualSemigroupMap_apply]
 
-/-- Along the identity of a lattice, a cone inclusion `σ ≤ σ'` induces the inclusion of dual
-semigroups: the image of a character is the same character. -/
+/-- Along the identity of a lattice, a cone inclusion $`\sigma \le \sigma'` induces the inclusion of
+dual semigroups: the image of a character is the same character. -/
 theorem coe_dualSemigroupMap_id (hi : IsIntegralLattice i) {σ' : PointedCone ℝ V}
     (hσσ' : Set.MapsTo (LinearMap.id : V →ₗ[ℝ] V) σ σ') (m : dualSemigroup hi σ') :
     (dualSemigroupMap hi hi (AddMonoidHom.id N) LinearMap.id (fun _ ↦ rfl) hσσ' m : N →+ ℤ) =

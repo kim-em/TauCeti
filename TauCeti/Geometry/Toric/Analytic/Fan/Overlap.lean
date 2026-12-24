@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Diagram
 
+set_option doc.verso true
+
 /-!
 # Pairwise overlaps of analytic affine toric charts
 
@@ -21,8 +23,8 @@ the affine-point topologies.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -108,12 +110,14 @@ noncomputable def analyticOverlapSwapIso (σ τ : Φ.cones) :
       (Φ.analyticAffineChartDiagram).obj (τ ⊓ σ) :=
   (Φ.analyticAffineChartDiagram).mapIso (eqToIso (inf_comm σ τ))
 
-/-- The forward swap is the chart diagram applied to the equality `σ ⊓ τ = τ ⊓ σ`. -/
+/-- The forward swap is the chart diagram applied to the equality
+$`\sigma \sqcap \tau = \tau \sqcap \sigma`. -/
 @[simp] theorem analyticOverlapSwapIso_hom (σ τ : Φ.cones) :
     (Φ.analyticOverlapSwapIso σ τ).hom =
       (Φ.analyticAffineChartDiagram).map (eqToHom (inf_comm σ τ)) := (rfl)
 
-/-- The inverse swap is the chart diagram applied to the equality `τ ⊓ σ = σ ⊓ τ`. -/
+/-- The inverse swap is the chart diagram applied to the equality
+$`\tau \sqcap \sigma = \sigma \sqcap \tau`. -/
 @[simp] theorem analyticOverlapSwapIso_inv (σ τ : Φ.cones) :
     (Φ.analyticOverlapSwapIso σ τ).inv =
       (Φ.analyticAffineChartDiagram).map (eqToHom (inf_comm σ τ).symm) := (rfl)

@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Cone.Product
 public import TauCeti.Geometry.Toric.Analytic.Fan.Product.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The biholomorphism of analytic toric products
@@ -20,15 +23,15 @@ without changing any extending basis or generating family, and include empty fan
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticProdDiffeomorph`: the canonical biholomorphism from the realization
-  of a product fan to the product of the factor realizations.
-* `TauCeti.Toric.Fan.contMDiff_analyticProdHomeomorph_symm`: holomorphy of the inverse product
-  homeomorphism.
+* {forward}`TauCeti.Toric.Fan.analyticProdDiffeomorph`: the canonical biholomorphism from the
+  realization of a product fan to the product of the factor realizations.
+* {forward}`TauCeti.Toric.Fan.contMDiff_analyticProdHomeomorph_symm`: holomorphy of the inverse
+  product homeomorphism.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -176,8 +179,9 @@ theorem contMDiff_analyticProdHomeomorph_symm (n : ℕ∞ω) :
   -- The remaining wrappers only identify bundled chart points with affine complex points.
   rfl
 
-/-- The canonical biholomorphism between the realization of a product of regular fans and
-the product of their realizations. Both directions are `C^n` over `ℂ` for every order `n`. -/
+/-- The canonical biholomorphism between the realization of a product of regular fans and the
+product of their realizations. Both directions are $`C^n` over $`\mathbb{C}` for every order
+{lean}`n`. -/
 noncomputable def analyticProdDiffeomorph (n : ℕ∞ω) :
     letI := (Φ.prod Ψ).analyticChartedSpace (IsRegular.prod Φ Ψ hΦ hΨ)
     letI := Φ.analyticChartedSpace hΦ

@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Toric.Analytic.AffinePoint.Product
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Product.Basic
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of analytic toric realizations
@@ -23,15 +26,17 @@ This supplies the topological product comparison for holomorphic toric maps.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticAffineChartProdHomeomorph`: the product comparison on affine charts.
-* `TauCeti.Toric.Fan.analyticProdHomeomorph`: the product comparison on realizations.
-* `TauCeti.Toric.Fan.analyticProdHomeomorph_analyticAffineChartι`: its affine-chart formula.
-* `TauCeti.Toric.Fan.analyticProdHomeomorph_naturality`: compatibility with toric maps.
+* {forward}`TauCeti.Toric.Fan.analyticAffineChartProdHomeomorph`: the product comparison on affine
+  charts.
+* {forward}`TauCeti.Toric.Fan.analyticProdHomeomorph`: the product comparison on realizations.
+* {forward}`TauCeti.Toric.Fan.analyticProdHomeomorph_analyticAffineChartι`: its affine-chart
+  formula.
+* {forward}`TauCeti.Toric.Fan.analyticProdHomeomorph_naturality`: compatibility with toric maps.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -292,8 +297,8 @@ variable {N₁ N₂ V₁ V₂ : Type u} [AddCommGroup N₁] [AddCommGroup N₂]
 /-- Under the product comparison, a componentwise product of fan morphisms acts as the
 product of the corresponding analytic maps.
 
-For `simp only`, supply the source regularity proofs explicitly:
-`simp only [analyticProdHomeomorph_naturality Φ Ψ hΦ hΨ]`. -/
+For {tactic}`simp only`, supply the source regularity proofs explicitly:
+{tactic}`simp only [analyticProdHomeomorph_naturality Φ Ψ hΦ hΨ]`. -/
 theorem analyticProdHomeomorph_naturality (f : FanHom Φ Φ₁) (g : FanHom Ψ Ψ₁)
     (hΦ₁ : Φ₁.IsRegular) (hΨ₁ : Ψ₁.IsRegular)
     (x : (Φ.prod Ψ).analyticRealization (Fan.IsRegular.prod Φ Ψ hΦ hΨ)) :

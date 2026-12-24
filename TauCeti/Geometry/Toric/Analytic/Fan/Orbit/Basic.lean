@@ -7,46 +7,51 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Cone.Orbit.Face
 public import TauCeti.Geometry.Toric.Analytic.Fan.TorusAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbit–cone correspondence on the analytic realization of a fan
 
-Every cone `σ` of a regular fan has a distinguished point in the analytic realization: the image of
-the distinguished point of the top face of `σ` in the affine chart of `σ`. Its torus orbit is the
-image of the stratum of the top face of `σ` in that chart. This file proves that these orbits are
-all the torus orbits of the realization, that distinct cones give distinct orbits, and that the
-closure order on orbits is the reverse of the face order on cones.
+Every cone $`\sigma` of a regular fan has a distinguished point in the analytic realization: the
+image of the distinguished point of the top face of $`\sigma` in the affine chart of $`\sigma`. Its
+torus orbit is the image of the stratum of the top face of $`\sigma` in that chart. This file proves
+that these orbits are all the torus orbits of the realization, that distinct cones give distinct
+orbits, and that the closure order on orbits is the reverse of the face order on cones.
 
-The key point is that the stratum of a point does not depend on the chart used to see it. A point
-of the chart of `σ` that lies in the stratum of a face `F` of `σ` comes from the chart of `σ ⊓ τ`
-whenever it also lies in the chart of `τ`; restriction along a face inclusion preserves strata, so
-the strata seen in the charts of `σ` and `τ` are both the stratum of the same cone. Consequently a
-point of the chart of `σ` lies in the orbit of a cone `τ` exactly when its affine stratum is
-indexed by `τ`, and the orbit of `τ` meets the chart of `σ` precisely when `τ` is a face of `σ`,
-in the affine stratum of `τ`. Since every chart is an open subspace of the realization, the closure
-order is computed in a single chart, where it is the affine closure order.
+The key point is that the stratum of a point does not depend on the chart used to see it. A point of
+the chart of $`\sigma` that lies in the stratum of a face $`F` of $`\sigma` comes from the chart of
+$`\sigma \sqcap \tau` whenever it also lies in the chart of $`\tau`; restriction along a face
+inclusion preserves strata, so the strata seen in the charts of $`\sigma` and $`\tau` are both the
+stratum of the same cone. Consequently a point of the chart of $`\sigma` lies in the orbit of a cone
+$`\tau` exactly when its affine stratum is indexed by $`\tau`, and the orbit of $`\tau` meets the
+chart of $`\sigma` precisely when $`\tau` is a face of $`\sigma`, in the affine stratum of $`\tau`.
+Since every chart is an open subspace of the realization, the closure order is computed in a single
+chart, where it is the affine closure order.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticDistinguishedPoint`: the distinguished point of a cone.
-* `TauCeti.Toric.Fan.analyticConeOrbit`: the torus orbit of a cone, with
-  `TauCeti.Toric.Fan.analyticConeOrbit_eq_orbit` identifying it with the orbit of the
+* {forward}`TauCeti.Toric.Fan.analyticDistinguishedPoint`: the distinguished point of a cone.
+* {forward}`TauCeti.Toric.Fan.analyticConeOrbit`: the torus orbit of a cone, with
+  {forward}`TauCeti.Toric.Fan.analyticConeOrbit_eq_orbit` identifying it with the orbit of the
   distinguished point.
-* `TauCeti.Toric.Fan.analyticAffineChartι_mem_analyticConeOrbit_iff`: a point of a chart lies in
-  the orbit of `τ` exactly when its affine stratum is indexed by `τ`.
-* `TauCeti.Toric.Fan.existsUnique_mem_analyticConeOrbit`: the orbits of the cones partition the
-  realization.
-* `TauCeti.Toric.Fan.coneEquivOrbitRelQuotient`: the orbit–cone correspondence between the cones
-  of the fan and the torus orbits of its analytic realization.
-* `TauCeti.Toric.Fan.analyticConeOrbit_subset_closure_iff` and
-  `TauCeti.Toric.Fan.closure_analyticConeOrbit`: the correspondence reverses the closure order.
-* `TauCeti.Toric.Fan.mem_stabilizer_analyticDistinguishedPoint_iff`: the stabilizer of the
-  distinguished point of `σ` is the subtorus trivial on the characters vanishing on `σ`.
+* {forward}`TauCeti.Toric.Fan.analyticAffineChartι_mem_analyticConeOrbit_iff`: a point of a chart
+  lies in the orbit of $`\tau` exactly when its affine stratum is indexed by $`\tau`.
+* {forward}`TauCeti.Toric.Fan.existsUnique_mem_analyticConeOrbit`: the orbits of the cones partition
+  the realization.
+* {forward}`TauCeti.Toric.Fan.coneEquivOrbitRelQuotient`: the orbit–cone correspondence between the
+  cones of the fan and the torus orbits of its analytic realization.
+* {forward}`TauCeti.Toric.Fan.analyticConeOrbit_subset_closure_iff` and
+  {forward}`TauCeti.Toric.Fan.closure_analyticConeOrbit`: the correspondence reverses the closure
+  order.
+* {forward}`TauCeti.Toric.Fan.mem_stabilizer_analyticDistinguishedPoint_iff`: the stabilizer of the
+  distinguished point of $`\sigma` is the subtorus trivial on the characters vanishing on $`\sigma`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2 and Theorem 3.2.6.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2 and Theorem 3.2.6.
 -/
 
 public section
@@ -62,12 +67,12 @@ variable {N V : Type u} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
 
 /-! ### Strata do not depend on the chart -/
 
-/-- A cone `τ` of a fan, viewed as a face of a cone `σ` containing it. This is the affine stratum
-in the chart of `σ` that represents the global orbit of `τ`. -/
+/-- A cone {lean}`τ` of a fan, viewed as a face of a cone {lean}`σ` containing it. This is the
+affine stratum in the chart of {lean}`σ` that represents the global orbit of {lean}`τ`. -/
 def orbitFace {τ σ : Φ.cones} (h : τ ≤ σ) : σ.val.Face :=
   ⟨τ.val, Φ.isFaceOf_of_le σ.property τ.property h⟩
 
-/-- The cone underlying `orbitFace` is the smaller cone. -/
+/-- The cone underlying {name}`orbitFace` is the smaller cone. -/
 @[simp]
 theorem coe_orbitFace {τ σ : Φ.cones} (h : τ ≤ σ) :
     (Φ.orbitFace h : PointedCone ℝ V) = τ.val :=
@@ -89,8 +94,8 @@ private theorem analyticAffineChartDiagram_map_mem_affineConeOrbit {τ σ : Φ.c
   exact faceAffinePointMap_mem_affineConeOrbit Φ.lattice _ hFG hx
 
 /-- The stratum of a point of the analytic realization does not depend on the chart: if points of
-the charts of `σ` and `τ` have the same image, and lie in the strata of a face `F` of `σ` and a
-face `G` of `τ`, then `F` and `G` are the same cone. -/
+the charts of {lean}`σ` and {lean}`τ` have the same image, and lie in the strata of a face {lean}`F`
+of {lean}`σ` and a face {lean}`G` of {lean}`τ`, then {lean}`F` and {lean}`G` are the same cone. -/
 theorem coe_eq_coe_of_analyticAffineChartι_eq {σ τ : Φ.cones}
     {x : (Φ.analyticAffineChartDiagram).obj σ} {y : (Φ.analyticAffineChartDiagram).obj τ}
     (hxy : Φ.analyticAffineChartι hΦ σ x = Φ.analyticAffineChartι hΦ τ y)
@@ -120,8 +125,8 @@ theorem coe_eq_coe_of_analyticAffineChartι_eq {σ τ : Φ.cones}
 
 /-! ### Distinguished points and orbits of cones -/
 
-/-- The distinguished point of a cone `σ` of a regular fan: the distinguished point of the top face
-of `σ` in the affine chart of `σ`, viewed in the analytic realization. -/
+/-- The distinguished point of a cone {lean}`σ` of a regular fan: the distinguished point of the top
+face of {lean}`σ` in the affine chart of {lean}`σ`, viewed in the analytic realization. -/
 noncomputable def analyticDistinguishedPoint (σ : Φ.cones) : Φ.analyticRealization hΦ :=
   Φ.analyticAffineChartι hΦ σ (distinguishedPoint Φ.lattice (⊤ : σ.val.Face))
 
@@ -131,8 +136,8 @@ theorem analyticDistinguishedPoint_def (σ : Φ.cones) :
       Φ.analyticAffineChartι hΦ σ (distinguishedPoint Φ.lattice (⊤ : σ.val.Face)) :=
   (rfl)
 
-/-- The distinguished point of a face `τ` of `σ`, seen in the chart of `σ`, is the distinguished
-point of `τ` as a face of `σ`. -/
+/-- The distinguished point of a face {lean}`τ` of {lean}`σ`, seen in the chart of {lean}`σ`, is the
+distinguished point of {lean}`τ` as a face of {lean}`σ`. -/
 theorem analyticAffineChartι_distinguishedPoint {τ σ : Φ.cones} (h : τ ≤ σ) :
     Φ.analyticAffineChartι hΦ σ
         (distinguishedPoint Φ.lattice (Φ.orbitFace h)) =
@@ -148,9 +153,10 @@ theorem analyticAffineChartι_distinguishedPoint {τ σ : Φ.cones} (h : τ ≤ 
   exact ConcreteCategory.congr_hom
     (Φ.analyticAffineChartDiagram_map_comp_analyticAffineChartι hΦ (homOfLE h)) _
 
-/-- The torus orbit of a cone `σ` of a regular fan: the image in the analytic realization of the
-stratum of the top face of `σ` in the affine chart of `σ`. By `analyticConeOrbit_eq_orbit`, it is
-the torus orbit of the distinguished point of `σ`. -/
+/-- The torus orbit of a cone {lean}`σ` of a regular fan: the image in the analytic realization of
+the stratum of the top face of {lean}`σ` in the affine chart of {lean}`σ`. By
+{forward}`analyticConeOrbit_eq_orbit`, it is the torus orbit of the distinguished point of
+{lean}`σ`. -/
 noncomputable def analyticConeOrbit (σ : Φ.cones) : Set (Φ.analyticRealization hΦ) :=
   Φ.analyticAffineChartι hΦ σ '' affineConeOrbit Φ.lattice (⊤ : σ.val.Face)
 
@@ -160,7 +166,7 @@ theorem analyticConeOrbit_def (σ : Φ.cones) :
       Φ.analyticAffineChartι hΦ σ '' affineConeOrbit Φ.lattice (⊤ : σ.val.Face) :=
   (rfl)
 
-/-- The orbit of a cone `σ` is the torus orbit of the distinguished point of `σ`. -/
+/-- The orbit of a cone {lean}`σ` is the torus orbit of the distinguished point of {lean}`σ`. -/
 theorem analyticConeOrbit_eq_orbit (σ : Φ.cones) :
     Φ.analyticConeOrbit hΦ σ =
       MulAction.orbit (ComplexTorus N) (Φ.analyticDistinguishedPoint hΦ σ) := by
@@ -187,8 +193,8 @@ theorem analyticDistinguishedPoint_mem_analyticConeOrbit (σ : Φ.cones) :
   rw [analyticConeOrbit_eq_orbit]
   exact MulAction.mem_orbit_self (M := ComplexTorus N) _
 
-/-- A point of the chart of `σ` in the stratum of a face `F` lies in the orbit of a cone `τ` exactly
-when `F` is the cone `τ`. -/
+/-- A point of the chart of {lean}`σ` in the stratum of a face {lean}`F` lies in the orbit of a cone
+{lean}`τ` exactly when {lean}`F` is the cone {lean}`τ`. -/
 theorem analyticAffineChartι_mem_analyticConeOrbit_iff {σ τ : Φ.cones}
     {x : (Φ.analyticAffineChartDiagram).obj σ} {F : σ.val.Face}
     (hx : x ∈ affineConeOrbit Φ.lattice F) :
@@ -209,7 +215,8 @@ theorem analyticAffineChartι_mem_analyticConeOrbit_iff {σ τ : Φ.cones}
   rw [hxt, analyticConeOrbit_eq_orbit]
   exact MulAction.mem_orbit _ t
 
-/-- The orbit of a face `τ` of `σ` meets the chart of `σ` in the stratum of `τ`. -/
+/-- The orbit of a face {lean}`τ` of {lean}`σ` meets the chart of {lean}`σ` in the stratum of
+{lean}`τ`. -/
 theorem preimage_analyticAffineChartι_analyticConeOrbit {τ σ : Φ.cones} (h : τ ≤ σ) :
     Φ.analyticAffineChartι hΦ σ ⁻¹' Φ.analyticConeOrbit hΦ τ =
       affineConeOrbit Φ.lattice (Φ.orbitFace h) := by
@@ -223,7 +230,8 @@ theorem preimage_analyticAffineChartι_analyticConeOrbit {τ σ : Φ.cones} (h :
     rwa [this] at hx
   · rw [← hF _ hτ, Φ.coe_orbitFace]
 
-/-- The orbit of a cone `τ` does not meet the chart of a cone `σ` that does not contain `τ`. -/
+/-- The orbit of a cone {lean}`τ` does not meet the chart of a cone {lean}`σ` that does not contain
+{lean}`τ`. -/
 theorem preimage_analyticAffineChartι_analyticConeOrbit_of_not_le {τ σ : Φ.cones}
     (h : ¬τ ≤ σ) :
     Φ.analyticAffineChartι hΦ σ ⁻¹' Φ.analyticConeOrbit hΦ τ = ∅ := by
@@ -233,7 +241,8 @@ theorem preimage_analyticAffineChartι_analyticConeOrbit_of_not_le {τ σ : Φ.c
   have hF := (Φ.analyticAffineChartι_mem_analyticConeOrbit_iff hΦ hxF).1 hx
   exact Subtype.coe_le_coe.1 (hF ▸ F.toPointedCone_le)
 
-/-- A point in the orbit of `σ` belongs to the affine chart of `τ` exactly when `σ ≤ τ`. -/
+/-- A point in the orbit of {lean}`σ` belongs to the affine chart of {lean}`τ` exactly when
+$`\sigma \le \tau`. -/
 theorem mem_range_analyticAffineChartι_iff {σ τ : Φ.cones} {x : Φ.analyticRealization hΦ}
     (hx : x ∈ Φ.analyticConeOrbit hΦ σ) :
     x ∈ range (Φ.analyticAffineChartι hΦ τ) ↔ σ ≤ τ := by
@@ -250,7 +259,7 @@ theorem mem_range_analyticAffineChartι_iff {σ τ : Φ.cones} {x : Φ.analyticR
     exact (Φ.smul_analyticAffineChartι hΦ t τ _).symm.trans
       (congrArg (t • ·) (Φ.analyticAffineChartι_distinguishedPoint hΦ h))
 
-/-- The affine orbit of `σ` in any containing chart parametrizes the entire global orbit.
+/-- The affine orbit of {lean}`σ` in any containing chart parametrizes the entire global orbit.
 The parametrization is the affine chart inclusion, independent of coordinate choices. -/
 noncomputable def analyticConeOrbitChartEquiv (σ : Φ.cones) {υ : Φ.cones} (h : σ ≤ υ) :
     affineConeOrbit Φ.lattice (Φ.orbitFace h) ≃ Φ.analyticConeOrbit hΦ σ :=
@@ -301,9 +310,9 @@ theorem eq_of_mem_analyticConeOrbit {σ τ : Φ.cones} {x : Φ.analyticRealizati
   (Φ.existsUnique_mem_analyticConeOrbit hΦ x).unique hσ hτ
 
 /-- The orbit–cone correspondence for a regular fan: the cones of the fan correspond bijectively to
-the torus orbits of its analytic realization, a cone corresponding to the orbit of its
-distinguished point. By `analyticConeOrbit_subset_closure_iff`, the correspondence reverses the
-closure order. -/
+the torus orbits of its analytic realization, a cone corresponding to the orbit of its distinguished
+point. By {forward}`analyticConeOrbit_subset_closure_iff`, the correspondence reverses the closure
+order. -/
 noncomputable def coneEquivOrbitRelQuotient :
     Φ.cones ≃ MulAction.orbitRel.Quotient (ComplexTorus N) (Φ.analyticRealization hΦ) :=
   Equiv.ofBijective (fun σ ↦ Quotient.mk'' (Φ.analyticDistinguishedPoint hΦ σ)) ⟨fun σ τ h ↦ by
@@ -323,7 +332,7 @@ theorem coneEquivOrbitRelQuotient_apply (σ : Φ.cones) :
     Φ.coneEquivOrbitRelQuotient hΦ σ = Quotient.mk'' (Φ.analyticDistinguishedPoint hΦ σ) :=
   (rfl)
 
-/-- The torus orbit corresponding to a cone is its orbit `analyticConeOrbit`. -/
+/-- The torus orbit corresponding to a cone is its orbit {name}`analyticConeOrbit`. -/
 theorem orbit_coneEquivOrbitRelQuotient (σ : Φ.cones) :
     (Φ.coneEquivOrbitRelQuotient hΦ σ).orbit = Φ.analyticConeOrbit hΦ σ := by
   rw [coneEquivOrbitRelQuotient_apply, MulAction.orbitRel.Quotient.orbit_mk,
@@ -340,8 +349,8 @@ theorem coneEquivOrbitRelQuotient_symm_mk {σ : Φ.cones} {x : Φ.analyticRealiz
 
 /-! ### The closure order -/
 
-/-- A point of the orbit of `σ` lies in the closure of the orbit of `τ` exactly when `τ` is a face
-of `σ`. -/
+/-- A point of the orbit of {lean}`σ` lies in the closure of the orbit of {lean}`τ` exactly when
+{lean}`τ` is a face of {lean}`σ`. -/
 theorem mem_closure_analyticConeOrbit_iff {σ τ : Φ.cones} {x : Φ.analyticRealization hΦ}
     (hx : x ∈ Φ.analyticConeOrbit hΦ σ) :
     x ∈ closure (Φ.analyticConeOrbit hΦ τ) ↔ τ ≤ σ := by
@@ -358,8 +367,8 @@ theorem mem_closure_analyticConeOrbit_iff {σ τ : Φ.cones} {x : Φ.analyticRea
   · rw [Φ.preimage_analyticAffineChartι_analyticConeOrbit_of_not_le hΦ h, closure_empty]
     exact iff_of_false (notMem_empty y) h
 
-/-- The closure of the orbit of a cone `τ` is the union of the orbits of the cones containing
-`τ`. -/
+/-- The closure of the orbit of a cone {lean}`τ` is the union of the orbits of the cones containing
+{lean}`τ`. -/
 theorem closure_analyticConeOrbit (τ : Φ.cones) :
     closure (Φ.analyticConeOrbit hΦ τ) = ⋃ σ ∈ Ici τ, Φ.analyticConeOrbit hΦ σ := by
   ext x
@@ -390,8 +399,8 @@ theorem analyticConeOrbit_subset_closure_iff (σ τ : Φ.cones) :
 
 /-! ### Stabilizers -/
 
-/-- The stabilizer of the distinguished point of a cone `σ` is the subtorus of torus points that
-are trivial on the characters vanishing on `σ`. -/
+/-- The stabilizer of the distinguished point of a cone {lean}`σ` is the subtorus of torus points
+that are trivial on the characters vanishing on {lean}`σ`. -/
 theorem mem_stabilizer_analyticDistinguishedPoint_iff (σ : Φ.cones) (T : ComplexTorus N) :
     T ∈ MulAction.stabilizer (ComplexTorus N) (Φ.analyticDistinguishedPoint hΦ σ) ↔
       ∀ m : N →+ ℤ, (∀ y ∈ σ.val, Φ.lattice.realCharacter m y = 0) → T m = 1 := by

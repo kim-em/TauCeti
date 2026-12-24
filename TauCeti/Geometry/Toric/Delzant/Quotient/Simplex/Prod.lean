@@ -12,59 +12,69 @@ public import TauCeti.Geometry.Toric.Delzant.Quotient.Simplex.Symplectic
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
 import TauCeti.Algebra.Group.Pi.Lemmas
 import TauCeti.Geometry.Manifold.Diffeomorph.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delzant quotients of products of simplices
 
-Let `Δ_a ⊆ (ℝⁿ)*` and `Δ_b ⊆ (ℝᵐ)*` be the standard simplices of sizes `a, b > 0`. The Delzant
-quotient of `Δ_a` is `(ℂPⁿ, 2π a ω_FS)` (`TauCeti.Toric.DelzantQuotient.simplexDiffeomorph`), and
-the Delzant quotient of a product of polytopes is the symplectic product of the Delzant quotients
-(`TauCeti.Toric.IsDelzant.delzantQuotientProdDiffeomorph`). Together they identify the Delzant
-quotient of the product presentation of `Δ_a × Δ_b` with
+Let $`\Delta_a \subseteq (\mathbb{R}^n)^*` and $`\Delta_b \subseteq (\mathbb{R}^m)^*` be the
+standard simplices of sizes $`a, b > 0`. The Delzant quotient of $`\Delta_a` is
+$`(\mathbb{C}P^n, 2\pi a \, \omega_{FS})`
+({name}`TauCeti.Toric.DelzantQuotient.simplexDiffeomorph`), and the Delzant quotient of a product of
+polytopes is the symplectic product of the Delzant quotients
+({name}`TauCeti.Toric.IsDelzant.delzantQuotientProdDiffeomorph`). Together they identify the Delzant
+quotient of the product presentation of $`\Delta_a \times \Delta_b` with
 
-`(ℂPⁿ × ℂPᵐ, 2π a ω_FS ⊕ 2π b ω_FS)`
+$`(\mathbb{C}P^n \times \mathbb{C}P^m, 2\pi a \, \omega_{FS} \oplus 2\pi b \, \omega_{FS})`
 
-(`TauCeti.Toric.DelzantQuotient.simplexProdDiffeomorph`,
-`TauCeti.Toric.DelzantQuotient.mpullback_simplexProdDiffeomorph_prod`), with the moment map
-`([w], [w']) ↦ ((a |w_(k + 1)|²)_k, (b |w'_(l + 1)|²)_l)` for unit vectors `w` and `w'`.
+({forward}`TauCeti.Toric.DelzantQuotient.simplexProdDiffeomorph`,
+{forward}`TauCeti.Toric.DelzantQuotient.mpullback_simplexProdDiffeomorph_prod`), with the moment map
+$`([w], [w']) \mapsto ((a |w_{k + 1}|^2)_k, (b |w'_{l + 1}|^2)_l)` for unit vectors $`w` and $`w'`.
 
-**Products of two-spheres.** For `n = m = 1` the product `[0, a] × [0, b]` of two intervals is
-the rectangle, presented in the lattice `ℤ²` as the Hirzebruch trapezoid with `k = 0`
-(`TauCeti.Toric.hirzebruchNormal 0`, `TauCeti.Toric.hirzebruchSupport a b`): the normals
-`(1, 0)`, `(0, 1)`, `(0, -1)`, `(-1, 0)` with support constants `0`, `0`, `-b`, `-a`. Listing
-these facets as those of the two intervals, `(1, 0)` and `(-1, 0)` for the first and `(0, 1)` and
-`(0, -1)` for the second, and splitting `ℤ²` as `ℤ × ℤ`, matches this presentation with the
-product presentation of `Δ_a × Δ_b`: the two have the same level and the same kernel torus after
-relabelling the coordinates of `ℂ⁴`. So the Delzant quotient of the rectangle, the toric
-`S² × S²`, is `(ℂP¹ × ℂP¹, 2π a ω_FS ⊕ 2π b ω_FS)`
-(`TauCeti.Toric.DelzantQuotient.rectangleDiffeomorph`,
-`TauCeti.Toric.DelzantQuotient.mpullback_rectangleDiffeomorph_prod`), with moment map
-`([w], [w']) ↦ (a |w₁|², b |w'₁|²)` (`reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_zero`,
-`reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_one`). Its symplectic volume
-`(2π)² a b` is the case `k = 0` of
-`TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_hirzebruch`.
+*Products of two-spheres.* For $`n = m = 1` the product $`[0, a] \times [0, b]` of two intervals is
+the rectangle, presented in the lattice $`\mathbb{Z}^2` as the Hirzebruch trapezoid with $`k = 0`
+({lean}`TauCeti.Toric.hirzebruchNormal 0`, {forward_lean}`TauCeti.Toric.hirzebruchSupport a b`): the
+normals $`(1, 0)`, $`(0, 1)`, $`(0, -1)`, $`(-1, 0)` with support constants $`0`, $`0`, $`-b`,
+$`-a`. Listing these facets as those of the two intervals, $`(1, 0)` and $`(-1, 0)` for the first
+and $`(0, 1)` and $`(0, -1)` for the second, and splitting $`\mathbb{Z}^2` as
+$`\mathbb{Z} \times \mathbb{Z}`, matches this presentation with the product presentation of
+$`\Delta_a \times \Delta_b`: the two have the same level and the same kernel torus after relabelling
+the coordinates of $`\mathbb{C}^4`. So the Delzant quotient of the rectangle, the toric
+$`S^2 \times S^2`, is
+$`(\mathbb{C}P^1 \times \mathbb{C}P^1, 2\pi a \, \omega_{FS} \oplus 2\pi b \, \omega_{FS})`
+({forward}`TauCeti.Toric.DelzantQuotient.rectangleDiffeomorph`,
+{forward}`TauCeti.Toric.DelzantQuotient.mpullback_rectangleDiffeomorph_prod`), with moment map
+$`([w], [w']) \mapsto (a |w_1|^2, b |w'_1|^2)`
+({forward (full := TauCeti.Toric.DelzantQuotient.reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_zero)}`reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_zero`,
+{forward (full := TauCeti.Toric.DelzantQuotient.reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_one)}`reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_one`).
+Its symplectic volume $`(2\pi)^2 a b` is the case $`k = 0` of
+{name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.Volume")}`TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_hirzebruch`.
 
 ## Main definitions
 
-* `TauCeti.Toric.DelzantQuotient.simplexProdDiffeomorph`: the diffeomorphism of the Delzant
-  quotient of `Δ_a × Δ_b` with `ℂPⁿ × ℂPᵐ`.
-* `TauCeti.Toric.DelzantQuotient.rectangleDiffeomorph`: the diffeomorphism of the Delzant
-  quotient of the rectangle `[0, a] × [0, b]` with `ℂP¹ × ℂP¹`.
+* {forward}`TauCeti.Toric.DelzantQuotient.simplexProdDiffeomorph`: the diffeomorphism of the Delzant
+  quotient of $`\Delta_a \times \Delta_b` with $`\mathbb{C}P^n \times \mathbb{C}P^m`.
+* {forward}`TauCeti.Toric.DelzantQuotient.rectangleDiffeomorph`: the diffeomorphism of the Delzant
+  quotient of the rectangle $`[0, a] \times [0, b]` with $`\mathbb{C}P^1 \times \mathbb{C}P^1`.
 
 ## Main results
 
-* `TauCeti.Toric.DelzantQuotient.mpullback_simplexProdDiffeomorph_prod`,
-  `TauCeti.Toric.DelzantQuotient.isSymplectomorphism_simplexProdDiffeomorph`: the Delzant quotient
-  of `Δ_a × Δ_b` is `(ℂPⁿ × ℂPᵐ, 2π a ω_FS ⊕ 2π b ω_FS)`.
-* `TauCeti.Toric.DelzantQuotient.mpullback_rectangleDiffeomorph_prod`,
-  `TauCeti.Toric.DelzantQuotient.isSymplectomorphism_rectangleDiffeomorph`: the Delzant quotient
-  of the rectangle is `(ℂP¹ × ℂP¹, 2π a ω_FS ⊕ 2π b ω_FS)`.
+* {forward}`TauCeti.Toric.DelzantQuotient.mpullback_simplexProdDiffeomorph_prod`,
+  {forward}`TauCeti.Toric.DelzantQuotient.isSymplectomorphism_simplexProdDiffeomorph`: the Delzant
+  quotient of $`\Delta_a \times \Delta_b` is
+  $`(\mathbb{C}P^n \times \mathbb{C}P^m, 2\pi a \, \omega_{FS} \oplus 2\pi b \, \omega_{FS})`.
+* {forward}`TauCeti.Toric.DelzantQuotient.mpullback_rectangleDiffeomorph_prod`,
+  {forward}`TauCeti.Toric.DelzantQuotient.isSymplectomorphism_rectangleDiffeomorph`: the Delzant
+  quotient of the rectangle is
+  $`(\mathbb{C}P^1 \times \mathbb{C}P^1, 2\pi a \, \omega_{FS} \oplus 2\pi b \, \omega_{FS})`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 28–29 (Delzant's construction and its examples).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -85,11 +95,13 @@ section SimplexProd
 
 variable (n m : ℕ) [NeZero n] [NeZero m] {a b : ℝ}
 
-/-- **The Delzant quotient of a product of simplices is `ℂPⁿ × ℂPᵐ` as a smooth manifold.** For
-`a, b > 0`, the Delzant quotient of the product presentation of the simplices `Δ_a ⊆ (ℝⁿ)*` and
-`Δ_b ⊆ (ℝᵐ)*` is diffeomorphic to `ℂPⁿ × ℂPᵐ`, by the product of `simplexDiffeomorph` on the two
-factors composed with the identification `delzantQuotientProdDiffeomorph` of the Delzant quotient
-of a product with the product of the Delzant quotients. -/
+/-- *The Delzant quotient of a product of simplices is $`\mathbb{C}P^n \times \mathbb{C}P^m` as a
+smooth manifold.* For $`a, b > 0`, the Delzant quotient of the product presentation of the simplices
+$`\Delta_a \subseteq (\mathbb{R}^n)^*` and $`\Delta_b \subseteq (\mathbb{R}^m)^*` is diffeomorphic
+to $`\mathbb{C}P^n \times \mathbb{C}P^m`, by the product of {name}`simplexDiffeomorph` on the two
+factors composed with the identification
+{name (full := TauCeti.Toric.IsDelzant.delzantQuotientProdDiffeomorph)}`delzantQuotientProdDiffeomorph`
+of the Delzant quotient of a product with the product of the Delzant quotients. -/
 def simplexProdDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     letI := ((isDelzant_simplex ha).prod (isIntegralLattice_intCast n).injective
       (isIntegralLattice_intCast m).injective (isDelzant_simplex hb)).delzantQuotientChartedSpace
@@ -117,9 +129,9 @@ def simplexProdDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     (isIntegralLattice_intCast n) (isIntegralLattice_intCast m)).trans
       ((simplexDiffeomorph n ha).prodCongrOfModels (simplexDiffeomorph m hb))
 
-/-- `simplexProdDiffeomorph` is the product of `simplexDiffeomorph` on the two factors, composed
-with the identification `prodHomeomorph` of the Delzant quotient of a product with the product of
-the Delzant quotients. -/
+/-- {name}`simplexProdDiffeomorph` is the product of {name}`simplexDiffeomorph` on the two factors,
+composed with the identification {name}`prodHomeomorph` of the Delzant quotient of a product with
+the product of the Delzant quotients. -/
 @[simp]
 theorem coe_simplexProdDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     letI := (isDelzant_simplex ha).delzantQuotientChartedSpace (isIntegralLattice_intCast n)
@@ -140,8 +152,8 @@ theorem coe_simplexProdDiffeomorph (ha : 0 < a) (hb : 0 < b) :
   rw [simplexProdDiffeomorph, Diffeomorph.coe_trans, Diffeomorph.coe_prodCongrOfModels,
     IsDelzant.coe_delzantQuotientProdDiffeomorph]
 
-/-- The inverse of `simplexProdDiffeomorph` is the product of the inverses of
-`simplexDiffeomorph`, followed by the inverse of `prodHomeomorph`. -/
+/-- The inverse of {name}`simplexProdDiffeomorph` is the product of the inverses of
+{name}`simplexDiffeomorph`, followed by the inverse of {name}`prodHomeomorph`. -/
 @[simp]
 theorem coe_simplexProdDiffeomorph_symm (ha : 0 < a) (hb : 0 < b) :
     letI := (isDelzant_simplex ha).delzantQuotientChartedSpace (isIntegralLattice_intCast n)
@@ -163,10 +175,11 @@ theorem coe_simplexProdDiffeomorph_symm (ha : 0 < a) (hb : 0 < b) :
     Diffeomorph.prodCongrOfModels_symm, Diffeomorph.coe_prodCongrOfModels,
     IsDelzant.coe_delzantQuotientProdDiffeomorph_symm]
 
-/-- **The Delzant quotient of a product of simplices is `(ℂPⁿ × ℂPᵐ, 2π a ω_FS ⊕ 2π b ω_FS)`.**
-The diffeomorphism `simplexProdDiffeomorph` pulls the product of `2π a` times the Fubini–Study form
-of `ℂPⁿ` and `2π b` times that of `ℂPᵐ` back to the reduced symplectic form of the Delzant quotient
-of `Δ_a × Δ_b`. -/
+/-- *The Delzant quotient of a product of simplices is
+$`(\mathbb{C}P^n \times \mathbb{C}P^m, 2\pi a \, \omega_{FS} \oplus 2\pi b \, \omega_{FS})`.* The
+diffeomorphism {name}`simplexProdDiffeomorph` pulls the product of $`2\pi a` times the Fubini–Study
+form of $`\mathbb{C}P^n` and $`2\pi b` times that of $`\mathbb{C}P^m` back to the reduced symplectic
+form of the Delzant quotient of $`\Delta_a \times \Delta_b`. -/
 theorem mpullback_simplexProdDiffeomorph_prod (ha : 0 < a) (hb : 0 < b) :
     letI := ((isDelzant_simplex ha).prod (isIntegralLattice_intCast n).injective
         (isIntegralLattice_intCast m).injective (isDelzant_simplex hb)).delzantQuotientChartedSpace
@@ -208,8 +221,9 @@ theorem mpullback_simplexProdDiffeomorph_prod (ha : 0 < a) (hb : 0 < b) :
     SmoothForm.mpullback_mpullback]
   exact SmoothForm.mpullback_congr _ _ hcomp _
 
-/-- **The Delzant quotient of a product of simplices is symplectomorphic to
-`(ℂPⁿ × ℂPᵐ, 2π a ω_FS ⊕ 2π b ω_FS)`**, by `simplexProdDiffeomorph`. -/
+/-- *The Delzant quotient of a product of simplices is symplectomorphic to
+$`(\mathbb{C}P^n \times \mathbb{C}P^m, 2\pi a \, \omega_{FS} \oplus 2\pi b \, \omega_{FS})`*, by
+{name}`simplexProdDiffeomorph`. -/
 theorem isSymplectomorphism_simplexProdDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     letI := ((isDelzant_simplex ha).prod (isIntegralLattice_intCast n).injective
         (isIntegralLattice_intCast m).injective (isDelzant_simplex hb)).delzantQuotientChartedSpace
@@ -234,10 +248,11 @@ theorem isSymplectomorphism_simplexProdDiffeomorph (ha : 0 < a) (hb : 0 < b) :
   SmoothTwoForm.isSymplectomorphism_iff_mpullback_eq.2
     (mpullback_simplexProdDiffeomorph_prod n m ha hb)
 
-/-- **The moment map of `ℂPⁿ × ℂPᵐ`, first factor.** Under `simplexProdDiffeomorph`, the reduced
-moment map of the Delzant quotient of `Δ_a × Δ_b` sends the point `([w], [w'])` of
-`ℂPⁿ × ℂPᵐ`, for unit vectors `w` and `w'`, to a covector whose coordinate along the `k`-th basis
-vector of `ℝⁿ` is `a |w_(k + 1)|²`. -/
+/-- *The moment map of $`\mathbb{C}P^n \times \mathbb{C}P^m`, first factor.* Under
+{name}`simplexProdDiffeomorph`, the reduced moment map of the Delzant quotient of
+$`\Delta_a \times \Delta_b` sends the point $`([w], [w'])` of $`\mathbb{C}P^n \times \mathbb{C}P^m`,
+for unit vectors {lean}`w` and {lean}`w'`, to a covector whose coordinate along the {lean}`k`-th
+basis vector of $`\mathbb{R}^n` is $`a |w_{k + 1}|^2`. -/
 theorem reducedMomentMap_simplexProdDiffeomorph_symm_mk_apply_fst (ha : 0 < a) (hb : 0 < b)
     (w : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
     (w' : sphere (0 : EuclideanSpace ℂ (Fin (m + 1))) 1) (k : Fin n) :
@@ -267,10 +282,11 @@ theorem reducedMomentMap_simplexProdDiffeomorph_symm_mk_apply_fst (ha : 0 < a) (
   rw [coe_simplexProdDiffeomorph_symm, Function.comp_apply, Prod.map_apply]
   exact h
 
-/-- **The moment map of `ℂPⁿ × ℂPᵐ`, second factor.** Under `simplexProdDiffeomorph`, the reduced
-moment map of the Delzant quotient of `Δ_a × Δ_b` sends the point `([w], [w'])` of
-`ℂPⁿ × ℂPᵐ`, for unit vectors `w` and `w'`, to a covector whose coordinate along the `l`-th basis
-vector of `ℝᵐ` is `b |w'_(l + 1)|²`. -/
+/-- *The moment map of $`\mathbb{C}P^n \times \mathbb{C}P^m`, second factor.* Under
+{name}`simplexProdDiffeomorph`, the reduced moment map of the Delzant quotient of
+$`\Delta_a \times \Delta_b` sends the point $`([w], [w'])` of $`\mathbb{C}P^n \times \mathbb{C}P^m`,
+for unit vectors {lean}`w` and {lean}`w'`, to a covector whose coordinate along the {lean}`l`-th
+basis vector of $`\mathbb{R}^m` is $`b |w'_{l + 1}|^2`. -/
 theorem reducedMomentMap_simplexProdDiffeomorph_symm_mk_apply_snd (ha : 0 < a) (hb : 0 < b)
     (w : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1)
     (w' : sphere (0 : EuclideanSpace ℂ (Fin (m + 1))) 1) (l : Fin m) :
@@ -308,8 +324,8 @@ section Rectangle
 
 variable {a b : ℝ}
 
-/-- The facets `(1, 0)`, `(0, 1)`, `(0, -1)`, `(-1, 0)` of the rectangle, listed as the facets
-`some 0` and `none` of the first interval and of the second. -/
+/-- The facets $`(1, 0)`, $`(0, 1)`, $`(0, -1)`, $`(-1, 0)` of the rectangle, listed as the facets
+{lean}`some 0` and {name}`none` of the first interval and of the second. -/
 def rectangleFacetEquiv : Fin 4 ≃ Option (Fin 1) ⊕ Option (Fin 1) where
   toFun := ![.inl (some 0), .inr (some 0), .inr none, .inl none]
   invFun
@@ -343,11 +359,11 @@ theorem coe_rectangleFacetEquiv :
 @[simp] theorem rectangleFacetEquiv_symm_inl_none : rectangleFacetEquiv.symm (.inl none) = 3 :=
   (rfl)
 
-/-- The splitting `ℤ² = ℤ × ℤ` of the lattice of the rectangle. -/
+/-- The splitting $`\mathbb{Z}^2 = \mathbb{Z} \times \mathbb{Z}` of the lattice of the rectangle. -/
 private def rectangleLatticeMap (v : Fin 2 → ℤ) : (Fin 1 → ℤ) × (Fin 1 → ℤ) :=
   (fun _ ↦ v 0, fun _ ↦ v 1)
 
-/-- The splitting `ℝ² = ℝ × ℝ`. -/
+/-- The splitting $`\mathbb{R}^2 = \mathbb{R} \times \mathbb{R}`. -/
 private def rectangleLinearMap : (Fin 2 → ℝ) →ₗ[ℝ] (Fin 1 → ℝ) × (Fin 1 → ℝ) :=
   (LinearMap.pi fun _ ↦ LinearMap.proj 0).prod (LinearMap.pi fun _ ↦ LinearMap.proj 1)
 
@@ -368,8 +384,8 @@ private theorem rectangleLinearMap_intCast (v : Fin 2 → ℤ) :
         (rectangleLatticeMap v) := by
   ext k <;> fin_cases k <;> rfl
 
-/-- Listed along `rectangleFacetEquiv`, the normals of the product of two intervals are the
-normals of the rectangle, split along `ℤ² = ℤ × ℤ`. -/
+/-- Listed along {name}`rectangleFacetEquiv`, the normals of the product of two intervals are the
+normals of the rectangle, split along $`\mathbb{Z}^2 = \mathbb{Z} \times \mathbb{Z}`. -/
 private theorem prodNormal_comp_rectangleFacetEquiv :
     prodNormal (simplexNormal (Fin 1)) (simplexNormal (Fin 1)) ∘ rectangleFacetEquiv =
       fun j ↦ rectangleLatticeMap (hirzebruchNormal 0 j) := by
@@ -377,8 +393,8 @@ private theorem prodNormal_comp_rectangleFacetEquiv :
   fin_cases j <;> ext k <;> fin_cases k <;>
     simp [rectangleLatticeMap, hirzebruchNormal_def]
 
-/-- Listed along `rectangleFacetEquiv`, the support constants of the product of two intervals are
-those of the rectangle. -/
+/-- Listed along {name}`rectangleFacetEquiv`, the support constants of the product of two intervals
+are those of the rectangle. -/
 private theorem sumElim_simplexSupport_comp_rectangleFacetEquiv :
     Sum.elim (simplexSupport a) (simplexSupport b) ∘ rectangleFacetEquiv =
       hirzebruchSupport a b := by
@@ -386,7 +402,7 @@ private theorem sumElim_simplexSupport_comp_rectangleFacetEquiv :
   fin_cases j <;> simp [hirzebruchSupport_def]
 
 /-- The levels of the rectangle and of the product of two intervals correspond along
-`rectangleFacetEquiv`. -/
+{name}`rectangleFacetEquiv`. -/
 theorem weightReindex_mem_delzantLevel_rectangle_iff
     (x : EuclideanSpace ℝ (Fin 4) × EuclideanSpace ℝ (Fin 4)) :
     weightReindex rectangleFacetEquiv x ∈
@@ -401,7 +417,7 @@ theorem weightReindex_mem_delzantLevel_rectangle_iff
     delzantLevel_comp_left injective_rectangleLinearMap rectangleLinearMap_intCast]
 
 /-- The kernel tori of the rectangle and of the product of two intervals correspond along
-`rectangleFacetEquiv`. -/
+{name}`rectangleFacetEquiv`. -/
 theorem comp_symm_mem_ker_facetTorusHom_rectangle_iff (θ : Fin 4 → AddCircle (2 * π)) :
     θ ∘ rectangleFacetEquiv.symm ∈ (facetTorusHom (((Int.castAddHom ℝ).compLeft (Fin 1)).prodMap
         ((Int.castAddHom ℝ).compLeft (Fin 1)))
@@ -412,8 +428,9 @@ theorem comp_symm_mem_ker_facetTorusHom_rectangle_iff (θ : Fin 4 → AddCircle 
     prodNormal_comp_rectangleFacetEquiv, ker_facetTorusHom_comp_left surjective_rectangleLatticeMap
       injective_rectangleLinearMap rectangleLinearMap_intCast]
 
-/-- The change of presentation `DelzantQuotient.congr` along `rectangleFacetEquiv`, from the
-Delzant quotient of the rectangle to that of the product of two intervals, as a diffeomorphism. -/
+/-- The change of presentation {name}`DelzantQuotient.congr` along {name}`rectangleFacetEquiv`, from
+the Delzant quotient of the rectangle to that of the product of two intervals, as a diffeomorphism.
+-/
 private def rectangleCongrDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     letI := (isDelzant_rectangle ha hb).delzantQuotientChartedSpace (isIntegralLattice_intCast 2)
     letI := ((isDelzant_simplex ha).prod (isIntegralLattice_intCast 1).injective
@@ -442,12 +459,13 @@ private def rectangleCongrDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     weightReindex_mem_delzantLevel_rectangle_iff
     comp_symm_mem_ker_facetTorusHom_rectangle_iff
 
-/-- **The Delzant quotient of the rectangle is `ℂP¹ × ℂP¹` as a smooth manifold.** For `a, b > 0`,
-the Delzant quotient of the rectangle `[0, a] × [0, b]`, presented in `ℤ²` as the Hirzebruch
-trapezoid with `k = 0`, is diffeomorphic to `ℂP¹ × ℂP¹`. The moment map becomes
-`([w], [w']) ↦ (a |w₁|², b |w'₁|²)`, so the facets `{x(e₁) = 0}` and `{x(e₁) = a}` are where the
-homogeneous coordinate `1`, respectively `0`, of the first factor vanishes, and likewise for
-`x(e₂)` and the second factor. -/
+/-- *The Delzant quotient of the rectangle is $`\mathbb{C}P^1 \times \mathbb{C}P^1` as a smooth
+manifold.* For $`a, b > 0`, the Delzant quotient of the rectangle $`[0, a] \times [0, b]`, presented
+in $`\mathbb{Z}^2` as the Hirzebruch trapezoid with $`k = 0`, is diffeomorphic to
+$`\mathbb{C}P^1 \times \mathbb{C}P^1`. The moment map becomes
+$`([w], [w']) \mapsto (a |w_1|^2, b |w'_1|^2)`, so the facets $`\{x(e_1) = 0\}` and
+$`\{x(e_1) = a\}` are where the homogeneous coordinate $`1`, respectively $`0`, of the first factor
+vanishes, and likewise for $`x(e_2)` and the second factor. -/
 def rectangleDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     letI := (isDelzant_rectangle ha hb).delzantQuotientChartedSpace (isIntegralLattice_intCast 2)
     DelzantQuotient ((Int.castAddHom ℝ).compLeft (Fin 2)) (hirzebruchNormal 0)
@@ -463,9 +481,9 @@ def rectangleDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     ((isIntegralLattice_intCast 1).prod (isIntegralLattice_intCast 1))
   (rectangleCongrDiffeomorph ha hb).trans (simplexProdDiffeomorph 1 1 ha hb)
 
-/-- `rectangleDiffeomorph` is the change of presentation `DelzantQuotient.congr` along
-`rectangleFacetEquiv`, from the rectangle to the product of two intervals, followed by
-`simplexProdDiffeomorph`. -/
+/-- {name}`rectangleDiffeomorph` is the change of presentation {name}`DelzantQuotient.congr` along
+{name}`rectangleFacetEquiv`, from the rectangle to the product of two intervals, followed by
+{name}`simplexProdDiffeomorph`. -/
 @[simp]
 theorem coe_rectangleDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     letI := (isDelzant_rectangle ha hb).delzantQuotientChartedSpace (isIntegralLattice_intCast 2)
@@ -482,8 +500,9 @@ theorem coe_rectangleDiffeomorph (ha : 0 < a) (hb : 0 < b) :
   rw [rectangleDiffeomorph, Diffeomorph.coe_trans, rectangleCongrDiffeomorph,
     IsDelzant.coe_delzantQuotientCongrDiffeomorph]
 
-/-- The inverse of `rectangleDiffeomorph` is the inverse of `simplexProdDiffeomorph`, followed by
-the inverse of the change of presentation `DelzantQuotient.congr` along `rectangleFacetEquiv`. -/
+/-- The inverse of {name}`rectangleDiffeomorph` is the inverse of {name}`simplexProdDiffeomorph`,
+followed by the inverse of the change of presentation {name}`DelzantQuotient.congr` along
+{name}`rectangleFacetEquiv`. -/
 @[simp]
 theorem coe_rectangleDiffeomorph_symm (ha : 0 < a) (hb : 0 < b) :
     letI := (isDelzant_rectangle ha hb).delzantQuotientChartedSpace (isIntegralLattice_intCast 2)
@@ -502,10 +521,11 @@ theorem coe_rectangleDiffeomorph_symm (ha : 0 < a) (hb : 0 < b) :
   rw [rectangleDiffeomorph, Diffeomorph.symm_trans', Diffeomorph.coe_trans,
     rectangleCongrDiffeomorph, IsDelzant.coe_delzantQuotientCongrDiffeomorph_symm]
 
-/-- **The Delzant quotient of the rectangle is `(ℂP¹ × ℂP¹, 2π a ω_FS ⊕ 2π b ω_FS)`.** The
-diffeomorphism `rectangleDiffeomorph` pulls the product of `2π a` and `2π b` times the
-Fubini–Study form of `ℂP¹` back to the reduced symplectic form of the Delzant quotient of the
-rectangle `[0, a] × [0, b]`. -/
+/-- *The Delzant quotient of the rectangle is
+$`(\mathbb{C}P^1 \times \mathbb{C}P^1, 2\pi a \, \omega_{FS} \oplus 2\pi b \, \omega_{FS})`.* The
+diffeomorphism {name}`rectangleDiffeomorph` pulls the product of $`2\pi a` and $`2\pi b` times the
+Fubini–Study form of $`\mathbb{C}P^1` back to the reduced symplectic form of the Delzant quotient of
+the rectangle $`[0, a] \times [0, b]`. -/
 theorem mpullback_rectangleDiffeomorph_prod (ha : 0 < a) (hb : 0 < b) :
     letI := (isDelzant_rectangle ha hb).delzantQuotientChartedSpace (isIntegralLattice_intCast 2)
     haveI := (isDelzant_rectangle ha hb).isManifold_delzantQuotient (isIntegralLattice_intCast 2)
@@ -537,8 +557,9 @@ theorem mpullback_rectangleDiffeomorph_prod (ha : 0 < a) (hb : 0 < b) :
   rw [← hcongr, ← mpullback_simplexProdDiffeomorph_prod 1 1 ha hb, SmoothForm.mpullback_mpullback]
   exact SmoothForm.mpullback_congr _ _ hcomp _
 
-/-- **The Delzant quotient of the rectangle is symplectomorphic to
-`(ℂP¹ × ℂP¹, 2π a ω_FS ⊕ 2π b ω_FS)`**, by `rectangleDiffeomorph`. -/
+/-- *The Delzant quotient of the rectangle is symplectomorphic to
+$`(\mathbb{C}P^1 \times \mathbb{C}P^1, 2\pi a \, \omega_{FS} \oplus 2\pi b \, \omega_{FS})`*, by
+{name}`rectangleDiffeomorph`. -/
 theorem isSymplectomorphism_rectangleDiffeomorph (ha : 0 < a) (hb : 0 < b) :
     letI := (isDelzant_rectangle ha hb).delzantQuotientChartedSpace (isIntegralLattice_intCast 2)
     haveI := (isDelzant_rectangle ha hb).isManifold_delzantQuotient (isIntegralLattice_intCast 2)
@@ -552,18 +573,19 @@ theorem isSymplectomorphism_rectangleDiffeomorph (ha : 0 < a) (hb : 0 < b) :
   SmoothTwoForm.isSymplectomorphism_iff_mpullback_eq.2
     (mpullback_rectangleDiffeomorph_prod ha hb)
 
-/-- The first two facet normals of the rectangle, `(1, 0)` and `(0, 1)`, are the standard basis
-vectors of `ℝ²`. -/
+/-- The first two facet normals of the rectangle, $`(1, 0)` and $`(0, 1)`, are the standard basis
+vectors of $`\mathbb{R}^2`. -/
 private theorem intCast_hirzebruchNormal_zero_castSucc_castSucc (j : Fin 2) :
     (Int.castAddHom ℝ).compLeft (Fin 2) (hirzebruchNormal 0 j.castSucc.castSucc) =
       Pi.single j 1 := by
   ext k
   fin_cases j <;> fin_cases k <;> simp [hirzebruchNormal_def]
 
-/-- The moment map coordinate of the rectangle along the `j`-th basis vector of `ℝ²` at
-`(rectangleDiffeomorph ha hb).symm p` agrees with the coordinate of the product of two intervals
-at `(simplexProdDiffeomorph 1 1 ha hb).symm p` along the matching facet normal: both facets have
-support constant `0`. -/
+/-- The moment map coordinate of the rectangle along the {lean}`j`-th basis vector of
+$`\mathbb{R}^2` at the image of $`p` under the inverse of {name}`rectangleDiffeomorph` (built from
+{lean}`ha` and {lean}`hb`) agrees with the coordinate of the product of two intervals at the image
+of $`p` under the inverse of {name}`simplexProdDiffeomorph` with $`n = m = 1` (built from {lean}`ha`
+and {lean}`hb`) along the matching facet normal: both facets have support constant $`0`. -/
 private theorem reducedMomentMap_rectangleDiffeomorph_symm_apply_single (ha : 0 < a)
     (hb : 0 < b) (hβ : Function.Surjective (Fintype.linearCombination ℝ
       fun j ↦ (Int.castAddHom ℝ).compLeft (Fin 2) (hirzebruchNormal 0 j)))
@@ -601,10 +623,10 @@ private theorem reducedMomentMap_rectangleDiffeomorph_symm_apply_single (ha : 0 
   rw [hq, intCast_hirzebruchNormal_zero_castSucc_castSucc] at h
   fin_cases j <;> simpa [hirzebruchSupport_def] using h.symm
 
-/-- **The moment map of `ℂP¹ × ℂP¹`, first coordinate.** Under `rectangleDiffeomorph`, the reduced
-moment map of the Delzant quotient of the rectangle `[0, a] × [0, b]` sends the point
-`([w], [w'])`, for unit vectors `w` and `w'` of `ℂ²`, to a covector with first coordinate
-`x(e₁) = a |w₁|²`. -/
+/-- *The moment map of $`\mathbb{C}P^1 \times \mathbb{C}P^1`, first coordinate.* Under
+{name}`rectangleDiffeomorph`, the reduced moment map of the Delzant quotient of the rectangle
+$`[0, a] \times [0, b]` sends the point $`([w], [w'])`, for unit vectors {lean}`w` and {lean}`w'` of
+$`\mathbb{C}^2`, to a covector with first coordinate $`x(e_1) = a |w_1|^2`. -/
 theorem reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_zero (ha : 0 < a) (hb : 0 < b)
     (hβ : Function.Surjective (Fintype.linearCombination ℝ
       fun j ↦ (Int.castAddHom ℝ).compLeft (Fin 2) (hirzebruchNormal 0 j)))
@@ -616,10 +638,10 @@ theorem reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_zero (ha : 0 < a) (h
   rw [reducedMomentMap_rectangleDiffeomorph_symm_apply_single]
   simpa using reducedMomentMap_simplexProdDiffeomorph_symm_mk_apply_fst 1 1 ha hb w w' 0
 
-/-- **The moment map of `ℂP¹ × ℂP¹`, second coordinate.** Under `rectangleDiffeomorph`, the
-reduced moment map of the Delzant quotient of the rectangle `[0, a] × [0, b]` sends the point
-`([w], [w'])`, for unit vectors `w` and `w'` of `ℂ²`, to a covector with second coordinate
-`x(e₂) = b |w'₁|²`. -/
+/-- *The moment map of $`\mathbb{C}P^1 \times \mathbb{C}P^1`, second coordinate.* Under
+{name}`rectangleDiffeomorph`, the reduced moment map of the Delzant quotient of the rectangle
+$`[0, a] \times [0, b]` sends the point $`([w], [w'])`, for unit vectors {lean}`w` and {lean}`w'` of
+$`\mathbb{C}^2`, to a covector with second coordinate $`x(e_2) = b |w'_1|^2`. -/
 theorem reducedMomentMap_rectangleDiffeomorph_symm_mk_apply_one (ha : 0 < a) (hb : 0 < b)
     (hβ : Function.Surjective (Fintype.linearCombination ℝ
       fun j ↦ (Int.castAddHom ℝ).compLeft (Fin 2) (hirzebruchNormal 0 j)))

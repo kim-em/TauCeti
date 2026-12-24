@@ -8,67 +8,76 @@ module
 public import TauCeti.Geometry.Toric.Delzant.Basic
 
 import TauCeti.LinearAlgebra.LinearIndependent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of Delzant polytopes
 
-The product of two symplectic toric manifolds is a symplectic toric manifold for the product
-torus, and its moment polytope is the product `Δ × Δ'` of the two moment polytopes. This file
-describes that product at the level of facet presentations.
+The product of two symplectic toric manifolds is a symplectic toric manifold for the product torus,
+and its moment polytope is the product $`\Delta \times \Delta'` of the two moment polytopes. This
+file describes that product at the level of facet presentations.
 
-Let `i : N →+ V` and `i' : N' →+ V'` be lattices with facet presentations `(u, c)` and
-`(u', c')`. The product lattice is `i × i' : N × N' →+ V × V'` (`AddMonoidHom.prodMap`). Its facet
-normals are indexed by `ι ⊕ ι'`: they are `(u j, 0)` and `(0, u' j')`
-(`TauCeti.Toric.prodNormal u u'`), with support constants `Sum.elim c c'`. Their real linear
-combinations split into those of the factors (`TauCeti.Toric.linearCombination_prodNormal_apply`),
-so the kernel `𝔫` of `β_ℝ` is the product of the kernels
-(`TauCeti.Toric.mem_ker_linearCombination_prodNormal_iff`), and the real normals of the product span
-when those of both factors do (`TauCeti.Toric.surjective_linearCombination_prodNormal`). A point of
-the dual
-`(V × V')*` is a pair of points `y ∈ V*`, `y' ∈ V'*`, by `ContinuousLinearMap.coprod`, and
+Let $`i`, an additive group homomorphism from $`N` to $`V`, and $`i'`, an additive group
+homomorphism from $`N'` to $`V'`, be lattices with facet presentations $`(u, c)` and $`(u', c')`.
+The product lattice is $`i \times i'`, an additive group homomorphism from $`N \times N'` to
+$`V \times V'` ({name}`AddMonoidHom.prodMap`). Its facet normals are indexed by
+$`\iota \oplus \iota'`: they are $`(u(j), 0)` and $`(0, u'(j'))`
+({forward}`TauCeti.Toric.prodNormal` applied to $`u` and $`u'`), with support
+constants {forward_lean}`Sum.elim c c'`. Their real linear combinations split into
+those of the factors ({forward}`TauCeti.Toric.linearCombination_prodNormal_apply`), so the kernel
+$`\mathfrak{n}` of $`\beta_{\mathbb{R}}` is the product of the kernels
+({forward}`TauCeti.Toric.mem_ker_linearCombination_prodNormal_iff`), and the real normals of the
+product span when those of both factors do
+({forward}`TauCeti.Toric.surjective_linearCombination_prodNormal`). A point of the dual
+$`(V \times V')^*` is a pair of points $`y \in V^*`, $`y' \in V'^*`, by
+{name}`ContinuousLinearMap.coprod`, and
 
-* it lies in the product polyhedron exactly when `y ∈ Δ` and `y' ∈ Δ'`
-  (`TauCeti.Toric.coprod_mem_facetPolyhedron_prod_iff`), so the product polyhedron is the image
-  of `Δ × Δ'` (`TauCeti.Toric.facetPolyhedron_prod`);
-* its active constraints are those of `y`, tagged by `Sum.inl`, together with those of `y'`,
-  tagged by `Sum.inr` (`TauCeti.Toric.activeSet_prod`);
-* it is a vertex exactly when both `y` and `y'` are vertices
-  (`TauCeti.Toric.coprod_mem_extremePoints_facetPolyhedron_prod_iff`), and a smooth vertex exactly
-  when both are smooth vertices (`TauCeti.Toric.isSmoothVertex_prod_iff`): a lattice basis of
-  `N × N'` made of active normals splits into lattice bases of `N` and of `N'`.
+* it lies in the product polyhedron exactly when $`y \in \Delta` and $`y' \in \Delta'`
+  ({forward}`TauCeti.Toric.coprod_mem_facetPolyhedron_prod_iff`), so the product polyhedron is the
+  image of $`\Delta \times \Delta'` ({forward}`TauCeti.Toric.facetPolyhedron_prod`);
+* its active constraints are those of $`y`, tagged by {name}`Sum.inl`, together with those of $`y'`,
+  tagged by {name}`Sum.inr` ({forward}`TauCeti.Toric.activeSet_prod`);
+* it is a vertex exactly when both $`y` and $`y'` are vertices
+  ({forward}`TauCeti.Toric.coprod_mem_extremePoints_facetPolyhedron_prod_iff`), and a smooth vertex
+  exactly when both are smooth vertices ({forward}`TauCeti.Toric.isSmoothVertex_prod_iff`): a
+  lattice basis of $`N \times N'` made of active normals splits into lattice bases of $`N` and of
+  $`N'`.
 
 For nonempty factors, the product polyhedron is bounded exactly when both factors are
-(`TauCeti.Toric.isBounded_facetPolyhedron_prod_iff`). Consequently, for finite-dimensional
+({forward}`TauCeti.Toric.isBounded_facetPolyhedron_prod_iff`). Consequently, for finite-dimensional
 spaces, the factors of a Delzant product presentation are Delzant
-(`TauCeti.Toric.IsDelzant.of_prod`). Conversely, for injective lattice maps, the product of
-Delzant presentations is Delzant (`TauCeti.Toric.IsDelzant.prod`).
-Irredundancy of a facet `(u j, 0)` of the product uses a point of `Δ'` on no facet of `Δ'`, which a
-Delzant polytope has (`TauCeti.Toric.IsDelzant.exists_activeSet_eq_empty`). Together these give
-`TauCeti.Toric.isDelzant_prod_iff`.
+({forward}`TauCeti.Toric.IsDelzant.of_prod`). Conversely, for injective lattice maps, the product of
+Delzant presentations is Delzant ({forward}`TauCeti.Toric.IsDelzant.prod`). Irredundancy of a facet
+$`(u(j), 0)` of the product uses a point of $`\Delta'` on no facet of $`\Delta'`, which a Delzant
+polytope has ({name}`TauCeti.Toric.IsDelzant.exists_activeSet_eq_empty`). Together these give
+{forward}`TauCeti.Toric.isDelzant_prod_iff`.
 
 ## Main definitions
 
-* `TauCeti.Toric.prodNormal u u'`: the facet normals `(u j, 0)` and `(0, u' j')` of `Δ × Δ'`.
+* {forward}`TauCeti.Toric.prodNormal` applied to $`u` and $`u'`: the facet normals $`(u(j), 0)` and
+  $`(0, u'(j'))` of $`\Delta \times \Delta'`.
 
 ## Main results
 
-* `TauCeti.Toric.facetPolyhedron_prod`: the product polyhedron is `Δ × Δ'`.
-* `TauCeti.Toric.activeSet_prod`: the active constraints of the product.
-* `TauCeti.Toric.isSmoothVertex_prod_iff`: smooth vertices of the product.
-* `TauCeti.Toric.isBounded_facetPolyhedron_prod_iff`: for nonempty factors, the product is bounded
-  exactly when both factors are.
-* `TauCeti.Toric.IsDelzant.of_prod`: for finite-dimensional spaces, the factors of a Delzant
-  product are Delzant.
-* `TauCeti.Toric.IsDelzant.prod`: for injective lattice maps, the product of Delzant polytopes is
-  Delzant.
-* `TauCeti.Toric.isDelzant_prod_iff`: for injective lattice maps into finite-dimensional spaces,
-  the product is Delzant exactly when both factors are.
+* {forward}`TauCeti.Toric.facetPolyhedron_prod`: the product polyhedron is $`\Delta \times \Delta'`.
+* {forward}`TauCeti.Toric.activeSet_prod`: the active constraints of the product.
+* {forward}`TauCeti.Toric.isSmoothVertex_prod_iff`: smooth vertices of the product.
+* {forward}`TauCeti.Toric.isBounded_facetPolyhedron_prod_iff`: for nonempty factors, the product is
+  bounded exactly when both factors are.
+* {forward}`TauCeti.Toric.IsDelzant.of_prod`: for finite-dimensional spaces, the factors of a
+  Delzant product are Delzant.
+* {forward}`TauCeti.Toric.IsDelzant.prod`: for injective lattice maps, the product of Delzant
+  polytopes is Delzant.
+* {forward}`TauCeti.Toric.isDelzant_prod_iff`: for injective lattice maps into finite-dimensional
+  spaces, the product is Delzant exactly when both factors are.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 28.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -83,8 +92,8 @@ namespace TauCeti.Toric
 variable {ι ι' N N' V V' : Type*} [AddCommGroup N] [AddCommGroup N'] {u : ι → N} {u' : ι' → N'}
 
 variable (u u') in
-/-- The facet normals of the product of two polytopes: `(u j, 0)` for the facets of the first
-factor and `(0, u' j')` for those of the second. -/
+/-- The facet normals of the product of two polytopes: $`(u(j), 0)` for the facets of the first
+factor and $`(0, u'(j'))` for those of the second. -/
 def prodNormal : ι ⊕ ι' → N × N' :=
   Sum.elim (fun j ↦ (u j, 0)) fun j ↦ (0, u' j)
 
@@ -101,8 +110,9 @@ section LinearCombination
 variable [Fintype ι] [Fintype ι'] [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [Module ℝ V']
   {i : N →+ V} {i' : N' →+ V'}
 
-/-- The real linear combination of the product normals with coefficients `t` is the pair of the
-combinations of the normals of the factors with the restrictions `t ∘ inl` and `t ∘ inr`. -/
+/-- The real linear combination of the product normals with coefficients {lean}`t` is the pair of
+the combinations of the normals of the factors with the restrictions {lean}`t ∘ Sum.inl` and
+{lean}`t ∘ Sum.inr`. -/
 theorem linearCombination_prodNormal_apply (t : ι ⊕ ι' → ℝ) :
     Fintype.linearCombination ℝ (fun j ↦ i.prodMap i' (prodNormal u u' j)) t =
       (Fintype.linearCombination ℝ (fun j ↦ i (u j)) (t ∘ .inl),
@@ -110,8 +120,8 @@ theorem linearCombination_prodNormal_apply (t : ι ⊕ ι' → ℝ) :
   simp [Fintype.linearCombination_apply, Fintype.sum_sum_type, Prod.ext_iff, Prod.fst_sum,
     Prod.snd_sum]
 
-/-- The kernel `𝔫` of `β_ℝ` for the product normals consists of the pairs of elements of the
-kernels of the factors. -/
+/-- The kernel $`\mathfrak{n}` of $`\beta_{\mathbb{R}}` for the product normals consists of the
+pairs of elements of the kernels of the factors. -/
 theorem mem_ker_linearCombination_prodNormal_iff {t : ι ⊕ ι' → ℝ} :
     t ∈ LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i.prodMap i' (prodNormal u u' j)) ↔
       t ∘ .inl ∈ LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j)) ∧
@@ -134,22 +144,23 @@ end LinearCombination
 variable [NormedAddCommGroup V] [NormedSpace ℝ V] [NormedAddCommGroup V'] [NormedSpace ℝ V']
   {i : N →+ V} {i' : N' →+ V'} {c : ι → ℝ} {c' : ι' → ℝ}
 
-/-- The point `y.coprod y'` of the product lies in the product polyhedron exactly when `y` and
-`y'` lie in the factors. -/
+/-- The point {lean}`y.coprod y'` of the product lies in the product polyhedron exactly when
+{lean}`y` and {lean}`y'` lie in the factors. -/
 theorem coprod_mem_facetPolyhedron_prod_iff (y : StrongDual ℝ V) (y' : StrongDual ℝ V') :
     y.coprod y' ∈ facetPolyhedron (i.prodMap i') (prodNormal u u') (Sum.elim c c') ↔
       y ∈ facetPolyhedron i u c ∧ y' ∈ facetPolyhedron i' u' c' := by
   simp [Sum.forall]
 
-/-- The product polyhedron is the image of `Δ × Δ'` under the identification
-`V* × V'* ≃ (V × V')*`. -/
+/-- The product polyhedron is the image of $`\Delta \times \Delta'` under the identification
+$`V^* \times V'^* \simeq (V \times V')^*`. -/
 theorem facetPolyhedron_prod :
     facetPolyhedron (i.prodMap i') (prodNormal u u') (Sum.elim c c') =
       ContinuousLinearMap.coprodEquivL ℝ '' facetPolyhedron i u c ×ˢ facetPolyhedron i' u' c' := by
   ext x
   simp [ContinuousLinearEquiv.image_eq_preimage_symm]
 
-/-- The constraints active at `y.coprod y'` are those active at `y` and those active at `y'`. -/
+/-- The constraints active at {lean}`y.coprod y'` are those active at {lean}`y` and those active at
+{lean}`y'`. -/
 @[simp]
 theorem activeSet_prod (y : StrongDual ℝ V) (y' : StrongDual ℝ V') :
     activeSet (facetPairing (i.prodMap i') (prodNormal u u')) (Sum.elim c c') (y.coprod y') =
@@ -157,8 +168,8 @@ theorem activeSet_prod (y : StrongDual ℝ V) (y' : StrongDual ℝ V') :
         Sum.inr '' activeSet (facetPairing i' u') c' y' := by
   ext (j | j) <;> simp [eq_comm]
 
-/-- The point `y.coprod y'` is a vertex of the product polyhedron exactly when `y` and `y'` are
-vertices of the factors. -/
+/-- The point {lean}`y.coprod y'` is a vertex of the product polyhedron exactly when {lean}`y` and
+{lean}`y'` are vertices of the factors. -/
 @[simp]
 theorem coprod_mem_extremePoints_facetPolyhedron_prod_iff (y : StrongDual ℝ V)
     (y' : StrongDual ℝ V') :
@@ -168,8 +179,9 @@ theorem coprod_mem_extremePoints_facetPolyhedron_prod_iff (y : StrongDual ℝ V)
   rw [facetPolyhedron_prod, ← image_extremePoints, extremePoints_prod]
   simp [ContinuousLinearEquiv.image_eq_preimage_symm]
 
-/-- The family of normals `(u j, 0)`, `(0, u' j')` is linearly independent on
-`Sum.inl '' s ∪ Sum.inr '' t` exactly when `u` is on `s` and `u'` is on `t`. -/
+/-- The family of normals $`(u(j), 0)`, $`(0, u'(j'))` is linearly independent on
+{lean}`Sum.inl '' s ∪ Sum.inr '' t` exactly when {lean}`u` is on {lean}`s` and {lean}`u'` is on
+{lean}`t`. -/
 private theorem linearIndepOn_prodNormal_iff {s : Set ι} {t : Set ι'} :
     LinearIndepOn ℤ (prodNormal u u') (Sum.inl '' s ∪ Sum.inr '' t) ↔
       LinearIndepOn ℤ u s ∧ LinearIndepOn ℤ u' t := by
@@ -186,8 +198,9 @@ private theorem linearIndepOn_prodNormal_iff {s : Set ι} {t : Set ι'} :
   · rw [linearIndepOn_image_iff _ Sum.inr_injective.injOn, hr]
     exact LinearMap.linearIndepOn_iff_of_injOn _ LinearMap.inr_injective.injOn
 
-/-- The normals `(u j, 0)`, `(0, u' j')` indexed by `Sum.inl '' s ∪ Sum.inr '' t` generate
-`N × N'` exactly when `u` generates `N` on `s` and `u'` generates `N'` on `t`. -/
+/-- The normals $`(u(j), 0)`, $`(0, u'(j'))` indexed by {lean}`Sum.inl '' s ∪ Sum.inr '' t` generate
+$`N \times N'` exactly when {lean}`u` generates {lean}`N` on {lean}`s` and {lean}`u'` generates
+{lean}`N'` on {lean}`t`. -/
 private theorem span_prodNormal_eq_top_iff {s : Set ι} {t : Set ι'} :
     Submodule.span ℤ (prodNormal u u' '' (Sum.inl '' s ∪ Sum.inr '' t)) = ⊤ ↔
       Submodule.span ℤ (u '' s) = ⊤ ∧ Submodule.span ℤ (u' '' t) = ⊤ := by
@@ -198,8 +211,8 @@ private theorem span_prodNormal_eq_top_iff {s : Set ι} {t : Set ι'} :
     simp [image_image]
   rw [hl, hr, LinearMap.span_inl_union_inr, Submodule.prod_eq_top_iff]
 
-/-- **Smooth vertices of a product.** The point `y.coprod y'` is a smooth vertex of the product
-presentation exactly when `y` and `y'` are smooth vertices of the factors. -/
+/-- *Smooth vertices of a product.* The point {lean}`y.coprod y'` is a smooth vertex of the product
+presentation exactly when {lean}`y` and {lean}`y'` are smooth vertices of the factors. -/
 @[simp]
 theorem isSmoothVertex_prod_iff (y : StrongDual ℝ V) (y' : StrongDual ℝ V') :
     IsSmoothVertex (i.prodMap i') (prodNormal u u') (Sum.elim c c') (y.coprod y') ↔
@@ -224,8 +237,8 @@ theorem isBounded_facetPolyhedron_prod_iff (hne : (facetPolyhedron i u c).Nonemp
 
 namespace IsDelzant
 
-/-- **Factors of a Delzant product.** For finite-dimensional spaces, if the product presentation
-`(prodNormal u u', Sum.elim c c')` is Delzant, then so are both factors. -/
+/-- *Factors of a Delzant product.* For finite-dimensional spaces, if the product presentation
+{lean}`(prodNormal u u', Sum.elim c c')` is Delzant, then so are both factors. -/
 theorem of_prod [FiniteDimensional ℝ V] [FiniteDimensional ℝ V']
     (h : IsDelzant (i.prodMap i') (prodNormal u u') (Sum.elim c c')) :
     IsDelzant i u c ∧ IsDelzant i' u' c' := by
@@ -254,8 +267,8 @@ theorem of_prod [FiniteDimensional ℝ V] [FiniteDimensional ℝ V']
   · obtain ⟨_, _, y₂, hy₂, hk⟩ := hirr (.inr j)
     exact ⟨y₂, hy₂, ext fun j' ↦ by simpa using Set.ext_iff.1 hk (.inr j')⟩
 
-/-- **Products of Delzant polytopes.** For injective lattice maps, the product presentation
-`(prodNormal u u', Sum.elim c c')` of two Delzant presentations is Delzant. -/
+/-- *Products of Delzant polytopes.* For injective lattice maps, the product presentation
+{lean}`(prodNormal u u', Sum.elim c c')` of two Delzant presentations is Delzant. -/
 theorem prod (hi : Function.Injective i) (hi' : Function.Injective i') (h : IsDelzant i u c)
     (h' : IsDelzant i' u' c') : IsDelzant (i.prodMap i') (prodNormal u u') (Sum.elim c c') := by
   -- A point on no facet of the other factor serves as the irredundancy witness's partner.
@@ -276,8 +289,8 @@ theorem prod (hi : Function.Injective i) (hi' : Function.Injective i') (h : IsDe
 
 end IsDelzant
 
-/-- **Products of Delzant polytopes.** For injective lattice maps into finite-dimensional spaces,
-the product presentation `(prodNormal u u', Sum.elim c c')` is Delzant exactly when both factors
+/-- *Products of Delzant polytopes.* For injective lattice maps into finite-dimensional spaces, the
+product presentation {lean}`(prodNormal u u', Sum.elim c c')` is Delzant exactly when both factors
 are. -/
 theorem isDelzant_prod_iff [FiniteDimensional ℝ V] [FiniteDimensional ℝ V']
     (hi : Function.Injective i) (hi' : Function.Injective i') :

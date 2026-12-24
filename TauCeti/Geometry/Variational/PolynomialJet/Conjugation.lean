@@ -8,42 +8,49 @@ module
 public import TauCeti.Geometry.Variational.PolynomialJet.Basic
 public import TauCeti.LinearAlgebra.Complex.Conjugation
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugation of polynomial jets
 
-A complex field theory is written either in real field components or in a complex field `ψ`
-together with its conjugate `ψ*`. This file extends complex conjugation from the coefficients to
-polynomial jet expressions and compares the two presentations.
+A complex field theory is written either in real field components or in a complex field $`\psi`
+together with its conjugate $`\psi^*`. This file extends complex conjugation from the coefficients
+to polynomial jet expressions and compares the two presentations.
 
-An involution `σ` of the field labels records which generators are conjugate to each other: the
-identity for real fields, and the swap of `ψ` and `ψ*` for a conjugate-paired field.
-`PolynomialJet.conjugation σ` conjugates the coefficients, fixes the base coordinates and sends
-`uᵃ_I` to `u^(σ a)_I`. Base coordinates are real, and conjugation does not change the jet
-multi-index. The main results are:
+An involution $`\sigma` of the field labels records which generators are conjugate to each other:
+the identity for real fields, and the swap of $`\psi` and $`\psi^*` for a conjugate-paired field.
+{forward_lean (ns := TauCeti)}`PolynomialJet.conjugation σ` conjugates the coefficients, fixes the
+base coordinates and sends $`u^a_I` to $`u^{\sigma a}_I`. Base coordinates are real, and
+conjugation does not change the jet multi-index. The main results are:
 
-* `PolynomialJet.totalDeriv_conjugation`: conjugation commutes with every total derivative.
-* `PolynomialJet.star_aeval_eq_aeval_conjugation_iff`: in a commutative star algebra, evaluation
-  intertwines conjugation of expressions with `star` exactly when the base values are
-  self-adjoint and the field values satisfy the reality condition `star (u a I) = u (σ a) I`.
-* `PolynomialJet.mem_realPoints_conjugationₛₗ_id_iff` and
-  `PolynomialJet.realPolynomialJetEquiv`: the complex polynomial jets fixed by conjugation of
-  real fields are precisely the real polynomial jets. Combined with
-  `TauCeti.realPointsEquiv`, this is real descent for polynomial jets.
-* `PolynomialJet.realPairEquiv`: the change of generators `ψ = y + i z`, `ψ* = y - i z` from a
-  conjugate-paired field to its real and imaginary parts. It commutes with total derivatives,
-  intertwines the two conjugations, and compares the paired evaluation at `(φ, star φ)` with the
-  real evaluation at the real and imaginary parts of `φ`
-  (`PolynomialJet.aeval_star_eq_aeval_realPairEquiv`).
+* {forward (full := TauCeti.PolynomialJet.totalDeriv_conjugation)}`PolynomialJet.totalDeriv_conjugation`:
+  conjugation commutes with every total derivative.
+* {forward (full := TauCeti.PolynomialJet.star_aeval_eq_aeval_conjugation_iff)}`PolynomialJet.star_aeval_eq_aeval_conjugation_iff`:
+  in a commutative star algebra, evaluation intertwines conjugation of expressions with {name}`star`
+  exactly when the base values are self-adjoint and the field values satisfy the reality condition
+  $`\operatorname{star}(u(a, I)) = u(\sigma(a), I)`.
+* {forward (full := TauCeti.PolynomialJet.mem_realPoints_conjugationₛₗ_id_iff)}`PolynomialJet.mem_realPoints_conjugationₛₗ_id_iff`
+  and
+  {forward (full := TauCeti.PolynomialJet.realPolynomialJetEquiv)}`PolynomialJet.realPolynomialJetEquiv`:
+  the complex polynomial jets fixed by conjugation of real fields are precisely the real polynomial
+  jets. Combined with {name}`TauCeti.realPointsEquiv`, this is real descent for polynomial jets.
+* {forward (full := TauCeti.PolynomialJet.realPairEquiv)}`PolynomialJet.realPairEquiv`: the change
+  of generators $`\psi = y + i z`, $`\psi^* = y - i z` from a conjugate-paired field to its real and
+  imaginary parts. It commutes with total derivatives, intertwines the two conjugations, and
+  compares the paired evaluation at $`(\varphi, \operatorname{star}(\varphi))` with the real
+  evaluation at the real and imaginary parts of $`\varphi`
+  ({forward (full := TauCeti.PolynomialJet.aeval_star_eq_aeval_realPairEquiv)}`PolynomialJet.aeval_star_eq_aeval_realPairEquiv`).
 
 No Hermitian metric enters: the conjugation is a coefficient-and-label operation, and the
 evaluations are algebra homomorphisms.
 
 ## References
 
-* I. M. Anderson, *The Variational Bicomplex* (1989), Chapter 1, §A, for symmetric jet
+* I. M. Anderson, _The Variational Bicomplex_ (1989), Chapter 1, §A, for symmetric jet
   coordinates and total derivatives.
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2, for real
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2, for real
   structures given by conjugations.
 -/
 
@@ -61,9 +68,9 @@ section Conjugation
 
 variable {R ι α : Type*} [CommSemiring R] [StarRing R]
 
-/-- Conjugation of polynomial jets along a relabelling `σ` of the fields: coefficients are
-conjugated, base coordinates are fixed and the field jet `uᵃ_I` goes to `u^(σ a)_I`. In the
-intended use `σ` is an involution pairing each field with its conjugate. -/
+/-- Conjugation of polynomial jets along a relabelling {lean}`σ` of the fields: coefficients are
+conjugated, base coordinates are fixed and the field jet $`u^a_I` goes to $`u^{\sigma a}_I`. In the
+intended use {lean}`σ` is an involution pairing each field with its conjugate. -/
 def conjugation (σ : α → α) : PolynomialJet R ι α →+* PolynomialJet R ι α :=
   eval₂Hom (C.comp (starRingEnd R)) fun v ↦ X (Sum.map id (Prod.map σ id) v)
 
@@ -82,7 +89,7 @@ theorem conjugation_X_field (σ : α → α) (a : α) (I : ι →₀ ℕ) :
     conjugation (R := R) σ (X (Sum.inr (a, I))) = X (Sum.inr (σ a, I)) := by
   simp [conjugation]
 
-/-- Conjugation is semilinear for `star`. -/
+/-- Conjugation is semilinear for {name}`star`. -/
 @[simp]
 theorem conjugation_smul (σ : α → α) (c : R) (p : PolynomialJet R ι α) :
     conjugation σ (c • p) = star c • conjugation σ p := by
@@ -119,7 +126,7 @@ theorem conjugation_involutive {σ : α → α} (hσ : Function.Involutive σ) :
     Function.Involutive (conjugation (R := R) (ι := ι) σ) :=
   conjugation_conjugation hσ
 
-/-- **Conjugation commutes with total differentiation.** -/
+/-- *Conjugation commutes with total differentiation.* -/
 @[simp]
 theorem totalDeriv_conjugation (σ : α → α) (i : ι) (p : PolynomialJet R ι α) :
     totalDeriv i (conjugation σ p) = conjugation σ (totalDeriv i p) :=
@@ -139,7 +146,7 @@ theorem conjugation_mem_stage (σ : α → α) {r : ℕ} {p : PolynomialJet R ι
     obtain ⟨-, rfl⟩ := hva
     exact hp b J (vars_map _ _ hv)
 
-/-- Along an involution of the field labels, an expression lies in stage `r` exactly when its
+/-- Along an involution of the field labels, an expression lies in stage {lean}`r` exactly when its
 conjugate does: conjugation neither raises nor lowers the jet order. -/
 theorem conjugation_mem_stage_iff {σ : α → α} (hσ : Function.Involutive σ) {r : ℕ}
     {p : PolynomialJet R ι α} : conjugation σ p ∈ stage R ι α r ↔ p ∈ stage R ι α r :=
@@ -163,9 +170,9 @@ section Evaluation
 variable {R ι α A : Type*} [CommSemiring R] [StarRing R]
   [CommSemiring A] [StarRing A] [Algebra R A] [StarModule R A]
 
-/-- **Conjugation and field evaluation.** If the base values are self-adjoint and the field values
-satisfy the reality condition `star (u a I) = u (σ a) I`, then evaluating the conjugate of an
-expression gives the `star` of its evaluation. -/
+/-- *Conjugation and field evaluation.* If the base values are self-adjoint and the field values
+satisfy the reality condition $`\operatorname{star}(u(a, I)) = u(\sigma(a), I)`, then evaluating the
+conjugate of an expression gives the {name}`star` of its evaluation. -/
 theorem star_aeval_eq_aeval_conjugation (σ : α → α) (x : ι → A) (u : α → (ι →₀ ℕ) → A)
     (hx : ∀ j, star (x j) = x j) (hu : ∀ a I, star (u a I) = u (σ a) I)
     (p : PolynomialJet R ι α) :
@@ -177,8 +184,8 @@ theorem star_aeval_eq_aeval_conjugation (σ : α → α) (x : ι → A) (u : α 
   | mul_X p v hp =>
     rcases v with j | ⟨a, I⟩ <;> simp [hp, hx, hu]
 
-/-- Evaluation intertwines conjugation with `star` on all expressions exactly when the base values
-are self-adjoint and the field values satisfy the reality condition. -/
+/-- Evaluation intertwines conjugation with {name}`star` on all expressions exactly when the base
+values are self-adjoint and the field values satisfy the reality condition. -/
 theorem star_aeval_eq_aeval_conjugation_iff (σ : α → α) (x : ι → A) (u : α → (ι →₀ ℕ) → A) :
     (∀ p : PolynomialJet R ι α, star (aeval (Sum.elim x fun aI ↦ u aI.1 aI.2) p) =
       aeval (Sum.elim x fun aI ↦ u aI.1 aI.2) (conjugation σ p)) ↔
@@ -201,7 +208,7 @@ section RealDescent
 
 variable {ι α : Type*}
 
-/-- **Real polynomial jets.** A complex polynomial jet of real fields is fixed by conjugation if
+/-- *Real polynomial jets.* A complex polynomial jet of real fields is fixed by conjugation if
 and only if it has real coefficients. -/
 theorem mem_realPoints_conjugationₛₗ_id_iff (p : PolynomialJet ℂ ι α) :
     p ∈ realPoints (conjugationₛₗ id) ↔ p ∈ Set.range (map (algebraMap ℝ ℂ)) := by
@@ -251,14 +258,14 @@ section RealPair
 
 variable {ι α : Type*}
 
-/-- The images of the generators under `realPairEquiv`: a conjugate pair `(ψ, ψ*)` of field jets
-becomes `(y + i z, y - i z)`, with `y` and `z` the real and imaginary parts. -/
+/-- The images of the generators under {forward}`realPairEquiv`: a conjugate pair $`(\psi, \psi^*)`
+of field jets becomes $`(y + i z, y - i z)`, with $`y` and $`z` the real and imaginary parts. -/
 private def realPairField : α ⊕ α → (ι →₀ ℕ) → PolynomialJet ℂ ι (α ⊕ α)
   | Sum.inl a, I => X (Sum.inr (Sum.inl a, I)) + Complex.I • X (Sum.inr (Sum.inr a, I))
   | Sum.inr a, I => X (Sum.inr (Sum.inl a, I)) - Complex.I • X (Sum.inr (Sum.inr a, I))
 
-/-- The images of the generators under `realPairEquiv.symm`: the real and imaginary parts are
-`y = (ψ + ψ*) / 2` and `z = -i (ψ - ψ*) / 2`. -/
+/-- The images of the generators under {lean}`realPairEquiv.symm`: the real and imaginary parts are
+$`y = (\psi + \psi^*) / 2` and $`z = -i (\psi - \psi^*) / 2`. -/
 private def pairField : α ⊕ α → (ι →₀ ℕ) → PolynomialJet ℂ ι (α ⊕ α)
   | Sum.inl a, I => (2⁻¹ : ℂ) • (X (Sum.inr (Sum.inl a, I)) + X (Sum.inr (Sum.inr a, I)))
   | Sum.inr a, I => (-(Complex.I / 2)) • (X (Sum.inr (Sum.inl a, I)) - X (Sum.inr (Sum.inr a, I)))
@@ -289,10 +296,11 @@ private theorem aeval_pairField_realPairField (a : α ⊕ α) (I : ι →₀ ℕ
     · linear_combination (1 / 2 : ℂ) * h
     · linear_combination (-1 / 2 : ℂ) * h
 
-/-- **Real and imaginary parts of a conjugate-paired field.** The field labels `α ⊕ α` are read in
-the source as a complex field `ψ` (`Sum.inl`) and its conjugate `ψ*` (`Sum.inr`), and in the target
-as real fields `y` (`Sum.inl`) and `z` (`Sum.inr`). The equivalence substitutes
-`ψ_I = y_I + i z_I` and `ψ*_I = y_I - i z_I` and fixes the base coordinates. -/
+/-- *Real and imaginary parts of a conjugate-paired field.* The field labels $`\alpha \oplus \alpha`
+are read in the source as a complex field $`\psi` ({name}`Sum.inl`) and its conjugate $`\psi^*`
+({name}`Sum.inr`), and in the target as real fields $`y` ({name}`Sum.inl`) and $`z`
+({name}`Sum.inr`). The equivalence substitutes $`\psi_I = y_I + i z_I` and $`\psi^*_I = y_I - i z_I`
+and fixes the base coordinates. -/
 def realPairEquiv : PolynomialJet ℂ ι (α ⊕ α) ≃ₐ[ℂ] PolynomialJet ℂ ι (α ⊕ α) :=
   AlgEquiv.ofAlgHom (aeval (Sum.elim (fun j ↦ X (Sum.inl j)) fun aI ↦ realPairField aI.1 aI.2))
     (aeval (Sum.elim (fun j ↦ X (Sum.inl j)) fun aI ↦ pairField aI.1 aI.2))
@@ -367,7 +375,7 @@ theorem totalDeriv_realPairEquiv (i : ι) (p : PolynomialJet ℂ ι (α ⊕ α))
   refine (totalDeriv i).aeval_polynomialJet i _ _ (fun j ↦ by simp) (fun a I ↦ ?_) p
   rcases a with a | a <;> simp [realPairField]
 
-/-- Recovering the conjugate-paired field `(ψ, ψ*)` from its real and imaginary parts also
+/-- Recovering the conjugate-paired field $`(\psi, \psi^*)` from its real and imaginary parts also
 commutes with total differentiation. -/
 @[simp]
 theorem totalDeriv_realPairEquiv_symm (i : ι) (p : PolynomialJet ℂ ι (α ⊕ α)) :
@@ -376,7 +384,7 @@ theorem totalDeriv_realPairEquiv_symm (i : ι) (p : PolynomialJet ℂ ι (α ⊕
   rw [← totalDeriv_realPairEquiv, AlgEquiv.apply_symm_apply, AlgEquiv.apply_symm_apply]
 
 /-- Passing to real and imaginary parts turns conjugation of a conjugate-paired field, which
-swaps `ψ` and `ψ*`, into conjugation of real fields. -/
+swaps $`\psi` and $`\psi^*`, into conjugation of real fields. -/
 @[simp]
 theorem conjugation_id_realPairEquiv (p : PolynomialJet ℂ ι (α ⊕ α)) :
     conjugation id (realPairEquiv p) = realPairEquiv (conjugation Sum.swap p) := by
@@ -388,8 +396,9 @@ theorem conjugation_id_realPairEquiv (p : PolynomialJet ℂ ι (α ⊕ α)) :
     congr 1
     rcases v with j | ⟨a | a, I⟩ <;> simp [sub_eq_add_neg]
 
-/-- **Real expressions in a conjugate-paired field.** An expression in `ψ` and `ψ*` is invariant
-under conjugation if and only if it is a real polynomial jet in the real and imaginary parts. -/
+/-- *Real expressions in a conjugate-paired field.* An expression in $`\psi` and $`\psi^*` is
+invariant under conjugation if and only if it is a real polynomial jet in the real and imaginary
+parts. -/
 theorem conjugation_swap_eq_self_iff (p : PolynomialJet ℂ ι (α ⊕ α)) :
     conjugation Sum.swap p = p ↔ realPairEquiv p ∈ Set.range (map (algebraMap ℝ ℂ)) := by
   rw [← mem_realPoints_conjugationₛₗ_id_iff, mem_realPoints, coe_conjugationₛₗ,
@@ -399,8 +408,8 @@ section Evaluation
 
 variable {A : Type*} [CommRing A] [Algebra ℂ A]
 
-/-- Evaluating the real-part expression at real fields `(y, z)` is evaluating the paired
-expression at `(y + i z, y - i z)`. -/
+/-- Evaluating the real-part expression at real fields $`(y, z)` is evaluating the paired
+expression at $`(y + i z, y - i z)`. -/
 theorem aeval_realPairEquiv (x : ι → A) (y z : α → (ι →₀ ℕ) → A)
     (p : PolynomialJet ℂ ι (α ⊕ α)) :
     aeval (Sum.elim x fun aI ↦ Sum.elim y z aI.1 aI.2) (realPairEquiv p) =
@@ -411,9 +420,9 @@ theorem aeval_realPairEquiv (x : ι → A) (y z : α → (ι →₀ ℕ) → A)
   congr 1
   ext (j | ⟨a | a, I⟩) <;> simp [realPairField]
 
-/-- **Real and conjugate-paired evaluations agree.** Evaluating an expression in `ψ` and `ψ*` at a
-complex field `φ` and its conjugate `star φ` is evaluating its real-part expression at the real
-and imaginary parts of `φ`. -/
+/-- *Real and conjugate-paired evaluations agree.* Evaluating an expression in $`\psi` and $`\psi^*`
+at a complex field {lean}`φ` and its conjugate {lean}`star φ` is evaluating its real-part expression
+at the real and imaginary parts of {lean}`φ`. -/
 theorem aeval_star_eq_aeval_realPairEquiv [StarRing A] [StarModule ℂ A] (x : ι → A)
     (φ : α → (ι →₀ ℕ) → A) (p : PolynomialJet ℂ ι (α ⊕ α)) :
     aeval (Sum.elim x fun aI ↦ Sum.elim φ (fun a I ↦ star (φ a I)) aI.1 aI.2) p =

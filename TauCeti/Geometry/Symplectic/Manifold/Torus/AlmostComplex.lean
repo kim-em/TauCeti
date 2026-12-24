@@ -15,15 +15,17 @@ set_option doc.verso true
 /-!
 # The standard almost complex structure of the torus
 
-For positive periods `p i`, $`i : \iota \oplus \iota`, the torus `T = ∀ i, AddCircle (p i)` is the
-quotient of complex coordinate space $`\iota \to \mathbb{C}` by the covering map
+For positive periods $`p(i)`, $`i : \iota \oplus \iota`, the torus $`T` =
+{forward_lean (ns := TauCeti)}`∀ i, AddCircle (p i)` is the quotient of complex coordinate space
+$`\iota \to \mathbb{C}` by the covering map
 $`\pi z = ([\operatorname{Re} z_j], [\operatorname{Im} z_j])` ({name}`TauCeti.complexPiTorusCover`).
 Multiplication by $`i` on $`\iota \to \mathbb{C}` commutes with the deck translations, so it
-descends to a smooth almost complex structure on $`T` (`TauCeti.torusAlmostComplexStructure p`), the
-unique one for which $`\pi` is pseudoholomorphic
-({forward}`TauCeti.isPseudoholomorphic_complexPiTorusCover`). In the real coordinates of the circles
-it sends the direction `∂_(inl j)` of the real part of $`z_j` to the direction `∂_(inr j)` of its
-imaginary part, and `∂_(inr j)` to `-∂_(inl j)`
+descends to a smooth almost complex structure on $`T`
+({forward}`TauCeti.torusAlmostComplexStructure` applied to $`p`), the unique one for which $`\pi` is
+pseudoholomorphic ({forward}`TauCeti.isPseudoholomorphic_complexPiTorusCover`). In the real
+coordinates of the circles it sends the direction $`\partial_{\operatorname{inl}(j)}` of the real
+part of $`z_j` to the direction $`\partial_{\operatorname{inr}(j)}` of its imaginary part, and
+$`\partial_{\operatorname{inr}(j)}` to $`-\partial_{\operatorname{inl}(j)}`
 ({forward}`TauCeti.torusAlmostComplexStructure_apply_inr`,
 {forward}`TauCeti.torusAlmostComplexStructure_apply_inl`). Since $`\pi` pulls the standard
 symplectic form $`\omega_T` back to the standard form of $`\iota \to \mathbb{C}`, which is
@@ -33,9 +35,9 @@ compatible with multiplication by $`i`, the structure is compatible with $`\omeg
 A pseudoholomorphic sphere in $`T`, for any almost complex structure tamed by $`\omega_T`, is
 constant ({forward}`TauCeti.apply_eq_of_isPseudoholomorphic_of_tames_torusSymplecticForm`). More
 generally, let $`C` be a compact connected simply connected boundaryless surface with an almost
-complex structure $`j`, oriented so that the frames `(e, j e)` are positive, and let $`w : C \to T`
-be smooth and pseudoholomorphic for an $`\omega_T`-tame structure. Its energy is its symplectic area
-`∫_C w^* ω_T`, which vanishes because $`C` is simply connected
+complex structure $`j`, oriented so that the frames $`(e, j(e))` are positive, and let
+$`w : C \to T` be smooth and pseudoholomorphic for an $`\omega_T`-tame structure. Its energy is its
+symplectic area $`\int_C w^* \omega_T`, which vanishes because $`C` is simply connected
 ({name}`TauCeti.integralTopForm_mpullback_torusSymplecticForm_eq_zero`), and a map of zero energy
 for a tame structure is constant. This is the torus half of the identification of the
 pseudoholomorphic spheres of $`S^2(a) \times T` for the product structure, in Gromov's proof of the
@@ -43,13 +45,13 @@ nonsqueezing theorem.
 
 ## Main definitions
 
-* `TauCeti.torusAlmostComplexStructure p`: the standard almost complex structure of the torus
-  `∀ i : ι ⊕ ι, AddCircle (p i)`.
+* {forward}`TauCeti.torusAlmostComplexStructure` applied to $`p`: the standard almost complex
+  structure of the torus $`\prod_{i : \iota \oplus \iota} \operatorname{AddCircle}(p(i))`.
 
 ## Main results
 
 * {forward}`TauCeti.torusAlmostComplexStructure_apply_mfderiv`: the differential of the covering map
-  is complex linear, `J (dπ v) = dπ (i v)`.
+  is complex linear, $`J(d\pi(v)) = d\pi(i v)`.
 * {forward}`TauCeti.torusAlmostComplexStructure_apply_inl`,
   {forward}`TauCeti.torusAlmostComplexStructure_apply_inr`: the structure in the real coordinates of
   the circles.
@@ -101,8 +103,10 @@ private theorem mfderiv_complexPiTorusCover_I_smul ⦃z z' : ι → ℂ⦄ (v : 
 
 /-- The *standard almost complex structure* of the torus {lean}`∀ i : ι ⊕ ι, AddCircle (p i)`: the
 descent of multiplication by $`i` on $`\iota \to \mathbb{C}` along the covering map
-$`\pi z = ([\operatorname{Re} z_j], [\operatorname{Im} z_j])`. It sends `∂_(inl j)` to `∂_(inr j)`
-and `∂_(inr j)` to `-∂_(inl j)` ({forward}`TauCeti.torusAlmostComplexStructure_apply_inr`,
+$`\pi z = ([\operatorname{Re} z_j], [\operatorname{Im} z_j])`. It sends
+$`\partial_{\operatorname{inl}(j)}` to $`\partial_{\operatorname{inr}(j)}` and
+$`\partial_{\operatorname{inr}(j)}` to $`-\partial_{\operatorname{inl}(j)}`
+({forward}`TauCeti.torusAlmostComplexStructure_apply_inr`,
 {forward}`TauCeti.torusAlmostComplexStructure_apply_inl`). -/
 def torusAlmostComplexStructure :
     SmoothAlmostComplexStructure (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ))
@@ -111,7 +115,7 @@ def torusAlmostComplexStructure :
     (complexPiTorusCover_surjective p) (AlmostComplexStructure.ofComplexModule (ι → ℂ)).constSmooth
     (mfderiv_complexPiTorusCover_I_smul p)
 
-/-- The differential of the covering map is complex linear: `J (dπ v) = dπ (i v)`. -/
+/-- The differential of the covering map is complex linear: $`J(d\pi(v)) = d\pi(i v)`. -/
 @[simp]
 theorem torusAlmostComplexStructure_apply_mfderiv (z v : ι → ℂ) :
     torusAlmostComplexStructure p (complexPiTorusCover p z)
@@ -132,9 +136,10 @@ private theorem exists_mfderiv_complexPiTorusCover_eq (z : ι → ℂ)
     rw [mfderiv_complexPiTorusCover]
     exact (complexToRealPi ι).apply_symm_apply v⟩
 
-/-- In the real coordinates of the circles, the real-part coordinate of `J v` is minus the
-imaginary-part coordinate of {lean}`v`, `(J v)_(inl j) = -v_(inr j)`: the standard structure sends
-`∂_(inr j)` to `-∂_(inl j)`. -/
+/-- In the real coordinates of the circles, the real-part coordinate of $`J(v)` is minus the
+imaginary-part coordinate of {lean}`v`,
+$`(J(v))_{\operatorname{inl}(j)} = -v_{\operatorname{inr}(j)}`: the standard structure sends
+$`\partial_{\operatorname{inr}(j)}` to $`-\partial_{\operatorname{inl}(j)}`. -/
 @[simp]
 theorem torusAlmostComplexStructure_apply_inl (x : ∀ i, AddCircle (p i))
     (v : TangentSpace (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)) x) (j : ι) :
@@ -143,9 +148,10 @@ theorem torusAlmostComplexStructure_apply_inl (x : ∀ i, AddCircle (p i))
   obtain ⟨w, rfl⟩ := exists_mfderiv_complexPiTorusCover_eq p z v
   simp
 
-/-- In the real coordinates of the circles, the imaginary-part coordinate of `J v` is the real-part
-coordinate of {lean}`v`, `(J v)_(inr j) = v_(inl j)`: the standard structure sends `∂_(inl j)` to
-`∂_(inr j)`. -/
+/-- In the real coordinates of the circles, the imaginary-part coordinate of $`J(v)` is the
+real-part coordinate of {lean}`v`, $`(J(v))_{\operatorname{inr}(j)} = v_{\operatorname{inl}(j)}`:
+the standard structure sends $`\partial_{\operatorname{inl}(j)}` to
+$`\partial_{\operatorname{inr}(j)}`. -/
 @[simp]
 theorem torusAlmostComplexStructure_apply_inr (x : ∀ i, AddCircle (p i))
     (v : TangentSpace (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)) x) (j : ι) :
@@ -192,10 +198,11 @@ variable {E H C : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
 
 /-- *Pseudoholomorphic spheres in the torus are constant.* Let {lean}`C` be a compact simply
 connected boundaryless surface with an almost complex structure {lean}`j`, oriented so that the
-frames `(e, j e)` are positive, and let {lean}`K` be an almost complex structure on the torus tamed
-by $`\omega_T`, such as the standard one ({name}`TauCeti.compatible_torusAlmostComplexStructure`). A
-smooth map $`w : C \to T` that is pseudoholomorphic for {lean}`K` is constant: its energy is its
-symplectic area `∫_C w^* ω_T`, which vanishes since {lean}`C` is simply connected. -/
+frames $`(e, j(e))` are positive, and let {lean}`K` be an almost complex structure on the torus
+tamed by $`\omega_T`, such as the standard one
+({name}`TauCeti.compatible_torusAlmostComplexStructure`). A smooth map $`w : C \to T` that is
+pseudoholomorphic for {lean}`K` is constant: its energy is its symplectic area
+$`\int_C w^* \omega_T`, which vanishes since {lean}`C` is simply connected. -/
 theorem apply_eq_of_isPseudoholomorphic_of_tames_torusSymplecticForm
     (ho : ∀ c (b : Module.Basis (Fin 2) ℝ (TangentSpace I c)), b 1 = j c (b 0) →
       b.orientation = o.orientationAt c)

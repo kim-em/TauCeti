@@ -23,13 +23,14 @@ $`\varphi^{-1}`-seamed path $`\gamma`, a path with $`\gamma 1 = \varphi^{-1} (\g
 $`Y_{\varphi} \to \mathbb{R} / \mathbb{Z}`, and so a free loop of $`Y_{\varphi}`
 ({forward}`TauCeti.SmoothMappingTorus.seamedPathLoop`). A loop $`s \mapsto \gamma_s` of seamed paths
 therefore sweeps out the torus $`(t, s) \mapsto [t, \gamma_s t]` in $`Y_{\varphi}`, oriented by
-$`dt \land ds`, whose class in $`H_2(Y_{\varphi}; \mathbb{Z})` is its torus class ({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.Seamed.TorusClass")}`TauCeti.SeamedPath.torusClassHom`).
+$`dt \land ds`, whose class in $`H_2(Y_{\varphi}; \mathbb{Z})` is its torus class
+({name (scope := "TauCeti.AlgebraicTopology.Singular.MappingTorus.Seamed.TorusClass")}`TauCeti.SeamedPath.torusClassHom`).
 
 The *Chern transgression* of loops of seamed paths
 ({forward}`TauCeti.SmoothMappingTorus.chernTransgression`) is the homomorphism
-$`\pi_1(\operatorname{SeamedPath}(\varphi^{-1}), \gamma) \to \mathbb{Z}` sending a loop of seamed paths to the first Chern number of
-$`(V, \sigma_v)` on the torus it sweeps out, the vertical Chern number of
-{name}`TauCeti.SmoothMappingTorus.verticalTorusChernNumber`
+$`\pi_1(\operatorname{SeamedPath}(\varphi^{-1}), \gamma) \to \mathbb{Z}` sending a loop of seamed
+paths to the first Chern number of $`(V, \sigma_v)` on the torus it sweeps out, the vertical Chern
+number of {name}`TauCeti.SmoothMappingTorus.verticalTorusChernNumber`
 ({forward}`TauCeti.SmoothMappingTorus.chernTransgression_ofMul_mk`). It is the Chern transgression
 of loops of free loops of $`Y_{\varphi}` ({name}`TauCeti.freeLoopClutchingNumberHom`), for $`V` with
 a complex structure compatible with $`\sigma_v`, read on loops of seamed paths through their free
@@ -38,15 +39,17 @@ loops; any complex structure on $`V` tamed by $`\sigma_v` gives the same homomor
 loops of seamed paths sweep out tori in $`Y_{\varphi}`, not spheres or tori in $`M`.
 
 In the Floer theory of the symplectomorphism $`\varphi^{-1}`, the Chern transgression and the area
-transgression {name (scope := "TauCeti.Geometry.Manifold.DeRham.MappingTorus.FiberPeriod")}`TauCeti.SmoothMappingTorus.areaTransgression` are the two periods of loops of seamed
-paths, which the reference cylinders of the Floer complex are taken modulo.
+transgression
+{name (scope := "TauCeti.Geometry.Manifold.DeRham.MappingTorus.FiberPeriod")}`TauCeti.SmoothMappingTorus.areaTransgression`
+are the two periods of loops of seamed paths, which the reference cylinders of the Floer complex are
+taken modulo.
 
 ## Main definitions
 
-* {forward}`TauCeti.SmoothMappingTorus.seamedPathLoop` applied to φ: the free loop of $`Y_{\varphi}` traced by a seamed
-  path.
-* {forward}`TauCeti.SmoothMappingTorus.chernTransgression` applied to hσ, h, G and γ: the Chern transgression
-  $`\pi_1(\operatorname{SeamedPath}(\varphi^{-1}), \gamma) \to \mathbb{Z}`.
+* {forward}`TauCeti.SmoothMappingTorus.seamedPathLoop` applied to φ: the free loop of $`Y_{\varphi}`
+  traced by a seamed path.
+* {forward}`TauCeti.SmoothMappingTorus.chernTransgression` applied to hσ, h, G and γ: the Chern
+  transgression $`\pi_1(\operatorname{SeamedPath}(\varphi^{-1}), \gamma) \to \mathbb{Z}`.
 
 ## Main results
 
@@ -76,10 +79,10 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   {I : ModelWithCorners ℝ E H} [TopologicalSpace M] [ChartedSpace H M]
 
 variable (φ : M ≃ₘ⟮I, I⟯ M) in
-/-- The free loop $`\exp(2\pi i t) \mapsto [t, \gamma(t)]` of the smooth mapping torus $`Y_{\varphi}` traced by a
-$`\varphi^{-1}`-seamed path $`\gamma`: its section {name}`TauCeti.SeamedPath.sectionLoop` in the
-topological mapping torus of $`\varphi^{-1}`, read in $`Y_{\varphi}` through
-{name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`. -/
+/-- The free loop $`\exp(2\pi i t) \mapsto [t, \gamma(t)]` of the smooth mapping torus
+$`Y_{\varphi}` traced by a $`\varphi^{-1}`-seamed path $`\gamma`: its section
+{name}`TauCeti.SeamedPath.sectionLoop` in the topological mapping torus of $`\varphi^{-1}`, read in
+$`Y_{\varphi}` through {name}`TauCeti.SmoothMappingTorus.homeomorphMappingTorus`. -/
 def seamedPathLoop : C(SeamedPath φ.toHomeomorph.symm, C(Circle, SmoothMappingTorus φ)) :=
   ContinuousMap.comp ⟨fun g ↦ (homeomorphMappingTorus φ).symm.toContinuousMap.comp g,
     ContinuousMap.continuous_postcomp _⟩ (SeamedPath.sectionLoop φ.toHomeomorph.symm)
@@ -91,7 +94,8 @@ theorem seamedPathLoop_apply (φ : M ≃ₘ⟮I, I⟯ M) (γ : SeamedPath φ.toH
     seamedPathLoop φ γ z = (homeomorphMappingTorus φ).symm (SeamedPath.sectionLoop _ γ z) :=
   (rfl)
 
-/-- The free loop of a seamed path {lean}`γ` passes through $`[t, \gamma t]` at $`\exp(2\pi i t)`. -/
+/-- The free loop of a seamed path {lean}`γ` passes through $`[t, \gamma t]` at $`\exp(2\pi i t)`.
+-/
 theorem seamedPathLoop_unitToCircle (φ : M ≃ₘ⟮I, I⟯ M) (γ : SeamedPath φ.toHomeomorph.symm)
     (t : unitInterval) : seamedPathLoop φ γ (unitToCircle t) = mk φ t (γ.val t) := by
   rw [seamedPathLoop_apply, SeamedPath.sectionLoop_unitToCircle, homeomorphMappingTorus_symm_mk]
@@ -104,12 +108,14 @@ variable [IsManifold I ∞ M] [T2Space M] [LocallyCompactSpace M] [FiniteDimensi
   [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
   [Fact (finrank ℝ (Fin (finrank ℝ E) → ℝ) = 2 * finrank ℂ G)]
 
-/-- *The Chern transgression of loops of seamed paths*: the homomorphism $`\pi_1(\operatorname{SeamedPath}(\varphi^{-1}), \gamma) \to \mathbb{Z}`
-sending a loop $`s \mapsto \gamma_s` of $`\varphi^{-1}`-seamed paths at {lean}`γ` to the first Chern
-number of the vertical tangent bundle $`(V, \sigma_v)` of the mapping torus $`Y_{\varphi}` on the
-torus $`(t, s) \mapsto [t, \gamma_s t]` it sweeps out. It is the Chern transgression
+/-- *The Chern transgression of loops of seamed paths*: the homomorphism
+$`\pi_1(\operatorname{SeamedPath}(\varphi^{-1}), \gamma) \to \mathbb{Z}` sending a loop
+$`s \mapsto \gamma_s` of $`\varphi^{-1}`-seamed paths at {lean}`γ` to the first Chern number of the
+vertical tangent bundle $`(V, \sigma_v)` of the mapping torus $`Y_{\varphi}` on the torus
+$`(t, s) \mapsto [t, \gamma_s t]` it sweeps out. It is the Chern transgression
 {name}`TauCeti.freeLoopClutchingNumberHom` of $`V`, with a complex structure compatible with
-$`\sigma_v` and model fibre {lean}`G`, on the loops of free loops $`s \mapsto {}` {name}`TauCeti.SmoothMappingTorus.seamedPathLoop` of $`\varphi` and $`\gamma_s`. -/
+$`\sigma_v` and model fibre {lean}`G`, on the loops of free loops $`s \mapsto {}`
+{name}`TauCeti.SmoothMappingTorus.seamedPathLoop` of $`\varphi` and $`\gamma_s`. -/
 def chernTransgression (γ : SeamedPath φ.toHomeomorph.symm) :
     Additive (HomotopyGroup (Fin 1) (SeamedPath φ.toHomeomorph.symm) γ) →+ ℤ :=
   letI := (isContMDiffDistribution_ker_mfderiv_proj φ (m := ∞) (by simp)).fiberBundle
@@ -130,9 +136,11 @@ private theorem tames_chernTransgression_structure :
   fun y ↦ ((exists_compatible_restrictSymplecticForm_fiberForm_contMDiff h).choose_spec.1 y).tames
 
 /-- *The Chern transgression is that of every tame structure.* The Chern transgression of a loop
-{lean}`p` of seamed paths is the torus clutching number of {lean}`J.Fiber` on the torus that {lean}`p`
-sweeps out in $`Y_{\varphi}`, for every continuous complex structure {lean}`J` on $`V = \ker dp` tamed
-by the fiber form on every fibre, with any complex model fibre {lean}`G'`. -/
+{lean}`p` of seamed paths is the torus clutching number of
+the complex bundle {name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of
+{lean}`J` on the torus that {lean}`p` sweeps out in $`Y_{\varphi}`, for every continuous complex
+structure {lean}`J` on $`V = \ker dp` tamed by the fiber form on every fibre,
+with any complex model fibre {lean}`G'`. -/
 theorem chernTransgression_ofMul_mk_eq_torusClutchingNumber (G' : Type*) [NormedAddCommGroup G']
     [NormedSpace ℂ G'] [FiniteDimensional ℂ G']
     [Fact (finrank ℝ (Fin (finrank ℝ E) → ℝ) = 2 * finrank ℂ G')]

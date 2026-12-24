@@ -9,57 +9,64 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.CoisotropicModel.Equivarian
 public import TauCeti.Geometry.Symplectic.LinearReduction
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 import TauCeti.RepresentationTheory.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The equivariant presymplectic Witt extension
 
-Let a group `G` act linearly on a finite-dimensional real symplectic vector space `(E, ω)` by a
-semisimple representation `ρ` preserving `ω`, and let `ι : W → E` be an injective `G`-equivariant
-linear map from a representation `σ` of `G` on `W`, pulling `ω` back to an alternating form `B`.
-Put `K = ker B`, so that `ι` carries `K` onto the radical `ι W ∩ (ι W)^ω`, and let
-`V = (ι W)^ω ⧸ (ι W ∩ (ι W)^ω)` be the reduced space of `(ι W)^ω`, the *symplectic normal space*,
-with its reduced symplectic form `ω_V` and an action `πV` of `G` induced by `ρ`. For a projection
-`P : W → K` which is `G`-equivariant, the group acts on the coisotropic model `W × K*`
-(`LinearMap.BilinForm.IsAlt.coisotropicModel`) through `σ` on `W` and the dual of its restriction to
-`K` on `K*`, preserving the model form
-(`LinearMap.BilinForm.IsAlt.isInvariantForm_coisotropicModel`).
+Let a group $`G` act linearly on a finite-dimensional real symplectic vector space $`(E, \omega)` by
+a semisimple representation $`\rho` preserving $`\omega`, and let $`\iota : W \to E` be an injective
+$`G`-equivariant linear map from a representation $`\sigma` of $`G` on $`W`, pulling $`\omega` back
+to an alternating form $`B`. Put $`K = \ker B`, so that $`\iota` carries $`K` onto the radical
+$`\iota W \cap (\iota W)^{\omega}`, and let
+$`V = (\iota W)^{\omega} / (\iota W \cap (\iota W)^{\omega})` be the reduced space of
+$`(\iota W)^{\omega}`, the _symplectic normal space_, with its reduced symplectic form $`\omega_V`
+and an action $`\pi_V` of $`G` induced by $`\rho`. For a projection $`P : W \to K` which is
+$`G`-equivariant, the group acts on the coisotropic model $`W \times K^*`
+({name}`LinearMap.BilinForm.IsAlt.coisotropicModel`) through $`\sigma` on $`W` and the dual of its
+restriction to $`K` on $`K^*`, preserving the model form
+({name}`LinearMap.BilinForm.IsAlt.isInvariantForm_coisotropicModel`).
 
-The main theorem is the **equivariant presymplectic Witt extension**,
-`LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel_prod_reduction`:
-`ι` extends to a `G`-equivariant linear symplectomorphism
+The main theorem is the *equivariant presymplectic Witt extension*,
+{forward}`LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel_prod_reduction`:
+$`\iota` extends to a $`G`-equivariant linear symplectomorphism
 
-`(W × K*) × V ≃ E`, `((w, 0), 0) ↦ ι w`,
+$`(W \times K^*) \times V \simeq E`, $`((w, 0), 0) \mapsto \iota w`,
 
-from the direct sum of the coisotropic model and `(V, ω_V)`, which maps each `((0, 0), v)` into
-`(ι W)^ω` with class `v` in `V`. This is the linear part of the Marle–Guillemin–Sternberg local
-normal form of a Hamiltonian action near an orbit: there `W` is the orbit tangent space, `G` the
-stabilizer and `V` the symplectic slice. For a coisotropic image `V` is zero, and the statement
-recovers `LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel`.
+from the direct sum of the coisotropic model and $`(V, \omega_V)`, which maps each $`((0, 0), v)`
+into $`(\iota W)^{\omega}` with class $`v` in $`V`. This is the linear part of the
+Marle–Guillemin–Sternberg local normal form of a Hamiltonian action near an orbit: there $`W` is the
+orbit tangent space, $`G` the stabilizer and $`V` the symplectic slice. For a coisotropic image $`V`
+is zero, and the statement recovers
+{name}`LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel`.
 
-The proof reduces to that coisotropic case. An equivariant section `s` of `(ι W)^ω → V`
-(`TauCeti.SymplecticForm.exists_equivariant_lift_reducedSpace`) makes `(w, v) ↦ ι w + s v` an
-equivariant embedding of `W × V` into `E` with coisotropic image `ι W + s V`, and
-`(w, v) ↦ ((w, 0), v)` is one into the model. Both pull back `B ⊕ ω_V`, so the equivariant Witt
-extension from coisotropic subspaces
-(`TauCeti.SymplecticForm.exists_equivariant_isSymplectomorphism_extend_of_isCoisotropic`) joins
-them.
+The proof reduces to that coisotropic case. An equivariant section $`s` of
+$`(\iota W)^{\omega} \to V` ({name}`TauCeti.SymplecticForm.exists_equivariant_lift_reducedSpace`)
+makes $`(w, v) \mapsto \iota w + s v` an equivariant embedding of $`W \times V` into $`E` with
+coisotropic image $`\iota W + s V`, and $`(w, v) \mapsto ((w, 0), v)` is one into the model. Both
+pull back $`B \oplus \omega_V`, so the equivariant Witt extension from coisotropic subspaces
+({name}`TauCeti.SymplecticForm.exists_equivariant_isSymplectomorphism_extend_of_isCoisotropic`)
+joins them.
 
-Semisimplicity cannot be dropped: the shear `(q, p) ↦ (q + p, p)` of `ℝ²` generates a symplectic
-action of `ℤ` fixing the Lagrangian line `W = ℝ × 0`, on which `B = 0`, `K = W` and `V = 0`; the
-model `W × W*` then carries the trivial action, which is not conjugate to the shear.
+Semisimplicity cannot be dropped: the shear $`(q, p) \mapsto (q + p, p)` of $`\mathbb{R}^2`
+generates a symplectic action of $`\mathbb{Z}` fixing the Lagrangian line
+$`W = \mathbb{R} \times 0`, on which $`B = 0`, $`K = W` and $`V = 0`; the model $`W \times W^*` then
+carries the trivial action, which is not conjugate to the shear.
 
 ## Main results
 
-* `LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel_prod_reduction`
+* {forward}`LinearMap.BilinForm.IsAlt.exists_equivariant_isSymplectomorphism_coisotropicModel_prod_reduction`
   is the equivariant presymplectic Witt extension.
 
 ## References
 
-* C.-M. Marle, *Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique*,
+* C.-M. Marle, _Modèle d'action hamiltonienne d'un groupe de Lie sur une variété symplectique_,
   Rend. Sem. Mat. Univ. Politec. Torino 43 (1985), 227–251.
-* V. Guillemin and S. Sternberg, *A normal form for the moment map*, in *Differential Geometric
+* V. Guillemin and S. Sternberg, _A normal form for the moment map_, in *Differential Geometric
   Methods in Mathematical Physics*, Reidel, 1984, 161–175.
-* J.-P. Ortega and T. S. Ratiu, *Momentum Maps and Hamiltonian Reduction*, Birkhäuser, 2004,
+* J.-P. Ortega and T. S. Ratiu, _Momentum Maps and Hamiltonian Reduction_, Birkhäuser, 2004,
   Sections 7.1–7.2 (the symplectic slice and the linear model).
 -/
 
@@ -73,8 +80,8 @@ variable {G W E : Type*} [Group G] [AddCommGroup W] [Module ℝ W] [AddCommGroup
   {B : LinearMap.BilinForm ℝ W} {σ : Representation ℝ G W} {ρ : Representation ℝ G E}
   {ω : SymplecticForm E} {ι : W →ₗ[ℝ] E}
 
-/-- The action of `G` on the model `(W × K*) × V` preserves the sum of the coisotropic model form
-and the reduced form. -/
+/-- The action of {lean}`G` on the model $`(W \times K^*) \times V` preserves the sum of the
+coisotropic model form and the reduced form. -/
 private theorem isInvariantForm_model (hB : B.IsAlt) {P : W →ₗ[ℝ] LinearMap.ker B}
     (hP : ∀ k : LinearMap.ker B, P k = k) (hρ : IsInvariantForm ρ ω.toBilinForm)
     (hσ : IsInvariantForm σ B) (hισ : ∀ g w, ι (σ g w) = ρ g (ι w))
@@ -91,20 +98,23 @@ private theorem isInvariantForm_model (hB : B.IsAlt) {P : W →ₗ[ℝ] LinearMa
   refine isInvariantForm_iff.2 fun g ⟨x, v⟩ ⟨x', v'⟩ ↦ ?_
   simpa [hV.apply g v v'] using (hB.isInvariantForm_coisotropicModel hP hσ hPσ).apply g x x'
 
-/-- **The equivariant presymplectic Witt extension.** Let `G` act on a finite-dimensional
-symplectic vector space `(E, ω)` by a semisimple representation `ρ` preserving `ω`, and on `W` by
-`σ`. Let `ι : W → E` be an injective equivariant linear map pulling `ω` back to the alternating
-form `B`, with kernel `K`, and let `P : W → K` be an equivariant projection. Let `G` act on the
-reduced space `V = (ι W)^ω ⧸ (ι W ∩ (ι W)^ω)` by `πV`, `[u] ↦ [ρ g u]`. Then `ι` extends to an
-equivariant linear symplectomorphism
+/-- *The equivariant presymplectic Witt extension.* Let {lean}`G` act on a finite-dimensional
+symplectic vector space $`(E, \omega)` by a semisimple representation {lean}`ρ` preserving
+{lean}`ω`, and on {lean}`W` by {lean}`σ`. Let $`\iota : W \to E` be an injective equivariant linear
+map pulling {lean}`ω` back to the alternating form {lean}`B`, with kernel $`K`, and let
+$`P : W \to K` be an equivariant projection. Let {lean}`G` act on the reduced space
+$`V = (\iota W)^{\omega} / (\iota W \cap (\iota W)^{\omega})` by {lean}`πV`,
+$`[u] \mapsto [\rho g u]`. Then {lean}`ι` extends to an equivariant linear symplectomorphism
 
-`(W × K*) × V ≃ E`, `((w, 0), 0) ↦ ι w`,
+$`(W \times K^*) \times V \simeq E`, $`((w, 0), 0) \mapsto \iota w`,
 
-from the direct sum of the coisotropic model on `W × K*` and `V`, which maps each `((0, 0), v)` to
-a vector of `(ι W)^ω` with class `v`, so that it identifies `V` with an invariant complement of the
-radical. The group acts on the model through `σ` on `W`, the dual of its restriction to `K` on `K*`
-and `πV` on `V`. A continuous finite-dimensional representation of a compact group is semisimple
-(`Representation.isSemisimpleRepresentation_of_continuous`). -/
+from the direct sum of the coisotropic model on $`W \times K^*` and $`V`, which maps each
+$`((0, 0), v)` to a vector of $`(\iota W)^{\omega}` with class $`v`, so that it identifies $`V` with
+an invariant complement of the radical. The group acts on the model through {lean}`σ` on {lean}`W`,
+the dual of its restriction to $`K` on $`K^*` and {lean}`πV` on $`V`. A continuous
+finite-dimensional representation of a compact group is semisimple
+({name (scope := "TauCeti.RepresentationTheory.Compact.Semisimple")}`Representation.isSemisimpleRepresentation_of_continuous`).
+-/
 theorem exists_equivariant_isSymplectomorphism_coisotropicModel_prod_reduction
     [FiniteDimensional ℝ E] [ρ.IsSemisimpleRepresentation] (hB : B.IsAlt)
     {P : W →ₗ[ℝ] LinearMap.ker B} (hP : ∀ k : LinearMap.ker B, P k = k)

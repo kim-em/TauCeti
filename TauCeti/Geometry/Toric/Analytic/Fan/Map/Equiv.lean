@@ -7,35 +7,41 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Equiv
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of fans induce biholomorphisms of analytic realizations
 
-An equivalence of regular fans `e : FanEquiv Φ Ψ` has an underlying fan morphism in each
-direction, `e.toFanHom` and `e.symm.toFanHom`. By functoriality of the induced maps of analytic
-realizations (`TauCeti.Toric.FanHom.analyticMap_id` and `TauCeti.Toric.FanHom.analyticMap_comp`)
-the two induced maps are mutually inverse, so `e` induces an isomorphism of analytic
-realizations, whose inverse is induced by the inverse fan equivalence. Both maps are holomorphic
-(`TauCeti.Toric.FanHom.contMDiff_analyticMap`), so this isomorphism is a biholomorphism for the
-complex manifold structures of the two realizations. The construction respects identities,
-composition and inverses of fan equivalences, and carries the affine chart of each cone `σ` onto the
-affine chart of the corresponding cone `e.coneEquiv σ`.
+An equivalence of regular fans $`e` of type {name}`TauCeti.Toric.FanEquiv` from $`\Phi` to $`\Psi`
+has an underlying fan morphism in each direction, {name}`TauCeti.Toric.FanEquiv.toFanHom` of $`e`
+and {name}`TauCeti.Toric.FanEquiv.toFanHom` of {name}`TauCeti.Toric.FanEquiv.symm` of $`e`. By
+functoriality of the induced maps of analytic realizations
+({name}`TauCeti.Toric.FanHom.analyticMap_id` and {name}`TauCeti.Toric.FanHom.analyticMap_comp`) the
+two induced maps are mutually inverse, so $`e` induces an isomorphism of analytic realizations,
+whose inverse is induced by the inverse fan equivalence. Both maps are holomorphic
+({name}`TauCeti.Toric.FanHom.contMDiff_analyticMap`), so this isomorphism is a biholomorphism for
+the complex manifold structures of the two realizations. The construction respects identities,
+composition and inverses of fan equivalences, and carries the affine chart of each cone $`\sigma`
+onto the affine chart of the corresponding cone $`\operatorname{coneEquiv}_e(\sigma)`, the image of
+$`\sigma` under {name}`TauCeti.Toric.FanEquiv.coneEquiv` of $`e`.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanEquiv.analyticIso`: the isomorphism of analytic realizations induced by an
-  equivalence of regular fans.
-* `TauCeti.Toric.FanEquiv.analyticDiffeomorph`: the same map as a biholomorphism of complex
+* {forward}`TauCeti.Toric.FanEquiv.analyticIso`: the isomorphism of analytic realizations induced by
+  an equivalence of regular fans.
+* {forward}`TauCeti.Toric.FanEquiv.analyticDiffeomorph`: the same map as a biholomorphism of complex
   manifolds.
-* `TauCeti.Toric.FanEquiv.analyticDiffeomorph_symm`: its inverse is the biholomorphism induced by
-  the inverse fan equivalence.
-* `TauCeti.Toric.FanEquiv.image_analyticMap_range_analyticAffineChartι`: the affine chart of a cone
-  is carried onto the affine chart of the corresponding cone.
+* {forward}`TauCeti.Toric.FanEquiv.analyticDiffeomorph_symm`: its inverse is the biholomorphism
+  induced by the inverse fan equivalence.
+* {forward}`TauCeti.Toric.FanEquiv.image_analyticMap_range_analyticAffineChartι`: the affine chart
+  of a cone is carried onto the affine chart of the corresponding cone.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section
@@ -88,8 +94,8 @@ theorem analyticIso_trans (e' : FanEquiv Ψ Ω) (hΩ : Ω.IsRegular) :
     (e.trans e').analyticIso hΦ hΩ = e.analyticIso hΦ hΨ ≪≫ e'.analyticIso hΨ hΩ :=
   Iso.ext (by simp [e.toFanHom.analyticMap_comp hΦ hΨ])
 
-/-- The map induced by a fan equivalence carries the affine chart of a cone `σ` into the affine
-chart of the corresponding cone `e.coneEquiv σ`. -/
+/-- The map induced by a fan equivalence carries the affine chart of a cone {lean}`σ` into the
+affine chart of the corresponding cone {lean}`e.coneEquiv σ`. -/
 private theorem image_analyticMap_range_subset (σ : Φ.cones) :
     e.toFanHom.analyticMap hΦ hΨ '' range (Φ.analyticAffineChartι hΦ σ) ⊆
       range (Ψ.analyticAffineChartι hΨ (e.coneEquiv σ)) := by
@@ -98,8 +104,8 @@ private theorem image_analyticMap_range_subset (σ : Φ.cones) :
   rw [toFanHom_leastCone] at h
   exact ⟨_, (e.toFanHom.analyticMap_analyticAffineChartι_of_mapsTo hΦ hΨ h x).symm⟩
 
-/-- The map induced by a fan equivalence carries the affine chart of a cone `σ` onto the affine
-chart of the corresponding cone `e.coneEquiv σ`. -/
+/-- The map induced by a fan equivalence carries the affine chart of a cone {lean}`σ` onto the
+affine chart of the corresponding cone {lean}`e.coneEquiv σ`. -/
 theorem image_analyticMap_range_analyticAffineChartι (σ : Φ.cones) :
     e.toFanHom.analyticMap hΦ hΨ '' range (Φ.analyticAffineChartι hΦ σ) =
       range (Ψ.analyticAffineChartι hΨ (e.coneEquiv σ)) := by
@@ -114,9 +120,10 @@ theorem image_analyticMap_range_analyticAffineChartι (σ : Φ.cones) :
 /-! ### The biholomorphism of analytic realizations -/
 
 /-- The biholomorphism between the analytic realizations of two regular fans induced by a fan
-equivalence, for their complex manifold structures modelled on `ℂ ^ r` and `ℂ ^ r'`, where
-`r = Module.finrank ℤ N` and `r' = Module.finrank ℤ N'` are the ranks of the two lattices. The
-argument `n` is the differentiability order: the map and its inverse are both `C^n`. -/
+equivalence, for their complex manifold structures modelled on $`\mathbb{C}^r` and
+$`\mathbb{C}^{r'}`, where $`r` = {lean}`Module.finrank ℤ N` and $`r'` = {lean}`Module.finrank ℤ N'`
+are the ranks of the two lattices. The argument {lean}`n` is the differentiability order: the map
+and its inverse are both $`C^n`. -/
 noncomputable def analyticDiffeomorph (n : ℕ∞ω) :
     letI := Φ.analyticChartedSpace hΦ
     letI := Ψ.analyticChartedSpace hΨ

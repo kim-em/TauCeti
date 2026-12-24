@@ -17,44 +17,51 @@ import TauCeti.Algebra.MonoidAlgebra.Units
 import TauCeti.AlgebraicGeometry.Scheme.Regular
 import TauCeti.AlgebraicGeometry.WeilDivisor.Scheme.Order
 import TauCeti.Geometry.Toric.Algebraic.Normal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational characters of toric schemes
 
-Let `Φ` be a nonempty finite fan in a lattice `N` and `R` a domain. The zero-cone chart of the
-toric scheme `X = X_{Φ,R}` is the split torus `T = Spec R[M]`, `M = Hom(N, ℤ)`, and it is a dense
-open subscheme, so pullback identifies the function field of `X` with that of `T`. A character
-`m ∈ M` therefore defines a nonzero rational function `χ^m` on `X`, the monomial of `m` on the
-torus, and `m ↦ χ^m` is an injective homomorphism `M → K(X)ˣ`. On the chart of a cone `σ`, the
-character of `m ∈ σ^∨ ∩ M` is the monomial of `m` in the coordinate ring `R[σ^∨ ∩ M]`.
+Let $`\Phi` be a nonempty finite fan in a lattice $`N` and $`R` a domain. The zero-cone chart of the
+toric scheme $`X = X_{\Phi,R}` is the split torus $`T = \operatorname{Spec} R[M]`,
+$`M = \operatorname{Hom}(N, \mathbb{Z})`, and it is a dense open subscheme, so pullback identifies
+the function field of $`X` with that of $`T`. A character $`m \in M` therefore defines a nonzero
+rational function $`\chi^m` on $`X`, the monomial of $`m` on the torus, and $`m \mapsto \chi^m` is
+an injective homomorphism $`M \to K(X)^x`. On the chart of a cone $`\sigma`, the character of
+$`m \in \sigma^\vee \cap M` is the monomial of $`m` in the coordinate ring $`R[\sigma^\vee \cap M]`.
 
-A character is a unit on the torus, so it has order zero at every point of `T`; its divisor is
-supported on the toric boundary. Conversely, when `R` is a Noetherian integrally closed domain, a
-nonzero rational function without zeros or poles on the torus is a unit of `R` times a character.
-Indeed such a function is a unit of the normal domain `R[M]`, and the units of a group algebra of
-the torsion-free group `M` over a domain are the products `c χ^m` with `c ∈ Rˣ`. This is the step
-showing that an invariant divisor is principal only when its coefficient vector comes from a
-character, which the presentation `M → ℤ^{Σ(1)} → Cl(X) → 0` of the class group needs.
+A character is a unit on the torus, so it has order zero at every point of $`T`; its divisor is
+supported on the toric boundary. Conversely, when $`R` is a Noetherian integrally closed domain, a
+nonzero rational function without zeros or poles on the torus is a unit of $`R` times a character.
+Indeed such a function is a unit of the normal domain $`R[M]`, and the units of a group algebra of
+the torsion-free group $`M` over a domain are the products $`c \chi^m` with $`c \in R^x`. This is
+the step showing that an invariant divisor is principal only when its coefficient vector comes from
+a character, which the presentation $`M \to \mathbb{Z}^{\Sigma(1)} \to \operatorname{Cl}(X) \to 0`
+of the class group needs.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.functionFieldCharacter`: the rational character `χ^m` on `X_{Φ,R}`.
-* `TauCeti.Toric.Fan.functionFieldMap_affineChartι_functionFieldCharacter`: on the chart of a
-  cone, `χ^m` is the monomial of `m`.
-* `TauCeti.Toric.Fan.functionFieldCharacter_injective`: distinct characters give distinct
+* {forward}`TauCeti.Toric.Fan.functionFieldCharacter`: the rational character $`\chi^m` on
+  $`X_{\Phi,R}`.
+* {forward}`TauCeti.Toric.Fan.functionFieldMap_affineChartι_functionFieldCharacter`: on the chart of
+  a cone, $`\chi^m` is the monomial of $`m`.
+* {forward}`TauCeti.Toric.Fan.functionFieldCharacter_injective`: distinct characters give distinct
   rational functions.
-* `TauCeti.Toric.Fan.ord_algebraMap_mul_functionFieldCharacter`: `c χ^m` has order zero at every
-  point of the torus.
-* `TauCeti.Toric.Fan.exists_eq_algebraMap_mul_functionFieldCharacter`: a rational function with
-  order zero at every codimension-one point of the torus is `c χ^m`.
+* {forward}`TauCeti.Toric.Fan.ord_algebraMap_mul_functionFieldCharacter`: $`c \chi^m` has order zero
+  at every point of the torus.
+* {forward}`TauCeti.Toric.Fan.exists_eq_algebraMap_mul_functionFieldCharacter`: a rational function
+  with order zero at every codimension-one point of the torus is $`c \chi^m`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§3.3–3.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §4.1, the proof of Theorem 4.1.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§3.3–3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §4.1, the proof of Theorem 4.1.3.
 
-This file adapts `QPainleve/Geometry/Toric/BaseChange/FunctionField.lean` from QPainleve
-(https://github.com/q-painleve-lean/QPainleve, Apache-2.0).
+This file adapts
+[QPainleve/Geometry/Toric/BaseChange/FunctionField.lean](https://github.com/q-painleve-lean/QPainleve/blob/HEAD/QPainleve/Geometry/Toric/BaseChange/FunctionField.lean)
+from QPainleve (https://github.com/q-painleve-lean/QPainleve, Apache-2.0).
 -/
 
 public section
@@ -74,9 +81,9 @@ variable (R : Type u) [CommRing R] {N : Type u} {V : Type*} [AddCommGroup N] [Ad
 
 variable [IsDomain R] [Nonempty Φ.cones]
 
-/-- The **rational character** `χ^m` of a character `m : N →+ ℤ` on the toric scheme of a
-nonempty fan over a domain: the rational function whose pullback to the zero-cone chart, the split
-torus, is the monomial of `m`. -/
+/-- The *rational character* $`\chi^m` of a character $`m` of type {lean}`N →+ ℤ` on the toric
+scheme of a nonempty fan over a domain: the rational function whose pullback to the zero-cone chart,
+the split torus, is the monomial of $`m`. -/
 noncomputable def functionFieldCharacter :
     Multiplicative (N →+ ℤ) →* (Φ.finiteFanScheme R).functionFieldˣ :=
   let h₀ := Φ.bot_mem (Classical.arbitrary Φ.cones).property
@@ -86,7 +93,7 @@ noncomputable def functionFieldCharacter :
         (affineChart R Φ.lattice ⊥).functionField).toMonoidHom.comp <|
         (AddMonoidAlgebra.of R _).comp (denseTorusDualEquiv Φ.lattice).symm.toMultiplicative
 
-/-- On the zero-cone chart, the rational character of `m` is the monomial of `m`. -/
+/-- On the zero-cone chart, the rational character of {lean}`m` is the monomial of {lean}`m`. -/
 @[simp]
 theorem functionFieldMap_affineChartι_bot_functionFieldCharacter
     (h₀ : (⊥ : PointedCone ℝ V) ∈ Φ.cones) (m : N →+ ℤ) :
@@ -96,8 +103,8 @@ theorem functionFieldMap_affineChartι_bot_functionFieldCharacter
   rw [← Scheme.Hom.functionFieldEquiv_apply]
   simp [functionFieldCharacter]
 
-/-- On the chart of a cone `σ`, the rational character of `m ∈ σ^∨ ∩ M` is the monomial of `m` in
-the coordinate ring `R[σ^∨ ∩ M]`. -/
+/-- On the chart of a cone {lean}`σ`, the rational character of $`m \in \sigma^\vee \cap M` is the
+monomial of {lean}`m` in the coordinate ring $`R[\sigma^\vee \cap M]`. -/
 theorem functionFieldMap_affineChartι_functionFieldCharacter (σ : Φ.cones)
     (m : dualSemigroup Φ.lattice σ.val) :
     (Φ.affineChartι R σ).functionFieldMap (Φ.functionFieldCharacter R (ofAdd m.val)) =
@@ -140,7 +147,7 @@ theorem functionFieldCharacter_injective : Function.Injective (Φ.functionFieldC
 
 variable [IsNoetherianRing R]
 
-/-- A unit of `R` times a rational character has order zero at every point of the torus. -/
+/-- A unit of {lean}`R` times a rational character has order zero at every point of the torus. -/
 theorem ord_algebraMap_mul_functionFieldCharacter (h₀ : (⊥ : PointedCone ℝ V) ∈ Φ.cones)
     (c : Rˣ) (m : N →+ ℤ) {x : Φ.finiteFanScheme R}
     (hx : x ∈ Set.range (Φ.affineChartι R ⟨⊥, h₀⟩)) :
@@ -162,9 +169,9 @@ theorem ord_functionFieldCharacter (h₀ : (⊥ : PointedCone ℝ V) ∈ Φ.cone
     (Φ.finiteFanScheme R).ord (Φ.functionFieldCharacter R (ofAdd m)) x = 0 := by
   simpa using Φ.ord_algebraMap_mul_functionFieldCharacter R h₀ 1 m hx
 
-/-- **Rational functions without zeros or poles on the torus.** Over a Noetherian integrally
-closed domain `R`, a nonzero rational function on the toric scheme with order zero at every
-codimension-one point of the torus is a unit of `R` times a rational character. -/
+/-- *Rational functions without zeros or poles on the torus.* Over a Noetherian integrally
+closed domain {lean}`R`, a nonzero rational function on the toric scheme with order zero at every
+codimension-one point of the torus is a unit of {lean}`R` times a rational character. -/
 theorem exists_eq_algebraMap_mul_functionFieldCharacter [IsIntegrallyClosed R]
     (h₀ : (⊥ : PointedCone ℝ V) ∈ Φ.cones) (f : (Φ.finiteFanScheme R).functionFieldˣ)
     (hf : ∀ x : CodimensionOnePoint (Φ.finiteFanScheme R),

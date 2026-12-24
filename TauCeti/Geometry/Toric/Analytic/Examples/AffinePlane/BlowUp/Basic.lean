@@ -10,27 +10,30 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Orbit
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Subdivision
 
+set_option doc.verso true
+
 /-!
 # Explicit affine charts of the toric blow-up of the plane
 
-The two maximal cones in the diagonal subdivision of the positive quadrant are unimodular
-images of the quadrant. Transporting characters through these lattice shears identifies each
-of their complex-point charts with `ℂ × ℂ`. In these coordinates the toric map to the plane is
-`(u, v) ↦ (u, u * v)` on the upper cone and `(u, v) ↦ (u * v, v)` on the lower cone.
-These formulas identify the exceptional fibre with a coordinate axis in each chart, including
-points where a coordinate vanishes.
+The two maximal cones in the diagonal subdivision of the positive quadrant are unimodular images of
+the quadrant. Transporting characters through these lattice shears identifies each of their
+complex-point charts with $`\mathbb{C} \times \mathbb{C}`. In these coordinates the toric map to the
+plane is $`(u, v) \mapsto (u, u \cdot v)` on the upper cone and $`(u, v) \mapsto (u \cdot v, v)` on
+the lower cone. These formulas identify the exceptional fibre with a coordinate axis in each chart,
+including points where a coordinate vanishes.
 
 The toric map is proper because the two fans have the same support. Its fibre over the origin
 is the boundary component of the diagonal ray, the closure of that ray’s orbit.
 
-The chart homeomorphisms use `AffineSemigroupComplexPoint.comapHomeomorph`, its product
-comparison, and the standard character coordinate of the affine ray. They use the existing
-monomial topology on the charts of the subdivided fan.
+The chart homeomorphisms use
+{name (full := TauCeti.Toric.AffineSemigroupComplexPoint.comapHomeomorph)}`AffineSemigroupComplexPoint.comapHomeomorph`,
+its product comparison, and the standard character coordinate of the affine ray. They use the
+existing monomial topology on the charts of the subdivided fan.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4, the blow-up of the affine plane.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4, the blow-up of the affine plane.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -138,14 +141,14 @@ private noncomputable def blowUpPointHomeomorph (upper : Bool) :
           (affineRayPointHomeomorph rayGenerators)))
 
 /-- The upper-cone affine chart of the diagonal subdivision, in coordinates corresponding to
-its ordered lattice generators `(1, 1)` and `(0, 1)`. -/
+its ordered lattice generators $`(1, 1)` and $`(0, 1)`. -/
 noncomputable def affinePlaneBlowUpUpperPointHomeomorph :
     (affinePlaneBlowUpFan.analyticAffineChartDiagram).obj
       ⟨affinePlaneBlowUpUpperCone, mem_affinePlaneBlowUpFan_cones.2 (Or.inr (.refl _))⟩ ≃ₜ ℂ × ℂ :=
   blowUpPointHomeomorph true
 
 /-- The lower-cone affine chart of the diagonal subdivision, in coordinates corresponding to
-its ordered lattice generators `(1, 0)` and `(1, 1)`. -/
+its ordered lattice generators $`(1, 0)` and $`(1, 1)`. -/
 noncomputable def affinePlaneBlowUpLowerPointHomeomorph :
     (affinePlaneBlowUpFan.analyticAffineChartDiagram).obj
       ⟨affinePlaneBlowUpLowerCone, mem_affinePlaneBlowUpFan_cones.2 (Or.inl (.refl _))⟩ ≃ₜ ℂ × ℂ :=
@@ -206,7 +209,7 @@ private theorem blowUpPointHomeomorph_symm_apply_single_eq_pow (upper : Bool) (z
   exact h
 
 /-- In upper-chart coordinates, a character monomial has exponents given by its values on
-`(1, 1)` and `(0, 1)`, the two primitive generators of the cone. -/
+$`(1, 1)` and $`(0, 1)`, the two primitive generators of the cone. -/
 @[simp]
 theorem affinePlaneBlowUpUpperPointHomeomorph_symm_apply_single (z : ℂ × ℂ)
     (m : dualSemigroup affinePlaneFan.lattice affinePlaneBlowUpUpperCone) :
@@ -223,7 +226,7 @@ theorem affinePlaneBlowUpUpperPointHomeomorph_symm_apply_single (z : ℂ × ℂ)
   exact h
 
 /-- In lower-chart coordinates, a character monomial has exponents given by its values on
-`(1, 0)` and `(1, 1)`, the two primitive generators of the cone. -/
+$`(1, 0)` and $`(1, 1)`, the two primitive generators of the cone. -/
 @[simp]
 theorem affinePlaneBlowUpLowerPointHomeomorph_symm_apply_single (z : ℂ × ℂ)
     (m : dualSemigroup affinePlaneFan.lattice affinePlaneBlowUpLowerCone) :
@@ -269,8 +272,8 @@ private theorem blowUpPointHomeomorph_apply (upper : Bool)
   -- The additive-hom coercion of the inverse semigroup equivalence has the same function.
   rfl
 
-/-- The first upper-chart coordinate character, dual to the generator `(1, 1)`,
-with lattice coefficients `(1, 0)`. -/
+/-- The first upper-chart coordinate character, dual to the generator $`(1, 1)`,
+with lattice coefficients $`(1, 0)`. -/
 noncomputable def affinePlaneBlowUpUpperCharacter₁ :
     dualSemigroup affinePlaneFan.lattice affinePlaneBlowUpUpperCone :=
   (blowUpSemigroupEquiv true).symm
@@ -283,8 +286,8 @@ theorem affinePlaneBlowUpUpperCharacter₁_apply (n : (Fin 1 → ℤ) × (Fin 1 
     (affinePlaneBlowUpUpperCharacter₁ : _ →+ ℤ) n = n.1 0 := by
   simp [affinePlaneBlowUpUpperCharacter₁, blowUpSemigroupEquiv, blowUpShear]
 
-/-- The second upper-chart coordinate character, dual to the generator `(0, 1)`,
-with lattice coefficients `(−1, 1)`. -/
+/-- The second upper-chart coordinate character, dual to the generator $`(0, 1)`,
+with lattice coefficients $`(-1, 1)`. -/
 noncomputable def affinePlaneBlowUpUpperCharacter₂ :
     dualSemigroup affinePlaneFan.lattice affinePlaneBlowUpUpperCone :=
   (blowUpSemigroupEquiv true).symm
@@ -297,8 +300,8 @@ theorem affinePlaneBlowUpUpperCharacter₂_apply (n : (Fin 1 → ℤ) × (Fin 1 
     (affinePlaneBlowUpUpperCharacter₂ : _ →+ ℤ) n = n.2 0 - n.1 0 := by
   simp [affinePlaneBlowUpUpperCharacter₂, blowUpSemigroupEquiv, blowUpShear]
 
-/-- The first lower-chart coordinate character, dual to the generator `(1, 0)`,
-with lattice coefficients `(1, −1)`. -/
+/-- The first lower-chart coordinate character, dual to the generator $`(1, 0)`,
+with lattice coefficients $`(1, -1)`. -/
 noncomputable def affinePlaneBlowUpLowerCharacter₁ :
     dualSemigroup affinePlaneFan.lattice affinePlaneBlowUpLowerCone :=
   (blowUpSemigroupEquiv false).symm
@@ -311,8 +314,8 @@ theorem affinePlaneBlowUpLowerCharacter₁_apply (n : (Fin 1 → ℤ) × (Fin 1 
     (affinePlaneBlowUpLowerCharacter₁ : _ →+ ℤ) n = n.1 0 - n.2 0 := by
   simp [affinePlaneBlowUpLowerCharacter₁, blowUpSemigroupEquiv, blowUpShear]
 
-/-- The second lower-chart coordinate character, dual to the generator `(1, 1)`,
-with lattice coefficients `(0, 1)`. -/
+/-- The second lower-chart coordinate character, dual to the generator $`(1, 1)`,
+with lattice coefficients $`(0, 1)`. -/
 noncomputable def affinePlaneBlowUpLowerCharacter₂ :
     dualSemigroup affinePlaneFan.lattice affinePlaneBlowUpLowerCone :=
   (blowUpSemigroupEquiv false).symm
@@ -326,7 +329,7 @@ theorem affinePlaneBlowUpLowerCharacter₂_apply (n : (Fin 1 → ℤ) × (Fin 1 
   simp [affinePlaneBlowUpLowerCharacter₂, blowUpSemigroupEquiv, blowUpShear]
 
 /-- The forward upper-chart coordinates evaluate the dual-basis characters
-`(1, 0)` and `(−1, 1)`. -/
+$`(1, 0)` and $`(-1, 1)`. -/
 @[simp]
 theorem affinePlaneBlowUpUpperPointHomeomorph_apply
     (x : AffineSemigroupComplexPoint
@@ -337,7 +340,7 @@ theorem affinePlaneBlowUpUpperPointHomeomorph_apply
   exact blowUpPointHomeomorph_apply true x
 
 /-- The forward lower-chart coordinates evaluate the dual-basis characters
-`(1, −1)` and `(0, 1)`. -/
+$`(1, -1)` and $`(0, 1)`. -/
 @[simp]
 theorem affinePlaneBlowUpLowerPointHomeomorph_apply
     (x : AffineSemigroupComplexPoint
@@ -456,7 +459,7 @@ private theorem blowUp_coordinate_formula (upper : Bool) (n : ℕ∞ω) (z : ℂ
   cases upper <;> simp [blowUpShear]
 
 /-- On the upper chart, the actual toric blow-up map has the polynomial formula
-`(u, v) ↦ (u, u * v)`, including on the exceptional axis `u = 0`. -/
+$`(u, v) \mapsto (u, u \cdot v)`, including on the exceptional axis $`u = 0`. -/
 theorem affinePlaneDiffeomorph_analyticMap_affinePlaneBlowUpUpperChart
     (n : ℕ∞ω) (z : ℂ × ℂ) :
     affinePlaneDiffeomorph n
@@ -466,7 +469,7 @@ theorem affinePlaneDiffeomorph_analyticMap_affinePlaneBlowUpUpperChart
   blowUp_coordinate_formula true n z
 
 /-- On the lower chart, the actual toric blow-up map has the polynomial formula
-`(u, v) ↦ (u * v, v)`, including on the exceptional axis `v = 0`. -/
+$`(u, v) \mapsto (u \cdot v, v)`, including on the exceptional axis $`v = 0`. -/
 theorem affinePlaneDiffeomorph_analyticMap_affinePlaneBlowUpLowerChart
     (n : ℕ∞ω) (z : ℂ × ℂ) :
     affinePlaneDiffeomorph n

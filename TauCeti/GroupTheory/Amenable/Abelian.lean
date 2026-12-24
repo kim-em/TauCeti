@@ -11,43 +11,50 @@ import TauCeti.GroupTheory.Amenable.DiscreteFoelner
 import TauCeti.GroupTheory.Amenable.Prod
 import TauCeti.GroupTheory.Finiteness
 import TauCeti.GroupTheory.NoncommPiCoprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amenability of commutative groups
 
-Every commutative topological group is amenable, in both additive (`AddCommGroup`) and
-multiplicative (`CommGroup`) notation, with no hypothesis on rank, torsion, or topology.
+Every commutative topological group is amenable, in both additive ({name}`AddCommGroup`) and
+multiplicative ({name}`CommGroup`) notation, with no hypothesis on rank, torsion, or topology.
 
 First, for a finitely generated commutative group, choosing a finite generating tuple
-`S : Fin n → A` (`AddGroup.fg_iff_exists_fin_generating_family` /
-`Group.fg_iff_exists_fin_generating_family`) yields a surjective homomorphism
+{forward_lean}`S : Fin n → A` ({name}`AddGroup.fg_iff_exists_fin_generating_family` /
+{name}`Group.fg_iff_exists_fin_generating_family`) yields a surjective homomorphism
 `TauCeti.zmultiplesPiHom S : (Fin n → ℤ) →+ A` or
 `TauCeti.zpowersPiHom S : (Fin n → Multiplicative ℤ) →* G`
-(`TauCeti.zmultiplesPiHom_surjective` / `TauCeti.zpowersPiHom_surjective`). Equipping the integers
-with the discrete topology makes the finite power `Fin n → ℤ` a discrete amenable group by
-amenability of `ℤ` and finite-product closure, so surjectivity passes amenability to `A` (or `G`)
-for every compatible group topology.
+({name}`TauCeti.zmultiplesPiHom_surjective` / {name}`TauCeti.zpowersPiHom_surjective`). Equipping
+the integers with the discrete topology makes the finite power {forward_lean}`Fin n → ℤ` a discrete
+amenable group by amenability of $`\mathbb{Z}` and finite-product closure, so surjectivity passes
+amenability to $`A` (or $`G`) for every compatible group topology.
 
 Next, an arbitrary commutative topological group (in particular any discrete commutative group, with
 no rank or torsion restriction) has amenable finitely generated subgroups by the first step, so the
-directed-union criterion `TauCeti.AddAmenable.of_forall_fg` / `TauCeti.Amenable.of_forall_fg` proves
-amenability in full generality. Specializing to the discrete topology `⊥` via the discrete Følner
-characterization also yields counting-measure Følner sets for every abstract commutative group
-(`TauCeti.HasAddFoelnerSets.of_addCommGroup` and `TauCeti.HasFoelnerSets.of_commGroup`).
+directed-union criterion {name}`TauCeti.AddAmenable.of_forall_fg` /
+{name}`TauCeti.Amenable.of_forall_fg` proves amenability in full generality. Specializing to the
+discrete topology $`\bot` via the discrete Følner characterization also yields counting-measure
+Følner sets for every abstract commutative group
+({forward}`TauCeti.HasAddFoelnerSets.of_addCommGroup` and
+{forward}`TauCeti.HasFoelnerSets.of_commGroup`).
 
 ## Main results
 
-* `TauCeti.AddAmenable.of_addCommGroup_of_fg` and `TauCeti.Amenable.of_commGroup_of_fg`: finitely
-  generated commutative topological groups are amenable.
-* `TauCeti.AddAmenable.of_addCommGroup` and `TauCeti.Amenable.of_commGroup`: every commutative
-  topological group (in particular every discrete commutative group) is amenable.
-* `TauCeti.HasAddFoelnerSets.of_addCommGroup` and `TauCeti.HasFoelnerSets.of_commGroup`: every
-  commutative group has counting-measure Følner sets.
+* {forward}`TauCeti.AddAmenable.of_addCommGroup_of_fg` and
+  {forward}`TauCeti.Amenable.of_commGroup_of_fg`: finitely generated commutative topological groups
+  are amenable.
+* {forward}`TauCeti.AddAmenable.of_addCommGroup` and {forward}`TauCeti.Amenable.of_commGroup`: every
+  commutative topological group (in particular every discrete commutative group) is amenable.
+* {forward}`TauCeti.HasAddFoelnerSets.of_addCommGroup` and
+  {forward}`TauCeti.HasFoelnerSets.of_commGroup`: every commutative group has counting-measure
+  Følner sets.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Proposition 2.3 and Example 3.5.
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Proposition G.2.2 and
+* A. Garrido, _An introduction to amenable groups_, Proposition 2.3 and Example 3.5.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Proposition G.2.2 and
   Example G.5.4.
 -/
 
@@ -56,7 +63,7 @@ public section
 namespace TauCeti
 
 /-- A finitely generated additive commutative topological group is amenable, as a homomorphic image
-of a finite discrete power `Fin n → ℤ`. -/
+of a finite discrete power {forward_lean}`Fin n → ℤ`. -/
 theorem AddAmenable.of_addCommGroup_of_fg {A : Type*} [AddCommGroup A] [AddGroup.FG A]
     [TopologicalSpace A] [IsTopologicalAddGroup A] : AddAmenable A := by
   obtain ⟨n, S, hS⟩ := AddGroup.fg_iff_exists_fin_generating_family.1 ‹_›
@@ -66,7 +73,7 @@ theorem AddAmenable.of_addCommGroup_of_fg {A : Type*} [AddCommGroup A] [AddGroup
     ((zmultiplesPiHom_surjective S _).2 hS)
 
 /-- A finitely generated commutative topological group is amenable, as a homomorphic image of a
-finite discrete power `Fin n → Multiplicative ℤ`. -/
+finite discrete power {forward_lean}`Fin n → Multiplicative ℤ`. -/
 @[to_additive existing]
 theorem Amenable.of_commGroup_of_fg {G : Type*} [CommGroup G] [Group.FG G]
     [TopologicalSpace G] [IsTopologicalGroup G] : Amenable G := by

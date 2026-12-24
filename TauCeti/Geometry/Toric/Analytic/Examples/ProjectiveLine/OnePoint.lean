@@ -9,20 +9,22 @@ public import TauCeti.Geometry.Toric.Analytic.Examples.ProjectiveLine.Atlas
 public import TauCeti.Geometry.Toric.Analytic.Examples.ProjectiveLine.Basic
 public import Mathlib.Topology.Compactification.OnePoint.Basic
 
+set_option doc.verso true
+
 /-!
 # The toric projective line as the one-point compactification of the complex line
 
-The positive affine chart of the standard complete rank-one fan misses precisely the origin
-of the negative affine chart. Thus its compact analytic realization is the one-point
-compactification of `ℂ`. The comparison sends the positive character coordinate `z` to the
-finite point `z`, and the negative character coordinate `w` to `w⁻¹`, with `w = 0` sent to
-infinity. These formulas identify the two toric charts with the usual projective-line charts
-and supply the chart computations needed to compare their complex structures.
+The positive affine chart of the standard complete rank-one fan misses precisely the origin of the
+negative affine chart. Thus its compact analytic realization is the one-point compactification of
+$`\mathbb{C}`. The comparison sends the positive character coordinate $`z` to the finite point $`z`,
+and the negative character coordinate $`w` to $`w^{-1}`, with $`w = 0` sent to infinity. These
+formulas identify the two toric charts with the usual projective-line charts and supply the chart
+computations needed to compare their complex structures.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -189,8 +191,8 @@ theorem range_projectiveLineNegativeChartMap :
         (mul_inv_cancel₀ hz)).symm⟩
     · exact hn
 
-/-- The toric projective line is homeomorphic to `OnePoint ℂ`. The positive character coordinate
-is the finite coordinate, and the origin of the negative chart is infinity. -/
+/-- The toric projective line is homeomorphic to {lean}`OnePoint ℂ`. The positive character
+coordinate is the finite coordinate, and the origin of the negative chart is infinity. -/
 noncomputable def projectiveLineOnePointHomeomorph : X ≃ₜ OnePoint ℂ := by
   letI := compactSpace_projectiveLineFan_analyticRealization
   -- Use Mathlib's one-point compactification constructor `OnePoint.equivOfIsEmbeddingOfRangeEq`.

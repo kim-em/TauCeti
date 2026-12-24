@@ -8,42 +8,47 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Cone.Sublattice
 public import TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Basic
 public import TauCeti.Geometry.Toric.Analytic.Torus.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of a toric fan as quotient tori
 
-Let `σ` be a cone of a regular fan in a lattice `N`, and let `N_σ = coneSublattice i σ` be the
-sublattice of lattice vectors in the real span of `σ`. The quotient `N(σ) = N ⧸ N_σ` is again a
-lattice, and the quotient map induces a surjective homomorphism of complex tori
-`T_N → T_{N(σ)}`. Its kernel is the stabilizer of the distinguished point of `σ`, by the
-description of that stabilizer as the subtorus trivial on the characters vanishing on `σ`.
+Let $`\sigma` be a cone of a regular fan in a lattice $`N`, and let
+$`N_{\sigma} = \operatorname{coneSublattice}(i, \sigma)` be the sublattice of lattice vectors in the
+real span of $`\sigma`. The quotient $`N(\sigma) = N / N_{\sigma}` is again a lattice, and the
+quotient map induces a surjective homomorphism of complex tori $`T_N \to T_{N(\sigma)}`. Its kernel
+is the stabilizer of the distinguished point of $`\sigma`, by the description of that stabilizer as
+the subtorus trivial on the characters vanishing on $`\sigma`.
 
-By the orbit–stabilizer theorem, the orbit of `σ` in the analytic realization is therefore
-identified with the quotient torus `T_{N(σ)}`, the distinguished point corresponding to `1` and
-the torus acting through `T_N → T_{N(σ)}`. In the chart of `σ`, every character `m` of `N(σ)`
-vanishes on `σ`, so it lies in the dual semigroup of `σ`, and the identification sends a point of
-the orbit to the torus point whose value at `m` is the value of the monomial of `m` at that point.
-This formula shows that the identification is continuous; its inverse is continuous because a
-section of the lattice map `N → N(σ)` gives a continuous section of `T_N → T_{N(σ)}`. So the orbit
-of `σ`, with the subspace topology of the realization, is homeomorphic to `T_{N(σ)}`.
+By the orbit–stabilizer theorem, the orbit of $`\sigma` in the analytic realization is therefore
+identified with the quotient torus $`T_{N(\sigma)}`, the distinguished point corresponding to $`1`
+and the torus acting through $`T_N \to T_{N(\sigma)}`. In the chart of $`\sigma`, every character
+$`m` of $`N(\sigma)` vanishes on $`\sigma`, so it lies in the dual semigroup of $`\sigma`, and the
+identification sends a point of the orbit to the torus point whose value at $`m` is the value of the
+monomial of $`m` at that point. This formula shows that the identification is continuous; its
+inverse is continuous because a section of the lattice map $`N \to N(\sigma)` gives a continuous
+section of $`T_N \to T_{N(\sigma)}`. So the orbit of $`\sigma`, with the subspace topology of the
+realization, is homeomorphic to $`T_{N(\sigma)}`.
 
 ## Main declarations
 
-* `TauCeti.Toric.complexTorusMap_mk'_coneSublattice_surjective`: the torus `T_N` surjects onto the
-  quotient torus `T_{N(σ)}`.
-* `TauCeti.Toric.Fan.stabilizer_analyticDistinguishedPoint`: the stabilizer of the distinguished
-  point of `σ` is the kernel of `T_N → T_{N(σ)}`.
-* `TauCeti.Toric.Fan.analyticConeOrbitTorusHomeomorph`: the orbit of `σ` is homeomorphic to the
-  quotient torus `T_{N(σ)}`.
-* `TauCeti.Toric.Fan.analyticConeOrbitTorusHomeomorph_smul`: the homeomorphism is equivariant
-  along `T_N → T_{N(σ)}`.
-* `TauCeti.Toric.Fan.val_analyticConeOrbitTorusHomeomorph_apply`: in the chart of `σ` it is
-  given by evaluating the monomials of the characters of `N(σ)`.
+* {forward}`TauCeti.Toric.complexTorusMap_mk'_coneSublattice_surjective`: the torus $`T_N` surjects
+  onto the quotient torus $`T_{N(\sigma)}`.
+* {forward}`TauCeti.Toric.Fan.stabilizer_analyticDistinguishedPoint`: the stabilizer of the
+  distinguished point of $`\sigma` is the kernel of $`T_N \to T_{N(\sigma)}`.
+* {forward}`TauCeti.Toric.Fan.analyticConeOrbitTorusHomeomorph`: the orbit of $`\sigma` is
+  homeomorphic to the quotient torus $`T_{N(\sigma)}`.
+* {forward}`TauCeti.Toric.Fan.analyticConeOrbitTorusHomeomorph_smul`: the homeomorphism is
+  equivariant along $`T_N \to T_{N(\sigma)}`.
+* {forward}`TauCeti.Toric.Fan.val_analyticConeOrbitTorusHomeomorph_apply`: in the chart of $`\sigma`
+  it is given by evaluating the monomials of the characters of $`N(\sigma)`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2 and Lemma 3.2.5.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2 and Lemma 3.2.5.
 -/
 
 public section
@@ -56,8 +61,8 @@ universe u
 
 variable {N V : Type u} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
 
-/-- The torus of a lattice `N` surjects onto the torus of the quotient lattice `N ⧸ N_σ` of any
-cone `σ`. -/
+/-- The torus of a lattice {lean}`N` surjects onto the torus of the quotient lattice
+$`N / N_{\sigma}` of any cone {lean}`σ`. -/
 theorem complexTorusMap_mk'_coneSublattice_surjective
     (i : N →+ V) (σ : PointedCone ℝ V) :
     Function.Surjective (complexTorusMap (QuotientAddGroup.mk' (coneSublattice i σ))) :=
@@ -67,8 +72,8 @@ namespace Fan
 
 variable (Φ : Fan i) (hΦ : Φ.IsRegular)
 
-/-- The stabilizer of the distinguished point of a cone `σ` is the kernel of the torus map
-`T_N → T_{N(σ)}` induced by the quotient by the sublattice `N_σ` of `σ`. -/
+/-- The stabilizer of the distinguished point of a cone {lean}`σ` is the kernel of the torus map
+$`T_N \to T_{N(\sigma)}` induced by the quotient by the sublattice $`N_{\sigma}` of {lean}`σ`. -/
 theorem stabilizer_analyticDistinguishedPoint (σ : Φ.cones) :
     MulAction.stabilizer (ComplexTorus N) (Φ.analyticDistinguishedPoint hΦ σ) =
       (complexTorusMap (QuotientAddGroup.mk' (coneSublattice i σ.val))).ker := by
@@ -78,15 +83,15 @@ theorem stabilizer_analyticDistinguishedPoint (σ : Φ.cones) :
     ((Φ.isToricCone σ.property).rational.forall_realCharacter_eq_zero_iff_coneSublattice_le_ker
       Φ.lattice m)
 
-/-- Pulling a character of `N ⧸ N_σ` back along the quotient map is composition with it. -/
+/-- Pulling a character of $`N / N_{\sigma}` back along the quotient map is composition with it. -/
 private theorem compHom'_mk'_coneSublattice (σ : PointedCone ℝ V)
     (m : N ⧸ coneSublattice i σ →+ ℤ) :
     AddMonoidHom.compHom' (QuotientAddGroup.mk' (coneSublattice i σ)) m =
       m.comp (QuotientAddGroup.mk' (coneSublattice i σ)) :=
   AddMonoidHom.ext fun n ↦ AddMonoidHom.compHom'_apply_apply _ m n
 
-/-- The orbit of `σ` identified with the quotient torus `T_{N(σ)}` by the orbit–stabilizer
-theorem, before its topology is considered. -/
+/-- The orbit of {lean}`σ` identified with the quotient torus $`T_{N(\sigma)}` by the
+orbit–stabilizer theorem, before its topology is considered. -/
 private noncomputable def analyticConeOrbitTorusEquiv (σ : Φ.cones) :
     Φ.analyticConeOrbit hΦ σ ≃ ComplexTorus (N ⧸ coneSublattice i σ.val) :=
   have := Φ.lattice.finite
@@ -149,10 +154,10 @@ private theorem val_analyticConeOrbitTorusEquiv_apply (σ : Φ.cones)
   · rw [mul_one, complexTorusMap_apply, characterEvaluation_apply, compHom'_mk'_coneSublattice]
   · exact absurd hvan h
 
-/-- **Orbits are quotient tori.** The orbit of a cone `σ` of a regular fan, with the subspace
-topology of the realization, is homeomorphic to the torus of the quotient lattice `N ⧸ N_σ`.
-The distinguished point of `σ` corresponds to `1`, and the torus acts through the quotient map
-(`analyticConeOrbitTorusHomeomorph_smul`). -/
+/-- *Orbits are quotient tori.* The orbit of a cone {lean}`σ` of a regular fan, with the subspace
+topology of the realization, is homeomorphic to the torus of the quotient lattice $`N / N_{\sigma}`.
+The distinguished point of {lean}`σ` corresponds to $`1`, and the torus acts through the quotient
+map ({forward}`analyticConeOrbitTorusHomeomorph_smul`). -/
 noncomputable def analyticConeOrbitTorusHomeomorph (σ : Φ.cones) :
     Φ.analyticConeOrbit hΦ σ ≃ₜ ComplexTorus (N ⧸ coneSublattice i σ.val) where
   toEquiv := Φ.analyticConeOrbitTorusEquiv hΦ σ
@@ -190,9 +195,9 @@ noncomputable def analyticConeOrbitTorusHomeomorph (σ : Φ.cones) :
     rw [Equiv.invFun_as_coe, hsymm]
     exact ((continuous_complexTorusMap g).smul continuous_const).subtype_mk _
 
-/-- In the chart of `σ`, the identification of the orbit of `σ` with the quotient torus evaluates
-monomials: its value at a character `m` of `N ⧸ N_σ` is the value of the monomial of `m`, a
-character of the dual semigroup of `σ`. -/
+/-- In the chart of {lean}`σ`, the identification of the orbit of {lean}`σ` with the quotient torus
+evaluates monomials: its value at a character {lean}`m` of $`N / N_{\sigma}` is the value of the
+monomial of {lean}`m`, a character of the dual semigroup of {lean}`σ`. -/
 theorem val_analyticConeOrbitTorusHomeomorph_apply (σ : Φ.cones)
     {y : AffineSemigroupComplexPoint (dualSemigroup Φ.lattice σ.val)}
     (hy : y ∈ affineConeOrbit Φ.lattice (⊤ : σ.val.Face))
@@ -204,8 +209,8 @@ theorem val_analyticConeOrbitTorusHomeomorph_apply (σ : Φ.cones)
         (Φ.isToricCone σ.property).rational.comp_mk'_mem_dualSemigroup Φ.lattice m⟩) 1) :=
   Φ.val_analyticConeOrbitTorusEquiv_apply hΦ σ hy m
 
-/-- The translate of the distinguished point of `σ` by a torus point `T` corresponds to the image
-of `T` in the quotient torus. -/
+/-- The translate of the distinguished point of {lean}`σ` by a torus point {lean}`T` corresponds to
+the image of {lean}`T` in the quotient torus. -/
 @[simp]
 theorem analyticConeOrbitTorusHomeomorph_smul_analyticDistinguishedPoint (σ : Φ.cones)
     (T : ComplexTorus N) :
@@ -215,8 +220,8 @@ theorem analyticConeOrbitTorusHomeomorph_smul_analyticDistinguishedPoint (σ : �
       complexTorusMap (QuotientAddGroup.mk' (coneSublattice i σ.val)) T :=
   Φ.analyticConeOrbitTorusEquiv_smul_analyticDistinguishedPoint hΦ σ T
 
-/-- The inverse identification sends the image of a torus point `T` in the quotient torus to the
-translate of the distinguished point of `σ` by `T`. -/
+/-- The inverse identification sends the image of a torus point {lean}`T` in the quotient torus to
+the translate of the distinguished point of {lean}`σ` by {lean}`T`. -/
 @[simp]
 theorem coe_analyticConeOrbitTorusHomeomorph_symm_complexTorusMap (σ : Φ.cones)
     (T : ComplexTorus N) :
@@ -227,7 +232,7 @@ theorem coe_analyticConeOrbitTorusHomeomorph_symm_complexTorusMap (σ : Φ.cones
   rw [(Homeomorph.symm_apply_eq _).2
     (Φ.analyticConeOrbitTorusHomeomorph_smul_analyticDistinguishedPoint hΦ σ T).symm]
 
-/-- The distinguished point of `σ` corresponds to the identity of the quotient torus. -/
+/-- The distinguished point of {lean}`σ` corresponds to the identity of the quotient torus. -/
 @[simp]
 theorem analyticConeOrbitTorusHomeomorph_analyticDistinguishedPoint (σ : Φ.cones) :
     Φ.analyticConeOrbitTorusHomeomorph hΦ σ
@@ -248,8 +253,8 @@ theorem analyticConeOrbitTorusHomeomorph_analyticDistinguishedPoint (σ : Φ.con
     Subtype.ext (Φ.analyticDistinguishedPoint_def hΦ σ)
   rw [hx₀, h, _root_.one_apply, Units.val_one]
 
-/-- The identification of the orbit of `σ` with the quotient torus is equivariant: translating by
-a torus point `T` multiplies by the image of `T` in the quotient torus. -/
+/-- The identification of the orbit of {lean}`σ` with the quotient torus is equivariant: translating
+by a torus point {lean}`T` multiplies by the image of {lean}`T` in the quotient torus. -/
 theorem analyticConeOrbitTorusHomeomorph_smul (σ : Φ.cones) (T : ComplexTorus N)
     (x : Φ.analyticConeOrbit hΦ σ) :
     Φ.analyticConeOrbitTorusHomeomorph hΦ σ ⟨T • x.val, Φ.smul_mem_analyticConeOrbit hΦ T

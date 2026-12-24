@@ -9,6 +9,8 @@ public import Mathlib.Algebra.Category.CommBialgCat
 public import Mathlib.CategoryTheory.Monoidal.Mod
 public import TauCeti.Geometry.Toric.Algebraic.TorusAction.Coaction
 
+set_option doc.verso true
+
 /-!
 # Internal actions from the toric coaction
 
@@ -22,8 +24,8 @@ on the cone is needed.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2--1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2--1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1 and 3.1.
 -/
 
 public section

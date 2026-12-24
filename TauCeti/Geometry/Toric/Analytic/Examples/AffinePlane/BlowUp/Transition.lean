@@ -7,18 +7,20 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Examples.AffinePlane.BlowUp.Basic
 
+set_option doc.verso true
+
 /-!
 # The transition between the two affine charts of the plane blow-up
 
-In the upper chart, the overlap with the lower chart is the locus `v ≠ 0`. The change of
-coordinates is `(u, v) ↦ (v⁻¹, u * v)`. In particular, the exceptional axes are glued by
-inversion of their nonzero coordinates. The formulas hold on the exceptional fibre as well
-as away from it: they are computed from monomials on the common diagonal-face chart.
+In the upper chart, the overlap with the lower chart is the locus $`v \ne 0`. The change of
+coordinates is $`(u, v) \mapsto (v^{-1}, u \cdot v)`. In particular, the exceptional axes are glued
+by inversion of their nonzero coordinates. The formulas hold on the exceptional fibre as well as
+away from it: they are computed from monomials on the common diagonal-face chart.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -95,7 +97,7 @@ private theorem diagonal_coordinates
     Prod.ext (inv_eq_of_mul_eq_one_right hprod).symm hsum.symm⟩
 
 /-- On the overlap of the two blow-up charts, the lower coordinates of an upper-chart point
-`(u, v)` are `(v⁻¹, u * v)`. This includes points on the exceptional axis `u = 0`. -/
+$`(u, v)` are $`(v^{-1}, u \cdot v)`. This includes points on the exceptional axis $`u = 0`. -/
 theorem affinePlaneBlowUpUpperChart_eq_lowerChart (z : ℂ × ℂ) (hz : z.2 ≠ 0) :
     affinePlaneBlowUpUpperChart z = affinePlaneBlowUpLowerChart (z.2⁻¹, z.1 * z.2) := by
   let x : AffineSemigroupComplexPoint
@@ -165,7 +167,7 @@ theorem affinePlaneBlowUpUpperChart_eq_lowerChart_iff (z w : ℂ × ℂ) :
   · rintro ⟨hz, rfl⟩
     exact affinePlaneBlowUpUpperChart_eq_lowerChart z hz
 
-/-- In lower coordinates, the change to the upper chart is `(s, t) ↦ (s * t, s⁻¹)`. -/
+/-- In lower coordinates, the change to the upper chart is $`(s, t) \mapsto (s \cdot t, s^{-1})`. -/
 theorem affinePlaneBlowUpLowerChart_eq_upperChart (w : ℂ × ℂ) (hw : w.1 ≠ 0) :
     affinePlaneBlowUpLowerChart w = affinePlaneBlowUpUpperChart (w.1 * w.2, w.1⁻¹) := by
   have h := affinePlaneBlowUpUpperChart_eq_lowerChart
@@ -197,8 +199,8 @@ theorem affinePlaneBlowUpLowerChart_mem_range_upperChart_iff (w : ℂ × ℂ) :
   · intro hw
     exact ⟨_, (affinePlaneBlowUpLowerChart_eq_upperChart w hw).symm⟩
 
-/-- The biholomorphic change from upper to lower blow-up coordinates. Its source is `v ≠ 0`,
-its target is `s ≠ 0`, and its inverse sends `(s, t)` to `(s * t, s⁻¹)`. -/
+/-- The biholomorphic change from upper to lower blow-up coordinates. Its source is $`v \ne 0`,
+its target is $`s \ne 0`, and its inverse sends $`(s, t)` to $`(s \cdot t, s^{-1})`. -/
 noncomputable def affinePlaneBlowUpTransition (n : ℕ∞ω) :
     PartialDiffeomorph 𝓘(ℂ, ℂ × ℂ) 𝓘(ℂ, ℂ × ℂ) (ℂ × ℂ) (ℂ × ℂ) n where
   toFun z := (z.2⁻¹, z.1 * z.2)

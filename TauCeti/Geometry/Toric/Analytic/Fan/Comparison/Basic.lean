@@ -8,50 +8,57 @@ module
 public import TauCeti.AlgebraicGeometry.Scheme.SpecOver
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Over
 public import TauCeti.Geometry.Toric.Analytic.Fan.GlueData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex points of the toric scheme of a fan
 
-A complex point of the toric scheme `X_Φ` of a finite fan `Φ` is a morphism `Spec ℂ ⟶ X_Φ` over
-`Spec ℂ`, for the structure morphism `TauCeti.Toric.Fan.algebraicRealizationOver`. It is neither
-a point of the underlying topological space of `X_Φ` nor a bare scheme morphism from `Spec ℂ`: on
-an affine chart a bare morphism is a ring homomorphism from the coordinate ring to `ℂ`, which
-need not be `ℂ`-linear.
+A complex point of the toric scheme $`X_{\Phi}` of a finite fan $`\Phi` is a morphism
+$`\operatorname{Spec} \mathbb{C} \longrightarrow X_{\Phi}` over $`\operatorname{Spec} \mathbb{C}`,
+for the structure morphism {name}`TauCeti.Toric.Fan.algebraicRealizationOver`. It is neither a point
+of the underlying topological space of $`X_{\Phi}` nor a bare scheme morphism from
+$`\operatorname{Spec} \mathbb{C}`: on an affine chart a bare morphism is a ring homomorphism from
+the coordinate ring to $`\mathbb{C}`, which need not be $`\mathbb{C}`-linear.
 
-On the affine chart of a cone `σ`, complex points are exactly the `ℂ`-algebra homomorphisms from
-its coordinate ring to `ℂ`, the carrier `AffineSemigroupComplexPoint` of the analytic chart of
-`σ`, by `TauCeti.AlgebraicGeometry.specOverHomEquivAlgHom`. This file shows that the complex
-points of `X_Φ` are glued from these affine complex points exactly as the analytic realization is
-glued from its charts: every complex point of `X_Φ` lies in some affine chart, and points of the
-charts of `σ` and `τ` give the same complex point exactly when they come from a common point of
-the chart of `σ ⊓ τ` under the two face maps `faceAffinePointMap`. The complex points of `X_Φ`
-carry the topology glued from the monomial-embedding topologies of the affine charts, which do not
-depend on the generating families used to define them. For a regular fan, the algebraic and the
-analytic gluings agree, so the complex points of `X_Φ` are homeomorphic to the analytic
-realization, by a homeomorphism that is the identity of complex points on every affine chart.
+On the affine chart of a cone $`\sigma`, complex points are exactly the $`\mathbb{C}`-algebra
+homomorphisms from its coordinate ring to $`\mathbb{C}`, the carrier
+{forward_lean (ns := TauCeti.Toric.Fan.AlgebraicComplexPoint)}`AffineSemigroupComplexPoint` of the
+analytic chart of $`\sigma`, by {name}`TauCeti.AlgebraicGeometry.specOverHomEquivAlgHom`. This file
+shows that the complex points of $`X_{\Phi}` are glued from these affine complex points exactly as
+the analytic realization is glued from its charts: every complex point of $`X_{\Phi}` lies in some
+affine chart, and points of the charts of $`\sigma` and $`\tau` give the same complex point exactly
+when they come from a common point of the chart of $`\sigma \sqcap \tau` under the two face maps
+{name}`TauCeti.Toric.faceAffinePointMap`. The complex points of $`X_{\Phi}` carry the topology glued
+from the monomial-embedding topologies of the affine charts, which do not depend on the generating
+families used to define them. For a regular fan, the algebraic and the analytic gluings agree, so
+the complex points of $`X_{\Phi}` are homeomorphic to the analytic realization, by a homeomorphism
+that is the identity of complex points on every affine chart.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint`: the complex points of the toric scheme of a fan.
-* `TauCeti.Toric.FanHom.algebraicComplexPointMap`: the action of fan morphisms on complex points,
-  with identity and composition rules.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.ofAffinePoint`: the complex point given by a point of
-  the affine chart of a cone.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.exists_ofAffinePoint_eq`: every complex point lies in
-  an affine chart.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.ofAffinePoint_eq_ofAffinePoint_iff`: two chart points
-  give the same complex point exactly when they come from the chart of the intersection cone.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.isOpen_iff_forall_isOpen_preimage_ofAffinePoint`: the
-  topology on complex points glued from the monomial-embedding topologies of the affine charts.
-* `TauCeti.Toric.Fan.algebraicAnalyticEquiv`: for a regular fan, the bijection between complex
-  points of the toric scheme and points of the analytic realization, computed on affine charts by
-  `TauCeti.Toric.Fan.algebraicAnalyticEquiv_ofAffinePoint`.
-* `TauCeti.Toric.Fan.algebraicAnalyticHomeomorph`: the same bijection is a homeomorphism.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint`: the complex points of the toric scheme of a
+  fan.
+* {forward}`TauCeti.Toric.FanHom.algebraicComplexPointMap`: the action of fan morphisms on complex
+  points, with identity and composition rules.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.ofAffinePoint`: the complex point given by a
+  point of the affine chart of a cone.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.exists_ofAffinePoint_eq`: every complex point
+  lies in an affine chart.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.ofAffinePoint_eq_ofAffinePoint_iff`: two chart
+  points give the same complex point exactly when they come from the chart of the intersection cone.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.isOpen_iff_forall_isOpen_preimage_ofAffinePoint`:
+  the topology on complex points glued from the monomial-embedding topologies of the affine charts.
+* {forward}`TauCeti.Toric.Fan.algebraicAnalyticEquiv`: for a regular fan, the bijection between
+  complex points of the toric scheme and points of the analytic realization, computed on affine
+  charts by {forward}`TauCeti.Toric.Fan.algebraicAnalyticEquiv_ofAffinePoint`.
+* {forward}`TauCeti.Toric.Fan.algebraicAnalyticHomeomorph`: the same bijection is a homeomorphism.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1 and 3.1.
 -/
 
 public section
@@ -64,8 +71,9 @@ section
 
 variable {N : Type} {V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
 
-/-- On complex points, the face map of a face `τ` of `σ` is the face morphism of affine toric
-schemes: applying `Spec` to the restricted point is composing with `faceAffineToricSchemeMap`. -/
+/-- On complex points, the face map of a face {lean}`τ` of {lean}`σ` is the face morphism of affine
+toric schemes: applying {name}`Spec` to the restricted point is composing with
+{name}`faceAffineToricSchemeMap`. -/
 theorem spec_map_faceAffinePointMap (hi : IsIntegralLattice i) {τ σ : PointedCone ℝ V}
     (h : τ.IsFaceOf σ) (x : AffineSemigroupComplexPoint (dualSemigroup hi τ)) :
     Spec.map (CommRingCat.ofHom (faceAffinePointMap hi h x).toRingHom) =
@@ -78,8 +86,9 @@ namespace Fan
 
 variable (Φ : Fan i)
 
-/-- The complex points of the toric scheme `X_Φ` of a finite fan: the morphisms
-`Spec ℂ ⟶ X_Φ` over `Spec ℂ`. -/
+/-- The complex points of the toric scheme $`X_{\Phi}` of a finite fan: the morphisms
+$`\operatorname{Spec} \mathbb{C} \longrightarrow X_{\Phi}` over $`\operatorname{Spec} \mathbb{C}`.
+-/
 abbrev AlgebraicComplexPoint :=
   {x : Spec (.of ℂ) ⟶ Φ.algebraicRealization // x.IsOver (Spec (.of ℂ))}
 
@@ -88,19 +97,20 @@ namespace AlgebraicComplexPoint
 variable {Φ}
 
 /-- The complex point of the toric scheme given by a complex point of the affine chart of a cone,
-a `ℂ`-algebra homomorphism from its coordinate ring to `ℂ`. -/
+a $`\mathbb{C}`-algebra homomorphism from its coordinate ring to $`\mathbb{C}`. -/
 noncomputable def ofAffinePoint (σ : Φ.cones)
     (x : AffineSemigroupComplexPoint (dualSemigroup Φ.lattice σ.val)) : Φ.AlgebraicComplexPoint :=
   ⟨Spec.map (CommRingCat.ofHom x.toRingHom) ≫ Φ.affineToricChartι σ, inferInstance⟩
 
-/-- The complex point of a chart point is `Spec` of the point followed by the chart inclusion. -/
+/-- The complex point of a chart point is {name}`Spec` of the point followed by the chart inclusion.
+-/
 theorem coe_ofAffinePoint (σ : Φ.cones)
     (x : AffineSemigroupComplexPoint (dualSemigroup Φ.lattice σ.val)) :
     (ofAffinePoint σ x).val = Spec.map (CommRingCat.ofHom x.toRingHom) ≫ Φ.affineToricChartι σ :=
   (rfl)
 
-/-- A point of the chart of a face `τ` of `σ` and its image under the face map give the same
-complex point of the toric scheme. -/
+/-- A point of the chart of a face {lean}`τ` of {lean}`σ` and its image under the face map give the
+same complex point of the toric scheme. -/
 @[simp]
 theorem ofAffinePoint_faceAffinePointMap {τ σ : Φ.cones} (h : τ.val.IsFaceOf σ.val)
     (x : AffineSemigroupComplexPoint (dualSemigroup Φ.lattice τ.val)) :
@@ -130,9 +140,9 @@ theorem ofAffinePoint_injective (σ : Φ.cones) : Function.Injective (ofAffinePo
   have h' := cancel_mono (Φ.affineToricChartι σ) |>.1 (congrArg Subtype.val h)
   exact AlgHom.toRingHom_injective (congrArg CommRingCat.Hom.hom (Spec.map_injective h'))
 
-/-- Points of the affine charts of two cones `σ` and `τ` give the same complex point of the toric
-scheme exactly when they come from a common point of the chart of `σ ⊓ τ` under the two face
-maps. -/
+/-- Points of the affine charts of two cones {lean}`σ` and {lean}`τ` give the same complex point of
+the toric scheme exactly when they come from a common point of the chart of $`\sigma \sqcap \tau`
+under the two face maps. -/
 theorem ofAffinePoint_eq_ofAffinePoint_iff {σ τ : Φ.cones}
     (x : AffineSemigroupComplexPoint (dualSemigroup Φ.lattice σ.val))
     (y : AffineSemigroupComplexPoint (dualSemigroup Φ.lattice τ.val)) :
@@ -173,11 +183,11 @@ theorem ofAffinePoint_eq_ofAffinePoint_iff {σ τ : Φ.cones}
 
 /-! ### The topology glued from the affine charts -/
 
-/-- The topology on the complex points of the toric scheme glued from the affine charts: a set
-is open exactly when its preimage in the complex points of every affine chart is open for the
+/-- The topology on the complex points of the toric scheme glued from the affine charts: a set is
+open exactly when its preimage in the complex points of every affine chart is open for the
 monomial-embedding topology of the analytic chart, which by
-`TauCeti.Toric.Fan.analyticAffineChart_str_eq` is the topology induced by any finite generating
-family of the dual semigroup. -/
+{name}`TauCeti.Toric.Fan.analyticAffineChart_str_eq` is the topology induced by any finite
+generating family of the dual semigroup. -/
 noncomputable instance : TopologicalSpace Φ.AlgebraicComplexPoint :=
   ⨆ σ : Φ.cones, .coinduced (fun x : Φ.analyticAffineChart σ ↦ ofAffinePoint σ x) inferInstance
 
@@ -208,7 +218,8 @@ variable {N N' N'' V V' V'' : Type} [AddCommGroup N] [AddCommGroup N'] [AddCommG
   {Φ : Fan i} {Ψ : Fan i'} {Ω : Fan i''} (f : FanHom Φ Ψ)
 
 /-- The map on algebraic complex points induced by a fan morphism: compose the morphism
-`Spec ℂ ⟶ X_Φ` over `Spec ℂ` with the toric morphism `X_Φ ⟶ X_Ψ`. -/
+$`\operatorname{Spec} \mathbb{C} \longrightarrow X_{\Phi}` over $`\operatorname{Spec} \mathbb{C}`
+with the toric morphism $`X_{\Phi} \longrightarrow X_{\Psi}`. -/
 noncomputable def algebraicComplexPointMap (p : Φ.AlgebraicComplexPoint) :
     Ψ.AlgebraicComplexPoint :=
   letI := p.property
@@ -279,9 +290,9 @@ noncomputable def algebraicAnalyticEquiv :
       hq
     exact (exists_ofAffinePoint_eq _).choose_spec.choose_spec
 
-/-- On every affine chart the comparison is the identity of complex points: the complex point of
-the toric scheme given by a point `x` of the chart of `σ` corresponds to the point `x` of the
-analytic chart of `σ`. -/
+/-- On every affine chart the comparison is the identity of complex points: the complex point of the
+toric scheme given by a point {lean}`x` of the chart of {lean}`σ` corresponds to the point {lean}`x`
+of the analytic chart of {lean}`σ`. -/
 @[simp]
 theorem algebraicAnalyticEquiv_ofAffinePoint (σ : Φ.cones)
     (x : (Φ.analyticAffineChartDiagram).obj σ) :
@@ -289,8 +300,8 @@ theorem algebraicAnalyticEquiv_ofAffinePoint (σ : Φ.cones)
   (analyticAffineChartι_eq_analyticAffineChartι_iff_ofAffinePoint_eq hΦ _ _).2
     (exists_ofAffinePoint_eq _).choose_spec.choose_spec
 
-/-- The inverse comparison sends the point `x` of the analytic chart of `σ` to the complex point
-of the toric scheme given by `x`. -/
+/-- The inverse comparison sends the point {lean}`x` of the analytic chart of {lean}`σ` to the
+complex point of the toric scheme given by {lean}`x`. -/
 @[simp]
 theorem algebraicAnalyticEquiv_symm_analyticAffineChartι (σ : Φ.cones)
     (x : (Φ.analyticAffineChartDiagram).obj σ) :
@@ -320,13 +331,13 @@ noncomputable def algebraicAnalyticHomeomorph :
     rw [← Set.preimage_comp, this]
     exact (isOpen_iff_forall_isOpen_preimage_ofAffinePoint s).1 hs σ
 
-/-- The homeomorphism is the bijection `algebraicAnalyticEquiv`. -/
+/-- The homeomorphism is the bijection {name}`algebraicAnalyticEquiv`. -/
 @[simp]
 theorem coe_algebraicAnalyticHomeomorph :
     ⇑(algebraicAnalyticHomeomorph hΦ) = algebraicAnalyticEquiv hΦ :=
   (rfl)
 
-/-- The inverse homeomorphism is the inverse of the bijection `algebraicAnalyticEquiv`. -/
+/-- The inverse homeomorphism is the inverse of the bijection {name}`algebraicAnalyticEquiv`. -/
 @[simp]
 theorem coe_algebraicAnalyticHomeomorph_symm :
     ⇑(algebraicAnalyticHomeomorph hΦ).symm = (algebraicAnalyticEquiv hΦ).symm :=

@@ -12,80 +12,87 @@ public import TauCeti.Geometry.Toric.Algebraic.Regular
 public import TauCeti.Geometry.Toric.Delzant.Face.Basic
 
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal fan of a Delzant polytope
 
-Let `Δ = {x ∈ V* | c j ≤ ⟨x, u j⟩ for every j}` be the polyhedron of a facet presentation `(u, c)`
-in a lattice map `i : N →+ V`. The *normal cone* of the presentation at a point `x` of `V*`
-(`TauCeti.Toric.normalCone i u c x`) is the cone in `V` spanned by the inward normals `i (u j)`
-of the facets through `x`. The normal cones at the vertices of a Delzant polytope are the maximal
-cones of a complete regular fan, the *normal fan* of the polytope
-(`TauCeti.Toric.IsDelzant.normalFan`). In toric geometry this is the fan of the smooth projective
-toric variety of the polytope, the complex counterpart of the symplectic toric manifold that
-Delzant's construction attaches to it; the normal fan is the combinatorial side of that
+Let $`\Delta = \{x \in V^* \mid c(j) \le \langle x, u(j)\rangle \text{ for every } j\}` be the
+polyhedron of a facet presentation $`(u, c)` in a lattice map $`i`, an additive group homomorphism
+from $`N` to $`V`. The _normal cone_ of the presentation at a point $`x` of $`V^*`
+({forward}`TauCeti.Toric.normalCone` at $`i`, $`u`, $`c`, $`x`) is the cone in $`V` spanned by the
+inward normals $`i(u(j))` of the facets through $`x`. The normal cones at the vertices of a Delzant
+polytope are the maximal cones of a complete regular fan, the _normal fan_ of the polytope
+({forward}`TauCeti.Toric.IsDelzant.normalFan`). In toric geometry this is the fan of the smooth
+projective toric variety of the polytope, the complex counterpart of the symplectic toric manifold
+that Delzant's construction attaches to it; the normal fan is the combinatorial side of that
 comparison.
 
-* **Normal cones are minimizing directions.** If `w` lies in the normal cone at `x`, the pairing
-  `z ↦ ⟨z, w⟩` attains its minimum over `Δ` at `x`
-  (`TauCeti.Toric.apply_le_apply_of_mem_normalCone`). At a smooth vertex the converse holds
-  (`TauCeti.Toric.IsSmoothVertex.mem_normalCone_iff`): if some coefficient of `w` in the basis of
-  active normals were negative, moving from the vertex along the corresponding edge would lower
-  the pairing. At an arbitrary point `x` of `Δ`, a direction minimized at `x` is at least a linear
-  combination of the normals of the facets through `x`
-  (`TauCeti.Toric.mem_span_image_activeSet_of_forall_le`), since `x` can be moved in both
+* *Normal cones are minimizing directions.* If $`w` lies in the normal cone at $`x`, the pairing
+  $`z \mapsto \langle z, w\rangle` attains its minimum over $`\Delta` at $`x`
+  ({forward}`TauCeti.Toric.apply_le_apply_of_mem_normalCone`). At a smooth vertex the converse holds
+  ({forward}`TauCeti.Toric.IsSmoothVertex.mem_normalCone_iff`): if some coefficient of $`w` in the
+  basis of active normals were negative, moving from the vertex along the corresponding edge would
+  lower the pairing. At an arbitrary point $`x` of $`\Delta`, a direction minimized at $`x` is at
+  least a linear combination of the normals of the facets through $`x`
+  ({forward}`TauCeti.Toric.mem_span_image_activeSet_of_forall_le`), since $`x` can be moved in both
   directions along every vector on which these normals vanish.
-* **Intersections.** For two points `x` and `y` of `Δ`, the pairing with `y - x` is nonnegative
-  on the normal cone at `x` and nonpositive on the one at `y`. So the two normal cones meet in the
-  face of the first one cut out by `y - x`, which is spanned by the normals of the facets through
-  both points (`TauCeti.Toric.normalCone_inf_normalCone`,
-  `TauCeti.Toric.normalCone_inf_isFaceOf_left`). No Delzant hypothesis is needed here.
-* **Regularity.** At a smooth vertex the active normals form an integral basis, so the normal cone
-  is a regular cone (`TauCeti.Toric.IsSmoothVertex.isRegularCone_normalCone`). At every point of
-  a Delzant polytope the active normals are linearly independent, so the rays of the normal cone
-  are indexed by the facets through the point (`TauCeti.Toric.IsDelzant.toricRayEquivActiveSet`),
-  with the primitive facet normals as their generators
-  (`TauCeti.Toric.IsDelzant.primitiveGenerator_normalCone`).
-* **Completeness.** A linear functional on the compact polytope attains its minimum at a vertex
-  (`IsCompact.exists_mem_extremePoints_isMinOn`), so every direction lies in the normal cone at
-  some vertex (`TauCeti.Toric.IsDelzant.isComplete_normalFan`).
-* **The face dictionary.** The cones of the normal fan are exactly the normal cones at the points
-  of `Δ` (`TauCeti.Toric.IsDelzant.mem_normalFan_cones_iff`), and for points of a Delzant polytope
-  the normal cone at `x` lies in the one at `y` exactly when every facet through `x` passes
-  through `y` (`TauCeti.Toric.IsDelzant.normalCone_le_normalCone_iff`). The face dictionary of
-  `TauCeti.Geometry.Toric.Delzant.Face.Basic` indexes the nonempty faces of `Δ` by the sets of
-  facets through their relative interior points, reversing inclusion; read through it, these two
-  statements match the faces of `Δ` with the cones of the normal fan. In particular distinct
-  vertices have distinct normal cones (`TauCeti.Toric.IsDelzant.injOn_normalCone`).
-* **Translations.** Translating the polytope, which shifts the moment map by a constant, does not
-  change its normal fan (`TauCeti.Toric.IsDelzant.normalFan_add`).
+* *Intersections.* For two points $`x` and $`y` of $`\Delta`, the pairing with $`y - x` is
+  nonnegative on the normal cone at $`x` and nonpositive on the one at $`y`. So the two normal cones
+  meet in the face of the first one cut out by $`y - x`, which is spanned by the normals of the
+  facets through both points ({forward}`TauCeti.Toric.normalCone_inf_normalCone`,
+  {forward}`TauCeti.Toric.normalCone_inf_isFaceOf_left`). No Delzant hypothesis is needed here.
+* *Regularity.* At a smooth vertex the active normals form an integral basis, so the normal cone is
+  a regular cone ({forward}`TauCeti.Toric.IsSmoothVertex.isRegularCone_normalCone`). At every point
+  of a Delzant polytope the active normals are linearly independent, so the rays of the normal cone
+  are indexed by the facets through the point
+  ({forward}`TauCeti.Toric.IsDelzant.toricRayEquivActiveSet`), with the primitive facet normals as
+  their generators ({forward}`TauCeti.Toric.IsDelzant.primitiveGenerator_normalCone`).
+* *Completeness.* A linear functional on the compact polytope attains its minimum at a vertex
+  ({name}`IsCompact.exists_mem_extremePoints_isMinOn`), so every direction lies in the normal cone
+  at some vertex ({forward}`TauCeti.Toric.IsDelzant.isComplete_normalFan`).
+* *The face dictionary.* The cones of the normal fan are exactly the normal cones at the points of
+  $`\Delta` ({forward}`TauCeti.Toric.IsDelzant.mem_normalFan_cones_iff`), and for points of a
+  Delzant polytope the normal cone at $`x` lies in the one at $`y` exactly when every facet through
+  $`x` passes through $`y` ({forward}`TauCeti.Toric.IsDelzant.normalCone_le_normalCone_iff`). The
+  face dictionary of {module}`TauCeti.Geometry.Toric.Delzant.Face.Basic` indexes the nonempty faces
+  of $`\Delta` by the sets of facets through their relative interior points, reversing inclusion;
+  read through it, these two statements match the faces of $`\Delta` with the cones of the normal
+  fan. In particular distinct vertices have distinct normal cones
+  ({forward}`TauCeti.Toric.IsDelzant.injOn_normalCone`).
+* *Translations.* Translating the polytope, which shifts the moment map by a constant, does not
+  change its normal fan ({forward}`TauCeti.Toric.IsDelzant.normalFan_add`).
 
 ## Main definitions
 
-* `TauCeti.Toric.normalCone i u c x`: the cone spanned by the normals of the facets through `x`.
-* `TauCeti.Toric.IsDelzant.normalFan`: the normal fan of a Delzant polytope.
-* `TauCeti.Toric.IsDelzant.toricRayEquivActiveSet`: the rays of the normal cone at a point are
-  indexed by the facets through it.
+* {forward}`TauCeti.Toric.normalCone` at $`i`, $`u`, $`c`, $`x`: the cone spanned by the normals of
+  the facets through $`x`.
+* {forward}`TauCeti.Toric.IsDelzant.normalFan`: the normal fan of a Delzant polytope.
+* {forward}`TauCeti.Toric.IsDelzant.toricRayEquivActiveSet`: the rays of the normal cone at a point
+  are indexed by the facets through it.
 
 ## Main results
 
-* `TauCeti.Toric.IsSmoothVertex.mem_normalCone_iff`: at a smooth vertex, the normal cone is the
-  set of directions minimized there.
-* `TauCeti.Toric.mem_span_image_activeSet_of_forall_le`: at any point, a minimized direction lies
-  in the span of the normals of the facets through it.
-* `TauCeti.Toric.normalCone_inf_normalCone`: intersections of normal cones.
-* `TauCeti.Toric.IsDelzant.primitiveGenerator_normalCone`: the primitive generator of the ray of
-  the normal cone indexed by a facet is the normal of that facet.
-* `TauCeti.Toric.IsDelzant.mem_normalFan_cones_iff`: the cones of the normal fan are the normal
-  cones at the points of the polytope.
-* `TauCeti.Toric.IsDelzant.isRegular_normalFan`, `TauCeti.Toric.IsDelzant.isComplete_normalFan`:
-  the normal fan of a Delzant polytope is regular and complete.
+* {forward}`TauCeti.Toric.IsSmoothVertex.mem_normalCone_iff`: at a smooth vertex, the normal cone is
+  the set of directions minimized there.
+* {forward}`TauCeti.Toric.mem_span_image_activeSet_of_forall_le`: at any point, a minimized
+  direction lies in the span of the normals of the facets through it.
+* {forward}`TauCeti.Toric.normalCone_inf_normalCone`: intersections of normal cones.
+* {forward}`TauCeti.Toric.IsDelzant.primitiveGenerator_normalCone`: the primitive generator of the
+  ray of the normal cone indexed by a facet is the normal of that facet.
+* {forward}`TauCeti.Toric.IsDelzant.mem_normalFan_cones_iff`: the cones of the normal fan are the
+  normal cones at the points of the polytope.
+* {forward}`TauCeti.Toric.IsDelzant.isRegular_normalFan`,
+  {forward}`TauCeti.Toric.IsDelzant.isComplete_normalFan`: the normal fan of a Delzant polytope is
+  regular and complete.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Section 1.5.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Graduate Studies in Mathematics 124,
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Graduate Studies in Mathematics 124,
   American Mathematical Society, 2011, Section 2.3 (normal fans of polytopes).
 -/
 
@@ -103,10 +110,10 @@ variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace �
 /-! ### Normal cones -/
 
 variable (i u c) in
-/-- The *normal cone* of the facet presentation `(u, c)` at a point `x` of `V*`: the cone in `V`
-spanned by the inward normals `i (u j)` of the facets through `x`. At a smooth vertex of the
-polyhedron it is the set of directions whose pairing attains its minimum over the polyhedron at
-`x` (`TauCeti.Toric.IsSmoothVertex.mem_normalCone_iff`). -/
+/-- The _normal cone_ of the facet presentation $`(u, c)` at a point {lean}`x` of $`V^*`: the cone
+in {lean}`V` spanned by the inward normals $`i(u(j))` of the facets through {lean}`x`. At a smooth
+vertex of the polyhedron it is the set of directions whose pairing attains its minimum over the
+polyhedron at {lean}`x` ({forward}`TauCeti.Toric.IsSmoothVertex.mem_normalCone_iff`). -/
 def normalCone (x : StrongDual ℝ V) : PointedCone ℝ V :=
   PointedCone.hull ℝ ((fun j ↦ i (u j)) '' activeSet (facetPairing i u) c x)
 
@@ -115,7 +122,7 @@ theorem normalCone_def :
       PointedCone.hull ℝ ((fun j ↦ i (u j)) '' activeSet (facetPairing i u) c x) :=
   (rfl)
 
-/-- The normal of a facet through `x` lies in the normal cone at `x`. -/
+/-- The normal of a facet through {lean}`x` lies in the normal cone at {lean}`x`. -/
 theorem apply_mem_normalCone {j : ι} (hj : j ∈ activeSet (facetPairing i u) c x) :
     i (u j) ∈ normalCone i u c x :=
   PointedCone.subset_hull ⟨j, hj, rfl⟩
@@ -126,8 +133,9 @@ theorem normalCone_mono
     normalCone i u c x ≤ normalCone i u c y :=
   Submodule.span_mono (image_mono h)
 
-/-- **Directions of a normal cone are minimized at its point.** If `w` lies in the normal cone at
-`x`, then `⟨x, w⟩ ≤ ⟨z, w⟩` for every point `z` of the polyhedron. -/
+/-- *Directions of a normal cone are minimized at its point.* If {lean}`w` lies in the normal cone
+at {lean}`x`, then $`\langle x, w\rangle \le \langle z, w\rangle` for every point {lean}`z` of the
+polyhedron. -/
 theorem apply_le_apply_of_mem_normalCone (hz : z ∈ facetPolyhedron i u c)
     (hw : w ∈ normalCone i u c x) : x w ≤ z w := by
   have h : ((z - x : StrongDual ℝ V) : V →ₗ[ℝ] ℝ) ∈
@@ -138,10 +146,11 @@ theorem apply_le_apply_of_mem_normalCone (hz : z ∈ facetPolyhedron i u c)
     simpa [hj] using mem_facetPolyhedron.1 hz j
   simpa using h hw
 
-/-- **Minimized directions are spanned by the active normals.** If the pairing `z ↦ ⟨z, w⟩` attains
-its minimum over the polyhedron at a point `x` of it, then `w` is a real linear combination of the
-inward normals `i (u j)` of the facets through `x`. At a smooth vertex `w` even lies in the normal
-cone (`TauCeti.Toric.IsSmoothVertex.mem_normalCone_iff`). -/
+/-- *Minimized directions are spanned by the active normals.* If the pairing
+$`z \mapsto \langle z, w\rangle` attains its minimum over the polyhedron at a point {lean}`x` of it,
+then {lean}`w` is a real linear combination of the inward normals $`i(u(j))` of the facets through
+{lean}`x`. At a smooth vertex {lean}`w` even lies in the normal cone
+({forward}`TauCeti.Toric.IsSmoothVertex.mem_normalCone_iff`). -/
 theorem mem_span_image_activeSet_of_forall_le [Finite ι] (hx : x ∈ facetPolyhedron i u c)
     (hw : ∀ z ∈ facetPolyhedron i u c, x w ≤ z w) :
     w ∈ Submodule.span ℝ ((fun j ↦ i (u j)) '' activeSet (facetPairing i u) c x) := by
@@ -160,9 +169,9 @@ theorem mem_span_image_activeSet_of_forall_le [Finite ι] (hx : x ∈ facetPolyh
   obtain ⟨w', hw', hww'⟩ := Submodule.mem_map.1 h'
   exact hev hww' ▸ hw'
 
-/-- For `y` in the polyhedron, the pairing with `y - x` is nonnegative on the normal cone at `x`,
-and the face of that cone on which it vanishes is spanned by the normals of the facets through
-both `x` and `y`. -/
+/-- For {lean}`y` in the polyhedron, the pairing with $`y - x` is nonnegative on the normal cone at
+{lean}`x`, and the face of that cone on which it vanishes is spanned by the normals of the facets
+through both {lean}`x` and {lean}`y`. -/
 private theorem normalCone_inf_ker (hy : y ∈ facetPolyhedron i u c) :
     normalCone i u c x ⊓
         PointedCone.ofSubmodule (LinearMap.ker ((y - x : StrongDual ℝ V) : V →ₗ[ℝ] ℝ)) =
@@ -186,7 +195,7 @@ private theorem normalCone_inf_ker (hy : y ∈ facetPolyhedron i u c) :
     rw [mem_activeSet, facetPairing_apply] at hjx hjy
     rw [hjx, hjy]
 
-/-- **Intersections of normal cones.** The normal cones at two points `x` and `y` of the
+/-- *Intersections of normal cones.* The normal cones at two points {lean}`x` and {lean}`y` of the
 polyhedron meet in the cone spanned by the normals of the facets through both points. -/
 theorem normalCone_inf_normalCone (hx : x ∈ facetPolyhedron i u c)
     (hy : y ∈ facetPolyhedron i u c) :
@@ -205,8 +214,8 @@ theorem normalCone_inf_normalCone (hx : x ∈ facetPolyhedron i u c)
     sub_apply]
   linarith
 
-/-- The intersection of the normal cones at two points `x` and `y` of the polyhedron is a face of
-the normal cone at `x`: the face cut out by the pairing with `y - x`. -/
+/-- The intersection of the normal cones at two points {lean}`x` and {lean}`y` of the polyhedron is
+a face of the normal cone at {lean}`x`: the face cut out by the pairing with $`y - x`. -/
 theorem normalCone_inf_isFaceOf_left (hx : x ∈ facetPolyhedron i u c)
     (hy : y ∈ facetPolyhedron i u c) :
     (normalCone i u c x ⊓ normalCone i u c y).IsFaceOf (normalCone i u c x) := by
@@ -214,8 +223,8 @@ theorem normalCone_inf_isFaceOf_left (hx : x ∈ facetPolyhedron i u c)
   exact PointedCone.isFaceOf_inf_ker fun w hw ↦
     sub_nonneg.2 (apply_le_apply_of_mem_normalCone hy hw)
 
-/-- Translating a facet presentation by `y` translates its normal cones: the normal cone at `y + x`
-of the translated presentation is the normal cone at `x`. -/
+/-- Translating a facet presentation by {lean}`y` translates its normal cones: the normal cone at
+$`y + x` of the translated presentation is the normal cone at {lean}`x`. -/
 @[simp]
 theorem normalCone_add (y x : StrongDual ℝ V) :
     normalCone i u (fun j ↦ c j + y (i (u j))) (y + x) = normalCone i u c x := by
@@ -262,9 +271,9 @@ theorem mem_normalCone_iff_edgeBasis [Finite ι] (hx : IsSmoothVertex i u c x)
   refine forall_congr' fun k ↦ ?_
   rw [← Module.Basis.coord_apply, ← hcoord, ContinuousLinearMap.coe_coe]
 
-/-- **Normal cones at smooth vertices.** At a smooth vertex `x` of the polyhedron, a direction `w`
-lies in the normal cone exactly when the pairing `z ↦ ⟨z, w⟩` attains its minimum over the
-polyhedron at `x`. -/
+/-- *Normal cones at smooth vertices.* At a smooth vertex {lean}`x` of the polyhedron, a direction
+{lean}`w` lies in the normal cone exactly when the pairing $`z \mapsto \langle z, w\rangle` attains
+its minimum over the polyhedron at {lean}`x`. -/
 theorem mem_normalCone_iff [Finite ι] (hx : IsSmoothVertex i u c x) (hi : IsIntegralLattice i)
     (hxP : x ∈ facetPolyhedron i u c) :
     w ∈ normalCone i u c x ↔ ∀ z ∈ facetPolyhedron i u c, x w ≤ z w := by
@@ -295,9 +304,9 @@ namespace IsDelzant
 variable (hΔ : IsDelzant i u c)
 include hΔ
 
-/-- **Normal cones determine the facets.** For points `x` and `y` of a Delzant polytope, the
-normal cone at `x` lies in the normal cone at `y` exactly when every facet through `x` passes
-through `y`. -/
+/-- *Normal cones determine the facets.* For points {lean}`x` and {lean}`y` of a Delzant polytope,
+the normal cone at {lean}`x` lies in the normal cone at {lean}`y` exactly when every facet through
+{lean}`x` passes through {lean}`y`. -/
 theorem normalCone_le_normalCone_iff (hi : IsIntegralLattice i)
     (hx : x ∈ facetPolyhedron i u c) (hy : y ∈ facetPolyhedron i u c) :
     normalCone i u c x ≤ normalCone i u c y ↔
@@ -322,17 +331,17 @@ theorem normalCone_eq_normalCone_iff (hi : IsIntegralLattice i)
   rw [le_antisymm_iff, hΔ.normalCone_le_normalCone_iff hi hx hy,
     hΔ.normalCone_le_normalCone_iff hi hy hx, subset_antisymm_iff]
 
-/-- **The rays of a normal cone.** The rays of the normal cone at a point of a Delzant polytope are
-indexed by the facets through the point: the ray of a facet `j` contains its normal `u j`
-(`TauCeti.Toric.IsDelzant.apply_mem_iff_toricRayEquivActiveSet`). -/
+/-- *The rays of a normal cone.* The rays of the normal cone at a point of a Delzant polytope are
+indexed by the facets through the point: the ray of a facet $`j` contains its normal $`u(j)`
+({forward}`TauCeti.Toric.IsDelzant.apply_mem_iff_toricRayEquivActiveSet`). -/
 def toricRayEquivActiveSet (hi : IsIntegralLattice i)
     (hx : x ∈ facetPolyhedron i u c) :
     ToricRay (normalCone i u c x) ≃ activeSet (facetPairing i u) c x :=
   toricRayEquivOfLinearIndependent (fun j : activeSet (facetPairing i u) c x ↦ i (u j))
     (hΔ.linearIndepOn_real_activeSet hi hx) (by rw [normalCone_def, image_eq_range])
 
-/-- The ray of the normal cone at `x` indexed by a facet `j` through `x` is the ray containing the
-normal `u j`. -/
+/-- The ray of the normal cone at {lean}`x` indexed by a facet {lean}`j` through {lean}`x` is the
+ray containing the normal {lean}`u j`. -/
 theorem apply_mem_iff_toricRayEquivActiveSet (hi : IsIntegralLattice i)
     (hx : x ∈ facetPolyhedron i u c) (ρ : ToricRay (normalCone i u c x))
     (j : activeSet (facetPairing i u) c x) :
@@ -340,8 +349,8 @@ theorem apply_mem_iff_toricRayEquivActiveSet (hi : IsIntegralLattice i)
   apply_mem_iff_toricRayEquivOfLinearIndependent
     (fun j : activeSet (facetPairing i u) c x ↦ i (u j)) _ _ ρ j
 
-/-- The primitive generator of the ray of the normal cone at `x` indexed by a facet through `x` is
-the normal of that facet. -/
+/-- The primitive generator of the ray of the normal cone at {lean}`x` indexed by a facet through
+{lean}`x` is the normal of that facet. -/
 theorem primitiveGenerator_normalCone (hi : IsIntegralLattice i)
     (hx : x ∈ facetPolyhedron i u c) (hσ : IsToricCone i (normalCone i u c x))
     (ρ : ToricRay (normalCone i u c x)) :
@@ -360,9 +369,9 @@ theorem injOn_normalCone (hi : IsIntegralLattice i) :
   exact injOn_activeSet_extremePoints_facetPolyhedron hv hv'
     ((hΔ.normalCone_eq_normalCone_iff hi (extremePoints_subset hv) (extremePoints_subset hv')).1 h)
 
-/-- The *normal fan* of a Delzant polytope: the fan generated by the normal cones at its vertices.
+/-- The _normal fan_ of a Delzant polytope: the fan generated by the normal cones at its vertices.
 Its cones are the normal cones at all the points of the polytope
-(`TauCeti.Toric.IsDelzant.mem_normalFan_cones_iff`), and it is regular and complete. -/
+({forward}`TauCeti.Toric.IsDelzant.mem_normalFan_cones_iff`), and it is regular and complete. -/
 def normalFan (hi : IsIntegralLattice i) : Fan i :=
   Fan.ofCones hi (normalCone i u c '' (facetPolyhedron i u c).extremePoints ℝ)
     ((finite_range fun s : Set ι ↦ PointedCone.hull ℝ ((fun j ↦ i (u j)) '' s)).subset
@@ -374,7 +383,7 @@ def normalFan (hi : IsIntegralLattice i) : Fan i :=
       rintro _ _ ⟨x, hx, rfl⟩ ⟨y, hy, rfl⟩
       exact normalCone_inf_isFaceOf_left (extremePoints_subset hx) (extremePoints_subset hy))
 
-/-- **The cones of the normal fan.** The cones of the normal fan of a Delzant polytope are exactly
+/-- *The cones of the normal fan.* The cones of the normal fan of a Delzant polytope are exactly
 the normal cones at the points of the polytope. -/
 theorem mem_normalFan_cones_iff (hi : IsIntegralLattice i) {σ : PointedCone ℝ V} :
     σ ∈ (hΔ.normalFan hi).cones ↔ ∃ x ∈ facetPolyhedron i u c, normalCone i u c x = σ := by
@@ -405,15 +414,15 @@ theorem normalCone_mem_normalFan_cones (hi : IsIntegralLattice i)
     (hx : x ∈ facetPolyhedron i u c) : normalCone i u c x ∈ (hΔ.normalFan hi).cones :=
   (hΔ.mem_normalFan_cones_iff hi).2 ⟨x, hx, rfl⟩
 
-/-- **The normal fan is regular.** Every cone of the normal fan of a Delzant polytope is regular:
+/-- *The normal fan is regular.* Every cone of the normal fan of a Delzant polytope is regular:
 the normal cones at the vertices are spanned by integral bases. -/
 theorem isRegular_normalFan (hi : IsIntegralLattice i) : (hΔ.normalFan hi).IsRegular := by
   rw [normalFan, Fan.isRegular_ofCones_iff]
   rintro _ ⟨v, hv, rfl⟩
   exact (hΔ.isSmoothVertex v hv).isRegularCone_normalCone hi
 
-/-- **The normal fan is complete.** Every direction `w` lies in the normal cone at a vertex where
-the pairing `z ↦ ⟨z, w⟩` attains its minimum over the polytope. -/
+/-- *The normal fan is complete.* Every direction $`w` lies in the normal cone at a vertex where
+the pairing $`z \mapsto \langle z, w\rangle` attains its minimum over the polytope. -/
 theorem isComplete_normalFan (hi : IsIntegralLattice i) : (hΔ.normalFan hi).IsComplete := by
   have := hi.finiteDimensional
   refine (Fan.isComplete_iff _).2 fun w ↦ ?_

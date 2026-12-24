@@ -8,15 +8,20 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Regular
 public import TauCeti.Geometry.Toric.Analytic.MixedMonomial
 public import TauCeti.Geometry.Toric.Analytic.RegularChart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The affine analytic chart of a regular cone
 
 An integral basis of the lattice whose vectors at the ray indices are the primitive ray generators
-of a cone `σ` splits the dual semigroup of `σ` as `(ToricRay σ →₀ ℕ) × (ι →₀ ℤ)`, so the complex
-points of the affine toric scheme of `σ` become the mixed chart `ℂ ^ k × (ℂ ^ *) ^ l`, with `k` the
-number of rays of `σ` and `l` the number of complementary basis vectors. This file names that
-chart, computes its coordinate functions, and compares the charts of two extending bases.
+of a cone $`\sigma` splits the dual semigroup of $`\sigma` as
+$`(\operatorname{ToricRay}(\sigma) \to_0 \mathbb{N}) \times (\iota \to_0 \mathbb{Z})`, so the
+complex points of the affine toric scheme of $`\sigma` become the mixed chart
+$`\mathbb{C}^k \times (\mathbb{C}^*)^l`, with $`k` the number of rays of $`\sigma` and $`l` the
+number of complementary basis vectors. This file names that chart, computes its coordinate
+functions, and compares the charts of two extending bases.
 
 The coordinates are values of the point on monomials: the coordinate indexed by a ray is the value
 on the monomial of the dual basis character of that ray, and the coordinates indexed by the
@@ -27,41 +32,41 @@ was defined without reference to any splitting.
 
 Two extending bases cannot differ at the ray indices, since a ray of a toric cone in an integral
 lattice has a single primitive generator. The comparison of their charts is therefore a mixed
-monomial map of the restricted shape that `TauCeti.Toric.MixedExponent` permits: each boundary
+monomial map of the restricted shape that {name}`TauCeti.Toric.MixedExponent` permits: each boundary
 coordinate is kept and multiplied by a monomial in the torus coordinates, and the torus coordinates
 are transformed among themselves by the complementary block of the transition matrix. No boundary
-coordinate contributes to a torus coordinate. Read in the ambient coordinates `ℂ ^ k × ℂ ^ l`
-attached to a numbering of the rays, the comparison is the map
-`TauCeti.Toric.basisChangeOpenPartialHomeomorph` of the transition block, whose torus block is
+coordinate contributes to a torus coordinate. Read in the ambient coordinates
+$`\mathbb{C}^k \times \mathbb{C}^l` attached to a numbering of the rays, the comparison is the map
+{name}`TauCeti.Toric.basisChangeOpenPartialHomeomorph` of the transition block, whose torus block is
 unimodular; that map is holomorphic in both directions, which is the compatibility an atlas
 assembled from these charts needs.
 
 ## Main declarations
 
-* `TauCeti.Toric.coneChartEquiv`: the affine analytic chart of a cone with an extending basis, with
-  `TauCeti.Toric.coneChartEquiv_fst_apply` and `TauCeti.Toric.val_coneChartEquiv_snd_apply`
-  identifying its coordinate functions with the dual basis characters and
-  `TauCeti.Toric.coneChartEquiv_symm_apply_single` and
-  `TauCeti.Toric.apply_single_ne_zero_iff_coneChartEquiv_fst_ne_zero` describing the value and
-  nonvanishing of a point on an arbitrary monomial.
-* `TauCeti.Toric.coneChartHomeomorph`: the chart is a homeomorphism for the monomial-embedding
-  topology of any finite generating family of the dual semigroup.
-* `TauCeti.Toric.coneChartEquiv_fst_apply_basisChange` and
-  `TauCeti.Toric.coneChartEquiv_snd_apply_basisChange`: changing the extending basis multiplies
-  each boundary coordinate by a monomial in the torus coordinates and transforms the torus
-  coordinates by the complementary block of the transition matrix.
-* `TauCeti.Toric.coneChartAmbient`: the chart in the ambient mixed coordinates attached to a
-  numbering of the rays, which lands in `TauCeti.Toric.mixedChartDomain`.
-* `TauCeti.Toric.coneChartAmbientHomeomorph`: the ambient chart as a homeomorphism onto
-  `TauCeti.Toric.mixedChartDomain`.
-* `TauCeti.Toric.mixedMonomialMap_ofTorusBlock_coneChartAmbient` and
-  `TauCeti.Toric.basisChangeOpenPartialHomeomorph_coneChartAmbient`: in those coordinates the
-  change of extending basis is the mixed monomial biholomorphism of the transition block.
+* {forward}`TauCeti.Toric.coneChartEquiv`: the affine analytic chart of a cone with an extending
+  basis, with {forward}`TauCeti.Toric.coneChartEquiv_fst_apply` and
+  {forward}`TauCeti.Toric.val_coneChartEquiv_snd_apply` identifying its coordinate functions with
+  the dual basis characters and {forward}`TauCeti.Toric.coneChartEquiv_symm_apply_single` and
+  {forward}`TauCeti.Toric.apply_single_ne_zero_iff_coneChartEquiv_fst_ne_zero` describing the value
+  and nonvanishing of a point on an arbitrary monomial.
+* {forward}`TauCeti.Toric.coneChartHomeomorph`: the chart is a homeomorphism for the
+  monomial-embedding topology of any finite generating family of the dual semigroup.
+* {forward}`TauCeti.Toric.coneChartEquiv_fst_apply_basisChange` and
+  {forward}`TauCeti.Toric.coneChartEquiv_snd_apply_basisChange`: changing the extending basis
+  multiplies each boundary coordinate by a monomial in the torus coordinates and transforms the
+  torus coordinates by the complementary block of the transition matrix.
+* {forward}`TauCeti.Toric.coneChartAmbient`: the chart in the ambient mixed coordinates attached to
+  a numbering of the rays, which lands in {name}`TauCeti.Toric.mixedChartDomain`.
+* {forward}`TauCeti.Toric.coneChartAmbientHomeomorph`: the ambient chart as a homeomorphism onto
+  {name}`TauCeti.Toric.mixedChartDomain`.
+* {forward}`TauCeti.Toric.mixedMonomialMap_ofTorusBlock_coneChartAmbient` and
+  {forward}`TauCeti.Toric.basisChangeOpenPartialHomeomorph_coneChartAmbient`: in those coordinates
+  the change of extending basis is the mixed monomial biholomorphism of the transition block.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section
@@ -129,8 +134,8 @@ theorem val_coneChartEquiv_snd_apply (x : AffineSemigroupComplexPoint (dualSemig
 
 /-- The affine analytic chart is a homeomorphism for the monomial-embedding topology of any finite
 generating family of the dual semigroup: the complex points of the affine toric scheme of a cone
-with an extending basis are the mixed chart `ℂ ^ k × (ℂ ^ *) ^ l`, whatever generating family
-topologizes them. -/
+with an extending basis are the mixed chart $`\mathbb{C}^k \times (\mathbb{C}^*)^l`, whatever
+generating family topologizes them. -/
 noncomputable def coneChartHomeomorph (g : AddGeneratingFamily (dualSemigroup hi σ) s) :
     @Homeomorph (AffineSemigroupComplexPoint (dualSemigroup hi σ)) ((ToricRay σ → ℂ) × (ι → ℂˣ))
       (affinePointTopology g) inferInstance :=
@@ -217,9 +222,9 @@ variable {k l : ℕ} {B B' : Module.Basis (ToricRay σ ⊕ Fin l) ℤ N}
   (hB' : ∀ ρ, IsPrimitiveGenerator i ρ (B' (Sum.inl ρ))) (κ : ToricRay σ ≃ Fin k)
 
 /-- The affine analytic chart of a cone with an extending basis, in the ambient mixed coordinates
-`ℂ ^ k × ℂ ^ l` attached to a numbering `κ` of its rays: the coordinates indexed by the rays are
-reindexed along `κ`, and the invertible coordinates are viewed as complex numbers. This is the shape
-on which mixed monomial maps act. -/
+$`\mathbb{C}^k \times \mathbb{C}^l` attached to a numbering {lean}`κ` of its rays: the coordinates
+indexed by the rays are reindexed along {lean}`κ`, and the invertible coordinates are viewed as
+complex numbers. This is the shape on which mixed monomial maps act. -/
 noncomputable def coneChartAmbient (x : AffineSemigroupComplexPoint (dualSemigroup hi σ)) :
     (Fin k → ℂ) × (Fin l → ℂ) :=
   (fun a ↦ (coneChartEquiv hi hσ hB x).1 (κ.symm a),
@@ -246,9 +251,9 @@ theorem coneChartAmbient_mem_mixedChartDomain
     rw [coneChartAmbient_snd_apply]
     exact Units.ne_zero _
 
-/-- The ambient coordinates give a homeomorphism from the complex points of the affine toric
-scheme onto the mixed-chart locus. It is obtained from `coneChartHomeomorph` by reindexing the ray
-coordinates and applying `unitsHomeomorphNeZero` coordinatewise to the torus coordinates. -/
+/-- The ambient coordinates give a homeomorphism from the complex points of the affine toric scheme
+onto the mixed-chart locus. It is obtained from {name}`coneChartHomeomorph` by reindexing the ray
+coordinates and applying {name}`unitsHomeomorphNeZero` coordinatewise to the torus coordinates. -/
 noncomputable def coneChartAmbientHomeomorph (g : AddGeneratingFamily (dualSemigroup hi σ) s) :
     @Homeomorph (AffineSemigroupComplexPoint (dualSemigroup hi σ))
       {z // z ∈ mixedChartDomain k l} (affinePointTopology g) instTopologicalSpaceSubtype :=
@@ -371,8 +376,8 @@ theorem mixedMonomialMap_ofTorusBlock_coneChartAmbient
 /-- The transition between the ambient mixed coordinates attached to two extending bases is the
 mixed monomial map of the transition block, whose torus block is unimodular: the boundary
 coordinates are kept and twisted. It is therefore a biholomorphism of the mixed-chart locus, by
-`TauCeti.Toric.contDiffOn_basisChangeOpenPartialHomeomorph` and
-`TauCeti.Toric.contDiffOn_basisChangeOpenPartialHomeomorph_symm`. -/
+{name}`TauCeti.Toric.contDiffOn_basisChangeOpenPartialHomeomorph` and
+{name}`TauCeti.Toric.contDiffOn_basisChangeOpenPartialHomeomorph_symm`. -/
 theorem basisChangeOpenPartialHomeomorph_coneChartAmbient
     (x : AffineSemigroupComplexPoint (dualSemigroup hi σ)) :
     basisChangeOpenPartialHomeomorph

@@ -8,21 +8,24 @@ module
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal-crossings form of the toric boundary
 
-The boundary of the analytic realization of a regular fan is the union of the ray-indexed
-components `TauCeti.Toric.Fan.analyticBoundaryComponent`. In the affine chart of a cone `σ`, read
-in the regular coordinates of an integral basis extending the primitive ray generators of `σ`,
+The boundary of the analytic realization of a regular fan is the union of the ray-indexed components
+{name}`TauCeti.Toric.Fan.analyticBoundaryComponent`. In the affine chart of a cone $`\sigma`, read
+in the regular coordinates of an integral basis extending the primitive ray generators of $`\sigma`,
 these components are coordinate hyperplanes: a point of the chart lies in the component of a ray
-`ρ` exactly when `ρ` is a ray of `σ` and the coordinate indexed by `ρ` vanishes. Components of rays
-outside `σ` miss the chart.
+$`\rho` exactly when $`\rho` is a ray of $`\sigma` and the coordinate indexed by $`\rho` vanishes.
+Components of rays outside $`\sigma` miss the chart.
 
-Taking for `σ` the cone whose torus orbit contains a given point, and identifying the regular
-coordinates linearly with `ℂ ^ n`, this gives the simple-normal-crossings normal form of the
+Taking for $`\sigma` the cone whose torus orbit contains a given point, and identifying the regular
+coordinates linearly with $`\mathbb{C}^n`, this gives the simple-normal-crossings normal form of the
 boundary: near every point there is a holomorphic chart of the realization, defined on the whole
-affine chart of `σ` and biholomorphic onto its image, together with an injection from the
+affine chart of $`\sigma` and biholomorphic onto its image, together with an injection from the
 components through the point to the coordinate indices, such that a point of the chart lies in a
 component exactly when that component passes through the given point and the corresponding
 coordinate vanishes. In particular every boundary component is a closed complex hypersurface,
@@ -30,16 +33,16 @@ locally a coordinate hyperplane.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticAffineChartι_mem_analyticBoundaryComponent_iff`: in the regular
-  coordinates of an affine chart, a boundary component is the vanishing locus of the coordinate
-  of its ray.
-* `TauCeti.Toric.Fan.exists_partialDiffeomorph_analyticBoundaryComponent_normalForm`: the toric
-  boundary has the holomorphic coordinate-hyperplane normal form near every point.
+* {forward}`TauCeti.Toric.Fan.analyticAffineChartι_mem_analyticBoundaryComponent_iff`: in the
+  regular coordinates of an affine chart, a boundary component is the vanishing locus of the
+  coordinate of its ray.
+* {forward}`TauCeti.Toric.Fan.exists_partialDiffeomorph_analyticBoundaryComponent_normalForm`: the
+  toric boundary has the holomorphic coordinate-hyperplane normal form near every point.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§2.1 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2 and §4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§2.1 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2 and §4.1.
 -/
 
 public section
@@ -54,9 +57,9 @@ universe u
 variable {N V : Type u} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} (Φ : Fan i) (hΦ : Φ.IsRegular)
 
-/-- In the regular coordinates of the affine chart of a cone `σ`, a point lies in the boundary
-component of a ray `ρ` exactly when `ρ` is a ray of `σ` and the coordinate indexed by `ρ`
-vanishes. -/
+/-- In the regular coordinates of the affine chart of a cone {lean}`σ`, a point lies in the boundary
+component of a ray {lean}`ρ` exactly when {lean}`ρ` is a ray of {lean}`σ` and the coordinate indexed
+by {lean}`ρ` vanishes. -/
 theorem analyticAffineChartι_mem_analyticBoundaryComponent_iff (σ : Φ.cones) {ι : Type*}
     {b : Module.Basis (ToricRay σ.val ⊕ ι) ℤ N}
     (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ))) (ρ : Φ.Ray)
@@ -81,12 +84,12 @@ theorem analyticAffineChartι_mem_analyticBoundaryComponent_iff (σ : Φ.cones) 
     exact Set.notMem_empty x <| (Set.ext_iff.1
       (Φ.preimage_analyticAffineChartι_analyticBoundaryComponent_of_not_le hΦ h) x).1 hx
 
-/-- The toric boundary has the holomorphic coordinate-hyperplane normal form near every point `x`
-of the realization. There are a biholomorphism `e` from an open neighbourhood of `x` onto an open
-subset of `ℂ ^ n`, for `n` the rank of the lattice, and an injection `j` from the set `s` of
-boundary components through `x` to the coordinate indices, such that a point of the neighbourhood
-lies in a boundary component exactly when that component passes through `x` and the coordinate
-it is assigned vanishes. -/
+/-- The toric boundary has the holomorphic coordinate-hyperplane normal form near every point
+{lean}`x` of the realization. There are a biholomorphism $`e` from an open neighbourhood of
+{lean}`x` onto an open subset of $`\mathbb{C}^n`, for {lean}`n` the rank of the lattice, and an
+injection $`j` from the set $`s` of boundary components through {lean}`x` to the coordinate indices,
+such that a point of the neighbourhood lies in a boundary component exactly when that component
+passes through {lean}`x` and the coordinate it is assigned vanishes. -/
 theorem exists_partialDiffeomorph_analyticBoundaryComponent_normalForm
     (x : Φ.analyticRealization hΦ) (n : ℕ∞ω) :
     letI := Φ.analyticChartedSpace hΦ

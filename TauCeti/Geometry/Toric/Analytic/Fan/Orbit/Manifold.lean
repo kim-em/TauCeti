@@ -7,14 +7,17 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex charts on torus orbits of a fan
 
-Let `τ` be a cone of a regular fan. In every affine chart indexed by a cone `σ` containing `τ`,
-the global orbit of `τ` is represented by the affine-cone orbit of `τ` as a face of `σ`. These
-representations are biholomorphic: the transition sends a point to the unique point in the other
-affine chart with the same image in the glued analytic realization.
+Let $`\tau` be a cone of a regular fan. In every affine chart indexed by a cone $`\sigma` containing
+$`\tau`, the global orbit of $`\tau` is represented by the affine-cone orbit of $`\tau` as a face of
+$`\sigma`. These representations are biholomorphic: the transition sends a point to the unique point
+in the other affine chart with the same image in the glued analytic realization.
 
 This proves that the complex structures on an orbit obtained from different affine charts agree
 on their overlaps. The transition is independent of coordinate choices as a map; arbitrary
@@ -23,17 +26,17 @@ holomorphic.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticConeOrbitEquiv`: the change of affine chart on a fixed global
+* {forward}`TauCeti.Toric.Fan.analyticConeOrbitEquiv`: the change of affine chart on a fixed global
   cone orbit, as an equivalence.
-* `TauCeti.Toric.Fan.analyticConeOrbitEquiv_trans`: the chart transitions satisfy the cocycle
-  condition.
-* `TauCeti.Toric.Fan.analyticConeOrbitDiffeomorph`: the chart transition is biholomorphic for any
-  regular coordinate systems on the two affine charts.
+* {forward}`TauCeti.Toric.Fan.analyticConeOrbitEquiv_trans`: the chart transitions satisfy the
+  cocycle condition.
+* {forward}`TauCeti.Toric.Fan.analyticConeOrbitDiffeomorph`: the chart transition is biholomorphic
+  for any regular coordinate systems on the two affine charts.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§2.1--2.2.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1--3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§2.1--2.2.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1--3.2.
 -/
 
 public section
@@ -87,7 +90,7 @@ noncomputable def analyticConeOrbitEquiv {τ σ υ : Φ.cones} (hτσ : τ ≤ �
   (Φ.analyticConeOrbitChartEquiv hΦ τ hτσ).trans (Φ.analyticConeOrbitChartEquiv hΦ τ hτυ).symm
 
 /-- Changing affine charts on an orbit does not change the represented point of the analytic
-realization. This equation characterizes `analyticConeOrbitEquiv`, since affine chart
+realization. This equation characterizes {name}`analyticConeOrbitEquiv`, since affine chart
 inclusions are injective. -/
 @[simp]
 theorem analyticAffineChartι_analyticConeOrbitEquiv {τ σ υ : Φ.cones}

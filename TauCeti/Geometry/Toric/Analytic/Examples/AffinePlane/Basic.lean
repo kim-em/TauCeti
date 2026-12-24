@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Examples.AffinePlane.Basic
 public import TauCeti.Geometry.Toric.Analytic.Examples.AffineRay
 public import TauCeti.Geometry.Toric.Analytic.Fan.Product.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic affine plane
@@ -18,12 +21,13 @@ affine-line factor, so both coordinates retain their interpretation as toric cha
 
 ## Main declarations
 
-* `TauCeti.Toric.affinePlaneDiffeomorph`: the analytic affine plane is biholomorphic to `ℂ × ℂ`.
+* {forward}`TauCeti.Toric.affinePlaneDiffeomorph`: the analytic affine plane is biholomorphic to
+  $`\mathbb{C} \times \mathbb{C}`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -33,8 +37,8 @@ open Multiplicative
 
 namespace TauCeti.Toric
 
-/-- The analytic realization of the standard affine-plane fan is biholomorphic to `ℂ × ℂ`.
-The two coordinates are those of its affine-line factors. -/
+/-- The analytic realization of the standard affine-plane fan is biholomorphic to
+$`\mathbb{C} \times \mathbb{C}`. The two coordinates are those of its affine-line factors. -/
 noncomputable def affinePlaneDiffeomorph (n : ℕ∞ω) :
     letI := affinePlaneFan.analyticChartedSpace isRegular_affinePlaneFan
     Diffeomorph 𝓘(ℂ, Fin (Module.finrank ℤ ((Fin 1 → ℤ) × (Fin 1 → ℤ))) → ℂ)

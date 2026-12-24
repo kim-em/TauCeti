@@ -10,30 +10,34 @@ public import Mathlib.Geometry.Manifold.Algebra.Structures
 public import TauCeti.Geometry.Toric.Analytic.Character.Action
 public import TauCeti.Geometry.Toric.Analytic.Cone.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Torus.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus action on a regular affine chart is holomorphic
 
-The coordinate-free complex torus `ComplexTorus N` acts on the complex points of the affine toric
-scheme of a toric cone `σ`: a torus point `t` multiplies the value of a complex point on the
-monomial of `m` in the dual semigroup by the character value `t m`. For a regular cone, the torus
-carries the complex structure of a free presentation of its character lattice and the affine chart
-carries the complex structure of an extending basis. This file proves that the action map
-`ComplexTorus N × U_σ → U_σ` is holomorphic for these structures.
+The coordinate-free complex torus $`\operatorname{ComplexTorus}(N)` acts on the complex points of
+the affine toric scheme of a toric cone $`\sigma`: a torus point $`t` multiplies the value of a
+complex point on the monomial of $`m` in the dual semigroup by the character value $`t(m)`. For a
+regular cone, the torus carries the complex structure of a free presentation of its character
+lattice and the affine chart carries the complex structure of an extending basis. This file proves
+that the action map $`\operatorname{ComplexTorus}(N) \times U_\sigma \to U_\sigma` is holomorphic
+for these structures.
 
 Since a map into the affine chart is holomorphic exactly when its values on all monomials are, it
-suffices that `(t, x) ↦ t m * x(m)` is holomorphic, which holds because character evaluation is
-holomorphic on the torus and monomials are holomorphic on the chart.
+suffices that $`(t, x) \mapsto t(m) \cdot x(m)` is holomorphic, which holds because character
+evaluation is holomorphic on the torus and monomials are holomorphic on the chart.
 
 ## Main declarations
 
-* `TauCeti.Toric.contMDiffSMul_complexTorus_coneChartedSpace`: the torus acts holomorphically on
-  the complex points of a regular cone.
+* {forward}`TauCeti.Toric.contMDiffSMul_complexTorus_coneChartedSpace`: the torus acts
+  holomorphically on the complex points of a regular cone.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
 -/
 
 public section

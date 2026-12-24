@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Fan.LeastCone
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Torus
 
+set_option doc.verso true
+
 /-!
 # Orbit and affine-chart preimages under toric maps
 
@@ -24,8 +26,8 @@ and provide the cone-by-cone description needed for restrictions and properness.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.1 and §2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §2.1 and §2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section
@@ -94,8 +96,8 @@ theorem mapsTo_analyticConeOrbit (σ : Φ.cones) :
     Ψ.analyticConeOrbit_eq_orbit hΨ]
   exact MulAction.mem_orbit _ _
 
-/-- On the orbit of `σ`, membership of the image in the orbit of `τ` is equivalent to `τ` being
-the least target cone of `σ`. -/
+/-- On the orbit of {lean}`σ`, membership of the image in the orbit of {lean}`τ` is equivalent to
+{lean}`τ` being the least target cone of {lean}`σ`. -/
 theorem analyticMap_mem_analyticConeOrbit_iff {σ : Φ.cones} {τ : Ψ.cones}
     {x : Φ.analyticRealization hΦ} (hx : x ∈ Φ.analyticConeOrbit hΦ σ) :
     f.analyticMap hΦ hΨ x ∈ Ψ.analyticConeOrbit hΨ τ ↔ f.leastCone σ.property = τ.val := by

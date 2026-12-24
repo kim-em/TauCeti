@@ -7,31 +7,36 @@ module
 
 public import TauCeti.Geometry.Variational.PolynomialJet.Basic
 public import TauCeti.RingTheory.Derivation.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluating polynomial jets along a field
 
-Let `B` be a commutative `R`-algebra with pairwise commuting derivations `δᵢ`, for a finite type
-`ι` of base directions, for instance smooth functions on a domain of `ℝⁿ` with their partial
-derivatives. A *field* is a family `f : α → B` of field components, and coordinates `x : ι → B`
-locate the base point. Evaluating a polynomial jet expression along the field substitutes
-`xⱼ ↦ x j` for the base coordinates and the derivative `uᵃ_I ↦ ∂^I fᵃ` for the field-jet
-coordinates, where `∂^I = ∏ᵢ δᵢ ^ I i` is the monomial `TauCeti.multiIndexDeriv` in the
-commuting derivations. We write `j f` for the jets `∂^I fᵃ` of the field and `p(x, j f)` for the
-value of `p` under this substitution, which is `TauCeti.PolynomialJet.fieldEval`.
+Let $`B` be a commutative $`R`-algebra with pairwise commuting derivations $`\delta_i`, for a finite
+type $`\iota` of base directions, for instance smooth functions on a domain of $`\mathbb{R}^n` with
+their partial derivatives. A _field_ is a family $`f : \alpha \to B` of field components, and
+coordinates $`x : \iota \to B` locate the base point. Evaluating a polynomial jet expression along
+the field substitutes $`x_j \mapsto x j` for the base coordinates and the derivative
+$`u^a_I \mapsto \partial^I f^a` for the field-jet coordinates, where
+$`\partial^I = \prod_i \delta_i^{I(i)}` is the monomial {name}`TauCeti.multiIndexDeriv` in the
+commuting derivations. We write $`j f` for the jets $`\partial^I f^a` of the field and $`p(x, j f)`
+for the value of $`p` under this substitution, which is {forward}`TauCeti.PolynomialJet.fieldEval`.
 
-When the coordinates are dual to the derivations in direction `i`, `δᵢ xⱼ = [i = j]`,
-differentiating the evaluation of `p` is evaluating its total derivative:
-`δᵢ (p(x, j f)) = (Dᵢ p)(x, j f)` (`TauCeti.PolynomialJet.apply_fieldEval`). This is the sense
-in which `Dᵢ` is the derivative of a polynomial expression along every field, and it follows from
-the generator criterion `Derivation.aeval_polynomialJet`, since the jets `∂^I fᵃ` satisfy the
-prolongation equations `δᵢ (∂^I fᵃ) = ∂^(I + eᵢ) fᵃ`.
+When the coordinates are dual to the derivations in direction $`i`, $`\delta_i x_j = [i = j]`,
+differentiating the evaluation of $`p` is evaluating its total derivative:
+$`\delta_i (p(x, j f)) = (D_i p)(x, j f)` ({forward}`TauCeti.PolynomialJet.apply_fieldEval`). This
+is the sense in which $`D_i` is the derivative of a polynomial expression along every field, and it
+follows from the generator criterion {name}`Derivation.aeval_polynomialJet`, since the jets
+$`\partial^I f^a` satisfy the prolongation equations
+$`\delta_i (\partial^I f^a) = \partial^{I + e_i} f^a`.
 
 ## References
 
-* I. M. Anderson, *The Variational Bicomplex* (1989), Chapter 1, §A, for prolongation of
+* I. M. Anderson, _The Variational Bicomplex_ (1989), Chapter 1, §A, for prolongation of
   sections and total derivatives.
-* P. J. Olver, *Applications of Lie Groups to Differential Equations*, 2nd ed. (1993), §2.3, for
+* P. J. Olver, _Applications of Lie Groups to Differential Equations_, 2nd ed. (1993), §2.3, for
   total derivatives of differential functions.
 -/
 
@@ -49,9 +54,11 @@ variable {R ι α B : Type*} [CommSemiring R] [Fintype ι] [CommSemiring B] [Alg
   (δ : ι → Derivation R B B) (hδ : ∀ i j, Commute (δ i : Module.End R B) (δ j))
   (x : ι → B) (f : α → B)
 
-/-- Evaluation of polynomial jet expressions along a field `f : α → B` at coordinates
-`x : ι → B`, in an algebra `B` with commuting derivations `δᵢ`: the base coordinate `xⱼ` is sent
-to `x j` and the field-jet coordinate `uᵃ_I` to the derivative `∂^I fᵃ`. -/
+/-- Evaluation of polynomial jet expressions along a field $`f : \alpha \to B` at coordinates
+$`x : \iota \to B`, in an algebra {lean}`B` with commuting derivations $`\delta_i`: the base
+coordinate $`x_j` is sent to $`x(j)` and the field-jet coordinate $`u^a_I` to the derivative
+$`\partial^I f^a`.
+-/
 def fieldEval : PolynomialJet R ι α →ₐ[R] B :=
   aeval (Sum.elim x fun aI ↦ multiIndexDeriv δ hδ aI.2 (f aI.1))
 
@@ -60,13 +67,13 @@ theorem fieldEval_def :
     fieldEval δ hδ x f = aeval (Sum.elim x fun aI ↦ multiIndexDeriv δ hδ aI.2 (f aI.1)) :=
   (rfl)
 
-/-- Evaluation along a field sends the base coordinate `xⱼ` to `x j`. -/
+/-- Evaluation along a field sends the base coordinate $`x_j` to {lean}`x j`. -/
 @[simp]
 theorem fieldEval_X_base (j : ι) :
     fieldEval δ hδ x f (X (Sum.inl j) : PolynomialJet R ι α) = x j := by
   simp [fieldEval_def]
 
-/-- Evaluation along a field sends the field-jet coordinate `uᵃ_I` to `∂^I fᵃ`. -/
+/-- Evaluation along a field sends the field-jet coordinate $`u^a_I` to $`\partial^I f^a`. -/
 @[simp]
 theorem fieldEval_X_field (a : α) (I : ι →₀ ℕ) :
     fieldEval δ hδ x f (X (Sum.inr (a, I)) : PolynomialJet R ι α) =
@@ -74,10 +81,11 @@ theorem fieldEval_X_field (a : α) (I : ι →₀ ℕ) :
   simp [fieldEval_def]
 
 open Classical in
-/-- **Total derivatives are derivatives along fields.** If the coordinates are dual to the
-derivations in direction `i`, then differentiating the evaluation of a polynomial jet expression
-along a field is evaluating its total derivative: `δᵢ (p(x, j f)) = (Dᵢ p)(x, j f)`, where
-`p(x, j f)` is `fieldEval δ hδ x f p`, substituting `x j` for `xⱼ` and `∂^I fᵃ` for `uᵃ_I`. -/
+/-- *Total derivatives are derivatives along fields.* If the coordinates are dual to the derivations
+in direction {lean}`i`, then differentiating the evaluation of a polynomial jet expression along a
+field is evaluating its total derivative: $`\delta_i (p(x, j f)) = (D_i p)(x, j f)`, where
+$`p(x, j f)` is {lean}`fieldEval δ hδ x f p`, substituting $`x(j)` for $`x_j` and $`\partial^I f^a`
+for $`u^a_I`. -/
 theorem apply_fieldEval (i : ι) (hx : ∀ j, δ i (x j) = if i = j then 1 else 0)
     (p : PolynomialJet R ι α) :
     δ i (fieldEval δ hδ x f p) = fieldEval δ hδ x f (totalDeriv i p) := by

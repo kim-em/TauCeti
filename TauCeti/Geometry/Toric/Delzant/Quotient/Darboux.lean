@@ -16,70 +16,78 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.OpenSubset
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darboux charts of the Delzant quotient at its vertices
 
-Let `i : N →+ V` be an integral lattice, `(u, c)` the facet presentation of a Delzant polytope `Δ`
-and `M_Δ = Z / N_Δ` its Delzant quotient (`TauCeti.Toric.DelzantQuotient i u c`), a smooth manifold
-(`TauCeti.Toric.IsDelzant.isManifold_delzantQuotient`) with the reduced symplectic form `ω_Δ`
-(`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`). At a smooth vertex `v` of the
-presentation, with set `A` of active facets, the vertex chart
-(`TauCeti.Toric.DelzantQuotient.vertexChart`) is an equivariant homeomorphism from an open subset of
-`M_Δ` onto an open subset `W` of `ℂ^A`, in which the moment map is the translated weight model
-`v + Σ_k ½ |w_k|² ε_k` and the residual torus acts by the standard rotations. This file shows that
-it is a **Darboux chart**: a smooth partial diffeomorphism pulling the standard symplectic form
-`Σ_k dq_k ∧ dp_k` of `ℂ^A` back to `ω_Δ`.
+Let an additive group homomorphism $`i` from $`N` to $`V` be an integral lattice, $`(u, c)` the
+facet presentation of a Delzant polytope $`\Delta` and $`M_{\Delta} = Z / N_{\Delta}` its Delzant
+quotient ({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u`, $`c`), a smooth manifold
+({name}`TauCeti.Toric.IsDelzant.isManifold_delzantQuotient`) with the reduced symplectic form
+$`\omega_{\Delta}` ({name}`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`). At a smooth
+vertex $`v` of the presentation, with set $`A` of active facets, the vertex chart
+({name}`TauCeti.Toric.DelzantQuotient.vertexChart`) is an equivariant homeomorphism from an open
+subset of $`M_{\Delta}` onto an open subset $`W` of $`\mathbb{C}^A`, in which the moment map is the
+translated weight model $`v + \sum_k \tfrac{1}{2} |w_k|^2 \varepsilon_k` and the residual torus acts
+by the standard rotations. This file shows that it is a *Darboux chart*: a smooth partial
+diffeomorphism pulling the standard symplectic form $`\Sigma_k dq_k \land dp_k` of $`\mathbb{C}^A`
+back to $`\omega_{\Delta}`.
 
-* **The lift.** On `W` the inverse chart is `w ↦ [vertexLift w]`, where `vertexLift w ∈ Z` has
-  coordinates `w_k` in `A` and the nonnegative real coordinates `√(2(⟨y, u_j⟩ - c_j))` outside `A`,
-  for `y = v + Σ_k ½ |w_k|² ε_k`. On `W` these radicands are positive, so the lift is smooth
-  (`TauCeti.Toric.DelzantQuotient.contDiffAt_vertexLift`). Its coordinates outside `A` are real,
-  so their momenta vanish identically and they contribute nothing to `Σ_j dq_j ∧ dp_j`: the lift is
-  symplectic from `ℂ^A` to `ℂ^ι`
-  (`TauCeti.Toric.DelzantQuotient.stdSymplecticForm_fderiv_vertexLift`).
-* **The inverse chart.** Composing the lift, as a smooth map into the level `Z`, with the smooth
-  projection `Z → M_Δ` shows that the inverse chart is smooth on `W`
-  (`TauCeti.Toric.IsDelzant.contMDiffOn_vertexChart_symm`). Since the projection pulls `ω_Δ` back
-  to the restriction of the standard form of `ℂ^ι` to `Z`, the inverse chart pulls `ω_Δ` back to
-  the standard form of `ℂ^A`
-  (`TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_mfderiv_vertexChart_symm`).
-* **The chart.** Hence the differential of the inverse chart is injective. As `ℂ^A` and `M_Δ` both
-  have dimension `2 dim V`, the inverse function theorem makes the inverse chart a local
-  diffeomorphism on `W`, and being injective there, its inverse, the vertex chart, is smooth
-  (`TauCeti.Toric.IsDelzant.contMDiffOn_vertexChart`). The chart is therefore a partial
-  diffeomorphism (`TauCeti.Toric.IsDelzant.vertexDarbouxChart`) pulling the standard form back to
-  `ω_Δ` (`TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_eq_vertexDarbouxChart`).
+* *The lift.* On $`W` the inverse chart is $`w \mapsto [\operatorname{vertexLift}(w)]`, where
+  $`\operatorname{vertexLift}(w) \in Z` has coordinates $`w_k` in $`A` and the nonnegative real
+  coordinates $`\sqrt{2(\langle y, u_j \rangle - c_j)}` outside $`A`, for
+  $`y = v + \sum_k \tfrac{1}{2} |w_k|^2 \varepsilon_k`. On $`W` these radicands are positive, so the
+  lift is smooth ({forward}`TauCeti.Toric.DelzantQuotient.contDiffAt_vertexLift`). Its coordinates
+  outside $`A` are real, so their momenta vanish identically and they contribute nothing to
+  $`\Sigma_j dq_j \land dp_j`: the lift is symplectic from $`\mathbb{C}^A` to $`\mathbb{C}^{\iota}`
+  ({forward}`TauCeti.Toric.DelzantQuotient.stdSymplecticForm_fderiv_vertexLift`).
+* *The inverse chart.* Composing the lift, as a smooth map into the level $`Z`, with the smooth
+  projection $`Z \to M_{\Delta}` shows that the inverse chart is smooth on $`W`
+  ({forward}`TauCeti.Toric.IsDelzant.contMDiffOn_vertexChart_symm`). Since the projection pulls
+  $`\omega_{\Delta}` back to the restriction of the standard form of $`\mathbb{C}^{\iota}` to $`Z`,
+  the inverse chart pulls $`\omega_{\Delta}` back to the standard form of $`\mathbb{C}^A`
+  ({forward}`TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_mfderiv_vertexChart_symm`).
+* *The chart.* Hence the differential of the inverse chart is injective. As $`\mathbb{C}^A` and
+  $`M_{\Delta}` both have dimension $`2 \dim V`, the inverse function theorem makes the inverse
+  chart a local diffeomorphism on $`W`, and being injective there, its inverse, the vertex chart, is
+  smooth ({forward}`TauCeti.Toric.IsDelzant.contMDiffOn_vertexChart`). The chart is therefore a
+  partial diffeomorphism ({forward}`TauCeti.Toric.IsDelzant.vertexDarbouxChart`) pulling the
+  standard form back to $`\omega_{\Delta}`
+  ({forward}`TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_eq_vertexDarbouxChart`).
 
-Every point of `M_Δ` lies in the source of the chart at some vertex
-(`TauCeti.Toric.IsDelzant.exists_mem_vertexChart_source`, in
-`TauCeti.Geometry.Toric.Delzant.Quotient.Vertex`). So the Delzant quotient is covered by
+Every point of $`M_{\Delta}` lies in the source of the chart at some vertex
+({name}`TauCeti.Toric.IsDelzant.exists_mem_vertexChart_source`, in
+{module}`TauCeti.Geometry.Toric.Delzant.Quotient.Vertex`). So the Delzant quotient is covered by
 equivariant Darboux charts in which the moment map is the translated weight model: these are the
 local vertex models of a symplectic toric manifold.
 
 ## Main definitions
 
-* `TauCeti.Toric.IsDelzant.vertexDarbouxChart`: the vertex chart as a smooth partial
+* {forward}`TauCeti.Toric.IsDelzant.vertexDarbouxChart`: the vertex chart as a smooth partial
   diffeomorphism.
 
 ## Main results
 
-* `TauCeti.Toric.DelzantQuotient.contDiffAt_vertexLift`,
-  `TauCeti.Toric.DelzantQuotient.stdSymplecticForm_fderiv_vertexLift`: the lift of the inverse
-  chart into `ℂ^ι` is smooth and symplectic on the target.
-* `TauCeti.Toric.IsDelzant.contMDiffOn_vertexChart_symm`,
-  `TauCeti.Toric.IsDelzant.contMDiffOn_vertexChart`: the vertex chart and its inverse are smooth.
-* `TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_mfderiv_vertexChart_symm`,
-  `TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_eq_vertexDarbouxChart`: the vertex
-  chart identifies `ω_Δ` with the standard symplectic form of `ℂ^A`.
+* {forward}`TauCeti.Toric.DelzantQuotient.contDiffAt_vertexLift`,
+  {forward}`TauCeti.Toric.DelzantQuotient.stdSymplecticForm_fderiv_vertexLift`: the lift of the
+  inverse chart into $`\mathbb{C}^{\iota}` is smooth and symplectic on the target.
+* {forward}`TauCeti.Toric.IsDelzant.contMDiffOn_vertexChart_symm`,
+  {forward}`TauCeti.Toric.IsDelzant.contMDiffOn_vertexChart`: the vertex chart and its inverse are
+  smooth.
+* {forward}`TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_mfderiv_vertexChart_symm`,
+  {forward}`TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_eq_vertexDarbouxChart`: the
+  vertex chart identifies $`\omega_{\Delta}` with the standard symplectic form of $`\mathbb{C}^A`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -102,9 +110,9 @@ variable (hv : IsSmoothVertex i u c v) (hi : IsIntegralLattice i)
 
 /-! ### The lift of the inverse chart -/
 
-/-- **The lift of the inverse vertex chart is smooth.** On the target of the vertex chart the
-coordinates of `vertexLift w` outside the active facets are square roots of positive smooth
-functions of `w`, and its other coordinates are coordinates of `w`. -/
+/-- *The lift of the inverse vertex chart is smooth.* On the target of the vertex chart the
+coordinates of $`\operatorname{vertexLift}(w)` outside the active facets are square roots of
+positive smooth functions of {lean}`w`, and its other coordinates are coordinates of {lean}`w`. -/
 theorem contDiffAt_vertexLift {n : WithTop ℕ∞}
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -174,9 +182,10 @@ private theorem fderiv_vertexLift_apply
       ((PiLp.proj 2 (fun _ ↦ ℝ) j).comp (ContinuousLinearMap.snd ℝ _ _))
       (funext fun w ↦ vertexLift_snd_of_notMem hv hi w hj) (hasFDerivAt_const 0 w) a
 
-/-- **The lift of the inverse vertex chart is symplectic.** Its differential on the target of the
-vertex chart pulls the standard symplectic form of `ℂ^ι` back to that of `ℂ^A`: the coordinates
-outside the active facets of the lift are real, so they contribute nothing. -/
+/-- *The lift of the inverse vertex chart is symplectic.* Its differential on the target of the
+vertex chart pulls the standard symplectic form of $`\mathbb{C}^{\iota}` back to that of
+$`\mathbb{C}^A`: the coordinates outside the active facets of the lift are real, so they contribute
+nothing. -/
 theorem stdSymplecticForm_fderiv_vertexLift
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -203,7 +212,7 @@ theorem stdSymplecticForm_fderiv_vertexLift
   · rw [(ha j j.property).1, (hb j j.property).2]
   · rw [(ha j j.property).2, (hb j j.property).1]
 
-/-- The target of the vertex chart, as an open subset of `ℂ^A`. -/
+/-- The target of the vertex chart, as an open subset of $`\mathbb{C}^A`. -/
 private def vertexChartTargetOpens : TopologicalSpace.Opens
     (EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)) :=
@@ -217,13 +226,13 @@ private theorem contMDiff_vertexLift_subtypeVal :
       (fun w : vertexChartTargetOpens hv hi hvP ↦ vertexLift hv hi w) :=
   fun w ↦ contMDiffAt_subtype_iff.2 (contDiffAt_vertexLift hv hi hvP w.property).contMDiffAt
 
-/-- On the target of the vertex chart, the lift lies in the level `Z`. -/
+/-- On the target of the vertex chart, the lift lies in the level $`Z`. -/
 private theorem vertexLift_mem_delzantLevel_of_mem_target (w : vertexChartTargetOpens hv hi hvP) :
     vertexLift hv hi w ∈ delzantLevel i u c :=
   vertexLift_mem_delzantLevel hv hi (le_of_mem_vertexChart_target hv hi hvP w.property)
 
-/-- The inverse vertex chart on its target, as a map on the open subset of `ℂ^A`: the class of the
-point `vertexLift w` of the level. -/
+/-- The inverse vertex chart on its target, as a map on the open subset of $`\mathbb{C}^A`: the
+class of the point $`\operatorname{vertexLift}(w)` of the level. -/
 private theorem vertexChart_symm_comp_subtypeVal_eq :
     (vertexChart hv hi hvP).symm ∘ (Subtype.val : vertexChartTargetOpens hv hi hvP → _) =
       DelzantQuotient.mk ∘ fun w : vertexChartTargetOpens hv hi hvP ↦
@@ -244,8 +253,9 @@ variable [FiniteDimensional ℝ V] (hΔ : IsDelzant i u c) (hi : IsIntegralLatti
   (hv : IsSmoothVertex i u c v) (hvP : v ∈ facetPolyhedron i u c)
   [Fintype (activeSet (facetPairing i u) c v)]
 
-/-- **The inverse vertex chart is smooth.** On its target it is the class of the smooth lift
-`vertexLift w` into the level `Z`, followed by the smooth projection `Z → M_Δ`. -/
+/-- *The inverse vertex chart is smooth.* On its target it is the class of the smooth lift
+$`\operatorname{vertexLift}(w)` into the level $`Z`, followed by the smooth projection
+$`Z \to M_{\Delta}`. -/
 theorem contMDiffOn_vertexChart_symm :
     letI := hΔ.delzantQuotientChartedSpace hi
     ContMDiffOn 𝓘(ℝ, EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
@@ -262,11 +272,11 @@ theorem contMDiffOn_vertexChart_symm :
   rw [← vertexChart_symm_comp_subtypeVal_eq] at hΦ
   exact (contMDiffAt_subtype_iff (x := ⟨w, hw⟩)).1 (hΦ _) |>.contMDiffWithinAt
 
-/-- **The inverse vertex chart pulls the symplectic form of the Delzant quotient back to the
-standard symplectic form of `ℂ^A`.** The projection `Z → M_Δ` pulls the symplectic form `ω_Δ` back
-to the restriction of the standard form of `ℂ^ι`, and on the target the inverse chart lifts
-through the level by `vertexLift`, which is symplectic
-(`TauCeti.Toric.DelzantQuotient.stdSymplecticForm_fderiv_vertexLift`). -/
+/-- *The inverse vertex chart pulls the symplectic form of the Delzant quotient back to the standard
+symplectic form of $`\mathbb{C}^A`.* The projection $`Z \to M_{\Delta}` pulls the symplectic form
+$`\omega_{\Delta}` back to the restriction of the standard form of $`\mathbb{C}^{\iota}`, and on the
+target the inverse chart lifts through the level by {name}`vertexLift`, which is symplectic
+({name}`TauCeti.Toric.DelzantQuotient.stdSymplecticForm_fderiv_vertexLift`). -/
 theorem eval₂_delzantQuotientSymplecticForm_mfderiv_vertexChart_symm
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -337,8 +347,8 @@ theorem eval₂_delzantQuotientSymplecticForm_mfderiv_vertexChart_symm
 
 omit [Fintype (activeSet (facetPairing i u) c v)] in
 include hΔ hi hv in
-/-- The source and target model spaces of a vertex chart have the same dimension `2 dim V`: the
-active normals at a smooth vertex form a basis of the lattice, of rank `dim V`. -/
+/-- The source and target model spaces of a vertex chart have the same dimension $`2 \dim V`: the
+active normals at a smooth vertex form a basis of the lattice, of rank $`\dim V`. -/
 private theorem finrank_prod_euclideanSpace_activeSet :
     finrank ℝ (EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
         EuclideanSpace ℝ (activeSet (facetPairing i u) c v)) =
@@ -384,7 +394,7 @@ private theorem isLocalDiffeomorphOn_vertexChart_symm :
     (hΔ.injective_mfderiv_vertexChart_symm hi hv hvP w.property)
     (finrank_prod_euclideanSpace_activeSet hΔ hi hv)
 
-/-- **The vertex chart is smooth.** The inverse chart is an injective local diffeomorphism on the
+/-- *The vertex chart is smooth.* The inverse chart is an injective local diffeomorphism on the
 target, so its inverse, the vertex chart, is smooth on the source. -/
 theorem contMDiffOn_vertexChart :
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -403,11 +413,12 @@ theorem contMDiffOn_vertexChart :
     ((vertexChart hv hi hvP).map_source hq)
   rwa [(vertexChart hv hi hvP).left_inv hq, eq_comm] at this
 
-/-- **The vertex chart as a Darboux chart.** The equivariant chart of the Delzant quotient at a
-smooth vertex `v` (`TauCeti.Toric.DelzantQuotient.vertexChart`) is a smooth partial
-diffeomorphism onto an open subset of `ℂ^A`, `A` the set of facets active at `v`, and it pulls the
-standard symplectic form of `ℂ^A` back to the symplectic form of the Delzant quotient
-(`TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_eq_vertexDarbouxChart`). -/
+/-- *The vertex chart as a Darboux chart.* The equivariant chart of the Delzant quotient at a smooth
+vertex {lean}`v` ({name}`TauCeti.Toric.DelzantQuotient.vertexChart`) is a smooth partial
+diffeomorphism onto an open subset of $`\mathbb{C}^A`, $`A` the set of facets active at {lean}`v`,
+and it pulls the standard symplectic form of $`\mathbb{C}^A` back to the symplectic form of the
+Delzant quotient
+({forward}`TauCeti.Toric.IsDelzant.eval₂_delzantQuotientSymplecticForm_eq_vertexDarbouxChart`). -/
 def vertexDarbouxChart :
     letI := hΔ.delzantQuotientChartedSpace hi
     PartialDiffeomorph 𝓘(ℝ, ProperSMul.QuotientModelSpace (kernelTorusLieAlgebra i u)
@@ -454,9 +465,9 @@ theorem vertexDarbouxChart_target :
     (hΔ.vertexDarbouxChart hi hv hvP).target = (vertexChart hv hi hvP).target :=
   (rfl)
 
-/-- **The vertex charts are Darboux charts.** On the source of the chart at a smooth vertex, the
+/-- *The vertex charts are Darboux charts.* On the source of the chart at a smooth vertex, the
 symplectic form of the Delzant quotient is the pullback of the standard symplectic form
-`Σ_k dq_k ∧ dp_k` of `ℂ^A` along the chart. -/
+$`\Sigma_k dq_k \land dp_k` of $`\mathbb{C}^A` along the chart. -/
 theorem eval₂_delzantQuotientSymplecticForm_eq_vertexDarbouxChart {q : DelzantQuotient i u c}
     (hq : q ∈ (vertexChart hv hi hvP).source)
     (a b : letI := hΔ.delzantQuotientChartedSpace hi

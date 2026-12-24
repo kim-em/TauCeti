@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.ProjectiveSpace.Charts
 public import TauCeti.Geometry.Toric.Analytic.Fan.ProjectiveSpace.Comparison
 public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toric projective space is biholomorphic to complex projective space
@@ -16,28 +19,28 @@ public import TauCeti.Geometry.Manifold.Instances.ComplexProjectiveSpace.Basic
 The analytic realization of the standard projective-space fan carries the complex structure
 glued from its affine toric charts. Complex projective space, modelled as the circle quotient of
 the unit sphere, carries its standard atlas of homogeneous-ratio charts. This file shows that the
-homogeneous-coordinate comparison `TauCeti.Toric.projectiveSpaceHomeomorph` between them is a
+homogeneous-coordinate comparison {name}`TauCeti.Toric.projectiveSpaceHomeomorph` between them is a
 biholomorphism.
 
-The two chart systems match up exactly. The maximal cone omitting the ray `k` corresponds to the
-affine open where the homogeneous coordinate `k` is nonzero, and on it the homogeneous ratios
-`X_j / X_k` of the comparison are the toric homogeneous coordinates, which evaluate characters
-(`TauCeti.Toric.preimage_projectiveSpaceHomeomorph_affineOpen` and
-`TauCeti.Toric.ratio_projectiveSpaceHomeomorph_analyticAffineChartι`). Both directions are
+The two chart systems match up exactly. The maximal cone omitting the ray $`k` corresponds to the
+affine open where the homogeneous coordinate $`k` is nonzero, and on it the homogeneous ratios
+$`X_j / X_k` of the comparison are the toric homogeneous coordinates, which evaluate characters
+({name}`TauCeti.Toric.preimage_projectiveSpaceHomeomorph_affineOpen` and
+{name}`TauCeti.Toric.ratio_projectiveSpaceHomeomorph_analyticAffineChartι`). Both directions are
 therefore holomorphic chart by chart, for the complex structure of any extending basis on the
 toric charts.
 
 ## Main declarations
 
-* `TauCeti.Toric.contMDiff_projectiveSpaceHomeomorph`,
-  `TauCeti.Toric.contMDiff_projectiveSpaceHomeomorph_symm`: the comparison and its inverse are
-  holomorphic.
-* `TauCeti.Toric.projectiveSpaceDiffeomorph`: the comparison as a biholomorphism.
+* {forward}`TauCeti.Toric.contMDiff_projectiveSpaceHomeomorph`,
+  {forward}`TauCeti.Toric.contMDiff_projectiveSpaceHomeomorph_symm`: the comparison and its inverse
+  are holomorphic.
+* {forward}`TauCeti.Toric.projectiveSpaceDiffeomorph`: the comparison as a biholomorphism.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section

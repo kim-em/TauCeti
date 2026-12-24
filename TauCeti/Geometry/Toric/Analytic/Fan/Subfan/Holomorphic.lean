@@ -8,32 +8,36 @@ module
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.Subfan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic realization of an open subfan is an open complex submanifold
 
 A face-closed set of cones of a regular fan is itself a regular fan, and the map
-`TauCeti.Toric.Fan.subfanAnalyticMap` from its analytic realization to the ambient one is an open
-embedding. This file proves that it is a local biholomorphism for the complex manifold structures
-of the two realizations. Together with `TauCeti.Toric.Fan.isOpenEmbedding_subfanAnalyticMap`, it
-identifies the realization of the subfan biholomorphically with an open subset of the ambient
-realization, the union of the ambient charts of the cones of the subfan.
+{name}`TauCeti.Toric.Fan.subfanAnalyticMap` from its analytic realization to the ambient one is an
+open embedding. This file proves that it is a local biholomorphism for the complex manifold
+structures of the two realizations. Together with
+{name}`TauCeti.Toric.Fan.isOpenEmbedding_subfanAnalyticMap`, it identifies the realization of the
+subfan biholomorphically with an open subset of the ambient realization, the union of the ambient
+charts of the cones of the subfan.
 
-The argument is chartwise. On the chart of a cone of the subfan, the subfan map is the inclusion
-of the same complex points in the ambient chart of that cone. For one extending basis and one
-finite generating family of the dual semigroup, both chart inclusions are biholomorphisms onto
-their open images, `TauCeti.Toric.Fan.analyticAffineChartPartialDiffeomorph`, so near a point of
-that chart the subfan map is the inverse of the first followed by the second.
+The argument is chartwise. On the chart of a cone of the subfan, the subfan map is the inclusion of
+the same complex points in the ambient chart of that cone. For one extending basis and one finite
+generating family of the dual semigroup, both chart inclusions are biholomorphisms onto their open
+images, {name}`TauCeti.Toric.Fan.analyticAffineChartPartialDiffeomorph`, so near a point of that
+chart the subfan map is the inverse of the first followed by the second.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.isLocalDiffeomorph_subfanAnalyticMap`: the map from the analytic realization
-  of a subfan to the ambient analytic realization is a local biholomorphism.
+* {forward}`TauCeti.Toric.Fan.isLocalDiffeomorph_subfanAnalyticMap`: the map from the analytic
+  realization of a subfan to the ambient analytic realization is a local biholomorphism.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section

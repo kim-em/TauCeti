@@ -11,23 +11,28 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.Transition
 public import TauCeti.Geometry.Toric.Algebraic.Regular
 import TauCeti.AlgebraicGeometry.Modules.Pullback.Restriction
 
+set_option doc.verso true
+
 /-!
 # Line-bundle structure of Cartier invariant divisors on toric schemes
 
-For an invariant divisor `D = ∑ a_ρ D_ρ` on a fan `Φ`, every local Cartier character `m_σ : M`
-with `m_σ(v_ρ) = -a_ρ` for all rays `ρ ≤ σ` trivializes `S_σ(D)` over `R[P_σ]` via
-`TauCeti.Toric.Fan.coneDivisorSectionsCartierEquiv`. On overlaps `σ ⊓ τ`, two frames `m_σ` and
-`m_τ` differ by the unit `χ^{m_σ - m_τ}` in `R[(σ ⊓ τ)ᵛ]`.
+For an invariant divisor $`D = \sum a_{\rho} D_{\rho}` on a fan $`\Phi`, every local Cartier
+character $`m_{\sigma} : M` with $`m_{\sigma}(v_{\rho}) = -a_{\rho}` for all rays $`\rho \le \sigma`
+trivializes $`S_{\sigma}(D)` over $`R[P_{\sigma}]` via
+{name}`TauCeti.Toric.Fan.coneDivisorSectionsCartierEquiv`. On overlaps $`\sigma \sqcap \tau`, two
+frames $`m_{\sigma}` and $`m_{\tau}` differ by the unit $`\chi^{m_{\sigma} - m_{\tau}}` in
+$`R[(\sigma \sqcap \tau)^v]`.
 
-This file promotes those frames to the glued sheaf `O(D) = Φ.divisorSheaf R a`: chart
-trivializations `𝒪_{U_σ} ≅ O(D)|_{U_σ}` and overlap transition
-automorphisms, invertibility for locally Cartier divisors (in particular over regular fans), and
-global triviality when a single character gives the frame on every chart, including `D = 0`.
+This file promotes those frames to the glued sheaf
+$`O(D) = \operatorname{divisorSheaf}_{\Phi}(R, a)`: chart trivializations
+$`\mathcal{O}_{U_{\sigma}} \cong O(D)|_{U_{\sigma}}` and overlap transition automorphisms,
+invertibility for locally Cartier divisors (in particular over regular fans), and global triviality
+when a single character gives the frame on every chart, including $`D = 0`.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Proposition 4.2.6, Theorem 4.2.8 and §6.0.
-* W. Fulton, *Introduction to Toric Varieties*, §§3.3–3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Proposition 4.2.6, Theorem 4.2.8 and §6.0.
+* W. Fulton, _Introduction to Toric Varieties_, §§3.3–3.4.
 -/
 
 public section
@@ -64,15 +69,16 @@ private theorem cartierFrameIso_hom_app_one {σ : Φ.cones} {a : Φ.Ray → ℤ}
   exact TauCeti.AlgebraicGeometry.tilde_map_val_app_toOpen _ U 1
 
 variable (Φ) in
-/-- The trivialization `𝒪_{U_σ} ≅ O(D)|_{U_σ}` determined by a local Cartier frame `m` on `σ`. -/
+/-- The trivialization $`\mathcal{O}_{U_{\sigma}} \cong O(D)|_{U_{\sigma}}` determined by a local
+Cartier frame {lean}`m` on {lean}`σ`. -/
 def divisorSheafChartTrivialization {σ : Φ.cones} {a : Φ.Ray → ℤ} {m : N →+ ℤ}
     (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ) :
     (𝟙_ (affineChart R Φ.lattice σ).Modules) ≅
       (Φ.divisorSheaf R a).restrict (Φ.affineChartι R σ) :=
   cartierFrameIso R hm ≪≫ (Φ.restrictDivisorSheafIso R a σ).symm
 
-/-- Reading a Cartier chart trivialization through `restrictDivisorSheafIso` gives the `tilde`
-map of `coneDivisorSectionsCartierEquiv`. -/
+/-- Reading a Cartier chart trivialization through {name}`restrictDivisorSheafIso` gives the
+{name}`tilde` map of {name}`coneDivisorSectionsCartierEquiv`. -/
 @[reassoc (attr := simp)]
 theorem divisorSheafChartTrivialization_hom_comp_restrictDivisorSheafIso_hom {σ : Φ.cones}
     {a : Φ.Ray → ℤ} {m : N →+ ℤ}
@@ -85,8 +91,9 @@ theorem divisorSheafChartTrivialization_hom_comp_restrictDivisorSheafIso_hom {σ
   exact congrArg (tildeSelf.inv ≫ ·) ((tilde.functor _).mapIso_hom _)
 
 variable (Φ) in
-/-- Restricting `divisorSheafChartTrivialization` along a face morphism `f : τ ⟶ σ` in the fan
-diagram to `(Φ.divisorSheaf R a).restrict (Φ.affineChartι R τ)`. -/
+/-- Restricting {name}`divisorSheafChartTrivialization` along a face morphism
+$`f : \tau \longrightarrow \sigma` in the fan diagram to
+{lean}`(Φ.divisorSheaf R a).restrict (Φ.affineChartι R τ)`. -/
 def divisorSheafChartTrivializationRestrict {σ τ : Φ.cones} {a : Φ.Ray → ℤ} {m : N →+ ℤ}
     (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ) (f : τ ⟶ σ) :
     (𝟙_ (affineChart R Φ.lattice τ).Modules) ≅
@@ -126,8 +133,8 @@ private theorem restrict_tildeCartier_eq {σ τ : Φ.cones} {a : Φ.Ray → ℤ}
   exact ((Scheme.Modules.unitHomEquivTop_apply _ _).trans
     (cartierFrameIso_hom_app_one R _ ⊤)).symm
 
-/-- Restricting a chart trivialization from `σ` to a face `τ ≤ σ` gives the chart trivialization
-on `τ` associated to the same character `m`. -/
+/-- Restricting a chart trivialization from {lean}`σ` to a face $`\tau \le \sigma` gives the chart
+trivialization on {lean}`τ` associated to the same character {lean}`m`. -/
 @[simp]
 theorem divisorSheafChartTrivializationRestrict_eq {σ τ : Φ.cones} {a : Φ.Ray → ℤ} {m : N →+ ℤ}
     (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ) (f : τ ⟶ σ) :
@@ -149,8 +156,9 @@ theorem divisorSheafChartTrivializationRestrict_eq {σ τ : Φ.cones} {a : Φ.Ra
     (congrArg (· ≫ _) h))).trans ?_
   exact restrict_tildeCartier_eq R hm f
 
-/-- Over any cone `δ ≤ σ ⊓ τ`, passing between the restricted chart trivializations of frames `m`
-on `σ` and `n` on `τ` acts by multiplication by the restricted `cartierTransitionUnit`. -/
+/-- Over any cone $`\delta \le \sigma \sqcap \tau`, passing between the restricted chart
+trivializations of frames {lean}`m` on {lean}`σ` and {lean}`n` on {lean}`τ` acts by multiplication
+by the restricted {name}`cartierTransitionUnit`. -/
 theorem divisorSheafChartTrivialization_hom_comp_inv {σ τ δ : Φ.cones} {a : Φ.Ray → ℤ}
     {m n : N →+ ℤ} (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ)
     (hn : ∀ ρ : Φ.Ray, ρ.toCone ≤ τ → n ρ.primitiveGenerator = -a ρ) (hδ : δ ≤ σ ⊓ τ) :
@@ -189,8 +197,8 @@ theorem divisorSheafChartTrivialization_hom_comp_inv {σ τ δ : Φ.cones} {a : 
     map_one, one_mul] using congrArg Subtype.val ((LinearEquiv.symm_apply_eq _).mp h)
 
 variable (Φ) in
-/-- An invariant divisor admits `divisorSheaf` as an invertible sheaf whenever every cone of `Φ`
-supports a local Cartier character `m`. -/
+/-- An invariant divisor admits {name}`divisorSheaf` as an invertible sheaf whenever every cone of
+{lean}`Φ` supports a local Cartier character $`m`. -/
 theorem isInvertible_divisorSheaf_of_exists_cartier (a : Φ.Ray → ℤ)
     (ha : ∀ σ : Φ.cones, ∃ m : N →+ ℤ, ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ) :
     TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible
@@ -211,15 +219,15 @@ theorem isInvertible_divisorSheaf_of_isRegular (hΦ : Φ.IsRegular) (a : Φ.Ray 
     exists_forall_ray_le_eq_neg (isRegular_iff.mp hΦ σ.val σ.property) a
 
 variable (Φ) in
-/-- The line bundle `O(D)` on `X_{Φ,R}` associated to an invariant divisor whose divisor sheaf is
-invertible. -/
+/-- The line bundle $`O(D)` on $`X_{\Phi,R}` associated to an invariant divisor whose divisor sheaf
+is invertible. -/
 def divisorInvertibleSheaf (a : Φ.Ray → ℤ)
     [h : TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible
       (Φ.finiteFanScheme R) (Φ.divisorSheaf R a)] :
     TauCeti.AlgebraicGeometry.InvertibleSheaf (Φ.finiteFanScheme R) :=
   ⟨Φ.divisorSheaf R a, h⟩
 
-/-- The underlying module sheaf of the line bundle of an invariant divisor is `O(D)`. -/
+/-- The underlying module sheaf of the line bundle of an invariant divisor is $`O(D)`. -/
 @[simp]
 theorem divisorInvertibleSheaf_obj (a : Φ.Ray → ℤ)
     [TauCeti.AlgebraicGeometry.SheafOfModules.isInvertible
@@ -288,7 +296,8 @@ private theorem cartierFrame_compat {τ σ : Φ.cones} (f : τ ⟶ σ) :
   exact (congrArg _ (hchart σ)).trans
     ((Φ.cartierFrame_transition_toOpen R hm f ⊤).trans (hchart τ).symm)
 
-/-- The morphism `𝒪_{X_{Φ,R}} ⟶ O(D)` induced by a single Cartier character on all charts. -/
+/-- The morphism $`\mathcal{O}_{X_{\Phi,R}} \longrightarrow O(D)` induced by a single Cartier
+character on all charts. -/
 def divisorSheafHomOfGlobalCartier :
     (𝟙_ (Φ.finiteFanScheme R).Modules) ⟶ Φ.divisorSheaf R a :=
   (Φ.divisorSheafGlueData R a).lift
@@ -333,7 +342,7 @@ instance isIso_divisorSheafHomOfGlobalCartier : IsIso (Φ.divisorSheafHomOfGloba
   exact h ▸ inferInstanceAs (IsIso (e.hom ≫
     (Φ.divisorSheafChartTrivialization R (fun ρ _ ↦ hm ρ)).hom))
 
-/-- A single Cartier character on all charts gives a global trivialization of `O(D)`. -/
+/-- A single Cartier character on all charts gives a global trivialization of $`O(D)`. -/
 def divisorSheafIsoOfGlobalCartier : (𝟙_ (Φ.finiteFanScheme R).Modules) ≅ Φ.divisorSheaf R a :=
   asIso (Φ.divisorSheafHomOfGlobalCartier R hm)
 

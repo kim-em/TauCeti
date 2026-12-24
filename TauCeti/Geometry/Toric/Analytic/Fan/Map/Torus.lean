@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.DenseTorus
 public import TauCeti.Geometry.Toric.Analytic.Fan.Topology
 
+set_option doc.verso true
+
 /-!
 # Toric maps on the dense complex torus
 
@@ -20,8 +22,8 @@ realization without reference to choices of affine coordinates.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section

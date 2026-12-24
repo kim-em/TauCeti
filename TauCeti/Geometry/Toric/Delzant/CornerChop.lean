@@ -17,107 +17,118 @@ import TauCeti.Geometry.Toric.Delzant.Edge
 import Mathlib.Order.Filter.Finite
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Topology.Order.OrderClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Corner chops of Delzant polytopes
 
-Let `Δ = {x | c j ≤ ⟨x, u j⟩ for every j}` be a facet presentation in an integral lattice
-`i : N →+ V`, and let `v` be a smooth vertex of `Δ`, at which the facets indexed by a finite set
-`s` meet. Chopping the corner `v` off `Δ` at depth `ε` adds one facet, with inward normal the sum
-`∑ j ∈ s, u j` of the normals at `v` and support constant `∑ j ∈ s, c j + ε`
-(`TauCeti.Toric.cornerChopNormal u s` and `TauCeti.Toric.cornerChopSupport c s ε`, indexed by
-`Option ι`, the new facet being `none`). The chopped polyhedron is
+Let $`\Delta = \{x \mid c j \le \langle x, u j\rangle \text{ for every } j\}` be a facet
+presentation in an integral lattice $`i`, an additive group homomorphism from $`N` to $`V`, and let
+$`v` be a smooth vertex of $`\Delta`, at which the facets indexed by a finite set $`s` meet.
+Chopping the corner $`v` off $`\Delta` at depth $`\varepsilon` adds one facet, with inward normal
+the sum $`\sum_{j \in s} u j` of the normals at $`v` and support constant
+$`\sum_{j \in s} c j + \varepsilon` ({forward_lean}`TauCeti.Toric.cornerChopNormal u s` and
+{forward_lean}`TauCeti.Toric.cornerChopSupport c s ε`, indexed by {forward_lean}`Option ι`, the new
+facet being {name}`none`). The chopped polyhedron is
 
-`{x ∈ Δ | ε ≤ ∑ j ∈ s, (⟨x, u j⟩ - c j)}`
+$`\{x \in \Delta \mid \varepsilon \le \sum_{j \in s} (\langle x, u j\rangle - c j)\}`
 
-(`TauCeti.Toric.mem_facetPolyhedron_cornerChop_iff`). For `ε > 0` it no longer contains `v`
-(`TauCeti.Toric.notMem_facetPolyhedron_cornerChop`). On the symplectic side, chopping a vertex of
-the moment polytope of a symplectic toric manifold corresponds to the toric symplectic blowup of
-the fixed point over that vertex, with a ball whose size is set by `ε`. For instance, chopping a
-corner of the triangle of `ℂP²` gives a Hirzebruch trapezoid, the moment polytope of the blowup
-of `ℂP²` at a point. This file treats the polytopes only; the Betti numbers and volumes of the
-corresponding Delzant quotients are in `TauCeti.Geometry.Toric.Delzant.Quotient.Topology` and
-`TauCeti.Geometry.Toric.Delzant.Quotient.Volume`.
+({forward}`TauCeti.Toric.mem_facetPolyhedron_cornerChop_iff`). For $`\varepsilon > 0` it no longer
+contains $`v` ({forward}`TauCeti.Toric.notMem_facetPolyhedron_cornerChop`). On the symplectic side,
+chopping a vertex of the moment polytope of a symplectic toric manifold corresponds to the toric
+symplectic blowup of the fixed point over that vertex, with a ball whose size is set by
+$`\varepsilon`. For instance, chopping a corner of the triangle of $`\mathbb{CP}^2` gives a
+Hirzebruch trapezoid, the moment polytope of the blowup of $`\mathbb{CP}^2` at a point. This file
+treats the polytopes only; the Betti numbers and volumes of the corresponding Delzant quotients are
+in {module -checked}`TauCeti.Geometry.Toric.Delzant.Quotient.Topology` and
+{module -checked}`TauCeti.Geometry.Toric.Delzant.Quotient.Volume`.
 
-**Small corner chops of a Delzant polytope are Delzant**
-(`TauCeti.Toric.IsDelzant.eventually_isDelzant_cornerChop`): in dimension at least two, every
-sufficiently small depth `ε > 0` gives a Delzant polytope. Write `y j = ⟨x, u j⟩ - c j` for the
-coordinates of `x` relative to the corner `v`; since the normals `u j` at `v` form a basis of the
-lattice, the `y j` are affine coordinates on `V*` vanishing at `v`.
+*Small corner chops of a Delzant polytope are Delzant*
+({forward}`TauCeti.Toric.IsDelzant.eventually_isDelzant_cornerChop`): in dimension at least two,
+every sufficiently small depth $`\varepsilon > 0` gives a Delzant polytope. Write
+$`y j = \langle x, u j\rangle - c j` for the coordinates of $`x` relative to the corner $`v`; since
+the normals $`u j` at $`v` form a basis of the lattice, the $`y j` are affine coordinates on $`V^*`
+vanishing at $`v`.
 
-* A vertex of the chopped polytope off the new facet is a vertex of `Δ`, with the same active
+* A vertex of the chopped polytope off the new facet is a vertex of $`\Delta`, with the same active
   constraints, so it is smooth.
-* For small `ε`, the constraints of `Δ` inactive at `v` stay inactive on the small simplex
-  `{y j ≥ 0, ∑ j, y j ≤ ε}` near `v`. A vertex `x` on the new facet `∑ j, y j = ε` therefore has
-  exactly one nonzero coordinate `y j₀`: if `y j₀` and `y j₁` were both nonzero, the coordinate
-  difference `y j₀ - y j₁` would be a nonzero functional vanishing on all active normals. Its active
-  normals are `∑ j ∈ s, u j` and the `u j` for `j ≠ j₀`, which generate the lattice since
-  `u j₀ = ∑ j ∈ s, u j - ∑ j ≠ j₀, u j`, and so form a basis of it.
-* Each old facet keeps a point lying only on it, once `ε` is less than the depth of such a point,
-  and the barycentre of the new facet lies only on the new facet.
+* For small $`\varepsilon`, the constraints of $`\Delta` inactive at $`v` stay inactive on the small
+  simplex $`\{y j \ge 0, \sum_j y j \le \varepsilon\}` near $`v`. A vertex $`x` on the new facet
+  $`\sum_j y j = \varepsilon` therefore has exactly one nonzero coordinate $`y j_0`: if $`y j_0` and
+  $`y j_1` were both nonzero, the coordinate difference $`y j_0 - y j_1` would be a nonzero
+  functional vanishing on all active normals. Its active normals are $`\sum_{j \in s} u j` and the
+  $`u j` for $`j \ne j_0`, which generate the lattice since
+  $`u j_0 = \sum_{j \in s} u j - \sum_{j \ne j_0} u j`, and so form a basis of it.
+* Each old facet keeps a point lying only on it, once $`\varepsilon` is less than the depth of such
+  a point, and the barycentre of the new facet lies only on the new facet.
 
-In dimension one the chop translates a facet, and the old facet becomes redundant, so the
-dimension hypothesis is needed. The argument needs only that the constraints inactive at `v` stay
-inactive on the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}` and that each old facet keeps a point lying only
-on it beyond depth `ε`, so the same holds at every depth with these two properties
-(`TauCeti.Toric.IsDelzant.isDelzant_cornerChop`).
+In dimension one the chop translates a facet, and the old facet becomes redundant, so the dimension
+hypothesis is needed. The argument needs only that the constraints inactive at $`v` stay inactive on
+the simplex $`\{y j \ge 0, \sum_j y j \le \varepsilon\}` and that each old facet keeps a point lying
+only on it beyond depth $`\varepsilon`, so the same holds at every depth with these two properties
+({forward}`TauCeti.Toric.IsDelzant.isDelzant_cornerChop`).
 
-**The vertices of a corner chop.** At such a depth the chop replaces the vertex `v` by the
-`n = dim V` points at depth `ε` on the edges from `v`, at which one coordinate `y j₀` is `ε` and
-the others vanish
-(`TauCeti.Toric.IsSmoothVertex.mem_extremePoints_facetPolyhedron_cornerChop_iff`): every other
-vertex of `Δ` lies deeper than `ε`, since near the corner only constraints in `s` can be active,
-and fewer than `n` of them do not determine a point. So the chopped polytope has `n - 1` more
-vertices than `Δ` (`TauCeti.Toric.IsSmoothVertex.ncard_extremePoints_facetPolyhedron_cornerChop`).
-On the symplectic side, the toric blowup replaces the fixed point over `v` by `n` fixed points on
-the exceptional divisor `ℂPⁿ⁻¹`.
+*The vertices of a corner chop.* At such a depth the chop replaces the vertex $`v` by the
+$`n = \dim V` points at depth $`\varepsilon` on the edges from $`v`, at which one coordinate
+$`y j_0` is $`\varepsilon` and the others vanish
+({forward}`TauCeti.Toric.IsSmoothVertex.mem_extremePoints_facetPolyhedron_cornerChop_iff`): every
+other vertex of $`\Delta` lies deeper than $`\varepsilon`, since near the corner only constraints in
+$`s` can be active, and fewer than $`n` of them do not determine a point. So the chopped polytope
+has $`n - 1` more vertices than $`\Delta`
+({forward}`TauCeti.Toric.IsSmoothVertex.ncard_extremePoints_facetPolyhedron_cornerChop`). On the
+symplectic side, the toric blowup replaces the fixed point over $`v` by $`n` fixed points on the
+exceptional divisor $`\mathbb{CP}^{n-1}`.
 
-**The blown-up projective space.** For the corner `0` of the standard simplex of size `a` in `ℝⁿ`,
-the moment polytope of `ℂPⁿ`, both properties hold at every depth `0 < ε < a` when `n ≥ 2`. The
-chopped simplex `{0 ≤ x(eₖ), ε ≤ ∑ k, x(eₖ) ≤ a}`, the moment polytope of `ℂPⁿ` blown up at a
-point, is therefore Delzant (`TauCeti.Toric.isDelzant_simplex_cornerChop`), with `2 n` vertices
-(`TauCeti.Toric.ncard_extremePoints_facetPolyhedron_simplex_cornerChop`).
+*The blown-up projective space.* For the corner $`0` of the standard simplex of size $`a` in
+$`\mathbb{R}^n`, the moment polytope of $`\mathbb{CP}^n`, both properties hold at every depth
+$`0 < \varepsilon < a` when $`n \ge 2`. The chopped simplex
+$`\{0 \le x(e_k), \varepsilon \le \sum_k x(e_k) \le a\}`, the moment polytope of $`\mathbb{CP}^n`
+blown up at a point, is therefore Delzant ({forward}`TauCeti.Toric.isDelzant_simplex_cornerChop`),
+with $`2 n` vertices
+({forward}`TauCeti.Toric.ncard_extremePoints_facetPolyhedron_simplex_cornerChop`).
 
 ## Main definitions
 
-* `TauCeti.Toric.cornerChopNormal u s`: the facet normals after chopping the corner where the
-  facets in `s` meet.
-* `TauCeti.Toric.cornerChopSupport c s ε`: the support constants after chopping that corner at
-  depth `ε`.
+* {forward}`TauCeti.Toric.cornerChopNormal` applied to $`u` and $`s`: the facet normals after
+  chopping the corner where the facets in $`s` meet.
+* {forward_lean}`TauCeti.Toric.cornerChopSupport c s ε`: the support constants after chopping that
+  corner at depth $`\varepsilon`.
 
 ## Main results
 
-* `TauCeti.Toric.mem_facetPolyhedron_cornerChop_iff`: the chopped polyhedron.
-* `TauCeti.Toric.some_mem_activeSet_cornerChop_iff`,
-  `TauCeti.Toric.none_mem_activeSet_cornerChop_iff`: its old and new facets.
-* `TauCeti.Toric.notMem_facetPolyhedron_cornerChop`: the chopped corner is removed.
-* `TauCeti.Toric.IsSmoothVertex.card_eq_finrank`: as many facets meet at a smooth vertex as
+* {forward}`TauCeti.Toric.mem_facetPolyhedron_cornerChop_iff`: the chopped polyhedron.
+* {forward}`TauCeti.Toric.some_mem_activeSet_cornerChop_iff`,
+  {forward}`TauCeti.Toric.none_mem_activeSet_cornerChop_iff`: its old and new facets.
+* {forward}`TauCeti.Toric.notMem_facetPolyhedron_cornerChop`: the chopped corner is removed.
+* {forward}`TauCeti.Toric.IsSmoothVertex.card_eq_finrank`: as many facets meet at a smooth vertex as
   the rank of the lattice.
-* `TauCeti.Toric.IsSmoothVertex.exists_coord`: coordinates relative to a smooth vertex.
-* `TauCeti.Toric.IsSmoothVertex.eventually_forall_mem_facetPolyhedron`: the small simplex at a
-  smooth vertex lies in the polyhedron.
-* `TauCeti.Toric.IsSmoothVertex.eventually_forall_lt_apply`: the constraints inactive at a smooth
-  vertex stay inactive on the small simplex there.
-* `TauCeti.Toric.IsDelzant.isDelzant_cornerChop`,
-  `TauCeti.Toric.IsDelzant.eventually_isDelzant_cornerChop`: corner chops of a Delzant polytope at
-  a vertex are Delzant polytopes, at every small depth.
-* `TauCeti.Toric.IsSmoothVertex.mem_extremePoints_facetPolyhedron_cornerChop_iff`,
-  `TauCeti.Toric.IsSmoothVertex.ncard_extremePoints_facetPolyhedron_cornerChop`,
-  `TauCeti.Toric.IsSmoothVertex.eventually_ncard_extremePoints_facetPolyhedron_cornerChop`: the
-  vertices of a corner chop, and their number.
-* `TauCeti.Toric.IsSmoothVertex.exists_mem_extremePoints_cornerChop_activeSet_eq`,
-  `TauCeti.Toric.IsDelzant.exists_edgeEnd_mem_extremePoints_cornerChop`: a new vertex of a corner
-  chop on an edge from the corner, and an old vertex at the far end of such an edge, with the
+* {forward}`TauCeti.Toric.IsSmoothVertex.exists_coord`: coordinates relative to a smooth vertex.
+* {forward}`TauCeti.Toric.IsSmoothVertex.eventually_forall_mem_facetPolyhedron`: the small simplex
+  at a smooth vertex lies in the polyhedron.
+* {forward}`TauCeti.Toric.IsSmoothVertex.eventually_forall_lt_apply`: the constraints inactive at a
+  smooth vertex stay inactive on the small simplex there.
+* {forward}`TauCeti.Toric.IsDelzant.isDelzant_cornerChop`,
+  {forward}`TauCeti.Toric.IsDelzant.eventually_isDelzant_cornerChop`: corner chops of a Delzant
+  polytope at a vertex are Delzant polytopes, at every small depth.
+* {forward}`TauCeti.Toric.IsSmoothVertex.mem_extremePoints_facetPolyhedron_cornerChop_iff`,
+  {forward}`TauCeti.Toric.IsSmoothVertex.ncard_extremePoints_facetPolyhedron_cornerChop`,
+  {forward}`TauCeti.Toric.IsSmoothVertex.eventually_ncard_extremePoints_facetPolyhedron_cornerChop`:
+  the vertices of a corner chop, and their number.
+* {forward}`TauCeti.Toric.IsSmoothVertex.exists_mem_extremePoints_cornerChop_activeSet_eq`,
+  {forward}`TauCeti.Toric.IsDelzant.exists_edgeEnd_mem_extremePoints_cornerChop`: a new vertex of a
+  corner chop on an edge from the corner, and an old vertex at the far end of such an edge, with the
   facets through them.
-* `TauCeti.Toric.isDelzant_simplex_cornerChop`,
-  `TauCeti.Toric.ncard_extremePoints_facetPolyhedron_simplex_cornerChop`: the moment polytope of
-  `ℂPⁿ` blown up at a point is Delzant and has `2 n` vertices.
+* {forward}`TauCeti.Toric.isDelzant_simplex_cornerChop`,
+  {forward}`TauCeti.Toric.ncard_extremePoints_facetPolyhedron_simplex_cornerChop`: the moment
+  polytope of $`\mathbb{CP}^n` blown up at a point is Delzant and has $`2 n` vertices.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 28.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -132,15 +143,16 @@ namespace TauCeti.Toric
 variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {u : ι → N} {c : ι → ℝ}
 
-/-- The inward facet normals after chopping the corner where the facets indexed by `s` meet: the
-old normals `u j`, indexed by `some j`, and the new normal `∑ j ∈ s, u j`, indexed by `none`. -/
+/-- The inward facet normals after chopping the corner where the facets indexed by {lean}`s` meet:
+the old normals $`u j`, indexed by {forward_lean}`some j`, and the new normal {lean}`∑ j ∈ s, u j`,
+indexed by {name}`none`. -/
 def cornerChopNormal (u : ι → N) (s : Finset ι) : Option ι → N
   | none => ∑ j ∈ s, u j
   | some j => u j
 
-/-- The support constants after chopping the corner where the facets indexed by `s` meet, at
-depth `ε`: the old constants `c j`, indexed by `some j`, and `∑ j ∈ s, c j + ε` for the new
-facet, indexed by `none`. -/
+/-- The support constants after chopping the corner where the facets indexed by {lean}`s` meet, at
+depth {lean}`ε`: the old constants $`c j`, indexed by {forward_lean}`some j`, and
+{lean}`∑ j ∈ s, c j + ε` for the new facet, indexed by {name}`none`. -/
 def cornerChopSupport (c : ι → ℝ) (s : Finset ι) (ε : ℝ) : Option ι → ℝ
   | none => ∑ j ∈ s, c j + ε
   | some j => c j
@@ -170,9 +182,9 @@ variable {s : Finset ι} {ε : ℝ} {x : StrongDual ℝ V}
 -- The three characterisations below have `high` priority so that `simp` reaches them before the
 -- general `mem_facetPolyhedron` and `mem_activeSet` unfold their left-hand sides.
 
-/-- **The chopped polyhedron.** Chopping the corner where the facets in `s` meet at depth `ε`
-keeps the points of the polyhedron whose coordinates `⟨x, u j⟩ - c j`, for `j ∈ s`, sum to at
-least `ε`. -/
+/-- *The chopped polyhedron.* Chopping the corner where the facets in {lean}`s` meet at depth
+{lean}`ε` keeps the points of the polyhedron whose coordinates $`\langle x, u j\rangle - c j`, for
+$`j \in s`, sum to at least {lean}`ε`. -/
 @[simp high]
 theorem mem_facetPolyhedron_cornerChop_iff :
     x ∈ facetPolyhedron i (cornerChopNormal u s) (cornerChopSupport c s ε) ↔
@@ -186,15 +198,15 @@ theorem facetPolyhedron_cornerChop_subset :
     facetPolyhedron i (cornerChopNormal u s) (cornerChopSupport c s ε) ⊆ facetPolyhedron i u c :=
   fun _ hx ↦ (mem_facetPolyhedron_cornerChop_iff.1 hx).1
 
-/-- An old facet `j` of the chopped polyhedron is active where it was active before. -/
+/-- An old facet {lean}`j` of the chopped polyhedron is active where it was active before. -/
 @[simp high]
 theorem some_mem_activeSet_cornerChop_iff {j : ι} :
     some j ∈ activeSet (facetPairing i (cornerChopNormal u s)) (cornerChopSupport c s ε) x ↔
       j ∈ activeSet (facetPairing i u) c x := by
   simp
 
-/-- The new facet of the chopped polyhedron is where the coordinates `⟨x, u j⟩ - c j`, for
-`j ∈ s`, sum to `ε`. -/
+/-- The new facet of the chopped polyhedron is where the coordinates $`\langle x, u j\rangle - c j`,
+for $`j \in s`, sum to {lean}`ε`. -/
 @[simp high]
 theorem none_mem_activeSet_cornerChop_iff :
     none ∈ activeSet (facetPairing i (cornerChopNormal u s)) (cornerChopSupport c s ε) x ↔
@@ -203,8 +215,8 @@ theorem none_mem_activeSet_cornerChop_iff :
     map_sum, Finset.sum_sub_distrib]
   constructor <;> intro h <;> linarith
 
-/-- **The corner is cut off.** For `ε > 0`, a point at which all the facets in `s` are active does
-not lie in the polyhedron chopped at depth `ε`. -/
+/-- *The corner is cut off.* For $`\varepsilon > 0`, a point at which all the facets in {lean}`s`
+are active does not lie in the polyhedron chopped at depth {lean}`ε`. -/
 theorem notMem_facetPolyhedron_cornerChop {v : StrongDual ℝ V}
     (hs : (s : Set ι) ⊆ activeSet (facetPairing i u) c v) (hε : 0 < ε) :
     v ∉ facetPolyhedron i (cornerChopNormal u s) (cornerChopSupport c s ε) := by
@@ -224,23 +236,24 @@ theorem IsSmoothVertex.card_eq_finrank (hv : IsSmoothVertex i u c v)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) : s.card = Module.finrank ℤ N := by
   rw [← hv.ncard_activeSet, ← hs, ncard_coe_finset]
 
-/-- Evaluating a combination of the functionals `w j` dual to the normals `u j`, `j ∈ s`, on a
-normal `u k` picks out the coefficient of `w k`. -/
+/-- Evaluating a combination of the functionals $`w j` dual to the normals $`u j`, $`j \in s`, on a
+normal {lean}`u k` picks out the coefficient of {lean}`w k`. -/
 private theorem sum_mul_apply_eq [DecidableEq ι]
     (hw : ∀ j ∈ s, ∀ k ∈ s, w j (i (u k)) = if j = k then 1 else 0) (a : ι → ℝ) {k : ι}
     (hk : k ∈ s) : ∑ j ∈ s, a j * w j (i (u k)) = a k := by
   rw [Finset.sum_congr rfl fun j hj ↦ by rw [hw j hj k hk, mul_ite, mul_one, mul_zero],
     Finset.sum_ite_eq', ite_eq_left hk]
 
-/-- A functional `w j` dual to the normals `u k`, `k ∈ s`, takes the value `1` on their sum. -/
+/-- A functional {lean}`w j` dual to the normals $`u k`, $`k \in s`, takes the value $`1` on their
+sum. -/
 private theorem sum_apply_eq_one [DecidableEq ι]
     (hw : ∀ j ∈ s, ∀ k ∈ s, w j (i (u k)) = if j = k then 1 else 0) {j : ι} (hj : j ∈ s) :
     ∑ k ∈ s, w j (i (u k)) = 1 := by
   rw [Finset.sum_congr rfl fun k hk ↦ hw j hj k hk, Finset.sum_ite_eq, ite_eq_left hj]
 
-/-- At a smooth vertex `v` of a presentation in an integral lattice, with active facets `s`, there
-are functionals `w j` dual to the active normals, in which every point `x` of `V*` has the
-coordinates `⟨x, u j⟩ - c j` relative to `v`. -/
+/-- At a smooth vertex {lean}`v` of a presentation in an integral lattice, with active facets
+{lean}`s`, there are functionals $`w j` dual to the active normals, in which every point $`x` of
+$`V^*` has the coordinates $`\langle x, u j\rangle - c j` relative to {lean}`v`. -/
 theorem IsSmoothVertex.exists_coord [DecidableEq ι] (hi : IsIntegralLattice i)
     (hv : IsSmoothVertex i u c v) (hs : (s : Set ι) = activeSet (facetPairing i u) c v) :
     ∃ w : ι → StrongDual ℝ V, (∀ j ∈ s, ∀ k ∈ s, w j (i (u k)) = if j = k then 1 else 0) ∧
@@ -265,9 +278,9 @@ theorem IsSmoothVertex.exists_coord [DecidableEq ι] (hi : IsIntegralLattice i)
   rw [sum_mul_apply_eq hw _ hk, ← apply_eq_of_coe_eq_activeSet hs k hk]
   ring
 
-/-- **Small depths.** At a point `v` of the polyhedron with active facets `s`, every sufficiently
-small `ε` is small compared with the slack of every constraint inactive at `v`, which is
-positive. -/
+/-- *Small depths.* At a point {lean}`v` of the polyhedron with active facets {lean}`s`, every
+sufficiently small $`\varepsilon` is small compared with the slack of every constraint inactive at
+{lean}`v`, which is positive. -/
 private theorem eventually_mul_sum_abs_lt [Finite ι] (hvP : v ∈ facetPolyhedron i u c)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) :
     ∀ᶠ ε in 𝓝 (0 : ℝ), ∀ k ∉ s, ε * ∑ j ∈ s, |w j (i (u k))| < v (i (u k)) - c k := by
@@ -294,7 +307,7 @@ corner. -/
 private theorem eq_of_forall_apply_eq (h : ∀ j ∈ s, x (i (u j)) = c j) : x = v := by
   rw [hx x, Finset.sum_eq_zero fun j hj ↦ by rw [h j hj, sub_self, zero_smul], add_zero]
 
-/-- A functional vanishing on the normals `u j`, `j ∈ s`, at the corner vanishes. -/
+/-- A functional vanishing on the normals $`u j`, $`j \in s`, at the corner vanishes. -/
 private theorem eq_zero_of_forall_apply_eq_zero (hvs : ∀ j ∈ s, v (i (u j)) = c j)
     {f : StrongDual ℝ V} (hf : ∀ j ∈ s, f (i (u j)) = 0) : f = 0 :=
   add_eq_left.1 (eq_of_forall_apply_eq hx fun j hj ↦ by rw [add_apply, hvs j hj, hf j hj, add_zero])
@@ -307,9 +320,9 @@ private theorem sum_sub_pos (hxs : ∀ j ∈ s, c j ≤ x (i (u j))) (hxv : x �
   refine (Finset.sum_nonneg hnn).lt_of_ne fun h ↦ hxv (eq_of_forall_apply_eq hx fun j hj ↦ ?_)
   exact sub_eq_zero.1 ((Finset.sum_eq_zero_iff_of_nonneg hnn).1 h.symm j hj)
 
-/-- **Slack on the small simplex at the corner.** If `ε` is small compared with the slack of every
-constraint inactive at the corner, then every constraint inactive at the corner stays inactive at
-the points of the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}`. -/
+/-- *Slack on the small simplex at the corner.* If {lean}`ε` is small compared with the slack of
+every constraint inactive at the corner, then every constraint inactive at the corner stays inactive
+at the points of the simplex $`\{y j \ge 0, \sum_j y j \le \varepsilon\}`. -/
 private theorem lt_apply_of_sum_le
     (hε : ∀ k ∉ s, ε * ∑ j ∈ s, |w j (i (u k))| < v (i (u k)) - c k)
     (hxs : ∀ j ∈ s, c j ≤ x (i (u j))) (hxε : ∑ j ∈ s, (x (i (u j)) - c j) ≤ ε) {k : ι}
@@ -330,11 +343,12 @@ private theorem lt_apply_of_sum_le
 
 end Coordinates
 
-/-- **The small simplex at a smooth vertex.** Let `v` be a smooth vertex of the polyhedron
-`Δ = {x | c j ≤ ⟨x, u j⟩}` in an integral lattice, at which the facets indexed by `s` meet. Then for
-every sufficiently small `ε`, the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}` in the coordinates
-`y j = ⟨x, u j⟩ - c j`, `j ∈ s`, relative to `v` lies in `Δ`: the constraints inactive at `v` stay
-inactive on it. -/
+/-- *The small simplex at a smooth vertex.* Let {lean}`v` be a smooth vertex of the polyhedron
+$`\Delta = \{x \mid c j \le \langle x, u j\rangle\}` in an integral lattice, at which the facets
+indexed by {lean}`s` meet. Then for every sufficiently small $`\varepsilon`, the simplex
+$`\{y j \ge 0, \sum_j y j \le \varepsilon\}` in the coordinates
+$`y j = \langle x, u j\rangle - c j`, $`j \in s`, relative to {lean}`v` lies in $`\Delta`: the
+constraints inactive at {lean}`v` stay inactive on it. -/
 theorem IsSmoothVertex.eventually_forall_mem_facetPolyhedron [Finite ι] (hi : IsIntegralLattice i)
     {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v) (hvP : v ∈ facetPolyhedron i u c)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) :
@@ -348,10 +362,11 @@ theorem IsSmoothVertex.eventually_forall_mem_facetPolyhedron [Finite ι] (hi : I
   · exact hxs k hk
   · exact (lt_apply_of_sum_le hx hε hxs hxε hk).le
 
-/-- **Slack near a smooth vertex.** Let `v` be a smooth vertex of the polyhedron
-`Δ = {x | c j ≤ ⟨x, u j⟩}` in an integral lattice, at which the facets indexed by `s` meet. Then for
-every sufficiently small `ε`, the constraints inactive at `v` stay inactive on the simplex
-`{y j ≥ 0, ∑ j, y j ≤ ε}` in the coordinates `y j = ⟨x, u j⟩ - c j`, `j ∈ s`, relative to `v`. -/
+/-- *Slack near a smooth vertex.* Let {lean}`v` be a smooth vertex of the polyhedron
+$`\Delta = \{x \mid c j \le \langle x, u j\rangle\}` in an integral lattice, at which the facets
+indexed by {lean}`s` meet. Then for every sufficiently small $`\varepsilon`, the constraints
+inactive at {lean}`v` stay inactive on the simplex $`\{y j \ge 0, \sum_j y j \le \varepsilon\}` in
+the coordinates $`y j = \langle x, u j\rangle - c j`, $`j \in s`, relative to {lean}`v`. -/
 theorem IsSmoothVertex.eventually_forall_lt_apply [Finite ι] (hi : IsIntegralLattice i)
     {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v) (hvP : v ∈ facetPolyhedron i u c)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) :
@@ -434,8 +449,8 @@ variable [DecidableEq ι] (hw : ∀ j ∈ s, ∀ k ∈ s, w j (i (u k)) = if j =
     ∀ k ∉ s, c k < x (i (u k)))
 include hw hε
 
-/-- At a vertex of the chopped polytope on the new facet, exactly one of the coordinates relative
-to the corner is nonzero, and the active constraints are the new facet and the old facets in `s`
+/-- At a vertex of the chopped polytope on the new facet, exactly one of the coordinates relative to
+the corner is nonzero, and the active constraints are the new facet and the old facets in {lean}`s`
 other than that coordinate's. -/
 private theorem exists_activeSet_cornerChop_eq_image
     (hx' : x ∈ (facetPolyhedron i (cornerChopNormal u s) (cornerChopSupport c s ε)).extremePoints ℝ)
@@ -525,7 +540,7 @@ variable (hx : ∀ x : StrongDual ℝ V, x = v + ∑ j ∈ s, (x (i (u j)) - c j
 include hx
 
 /-- A vertex of the polyhedron other than the corner lies beyond the small simplex at the corner:
-its coordinates relative to the corner sum to more than `ε`. -/
+its coordinates relative to the corner sum to more than {lean}`ε`. -/
 private theorem lt_sum_sub_of_mem_extremePoints {y : StrongDual ℝ V}
     (hy : y ∈ (facetPolyhedron i u c).extremePoints ℝ) (hyv : y ≠ v) :
     ε < ∑ j ∈ s, (y (i (u j)) - c j) := by
@@ -550,7 +565,8 @@ end Vertices
 
 /-! ### Corner chops of Delzant polytopes -/
 
-/-- A point with the coordinates `ε / #s` relative to the corner lies only on the new facet. -/
+/-- A point with the coordinates $`\varepsilon / \#s` relative to the corner lies only on the new
+facet. -/
 private theorem exists_activeSet_cornerChop_eq_none [DecidableEq ι] {v : StrongDual ℝ V}
     {w : ι → StrongDual ℝ V}
     (hw : ∀ j ∈ s, ∀ k ∈ s, w j (i (u k)) = if j = k then 1 else 0)
@@ -585,18 +601,20 @@ private theorem exists_activeSet_cornerChop_eq_none [DecidableEq ι] {v : Strong
       · rw [hz k hk]; linarith
       · exact (hslack hk).ne'
 
-/-- **Corner chops of a Delzant polytope are Delzant.** Let `Δ` be a Delzant polytope in an
-integral lattice of positive rank, and `v` a vertex of `Δ`, at which the facets indexed by `s`
-meet. Chop the corner `v` off `Δ` at a depth `ε > 0`, by the new facet
-`∑ j ∈ s, (⟨x, u j⟩ - c j) = ε` with inward normal `∑ j ∈ s, u j`, such that
+/-- *Corner chops of a Delzant polytope are Delzant.* Let $`\Delta` be a Delzant polytope in an
+integral lattice of positive rank, and {lean}`v` a vertex of $`\Delta`, at which the facets indexed
+by {lean}`s` meet. Chop the corner {lean}`v` off $`\Delta` at a depth $`\varepsilon > 0`, by the new
+facet $`\sum_{j \in s} (\langle x, u j\rangle - c j) = \varepsilon` with inward normal
+{lean}`∑ j ∈ s, u j`, such that
 
-* the constraints of `Δ` inactive at `v` stay inactive on the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}` in
-  the coordinates `y j = ⟨x, u j⟩ - c j` relative to `v`, and
-* each facet of `Δ` contains a point lying on no other facet whose coordinates sum to more than
-  `ε`.
+* the constraints of $`\Delta` inactive at {lean}`v` stay inactive on the simplex
+  $`\{y j \ge 0, \sum_j y j \le \varepsilon\}` in the coordinates
+  $`y j = \langle x, u j\rangle - c j` relative to {lean}`v`, and
+* each facet of $`\Delta` contains a point lying on no other facet whose coordinates sum to more
+  than {lean}`ε`.
 
 Then the chopped polytope is a Delzant polytope: the polytope of the toric symplectic blowup at
-the fixed point over `v`. -/
+the fixed point over {lean}`v`. -/
 theorem IsDelzant.isDelzant_cornerChop [Finite ι] (hi : IsIntegralLattice i)
     (hΔ : IsDelzant i u c) {v : StrongDual ℝ V} (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) (hV : 0 < Module.finrank ℝ V)
@@ -628,12 +646,13 @@ theorem IsDelzant.isDelzant_cornerChop [Finite ι] (hi : IsIntegralLattice i)
     | none => simpa using hεy.ne'
     | some k => rw [some_mem_activeSet_cornerChop_iff, hyj]; simp
 
-/-- **Small corner chops of a Delzant polytope are Delzant.** Let `Δ` be a Delzant polytope in an
-integral lattice of rank at least two, and `v` a vertex of `Δ`, at which the facets indexed by
-`s` meet. Then for every sufficiently small `ε > 0`, chopping the corner `v` off `Δ` at depth `ε`,
-by the new facet `∑ j ∈ s, (⟨x, u j⟩ - c j) = ε` with inward normal `∑ j ∈ s, u j`, gives a
-Delzant polytope. This is the polytope of the toric symplectic blowup at the fixed point over
-`v`. -/
+/-- *Small corner chops of a Delzant polytope are Delzant.* Let $`\Delta` be a Delzant polytope in
+an integral lattice of rank at least two, and {lean}`v` a vertex of $`\Delta`, at which the facets
+indexed by {lean}`s` meet. Then for every sufficiently small $`\varepsilon > 0`, chopping the corner
+{lean}`v` off $`\Delta` at depth $`\varepsilon`, by the new facet
+$`\sum_{j \in s} (\langle x, u j\rangle - c j) = \varepsilon` with inward normal
+{lean}`∑ j ∈ s, u j`, gives a Delzant polytope. This is the polytope of the toric symplectic blowup
+at the fixed point over {lean}`v`. -/
 theorem IsDelzant.eventually_isDelzant_cornerChop [Finite ι] (hi : IsIntegralLattice i)
     (hΔ : IsDelzant i u c) {v : StrongDual ℝ V} (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) (hV : 2 ≤ Module.finrank ℝ V) :
@@ -660,12 +679,14 @@ theorem IsDelzant.eventually_isDelzant_cornerChop [Finite ι] (hi : IsIntegralLa
 
 /-! ### The vertices of a corner chop -/
 
-/-- **The vertices of a corner chop.** Let `v` be a smooth vertex of `Δ` in an integral lattice, at
-which the facets indexed by `s` meet, and chop the corner `v` off `Δ` at a depth `ε > 0` for which
-the constraints of `Δ` inactive at `v` stay inactive on the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}` in the
-coordinates `y j = ⟨x, u j⟩ - c j` relative to `v`. The vertices of the chopped polytope are the
-vertices of `Δ` other than `v`, together with the points at depth `ε` on the edges of `Δ` from `v`:
-the points at which one coordinate `y j₀` is `ε` and the others vanish. -/
+/-- *The vertices of a corner chop.* Let {lean}`v` be a smooth vertex of $`\Delta` in an integral
+lattice, at which the facets indexed by {lean}`s` meet, and chop the corner {lean}`v` off $`\Delta`
+at a depth $`\varepsilon > 0` for which the constraints of $`\Delta` inactive at {lean}`v` stay
+inactive on the simplex $`\{y j \ge 0, \sum_j y j \le \varepsilon\}` in the coordinates
+$`y j = \langle x, u j\rangle - c j` relative to {lean}`v`. The vertices of the chopped polytope are
+the vertices of $`\Delta` other than {lean}`v`, together with the points at depth {lean}`ε` on the
+edges of $`\Delta` from {lean}`v`: the points at which one coordinate $`y j_0` is {lean}`ε` and the
+others vanish. -/
 theorem IsSmoothVertex.mem_extremePoints_facetPolyhedron_cornerChop_iff [Finite ι]
     (hi : IsIntegralLattice i)
     {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v)
@@ -722,11 +743,12 @@ theorem IsSmoothVertex.mem_extremePoints_facetPolyhedron_cornerChop_iff [Finite 
         rwa [Finset.sum_eq_single_of_mem j hj fun k hk hkj ↦ hrest k hk hkj] at h0
       · exact hrest j hj h
 
-/-- **A new vertex of a corner chop.** Let `v` be a smooth vertex of `Δ` in an integral lattice, at
-which the facets indexed by `s` meet, and chop the corner `v` off `Δ` at a depth `ε > 0` for which
-the constraints of `Δ` inactive at `v` stay inactive on the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}`. For
-`j₀ ∈ s`, the point at depth `ε` on the edge from `v` along which `j₀` becomes inactive is a vertex
-of the chop, lying exactly on the new facet and on the facets of `s` other than `j₀`. -/
+/-- *A new vertex of a corner chop.* Let {lean}`v` be a smooth vertex of $`\Delta` in an integral
+lattice, at which the facets indexed by {lean}`s` meet, and chop the corner {lean}`v` off $`\Delta`
+at a depth $`\varepsilon > 0` for which the constraints of $`\Delta` inactive at {lean}`v` stay
+inactive on the simplex $`\{y j \ge 0, \sum_j y j \le \varepsilon\}`. For $`j_0 \in s`, the point at
+depth {lean}`ε` on the edge from {lean}`v` along which {lean}`j₀` becomes inactive is a vertex of
+the chop, lying exactly on the new facet and on the facets of {lean}`s` other than {lean}`j₀`. -/
 theorem IsSmoothVertex.exists_mem_extremePoints_cornerChop_activeSet_eq [Finite ι]
     [DecidableEq ι] (hi : IsIntegralLattice i) {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) (hε0 : 0 < ε)
@@ -759,12 +781,15 @@ theorem IsSmoothVertex.exists_mem_extremePoints_cornerChop_activeSet_eq [Finite 
       · simp [hx l hl, hlj, hl]
     · simp [hl, (hoff l hl).ne']
 
-/-- **The far end of an edge from the corner is a vertex of the chop.** Let `v` be a vertex of a
-Delzant polytope `Δ` in an integral lattice, at which the facets indexed by `s` meet, and chop the
-corner `v` off `Δ` at a depth `ε > 0` for which the constraints of `Δ` inactive at `v` stay inactive
-on the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}`. For `j₀ ∈ s`, the far end of the edge leaving `v` off the
-facet `j₀` is a vertex of `Δ` and of the chop. The facets of `Δ` through it are those through `v`
-with `j₀` exchanged for a facet `j'` off the corner, and the new facet does not pass through it. -/
+/-- *The far end of an edge from the corner is a vertex of the chop.* Let {lean}`v` be a vertex of a
+Delzant polytope $`\Delta` in an integral lattice, at which the facets indexed by {lean}`s` meet,
+and chop the corner {lean}`v` off $`\Delta` at a depth $`\varepsilon > 0` for which the constraints
+of $`\Delta` inactive at {lean}`v` stay inactive on the simplex
+$`\{y j \ge 0, \sum_j y j \le \varepsilon\}`. For $`j_0 \in s`, the far end of the edge leaving
+{lean}`v` off the facet {lean}`j₀` is a vertex of $`\Delta` and of the chop. The facets of $`\Delta`
+through it are those through {lean}`v` with {lean}`j₀` exchanged for a facet $`j'` off the corner,
+and the new facet does not pass through it.
+-/
 theorem IsDelzant.exists_edgeEnd_mem_extremePoints_cornerChop [Finite ι] [DecidableEq ι]
     (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i) {v : StrongDual ℝ V}
     (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
@@ -796,12 +821,13 @@ theorem IsDelzant.exists_edgeEnd_mem_extremePoints_cornerChop [Finite ι] [Decid
   · rw [some_mem_activeSet_cornerChop_iff, hyA]
     simp
 
-/-- **A corner chop has `n - 1` more vertices**, in dimension `n`. Let `v` be a smooth vertex of
-the polytope `Δ` in an integral lattice, at which the facets indexed by `s` meet, and chop the
-corner `v` off `Δ` at a depth `ε > 0` for which the constraints of `Δ` inactive at `v` stay
-inactive on the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}` in the coordinates `y j = ⟨x, u j⟩ - c j`
-relative to `v`. The chop replaces the vertex `v` by the `n` points at depth `ε` on the edges from
-`v`. -/
+/-- *A corner chop has $`n - 1` more vertices*, in dimension $`n`. Let {lean}`v` be a smooth vertex
+of the polytope $`\Delta` in an integral lattice, at which the facets indexed by {lean}`s` meet, and
+chop the corner {lean}`v` off $`\Delta` at a depth $`\varepsilon > 0` for which the constraints of
+$`\Delta` inactive at {lean}`v` stay inactive on the simplex
+$`\{y j \ge 0, \sum_j y j \le \varepsilon\}` in the coordinates $`y j = \langle x, u j\rangle - c j`
+relative to {lean}`v`. The chop replaces the vertex {lean}`v` by the $`n` points at depth {lean}`ε`
+on the edges from {lean}`v`. -/
 theorem IsSmoothVertex.ncard_extremePoints_facetPolyhedron_cornerChop [Finite ι]
     (hi : IsIntegralLattice i)
     {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v)
@@ -850,9 +876,10 @@ theorem IsSmoothVertex.ncard_extremePoints_facetPolyhedron_cornerChop [Finite ι
     hinj.ncard_image, ncard_coe_finset, add_right_comm, ncard_sdiff_singleton_add_one hvΔ hfin,
     hcard]
 
-/-- **A small corner chop has `n - 1` more vertices**, in dimension `n`. Let `v` be a smooth vertex
-of the polytope `Δ` in an integral lattice. For every sufficiently small depth `ε > 0`, chopping the
-corner `v` off `Δ` replaces the vertex `v` by `n` new vertices, one on each edge from `v`. -/
+/-- *A small corner chop has $`n - 1` more vertices*, in dimension $`n`. Let {lean}`v` be a smooth
+vertex of the polytope $`\Delta` in an integral lattice. For every sufficiently small depth
+$`\varepsilon > 0`, chopping the corner {lean}`v` off $`\Delta` replaces the vertex {lean}`v` by
+$`n` new vertices, one on each edge from {lean}`v`. -/
 theorem IsSmoothVertex.eventually_ncard_extremePoints_facetPolyhedron_cornerChop [Finite ι]
     (hi : IsIntegralLattice i) {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v)
     (hvΔ : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
@@ -870,8 +897,8 @@ section Simplex
 
 variable {n : ℕ} {a : ℝ}
 
-/-- Up to the depth `a`, the slanted facet of the simplex of size `a` stays inactive on the
-simplex `{0 ≤ x(eₖ), ∑ k, x(eₖ) ≤ ε}` at the corner `0`. -/
+/-- Up to the depth {lean}`a`, the slanted facet of the simplex of size {lean}`a` stays inactive on
+the simplex $`\{0 \le x(e_k), \sum_k x(e_k) \le \varepsilon\}` at the corner $`0`. -/
 theorem lt_apply_simplex_of_sum_le {ε : ℝ} (hεa : ε < a) (x : StrongDual ℝ (Fin n → ℝ))
     (hxs : ∀ j ∈ (Finset.univ.map .some : Finset (Option (Fin n))),
       simplexSupport a j ≤ x ((Int.castAddHom ℝ).compLeft (Fin n) (simplexNormal (Fin n) j)))
@@ -892,8 +919,9 @@ theorem lt_apply_simplex_of_sum_le {ε : ℝ} (hεa : ε < a) (x : StrongDual �
   have hxε' : ∑ k, x (Pi.single k 1) ≤ ε := by simpa [Finset.sum_map] using hxε
   linarith [none_mem_activeSet_simplex_iff.1 hnone]
 
-/-- Up to the depth `a`, each facet of the simplex of size `a` in `ℝⁿ`, `n ≥ 2`, contains a point
-lying on no other facet whose coordinates sum to more than `ε`. -/
+/-- Up to the depth {lean}`a`, each facet of the simplex of size {lean}`a` in $`\mathbb{R}^n`,
+$`n \ge 2`, contains a point lying on no other facet whose coordinates sum to more than {lean}`ε`.
+-/
 private theorem exists_activeSet_simplex_eq_singleton (hn : 2 ≤ n) {ε : ℝ} (hε : 0 < ε)
     (hεa : ε < a) (o : Option (Fin n)) :
     ∃ y ∈ facetPolyhedron ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
@@ -931,12 +959,15 @@ private theorem exists_activeSet_simplex_eq_singleton (hn : 2 ≤ n) {ε : ℝ} 
       (b := (a + ε) / (2 * (n - 1))) (by positivity) k (by rw [hsum]; linarith)
     exact ⟨y, hyP, hy, by rw [hy', hsum]; linarith⟩
 
-/-- **The blown-up projective space is Delzant at every depth.** For `n ≥ 2` and `0 < ε < a`,
-chopping the corner `0` off the standard simplex of size `a` in `ℝⁿ` at depth `ε` gives the
-Delzant polytope `{0 ≤ x(eₖ) for every k, ε ≤ ∑ k, x(eₖ) ≤ a}`, the moment polytope of `ℂPⁿ`
-blown up at a fixed point. For `n = 1` the chop is the interval `[ε, a]` with the redundant facet
-`x(e₁) ≥ 0`, so it is not Delzant. For `n = 2`, chopping the vertex `(0, a)` instead gives a
-Hirzebruch trapezoid (`TauCeti.Toric.isDelzant_cornerChop_simplex`). -/
+/-- *The blown-up projective space is Delzant at every depth.* For $`n \ge 2` and
+$`0 < \varepsilon < a`, chopping the corner $`0` off the standard simplex of size {lean}`a` in
+$`\mathbb{R}^n` at depth {lean}`ε` gives the Delzant polytope
+$`\{0 \le x(e_k) \text{ for every } k, \varepsilon \le \sum_k x(e_k) \le a\}`, the moment polytope
+of $`\mathbb{CP}^n` blown up at a fixed point. For $`n = 1` the chop is the interval
+$`[\varepsilon, a]` with the redundant facet $`x(e_1) \ge 0`, so it is not Delzant. For $`n = 2`,
+chopping the vertex $`(0, a)` instead gives a Hirzebruch trapezoid
+({name (scope := "TauCeti.Geometry.Toric.Delzant.Hirzebruch")}`TauCeti.Toric.isDelzant_cornerChop_simplex`).
+-/
 theorem isDelzant_simplex_cornerChop (hn : 2 ≤ n) {ε : ℝ} (hε : 0 < ε) (hεa : ε < a) :
     IsDelzant ((Int.castAddHom ℝ).compLeft (Fin n))
       (cornerChopNormal (simplexNormal (Fin n)) (Finset.univ.map .some))
@@ -948,9 +979,10 @@ theorem isDelzant_simplex_cornerChop (hn : 2 ≤ n) {ε : ℝ} (hε : 0 < ε) (h
     (coe_map_some_eq_activeSet_simplex_zero ha.ne') (by rw [Module.finrank_fin_fun]; omega) hε
     (lt_apply_simplex_of_sum_le hεa) (exists_activeSet_simplex_eq_singleton hn hε hεa)
 
-/-- **The blown-up projective space has `2 n` vertices.** For `n ≥ 1` and `0 < ε < a`, chopping
-the corner `0` off the standard simplex of size `a` in `ℝⁿ` at depth `ε` replaces that vertex by the
-`n` vertices `ε eₖ*`, which leaves the `n` vertices `a eₖ*` and these. -/
+/-- *The blown-up projective space has $`2 n` vertices.* For $`n \ge 1` and $`0 < \varepsilon < a`,
+chopping the corner $`0` off the standard simplex of size {lean}`a` in $`\mathbb{R}^n` at depth
+{lean}`ε` replaces that vertex by the {lean}`n` vertices $`\varepsilon e_k^*`, which leaves the
+{lean}`n` vertices $`a e_k^*` and these. -/
 theorem ncard_extremePoints_facetPolyhedron_simplex_cornerChop [NeZero n] {ε : ℝ} (hε : 0 < ε)
     (hεa : ε < a) :
     ((facetPolyhedron ((Int.castAddHom ℝ).compLeft (Fin n))

@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toric maps of analytic realizations are holomorphic
 
-A morphism of regular fans `f : FanHom Φ Ψ` induces the continuous map
-`TauCeti.Toric.FanHom.analyticMap` between their analytic realizations. This file proves that it is
-holomorphic for the complex manifold structures of the two realizations.
+A morphism of regular fans $`f`, a {name}`TauCeti.Toric.FanHom` from $`\Phi` to $`\Psi`, induces the
+continuous map {name}`TauCeti.Toric.FanHom.analyticMap` between their analytic realizations. This
+file proves that it is holomorphic for the complex manifold structures of the two realizations.
 
-Holomorphy is local. On the chart of a cone `σ` of `Φ`, the glued map is the pullback of complex
-points along the map of dual semigroups into the chart of the least target cone `υ`, followed by the
-inclusion of that chart. For extending bases of `σ` and `υ`, the inclusion of the chart of `σ` is a
-biholomorphism onto its open image, the pullback is holomorphic because it carries monomials to
-monomials, and the inclusion of the chart of `υ` is holomorphic.
+Holomorphy is local. On the chart of a cone $`\sigma` of $`\Phi`, the glued map is the pullback of
+complex points along the map of dual semigroups into the chart of the least target cone $`\upsilon`,
+followed by the inclusion of that chart. For extending bases of $`\sigma` and $`\upsilon`, the
+inclusion of the chart of $`\sigma` is a biholomorphism onto its open image, the pullback is
+holomorphic because it carries monomials to monomials, and the inclusion of the chart of $`\upsilon`
+is holomorphic.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanHom.contMDiff_analyticMap`: the map of analytic realizations induced by a
-  morphism of regular fans is holomorphic.
+* {forward}`TauCeti.Toric.FanHom.contMDiff_analyticMap`: the map of analytic realizations induced by
+  a morphism of regular fans is holomorphic.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section
@@ -46,8 +50,8 @@ variable {N N' V V' : Type u} [AddCommGroup N] [AddCommGroup N'] [AddCommGroup V
   {Ψ : Fan i'} (f : FanHom Φ Ψ) (hΦ : Φ.IsRegular) (hΨ : Ψ.IsRegular)
 
 /-- The map between the analytic realizations of two regular fans induced by a fan morphism is
-holomorphic, for their complex manifold structures modelled on `ℂ ^ n` and `ℂ ^ n'`, where `n` and
-`n'` are the ranks of the two lattices. -/
+holomorphic, for their complex manifold structures modelled on $`\mathbb{C}^n` and
+$`\mathbb{C}^{n'}`, where {lean}`n` and $`n'` are the ranks of the two lattices. -/
 theorem contMDiff_analyticMap (n : ℕ∞ω) :
     letI := Φ.analyticChartedSpace hΦ
     letI := Ψ.analyticChartedSpace hΨ

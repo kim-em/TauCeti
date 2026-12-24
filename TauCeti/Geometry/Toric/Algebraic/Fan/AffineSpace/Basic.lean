@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.Fan.ProjectiveSpace.Coordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fan of affine space
 
-Let `b` be an integral basis of the lattice `N`, indexed by a finite type `ι` of size `n`. The
-fan of `n`-dimensional affine space consists of the faces of the positive orthant, the cone
-spanned by the basis vectors `b j`. This orthant is the maximal cone of the fan of projective
-space omitting the extra ray `-∑ j, b j`, so the fan of affine space is the open subfan of the
+Let $`b` be an integral basis of the lattice $`N`, indexed by a finite type $`\iota` of size $`n`.
+The fan of $`n`-dimensional affine space consists of the faces of the positive orthant, the cone
+spanned by the basis vectors $`b(j)`. This orthant is the maximal cone of the fan of projective
+space omitting the extra ray $`-\sum_j b(j)`, so the fan of affine space is the open subfan of the
 projective-space fan formed by the faces of that cone. Classically, its toric variety is the
-standard affine chart of projective space on which the extra homogeneous coordinate does not
-vanish. Using the projective-space cone, rather than a second copy of the orthant, lets the
-dual-semigroup coordinates and complex-point charts of projective space apply to it unchanged.
+standard affine chart of projective space on which the extra homogeneous coordinate does not vanish.
+Using the projective-space cone, rather than a second copy of the orthant, lets the dual-semigroup
+coordinates and complex-point charts of projective space apply to it unchanged.
 
-The fan of affine space is regular. It is complete exactly when `ι` is empty: otherwise the
-character `b.coord j` is nonnegative on the orthant but negative at `-b j`.
+The fan of affine space is regular. It is complete exactly when $`\iota` is empty: otherwise the
+character {name}`Module.Basis.coord` of $`b` at $`j` is nonnegative on the orthant but negative at
+$`-b(j)`.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.affineSpace`: the fan of affine space.
-* `TauCeti.Toric.Fan.affineSpaceMaximalCone`: its maximal cone, the positive orthant.
-* `TauCeti.Toric.Fan.isRegular_affineSpace`: it is regular.
-* `TauCeti.Toric.Fan.affineSpace_eq_subfan`: it is the open subfan of the fan of projective
+* {forward}`TauCeti.Toric.Fan.affineSpace`: the fan of affine space.
+* {forward}`TauCeti.Toric.Fan.affineSpaceMaximalCone`: its maximal cone, the positive orthant.
+* {forward}`TauCeti.Toric.Fan.isRegular_affineSpace`: it is regular.
+* {forward}`TauCeti.Toric.Fan.affineSpace_eq_subfan`: it is the open subfan of the fan of projective
   space formed by the faces of the maximal cone omitting the extra ray.
-* `TauCeti.Toric.Fan.isComplete_affineSpace_iff`: it is complete exactly in rank zero.
+* {forward}`TauCeti.Toric.Fan.isComplete_affineSpace_iff`: it is complete exactly in rank zero.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.1 and 1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.1 and 1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section
@@ -46,9 +50,9 @@ namespace TauCeti.Toric.Fan
 variable {N V ι : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   [Fintype ι] (b : Module.Basis ι ℤ N) {i : N →+ V}
 
-/-- The fan of affine space attached to an integral basis `b`: the faces of the positive orthant
-spanned by `b`. The orthant is represented as the maximal cone of the fan of projective space
-omitting the extra ray, see `projectiveSpaceCone_compl_none`. -/
+/-- The fan of affine space attached to an integral basis {lean}`b`: the faces of the positive
+orthant spanned by {lean}`b`. The orthant is represented as the maximal cone of the fan of
+projective space omitting the extra ray, see {name}`projectiveSpaceCone_compl_none`. -/
 noncomputable abbrev affineSpace (hi : IsIntegralLattice i) : Fan i :=
   ofCone hi (isRegularCone_projectiveSpaceCone b hi (S := {none}ᶜ) (by simp)).toIsToricCone
 
@@ -71,7 +75,7 @@ theorem support_affineSpace (hi : IsIntegralLattice i) :
 theorem isRegular_affineSpace (hi : IsIntegralLattice i) : (affineSpace b hi).IsRegular :=
   isRegular_ofCone hi (isRegularCone_projectiveSpaceCone b hi (by simp))
 
-/-- Each coordinate character `b.coord j` is nonnegative on every cone of the fan of affine
+/-- Each coordinate character {lean}`b.coord j` is nonnegative on every cone of the fan of affine
 space, so it defines a monomial function on its toric variety. -/
 theorem coord_mem_dualSemigroup_affineSpace (hi : IsIntegralLattice i) (j : ι)
     (σ : (affineSpace b hi).cones) :

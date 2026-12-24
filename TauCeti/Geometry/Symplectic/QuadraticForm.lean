@@ -7,32 +7,36 @@ module
 
 public import TauCeti.Geometry.Symplectic.Finrank
 public import TauCeti.LinearAlgebra.TotallyReal.QuadraticForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic forms and almost complex structures
 
-Let `Q` be a real quadratic form and `J` an almost complex structure. If
-`Q(v) + Q(Jv)` is positive for every nonzero `v`, then every subspace on which `Q` is nonpositive
-is totally real. It therefore has dimension at most the complex dimension determined by
-`J`. Applying this to the maximal negative-definite subspace provided by Mathlib's
-`QuadraticForm.exists_finrank_eq_sigNeg_and_negDef` bounds the negative index of inertia of `Q`.
+Let $`Q` be a real quadratic form and $`J` an almost complex structure. If $`Q(v) + Q(Jv)` is
+positive for every nonzero $`v`, then every subspace on which $`Q` is nonpositive is totally real.
+It therefore has dimension at most the complex dimension determined by $`J`. Applying this to the
+maximal negative-definite subspace provided by Mathlib's
+{name (scope := "Mathlib.LinearAlgebra.QuadraticForm.Signature")}`QuadraticForm.exists_finrank_eq_sigNeg_and_negDef`
+bounds the negative index of inertia of $`Q`.
 
 This is the linear-algebraic index estimate behind the Morse-theoretic consequence of strict Levi
-positivity. No compatibility between `J` and an inner product is required. The totally-real
+positivity. No compatibility between $`J` and an inner product is required. The totally-real
 criterion and the half-dimension bounds for an arbitrary linear endomorphism are in
-`TauCeti.LinearAlgebra.TotallyReal.QuadraticForm`.
+{module}`TauCeti.LinearAlgebra.TotallyReal.QuadraticForm`.
 
 ## Main declarations
 
-* `QuadraticForm.finrank_le_complexFinrank_of_add_comp_posDef`: every such nonpositive subspace has
-  at most the complex dimension of the ambient space.
-* `QuadraticForm.sigNeg_le_complexFinrank_of_add_comp_posDef`: the negative index of inertia has
-  the same bound.
+* {forward}`QuadraticForm.finrank_le_complexFinrank_of_add_comp_posDef`: every such nonpositive
+  subspace has at most the complex dimension of the ambient space.
+* {forward}`QuadraticForm.sigNeg_le_complexFinrank_of_add_comp_posDef`: the negative index of
+  inertia has the same bound.
 
 ## References
 
-* J. Milnor, *Morse Theory*, Princeton University Press, 1963, Section 7.
-* R. Hain, *Notes on the Morse theory of complex manifolds*, Section 2.
+* J. Milnor, _Morse Theory_, Princeton University Press, 1963, Section 7.
+* R. Hain, _Notes on the Morse theory of complex manifolds_, Section 2.
 -/
 
 public section
@@ -49,8 +53,8 @@ section FiniteDimensional
 
 variable [FiniteDimensional ℝ E] (J : TauCeti.AlmostComplexStructure E)
 
-/-- Every subspace on which `Q` is nonpositive has dimension at most the complex dimension defined
-by `J` when `Q(v) + Q(Jv)` is positive away from zero. -/
+/-- Every subspace on which {lean}`Q` is nonpositive has dimension at most the complex dimension
+defined by {lean}`J` when $`Q(v) + Q(Jv)` is positive away from zero. -/
 theorem finrank_le_complexFinrank_of_add_comp_posDef
     (hQJ : (Q + Q.comp J.toLinearMap).PosDef)
     (hW : ∀ v ∈ W, Q v ≤ 0) :
@@ -60,8 +64,8 @@ theorem finrank_le_complexFinrank_of_add_comp_posDef
   omega
 
 omit [FiniteDimensional ℝ E] in
-/-- If `Q(v) + Q(Jv)` is positive for every nonzero `v`, then the negative index of inertia of
-`Q` is at most the complex dimension defined by `J`. -/
+/-- If $`Q(v) + Q(Jv)` is positive for every nonzero $`v`, then the negative index of inertia of
+{lean}`Q` is at most the complex dimension defined by {lean}`J`. -/
 theorem sigNeg_le_complexFinrank_of_add_comp_posDef
     (hQJ : (Q + Q.comp J.toLinearMap).PosDef) :
     sigNeg Q ≤ J.complexFinrank := by

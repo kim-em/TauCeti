@@ -10,49 +10,58 @@ public import TauCeti.Geometry.Convex.Cone.Face.Finite
 public import TauCeti.Geometry.Toric.Algebraic.Cone.RationalDuality
 public import TauCeti.Geometry.Toric.Arithmetic.Fan
 public import Mathlib.Topology.Algebra.Module.FiniteDimension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Common refinements of arithmetic cone systems
 
-Toroidal compactifications attached to two cone systems, or to the source and target of a Hecke
-or level-changing map, are compared through a common refinement. Let `Φ` be an arithmetic cone
-system for the lattice `i : N →+ V`, the group `Γ`, the positivity cone `C` and its rational
-closure `Cstar`, and let `Ψ` be one for `i' : N' →+ V'`, `Γ'`, `C'` and `Cstar'`. Let
-`g : V →ₗ[ℝ] V'` be a real-linear map such that
+Toroidal compactifications attached to two cone systems, or to the source and target of a Hecke or
+level-changing map, are compared through a common refinement. Let $`\Phi` be an arithmetic cone
+system for the lattice $`i` from $`N` to $`V` (an additive map), the group $`\Gamma`, the positivity
+cone $`C` and its rational closure $`\operatorname{Cstar}`, and let $`\Psi` be one for $`i'` from
+$`N'` to $`V'` (an additive map), $`\Gamma'`, $`C'` and $`\operatorname{Cstar}'`. Let $`g` from $`V`
+to $`V'` be a real-linear map such that
 
-* `g` carries lattice points to lattice points (`g ∘ i = i' ∘ f` for an additive `f : N →+ N'`);
-* `g` carries the open positivity cone `C` into `C'`;
-* `g` is equivariant: for each `γ ∈ Γ` there is `γ' ∈ Γ'` with `g ∘ γ = γ' ∘ g`;
-* (finite relative overlap) for each cone `σ` of `Φ`, the intersections `σ ⊓ g⁻¹(τ)` with the
-  cones `τ` of `Ψ` take only finitely many values.
+* $`g` carries lattice points to lattice points ($`g \circ i = i' \circ f` for an additive
+  map $`f` from $`N` to $`N'`);
+* $`g` carries the open positivity cone $`C` into $`C'`;
+* $`g` is equivariant: for each $`\gamma \in \Gamma` there is $`\gamma' \in \Gamma'` with
+  $`g \circ \gamma = \gamma' \circ g`;
+* (finite relative overlap) for each cone $`\sigma` of $`\Phi`, the intersections
+  $`\sigma \sqcap g^{-1}(\tau)` with the cones $`\tau` of $`\Psi` take only finitely many values.
 
-Then the cones `σ ⊓ g⁻¹(τ)`, for `σ ∈ Φ` and `τ ∈ Ψ`, form an arithmetic cone system for `Γ`,
-`TauCeti.Toric.ArithmeticFan.commonRefinement`. It is closed under faces because every face of
-`σ ⊓ g⁻¹(τ)` is `σ' ⊓ g⁻¹(τ')` for faces `σ'` of `σ` and `τ'` of `τ`
-(`PointedCone.IsFaceOf.exists_inf_comap_eq`), and it has finitely many `Γ`-orbits because each
-orbit meets one of the finitely many intersections with an orbit representative of `Φ`. A finite
-family of maps is handled by refining repeatedly.
+Then the cones $`\sigma \sqcap g^{-1}(\tau)`, for $`\sigma \in \Phi` and $`\tau \in \Psi`, form an
+arithmetic cone system for $`\Gamma`, {forward}`TauCeti.Toric.ArithmeticFan.commonRefinement`. It is
+closed under faces because every face of $`\sigma \sqcap g^{-1}(\tau)` is
+$`\sigma' \sqcap g^{-1}(\tau')` for faces $`\sigma'` of $`\sigma` and $`\tau'` of $`\tau`
+({name}`PointedCone.IsFaceOf.exists_inf_comap_eq`), and it has finitely many $`\Gamma`-orbits
+because each orbit meets one of the finitely many intersections with an orbit representative of
+$`\Phi`. A finite family of maps is handled by refining repeatedly.
 
-Orbit finiteness of the refinement is where the finite-overlap hypothesis enters: local
-finiteness of `Ψ` bounds only the cones meeting a compact subset of the open cone `C'`, and says
-nothing about the cones of `Φ` in the boundary `Cstar \ C`. For `g` the identity and `Ψ = Φ` the
-hypothesis holds automatically (`TauCeti.Toric.ArithmeticFan.finite_setOf_inf_comap_id`), and the
-refinement is `Φ` itself (`TauCeti.Toric.ArithmeticFan.commonRefinement_self`).
+Orbit finiteness of the refinement is where the finite-overlap hypothesis enters: local finiteness
+of $`\Psi` bounds only the cones meeting a compact subset of the open cone $`C'`, and says nothing
+about the cones of $`\Phi` in the boundary $`\operatorname{Cstar} \setminus C`. For $`g` the
+identity and $`\Psi = \Phi` the hypothesis holds automatically
+({forward}`TauCeti.Toric.ArithmeticFan.finite_setOf_inf_comap_id`), and the refinement is $`\Phi`
+itself ({forward}`TauCeti.Toric.ArithmeticFan.commonRefinement_self`).
 
 ## Main declarations
 
-* `TauCeti.Toric.ArithmeticFan.commonRefinement`: the common refinement.
-* `TauCeti.Toric.ArithmeticFan.exists_mem_commonRefinement_le_iff`: a cone lies in a cone of the
-  common refinement exactly when it lies in a cone of `Φ` and in the preimage of a cone of `Ψ`.
-  Thus each cone of the refinement lies in a cone of each input, and every system with this
-  property refines the common refinement: it is the coarsest common refinement.
-* `TauCeti.Toric.ArithmeticFan.support_commonRefinement`: the support is
-  `Φ.support ∩ g⁻¹(Ψ.support)`, so the refinement of complete systems along a map carrying
-  `Cstar` into `Cstar'` is complete (`TauCeti.Toric.ArithmeticFan.isComplete_commonRefinement`).
+* {forward}`TauCeti.Toric.ArithmeticFan.commonRefinement`: the common refinement.
+* {forward}`TauCeti.Toric.ArithmeticFan.exists_mem_commonRefinement_le_iff`: a cone lies in a cone
+  of the common refinement exactly when it lies in a cone of $`\Phi` and in the preimage of a cone
+  of $`\Psi`. Thus each cone of the refinement lies in a cone of each input, and every system with
+  this property refines the common refinement: it is the coarsest common refinement.
+* {forward}`TauCeti.Toric.ArithmeticFan.support_commonRefinement`: the support is
+  $`\operatorname{support}(\Phi) \cap g^{-1}(\operatorname{support}(\Psi))`, so the refinement of
+  complete systems along a map carrying $`\operatorname{Cstar}` into $`\operatorname{Cstar}'` is
+  complete ({forward}`TauCeti.Toric.ArithmeticFan.isComplete_commonRefinement`).
 
 ## References
 
-* R. Pink, *Arithmetical compactification of mixed Shimura varieties*, Bonner Math. Schriften
+* R. Pink, _Arithmetical compactification of mixed Shimura varieties_, Bonner Math. Schriften
   209 (1990), §§6.4–6.6 and 9.22–9.23.
 * A. Ash, D. Mumford, M. Rapoport and Y.-S. Tai, *Smooth compactifications of locally symmetric
   varieties*, Chapter II.
@@ -75,10 +84,11 @@ variable {f : N →+ N'} (g : V →ₗ[ℝ] V') (hfg : ∀ n, g (i n) = i' (f n)
   (hC : Set.MapsTo g C C') (hΓ : ∀ γ ∈ Γ, ∃ γ' ∈ Γ', ∀ x, g (γ x) = γ' (g x))
   (hfin : ∀ σ ∈ Φ.cones, {ρ | ∃ τ ∈ Ψ.cones, σ ⊓ τ.comap g = ρ}.Finite)
 
-/-- The *common refinement* of the arithmetic cone systems `Φ` and `Ψ` along an equivariant
-lattice map `g` carrying the positivity cone `C` into `C'`, with finite relative overlap. Its
-cones are the intersections `σ ⊓ g⁻¹(τ)` of a cone `σ` of `Φ` with the preimage of a cone `τ`
-of `Ψ`; it is an arithmetic cone system for the source data `Γ`, `C` and `Cstar`. -/
+/-- The _common refinement_ of the arithmetic cone systems {lean}`Φ` and {lean}`Ψ` along an
+equivariant lattice map {lean}`g` carrying the positivity cone {lean}`C` into {lean}`C'`, with
+finite relative overlap. Its cones are the intersections $`\sigma \sqcap g^{-1}(\tau)` of a cone
+$`\sigma` of {lean}`Φ` with the preimage of a cone $`\tau` of {lean}`Ψ`; it is an arithmetic cone
+system for the source data {lean}`Γ`, {lean}`C` and {lean}`Cstar`. -/
 def commonRefinement : ArithmeticFan i Γ C Cstar where
   lattice := Φ.lattice
   cones := {ρ | ∃ σ ∈ Φ.cones, ∃ τ ∈ Ψ.cones, σ ⊓ τ.comap g = ρ}
@@ -132,25 +142,25 @@ def commonRefinement : ArithmeticFan i Γ C Cstar where
 
 variable {Φ Ψ g}
 
-/-- A cone belongs to the common refinement exactly when it is the intersection of a cone of `Φ`
-with the preimage of a cone of `Ψ`. -/
+/-- A cone belongs to the common refinement exactly when it is the intersection of a cone of
+{lean}`Φ` with the preimage of a cone of {lean}`Ψ`. -/
 @[simp]
 theorem mem_commonRefinement_cones {ρ : PointedCone ℝ V} :
     ρ ∈ (Φ.commonRefinement Ψ g hfg hC hΓ hfin).cones ↔
       ∃ σ ∈ Φ.cones, ∃ τ ∈ Ψ.cones, σ ⊓ τ.comap g = ρ :=
   Iff.rfl
 
-/-- The intersection of a cone of `Φ` with the preimage of a cone of `Ψ` is a cone of the common
-refinement. -/
+/-- The intersection of a cone of {lean}`Φ` with the preimage of a cone of {lean}`Ψ` is a cone of
+the common refinement. -/
 theorem inf_comap_mem_commonRefinement_cones {σ : PointedCone ℝ V} {τ : PointedCone ℝ V'}
     (hσ : σ ∈ Φ.cones) (hτ : τ ∈ Ψ.cones) :
     σ ⊓ τ.comap g ∈ (Φ.commonRefinement Ψ g hfg hC hΓ hfin).cones :=
   ⟨σ, hσ, τ, hτ, rfl⟩
 
-/-- **The common refinement is the coarsest common refinement.** A cone lies in a cone of the
-common refinement exactly when it lies in a cone of `Φ` and in the preimage of a cone of `Ψ`. In
-particular every cone of the refinement lies in a cone of `Φ` and maps into a cone of `Ψ`, and
-every system with that property refines the common refinement. -/
+/-- *The common refinement is the coarsest common refinement.* A cone lies in a cone of the common
+refinement exactly when it lies in a cone of {lean}`Φ` and in the preimage of a cone of {lean}`Ψ`.
+In particular every cone of the refinement lies in a cone of {lean}`Φ` and maps into a cone of
+{lean}`Ψ`, and every system with that property refines the common refinement. -/
 theorem exists_mem_commonRefinement_le_iff {ρ : PointedCone ℝ V} :
     (∃ ρ' ∈ (Φ.commonRefinement Ψ g hfg hC hΓ hfin).cones, ρ ≤ ρ') ↔
       (∃ σ ∈ Φ.cones, ρ ≤ σ) ∧ ∃ τ ∈ Ψ.cones, ρ ≤ τ.comap g := by
@@ -160,8 +170,8 @@ theorem exists_mem_commonRefinement_le_iff {ρ : PointedCone ℝ V} :
   · rintro ⟨⟨σ, hσ, hρσ⟩, τ, hτ, hρτ⟩
     exact ⟨_, inf_comap_mem_commonRefinement_cones hfg hC hΓ hfin hσ hτ, le_inf hρσ hρτ⟩
 
-/-- The support of the common refinement is the part of the support of `Φ` that `g` maps into
-the support of `Ψ`. -/
+/-- The support of the common refinement is the part of the support of {lean}`Φ` that {lean}`g` maps
+into the support of {lean}`Ψ`. -/
 @[simp]
 theorem support_commonRefinement :
     (Φ.commonRefinement Ψ g hfg hC hΓ hfin).support = Φ.support ∩ g ⁻¹' Ψ.support := by
@@ -173,8 +183,8 @@ theorem support_commonRefinement :
   · rintro ⟨⟨σ, hσ, hxσ⟩, τ, hτ, hxτ⟩
     exact ⟨_, ⟨σ, hσ, τ, hτ, rfl⟩, hxσ, hxτ⟩
 
-/-- The common refinement of complete systems along a map carrying `Cstar` into `Cstar'` is
-complete. -/
+/-- The common refinement of complete systems along a map carrying {lean}`Cstar` into {lean}`Cstar'`
+is complete. -/
 theorem isComplete_commonRefinement (hΦ : Φ.IsComplete) (hΨ : Ψ.IsComplete)
     (hCstar : Set.MapsTo g Cstar Cstar') :
     (Φ.commonRefinement Ψ g hfg hC hΓ hfin).IsComplete := by
@@ -191,9 +201,9 @@ theorem restrict_commonRefinement (Γ₀ : Subgroup (V ≃ₗ[ℝ] V)) (hle : Γ
   ArithmeticFan.ext (by ext; simp)
 
 variable (Φ) in
-/-- For a single system and the identity map, the overlap condition of the common refinement
-holds automatically: each intersection `σ ⊓ τ` is a face of `σ`, and `σ` has finitely many
-faces. -/
+/-- For a single system and the identity map, the overlap condition of the common refinement holds
+automatically: each intersection $`\sigma \sqcap \tau` is a face of {lean}`σ`, and {lean}`σ` has
+finitely many faces. -/
 theorem finite_setOf_inf_comap_id {σ : PointedCone ℝ V} (hσ : σ ∈ Φ.cones) :
     {ρ | ∃ τ ∈ Φ.cones, σ ⊓ τ.comap LinearMap.id = ρ}.Finite := by
   have := PointedCone.FG.finite_face (Φ.isToricCone hσ).fg

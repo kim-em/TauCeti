@@ -8,21 +8,25 @@ module
 public import Mathlib.GroupTheory.Abelianization.Defs
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 import TauCeti.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary facts about the abelianization
 
 Conjugate elements have the same image in the abelianization
-(`Group.Abelianization.of_inv_mul_mul`),
-and written additively, the abelianization map sends products to sums in either order
-(`Group.Abelianization.ofMul_of_add_ofMul_of`). An element has trivial image exactly when it lies in
-the commutator subgroup (`Group.Abelianization.of_eq_one_iff`), so the abelianization map of a
-commutative group is injective (`Group.Abelianization.of_injective`), and isomorphisms out of an
-abelianization are determined by their values on classes (`Group.Abelianization.mulEquiv_ext`).
-Every element of the additive abelianization is the class of a group element
-(`Group.Abelianization.exists_eq_ofMul_of`). A surjective homomorphism induces a surjection on
-abelianizations (`Group.Abelianization.map_surjective`). The abelianization of a product of two
-groups is the product of their abelianizations (`Group.Abelianization.prodMulEquiv`).
+({forward}`Group.Abelianization.of_inv_mul_mul`), and written additively, the abelianization map
+sends products to sums in either order ({forward}`Group.Abelianization.ofMul_of_add_ofMul_of`). An
+element has trivial image exactly when it lies in the commutator subgroup
+({forward}`Group.Abelianization.of_eq_one_iff`), so the abelianization map of a commutative group is
+injective ({forward}`Group.Abelianization.of_injective`), and isomorphisms out of an abelianization
+are determined by their values on classes ({forward}`Group.Abelianization.mulEquiv_ext`). Every
+element of the additive abelianization is the class of a group element
+({forward}`Group.Abelianization.exists_eq_ofMul_of`). A surjective homomorphism induces a surjection
+on abelianizations ({forward}`Group.Abelianization.map_surjective`). The abelianization of a product
+of two groups is the product of their abelianizations
+({forward}`Group.Abelianization.prodMulEquiv`).
 -/
 
 public section
@@ -36,8 +40,8 @@ variable {G : Type*} [Group G]
 lemma of_inv_mul_mul (p q : G) : of (p⁻¹ * q * p) = of q := by
   simp only [map_mul, map_inv, inv_mul_cancel_comm]
 
-/-- Written additively, the abelianization map sends the product `q * p` to the sum of the images
-of `p` and `q`. -/
+/-- Written additively, the abelianization map sends the product $`q \cdot p` to the sum of the
+images of {lean}`p` and {lean}`q`. -/
 lemma ofMul_of_add_ofMul_of (p q : G) :
     Additive.ofMul (of p) + Additive.ofMul (of q) = Additive.ofMul (of (q * p)) := by
   simp [mul_comm]
@@ -71,8 +75,8 @@ theorem map_surjective {H : Type*} [Group H] {f : G →* H} (hf : Function.Surje
   obtain ⟨g, rfl⟩ := hf h
   exact ⟨of g, map_of f g⟩
 
-/-- **The abelianization of a product** of two groups is the product of their abelianizations:
-the class of `(g, h)` corresponds to the pair of the classes of `g` and `h`. -/
+/-- *The abelianization of a product* of two groups is the product of their abelianizations:
+the class of $`(g, h)` corresponds to the pair of the classes of $`g` and $`h`. -/
 def prodMulEquiv {H : Type*} [Group H] :
     Group.Abelianization (G × H) ≃* Group.Abelianization G × Group.Abelianization H :=
   (QuotientGroup.quotientMulEquivOfEq TauCeti.commutator_prod).trans

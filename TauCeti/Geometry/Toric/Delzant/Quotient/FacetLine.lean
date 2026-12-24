@@ -14,62 +14,76 @@ import TauCeti.Algebra.AddCircle
 import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 import TauCeti.Topology.Algebra.ContinuousMonoidHom.Basic
 import TauCeti.Topology.Algebra.MulAction.LeftToRight
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The facet lines and facet classes of a Delzant toric manifold
 
-Let `i : N →+ V` be an integral lattice and `(u, c)` the facet presentation of a Delzant polytope
-`Δ`, with level `Z ⊆ ℂ^ι` and Delzant quotient `M_Δ = Z / N_Δ`
-(`TauCeti.Toric.DelzantQuotient i u c`). The torus `(ℝ / 2πℤ)^ι` acts on `ℂ^ι` by the rotations
-`z_j ↦ exp(-i θ_j) z_j` (`TauCeti.torusRotation`), so it acts on the coordinate
-`z_j = q_j + i p_j` (the `j`-th coordinate of `TauCeti.complexEuclideanEquivRealProd`) through the
-coordinate character `θ ↦ exp(-i θ_j)` (`TauCeti.torusCoordinateCharacter`,
-`TauCeti.complexEuclideanEquivRealProd_symm_torusRotation_apply`). Restricted to the kernel torus
-`N_Δ`, these are the **facet characters** `χ_j` (`TauCeti.Toric.facetCharacter`).
+Let $`i`, an additive homomorphism from $`N` to $`V`, be an integral lattice and $`(u, c)` the facet
+presentation of a Delzant polytope $`\Delta`, with level $`Z \subseteq \mathbb{C}^{\iota}` and
+Delzant quotient $`M_{\Delta} = Z / N_{\Delta}` ({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u`
+and $`c`). The torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acts on $`\mathbb{C}^{\iota}` by the
+rotations $`z_j \mapsto \exp(-i \theta_j) z_j` ({name}`TauCeti.torusRotation`), so it acts on the
+coordinate $`z_j = q_j + i p_j` (the $`j`-th coordinate of
+{name}`TauCeti.complexEuclideanEquivRealProd`) through the coordinate character
+$`\theta \mapsto \exp(-i \theta_j)` ({name}`TauCeti.torusCoordinateCharacter`,
+{name}`TauCeti.complexEuclideanEquivRealProd_symm_torusRotation_apply`). Restricted to the kernel
+torus $`N_{\Delta}`, these are the *facet characters* $`\chi_j`
+({forward}`TauCeti.Toric.facetCharacter`).
 
-The kernel torus acts freely and properly on `Z`, so `Z → Z / N_Δ` is a principal `N_Δ`-bundle
-(`TauCeti.Toric.IsDelzant.kernelTorusFiberBundle`,
-`TauCeti.Toric.IsDelzant.principalBundle_kernelTorus`). The **facet line** `L_j = Z ×_{χ_j} ℂ` is
-the complex line bundle associated to it by `χ_j`, and the **facet class** `D_j ∈ H²(M_Δ; ℤ)`
-(`TauCeti.Toric.IsDelzant.facetClass`) is its first Chern class, read on `M_Δ` through the
-homeomorphism `TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient`.
+The kernel torus acts freely and properly on $`Z`, so $`Z \to Z / N_{\Delta}` is a principal
+$`N_{\Delta}`-bundle ({forward}`TauCeti.Toric.IsDelzant.kernelTorusFiberBundle`,
+{forward}`TauCeti.Toric.IsDelzant.principalBundle_kernelTorus`). The *facet line*
+$`L_j = Z \times_{\chi_j} \mathbb{C}` is the complex line bundle associated to it by $`\chi_j`, and
+the *facet class* $`D_j \in H^2(M_{\Delta}; \mathbb{Z})`
+({forward}`TauCeti.Toric.IsDelzant.facetClass`) is its first Chern class, read on $`M_{\Delta}`
+through the homeomorphism {name}`TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient`.
 
-* **Linear relations.** For an integral character `m : N →+ ℤ`, the character
-  `∏_j χ_j ^ m(u_j)` is trivial on `N_Δ`: an element of `N_Δ` has angles `t ∈ ℝ^ι` with
-  `∑_j t_j i(u_j) = 2π i(n)`, on which it takes the value `exp(-i ∑_j m(u_j) t_j) = exp(-2πi m(n))`
-  (`TauCeti.Toric.prod_facetCharacter_zpow_eq_one`). As the first Chern class of the line of a
-  character is additive in the character, `∑_j m(u_j) D_j = 0`
-  (`TauCeti.Toric.IsDelzant.sum_zsmul_facetClass_eq_zero`). These are the linear relations of the
-  facet presentation of the cohomology ring (`TauCeti.Toric.linearRelation`).
-* **The coordinate sections.** Since `N_Δ` acts on `z_j` through `χ_j`, the coordinate `z_j` is a
-  continuous section `[x] ↦ [x, z_j(x)]` of `L_j` (`TauCeti.Toric.IsDelzant.facetSection`,
-  `TauCeti.Toric.IsDelzant.continuous_facetSection`). Since `⟨μ_Δ [x], u_j⟩ = ½ |z_j|² + c_j`, it
-  vanishes exactly over the `j`-th facet `⟨y, u_j⟩ = c_j` of `Δ`
-  (`TauCeti.Toric.IsDelzant.facetSection_eq_zero_iff`). So `z_j` cuts out exactly the facet
-  divisor `μ_Δ⁻¹(F_j)` of `M_Δ`, which is why `D_j` is named after the facet; the comparison of
-  `D_j` with the Poincaré dual of that divisor is not made here.
+* *Linear relations.* For an integral character $`m`, an additive homomorphism from $`N` to
+  $`\mathbb{Z}`, the character $`\prod_j \chi_j^m(u_j)` is trivial on $`N_{\Delta}`: an element of
+  $`N_{\Delta}` has angles $`t \in \mathbb{R}^{\iota}` with $`\sum_j t_j i(u_j) = 2\pi i(n)`, on
+  which it takes the value $`\exp(-i \sum_j m(u_j) t_j) = \exp(-2\pi i\, m(n))`
+  ({forward}`TauCeti.Toric.prod_facetCharacter_zpow_eq_one`). As the first Chern class of the line
+  of a character is additive in the character, $`\sum_j m(u_j) D_j = 0`
+  ({forward}`TauCeti.Toric.IsDelzant.sum_zsmul_facetClass_eq_zero`). These are the linear relations
+  of the facet presentation of the cohomology ring
+  ({name (scope := "TauCeti.Geometry.Toric.Delzant.FacetRing.Basic")}`TauCeti.Toric.linearRelation`).
+* *The coordinate sections.* Since $`N_{\Delta}` acts on $`z_j` through $`\chi_j`, the coordinate
+  $`z_j` is a continuous section $`[x] \mapsto [x, z_j(x)]` of $`L_j`
+  ({forward}`TauCeti.Toric.IsDelzant.facetSection`,
+  {forward}`TauCeti.Toric.IsDelzant.continuous_facetSection`). Since
+  $`\langle \mu_{\Delta}([x]), u_j\rangle = \frac{1}{2} |z_j|^2 + c_j`, it vanishes exactly over the
+  $`j`-th facet $`\langle y, u_j\rangle = c_j` of $`\Delta`
+  ({forward}`TauCeti.Toric.IsDelzant.facetSection_eq_zero_iff`). So $`z_j` cuts out exactly the
+  facet divisor $`\mu_{\Delta}^{-1}(F_j)` of $`M_{\Delta}`, which is why $`D_j` is named after the
+  facet; the comparison of $`D_j` with the Poincaré dual of that divisor is not made here.
 
 ## Main definitions
 
-* `TauCeti.Toric.facetCharacter i u j`: the facet character `χ_j` of the kernel torus.
-* `TauCeti.Toric.IsDelzant.facetClass hΔ hi j`: the facet class `D_j ∈ H²(M_Δ; ℤ)`.
-* `TauCeti.Toric.IsDelzant.facetSection hΔ hi j`: the coordinate section `z_j` of the facet line.
+* {forward}`TauCeti.Toric.facetCharacter` applied to $`i`, $`u` and $`j`: the facet character
+  $`\chi_j` of the kernel torus.
+* {forward}`TauCeti.Toric.IsDelzant.facetClass` applied to hΔ, hi and $`j`: the facet class
+  $`D_j \in H^2(M_{\Delta}; \mathbb{Z})`.
+* {forward}`TauCeti.Toric.IsDelzant.facetSection` applied to hΔ, hi and $`j`: the coordinate section
+  $`z_j` of the facet line.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.sum_zsmul_facetClass_eq_zero`: `∑_j m(u_j) D_j = 0` for every
-  `m : N →+ ℤ`.
-* `TauCeti.Toric.IsDelzant.facetSection_eq_zero_iff`: the coordinate section of the `j`-th facet
-  line vanishes exactly over the `j`-th facet.
+* {forward}`TauCeti.Toric.IsDelzant.sum_zsmul_facetClass_eq_zero`: $`\sum_j m(u_j) D_j = 0` for
+  every $`m`, an additive homomorphism from $`N` to $`\mathbb{Z}`.
+* {forward}`TauCeti.Toric.IsDelzant.facetSection_eq_zero_iff`: the coordinate section of the $`j`-th
+  facet line vanishes exactly over the $`j`-th facet.
 
 ## References
 
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1 and Appendix 2 (the line bundles of the facets and the
   cohomology ring of a toric manifold).
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Section 5.2 (the linear relations among the divisor classes).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 29 (the Delzant construction).
 -/
 
@@ -95,9 +109,9 @@ variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace �
 variable [Fintype ι]
 
 variable (i u) in
-/-- The **facet character** `χ_j` of the kernel torus `N_Δ`: the restriction of the `j`-th
-coordinate character `θ ↦ exp(-i θ_j)`, through which `N_Δ` acts on the coordinate `z_j` of
-the level. -/
+/-- The *facet character* $`\chi_j` of the kernel torus $`N_{\Delta}`: the restriction of the
+{lean}`j`-th coordinate character $`\theta \mapsto \exp(-i \theta_j)`, through which $`N_{\Delta}`
+acts on the coordinate $`z_j` of the level. -/
 def facetCharacter (j : ι) : kernelTorus i u →ₜ* Circle :=
   (torusCoordinateCharacter j).comp ⟨(kernelTorus i u).subtype, continuous_subtypeVal⟩
 
@@ -106,8 +120,8 @@ theorem facetCharacter_apply (j : ι) (θ : kernelTorus i u) :
     facetCharacter i u j θ = torusCoordinateCharacter j θ :=
   (rfl)
 
-/-- The kernel torus acts on the coordinate `z_j` of the level through the facet character
-`χ_j`. -/
+/-- The kernel torus acts on the coordinate $`z_j` of the level through the facet character
+$`\chi_j`. -/
 theorem complexEuclideanEquivRealProd_symm_kernelTorus_smul_apply (j : ι) (θ : kernelTorus i u)
     (x : delzantLevel i u c) :
     (complexEuclideanEquivRealProd ι).symm
@@ -116,10 +130,10 @@ theorem complexEuclideanEquivRealProd_symm_kernelTorus_smul_apply (j : ι) (θ :
   rw [coe_kernelTorus_smul, complexEuclideanEquivRealProd_symm_torusRotation_apply,
     facetCharacter_apply, ofAdd_toAdd]
 
-/-- **The linear relations among the facet characters.** For every integral character
-`m : N →+ ℤ`, the product `∏_j χ_j ^ m(u_j)` of the facet characters is trivial on the kernel
-torus: on `t ∈ ℝ^ι` with `∑_j t_j i(u_j) = 2π i(n)` it is `exp(-i ∑_j m(u_j) t_j)`
-`= exp(-2πi m(n)) = 1`. -/
+/-- *The linear relations among the facet characters.* For every integral character
+{lean}`m : N →+ ℤ`, the product $`\prod_j \chi_j^m(u_j)` of the facet characters is trivial on the
+kernel torus: on $`t \in \mathbb{R}^{\iota}` with $`\sum_j t_j i(u_j) = 2\pi i(n)` it is
+$`\exp(-i \sum_j m(u_j) t_j)` $`= \exp(-2\pi i\, m(n)) = 1`. -/
 theorem prod_facetCharacter_zpow_eq_one (hi : IsIntegralLattice i) (m : N →+ ℤ) :
     ∏ j, facetCharacter i u j ^ m (u j) = 1 := by
   refine ContinuousMonoidHom.ext fun θ ↦ ?_
@@ -171,15 +185,17 @@ private def kernelTorusOrbitBundle :
     𝓘(ℝ, Fin (Fintype.card ι + Module.finrank ℝ V) → ℝ) (delzantLevel i u c),
     ProperSMul.principalBundle_orbitRelFiber⟩
 
-/-- **The level is a principal bundle over the orbit space.** The kernel torus `N_Δ` acts freely
-and properly on the level `Z`, so the orbits form a principal `N_Δ`-bundle over
-`Z / N_Δ` (`TauCeti.ProperSMul.orbitRelFiberBundle`), for the right action `x · θ = θ⁻¹ • x`. -/
+/-- *The level is a principal bundle over the orbit space.* The kernel torus $`N_{\Delta}` acts
+freely and properly on the level $`Z`, so the orbits form a principal $`N_{\Delta}`-bundle over
+$`Z / N_{\Delta}`
+({name (scope := "TauCeti.Geometry.Manifold.FiberBundle.Principal.Quotient")}`TauCeti.ProperSMul.orbitRelFiberBundle`),
+for the right action $`x \cdot \theta = \theta^{-1} \cdot x`. -/
 @[instance_reducible]
 def kernelTorusFiberBundle :
     FiberBundle (kernelTorus i u) (orbitRelFiber (kernelTorus i u) (delzantLevel i u c)) :=
   (hΔ.kernelTorusOrbitBundle hi).1
 
-/-- The bundle of orbits of the kernel torus on the level is a principal `N_Δ`-bundle. -/
+/-- The bundle of orbits of the kernel torus on the level is a principal $`N_{\Delta}`-bundle. -/
 theorem principalBundle_kernelTorus :
     letI := hΔ.kernelTorusFiberBundle hi
     PrincipalBundle (kernelTorus i u) (orbitRelFiber (kernelTorus i u) (delzantLevel i u c)) :=
@@ -200,9 +216,10 @@ variable {ι N V : Type} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace �
   (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
 include hΔ hi
 
-/-- The **facet class** `D_j ∈ H²(M_Δ; ℤ)`: the first Chern class of the facet line
-`Z ×_{χ_j} ℂ`, associated to the principal bundle `Z → Z / N_Δ` by the facet character `χ_j`,
-read on the Delzant quotient through `TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient`. -/
+/-- The *facet class* $`D_j \in H^2(M_{\Delta}; \mathbb{Z})`: the first Chern class of the facet
+line $`Z \times_{\chi_j} \mathbb{C}`, associated to the principal bundle $`Z \to Z / N_{\Delta}` by
+the facet character $`\chi_j`, read on the Delzant quotient through
+{name}`TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient`. -/
 def facetClass (j : ι) :
     (TopCat.of (DelzantQuotient i u c)).singularCohomology (ModuleCat.of ℤ (ULift.{0} ℤ)) ℤ
       (ModuleCat.of ℤ (ULift.{0} ℤ)) 2 :=
@@ -213,8 +230,8 @@ def facetClass (j : ι) :
     (PrincipalBundle.characterFirstChernClass
       (orbitRelFiber (kernelTorus i u) (delzantLevel i u c)) (facetCharacter i u j))
 
-/-- The facet class `D_j` is the first Chern class of the facet line `Z ×_{χ_j} ℂ` over
-`Z / N_Δ`, pulled back to the Delzant quotient. -/
+/-- The facet class $`D_j` is the first Chern class of the facet line
+$`Z \times_{\chi_j} \mathbb{C}` over $`Z / N_{\Delta}`, pulled back to the Delzant quotient. -/
 theorem facetClass_def (j : ι) :
     letI := hΔ.kernelTorusFiberBundle hi
     haveI := hΔ.principalBundle_kernelTorus hi
@@ -224,10 +241,10 @@ theorem facetClass_def (j : ι) :
         (orbitRelFiber (kernelTorus i u) (delzantLevel i u c)) (facetCharacter i u j)) :=
   (rfl)
 
-/-- **The linear relations among the facet classes.** For every integral character
-`m : N →+ ℤ`, `∑_j m(u_j) D_j = 0` in `H²(M_Δ; ℤ)`: the line of the trivial character
-`∏_j χ_j ^ m(u_j)` (`TauCeti.Toric.prod_facetCharacter_zpow_eq_one`) has first Chern class zero,
-and the first Chern class of the line of a character is additive in the character. -/
+/-- *The linear relations among the facet classes.* For every integral character {lean}`m : N →+ ℤ`,
+$`\sum_j m(u_j) D_j = 0` in $`H^2(M_{\Delta}; \mathbb{Z})`: the line of the trivial character
+$`\prod_j \chi_j^m(u_j)` ({name}`TauCeti.Toric.prod_facetCharacter_zpow_eq_one`) has first Chern
+class zero, and the first Chern class of the line of a character is additive in the character. -/
 theorem sum_zsmul_facetClass_eq_zero (m : N →+ ℤ) :
     ∑ j, m (u j) • hΔ.facetClass hi j = 0 := by
   let _ := hΔ.kernelTorusFiberBundle hi
@@ -244,8 +261,8 @@ theorem sum_zsmul_facetClass_eq_zero (m : N →+ ℤ) :
 
 omit [FiniteDimensional ℝ V] hΔ hi in
 variable (c) in
-/-- The coordinate `z_j` of the point of the level underlying a point of the principal bundle
-`Z → Z / N_Δ`, as a point of the line of the facet character `χ_j`. -/
+/-- The coordinate $`z_j` of the point of the level underlying a point of the principal bundle
+$`Z \to Z / N_{\Delta}`, as a point of the line of the facet character $`\chi_j`. -/
 private def facetCoordinate (j : ι) :
     C(TotalSpace (kernelTorus i u) (orbitRelFiber (kernelTorus i u) (delzantLevel i u c)),
       CharacterLine (facetCharacter i u j)) where
@@ -261,8 +278,8 @@ private def facetCoordinate (j : ι) :
           fun _ ↦ MapFiber.totalSpaceHomeomorph_apply _))))
 
 omit [FiniteDimensional ℝ V] hΔ hi in
-/-- The coordinate `z_j` transforms through the facet character:
-`z_j(x · θ) = χ_j(θ)⁻¹ z_j(x)`. -/
+/-- The coordinate $`z_j` transforms through the facet character:
+$`z_j(x \cdot \theta) = \chi_j(\theta)^{-1} z_j(x)`. -/
 private theorem facetCoordinate_op_smul (j : ι)
     (q : MulAction.orbitRel.Quotient (kernelTorus i u) (delzantLevel i u c))
     (p : orbitRelFiber (kernelTorus i u) (delzantLevel i u c) q) (θ : kernelTorus i u) :
@@ -272,10 +289,11 @@ private theorem facetCoordinate_op_smul (j : ι)
     complexEuclideanEquivRealProd_symm_kernelTorus_smul_apply]
   exact map_smul (CharacterLine.toComplex _).symm _ _
 
-/-- The **coordinate section** of the facet line `Z ×_{χ_j} ℂ`: the section `[x] ↦ [x, z_j(x)]`,
-well defined because the kernel torus acts on `z_j` through `χ_j`
-(`TauCeti.Toric.complexEuclideanEquivRealProd_symm_kernelTorus_smul_apply`). It vanishes exactly
-over the `j`-th facet (`TauCeti.Toric.IsDelzant.facetSection_eq_zero_iff`). -/
+/-- The *coordinate section* of the facet line $`Z \times_{\chi_j} \mathbb{C}`: the section
+$`[x] \mapsto [x, z_j(x)]`, well defined because the kernel torus acts on $`z_j` through $`\chi_j`
+({name}`TauCeti.Toric.complexEuclideanEquivRealProd_symm_kernelTorus_smul_apply`). It vanishes
+exactly over the {lean}`j`-th facet ({forward}`TauCeti.Toric.IsDelzant.facetSection_eq_zero_iff`).
+-/
 def facetSection (j : ι) :
     letI := hΔ.kernelTorusFiberBundle hi
     haveI := hΔ.principalBundle_kernelTorus hi
@@ -286,7 +304,7 @@ def facetSection (j : ι) :
   (AssociatedBundle.continuousSectionEquiv.symm
     ⟨facetCoordinate c j, fun q p θ ↦ facetCoordinate_op_smul j q p θ⟩).val
 
-/-- At the class of a point `x` of the level, the coordinate section is `[x, z_j(x)]`. -/
+/-- At the class of a point {lean}`x` of the level, the coordinate section is $`[x, z_j(x)]`. -/
 @[simp]
 theorem facetSection_mk (j : ι) (x : delzantLevel i u c) :
     letI := hΔ.kernelTorusFiberBundle hi
@@ -312,8 +330,8 @@ theorem continuous_facetSection (j : ι) :
   exact (AssociatedBundle.continuousSectionEquiv.symm
     ⟨facetCoordinate c j, fun q p θ ↦ facetCoordinate_op_smul j q p θ⟩).property
 
-/-- The coordinate section of the `j`-th facet line vanishes at the class of `x` exactly when the
-coordinate `z_j` of `x` vanishes. -/
+/-- The coordinate section of the {lean}`j`-th facet line vanishes at the class of {lean}`x` exactly
+when the coordinate $`z_j` of {lean}`x` vanishes. -/
 theorem facetSection_mk_eq_zero_iff (j : ι) (x : delzantLevel i u c) :
     letI := hΔ.kernelTorusFiberBundle hi
     haveI := hΔ.principalBundle_kernelTorus hi
@@ -328,9 +346,9 @@ theorem facetSection_mk_eq_zero_iff (j : ι) (x : delzantLevel i u c) :
     (AssociatedBundle.mk_bijective _).1.eq_iff]
   exact (CharacterLine.toComplex _).symm.map_eq_zero_iff
 
-/-- **The coordinate section vanishes exactly over the facet.** The section `z_j` of the `j`-th
-facet line vanishes at a point `q` of `Z / N_Δ` exactly when the reduced moment map sends `q` into
-the `j`-th facet `⟨y, u_j⟩ = c_j` of `Δ`. -/
+/-- *The coordinate section vanishes exactly over the facet.* The section $`z_j` of the {lean}`j`-th
+facet line vanishes at a point {lean}`q` of $`Z / N_{\Delta}` exactly when the reduced moment map
+sends {lean}`q` into the {lean}`j`-th facet $`\langle y, u_j\rangle = c_j` of $`\Delta`. -/
 theorem facetSection_eq_zero_iff
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j))) (j : ι)
     (q : MulAction.orbitRel.Quotient (kernelTorus i u) (delzantLevel i u c)) :

@@ -11,26 +11,31 @@ import Mathlib.Analysis.Convex.Extrema
 import Mathlib.Analysis.LocallyConvex.Separation
 import TauCeti.Analysis.Convex.KreinMilman
 import TauCeti.Analysis.Convex.Polyhedron.TangentCone
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polytopes with smooth vertex cones are Delzant
 
-Let `i : N →+ V` be an integral lattice and let `Δ` be a nonempty compact convex subset of the
-dual space `V*` with finitely many extreme points. Suppose that `Δ` has a *smooth corner* at each
-of its vertices `v`: some `ℤ`-basis `s` of `N` cuts out `Δ` near `v`,
+Let an additive group homomorphism $`i` from $`N` to $`V` be an integral lattice and let $`\Delta`
+be a nonempty compact convex subset of the dual space $`V^*` with finitely many extreme points.
+Suppose that $`\Delta` has a _smooth corner_ at each of its vertices $`v`: some $`\mathbb{Z}`-basis
+$`s` of $`N` cuts out $`\Delta` near $`v`,
 
-`y ∈ Δ ↔ ⟨v, n⟩ ≤ ⟨y, n⟩ for every n ∈ s`, for `y` near `v`.
+$`y \in \Delta \iff \langle v, n\rangle \le \langle y, n\rangle \text{ for every } n \in s`, for
+$`y` near $`v`.
 
-Then `Δ` is a Delzant polytope: it is cut out by the finitely many inequalities `⟨v, n⟩ ≤ ⟨y, n⟩`
-for the vertices `v` and the `n ∈ s_v`, and this presentation is Delzant
-(`TauCeti.Toric.existsUnique_isDelzant_facetPolyhedron_eq`). The presentation is recorded as the
-finite set `F ⊆ N × ℝ` of pairs (inward normal, support constant), indexed by itself. This set is
-unique: a Delzant polytope determines its facets
-(`TauCeti.Toric.eq_of_isDelzant_of_facetPolyhedron_eq`, the set-indexed form of
-`TauCeti.Toric.IsDelzant.facetPolyhedron_eq_iff`). Conversely, every Delzant polytope is nonempty,
-compact and convex with finitely many vertices, and has a smooth corner at each of them, so these
-conditions characterize Delzant polytopes among subsets of `V*`
-(`TauCeti.Toric.exists_isDelzant_facetPolyhedron_eq_iff`).
+Then $`\Delta` is a Delzant polytope: it is cut out by the finitely many inequalities
+$`\langle v, n\rangle \le \langle y, n\rangle` for the vertices $`v` and the $`n \in s_v`, and this
+presentation is Delzant ({forward}`TauCeti.Toric.existsUnique_isDelzant_facetPolyhedron_eq`). The
+presentation is recorded as the finite set $`F \subseteq N \times \mathbb{R}` of pairs (inward
+normal, support constant), indexed by itself. This set is unique: a Delzant polytope determines its
+facets ({name}`TauCeti.Toric.eq_of_isDelzant_of_facetPolyhedron_eq`, the set-indexed form of
+{name}`TauCeti.Toric.IsDelzant.facetPolyhedron_eq_iff`). Conversely, every Delzant polytope is
+nonempty, compact and convex with finitely many vertices, and has a smooth corner at each of them,
+so these conditions characterize Delzant polytopes among subsets of $`V^*`
+({forward}`TauCeti.Toric.exists_isDelzant_facetPolyhedron_eq_iff`).
 
 This is the polytope half of the theorem that the moment image of a symplectic toric manifold is
 a Delzant polytope: by convexity the image is the convex hull of the finitely many images of the
@@ -38,46 +43,48 @@ fixed points, and the local normal form at a fixed point makes the image a smoot
 
 The proof has three steps.
 
-* Convexity spreads the local inequalities at a vertex `v` to all of `Δ`: the segment from `v` to
-  a point of `Δ` starts in the neighbourhood of `v` where the inequalities hold. Conversely, a
-  point satisfying the inequalities at `v` is reached from `v` by a short segment inside `Δ`. So
-  `Δ` lies in the polyhedron `P` cut out by all these inequalities, and if some `x ∈ P` were not in
-  `Δ`, a functional separating `x` from `Δ` would attain its minimum on `Δ` at a vertex `v`, from
-  which the segment towards `x` enters `Δ` and decreases the functional. Hence `P = Δ`. This
-  step uses neither smoothness of the corners nor any lattice basis: a compact convex set is cut
-  out by valid inequalities at its vertices as soon as every direction satisfying those at a
-  vertex `v` enters the set from `v` (`TauCeti.Toric.facetPolyhedron_eq_of_extremePoints`), and
-  with finitely many vertices and finitely many lattice normals at each, it is the facet
-  polyhedron of a finite set of pairs (`TauCeti.Toric.exists_finite_facetPolyhedron_eq`).
-* An inequality `⟨v', n⟩ ≤ ⟨y, n⟩` coming from a vertex `v'` and active at another vertex `v` has
-  `n ∈ s_v`. Write `n` in the real basis `s_v`, with coefficients `t_m ≥ 0`, the values of `n` on
-  the edge directions at `v`. The face of `n` contains `v'` and the points `v' + ε e'_l` along the
-  edge directions at `v'` other than the one dual to `n`, and on this face every basis vector
-  `m ∈ s_v` with `t_m > 0` is constant. So such an `m` is killed by all those edge directions,
-  hence is a real multiple of `n`; both are primitive, so `n = m`.
-* So the inequalities active at a vertex `v` are exactly those of `s_v`, which form a lattice
-  basis. A point `v + ε Σ_{m ≠ k} e_m` near `v`, with `e_m` the edge directions at `v`, lies on the
-  facet of the `k`-th normal and on no other, which proves irredundancy.
+* Convexity spreads the local inequalities at a vertex $`v` to all of $`\Delta`: the segment from
+  $`v` to a point of $`\Delta` starts in the neighbourhood of $`v` where the inequalities hold.
+  Conversely, a point satisfying the inequalities at $`v` is reached from $`v` by a short segment
+  inside $`\Delta`. So $`\Delta` lies in the polyhedron $`P` cut out by all these inequalities, and
+  if some $`x \in P` were not in $`\Delta`, a functional separating $`x` from $`\Delta` would attain
+  its minimum on $`\Delta` at a vertex $`v`, from which the segment towards $`x` enters $`\Delta`
+  and decreases the functional. Hence $`P = \Delta`. This step uses neither smoothness of the
+  corners nor any lattice basis: a compact convex set is cut out by valid inequalities at its
+  vertices as soon as every direction satisfying those at a vertex $`v` enters the set from $`v`
+  ({forward}`TauCeti.Toric.facetPolyhedron_eq_of_extremePoints`), and with finitely many vertices
+  and finitely many lattice normals at each, it is the facet polyhedron of a finite set of pairs
+  ({forward}`TauCeti.Toric.exists_finite_facetPolyhedron_eq`).
+* An inequality $`\langle v', n\rangle \le \langle y, n\rangle` coming from a vertex $`v'` and
+  active at another vertex $`v` has $`n \in s_v`. Write $`n` in the real basis $`s_v`, with
+  coefficients $`t_m \ge 0`, the values of $`n` on the edge directions at $`v`. The face of $`n`
+  contains $`v'` and the points $`v' + \varepsilon e'_l` along the edge directions at $`v'` other
+  than the one dual to $`n`, and on this face every basis vector $`m \in s_v` with $`t_m > 0` is
+  constant. So such an $`m` is killed by all those edge directions, hence is a real multiple of
+  $`n`; both are primitive, so $`n = m`.
+* So the inequalities active at a vertex $`v` are exactly those of $`s_v`, which form a lattice
+  basis. A point $`v + \varepsilon \Sigma_{m \ne k} e_m` near $`v`, with $`e_m` the edge directions
+  at $`v`, lies on the facet of the $`k`-th normal and on no other, which proves irredundancy.
 
 ## Main results
 
-* `TauCeti.Toric.facetPolyhedron_eq_of_extremePoints`,
-  `TauCeti.Toric.exists_finite_facetPolyhedron_eq`: a nonempty compact convex set with valid
-  inequalities at its vertices which describe the directions entering it there is cut out by
+* {forward}`TauCeti.Toric.facetPolyhedron_eq_of_extremePoints`,
+  {forward}`TauCeti.Toric.exists_finite_facetPolyhedron_eq`: a nonempty compact convex set with
+  valid inequalities at its vertices which describe the directions entering it there is cut out by
   them.
-* `TauCeti.Toric.existsUnique_isDelzant_facetPolyhedron_eq`: a nonempty compact convex set with
-  finitely many extreme points and a smooth corner at each of them is a Delzant polytope, with a
-  unique facet set.
-* `TauCeti.Toric.exists_isDelzant_facetPolyhedron_eq_iff`: these conditions characterize Delzant
-  polytopes.
+* {forward}`TauCeti.Toric.existsUnique_isDelzant_facetPolyhedron_eq`: a nonempty compact convex set
+  with finitely many extreme points and a smooth corner at each of them is a Delzant polytope, with
+  a unique facet set.
+* {forward}`TauCeti.Toric.exists_isDelzant_facetPolyhedron_eq_iff`: these conditions characterize
+  Delzant polytopes.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Theorem 28.2 and Section 29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -97,8 +104,9 @@ section Corner
 
 variable {s : Set N} {v : StrongDual ℝ V}
 
-/-- The inequalities of a corner `v` of a convex set `Δ` hold on all of `Δ`: a local minimum of
-the linear function `y ↦ ⟨y, n⟩` on `Δ` is a global one. -/
+/-- The inequalities of a corner {lean}`v` of a convex set {lean}`Δ` hold on all of {lean}`Δ`: a
+local minimum of the linear function $`y \mapsto \langle y, n\rangle` on {lean}`Δ` is a global one.
+-/
 private theorem apply_le_apply_of_corner (hΔ : Convex ℝ Δ) (hv : v ∈ Δ)
     (hloc : ∀ᶠ y in 𝓝 v, y ∈ Δ ↔ ∀ n ∈ s, v (i n) ≤ y (i n)) {y : StrongDual ℝ V}
     (hy : y ∈ Δ) {n : N} (hn : n ∈ s) : v (i n) ≤ y (i n) :=
@@ -106,8 +114,8 @@ private theorem apply_le_apply_of_corner (hΔ : Convex ℝ Δ) (hv : v ∈ Δ)
     (eventually_nhdsWithin_iff.2 (hloc.mono fun _ h hy ↦ h.1 hy n hn))
     ((ContinuousLinearMap.apply ℝ ℝ (i n)).toLinearMap.convexOn hΔ)) y hy
 
-/-- From a corner `v` of `Δ`, a short segment in any direction `w` that is nonnegative on the
-normals of the corner stays in `Δ`. -/
+/-- From a corner {lean}`v` of {lean}`Δ`, a short segment in any direction {lean}`w` that is
+nonnegative on the normals of the corner stays in {lean}`Δ`. -/
 private theorem eventually_add_smul_mem
     (hloc : ∀ᶠ y in 𝓝 v, y ∈ Δ ↔ ∀ n ∈ s, v (i n) ≤ y (i n)) {w : StrongDual ℝ V}
     (hw : ∀ n ∈ s, 0 ≤ w (i n)) : ∀ᶠ t in 𝓝[>] (0 : ℝ), v + t • w ∈ Δ := by
@@ -118,16 +126,16 @@ private theorem eventually_add_smul_mem
   simp only [add_apply, smul_apply, smul_eq_mul]
   nlinarith [hw n hn, mem_Ioi.1 ht0]
 
-/-- From a corner `v` of `Δ`, the segment in any direction `w` that is nonnegative on the normals
-of the corner stays in `Δ` for some positive time. -/
+/-- From a corner {lean}`v` of {lean}`Δ`, the segment in any direction {lean}`w` that is nonnegative
+on the normals of the corner stays in {lean}`Δ` for some positive time. -/
 private theorem exists_pos_add_smul_mem
     (hloc : ∀ᶠ y in 𝓝 v, y ∈ Δ ↔ ∀ n ∈ s, v (i n) ≤ y (i n)) {w : StrongDual ℝ V}
     (hw : ∀ n ∈ s, 0 ≤ w (i n)) : ∃ t : ℝ, 0 < t ∧ v + t • w ∈ Δ := by
   obtain ⟨t, htΔ, ht0⟩ := ((eventually_add_smul_mem hloc hw).and self_mem_nhdsWithin).exists
   exact ⟨t, ht0, htΔ⟩
 
-/-- The normals of a corner, a `ℤ`-basis of the lattice, are finitely many and index a basis of
-`N`. -/
+/-- The normals of a corner, a $`\mathbb{Z}`-basis of the lattice, are finitely many and index a
+basis of {lean}`N`. -/
 private theorem finite_and_exists_basis (hi : IsIntegralLattice i) (hli : LinearIndepOn ℤ id s)
     (hsp : Submodule.span ℤ s = ⊤) : Finite s ∧ ∃ b : Module.Basis s ℤ N, ∀ k, b k = k := by
   let b := Module.Basis.mk hli (by simp [hsp])
@@ -154,9 +162,10 @@ variable (hΔ : Convex ℝ Δ) (hv : v ∈ Δ) (hloc : ∀ᶠ y in 𝓝 v, y ∈
   {n : N} (hn : ∀ y ∈ Δ, v (i n) ≤ y (i n))
 include hloc hn
 
-/-- **Valid inequalities at a corner.** If the inequality `⟨v, n⟩ ≤ ⟨y, n⟩` holds on `Δ`, then
-`n` lies in the cone of the normals of the corner at `v`: its coordinates `⟨e_m, n⟩` along the
-edge directions `e_m` are nonnegative, since the edges stay in `Δ` near `v`. -/
+/-- *Valid inequalities at a corner.* If the inequality
+$`\langle v, n\rangle \le \langle y, n\rangle` holds on {lean}`Δ`, then {lean}`n` lies in the cone
+of the normals of the corner at {lean}`v`: its coordinates $`\langle e_m, n\rangle` along the edge
+directions $`e_m` are nonnegative, since the edges stay in {lean}`Δ` near {lean}`v`. -/
 private theorem dualBasis_apply_nonneg_of_forall_le (m : s) : 0 ≤ hi.dualBasis b m (i n) := by
   obtain ⟨t, ht0, htΔ⟩ :=
     exists_pos_add_smul_mem hloc fun k hk ↦ dualBasis_apply_nonneg hi hb m hk
@@ -165,9 +174,9 @@ private theorem dualBasis_apply_nonneg_of_forall_le (m : s) : 0 ≤ hi.dualBasis
   nlinarith
 
 include hΔ hv in
-/-- **Faces of a valid inequality at a corner.** On the face where a valid inequality
-`⟨v, n⟩ ≤ ⟨y, n⟩` at the corner `v` is active, each normal `m` of the corner along which `n` has a
-positive coordinate is constant. -/
+/-- *Faces of a valid inequality at a corner.* On the face where a valid inequality
+$`\langle v, n\rangle \le \langle y, n\rangle` at the corner {lean}`v` is active, each normal
+{lean}`m` of the corner along which {lean}`n` has a positive coordinate is constant. -/
 private theorem apply_eq_of_dualBasis_apply_pos {p : StrongDual ℝ V} (hp : p ∈ Δ)
     (hpn : p (i n) = v (i n)) (m : s) (hm : 0 < hi.dualBasis b m (i n)) : p (i m) = v (i m) := by
   have := Fintype.ofFinite s
@@ -189,15 +198,17 @@ section VertexInequalities
 
 variable {s : StrongDual ℝ V → Set N}
 
-/-- **A compact convex set is cut out by valid inequalities at its vertices.** Let `Δ ⊆ V*` be
-nonempty, compact and convex. Suppose that at each extreme point `v` of `Δ` a set `s v ⊆ N` of
-lattice vectors gives valid inequalities `⟨v, n⟩ ≤ ⟨y, n⟩` on all of `Δ`, and that these cut out
-the directions of `Δ` at `v`: every direction `w` nonnegative on `s v` enters `Δ` from `v`. Then
-`Δ` is the polyhedron cut out by all these inequalities, listed by any family `(u j, c j)`.
+/-- *A compact convex set is cut out by valid inequalities at its vertices.* Let
+$`\Delta \subseteq V^*` be nonempty, compact and convex. Suppose that at each extreme point $`v` of
+{lean}`Δ` a set $`s v \subseteq N` of lattice vectors gives valid inequalities
+$`\langle v, n\rangle \le \langle y, n\rangle` on all of {lean}`Δ`, and that these cut out the
+directions of {lean}`Δ` at $`v`: every direction $`w` nonnegative on $`s(v)` enters {lean}`Δ` from
+$`v`. Then {lean}`Δ` is the polyhedron cut out by all these inequalities, listed by any family
+$`(u(j), c(j))`.
 
-If some `x` satisfying the inequalities were not in `Δ`, a functional separating `x` from `Δ` would
-attain its minimum on `Δ` at a vertex `v`; the segment from `v` towards `x` enters `Δ` and decreases
-the functional. -/
+If some $`x` satisfying the inequalities were not in {lean}`Δ`, a functional separating $`x` from
+{lean}`Δ` would attain its minimum on {lean}`Δ` at a vertex $`v`; the segment from $`v` towards $`x`
+enters {lean}`Δ` and decreases the functional. -/
 theorem facetPolyhedron_eq_of_extremePoints (hΔ : Convex ℝ Δ) (hne : Δ.Nonempty)
     (hc : IsCompact Δ) (hle : ∀ v ∈ Δ.extremePoints ℝ, ∀ n ∈ s v, ∀ y ∈ Δ, v (i n) ≤ y (i n))
     (hray : ∀ v ∈ Δ.extremePoints ℝ, ∀ w : StrongDual ℝ V, (∀ n ∈ s v, 0 ≤ w (i n)) →
@@ -222,13 +233,13 @@ theorem facetPolyhedron_eq_of_extremePoints (hΔ : Convex ℝ Δ) (hne : Δ.None
     rw [hcj]
     exact hle v hv _ hn y hy
 
-/-- **Polytopes with finitely many vertex inequalities are facet polyhedra.** Let `Δ ⊆ V*` be a
-nonempty compact convex set with finitely many extreme points. Suppose that at each extreme point
-`v` a finite set `s v ⊆ N` of lattice vectors gives valid inequalities `⟨v, n⟩ ≤ ⟨y, n⟩` on `Δ`,
-and that every direction `w` nonnegative on `s v` enters `Δ` from `v`. Then `Δ` is cut out by
-finitely many inequalities with inward normals in the lattice: it is the facet polyhedron of a
-finite set `F` of pairs (inward normal, support constant). The support constants are arbitrary
-real numbers. -/
+/-- *Polytopes with finitely many vertex inequalities are facet polyhedra.* Let
+$`\Delta \subseteq V^*` be a nonempty compact convex set with finitely many extreme points. Suppose
+that at each extreme point $`v` a finite set $`s v \subseteq N` of lattice vectors gives valid
+inequalities $`\langle v, n\rangle \le \langle y, n\rangle` on {lean}`Δ`, and that every direction
+$`w` nonnegative on $`s(v)` enters {lean}`Δ` from $`v`. Then {lean}`Δ` is cut out by finitely many
+inequalities with inward normals in the lattice: it is the facet polyhedron of a finite set $`F` of
+pairs (inward normal, support constant). The support constants are arbitrary real numbers. -/
 theorem exists_finite_facetPolyhedron_eq (hΔ : Convex ℝ Δ) (hne : Δ.Nonempty) (hc : IsCompact Δ)
     (hfin : (Δ.extremePoints ℝ).Finite) (hs : ∀ v ∈ Δ.extremePoints ℝ, (s v).Finite)
     (hle : ∀ v ∈ Δ.extremePoints ℝ, ∀ n ∈ s v, ∀ y ∈ Δ, v (i n) ≤ y (i n))
@@ -254,8 +265,9 @@ variable (hi : IsIntegralLattice i) (hΔ : Convex ℝ Δ) {s : StrongDual ℝ V 
     ∀ᶠ y in 𝓝 v, y ∈ Δ ↔ ∀ n ∈ s v, v (i n) ≤ y (i n))
 include hi hΔ hs
 
-/-- **Facets at a vertex.** If the inequality of a normal `n` of the corner at a vertex `v'` is
-active at another vertex `v`, then `n` is a normal of the corner at `v`. -/
+/-- *Facets at a vertex.* If the inequality of a normal {lean}`n` of the corner at a vertex
+{lean}`v'` is active at another vertex {lean}`v`, then {lean}`n` is a normal of the corner at
+{lean}`v`. -/
 private theorem mem_of_apply_eq {v v' : StrongDual ℝ V} (hv : v ∈ Δ.extremePoints ℝ)
     (hv' : v' ∈ Δ.extremePoints ℝ) {n : N} (hn : n ∈ s v') (hvn : v (i n) = v' (i n)) :
     n ∈ s v := by
@@ -310,7 +322,7 @@ include hu
 
 omit hi in
 include hsurj in
-/-- **The corner inequalities cut out `Δ`.** -/
+/-- *The corner inequalities cut out {lean}`Δ`.* -/
 private theorem facetPolyhedron_eq (hne : Δ.Nonempty) (hc : IsCompact Δ) :
     facetPolyhedron i u c = Δ :=
   facetPolyhedron_eq_of_extremePoints hΔ hne hc
@@ -318,7 +330,7 @@ private theorem facetPolyhedron_eq (hne : Δ.Nonempty) (hc : IsCompact Δ) :
     (fun v hv _ hw ↦ exists_pos_add_smul_mem (hs v hv).2.2 hw) hu hsurj
 
 omit hsurj in
-/-- The inequalities active at a vertex `v` are those of the corner at `v`. -/
+/-- The inequalities active at a vertex {lean}`v` are those of the corner at {lean}`v`. -/
 private theorem mem_activeSet_iff {v : StrongDual ℝ V} (hv : v ∈ Δ.extremePoints ℝ) (j : ι) :
     j ∈ activeSet (facetPairing i u) c v ↔ u j ∈ s v ∧ c j = v (i (u j)) := by
   rw [mem_activeSet, facetPairing_apply]
@@ -327,7 +339,7 @@ private theorem mem_activeSet_iff {v : StrongDual ℝ V} (hv : v ∈ Δ.extremeP
   exact mem_of_apply_eq hi hΔ hs hv hv' hn (h.trans hcj)
 
 include hsurj in
-/-- **Smoothness.** At a vertex, the active normals are the basis of the corner. -/
+/-- *Smoothness.* At a vertex, the active normals are the basis of the corner. -/
 private theorem isSmoothVertex_of_mem_extremePoints
     (hinj : ∀ j j', u j = u j' → c j = c j' → j = j') {v : StrongDual ℝ V}
     (hv : v ∈ Δ.extremePoints ℝ) : IsSmoothVertex i u c v := by
@@ -347,8 +359,8 @@ private theorem isSmoothVertex_of_mem_extremePoints
   exact ⟨hli, hsp⟩
 
 omit hsurj in
-/-- **Irredundancy.** Pushing the vertex `v` of the facet `j` into the facet, along the edge
-directions at `v` other than the one leaving the facet, gives a point on that facet only. -/
+/-- *Irredundancy.* Pushing the vertex $`v` of the facet {lean}`j` into the facet, along the edge
+directions at $`v` other than the one leaving the facet, gives a point on that facet only. -/
 private theorem exists_activeSet_eq_singleton [Finite ι]
     (hinj : ∀ j j', u j = u j' → c j = c j' → j = j') (hP : facetPolyhedron i u c = Δ) (j : ι) :
     ∃ x ∈ facetPolyhedron i u c, activeSet (facetPairing i u) c x = {j} := by
@@ -397,9 +409,9 @@ private theorem exists_activeSet_eq_singleton [Finite ι]
     rw [hσk, mul_zero, add_zero, hcj]
 
 include hsurj in
-/-- **The presentation by the corner inequalities is Delzant.** A finite family `(u j, c j)` listing
-each inequality `⟨v, n⟩ ≤ ⟨y, n⟩` of the corners of `Δ` exactly once is a Delzant presentation of
-`Δ`. -/
+/-- *The presentation by the corner inequalities is Delzant.* A finite family $`(u(j), c(j))`
+listing each inequality $`\langle v, n\rangle \le \langle y, n\rangle` of the corners of {lean}`Δ`
+exactly once is a Delzant presentation of {lean}`Δ`. -/
 private theorem isDelzant_and_facetPolyhedron_eq [Finite ι] (hne : Δ.Nonempty) (hc : IsCompact Δ)
     (hinj : ∀ j j', u j = u j' → c j = c j' → j = j') :
     IsDelzant i u c ∧ facetPolyhedron i u c = Δ := by
@@ -413,11 +425,12 @@ end Facets
 
 /-! ### Delzant polytopes from smooth corners -/
 
-/-- **Polytopes with smooth vertex cones are Delzant.** Let `Δ ⊆ V*` be a nonempty compact convex
-set with finitely many extreme points, such that near each extreme point `v` it is cut out by the
-inequalities `⟨v, n⟩ ≤ ⟨y, n⟩` for the members `n` of a `ℤ`-basis of the lattice. Then `Δ` is a
-Delzant polytope: there is a unique finite set `F` of pairs (inward normal, support constant)
-whose Delzant presentation cuts out `Δ`. -/
+/-- *Polytopes with smooth vertex cones are Delzant.* Let $`\Delta \subseteq V^*` be a nonempty
+compact convex set with finitely many extreme points, such that near each extreme point $`v` it is
+cut out by the inequalities $`\langle v, n\rangle \le \langle y, n\rangle` for the members $`n` of a
+$`\mathbb{Z}`-basis of the lattice. Then {lean}`Δ` is a Delzant polytope: there is a unique finite
+set $`F` of pairs (inward normal, support constant) whose Delzant presentation cuts out {lean}`Δ`.
+-/
 theorem existsUnique_isDelzant_facetPolyhedron_eq (hi : IsIntegralLattice i) (hne : Δ.Nonempty)
     (hc : IsCompact Δ) (hΔ : Convex ℝ Δ) (hfin : (Δ.extremePoints ℝ).Finite)
     (hs : ∀ v ∈ Δ.extremePoints ℝ, ∃ s : Set N, LinearIndepOn ℤ id s ∧
@@ -449,11 +462,11 @@ theorem existsUnique_isDelzant_facetPolyhedron_eq (hi : IsIntegralLattice i) (hn
     fun j j' h h' ↦ Subtype.ext (Prod.ext h h')
   exact ⟨_, hF, hD, hP⟩
 
-/-- **Delzant polytopes, characterized by their vertex cones.** A subset `Δ` of `V*` is cut out
-by the Delzant presentation of a finite set of pairs (inward normal, support constant) exactly when
-it is nonempty, compact and convex with finitely many extreme points, and near each extreme point
-`v` it is cut out by the inequalities `⟨v, n⟩ ≤ ⟨y, n⟩` for the members `n` of a `ℤ`-basis of the
-lattice. -/
+/-- *Delzant polytopes, characterized by their vertex cones.* A subset {lean}`Δ` of $`V^*` is cut
+out by the Delzant presentation of a finite set of pairs (inward normal, support constant) exactly
+when it is nonempty, compact and convex with finitely many extreme points, and near each extreme
+point $`v` it is cut out by the inequalities $`\langle v, n\rangle \le \langle y, n\rangle` for the
+members $`n` of a $`\mathbb{Z}`-basis of the lattice. -/
 theorem exists_isDelzant_facetPolyhedron_eq_iff (hi : IsIntegralLattice i) :
     (∃ F : Set (N × ℝ), F.Finite ∧
       IsDelzant i (fun j : F ↦ (j : N × ℝ).1) (fun j : F ↦ (j : N × ℝ).2) ∧

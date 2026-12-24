@@ -8,49 +8,53 @@ module
 public import Mathlib.Topology.Gluing
 public import TauCeti.Geometry.Toric.Analytic.Fan.Cocycle
 public import TauCeti.Geometry.Toric.Analytic.Fan.Transition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The analytic realization of a regular fan
 
 The affine analytic charts of a regular fan, their pairwise overlap loci and the transitions
-between them form gluing data for topological spaces in the sense of `TopCat.GlueData`. This
+between them form gluing data for topological spaces in the sense of {name}`TopCat.GlueData`. This
 file assembles that gluing data and defines the analytic realization of the fan as the glued
-space `TopCat.GlueData.glued`. Every affine chart is an open subspace of the realization, the
-charts cover it, and points of two charts are identified exactly when they come from a common
-point of the chart of the intersection cone.
+space {name (full := CategoryTheory.GlueData.glued)}`GlueData.glued`. Every affine chart is an
+open subspace of the realization, the charts cover it, and points of two charts are identified
+exactly when they come from a common point of the chart of the intersection cone.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticGlueData`: the gluing data of the affine analytic charts of a
+* {forward}`TauCeti.Toric.Fan.analyticGlueData`: the gluing data of the affine analytic charts of a
   regular fan along their overlap transitions.
-* `TauCeti.Toric.Fan.analyticRealization`: the analytic realization of a regular fan, the glued
-  space of this gluing data.
-* `TauCeti.Toric.Fan.analyticAffineChartι`: the inclusion of an affine analytic chart into the
-  realization, an open embedding by `TauCeti.Toric.Fan.isOpenEmbedding_analyticAffineChartι`.
-* `TauCeti.Toric.Fan.analyticAffineChartι_faceAffinePointMap`: face-localization maps commute
-  with the chart inclusions into the realization.
-* `TauCeti.Toric.Fan.exists_analyticAffineChartι_apply_eq`: the affine charts cover the
+* {forward}`TauCeti.Toric.Fan.analyticRealization`: the analytic realization of a regular fan, the
+  glued space of this gluing data.
+* {forward}`TauCeti.Toric.Fan.analyticAffineChartι`: the inclusion of an affine analytic chart into
+  the realization, an open embedding by
+  {forward}`TauCeti.Toric.Fan.isOpenEmbedding_analyticAffineChartι`.
+* {forward}`TauCeti.Toric.Fan.analyticAffineChartι_faceAffinePointMap`: face-localization maps
+  commute with the chart inclusions into the realization.
+* {forward}`TauCeti.Toric.Fan.exists_analyticAffineChartι_apply_eq`: the affine charts cover the
   realization.
-* `TauCeti.Toric.Fan.isEmpty_analyticRealization_iff`: the realization is empty exactly when the
-  fan has no cones.
-* `TauCeti.Toric.Fan.analyticAffineChartι_eq_analyticAffineChartι_iff`: points of two charts are
-  identified exactly along the chart of the intersection cone.
-* `TauCeti.Toric.Fan.isOpen_iff_forall_preimage_analyticAffineChartι`: a subset of the
+* {forward}`TauCeti.Toric.Fan.isEmpty_analyticRealization_iff`: the realization is empty exactly
+  when the fan has no cones.
+* {forward}`TauCeti.Toric.Fan.analyticAffineChartι_eq_analyticAffineChartι_iff`: points of two
+  charts are identified exactly along the chart of the intersection cone.
+* {forward}`TauCeti.Toric.Fan.isOpen_iff_forall_preimage_analyticAffineChartι`: a subset of the
   realization is open exactly when its preimage in every chart is open.
 
 ## Implementation notes
 
-The gluing data is built with `TopCat.GlueData.mk'`, whose index type and spaces live in one
-universe, so the lattice `N` and the real vector space `V` are taken in a common universe here.
+The gluing data is built with {name}`TopCat.GlueData.mk'`, whose index type and spaces live in one
+universe, so the lattice $`N` and the real vector space $`V` are taken in a common universe here.
 The gluing data is exposed so that its index type and charts are definitionally the cones and the
 affine analytic charts, which is what lets the chart inclusions be stated on the objects of
-`TauCeti.Toric.Fan.analyticAffineChartDiagram` and lets the `TopCat.GlueData` API be applied at a
-cone.
+{name}`TauCeti.Toric.Fan.analyticAffineChartDiagram` and lets the {name}`TopCat.GlueData` API be
+applied at a cone.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -166,8 +170,9 @@ theorem isOpen_iff_forall_preimage_analyticAffineChartι (s : Set (Φ.analyticRe
     IsOpen s ↔ ∀ σ, IsOpen (Φ.analyticAffineChartι hΦ σ ⁻¹' s) :=
   (Φ.analyticGlueData hΦ).isOpen_iff s
 
-/-- Points of the affine analytic charts of two cones `σ` and `τ` have the same image in the
-analytic realization exactly when they come from a common point of the chart of `σ ⊓ τ`. -/
+/-- Points of the affine analytic charts of two cones {lean}`σ` and {lean}`τ` have the same image in
+the analytic realization exactly when they come from a common point of the chart of
+$`\sigma \sqcap \tau`. -/
 theorem analyticAffineChartι_eq_analyticAffineChartι_iff {σ τ : Φ.cones}
     (x : (Φ.analyticAffineChartDiagram).obj σ)
     (y : (Φ.analyticAffineChartDiagram).obj τ) :
@@ -254,7 +259,7 @@ theorem analyticFaceMap_comp_analyticAffineChartι {τ σ : Φ.cones} (f : τ �
       Φ.analyticAffineChartι hΦ τ :=
   Φ.analyticAffineChartDiagram_map_comp_analyticAffineChartι hΦ f
 
-/-- The associated form of `analyticFaceMap_comp_analyticAffineChartι`. -/
+/-- The associated form of {name}`analyticFaceMap_comp_analyticAffineChartι`. -/
 @[simp]
 theorem analyticFaceMap_comp_analyticAffineChartι_assoc {τ σ : Φ.cones} (f : τ ⟶ σ) {Z : TopCat}
     (h : Φ.analyticRealization hΦ ⟶ Z) :
@@ -281,7 +286,8 @@ theorem analyticOverlapRight_comp_analyticAffineChartι (σ τ : Φ.cones) :
       Φ.analyticAffineChartι hΦ (σ ⊓ τ) := by
   rw [analyticOverlapRight_def, analyticAffineChartDiagram_map_comp_analyticAffineChartι]
 
-/-- The preimage in the chart of `τ` of the chart of `σ` is the overlap locus of `τ` with `σ`. -/
+/-- The preimage in the chart of {lean}`τ` of the chart of {lean}`σ` is the overlap locus of
+{lean}`τ` with {lean}`σ`. -/
 @[simp]
 theorem analyticAffineChartι_preimage_range (σ τ : Φ.cones) :
     Φ.analyticAffineChartι hΦ τ ⁻¹' Set.range (Φ.analyticAffineChartι hΦ σ) =

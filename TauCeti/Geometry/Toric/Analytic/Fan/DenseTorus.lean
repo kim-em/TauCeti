@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dense torus of an analytic toric fan realization
@@ -17,18 +20,19 @@ is an open embedding, and determines continuous maps into Hausdorff spaces uniqu
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticDenseTorus`: the orbit of the zero cone in a nonempty fan.
-* `TauCeti.Toric.Fan.dense_analyticDenseTorus`: the analytic dense torus is dense.
-* `TauCeti.Toric.Fan.isOpen_analyticDenseTorus`: the analytic dense torus is open.
-* `TauCeti.Toric.Fan.analyticTorusι`: the canonical parametrization by the complex torus.
-* `TauCeti.Toric.Fan.isOpenEmbedding_analyticTorusι`: the parametrization is an open embedding.
-* `TauCeti.Toric.Fan.analyticRealization_hom_ext_torus`: continuous maps to a Hausdorff space
-  are determined by their values on the complex torus.
+* {forward}`TauCeti.Toric.Fan.analyticDenseTorus`: the orbit of the zero cone in a nonempty fan.
+* {forward}`TauCeti.Toric.Fan.dense_analyticDenseTorus`: the analytic dense torus is dense.
+* {forward}`TauCeti.Toric.Fan.isOpen_analyticDenseTorus`: the analytic dense torus is open.
+* {forward}`TauCeti.Toric.Fan.analyticTorusι`: the canonical parametrization by the complex torus.
+* {forward}`TauCeti.Toric.Fan.isOpenEmbedding_analyticTorusι`: the parametrization is an open
+  embedding.
+* {forward}`TauCeti.Toric.Fan.analyticRealization_hom_ext_torus`: continuous maps to a Hausdorff
+  space are determined by their values on the complex torus.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.2--3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.2--3.3.
 -/
 
 public section

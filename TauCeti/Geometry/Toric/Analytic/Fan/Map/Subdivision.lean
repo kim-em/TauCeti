@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Fan.StarSubdivision
 public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Proper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Proper analytic maps from fan subdivisions
@@ -25,19 +28,19 @@ component of the ray through the sum of the primitive generators of its rays.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.IsSubdivision.isProperMap_analyticMap`: the analytic map induced by a
+* {forward}`TauCeti.Toric.Fan.IsSubdivision.isProperMap_analyticMap`: the analytic map induced by a
   subdivision of regular fans is proper.
-* `TauCeti.Toric.Fan.isProperMap_analyticMap_starSubdivision`: the analytic map induced by a star
-  subdivision of a regular cone is proper.
-* `TauCeti.Toric.Fan.isProperMap_analyticMap_starSubdivisionAlong`: the analytic map induced by the
-  star subdivision of a regular fan along a nonzero cone is proper.
-* `TauCeti.Toric.Fan.preimage_analyticMap_closure_analyticConeOrbit_starSubdivisionAlong`: its
-  exceptional divisor is a boundary component.
+* {forward}`TauCeti.Toric.Fan.isProperMap_analyticMap_starSubdivision`: the analytic map induced by
+  a star subdivision of a regular cone is proper.
+* {forward}`TauCeti.Toric.Fan.isProperMap_analyticMap_starSubdivisionAlong`: the analytic map
+  induced by the star subdivision of a regular fan along a nonzero cone is proper.
+* {forward}`TauCeti.Toric.Fan.preimage_analyticMap_closure_analyticConeOrbit_starSubdivisionAlong`:
+  its exceptional divisor is a boundary component.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Theorem 3.4.11.
+* W. Fulton, _Introduction to Toric Varieties_, §2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Theorem 3.4.11.
 -/
 
 public section
@@ -74,26 +77,27 @@ universe u
 variable {N V : Type u} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
   {τ : PointedCone ℝ V}
 
-/-- The star subdivision of a regular cone `τ` along a nonempty set `A` of its rays induces a
-proper analytic map to the realization of the fan of faces of `τ`, because the two fans have the
-same support. -/
+/-- The star subdivision of a regular cone {lean}`τ` along a nonempty set {lean}`A` of its rays
+induces a proper analytic map to the realization of the fan of faces of {lean}`τ`, because the two
+fans have the same support. -/
 theorem isProperMap_analyticMap_starSubdivision (hi : IsIntegralLattice i)
     (hτ : IsRegularCone i τ) {A : Finset (ToricRay τ)} (hA : A.Nonempty) :
     IsProperMap ((starSubdivision_isSubdivision hi A hτ hA).toFanHom.analyticMap
       (isRegular_starSubdivision hi A hτ) (isRegular_ofCone hi hτ)) :=
   (starSubdivision_isSubdivision hi A hτ hA).isProperMap_analyticMap _ _
 
-/-- The star subdivision of a regular fan `Φ` along a nonzero cone `σ` of `Φ` induces a proper
-analytic map to the realization of `Φ`, because the two fans have the same support. -/
+/-- The star subdivision of a regular fan {lean}`Φ` along a nonzero cone {lean}`σ` of {lean}`Φ`
+induces a proper analytic map to the realization of {lean}`Φ`, because the two fans have the same
+support. -/
 theorem isProperMap_analyticMap_starSubdivisionAlong (Φ : Fan i) (hΦ : Φ.IsRegular)
     {σ : PointedCone ℝ V} (hσ : σ ∈ Φ.cones) (hσ0 : σ ≠ ⊥) :
     IsProperMap ((Φ.starSubdivisionAlong_isSubdivision hΦ hσ hσ0).toFanHom.analyticMap
       (Φ.isRegular_starSubdivisionAlong hΦ hσ) hΦ) :=
   (Φ.starSubdivisionAlong_isSubdivision hΦ hσ hσ0).isProperMap_analyticMap _ _
 
-/-- The exceptional divisor of the blow-down map of the star subdivision of a regular fan `Φ` along
-a nonzero cone `σ`: the preimage of the orbit closure of `σ` is the boundary component of the ray
-through the sum of the primitive generators of the rays of `σ`. -/
+/-- The exceptional divisor of the blow-down map of the star subdivision of a regular fan {lean}`Φ`
+along a nonzero cone {lean}`σ`: the preimage of the orbit closure of {lean}`σ` is the boundary
+component of the ray through the sum of the primitive generators of the rays of {lean}`σ`. -/
 theorem preimage_analyticMap_closure_analyticConeOrbit_starSubdivisionAlong (Φ : Fan i)
     (hΦ : Φ.IsRegular) {σ : PointedCone ℝ V} (hσ : σ ∈ Φ.cones) (hσ0 : σ ≠ ⊥) :
     (Φ.starSubdivisionAlong_isSubdivision hΦ hσ hσ0).toFanHom.analyticMap

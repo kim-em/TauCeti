@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Ray
 public import TauCeti.Geometry.Toric.Analytic.Fan.DenseTorus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary components of an analytic toric fan realization
@@ -24,18 +27,18 @@ simple-normal-crossings descriptions.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticBoundaryComponent`: the orbit closure attached to a fan ray.
-* `TauCeti.Toric.Fan.analyticBoundaryComponent_eq_iUnion`: a boundary component is the union of
-  the orbits of cones containing its ray.
-* `TauCeti.Toric.Fan.preimage_analyticAffineChartι_analyticBoundaryComponent`: the component in
-  an affine chart.
-* `TauCeti.Toric.Fan.iUnion_analyticBoundaryComponent`: the union of the boundary components is
-  the complement of the dense torus.
+* {forward}`TauCeti.Toric.Fan.analyticBoundaryComponent`: the orbit closure attached to a fan ray.
+* {forward}`TauCeti.Toric.Fan.analyticBoundaryComponent_eq_iUnion`: a boundary component is the
+  union of the orbits of cones containing its ray.
+* {forward}`TauCeti.Toric.Fan.preimage_analyticAffineChartι_analyticBoundaryComponent`: the
+  component in an affine chart.
+* {forward}`TauCeti.Toric.Fan.iUnion_analyticBoundaryComponent`: the union of the boundary
+  components is the complement of the dense torus.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§3.1 and 4.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.2--3.3 and 4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§3.1 and 4.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.2--3.3 and 4.1.
 -/
 
 public section
@@ -65,8 +68,8 @@ theorem isClosed_analyticBoundaryComponent (rho : Phi.Ray) :
     IsClosed (Phi.analyticBoundaryComponent hPhi rho) :=
   isClosed_closure
 
-/-- A point in the orbit of `sigma` belongs to the component indexed by `rho` exactly when the
-ray is a face of `sigma`. -/
+/-- A point in the orbit of {lean}`sigma` belongs to the component indexed by {lean}`rho` exactly
+when the ray is a face of {lean}`sigma`. -/
 theorem mem_analyticBoundaryComponent_iff {rho : Phi.Ray} {sigma : Phi.cones}
     {x : Phi.analyticRealization hPhi} (hx : x ∈ Phi.analyticConeOrbit hPhi sigma) :
     x ∈ Phi.analyticBoundaryComponent hPhi rho ↔ rho.toCone ≤ sigma := by
@@ -95,8 +98,8 @@ theorem analyticBoundaryComponent_eq_iUnion (rho : Phi.Ray) :
       ⋃ sigma ∈ Set.Ici rho.toCone, Phi.analyticConeOrbit hPhi sigma := by
   exact Phi.closure_analyticConeOrbit hPhi rho.toCone
 
-/-- In a chart whose cone contains `rho`, the preimage of the boundary component is the closure
-of the affine orbit of `rho`, viewed as a face of the chart cone. -/
+/-- In a chart whose cone contains {lean}`rho`, the preimage of the boundary component is the
+closure of the affine orbit of {lean}`rho`, viewed as a face of the chart cone. -/
 theorem preimage_analyticAffineChartι_analyticBoundaryComponent
     {rho : Phi.Ray} {sigma : Phi.cones}
     (h : rho.toCone ≤ sigma) :

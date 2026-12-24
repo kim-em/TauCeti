@@ -8,53 +8,56 @@ module
 public import TauCeti.Geometry.Symplectic.Nonsqueezing.MarkedModuli
 public import TauCeti.Geometry.Symplectic.Nonsqueezing.StandardBall
 public import TauCeti.Geometry.Symplectic.Nonsqueezing.StandardStructure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A squeezing embedding misses the evaluation map of the class-`A` spheres
+# A squeezing embedding misses the evaluation map of the class-$`A` spheres
 
-Gromov's proof of the nonsqueezing theorem runs as follows. Let `f` be a smooth symplectic
-embedding of the ball `B(r) ⊆ ℂᵐ⁺¹` into the cylinder `{z | |z₀| < R}`. For `π R² ≤ a`, the
-inner closed ball of radius `r' < r` is carried by `f` and the chart
-`TauCeti.symplecticEmbeddingSphereTorusChart` symplectically into `S²(a) × T`, the product of the
-sphere of area `a` with a torus `T` of large periods. Extending the pushed-forward standard
-structure gives a compatible almost complex structure `J` on `S²(a) × T`, for which every
-nonconstant `J`-sphere through the image `q` of the centre has area at least `π r'²`
-(`PartialDiffeomorph.exists_compatible_forall_pi_mul_sq_le_integralTopForm_mpullback`). On the
-other hand every sphere of the class `A = [S² × pt]`, whose sphere component has degree one, has
-area exactly `a`
-(`TauCeti.integralTopForm_mpullback_smul_fubiniStudyForm_prod_torusSymplecticForm_eq_degree_mul`).
-So if `a < π r²`, no class-`A` `J`-sphere passes through `q`.
+Gromov's proof of the nonsqueezing theorem runs as follows. Let $`f` be a smooth symplectic
+embedding of the ball $`B(r) \subseteq \mathbb{C}^{m+1}` into the cylinder $`\{z \mid |z_0| < R\}`.
+For $`\pi R^2 \le a`, the inner closed ball of radius $`r' < r` is carried by $`f` and the chart
+{name}`TauCeti.symplecticEmbeddingSphereTorusChart` symplectically into $`S^2(a) \times T`, the
+product of the sphere of area $`a` with a torus $`T` of large periods. Extending the pushed-forward
+standard structure gives a compatible almost complex structure $`J` on $`S^2(a) \times T`, for which
+every nonconstant $`J`-sphere through the image $`q` of the centre has area at least $`\pi r'^2`
+({name}`PartialDiffeomorph.exists_compatible_forall_pi_mul_sq_le_integralTopForm_mpullback`). On the
+other hand every sphere of the class $`A = [S^2 \times pt]`, whose sphere component has degree one,
+has area exactly $`a`
+({name}`TauCeti.integralTopForm_mpullback_smul_fubiniStudyForm_prod_torusSymplecticForm_eq_degree_mul`).
+So if $`a < \pi r^2`, no class-$`A` $`J`-sphere passes through $`q`.
 
 This file proves that statement
-(`TauCeti.exists_compatible_notMem_image_eval_degreeOneMarkedSphereModuli`): if `0 < r` and
-`π R² ≤ a < π r²`, then for all large periods there is a compatible `J` on `S²(a) × T` for which
-the evaluation map `[u, z] ↦ u z` of the one-marked moduli space
-`TauCeti.degreeOneMarkedSphereModuli J` of class-`A` spheres is not onto. Gromov's theorem that
-this evaluation map is onto for every compatible `J`, which comes from its degree `+1` along a
-generic path from the product structure, where the evaluation map is a homeomorphism
-(`TauCeti.degreeOneMarkedSphereModuliProdHomeomorph`), and from compactness, is a separate
-input. Together with it, the statement says that no symplectic embedding of `B(r)` into the
-cylinder of radius `R < r` exists: take `a = π R²`.
+({forward}`TauCeti.exists_compatible_notMem_image_eval_degreeOneMarkedSphereModuli`): if $`0 < r`
+and $`\pi R^2 \le a < \pi r^2`, then for all large periods there is a compatible $`J` on
+$`S^2(a) \times T` for which the evaluation map $`[u, z] \mapsto u z` of the one-marked moduli space
+{name}`TauCeti.degreeOneMarkedSphereModuli` $`J` of class-$`A` spheres is not onto. Gromov's theorem
+that this evaluation map is onto for every compatible $`J`, which comes from its degree $`+1` along
+a generic path from the product structure, where the evaluation map is a homeomorphism
+({name}`TauCeti.degreeOneMarkedSphereModuliProdHomeomorph`), and from compactness, is a separate
+input. Together with it, the statement says that no symplectic embedding of $`B(r)` into the
+cylinder of radius $`R < r` exists: take $`a = \pi R^2`.
 
 The step from a point of the image of the evaluation map to a sphere is
-`TauCeti.exists_of_mem_image_eval_degreeOneMarkedSphereModuli`: through such a point passes a smooth
-`J`-holomorphic sphere whose sphere component has degree one, and such a sphere is not constant and
-has area `a`.
+{forward}`TauCeti.exists_of_mem_image_eval_degreeOneMarkedSphereModuli`: through such a point passes
+a smooth $`J`-holomorphic sphere whose sphere component has degree one, and such a sphere is not
+constant and has area $`a`.
 
 ## Main results
 
-* `TauCeti.exists_of_mem_image_eval_degreeOneMarkedSphereModuli`: through every point of the
-  image of the evaluation map passes a nonconstant smooth `J`-sphere of area `a`.
-* `TauCeti.exists_compatible_notMem_image_eval_degreeOneMarkedSphereModuli`: a symplectic
-  embedding of `B(r)` into the cylinder of radius `R`, with `π R² ≤ a < π r²`, gives a compatible
-  `J` on `S²(a) × T` whose class-`A` evaluation map is not onto.
+* {forward}`TauCeti.exists_of_mem_image_eval_degreeOneMarkedSphereModuli`: through every point of
+  the image of the evaluation map passes a nonconstant smooth $`J`-sphere of area $`a`.
+* {forward}`TauCeti.exists_compatible_notMem_image_eval_degreeOneMarkedSphereModuli`: a symplectic
+  embedding of $`B(r)` into the cylinder of radius $`R`, with $`\pi R^2 \le a < \pi r^2`, gives a
+  compatible $`J` on $`S^2(a) \times T` whose class-$`A` evaluation map is not onto.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
-  307–347, §0.3.A (the nonsqueezing theorem, proved through `S² × T²ⁿ⁻²`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 9.3 (the proof of the nonsqueezing theorem).
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
+  307–347, §0.3.A (the nonsqueezing theorem, proved through $`S^2 \times T^{2n-2}`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 9.3 (the proof of the nonsqueezing theorem).
 -/
 
 public section
@@ -70,10 +73,11 @@ attribute [local instance] Complex.finrank_real_complex_fact
 
 variable {m : ℕ} {a : ℝ}
 
-/-- **The class-`A` spheres through a point have area `a`.** Let `J` be an almost complex
-structure on `S²(a) × T`. If `q` is the value `u z` of a one-marked sphere `[u, z]` of the moduli
-space `TauCeti.degreeOneMarkedSphereModuli J`, then a smooth `J`-holomorphic sphere passes
-through `q`, is not constant, and has symplectic area `a`. -/
+/-- *The class-$`A` spheres through a point have area {lean}`a`.* Let {lean}`J` be an almost complex
+structure on $`S^2(a) \times T`. If {lean}`q` is the value $`u(z)` of a one-marked sphere $`[u, z]`
+of the moduli space {lean}`TauCeti.degreeOneMarkedSphereModuli J`, then a smooth
+{lean}`J`-holomorphic sphere passes through {lean}`q`, is not constant, and has symplectic area
+{lean}`a`. -/
 theorem exists_of_mem_image_eval_degreeOneMarkedSphereModuli {ι : Type*} [Fintype ι]
     {p : ι ⊕ ι → ℝ} [∀ i, Fact (0 < p i)]
     {J : SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)))
@@ -110,13 +114,16 @@ theorem exists_of_mem_image_eval_degreeOneMarkedSphereModuli {ι : Type*} [Finty
 variable {f : EuclideanSpace ℂ (Fin (m + 1)) → EuclideanSpace ℂ (Fin (m + 1))}
   {x₀ : EuclideanSpace ℂ (Fin (m + 1))} {r R : ℝ}
 
-/-- **A squeezing embedding misses the class-`A` evaluation map.** Let `f` be smooth and injective
-on a ball `B(x₀, r) ⊆ ℂᵐ⁺¹` of radius `r > 0`, with derivative preserving `Im ⟪·, ·⟫` there, and
-mapping `B(x₀, r)` into the cylinder `{z | ‖z 0‖ < R}`. If `π R² ≤ a < π r²`, then for all periods
-`p` of the torus `T` beyond some bound there is an almost complex structure `J` on `S²(a) × T`,
-compatible with the product form `pr₁^*(a • ω_FS) + pr₂^*ω_T`, and a point `q` of `S²(a) × T`
-through which no one-marked `J`-sphere of the class `A = [S² × pt]` passes: `q` is not in the
-image of the evaluation map of `TauCeti.degreeOneMarkedSphereModuli J`. -/
+/-- *A squeezing embedding misses the class-$`A` evaluation map.* Let {lean}`f` be smooth and
+injective on a ball $`B(x_0, r) \subseteq \mathbb{C}^{m+1}` of radius $`r > 0`, with derivative
+preserving $`\operatorname{Im} \langle \cdot, \cdot \rangle` there, and mapping $`B(x_0, r)` into
+the cylinder $`\{z \mid \|z(0)\| < R\}`. If $`\pi R^2 \le a < \pi r^2`, then for all periods $`p` of
+the torus $`T` beyond some bound there is an almost complex structure $`J` on $`S^2(a) \times T`,
+compatible with the product form
+$`\operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^*\omega_T`, and a point $`q` of
+$`S^2(a) \times T` through which no one-marked $`J`-sphere of the class $`A = [S^2 \times pt]`
+passes: $`q` is not in the image of the evaluation map of
+{name}`TauCeti.degreeOneMarkedSphereModuli` $`J`. -/
 theorem exists_compatible_notMem_image_eval_degreeOneMarkedSphereModuli
     (hf : ContDiffOn ℝ ∞ f (ball x₀ r)) (hinj : InjOn f (ball x₀ r))
     (hω : ∀ x ∈ ball x₀ r, ∀ v w, (⟪fderiv ℝ f x v, fderiv ℝ f x w⟫_ℂ).im = (⟪v, w⟫_ℂ).im)

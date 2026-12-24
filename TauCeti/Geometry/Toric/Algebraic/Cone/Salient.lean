@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Cone.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 
+set_option doc.verso true
+
 /-!
 # Salience from a positive integral functional
 

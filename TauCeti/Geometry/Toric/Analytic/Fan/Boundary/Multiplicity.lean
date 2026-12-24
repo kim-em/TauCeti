@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Cone.RaySlice
 public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.NormalForm
 
+set_option doc.verso true
+
 /-!
 # Simple local equations for toric boundary components
 
@@ -16,16 +18,17 @@ equation and a holomorphic transverse curve through the point on which that equa
 the parameter. Consequently its restriction to that curve has a simple zero. This makes the
 multiplicity-one assertion explicit, including at intersections with other boundary components.
 
-The local equation is the dual basis character of the ray in an extending-basis affine chart.
-The curve is `coneChartRaySlice`, transported by the affine chart inclusion; its whole image
-lies in the domain of the equation. This uses the coordinate-hyperplane description in
-`analyticAffineChartι_mem_analyticBoundaryComponent_iff`, not just a set-theoretic choice of a
-function vanishing on the component.
+The local equation is the dual basis character of the ray in an extending-basis affine chart. The
+curve is {name (full := TauCeti.Toric.coneChartRaySlice)}`coneChartRaySlice`, transported by the
+affine chart inclusion; its whole image lies in the domain of the equation. This uses the
+coordinate-hyperplane description in
+{name (full := TauCeti.Toric.Fan.analyticAffineChartι_mem_analyticBoundaryComponent_iff)}`analyticAffineChartι_mem_analyticBoundaryComponent_iff`,
+not just a set-theoretic choice of a function vanishing on the component.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §3.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §4.1.
 -/
 
 public section

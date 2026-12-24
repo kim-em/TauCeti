@@ -10,48 +10,54 @@ public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 public import TauCeti.Geometry.Toric.Algebraic.BaseChange.AffineChart
 public import TauCeti.AlgebraicGeometry.MonoidAlgebra.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus action on affine toric charts over an arbitrary commutative ring
 
-For a commutative ring `R` and a cone `σ`, the coordinate ring `R[P_σ]` of the affine toric
-chart of `σ` is graded by the character lattice. The grading is the coaction of the split torus
-`Spec R[P_0] = Spec R[M]` of the zero cone: the monomial of a character `m` goes to the monomial
-of `m` on the torus tensored with the original monomial. The coefficient is kept, so nothing is
-reduced and nilpotent coefficients survive.
+For a commutative ring $`R` and a cone $`\sigma`, the coordinate ring $`R[P_{\sigma}]` of the affine
+toric chart of $`\sigma` is graded by the character lattice. The grading is the coaction of the
+split torus $`\operatorname{Spec} R[P_0] = \operatorname{Spec} R[M]` of the zero cone: the monomial
+of a character $`m` goes to the monomial of $`m` on the torus tensored with the original monomial.
+The coefficient is kept, so nothing is reduced and nilpotent coefficients survive.
 
 The counit and coassociativity identities make the coaction an internal action of the torus
-bialgebra in the opposite category of commutative `R`-algebras, and Mathlib's monoidal spectrum
-functor `AlgebraicGeometry.algSpec` turns it into an internal action of the split torus on the
-chart, in schemes over `Spec R`. Restriction to a face is equivariant, which is what lets the
-chart actions glue to the toric scheme of a fan. On the zero cone the action is the
-multiplication of the torus. Changing coefficients along `R → S` commutes with the coaction.
+bialgebra in the opposite category of commutative $`R`-algebras, and Mathlib's monoidal spectrum
+functor {name}`AlgebraicGeometry.algSpec` turns it into an internal action of the split torus on the
+chart, in schemes over $`\operatorname{Spec} R`. Restriction to a face is equivariant, which is what
+lets the chart actions glue to the toric scheme of a fan. On the zero cone the action is the
+multiplication of the torus. Changing coefficients along $`R \to S` commutes with the coaction.
 
-No rationality, salience or regularity hypothesis is placed on the cone, and none on `R`.
+No rationality, salience or regularity hypothesis is placed on the cone, and none on $`R`.
 
 The construction follows the complex-coefficient coaction
-`TauCeti.Toric.affineCoordinateRingCoaction` (in
-`TauCeti.Geometry.Toric.Algebraic.TorusAction.Coaction`) and its action on the affine toric
-scheme, carried over to the coordinate rings `affineChartRing R`.
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.TorusAction.Coaction")}`TauCeti.Toric.affineCoordinateRingCoaction`
+(in {module -checked}`TauCeti.Geometry.Toric.Algebraic.TorusAction.Coaction`) and its action on the
+affine toric scheme, carried over to the coordinate rings $`\operatorname{affineChartRing}(R)`.
 
 ## Main declarations
 
-* `TauCeti.Toric.affineChartRingCoaction`: the grading coaction `R[P_σ] → R[M] ⊗[R] R[P_σ]`.
-* `TauCeti.Toric.affineChartRingCoaction_counit`, `affineChartRingCoaction_coassoc`: the
-  coaction laws.
-* `TauCeti.Toric.affineChartRingCoaction_comp_face`: face restriction is equivariant.
-* `TauCeti.Toric.affineChartRingCoaction_comp_algebraMap`: compatibility with coefficient change.
-* `TauCeti.Toric.affineChartModObj`: the internal action of the split torus on the affine chart
-  over `Spec R`.
-* `TauCeti.Toric.isModHom_faceAffineChartMap`: face chart morphisms are equivariant.
-* `TauCeti.Toric.map_specAlgebraMap_comp_affineChartModObj_smul_left`: changing coefficients
-  along `R → S` intertwines the actions on the charts over `S` and over `R`.
+* {forward}`TauCeti.Toric.affineChartRingCoaction`: the grading coaction
+  $`R[P_{\sigma}] \to R[M] \otimes_{R} R[P_{\sigma}]`.
+* {forward}`TauCeti.Toric.affineChartRingCoaction_counit`,
+  {forward (full := TauCeti.Toric.affineChartRingCoaction_coassoc)}`affineChartRingCoaction_coassoc`:
+  the coaction laws.
+* {forward}`TauCeti.Toric.affineChartRingCoaction_comp_face`: face restriction is equivariant.
+* {forward}`TauCeti.Toric.affineChartRingCoaction_comp_algebraMap`: compatibility with coefficient
+  change.
+* {forward}`TauCeti.Toric.affineChartModObj`: the internal action of the split torus on the affine
+  chart over $`\operatorname{Spec} R`.
+* {forward}`TauCeti.Toric.isModHom_faceAffineChartMap`: face chart morphisms are equivariant.
+* {forward}`TauCeti.Toric.map_specAlgebraMap_comp_affineChartModObj_smul_left`: changing
+  coefficients along $`R \to S` intertwines the actions on the charts over $`S` and over $`R`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2–1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1 and 3.1.
-* K.-W. Lan, *Arithmetic Compactifications of PEL-Type Shimura Varieties*, 6.1.1–6.1.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2–1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1 and 3.1.
+* K.-W. Lan, _Arithmetic Compactifications of PEL-Type Shimura Varieties_, 6.1.1–6.1.2.
 -/
 
 public section
@@ -68,10 +74,10 @@ section Coaction
 variable (R : Type*) [CommSemiring R] {N V : Type*} [AddCommGroup N] [AddCommGroup V]
   [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i)
 
-/-- The coaction of the split torus on the coordinate ring `R[P_σ]` of the affine toric chart of
-`σ` over `R`. The first tensor factor is the coordinate ring of the zero-cone chart, the split
-torus; a monomial of character `m` goes to the monomial of `m` on the torus tensored with itself
-(`affineChartRingCoaction_single`). -/
+/-- The coaction of the split torus on the coordinate ring $`R[P_{\sigma}]` of the affine toric
+chart of {lean}`σ` over {lean}`R`. The first tensor factor is the coordinate ring of the zero-cone
+chart, the split torus; a monomial of character $`m` goes to the monomial of $`m` on the torus
+tensored with itself ({forward}`affineChartRingCoaction_single`). -/
 noncomputable def affineChartRingCoaction (σ : PointedCone ℝ V) :
     affineChartRing R hi σ →ₐ[R]
       affineChartRing R hi (⊥ : PointedCone ℝ V) ⊗[R] affineChartRing R hi σ :=
@@ -148,7 +154,7 @@ theorem affineChartRingCoaction_bot :
       (Subtype.ext (by simp [AddSubmonoid.coe_inclusion]))
   · exact Subsingleton.elim _ _
 
-/-- Changing coefficients along `R → S` commutes with the coaction. -/
+/-- Changing coefficients along $`R \to S` commutes with the coaction. -/
 theorem affineChartRingCoaction_comp_algebraMap (S : Type*) [CommSemiring S] [Algebra R S]
     (σ : PointedCone ℝ V) :
     (affineChartRingCoaction S hi σ).toRingHom.comp
@@ -175,14 +181,14 @@ universe u
 variable (R : Type u) [CommRing R] {N : Type u} {V : Type*} [AddCommGroup N] [AddCommGroup V]
   [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i)
 
-/-- Mathlib's braided spectrum functor over the bundled base `R`, as a lax monoidal functor, so
-that it carries internal actions in the opposite category of commutative `R`-algebras to
-internal actions in schemes over `Spec R`. -/
+/-- Mathlib's braided spectrum functor over the bundled base {lean}`R`, as a lax monoidal functor,
+so that it carries internal actions in the opposite category of commutative {lean}`R`-algebras to
+internal actions in schemes over $`\operatorname{Spec} R`. -/
 noncomputable local instance algSpecLaxMonoidal : (algSpec (.of R)).LaxMonoidal :=
   (braidedAlgSpec (R := .of R)).toLaxBraided.toLaxMonoidal
 
 /-- The coaction as an internal action of the torus bialgebra on the coordinate ring of the
-chart, in the opposite category of commutative `R`-algebras. -/
+chart, in the opposite category of commutative {lean}`R`-algebras. -/
 @[instance_reducible]
 noncomputable def affineChartRingCoactionModObj (σ : PointedCone ℝ V) :
     ModObj (op (CommAlgCat.of R (affineChartRing R hi (⊥ : PointedCone ℝ V))))
@@ -225,9 +231,9 @@ theorem isModHom_faceAffineChartRingMap {σ τ : PointedCone ℝ V} (hτσ : τ.
   apply CommAlgCat.hom_ext
   exact affineChartRingCoaction_comp_face R hi hτσ
 
-/-- The split torus acts on the affine toric chart of every cone, in schemes over `Spec R`. The
-action is the image of the grading coaction under the monoidal spectrum functor, so its unit and
-associativity laws are those of the coaction. -/
+/-- The split torus acts on the affine toric chart of every cone, in schemes over
+$`\operatorname{Spec} R`. The action is the image of the grading coaction under the monoidal
+spectrum functor, so its unit and associativity laws are those of the coaction. -/
 noncomputable instance affineChartModObj (σ : PointedCone ℝ V) :
     ModObj ((affineChart R hi (⊥ : PointedCone ℝ V)).asOver (Spec (.of R)))
       ((affineChart R hi σ).asOver (Spec (.of R))) := by
@@ -265,7 +271,7 @@ theorem affineChartModObj_bot :
   exact (mul_spec_asOver_spec_left (R := .of R)
     (A := .of (affineChartRing R hi (⊥ : PointedCone ℝ V)))).symm
 
-/-- Face chart morphisms are morphisms over `Spec R`. -/
+/-- Face chart morphisms are morphisms over $`\operatorname{Spec} R`. -/
 instance isOver_faceAffineChartMap {σ τ : PointedCone ℝ V} (hτσ : τ.IsFaceOf σ) :
     (faceAffineChartMap R hi hτσ).IsOver (Spec (.of R)) := by
   rw [faceAffineChartMap_def]
@@ -335,9 +341,9 @@ private theorem map_specAlgebraMap_comp_pullbackSpecIso_hom (σ : PointedCone �
   simp only [Spec.algebraMap, ← Spec.map_comp, ← CommRingCat.ofHom_comp,
     affineChartRingCoaction_comp_algebraMap]
 
-/-- Changing coefficients along `R → S` intertwines the torus actions on an affine chart: the
-coefficient change of the torus and of the chart, followed by the action over `R`, is the action
-over `S` followed by the coefficient change of the chart. -/
+/-- Changing coefficients along $`R \to S` intertwines the torus actions on an affine chart: the
+coefficient change of the torus and of the chart, followed by the action over {lean}`R`, is the
+action over {lean}`S` followed by the coefficient change of the chart. -/
 @[reassoc]
 theorem map_specAlgebraMap_comp_affineChartModObj_smul_left (σ : PointedCone ℝ V) :
     pullback.map _ _ _ _

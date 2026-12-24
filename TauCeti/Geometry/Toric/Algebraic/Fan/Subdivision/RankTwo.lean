@@ -12,41 +12,44 @@ import Mathlib.LinearAlgebra.Transvection.Basic
 import Mathlib.Tactic.Linarith
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Geometry.Convex.Cone.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Star subdivisions and common refinements of rank-two regular fans
 
-In rank two, every two-dimensional regular cone is spanned by an integral basis `(e₀, e₁)` of the
-lattice.
-Star subdividing a two-dimensional regular cone along its interior replaces `{e₀, e₁}` by the two
-regular cones `{e₀, e₀ + e₁}` and `{e₀ + e₁, e₁}` meeting along the new ray `e₀ + e₁`.
+In rank two, every two-dimensional regular cone is spanned by an integral basis $`(e_0, e_1)` of the
+lattice. Star subdividing a two-dimensional regular cone along its interior replaces $`\{e_0, e_1\}`
+by the two regular cones $`\{e_0, e_0 + e_1\}` and $`\{e_0 + e_1, e_1\}` meeting along the new ray
+$`e_0 + e_1`.
 
 This file builds the two-dimensional star-subdivision API:
 
-* **Two-dimensional star subdivision steps (`TauCeti.Toric.Fan.IsTwoDimStarSubdivisionStep` and
-  `TauCeti.Toric.Fan.isTwoDimStarSubdivisionStep_iff`)**: elementary steps consisting of star
-  subdivision along a two-dimensional cone of a regular fan, preserving regularity and fan
-  support, with `TauCeti.Toric.Fan.hull_pair_add_mem_starSubdivisionAlong_cones` showing that
-  the two subdivided cones and the new ray belong to the star subdivision.
-* **Single-ray insertion
-  (`TauCeti.Toric.Fan.exists_reflTransGen_isTwoDimStarSubdivisionStep_ray_mem`)**:
+* *Two-dimensional star subdivision steps ({forward}`TauCeti.Toric.Fan.IsTwoDimStarSubdivisionStep`
+  and {forward}`TauCeti.Toric.Fan.isTwoDimStarSubdivisionStep_iff`)*: elementary steps consisting of
+  star subdivision along a two-dimensional cone of a regular fan, preserving regularity and fan
+  support, with {forward}`TauCeti.Toric.Fan.hull_pair_add_mem_starSubdivisionAlong_cones` showing
+  that the two subdivided cones and the new ray belong to the star subdivision.
+* *Single-ray insertion
+  ({forward}`TauCeti.Toric.Fan.exists_reflTransGen_isTwoDimStarSubdivisionStep_ray_mem`)*:
   every primitive lattice vector in the support of a rank-two regular fan appears as a ray after
   finitely many star subdivisions along two-dimensional cones.
-* **Subdivision from rays (`TauCeti.Toric.Fan.isSubdivision_of_support_eq_of_ray_subset`)**:
+* *Subdivision from rays ({forward}`TauCeti.Toric.Fan.isSubdivision_of_support_eq_of_ray_subset`)*:
   a rank-two regular fan with the same support as another regular fan and containing all of its
   rays subdivides it.
-* **Common regular refinement
-  (`TauCeti.Toric.Fan.exists_reflTransGen_isTwoDimStarSubdivisionStep_isSubdivision` and
-  `TauCeti.Toric.Fan.IsComplete.exists_reflTransGen_isTwoDimStarSubdivisionStep_isSubdivision`)**:
+* *Common regular refinement*
+  ({forward}`TauCeti.Toric.Fan.exists_reflTransGen_isTwoDimStarSubdivisionStep_isSubdivision` and
+  {forward}`TauCeti.Toric.Fan.IsComplete.exists_reflTransGen_isTwoDimStarSubdivisionStep_isSubdivision`):
   any two rank-two regular fans with the same support (in particular any two complete regular fans)
   admit a common regular refinement obtained from the first by finitely many two-dimensional star
   subdivisions.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.3 and 10.4.
-* M. Gross, P. Hacking and S. Keel, *Mirror symmetry for log Calabi–Yau surfaces I*,
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.3 and 10.4.
+* M. Gross, P. Hacking and S. Keel, _Mirror symmetry for log Calabi–Yau surfaces I_,
   Publ. Math. IHÉS 122 (2015), Lemma 1.6.
 -/
 
@@ -93,9 +96,9 @@ private theorem finrank_span_eq_zero_or_one_or_two (hi : IsIntegralLattice i)
   rw [← hi.finrank_eq, hrank] at hle
   omega
 
-/-- Star subdividing a regular fan along a cone spanned by an integral basis pair `(b 0, b 1)`
-produces the cones spanned by `(b 0, b 0 + b 1)` and `(b 0 + b 1, b 1)`, together with the
-new ray through `b 0 + b 1`. -/
+/-- Star subdividing a regular fan along a cone spanned by an integral basis pair {lean}`(b 0, b 1)`
+produces the cones spanned by {lean}`(b 0, b 0 + b 1)` and {lean}`(b 0 + b 1, b 1)`, together with
+the new ray through {lean}`b 0 + b 1`. -/
 theorem Fan.hull_pair_add_mem_starSubdivisionAlong_cones
     {Φ : Fan i} (hΦ : Φ.IsRegular) {τ : PointedCone ℝ V} (hτ : τ ∈ Φ.cones)
     (b : Module.Basis (Fin 2) ℤ N) (hτ_eq : τ = PointedCone.hull ℝ {i (b 0), i (b 1)}) :
@@ -146,14 +149,14 @@ section StarStep
 
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
 
-/-- `Φ.IsTwoDimStarSubdivisionStep Ψ` holds when `Φ` is obtained from the regular fan `Ψ` by star
-subdivision along a two-dimensional cone of `Ψ`. -/
+/-- {lean}`Φ.IsTwoDimStarSubdivisionStep Ψ` holds when {lean}`Φ` is obtained from the regular fan
+{lean}`Ψ` by star subdivision along a two-dimensional cone of {lean}`Ψ`. -/
 def Fan.IsTwoDimStarSubdivisionStep (Φ Ψ : Fan i) : Prop :=
   ∃ (hΨ : Ψ.IsRegular) (σ : PointedCone ℝ V) (hσ : σ ∈ Ψ.cones),
     Module.finrank ℝ (Submodule.span ℝ (σ : Set V)) = 2 ∧ Φ = Ψ.starSubdivisionAlong hΨ hσ
 
-/-- `Φ.IsTwoDimStarSubdivisionStep Ψ` holds exactly when `Ψ` is regular and `Φ` is its star
-subdivision along a two-dimensional cone of `Ψ`. -/
+/-- {lean}`Φ.IsTwoDimStarSubdivisionStep Ψ` holds exactly when {lean}`Ψ` is regular and {lean}`Φ` is
+its star subdivision along a two-dimensional cone of {lean}`Ψ`. -/
 theorem Fan.isTwoDimStarSubdivisionStep_iff {Φ Ψ : Fan i} :
     Φ.IsTwoDimStarSubdivisionStep Ψ ↔
       ∃ (hΨ : Ψ.IsRegular) (σ : PointedCone ℝ V) (hσ : σ ∈ Ψ.cones),

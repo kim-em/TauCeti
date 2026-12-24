@@ -13,66 +13,73 @@ public import Mathlib.LinearAlgebra.Matrix.NonsingularInverse
 public import TauCeti.Algebra.BigOperators.ZPow
 public import TauCeti.Analysis.Calculus.ContDiffZPow
 import Mathlib.Analysis.Calculus.Deriv.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed monomial maps between mixed charts
 
-A *mixed chart* is a product `ℂ ^ k × (ℂ ^ *) ^ l`, the model on which the affine analytic chart
-of a regular `k`-dimensional cone in a rank-`(k + l)` lattice is built. The transition maps
-between two such charts, and the maps induced by a morphism of fans, are *mixed monomial maps*:
-each target coordinate is a product of integral powers of the source coordinates.
+A _mixed chart_ is a product $`\mathbb{C}^k \times (\mathbb{C}^*)^l`, the model on which the affine
+analytic chart of a regular $`k`-dimensional cone in a rank-$`(k + l)` lattice is built. The
+transition maps between two such charts, and the maps induced by a morphism of fans, are _mixed
+monomial maps_: each target coordinate is a product of integral powers of the source coordinates.
 
-The exponents cannot be arbitrary. A source coordinate that is allowed to vanish may only be
-raised to a natural power, and it may only contribute to a target coordinate that is itself
-allowed to vanish: a monomial containing a boundary coordinate takes the value `0`, so it can
-never be one of the invertible coordinates of the target. `MixedExponent` records exactly the
-three admissible blocks and, by omitting a fourth field, makes the forbidden contribution
-untypeable.
+The exponents cannot be arbitrary. A source coordinate that is allowed to vanish may only be raised
+to a natural power, and it may only contribute to a target coordinate that is itself allowed to
+vanish: a monomial containing a boundary coordinate takes the value $`0`, so it can never be one of
+the invertible coordinates of the target.
+{forward (full := TauCeti.Toric.MixedExponent)}`MixedExponent` records exactly the three admissible
+blocks and, by omitting a fourth field, makes the forbidden contribution untypeable.
 
-The ambient formula `mixedMonomialMap` is defined on all of `ℂ ^ k × ℂ ^ l`, using the junk value
-`(0 : ℂ) ^ (n : ℤ) = 0` for `n < 0`. Every theorem about composing two of these maps is stated on
-`mixedChartDomain`, the open locus where the torus coordinates are invertible: exponent arithmetic
-needs `y ^ (m + n) = y ^ m * y ^ n`, which fails at `y = 0`, and the composite of two mixed
-monomial maps really is a different function off that locus.
+The ambient formula {forward (full := TauCeti.Toric.mixedMonomialMap)}`mixedMonomialMap` is defined
+on all of $`\mathbb{C}^k \times \mathbb{C}^l`, using the junk value
+$`(0 : \mathbb{C})^{n : \mathbb{Z}} = 0` for $`n < 0`. Every theorem about composing two of these
+maps is stated on {forward (full := TauCeti.Toric.mixedChartDomain)}`mixedChartDomain`, the open
+locus where the torus coordinates are invertible: exponent arithmetic needs
+$`y^{m + n} = y^m \cdot y^n`, which fails at $`y = 0`, and the composite of two mixed monomial maps
+really is a different function off that locus.
 
 ## Main declarations
 
-* `TauCeti.Toric.MixedExponent`: the exponent data of a mixed monomial map.
-* `TauCeti.Toric.mixedChartDomain`: the open locus where all torus coordinates are invertible.
-* `TauCeti.Toric.mixedMonomialMap`: the ambient coordinate formula.
-* `TauCeti.Toric.mapsTo_mixedMonomialMap`: a mixed monomial map preserves the mixed-chart locus.
-* `TauCeti.Toric.contDiffAt_mixedMonomialMap` and
-  `TauCeti.Toric.differentiableOn_mixedMonomialMap`: a mixed monomial map is holomorphic on the
-  mixed-chart locus.
-* `TauCeti.Toric.MixedExponent.comp` and `TauCeti.Toric.mixedMonomialMap_comp`: composition of
-  exponent data is a product of block matrices, and it computes the composite map on the
-  mixed-chart locus. `TauCeti.Toric.MixedExponent.id_comp`,
-  `TauCeti.Toric.MixedExponent.comp_id` and `TauCeti.Toric.MixedExponent.comp_assoc` are the
-  associated category laws.
-* `TauCeti.Toric.MixedExponent.prod`, `TauCeti.Toric.mixedChartProdHomeomorph`, and
-  `TauCeti.Toric.mixedMonomialMap_prod`: products of exponent data act componentwise on products
-  of mixed charts.
-* `TauCeti.Toric.hasDerivAt_mixedMonomialMap_fst_boundary`,
-  `TauCeti.Toric.hasDerivAt_mixedMonomialMap_fst_torus`,
-  `TauCeti.Toric.hasDerivAt_mixedMonomialMap_snd_boundary`, and
-  `TauCeti.Toric.hasDerivAt_mixedMonomialMap_snd_torus`: the four blocks of the Jacobian in mixed
-  coordinates.
-* `TauCeti.Toric.mixedMonomialOpenPartialHomeomorph`: a two-sided inverse pair of exponent data
-  gives a biholomorphism between the two mixed-chart loci, holomorphic in both directions by
-  `TauCeti.Toric.contDiffOn_mixedMonomialOpenPartialHomeomorph` and
-  `TauCeti.Toric.contDiffOn_mixedMonomialOpenPartialHomeomorph_symm`.
-* `TauCeti.Toric.MixedExponent.ofTorusBlock` and
-  `TauCeti.Toric.basisChangeOpenPartialHomeomorph`: the exponent data that keeps the boundary
-  coordinates and acts on the torus coordinates by an integral matrix, and the biholomorphism it
-  induces when that matrix is unimodular, holomorphic in both directions by
-  `TauCeti.Toric.contDiffOn_basisChangeOpenPartialHomeomorph` and
-  `TauCeti.Toric.contDiffOn_basisChangeOpenPartialHomeomorph_symm`. This is the shape of a change
-  of the basis extending the primitive ray generators of a regular cone.
+* {forward}`TauCeti.Toric.MixedExponent`: the exponent data of a mixed monomial map.
+* {forward}`TauCeti.Toric.mixedChartDomain`: the open locus where all torus coordinates are
+  invertible.
+* {forward}`TauCeti.Toric.mixedMonomialMap`: the ambient coordinate formula.
+* {forward}`TauCeti.Toric.mapsTo_mixedMonomialMap`: a mixed monomial map preserves the mixed-chart
+  locus.
+* {forward}`TauCeti.Toric.contDiffAt_mixedMonomialMap` and
+  {forward}`TauCeti.Toric.differentiableOn_mixedMonomialMap`: a mixed monomial map is holomorphic on
+  the mixed-chart locus.
+* {forward}`TauCeti.Toric.MixedExponent.comp` and {forward}`TauCeti.Toric.mixedMonomialMap_comp`:
+  composition of exponent data is a product of block matrices, and it computes the composite map on
+  the mixed-chart locus. {forward}`TauCeti.Toric.MixedExponent.id_comp`,
+  {forward}`TauCeti.Toric.MixedExponent.comp_id` and
+  {forward}`TauCeti.Toric.MixedExponent.comp_assoc` are the associated category laws.
+* {forward}`TauCeti.Toric.MixedExponent.prod`, {forward}`TauCeti.Toric.mixedChartProdHomeomorph`,
+  and {forward}`TauCeti.Toric.mixedMonomialMap_prod`: products of exponent data act componentwise on
+  products of mixed charts.
+* {forward}`TauCeti.Toric.hasDerivAt_mixedMonomialMap_fst_boundary`,
+  {forward}`TauCeti.Toric.hasDerivAt_mixedMonomialMap_fst_torus`,
+  {forward}`TauCeti.Toric.hasDerivAt_mixedMonomialMap_snd_boundary`, and
+  {forward}`TauCeti.Toric.hasDerivAt_mixedMonomialMap_snd_torus`: the four blocks of the Jacobian in
+  mixed coordinates.
+* {forward}`TauCeti.Toric.mixedMonomialOpenPartialHomeomorph`: a two-sided inverse pair of exponent
+  data gives a biholomorphism between the two mixed-chart loci, holomorphic in both directions by
+  {forward}`TauCeti.Toric.contDiffOn_mixedMonomialOpenPartialHomeomorph` and
+  {forward}`TauCeti.Toric.contDiffOn_mixedMonomialOpenPartialHomeomorph_symm`.
+* {forward}`TauCeti.Toric.MixedExponent.ofTorusBlock` and
+  {forward}`TauCeti.Toric.basisChangeOpenPartialHomeomorph`: the exponent data that keeps the
+  boundary coordinates and acts on the torus coordinates by an integral matrix, and the
+  biholomorphism it induces when that matrix is unimodular, holomorphic in both directions by
+  {forward}`TauCeti.Toric.contDiffOn_basisChangeOpenPartialHomeomorph` and
+  {forward}`TauCeti.Toric.contDiffOn_basisChangeOpenPartialHomeomorph_symm`. This is the shape of a
+  change of the basis extending the primitive ray generators of a regular cone.
 
 ## References
 
-The mathematics is §§1.1--1.3 and §3.1 of D. Cox, J. Little and H. Schenck, *Toric Varieties*,
-and §§1.2--1.3 of W. Fulton, *Introduction to Toric Varieties*.
+The mathematics is §§1.1--1.3 and §3.1 of D. Cox, J. Little and H. Schenck, _Toric Varieties_,
+and §§1.2--1.3 of W. Fulton, _Introduction to Toric Varieties_.
 -/
 
 public section
@@ -83,7 +90,8 @@ open Finset
 
 variable {k l k' l' k'' l'' : ℕ}
 
-/-- Exponent data for a mixed monomial map `ℂ ^ k × (ℂ ^ *) ^ l → ℂ ^ k' × (ℂ ^ *) ^ l'`.
+/-- Exponent data for a mixed monomial map
+$`\mathbb{C}^k \times (\mathbb{C}^*)^l \to \mathbb{C}^{k'} \times (\mathbb{C}^*)^{l'}`.
 
 The three blocks are the only admissible ones. A boundary coordinate of the source, which may
 vanish, carries a natural exponent and may only enter a boundary coordinate of the target; a torus
@@ -115,8 +123,8 @@ theorem isOpen_mixedChartDomain : IsOpen (mixedChartDomain k l) := by
   exact isOpen_iInter_of_finite fun j ↦
     isOpen_compl_singleton.preimage ((continuous_apply j).comp continuous_snd)
 
-/-- The ambient coordinate formula of the mixed monomial map with exponent data `A`. Its
-composition laws hold on `mixedChartDomain`, not at ambient points with a vanishing torus
+/-- The ambient coordinate formula of the mixed monomial map with exponent data {lean}`A`. Its
+composition laws hold on {name}`mixedChartDomain`, not at ambient points with a vanishing torus
 coordinate. -/
 noncomputable def mixedMonomialMap (A : MixedExponent k l k' l') :
     ((Fin k → ℂ) × (Fin l → ℂ)) → (Fin k' → ℂ) × (Fin l' → ℂ) := fun z ↦
@@ -171,7 +179,7 @@ protected def id (k l : ℕ) : MixedExponent k l k l where
 @[simp] theorem id_torusTorus : (MixedExponent.id k l).torusTorus = 1 := (rfl)
 
 /-- Composition of exponent data. The exponents of the source torus coordinates in the target
-boundary coordinates receive a contribution from each of the two blocks of `B` that land in a
+boundary coordinates receive a contribution from each of the two blocks of {lean}`B` that land in a
 boundary coordinate. -/
 protected def comp (B : MixedExponent k' l' k'' l'') (A : MixedExponent k l k' l') :
     MixedExponent k l k'' l'' where
@@ -467,8 +475,8 @@ theorem hasDerivAt_mixedMonomialMap_snd_torus (A : MixedExponent k l k' l')
 /-! ### Biholomorphisms between mixed charts -/
 
 /-- A two-sided inverse pair of exponent data induces a homeomorphism between the two mixed-chart
-loci. It is a biholomorphism by `contDiffOn_mixedMonomialOpenPartialHomeomorph` and
-`contDiffOn_mixedMonomialOpenPartialHomeomorph_symm`. -/
+loci. It is a biholomorphism by {forward}`contDiffOn_mixedMonomialOpenPartialHomeomorph` and
+{forward}`contDiffOn_mixedMonomialOpenPartialHomeomorph_symm`. -/
 noncomputable def mixedMonomialOpenPartialHomeomorph (A : MixedExponent k l k' l')
     (B : MixedExponent k' l' k l) (hBA : B.comp A = MixedExponent.id k l)
     (hAB : A.comp B = MixedExponent.id k' l') :
@@ -536,9 +544,9 @@ end
 namespace MixedExponent
 
 /-- The exponent data of a self-map of a mixed chart that keeps the boundary coordinates, twists
-them by the integral matrix `C`, and acts on the torus coordinates by the integral matrix `D`.
-Two bases of the lattice extending the primitive ray generators of a regular cone differ by
-exactly such a block, with `D` unimodular. -/
+them by the integral matrix {lean}`C`, and acts on the torus coordinates by the integral matrix
+{lean}`D`. Two bases of the lattice extending the primitive ray generators of a regular cone differ
+by exactly such a block, with {lean}`D` unimodular. -/
 def ofTorusBlock (C : Matrix (Fin k) (Fin l) ℤ) (D : Matrix (Fin l) (Fin l) ℤ) :
     MixedExponent k l k l where
   boundaryBoundary := 1
@@ -561,8 +569,8 @@ theorem ofTorusBlock_torusTorus (C : Matrix (Fin k) (Fin l) ℤ)
 theorem ofTorusBlock_zero_one : ofTorusBlock (0 : Matrix (Fin k) (Fin l) ℤ) 1 =
     MixedExponent.id k l := (rfl)
 
-/-- Composing the torus-block data `(C, D)` followed by `(C', D')` gives boundary twist
-`C + C' * D` and torus block `D' * D`. -/
+/-- Composing the torus-block data $`(C, D)` followed by $`(C', D')` gives boundary twist
+$`C + C' \cdot D` and torus block $`D' \cdot D`. -/
 @[simp]
 theorem ofTorusBlock_comp_ofTorusBlock (C C' : Matrix (Fin k) (Fin l) ℤ)
     (D D' : Matrix (Fin l) (Fin l) ℤ) :
@@ -578,8 +586,8 @@ theorem ofTorusBlock_comp_eq_id_of_mul_eq_one (C : Matrix (Fin k) (Fin l) ℤ)
 end MixedExponent
 
 /-- The biholomorphism of a mixed chart induced by a unimodular change of the basis extending the
-primitive ray generators: the boundary coordinates are kept and twisted by `C`, and the torus
-coordinates are transformed by the unimodular matrix `D`. -/
+primitive ray generators: the boundary coordinates are kept and twisted by {lean}`C`, and the torus
+coordinates are transformed by the unimodular matrix {lean}`D`. -/
 noncomputable def basisChangeOpenPartialHomeomorph (C : Matrix (Fin k) (Fin l) ℤ)
     (D : Matrix (Fin l) (Fin l) ℤ) (hD : IsUnit D.det) :
     OpenPartialHomeomorph ((Fin k → ℂ) × (Fin l → ℂ)) ((Fin k → ℂ) × (Fin l → ℂ)) :=

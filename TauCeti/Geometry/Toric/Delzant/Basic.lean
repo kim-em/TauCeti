@@ -15,116 +15,132 @@ import Mathlib.LinearAlgebra.Dimension.OrzechProperty
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.RingTheory.FiniteType
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Delzant polytopes
 
-Let `i : N →+ V` be an integral lattice (`TauCeti.Toric.IsIntegralLattice`) in a real normed
-space `V`, the Lie algebra of a torus with integral cocharacters `N`. A finite family of
-*inward facet normals* `u : ι → N` and *support constants* `c : ι → ℝ` cut out the polyhedron
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice
+({name (scope := "TauCeti.Geometry.Toric.Algebraic.Lattice.Basic")}`TauCeti.Toric.IsIntegralLattice`)
+in a real normed space $`V`, the Lie algebra of a torus with integral cocharacters $`N`. A finite
+family of _inward facet normals_ $`u : \iota \to N` and _support constants_
+$`c : \iota \to \mathbb{R}` cut out the polyhedron
 
-`Δ = {x ∈ V* | c j ≤ ⟨x, u j⟩ for every j}`
+$`\Delta = \{x \in V^* \mid c(j) \le \langle x, u(j)\rangle \text{ for every } j\}`
 
-(`TauCeti.Toric.facetPolyhedron i u c`) in the dual space `V*`, where the moment map of a
-Hamiltonian torus action takes its values. A constraint `j` is *active* at `x` when
-`⟨x, u j⟩ = c j`; the active constraints at `x` are
-`TauCeti.activeSet (TauCeti.Toric.facetPairing i u) c x`.
+({forward}`TauCeti.Toric.facetPolyhedron` applied to $`i`, $`u`, $`c`) in the dual space $`V^*`,
+where the moment map of a Hamiltonian torus action takes its values. A constraint $`j` is _active_
+at $`x` when $`\langle x, u j\rangle = c j`; the active constraints at $`x` are
+{name}`TauCeti.activeSet` of {forward}`TauCeti.Toric.facetPairing` applied to $`i`, $`u`, with $`c`
+and $`x`.
 
-A point `x` is a *smooth vertex* (`TauCeti.Toric.IsSmoothVertex`) when the normals of the
-constraints active at `x` form a basis of the lattice `N`. The presentation is *Delzant*
-(`TauCeti.Toric.IsDelzant`) when `Δ` is bounded, each of its vertices (extreme points) is smooth,
-and it is irredundant: for each `j` some point of `Δ` has `j` as its only active constraint, so
-that `j` contributes a facet of `Δ`, the facets are listed without repetition, and `u j` is the
-inward normal of that facet. These are the moment polytopes of compact symplectic toric
-manifolds. Smoothness at a vertex includes simplicity: exactly `rank N` facets meet at each
-vertex (`TauCeti.Toric.IsSmoothVertex.ncard_activeSet`), and `rank N = dim V` for an integral
-lattice (`TauCeti.Toric.IsIntegralLattice.finrank_eq`). Conversely, active normals that generate
-`N` and number at most `rank N` form a basis, since `ℤ` has the Orzech property
-(`TauCeti.Toric.isSmoothVertex_iff_span_eq_top`). This reduces smoothness of a vertex to a
+A point $`x` is a _smooth vertex_ ({forward}`TauCeti.Toric.IsSmoothVertex`) when the normals of the
+constraints active at $`x` form a basis of the lattice $`N`. The presentation is _Delzant_
+({forward}`TauCeti.Toric.IsDelzant`) when $`\Delta` is bounded, each of its vertices (extreme
+points) is smooth, and it is irredundant: for each $`j` some point of $`\Delta` has $`j` as its only
+active constraint, so that $`j` contributes a facet of $`\Delta`, the facets are listed without
+repetition, and $`u(j)` is the inward normal of that facet. These are the moment polytopes of
+compact symplectic toric manifolds. Smoothness at a vertex includes simplicity: exactly
+$`\operatorname{rank} N` facets meet at each vertex
+({forward}`TauCeti.Toric.IsSmoothVertex.ncard_activeSet`), and $`\operatorname{rank} N = \dim V` for
+an integral lattice
+({name (scope := "TauCeti.Geometry.Toric.Algebraic.Lattice.Basic")}`TauCeti.Toric.IsIntegralLattice.finrank_eq`).
+Conversely, active normals that generate $`N` and number at most $`\operatorname{rank} N` form a
+basis, since $`\mathbb{Z}` has the Orzech property
+({forward}`TauCeti.Toric.isSmoothVertex_iff_span_eq_top`). This reduces smoothness of a vertex to a
 spanning condition on its active normals.
 
-The vertices of `Δ` are the points where the active normals span `V`, by the description of the
-extreme points of a polyhedron (`TauCeti.mem_extremePoints_polyhedron_iff`). The face of a
+The vertices of $`\Delta` are the points where the active normals span $`V`, by the description of
+the extreme points of a polyhedron ({name}`TauCeti.mem_extremePoints_polyhedron_iff`). The face of a
 compact facet polyhedron, such as a Delzant polytope, cut out by the constraints active at any of
 its points is nonempty and compact, so it contains a vertex, at which all those constraints are
-active (`TauCeti.Toric.exists_mem_extremePoints_activeSet_subset`). In particular each
+active ({forward}`TauCeti.Toric.exists_mem_extremePoints_activeSet_subset`). In particular each
 facet contains a vertex; at that vertex its normal belongs to a lattice basis. Hence every facet
-normal is primitive (`TauCeti.Toric.IsDelzant.isPrimitive`): the facet normals are the primitive
-inward normals.
-When the lattice map is injective, a Delzant polytope also has a point on none of its facets
-(`TauCeti.Toric.IsDelzant.exists_activeSet_eq_empty`): with at least two facets, the midpoint of
-the points lying only on one facet each, for two different facets; with a single facet, such a point
-pushed off it.
+normal is primitive ({forward}`TauCeti.Toric.IsDelzant.isPrimitive`): the facet normals are the
+primitive inward normals. When the lattice map is injective, a Delzant polytope also has a point on
+none of its facets ({forward}`TauCeti.Toric.IsDelzant.exists_activeSet_eq_empty`): with at least two
+facets, the midpoint of the points lying only on one facet each, for two different facets; with a
+single facet, such a point pushed off it.
 
-Translating the polytope by `y ∈ V*` changes the support constants to `c j + ⟨y, u j⟩` and keeps
-the normals (`TauCeti.Toric.facetPolyhedron_add`). It preserves the active constraints, hence
-smoothness of vertices and the Delzant property (`TauCeti.Toric.isDelzant_add_iff`). This is the
-freedom of shifting a moment map by a constant.
+Translating the polytope by $`y \in V^*` changes the support constants to
+$`c j + \langle y, u j\rangle` and keeps the normals ({forward}`TauCeti.Toric.facetPolyhedron_add`).
+It preserves the active constraints, hence smoothness of vertices and the Delzant property
+({forward}`TauCeti.Toric.isDelzant_add_iff`). This is the freedom of shifting a moment map by a
+constant.
 
-Labelling the facets by nonzero natural numbers `m j`, that is, replacing the normals by
-`m j • u j` and the support constants by `m j * c j`, keeps the polyhedron and the active
-constraints (`TauCeti.Toric.facetPolyhedron_nsmul`, `TauCeti.Toric.activeSet_nsmul`). These are the
-labelled polytopes of Lerman and Tolman, whose labels record the finite isotropy along the facets
-of a toric orbifold. A point is a smooth vertex of the labelled presentation exactly when it is
-one of `(u, c)` and every constraint active there has label one
-(`TauCeti.Toric.isSmoothVertex_nsmul_iff`), because a member of a lattice basis is primitive. So
-the labelled presentation is Delzant exactly when `(u, c)` is Delzant and every label is one
-(`TauCeti.Toric.isDelzant_nsmul_iff`).
+Labelling the facets by nonzero natural numbers $`m(j)`, that is, replacing the normals by
+$`m j \cdot u j` and the support constants by $`m(j) \cdot c(j)`, keeps the polyhedron and the
+active constraints ({forward}`TauCeti.Toric.facetPolyhedron_nsmul`,
+{forward}`TauCeti.Toric.activeSet_nsmul`). These are the labelled polytopes of Lerman and Tolman,
+whose labels record the finite isotropy along the facets of a toric orbifold. A point is a smooth
+vertex of the labelled presentation exactly when it is one of $`(u, c)` and every constraint active
+there has label one ({forward}`TauCeti.Toric.isSmoothVertex_nsmul_iff`), because a member of a
+lattice basis is primitive. So the labelled presentation is Delzant exactly when $`(u, c)` is
+Delzant and every label is one ({forward}`TauCeti.Toric.isDelzant_nsmul_iff`).
 
 ## Main definitions
 
-* `TauCeti.Toric.facetPairing i u j`: the linear functional `x ↦ ⟨x, u j⟩` on `V*`.
-* `TauCeti.Toric.facetPolyhedron i u c`: the polyhedron `{x | ∀ j, c j ≤ ⟨x, u j⟩}`.
-* `TauCeti.Toric.IsSmoothVertex i u c x`: the active normals at `x` form a basis of `N`.
-* `TauCeti.Toric.IsDelzant i u c`: the presentation describes a Delzant polytope.
+* {forward}`TauCeti.Toric.facetPairing` applied to $`i`, $`u`, $`j`: the linear functional
+  $`x \mapsto \langle x, u j\rangle` on $`V^*`.
+* {forward}`TauCeti.Toric.facetPolyhedron` applied to $`i`, $`u`, $`c`: the polyhedron
+  $`\{x \mid \forall j,\ c(j) \le \langle x, u(j)\rangle\}`.
+* {forward}`TauCeti.Toric.IsSmoothVertex` applied to $`i`, $`u`, $`c`, $`x`: the active normals at
+  $`x` form a basis of $`N`.
+* {forward}`TauCeti.Toric.IsDelzant` applied to $`i`, $`u`, $`c`: the presentation describes a
+  Delzant polytope.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.isCompact`: a Delzant polytope is compact.
-* `TauCeti.Toric.IsDelzant.extremePoints_nonempty`: a Delzant polytope has a vertex.
-* `TauCeti.Toric.mem_extremePoints_facetPolyhedron_iff_span_eq_top`: in finite dimension, the
-  vertices are the points of the polyhedron at which the active normals span `V`.
-* `TauCeti.Toric.injOn_activeSet_extremePoints_facetPolyhedron`,
-  `TauCeti.Toric.finite_extremePoints_facetPolyhedron`: a vertex is determined by its active
-  constraints, so a facet polyhedron has finitely many vertices.
-* `TauCeti.Toric.exists_mem_extremePoints_activeSet_subset`: the constraints active at a point of
-  a compact facet polyhedron are active at some vertex.
-* `TauCeti.Toric.surjective_linearCombination_real_of_isBounded`: the real normals of a nonempty
-  bounded facet polyhedron span `V`.
-* `TauCeti.Toric.isSmoothVertex_iff_linearIndepOn`: a smooth vertex is a point whose active
+* {forward}`TauCeti.Toric.IsDelzant.isCompact`: a Delzant polytope is compact.
+* {forward}`TauCeti.Toric.IsDelzant.extremePoints_nonempty`: a Delzant polytope has a vertex.
+* {forward}`TauCeti.Toric.mem_extremePoints_facetPolyhedron_iff_span_eq_top`: in finite dimension,
+  the vertices are the points of the polyhedron at which the active normals span $`V`.
+* {forward}`TauCeti.Toric.injOn_activeSet_extremePoints_facetPolyhedron`,
+  {forward}`TauCeti.Toric.finite_extremePoints_facetPolyhedron`: a vertex is determined by its
+  active constraints, so a facet polyhedron has finitely many vertices.
+* {forward}`TauCeti.Toric.exists_mem_extremePoints_activeSet_subset`: the constraints active at a
+  point of a compact facet polyhedron are active at some vertex.
+* {forward}`TauCeti.Toric.surjective_linearCombination_real_of_isBounded`: the real normals of a
+  nonempty bounded facet polyhedron span $`V`.
+* {forward}`TauCeti.Toric.isSmoothVertex_iff_linearIndepOn`: a smooth vertex is a point whose active
   normals are linearly independent and generate the lattice.
-* `TauCeti.Toric.IsSmoothVertex.ncard_activeSet`: exactly `rank N` facets meet at a smooth vertex.
-* `TauCeti.Toric.IsSmoothVertex.exists_ne_mem_activeSet`: in rank at least two, every facet is
-  distinct from some facet through a smooth vertex.
-* `TauCeti.Toric.IsSmoothVertex.activeSet_eq_pair`,
-  `TauCeti.Toric.IsSmoothVertex.activeSet_sdiff_singleton_eq`: in rank two, exactly two facets pass
-  through a smooth vertex.
-* `TauCeti.Toric.isSmoothVertex_iff_span_eq_top`: a smooth vertex is a point whose active normals
-  generate the lattice and number at most `rank N`.
-* `TauCeti.Toric.isSmoothVertex_of_forall_apply_eq`: when the normals form a lattice basis, a
-  point at which every constraint is active is a smooth vertex.
-* `TauCeti.Toric.IsDelzant.isPrimitive`: the facet normals of a Delzant polytope are primitive.
-* `TauCeti.Toric.IsDelzant.exists_basis_apply_zero`: every facet normal of a Delzant polytope is
-  the first vector of a lattice basis.
-* `TauCeti.Toric.IsDelzant.facetPairing_ne_zero`: for an injective lattice map, the facet
+* {forward}`TauCeti.Toric.IsSmoothVertex.ncard_activeSet`: exactly $`\operatorname{rank} N` facets
+  meet at a smooth vertex.
+* {forward}`TauCeti.Toric.IsSmoothVertex.exists_ne_mem_activeSet`: in rank at least two, every facet
+  is distinct from some facet through a smooth vertex.
+* {forward}`TauCeti.Toric.IsSmoothVertex.activeSet_eq_pair`,
+  {forward}`TauCeti.Toric.IsSmoothVertex.activeSet_sdiff_singleton_eq`: in rank two, exactly two
+  facets pass through a smooth vertex.
+* {forward}`TauCeti.Toric.isSmoothVertex_iff_span_eq_top`: a smooth vertex is a point whose active
+  normals generate the lattice and number at most $`\operatorname{rank} N`.
+* {forward}`TauCeti.Toric.isSmoothVertex_of_forall_apply_eq`: when the normals form a lattice basis,
+  a point at which every constraint is active is a smooth vertex.
+* {forward}`TauCeti.Toric.IsDelzant.isPrimitive`: the facet normals of a Delzant polytope are
+  primitive.
+* {forward}`TauCeti.Toric.IsDelzant.exists_basis_apply_zero`: every facet normal of a Delzant
+  polytope is the first vector of a lattice basis.
+* {forward}`TauCeti.Toric.IsDelzant.facetPairing_ne_zero`: for an injective lattice map, the facet
   pairings of a Delzant polytope are nonzero.
-* `TauCeti.Toric.IsDelzant.exists_activeSet_eq_empty`: for an injective lattice map, a Delzant
-  polytope has a point on none of its facets.
-* `TauCeti.Toric.facetPolyhedron_add`, `TauCeti.Toric.isBounded_facetPolyhedron_add`,
-  `TauCeti.Toric.exists_activeSet_facetPairing_add_eq_singleton`,
-  `TauCeti.Toric.isDelzant_add_iff`: translations.
-* `TauCeti.Toric.facetPolyhedron_nsmul`, `TauCeti.Toric.isSmoothVertex_nsmul_iff`,
-  `TauCeti.Toric.isDelzant_nsmul_iff`: labels.
+* {forward}`TauCeti.Toric.IsDelzant.exists_activeSet_eq_empty`: for an injective lattice map, a
+  Delzant polytope has a point on none of its facets.
+* {forward}`TauCeti.Toric.facetPolyhedron_add`,
+  {forward}`TauCeti.Toric.isBounded_facetPolyhedron_add`,
+  {forward}`TauCeti.Toric.exists_activeSet_facetPairing_add_eq_singleton`,
+  {forward}`TauCeti.Toric.isDelzant_add_iff`: translations.
+* {forward}`TauCeti.Toric.facetPolyhedron_nsmul`, {forward}`TauCeti.Toric.isSmoothVertex_nsmul_iff`,
+  {forward}`TauCeti.Toric.isDelzant_nsmul_iff`: labels.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 28.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
-* E. Lerman, S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric varieties*,
+* E. Lerman, S. Tolman, _Hamiltonian torus actions on symplectic orbifolds and toric varieties_,
   Trans. Amer. Math. Soc. 349 (1997), 4201–4230.
 -/
 
@@ -139,7 +155,8 @@ namespace TauCeti.Toric
 variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   (i : N →+ V) (u : ι → N) (c : ι → ℝ)
 
-/-- The pairing `x ↦ ⟨x, u j⟩` of a point of the dual space `V*` with the `j`-th facet normal. -/
+/-- The pairing $`x \mapsto \langle x, u j\rangle` of a point of the dual space $`V^*` with the
+{lean}`j`-th facet normal. -/
 def facetPairing (j : ι) : Module.Dual ℝ (StrongDual ℝ V) :=
   (ContinuousLinearMap.apply ℝ ℝ (i (u j)) : StrongDual ℝ V →ₗ[ℝ] ℝ)
 
@@ -151,8 +168,8 @@ theorem facetPairing_apply (j : ι) (x : StrongDual ℝ V) : facetPairing i u j 
 theorem continuous_facetPairing (j : ι) : Continuous (facetPairing i u j) :=
   (ContinuousLinearMap.apply ℝ ℝ (i (u j))).continuous
 
-/-- The polyhedron `{x ∈ V* | ∀ j, c j ≤ ⟨x, u j⟩}` cut out by the half-spaces with inward
-normals `u j` and support constants `c j`. -/
+/-- The polyhedron $`\{x \in V^* \mid \forall j,\ c(j) \le \langle x, u(j)\rangle\}` cut out by the
+half-spaces with inward normals $`u(j)` and support constants $`c(j)`. -/
 def facetPolyhedron : Set (StrongDual ℝ V) :=
   polyhedron (facetPairing i u) c
 
@@ -161,20 +178,23 @@ theorem facetPolyhedron_eq_polyhedron :
     facetPolyhedron i u c = polyhedron (facetPairing i u) c :=
   (rfl)
 
-/-- A point `x` of `V*` is a *smooth vertex* of the facet presentation when the normals of the
-constraints active at `x` form a basis of the lattice `N`. -/
+/-- A point {lean}`x` of $`V^*` is a _smooth vertex_ of the facet presentation when the normals of
+the constraints active at {lean}`x` form a basis of the lattice {lean}`N`. -/
 def IsSmoothVertex (x : StrongDual ℝ V) : Prop :=
   ∃ b : Module.Basis (activeSet (facetPairing i u) c x) ℤ N, ∀ j, b j = u j
 
-/-- The facet presentation `(u, c)` in the integral lattice `i : N →+ V` describes a *Delzant
-polytope*: the polyhedron is bounded, the active normals at each vertex form a basis of `N`, and
-each constraint is the only active one at some point of the polyhedron, so that it contributes a
+/-- The facet presentation $`(u, c)` in the integral lattice {lean}`i : N →+ V` describes a *Delzant
+polytope*: the polyhedron is bounded, the active normals at each vertex form a basis of {lean}`N`,
+and each constraint is the only active one at some point of the polyhedron, so that it contributes a
 facet.
 
-The predicate does not include `IsIntegralLattice i`: results that need the lattice assume it
-separately. Without it a presentation can satisfy the predicate while the rank of `N` differs from
-the dimension of `V` (for example `i = 0 : ℤ →+ 0` with `u = 1`, `c = 0`), or describe a polytope
-that is not simple (the octahedron, via a non-injective map `ℤ⁴ →+ ℝ³`). -/
+The predicate does not include
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.Lattice.Basic")}`TauCeti.Toric.IsIntegralLattice`
+of {lean}`i`: results that need the lattice assume it separately. Without it a presentation can
+satisfy the predicate while the rank of {lean}`N` differs from the dimension of {lean}`V` (for
+example $`i = 0`, the zero additive map from $`\mathbb{Z}` to the zero space, with $`u = 1`,
+$`c = 0`), or describe a polytope that is not simple (the octahedron, via a non-injective map of
+additive groups from $`\mathbb{Z}^4` to $`\mathbb{R}^3`). -/
 structure IsDelzant : Prop where
   /-- The polyhedron is bounded, hence a polytope. -/
   isBounded : Bornology.IsBounded (facetPolyhedron i u c)
@@ -190,13 +210,13 @@ theorem mem_facetPolyhedron {x : StrongDual ℝ V} :
     x ∈ facetPolyhedron i u c ↔ ∀ j, c j ≤ x (i (u j)) := by
   simp [facetPolyhedron]
 
-/-- The point `x` lies on the facet `j` exactly when `⟨x, u j⟩ = c j`. -/
+/-- The point {lean}`x` lies on the facet {lean}`j` exactly when $`\langle x, u j\rangle = c j`. -/
 theorem mem_activeSet_facetPairing {x : StrongDual ℝ V} {j : ι} :
     j ∈ activeSet (facetPairing i u) c x ↔ x (i (u j)) = c j := by
   rw [mem_activeSet, facetPairing_apply]
 
-/-- The pairing with the `j`-th facet normal vanishes exactly when that normal maps to zero in
-`V`. -/
+/-- The pairing with the {lean}`j`-th facet normal vanishes exactly when that normal maps to zero in
+{lean}`V`. -/
 @[simp]
 theorem facetPairing_eq_zero_iff {j : ι} : facetPairing i u j = 0 ↔ i (u j) = 0 := by
   refine ⟨fun h ↦ SeparatingDual.eq_zero_of_forall_dual_eq_zero (R := ℝ) fun x ↦ ?_, fun h ↦ ?_⟩
@@ -204,13 +224,13 @@ theorem facetPairing_eq_zero_iff {j : ι} : facetPairing i u j = 0 ↔ i (u j) =
   · ext x
     simp [h]
 
-/-- The facets in `s`, active at `v`, pass through `v`. -/
+/-- The facets in {lean}`s`, active at {lean}`v`, pass through {lean}`v`. -/
 theorem apply_eq_of_coe_eq_activeSet {s : Finset ι} {v : StrongDual ℝ V}
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) : ∀ j ∈ s, v (i (u j)) = c j :=
   fun j hj ↦ by rwa [← Finset.mem_coe, hs, mem_activeSet, facetPairing_apply] at hj
 
-/-- If all the coordinates `⟨x, u j⟩ - c j`, `j ∈ s`, of `x` relative to the facets but the
-`j₀`-th vanish, their sum is the `j₀`-th. -/
+/-- If all the coordinates $`\langle x, u j\rangle - c j`, $`j \in s`, of {lean}`x` relative to the
+facets but the {lean}`j₀`-th vanish, their sum is the {lean}`j₀`-th. -/
 theorem sum_apply_sub_eq_single_of_mem {s : Finset ι} {x : StrongDual ℝ V} {j₀ : ι}
     (hj₀ : j₀ ∈ s) (h : ∀ j ∈ s, j ≠ j₀ → x (i (u j)) = c j) :
     ∑ j ∈ s, (x (i (u j)) - c j) = x (i (u j₀)) - c j₀ :=
@@ -221,7 +241,8 @@ theorem isSmoothVertex_def {x : StrongDual ℝ V} :
       ∃ b : Module.Basis (activeSet (facetPairing i u) c x) ℤ N, ∀ j, b j = u j :=
   Iff.rfl
 
-/-- The basis of the lattice `N` formed by the normals of the facets active at a smooth vertex. -/
+/-- The basis of the lattice {lean}`N` formed by the normals of the facets active at a smooth
+vertex. -/
 def IsSmoothVertex.basis {x : StrongDual ℝ V} (hx : IsSmoothVertex i u c x) :
     Module.Basis (activeSet (facetPairing i u) c x) ℤ N :=
   Classical.choose (isSmoothVertex_def.1 hx)
@@ -232,7 +253,7 @@ theorem IsSmoothVertex.basis_apply {x : StrongDual ℝ V} (hx : IsSmoothVertex i
   Classical.choose_spec (isSmoothVertex_def.1 hx) j
 
 /-- In the basis of active normals at a smooth vertex, an active normal has a single coordinate,
-equal to `1`. -/
+equal to $`1`. -/
 @[simp]
 theorem IsSmoothVertex.basis_repr_self {x : StrongDual ℝ V} (hx : IsSmoothVertex i u c x)
     (j : activeSet (facetPairing i u) c x) : hx.basis.repr (u j) = Finsupp.single j 1 := by
@@ -264,15 +285,15 @@ theorem isClosed_facetPolyhedron : IsClosed (facetPolyhedron i u c) := by
   exact isClosed_iInter fun j ↦
     isClosed_le continuous_const (continuous_facetPairing i u j)
 
-/-- **Vertices of a facet polyhedron.** A point `x` of the polyhedron is a vertex exactly when
-no nonzero point of `V*` vanishes on all the normals active at `x`. -/
+/-- *Vertices of a facet polyhedron.* A point {lean}`x` of the polyhedron is a vertex exactly when
+no nonzero point of $`V^*` vanishes on all the normals active at {lean}`x`. -/
 theorem mem_extremePoints_facetPolyhedron_iff [Finite ι] {x : StrongDual ℝ V} :
     x ∈ (facetPolyhedron i u c).extremePoints ℝ ↔ x ∈ facetPolyhedron i u c ∧
       ∀ w : StrongDual ℝ V, (∀ j ∈ activeSet (facetPairing i u) c x, w (i (u j)) = 0) → w = 0 := by
   unfold facetPolyhedron
   exact mem_extremePoints_polyhedron_iff
 
-/-- **A vertex of a facet polyhedron is determined by its facets.** Two vertices at which the
+/-- *A vertex of a facet polyhedron is determined by its facets.* Two vertices at which the
 same constraints are active are equal. -/
 theorem injOn_activeSet_extremePoints_facetPolyhedron [Finite ι] :
     InjOn (activeSet (facetPairing i u) c) ((facetPolyhedron i u c).extremePoints ℝ) := by
@@ -285,8 +306,8 @@ theorem finite_extremePoints_facetPolyhedron [Finite ι] :
   unfold facetPolyhedron
   exact finite_extremePoints_polyhedron
 
-/-- **Vertices of a facet polyhedron, by spanning.** In finite dimension, a point `x` of the
-polyhedron is a vertex exactly when the normals active at `x` span `V`. -/
+/-- *Vertices of a facet polyhedron, by spanning.* In finite dimension, a point {lean}`x` of the
+polyhedron is a vertex exactly when the normals active at {lean}`x` span {lean}`V`. -/
 theorem mem_extremePoints_facetPolyhedron_iff_span_eq_top [Finite ι] [FiniteDimensional ℝ V]
     {x : StrongDual ℝ V} :
     x ∈ (facetPolyhedron i u c).extremePoints ℝ ↔ x ∈ facetPolyhedron i u c ∧
@@ -305,28 +326,28 @@ theorem mem_extremePoints_facetPolyhedron_iff_span_eq_top [Finite ι] [FiniteDim
     rw [h, top_le_iff, LinearMap.ker_eq_top] at hle
     exact ContinuousLinearMap.coe_injective hle
 
-/-- At a vertex `x`, the active constraints do not all lie in a set `s` of constraints whose
-normals are killed by a nonzero `w ∈ V*`. -/
+/-- At a vertex {lean}`x`, the active constraints do not all lie in a set {lean}`s` of constraints
+whose normals are killed by a nonzero $`w \in V^*`. -/
 theorem not_activeSet_subset_of_mem_extremePoints [Finite ι] {x : StrongDual ℝ V}
     (hx : x ∈ (facetPolyhedron i u c).extremePoints ℝ) {s : Set ι} {w : StrongDual ℝ V}
     (hw : w ≠ 0) (hws : ∀ j ∈ s, facetPairing i u j w = 0) :
     ¬activeSet (facetPairing i u) c x ⊆ s :=
   fun hsub ↦ hw ((mem_extremePoints_facetPolyhedron_iff.1 hx).2 w fun j hj ↦ hws j (hsub hj))
 
-/-- Exactly `rank N` facets meet at a smooth vertex. -/
+/-- Exactly $`\operatorname{rank} N` facets meet at a smooth vertex. -/
 theorem IsSmoothVertex.ncard_activeSet {x : StrongDual ℝ V} (hx : IsSmoothVertex i u c x) :
     (activeSet (facetPairing i u) c x).ncard = Module.finrank ℤ N := by
   obtain ⟨b, -⟩ := hx
   rw [Module.finrank_eq_nat_card_basis b, Nat.card_coe_set_eq]
 
-/-- In a lattice of rank at least two, every facet `j` is distinct from some facet through a smooth
-vertex `x`. -/
+/-- In a lattice of rank at least two, every facet {lean}`j` is distinct from some facet through a
+smooth vertex {lean}`x`. -/
 theorem IsSmoothVertex.exists_ne_mem_activeSet {x : StrongDual ℝ V} (hx : IsSmoothVertex i u c x)
     (hn : 1 < Module.finrank ℤ N) (j : ι) : ∃ m ∈ activeSet (facetPairing i u) c x, m ≠ j :=
   exists_ne_of_one_lt_ncard (hx.ncard_activeSet ▸ hn) j
 
-/-- At a smooth vertex `x` in a lattice of rank two, the facets through `x` are exactly two: any
-two distinct facets `j` and `m` through `x`. -/
+/-- At a smooth vertex {lean}`x` in a lattice of rank two, the facets through {lean}`x` are exactly
+two: any two distinct facets {lean}`j` and {lean}`m` through {lean}`x`. -/
 theorem IsSmoothVertex.activeSet_eq_pair {x : StrongDual ℝ V} (hx : IsSmoothVertex i u c x)
     (hn : Module.finrank ℤ N = 2) {j m : ι} (hj : j ∈ activeSet (facetPairing i u) c x)
     (hm : m ∈ activeSet (facetPairing i u) c x) (hjm : j ≠ m) :
@@ -335,8 +356,8 @@ theorem IsSmoothVertex.activeSet_eq_pair {x : StrongDual ℝ V} (hx : IsSmoothVe
     (by rw [hx.ncard_activeSet, hn, ncard_pair hjm])
     (finite_of_ncard_ne_zero (by rw [hx.ncard_activeSet, hn]; norm_num))).symm
 
-/-- At a smooth vertex `x` in a lattice of rank two, removing one facet `m` through `x` leaves
-exactly the other one `j`. -/
+/-- At a smooth vertex {lean}`x` in a lattice of rank two, removing one facet {lean}`m` through
+{lean}`x` leaves exactly the other one {lean}`j`. -/
 theorem IsSmoothVertex.activeSet_sdiff_singleton_eq {x : StrongDual ℝ V}
     (hx : IsSmoothVertex i u c x) (hn : Module.finrank ℤ N = 2) {j m : ι}
     (hj : j ∈ activeSet (facetPairing i u) c x) (hm : m ∈ activeSet (facetPairing i u) c x)
@@ -344,8 +365,8 @@ theorem IsSmoothVertex.activeSet_sdiff_singleton_eq {x : StrongDual ℝ V}
   (congrArg (· \ {m}) (hx.activeSet_eq_pair hn hj hm hjm)).trans (pair_sdiff_right hjm)
 
 /-- A point is a smooth vertex exactly when the active normals generate the lattice and at most
-`rank N` constraints are active there. No linear independence of the active normals has to be
-checked. -/
+$`\operatorname{rank} N` constraints are active there. No linear independence of the active normals
+has to be checked. -/
 theorem isSmoothVertex_iff_span_eq_top [Finite ι] {x : StrongDual ℝ V} :
     IsSmoothVertex i u c x ↔
       Submodule.span ℤ (u '' activeSet (facetPairing i u) c x) = ⊤ ∧
@@ -371,16 +392,17 @@ theorem isCompact_facetPolyhedron_of_isBounded [FiniteDimensional ℝ V]
   Metric.isCompact_of_isClosed_isBounded isClosed_facetPolyhedron hb
 
 /-- A facet polyhedron is nonempty as soon as it is nonempty whenever there is a constraint,
-since with no constraints it is all of `V*`. -/
+since with no constraints it is all of $`V^*`. -/
 theorem nonempty_facetPolyhedron_of_nonempty_imp
     (h : Nonempty ι → (facetPolyhedron i u c).Nonempty) : (facetPolyhedron i u c).Nonempty := by
   rcases isEmpty_or_nonempty ι with hι | hι
   · exact ⟨0, mem_facetPolyhedron.2 fun j ↦ isEmptyElim j⟩
   · exact h hι
 
-/-- **The real normals of a nonempty bounded facet polyhedron span `V`**: `β_ℝ : ℝ^ι → V`,
-`t ↦ Σ_j t_j i(u_j)`, is surjective, since the polyhedron is compact and so has a vertex, at
-which the active normals already span `V`. -/
+/-- *The real normals of a nonempty bounded facet polyhedron span {lean}`V`*:
+$`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`, $`t \mapsto \Sigma_j t_j i(u_j)`, is surjective,
+since the polyhedron is compact and so has a vertex, at which the active normals already span
+{lean}`V`. -/
 theorem surjective_linearCombination_real_of_isBounded [Fintype ι] [FiniteDimensional ℝ V]
     (hb : Bornology.IsBounded (facetPolyhedron i u c)) (hne : (facetPolyhedron i u c).Nonempty) :
     Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)) := by
@@ -389,8 +411,8 @@ theorem surjective_linearCombination_real_of_isBounded [Fintype ι] [FiniteDimen
     ← (mem_extremePoints_facetPolyhedron_iff_span_eq_top.1 hv).2]
   exact Submodule.span_mono (image_subset_range _ _)
 
-/-- Every point `x` of a compact facet polyhedron lies on the face cut out by its active
-constraints, and this face contains a vertex: the constraints active at `x` are active at some
+/-- Every point {lean}`x` of a compact facet polyhedron lies on the face cut out by its active
+constraints, and this face contains a vertex: the constraints active at {lean}`x` are active at some
 vertex. -/
 theorem exists_mem_extremePoints_activeSet_subset (hc : IsCompact (facetPolyhedron i u c))
     {x : StrongDual ℝ V} (hx : x ∈ facetPolyhedron i u c) :
@@ -423,8 +445,9 @@ theorem nonempty : (facetPolyhedron i u c).Nonempty :=
   nonempty_facetPolyhedron_of_nonempty_imp fun ⟨j⟩ ↦
     let ⟨x, hx, _⟩ := hΔ.irredundant j; ⟨x, hx⟩
 
-/-- **The facet normals of a Delzant polytope are nonzero.** This holds without assuming that `V` is
-finite-dimensional; for finite-dimensional `V`, `IsDelzant.isPrimitive` gives more. -/
+/-- *The facet normals of a Delzant polytope are nonzero.* This holds without assuming that
+{lean}`V` is finite-dimensional; for finite-dimensional {lean}`V`, {forward}`IsDelzant.isPrimitive`
+gives more. -/
 theorem ne_zero (j : ι) : u j ≠ 0 := fun h0 ↦ by
   obtain ⟨x, -, hxj⟩ := hΔ.irredundant j
   have hcj : c j = 0 := by
@@ -458,7 +481,7 @@ theorem ne_zero (j : ι) : u j ≠ 0 := fun h0 ↦ by
 theorem facetPairing_ne_zero (hi : Function.Injective i) (j : ι) : facetPairing i u j ≠ 0 :=
   facetPairing_eq_zero_iff.not.2 ((map_ne_zero_iff i hi).2 (hΔ.ne_zero j))
 
-/-- **A Delzant polytope has a point on none of its facets.** For an injective lattice map, some
+/-- *A Delzant polytope has a point on none of its facets.* For an injective lattice map, some
 point of a Delzant polytope lies on none of its facets (no facet inequality is an equality
 there). -/
 theorem exists_activeSet_eq_empty (hi : Function.Injective i) :
@@ -525,9 +548,9 @@ theorem isPrimitive (j : ι) : IsPrimitive (u j) := by
   obtain ⟨b, hb⟩ := hΔ.isSmoothVertex x hx
   simpa only [hb] using b.isPrimitive ⟨j, hj⟩
 
-/-- Every facet normal of a Delzant polytope in a lattice of rank `n + 1` is the first vector of a
-lattice basis indexed by `Fin (n + 1)`: the normals of the facets through a vertex on that facet,
-reordered. -/
+/-- Every facet normal of a Delzant polytope in a lattice of rank $`n + 1` is the first vector of a
+lattice basis indexed by {lean}`Fin (n + 1)`: the normals of the facets through a vertex on that
+facet, reordered. -/
 theorem exists_basis_apply_zero {n : ℕ} (hn : Module.finrank ℤ N = n + 1) (j : ι) :
     ∃ b : Module.Basis (Fin (n + 1)) ℤ N, b 0 = u j := by
   classical
@@ -553,7 +576,8 @@ section Translation
 
 variable (y : StrongDual ℝ V)
 
-/-- Translating a facet polyhedron by `y` changes the support constants by `⟨y, u j⟩`. -/
+/-- Translating a facet polyhedron by {lean}`y` changes the support constants by
+$`\langle y, u j\rangle`. -/
 theorem facetPolyhedron_add :
     facetPolyhedron i u (fun j ↦ c j + y (i (u j))) = y +ᵥ facetPolyhedron i u c := by
   ext x
@@ -580,14 +604,14 @@ theorem add_mem_extremePoints_facetPolyhedron_iff (x : StrongDual ℝ V) :
   simp only [mem_extremePoints, forall_mem_image, vadd_eq_add,
     (add_right_injective y).mem_set_image, mem_openSegment_translate, add_right_inj]
 
-/-- Translating a bounded facet polyhedron by `y` gives a bounded polyhedron. -/
+/-- Translating a bounded facet polyhedron by {lean}`y` gives a bounded polyhedron. -/
 theorem isBounded_facetPolyhedron_add (h : Bornology.IsBounded (facetPolyhedron i u c)) :
     Bornology.IsBounded (facetPolyhedron i u (fun k ↦ c k + y (i (u k)))) := by
   rw [facetPolyhedron_add]
   exact h.vadd y
 
 /-- A constraint that is the only active one at some point of the polyhedron is the only active
-one at some point of the polyhedron translated by `y`. -/
+one at some point of the polyhedron translated by {lean}`y`. -/
 theorem exists_activeSet_facetPairing_add_eq_singleton {j : ι}
     (h : ∃ x ∈ facetPolyhedron i u c, activeSet (facetPairing i u) c x = {j}) :
     ∃ x ∈ facetPolyhedron i u (fun k ↦ c k + y (i (u k))),
@@ -625,7 +649,8 @@ section Label
 
 variable (m : ι → ℕ)
 
-/-- The pairing with a labelled normal `m j • u j` is `m j` times the pairing with `u j`. -/
+/-- The pairing with a labelled normal {lean}`m j • u j` is {lean}`m j` times the pairing with
+{lean}`u j`. -/
 @[simp]
 theorem facetPairing_nsmul (j : ι) :
     facetPairing i (fun j ↦ m j • u j) j = (m j : ℝ) • facetPairing i u j := by
@@ -634,7 +659,7 @@ theorem facetPairing_nsmul (j : ι) :
 
 variable {m}
 
-/-- Labelling the normals by nonzero `m j` and scaling the support constants accordingly does not
+/-- Labelling the normals by nonzero $`m(j)` and scaling the support constants accordingly does not
 change the active facets. -/
 @[simp]
 theorem activeSet_nsmul (hm : ∀ j, m j ≠ 0) (y : StrongDual ℝ V) :
@@ -644,7 +669,7 @@ theorem activeSet_nsmul (hm : ∀ j, m j ≠ 0) (y : StrongDual ℝ V) :
   simp only [mem_activeSet, facetPairing_nsmul, LinearMap.smul_apply, smul_eq_mul]
   exact mul_right_inj' (Nat.cast_ne_zero.2 (hm j))
 
-/-- Labelling the normals by nonzero `m j` and scaling the support constants accordingly does not
+/-- Labelling the normals by nonzero $`m(j)` and scaling the support constants accordingly does not
 change the polyhedron. -/
 theorem facetPolyhedron_nsmul (hm : ∀ j, m j ≠ 0) :
     facetPolyhedron i (fun j ↦ m j • u j) (fun j ↦ m j * c j) = facetPolyhedron i u c := by
@@ -652,9 +677,9 @@ theorem facetPolyhedron_nsmul (hm : ∀ j, m j ≠ 0) :
   simp only [mem_facetPolyhedron, map_nsmul, nsmul_eq_mul]
   exact forall_congr' fun j ↦ mul_le_mul_iff_right₀ (Nat.cast_pos.2 (Nat.pos_of_ne_zero (hm j)))
 
-/-- **Smooth vertices of a labelled presentation.** A point is a smooth vertex for the labelled
-normals `m j • u j` exactly when it is a smooth vertex for `u` and every facet active there has
-label one. -/
+/-- *Smooth vertices of a labelled presentation.* A point is a smooth vertex for the labelled
+normals $`m j \cdot u j` exactly when it is a smooth vertex for {lean}`u` and every facet active
+there has label one. -/
 @[simp]
 theorem isSmoothVertex_nsmul_iff (hm : ∀ j, m j ≠ 0) {y : StrongDual ℝ V} :
     IsSmoothVertex i (fun j ↦ m j • u j) (fun j ↦ m j * c j) y ↔
@@ -669,9 +694,9 @@ theorem isSmoothVertex_nsmul_iff (hm : ∀ j, m j ≠ 0) {y : StrongDual ℝ V} 
   · rintro ⟨h1, b, hb⟩
     exact ⟨b, fun j ↦ by rw [hb, h1 j j.property, one_smul]⟩
 
-/-- **Labelled Delzant presentations.** The labelled presentation with normals `m j • u j` and
-support constants `m j * c j` is Delzant exactly when every label is one and `(u, c)` is Delzant:
-each facet of a Delzant polytope contains a vertex, where its label must be one. -/
+/-- *Labelled Delzant presentations.* The labelled presentation with normals $`m j \cdot u j` and
+support constants $`m(j) \cdot c(j)` is Delzant exactly when every label is one and $`(u, c)` is
+Delzant: each facet of a Delzant polytope contains a vertex, where its label must be one. -/
 theorem isDelzant_nsmul_iff [FiniteDimensional ℝ V] (hm : ∀ j, m j ≠ 0) :
     IsDelzant i (fun j ↦ m j • u j) (fun j ↦ m j * c j) ↔ (∀ j, m j = 1) ∧ IsDelzant i u c := by
   have hP := facetPolyhedron_nsmul (i := i) (u := u) (c := c) hm

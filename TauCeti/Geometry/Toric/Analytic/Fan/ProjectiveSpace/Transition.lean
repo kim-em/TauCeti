@@ -8,12 +8,14 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Fan.ProjectiveSpace.Charts
 public import TauCeti.Geometry.Toric.Analytic.Fan.GlueData
 
+set_option doc.verso true
+
 /-!
 # Homogeneous-ratio transitions for toric projective space
 
 The maximal charts of the projective-space fan cover its analytic realization. A point in
-the chart normalized by `X_k = 1` lies in the chart of `l` precisely when `X_l` is nonzero.
-On this overlap, its coordinates normalized by `X_l = 1` are `X_j / X_l`, including at
+the chart normalized by $`X_k = 1` lies in the chart of $`l` precisely when $`X_l` is nonzero.
+On this overlap, its coordinates normalized by $`X_l = 1` are $`X_j / X_l`, including at
 coordinate hyperplanes. Equality in the actual fan gluing is characterized by these equations.
 
 The computations use the existing face-localization maps and the intersection-cone gluing
@@ -22,8 +24,8 @@ a second quotient or assuming that every homogeneous coordinate is nonzero.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section

@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.BaseChange.Fan
 import TauCeti.AlgebraicGeometry.StructureSheaf.Stalk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local factoriality of regular toric schemes
 
-When `Φ` is a regular finite fan and `R` is a unique factorization domain, every affine chart
-coordinate ring `R[P_σ]` is a mixed polynomial–Laurent ring over `R`, hence factorial
-(`TauCeti.Toric.IsRegularCone.uniqueFactorizationMonoid_affineChartRing`). Since every point of
-the toric scheme `X_{Φ,R}` lies in some affine chart and stalks of open subschemes agree with
-localizations of chart coordinate rings, every local ring of `X_{Φ,R}` is a unique factorization
-domain (`TauCeti.Toric.Fan.IsRegular.uniqueFactorizationMonoid_stalk`).
+When $`\Phi` is a regular finite fan and $`R` is a unique factorization domain, every affine chart
+coordinate ring $`R[P_{\sigma}]` is a mixed polynomial–Laurent ring over $`R`, hence factorial
+({name}`TauCeti.Toric.IsRegularCone.uniqueFactorizationMonoid_affineChartRing`). Since every point
+of the toric scheme $`X_{\Phi,R}` lies in some affine chart and stalks of open subschemes agree with
+localizations of chart coordinate rings, every local ring of $`X_{\Phi,R}` is a unique factorization
+domain ({forward}`TauCeti.Toric.Fan.IsRegular.uniqueFactorizationMonoid_stalk`).
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.IsRegular.uniqueFactorizationMonoid_stalk`: on a regular fan over a unique
-  factorization domain, every stalk of `X_{Φ,R}` is a unique factorization domain.
+* {forward}`TauCeti.Toric.Fan.IsRegular.uniqueFactorizationMonoid_stalk`: on a regular fan over a
+  unique factorization domain, every stalk of $`X_{\Phi,R}` is a unique factorization domain.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§2.1 and 3.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Proposition 4.2.5.
+* W. Fulton, _Introduction to Toric Varieties_, §§2.1 and 3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Proposition 4.2.5.
 -/
 
 public section
@@ -40,7 +43,7 @@ universe u
 variable (R : Type u) [CommRing R] {N : Type u} {V : Type*} [AddCommGroup N] [AddCommGroup V]
   [Module ℝ V] {i : N →+ V} {Φ : Fan i}
 
-/-- On a regular fan over a unique factorization domain, every stalk of `X_{Φ,R}` is a unique
+/-- On a regular fan over a unique factorization domain, every stalk of $`X_{\Phi,R}` is a unique
 factorization domain. -/
 theorem IsRegular.uniqueFactorizationMonoid_stalk (hreg : Φ.IsRegular)
     [UniqueFactorizationMonoid R] (x : Φ.finiteFanScheme R) :

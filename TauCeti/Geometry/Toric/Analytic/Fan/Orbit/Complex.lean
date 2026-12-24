@@ -11,25 +11,27 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.Orbit.QuotientTorus
 public import TauCeti.Geometry.Toric.Analytic.Fan.TorusAction.Holomorphic
 
+set_option doc.verso true
+
 /-!
 # Complex structures on global toric orbits
 
-The orbit of a cone `σ` carries the complex structure of the torus of the quotient lattice
-`N ⧸ N_σ`. Its inclusion into the analytic realization is holomorphic, and a map into the orbit
-is holomorphic exactly when its composite with this inclusion is holomorphic. Thus this
+The orbit of a cone $`\sigma` carries the complex structure of the torus of the quotient lattice
+$`N / N_{\sigma}`. Its inclusion into the analytic realization is holomorphic, and a map into the
+orbit is holomorphic exactly when its composite with this inclusion is holomorphic. Thus this
 structure agrees with the independently constructed affine orbit charts, rather than merely
 identifying the underlying topological spaces.
 
-The inclusion is holomorphic because a section of the quotient lattice map expresses it as a
-torus translate of the distinguished point. Conversely, characters of the quotient lattice are
-monomials on the affine chart of `σ`, so holomorphy into the realization detects holomorphy into
-the quotient torus. In particular, the complex structure is independent of the free presentation
-used to chart that torus. The orbit keeps its subspace topology.
+The inclusion is holomorphic because a section of the quotient lattice map expresses it as a torus
+translate of the distinguished point. Conversely, characters of the quotient lattice are monomials
+on the affine chart of $`\sigma`, so holomorphy into the realization detects holomorphy into the
+quotient torus. In particular, the complex structure is independent of the free presentation used to
+chart that torus. The orbit keeps its subspace topology.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2 and Lemma 3.2.5.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2 and Lemma 3.2.5.
 -/
 
 public section
@@ -46,7 +48,7 @@ variable {N V : Type u} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {ι : Type*} [Fintype ι]
   (e : IntegralCharacter (N ⧸ coneSublattice i σ.val) ≃+ (ι →₀ ℤ))
 
-/-- The complex structure on the global orbit of `σ`, transported from its quotient torus.
+/-- The complex structure on the global orbit of {lean}`σ`, transported from its quotient torus.
 The topology is the subspace topology of the analytic realization. -/
 @[instance_reducible]
 noncomputable def analyticConeOrbitChartedSpace :

@@ -9,105 +9,120 @@ public import TauCeti.Geometry.Toric.Delzant.Equiv
 public import TauCeti.Geometry.Symplectic.Manifold.SymplecticMap
 public import TauCeti.Geometry.Toric.Delzant.Quotient.Symplectic
 public import TauCeti.Analysis.Normed.Lp.PiLp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the Delzant quotient
 
-Let `i : N →+ V` be a lattice and `(u, c)` a facet presentation of a polytope
-`Δ = {y ∈ V* | c j ≤ ⟨y, u j⟩ for every j}`, with Delzant quotient `M_Δ = Z / N_Δ`
-(`TauCeti.Toric.DelzantQuotient i u c`), residual torus `(ℝ / 2πℤ)^ι / N_Δ` and reduced moment map
-`μ_Δ : M_Δ → V*` (`TauCeti.Toric.DelzantQuotient.reducedMomentMap`). This file shows that `M_Δ`,
-with its residual torus action and reduced moment map, is natural under relabelling the facets,
-translating the polytope and changing the lattice.
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be a lattice and $`(u, c)` a facet
+presentation of a polytope
+$`\Delta = \{y \in V^* \mid c(j) \le \langle y, u(j)\rangle \text{ for every } j\}`, with Delzant
+quotient $`M_{\Delta} = Z / N_{\Delta}` ({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u`, $`c`),
+residual torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota} / N_{\Delta}` and reduced moment map
+$`\mu_{\Delta} : M_{\Delta} \to V^*` ({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap`). This
+file shows that $`M_{\Delta}`, with its residual torus action and reduced moment map, is natural
+under relabelling the facets, translating the polytope and changing the lattice.
 
-* **Changes of presentation.** If a bijection `e : ι' ≃ ι` of facets carries the level and the
-  kernel torus of one presentation to those of another, then `z ↦ z ∘ e.symm` descends to a
-  homeomorphism of Delzant quotients (`TauCeti.Toric.DelzantQuotient.congr`), which intertwines
-  the residual torus actions after relabelling the angles along `e`
-  (`TauCeti.Toric.DelzantQuotient.congr_coe_vadd`) and matches the moment values of corresponding
-  facets, measured from their support constants
-  (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_congr_apply_sub`).
-* **Relabelling the facets.** Listing the facets along `e` gives the presentation
-  `(u ∘ e, c ∘ e)` of the same polytope, and its Delzant quotient is identified with that of
-  `(u, c)` (`TauCeti.Toric.DelzantQuotient.relabel`), preserving the reduced moment map.
-* **Moment map shifts.** Translating the polytope by `y ∈ V*` adds `⟨y, u j⟩` to each support
-  constant, and changes neither the level nor the kernel torus. The resulting identification of
-  Delzant quotients commutes with the residual torus and shifts the reduced moment map by `y`
-  (`TauCeti.Toric.DelzantQuotient.translate`,
-  `TauCeti.Toric.DelzantQuotient.reducedMomentMap_translate`).
-* **Changes of lattice.** A surjective lattice map `f : N → N'` and an injective linear map
-  `g : V →L[ℝ] V'` with `g ∘ i = i' ∘ f`, for instance an integral linear change of coordinates,
-  change neither the level nor the kernel torus of the mapped normals `f ∘ u`. The resulting
-  identification of Delzant quotients carries the reduced moment map of `(f ∘ u, c)`, composed
-  with `g`, to that of `(u, c)` (`TauCeti.Toric.DelzantQuotient.latticeCongr`,
-  `TauCeti.Toric.DelzantQuotient.reducedMomentMap_latticeCongr_comp`). Together with moment map
-  shifts, this is the behaviour of `M_Δ` under integral affine changes of `Δ`.
+* *Changes of presentation.* If a bijection $`e : \iota' \simeq \iota` of facets carries the level
+  and the kernel torus of one presentation to those of another, then $`z \mapsto z \circ e^{-1}`
+  descends to a homeomorphism of Delzant quotients ({forward}`TauCeti.Toric.DelzantQuotient.congr`),
+  which intertwines the residual torus actions after relabelling the angles along $`e`
+  ({forward}`TauCeti.Toric.DelzantQuotient.congr_coe_vadd`) and matches the moment values of
+  corresponding facets, measured from their support constants
+  ({forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_congr_apply_sub`).
+* *Relabelling the facets.* Listing the facets along $`e` gives the presentation
+  $`(u \circ e, c \circ e)` of the same polytope, and its Delzant quotient is identified with that
+  of $`(u, c)` ({forward}`TauCeti.Toric.DelzantQuotient.relabel`), preserving the reduced moment
+  map.
+* *Moment map shifts.* Translating the polytope by $`y \in V^*` adds $`\langle y, u j\rangle` to
+  each support constant, and changes neither the level nor the kernel torus. The resulting
+  identification of Delzant quotients commutes with the residual torus and shifts the reduced moment
+  map by $`y` ({forward}`TauCeti.Toric.DelzantQuotient.translate`,
+  {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_translate`).
+* *Changes of lattice.* A surjective lattice map $`f : N \to N'` and an injective linear map
+  $`g : V \to_{L[\mathbb{R}]} V'` with $`g \circ i = i' \circ f`, for instance an integral linear
+  change of coordinates, change neither the level nor the kernel torus of the mapped normals
+  $`f \circ u`. The resulting identification of Delzant quotients carries the reduced moment map of
+  $`(f \circ u, c)`, composed with $`g`, to that of $`(u, c)`
+  ({forward}`TauCeti.Toric.DelzantQuotient.latticeCongr`,
+  {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_latticeCongr_comp`). Together with moment
+  map shifts, this is the behaviour of $`M_{\Delta}` under integral affine changes of $`\Delta`.
 
-**Smooth and symplectic naturality.** For Delzant presentations in integral lattices, the Delzant
-quotients are symplectic manifolds (`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`), and
-all these identifications are equivariant symplectomorphisms. Relabelling the coordinates of
-`ℂ^ι'` along `e` is a linear isometry on both factors of `ℂ^ι' = ℝ^ι' × ℝ^ι'`, so it preserves the
-standard symplectic form `⟪x₁, y₂⟫ - ⟪y₁, x₂⟫`. Restricted to the levels it is a
-diffeomorphism (`TauCeti.Toric.IsDelzant.delzantLevelCongrDiffeomorph`) preserving the restricted
-forms. Since the projections from the levels are surjective submersions, it descends to a
-diffeomorphism of Delzant quotients (`TauCeti.Toric.IsDelzant.delzantQuotientCongrDiffeomorph`),
-which pulls the symplectic form back to the symplectic form, because the reduced forms are
-characterized by their pullbacks to the levels
-(`mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm`). In particular
-relabelling the facets, shifting the moment map and changing the lattice are symplectomorphisms
-(`TauCeti.Toric.IsDelzant.delzantQuotientRelabelDiffeomorph`,
-`TauCeti.Toric.IsDelzant.delzantQuotientTranslateDiffeomorph`,
-`TauCeti.Toric.IsDelzant.delzantQuotientLatticeCongrDiffeomorph`). Together with their effect on
-the torus actions and the reduced moment maps above, this identifies the Hamiltonian torus
+*Smooth and symplectic naturality.* For Delzant presentations in integral lattices, the Delzant
+quotients are symplectic manifolds ({name}`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`),
+and all these identifications are equivariant symplectomorphisms. Relabelling the coordinates of
+$`\mathbb{C}^{\iota'}` along $`e` is a linear isometry on both factors of
+$`\mathbb{C}^{\iota'} = \mathbb{R}^{\iota'} \times \mathbb{R}^{\iota'}`, so it preserves the
+standard symplectic form $`\langle x_1, y_2\rangle - \langle y_1, x_2\rangle`. Restricted to the
+levels it is a diffeomorphism ({forward}`TauCeti.Toric.IsDelzant.delzantLevelCongrDiffeomorph`)
+preserving the restricted forms. Since the projections from the levels are surjective submersions,
+it descends to a diffeomorphism of Delzant quotients
+({forward}`TauCeti.Toric.IsDelzant.delzantQuotientCongrDiffeomorph`), which pulls the symplectic
+form back to the symplectic form, because the reduced forms are characterized by their pullbacks to
+the levels
+({forward (full := TauCeti.Toric.IsDelzant.mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm)}`mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm`).
+In particular relabelling the facets, shifting the moment map and changing the lattice are
+symplectomorphisms ({forward}`TauCeti.Toric.IsDelzant.delzantQuotientRelabelDiffeomorph`,
+{forward}`TauCeti.Toric.IsDelzant.delzantQuotientTranslateDiffeomorph`,
+{forward}`TauCeti.Toric.IsDelzant.delzantQuotientLatticeCongrDiffeomorph`). Together with their
+effect on the torus actions and the reduced moment maps above, this identifies the Hamiltonian torus
 manifolds obtained from the presentations of a Delzant polytope related by these changes.
 
 ## Main definitions
 
-* `TauCeti.Toric.DelzantQuotient.congr`: the homeomorphism of Delzant quotients induced by a
-  bijection of facets along which the levels and kernel tori correspond.
-* `TauCeti.Toric.DelzantQuotient.relabel`, `TauCeti.Toric.DelzantQuotient.translate`,
-  `TauCeti.Toric.DelzantQuotient.latticeCongr`: the identifications of Delzant quotients under
-  relabelling the facets, translating the polytope and changing the lattice.
-* `TauCeti.Toric.IsDelzant.delzantLevelCongrDiffeomorph`,
-  `TauCeti.Toric.IsDelzant.delzantQuotientCongrDiffeomorph`,
-  `TauCeti.Toric.IsDelzant.delzantQuotientRelabelDiffeomorph`,
-  `TauCeti.Toric.IsDelzant.delzantQuotientTranslateDiffeomorph`,
-  `TauCeti.Toric.IsDelzant.delzantQuotientLatticeCongrDiffeomorph`: their smooth versions, for
-  Delzant presentations in integral lattices.
+* {forward}`TauCeti.Toric.DelzantQuotient.congr`: the homeomorphism of Delzant quotients induced by
+  a bijection of facets along which the levels and kernel tori correspond.
+* {forward}`TauCeti.Toric.DelzantQuotient.relabel`,
+  {forward}`TauCeti.Toric.DelzantQuotient.translate`,
+  {forward}`TauCeti.Toric.DelzantQuotient.latticeCongr`: the identifications of Delzant quotients
+  under relabelling the facets, translating the polytope and changing the lattice.
+* {forward}`TauCeti.Toric.IsDelzant.delzantLevelCongrDiffeomorph`,
+  {forward}`TauCeti.Toric.IsDelzant.delzantQuotientCongrDiffeomorph`,
+  {forward}`TauCeti.Toric.IsDelzant.delzantQuotientRelabelDiffeomorph`,
+  {forward}`TauCeti.Toric.IsDelzant.delzantQuotientTranslateDiffeomorph`,
+  {forward}`TauCeti.Toric.IsDelzant.delzantQuotientLatticeCongrDiffeomorph`: their smooth versions,
+  for Delzant presentations in integral lattices.
 
 ## Main results
 
-* `TauCeti.Toric.DelzantQuotient.congr_coe_vadd`, `TauCeti.Toric.DelzantQuotient.relabel_coe_vadd`,
-  `TauCeti.Toric.DelzantQuotient.translate_vadd`,
-  `TauCeti.Toric.DelzantQuotient.latticeCongr_coe_vadd`: these identifications intertwine the
-  residual torus actions.
-* `TauCeti.Toric.DelzantQuotient.reducedMomentMap_congr_apply_sub`,
-  `TauCeti.Toric.DelzantQuotient.reducedMomentMap_relabel`,
-  `TauCeti.Toric.DelzantQuotient.reducedMomentMap_translate`,
-  `TauCeti.Toric.DelzantQuotient.reducedMomentMap_latticeCongr_comp`: their effect on the reduced
-  moment map.
-* `TauCeti.Toric.IsDelzant.mpullback_delzantLevelCongrDiffeomorph_mpullback_coe_delzantLevel`:
+* {forward}`TauCeti.Toric.DelzantQuotient.congr_coe_vadd`,
+  {forward}`TauCeti.Toric.DelzantQuotient.relabel_coe_vadd`,
+  {forward}`TauCeti.Toric.DelzantQuotient.translate_vadd`,
+  {forward}`TauCeti.Toric.DelzantQuotient.latticeCongr_coe_vadd`: these identifications intertwine
+  the residual torus actions.
+* {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_congr_apply_sub`,
+  {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_relabel`,
+  {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_translate`,
+  {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_latticeCongr_comp`: their effect on the
+  reduced moment map.
+* {forward}`TauCeti.Toric.IsDelzant.mpullback_delzantLevelCongrDiffeomorph_mpullback_coe_delzantLevel`:
   relabelling the coordinates of the levels preserves the restricted standard symplectic forms.
-* `mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm`,
-  `mpullback_delzantQuotientRelabelDiffeomorph_delzantQuotientSymplecticForm`,
-  `mpullback_delzantQuotientTranslateDiffeomorph_delzantQuotientSymplecticForm` and
-  `mpullback_delzantQuotientLatticeCongrDiffeomorph_delzantQuotientSymplecticForm`, in
-  `TauCeti.Toric.IsDelzant`: these diffeomorphisms are symplectomorphisms for the symplectic forms
-  of the Delzant quotients.
-* `isSymplectomorphism_delzantQuotientCongrDiffeomorph` (with its inverse
-  `isSymplectomorphism_delzantQuotientCongrDiffeomorph_symm`),
-  `isSymplectomorphism_delzantQuotientRelabelDiffeomorph`,
-  `isSymplectomorphism_delzantQuotientTranslateDiffeomorph` and
-  `isSymplectomorphism_delzantQuotientLatticeCongrDiffeomorph`, in `TauCeti.Toric.IsDelzant`: the
-  same statements with the predicate `TauCeti.SmoothTwoForm.IsSymplectomorphism`.
+* {forward (full := TauCeti.Toric.IsDelzant.mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm)}`mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm`,
+  {forward (full := TauCeti.Toric.IsDelzant.mpullback_delzantQuotientRelabelDiffeomorph_delzantQuotientSymplecticForm)}`mpullback_delzantQuotientRelabelDiffeomorph_delzantQuotientSymplecticForm`,
+  {forward (full := TauCeti.Toric.IsDelzant.mpullback_delzantQuotientTranslateDiffeomorph_delzantQuotientSymplecticForm)}`mpullback_delzantQuotientTranslateDiffeomorph_delzantQuotientSymplecticForm`
+  and
+  {forward (full := TauCeti.Toric.IsDelzant.mpullback_delzantQuotientLatticeCongrDiffeomorph_delzantQuotientSymplecticForm)}`mpullback_delzantQuotientLatticeCongrDiffeomorph_delzantQuotientSymplecticForm`,
+  in {name}`TauCeti.Toric.IsDelzant`: these diffeomorphisms are symplectomorphisms for the
+  symplectic forms of the Delzant quotients.
+* {forward (full := TauCeti.Toric.IsDelzant.isSymplectomorphism_delzantQuotientCongrDiffeomorph)}`isSymplectomorphism_delzantQuotientCongrDiffeomorph`
+  (with its inverse
+  {forward (full := TauCeti.Toric.IsDelzant.isSymplectomorphism_delzantQuotientCongrDiffeomorph_symm)}`isSymplectomorphism_delzantQuotientCongrDiffeomorph_symm`),
+  {forward (full := TauCeti.Toric.IsDelzant.isSymplectomorphism_delzantQuotientRelabelDiffeomorph)}`isSymplectomorphism_delzantQuotientRelabelDiffeomorph`,
+  {forward (full := TauCeti.Toric.IsDelzant.isSymplectomorphism_delzantQuotientTranslateDiffeomorph)}`isSymplectomorphism_delzantQuotientTranslateDiffeomorph`
+  and
+  {forward (full := TauCeti.Toric.IsDelzant.isSymplectomorphism_delzantQuotientLatticeCongrDiffeomorph)}`isSymplectomorphism_delzantQuotientLatticeCongrDiffeomorph`,
+  in {name}`TauCeti.Toric.IsDelzant`: the same statements with the predicate
+  {name}`TauCeti.SmoothTwoForm.IsSymplectomorphism`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 28–29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -136,9 +151,10 @@ variable (e : ι' ≃ ι)
     θ ∘ e.symm ∈ (facetTorusHom i u (2 * π)).ker ↔ θ ∈ (facetTorusHom i' u' (2 * π)).ker)
 
 include hN in
-/-- **Changing the presentation of a Delzant quotient.** A bijection `e : ι' ≃ ι` of facets,
-along which the levels and the kernel tori of two presentations correspond, induces a
-homeomorphism of their Delzant quotients, sending the class of `z` to the class of `z ∘ e.symm`. -/
+/-- *Changing the presentation of a Delzant quotient.* A bijection $`e : \iota' \simeq \iota` of
+facets, along which the levels and the kernel tori of two presentations correspond, induces a
+homeomorphism of their Delzant quotients, sending the class of $`z` to the class of
+$`z \circ e^{-1}`. -/
 def congr : DelzantQuotient i' u' c' ≃ₜ DelzantQuotient i u c where
   toFun := lift (mk ∘ delzantLevelCongr e hZ) fun θ hθ x ↦ by
     simp only [Function.comp_apply, delzantLevelCongr_vadd, mk_vadd_of_mem_ker ((hN θ).2 hθ)]
@@ -164,8 +180,8 @@ theorem congr_symm_mk (x : delzantLevel i u c) :
     (congr e hZ hN).symm (mk x) = mk ((delzantLevelCongr e hZ).symm x) :=
   lift_mk _ _ x
 
-/-- The homeomorphism `congr` intertwines the residual torus actions, relabelling angles along
-`e`. -/
+/-- The homeomorphism {name}`congr` intertwines the residual torus actions, relabelling angles along
+{lean}`e`. -/
 @[simp]
 theorem congr_coe_vadd (θ : ι' → AddCircle (2 * π)) (q : DelzantQuotient i' u' c') :
     congr e hZ hN ((θ : (ι' → AddCircle (2 * π)) ⧸ (facetTorusHom i' u' (2 * π)).ker) +ᵥ q) =
@@ -174,10 +190,11 @@ theorem congr_coe_vadd (θ : ι' → AddCircle (2 * π)) (q : DelzantQuotient i'
   induction q using DelzantQuotient.inductionOn with | h x =>
   rw [coe_vadd_mk, congr_mk, congr_mk, delzantLevelCongr_vadd, coe_vadd_mk]
 
-/-- **The homeomorphism `congr` matches the moment values of corresponding facets.** On the facet
-`e j` of `(u, c)`, the reduced moment map at `congr e hZ hN q` exceeds the support constant
-`c (e j)` by as much as the reduced moment map at `q` exceeds `c' j` on the facet `j` of
-`(u', c')`: both differences are `½ |z_j|²` for a point `z` of the level over `q`. -/
+/-- *The homeomorphism {name}`congr` matches the moment values of corresponding facets.* On the
+facet {lean}`e j` of $`(u, c)`, the reduced moment map at {lean}`congr e hZ hN q` exceeds the
+support constant {lean}`c (e j)` by as much as the reduced moment map at {lean}`q` exceeds
+{lean}`c' j` on the facet {lean}`j` of $`(u', c')`: both differences are $`\frac{1}{2} |z_j|^2` for
+a point $`z` of the level over {lean}`q`. -/
 theorem reducedMomentMap_congr_apply_sub [FiniteDimensional ℝ V] [FiniteDimensional ℝ V']
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
     (hβ' : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i' (u' j)))
@@ -196,9 +213,9 @@ section Relabel
 
 variable (e : ι' ≃ ι)
 
-/-- **Relabelling the facets.** Listing the facets of a presentation along a bijection
-`e : ι' ≃ ι` gives a homeomorphic Delzant quotient, by the relabelling `z ↦ z ∘ e.symm` of the
-coordinates of `ℂ^ι'`. -/
+/-- *Relabelling the facets.* Listing the facets of a presentation along a bijection
+$`e : \iota' \simeq \iota` gives a homeomorphic Delzant quotient, by the relabelling
+$`z \mapsto z \circ e^{-1}` of the coordinates of $`\mathbb{C}^{\iota'}`. -/
 def relabel : DelzantQuotient i (u ∘ e) (c ∘ e) ≃ₜ DelzantQuotient i u c :=
   congr e (fun _ ↦ weightReindex_mem_delzantLevel_iff e) fun θ ↦ by
     rw [AddMonoidHom.mem_ker, AddMonoidHom.mem_ker, facetTorusHom_comp_equiv]
@@ -246,10 +263,10 @@ section Translate
 
 variable (y : StrongDual ℝ V)
 
-/-- **Shifting the moment map.** Translating the polytope by `y ∈ V*`, that is adding `⟨y, u_j⟩`
-to every support constant, does not change the level or the kernel torus, so it identifies the two
-Delzant quotients. Under this identification the reduced moment map is shifted by `y`
-(`TauCeti.Toric.DelzantQuotient.reducedMomentMap_translate`). -/
+/-- *Shifting the moment map.* Translating the polytope by $`y \in V^*`, that is adding
+$`\langle y, u_j\rangle` to every support constant, does not change the level or the kernel torus,
+so it identifies the two Delzant quotients. Under this identification the reduced moment map is
+shifted by {lean}`y` ({forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_translate`). -/
 def translate : DelzantQuotient i u c ≃ₜ DelzantQuotient i u (fun j ↦ c j + y (i (u j))) :=
   congr (Equiv.refl ι)
     (fun _ ↦ by simp [delzantLevel_add]) fun _ ↦ by simp
@@ -273,7 +290,7 @@ theorem translate_vadd (θ : (ι → AddCircle (2 * π)) ⧸ (facetTorusHom i u 
   induction θ using QuotientAddGroup.induction_on with | H θ =>
   exact congr_coe_vadd _ _ _ θ q
 
-/-- **Translating the polytope by `y` shifts the reduced moment map by `y`.** -/
+/-- *Translating the polytope by {lean}`y` shifts the reduced moment map by {lean}`y`.* -/
 @[simp]
 theorem reducedMomentMap_translate [FiniteDimensional ℝ V]
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
@@ -295,12 +312,12 @@ variable {f : N → N'} {g : V →L[ℝ] V'} (hf : Function.Surjective f) (hg : 
   (hfg : ∀ n, g (i n) = i' (f n))
 
 include hf hg hfg in
-/-- **Changing the lattice.** A surjective lattice map `f` and an injective real-linear map `g`
-compatible with the lattice embeddings, `g ∘ i = i' ∘ f`, such as an integral linear change of
-coordinates, do not change the level or the kernel torus, so they identify the Delzant quotient of
-`(u, c)` with that of the mapped normals `(f ∘ u, c)`. Under this identification the reduced moment
-maps correspond by the dual of `g`
-(`TauCeti.Toric.DelzantQuotient.reducedMomentMap_latticeCongr_comp`). -/
+/-- *Changing the lattice.* A surjective lattice map {lean}`f` and an injective real-linear map
+{lean}`g` compatible with the lattice embeddings, $`g \circ i = i' \circ f`, such as an integral
+linear change of coordinates, do not change the level or the kernel torus, so they identify the
+Delzant quotient of $`(u, c)` with that of the mapped normals $`(f \circ u, c)`. Under this
+identification the reduced moment maps correspond by the dual of {lean}`g`
+({forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_latticeCongr_comp`). -/
 def latticeCongr : DelzantQuotient i u c ≃ₜ DelzantQuotient i' (fun j ↦ f (u j)) c :=
   congr (Equiv.refl ι)
     (fun _ ↦ by simp [delzantLevel_comp_left hg hfg])
@@ -328,8 +345,8 @@ theorem latticeCongr_coe_vadd (θ : ι → AddCircle (2 * π)) (q : DelzantQuoti
         latticeCongr hf hg hfg q :=
   congr_coe_vadd _ _ _ θ q
 
-/-- **Changing the lattice transforms the reduced moment map by the dual map**: the reduced moment
-map of the mapped normals, composed with `g`, is the reduced moment map of `(u, c)`. -/
+/-- *Changing the lattice transforms the reduced moment map by the dual map*: the reduced moment
+map of the mapped normals, composed with {lean}`g`, is the reduced moment map of $`(u, c)`. -/
 @[simp]
 theorem reducedMomentMap_latticeCongr_comp [FiniteDimensional ℝ V] [FiniteDimensional ℝ V']
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
@@ -360,10 +377,10 @@ variable (e : ι' ≃ ι)
     θ ∘ e.symm ∈ (facetTorusHom i u (2 * π)).ker ↔ θ ∈ (facetTorusHom i' u' (2 * π)).ker)
 
 include hZ in
-/-- **Relabelling the coordinates of the level is a diffeomorphism.** For Delzant presentations in
-integral lattices whose levels correspond along `e : ι' ≃ ι`, the relabelling
-`TauCeti.Toric.delzantLevelCongr` of coordinates is a smooth diffeomorphism of the levels, for
-their implicit-function atlases `TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
+/-- *Relabelling the coordinates of the level is a diffeomorphism.* For Delzant presentations in
+integral lattices whose levels correspond along $`e : \iota' \simeq \iota`, the relabelling
+{name}`TauCeti.Toric.delzantLevelCongr` of coordinates is a smooth diffeomorphism of the levels, for
+their implicit-function atlases {name}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
 def delzantLevelCongrDiffeomorph :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := hΔ'.delzantLevelChartedSpace hi'
@@ -403,11 +420,11 @@ theorem coe_delzantLevelCongrDiffeomorph_symm :
   (rfl)
 
 include hN in
-/-- **Changing the presentation of a Delzant quotient is a diffeomorphism.** For Delzant
-presentations in integral lattices whose levels and kernel tori correspond along `e : ι' ≃ ι`, the
-homeomorphism `TauCeti.Toric.DelzantQuotient.congr` of Delzant quotients is a smooth
+/-- *Changing the presentation of a Delzant quotient is a diffeomorphism.* For Delzant presentations
+in integral lattices whose levels and kernel tori correspond along $`e : \iota' \simeq \iota`, the
+homeomorphism {name}`TauCeti.Toric.DelzantQuotient.congr` of Delzant quotients is a smooth
 diffeomorphism, for the quotient manifold atlases
-`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. -/
+{name}`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. -/
 def delzantQuotientCongrDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔ'.delzantQuotientChartedSpace hi'
@@ -456,10 +473,11 @@ theorem coe_delzantQuotientCongrDiffeomorph_symm :
       (DelzantQuotient.congr e hZ hN).symm :=
   (rfl)
 
-/-- **Relabelling the coordinates preserves the restricted symplectic form.** The diffeomorphism
-`delzantLevelCongrDiffeomorph` of levels pulls the restriction of the standard symplectic form of
-`ℂ^ι` back to the restriction of the standard symplectic form of `ℂ^ι'`: relabelling coordinates
-along `e` is a linear isometry applied to both factors of `ℂ^ι' = ℝ^ι' × ℝ^ι'`. -/
+/-- *Relabelling the coordinates preserves the restricted symplectic form.* The diffeomorphism
+{name}`delzantLevelCongrDiffeomorph` of levels pulls the restriction of the standard symplectic form
+of $`\mathbb{C}^{\iota}` back to the restriction of the standard symplectic form of
+$`\mathbb{C}^{\iota'}`: relabelling coordinates along {lean}`e` is a linear isometry applied to both
+factors of $`\mathbb{C}^{\iota'} = \mathbb{R}^{\iota'} \times \mathbb{R}^{\iota'}`. -/
 theorem mpullback_delzantLevelCongrDiffeomorph_mpullback_coe_delzantLevel :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := hΔ'.delzantLevelChartedSpace hi'
@@ -489,9 +507,9 @@ theorem mpullback_delzantLevelCongrDiffeomorph_mpullback_coe_delzantLevel :
       (funext fun x ↦ coe_delzantLevelCongr e hZ x),
     SymplecticForm.IsSymplectomorphism.mpullback_constSmooth hL]
 
-/-- **Changing the presentation of a Delzant quotient is a symplectomorphism.** The
-diffeomorphism `delzantQuotientCongrDiffeomorph` pulls the symplectic form `ω_Δ` of the Delzant
-quotient of `(u, c)` back to the symplectic form of the Delzant quotient of `(u', c')`. -/
+/-- *Changing the presentation of a Delzant quotient is a symplectomorphism.* The diffeomorphism
+{name}`delzantQuotientCongrDiffeomorph` pulls the symplectic form $`\omega_{\Delta}` of the Delzant
+quotient of $`(u, c)` back to the symplectic form of the Delzant quotient of $`(u', c')`. -/
 theorem mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔ'.delzantQuotientChartedSpace hi'
@@ -521,10 +539,10 @@ theorem mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm 
     hΔ.mpullback_delzantQuotientMk_delzantQuotientSymplecticForm hi,
     hΔ.mpullback_delzantLevelCongrDiffeomorph_mpullback_coe_delzantLevel hΔ' hi hi' e hZ]
 
-/-- **Changing the presentation of a Delzant quotient is a symplectomorphism**, stated with the
-predicate `TauCeti.SmoothTwoForm.IsSymplectomorphism`: `delzantQuotientCongrDiffeomorph` is a
-symplectomorphism from the symplectic form of the Delzant quotient of `(u', c')` to that of
-`(u, c)`. -/
+/-- *Changing the presentation of a Delzant quotient is a symplectomorphism*, stated with the
+predicate {name}`TauCeti.SmoothTwoForm.IsSymplectomorphism`: {name}`delzantQuotientCongrDiffeomorph`
+is a symplectomorphism from the symplectic form of the Delzant quotient of $`(u', c')` to that of
+$`(u, c)`. -/
 theorem isSymplectomorphism_delzantQuotientCongrDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔ'.delzantQuotientChartedSpace hi'
@@ -540,8 +558,8 @@ theorem isSymplectomorphism_delzantQuotientCongrDiffeomorph :
   SmoothTwoForm.isSymplectomorphism_iff_mpullback_eq.2
     (hΔ.mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm hΔ' hi hi' e hZ hN)
 
-/-- The inverse of `delzantQuotientCongrDiffeomorph` is a symplectomorphism from the symplectic
-form of the Delzant quotient of `(u, c)` to that of `(u', c')`. -/
+/-- The inverse of {name}`delzantQuotientCongrDiffeomorph` is a symplectomorphism from the
+symplectic form of the Delzant quotient of $`(u, c)` to that of $`(u', c')`. -/
 theorem isSymplectomorphism_delzantQuotientCongrDiffeomorph_symm :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔ'.delzantQuotientChartedSpace hi'
@@ -564,13 +582,14 @@ section Relabel
 
 variable (e : ι' ≃ ι)
 
-/-- **Relabelling the facets is a symplectomorphism of Delzant quotients.** For a Delzant
-presentation in an integral lattice and a bijection `e : ι' ≃ ι`, the homeomorphism
-`TauCeti.Toric.DelzantQuotient.relabel` from the Delzant quotient of the relabelled presentation
-`(u ∘ e, c ∘ e)` is a smooth diffeomorphism. It pulls the symplectic form back to the symplectic
-form (`mpullback_delzantQuotientRelabelDiffeomorph_delzantQuotientSymplecticForm`, in
-`TauCeti.Toric.IsDelzant`) and preserves the reduced moment map
-(`TauCeti.Toric.DelzantQuotient.reducedMomentMap_relabel`). -/
+/-- *Relabelling the facets is a symplectomorphism of Delzant quotients.* For a Delzant presentation
+in an integral lattice and a bijection $`e : \iota' \simeq \iota`, the homeomorphism
+{name}`TauCeti.Toric.DelzantQuotient.relabel` from the Delzant quotient of the relabelled
+presentation $`(u \circ e, c \circ e)` is a smooth diffeomorphism. It pulls the symplectic form back
+to the symplectic form
+({forward}`mpullback_delzantQuotientRelabelDiffeomorph_delzantQuotientSymplecticForm`, in
+{name}`TauCeti.Toric.IsDelzant`) and preserves the reduced moment map
+({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_relabel`). -/
 def delzantQuotientRelabelDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := (hΔ.comp_equiv e).delzantQuotientChartedSpace hi
@@ -611,7 +630,7 @@ theorem mpullback_delzantQuotientRelabelDiffeomorph_delzantQuotientSymplecticFor
   hΔ.mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm _ hi hi e _ _
 
 /-- Relabelling the facets is a symplectomorphism from the symplectic form of the Delzant quotient
-of the relabelled presentation to the symplectic form of the Delzant quotient of `(u, c)`. -/
+of the relabelled presentation to the symplectic form of the Delzant quotient of $`(u, c)`. -/
 theorem isSymplectomorphism_delzantQuotientRelabelDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := (hΔ.comp_equiv e).delzantQuotientChartedSpace hi
@@ -627,14 +646,15 @@ section Translate
 
 variable (y : StrongDual ℝ V)
 
-/-- **Shifting the moment map is a symplectomorphism of Delzant quotients.** For a Delzant
-presentation in an integral lattice and `y ∈ V*`, the identification
-`TauCeti.Toric.DelzantQuotient.translate` of the Delzant quotient of `(u, c)` with that of the
-polytope translated by `y` is a smooth diffeomorphism. It pulls the symplectic form back to the
-symplectic form (`mpullback_delzantQuotientTranslateDiffeomorph_delzantQuotientSymplecticForm`, in
-`TauCeti.Toric.IsDelzant`), commutes with the torus action
-(`TauCeti.Toric.DelzantQuotient.translate_vadd`) and shifts the
-reduced moment map by `y` (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_translate`). -/
+/-- *Shifting the moment map is a symplectomorphism of Delzant quotients.* For a Delzant
+presentation in an integral lattice and $`y \in V^*`, the identification
+{name}`TauCeti.Toric.DelzantQuotient.translate` of the Delzant quotient of $`(u, c)` with that of
+the polytope translated by {lean}`y` is a smooth diffeomorphism. It pulls the symplectic form back
+to the symplectic form
+({forward}`mpullback_delzantQuotientTranslateDiffeomorph_delzantQuotientSymplecticForm`, in
+{name}`TauCeti.Toric.IsDelzant`), commutes with the torus action
+({name}`TauCeti.Toric.DelzantQuotient.translate_vadd`) and shifts the reduced moment map by
+{lean}`y` ({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_translate`). -/
 def delzantQuotientTranslateDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := ((isDelzant_add_iff y).2 hΔ).delzantQuotientChartedSpace hi
@@ -662,7 +682,7 @@ theorem coe_delzantQuotientTranslateDiffeomorph_symm :
   (rfl)
 
 /-- Shifting the moment map pulls the symplectic form of the Delzant quotient of the translated
-polytope back to the symplectic form of the Delzant quotient of `(u, c)`. -/
+polytope back to the symplectic form of the Delzant quotient of $`(u, c)`. -/
 theorem mpullback_delzantQuotientTranslateDiffeomorph_delzantQuotientSymplecticForm :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := ((isDelzant_add_iff y).2 hΔ).delzantQuotientChartedSpace hi
@@ -676,7 +696,7 @@ theorem mpullback_delzantQuotientTranslateDiffeomorph_delzantQuotientSymplecticF
     ((isDelzant_add_iff y).2 hΔ) hΔ hi hi _ _ _
 
 /-- Shifting the moment map is a symplectomorphism from the symplectic form of the Delzant
-quotient of `(u, c)` to the symplectic form of the Delzant quotient of the translated polytope. -/
+quotient of $`(u, c)` to the symplectic form of the Delzant quotient of the translated polytope. -/
 theorem isSymplectomorphism_delzantQuotientTranslateDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := ((isDelzant_add_iff y).2 hΔ).delzantQuotientChartedSpace hi
@@ -695,15 +715,16 @@ variable {f : N → N'} {g : V →L[ℝ] V'} (hf : Function.Surjective f) (hg : 
   (hfg : ∀ n, g (i n) = i' (f n)) (hΔf : IsDelzant i' (fun j ↦ f (u j)) c)
 
 include hf hg hfg in
-/-- **Changing the lattice is a symplectomorphism of Delzant quotients.** For a surjective lattice
-map `f` and an injective real-linear map `g` with `g ∘ i = i' ∘ f`, and Delzant presentations
-`(u, c)` and `(f ∘ u, c)` in integral lattices, the identification
-`TauCeti.Toric.DelzantQuotient.latticeCongr` of their Delzant quotients is a smooth diffeomorphism.
-It pulls the symplectic form back to the symplectic form
-(`mpullback_delzantQuotientLatticeCongrDiffeomorph_delzantQuotientSymplecticForm`, in
-`TauCeti.Toric.IsDelzant`), commutes with the torus action
-(`TauCeti.Toric.DelzantQuotient.latticeCongr_coe_vadd`) and transforms the reduced moment map by
-the dual of `g` (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_latticeCongr_comp`). -/
+/-- *Changing the lattice is a symplectomorphism of Delzant quotients.* For a surjective lattice map
+{lean}`f` and an injective real-linear map {lean}`g` with $`g \circ i = i' \circ f`, and Delzant
+presentations $`(u, c)` and $`(f \circ u, c)` in integral lattices, the identification
+{name}`TauCeti.Toric.DelzantQuotient.latticeCongr` of their Delzant quotients is a smooth
+diffeomorphism. It pulls the symplectic form back to the symplectic form
+({forward}`mpullback_delzantQuotientLatticeCongrDiffeomorph_delzantQuotientSymplecticForm`, in
+{name}`TauCeti.Toric.IsDelzant`), commutes with the torus action
+({name}`TauCeti.Toric.DelzantQuotient.latticeCongr_coe_vadd`) and transforms the reduced moment map
+by the dual of {lean}`g` ({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_latticeCongr_comp`).
+-/
 def delzantQuotientLatticeCongrDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔf.delzantQuotientChartedSpace hi'
@@ -733,8 +754,8 @@ theorem coe_delzantQuotientLatticeCongrDiffeomorph_symm :
       (DelzantQuotient.latticeCongr hf hg hfg).symm :=
   (rfl)
 
-/-- Changing the lattice pulls the symplectic form of the Delzant quotient of `(f ∘ u, c)` back to
-the symplectic form of the Delzant quotient of `(u, c)`. -/
+/-- Changing the lattice pulls the symplectic form of the Delzant quotient of $`(f \circ u, c)` back
+to the symplectic form of the Delzant quotient of $`(u, c)`. -/
 theorem mpullback_delzantQuotientLatticeCongrDiffeomorph_delzantQuotientSymplecticForm :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔf.delzantQuotientChartedSpace hi'
@@ -747,7 +768,7 @@ theorem mpullback_delzantQuotientLatticeCongrDiffeomorph_delzantQuotientSymplect
   hΔf.mpullback_delzantQuotientCongrDiffeomorph_delzantQuotientSymplecticForm hΔ hi' hi _ _ _
 
 /-- Changing the lattice is a symplectomorphism from the symplectic form of the Delzant quotient of
-`(u, c)` to the symplectic form of the Delzant quotient of `(f ∘ u, c)`. -/
+$`(u, c)` to the symplectic form of the Delzant quotient of $`(f \circ u, c)`. -/
 theorem isSymplectomorphism_delzantQuotientLatticeCongrDiffeomorph :
     letI := hΔ.delzantQuotientChartedSpace hi
     letI := hΔf.delzantQuotientChartedSpace hi'

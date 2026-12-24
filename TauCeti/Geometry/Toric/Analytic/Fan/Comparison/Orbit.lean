@@ -7,16 +7,19 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.TorusAction
 public import TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus orbits in the algebraic–analytic comparison
 
-For a regular fan `Φ` and a cone `σ`, the algebraic–analytic comparison restricts to a
-homeomorphism from the torus orbit of `σ` in the complex points of the toric scheme onto the
+For a regular fan $`\Phi` and a cone $`\sigma`, the algebraic–analytic comparison restricts to a
+homeomorphism from the torus orbit of $`\sigma` in the complex points of the toric scheme onto the
 analytic cone orbit, with both orbits carrying their subspace topologies. Composed with the
-identification of the analytic orbit with the torus of the quotient lattice `N ⧸ N_σ`, it
+identification of the analytic orbit with the torus of the quotient lattice $`N / N_{\sigma}`, it
 identifies the algebraic orbit with that quotient torus, torus-equivariantly and sending the
-distinguished point of `σ` to `1`.
+distinguished point of $`\sigma` to $`1`.
 
 Pulling back the quotient-torus complex structure of the analytic orbit makes the algebraic orbit
 a complex manifold, biholomorphic to the analytic orbit and to the quotient torus. This structure
@@ -26,23 +29,23 @@ depend on the free presentation of the quotient character lattice used to chart 
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.algebraicAnalyticConeOrbitHomeomorph`: the comparison restricted to the
-  orbit of a cone.
-* `TauCeti.Toric.Fan.algebraicConeOrbitTorusHomeomorph`: the algebraic orbit of `σ` is
-  homeomorphic to the torus of `N ⧸ N_σ`, equivariantly
-  (`TauCeti.Toric.Fan.algebraicConeOrbitTorusHomeomorph_smul`).
-* `TauCeti.Toric.Fan.algebraicConeOrbitChartedSpace`: the complex structure on the algebraic
-  orbit, with `TauCeti.Toric.Fan.isManifold_algebraicConeOrbit`.
-* `TauCeti.Toric.Fan.algebraicAnalyticConeOrbitDiffeomorph` and
-  `TauCeti.Toric.Fan.algebraicConeOrbitTorusDiffeomorph`: the biholomorphisms of the algebraic
-  orbit with the analytic orbit and with the quotient torus.
-* `TauCeti.Toric.Fan.contMDiff_subtypeVal_coneOrbit_comp_iff`: holomorphy into the algebraic orbit
-  is detected in the algebraic complex points.
+* {forward}`TauCeti.Toric.Fan.algebraicAnalyticConeOrbitHomeomorph`: the comparison restricted to
+  the orbit of a cone.
+* {forward}`TauCeti.Toric.Fan.algebraicConeOrbitTorusHomeomorph`: the algebraic orbit of $`\sigma`
+  is homeomorphic to the torus of $`N / N_{\sigma}`, equivariantly
+  ({forward}`TauCeti.Toric.Fan.algebraicConeOrbitTorusHomeomorph_smul`).
+* {forward}`TauCeti.Toric.Fan.algebraicConeOrbitChartedSpace`: the complex structure on the
+  algebraic orbit, with {forward}`TauCeti.Toric.Fan.isManifold_algebraicConeOrbit`.
+* {forward}`TauCeti.Toric.Fan.algebraicAnalyticConeOrbitDiffeomorph` and
+  {forward}`TauCeti.Toric.Fan.algebraicConeOrbitTorusDiffeomorph`: the biholomorphisms of the
+  algebraic orbit with the analytic orbit and with the quotient torus.
+* {forward}`TauCeti.Toric.Fan.contMDiff_subtypeVal_coneOrbit_comp_iff`: holomorphy into the
+  algebraic orbit is detected in the algebraic complex points.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2 and Lemma 3.2.5.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2 and Lemma 3.2.5.
 -/
 
 public section
@@ -80,9 +83,9 @@ theorem coe_algebraicAnalyticConeOrbitHomeomorph_symm_apply
 
 /-! ### The algebraic orbit as a quotient torus -/
 
-/-- **Algebraic orbits are quotient tori.** The torus orbit of a cone `σ` in the complex points
+/-- *Algebraic orbits are quotient tori.* The torus orbit of a cone {lean}`σ` in the complex points
 of the toric scheme of a regular fan, with the subspace topology, is homeomorphic to the torus of
-the quotient lattice `N ⧸ N_σ`. -/
+the quotient lattice $`N / N_{\sigma}`. -/
 noncomputable def algebraicConeOrbitTorusHomeomorph :
     AlgebraicComplexPoint.coneOrbit Φ σ ≃ₜ ComplexTorus (N ⧸ coneSublattice i σ.val) :=
   (algebraicAnalyticConeOrbitHomeomorph hΦ σ).trans (Φ.analyticConeOrbitTorusHomeomorph hΦ σ)
@@ -93,7 +96,7 @@ theorem algebraicConeOrbitTorusHomeomorph_apply (x : AlgebraicComplexPoint.coneO
       Φ.analyticConeOrbitTorusHomeomorph hΦ σ (algebraicAnalyticConeOrbitHomeomorph hΦ σ x) :=
   (rfl)
 
-/-- The distinguished point of `σ` corresponds to the identity of the quotient torus. -/
+/-- The distinguished point of {lean}`σ` corresponds to the identity of the quotient torus. -/
 @[simp]
 theorem algebraicConeOrbitTorusHomeomorph_distinguishedPoint :
     algebraicConeOrbitTorusHomeomorph hΦ σ
@@ -108,8 +111,9 @@ theorem algebraicConeOrbitTorusHomeomorph_distinguishedPoint :
   rw [algebraicConeOrbitTorusHomeomorph_apply, h,
     analyticConeOrbitTorusHomeomorph_analyticDistinguishedPoint]
 
-/-- The identification of the algebraic orbit of `σ` with the quotient torus is equivariant:
-translating by a torus point `t` multiplies by the image of `t` in the quotient torus. -/
+/-- The identification of the algebraic orbit of {lean}`σ` with the quotient torus is equivariant:
+translating by a torus point {lean}`t` multiplies by the image of {lean}`t` in the quotient torus.
+-/
 theorem algebraicConeOrbitTorusHomeomorph_smul (t : ComplexTorus N)
     (x : AlgebraicComplexPoint.coneOrbit Φ σ) :
     algebraicConeOrbitTorusHomeomorph hΦ σ
@@ -124,8 +128,8 @@ theorem algebraicConeOrbitTorusHomeomorph_smul (t : ComplexTorus N)
   rw [algebraicConeOrbitTorusHomeomorph_apply, h, analyticConeOrbitTorusHomeomorph_smul,
     algebraicConeOrbitTorusHomeomorph_apply]
 
-/-- The inverse identification sends the image of a torus point `t` in the quotient torus to the
-translate of the distinguished point of `σ` by `t`. -/
+/-- The inverse identification sends the image of a torus point {lean}`t` in the quotient torus to
+the translate of the distinguished point of {lean}`σ` by {lean}`t`. -/
 @[simp]
 theorem coe_algebraicConeOrbitTorusHomeomorph_symm_complexTorusMap (t : ComplexTorus N) :
     ((algebraicConeOrbitTorusHomeomorph hΦ σ).symm
@@ -141,7 +145,7 @@ theorem coe_algebraicConeOrbitTorusHomeomorph_symm_complexTorusMap (t : ComplexT
 
 variable {ι : Type*} [Fintype ι] (e : IntegralCharacter (N ⧸ coneSublattice i σ.val) ≃+ (ι →₀ ℤ))
 
-/-- The complex structure on the algebraic orbit of `σ`, pulled back from the quotient-torus
+/-- The complex structure on the algebraic orbit of {lean}`σ`, pulled back from the quotient-torus
 structure of the analytic orbit. The topology is the subspace topology of the algebraic complex
 points. -/
 @[instance_reducible]
@@ -159,7 +163,7 @@ theorem isManifold_algebraicConeOrbit (n : ℕ∞ω) :
   exact (algebraicAnalyticConeOrbitHomeomorph hΦ σ).isLocalHomeomorph.isManifold_chartedSpaceComap
 
 /-- The orbit restriction of the algebraic–analytic comparison is a complex diffeomorphism of
-order `n`. At analytic order `n = ω`, it is a biholomorphism. -/
+order {lean}`n`. At analytic order $`n = \omega`, it is a biholomorphism. -/
 noncomputable def algebraicAnalyticConeOrbitDiffeomorph (n : ℕ∞ω) :
     letI := algebraicConeOrbitChartedSpace hΦ σ e
     letI := Φ.analyticConeOrbitChartedSpace hΦ σ e
@@ -195,7 +199,7 @@ theorem coe_algebraicAnalyticConeOrbitDiffeomorph_symm (n : ℕ∞ω) :
     coe_algebraicAnalyticConeOrbitDiffeomorph, Homeomorph.apply_symm_apply]
 
 /-- The identification of the algebraic orbit with the quotient torus is a complex
-diffeomorphism of order `n`, a biholomorphism at analytic order `n = ω`. -/
+diffeomorphism of order {lean}`n`, a biholomorphism at analytic order $`n = \omega`. -/
 noncomputable def algebraicConeOrbitTorusDiffeomorph (n : ℕ∞ω) :
     letI := algebraicConeOrbitChartedSpace hΦ σ e
     letI := complexTorusChartedSpace e

@@ -8,51 +8,63 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Fan.ProjectiveSpace.Proj
 public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.ProjectiveSpace.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Projective space and the algebraic–analytic toric comparison
 
-Let `b` be an integral basis of `N` indexed by `Fin n`. The toric scheme of the fan of projective
-space is identified with `Proj ℂ[X_j]`, the homogeneous coordinates `X_j` indexed by
-`j : Option (Fin n)`, by the isomorphism `TauCeti.Toric.Fan.projectiveSpaceToProj` over `Spec ℂ`.
-On the analytic side, `TauCeti.Toric.projectiveSpaceHomeomorph` identifies the analytic
-realization of the same fan with complex projective space `ℂℙⁿ`, the circle quotient of the unit
+Let $`b` be an integral basis of $`N` indexed by {forward_lean}`Fin n`. The toric scheme of the fan
+of projective space is identified with $`\operatorname{Proj} \mathbb{C}[X_j]`, the homogeneous
+coordinates $`X_j` indexed by {forward_lean}`(j : Option (Fin n))`, by the isomorphism
+{name}`TauCeti.Toric.Fan.projectiveSpaceToProj` over $`\operatorname{Spec} \mathbb{C}`. On the
+analytic side, {name}`TauCeti.Toric.projectiveSpaceHomeomorph` identifies the analytic realization
+of the same fan with complex projective space $`\mathbb{CP}^n`, the circle quotient of the unit
 sphere, by homogeneous coordinates. Composing with the algebraic–analytic comparison
-`TauCeti.Toric.Fan.algebraicAnalyticHomeomorph`, the complex points of the toric scheme, its
-morphisms `Spec ℂ ⟶ X` over `Spec ℂ`, are homeomorphic and biholomorphic to `ℂℙⁿ`.
+{name}`TauCeti.Toric.Fan.algebraicAnalyticHomeomorph`, the complex points of the toric scheme, its
+morphisms $`\operatorname{Spec} \mathbb{C} \longrightarrow X` over
+$`\operatorname{Spec} \mathbb{C}`, are homeomorphic and biholomorphic to $`\mathbb{CP}^n`.
 
-This file shows that the resulting identification respects homogeneous coordinates in the sense
-of `Proj`. A complex point `p` of the toric scheme lands, under `projectiveSpaceToProj`, in the
-standard open `D₊(X_k)` exactly when `p.1 ≫ projectiveSpaceToProj` is `Spec` of a `ℂ`-algebra
-homomorphism `φ` from the ring of `D₊(X_k)`, the degree-zero part of `ℂ[X_j]` localized away from
-`X_k`, followed by the inclusion of `D₊(X_k)`. This happens exactly when the corresponding point of
-`ℂℙⁿ` lies in the standard affine open where the homogeneous coordinate `k` does not vanish, and
-then the homogeneous ratio `X_j / X_k` of that point of `ℂℙⁿ` is the value of `φ` at the fraction
-`X_j / X_k`. On the toric side, the locus is the chart of the maximal cone omitting the ray `k`.
+This file shows that the resulting identification respects homogeneous coordinates in the sense of
+$`\operatorname{Proj}`. A complex point $`p` of the toric scheme lands, under
+{name (full := TauCeti.Toric.Fan.projectiveSpaceToProj)}`projectiveSpaceToProj`, in the standard
+open $`D_+(X_k)` exactly when the composite of the morphism underlying $`p` with
+{name (full := TauCeti.Toric.Fan.projectiveSpaceToProj)}`projectiveSpaceToProj` is
+$`\operatorname{Spec}` of a $`\mathbb{C}`-algebra homomorphism $`\varphi` from the ring of
+$`D_+(X_k)`, the degree-zero part of $`\mathbb{C}[X_j]` localized away from $`X_k`, followed by the
+inclusion of $`D_+(X_k)`. This happens exactly when the corresponding point of $`\mathbb{CP}^n` lies
+in the standard affine open where the homogeneous coordinate $`k` does not vanish, and then the
+homogeneous ratio $`X_j / X_k` of that point of $`\mathbb{CP}^n` is the value of $`\varphi` at the
+fraction $`X_j / X_k`. On the toric side, the locus is the chart of the maximal cone omitting the
+ray $`k`.
 
-Under the correspondence between `Fin (n + 1)` and `Option (Fin n)` given by `finSuccEquiv n`,
-the homogeneous coordinate `none` of `Proj` is coordinate `0` of `ℂℙⁿ`.
+Under the correspondence between {forward_lean}`Fin (n + 1)` and {forward_lean}`Option (Fin n)`
+given by {forward_lean}`finSuccEquiv n`, the homogeneous coordinate {name}`none` of
+$`\operatorname{Proj}` is coordinate $`0` of $`\mathbb{CP}^n`.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.coe_ofAffinePoint_projectiveSpaceMaximalCone_comp_projectiveSpaceToProj`: on
-  the chart of the maximal cone omitting `k`, the morphism to `Proj` is the point of `D₊(X_k)`
-  given by the chart isomorphism `TauCeti.Toric.projectiveSpaceAwayEquiv`.
-* `TauCeti.Toric.Fan.projectiveSpaceAlgebraicComplexPointHomeomorph` and
-  `TauCeti.Toric.Fan.projectiveSpaceAlgebraicComplexPointDiffeomorph`: the complex points of the
-  toric scheme of the fan of projective space are homeomorphic and biholomorphic to `ℂℙⁿ`.
-* `TauCeti.Toric.Fan.projectiveSpaceAlgebraicComplexPointHomeomorph_mem_affineOpen_iff`: the
-  standard affine open `X_k ≠ 0` of `ℂℙⁿ` consists of the complex points whose image in `Proj`
-  lies in `D₊(X_k)`.
-* `TauCeti.Toric.Fan.ratio_projectiveSpaceAlgebraicComplexPointHomeomorph_of_comp_eq`: the
-  homogeneous ratios of the point of `ℂℙⁿ` are the values of the corresponding point of `D₊(X_k)`
-  at the fractions `X_j / X_k`.
+* {forward}`TauCeti.Toric.Fan.coe_ofAffinePoint_projectiveSpaceMaximalCone_comp_projectiveSpaceToProj`:
+  on the chart of the maximal cone omitting $`k`, the morphism to $`\operatorname{Proj}` is the
+  point of $`D_+(X_k)` given by the chart isomorphism
+  {name}`TauCeti.Toric.projectiveSpaceAwayEquiv`.
+* {forward}`TauCeti.Toric.Fan.projectiveSpaceAlgebraicComplexPointHomeomorph` and
+  {forward}`TauCeti.Toric.Fan.projectiveSpaceAlgebraicComplexPointDiffeomorph`: the complex points
+  of the toric scheme of the fan of projective space are homeomorphic and biholomorphic to
+  $`\mathbb{CP}^n`.
+* {forward}`TauCeti.Toric.Fan.projectiveSpaceAlgebraicComplexPointHomeomorph_mem_affineOpen_iff`:
+  the standard affine open $`X_k \ne 0` of $`\mathbb{CP}^n` consists of the complex points whose
+  image in $`\operatorname{Proj}` lies in $`D_+(X_k)`.
+* {forward}`TauCeti.Toric.Fan.ratio_projectiveSpaceAlgebraicComplexPointHomeomorph_of_comp_eq`: the
+  homogeneous ratios of the point of $`\mathbb{CP}^n` are the values of the corresponding point of
+  $`D_+(X_k)` at the fractions $`X_j / X_k`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition II.2.5.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition II.2.5.
 -/
 
 public section
@@ -70,12 +82,12 @@ local notation "X" j => _root_.SymmetricAlgebra.ι ℂ (Option (Fin n) → ℂ) 
 
 open AlgebraicComplexPoint
 
-/-! ### Complex points of the charts in `Proj` -/
+/-! ### Complex points of the charts in {name}`Proj` -/
 
-/-- On the chart of the maximal cone omitting `k`, the complex point of a chart point `x`, followed
-by the isomorphism to `Proj`, is the complex point of the standard open `D₊(X_k)` whose value at a
-fraction `a / X_kᵈ` is the value of `x` at the homogeneous polynomial `a` evaluated at the
-homogeneous coordinates with `X_k = 1`. -/
+/-- On the chart of the maximal cone omitting {lean}`k`, the complex point of a chart point
+{lean}`x`, followed by the isomorphism to {name}`Proj`, is the complex point of the standard open
+$`D_+(X_k)` whose value at a fraction $`a / X_k^d` is the value of {lean}`x` at the homogeneous
+polynomial $`a` evaluated at the homogeneous coordinates with $`X_k = 1`. -/
 theorem coe_ofAffinePoint_projectiveSpaceMaximalCone_comp_projectiveSpaceToProj
     (k : Option (Fin n))
     (x : AffineSemigroupComplexPoint (dualSemigroup hi (projectiveSpaceCone b i {k}ᶜ))) :
@@ -91,9 +103,10 @@ theorem coe_ofAffinePoint_projectiveSpaceMaximalCone_comp_projectiveSpaceToProj
   -- match that lemma.
   rfl
 
-/-- A complex point of the toric scheme of the fan of projective space whose image in `Proj` is
-the complex point of `D₊(X_k)` given by `φ` is the point of the chart of the maximal cone omitting
-`k` corresponding to `φ` under the chart isomorphism `projectiveSpaceAwayEquiv`. -/
+/-- A complex point of the toric scheme of the fan of projective space whose image in {name}`Proj`
+is the complex point of $`D_+(X_k)` given by {lean}`φ` is the point of the chart of the maximal cone
+omitting {lean}`k` corresponding to {lean}`φ` under the chart isomorphism
+{name}`projectiveSpaceAwayEquiv`. -/
 theorem eq_ofAffinePoint_of_comp_projectiveSpaceToProj_eq
     {p : (projectiveSpace b hi).AlgebraicComplexPoint} {k : Option (Fin n)}
     (φ : Away 𝒜 (X k) →ₐ[ℂ] ℂ)
@@ -107,7 +120,8 @@ theorem eq_ofAffinePoint_of_comp_projectiveSpaceToProj_eq
     AlgHom.comp_assoc, AlgEquiv.symm_comp, AlgHom.comp_id]
 
 /-- A complex point of the toric scheme of the fan of projective space lies in the chart of the
-maximal cone omitting `k` exactly when its image in `Proj` is a complex point of `D₊(X_k)`. -/
+maximal cone omitting {lean}`k` exactly when its image in {name}`Proj` is a complex point of
+$`D_+(X_k)`. -/
 theorem mem_range_ofAffinePoint_projectiveSpaceMaximalCone_iff
     (p : (projectiveSpace b hi).AlgebraicComplexPoint) (k : Option (Fin n)) :
     p ∈ Set.range (ofAffinePoint (projectiveSpaceMaximalCone b hi k)) ↔
@@ -140,8 +154,9 @@ theorem projectiveSpaceAlgebraicComplexPointHomeomorph_apply
   rw [projectiveSpaceAlgebraicComplexPointHomeomorph, Homeomorph.trans_apply,
     coe_algebraicAnalyticHomeomorph]
 
-/-- On the chart of the maximal cone omitting `k`, the homogeneous ratio `X_j / X_k` of the point
-of `ℂℙⁿ` corresponding to a chart point `x` is the value of `x` at the monomial of the ratio. -/
+/-- On the chart of the maximal cone omitting {lean}`k`, the homogeneous ratio $`X_j / X_k` of the
+point of $`\mathbb{CP}^n` corresponding to a chart point {lean}`x` is the value of {lean}`x` at the
+monomial of the ratio. -/
 @[simp]
 theorem ratio_projectiveSpaceAlgebraicComplexPointHomeomorph_ofAffinePoint (k : Option (Fin n))
     (x : AffineSemigroupComplexPoint (dualSemigroup hi (projectiveSpaceCone b i {k}ᶜ)))
@@ -160,8 +175,8 @@ theorem ratio_projectiveSpaceAlgebraicComplexPointHomeomorph_ofAffinePoint (k : 
     ratio_projectiveSpaceHomeomorph_analyticAffineChartι, projectiveSpaceHomogeneousCoordinate_def,
     projectiveSpaceRatioMonomial_def]
 
-/-- The standard affine open of `ℂℙⁿ` where the homogeneous coordinate `k` does not vanish
-corresponds to the chart of the maximal cone omitting the ray `k`. -/
+/-- The standard affine open of $`\mathbb{CP}^n` where the homogeneous coordinate {lean}`k` does not
+vanish corresponds to the chart of the maximal cone omitting the ray {lean}`k`. -/
 theorem preimage_projectiveSpaceAlgebraicComplexPointHomeomorph_affineOpen (k : Option (Fin n)) :
     projectiveSpaceAlgebraicComplexPointHomeomorph b hi ⁻¹'
         ComplexProjectiveSpace.affineOpen ((finSuccEquiv n).symm k) =
@@ -178,9 +193,10 @@ theorem preimage_projectiveSpaceAlgebraicComplexPointHomeomorph_affineOpen (k : 
     exact ⟨x, (algebraicAnalyticEquiv_ofAffinePoint (isRegular_projectiveSpace b hi)
       (projectiveSpaceMaximalCone b hi k) x).symm⟩
 
-/-- **The standard affine opens agree.** A complex point of the toric scheme of the fan of
-projective space corresponds to a point of `ℂℙⁿ` whose homogeneous coordinate `k` does not vanish
-exactly when its image in `Proj` is a complex point of the standard open `D₊(X_k)`. -/
+/-- *The standard affine opens agree.* A complex point of the toric scheme of the fan of projective
+space corresponds to a point of $`\mathbb{CP}^n` whose homogeneous coordinate {lean}`k` does not
+vanish exactly when its image in {name}`Proj` is a complex point of the standard open $`D_+(X_k)`.
+-/
 theorem projectiveSpaceAlgebraicComplexPointHomeomorph_mem_affineOpen_iff
     (p : (projectiveSpace b hi).AlgebraicComplexPoint) (k : Option (Fin n)) :
     projectiveSpaceAlgebraicComplexPointHomeomorph b hi p ∈
@@ -191,10 +207,10 @@ theorem projectiveSpaceAlgebraicComplexPointHomeomorph_mem_affineOpen_iff
   rw [← Set.mem_preimage, preimage_projectiveSpaceAlgebraicComplexPointHomeomorph_affineOpen,
     mem_range_ofAffinePoint_projectiveSpaceMaximalCone_iff]
 
-/-- **The comparison respects homogeneous coordinates.** If the image in `Proj` of a complex point
-of the toric scheme of the fan of projective space is the complex point of `D₊(X_k)` given by `φ`,
-then the homogeneous ratio `X_j / X_k` of the corresponding point of `ℂℙⁿ` is the value of `φ` at
-the fraction `X_j / X_k`. -/
+/-- *The comparison respects homogeneous coordinates.* If the image in {name}`Proj` of a complex
+point of the toric scheme of the fan of projective space is the complex point of $`D_+(X_k)` given
+by {lean}`φ`, then the homogeneous ratio $`X_j / X_k` of the corresponding point of $`\mathbb{CP}^n`
+is the value of {lean}`φ` at the fraction $`X_j / X_k`. -/
 theorem ratio_projectiveSpaceAlgebraicComplexPointHomeomorph_of_comp_eq
     {p : (projectiveSpace b hi).AlgebraicComplexPoint} {k : Option (Fin n)}
     (φ : Away 𝒜 (X k) →ₐ[ℂ] ℂ)
@@ -212,7 +228,7 @@ theorem ratio_projectiveSpaceAlgebraicComplexPointHomeomorph_of_comp_eq
 
 /-- The complex points of the toric scheme of the fan of projective space are biholomorphic to
 complex projective space, for the complex structure pulled back from the analytic realization and
-the homogeneous-ratio atlas of `ℂℙⁿ`, at every smoothness order. -/
+the homogeneous-ratio atlas of $`\mathbb{CP}^n`, at every smoothness order. -/
 noncomputable def projectiveSpaceAlgebraicComplexPointDiffeomorph (r : ℕ∞ω) :
     letI := algebraicComplexPointChartedSpace (isRegular_projectiveSpace b hi)
     (projectiveSpace b hi).AlgebraicComplexPoint ≃ₘ^r⟮𝓘(ℂ, Fin (Module.finrank ℤ N) → ℂ),
@@ -222,7 +238,8 @@ noncomputable def projectiveSpaceAlgebraicComplexPointDiffeomorph (r : ℕ∞ω)
   (algebraicAnalyticDiffeomorph (isRegular_projectiveSpace b hi) r).trans
     (projectiveSpaceDiffeomorph b hi r)
 
-/-- The biholomorphism is the homeomorphism `projectiveSpaceAlgebraicComplexPointHomeomorph`. -/
+/-- The biholomorphism is the homeomorphism {name}`projectiveSpaceAlgebraicComplexPointHomeomorph`.
+-/
 @[simp]
 theorem coe_projectiveSpaceAlgebraicComplexPointDiffeomorph (r : ℕ∞ω) :
     letI := algebraicComplexPointChartedSpace (isRegular_projectiveSpace b hi)

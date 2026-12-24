@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling symplectic forms
@@ -14,28 +17,29 @@ A nonzero scalar multiple of a symplectic form is again symplectic. This file re
 linear-algebra operation and the basic interaction with the tame and compatible almost-complex
 predicates.
 
-Positive rescalings preserve the positivity condition `0 < ω(v, J v)` and hence preserve
-tameness and compatibility. Negative rescalings do not preserve tameness for the same `J`, but
+Positive rescalings preserve the positivity condition $`0 < \omega(v, J v)` and hence preserve
+tameness and compatibility. Negative rescalings do not preserve tameness for the same $`J`, but
 they do preserve invariance because invariance is linear in the form.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.rescale`: the symplectic form `c • ω`, for `c ≠ 0`.
-* `TauCeti.SymplecticForm.invariant_rescale_iff`: rescaling by a nonzero scalar preserves and
-  reflects `J`-invariance.
-* `TauCeti.SymplecticForm.tames_rescale_iff_of_pos`: positive rescaling preserves and reflects
-  tameness.
-* `TauCeti.SymplecticForm.compatible_rescale_iff_of_pos`: positive rescaling preserves and
+* {forward}`TauCeti.SymplecticForm.rescale`: the symplectic form $`c \cdot \omega`, for $`c \ne 0`.
+* {forward}`TauCeti.SymplecticForm.invariant_rescale_iff`: rescaling by a nonzero scalar preserves
+  and reflects $`J`-invariance.
+* {forward}`TauCeti.SymplecticForm.tames_rescale_iff_of_pos`: positive rescaling preserves and
+  reflects tameness.
+* {forward}`TauCeti.SymplecticForm.compatible_rescale_iff_of_pos`: positive rescaling preserves and
   reflects compatibility.
-* `TauCeti.SymplecticForm.compatible_rescale_neg_iff_of_neg`: negative rescaling preserves and
-  reflects compatibility after replacing `J` by `-J`.
-* `TauCeti.SymplecticForm.orthogonal_rescale`: nonzero rescaling leaves symplectic complements
-  unchanged.
-* `TauCeti.SymplecticForm.isLagrangian_rescale_iff` and `isSymplectic_rescale_iff`: nonzero
-  rescaling preserves and reflects Lagrangian and symplectic subspaces.
+* {forward}`TauCeti.SymplecticForm.compatible_rescale_neg_iff_of_neg`: negative rescaling preserves
+  and reflects compatibility after replacing $`J` by $`-J`.
+* {forward}`TauCeti.SymplecticForm.orthogonal_rescale`: nonzero rescaling leaves symplectic
+  complements unchanged.
+* {forward}`TauCeti.SymplecticForm.isLagrangian_rescale_iff` and
+  {forward (full := TauCeti.SymplecticForm.isSymplectic_rescale_iff)}`isSymplectic_rescale_iff`:
+  nonzero rescaling preserves and reflects Lagrangian and symplectic subspaces.
 
 The convention is the standard one from symplectic geometry: changing the overall positive scale
-of `ω` changes the metric scale but not the compatible almost complex structure.
+of $`\omega` changes the metric scale but not the compatible almost complex structure.
 -/
 
 public section
@@ -60,10 +64,10 @@ namespace SymplecticForm
 
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
-/-- The nonzero scalar multiple `c • ω` of a symplectic form.
+/-- The nonzero scalar multiple $`c \cdot \omega` of a symplectic form.
 
-The hypothesis `c ≠ 0` is needed for nondegeneracy. The construction is not an instance because
-there is no closed scalar action at `c = 0`. -/
+The hypothesis $`c \ne 0` is needed for nondegeneracy. The construction is not an instance because
+there is no closed scalar action at $`c = 0`. -/
 @[expose]
 noncomputable def rescale (ω : SymplecticForm V) (c : ℝ) (hc : c ≠ 0) : SymplecticForm V where
   toBilinForm := c • ω.toBilinForm
@@ -175,7 +179,7 @@ lemma rescale_associatedBilinForm_apply (c : ℝ) (hc : c ≠ 0) (v w : V) :
     (ω.rescale c hc).associatedBilinForm J v w = c * ω.associatedBilinForm J v w :=
   rfl
 
-/-- Rescaling by a nonzero scalar preserves and reflects `J`-invariance. -/
+/-- Rescaling by a nonzero scalar preserves and reflects {lean}`J`-invariance. -/
 @[simp]
 lemma invariant_rescale_iff (c : ℝ) (hc : c ≠ 0) :
     (ω.rescale c hc).Invariant J ↔ ω.Invariant J := by
@@ -188,13 +192,13 @@ lemma invariant_rescale_iff (c : ℝ) (hc : c ≠ 0) :
   · intro h v w
     simp [h v w]
 
-/-- `J`-invariance is preserved by any nonzero rescaling of the symplectic form. -/
+/-- {lean}`J`-invariance is preserved by any nonzero rescaling of the symplectic form. -/
 lemma Invariant.rescale (h : ω.Invariant J) (c : ℝ) (hc : c ≠ 0) :
     (ω.rescale c hc).Invariant J :=
   (invariant_rescale_iff c hc).mpr h
 
-/-- Rescaling by a nonzero scalar and replacing `J` by `-J` preserves and reflects
-`J`-invariance. -/
+/-- Rescaling by a nonzero scalar and replacing {lean}`J` by $`-J` preserves and reflects
+{lean}`J`-invariance. -/
 lemma invariant_rescale_neg_iff (c : ℝ) (hc : c ≠ 0) :
     (ω.rescale c hc).Invariant (-J) ↔ ω.Invariant J := by
   rw [invariant_iff, invariant_iff]
@@ -223,7 +227,7 @@ lemma Tames.rescale_of_pos (h : ω.Tames J) {c : ℝ} (hcpos : 0 < c) :
     (ω.rescale c hcpos.ne').Tames J :=
   (tames_rescale_iff_of_pos hcpos).mpr h
 
-/-- Negative rescaling preserves and reflects tameness after replacing `J` by `-J`. -/
+/-- Negative rescaling preserves and reflects tameness after replacing {lean}`J` by $`-J`. -/
 @[simp]
 lemma tames_rescale_neg_iff_of_neg {c : ℝ} (hcneg : c < 0) :
     (ω.rescale c hcneg.ne).Tames (-J) ↔ ω.Tames J := by
@@ -254,7 +258,7 @@ lemma Compatible.rescale_of_pos (h : ω.Compatible J) {c : ℝ} (hcpos : 0 < c) 
     (ω.rescale c hcpos.ne').Compatible J :=
   (compatible_rescale_iff_of_pos hcpos).mpr h
 
-/-- Negative rescaling preserves and reflects compatibility after replacing `J` by `-J`. -/
+/-- Negative rescaling preserves and reflects compatibility after replacing {lean}`J` by $`-J`. -/
 @[simp]
 lemma compatible_rescale_neg_iff_of_neg {c : ℝ} (hcneg : c < 0) :
     (ω.rescale c hcneg.ne).Compatible (-J) ↔ ω.Compatible J := by

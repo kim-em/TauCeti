@@ -8,32 +8,36 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Product.Basic
 public import TauCeti.Topology.Maps.Proper.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properness of products of analytic toric maps
 
-Under the canonical product comparisons `TauCeti.Toric.Fan.analyticProdHomeomorph` of the source
-and target realizations, the analytic map of a componentwise product `f.prodMap g` of fan
-morphisms is the product of the analytic maps of `f` and `g`
-(`TauCeti.Toric.Fan.analyticProdHomeomorph_naturality`). Since homeomorphisms are proper, the
-analytic map of `f.prodMap g` is proper exactly when that product map is. Hence a product of
-proper toric maps is proper, and, when both source fans are nonempty, a product of toric maps is
-proper exactly when both factors are.
+Under the canonical product comparisons {name}`TauCeti.Toric.Fan.analyticProdHomeomorph` of the
+source and target realizations, the analytic map of a componentwise product
+$`\operatorname{prodMap}(f, g)` of fan morphisms is the product of the analytic maps of $`f` and
+$`g` ({name}`TauCeti.Toric.Fan.analyticProdHomeomorph_naturality`). Since homeomorphisms are proper,
+the analytic map of $`\operatorname{prodMap}(f, g)` is proper exactly when that product map is.
+Hence a product of proper toric maps is proper, and, when both source fans are nonempty, a product
+of toric maps is proper exactly when both factors are.
 
 The nonemptiness hypotheses cannot be dropped: if the second source fan has no cones, the source
-realization of `f.prodMap g` is empty, so its analytic map is proper whatever `f` is.
+realization of $`\operatorname{prodMap}(f, g)` is empty, so its analytic map is proper whatever $`f`
+is.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanHom.isProperMap_analyticMap_prodMap`: the analytic map of a product of fan
-  morphisms with proper analytic maps is proper.
-* `TauCeti.Toric.FanHom.isProperMap_analyticMap_prodMap_iff`: for nonempty source fans, the
-  analytic map of `f.prodMap g` is proper exactly when those of `f` and `g` are.
+* {forward}`TauCeti.Toric.FanHom.isProperMap_analyticMap_prodMap`: the analytic map of a product of
+  fan morphisms with proper analytic maps is proper.
+* {forward}`TauCeti.Toric.FanHom.isProperMap_analyticMap_prodMap_iff`: for nonempty source fans, the
+  analytic map of $`\operatorname{prodMap}(f, g)` is proper exactly when those of $`f` and $`g` are.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section

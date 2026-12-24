@@ -7,33 +7,38 @@ module
 
 public import Mathlib.AlgebraicGeometry.Group.Affine
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toric fan schemes over the complex numbers
 
-The structure morphisms of the affine toric charts descend to a structure morphism from the
-scheme of a finite fan to `Spec ℂ`. The chart inclusions and the algebraic maps induced by fan
-morphisms commute with these structure morphisms. Thus these schemes and maps can be used in
-Mathlib's category of schemes over `Spec ℂ`, and their complex points can be expressed as
-morphisms over `Spec ℂ`.
+The structure morphisms of the affine toric charts descend to a structure morphism from the scheme
+of a finite fan to $`\operatorname{Spec} \mathbb{C}`. The chart inclusions and the algebraic maps
+induced by fan morphisms commute with these structure morphisms. Thus these schemes and maps can be
+used in Mathlib's category of schemes over $`\operatorname{Spec} \mathbb{C}`, and their complex
+points can be expressed as morphisms over $`\operatorname{Spec} \mathbb{C}`.
 
-The affine structures are Mathlib's `AlgebraicGeometry.specOverSpec`; the global structure is
+The affine structures are Mathlib's {name}`AlgebraicGeometry.specOverSpec`; the global structure is
 obtained from the existing colimit of affine toric charts. The construction also applies to the
-empty fan. The integral lattices are in `Type`, so their spectra and `Spec ℂ` are schemes in the
-same universe; the ambient real vector spaces need not be in `Type`.
+empty fan. The integral lattices are in {lean}`Type`, so their spectra and
+$`\operatorname{Spec} \mathbb{C}` are schemes in the same universe; the ambient real vector spaces
+need not be in {lean}`Type`.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.algebraicRealizationOver`: the canonical complex-scheme structure.
-* `TauCeti.Toric.Fan.isOver_affineToricChartι`: affine chart inclusions are complex morphisms.
-* `TauCeti.Toric.FanHom.isOver_algebraicMap`: toric maps are complex morphisms.
-* `TauCeti.Toric.FanCat.overRealization`: the toric scheme functor from fans with lattices in
-  `Type` to schemes over `Spec ℂ`.
+* {forward}`TauCeti.Toric.Fan.algebraicRealizationOver`: the canonical complex-scheme structure.
+* {forward}`TauCeti.Toric.Fan.isOver_affineToricChartι`: affine chart inclusions are complex
+  morphisms.
+* {forward}`TauCeti.Toric.FanHom.isOver_algebraicMap`: toric maps are complex morphisms.
+* {forward}`TauCeti.Toric.FanCat.overRealization`: the toric scheme functor from fans with lattices
+  in {lean}`Type` to schemes over $`\operatorname{Spec} \mathbb{C}`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -66,13 +71,13 @@ private noncomputable def structureCocone : Cocone Φ.affineToricDiagram where
           (faceAffineCoordinateRingMap Φ.lattice
             (Φ.isFaceOf_of_le σ.property τ.property (leOfHom h))).toRingHom)) (Spec (.of ℂ)) }
 
-/-- The structure morphism to `Spec ℂ` of the scheme of a finite fan. -/
+/-- The structure morphism to $`\operatorname{Spec} \mathbb{C}` of the scheme of a finite fan. -/
 noncomputable def algebraicRealizationStructureMap :
     Φ.algebraicRealization ⟶ Spec (.of ℂ) :=
   Φ.isColimitAffineToricCocone.desc (structureCocone Φ)
 
-/-- The canonical structure over `Spec ℂ` on the scheme of a finite fan, induced by the
-complex-algebra structures on its affine coordinate rings. -/
+/-- The canonical structure over $`\operatorname{Spec} \mathbb{C}` on the scheme of a finite fan,
+induced by the complex-algebra structures on its affine coordinate rings. -/
 noncomputable instance algebraicRealizationOver :
     Φ.algebraicRealization.Over (Spec (.of ℂ)) :=
   OverClass.ofHom Φ.algebraicRealizationStructureMap
@@ -124,7 +129,7 @@ instance isOver_algebraicMap (f : FanHom Φ Ψ) :
         _).toRingHom)) (Spec (.of ℂ))
 
 /-- The algebraic morphism induced by a fan morphism commutes with the structure morphisms of the
-two fan schemes to `Spec ℂ`. -/
+two fan schemes to $`\operatorname{Spec} \mathbb{C}`. -/
 @[reassoc (attr := simp)]
 theorem algebraicMap_comp_algebraicRealizationStructureMap (f : FanHom Φ Ψ) :
     f.algebraicMap ≫ Ψ.algebraicRealizationStructureMap = Φ.algebraicRealizationStructureMap := by
@@ -135,16 +140,18 @@ end FanHom
 
 namespace FanCat
 
-/-- The toric scheme functor over `Spec ℂ`: a bundled fan with lattice in `Type` goes to its toric
-scheme with its structure morphism, and a fan morphism to the induced morphism over `Spec ℂ`. -/
+/-- The toric scheme functor over $`\operatorname{Spec} \mathbb{C}`: a bundled fan with lattice in
+{lean}`Type` goes to its toric scheme with its structure morphism, and a fan morphism to the induced
+morphism over $`\operatorname{Spec} \mathbb{C}`. -/
 @[expose, simps! obj_left obj_hom map_left]
 noncomputable def overRealization : FanCat.{0, v} ⥤ Over (Spec (.of ℂ)) :=
   algebraicRealization.toOver (Spec (.of ℂ)) (fun X ↦ X.fan.algebraicRealizationStructureMap)
     fun f ↦ f.hom.algebraicMap_comp_algebraicRealizationStructureMap
 
-/-- On a fan morphism bundled with `FanCat.ofHom`, the toric scheme functor over `Spec ℂ` acts by
-its algebraic map. The underlying morphism of `overRealization.map g` is
-`g.hom.algebraicMap` by `Functor.toOver`, so this is `FanCat.hom_ofHom`. -/
+/-- On a fan morphism bundled with {name}`FanCat.ofHom`, the toric scheme functor over
+$`\operatorname{Spec} \mathbb{C}` acts by its algebraic map. The underlying morphism of
+{forward_lean}`overRealization.map g` is {lean}`fun (g : X ⟶ Y) => g.hom.algebraicMap` by
+{name}`Functor.toOver`, so this is {name}`FanCat.hom_ofHom`. -/
 theorem overRealization_map_ofHom_left {X Y : FanCat.{0, v}} (f : FanHom X.fan Y.fan) :
     (overRealization.map (ofHom f)).left = f.algebraicMap :=
   congrArg FanHom.algebraicMap (hom_ofHom f)

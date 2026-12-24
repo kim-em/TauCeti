@@ -7,58 +7,70 @@ module
 
 public import Mathlib.Algebra.MvPolynomial.Division
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symbol of the Maxwell operator and its Noether identity
 
-Let `S = R[ξ_μ]` be the polynomial ring in covector variables `ξ_μ = X μ`, and let `ε` be the
-diagonal of a diagonal inverse metric, so that `ξ^μ = ε_μ ξ_μ` (`TauCeti.raisedCovector`) and
-`q(ξ) = ξ_μ ξ^μ = ∑_μ ε_μ ξ_μ²` (`TauCeti.waveSymbol`). For four-dimensional Minkowski space in
-the signature `(+, -, -, -)`, `ε = (1, -1, -1, -1)`. The **Maxwell symbol** is the mixed-index
-matrix
+Let $`S = R[\xi_{\mu}]` be the polynomial ring in covector variables $`\xi_{\mu} = X \mu`, and let
+$`\varepsilon` be the diagonal of a diagonal inverse metric, so that
+$`\xi^{\mu} = \varepsilon_{\mu} \xi_{\mu}` ({forward}`TauCeti.raisedCovector`) and
+$`q(\xi) = \xi_{\mu} \xi^{\mu} = \sum_{\mu} \varepsilon_{\mu} \xi_{\mu}^2`
+({forward}`TauCeti.waveSymbol`). For four-dimensional Minkowski space in the signature
+$`(+, -, -, -)`, $`\varepsilon = (1, -1, -1, -1)`. The *Maxwell symbol* is the mixed-index matrix
 
-`M(ξ)^μ_ν = q(ξ) δ^μ_ν - ξ^μ ξ_ν`
+$`M(\xi)^{\mu}_{\nu} = q(\xi) \delta^{\mu}_{\nu} - \xi^{\mu} \xi_{\nu}`
 
-(`TauCeti.maxwellSymbol`). Replacing `∂_μ` by `ξ_μ`, it is the symbol of the free Maxwell operator
-`A ↦ E`, `E^μ = ∂_ν F^{νμ} = □ A^μ - ∂^μ (∂_ν A^ν)`, acting on the column of components `A^ν`.
+({forward}`TauCeti.maxwellSymbol`). Replacing $`\partial_{\mu}` by $`\xi_{\mu}`, it is the symbol of
+the free Maxwell operator $`A \mapsto E`,
+$`E^{\mu} = \partial_{\nu} F^{\nu\mu} = \Box A^{\mu} - \partial^{\mu} (\partial_{\nu} A^{\nu})`,
+acting on the column of components $`A^{\nu}`.
 
 The two identities of free electrodynamics hold at the level of the symbol:
 
-* gauge invariance `M ξ^♯ = 0`, the symbol of `E(dχ) = 0` for a gauge parameter `χ`
-  (`TauCeti.maxwellSymbol_mulVec_raisedCovector`);
-* the Noether identity `ξ M = 0`, the symbol of `∂_μ E^μ = 0`
-  (`TauCeti.X_vecMul_maxwellSymbol`).
+* gauge invariance $`M \xi^{\sharp} = 0`, the symbol of $`E(d\chi) = 0` for a gauge parameter
+  $`\chi` ({forward}`TauCeti.maxwellSymbol_mulVec_raisedCovector`);
+* the Noether identity $`\xi M = 0`, the symbol of $`\partial_{\mu} E^{\mu} = 0`
+  ({forward}`TauCeti.X_vecMul_maxwellSymbol`).
 
 The main result says that the Noether identity generates all others: over a domain, if the metric
-diagonal is nonzero and there are at least two coordinates, the left kernel of `M` in `Sⁿ` is
-`S ξ` (`TauCeti.vecMul_maxwellSymbol_eq_zero_iff`, `TauCeti.ker_vecMulLinear_maxwellSymbol`).
-Read back through `ξ_μ ↦ ∂_μ`, this says that a constant-coefficient identity
-`∑_μ P_μ(∂) E^μ = 0` among the Maxwell equations is `w(∂)` applied to `∂_μ E^μ = 0`.
+diagonal is nonzero and there are at least two coordinates, the left kernel of $`M` in $`S^n` is
+$`S \xi` ({forward}`TauCeti.vecMul_maxwellSymbol_eq_zero_iff`,
+{forward}`TauCeti.ker_vecMulLinear_maxwellSymbol`). Read back through
+$`\xi_{\mu} \mapsto \partial_{\mu}`, this says that a constant-coefficient identity
+$`\sum_{\mu} P_{\mu}(\partial) E^{\mu} = 0` among the Maxwell equations is $`w(\partial)` applied to
+$`\partial_{\mu} E^{\mu} = 0`.
 
-The statement is about polynomials, not about values of `ξ`. At a null covector, for instance
-`ξ = (1, 1, 0, 0)` in Minkowski signature over a field, `q(ξ) = 0`, the evaluated matrix has rank
-one, and its pointwise left kernel is three-dimensional, larger than the line through `ξ`.
+The statement is about polynomials, not about values of $`\xi`. At a null covector, for instance
+$`\xi = (1, 1, 0, 0)` in Minkowski signature over a field, $`q(\xi) = 0`, the evaluated matrix has
+rank one, and its pointwise left kernel is three-dimensional, larger than the line through $`\xi`.
 
-The relations among the gauge-generator symbols `ξ_μ` themselves are described by the Koszul
+The relations among the gauge-generator symbols $`\xi_{\mu}` themselves are described by the Koszul
 complex of the variables, which is acyclic in positive degrees
-(`TauCeti.koszulComplex.exactAt_X`).
+({name (scope := "TauCeti.RingTheory.KoszulComplex.MvPolynomial")}`TauCeti.koszulComplex.exactAt_X`).
 
 ## Main definitions
 
-* `TauCeti.waveSymbol`: the quadratic symbol `q(ξ) = ∑_μ ε_μ ξ_μ²`.
-* `TauCeti.raisedCovector`: the covector with raised index, `ξ^μ = ε_μ ξ_μ`.
-* `TauCeti.maxwellSymbol`: the Maxwell symbol `q(ξ) δ^μ_ν - ξ^μ ξ_ν`.
+* {forward}`TauCeti.waveSymbol`: the quadratic symbol
+  $`q(\xi) = \sum_{\mu} \varepsilon_{\mu} \xi_{\mu}^2`.
+* {forward}`TauCeti.raisedCovector`: the covector with raised index,
+  $`\xi^{\mu} = \varepsilon_{\mu} \xi_{\mu}`.
+* {forward}`TauCeti.maxwellSymbol`: the Maxwell symbol
+  $`q(\xi) \delta^{\mu}_{\nu} - \xi^{\mu} \xi_{\nu}`.
 
 ## Main results
 
-* `TauCeti.maxwellSymbol_mulVec_raisedCovector`: gauge invariance, `M ξ^♯ = 0`.
-* `TauCeti.X_vecMul_maxwellSymbol`: the Noether identity, `ξ M = 0`.
-* `TauCeti.vecMul_maxwellSymbol_eq_zero_iff`, `TauCeti.ker_vecMulLinear_maxwellSymbol`: the left
-  kernel of the Maxwell symbol is generated by `ξ`.
+* {forward}`TauCeti.maxwellSymbol_mulVec_raisedCovector`: gauge invariance, $`M \xi^{\sharp} = 0`.
+* {forward}`TauCeti.X_vecMul_maxwellSymbol`: the Noether identity, $`\xi M = 0`.
+* {forward}`TauCeti.vecMul_maxwellSymbol_eq_zero_iff`,
+  {forward}`TauCeti.ker_vecMulLinear_maxwellSymbol`: the left kernel of the Maxwell symbol is
+  generated by $`\xi`.
 
 ## References
 
-* G. Barnich, F. Brandt, M. Henneaux, *Local BRST cohomology in gauge theories*, Phys. Rep. 338
+* G. Barnich, F. Brandt, M. Henneaux, _Local BRST cohomology in gauge theories_, Phys. Rep. 338
   (2000), §§5.1–5.2 and §6.6, for Noether identities of gauge theories and their generators.
 -/
 
@@ -76,7 +88,8 @@ section CommSemiring
 
 variable [CommSemiring R] (ε : ι → R)
 
-/-- The covector `ξ` with its index raised by the diagonal inverse metric: `ξ^μ = ε_μ ξ_μ`. -/
+/-- The covector $`\xi` with its index raised by the diagonal inverse metric:
+$`\xi^{\mu} = \varepsilon_{\mu} \xi_{\mu}`. -/
 def raisedCovector (μ : ι) : MvPolynomial ι R :=
   C (ε μ) * X μ
 
@@ -86,28 +99,31 @@ theorem raisedCovector_apply (μ : ι) : raisedCovector ε μ = C (ε μ) * X μ
 
 variable [Fintype ι]
 
-/-- The quadratic symbol `q(ξ) = ∑_μ ε_μ ξ_μ²` of the wave operator for the diagonal inverse
-metric with diagonal `ε`, a polynomial in the covector variables `ξ_μ = X μ`. -/
+/-- The quadratic symbol $`q(\xi) = \sum_{\mu} \varepsilon_{\mu} \xi_{\mu}^2` of the wave operator
+for the diagonal inverse metric with diagonal {lean}`ε`, a polynomial in the covector variables
+$`\xi_{\mu} = X \mu`. -/
 def waveSymbol : MvPolynomial ι R :=
   ∑ μ, C (ε μ) * X μ ^ 2
 
 theorem waveSymbol_def : waveSymbol ε = ∑ μ, C (ε μ) * X μ ^ 2 :=
   (rfl)
 
-/-- Contracting `ξ_μ` with `ξ^μ` gives the wave symbol: `ξ_μ ξ^μ = q(ξ)`. -/
+/-- Contracting $`\xi_{\mu}` with $`\xi^{\mu}` gives the wave symbol:
+$`\xi_{\mu} \xi^{\mu} = q(\xi)`. -/
 @[simp]
 theorem X_dotProduct_raisedCovector :
     (X : ι → MvPolynomial ι R) ⬝ᵥ raisedCovector ε = waveSymbol ε := by
   rw [dotProduct, waveSymbol_def]
   exact Finset.sum_congr rfl fun μ _ ↦ by rw [raisedCovector_apply]; ring
 
-/-- Contracting `ξ^μ` with `ξ_μ` gives the wave symbol: `ξ^μ ξ_μ = q(ξ)`. -/
+/-- Contracting $`\xi^{\mu}` with $`\xi_{\mu}` gives the wave symbol:
+$`\xi^{\mu} \xi_{\mu} = q(\xi)`. -/
 @[simp]
 theorem raisedCovector_dotProduct_X :
     raisedCovector ε ⬝ᵥ (X : ι → MvPolynomial ι R) = waveSymbol ε := by
   rw [dotProduct_comm, X_dotProduct_raisedCovector]
 
-/-- The coefficient of `ξ_μ²` in the wave symbol is `ε_μ`. -/
+/-- The coefficient of $`\xi_{\mu}^2` in the wave symbol is $`\varepsilon_{\mu}`. -/
 @[simp]
 theorem coeff_waveSymbol_single_two (μ : ι) :
     (waveSymbol ε).coeff (Finsupp.single μ 2) = ε μ := by
@@ -123,8 +139,8 @@ theorem waveSymbol_ne_zero (hε : ε ≠ 0) : waveSymbol ε ≠ 0 := by
   rw [← coeff_waveSymbol_single_two ε μ, h]
   simp
 
-/-- If `ε_μ ≠ 0`, then no variable `ξ_j` with `j ≠ μ` divides the wave symbol, because the
-monomial `ε_μ ξ_μ²` does not involve `ξ_j`. -/
+/-- If $`\varepsilon_{\mu} \ne 0`, then no variable $`\xi_j` with $`j \ne \mu` divides the wave
+symbol, because the monomial $`\varepsilon_{\mu} \xi_{\mu}^2` does not involve $`\xi_j`. -/
 theorem not_X_dvd_waveSymbol {μ j : ι} (hμj : μ ≠ j) (hμ : ε μ ≠ 0) : ¬X j ∣ waveSymbol ε := by
   classical
   rintro ⟨r, hr⟩
@@ -136,9 +152,10 @@ end CommSemiring
 
 variable [CommRing R] [Fintype ι] [DecidableEq ι] (ε : ι → R)
 
-/-- The **Maxwell symbol** `M(ξ)^μ_ν = q(ξ) δ^μ_ν - ξ^μ ξ_ν` for the diagonal inverse metric with
-diagonal `ε`: the symbol of `A ↦ (∂_ν F^{νμ})_μ`, with rows indexed by the upper index `μ` and
-columns by the lower index `ν`. -/
+/-- The *Maxwell symbol* $`M(\xi)^{\mu}_{\nu} = q(\xi) \delta^{\mu}_{\nu} - \xi^{\mu} \xi_{\nu}` for
+the diagonal inverse metric with diagonal {lean}`ε`: the symbol of
+$`A \mapsto (\partial_{\nu} F^{\nu\mu})_{\mu}`, with rows indexed by the upper index $`\mu` and
+columns by the lower index $`\nu`. -/
 def maxwellSymbol : Matrix ι ι (MvPolynomial ι R) :=
   waveSymbol ε • 1 - vecMulVec (raisedCovector ε) X
 
@@ -151,31 +168,32 @@ theorem maxwellSymbol_apply (μ ν : ι) :
     maxwellSymbol ε μ ν = (if μ = ν then waveSymbol ε else 0) - C (ε μ) * X μ * X ν := by
   simp [maxwellSymbol, vecMulVec_apply, Matrix.one_apply]
 
-/-- A row vector `v` times the Maxwell symbol is `q(ξ) v - (v · ξ^♯) ξ`. -/
+/-- A row vector {lean}`v` times the Maxwell symbol is $`q(\xi) v - (v \cdot \xi^{\sharp}) \xi`. -/
 theorem vecMul_maxwellSymbol (v : ι → MvPolynomial ι R) :
     v ᵥ* maxwellSymbol ε = waveSymbol ε • v - (v ⬝ᵥ raisedCovector ε) • X := by
   rw [maxwellSymbol, vecMul_sub, vecMul_smul, vecMul_one, vecMul_vecMulVec]
 
-/-- The Maxwell symbol times a column vector `a` is `q(ξ) a - (ξ · a) ξ^♯`. -/
+/-- The Maxwell symbol times a column vector {lean}`a` is $`q(\xi) a - (\xi \cdot a) \xi^{\sharp}`.
+-/
 theorem maxwellSymbol_mulVec (a : ι → MvPolynomial ι R) :
     maxwellSymbol ε *ᵥ a = waveSymbol ε • a - (X ⬝ᵥ a) • raisedCovector ε := by
   rw [maxwellSymbol, sub_mulVec, smul_mulVec, one_mulVec, vecMulVec_mulVec, op_smul_eq_smul]
 
-/-- **Gauge invariance of the Maxwell symbol**: `M ξ^♯ = 0`, the symbol of the identity
-`E(dχ) = 0` for a gauge transformation `δA^μ = ∂^μ χ`. -/
+/-- *Gauge invariance of the Maxwell symbol*: $`M \xi^{\sharp} = 0`, the symbol of the identity
+$`E(d\chi) = 0` for a gauge transformation $`\delta A^{\mu} = \partial^{\mu} \chi`. -/
 @[simp]
 theorem maxwellSymbol_mulVec_raisedCovector : maxwellSymbol ε *ᵥ raisedCovector ε = 0 := by
   rw [maxwellSymbol_mulVec, X_dotProduct_raisedCovector, sub_self]
 
-/-- **The Noether identity of the Maxwell symbol**: `ξ M = 0`, the symbol of the identity
-`∂_μ E^μ = 0`. -/
+/-- *The Noether identity of the Maxwell symbol*: $`\xi M = 0`, the symbol of the identity
+$`\partial_{\mu} E^{\mu} = 0`. -/
 @[simp]
 theorem X_vecMul_maxwellSymbol : (X : ι → MvPolynomial ι R) ᵥ* maxwellSymbol ε = 0 := by
   rw [vecMul_maxwellSymbol, X_dotProduct_raisedCovector, sub_self]
 
-/-- **The left kernel of the Maxwell symbol is generated by `ξ`.** Over a domain, for a nonzero
-diagonal inverse metric in at least two coordinates, a row vector `v` of polynomials satisfies
-`v M = 0` exactly when `v = w ξ` for a polynomial `w`. -/
+/-- *The left kernel of the Maxwell symbol is generated by $`\xi`.* Over a domain, for a nonzero
+diagonal inverse metric in at least two coordinates, a row vector {lean}`v` of polynomials satisfies
+$`v M = 0` exactly when $`v = w \xi` for a polynomial $`w`. -/
 theorem vecMul_maxwellSymbol_eq_zero_iff [IsDomain R] [Nontrivial ι] (hε : ε ≠ 0)
     {v : ι → MvPolynomial ι R} :
     v ᵥ* maxwellSymbol ε = 0 ↔ ∃ w : MvPolynomial ι R, v = w • (X : ι → MvPolynomial ι R) := by
@@ -198,9 +216,9 @@ theorem vecMul_maxwellSymbol_eq_zero_iff [IsDomain R] [Nontrivial ι] (hε : ε 
   · rintro ⟨w, rfl⟩
     rw [smul_vecMul, X_vecMul_maxwellSymbol, smul_zero]
 
-/-- **The left kernel of the Maxwell symbol is the submodule generated by `ξ`**: over a domain, for
-a nonzero diagonal inverse metric in at least two coordinates, the kernel of `v ↦ v M` on `Sⁿ` is
-`S ξ`. -/
+/-- *The left kernel of the Maxwell symbol is the submodule generated by $`\xi`*: over a domain, for
+a nonzero diagonal inverse metric in at least two coordinates, the kernel of $`v \mapsto v M` on
+$`S^n` is $`S \xi`. -/
 theorem ker_vecMulLinear_maxwellSymbol [IsDomain R] [Nontrivial ι] (hε : ε ≠ 0) :
     LinearMap.ker (maxwellSymbol ε).vecMulLinear =
       Submodule.span (MvPolynomial ι R) {(X : ι → MvPolynomial ι R)} := by

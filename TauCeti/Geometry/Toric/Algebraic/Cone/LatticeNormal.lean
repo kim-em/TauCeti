@@ -9,38 +9,45 @@ public import TauCeti.Geometry.Convex.Cone.Face.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Cone.Sublattice
 
 import Mathlib.LinearAlgebra.Dimension.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice normal vectors of a cone along a facet
 
-Let `τ` be a facet of a lattice-rational cone `σ`, so that the real span of `σ` has one more
-dimension than that of `τ`. The quotient `N_σ / N_τ` of the sublattices spanned by the two cones
-is then a lattice of rank one, and exactly one of its two generators points into `σ`. A lift
-`n_{σ,τ} ∈ N_σ` of that generator is a *lattice normal* of `σ` along `τ`. It is determined
-modulo `N_τ`, so every integral character vanishing on `N_τ` takes a well-defined value on it.
+Let $`\tau` be a facet of a lattice-rational cone $`\sigma`, so that the real span of $`\sigma` has
+one more dimension than that of $`\tau`. The quotient $`N_{\sigma} / N_{\tau}` of the sublattices
+spanned by the two cones is then a lattice of rank one, and exactly one of its two generators points
+into $`\sigma`. A lift $`n_{\sigma,\tau} \in N_{\sigma}` of that generator is a _lattice normal_ of
+$`\sigma` along $`\tau`. It is determined modulo $`N_{\tau}`, so every integral character vanishing
+on $`N_{\tau}` takes a well-defined value on it.
 
-Lattice normals are the coefficients of the balancing condition of Minkowski weights on a
-complete fan, which describe the operational Chow groups of the toric variety: a weight on the
-cones of codimension `j` is balanced at a cone `τ` of codimension `j + 1` when
-`∑_{σ ⊃ τ} c(σ) ⟨u, n_{σ,τ}⟩ = 0` for every character `u` vanishing on `τ`.
+Lattice normals are the coefficients of the balancing condition of Minkowski weights on a complete
+fan, which describe the operational Chow groups of the toric variety: a weight on the cones of
+codimension $`j` is balanced at a cone $`\tau` of codimension $`j + 1` when
+$`\sum_{\sigma \supset \tau} c(\sigma) \langle u, n_{\sigma,\tau}\rangle = 0` for every character
+$`u` vanishing on $`\tau`.
 
 ## Main declarations
 
-* `TauCeti.Toric.IsLatticeNormal`: `n` lies in `N_σ`, generates `N_σ` modulo `N_τ`, and
-  points into `σ`: some lattice vector of `σ` is a positive multiple of `n` modulo `N_τ`.
-* `TauCeti.Toric.exists_isLatticeNormal`: a lattice-rational cone has a lattice normal along
-  every lattice-rational subcone of one dimension less.
-* `TauCeti.Toric.IsLatticeNormal.sub_mem`: along a face, a lattice normal is unique modulo `N_τ`.
-* `TauCeti.Toric.IsLatticeNormal.apply_eq`: so characters vanishing on `N_τ` take the same value
-  on any two lattice normals.
-* `TauCeti.Toric.latticeNormal`: a chosen lattice normal, with
-  `TauCeti.Toric.isLatticeNormal_latticeNormal` for facets.
+* {forward}`TauCeti.Toric.IsLatticeNormal`: $`n` lies in $`N_{\sigma}`, generates $`N_{\sigma}`
+  modulo $`N_{\tau}`, and points into $`\sigma`: some lattice vector of $`\sigma` is a positive
+  multiple of $`n` modulo $`N_{\tau}`.
+* {forward}`TauCeti.Toric.exists_isLatticeNormal`: a lattice-rational cone has a lattice normal
+  along every lattice-rational subcone of one dimension less.
+* {forward}`TauCeti.Toric.IsLatticeNormal.sub_mem`: along a face, a lattice normal is unique modulo
+  $`N_{\tau}`.
+* {forward}`TauCeti.Toric.IsLatticeNormal.apply_eq`: so characters vanishing on $`N_{\tau}` take the
+  same value on any two lattice normals.
+* {forward}`TauCeti.Toric.latticeNormal`: a chosen lattice normal, with
+  {forward}`TauCeti.Toric.isLatticeNormal_latticeNormal` for facets.
 
 ## References
 
-* W. Fulton and B. Sturmfels, *Intersection theory on toric varieties*, Topology 36 (1997),
+* W. Fulton and B. Sturmfels, _Intersection theory on toric varieties_, Topology 36 (1997),
   §1 and §2.
-* W. Fulton, *Introduction to Toric Varieties*, §5.1.
+* W. Fulton, _Introduction to Toric Varieties_, §5.1.
 -/
 
 public section
@@ -52,21 +59,22 @@ namespace TauCeti.Toric
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
   {σ τ : PointedCone ℝ V}
 
-/-- A lattice vector `n` is a *lattice normal* of the cone `σ` along `τ` when it lies in the
-sublattice `N_σ`, generates `N_σ` modulo `N_τ`, and points into `σ`: some lattice vector of `σ` is
-a positive multiple of `n` modulo `N_τ`. When `τ` is a facet of `σ`, the class of `n` is the
-generator of the rank-one lattice `N_σ / N_τ` on the side of `σ`. -/
+/-- A lattice vector {lean}`n` is a _lattice normal_ of the cone {lean}`σ` along {lean}`τ` when it
+lies in the sublattice $`N_{\sigma}`, generates $`N_{\sigma}` modulo $`N_{\tau}`, and points into
+{lean}`σ`: some lattice vector of {lean}`σ` is a positive multiple of {lean}`n` modulo $`N_{\tau}`.
+When {lean}`τ` is a facet of {lean}`σ`, the class of {lean}`n` is the generator of the rank-one
+lattice $`N_{\sigma} / N_{\tau}` on the side of {lean}`σ`. -/
 structure IsLatticeNormal (i : N →+ V) (τ σ : PointedCone ℝ V) (n : N) : Prop where
-  /-- A lattice normal lies in the sublattice of `σ`. -/
+  /-- A lattice normal lies in the sublattice of {lean}`σ`. -/
   mem : n ∈ coneSublattice i σ
-  /-- A lattice normal generates the sublattice of `σ` modulo that of `τ`. -/
+  /-- A lattice normal generates the sublattice of {lean}`σ` modulo that of {lean}`τ`. -/
   exists_sub_zsmul_mem : ∀ m ∈ coneSublattice i σ, ∃ k : ℤ, m - k • n ∈ coneSublattice i τ
-  /-- A lattice normal points into `σ`. -/
+  /-- A lattice normal points into {lean}`σ`. -/
   exists_pos : ∃ g : N, i g ∈ σ ∧ ∃ k : ℤ, 0 < k ∧ g - k • n ∈ coneSublattice i τ
 
-/-- If `τ ≤ σ` are lattice rational and the span of `σ` has one more dimension, the quotient
-`N_σ / N_τ` is torsion free of rank one, hence cyclic: some `e ∈ N_σ` generates `N_σ` modulo
-`N_τ`. -/
+/-- If $`\tau \le \sigma` are lattice rational and the span of {lean}`σ` has one more dimension, the
+quotient $`N_{\sigma} / N_{\tau}` is torsion free of rank one, hence cyclic: some
+$`e \in N_{\sigma}` generates $`N_{\sigma}` modulo $`N_{\tau}`. -/
 private theorem exists_generator (hi : IsIntegralLattice i) (hσ : IsLatticeRational i σ)
     (hτ : IsLatticeRational i τ) (hτσ : τ ≤ σ)
     (hdim : finrank ℝ (Submodule.span ℝ (τ : Set V)) + 1 =
@@ -99,8 +107,8 @@ private theorem exists_generator (hi : IsIntegralLattice i) (hσ : IsLatticeRati
   rw [Submodule.mem_comap, ← SetLike.mem_coe, AddSubgroup.coe_toIntSubmodule, SetLike.mem_coe] at h
   simpa only [Submodule.subtype_apply, Submodule.coe_sub, Submodule.coe_smul] using h
 
-/-- A lattice-rational cone `σ` has a lattice normal along every lattice-rational cone `τ ≤ σ`
-whose real span has one dimension less. -/
+/-- A lattice-rational cone {lean}`σ` has a lattice normal along every lattice-rational cone
+$`\tau \le \sigma` whose real span has one dimension less. -/
 theorem exists_isLatticeNormal (hi : IsIntegralLattice i) (hσ : IsLatticeRational i σ)
     (hτ : IsLatticeRational i τ) (hτσ : τ ≤ σ)
     (hdim : finrank ℝ (Submodule.span ℝ (τ : Set V)) + 1 =
@@ -129,9 +137,9 @@ namespace IsLatticeNormal
 
 variable {n n' : N}
 
-/-- Two lattice normals pointing in opposite directions modulo `N_τ` lie in `N_τ`: otherwise the
-lattice vectors of `σ` witnessing their positivity would add up to a vector of the face `τ`,
-forcing them into `τ`. -/
+/-- Two lattice normals pointing in opposite directions modulo $`N_{\tau}` lie in $`N_{\tau}`:
+otherwise the lattice vectors of {lean}`σ` witnessing their positivity would add up to a vector of
+the face {lean}`τ`, forcing them into {lean}`τ`. -/
 private theorem mem_of_add_mem (hτσ : τ.IsFaceOf σ) (hn : IsLatticeNormal i τ σ n)
     (hn' : IsLatticeNormal i τ σ n') (hadd : n + n' ∈ coneSublattice i τ) :
     n ∈ coneSublattice i τ := by
@@ -155,7 +163,8 @@ private theorem mem_of_add_mem (hτσ : τ.IsFaceOf σ) (hn : IsLatticeNormal i 
     simpa using sub_mem (mem_coneSublattice.2 (Submodule.subset_span hgτ)) hgk
   exact mem_coneSublattice_of_zsmul_mem hk.ne' hkn
 
-/-- Along a face `τ` of `σ`, a lattice normal is unique modulo the sublattice `N_τ`. -/
+/-- Along a face {lean}`τ` of {lean}`σ`, a lattice normal is unique modulo the sublattice
+$`N_{\tau}`. -/
 theorem sub_mem (hτσ : τ.IsFaceOf σ) (hn : IsLatticeNormal i τ σ n)
     (hn' : IsLatticeNormal i τ σ n') : n - n' ∈ coneSublattice i τ := by
   obtain ⟨a, ha⟩ := hn'.exists_sub_zsmul_mem n hn.mem
@@ -173,8 +182,8 @@ theorem sub_mem (hτσ : τ.IsFaceOf σ) (hn : IsLatticeNormal i τ σ n)
     · exact hτ (mem_of_add_mem hτσ hn hn' (by simpa using ha))
   · exact hτ (mem_coneSublattice_of_zsmul_mem (sub_ne_zero.2 (Ne.symm h1)) hab)
 
-/-- Along a face `τ` of `σ`, an integral character vanishing on `N_τ` takes the same value on any
-two lattice normals. -/
+/-- Along a face {lean}`τ` of {lean}`σ`, an integral character vanishing on $`N_{\tau}` takes the
+same value on any two lattice normals. -/
 theorem apply_eq (hτσ : τ.IsFaceOf σ) (hn : IsLatticeNormal i τ σ n)
     (hn' : IsLatticeNormal i τ σ n') {u : N →+ ℤ} (hu : coneSublattice i τ ≤ u.ker) :
     u n = u n' := by
@@ -182,10 +191,10 @@ theorem apply_eq (hτσ : τ.IsFaceOf σ) (hn : IsLatticeNormal i τ σ n)
 
 end IsLatticeNormal
 
-/-- A chosen lattice normal of `σ` along `τ`. It satisfies `IsLatticeNormal` whenever some lattice
-normal exists, in particular along every facet of a lattice-rational cone
-(`isLatticeNormal_latticeNormal`); characters vanishing on `N_τ` do not see the choice
-(`IsLatticeNormal.apply_eq`). -/
+/-- A chosen lattice normal of {lean}`σ` along {lean}`τ`. It satisfies {name}`IsLatticeNormal`
+whenever some lattice normal exists, in particular along every facet of a lattice-rational cone
+({forward}`isLatticeNormal_latticeNormal`); characters vanishing on $`N_{\tau}` do not see the
+choice ({name}`IsLatticeNormal.apply_eq`). -/
 noncomputable def latticeNormal (i : N →+ V) (τ σ : PointedCone ℝ V) : N :=
   Classical.epsilon (IsLatticeNormal i τ σ)
 

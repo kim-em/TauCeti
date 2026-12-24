@@ -7,78 +7,86 @@ module
 
 public import TauCeti.Algebra.MvPolynomial.Supported
 public import TauCeti.Geometry.Toric.Delzant.FacetRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Stanley–Reisner ring of a polytope at its vertices
 
-Let `Δ = {x | c j ≤ ⟨x, u j⟩ for every j}` be the polyhedron of a facet presentation with
-normals `u : ι → N` in a lattice `i : N →+ V`, and let `k[D] = k[D j | j ∈ ι]` have one generator
-for each facet. The Stanley–Reisner ideal `I_SR` (`TauCeti.Toric.stanleyReisnerIdeal`) is spanned
-by the monomials of the nonfaces, the sets of facets with no common point in `Δ`. For a Delzant
-polytope, `k[D] ⧸ I_SR` is the expected presentation of the equivariant cohomology ring
-`H_T^*(M_Δ; k)` of the symplectic toric manifold of `Δ`; that comparison is not made here. This
-file describes the ring `k[D] ⧸ I_SR` algebraically, by its restrictions to the vertices of `Δ`,
-the images of the fixed points of the torus action.
+Let $`\Delta = \{x \mid c(j) \le \langle x, u(j) \rangle \text{ for every } j\}` be the polyhedron
+of a facet presentation with normals $`u : \iota \to N` in a lattice $`N` given by an additive group
+homomorphism $`i` from $`N` to $`V`, and let $`k[D] = k[D j | j \in \iota]` have one generator for
+each facet. The Stanley–Reisner ideal $`I_{SR}` ({name}`TauCeti.Toric.stanleyReisnerIdeal`) is
+spanned by the monomials of the nonfaces, the sets of facets with no common point in $`\Delta`. For
+a Delzant polytope, $`k[D] / I_{SR}` is the expected presentation of the equivariant cohomology ring
+$`H_T^*(M_\Delta; k)` of the symplectic toric manifold of $`\Delta`; that comparison is not made
+here. This file describes the ring $`k[D] / I_{SR}` algebraically, by its restrictions to the
+vertices of $`\Delta`, the images of the fixed points of the torus action.
 
-At a vertex `v`, keep the generators `D j` of the facets through `v` and send the other generators
-to zero (`MvPolynomial.restrictVars k (activeSet (facetPairing i u) c v)`). For a Delzant polytope
-the facets through `v` have normals forming a basis of `N`, and the generators `D j` of these
-facets are the coordinates dual to this basis, so the polynomial ring they span is a model of
-the equivariant cohomology `H_T^*(pt; k)` of the fixed point over `v`. Collecting these maps over
-all the vertices gives the **vertex restriction** (`TauCeti.Toric.vertexRestriction`)
+At a vertex $`v`, keep the generators $`D(j)` of the facets through $`v` and send the other
+generators to zero
+({forward_lean (ns := TauCeti.Toric)}`MvPolynomial.restrictVars k (activeSet (facetPairing i u) c v)`).
+For a Delzant polytope the facets through $`v` have normals forming a basis of $`N`, and the
+generators $`D(j)` of these facets are the coordinates dual to this basis, so the polynomial ring
+they span is a model of the equivariant cohomology $`H_T^*(\mathrm{pt}; k)` of the fixed point over
+$`v`. Collecting these maps over all the vertices gives the *vertex restriction*
+({forward}`TauCeti.Toric.vertexRestriction`)
 
-`k[D] → ∏_v k[D]`, `p ↦ (p restricted to the facets through v)_v`.
+$`k[D] \to \prod_v k[D]`, $`p \mapsto (p \text{ restricted to the facets through } v)_v`.
 
 The main results identify its kernel, for a compact facet polyhedron, and its image.
 
-* **Kernel.** The vertex restriction vanishes on a polynomial exactly when the polynomial lies in
-  the Stanley–Reisner ideal (`TauCeti.Toric.ker_vertexRestriction`). A monomial survives at some
-  point of `Δ` exactly when its facets meet at that point, and the facets through any point of a
-  compact polyhedron pass through some vertex.
-* **Image.** A family `(f v)_v` is a vertex restriction exactly when each `f v` is a polynomial in
-  the generators of the facets through `v`, and `f v` and `f w` agree after keeping only the
-  generators of the facets through both `v` and `w`
-  (`TauCeti.Toric.mem_range_vertexRestriction_iff`), when there are finitely many facets. For a
-  Delzant polytope these are the piecewise polynomials on the normal fan of `Δ`, whose maximal
-  cones are spanned by the normals of the facets through a vertex: in the coordinates dual to the
-  normals, keeping the generators of a set of facets restricts a polynomial to the cone of their
-  normals.
+* *Kernel.* The vertex restriction vanishes on a polynomial exactly when the polynomial lies in the
+  Stanley–Reisner ideal ({forward}`TauCeti.Toric.ker_vertexRestriction`). A monomial survives at
+  some point of $`\Delta` exactly when its facets meet at that point, and the facets through any
+  point of a compact polyhedron pass through some vertex.
+* *Image.* A family $`(f v)_v` is a vertex restriction exactly when each $`f(v)` is a polynomial in
+  the generators of the facets through $`v`, and $`f(v)` and $`f(w)` agree after keeping only the
+  generators of the facets through both $`v` and $`w`
+  ({forward}`TauCeti.Toric.mem_range_vertexRestriction_iff`), when there are finitely many facets.
+  For a Delzant polytope these are the piecewise polynomials on the normal fan of $`\Delta`, whose
+  maximal cones are spanned by the normals of the facets through a vertex: in the coordinates dual
+  to the normals, keeping the generators of a set of facets restricts a polynomial to the cone of
+  their normals.
 * Hence the Stanley–Reisner ring is the ring of these compatible families
-  (`TauCeti.Toric.stanleyReisnerEquivRange`).
+  ({forward}`TauCeti.Toric.stanleyReisnerEquivRange`).
 
-The linear relation `∑ j, φ (u j) D j` of a weight `φ : N →+ k` restricts at a smooth vertex to
-the linear form `φ`, written in the coordinates dual to the normals of the facets through the
-vertex. Every linear form in these coordinates arises from exactly one weight
-(`TauCeti.Toric.IsSmoothVertex.exists_restrictVars_linearRelation_eq`,
-`TauCeti.Toric.IsSmoothVertex.restrictVars_linearRelation_eq_zero_iff`): at each vertex the
-linear relations restrict to the degree-two part of `H_T^*(pt; k)`.
+The linear relation $`\sum_j \varphi(u(j)) D(j)` of a weight $`\varphi`, an additive group
+homomorphism from $`N` to $`k`, restricts at a smooth vertex to the linear form $`\varphi`, written
+in the coordinates dual to the normals of the facets through the vertex. Every linear form in these
+coordinates arises from exactly one weight
+({forward}`TauCeti.Toric.IsSmoothVertex.exists_restrictVars_linearRelation_eq`,
+{forward}`TauCeti.Toric.IsSmoothVertex.restrictVars_linearRelation_eq_zero_iff`): at each vertex the
+linear relations restrict to the degree-two part of $`H_T^*(\mathrm{pt}; k)`.
 
 ## Main definitions
 
-* `TauCeti.Toric.vertexRestriction i u c k`: the restrictions of `k[D]` to the vertices.
-* `TauCeti.Toric.stanleyReisnerEquivRange`: the Stanley–Reisner ring of a compact facet
+* {forward}`TauCeti.Toric.vertexRestriction` applied to $`i`, $`u`, $`c` and $`k`: the restrictions
+  of $`k[D]` to the vertices.
+* {forward}`TauCeti.Toric.stanleyReisnerEquivRange`: the Stanley–Reisner ring of a compact facet
   polyhedron is isomorphic to the image of the vertex restriction.
 
 ## Main results
 
-* `TauCeti.Toric.mem_stanleyReisnerIdeal_iff_forall_restrictVars`,
-  `TauCeti.Toric.mem_stanleyReisnerIdeal_iff_forall_mem_extremePoints`: the Stanley–Reisner ideal
-  consists of the polynomials killed, at every point of the polyhedron (equivalently, for a
+* {forward}`TauCeti.Toric.mem_stanleyReisnerIdeal_iff_forall_restrictVars`,
+  {forward}`TauCeti.Toric.mem_stanleyReisnerIdeal_iff_forall_mem_extremePoints`: the Stanley–Reisner
+  ideal consists of the polynomials killed, at every point of the polyhedron (equivalently, for a
   compact polyhedron, at every vertex), by keeping only the generators of the facets through that
   point.
-* `TauCeti.Toric.ker_vertexRestriction`: the kernel of the vertex restriction is the
+* {forward}`TauCeti.Toric.ker_vertexRestriction`: the kernel of the vertex restriction is the
   Stanley–Reisner ideal.
-* `TauCeti.Toric.mem_range_vertexRestriction_iff`: the image of the vertex restriction consists of
-  the compatible families.
+* {forward}`TauCeti.Toric.mem_range_vertexRestriction_iff`: the image of the vertex restriction
+  consists of the compatible families.
 
 ## References
 
-* M. Brion, *Piecewise polynomial functions, convex polytopes and enumerative geometry*, in
-  *Parameter Spaces*, Banach Center Publications 36, 1996, 25–44 (the Stanley–Reisner ring as
+* M. Brion, _Piecewise polynomial functions, convex polytopes and enumerative geometry_, in
+  _Parameter Spaces_, Banach Center Publications 36, 1996, 25–44 (the Stanley–Reisner ring as
   piecewise polynomials on a simplicial fan).
-* R. P. Stanley, *Combinatorics and Commutative Algebra*, second edition, Progress in Mathematics
+* R. P. Stanley, _Combinatorics and Commutative Algebra_, second edition, Progress in Mathematics
   41, Birkhäuser, 1996, Chapter III.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1 and Appendix 2.
 -/
 
@@ -95,9 +103,9 @@ variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace �
 
 /-! ### The Stanley–Reisner ideal from the points of the polyhedron -/
 
-/-- **The Stanley–Reisner ideal is detected at the points of the polyhedron.** A polynomial lies in
-the Stanley–Reisner ideal exactly when, at every point `x` of the polyhedron, keeping only the
-generators of the facets through `x` kills it. -/
+/-- *The Stanley–Reisner ideal is detected at the points of the polyhedron.* A polynomial lies in
+the Stanley–Reisner ideal exactly when, at every point $`x` of the polyhedron, keeping only the
+generators of the facets through $`x` kills it. -/
 theorem mem_stanleyReisnerIdeal_iff_forall_restrictVars {p : MvPolynomial ι k} :
     p ∈ stanleyReisnerIdeal i u c k ↔
       ∀ x ∈ facetPolyhedron i u c, restrictVars k (activeSet (facetPairing i u) c x) p = 0 := by
@@ -116,9 +124,9 @@ theorem isNonface_iff_forall_mem_extremePoints (hc : IsCompact (facetPolyhedron 
   obtain ⟨v, hv, hxv⟩ := exists_mem_extremePoints_activeSet_subset hc hx
   exact hs v hv (hsx.trans hxv)
 
-/-- **The Stanley–Reisner ideal is detected at the vertices.** For a compact facet polyhedron, a
-polynomial lies in the Stanley–Reisner ideal exactly when, at every vertex `v`, keeping only the
-generators of the facets through `v` kills it. -/
+/-- *The Stanley–Reisner ideal is detected at the vertices.* For a compact facet polyhedron, a
+polynomial lies in the Stanley–Reisner ideal exactly when, at every vertex $`v`, keeping only the
+generators of the facets through $`v` kills it. -/
 theorem mem_stanleyReisnerIdeal_iff_forall_mem_extremePoints
     (hc : IsCompact (facetPolyhedron i u c)) {p : MvPolynomial ι k} :
     p ∈ stanleyReisnerIdeal i u c k ↔
@@ -131,11 +139,11 @@ theorem mem_stanleyReisnerIdeal_iff_forall_mem_extremePoints
 /-! ### The vertex restriction -/
 
 variable (i u c k) in
-/-- The **vertex restriction** of `k[D j | j ∈ ι]`: at each vertex `v` of the facet polyhedron, it
-keeps the generators `D j` of the facets through `v` and sends the other generators to zero. For a
-Delzant polytope, the generators of the facets through `v` are the coordinates dual to the basis
-of normals at `v`, and this models the restriction of equivariant classes to the fixed point over
-`v`. -/
+/-- The *vertex restriction* of $`k[D j | j \in \iota]`: at each vertex $`v` of the facet
+polyhedron, it keeps the generators $`D(j)` of the facets through $`v` and sends the other
+generators to zero. For a Delzant polytope, the generators of the facets through $`v` are the
+coordinates dual to the basis of normals at $`v`, and this models the restriction of equivariant
+classes to the fixed point over $`v`. -/
 def vertexRestriction :
     MvPolynomial ι k →ₐ[k] ((facetPolyhedron i u c).extremePoints ℝ → MvPolynomial ι k) :=
   AlgHom.pi fun v ↦ restrictVars k (activeSet (facetPairing i u) c v)
@@ -146,7 +154,7 @@ theorem vertexRestriction_apply (p : MvPolynomial ι k)
     vertexRestriction i u c k p v = restrictVars k (activeSet (facetPairing i u) c v) p :=
   (rfl)
 
-/-- **The kernel of the vertex restriction is the Stanley–Reisner ideal**, for a compact facet
+/-- *The kernel of the vertex restriction is the Stanley–Reisner ideal*, for a compact facet
 polyhedron. -/
 theorem ker_vertexRestriction (hc : IsCompact (facetPolyhedron i u c)) :
     RingHom.ker (vertexRestriction i u c k :
@@ -156,10 +164,10 @@ theorem ker_vertexRestriction (hc : IsCompact (facetPolyhedron i u c)) :
   rw [RingHom.mem_ker, mem_stanleyReisnerIdeal_iff_forall_mem_extremePoints hc, funext_iff]
   simp
 
-/-- **The image of the vertex restriction.** A family `(f v)_v` of polynomials indexed by the
-vertices is a vertex restriction exactly when each `f v` is a polynomial in the generators of the
-facets through `v`, and `f v` and `f w` agree after keeping only the generators of the facets
-through both `v` and `w`. For a Delzant polytope these are the piecewise polynomials on the normal
+/-- *The image of the vertex restriction.* A family $`(f v)_v` of polynomials indexed by the
+vertices is a vertex restriction exactly when each $`f(v)` is a polynomial in the generators of the
+facets through $`v`, and $`f(v)` and $`f(w)` agree after keeping only the generators of the facets
+through both $`v` and $`w`. For a Delzant polytope these are the piecewise polynomials on the normal
 fan. -/
 theorem mem_range_vertexRestriction_iff [Finite ι]
     {f : (facetPolyhedron i u c).extremePoints ℝ → MvPolynomial ι k} :
@@ -178,10 +186,10 @@ theorem mem_range_vertexRestriction_iff [Finite ι]
   · obtain ⟨p, hp⟩ := exists_forall_restrictVars_eq _ f hf h
     exact (AlgHom.mem_range _).2 ⟨p, funext fun v ↦ by rw [vertexRestriction_apply, hp]⟩
 
-/-- **The Stanley–Reisner ring at the vertices.** For a compact facet polyhedron, the vertex
-restriction identifies the Stanley–Reisner ring `k[D] ⧸ I_SR` with its image, the ring of
-compatible families of polynomials at the vertices (`TauCeti.Toric.mem_range_vertexRestriction_iff`
-for finitely many facets). -/
+/-- *The Stanley–Reisner ring at the vertices.* For a compact facet polyhedron, the vertex
+restriction identifies the Stanley–Reisner ring $`k[D] / I_{SR}` with its image, the ring of
+compatible families of polynomials at the vertices
+({name}`TauCeti.Toric.mem_range_vertexRestriction_iff` for finitely many facets). -/
 def stanleyReisnerEquivRange (hc : IsCompact (facetPolyhedron i u c)) :
     (MvPolynomial ι k ⧸ stanleyReisnerIdeal i u c k) ≃ₐ[k] (vertexRestriction i u c k).range :=
   (Ideal.quotientEquivAlgOfEq k (ker_vertexRestriction hc).symm).trans

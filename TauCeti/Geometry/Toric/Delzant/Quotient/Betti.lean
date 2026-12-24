@@ -15,98 +15,109 @@ public import TauCeti.Geometry.Toric.Delzant.FacetRing.Basis
 import TauCeti.Geometry.Manifold.Algebra.TypeTags
 import TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Perfect
 import TauCeti.Geometry.Toric.Delzant.Quotient.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Betti numbers of a Delzant toric manifold
 
-Let `i : N →+ V` be an integral lattice and `(u, c)` the facet presentation of a Delzant polytope
-`Δ ⊆ V*`, with Delzant quotient `M_Δ` (`TauCeti.Toric.DelzantQuotient i u c`), its symplectic
-form and its reduced moment map `μ_Δ : M_Δ → V*`. At each vertex `v` of `Δ` the inward edge
-vectors `ε_k ∈ V*`, indexed by the facets active at `v`, form a basis
-(`TauCeti.Toric.IsSmoothVertex.edgeBasis`). This file computes every Betti number of `M_Δ` from
-the polytope: for `x ∈ V` on which no edge vector vanishes,
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice and $`(u, c)` the
+facet presentation of a Delzant polytope $`\Delta \subseteq V^*`, with Delzant quotient
+$`M_{\Delta}` ({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u` and $`c`), its symplectic form
+and its reduced moment map $`\mu_{\Delta} : M_{\Delta} \to V^*`. At each vertex $`v` of $`\Delta`
+the inward edge vectors $`\varepsilon_k \in V^*`, indexed by the facets active at $`v`, form a basis
+({name}`TauCeti.Toric.IsSmoothVertex.edgeBasis`). This file computes every Betti number of
+$`M_{\Delta}` from the polytope: for $`x \in V` on which no edge vector vanishes,
 
-`b_j(M_Δ) = #{v vertex of Δ | 2 #{k | ε_k(x) < 0} = j}`
+$`b_j(M_{\Delta}) = \#\{v \text{ vertex of } \Delta \mid 2\,\#\{k \mid \varepsilon_k(x) < 0\} = j\}`
 
-(`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_eq_ncard`), for every division ring of
-coefficients. So `b_(2m)` counts the vertices at which exactly `m` of the edges descend for the
-linear function `⟨·, x⟩` on `Δ`, and the odd Betti numbers vanish. Such `x` exist
-(`TauCeti.Toric.IsDelzant.exists_forall_edgeBasis_apply_ne_zero`), and replacing `x` by `-x`
-gives the symmetry `b_(2n - j) = b_j`, `n = dim V`
-(`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_two_mul_finrank_sub`). For such `x` exactly
-one vertex, the maximum of `⟨·, x⟩` on `Δ`, has all `n` of its edges descending
-(`TauCeti.Toric.IsDelzant.existsUnique_card_descendingFacets_eq_finrank`), so the top Betti
-number is `b_(2n)(M_Δ) = 1`
-(`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_two_mul_finrank`).
+({forward}`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_eq_ncard`), for every division ring
+of coefficients. So $`b_{2m}` counts the vertices at which exactly $`m` of the edges descend for the
+linear function $`\langle\cdot, x\rangle` on $`\Delta`, and the odd Betti numbers vanish. Such $`x`
+exist ({name}`TauCeti.Toric.IsDelzant.exists_forall_edgeBasis_apply_ne_zero`), and replacing $`x` by
+$`-x` gives the symmetry $`b_{2n - j} = b_j`, $`n = \dim V`
+({forward}`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_two_mul_finrank_sub`). For such $`x`
+exactly one vertex, the maximum of $`\langle\cdot, x\rangle` on $`\Delta`, has all $`n` of its edges
+descending ({name}`TauCeti.Toric.IsDelzant.existsUnique_card_descendingFacets_eq_finrank`), so the
+top Betti number is $`b_{2n}(M_{\Delta}) = 1`
+({forward}`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_two_mul_finrank`).
 
-**The Morse index at a vertex.** In the Darboux chart of `M_Δ` at a vertex `v`
-(`TauCeti.Toric.IsDelzant.vertexDarbouxChart`), with coordinates `w ∈ ℂ^A`, the moment map is the
-translated weight model `μ_Δ = v + Σ_k ½ |w_k|² ε_k`
-(`TauCeti.Toric.DelzantQuotient.add_weightMomentMap_vertexChart`). So the component
-`f = ⟨μ_Δ, x⟩` is the constant `v(x)` plus the weight-model component with weights `-ε_k`, and the
-Morse indices of weight-model components
-(`TauCeti.manifoldMorseIndex_eq_two_mul_ncard_pos_of_weightMomentMap`) show that `f` has Morse
-index `2 #{k | ε_k(x) < 0}` at the point over `v`
-(`TauCeti.Toric.IsDelzant.manifoldMorseIndex_vertexChart_symm_zero`).
+*The Morse index at a vertex.* In the Darboux chart of $`M_{\Delta}` at a vertex $`v`
+({name}`TauCeti.Toric.IsDelzant.vertexDarbouxChart`), with coordinates $`w \in \mathbb{C}^A`, the
+moment map is the translated weight model
+$`\mu_{\Delta} = v + \sum_k \tfrac{1}{2} |w_k|^2 \varepsilon_k`
+({name}`TauCeti.Toric.DelzantQuotient.add_weightMomentMap_vertexChart`). So the component
+$`f = \langle\mu_{\Delta}, x\rangle` is the constant $`v(x)` plus the weight-model component with
+weights $`-\varepsilon_k`, and the Morse indices of weight-model components
+({name}`TauCeti.manifoldMorseIndex_eq_two_mul_ncard_pos_of_weightMomentMap`) show that $`f` has
+Morse index $`2\,\#\{k \mid \varepsilon_k(x) < 0\}` at the point over $`v`
+({forward}`TauCeti.Toric.IsDelzant.manifoldMorseIndex_vertexChart_symm_zero`).
 
-**Critical points.** If no edge vector at `v` vanishes on `x`, then in the chart at `v` the only
-critical point of `f` is the point over `v`, and it is nondegenerate. The vertex charts cover
-`M_Δ` (`TauCeti.Toric.IsDelzant.exists_mem_vertexChart_source`), so for such `x` the function `f`
-is a Morse function whose critical points are exactly the points over the vertices
-(`TauCeti.Toric.IsDelzant.isMorse_reducedMomentMap_apply`,
-`TauCeti.Toric.IsDelzant.mem_criticalPoints_reducedMomentMap_apply_iff`).
+*Critical points.* If no edge vector at $`v` vanishes on $`x`, then in the chart at $`v` the only
+critical point of $`f` is the point over $`v`, and it is nondegenerate. The vertex charts cover
+$`M_{\Delta}` ({name}`TauCeti.Toric.IsDelzant.exists_mem_vertexChart_source`), so for such $`x` the
+function $`f` is a Morse function whose critical points are exactly the points over the vertices
+({forward}`TauCeti.Toric.IsDelzant.isMorse_reducedMomentMap_apply`,
+{forward}`TauCeti.Toric.IsDelzant.mem_criticalPoints_reducedMomentMap_apply_iff`).
 
-**Perfection.** The component `f` is a component of the moment map of the torus action on `M_Δ`
-(`TauCeti.Toric.IsDelzant.hamiltonianTorusData_delzantQuotientSymplecticForm`), and a moment map
-component which is a Morse function is perfect, since all its indices are even
-(`TauCeti.SmoothTwoForm.IsMomentMap.isPerfectMorse`,
-`TauCeti.Toric.IsDelzant.isPerfectMorse_reducedMomentMap_apply`). So `b_j(M_Δ)` is the number of
-critical points of `f` of index `j`, and these lie one over each vertex.
+*Perfection.* The component $`f` is a component of the moment map of the torus action on
+$`M_{\Delta}` ({name}`TauCeti.Toric.IsDelzant.hamiltonianTorusData_delzantQuotientSymplecticForm`),
+and a moment map component which is a Morse function is perfect, since all its indices are even
+({name}`TauCeti.SmoothTwoForm.IsMomentMap.isPerfectMorse`,
+{forward}`TauCeti.Toric.IsDelzant.isPerfectMorse_reducedMomentMap_apply`). So $`b_j(M_{\Delta})` is
+the number of critical points of $`f` of index $`j`, and these lie one over each vertex.
 
-For instance, along the direction `(1, 2, …, n)` the standard `n`-simplex, the polytope of `ℂPⁿ`,
-has no descending edge at the vertex `0` and `p + 1` descending edges at the vertex `a e p*`. So
-`ℂPⁿ` has Betti number `1` in each even degree `0, 2, …, 2n` and `0` otherwise
-(`TauCeti.Toric.bettiNumber_delzantQuotient_simplex`). The edge vectors of the simplex
-(`TauCeti.Toric.edgeBasis_simplex_zero`, `TauCeti.Toric.edgeBasis_simplex_smul_proj_none`,
-`TauCeti.Toric.edgeBasis_simplex_smul_proj_some`) are identified by their pairings with the active
-normals (`TauCeti.Toric.IsSmoothVertex.eq_edgeBasis_iff`).
+For instance, along the direction $`(1, 2, \ldots, n)` the standard $`n`-simplex, the polytope of
+$`\mathbb{C}P^n`, has no descending edge at the vertex $`0` and $`p + 1` descending edges at the
+vertex $`a e_p^*`. So $`\mathbb{C}P^n` has Betti number $`1` in each even degree $`0, 2, \ldots, 2n`
+and $`0` otherwise ({forward}`TauCeti.Toric.bettiNumber_delzantQuotient_simplex`). The edge vectors
+of the simplex ({name}`TauCeti.Toric.edgeBasis_simplex_zero`,
+{name}`TauCeti.Toric.edgeBasis_simplex_smul_proj_none`,
+{name}`TauCeti.Toric.edgeBasis_simplex_smul_proj_some`) are identified by their pairings with the
+active normals ({name}`TauCeti.Toric.IsSmoothVertex.eq_edgeBasis_iff`).
 
-**The facet ring.** The facet ring `TauCeti.Toric.FacetRing` of `Δ`, the expected presentation
-of `H^*(M_Δ; k)` by one generator for each facet, has a basis over `k` given by the descending
-monomials of the vertices (`TauCeti.Toric.IsDelzant.facetRingBasis`). Since the total Betti number
-also counts the vertices (`TauCeti.Toric.IsDelzant.sum_bettiNumber_delzantQuotient`), over a field
-the rank of the facet ring is the total Betti number `∑_(j ≤ 2n) b_j(M_Δ; k)`
-(`TauCeti.Toric.IsDelzant.finrank_facetRing_eq_sum_bettiNumber`). Only this equality of ranks is
-proved here, not an isomorphism of the facet ring with the cohomology ring.
+*The facet ring.* The facet ring {name}`TauCeti.Toric.FacetRing` of $`\Delta`, the expected
+presentation of $`H^*(M_{\Delta}; k)` by one generator for each facet, has a basis over $`k` given
+by the descending monomials of the vertices ({name}`TauCeti.Toric.IsDelzant.facetRingBasis`). Since
+the total Betti number also counts the vertices
+({name}`TauCeti.Toric.IsDelzant.sum_bettiNumber_delzantQuotient`), over a field the rank of the
+facet ring is the total Betti number $`\sum_{j \le 2n} b_j(M_{\Delta}; k)`
+({forward}`TauCeti.Toric.IsDelzant.finrank_facetRing_eq_sum_bettiNumber`). Only this equality of
+ranks is proved here, not an isomorphism of the facet ring with the cohomology ring.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.manifoldMorseIndex_vertexChart_symm_zero`: the Morse index of
-  `⟨μ_Δ, x⟩` at the point over a vertex is twice the number of edges along which `⟨·, x⟩`
-  decreases.
-* `TauCeti.Toric.IsDelzant.mem_criticalPoints_reducedMomentMap_apply`,
-  `TauCeti.Toric.IsDelzant.manifoldMorseIndex_reducedMomentMap_apply`: every point over a vertex
-  is a critical point of every `⟨μ_Δ, x⟩`, with Morse index twice its number of descending edges.
-* `TauCeti.Toric.IsDelzant.isMorse_reducedMomentMap_apply`,
-  `TauCeti.Toric.IsDelzant.mem_criticalPoints_reducedMomentMap_apply_iff`: for `x` on which no
-  edge vector vanishes, `⟨μ_Δ, x⟩` is a Morse function whose critical points lie over the vertices.
-* `TauCeti.Toric.IsDelzant.isPerfectMorse_reducedMomentMap_apply`: for such `x`, `⟨μ_Δ, x⟩` is a
-  perfect Morse function for every division ring of coefficients.
-* `TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_eq_ncard`: the Betti numbers of `M_Δ`
-  count vertices by their descending edges.
-* `TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_two_mul_finrank_sub`: the symmetry
-  `b_(2n - j) = b_j`.
-* `TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_two_mul_finrank`: the top Betti number
-  `b_(2n)(M_Δ) = 1`.
-* `TauCeti.Toric.IsDelzant.finrank_facetRing_eq_sum_bettiNumber`: the rank of the facet ring is
-  the total Betti number of `M_Δ`.
-* `TauCeti.Toric.bettiNumber_delzantQuotient_simplex`: the Betti numbers of `ℂPⁿ`.
+* {forward}`TauCeti.Toric.IsDelzant.manifoldMorseIndex_vertexChart_symm_zero`: the Morse index of
+  $`\langle\mu_{\Delta}, x\rangle` at the point over a vertex is twice the number of edges along
+  which $`\langle\cdot, x\rangle` decreases.
+* {forward}`TauCeti.Toric.IsDelzant.mem_criticalPoints_reducedMomentMap_apply`,
+  {forward}`TauCeti.Toric.IsDelzant.manifoldMorseIndex_reducedMomentMap_apply`: every point over a
+  vertex is a critical point of every $`\langle\mu_{\Delta}, x\rangle`, with Morse index twice its
+  number of descending edges.
+* {forward}`TauCeti.Toric.IsDelzant.isMorse_reducedMomentMap_apply`,
+  {forward}`TauCeti.Toric.IsDelzant.mem_criticalPoints_reducedMomentMap_apply_iff`: for $`x` on
+  which no edge vector vanishes, $`\langle\mu_{\Delta}, x\rangle` is a Morse function whose critical
+  points lie over the vertices.
+* {forward}`TauCeti.Toric.IsDelzant.isPerfectMorse_reducedMomentMap_apply`: for such $`x`,
+  $`\langle\mu_{\Delta}, x\rangle` is a perfect Morse function for every division ring of
+  coefficients.
+* {forward}`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_eq_ncard`: the Betti numbers of
+  $`M_{\Delta}` count vertices by their descending edges.
+* {forward}`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_two_mul_finrank_sub`: the symmetry
+  $`b_{2n - j} = b_j`.
+* {forward}`TauCeti.Toric.IsDelzant.bettiNumber_delzantQuotient_two_mul_finrank`: the top Betti
+  number $`b_{2n}(M_{\Delta}) = 1`.
+* {forward}`TauCeti.Toric.IsDelzant.finrank_facetRing_eq_sum_bettiNumber`: the rank of the facet
+  ring is the total Betti number of $`M_{\Delta}`.
+* {forward}`TauCeti.Toric.bettiNumber_delzantQuotient_simplex`: the Betti numbers of
+  $`\mathbb{C}P^n`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, § 27.1 and Homework 21.
 -/
 
@@ -137,9 +148,9 @@ variable [FiniteDimensional ℝ V] (hΔ : IsDelzant i u c) (hi : IsIntegralLatti
   [Fintype (activeSet (facetPairing i u) c v)]
   (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
 
-/-- In the Darboux chart at a smooth vertex `v`, the component `⟨μ_Δ, x⟩` of the moment map is
-the constant `v(x)` plus the weight-model component with the weights `-ε_k`, for the edge basis
-`ε` at `v`. -/
+/-- In the Darboux chart at a smooth vertex {lean}`v`, the component
+$`\langle\mu_{\Delta}, x\rangle` of the moment map is the constant $`v(x)` plus the weight-model
+component with the weights $`-\varepsilon_k`, for the edge basis $`\varepsilon` at {lean}`v`. -/
 private theorem reducedMomentMap_apply_eq_weightMomentMap (x : V) :
     letI := hΔ.delzantQuotientChartedSpace hi
     ∀ q ∈ (hΔ.vertexDarbouxChart hi hv hvP).source, reducedMomentMap hβ q x =
@@ -149,15 +160,15 @@ private theorem reducedMomentMap_apply_eq_weightMomentMap (x : V) :
     rw [← add_weightMomentMap_vertexChart hv hi hvP hq, add_apply,
       ← coe_vertexDarbouxChart hΔ hi hv hvP]
 
-/-- The point over a smooth vertex `v` lies in the Darboux chart at `v`. -/
+/-- The point over a smooth vertex {lean}`v` lies in the Darboux chart at {lean}`v`. -/
 private theorem vertexChart_symm_zero_mem_vertexDarbouxChart_source :
     letI := hΔ.delzantQuotientChartedSpace hi
     (vertexChart hv hi hvP).symm 0 ∈ (hΔ.vertexDarbouxChart hi hv hvP).source := by
   rw [vertexDarbouxChart_source]
   exact (vertexChart hv hi hvP).map_target (zero_mem_vertexChart_target hv hi hvP)
 
-/-- The point over a smooth vertex `v` is a critical point of every component `⟨μ_Δ, x⟩` of the
-moment map. -/
+/-- The point over a smooth vertex {lean}`v` is a critical point of every component
+$`\langle\mu_{\Delta}, x\rangle` of the moment map. -/
 theorem vertexChart_symm_zero_mem_criticalPoints (x : V) :
     letI := hΔ.delzantQuotientChartedSpace hi
     (vertexChart hv hi hvP).symm 0 ∈ criticalPoints
@@ -170,9 +181,9 @@ theorem vertexChart_symm_zero_mem_criticalPoints (x : V) :
       (hΔ.reducedMomentMap_apply_eq_weightMomentMap hi hv hvP hβ x) h0, coe_vertexDarbouxChart,
     (vertexChart hv hi hvP).right_inv (zero_mem_vertexChart_target hv hi hvP), map_zero]
 
-/-- **The Morse index at a vertex.** At the point of `M_Δ` over a smooth vertex `v`, the
-component `⟨μ_Δ, x⟩` of the moment map has Morse index twice the number of edges at `v` along
-which the linear function `⟨·, x⟩` decreases. -/
+/-- *The Morse index at a vertex.* At the point of $`M_{\Delta}` over a smooth vertex {lean}`v`, the
+component $`\langle\mu_{\Delta}, x\rangle` of the moment map has Morse index twice the number of
+edges at {lean}`v` along which the linear function $`\langle\cdot, x\rangle` decreases. -/
 theorem manifoldMorseIndex_vertexChart_symm_zero (x : V) :
     letI := hΔ.delzantQuotientChartedSpace hi
     manifoldMorseIndex 𝓘(ℝ, ProperSMul.QuotientModelSpace (kernelTorusLieAlgebra i u)
@@ -186,9 +197,9 @@ theorem manifoldMorseIndex_vertexChart_symm_zero (x : V) :
     (hΔ.vertexChart_symm_zero_mem_criticalPoints hi hv hvP hβ x)]
   simp only [neg_apply, neg_pos]
 
-/-- **Critical points near a vertex.** If no edge vector at a smooth vertex `v` vanishes on `x`,
-then the only critical point of `⟨μ_Δ, x⟩` in the chart at `v` is the point over `v`, and it is
-nondegenerate. -/
+/-- *Critical points near a vertex.* If no edge vector at a smooth vertex {lean}`v` vanishes on
+{lean}`x`, then the only critical point of $`\langle\mu_{\Delta}, x\rangle` in the chart at
+{lean}`v` is the point over {lean}`v`, and it is nondegenerate. -/
 theorem eq_vertexChart_symm_zero_and_isManifoldNondegenerateCriticalPoint {x : V}
     (hx : ∀ k, hv.edgeBasis hi k x ≠ 0) {q : DelzantQuotient i u c}
     (hq : q ∈ (vertexChart hv hi hvP).source)
@@ -227,8 +238,8 @@ end Vertex
 variable (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
   (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
 
-/-- Every critical point of a component `⟨μ_Δ, x⟩` along which no edge vector vanishes is the
-point over some vertex. -/
+/-- Every critical point of a component $`\langle\mu_{\Delta}, x\rangle` along which no edge vector
+vanishes is the point over some vertex. -/
 private theorem exists_eq_vertexChart_symm_zero [FiniteDimensional ℝ V] {x : V}
     (hx : ∀ v (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ) k,
       (hΔ.isSmoothVertex v hv).edgeBasis hi k x ≠ 0) {q : DelzantQuotient i u c}
@@ -252,7 +263,8 @@ private theorem exists_eq_vertexChart_symm_zero [FiniteDimensional ℝ V] {x : V
   exact ⟨v, hv, hΔ.eq_vertexChart_symm_zero_and_isManifoldNondegenerateCriticalPoint hi _ hv.1 hβ
     (hx v hv) hq hcrit⟩
 
-/-- The point of `M_Δ` over a vertex of `Δ` is the centre of the vertex chart there. -/
+/-- The point of $`M_{\Delta}` over a vertex of $`\Delta` is the centre of the vertex chart there.
+-/
 private theorem eq_vertexChart_symm_zero [FiniteDimensional ℝ V] {q : DelzantQuotient i u c}
     (hq : reducedMomentMap hβ q ∈ (facetPolyhedron i u c).extremePoints ℝ)
     [Fintype (activeSet (facetPairing i u) c (reducedMomentMap hβ q))] :
@@ -260,8 +272,9 @@ private theorem eq_vertexChart_symm_zero [FiniteDimensional ℝ V] {q : DelzantQ
   have hs := mem_vertexChart_source_of_reducedMomentMap_eq (hΔ.isSmoothVertex _ hq) hi hq.1 rfl
   rw [← (vertexChart_eq_zero_iff _ hi hq.1 hs).2 rfl, (vertexChart _ hi hq.1).left_inv hs]
 
-/-- **The points over the vertices are critical.** At the point of `M_Δ` over a vertex of `Δ`,
-every component `⟨μ_Δ, x⟩` of the moment map has a critical point. -/
+/-- *The points over the vertices are critical.* At the point of $`M_{\Delta}` over a vertex of
+$`\Delta`, every component $`\langle\mu_{\Delta}, x\rangle` of the moment map has a critical point.
+-/
 theorem mem_criticalPoints_reducedMomentMap_apply [FiniteDimensional ℝ V] (x : V)
     {q : DelzantQuotient i u c}
     (hq : reducedMomentMap hβ q ∈ (facetPolyhedron i u c).extremePoints ℝ) :
@@ -273,9 +286,9 @@ theorem mem_criticalPoints_reducedMomentMap_apply [FiniteDimensional ℝ V] (x :
   rw [hΔ.eq_vertexChart_symm_zero hi hβ hq]
   exact hΔ.vertexChart_symm_zero_mem_criticalPoints hi _ hq.1 hβ x
 
-/-- **The Morse index at the point over a vertex.** At a point of `M_Δ` over a vertex of `Δ`, the
-component `⟨μ_Δ, x⟩` of the moment map has Morse index twice the number of edges there along
-which `⟨·, x⟩` decreases. -/
+/-- *The Morse index at the point over a vertex.* At a point of $`M_{\Delta}` over a vertex of
+$`\Delta`, the component $`\langle\mu_{\Delta}, x\rangle` of the moment map has Morse index twice
+the number of edges there along which $`\langle\cdot, x\rangle` decreases. -/
 theorem manifoldMorseIndex_reducedMomentMap_apply [FiniteDimensional ℝ V] (x : V)
     {q : DelzantQuotient i u c}
     (hq : reducedMomentMap hβ q ∈ (facetPolyhedron i u c).extremePoints ℝ) :
@@ -289,9 +302,9 @@ theorem manifoldMorseIndex_reducedMomentMap_apply [FiniteDimensional ℝ V] (x :
   exact (congrArg (manifoldMorseIndex _ _) (hΔ.eq_vertexChart_symm_zero hi hβ hq)).trans
     (hΔ.manifoldMorseIndex_vertexChart_symm_zero hi _ hq.1 hβ x)
 
-/-- **Critical points of a generic component.** If no edge vector at any vertex of `Δ` vanishes
-on `x`, then a point of `M_Δ` is a critical point of `⟨μ_Δ, x⟩` exactly when its moment value is
-a vertex of `Δ`. -/
+/-- *Critical points of a generic component.* If no edge vector at any vertex of $`\Delta` vanishes
+on {lean}`x`, then a point of $`M_{\Delta}` is a critical point of $`\langle\mu_{\Delta}, x\rangle`
+exactly when its moment value is a vertex of $`\Delta`. -/
 theorem mem_criticalPoints_reducedMomentMap_apply_iff [FiniteDimensional ℝ V] {x : V}
     (hx : ∀ v (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ) k,
       (hΔ.isSmoothVertex v hv).edgeBasis hi k x ≠ 0) {q : DelzantQuotient i u c} :
@@ -307,8 +320,9 @@ theorem mem_criticalPoints_reducedMomentMap_apply_iff [FiniteDimensional ℝ V] 
     rwa [reducedMomentMap_vertexChart_symm_zero]
   · exact hΔ.mem_criticalPoints_reducedMomentMap_apply hi hβ x
 
-/-- **Generic components are Morse functions.** If no edge vector at any vertex of `Δ` vanishes
-on `x`, then the component `⟨μ_Δ, x⟩` of the moment map is a Morse function on `M_Δ`. -/
+/-- *Generic components are Morse functions.* If no edge vector at any vertex of $`\Delta` vanishes
+on {lean}`x`, then the component $`\langle\mu_{\Delta}, x\rangle` of the moment map is a Morse
+function on $`M_{\Delta}`. -/
 theorem isMorse_reducedMomentMap_apply [FiniteDimensional ℝ V] {x : V}
     (hx : ∀ v (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ) k,
       (hΔ.isSmoothVertex v hv).edgeBasis hi k x ≠ 0) :
@@ -323,9 +337,9 @@ theorem isMorse_reducedMomentMap_apply [FiniteDimensional ℝ V] {x : V}
   obtain ⟨v, hv, -, hnd⟩ := hΔ.exists_eq_vertexChart_symm_zero hi hβ hx hcrit
   exact hnd
 
-/-- **Generic components are perfect Morse functions.** If no edge vector at any vertex of `Δ`
-vanishes on `x`, then the component `⟨μ_Δ, x⟩` of the moment map is a perfect Morse function on
-`M_Δ`, for every division ring of coefficients. -/
+/-- *Generic components are perfect Morse functions.* If no edge vector at any vertex of $`\Delta`
+vanishes on {lean}`x`, then the component $`\langle\mu_{\Delta}, x\rangle` of the moment map is a
+perfect Morse function on $`M_{\Delta}`, for every division ring of coefficients. -/
 theorem isPerfectMorse_reducedMomentMap_apply (k : Type w) [DivisionRing k]
     [FiniteDimensional ℝ V] {x : V}
     (hx : ∀ v (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ) e,
@@ -345,10 +359,10 @@ theorem isPerfectMorse_reducedMomentMap_apply (k : Type w) [DivisionRing k]
   exact h.isPerfectMorse hσ (fun g ↦ (hσG g).apply) k (ξ := ξ)
     (hΔ.isMorse_reducedMomentMap_apply hi hβ hx)
 
-/-- **The Betti numbers of a Delzant toric manifold.** For `x ∈ V` on which no edge vector at any
-vertex of `Δ` vanishes, the Betti number `b_j(M_Δ)`, for any division ring of coefficients, is
-the number of vertices of `Δ` at which twice the number of edges along which `⟨·, x⟩` decreases
-is `j`. -/
+/-- *The Betti numbers of a Delzant toric manifold.* For $`x \in V` on which no edge vector at any
+vertex of $`\Delta` vanishes, the Betti number $`b_j(M_{\Delta})`, for any division ring of
+coefficients, is the number of vertices of $`\Delta` at which twice the number of edges along which
+$`\langle\cdot, x\rangle` decreases is {lean}`j`. -/
 theorem bettiNumber_delzantQuotient_eq_ncard (k : Type w) [DivisionRing k] {x : V}
     (hx : ∀ v (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ) e,
       (hΔ.isSmoothVertex v hv).edgeBasis hi e x ≠ 0) (j : ℕ) :
@@ -379,8 +393,8 @@ theorem bettiNumber_delzantQuotient_eq_ncard (k : Type w) [DivisionRing k] {x : 
       reducedMomentMap_vertexChart_symm_zero _ hi hv.1⟩
 
 include hΔ hi in
-/-- **Symmetry of the Betti numbers.** The Betti numbers of a Delzant toric manifold of dimension
-`2 n`, `n = dim V`, satisfy `b_(2n - j) = b_j`: reversing the direction `x` exchanges the
+/-- *Symmetry of the Betti numbers.* The Betti numbers of a Delzant toric manifold of dimension
+$`2 n`, $`n = \dim V`, satisfy $`b_{2n - j} = b_j`: reversing the direction $`x` exchanges the
 descending and ascending edges at every vertex. -/
 theorem bettiNumber_delzantQuotient_two_mul_finrank_sub (k : Type w) [DivisionRing k] {j : ℕ}
     (hj : j ≤ 2 * finrank ℝ V) :
@@ -409,10 +423,10 @@ theorem bettiNumber_delzantQuotient_two_mul_finrank_sub (k : Type w) [DivisionRi
   omega
 
 include hΔ hi in
-/-- **The top Betti number of a toric manifold.** Over every division ring `k`, the toric manifold
-`M_Δ` of a Delzant polytope, of dimension `2n` for `n = dim V`, has `b_(2n)(M_Δ) = 1`: for a
-generic direction exactly one vertex, the top one, has `n` descending edges
-(`TauCeti.Toric.IsDelzant.existsUnique_card_descendingFacets_eq_finrank`). -/
+/-- *The top Betti number of a toric manifold.* Over every division ring {lean}`k`, the toric
+manifold $`M_{\Delta}` of a Delzant polytope, of dimension $`2n` for $`n = \dim V`, has
+$`b_{2n}(M_{\Delta}) = 1`: for a generic direction exactly one vertex, the top one, has $`n`
+descending edges ({name}`TauCeti.Toric.IsDelzant.existsUnique_card_descendingFacets_eq_finrank`). -/
 theorem bettiNumber_delzantQuotient_two_mul_finrank (k : Type w) [DivisionRing k] :
     bettiNumber k (DelzantQuotient i u c) (2 * finrank ℝ V) = 1 := by
   obtain ⟨x, hx⟩ := hΔ.exists_forall_edgeBasis_apply_ne_zero hi
@@ -427,12 +441,12 @@ theorem bettiNumber_delzantQuotient_two_mul_finrank (k : Type w) [DivisionRing k
     exact ⟨v.property, by rw [← card_descendingFacets (hΔ := hΔ) (hi := hi), hv, hi.finrank_eq]⟩
 
 include hΔ hi in
-/-- **The facet ring has the total Betti number as its rank.** Over a field `k`, the rank of the
-facet ring of a Delzant polytope is the sum `∑_(j ≤ 2n) b_j(M_Δ; k)` of the Betti numbers of its
-toric manifold, `n = dim V`. Indeed both count the vertices of the polytope: the classes of the
-descending monomials of the vertices form a basis of the facet ring
-(`TauCeti.Toric.IsDelzant.facetRingBasis`), and the total Betti number is the number of vertices
-(`TauCeti.Toric.IsDelzant.sum_bettiNumber_delzantQuotient`). -/
+/-- *The facet ring has the total Betti number as its rank.* Over a field {lean}`k`, the rank of the
+facet ring of a Delzant polytope is the sum $`\sum_{j \le 2n} b_j(M_{\Delta}; k)` of the Betti
+numbers of its toric manifold, $`n = \dim V`. Indeed both count the vertices of the polytope: the
+classes of the descending monomials of the vertices form a basis of the facet ring
+({name}`TauCeti.Toric.IsDelzant.facetRingBasis`), and the total Betti number is the number of
+vertices ({name}`TauCeti.Toric.IsDelzant.sum_bettiNumber_delzantQuotient`). -/
 theorem finrank_facetRing_eq_sum_bettiNumber (k : Type w) [Field k] :
     finrank k (FacetRing i u c k) =
       ∑ j ∈ Finset.range (2 * finrank ℝ V + 1), bettiNumber k (DelzantQuotient i u c) j :=
@@ -446,10 +460,10 @@ section Simplex
 
 variable {n : ℕ} {a : ℝ}
 
-/-- The generic direction `x = (1, 2, …, n)` used for the standard simplex. -/
+/-- The generic direction $`x = (1, 2, \ldots, n)` used for the standard simplex. -/
 private def simplexDirection (n : ℕ) : Fin n → ℝ := fun k ↦ (k : ℝ) + 1
 
-/-- At the vertex `0` of the standard simplex, no edge descends along `(1, 2, …, n)`. -/
+/-- At the vertex $`0` of the standard simplex, no edge descends along $`(1, 2, \ldots, n)`. -/
 private theorem ncard_edgeBasis_simplexDirection_zero (ha : 0 < a)
     (hv : IsSmoothVertex ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
       (simplexSupport a) 0) :
@@ -463,9 +477,9 @@ private theorem ncard_edgeBasis_simplexDirection_zero (ha : 0 < a)
     simp only [ContinuousLinearMap.proj_apply, simplexDirection] at he
     linarith [(k : ℕ).cast_nonneg (α := ℝ)]
 
-/-- At the vertex `a e p*` of the standard simplex, exactly `p + 1` edges descend along
-`(1, 2, …, n)`: the edge towards the vertex `0` and the edges towards the vertices `a e k*` with
-`k < p`. -/
+/-- At the vertex $`a e_p^*` of the standard simplex, exactly $`p + 1` edges descend along
+$`(1, 2, \ldots, n)`: the edge towards the vertex $`0` and the edges towards the vertices $`a e_k^*`
+with $`k < p`. -/
 private theorem ncard_edgeBasis_simplexDirection_smul_proj (ha : 0 < a) {p : Fin n}
     (hv : IsSmoothVertex ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
       (simplexSupport a) (a • ContinuousLinearMap.proj p)) :
@@ -508,7 +522,7 @@ private theorem ncard_edgeBasis_simplexDirection_smul_proj (ha : 0 < a) {p : Fin
     ncard_insert_of_notMem (by simp), ncard_image_of_injective _ (Option.some_injective _),
     ncard_eq_toFinset_card', toFinset_Iio, Fin.card_Iio, add_comm]
 
-/-- No edge vector of the standard simplex vanishes on the direction `(1, 2, …, n)`. -/
+/-- No edge vector of the standard simplex vanishes on the direction $`(1, 2, \ldots, n)`. -/
 private theorem edgeBasis_simplexDirection_ne_zero (ha : 0 < a)
     (hΔ : IsDelzant ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
       (simplexSupport a))
@@ -536,7 +550,7 @@ private theorem edgeBasis_simplexDirection_ne_zero (ha : 0 < a)
       exact fun h ↦ (mem_activeSet_simplex_smul_proj_iff ha.ne').1 he (congrArg some (Fin.ext h))
 
 /-- The vertices of the standard simplex with their numbers of edges descending along
-`(1, 2, …, n)`: none at the vertex `0` and `p + 1` at the vertex `a e p*`. -/
+$`(1, 2, \ldots, n)`: none at the vertex $`0` and $`p + 1` at the vertex $`a e_p^*`. -/
 private theorem ncard_edgeBasis_simplexDirection (ha : 0 < a)
     (hΔ : IsDelzant ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
       (simplexSupport a))
@@ -551,9 +565,11 @@ private theorem ncard_edgeBasis_simplexDirection (ha : 0 < a)
   · exact .inl ⟨rfl, ncard_edgeBasis_simplexDirection_zero ha _⟩
   · exact .inr ⟨p, rfl, ncard_edgeBasis_simplexDirection_smul_proj ha _⟩
 
-/-- **The Betti numbers of `ℂPⁿ`.** The Delzant quotient of the standard `n`-simplex, which is
-`ℂPⁿ` (`TauCeti.Toric.DelzantQuotient.simplexHomeomorph`), has Betti number `1` in each even
-degree `0, 2, …, 2n` and `0` in every other degree, for every division ring of coefficients. -/
+/-- *The Betti numbers of $`\mathbb{C}P^n`.* The Delzant quotient of the standard {lean}`n`-simplex,
+which is $`\mathbb{C}P^n`
+({name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.Simplex.Basic")}`TauCeti.Toric.DelzantQuotient.simplexHomeomorph`),
+has Betti number $`1` in each even degree $`0, 2, \ldots, 2n` and $`0` in every other degree, for
+every division ring of coefficients. -/
 theorem bettiNumber_delzantQuotient_simplex (hn : 0 < n) (ha : 0 < a) (k : Type) [DivisionRing k]
     (j : ℕ) :
     bettiNumber k (DelzantQuotient ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))

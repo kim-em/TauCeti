@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 public import TauCeti.Analysis.Convex.Polyhedron.TangentCone
 public import TauCeti.Geometry.Convex.Cone.Basis
 import Mathlib.Algebra.Module.Submodule.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tangent cones at smooth vertices
@@ -21,22 +24,23 @@ In particular, this cone is simplicial. These are the corner coordinates used in
 symplectic toric manifolds.
 
 The results at a single vertex require the point to lie in the polyhedron: the existing
-`IsSmoothVertex` predicate only tests the active normals. No compactness or Delzant hypothesis on
-the whole presentation is needed for them. Empty bases in rank zero are included.
+{name}`TauCeti.Toric.IsSmoothVertex` predicate only tests the active normals. No compactness or
+Delzant hypothesis on the whole presentation is needed for them. Empty bases in rank zero are
+included.
 
-The edge basis is the dual basis `TauCeti.Toric.IsIntegralLattice.dualBasis` of the lattice basis
-formed by the active normals.
+The edge basis is the dual basis {name}`TauCeti.Toric.IsIntegralLattice.dualBasis` of the lattice
+basis formed by the active normals.
 
-A Delzant polytope has finitely many vertices, all smooth, so some `x ∈ V` lies on no edge
-hyperplane: no edge vector at any vertex vanishes on `x`
-(`TauCeti.Toric.IsDelzant.exists_forall_edgeBasis_apply_ne_zero`). For such a direction, a
+A Delzant polytope has finitely many vertices, all smooth, so some $`x \in V` lies on no edge
+hyperplane: no edge vector at any vertex vanishes on $`x`
+({forward}`TauCeti.Toric.IsDelzant.exists_forall_edgeBasis_apply_ne_zero`). For such a direction, a
 vertex at which every edge increases it is its unique minimum on the polyhedron
-(`TauCeti.Toric.IsSmoothVertex.eq_or_apply_lt_apply`).
+({forward}`TauCeti.Toric.IsSmoothVertex.eq_or_apply_lt_apply`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Springer, 2001, Section 28.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian Tⁿ-spaces*,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Springer, 2001, Section 28.
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian Tⁿ-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -54,7 +58,7 @@ variable {ι N V : Type*} [Finite ι] [AddCommGroup N]
 namespace IsSmoothVertex
 
 /-- The inward edge basis at a smooth vertex, dual to the real basis of active inward normals.
-The normalization pairs an edge with its corresponding normal to `1`. -/
+The normalization pairs an edge with its corresponding normal to $`1`. -/
 def edgeBasis (hx : IsSmoothVertex i u c x) (hi : IsIntegralLattice i) :
     Module.Basis (activeSet (facetPairing i u) c x) ℝ (StrongDual ℝ V) :=
   hi.dualBasis hx.basis
@@ -65,8 +69,8 @@ theorem edgeBasis_eq_dualBasis (hx : IsSmoothVertex i u c x) (hi : IsIntegralLat
   rw [edgeBasis]
 
 omit [Finite ι] in
-/-- A point on every facet through a smooth vertex `x` of a presentation in an integral lattice is
-`x`: the normals of these facets form a basis. -/
+/-- A point on every facet through a smooth vertex {lean}`x` of a presentation in an integral
+lattice is {lean}`x`: the normals of these facets form a basis. -/
 theorem eq_of_forall_apply_eq (hx : IsSmoothVertex i u c x) (hi : IsIntegralLattice i)
     {y : StrongDual ℝ V} (h : ∀ j ∈ activeSet (facetPairing i u) c x, y (i (u j)) = c j) :
     y = x := by
@@ -100,9 +104,9 @@ theorem edgeBasis_apply (hx : IsSmoothVertex i u c x) (hi : IsIntegralLattice i)
   classical
   rw [← hx.edgeBasis_repr hi, Module.Basis.repr_self_apply]
 
-/-- **Edge vectors are determined by their pairings with the active normals**: a covector is the
-edge vector `ε_j` exactly when it takes the value `1` on the active normal of `j` and `0` on the
-other active normals. -/
+/-- *Edge vectors are determined by their pairings with the active normals*: a covector is the edge
+vector $`\varepsilon_j` exactly when it takes the value $`1` on the active normal of {lean}`j` and
+$`0` on the other active normals. -/
 theorem eq_edgeBasis_iff (hx : IsSmoothVertex i u c x) (hi : IsIntegralLattice i)
     [DecidableEq (activeSet (facetPairing i u) c x)] (j : activeSet (facetPairing i u) c x)
     (w : StrongDual ℝ V) :
@@ -144,11 +148,12 @@ theorem eventually_mem_facetPolyhedron_iff (hx : IsSmoothVertex i u c x)
   simp only [facetPairing_apply] at hy
   exact hy.trans (hx.mem_hull_range_edgeBasis_iff hi (y - x)).symm
 
-/-- **Comparing a point with a smooth vertex along a generic direction.** Let `z` be a direction on
-which no edge vector at the smooth vertex `x` vanishes. If a point `y` of the polyhedron lies on
-every facet `j` through `x` whose edge `ε_j` descends, `ε_j(z) < 0`, then `y = x` or
-`⟨x, z⟩ < ⟨y, z⟩`. In particular a vertex at which every edge ascends is the unique minimum of
-`⟨·, z⟩` on the polyhedron. -/
+/-- *Comparing a point with a smooth vertex along a generic direction.* Let {lean}`z` be a direction
+on which no edge vector at the smooth vertex {lean}`x` vanishes. If a point {lean}`y` of the
+polyhedron lies on every facet $`j` through {lean}`x` whose edge $`\varepsilon_j` descends,
+$`\varepsilon_j(z) < 0`, then $`y = x` or $`\langle x, z\rangle < \langle y, z\rangle`. In
+particular a vertex at which every edge ascends is the unique minimum of $`\langle\cdot, z\rangle`
+on the polyhedron. -/
 theorem eq_or_apply_lt_apply {y : StrongDual ℝ V} (hx : IsSmoothVertex i u c x)
     (hi : IsIntegralLattice i) {z : V} (hz : ∀ j, hx.edgeBasis hi j z ≠ 0)
     (hy : y ∈ facetPolyhedron i u c)
@@ -181,8 +186,8 @@ end IsSmoothVertex
 
 namespace IsDelzant
 
-/-- **Generic directions exist.** Some `x ∈ V` lies on no edge hyperplane: no edge vector at any
-vertex of a Delzant polytope vanishes on `x`. -/
+/-- *Generic directions exist.* Some $`x \in V` lies on no edge hyperplane: no edge vector at any
+vertex of a Delzant polytope vanishes on $`x`. -/
 theorem exists_forall_edgeBasis_apply_ne_zero (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i) :
     ∃ x : V, ∀ v (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ) k,
       (hΔ.isSmoothVertex v hv).edgeBasis hi k x ≠ 0 := by

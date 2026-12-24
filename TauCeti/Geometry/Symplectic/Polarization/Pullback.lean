@@ -8,43 +8,50 @@ module
 public import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.AlongMap.Pullback
 public import TauCeti.Geometry.Symplectic.Polarization.Section
 public import TauCeti.Geometry.Symplectic.Prequantization.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pullback of polarized sections
 
-Let `f : N → M` be a differentiable map, `P` a smooth distribution on `M` and `Q` a distribution on
-`N` whose vectors `f` carries into `P`: `df_y (Q y) ⊆ P (f y)`. If `s` is a section of a bundle
-with connection `∇` on `M`, covariantly constant along `P`, then its pullback `s ∘ f` is
-covariantly constant along `Q` for the pulled-back connection, since
-`(f^* ∇)_v (s ∘ f) = ∇_{df v} s` (`CovariantDerivative.IsPolarizedSection.pullback`). When `f`
-carries every tangent vector into `P`, for instance when `f` parametrizes a leaf of `P`, the
-pullback is parallel (`CovariantDerivative.IsPolarizedSection.pullback_eq_zero`).
+Let $`f : N \to M` be a differentiable map, $`P` a smooth distribution on $`M` and $`Q` a
+distribution on $`N` whose vectors $`f` carries into $`P`: $`df_y(Q(y)) \subseteq P(f(y))`. If $`s`
+is a section of a bundle with connection $`\nabla` on $`M`, covariantly constant along $`P`, then
+its pullback $`s \circ f` is covariantly constant along $`Q` for the pulled-back connection, since
+$`(f^* \nabla)_v (s \circ f) = \nabla_{df(v)} s`
+({forward}`CovariantDerivative.IsPolarizedSection.pullback`). When $`f` carries every tangent vector
+into $`P`, for instance when $`f` parametrizes a leaf of $`P`, the pullback is parallel
+({forward}`CovariantDerivative.IsPolarizedSection.pullback_eq_zero`).
 
-On the exact prequantum line `d + iθ/ℏ` of `TauCeti.exactPrequantumConnection`, a smooth map
-`f : N → M` preserves connections when the primitive of `N` is `f^* θ`. Such a map, carrying `Q`
-into `P`, pulls polarized sections back to polarized sections
-(`TauCeti.isPolarizedSection_exactPrequantumConnection_mpullback`). This is a complex linear map
-between the spaces of polarized sections (`TauCeti.exactPrequantumPullback`), contravariant in `f`
-(`TauCeti.exactPrequantumPullback_id`, `TauCeti.exactPrequantumPullback_comp`). A
-connection-preserving diffeomorphism carrying `Q` onto `P` identifies the two spaces
-(`TauCeti.exactPrequantumPullbackEquiv`).
+On the exact prequantum line $`d + i\theta/\hbar` of {name}`TauCeti.exactPrequantumConnection`, a
+smooth map $`f : N \to M` preserves connections when the primitive of $`N` is $`f^* \theta`. Such a
+map, carrying $`Q` into $`P`, pulls polarized sections back to polarized sections
+({forward}`TauCeti.isPolarizedSection_exactPrequantumConnection_mpullback`). This is a complex
+linear map between the spaces of polarized sections ({forward}`TauCeti.exactPrequantumPullback`),
+contravariant in $`f` ({forward}`TauCeti.exactPrequantumPullback_id`,
+{forward}`TauCeti.exactPrequantumPullback_comp`). A connection-preserving diffeomorphism carrying
+$`Q` onto $`P` identifies the two spaces ({forward}`TauCeti.exactPrequantumPullbackEquiv`).
 
-Along a curve `γ` tangent to `P`, a polarized section of the exact line is parallel, so its values
-along `γ` are related by the transport phase of `TauCeti.exactPrequantumTransport`
-(`TauCeti.apply_eq_exactPrequantumTransport_mul_of_isPolarizedSection`). On a loop tangent to `P`
-this is the **Bohr–Sommerfeld condition**: a polarized section which does not vanish at a point of
-the loop forces the holonomy to be trivial, that is `∮_γ θ ∈ 2πℏℤ`
-(`TauCeti.exactPrequantumTransport_eq_one_of_isPolarizedSection`,
-`TauCeti.exists_pathIntegral_eq_of_isPolarizedSection`). Equivalently a polarized section vanishes
-identically along every loop tangent to `P` with nontrivial holonomy
-(`TauCeti.apply_eq_zero_of_isPolarizedSection_of_exactPrequantumTransport_ne_one`), the mechanism
-by which leaves of a real polarization that are not Bohr–Sommerfeld carry no polarized section.
+Along a curve $`\gamma` tangent to $`P`, a polarized section of the exact line is parallel, so its
+values along $`\gamma` are related by the transport phase of
+{name}`TauCeti.exactPrequantumTransport`
+({forward}`TauCeti.apply_eq_exactPrequantumTransport_mul_of_isPolarizedSection`). On a loop tangent
+to $`P` this is the *Bohr–Sommerfeld condition*: a polarized section which does not vanish at a
+point of the loop forces the holonomy to be trivial, that is
+$`\oint_\gamma \theta \in 2\pi\hbar\mathbb{Z}`
+({forward}`TauCeti.exactPrequantumTransport_eq_one_of_isPolarizedSection`,
+{forward}`TauCeti.exists_pathIntegral_eq_of_isPolarizedSection`). Equivalently a polarized section
+vanishes identically along every loop tangent to $`P` with nontrivial holonomy
+({forward}`TauCeti.apply_eq_zero_of_isPolarizedSection_of_exactPrequantumTransport_ne_one`), the
+mechanism by which leaves of a real polarization that are not Bohr–Sommerfeld carry no polarized
+section.
 
 ## References
 
-* M. Schottenloher, *Lecture Notes on Geometric Quantization*, version 15.6, Definition 10.1,
+* M. Schottenloher, _Lecture Notes on Geometric Quantization_, version 15.6, Definition 10.1,
   p. 141, and Definition 11.4 and Proposition 11.5, pp. 167–168.
-* N. M. J. Woodhouse, *Geometric Quantization*, second edition, Oxford, 1992, Section 8.4.
+* N. M. J. Woodhouse, _Geometric Quantization_, second edition, Oxford, 1992, Section 8.4.
 -/
 
 public section
@@ -68,10 +75,10 @@ variable {𝕜 : Type*} [NontriviallyNormedField 𝕜] [CompleteSpace 𝕜]
   {cov : CovariantDerivative I F₀ B} {P : Π x : M, Submodule 𝕜 (TangentSpace I x)}
   {Q : Π y : N, Submodule 𝕜 (TangentSpace J y)} {s : Π x : M, B x} {f : C(N, M)} {k : ℕ}
 
-/-- **Pullback of a polarized section.** Let `P` be a smooth distribution on `M` and let `f` be a
-differentiable map carrying the distribution `Q` of `N` into `P`. The pullback of a section
-polarized along `P` and differentiable at the points of the image of `f` is polarized along `Q` for
-the pulled-back connection. -/
+/-- *Pullback of a polarized section.* Let {lean}`P` be a smooth distribution on {lean}`M` and let
+{lean}`f` be a differentiable map carrying the distribution {lean}`Q` of {lean}`N` into {lean}`P`.
+The pullback of a section polarized along {lean}`P` and differentiable at the points of the image of
+{lean}`f` is polarized along {lean}`Q` for the pulled-back connection. -/
 theorem IsPolarizedSection.pullback (hP : IsContMDiffDistribution I ∞ k P)
     (hs : cov.IsPolarizedSection P s)
     (hs' : ∀ y, MDifferentiableAt I (I.prod 𝓘(𝕜, F₀)) (T% s) (f y))
@@ -83,10 +90,10 @@ theorem IsPolarizedSection.pullback (hP : IsContMDiffDistribution I ∞ k P)
     exact hs.apply_eq_zero_of_mem hP (hfQ y v hv)
 
 omit [IsManifold J 1 N] in
-/-- **A polarized section is parallel along integral maps.** If a differentiable map `f` carries
-every tangent vector into the smooth distribution `P`, as the parametrization of a leaf of `P`
-does, then the pullback of a section polarized along `P` and differentiable at the points of the
-image of `f` is parallel for the pulled-back connection. -/
+/-- *A polarized section is parallel along integral maps.* If a differentiable map {lean}`f` carries
+every tangent vector into the smooth distribution {lean}`P`, as the parametrization of a leaf of
+{lean}`P` does, then the pullback of a section polarized along {lean}`P` and differentiable at the
+points of the image of {lean}`f` is parallel for the pulled-back connection. -/
 theorem IsPolarizedSection.pullback_eq_zero (hP : IsContMDiffDistribution I ∞ k P)
     (hs : cov.IsPolarizedSection P s)
     (hs' : ∀ y, MDifferentiableAt I (I.prod 𝓘(𝕜, F₀)) (T% s) (f y))
@@ -113,10 +120,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
 
 section Pullback
 
-/-- **Pullback of polarized sections of the exact line.** Let `P` be a smooth distribution on `M`
-and `f : N → M` a smooth map carrying the distribution `Q` into `P`. For a section `s`
-differentiable at the points of the image of `f` and polarized along `P` for `d + iθ/ℏ`, the
-pullback `s ∘ f` is polarized along `Q` for `d + i(f^* θ)/ℏ`. -/
+/-- *Pullback of polarized sections of the exact line.* Let {lean}`P` be a smooth distribution on
+{lean}`M` and $`f : N \to M` a smooth map carrying the distribution {lean}`Q` into {lean}`P`. For a
+section {lean}`s` differentiable at the points of the image of {lean}`f` and polarized along
+{lean}`P` for $`d + i\theta/\hbar`, the pullback $`s \circ f` is polarized along {lean}`Q` for
+$`d + i(f^* \theta)/\hbar`. -/
 theorem isPolarizedSection_exactPrequantumConnection_mpullback [IsManifold I 1 M]
     [IsManifold J 1 N] {θ : SmoothForm I M ℝ 1} (hP : IsContMDiffDistribution I ∞ k P)
     {f : N → M} (hf : ContMDiff J I ∞ f)
@@ -131,11 +139,12 @@ theorem isPolarizedSection_exactPrequantumConnection_mpullback [IsManifold I 1 M
 variable [IsManifold I ∞ M] [IsManifold J ∞ N] {θ : SmoothForm I M ℝ 1} {θ' : SmoothForm J N ℝ 1}
 
 variable (P Q) in
-/-- **The pullback of polarized sections** along a connection-preserving map of exact lines. Let
-`P` be a smooth distribution on `M` and `f : N → M` a smooth map with `f^* θ = θ'` carrying the
-distribution `Q` into `P`. Composition with `f` is a complex linear map from the differentiable
-sections of `d + iθ/ℏ` polarized along `P` to the differentiable sections of `d + iθ'/ℏ`
-polarized along `Q`. -/
+/-- *The pullback of polarized sections* along a connection-preserving map of exact lines. Let
+{lean}`P` be a smooth distribution on {lean}`M` and $`f : N \to M` a smooth map with
+$`f^* \theta = \theta'` carrying the distribution {lean}`Q` into {lean}`P`. Composition with
+{lean}`f` is a complex linear map from the differentiable sections of $`d + i\theta/\hbar` polarized
+along {lean}`P` to the differentiable sections of $`d + i\theta'/\hbar` polarized along {lean}`Q`.
+-/
 noncomputable def exactPrequantumPullback (hP : IsContMDiffDistribution I ∞ k P) {f : N → M}
     (hf : ContMDiff J I ∞ f) (hθ : SmoothForm.mpullback f hf θ = θ')
     (hfQ : ∀ y, ∀ v ∈ Q y, mfderiv J I f y v ∈ P (f y)) :
@@ -168,8 +177,8 @@ theorem exactPrequantumPullback_id (hP : IsContMDiffDistribution I ∞ k P)
       (fun y v hv ↦ by rwa [mfderiv_id, ContinuousLinearMap.id_apply]) s = s :=
   (rfl)
 
-/-- **Pullback of polarized sections is contravariant.** Pulling back along `g ∘ f` is pulling back
-along `g` and then along `f`. -/
+/-- *Pullback of polarized sections is contravariant.* Pulling back along $`g \circ f` is pulling
+back along {lean}`g` and then along {lean}`f`. -/
 theorem exactPrequantumPullback_comp
     {E'' H'' L : Type*} [NormedAddCommGroup E''] [NormedSpace ℝ E''] [TopologicalSpace H'']
     {K : ModelWithCorners ℝ E'' H''} [TopologicalSpace L] [ChartedSpace H'' L] [IsManifold K ∞ L]
@@ -189,11 +198,12 @@ theorem exactPrequantumPullback_comp
       exactPrequantumPullback Q R hQ hf hθ' hfR (exactPrequantumPullback P Q hP hg hθ hgQ s) :=
   (rfl)
 
-/-- **Connection-preserving diffeomorphisms identify polarized sections.** Let `ψ : N ≃ M` be a
-diffeomorphism with `ψ^* θ = θ'` which carries the smooth distribution `Q` into the smooth
-distribution `P`, and whose inverse carries `P` into `Q`. Composition with `ψ` is a complex linear
-isomorphism between the differentiable polarized sections of `d + iθ/ℏ` along `P` and those of
-`d + iθ'/ℏ` along `Q`. -/
+/-- *Connection-preserving diffeomorphisms identify polarized sections.* Let $`\psi : N \simeq M` be
+a diffeomorphism with $`\psi^* \theta = \theta'` which carries the smooth distribution {lean}`Q`
+into the smooth distribution {lean}`P`, and whose inverse carries {lean}`P` into {lean}`Q`.
+Composition with {lean}`ψ` is a complex linear isomorphism between the differentiable polarized
+sections of $`d + i\theta/\hbar` along {lean}`P` and those of $`d + i\theta'/\hbar` along {lean}`Q`.
+-/
 noncomputable def exactPrequantumPullbackEquiv {k' : ℕ} (hP : IsContMDiffDistribution I ∞ k P)
     (hQ : IsContMDiffDistribution J ∞ k' Q) (ψ : N ≃ₘ⟮J, I⟯ M)
     (hθ : SmoothForm.mpullback ψ ψ.contMDiff θ = θ')
@@ -243,10 +253,11 @@ section Transport
 
 variable [IsManifold I 1 M] {θ : SmoothForm I M ℝ 1} {γ : ℝ → M}
 
-/-- **A polarized section is parallel along curves tangent to the polarization.** Let `P` be a
-smooth distribution and `γ` a smooth curve whose velocity lies in `P`. The values of a
-section polarized along `P` for `d + iθ/ℏ` and differentiable along `γ`, at two times along `γ`,
-differ by the transport phase `exp (-i ∫ θ / ℏ)` of `γ` between them. -/
+/-- *A polarized section is parallel along curves tangent to the polarization.* Let {lean}`P` be a
+smooth distribution and {lean}`γ` a smooth curve whose velocity lies in {lean}`P`. The values of a
+section polarized along {lean}`P` for $`d + i\theta/\hbar` and differentiable along {lean}`γ`, at
+two times along {lean}`γ`, differ by the transport phase $`\exp(-i \int \theta / \hbar)` of
+{lean}`γ` between them. -/
 theorem apply_eq_exactPrequantumTransport_mul_of_isPolarizedSection
     (hP : IsContMDiffDistribution I ∞ k P)
     (hs : (exactPrequantumConnection θ ℏ).IsPolarizedSection P s)
@@ -263,9 +274,11 @@ theorem apply_eq_exactPrequantumTransport_mul_of_isPolarizedSection
     rw [Manifold.curveVelocity_apply] at hv
     exact hs.apply_eq_zero_of_mem hP hv
 
-/-- **The Bohr–Sommerfeld condition.** Let `γ` be a smooth loop tangent to the smooth distribution
-`P`. If a section polarized along `P` for `d + iθ/ℏ` and differentiable along `γ` does not vanish
-at a point of `γ`, then the holonomy of the loop is trivial. -/
+/-- *The Bohr–Sommerfeld condition.* Let {lean}`γ` be a smooth loop tangent to the smooth
+distribution {lean}`P`. If a section polarized along {lean}`P` for $`d + i\theta/\hbar` and
+differentiable along {lean}`γ` does not vanish at a point of {lean}`γ`, then the holonomy of the
+loop is trivial.
+-/
 theorem exactPrequantumTransport_eq_one_of_isPolarizedSection
     (hP : IsContMDiffDistribution I ∞ k P)
     (hs : (exactPrequantumConnection θ ℏ).IsPolarizedSection P s)
@@ -277,10 +290,10 @@ theorem exactPrequantumTransport_eq_one_of_isPolarizedSection
   rw [← hab] at h
   exact Circle.coe_eq_one.1 ((mul_eq_right₀ hsa).1 h.symm)
 
-/-- **The Bohr–Sommerfeld condition, as a period.** Let `ℏ ≠ 0` and let `γ` be a smooth loop
-tangent to the smooth distribution `P`. If a section polarized along `P` for `d + iθ/ℏ` and
-differentiable along `γ` does not vanish at a point of `γ`, then the period `∮_γ θ` lies in
-`2πℏℤ`. -/
+/-- *The Bohr–Sommerfeld condition, as a period.* Let {lean}`ℏ ≠ 0` and let {lean}`γ` be a smooth
+loop tangent to the smooth distribution {lean}`P`. If a section polarized along {lean}`P` for
+$`d + i\theta/\hbar` and differentiable along {lean}`γ` does not vanish at a point of {lean}`γ`,
+then the period $`\oint_\gamma \theta` lies in $`2\pi\hbar\mathbb{Z}`. -/
 theorem exists_pathIntegral_eq_of_isPolarizedSection (hℏ : ℏ ≠ 0)
     (hP : IsContMDiffDistribution I ∞ k P)
     (hs : (exactPrequantumConnection θ ℏ).IsPolarizedSection P s)
@@ -291,9 +304,10 @@ theorem exists_pathIntegral_eq_of_isPolarizedSection (hℏ : ℏ ≠ 0)
   (exactPrequantumTransport_eq_one_iff θ ℏ hℏ γ a b).1 <|
     exactPrequantumTransport_eq_one_of_isPolarizedSection hP hs hs' hγ hγP hab hsa
 
-/-- **Polarized sections vanish along loops with nontrivial holonomy.** Let `γ` be a smooth loop
-tangent to the smooth distribution `P` whose holonomy is not trivial. A section polarized along `P`
-for `d + iθ/ℏ` and differentiable along `γ` vanishes at every point of `γ`. -/
+/-- *Polarized sections vanish along loops with nontrivial holonomy.* Let {lean}`γ` be a smooth loop
+tangent to the smooth distribution {lean}`P` whose holonomy is not trivial. A section polarized
+along {lean}`P` for $`d + i\theta/\hbar` and differentiable along {lean}`γ` vanishes at every point
+of {lean}`γ`. -/
 theorem apply_eq_zero_of_isPolarizedSection_of_exactPrequantumTransport_ne_one
     (hP : IsContMDiffDistribution I ∞ k P)
     (hs : (exactPrequantumConnection θ ℏ).IsPolarizedSection P s)

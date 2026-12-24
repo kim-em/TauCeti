@@ -15,66 +15,74 @@ public import TauCeti.Geometry.Symplectic.Prod.Basic
 public import TauCeti.Geometry.Toric.WeightedCircle.Basic
 
 import TauCeti.RepresentationTheory.Stabilizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weighted circle action on `ℂ²` as a Hamiltonian action
+# The weighted circle action on $`\mathbb{C}^2` as a Hamiltonian action
 
-Let `a` and `b` be natural numbers. The circle acts on `ℂ²` by the weighted rotations
-`u • (z₁, z₂) = (u ^ a z₁, u ^ b z₂)` (`TauCeti.Toric.weightedRotation`), whose levels, stabilizers
-and orbit spaces are computed by hand in `TauCeti.Geometry.Toric.WeightedCircle.Basic`. This file
-places that example in the general theory of equivariant moment maps and of reduction at levels
-with finite stabilizers, where it is the basic test of an orbifold reduced space whose isotropy
-may be ineffective.
+Let $`a` and $`b` be natural numbers. The circle acts on $`\mathbb{C}^2` by the weighted rotations
+$`u \cdot (z_1, z_2) = (u^a z_1, u^b z_2)` ({name}`TauCeti.Toric.weightedRotation`), whose levels,
+stabilizers and orbit spaces are computed by hand in
+{module}`TauCeti.Geometry.Toric.WeightedCircle.Basic`. This file places that example in the general
+theory of equivariant moment maps and of reduction at levels with finite stabilizers, where it is
+the basic test of an orbifold reduced space whose isotropy may be ineffective.
 
-The action is put on the type synonym `TauCeti.Toric.WeightedPlane a b` of `ℂ × ℂ`, so that it
-does not clash with the action of the circle by scalar multiplication. With the symplectic form
-`ω = dx₁ ∧ dy₁ + dx₂ ∧ dy₂` in the coordinates `z_j = x_j + i y_j`
-(`TauCeti.Toric.WeightedPlane.symplecticForm`), the circle acts by linear symplectomorphisms.
+The action is put on the type synonym {forward_lean}`TauCeti.Toric.WeightedPlane a b` of
+$`\mathbb{C} \times \mathbb{C}`, so that it does not clash with the action of the circle by scalar
+multiplication. With the symplectic form $`\omega = dx_1 \land dy_1 + dx_2 \land dy_2` in the
+coordinates $`z_j = x_j + i y_j` ({forward}`TauCeti.Toric.WeightedPlane.symplecticForm`), the circle
+acts by linear symplectomorphisms.
 
-* **Moment map.** An element `ξ` of the Lie algebra of the circle acts by the vector field
-  `(z₁, z₂) ↦ (a ζ z₁, b ζ z₂)`, where `ζ = ι_* ξ ∈ ℂ` for the inclusion `ι : Circle → ℂ`
-  (`TauCeti.Toric.WeightedPlane.equivProd_fundamentalLinearMap_apply`). Hence, with the conventions
-  `d⟨μ, ξ⟩ = ι_(ξ_M) ω`, the action is Hamiltonian
-  (`TauCeti.Toric.WeightedPlane.hamiltonianTorusData_momentMap`) with moment map
+* *Moment map.* An element $`\xi` of the Lie algebra of the circle acts by the vector field
+  $`(z_1, z_2) \mapsto (a \zeta z_1, b \zeta z_2)`, where $`\zeta = \iota_* \xi \in \mathbb{C}` for
+  the inclusion $`\iota : \operatorname{Circle} \to \mathbb{C}`
+  ({forward}`TauCeti.Toric.WeightedPlane.equivProd_fundamentalLinearMap_apply`). Hence, with the
+  conventions $`d\langle\mu, \xi\rangle = \iota_{\xi_M} \omega`, the action is Hamiltonian
+  ({forward}`TauCeti.Toric.WeightedPlane.hamiltonianTorusData_momentMap`) with moment map
 
-  `μ(z) = -((a |z₁|² + b |z₂|²) / 2) ψ₀`
+  $`\mu(z) = -\left(\frac{a |z_1|^2 + b |z_2|^2}{2}\right) \psi_0`
 
-  (`TauCeti.Toric.WeightedPlane.momentMap`), which is therefore coadjoint-equivariant
-  (`TauCeti.Toric.WeightedPlane.isEquivariantMomentMap_momentMap`), where `ψ₀(ξ) = Im (ι_* ξ)` is
-  the functional `TauCeti.imCircleLieAlgebra`. For `a = b = 1` this is the diagonal circle action
-  whose reduced spaces are complex projective spaces.
-* **Levels.** The level of `-ε ψ₀` is the ellipsoid `E : a |z₁|² + b |z₂|² = 2 ε`
-  (`TauCeti.Toric.WeightedPlane.levelHomeomorph`), equivariantly for the coadjoint stabilizer
-  `G_c` of `c = -ε ψ₀`, which is the whole circle since the coadjoint action of a commutative group
-  is trivial.
-* **Local freeness and regularity.** For positive weights, the stabilizer of every nonzero point is
-  finite (`TauCeti.Toric.WeightedPlane.finite_stabilizer`), so every positive value `ε > 0` is a
-  regular value (`TauCeti.Toric.WeightedPlane.differential_surjective_of_apply_eq`), although the
-  action on the level need not be free.
-* **Stabilizers on the level.** The stabilizer of a point of the level in `G_c` has as many
-  elements as the stabilizer of the corresponding point of `E` in the circle
-  (`TauCeti.Toric.WeightedPlane.natCard_stabilizer_levelSubMulAction`), so it has order
-  `gcd(a, b)` off the coordinate axes, and orders `a` and `b` on the axes `z₂ = 0` and `z₁ = 0`
-  (`TauCeti.Toric.natCard_stabilizer_weightedEllipsoid_of_ne_zero` and its companions). For equal
-  weights `a = b` every point has stabilizer of order `a`
-  (`TauCeti.Toric.WeightedPlane.natCard_stabilizer_levelSubMulAction_of_eq`): for the weights
-  `(2, 2)` every stabilizer has order 2.
-* **Orbifold charts.** At every point of a positive level the finite-isotropy slice theorem for
+  ({forward}`TauCeti.Toric.WeightedPlane.momentMap`), which is therefore coadjoint-equivariant
+  ({forward}`TauCeti.Toric.WeightedPlane.isEquivariantMomentMap_momentMap`), where
+  $`\psi_0(\xi) = \operatorname{Im}(\iota_* \xi)` is the functional
+  {name}`TauCeti.imCircleLieAlgebra`. For $`a = b = 1` this is the diagonal circle action whose
+  reduced spaces are complex projective spaces.
+* *Levels.* The level of $`-\varepsilon \psi_0` is the ellipsoid
+  $`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`
+  ({forward}`TauCeti.Toric.WeightedPlane.levelHomeomorph`), equivariantly for the coadjoint
+  stabilizer $`G_c` of $`c = -\varepsilon \psi_0`, which is the whole circle since the coadjoint
+  action of a commutative group is trivial.
+* *Local freeness and regularity.* For positive weights, the stabilizer of every nonzero point is
+  finite ({forward}`TauCeti.Toric.WeightedPlane.finite_stabilizer`), so every positive value
+  $`\varepsilon > 0` is a regular value
+  ({forward}`TauCeti.Toric.WeightedPlane.differential_surjective_of_apply_eq`), although the action
+  on the level need not be free.
+* *Stabilizers on the level.* The stabilizer of a point of the level in $`G_c` has as many elements
+  as the stabilizer of the corresponding point of $`E` in the circle
+  ({forward}`TauCeti.Toric.WeightedPlane.natCard_stabilizer_levelSubMulAction`), so it has order
+  $`\gcd(a, b)` off the coordinate axes, and orders $`a` and $`b` on the axes $`z_2 = 0` and
+  $`z_1 = 0` ({name}`TauCeti.Toric.natCard_stabilizer_weightedEllipsoid_of_ne_zero` and its
+  companions). For equal weights $`a = b` every point has stabilizer of order $`a`
+  ({forward}`TauCeti.Toric.WeightedPlane.natCard_stabilizer_levelSubMulAction_of_eq`): for the
+  weights $`(2, 2)` every stabilizer has order 2.
+* *Orbifold charts.* At every point of a positive level the finite-isotropy slice theorem for
   locally free levels applies
-  (`TauCeti.Toric.WeightedPlane.exists_slice_isSymplectic_mpullback`, from
-  `TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_slice_isSymplectic_mpullback`): a slice
+  ({forward}`TauCeti.Toric.WeightedPlane.exists_slice_isSymplectic_mpullback`, from
+  {name}`TauCeti.SmoothTwoForm.IsEquivariantMomentMap.exists_slice_isSymplectic_mpullback`): a slice
   through the point maps openly to the reduced space, meets each orbit only through the finite
   stabilizer, and carries the level form as a symplectic form. All elements of the stabilizer are
   retained, including those acting trivially.
-* **The reduced space.** The orbit space of the level under `G_c` is homeomorphic to the orbit
-  space of `E` (`TauCeti.Toric.WeightedPlane.levelQuotientHomeomorph`), and so, for coprime
+* *The reduced space.* The orbit space of the level under $`G_c` is homeomorphic to the orbit space
+  of $`E` ({forward}`TauCeti.Toric.WeightedPlane.levelQuotientHomeomorph`), and so, for coprime
   positive weights, to the complex projective line through the weighted Hopf map
-  `z ↦ [z₁ ^ b : z₂ ^ a]` (`TauCeti.Toric.WeightedPlane.reducedSpaceHomeomorph`). This is the
-  topological space underlying the weighted projective line `ℙ(a, b)`.
+  $`z \mapsto [z_1^b : z_2^a]` ({forward}`TauCeti.Toric.WeightedPlane.reducedSpaceHomeomorph`). This
+  is the topological space underlying the weighted projective line $`\mathbb{P}(a, b)`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 23 (reduction by circle actions with finite stabilizers).
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (weighted projective spaces as
@@ -93,10 +101,10 @@ namespace TauCeti.Toric
 
 variable {a b : ℕ}
 
-/-- The plane `ℂ²` with the circle acting by the weighted rotations
-`u • (z₁, z₂) = (u ^ a z₁, u ^ b z₂)` (`TauCeti.Toric.weightedRotation`). It is a type synonym of
-`ℂ × ℂ`, so that this action does not clash with the action of the circle by scalar
-multiplication. -/
+/-- The plane $`\mathbb{C}^2` with the circle acting by the weighted rotations
+$`u \cdot (z_1, z_2) = (u^a z_1, u^b z_2)` ({name}`TauCeti.Toric.weightedRotation`). It is a type
+synonym of $`\mathbb{C} \times \mathbb{C}`, so that this action does not clash with the action of
+the circle by scalar multiplication. -/
 @[expose] def WeightedPlane (_a _b : ℕ) : Type := ℂ × ℂ
 
 namespace WeightedPlane
@@ -109,7 +117,7 @@ instance : FiniteDimensional ℝ (WeightedPlane a b) :=
   inferInstanceAs (FiniteDimensional ℝ (ℂ × ℂ))
 
 variable (a b) in
-/-- The identification of the weighted plane with `ℂ × ℂ`. -/
+/-- The identification of the weighted plane with $`\mathbb{C} \times \mathbb{C}`. -/
 def equivProd : WeightedPlane a b ≃L[ℝ] ℂ × ℂ := ContinuousLinearEquiv.refl ℝ (ℂ × ℂ)
 
 theorem equivProd_apply (z : WeightedPlane a b) : equivProd a b z = z :=
@@ -161,8 +169,8 @@ instance : ProperSMul Circle (WeightedPlane a b) :=
   properSMul_of_compactSpace _ _
 
 variable (a b) in
-/-- The standard symplectic form `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` of the weighted plane, in the coordinates
-`z_j = x_j + i y_j`. -/
+/-- The standard symplectic form $`dx_1 \land dy_1 + dx_2 \land dy_2` of the weighted plane, in the
+coordinates $`z_j = x_j + i y_j`. -/
 def symplecticForm : SymplecticForm (WeightedPlane a b) :=
   stdComplexSymplecticForm.prod stdComplexSymplecticForm
 
@@ -172,8 +180,8 @@ theorem symplecticForm_apply (z w : WeightedPlane a b) :
       stdComplexSymplecticForm (equivProd a b z).2 (equivProd a b w).2 :=
   (rfl)
 
-/-- **The weighted rotations are symplectic.** Each weighted rotation rotates both coordinates,
-and rotations preserve the area form of `ℂ`. -/
+/-- *The weighted rotations are symplectic.* Each weighted rotation rotates both coordinates,
+and rotations preserve the area form of $`\mathbb{C}`. -/
 theorem symplecticForm_smul (u : Circle) (z w : WeightedPlane a b) :
     symplecticForm a b (u • z) (u • w) = symplecticForm a b z w := by
   simp only [symplecticForm_apply, equivProd_smul, weightedRotation_fst, weightedRotation_snd,
@@ -181,9 +189,11 @@ theorem symplecticForm_smul (u : Circle) (z w : WeightedPlane a b) :
 
 /-! ### The moment map -/
 
-/-- **The fundamental vector fields of the weighted circle action.** An element `ξ` of the Lie
-algebra of the circle acts on the weighted plane by `(z₁, z₂) ↦ (a ζ z₁, b ζ z₂)`, where
-`ζ = ι_* ξ ∈ ℂ` is its image under the derivative at `1` of the inclusion `ι : Circle → ℂ`. -/
+/-- *The fundamental vector fields of the weighted circle action.* An element {lean}`ξ` of the Lie
+algebra of the circle acts on the weighted plane by
+$`(z_1, z_2) \mapsto (a \zeta z_1, b \zeta z_2)`, where $`\zeta = \iota_* \xi \in \mathbb{C}` is its
+image under the derivative at $`1` of the inclusion $`\iota : \operatorname{Circle} \to \mathbb{C}`.
+-/
 theorem equivProd_fundamentalLinearMap_apply (ξ : GroupLieAlgebra (𝓡 1) Circle)
     (z : WeightedPlane a b) :
     equivProd a b (fundamentalLinearMap (𝓡 1) Circle (WeightedPlane a b) ξ z) =
@@ -213,9 +223,9 @@ theorem equivProd_fundamentalLinearMap_apply (ξ : GroupLieAlgebra (𝓡 1) Circ
   ext <;> simp <;> ring
 
 variable (a b) in
-/-- The moment map `z ↦ -((a |z₁|² + b |z₂|²) / 2) ψ₀` of the weighted circle action, where
-`ψ₀(ξ) = Im (ι_* ξ)` is the functional `TauCeti.imCircleLieAlgebra` on the Lie algebra of the
-circle. -/
+/-- The moment map $`z \mapsto -\left(\frac{a |z_1|^2 + b |z_2|^2}{2}\right) \psi_0` of the weighted
+circle action, where $`\psi_0(\xi) = \operatorname{Im}(\iota_* \xi)` is the functional
+{name}`TauCeti.imCircleLieAlgebra` on the Lie algebra of the circle. -/
 def momentMap (z : WeightedPlane a b) : Module.Dual ℝ (GroupLieAlgebra (𝓡 1) Circle) :=
   (-((a * ‖(equivProd a b z).1‖ ^ 2 + b * ‖(equivProd a b z).2‖ ^ 2) / 2)) • imCircleLieAlgebra
 
@@ -225,9 +235,9 @@ theorem momentMap_apply (z : WeightedPlane a b) :
         imCircleLieAlgebra :=
   (rfl)
 
-/-- **The moment map of the weighted circle action.** The quadratic moment map
-`μ(z)(ξ) = ½ ω(ξ_V z, z)` of the weighted circle action is
-`z ↦ -((a |z₁|² + b |z₂|²) / 2) ψ₀`. -/
+/-- *The moment map of the weighted circle action.* The quadratic moment map
+$`\mu(z)(\xi) = \frac{1}{2} \omega(\xi_V z, z)` of the weighted circle action is
+$`z \mapsto -\left(\frac{a |z_1|^2 + b |z_2|^2}{2}\right) \psi_0`. -/
 theorem linearActionMomentMap_eq_momentMap :
     (symplecticForm a b).linearActionMomentMap (𝓡 1) Circle = momentMap a b := by
   ext z ξ
@@ -242,9 +252,9 @@ theorem linearActionMomentMap_eq_momentMap :
   simp only [mul_im, natCast_re, natCast_im, zero_mul, add_zero]
   ring
 
-/-- **The weighted circle action is Hamiltonian.** The circle acting on the weighted plane by the
-weighted rotations is a Hamiltonian circle action for `ω = dx₁ ∧ dy₁ + dx₂ ∧ dy₂`, with moment map
-`z ↦ -((a |z₁|² + b |z₂|²) / 2) ψ₀`. -/
+/-- *The weighted circle action is Hamiltonian.* The circle acting on the weighted plane by the
+weighted rotations is a Hamiltonian circle action for $`\omega = dx_1 \land dy_1 + dx_2 \land dy_2`,
+with moment map $`z \mapsto -\left(\frac{a |z_1|^2 + b |z_2|^2}{2}\right) \psi_0`. -/
 theorem hamiltonianTorusData_momentMap :
     (symplecticForm a b).constSmooth.HamiltonianTorusData (momentMap a b) := by
   rw [← linearActionMomentMap_eq_momentMap]
@@ -253,22 +263,22 @@ theorem hamiltonianTorusData_momentMap :
 
 variable (a b) in
 /-- The moment map of the weighted circle action is a coadjoint-equivariant group-level moment map
-of `ω = dx₁ ∧ dy₁ + dx₂ ∧ dy₂`. -/
+of $`\omega = dx_1 \land dy_1 + dx_2 \land dy_2`. -/
 theorem isEquivariantMomentMap_momentMap :
     (symplecticForm a b).constSmooth.IsEquivariantMomentMap (momentMap a b) :=
   hamiltonianTorusData_momentMap.toIsEquivariantMomentMap
 
 /-! ### Stabilizers and levels -/
 
-/-- **The stabilizer of a point of the weighted plane.** The circle element `u` fixes `z` exactly
-when `u ^ a = 1` in case `z₁ ≠ 0`, and `u ^ b = 1` in case `z₂ ≠ 0`. -/
+/-- *The stabilizer of a point of the weighted plane.* The circle element {lean}`u` fixes {lean}`z`
+exactly when $`u^a = 1` in case $`z_1 \ne 0`, and $`u^b = 1` in case $`z_2 \ne 0`. -/
 theorem mem_stabilizer_iff {z : WeightedPlane a b} {u : Circle} :
     u ∈ MulAction.stabilizer Circle z ↔
       ((equivProd a b z).1 ≠ 0 → u ^ a = 1) ∧ ((equivProd a b z).2 ≠ 0 → u ^ b = 1) := by
   rw [MulAction.mem_stabilizer_iff, ← (equivProd a b).injective.eq_iff, equivProd_smul,
     weightedRotation_eq_self_iff]
 
-/-- **The stabilizers on the weighted plane are those on the ellipsoid.** A point of the weighted
+/-- *The stabilizers on the weighted plane are those on the ellipsoid.* A point of the weighted
 plane has the same stabilizer in the circle as the corresponding point of the ellipsoid. -/
 theorem stabilizer_eq_stabilizer_weightedEllipsoid {ε : ℝ} {z : WeightedPlane a b}
     (hz : equivProd a b z ∈ weightedEllipsoid a b ε) :
@@ -277,7 +287,7 @@ theorem stabilizer_eq_stabilizer_weightedEllipsoid {ε : ℝ} {z : WeightedPlane
   ext u
   rw [mem_stabilizer_iff, mem_stabilizer_weightedEllipsoid_iff]
 
-/-- **Nonzero points have finite stabilizers** for positive weights: the weighted circle action is
+/-- *Nonzero points have finite stabilizers* for positive weights: the weighted circle action is
 locally free away from the origin. -/
 theorem finite_stabilizer (ha : 0 < a) (hb : 0 < b) {z : WeightedPlane a b} (hz : z ≠ 0) :
     Finite (MulAction.stabilizer Circle z) := by
@@ -299,13 +309,13 @@ theorem finite_stabilizer (ha : 0 < a) (hb : 0 < b) {z : WeightedPlane a b} (hz 
   rw [stabilizer_eq_stabilizer_weightedEllipsoid hz']
   exact finite_stabilizer_weightedEllipsoid ha hb hε ⟨_, hz'⟩
 
-/-- **Nonzero points have discrete stabilizers** for positive weights. -/
+/-- *Nonzero points have discrete stabilizers* for positive weights. -/
 theorem discreteTopology_stabilizer (ha : 0 < a) (hb : 0 < b) {z : WeightedPlane a b}
     (hz : z ≠ 0) : DiscreteTopology (MulAction.stabilizer Circle z) :=
   have := finite_stabilizer ha hb hz
   inferInstance
 
-/-- **Nonzero points are regular points of the moment map** for positive weights. -/
+/-- *Nonzero points are regular points of the moment map* for positive weights. -/
 theorem differential_surjective_of_ne_zero (ha : 0 < a) (hb : 0 < b) {z : WeightedPlane a b}
     (hz : z ≠ 0) : Surjective ((isEquivariantMomentMap_momentMap a b).differential z) :=
   ((isEquivariantMomentMap_momentMap a b).toIsMomentMap
@@ -317,8 +327,8 @@ section Level
 
 variable {ε : ℝ}
 
-/-- **The levels are ellipsoids.** A point lies on the level of `-ε ψ₀` exactly when it lies on the
-ellipsoid `a |z₁|² + b |z₂|² = 2 ε`. -/
+/-- *The levels are ellipsoids.* A point lies on the level of $`-\varepsilon \psi_0` exactly when it
+lies on the ellipsoid $`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`. -/
 theorem mem_levelSubMulAction_iff {z : WeightedPlane a b} :
     z ∈ (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra) ↔
       equivProd a b z ∈ weightedEllipsoid a b ε := by
@@ -330,8 +340,8 @@ theorem mem_levelSubMulAction_iff {z : WeightedPlane a b} :
   · rw [hz]
     ring_nf
 
-/-- **Points of a positive level are nonzero**: for `ε > 0` the origin does not lie on the level
-of `-ε ψ₀`. -/
+/-- *Points of a positive level are nonzero*: for $`\varepsilon > 0` the origin does not lie on the
+level of $`-\varepsilon \psi_0`. -/
 theorem ne_zero_of_mem_levelSubMulAction (hε : 0 < ε)
     (x : (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra)) :
     (x : WeightedPlane a b) ≠ 0 := fun h₀ ↦ by
@@ -340,8 +350,8 @@ theorem ne_zero_of_mem_levelSubMulAction (hε : 0 < ε)
   norm_num at this
   linarith
 
-/-- **The positive values are regular values** for positive weights: for `ε > 0` the differential
-of the moment map is onto at every point of the level of `-ε ψ₀`. -/
+/-- *The positive values are regular values* for positive weights: for $`\varepsilon > 0` the
+differential of the moment map is onto at every point of the level of $`-\varepsilon \psi_0`. -/
 theorem differential_surjective_of_apply_eq (ha : 0 < a) (hb : 0 < b) (hε : 0 < ε) :
     ∀ z, momentMap a b z = (-ε) • imCircleLieAlgebra →
       Surjective ((isEquivariantMomentMap_momentMap a b).differential z) :=
@@ -349,7 +359,8 @@ theorem differential_surjective_of_apply_eq (ha : 0 < a) (hb : 0 < b) (hε : 0 <
     ⟨z, (isEquivariantMomentMap_momentMap a b).mem_levelSubMulAction.2 hz⟩)
 
 variable (a b ε) in
-/-- The level of `-ε ψ₀` is the ellipsoid `a |z₁|² + b |z₂|² = 2 ε`. -/
+/-- The level of $`-\varepsilon \psi_0` is the ellipsoid $`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`.
+-/
 def levelHomeomorph :
     (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra) ≃ₜ
       weightedEllipsoid a b ε :=
@@ -377,8 +388,8 @@ theorem levelHomeomorph_smul
     rw [coe_levelHomeomorph_apply, SubMulAction.val_smul, Subgroup.smul_def, equivProd_smul,
       coe_smul_weightedEllipsoid, coe_levelHomeomorph_apply]
 
-/-- **The stabilizers on a level are those on the ellipsoid.** The stabilizer of a point of the
-level in the coadjoint stabilizer of `-ε ψ₀` has as many elements as the stabilizer of the
+/-- *The stabilizers on a level are those on the ellipsoid.* The stabilizer of a point of the level
+in the coadjoint stabilizer of $`-\varepsilon \psi_0` has as many elements as the stabilizer of the
 corresponding point of the ellipsoid in the circle. -/
 theorem natCard_stabilizer_levelSubMulAction
     (x : (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra)) :
@@ -395,10 +406,10 @@ theorem natCard_stabilizer_levelSubMulAction
   rw [(isEquivariantMomentMap_momentMap a b).stabilizer_levelSubMulAction x,
     Nat.card_congr (Subgroup.subgroupOfEquivOfLe hle).toEquiv, heq]
 
-/-- **Equal weights give ineffective isotropy.** For equal weights `a = b` and `ε > 0`,
-every point of the level of `-ε ψ₀` has a stabilizer of order `a` in the coadjoint stabilizer, so
-the isotropy is nontrivial at every point once `a ≥ 2`. For `a = b = 2` every stabilizer has
-order 2. -/
+/-- *Equal weights give ineffective isotropy.* For equal weights $`a = b` and $`\varepsilon > 0`,
+every point of the level of $`-\varepsilon \psi_0` has a stabilizer of order {lean}`a` in the
+coadjoint stabilizer, so the isotropy is nontrivial at every point once $`a \ge 2`. For $`a = b = 2`
+every stabilizer has order 2. -/
 theorem natCard_stabilizer_levelSubMulAction_of_eq (hab : a = b) (hε : 0 < ε)
     (x : (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra)) :
     Nat.card (MulAction.stabilizer
@@ -421,9 +432,9 @@ theorem natCard_stabilizer_levelSubMulAction_of_eq (hab : a = b) (hε : 0 < ε)
         Nat.gcd_self]
 
 variable (a b ε) in
-/-- **The reduced space is the orbit space of the ellipsoid.** The orbit space of the level of
-`-ε ψ₀` under its coadjoint stabilizer is homeomorphic to the orbit space of the ellipsoid
-`a |z₁|² + b |z₂|² = 2 ε` under the weighted circle action. -/
+/-- *The reduced space is the orbit space of the ellipsoid.* The orbit space of the level of
+$`-\varepsilon \psi_0` under its coadjoint stabilizer is homeomorphic to the orbit space of the
+ellipsoid $`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon` under the weighted circle action. -/
 def levelQuotientHomeomorph :
     MulAction.orbitRel.Quotient
         ((Lie.coadjointRepresentation ℝ (𝓡 1) Circle).stabilizer ((-ε) • imCircleLieAlgebra))
@@ -443,11 +454,12 @@ theorem levelQuotientHomeomorph_mk
     levelQuotientHomeomorph a b ε (Quotient.mk _ x) = Quotient.mk _ (levelHomeomorph a b ε x) :=
   (rfl)
 
-/-- **The weighted reduced space is a sphere.** For coprime positive weights and `ε > 0`, the
-orbit space of the level of `-ε ψ₀` under its coadjoint stabilizer is homeomorphic to the complex
-projective line, through the weighted Hopf map `z ↦ [z₁ ^ b : z₂ ^ a]`. It is the underlying space
-of the weighted projective line: the points over `[1 : 0]` and `[0 : 1]` have stabilizers of
-orders `a` and `b`, which this homeomorphism does not record. -/
+/-- *The weighted reduced space is a sphere.* For coprime positive weights and $`\varepsilon > 0`,
+the orbit space of the level of $`-\varepsilon \psi_0` under its coadjoint stabilizer is
+homeomorphic to the complex projective line, through the weighted Hopf map
+$`z \mapsto [z_1^b : z_2^a]`. It is the underlying space of the weighted projective line: the points
+over $`[1 : 0]` and $`[0 : 1]` have stabilizers of orders {lean}`a` and {lean}`b`, which this
+homeomorphism does not record. -/
 def reducedSpaceHomeomorph (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) (hε : 0 < ε) :
     MulAction.orbitRel.Quotient
         ((Lie.coadjointRepresentation ℝ (𝓡 1) Circle).stabilizer ((-ε) • imCircleLieAlgebra))
@@ -463,13 +475,14 @@ theorem reducedSpaceHomeomorph_mk (ha : 0 < a) (hb : 0 < b) (hab : a.Coprime b) 
   rw [reducedSpaceHomeomorph, Homeomorph.trans_apply, levelQuotientHomeomorph_mk,
     weightedOrbitHomeomorph_mk]
 
-/-- **Orbifold charts of the weighted reduced space.** For positive weights and `ε > 0`, every
-point `x` of the level of `-ε ψ₀` has a finite stabilizer `K` in the coadjoint stabilizer `G_c`
-and a slice `s : V → μ⁻¹(-ε ψ₀)` through `x`, defined on an open neighbourhood `U` of `0`, such
-that `v ↦ [s v]` is an open map of `U` into the reduced space, two points of `U` lie in one orbit
-only through elements of `K`, and the level form pulls back along `s` to a symplectic form on `U`.
-Every element of `K` is retained, including any acting trivially; for equal weights every such
-`K` has order `a` (`TauCeti.Toric.WeightedPlane.natCard_stabilizer_levelSubMulAction_of_eq`). -/
+/-- *Orbifold charts of the weighted reduced space.* For positive weights and $`\varepsilon > 0`,
+every point {lean}`x` of the level of $`-\varepsilon \psi_0` has a finite stabilizer $`K` in the
+coadjoint stabilizer $`G_c` and a slice $`s : V \to \mu^{-1}(-\varepsilon \psi_0)` through
+{lean}`x`, defined on an open neighbourhood $`U` of $`0`, such that $`v \mapsto [s v]` is an open
+map of $`U` into the reduced space, two points of $`U` lie in one orbit only through elements of
+$`K`, and the level form pulls back along $`s` to a symplectic form on $`U`. Every element of $`K`
+is retained, including any acting trivially; for equal weights every such $`K` has order {lean}`a`
+({name}`TauCeti.Toric.WeightedPlane.natCard_stabilizer_levelSubMulAction_of_eq`). -/
 theorem exists_slice_isSymplectic_mpullback (ha : 0 < a) (hb : 0 < b) (hε : 0 < ε) {n : ℕ}
     (hn : Module.finrank ℝ (WeightedPlane a b) -
       Module.finrank ℝ (GroupLieAlgebra (𝓡 1) Circle) = n)

@@ -17,85 +17,97 @@ import TauCeti.Geometry.Manifold.SmoothEmbedding.Basic
 import TauCeti.Geometry.Manifold.Submersion.Basic
 import TauCeti.Geometry.Manifold.Submersion.LocalDiffeomorph
 import TauCeti.Topology.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Delzant quotient is a smooth manifold
 
-Let `i : N →+ V` be an integral lattice and `(u, c)` the facet presentation of a Delzant polytope
-`Δ`. Delzant's construction realizes `Δ` as the moment polytope of the quotient
-`M_Δ = Z / N_Δ` (`TauCeti.Toric.DelzantQuotient i u c`) of the zero level `Z ⊆ ℂ^ι` of the moment
-map of the kernel torus `N_Δ ⊆ (ℝ / 2πℤ)^ι`. This file makes `M_Δ` a smooth manifold for which the
-projection `Z → M_Δ` is a smooth submersion, by the quotient manifold theorem for free proper
-actions of Lie groups.
+Let $`i`, an additive homomorphism from $`N` to $`V`, be an integral lattice and $`(u, c)` the facet
+presentation of a Delzant polytope $`\Delta`. Delzant's construction realizes $`\Delta` as the
+moment polytope of the quotient $`M_{\Delta} = Z / N_{\Delta}`
+({name}`TauCeti.Toric.DelzantQuotient` applied to $`i`, $`u` and $`c`) of the zero level
+$`Z \subseteq \mathbb{C}^{\iota}` of the moment map of the kernel torus
+$`N_{\Delta} \subseteq (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`. This file makes $`M_{\Delta}` a
+smooth manifold for which the projection $`Z \to M_{\Delta}` is a smooth submersion, by
+the quotient manifold theorem for free proper actions of Lie groups.
 
-* **The kernel torus is a Lie group.** The torus `(ℝ / 2πℤ)^ι` is a Lie group, a finite product
-  of circles. For an integral lattice the kernel torus is a closed subgroup
-  (`TauCeti.Toric.isClosed_kernelTorus`), so the closed-subgroup theorem makes it an embedded Lie
-  subgroup (`TauCeti.Toric.kernelTorusData`), modelled on its Lie algebra. Lie groups are
-  multiplicative in the quotient manifold theorem, so the kernel torus is taken in the
-  multiplicative copy of `(ℝ / 2πℤ)^ι` (`TauCeti.Toric.kernelTorus`).
-* **Its action on the level is smooth, free and proper.** The level `Z` is a smooth manifold by
-  the implicit function theorem (`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`). The rotation
-  action of `(ℝ / 2πℤ)^ι` on `ℂ^ι` is smooth (`TauCeti.contMDiff_torusRotation`) and preserves
-  `Z`, so the torus acts smoothly on `Z`
-  (`TauCeti.Toric.IsDelzant.contMDiffVAdd_delzantLevel`), and so does the kernel torus
-  (`TauCeti.Toric.IsDelzant.contMDiffSMul_kernelTorus`). It acts freely because the normals at
-  each vertex of `Δ` form a lattice basis (`TauCeti.Toric.IsDelzant.isCancelSMul_kernelTorus`),
-  and properly because it is compact.
-* **The quotient.** The orbit space of this action is the Delzant quotient, up to the
-  homeomorphism `TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient` comparing the orbit
-  relations of the additive and the multiplicative actions. The slice charts of the quotient
-  manifold theorem, pulled back along it, are the atlas
-  `TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. For it, `M_Δ` is a smooth manifold
-  (`TauCeti.Toric.IsDelzant.isManifold_delzantQuotient`) and the projection `Z → M_Δ` is a smooth
-  submersion (`TauCeti.Toric.IsDelzant.isSubmersion_delzantQuotientMk`), intertwining the actions
-  of the torus, which therefore acts smoothly on `M_Δ`
-  (`TauCeti.Toric.IsDelzant.contMDiffVAdd_delzantQuotient`). Its vertical tangent
-  vectors are exactly the directions of the orbits of the kernel torus
-  (`TauCeti.Toric.IsDelzant.ker_mfderiv_delzantQuotientMk`). The reduced moment map
-  `μ_Δ : M_Δ → V*` is smooth (`TauCeti.Toric.IsDelzant.contMDiff_reducedMomentMap`), because its
-  composite with the projection is the smooth function `z ↦ μ(z) ∘ s` on the level, where `μ` is
-  the moment map of the torus `(ℝ / 2πℤ)^ι` and `s` is a right inverse of `β_ℝ : ℝ^ι → V`.
-* **The vertical tangent vectors in `ℂ^ι`.** Read in `ℂ^ι`, the orbit directions of the kernel
-  torus at `x` are the generators `t_M(x)` of the rotations `z_j ↦ exp(-i s t_j) z_j` for `t` in
-  `𝔫 = ker β_ℝ` (`TauCeti.Toric.kernelTorusOrbitTangent`). The fundamental vector fields of the
-  kernel torus are such generators (`TauCeti.Toric.mfderiv_coe_fundamentalVectorField_mem`): a
-  chart of the torus lifts the kernel torus near the identity to angles `t` with
-  `β_ℝ t ∈ 2π i(N)`, and as this lattice is discrete, `β_ℝ t` is constant along the lift, so every
-  tangent vector of the kernel torus at the identity lies in `𝔫`
-  (`TauCeti.Toric.IsIntegralLattice.mfderiv_toAdd_coe_kernelTorus_mem`; its coordinates are the
-  angle velocities `TauCeti.Toric.facetAngleVelocity`), and every element `t` of
-  `𝔫` is such a tangent vector, the velocity of the one-parameter subgroup
-  `s ↦ [s t]` (`TauCeti.Toric.IsIntegralLattice.exists_mfderiv_toAdd_coe_kernelTorus_eq`).
-  Hence the orbit directions, and so the vertical vectors, are exactly those carried into `𝔫 · x`
-  (`TauCeti.Toric.orbitTangent_fundamental_kernelTorus`,
-  `TauCeti.Toric.IsDelzant.ker_mfderiv_delzantQuotientMk_eq_comap`), and every generator `t_M(x)`
-  is the image of a vertical vector
-  (`TauCeti.Toric.IsDelzant.exists_mfderiv_delzantQuotientMk_eq_zero`).
+* *The kernel torus is a Lie group.* The torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` is a Lie
+  group, a finite product of circles. For an integral lattice the kernel torus is a closed subgroup
+  ({forward}`TauCeti.Toric.isClosed_kernelTorus`), so the closed-subgroup theorem makes it an
+  embedded Lie subgroup ({forward}`TauCeti.Toric.kernelTorusData`), modelled on its Lie algebra. Lie
+  groups are multiplicative in the quotient manifold theorem, so the kernel torus is taken in the
+  multiplicative copy of $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`
+  ({forward}`TauCeti.Toric.kernelTorus`).
+* *Its action on the level is smooth, free and proper.* The level $`Z` is a smooth manifold by the
+  implicit function theorem ({name}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`). The rotation
+  action of $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` on $`\mathbb{C}^{\iota}` is smooth
+  ({name}`TauCeti.contMDiff_torusRotation`) and preserves $`Z`, so the torus acts smoothly on $`Z`
+  ({forward}`TauCeti.Toric.IsDelzant.contMDiffVAdd_delzantLevel`), and so does the kernel torus
+  ({forward}`TauCeti.Toric.IsDelzant.contMDiffSMul_kernelTorus`). It acts freely because the normals
+  at each vertex of $`\Delta` form a lattice basis
+  ({forward}`TauCeti.Toric.IsDelzant.isCancelSMul_kernelTorus`), and properly because it is compact.
+* *The quotient.* The orbit space of this action is the Delzant quotient, up to the homeomorphism
+  {forward}`TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient` comparing the orbit relations
+  of the additive and the multiplicative actions. The slice charts of the quotient manifold theorem,
+  pulled back along it, are the atlas
+  {forward}`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. For it, $`M_{\Delta}` is a smooth
+  manifold ({forward}`TauCeti.Toric.IsDelzant.isManifold_delzantQuotient`) and the projection
+  $`Z \to M_{\Delta}` is a smooth submersion
+  ({forward}`TauCeti.Toric.IsDelzant.isSubmersion_delzantQuotientMk`), intertwining the actions of
+  the torus, which therefore acts smoothly on $`M_{\Delta}`
+  ({forward}`TauCeti.Toric.IsDelzant.contMDiffVAdd_delzantQuotient`). Its vertical tangent vectors
+  are exactly the directions of the orbits of the kernel torus
+  ({forward}`TauCeti.Toric.IsDelzant.ker_mfderiv_delzantQuotientMk`). The reduced moment map
+  $`\mu_{\Delta} : M_{\Delta} \to V^*` is smooth
+  ({forward}`TauCeti.Toric.IsDelzant.contMDiff_reducedMomentMap`), because its composite with the
+  projection is the smooth function $`z \mapsto \mu(z) \circ s` on the level, where $`\mu` is the
+  moment map of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` and $`s` is a right inverse of
+  $`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`.
+* *The vertical tangent vectors in $`\mathbb{C}^{\iota}`.* Read in $`\mathbb{C}^{\iota}`, the orbit
+  directions of the kernel torus at $`x` are the generators $`t_M(x)` of the rotations
+  $`z_j \mapsto \exp(-i s t_j) z_j` for $`t` in $`\mathfrak{n} = \ker \beta_{\mathbb{R}}`
+  ({forward}`TauCeti.Toric.kernelTorusOrbitTangent`). The fundamental vector fields of the kernel
+  torus are such generators ({forward}`TauCeti.Toric.mfderiv_coe_fundamentalVectorField_mem`): a
+  chart of the torus lifts the kernel torus near the identity to angles $`t` with
+  $`\beta_{\mathbb{R}} t \in 2\pi i(N)`, and as this lattice is discrete, $`\beta_{\mathbb{R}} t` is
+  constant along the lift, so every tangent vector of the kernel torus at the identity lies in
+  $`\mathfrak{n}` ({forward}`TauCeti.Toric.IsIntegralLattice.mfderiv_toAdd_coe_kernelTorus_mem`; its
+  coordinates are the angle velocities {forward}`TauCeti.Toric.facetAngleVelocity`), and every
+  element $`t` of $`\mathfrak{n}` is such a tangent vector, the velocity of the one-parameter
+  subgroup $`s \mapsto [s t]`
+  ({forward}`TauCeti.Toric.IsIntegralLattice.exists_mfderiv_toAdd_coe_kernelTorus_eq`). Hence the
+  orbit directions, and so the vertical vectors, are exactly those carried into
+  $`\mathfrak{n} \cdot x` ({forward}`TauCeti.Toric.orbitTangent_fundamental_kernelTorus`,
+  {forward}`TauCeti.Toric.IsDelzant.ker_mfderiv_delzantQuotientMk_eq_comap`), and every generator
+  $`t_M(x)` is the image of a vertical vector
+  ({forward}`TauCeti.Toric.IsDelzant.exists_mfderiv_delzantQuotientMk_eq_zero`).
 
 The smoothness of the action of the kernel torus on the level, and the description of its
-fundamental vector fields, use only that the presentation is *simple*, with linearly independent
-active normals at every point of `Δ` and real normals spanning `V`; they are proved in that
-generality (`TauCeti.Toric.contMDiffSMul_kernelTorus`,
-`TauCeti.Toric.mfderiv_coe_fundamentalVectorField`), which covers the labeled polytopes of
-Lerman–Tolman, whose kernel tori act only locally freely. In that generality the orbit tangent
-space at `x` consists exactly of the tangent vectors carried into `𝔫 · x`
-(`TauCeti.Toric.orbitTangent_fundamental_kernelTorus`), and the isotropy algebra at every point of
-the level is trivial (`TauCeti.Toric.isotropy_fundamental_kernelTorus_eq_bot`).
+fundamental vector fields, use only that the presentation is _simple_, with linearly independent
+active normals at every point of $`\Delta` and real normals spanning $`V`; they are proved in that
+generality ({forward}`TauCeti.Toric.contMDiffSMul_kernelTorus`,
+{forward}`TauCeti.Toric.mfderiv_coe_fundamentalVectorField`), which covers the labeled polytopes of
+Lerman–Tolman, whose kernel tori act only locally freely. In that generality the orbit tangent space
+at $`x` consists exactly of the tangent vectors carried into $`\mathfrak{n} \cdot x`
+({forward}`TauCeti.Toric.orbitTangent_fundamental_kernelTorus`), and the isotropy algebra at every
+point of the level is trivial ({forward}`TauCeti.Toric.isotropy_fundamental_kernelTorus_eq_bot`).
 
-The atlas is modelled on `ℝ^(d + n - k)`, where `d` is the number of facets, `n = dim V` and `k`
-is the dimension of the Lie algebra of the kernel torus. The inclusion carries the vertical tangent
-space at `x` isomorphically onto `𝔫 · x`, of dimension `dim 𝔫 = d - n`
-(`TauCeti.Toric.IsDelzant.finrank_kernelTorusOrbitTangent`), so `M_Δ` has dimension
-`(d + n) - (d - n) = 2n` (`TauCeti.Toric.IsDelzant.finrank_delzantQuotientModelSpace`).
+The atlas is modelled on $`\mathbb{R}^{d + n - k}`, where $`d` is the number of facets,
+$`n = \dim V` and $`k` is the dimension of the Lie algebra of the kernel torus. The inclusion
+carries the vertical tangent space at $`x` isomorphically onto $`\mathfrak{n} \cdot x`, of dimension
+$`\dim \mathfrak{n} = d - n` ({forward}`TauCeti.Toric.IsDelzant.finrank_kernelTorusOrbitTangent`),
+so $`M_{\Delta}` has dimension $`(d + n) - (d - n) = 2n`
+({forward}`TauCeti.Toric.IsDelzant.finrank_delzantQuotientModelSpace`).
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 29.
-* J. M. Lee, *Introduction to Smooth Manifolds*, 2nd ed., Springer, 2013, Theorem 21.10 (the
+* J. M. Lee, _Introduction to Smooth Manifolds_, 2nd ed., Springer, 2013, Theorem 21.10 (the
   quotient manifold theorem).
 -/
 
@@ -118,18 +130,21 @@ variable {ι N V : Type*} [Fintype ι] [AddCommGroup N] [NormedAddCommGroup V] [
 /-! ### The kernel torus as a Lie group -/
 
 variable (i u) in
-/-- The kernel torus `N_Δ = ker (facetTorusHom i u (2π))`, as a subgroup of the multiplicative copy
-of the torus `(ℝ / 2πℤ)^ι`, so that it can act as a Lie group. -/
+/-- The kernel torus $`N_{\Delta} = \ker(\operatorname{facetTorusHom}(i, u, 2\pi))`, as a subgroup
+of the multiplicative copy of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, so that it can act
+as a Lie group. -/
 abbrev kernelTorus : Subgroup (Multiplicative (ι → AddCircle (2 * π))) :=
   AddSubgroup.toSubgroup (facetTorusHom i u (2 * π)).ker
 
-/-- An element of the multiplicative copy of `(ℝ / 2πℤ)^ι` lies in the kernel torus exactly when
-its angles lie in the kernel of `facetTorusHom i u (2π)`. -/
+/-- An element of the multiplicative copy of $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` lies in the
+kernel torus exactly when its angles lie in the kernel of
+$`\operatorname{facetTorusHom}(i, u, 2\pi)`. -/
 theorem mem_kernelTorus {θ : Multiplicative (ι → AddCircle (2 * π))} :
     θ ∈ kernelTorus i u ↔ θ.toAdd ∈ (facetTorusHom i u (2 * π)).ker :=
   Multiplicative.mem_toSubgroup _ _
 
-/-- For an integral lattice the kernel torus is a closed subgroup of `(ℝ / 2πℤ)^ι`. -/
+/-- For an integral lattice the kernel torus is a closed subgroup of
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`. -/
 theorem isClosed_kernelTorus (hi : IsIntegralLattice i) :
     IsClosed (kernelTorus i u : Set (Multiplicative (ι → AddCircle (2 * π)))) := by
   have h : (kernelTorus i u : Set (Multiplicative (ι → AddCircle (2 * π)))) =
@@ -142,7 +157,7 @@ theorem isClosed_kernelTorus (hi : IsIntegralLattice i) :
 
 variable (i u) in
 /-- The Lie algebra of the kernel torus, the model space of its Lie group structure
-`TauCeti.Toric.kernelTorusData`. -/
+{forward}`TauCeti.Toric.kernelTorusData`. -/
 abbrev kernelTorusLieAlgebra :
     Submodule ℝ (LeftInvariantDerivation (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
       (Multiplicative (ι → AddCircle (2 * π)))) :=
@@ -150,9 +165,9 @@ abbrev kernelTorusLieAlgebra :
     (kernelTorus i u)).toSubmodule
 
 variable (i u) in
-/-- **The kernel torus is a Lie group.** For an integral lattice, the embedded Lie subgroup
-structure of the closed subgroup `N_Δ` of `(ℝ / 2πℤ)^ι` given by the closed-subgroup theorem,
-modelled on its Lie algebra. -/
+/-- *The kernel torus is a Lie group.* For an integral lattice, the embedded Lie subgroup structure
+of the closed subgroup $`N_{\Delta}` of $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` given by the
+closed-subgroup theorem, modelled on its Lie algebra. -/
 def kernelTorusData (hi : IsIntegralLattice i) :
     EmbeddedLieSubgroupData (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) (kernelTorus i u)
       (kernelTorusLieAlgebra i u) :=
@@ -160,7 +175,8 @@ def kernelTorusData (hi : IsIntegralLattice i) :
 
 variable (u) in
 /-- For an integral lattice, the inclusion of the kernel torus, with its Lie group structure
-`TauCeti.Toric.kernelTorusData`, into the torus `(ℝ / 2πℤ)^ι` is smooth. -/
+{name}`TauCeti.Toric.kernelTorusData`, into the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` is
+smooth. -/
 theorem contMDiff_toAdd_coe_kernelTorus (hi : IsIntegralLattice i) :
     letI := (kernelTorusData i u hi).chartedSpace
     ContMDiff 𝓘(ℝ, kernelTorusLieAlgebra i u) (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) ∞
@@ -168,11 +184,12 @@ theorem contMDiff_toAdd_coe_kernelTorus (hi : IsIntegralLattice i) :
   letI := (kernelTorusData i u hi).chartedSpace
   Multiplicative.contMDiff_toAdd.comp (kernelTorusData i u hi).contMDiff_subtypeVal
 
-/-- **The Lie algebra of the kernel torus lies in `𝔫`.** Read in the angle coordinates `ℝ^ι` of
-the torus `(ℝ / 2πℤ)^ι`, every tangent vector at the identity of the kernel torus `N_Δ`, with its
-Lie group structure as a closed subgroup, lies in `𝔫 = ker β_ℝ`. Near the identity, a chart of the
-torus lifts `N_Δ` to angles `t` with `β_ℝ t ∈ 2π i(N)`, and since the lattice is discrete, `β_ℝ t`
-is constant along this lift. -/
+/-- *The Lie algebra of the kernel torus lies in $`\mathfrak{n}`.* Read in the angle coordinates
+$`\mathbb{R}^{\iota}` of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, every tangent vector at
+the identity of the kernel torus $`N_{\Delta}`, with its Lie group structure as a closed subgroup,
+lies in $`\mathfrak{n} = \ker \beta_{\mathbb{R}}`. Near the identity, a chart of the torus lifts
+$`N_{\Delta}` to angles $`t` with $`\beta_{\mathbb{R}} t \in 2\pi i(N)`, and since the lattice is
+discrete, $`\beta_{\mathbb{R}} t` is constant along this lift. -/
 theorem IsIntegralLattice.mfderiv_toAdd_coe_kernelTorus_mem (hi : IsIntegralLattice i)
     (ξ : kernelTorusLieAlgebra i u) :
     letI := (kernelTorusData i u hi).chartedSpace
@@ -229,10 +246,11 @@ theorem IsIntegralLattice.mfderiv_toAdd_coe_kernelTorus_mem (hi : IsIntegralLatt
   -- Membership in `ker β_ℝ`, for a tangent vector of the torus read in `ℝ^ι`.
   exact (LinearMap.mem_ker (f := β)).2 ((congrArg β hτ).trans (h.trans (zero_apply _)))
 
-/-- **The Lie algebra of the kernel torus maps onto `𝔫`.** Read in the angle coordinates `ℝ^ι` of
-the torus `(ℝ / 2πℤ)^ι`, every element `t` of `𝔫 = ker β_ℝ` is the image of a tangent vector at the
-identity of the kernel torus: the velocity of the one-parameter subgroup `s ↦ [s t]`, which lies in
-the kernel torus. -/
+/-- *The Lie algebra of the kernel torus maps onto $`\mathfrak{n}`.* Read in the angle coordinates
+$`\mathbb{R}^{\iota}` of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, every element {lean}`t`
+of $`\mathfrak{n} = \ker \beta_{\mathbb{R}}` is the image of a tangent vector at the identity of the
+kernel torus: the velocity of the one-parameter subgroup $`s \mapsto [s t]`, which lies in the
+kernel torus. -/
 theorem IsIntegralLattice.exists_mfderiv_toAdd_coe_kernelTorus_eq (hi : IsIntegralLattice i)
     {t : ι → ℝ} (ht : t ∈ LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))) :
     letI := (kernelTorusData i u hi).chartedSpace
@@ -272,9 +290,10 @@ theorem IsIntegralLattice.exists_mfderiv_toAdd_coe_kernelTorus_eq (hi : IsIntegr
 /-! ### The angle velocities of the kernel torus -/
 
 variable (u) in
-/-- **The `j`-th angle velocity** `ξ ↦ t_j` on the Lie algebra of the kernel torus `N_Δ`: the
-`j`-th coordinate of the derivative at the identity of the inclusion of `N_Δ` into the torus
-`(ℝ / 2πℤ)^ι`, read in the angle coordinates `ℝ^ι`. -/
+/-- *The {lean}`j`-th angle velocity* $`\xi \mapsto t_j` on the Lie algebra of the kernel torus
+$`N_{\Delta}`: the {lean}`j`-th coordinate of the derivative at the identity of the inclusion of
+$`N_{\Delta}` into the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, read in the angle coordinates
+$`\mathbb{R}^{\iota}`. -/
 def facetAngleVelocity (hi : IsIntegralLattice i) (j : ι) :
     letI := (kernelTorusData i u hi).chartedSpace
     Module.Dual ℝ (GroupLieAlgebra 𝓘(ℝ, kernelTorusLieAlgebra i u) (kernelTorus i u)) :=
@@ -283,7 +302,8 @@ def facetAngleVelocity (hi : IsIntegralLattice i) (j : ι) :
     (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
     (fun k : kernelTorus i u ↦ (k : Multiplicative (ι → AddCircle (2 * π))).toAdd) 1).toLinearMap
 
-/-- The `j`-th angle velocity of `ξ` is the `j`-th coordinate of the image of `ξ` in `ℝ^ι`. -/
+/-- The {lean}`j`-th angle velocity of {lean}`ξ` is the {lean}`j`-th coordinate of the image of
+{lean}`ξ` in $`\mathbb{R}^{\iota}`. -/
 theorem facetAngleVelocity_apply (hi : IsIntegralLattice i) (j : ι)
     (ξ : letI := (kernelTorusData i u hi).chartedSpace
       GroupLieAlgebra 𝓘(ℝ, kernelTorusLieAlgebra i u) (kernelTorus i u)) :
@@ -321,18 +341,19 @@ theorem properSMul_kernelTorus (hi : IsIntegralLattice i) :
     isCompact_iff_compactSpace.1 (isClosed_kernelTorus hi).isCompact
   properSMul_of_compactSpace _ _
 
-/-! ### The orbit directions of the kernel torus in `ℂ^ι` -/
+/-! ### The orbit directions of the kernel torus in $`\mathbb{C}^{\iota}` -/
 
 variable (i u) in
-/-- The tangent space at `x` of the orbit of the kernel torus `N_Δ` through `x` in `ℂ^ι`: the
-generators `t_M(x)` of the elements `t` of its Lie algebra `𝔫 = ker β_ℝ`. -/
+/-- The tangent space at {lean}`x` of the orbit of the kernel torus $`N_{\Delta}` through {lean}`x`
+in $`\mathbb{C}^{\iota}`: the generators $`t_M(x)` of the elements $`t` of its Lie algebra
+$`\mathfrak{n} = \ker \beta_{\mathbb{R}}`. -/
 def kernelTorusOrbitTangent (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     Submodule ℝ (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :=
   (LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))).map
     (weightInfinitesimalAction (fun j ↦ -ContinuousLinearMap.proj j) x)
 
-/-- A vector lies in the orbit directions `𝔫 · x` exactly when it is the generator `t_M(x)` of an
-element `t` of `𝔫`. -/
+/-- A vector lies in the orbit directions $`\mathfrak{n} \cdot x` exactly when it is the generator
+$`t_M(x)` of an element $`t` of $`\mathfrak{n}`. -/
 @[simp]
 theorem mem_kernelTorusOrbitTangent {x v : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι} :
     v ∈ kernelTorusOrbitTangent i u x ↔
@@ -399,8 +420,9 @@ variable (hΔ : ∀ y ∈ facetPolyhedron i u c,
     LinearIndepOn ℝ (fun j ↦ i (u j)) (activeSet (facetPairing i u) c y))
   (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
 
-/-- **The torus acts smoothly on the level** of a simple presentation whose real normals span `V`,
-by restricting the rotations of `ℂ^ι`, for the implicit-function atlas of the level. -/
+/-- *The torus acts smoothly on the level* of a simple presentation whose real normals span
+{lean}`V`, by restricting the rotations of $`\mathbb{C}^{\iota}`, for the implicit-function atlas of
+the level. -/
 theorem contMDiffVAdd_delzantLevel :
     letI := delzantLevelChartedSpace hΔ hβ
     ContMDiffVAdd (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
@@ -411,8 +433,8 @@ theorem contMDiffVAdd_delzantLevel :
     (contMDiff_fst.prodMk ((contMDiff_coe_delzantLevel hΔ hβ).comp contMDiff_snd)))
     fun p ↦ (p.1 +ᵥ p.2).property⟩
 
-/-- **The kernel torus acts smoothly on the level** of a simple presentation whose real normals
-span `V`, for the implicit-function atlas of the level and the Lie group structure of the kernel
+/-- *The kernel torus acts smoothly on the level* of a simple presentation whose real normals span
+{lean}`V`, for the implicit-function atlas of the level and the Lie group structure of the kernel
 torus: it acts through its angles, by the smooth action of the torus. -/
 theorem contMDiffSMul_kernelTorus (hi : IsIntegralLattice i) :
     letI := delzantLevelChartedSpace hΔ hβ
@@ -428,9 +450,10 @@ theorem contMDiffSMul_kernelTorus (hi : IsIntegralLattice i) :
     fun p ↦ kernelTorus_smul_eq_vadd p.1 p.2⟩
 
 include hΔ in
-/-- **The orbits of the kernel torus in the level have dimension `dim 𝔫`.** At a point `x` of the
-level of a simple presentation the infinitesimal action of `𝔫` is injective, so the orbit
-directions `𝔫 · x` have the dimension `d - n` of `𝔫`. -/
+/-- *The orbits of the kernel torus in the level have dimension $`\dim \mathfrak{n}`.* At a point
+{lean}`x` of the level of a simple presentation the infinitesimal action of $`\mathfrak{n}` is
+injective, so the orbit directions $`\mathfrak{n} \cdot x` have the dimension $`d - n` of
+$`\mathfrak{n}`. -/
 theorem finrank_kernelTorusOrbitTangent {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     (hx : x ∈ delzantLevel i u c) :
     finrank ℝ (kernelTorusOrbitTangent i u x) =
@@ -448,10 +471,11 @@ theorem finrank_kernelTorusOrbitTangent {x : EuclideanSpace ℝ ι × EuclideanS
   rw [LinearMap.range_comp, Submodule.range_subtype] at h
   exact h
 
-/-- **The fundamental vector fields of the kernel torus are generators of rotations.** The
-fundamental vector field on the level `Z` of an element `ξ` of the Lie algebra of the kernel torus,
-embedded in `ℂ^ι`, is the generator `t_M` of the rotations by the angles `t`, the image of `ξ` in
-the angle coordinates `ℝ^ι` of the torus `(ℝ / 2πℤ)^ι`. -/
+/-- *The fundamental vector fields of the kernel torus are generators of rotations.* The fundamental
+vector field on the level $`Z` of an element {lean}`ξ` of the Lie algebra of the kernel torus,
+embedded in $`\mathbb{C}^{\iota}`, is the generator $`t_M` of the rotations by the angles $`t`, the
+image of {lean}`ξ` in the angle coordinates $`\mathbb{R}^{\iota}` of the torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`. -/
 theorem mfderiv_coe_fundamentalVectorField (hi : IsIntegralLattice i) (x : delzantLevel i u c)
     (ξ : kernelTorusLieAlgebra i u) :
     letI := delzantLevelChartedSpace hΔ hβ
@@ -506,10 +530,10 @@ theorem mfderiv_coe_fundamentalVectorField (hi : IsIntegralLattice i) (x : delza
       (G := kernelTorus i u) (I' := 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ)) ξ x)
   exact h4.trans (h1.symm.trans (h3.trans h2'))
 
-/-- **The fundamental vector fields of the kernel torus are orbit directions.** The fundamental
-vector field on the level `Z` of an element `ξ` of the Lie algebra of the kernel torus, embedded in
-`ℂ^ι`, is the generator `t_M` of an element `t` of `𝔫`: the image of `ξ` in the angle coordinates
-of the torus `(ℝ / 2πℤ)^ι`. -/
+/-- *The fundamental vector fields of the kernel torus are orbit directions.* The fundamental vector
+field on the level $`Z` of an element {lean}`ξ` of the Lie algebra of the kernel torus, embedded in
+$`\mathbb{C}^{\iota}`, is the generator $`t_M` of an element $`t` of $`\mathfrak{n}`: the image of
+{lean}`ξ` in the angle coordinates of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`. -/
 theorem mfderiv_coe_fundamentalVectorField_mem (hi : IsIntegralLattice i) (x : delzantLevel i u c)
     (ξ : kernelTorusLieAlgebra i u) :
     letI := delzantLevelChartedSpace hΔ hβ
@@ -523,9 +547,10 @@ theorem mfderiv_coe_fundamentalVectorField_mem (hi : IsIntegralLattice i) (x : d
   mem_kernelTorusOrbitTangent.2 ⟨_, hi.mfderiv_toAdd_coe_kernelTorus_mem ξ,
     (mfderiv_coe_fundamentalVectorField hΔ hβ hi x ξ).symm⟩
 
-/-- **The orbit directions of the kernel torus.** The tangent space at `x` of the orbit of the
-kernel torus through a point `x` of the level `Z` of a simple presentation consists of the tangent
-vectors of `Z` whose images in `ℂ^ι` lie in the orbit directions `𝔫 · x`. -/
+/-- *The orbit directions of the kernel torus.* The tangent space at {lean}`x` of the orbit of the
+kernel torus through a point {lean}`x` of the level $`Z` of a simple presentation consists of the
+tangent vectors of $`Z` whose images in $`\mathbb{C}^{\iota}` lie in the orbit directions
+$`\mathfrak{n} \cdot x`. -/
 theorem orbitTangent_fundamental_kernelTorus (hi : IsIntegralLattice i) (x : delzantLevel i u c) :
     letI := delzantLevelChartedSpace hΔ hβ
     letI := (kernelTorusData i u hi).chartedSpace
@@ -557,7 +582,7 @@ theorem orbitTangent_fundamental_kernelTorus (hi : IsIntegralLattice i) (x : del
     exact (InfinitesimalAction.mem_orbitTangent_iff _ x).2
       ⟨ξ, congrFun (InfinitesimalAction.fundamental_apply (M := delzantLevel i u c) ξ) x⟩
 
-/-- **The kernel torus acts locally freely on the level** of a simple presentation: its isotropy
+/-- *The kernel torus acts locally freely on the level* of a simple presentation: its isotropy
 algebra at every point of the level is trivial. -/
 theorem isotropy_fundamental_kernelTorus_eq_bot (hi : IsIntegralLattice i)
     (x : delzantLevel i u c) :
@@ -593,7 +618,7 @@ namespace IsDelzant
 variable (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
 include hΔ hi
 
-/-- **The kernel torus acts freely on the level.** -/
+/-- *The kernel torus acts freely on the level.* -/
 theorem isCancelSMul_kernelTorus : IsCancelSMul (kernelTorus i u) (delzantLevel i u c) := by
   refine isCancelSMul_iff_eq_one_of_smul_eq.2 fun θ x hθx ↦ Subtype.ext ?_
   obtain ⟨t, ht⟩ : ∃ t : ι → ℝ, (fun j ↦ (t j : AddCircle (2 * π))) =
@@ -608,8 +633,8 @@ theorem isCancelSMul_kernelTorus : IsCancelSMul (kernelTorus i u) (delzantLevel 
   have h0 := (hΔ.weightRotation_neg_eq_self_iff hi x.property hker).1 hrot
   rwa [ht] at h0
 
-/-- **The torus acts smoothly on the level**, by restricting the rotations of `ℂ^ι`, for the
-implicit-function atlas of the level. -/
+/-- *The torus acts smoothly on the level*, by restricting the rotations of $`\mathbb{C}^{\iota}`,
+for the implicit-function atlas of the level. -/
 theorem contMDiffVAdd_delzantLevel :
     letI := hΔ.delzantLevelChartedSpace hi
     ContMDiffVAdd (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
@@ -617,7 +642,7 @@ theorem contMDiffVAdd_delzantLevel :
       (ι → AddCircle (2 * π)) (delzantLevel i u c) :=
   Toric.contMDiffVAdd_delzantLevel _ _
 
-/-- **The kernel torus acts smoothly on the level**, for the implicit-function atlas of the level
+/-- *The kernel torus acts smoothly on the level*, for the implicit-function atlas of the level
 and the Lie group structure of the kernel torus: it acts through its angles, by the smooth action
 of the torus. -/
 theorem contMDiffSMul_kernelTorus :
@@ -646,11 +671,11 @@ local macro "kernel_torus_quotient_instances" ι:ident V:ident i:ident u:ident c
     (kernelTorus $i $u) 𝓘(ℝ, Fin (Fintype.card $ι + finrank ℝ $V) → ℝ)
     (delzantLevel $i $u $c)))
 
-/-- **The atlas of the Delzant quotient.** The slice charts of the quotient manifold theorem for
-the free proper smooth action of the kernel torus on the level, pulled back to the Delzant
-quotient along `TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient`. It is modelled on
-`ℝ^(d + n - k)`, where `d` is the number of facets, `n = dim V` and `k` is the dimension of the
-Lie algebra of the kernel torus. -/
+/-- *The atlas of the Delzant quotient.* The slice charts of the quotient manifold theorem for the
+free proper smooth action of the kernel torus on the level, pulled back to the Delzant quotient
+along {name}`TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient`. It is modelled on
+$`\mathbb{R}^{d + n - k}`, where $`d` is the number of facets, $`n = \dim V` and $`k` is the
+dimension of the Lie algebra of the kernel torus. -/
 @[instance_reducible]
 def delzantQuotientChartedSpace :
     ChartedSpace (ProperSMul.QuotientModelSpace
@@ -659,8 +684,8 @@ def delzantQuotientChartedSpace :
   kernel_torus_quotient_instances ι V i u c hΔ hi
   exact (DelzantQuotient.homeomorphOrbitRelQuotient i u c).pullbackChartedSpace
 
-/-- **The Delzant quotient is a smooth manifold**, for the atlas
-`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. -/
+/-- *The Delzant quotient is a smooth manifold*, for the atlas
+{name}`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. -/
 theorem isManifold_delzantQuotient :
     letI := hΔ.delzantQuotientChartedSpace hi
     IsManifold 𝓘(ℝ, ProperSMul.QuotientModelSpace
@@ -674,7 +699,7 @@ theorem isManifold_delzantQuotient :
 omit [FiniteDimensional ℝ V] hΔ hi in
 /-- The projection onto the Delzant quotient is the orbit projection of the kernel torus acting on
 the level, followed by the inverse of the diffeomorphism pulled back along
-`TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient`. -/
+{name}`TauCeti.Toric.DelzantQuotient.homeomorphOrbitRelQuotient`. -/
 private theorem mk_eq_comp {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
     [TopologicalSpace H] (I : ModelWithCorners ℝ E H)
     [ChartedSpace H (MulAction.orbitRel.Quotient (kernelTorus i u) (delzantLevel i u c))] :
@@ -685,11 +710,11 @@ private theorem mk_eq_comp {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ
   rw [Homeomorph.coe_pullbackDiffeomorph_symm]
   exact funext fun x ↦ (DelzantQuotient.homeomorphOrbitRelQuotient_symm_mk x).symm
 
-/-- **The projection onto the Delzant quotient is a smooth submersion**, for the atlases
-`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace` and
-`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. In particular a map out of the Delzant
+/-- *The projection onto the Delzant quotient is a smooth submersion*, for the atlases
+{name}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace` and
+{name}`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. In particular a map out of the Delzant
 quotient is smooth exactly when its composite with the projection is
-(`Manifold.IsSubmersion.contMDiff_comp_iff`). -/
+({name}`Manifold.IsSubmersion.contMDiff_comp_iff`). -/
 theorem isSubmersion_delzantQuotientMk :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -713,8 +738,8 @@ theorem isSubmersion_delzantQuotientMk :
     (isSubmersionOfComplement_iff.2 fun x ↦
       (e.symm.isLocalDiffeomorph _).comp_isSubmersionAtOfComplement (h.isSubmersionAt x))
 
-/-- **The torus acts smoothly on the Delzant quotient**, for the atlas
-`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`: the projection from the level is a
+/-- *The torus acts smoothly on the Delzant quotient*, for the atlas
+{name}`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`: the projection from the level is a
 surjective submersion intertwining the actions on the level and on the quotient. -/
 theorem contMDiffVAdd_delzantQuotient :
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -738,9 +763,9 @@ theorem contMDiffVAdd_delzantQuotient :
   exact hπ.contMDiff.comp (contMDiff_vadd (I := ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ))
     (G := ι → AddCircle (2 * π)) (M := delzantLevel i u c))
 
-/-- **The vertical tangent vectors of the projection are the orbit directions.** The kernel of
-the differential at `x` of the projection from the level onto the Delzant quotient is the
-tangent space `𝔫 · x` of the orbit of the kernel torus through `x`. -/
+/-- *The vertical tangent vectors of the projection are the orbit directions.* The kernel of
+the differential at {lean}`x` of the projection from the level onto the Delzant quotient is the
+tangent space $`\mathfrak{n} \cdot x` of the orbit of the kernel torus through {lean}`x`. -/
 theorem ker_mfderiv_delzantQuotientMk (x : delzantLevel i u c) :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := (kernelTorusData i u hi).chartedSpace
@@ -777,10 +802,12 @@ theorem ker_mfderiv_delzantQuotientMk (x : delzantLevel i u c) :
       (Fin (Fintype.card ι + finrank ℝ V) → ℝ)))
   exact hmk.trans (hcomp.trans (ProperSMul.ker_mfderiv_quotientMk x))
 
-/-- **The reduced moment map is smooth**, for the atlas
-`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. Its composite with the projection from the
-level is `z ↦ μ(z) ∘ s` for a right inverse `s` of `β_ℝ : ℝ^ι → V`, since `μ(z) = β_ℝ^* μ_Δ [z]`
-(`TauCeti.Toric.DelzantQuotient.delzantMomentMap_eq_comp_reducedMomentMap`). -/
+/-- *The reduced moment map is smooth*, for the atlas
+{name}`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`. Its composite with the projection from
+the level is $`z \mapsto \mu(z) \circ s` for a right inverse $`s` of
+$`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`, since
+$`\mu(z) = \beta_{\mathbb{R}}^* \mu_{\Delta}[z]`
+({name}`TauCeti.Toric.DelzantQuotient.delzantMomentMap_eq_comp_reducedMomentMap`). -/
 theorem contMDiff_reducedMomentMap
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j))) :
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -805,9 +832,9 @@ theorem contMDiff_reducedMomentMap
 
 /-! ### The vertical tangent vectors and the dimension of the Delzant quotient -/
 
-/-- **The orbits of the kernel torus in the level have dimension `dim 𝔫`.** At a point `x` of the
-level the infinitesimal action of `𝔫` is injective, so the orbit directions `𝔫 · x` have the
-dimension `d - n` of `𝔫`. -/
+/-- *The orbits of the kernel torus in the level have dimension $`\dim \mathfrak{n}`.* At a point
+{lean}`x` of the level the infinitesimal action of $`\mathfrak{n}` is injective, so the orbit
+directions $`\mathfrak{n} \cdot x` have the dimension $`d - n` of $`\mathfrak{n}`. -/
 theorem finrank_kernelTorusOrbitTangent {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     (hx : x ∈ delzantLevel i u c) :
     finrank ℝ (kernelTorusOrbitTangent i u x) =
@@ -815,10 +842,11 @@ theorem finrank_kernelTorusOrbitTangent {x : EuclideanSpace ℝ ι × EuclideanS
   Toric.finrank_kernelTorusOrbitTangent
     (fun _ ↦ hΔ.isRationalSimple.linearIndepOn_real_activeSet hi) hx
 
-/-- **The orbit directions are vertical.** For `t` in the Lie algebra `𝔫` of the kernel torus,
-the generator `t_M(x)` is the image in `ℂ^ι` of a tangent vector of the level at `x` killed by the
-differential of the projection onto the Delzant quotient: the value at `x` of the fundamental
-vector field of an element of the Lie algebra of the kernel torus with angles `t`. -/
+/-- *The orbit directions are vertical.* For {lean}`t` in the Lie algebra $`\mathfrak{n}` of the
+kernel torus, the generator $`t_M(x)` is the image in $`\mathbb{C}^{\iota}` of a tangent vector of
+the level at {lean}`x` killed by the differential of the projection onto the Delzant quotient: the
+value at {lean}`x` of the fundamental vector field of an element of the Lie algebra of the kernel
+torus with angles {lean}`t`. -/
 theorem exists_mfderiv_delzantQuotientMk_eq_zero (x : delzantLevel i u c) {t : ι → ℝ}
     (ht : t ∈ LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))) :
     letI := hΔ.delzantLevelChartedSpace hi
@@ -848,9 +876,10 @@ theorem exists_mfderiv_delzantQuotientMk_eq_zero (x : delzantLevel i u c) {t : �
   · rw [← hξ]
     exact Toric.mfderiv_coe_fundamentalVectorField _ _ hi x ξ
 
-/-- **The vertical tangent vectors of the Delzant quotient.** A tangent vector of the level `Z` at
-`x` is killed by the differential of the projection onto the Delzant quotient exactly when its
-image in `ℂ^ι` lies in the tangent space `𝔫 · x` of the orbit of the kernel torus. -/
+/-- *The vertical tangent vectors of the Delzant quotient.* A tangent vector of the level $`Z` at
+{lean}`x` is killed by the differential of the projection onto the Delzant quotient exactly when its
+image in $`\mathbb{C}^{\iota}` lies in the tangent space $`\mathfrak{n} \cdot x` of the orbit of the
+kernel torus. -/
 theorem ker_mfderiv_delzantQuotientMk_eq_comap (x : delzantLevel i u c) :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -865,11 +894,12 @@ theorem ker_mfderiv_delzantQuotientMk_eq_comap (x : delzantLevel i u c) :
   (hΔ.ker_mfderiv_delzantQuotientMk hi x).trans
     (Toric.orbitTangent_fundamental_kernelTorus _ _ hi x)
 
-/-- **The Delzant quotient has dimension `2 dim V`.** At each point `x` of the level, the projection
-`Z → M_Δ` is a submersion whose vertical tangent vectors are carried by the inclusion
-isomorphically onto the orbit directions `𝔫 · x`, of dimension `dim 𝔫 = d - n` since the
-infinitesimal action of the kernel torus is free on the level. As `Z` has dimension `d + n`, the
-model space of `M_Δ` has dimension `2n`, where `n = dim V`. -/
+/-- *The Delzant quotient has dimension $`2 \dim V`.* At each point $`x` of the level, the
+projection $`Z \to M_{\Delta}` is a submersion whose vertical tangent vectors are carried by the
+inclusion isomorphically onto the orbit directions $`\mathfrak{n} \cdot x`, of dimension
+$`\dim \mathfrak{n} = d - n` since the infinitesimal action of the kernel torus is free on the
+level. As $`Z` has dimension $`d + n`, the model space of $`M_{\Delta}` has dimension $`2n`, where
+$`n = \dim V`. -/
 theorem finrank_delzantQuotientModelSpace :
     finrank ℝ (ProperSMul.QuotientModelSpace (kernelTorusLieAlgebra i u)
       (Fin (Fintype.card ι + finrank ℝ V) → ℝ)) = 2 * finrank ℝ V := by

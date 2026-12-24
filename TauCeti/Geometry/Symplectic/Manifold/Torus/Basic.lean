@@ -20,56 +20,61 @@ set_option doc.verso true
 /-!
 # The standard symplectic torus
 
-For positive periods `p i`, $`i : \iota \oplus \iota`, the torus `T = ∀ i, AddCircle (p i)` of
-dimension $`2 |\iota|` carries the *standard symplectic form*
+For positive periods $`p(i)`, $`i : \iota \oplus \iota`, the torus
+$`T = \prod_i \operatorname{AddCircle}(p(i))` of dimension $`2 |\iota|` carries the *standard
+symplectic form*
 
-`ω_T = ∑ j, dt_(inl j) ∧ dt_(inr j)`
+$`\omega_T = \sum_j dt_{\operatorname{inl}(j)} \wedge dt_{\operatorname{inr}(j)}`
 
-(`TauCeti.torusSymplecticForm p`), built from the coordinate time forms $`dt_i` of the torus
-({name}`TauCeti.torusTimeForm`). The left copy of $`\iota` stands for the real parts and the right
-copy for the imaginary parts of complex coordinates: the covering map
+({forward}`TauCeti.torusSymplecticForm` applied to $`p`), built from the coordinate time forms
+$`dt_i` of the torus ({name}`TauCeti.torusTimeForm`). The left copy of $`\iota` stands for the real
+parts and the right copy for the imaginary parts of complex coordinates: the covering map
 
 $`\pi : (\iota \to \mathbb{C}) \to T`, $`\pi z = ([\operatorname{Re} z_j], [\operatorname{Im} z_j])`
 
 ({forward_lean}`TauCeti.complexPiTorusCover p`) is a smooth local diffeomorphism whose derivative at
 every point is $`v \mapsto (\operatorname{Re} v_j, \operatorname{Im} v_j)`, that is
 {name}`TauCeti.complexToRealPi`, and it pulls $`\omega_T` back to the standard symplectic form
-`ω₀ = ∑ j, ds_j ∧ dt_j` of complex coordinate space ({name}`TauCeti.stdComplexPiSymplecticForm`).
-Since $`\pi` is onto, $`\omega_T` is a symplectic form.
+$`\omega_0 = \sum_j ds_j \wedge dt_j` of complex coordinate space
+({name}`TauCeti.stdComplexPiSymplecticForm`). Since $`\pi` is onto, $`\omega_T` is a symplectic
+form.
 
 Two points of $`\iota \to \mathbb{C}` have the same image under $`\pi` exactly when, coordinatewise,
 their real parts differ by an integer multiple of the left period and their imaginary parts by an
 integer multiple of the right period. So $`\pi` is injective on every set in which these parts vary
-by less than the periods, in particular on every open ball of radius $`r` with `2 r` at most every
+by less than the periods, in particular on every open ball of radius $`r` with $`2 r` at most every
 period. There it restricts to a partial diffeomorphism onto its image
 ({forward}`TauCeti.complexPiTorusChart`) pulling $`\omega_T` back to $`\omega_0`, a symplectic
 embedding of the ball into the torus. Choosing the periods large, every bounded open subset of
-$`\mathbb{C}^n` thus embeds symplectically into a torus of real dimension `2 n`. This is the torus
+$`\mathbb{C}^n` thus embeds symplectically into a torus of real dimension $`2 n`. This is the torus
 factor of the product $`S^2(a) \times T^{2n-2}` into which Gromov's proof of the nonsqueezing
 theorem embeds a ball.
 
 ## Main definitions
 
-* `TauCeti.torusSymplecticForm p`: the standard symplectic form `∑ j, dt_(inl j) ∧ dt_(inr j)` of
-  the torus `∀ i : ι ⊕ ι, AddCircle (p i)`.
+* {forward}`TauCeti.torusSymplecticForm` applied to $`p`: the standard symplectic form
+  $`\sum_j dt_{\operatorname{inl}(j)} \wedge dt_{\operatorname{inr}(j)}` of the torus
+  $`\prod_{i : \iota \oplus \iota} \operatorname{AddCircle}(p(i))`.
 * {forward_lean}`TauCeti.complexPiTorusCover p`: the covering map
   $`z \mapsto ([\operatorname{Re} z_j], [\operatorname{Im} z_j])` from $`\iota \to \mathbb{C}` onto
   the torus.
-* `TauCeti.complexPiTorusChart p c hr`: the covering map on the open ball of radius $`r` about $`c`,
+* {forward}`TauCeti.complexPiTorusChart` applied to $`p`, $`c` and a proof of
+  $`\forall i, 2r \le p(i)`: the covering map on the open ball of radius $`r` about $`c`,
   as a partial diffeomorphism onto its image.
 
 ## Main results
 
 * {forward}`TauCeti.eval₂_torusSymplecticForm`: on tangent vectors
   $`v, w : \iota \oplus \iota \to \mathbb{R}`,
-  `ω_T(v, w) = ∑ j, (v_(inl j) w_(inr j) - v_(inr j) w_(inl j))`.
+  $`\omega_T(v, w) = \sum_j (v_{\operatorname{inl}(j)} w_{\operatorname{inr}(j)} - v_{\operatorname{inr}(j)} w_{\operatorname{inl}(j)})`.
 * {forward}`TauCeti.isLocalDiffeomorph_complexPiTorusCover`,
   {forward}`TauCeti.complexPiTorusCover_surjective`: the covering map is a surjective smooth local
   diffeomorphism, with derivative {name}`TauCeti.complexToRealPi`
   ({forward}`TauCeti.mfderiv_complexPiTorusCover`), whose coordinates are given by
   {forward}`TauCeti.mfderiv_complexPiTorusCover_apply_inl` and
   {forward}`TauCeti.mfderiv_complexPiTorusCover_apply_inr`.
-* {forward}`TauCeti.mpullback_complexPiTorusCover_torusSymplecticForm`: `π^* ω_T = ω₀`.
+* {forward}`TauCeti.mpullback_complexPiTorusCover_torusSymplecticForm`:
+  $`\pi^* \omega_T = \omega_0`.
 * {forward}`TauCeti.isSymplectic_torusSymplecticForm`: $`\omega_T` is symplectic.
 * {forward}`TauCeti.complexPiTorusCover_eq_complexPiTorusCover_iff`: the fibres of the covering map.
 * {forward}`TauCeti.isCoveringMap_complexPiTorusCover`: it is a covering map.
@@ -121,8 +126,8 @@ theorem complexPiTorusCover_apply_inr (z : ι → ℂ) (j : ι) :
   (rfl)
 
 /-- The coordinates of the covering map are the classes of the coordinates of
-{name}`TauCeti.complexToRealPi`, $`\operatorname{Re} z_j` at `inl j` and $`\operatorname{Im} z_j` at
-`inr j`. -/
+{name}`TauCeti.complexToRealPi`, $`\operatorname{Re} z_j` at $`\operatorname{inl}(j)` and
+$`\operatorname{Im} z_j` at $`\operatorname{inr}(j)`. -/
 theorem complexPiTorusCover_apply [Fintype ι] (z : ι → ℂ) (i : ι ⊕ ι) :
     complexPiTorusCover p z i = (complexToRealPi ι z i : AddCircle (p i)) := by
   cases i <;> simp
@@ -161,14 +166,16 @@ variable [Fintype ι] [∀ i, Fact (0 < p i)]
 
 /-! ### The symplectic form -/
 
-/-- The *standard symplectic form* `ω_T = ∑ j, dt_(inl j) ∧ dt_(inr j)` of the torus
+/-- The *standard symplectic form*
+$`\omega_T = \sum_j dt_{\operatorname{inl}(j)} \wedge dt_{\operatorname{inr}(j)}` of the torus
 {lean}`∀ i : ι ⊕ ι, AddCircle (p i)`, pairing the coordinate time form of each left coordinate with
 that of the corresponding right coordinate. -/
 def torusSymplecticForm :
     SmoothTwoForm (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) :=
   ∑ j, SmoothForm.wedge (torusTimeForm p (.inl j)) (torusTimeForm p (.inr j))
 
-/-- The standard symplectic form of the torus is `∑ j, dt_(inl j) ∧ dt_(inr j)`. -/
+/-- The standard symplectic form of the torus is
+$`\sum_j dt_{\operatorname{inl}(j)} \wedge dt_{\operatorname{inr}(j)}`. -/
 theorem torusSymplecticForm_def :
     torusSymplecticForm p =
       ∑ j, SmoothForm.wedge (torusTimeForm p (.inl j)) (torusTimeForm p (.inr j)) :=
@@ -176,7 +183,7 @@ theorem torusSymplecticForm_def :
 
 /-- The standard symplectic form of the torus on a pair
 $`v 0, v 1 : \iota \oplus \iota \to \mathbb{R}` of tangent vectors is
-`∑ j, (v 0 (inl j) * v 1 (inr j) - v 0 (inr j) * v 1 (inl j))`. -/
+{lean}`∑ j, (v 0 (Sum.inl j) * v 1 (Sum.inr j) - v 0 (Sum.inr j) * v 1 (Sum.inl j))`. -/
 @[simp]
 theorem torusSymplecticForm_apply (x : ∀ i, AddCircle (p i))
     (v : Fin 2 → TangentSpace (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)) x) :
@@ -187,7 +194,8 @@ theorem torusSymplecticForm_apply (x : ∀ i, AddCircle (p i))
   simp [torusSymplecticForm_def, Finset.sum_apply, SmoothForm.wedge_apply_one_one, mul_comm]
 
 /-- The standard symplectic form of the torus on tangent vectors
-$`v, w : \iota \oplus \iota \to \mathbb{R}` is `∑ j, (v_(inl j) w_(inr j) - v_(inr j) w_(inl j))`.
+$`v, w : \iota \oplus \iota \to \mathbb{R}` is
+$`\sum_j (v_{\operatorname{inl}(j)} w_{\operatorname{inr}(j)} - v_{\operatorname{inr}(j)} w_{\operatorname{inl}(j)})`.
 -/
 theorem eval₂_torusSymplecticForm (x : ∀ i, AddCircle (p i))
     (v w : TangentSpace (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)) x) :
@@ -256,8 +264,8 @@ theorem isLocalDiffeomorph_complexPiTorusCover :
 
 /-! ### The covering map is symplectic -/
 
-/-- The covering map is symplectic: `ω_T (dπ v, dπ w) = ω₀ (v, w)` for the standard symplectic
-form $`\omega_0` of $`\iota \to \mathbb{C}`. -/
+/-- The covering map is symplectic: $`\omega_T(d\pi(v), d\pi(w)) = \omega_0(v, w)` for the standard
+symplectic form $`\omega_0` of $`\iota \to \mathbb{C}`. -/
 theorem eval₂_torusSymplecticForm_mfderiv_complexPiTorusCover (z v w : ι → ℂ) :
     (torusSymplecticForm p).eval₂ (complexPiTorusCover p z)
         (mfderiv 𝓘(ℝ, ι → ℂ) (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ))
@@ -269,7 +277,7 @@ theorem eval₂_torusSymplecticForm_mfderiv_complexPiTorusCover (z v w : ι → 
   simp [Finset.sum_sub_distrib]
 
 /-- The covering map pulls the standard symplectic form of the torus back to the standard
-symplectic form `ω₀ = ∑ j, ds_j ∧ dt_j` of complex coordinate space. -/
+symplectic form $`\omega_0 = \sum_j ds_j \wedge dt_j` of complex coordinate space. -/
 @[simp]
 theorem mpullback_complexPiTorusCover_torusSymplecticForm :
     SmoothForm.mpullback (complexPiTorusCover p) (contMDiff_complexPiTorusCover p)
@@ -299,7 +307,7 @@ theorem injOn_complexPiTorusCover {s : Set (ι → ℂ)}
     (AddCircle.eq_of_coe_eq_of_abs_sub_lt (congrFun h (.inr j)) (hs z hz w hw j).2)
 
 omit [∀ i, Fact (0 < p i)] in
-/-- The covering map is injective on every open ball of radius {lean}`r` such that `2 r` is at most
+/-- The covering map is injective on every open ball of radius {lean}`r` such that $`2 r` is at most
 every period. -/
 theorem injOn_complexPiTorusCover_ball (c : ι → ℂ) {r : ℝ} (hr : ∀ i, 2 * r ≤ p i) :
     InjOn (complexPiTorusCover p) (ball c r) := by
@@ -320,7 +328,7 @@ theorem injOn_complexPiTorusCover_ball (c : ι → ℂ) {r : ℝ} (hr : ∀ i, 2
 /-! ### Symplectic charts on small balls -/
 
 /-- The covering map on the open ball of radius {lean}`r` about {lean}`c`, as a partial
-diffeomorphism onto its image, when `2 r` is at most every period. It pulls the standard symplectic
+diffeomorphism onto its image, when $`2 r` is at most every period. It pulls the standard symplectic
 form of the torus back to the standard symplectic form of $`\iota \to \mathbb{C}`
 ({name}`TauCeti.eval₂_torusSymplecticForm_mfderiv_complexPiTorusCover`), so it is a symplectic
 embedding of the ball into the torus. -/

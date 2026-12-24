@@ -8,18 +8,23 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 public import Mathlib.Data.Rat.Cast.Order
 
+set_option doc.verso true
+
 /-!
 # Rational functionals of an integral lattice
 
 A rational functional is a rational multiple of the real extension of one
 integral character. Finite sums have this form by clearing denominators. The
-lattice is the actual scalar-extension datum `TauCeti.Toric.IsIntegralLattice`,
+lattice is the actual scalar-extension datum {name}`TauCeti.Toric.IsIntegralLattice`,
 passed as a term rather than a typeclass. These functionals describe rational
 normals to affine polyhedra, independently of their real offsets.
 
-Adapted from `Mei/Geometry/Toric/Algebraic/RationalFunctional.lean` in
+Adapted from [Mei/Geometry/Toric/Algebraic/RationalFunctional.lean][RationalFunctional] in
 [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `61509bfe75ce943898bc99cfa509fb40bb78c614` (Apache 2.0).
+commit [61509bfe75ce943898bc99cfa509fb40bb78c614][Mei-61509bf] (Apache 2.0).
+
+[RationalFunctional]: https://github.com/yuma-mizuno-lean/Mei/blob/61509bfe75ce943898bc99cfa509fb40bb78c614/Mei/Geometry/Toric/Algebraic/RationalFunctional.lean
+[Mei-61509bf]: https://github.com/yuma-mizuno-lean/Mei/tree/61509bfe75ce943898bc99cfa509fb40bb78c614
 -/
 
 public section

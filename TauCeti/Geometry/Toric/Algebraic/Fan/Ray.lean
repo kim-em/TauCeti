@@ -8,6 +8,9 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Face
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Equiv
 import TauCeti.Geometry.Toric.Algebraic.Cone.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rays of a finite toric fan
@@ -25,35 +28,40 @@ boundary components under toric isomorphisms and restriction to invariant open s
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.Ray`: the one-dimensional cones of a fan.
-* `TauCeti.Toric.Fan.Ray.ofToricRay`: a ray of a cone of the fan, viewed as a fan ray.
-* `TauCeti.Toric.Fan.Ray.toToricRay`: a fan ray contained in a cone, viewed as a ray of that cone.
-* `TauCeti.Toric.Fan.rayEquiv`: the equivalence between rays below a cone and its toric rays.
-* `TauCeti.Toric.Fan.rayCardEquiv`: an enumeration of the fan rays.
-* `TauCeti.Toric.Fan.raySlice`: the rays of a cone corresponding to a finite set of fan rays.
-* `TauCeti.Toric.Fan.Ray.primitiveGenerator`: the primitive lattice generator of a fan ray, which
-  is its canonical primitive generator as a ray of every cone of the fan containing it.
-* `TauCeti.Toric.IsExtendingBasis.primitiveGenerator_ofToricRay`: an integral basis extending the
-  primitive ray generators of a cone of the fan sends the index of a ray to its primitive generator.
-* `TauCeti.Toric.Fan.mem_dualSemigroup_iff_forall_ray_le`: dual-semigroup membership is
+* {forward}`TauCeti.Toric.Fan.Ray`: the one-dimensional cones of a fan.
+* {forward}`TauCeti.Toric.Fan.Ray.ofToricRay`: a ray of a cone of the fan, viewed as a fan ray.
+* {forward}`TauCeti.Toric.Fan.Ray.toToricRay`: a fan ray contained in a cone, viewed as a ray of
+  that cone.
+* {forward}`TauCeti.Toric.Fan.rayEquiv`: the equivalence between rays below a cone and its toric
+  rays.
+* {forward}`TauCeti.Toric.Fan.rayCardEquiv`: an enumeration of the fan rays.
+* {forward}`TauCeti.Toric.Fan.raySlice`: the rays of a cone corresponding to a finite set of fan
+  rays.
+* {forward}`TauCeti.Toric.Fan.Ray.primitiveGenerator`: the primitive lattice generator of a fan ray,
+  which is its canonical primitive generator as a ray of every cone of the fan containing it.
+* {forward}`TauCeti.Toric.IsExtendingBasis.primitiveGenerator_ofToricRay`: an integral basis
+  extending the primitive ray generators of a cone of the fan sends the index of a ray to its
+  primitive generator.
+* {forward}`TauCeti.Toric.Fan.mem_dualSemigroup_iff_forall_ray_le`: dual-semigroup membership is
   nonnegativity on the primitive generators of the fan rays in the cone.
-* `TauCeti.Toric.Fan.IsComplete.eq_zero_of_forall_ray_nonneg`: on a complete fan, a character
-  with values in a linearly ordered monoid which is nonnegative on every primitive ray generator
-  vanishes.
-* `TauCeti.Toric.Fan.isEmpty_ray_ofCone_bot`: the fan of the zero cone has no rays.
-* `TauCeti.Toric.Fan.Ray.toCone_eq_hull_primitiveGenerator`: the cone of a fan ray is spanned by
-  its primitive generator.
-* `TauCeti.Toric.Fan.exists_ray_le_of_ne_bot`: every nonzero cone of a fan contains a ray.
-* `TauCeti.Toric.Fan.le_iff_forall_ray_le`: containment of cones is detected by their rays.
-* `TauCeti.Toric.Fan.exists_cone_rays_eq`: a collection of rays in a simplicial cone is exactly
-  the ray set of a face.
-* `TauCeti.Toric.Fan.subfanRayEmbedding`: the ambient inclusion of the rays of an open subfan.
-* `TauCeti.Toric.FanEquiv.rayEquiv`: the ray equivalence induced by a fan equivalence.
+* {forward}`TauCeti.Toric.Fan.IsComplete.eq_zero_of_forall_ray_nonneg`: on a complete fan, a
+  character with values in a linearly ordered monoid which is nonnegative on every primitive ray
+  generator vanishes.
+* {forward}`TauCeti.Toric.Fan.isEmpty_ray_ofCone_bot`: the fan of the zero cone has no rays.
+* {forward}`TauCeti.Toric.Fan.Ray.toCone_eq_hull_primitiveGenerator`: the cone of a fan ray is
+  spanned by its primitive generator.
+* {forward}`TauCeti.Toric.Fan.exists_ray_le_of_ne_bot`: every nonzero cone of a fan contains a ray.
+* {forward}`TauCeti.Toric.Fan.le_iff_forall_ray_le`: containment of cones is detected by their rays.
+* {forward}`TauCeti.Toric.Fan.exists_cone_rays_eq`: a collection of rays in a simplicial cone is
+  exactly the ray set of a face.
+* {forward}`TauCeti.Toric.Fan.subfanRayEmbedding`: the ambient inclusion of the rays of an open
+  subfan.
+* {forward}`TauCeti.Toric.FanEquiv.rayEquiv`: the ray equivalence induced by a fan equivalence.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.2.
 -/
 
 public section
@@ -129,7 +137,7 @@ variable {Phi}
 
 /-- The primitive lattice generator of a fan ray: the primitive lattice vector pointing along the
 ray, which is the canonical primitive generator of the ray viewed as a ray of any cone of the fan
-containing it (`TauCeti.Toric.Fan.Ray.primitiveGenerator_toToricRay`). -/
+containing it ({forward}`TauCeti.Toric.Fan.Ray.primitiveGenerator_toToricRay`). -/
 noncomputable def primitiveGenerator (rho : Phi.Ray) : N :=
   Toric.primitiveGenerator Phi.lattice (Phi.isToricCone rho.toCone.property)
     (rho.toToricRay Phi rho.toCone le_rfl)
@@ -163,9 +171,9 @@ theorem primitiveGenerator_ofToricRay (sigma : Phi.cones) (rho : ToricRay sigma.
   ((ofToricRay Phi sigma rho).primitiveGenerator_toToricRay sigma
     (toCone_ofToricRay_le Phi sigma rho)).symm
 
-/-- If an integral basis `b` extends the primitive ray generators of a cone of the fan along `r`,
-then the primitive generator of a ray of that cone, viewed as a fan ray, is the basis vector at
-the index of the ray. -/
+/-- If an integral basis {lean}`b` extends the primitive ray generators of a cone of the fan along
+{lean}`r`, then the primitive generator of a ray of that cone, viewed as a fan ray, is the basis
+vector at the index of the ray. -/
 theorem _root_.TauCeti.Toric.IsExtendingBasis.primitiveGenerator_ofToricRay
     {sigma : Phi.cones} {n : ℕ} {b : Module.Basis (Fin n) ℤ N} {r : ToricRay sigma.val ↪ Fin n}
     (hb : IsExtendingBasis i b r) (rho : ToricRay sigma.val) :
@@ -280,22 +288,25 @@ theorem rayEquiv_symm_apply (sigma : Phi.cones) (rho : ToricRay sigma.val) :
       ⟨Ray.ofToricRay Phi sigma rho, Ray.toCone_ofToricRay_le Phi sigma rho⟩ :=
   (rfl)
 
-/-- An enumeration of `Phi.Ray` lifted to universe `u`. -/
+/-- An enumeration of {lean}`Phi.Ray` lifted to universe $`u`. -/
 noncomputable def rayCardEquiv : ULift.{u} (Fin (Nat.card Phi.Ray)) ≃ Phi.Ray :=
   Equiv.ulift.trans (Finite.equivFin Phi.Ray).symm
 
-/-- The rays of a cone `σ` belonging to a subset `J : Finset Phi.Ray`. -/
+/-- The rays of a cone {lean}`σ` belonging to a subset {lean}`J : Finset Phi.Ray`. -/
 noncomputable def raySlice (J : Finset Phi.Ray) (σ : Phi.cones) : Finset (ToricRay σ.val) :=
   J.preimage (Ray.ofToricRay Phi σ) (Function.Injective.injOn (f := Ray.ofToricRay Phi σ)
     (Subtype.val_injective.comp (Phi.rayEquiv σ).symm.injective))
 
-/-- A ray of `σ` belongs to `raySlice J σ` iff the corresponding fan ray belongs to `J`. -/
+/-- A ray of {lean}`σ` belongs to {lean}`Phi.raySlice J σ` iff the corresponding fan ray belongs to
+{lean}`J`.
+-/
 @[simp]
 theorem mem_raySlice {J : Finset Phi.Ray} {σ : Phi.cones} {τ : ToricRay σ.val} :
     τ ∈ Phi.raySlice J σ ↔ Ray.ofToricRay Phi σ τ ∈ J :=
   Finset.mem_preimage
 
-/-- When every ray in `J` lies in `σ`, `raySlice J σ` has the same cardinality as `J`. -/
+/-- When every ray in {lean}`J` lies in {lean}`σ`, {lean}`Phi.raySlice J σ` has the same cardinality
+as {lean}`J`. -/
 theorem card_raySlice {J : Finset Phi.Ray} {σ : Phi.cones}
     (h : ∀ ρ ∈ J, ρ.toCone ≤ σ) :
     (Phi.raySlice J σ).card = J.card := by

@@ -8,63 +8,69 @@ module
 public import TauCeti.Geometry.Symplectic.MinimalCoupling
 public import TauCeti.Geometry.Symplectic.Manifold.RelativeMoser
 import TauCeti.Geometry.Manifold.DifferentialForm.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the connection in the minimal coupling form
 
-Let `ω` be a two-form on a normed space `E`, let `σ` be a constant skew-symmetric bilinear form
-on a normed space `V`, and let `d + A₀` and `d + A₁` be two connections on the trivial bundle
-`E × V → E`. This file shows that the minimal coupling form `ω_A = π^* ω + dλ_A`
-(`TauCeti.minimalCouplingForm`) does not depend on the connection, up to a diffeomorphism, near
-the zero section over any compact set on which `ω` is nondegenerate (in finite dimensions).
+Let $`\omega` be a two-form on a normed space $`E`, let $`\sigma` be a constant skew-symmetric
+bilinear form on a normed space $`V`, and let $`d + A_0` and $`d + A_1` be two connections on the
+trivial bundle $`E \times V \to E`. This file shows that the minimal coupling form
+$`\omega_A = \pi^* \omega + d\lambda_A` ({name}`TauCeti.minimalCouplingForm`) does not depend on the
+connection, up to a diffeomorphism, near the zero section over any compact set on which $`\omega` is
+nondegenerate (in finite dimensions).
 
-The minimal coupling primitive `λ_A` is affine in `A`, so the primitives of the two connections
-differ by a term quadratic in the fibre coordinate: at `(z, w)`, on a vector `(v, n)`,
+The minimal coupling primitive $`\lambda_A` is affine in $`A`, so the primitives of the two
+connections differ by a term quadratic in the fibre coordinate: at $`(z, w)`, on a vector $`(v, n)`,
 
-`(λ_{A₁} - λ_{A₀})(v, n) = σ(w, (A₁ - A₀)_z(v) w) / 2`
+$`(\lambda_{A_1} - \lambda_{A_0})(v, n) = \sigma(w, (A_1 - A_0)_z(v) w) / 2`
 
-(`TauCeti.minimalCouplingPrimitive_sub_minimalCouplingPrimitive_apply`). Every primitive vanishes
-along the zero section, and the difference also has zero derivative there
-(`TauCeti.hasFDerivAt_minimalCouplingPrimitive_sub_minimalCouplingPrimitive_zero`). The minimal
-coupling forms differ by the exterior derivative of this difference,
-`ω_{A₁} - ω_{A₀} = d(λ_{A₁} - λ_{A₀})`
-(`TauCeti.minimalCouplingForm_sub_minimalCouplingForm`), so along the zero section they agree on
-the whole tangent space of `E × V`
-(`TauCeti.minimalCouplingForm_zero_eq_minimalCouplingForm_zero`).
+({forward}`TauCeti.minimalCouplingPrimitive_sub_minimalCouplingPrimitive_apply`). Every primitive
+vanishes along the zero section, and the difference also has zero derivative there
+({forward}`TauCeti.hasFDerivAt_minimalCouplingPrimitive_sub_minimalCouplingPrimitive_zero`). The
+minimal coupling forms differ by the exterior derivative of this difference,
+$`\omega_{A_1} - \omega_{A_0} = d(\lambda_{A_1} - \lambda_{A_0})`
+({forward}`TauCeti.minimalCouplingForm_sub_minimalCouplingForm`), so along the zero section they
+agree on the whole tangent space of $`E \times V`
+({forward}`TauCeti.minimalCouplingForm_zero_eq_minimalCouplingForm_zero`).
 
 These are the hypotheses of Moser's argument relative to a compact set
-(`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_mextDeriv_eq_sub`).
-Hence, in finite dimensions, for a smooth closed two-form `ω`, a skew-symmetric nondegenerate `σ`,
-two smooth connection forms `A₀`, `A₁` and a compact set `K ⊆ E` on which `ω` is nondegenerate,
-some diffeomorphism `Φ` of `E × V` fixes every point `(z, 0)` with `z ∈ K` to first order, moves
-only the points of a compact set, and pulls `ω_{A₁}` back to `ω_{A₀}` on a neighbourhood of
-`K × {0}` (`TauCeti.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`). Neither connection
-needs to preserve `σ`. In a single trivialization this is the statement that the minimal coupling
-model of a symplectic vector bundle near its zero section does not depend, up to such a
+({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_eventually_mpullback_eq_of_mextDeriv_eq_sub`).
+Hence, in finite dimensions, for a smooth closed two-form $`\omega`, a skew-symmetric nondegenerate
+$`\sigma`, two smooth connection forms $`A_0`, $`A_1` and a compact set $`K \subseteq E` on which
+$`\omega` is nondegenerate, some diffeomorphism $`\Phi` of $`E \times V` fixes every point $`(z, 0)`
+with $`z \in K` to first order, moves only the points of a compact set, and pulls $`\omega_{A_1}`
+back to $`\omega_{A_0}` on a neighbourhood of $`K \times \{0\}`
+({forward}`TauCeti.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`). Neither connection
+needs to preserve $`\sigma`. In a single trivialization this is the statement that the minimal
+coupling model of a symplectic vector bundle near its zero section does not depend, up to such a
 diffeomorphism, on the connection; a change of symplectic trivialization is accounted for by the
 gauge covariance of the minimal coupling form
-(`TauCeti.compContinuousLinearMap_minimalCouplingForm_gaugeAction`).
+({name}`TauCeti.compContinuousLinearMap_minimalCouplingForm_gaugeAction`).
 
 ## Main results
 
-* `TauCeti.minimalCouplingPrimitive_sub_minimalCouplingPrimitive_apply`: the primitives of two
-  connections differ by `σ(w, (A₁ - A₀)_z(v) w) / 2`.
-* `TauCeti.hasFDerivAt_minimalCouplingPrimitive_sub_minimalCouplingPrimitive_zero`: this
+* {forward}`TauCeti.minimalCouplingPrimitive_sub_minimalCouplingPrimitive_apply`: the primitives of
+  two connections differ by $`\sigma(w, (A_1 - A_0)_z(v) w) / 2`.
+* {forward}`TauCeti.hasFDerivAt_minimalCouplingPrimitive_sub_minimalCouplingPrimitive_zero`: this
   difference has zero derivative along the zero section.
-* `TauCeti.minimalCouplingForm_sub_minimalCouplingForm`: `ω_{A₁} - ω_{A₀} = d(λ_{A₁} - λ_{A₀})`.
-* `TauCeti.minimalCouplingForm_zero_eq_minimalCouplingForm_zero`: along the zero section the
-  minimal coupling form does not depend on the connection.
-* `TauCeti.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`: the minimal coupling forms
-  of two connections are related near the zero section over a compact set by a diffeomorphism
+* {forward}`TauCeti.minimalCouplingForm_sub_minimalCouplingForm`:
+  $`\omega_{A_1} - \omega_{A_0} = d(\lambda_{A_1} - \lambda_{A_0})`.
+* {forward}`TauCeti.minimalCouplingForm_zero_eq_minimalCouplingForm_zero`: along the zero section
+  the minimal coupling form does not depend on the connection.
+* {forward}`TauCeti.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`: the minimal coupling
+  forms of two connections are related near the zero section over a compact set by a diffeomorphism
   fixing it to first order.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford University
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford University
   Press, 2017, Section 3.4 (the symplectic neighbourhood theorem and the minimal coupling form).
-* V. Guillemin, E. Lerman and S. Sternberg, *Symplectic fibrations and multiplicity diagrams*,
+* V. Guillemin, E. Lerman and S. Sternberg, _Symplectic fibrations and multiplicity diagrams_,
   Cambridge University Press, 1996, Section 1.4 (minimal coupling).
-* J. Moser, *On the volume elements on a manifold*, Trans. Amer. Math. Soc. 120 (1965), 286–294.
+* J. Moser, _On the volume elements on a manifold_, Trans. Amer. Math. Soc. 120 (1965), 286–294.
 -/
 
 public section
@@ -83,9 +89,9 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 /-! ### The difference of two minimal coupling primitives -/
 
-/-- **The primitives of two connections differ by a quadratic term.** At `(z, w)`, on a vector
-`(v, n)`, the minimal coupling primitives of `d + A₁` and `d + A₀` differ by
-`σ(w, (A₁ - A₀)_z(v) w) / 2`. -/
+/-- *The primitives of two connections differ by a quadratic term.* At $`(z, w)`, on a vector
+$`(v, n)`, the minimal coupling primitives of $`d + A_1` and $`d + A_0` differ by
+$`\sigma(w, (A_1 - A_0)_z(v) w) / 2`. -/
 theorem minimalCouplingPrimitive_sub_minimalCouplingPrimitive_apply (p : E × V)
     (u : Fin 1 → E × V) :
     (minimalCouplingPrimitive σ A₁ p - minimalCouplingPrimitive σ A₀ p) u =
@@ -95,9 +101,9 @@ theorem minimalCouplingPrimitive_sub_minimalCouplingPrimitive_apply (p : E × V)
   ring
 
 /-- The difference of two minimal coupling primitives, written as the one-form
-`(v, n) ↦ σ(w, (A₁ - A₀)_z(v) w) / 2` at `(z, w)`, a product of the two factors
-`w ↦ σ(w, ·)` and `(z, w) ↦ (v, n) ↦ (A₁ - A₀)_z(v) w`, both of which vanish along the zero
-section. -/
+$`(v, n) \mapsto \sigma(w, (A_1 - A_0)_z(v) w) / 2` at $`(z, w)`, a product of the two factors
+$`w \mapsto \sigma(w, \cdot)` and $`(z, w) \mapsto (v, n) \mapsto (A_1 - A_0)_z(v) w`, both of which
+vanish along the zero section. -/
 private theorem minimalCouplingPrimitive_sub_minimalCouplingPrimitive_eq :
     (fun p ↦ minimalCouplingPrimitive σ A₁ p - minimalCouplingPrimitive σ A₀ p) = fun p : E × V ↦
       ofSubsingletonLIE (0 : Fin 1) ((2⁻¹ : ℝ) • (σ p.2).comp
@@ -108,9 +114,9 @@ private theorem minimalCouplingPrimitive_sub_minimalCouplingPrimitive_eq :
   rw [minimalCouplingPrimitive_sub_minimalCouplingPrimitive_apply]
   simp [ofSubsingletonLIE, div_eq_inv_mul]
 
-/-- **The difference of two minimal coupling primitives has zero first jet along the zero
-section.** If `A₀` and `A₁` are differentiable at `z`, then
-`λ_{A₁} - λ_{A₀}` has derivative zero at `(z, 0)`: it is quadratic in the fibre coordinate. -/
+/-- *The difference of two minimal coupling primitives has zero first jet along the zero section.*
+If {lean}`A₀` and {lean}`A₁` are differentiable at {lean}`z`, then $`\lambda_{A_1} - \lambda_{A_0}`
+has derivative zero at $`(z, 0)`: it is quadratic in the fibre coordinate. -/
 theorem hasFDerivAt_minimalCouplingPrimitive_sub_minimalCouplingPrimitive_zero
     (hA₀ : DifferentiableAt ℝ A₀ z) (hA₁ : DifferentiableAt ℝ A₁ z) :
     HasFDerivAt (fun p ↦ minimalCouplingPrimitive σ A₁ p - minimalCouplingPrimitive σ A₀ p)
@@ -130,9 +136,9 @@ theorem hasFDerivAt_minimalCouplingPrimitive_sub_minimalCouplingPrimitive_zero
 
 /-! ### The difference of two minimal coupling forms -/
 
-/-- **The minimal coupling forms of two connections differ by an exact form**,
-`ω_{A₁} - ω_{A₀} = d(λ_{A₁} - λ_{A₀})`, at every point over which `A₀` and `A₁` are
-differentiable. -/
+/-- *The minimal coupling forms of two connections differ by an exact form*,
+$`\omega_{A_1} - \omega_{A_0} = d(\lambda_{A_1} - \lambda_{A_0})`, at every point over which
+{lean}`A₀` and {lean}`A₁` are differentiable. -/
 theorem minimalCouplingForm_sub_minimalCouplingForm {p : E × V}
     (hA₀ : DifferentiableAt ℝ A₀ p.1) (hA₁ : DifferentiableAt ℝ A₁ p.1) :
     minimalCouplingForm σ ω A₁ p - minimalCouplingForm σ ω A₀ p =
@@ -144,10 +150,10 @@ theorem minimalCouplingForm_sub_minimalCouplingForm {p : E × V}
   simp only [_root_.sub_apply, minimalCouplingForm_apply]
   ring
 
-/-- **Along the zero section the minimal coupling form does not depend on the connection.** For
-connection forms differentiable at `z`, the minimal coupling forms of `d + A₀` and `d + A₁` agree
-at `(z, 0)` on the whole tangent space of `E × V`: they differ by the exterior derivative of
-`λ_{A₁} - λ_{A₀}`, which has zero derivative there. -/
+/-- *Along the zero section the minimal coupling form does not depend on the connection.* For
+connection forms differentiable at {lean}`z`, the minimal coupling forms of $`d + A_0` and
+$`d + A_1` agree at $`(z, 0)` on the whole tangent space of $`E \times V`: they differ by the
+exterior derivative of $`\lambda_{A_1} - \lambda_{A_0}`, which has zero derivative there. -/
 theorem minimalCouplingForm_zero_eq_minimalCouplingForm_zero
     (hA₀ : DifferentiableAt ℝ A₀ z) (hA₁ : DifferentiableAt ℝ A₁ z) :
     minimalCouplingForm σ ω A₁ (z, 0) = minimalCouplingForm σ ω A₀ (z, 0) :=
@@ -160,7 +166,7 @@ theorem minimalCouplingForm_zero_eq_minimalCouplingForm_zero
 section Moser
 
 /-- The minimal coupling form of a smooth two-form and a smooth connection form, as a smooth
-two-form on the model space `E × V`. -/
+two-form on the model space $`E \times V`. -/
 private def minimalCouplingSmoothForm (σ : V →L[ℝ] V →L[ℝ] ℝ) (hω : ContDiff ℝ (⊤ : ℕ∞) ω)
     (hA : ContDiff ℝ (⊤ : ℕ∞) A) :
     SmoothTwoForm 𝓘(ℝ, E × V) (E × V) :=
@@ -173,7 +179,7 @@ private theorem minimalCouplingSmoothForm_val (σ : V →L[ℝ] V →L[ℝ] ℝ)
   (rfl)
 
 /-- The difference of the minimal coupling primitives of two smooth connection forms, as a smooth
-one-form on the model space `E × V`. -/
+one-form on the model space $`E \times V`. -/
 private def minimalCouplingPrimitiveSubSmoothForm (σ : V →L[ℝ] V →L[ℝ] ℝ)
     (hA₀ : ContDiff ℝ (⊤ : ℕ∞) A₀)
     (hA₁ : ContDiff ℝ (⊤ : ℕ∞) A₁) : SmoothForm 𝓘(ℝ, E × V) (E × V) ℝ 1 :=
@@ -198,8 +204,8 @@ private theorem isClosed_minimalCouplingSmoothForm (hω : ContDiff ℝ (⊤ : �
   exact extDeriv_minimalCouplingForm_eq_zero (hω.differentiable (by simp) z) (hdω z)
     (hA.contDiffAt.of_le (by simp))
 
-/-- Along the zero section, over a point where `ω` is nondegenerate, the minimal coupling form of
-a nondegenerate skew-symmetric `σ` is nondegenerate. -/
+/-- Along the zero section, over a point where {lean}`ω` is nondegenerate, the minimal coupling form
+of a nondegenerate skew-symmetric {lean}`σ` is nondegenerate. -/
 private theorem nondegenerate_bilinFormAt_minimalCouplingSmoothForm_zero
     (hσ : ∀ u u', σ u u' = -σ u' u) (hσn : ∀ u, (∀ u', σ u u' = 0) → u = 0)
     (hω : ContDiff ℝ (⊤ : ℕ∞) ω) (hA : ContDiff ℝ (⊤ : ℕ∞) A)
@@ -216,13 +222,14 @@ private theorem nondegenerate_bilinFormAt_minimalCouplingSmoothForm_zero
 
 variable [FiniteDimensional ℝ E] [FiniteDimensional ℝ V]
 
-/-- **Near the zero section over a compact set, the minimal coupling form does not depend on the
-connection.** In finite dimensions, let `ω` be a smooth closed two-form on `E`, let `σ` be a
-skew-symmetric nondegenerate bilinear form on `V`, let `A₀`, `A₁` be smooth connection forms on
-the trivial bundle `E × V`, and let `K ⊆ E` be a compact set on which `ω` is nondegenerate. Then
-some diffeomorphism `Φ` of `E × V` fixes every point `(z, 0)` with `z ∈ K`, with identity
-derivative there, moves only the points of a compact set, and pulls the minimal coupling form of
-`A₁` back to that of `A₀` on a neighbourhood of `K × {0}`. -/
+/-- *Near the zero section over a compact set, the minimal coupling form does not depend on the
+connection.* In finite dimensions, let {lean}`ω` be a smooth closed two-form on {lean}`E`, let
+{lean}`σ` be a skew-symmetric nondegenerate bilinear form on {lean}`V`, let {lean}`A₀`, {lean}`A₁`
+be smooth connection forms on the trivial bundle $`E \times V`, and let $`K \subseteq E` be a
+compact set on which {lean}`ω` is nondegenerate. Then some diffeomorphism $`\Phi` of $`E \times V`
+fixes every point $`(z, 0)` with $`z \in K`, with identity derivative there, moves only the points
+of a compact set, and pulls the minimal coupling form of {lean}`A₁` back to that of {lean}`A₀` on a
+neighbourhood of $`K \times \{0\}`. -/
 theorem exists_diffeomorph_fix_eventually_minimalCouplingForm_eq
     (hσ : ∀ u u', σ u u' = -σ u' u) (hσn : ∀ u, (∀ u', σ u u' = 0) → u = 0)
     (hω : ContDiff ℝ (⊤ : ℕ∞) ω) (hdω : ∀ z, extDeriv ω z = 0) (hA₀ : ContDiff ℝ (⊤ : ℕ∞) A₀)

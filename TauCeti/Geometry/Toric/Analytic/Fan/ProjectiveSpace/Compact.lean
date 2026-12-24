@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Fan.ProjectiveSpace.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.TorusAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Compactness of toric projective space
 
-The fan of projective space `TauCeti.Toric.Fan.projectiveSpace` is regular and complete. Its
+The fan of projective space {name}`TauCeti.Toric.Fan.projectiveSpace` is regular and complete. Its
 analytic realization, the space glued from the affine toric charts of its cones, is therefore
 compact. So are the complex points of its fan scheme, with their affine-chart topology, through
 the algebraic–analytic comparison.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.compactSpace_analyticRealization_projectiveSpace`: the analytic realization
-  of the fan of projective space is compact.
-* `TauCeti.Toric.Fan.compactSpace_algebraicComplexPoint_projectiveSpace`: the complex points of
-  the scheme of the fan of projective space form a compact space.
+* {forward}`TauCeti.Toric.Fan.compactSpace_analyticRealization_projectiveSpace`: the analytic
+  realization of the fan of projective space is compact.
+* {forward}`TauCeti.Toric.Fan.compactSpace_algebraicComplexPoint_projectiveSpace`: the complex
+  points of the scheme of the fan of projective space form a compact space.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section

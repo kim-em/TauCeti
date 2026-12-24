@@ -21,94 +21,108 @@ import TauCeti.LinearAlgebra.Basis.NonnegRepr.Basic
 import Mathlib.RingTheory.Flat.TorsionFree
 import Mathlib.RingTheory.TensorProduct.IsBaseChangePi
 import Mathlib.Topology.DiscreteSubset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral lattices in a real vector space
 
-The combinatorics of a toric variety takes place in a real vector space `V` carrying a
-distinguished additive map `i : N →+ V` from an abelian group of integral vectors. For that
-picture to determine anything, `N` has to be finite free over `ℤ` and `V` has to be the real
-scalar extension of `N` along `i`: the latter is exactly Mathlib's `IsBaseChange ℝ` condition on
-the `ℤ`-linear map underlying `i`, and `TauCeti.Toric.IsIntegralLattice` is the name this
-development gives this interface.
+The combinatorics of a toric variety takes place in a real vector space $`V` carrying a
+distinguished additive map $`i \colon N \to_{+} V` from an abelian group of integral vectors. For
+that picture to determine anything, $`N` has to be finite free over $`\mathbb{Z}` and $`V` has to
+be the real scalar extension of $`N` along $`i`: the latter is exactly Mathlib's
+{name}`IsBaseChange` condition over $`\mathbb{R}` on the $`\mathbb{Z}`-linear map underlying $`i`,
+and {forward}`TauCeti.Toric.IsIntegralLattice` is the name this development gives this interface.
 
-Injectivity of `i` together with a full real span is strictly weaker and is not enough. The map
-`ℤ² →+ ℝ`, `(a, b) ↦ a + √2 * b`, is injective and its image spans `ℝ`, yet its image is dense,
-so its positive image has arbitrarily small elements and a ray has no least positive lattice
-vector to serve as its "primitive generator". The scalar-extension condition rules this out by
-forcing the integral and real ranks to agree.
+Injectivity of $`i` together with a full real span is strictly weaker and is not enough. The map of
+additive groups from $`\mathbb{Z}^2` to $`\mathbb{R}`, $`(a, b) \mapsto a + \sqrt{2} \cdot b`, is
+injective and its image spans $`\mathbb{R}`, yet its image is dense, so its positive image has
+arbitrarily small elements and a ray has no least positive lattice vector to serve as its "primitive
+generator". The scalar-extension condition rules this out by forcing the integral and real ranks to
+agree.
 
 ## Main declarations
 
-* `TauCeti.Toric.IsIntegralLattice`: for finite free `N`, the scalar-extension condition on
-  `i : N →+ V`, stated as Mathlib's `IsBaseChange ℝ` for the underlying `ℤ`-linear map.
-  `isIntegralLattice_iff` is the equivalent formulation by an `ℝ`-linear equivalence
-  `ℝ ⊗[ℤ] N ≃ₗ[ℝ] V` restricting to `i`.
-* `TauCeti.Toric.isIntegralLattice_of_basis`: an integral basis of `N` whose image is a real
-  basis of `V` exhibits an integral lattice.
-* `TauCeti.Toric.IsIntegralLattice.injective`, `TauCeti.Toric.IsIntegralLattice.span_range_eq_top`
-  and `TauCeti.Toric.IsIntegralLattice.finrank_eq`: an integral lattice is injective with full
-  real span, and the integral rank of `N` equals the real dimension of `V`.
-* `TauCeti.Toric.IsIntegralLattice.finiteIndex_range`: a map of integral lattices in the same
-  real vector space compatible with them has image of finite index.
-* `TauCeti.Toric.IsIntegralLattice.exists_nsmul_mem_range`: an integral lattice inside another
-  one contains a nonzero multiple of each vector of the larger one.
-* `TauCeti.Toric.IsIntegralLattice.mem_span_image_of_mem`: so a subspace spanned by the vectors
-  of the larger lattice that it contains is spanned by those of the smaller one.
-* `TauCeti.Toric.linearIndependent_comp_iff_of_liftBaseChange_injective`: when the real-linear
-  map `ℝ ⊗[ℤ] N →ₗ[ℝ] V` induced by `i` is injective (as it is when `i` extends scalars from `ℤ`
-  to `ℝ`, by `IsBaseChange.liftBaseChange_injective`), a family of integral vectors is linearly
-  independent over `ℤ` exactly when its image is linearly independent over `ℝ`.
-* `TauCeti.Toric.IsIntegralLattice.linearIndependent_basis`: the images of the vectors of an
-  integral basis are linearly independent over the reals.
-* `TauCeti.Toric.IsIntegralLattice.extend` and `TauCeti.Toric.IsIntegralLattice.eq_extend`: a map
-  of integral vectors extends to a unique real-linear map, so the real-linear map accompanying a
-  map of lattices is determined by it rather than being extra data.
-* `TauCeti.Toric.IsIntegralLattice.realCharacter` and
-  `TauCeti.Toric.IsIntegralLattice.eq_realCharacter`: an integral character extends to a unique
-  real-linear functional, additively in the character.
-* `TauCeti.Toric.IsIntegralLattice.exists_realCharacter_apply_eq`: every additive real-valued
-  function on the integral characters is evaluation at a point of `V`.
-* `TauCeti.Toric.IsIntegralLattice.finrank_span_image`: the real span of the image of a
+* {forward}`TauCeti.Toric.IsIntegralLattice`: for finite free $`N`, the scalar-extension condition
+  on $`i` (an additive map from $`N` to $`V`), stated as Mathlib's {name}`IsBaseChange` over
+  $`\mathbb{R}` for the underlying $`\mathbb{Z}`-linear map.
+  {forward (full := TauCeti.Toric.isIntegralLattice_iff)}`isIntegralLattice_iff` is the equivalent
+  formulation by an $`\mathbb{R}`-linear equivalence from $`\mathbb{R} \otimes_{\mathbb{Z}} N` to
+  $`V` restricting to $`i`.
+* {forward}`TauCeti.Toric.isIntegralLattice_of_basis`: an integral basis of $`N` whose image is a
+  real basis of $`V` exhibits an integral lattice.
+* {forward}`TauCeti.Toric.IsIntegralLattice.injective`,
+  {forward}`TauCeti.Toric.IsIntegralLattice.span_range_eq_top` and
+  {forward}`TauCeti.Toric.IsIntegralLattice.finrank_eq`: an integral lattice is injective with full
+  real span, and the integral rank of $`N` equals the real dimension of $`V`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.finiteIndex_range`: a map of integral lattices in the
+  same real vector space compatible with them has image of finite index.
+* {forward}`TauCeti.Toric.IsIntegralLattice.exists_nsmul_mem_range`: an integral lattice inside
+  another one contains a nonzero multiple of each vector of the larger one.
+* {forward}`TauCeti.Toric.IsIntegralLattice.mem_span_image_of_mem`: so a subspace spanned by the
+  vectors of the larger lattice that it contains is spanned by those of the smaller one.
+* {forward}`TauCeti.Toric.linearIndependent_comp_iff_of_liftBaseChange_injective`: when the
+  real-linear map from $`\mathbb{R} \otimes_{\mathbb{Z}} N` to $`V` induced by $`i` is injective (as
+  it is when $`i` extends scalars from $`\mathbb{Z}` to $`\mathbb{R}`, by
+  {name}`IsBaseChange.liftBaseChange_injective`), a family of integral vectors is linearly
+  independent over $`\mathbb{Z}` exactly when its image is linearly independent over $`\mathbb{R}`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.linearIndependent_basis`: the images of the vectors of
+  an integral basis are linearly independent over the reals.
+* {forward}`TauCeti.Toric.IsIntegralLattice.extend` and
+  {forward}`TauCeti.Toric.IsIntegralLattice.eq_extend`: a map of integral vectors extends to a
+  unique real-linear map, so the real-linear map accompanying a map of lattices is determined by it
+  rather than being extra data.
+* {forward}`TauCeti.Toric.IsIntegralLattice.realCharacter` and
+  {forward}`TauCeti.Toric.IsIntegralLattice.eq_realCharacter`: an integral character extends to a
+  unique real-linear functional, additively in the character.
+* {forward}`TauCeti.Toric.IsIntegralLattice.exists_realCharacter_apply_eq`: every additive
+  real-valued function on the integral characters is evaluation at a point of $`V`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.finrank_span_image`: the real span of the image of a
   sublattice has dimension the integral rank of the sublattice.
-* `TauCeti.Toric.IsIntegralLattice.eq_of_isPrimitive_of_eq_smul`: two primitive lattice vectors
-  whose images point in the same direction are equal.
-* `TauCeti.Toric.IsIntegralLattice.prod`: products of integral lattices are integral lattices for
-  the componentwise lattice map.
-* `TauCeti.Toric.IsIntegralLattice.isZLattice`: in a normed space the image of an integral
-  lattice is discrete, hence a `ZLattice` in Mathlib's sense.
-* `TauCeti.Toric.IsIntegralLattice.isClosed_range_smul`: in a normed space every rescaling
-  `p i(N)` of the image of an integral lattice is closed.
-* `TauCeti.Toric.IsIntegralLattice.isDiscrete_range_smul`,
-  `TauCeti.Toric.IsIntegralLattice.discreteTopology_range_smul`: every rescaling `p i(N)` of the
-  image of an integral lattice is discrete.
-* `TauCeti.Toric.isIntegralLattice_subtype_of_isZLattice`: conversely, a full `ZLattice` in a
-  finite-dimensional space is an integral lattice for its inclusion.
-* `TauCeti.Toric.isIntegralLattice_castAddHom`, `TauCeti.Toric.isIntegralLattice_intCast`: the
-  standard lattices `ℤ ⊆ ℝ` and `ℤ^n ⊆ ℝ^n`.
-* `TauCeti.Toric.IsIntegralLattice.dualBasis`: in a normed space, the basis of the continuous dual
-  `V*` dual to the real basis `i ∘ b` of an integral basis `b`, with coordinates `x ↦ x (i (b j))`.
-  Its `ℤ`-span is the weight lattice `TauCeti.Toric.weightLattice` of functionals taking integer
-  values on the lattice (`TauCeti.Toric.IsIntegralLattice.span_dualBasis`), whatever `b` is.
-* `TauCeti.Toric.IsIntegralLattice.isZLattice_weightLattice`: the weight lattice is discrete,
-  hence a `ZLattice` in Mathlib's sense, with `ℤ`-basis
-  `TauCeti.Toric.IsIntegralLattice.weightLatticeBasis` given by the dual basis.
-* `TauCeti.Toric.IsIntegralLattice.exists_equiv_apply_eq_of_eventually_forall_le_iff`: the
-  simplicial cone `{y | ⟨y, i(b k)⟩ ≤ ⟨v, i(b k)⟩ for all k}` of a `ℤ`-basis `b`, near its apex
-  `v`, determines the basis up to reindexing.
+* {forward}`TauCeti.Toric.IsIntegralLattice.eq_of_isPrimitive_of_eq_smul`: two primitive lattice
+  vectors whose images point in the same direction are equal.
+* {forward}`TauCeti.Toric.IsIntegralLattice.prod`: products of integral lattices are integral
+  lattices for the componentwise lattice map.
+* {forward}`TauCeti.Toric.IsIntegralLattice.isZLattice`: in a normed space the image of an integral
+  lattice is discrete, hence a lattice ({name}`IsZLattice`) in Mathlib's sense.
+* {forward}`TauCeti.Toric.IsIntegralLattice.isClosed_range_smul`: in a normed space every rescaling
+  $`p \, i(N)` of the image of an integral lattice is closed.
+* {forward}`TauCeti.Toric.IsIntegralLattice.isDiscrete_range_smul`,
+  {forward}`TauCeti.Toric.IsIntegralLattice.discreteTopology_range_smul`: every rescaling
+  $`p \, i(N)` of the image of an integral lattice is discrete.
+* {forward}`TauCeti.Toric.isIntegralLattice_subtype_of_isZLattice`: conversely, a full lattice
+  ({name}`IsZLattice`) in a finite-dimensional space is an integral lattice for its inclusion.
+* {forward}`TauCeti.Toric.isIntegralLattice_castAddHom`,
+  {forward}`TauCeti.Toric.isIntegralLattice_intCast`: the standard lattices
+  $`\mathbb{Z} \subseteq \mathbb{R}` and $`\mathbb{Z}^n \subseteq \mathbb{R}^n`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.dualBasis`: in a normed space, the basis of the
+  continuous dual $`V^*` dual to the real basis $`i \circ b` of an integral basis $`b`, with
+  coordinates $`x \mapsto x(i(b(j)))`. Its $`\mathbb{Z}`-span is the weight lattice
+  {forward}`TauCeti.Toric.weightLattice` of functionals taking integer values on the lattice
+  ({forward}`TauCeti.Toric.IsIntegralLattice.span_dualBasis`), whatever $`b` is.
+* {forward}`TauCeti.Toric.IsIntegralLattice.isZLattice_weightLattice`: the weight lattice is
+  discrete, hence a lattice ({name}`IsZLattice`) in Mathlib's sense, with $`\mathbb{Z}`-basis
+  {forward}`TauCeti.Toric.IsIntegralLattice.weightLatticeBasis` given by the dual basis.
+* {forward}`TauCeti.Toric.IsIntegralLattice.exists_equiv_apply_eq_of_eventually_forall_le_iff`: the
+  simplicial cone
+  $`\{ y \mid \langle y, i(b(k)) \rangle \le \langle v, i(b(k)) \rangle \text{ for all } k \}` of a
+  $`\mathbb{Z}`-basis $`b`, near its apex $`v`, determines the basis up to reindexing.
 
 ## Implementation notes
 
-`IsIntegralLattice` packages finite freeness of the source with a named specialization of
-`IsBaseChange`: it fixes the ring extension `ℤ → ℝ`, takes the bare additive map `i` that the
-ambient cone geometry uses, and is the vocabulary in which toric cones, fans and their morphisms
-are stated. The `IsIntegralLattice.isBaseChange` projection is the interface that downstream
-modules use to reach the whole of Mathlib's base-change API.
+{forward (full := TauCeti.Toric.IsIntegralLattice)}`IsIntegralLattice` packages finite freeness of
+the source with a named specialization of {name}`IsBaseChange`: it fixes the ring extension
+$`\mathbb{Z} \to \mathbb{R}`, takes the bare additive map $`i` that the ambient cone geometry uses,
+and is the vocabulary in which toric cones, fans and their morphisms are stated. The
+{forward (full := TauCeti.Toric.IsIntegralLattice.isBaseChange)}`IsIntegralLattice.isBaseChange`
+projection is the interface that downstream modules use to reach the whole of Mathlib's base-change
+API.
 
 ## References
 
-The mathematics is §1.2 of D. Cox, J. Little and H. Schenck, *Toric Varieties*, and §1.2 of
-W. Fulton, *Introduction to Toric Varieties*.
+The mathematics is §1.2 of D. Cox, J. Little and H. Schenck, _Toric Varieties_, and §1.2 of
+W. Fulton, _Introduction to Toric Varieties_.
 -/
 
 public section
@@ -121,14 +135,16 @@ section Basic
 
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
 
-/-- An additive map `i : N →+ V` from a finite free `ℤ`-module into a real vector space is an
-*integral lattice* when it exhibits `V` as the extension of scalars of `N` from `ℤ` to `ℝ`. -/
+/-- An additive map {lean}`i : N →+ V` from a finite free $`\mathbb{Z}`-module into a real vector
+space is an _integral lattice_ when it exhibits {lean}`V` as the extension of scalars of {lean}`N`
+from $`\mathbb{Z}` to $`\mathbb{R}`. -/
 structure IsIntegralLattice (i : N →+ V) : Prop where
   /-- The module of integral vectors is free. -/
   free : Module.Free ℤ N
   /-- The module of integral vectors is finitely generated. -/
   finite : Module.Finite ℤ N
-  /-- Extending scalars from `ℤ` to `ℝ` along `i` gives the ambient real vector space. -/
+  /-- Extending scalars from $`\mathbb{Z}` to $`\mathbb{R}` along {lean}`i` gives the ambient real
+  vector space. -/
   isBaseChange : IsBaseChange ℝ i.toIntLinearMap
 
 /-- An integral lattice, spelled by the scalar-extension equivalence it provides. -/
@@ -139,14 +155,16 @@ theorem isIntegralLattice_iff :
   rintro ⟨hfree, hfinite, e, he⟩
   exact ⟨hfree, hfinite, IsBaseChange.of_equiv e he⟩
 
-/-- The canonical map `n ↦ 1 ⊗ₜ n` into `ℝ ⊗[ℤ] N` is an integral lattice. -/
+/-- The canonical map {lean}`fun n : N => (1 : ℝ) ⊗ₜ[ℤ] n` into $`\mathbb{R} \otimes_{\mathbb{Z}} N`
+is an integral lattice.
+-/
 theorem isIntegralLattice_mk_one [Module.Free ℤ N] [Module.Finite ℤ N] :
     IsIntegralLattice (TensorProduct.mk ℤ ℝ N 1).toAddMonoidHom :=
   isIntegralLattice_iff.mpr
     ⟨inferInstance, inferInstance, LinearEquiv.refl ℝ (ℝ ⊗[ℤ] N), fun _ ↦ rfl⟩
 
-/-- An integral basis of `N` whose image under `i` is a real basis of `V` exhibits `i` as an
-integral lattice. -/
+/-- An integral basis of {lean}`N` whose image under {lean}`i` is a real basis of {lean}`V` exhibits
+{lean}`i` as an integral lattice. -/
 theorem isIntegralLattice_of_basis {ι : Type*} [Finite ι] (b : Module.Basis ι ℤ N)
     (c : Module.Basis ι ℝ V) (hbc : ∀ j, i (b j) = c j) : IsIntegralLattice i := by
   obtain ⟨e, he⟩ : ∃ e : ℝ ⊗[ℤ] N ≃ₗ[ℝ] V, ∀ j, e (1 ⊗ₜ[ℤ] b j) = i (b j) := by
@@ -168,11 +186,12 @@ theorem IsIntegralLattice.injective (h : IsIntegralLattice i) :
   refine Module.Flat.tensorProduct_mk_injective ℤ N ℝ (e.injective ?_)
   simpa only [TensorProduct.mk_apply, he] using hxy
 
-/-- When the real-linear map `ℝ ⊗[ℤ] N →ₗ[ℝ] V` induced by `i` is injective (for instance when
-`i` extends scalars from `ℤ` to `ℝ`, by `IsBaseChange.liftBaseChange_injective`), a family of
-integral vectors is linearly independent over `ℤ` exactly when its image under `i` is linearly
-independent over `ℝ`: a real linear relation among lattice vectors forces an integral one. The
-image of `i` need not span `V`. -/
+/-- When the real-linear map {lean}`ℝ ⊗[ℤ] N →ₗ[ℝ] V` induced by {lean}`i` is injective (for
+instance when {lean}`i` extends scalars from $`\mathbb{Z}` to $`\mathbb{R}`, by
+{name}`IsBaseChange.liftBaseChange_injective`), a family of integral vectors is linearly independent
+over $`\mathbb{Z}` exactly when its image under {lean}`i` is linearly independent over
+$`\mathbb{R}`: a real linear relation among lattice vectors forces an integral one. The image of
+{lean}`i` need not span {lean}`V`. -/
 theorem linearIndependent_comp_iff_of_liftBaseChange_injective
     (h : Function.Injective (i.toIntLinearMap.liftBaseChange ℝ)) {ι : Type*} {v : ι → N} :
     LinearIndependent ℝ (i ∘ v) ↔ LinearIndependent ℤ v := by
@@ -196,15 +215,15 @@ theorem IsIntegralLattice.finrank_eq (h : IsIntegralLattice i) :
   rw [← Module.finrank_baseChange (R := ℝ) (S := ℤ) (M' := N),
     h.isBaseChange.equiv.finrank_eq]
 
-/-- An integral dual lattice of `ℤ` spans a one-dimensional real vector space. -/
+/-- An integral dual lattice of $`\mathbb{Z}` spans a one-dimensional real vector space. -/
 theorem IsIntegralLattice.finrank_eq_one_intDual
     {V : Type*} [AddCommGroup V] [Module ℝ V]
     {i : (ℤ →+ ℤ) →+ V} (h : Toric.IsIntegralLattice i) :
     Module.finrank ℝ V = 1 := by
   rw [← h.finrank_eq, (zmultiplesAddHom ℤ).symm.toIntLinearEquiv.finrank_eq, Module.finrank_self]
 
-/-- A map `f : N' →+ N` compatible with integral lattices `i'` and `i` in the same real vector
-space has image of finite index: the two lattices have the same rank. -/
+/-- A map {lean}`f : N' →+ N` compatible with integral lattices {lean}`i'` and {lean}`i` in the same
+real vector space has image of finite index: the two lattices have the same rank. -/
 theorem IsIntegralLattice.finiteIndex_range {N' : Type*} [AddCommGroup N'] {i' : N' →+ V}
     {f : N' →+ N} (hi : IsIntegralLattice i) (hi' : IsIntegralLattice i')
     (hf : ∀ n, i' n = i (f n)) : f.range.FiniteIndex := by
@@ -221,9 +240,9 @@ theorem IsIntegralLattice.finiteIndex_range {N' : Type*} [AddCommGroup N'] {i' :
   have : Finite (N ⧸ f.range) := this
   exact AddSubgroup.finiteIndex_of_finite_quotient
 
-/-- **A sublattice contains a nonzero multiple of each vector of the larger lattice.** If the
-integral lattice `i(N)` lies in the integral lattice `i'(N')` of the same real vector space, then
-every vector of `i'(N')` has a nonzero multiple in `i(N)`. -/
+/-- *A sublattice contains a nonzero multiple of each vector of the larger lattice.* If the
+integral lattice $`i(N)` lies in the integral lattice $`i'(N')` of the same real vector space, then
+every vector of $`i'(N')` has a nonzero multiple in $`i(N)`. -/
 theorem IsIntegralLattice.exists_nsmul_mem_range {N' : Type*} [AddCommGroup N'] {i' : N' →+ V}
     (hi : IsIntegralLattice i) (hi' : IsIntegralLattice i') (hle : i.range ≤ i'.range)
     (n' : N') : ∃ m : ℕ, m ≠ 0 ∧ m • i' n' ∈ i.range := by
@@ -237,9 +256,9 @@ theorem IsIntegralLattice.exists_nsmul_mem_range {N' : Type*} [AddCommGroup N'] 
   obtain ⟨n, hn⟩ := f.range.nsmul_index_mem n'
   exact ⟨f.range.index, AddSubgroup.FiniteIndex.index_ne_zero, n, by rw [hf, hn, map_nsmul]⟩
 
-/-- **Rational subspaces do not depend on the lattice.** If the integral lattice `i(N)` lies in
-the integral lattice `i'(N')`, then every vector of `i'(N')` in a subspace `W` lies in the span of
-the vectors of `i(N)` in `W`. -/
+/-- *Rational subspaces do not depend on the lattice.* If the integral lattice $`i(N)` lies in the
+integral lattice $`i'(N')`, then every vector of $`i'(N')` in a subspace {lean}`W` lies in the span
+of the vectors of $`i(N)` in {lean}`W`. -/
 theorem IsIntegralLattice.mem_span_image_of_mem {N' : Type*} [AddCommGroup N'] {i' : N' →+ V}
     (hi : IsIntegralLattice i) (hi' : IsIntegralLattice i') (hle : i.range ≤ i'.range)
     {W : Submodule ℝ V} {n' : N'} (hn' : i' n' ∈ W) :
@@ -256,8 +275,8 @@ theorem IsIntegralLattice.finiteDimensional (h : IsIntegralLattice i) :
   let _ := h.finite
   exact Module.Finite.equiv h.isBaseChange.equiv
 
-/-- The range of an integral lattice is the `ℤ`-span of the real basis attached to an integral
-basis of `N`. -/
+/-- The range of an integral lattice is the $`\mathbb{Z}`-span of the real basis attached to an
+integral basis of {lean}`N`. -/
 theorem IsIntegralLattice.range_eq_span {ι : Type*} (h : IsIntegralLattice i)
     (b : Module.Basis ι ℤ N) :
     LinearMap.range i.toIntLinearMap = Submodule.span ℤ (Set.range (h.isBaseChange.basis b)) := by
@@ -305,7 +324,7 @@ variable {N N' N'' V V' V'' : Type*} [AddCommGroup N] [AddCommGroup N'] [AddComm
   [AddCommGroup V] [AddCommGroup V'] [AddCommGroup V''] [Module ℝ V] [Module ℝ V'] [Module ℝ V'']
   {i : N →+ V} {i' : N' →+ V'} {i'' : N'' →+ V''}
 
-/-- The real-linear map extending a map `f : N →+ N'` of integral vectors. -/
+/-- The real-linear map extending a map {lean}`f : N →+ N'` of integral vectors. -/
 noncomputable def IsIntegralLattice.extend (h : IsIntegralLattice i) (i' : N' →+ V')
     (f : N →+ N') : V →ₗ[ℝ] V' :=
   h.isBaseChange.lift (i'.toIntLinearMap.comp f.toIntLinearMap)
@@ -315,7 +334,7 @@ theorem IsIntegralLattice.extend_apply (h : IsIntegralLattice i) (i' : N' →+ V
     (n : N) : h.extend i' f (i n) = i' (f n) :=
   h.isBaseChange.lift_eq _ n
 
-/-- A real-linear map compatible with a map of integral vectors is *the* extension of it. This is
+/-- A real-linear map compatible with a map of integral vectors is _the_ extension of it. This is
 what makes the real-linear part of a map of lattices determined rather than chosen. -/
 theorem IsIntegralLattice.eq_extend (h : IsIntegralLattice i) {f : N →+ N'} {g : V →ₗ[ℝ] V'}
     (hg : ∀ n, g (i n) = i' (f n)) : g = h.extend i' f :=
@@ -368,7 +387,7 @@ theorem IsIntegralLattice.apply_smul_sub_apply_smul_ne_zero (h : IsIntegralLatti
   simpa only [map_sub, map_zsmul, map_zero, h.realCharacter_apply, ← Int.cast_smul_eq_zsmul ℝ] using
     congrArg h.realCharacter he
 
-/-- A real-linear functional agreeing with an integral character on lattice points is *the* real
+/-- A real-linear functional agreeing with an integral character on lattice points is _the_ real
 extension of that character. -/
 theorem IsIntegralLattice.eq_realCharacter (h : IsIntegralLattice i) {m : N →+ ℤ}
     {φ : Module.Dual ℝ V} (hφ : ∀ n, φ (i n) = (m n : ℝ)) : φ = h.realCharacter m :=
@@ -409,7 +428,7 @@ theorem IsIntegralLattice.realCharacter_injective (h : IsIntegralLattice i) :
   exact Int.cast_injective hc
 
 /-- Two primitive lattice vectors whose images point in the same direction are equal: if
-`i w = a • i v` for some `a ≥ 0`, then `w = v`. -/
+{lean}`i w = a • i v` for some $`a \ge 0`, then $`w = v`. -/
 theorem IsIntegralLattice.eq_of_isPrimitive_of_eq_smul (h : IsIntegralLattice i) {v w : N}
     (hv : IsPrimitive v) (hw : IsPrimitive w) {a : ℝ} (ha : 0 ≤ a) (hvw : i w = a • i v) :
     w = v := by
@@ -423,9 +442,9 @@ theorem IsIntegralLattice.eq_of_isPrimitive_of_eq_smul (h : IsIntegralLattice i)
     rw [hvw, haf, hm, map_nsmul, Int.cast_natCast, Nat.cast_smul_eq_nsmul]
   rw [hwv, hw.eq_one_of_eq_nsmul hwv, one_nsmul]
 
-/-- Every additive real-valued function on the integral characters is evaluation at a point of
-the ambient real space: the real extensions of the characters identify `V` with the real-valued
-additive functions on `N →+ ℤ`. -/
+/-- Every additive real-valued function on the integral characters is evaluation at a point of the
+ambient real space: the real extensions of the characters identify {lean}`V` with the real-valued
+additive functions on {lean}`N →+ ℤ`. -/
 theorem IsIntegralLattice.exists_realCharacter_apply_eq (h : IsIntegralLattice i)
     (f : (N →+ ℤ) →+ ℝ) : ∃ v : V, ∀ m, h.realCharacter m v = f m := by
   let _ := h.free
@@ -516,15 +535,15 @@ theorem IsIntegralLattice.discreteTopology (h : IsIntegralLattice i) :
   rw [h.range_eq_span (Module.Free.chooseBasis ℤ N)]
   infer_instance
 
-/-- The image of an integral lattice is a `ℤ`-lattice in Mathlib's sense. -/
+/-- The image of an integral lattice is a $`\mathbb{Z}`-lattice in Mathlib's sense. -/
 theorem IsIntegralLattice.isZLattice (h : IsIntegralLattice i) :
     haveI := h.discreteTopology
     IsZLattice ℝ (LinearMap.range i.toIntLinearMap) :=
   haveI := h.discreteTopology
   ⟨by rw [LinearMap.coe_range]; exact h.span_range_eq_top⟩
 
-/-- For an integral lattice `i`, the rescaled lattice `p i(N)` is closed in `V`: it is discrete
-for `p ≠ 0`, and zero for `p = 0`. -/
+/-- For an integral lattice {lean}`i`, the rescaled lattice $`p \, i(N)` is closed in {lean}`V`: it
+is discrete for $`p \ne 0`, and zero for $`p = 0`. -/
 theorem IsIntegralLattice.isClosed_range_smul (hi : IsIntegralLattice i) (p : ℝ) :
     IsClosed ((p • i).range : Set V) := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -539,8 +558,9 @@ theorem IsIntegralLattice.isClosed_range_smul (hi : IsIntegralLattice i) (p : �
   rw [hrange]
   exact (Homeomorph.smulOfNeZero p hp).isClosedMap _ h
 
-/-- For an integral lattice `i`, the rescaled lattice `p i(N)` is discrete in `V`: it is the image
-of the discrete lattice `i(N)` under a homeomorphism for `p ≠ 0`, and zero for `p = 0`. -/
+/-- For an integral lattice {lean}`i`, the rescaled lattice $`p \, i(N)` is discrete in {lean}`V`:
+it is the image of the discrete lattice $`i(N)` under a homeomorphism for $`p \ne 0`, and zero for
+$`p = 0`. -/
 theorem IsIntegralLattice.isDiscrete_range_smul (hi : IsIntegralLattice i) (p : ℝ) :
     IsDiscrete ((p • i).range : Set V) := by
   rcases eq_or_ne p 0 with rfl | hp
@@ -553,15 +573,15 @@ theorem IsIntegralLattice.isDiscrete_range_smul (hi : IsIntegralLattice i) (p : 
   rw [hrange]
   exact (isDiscrete_iff_discreteTopology.2 ‹_›).image (Homeomorph.smulOfNeZero p hp).isInducing
 
-/-- For an integral lattice `i`, the rescaled lattice `p i(N)` is a discrete subgroup of `V`. This
-makes `V / p i(N)` a Lie group modelled on `V`. -/
+/-- For an integral lattice {lean}`i`, the rescaled lattice $`p \, i(N)` is a discrete subgroup of
+{lean}`V`. This makes $`V / p \, i(N)` a Lie group modelled on {lean}`V`. -/
 theorem IsIntegralLattice.discreteTopology_range_smul (hi : IsIntegralLattice i) (p : ℝ) :
     DiscreteTopology (p • i).range :=
   isDiscrete_iff_discreteTopology.1 (hi.isDiscrete_range_smul p)
 
-/-- Conversely, a full `ℤ`-lattice in Mathlib's sense, in a finite-dimensional normed real vector
-space, is an integral lattice for its inclusion: the space is the real scalar extension of the
-lattice. -/
+/-- Conversely, a full $`\mathbb{Z}`-lattice in Mathlib's sense, in a finite-dimensional normed real
+vector space, is an integral lattice for its inclusion: the space is the real scalar extension of
+the lattice. -/
 theorem isIntegralLattice_subtype_of_isZLattice [FiniteDimensional ℝ V] (L : Submodule ℤ V)
     [DiscreteTopology L] [IsZLattice ℝ L] : IsIntegralLattice L.subtype.toAddMonoidHom :=
   ⟨ZLattice.module_free ℝ L, ZLattice.module_finite ℝ L, ZLattice.isBaseChange_subtype ℝ L⟩
@@ -578,8 +598,8 @@ variable {N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ 
   (h : IsIntegralLattice i) {κ : Type*} [Finite κ]
 
 variable (i) in
-/-- The weight lattice `{x ∈ V* | x (i n) ∈ ℤ for every n ∈ N}` of `i`: the functionals taking
-integer values on the lattice. -/
+/-- The weight lattice $`\{ x \in V^* \mid x(i(n)) \in \mathbb{Z} \text{ for every } n \in N \}` of
+{lean}`i`: the functionals taking integer values on the lattice. -/
 def weightLattice : Submodule ℤ (StrongDual ℝ V) where
   carrier := {x | ∀ n, x (i n) ∈ range ((↑) : ℤ → ℝ)}
   add_mem' {x y} hx hy n := by
@@ -599,14 +619,14 @@ theorem mem_weightLattice {x : StrongDual ℝ V} :
 
 namespace IsIntegralLattice
 
-/-- The basis of `V* = StrongDual ℝ V` dual to the real basis `i ∘ b` of `V` attached to an
-integral basis `b` of `N`. -/
+/-- The basis of $`V^*` = {lean}`StrongDual ℝ V` dual to the real basis $`i \circ b` of {lean}`V`
+attached to an integral basis {lean}`b` of {lean}`N`. -/
 noncomputable def dualBasis (b : Basis κ ℤ N) : Basis κ ℝ (StrongDual ℝ V) :=
   have := h.finiteDimensional
   by classical exact (h.isBaseChange.basis b).dualBasis.map LinearMap.toContinuousLinearMap
 
-/-- The coordinates of a functional in the dual basis of `b` are its values on the lattice vectors
-`i (b j)`. -/
+/-- The coordinates of a functional in the dual basis of {lean}`b` are its values on the lattice
+vectors {lean}`i (b j)`. -/
 @[simp]
 theorem dualBasis_repr (b : Basis κ ℤ N) (x : StrongDual ℝ V) (j : κ) :
     (h.dualBasis b).repr x j = x (i (b j)) := by
@@ -619,22 +639,22 @@ theorem dualBasis_equivFun (b : Basis κ ℤ N) (x : StrongDual ℝ V) (j : κ) 
     (h.dualBasis b).equivFun x j = x (i (b j)) := by
   rw [Basis.equivFun_apply, dualBasis_repr]
 
-/-- The dual basis of `b` takes the value `1` on the matching lattice vector and `0` on the
+/-- The dual basis of {lean}`b` takes the value $`1` on the matching lattice vector and $`0` on the
 others. -/
 theorem dualBasis_apply_apply [DecidableEq κ] (b : Basis κ ℤ N) (j k : κ) :
     h.dualBasis b j (i (b k)) = if k = j then 1 else 0 := by
   rw [← h.dualBasis_repr, Basis.repr_self, Finsupp.single_apply]
 
-/-- A functional on `V` is determined by its values on an integral basis `b`: it is the
-combination of the dual basis of `b` with these values as coefficients. -/
+/-- A functional on {lean}`V` is determined by its values on an integral basis {lean}`b`: it is the
+combination of the dual basis of {lean}`b` with these values as coefficients. -/
 @[simp]
 theorem sum_apply_mul_dualBasis_apply [Fintype κ] (b : Basis κ ℤ N) (x : StrongDual ℝ V) (z : V) :
     ∑ j, x (i (b j)) * h.dualBasis b j z = x z := by
   conv_rhs => rw [← (h.dualBasis b).sum_repr x]
   simp [dualBasis_repr]
 
-/-- A vector of `V` is the combination of the lattice vectors `i (b j)` with its values on the
-dual basis of `b` as coefficients. -/
+/-- A vector of {lean}`V` is the combination of the lattice vectors $`i(b(j))` with its values on
+the dual basis of {lean}`b` as coefficients. -/
 @[simp]
 theorem sum_dualBasis_apply_smul [Fintype κ] (b : Basis κ ℤ N) (z : V) :
     ∑ j, h.dualBasis b j z • i (b j) = z := by
@@ -644,16 +664,16 @@ theorem sum_dualBasis_apply_smul [Fintype κ] (b : Basis κ ℤ N) (z : V) :
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   simp [dualBasis, IsBaseChange.basis_apply]
 
-/-- A vector of `V` vanishing on every vector of the dual basis of `b` but one, `l₀`, is its
-value there times the matching lattice vector `i (b l₀)`. -/
+/-- A vector of {lean}`V` vanishing on every vector of the dual basis of {lean}`b` but one,
+{lean}`l₀`, is its value there times the matching lattice vector {lean}`i (b l₀)`. -/
 theorem eq_smul_of_dualBasis_apply_eq_zero {b : Basis κ ℤ N} {z : V} {l₀ : κ}
     (hz : ∀ l, l ≠ l₀ → h.dualBasis b l z = 0) : z = h.dualBasis b l₀ z • i (b l₀) := by
   have := Fintype.ofFinite κ
   conv_lhs => rw [← h.sum_dualBasis_apply_smul b z]
   exact Finset.sum_eq_single l₀ (fun l _ hl ↦ by rw [hz l hl, zero_smul]) (by simp)
 
-/-- A nonzero vector of `V` that is nonnegative on the dual basis of `b` is positive on one of its
-vectors. -/
+/-- A nonzero vector of {lean}`V` that is nonnegative on the dual basis of {lean}`b` is positive on
+one of its vectors. -/
 theorem exists_dualBasis_apply_pos {b : Basis κ ℤ N} {z : V} (hz : z ≠ 0)
     (ht : ∀ m, 0 ≤ h.dualBasis b m z) : ∃ m, 0 < h.dualBasis b m z := by
   have := Fintype.ofFinite κ
@@ -662,8 +682,9 @@ theorem exists_dualBasis_apply_pos {b : Basis κ ℤ N} {z : V} (hz : z ≠ 0)
   rw [← h.sum_dualBasis_apply_smul b z]
   exact Finset.sum_eq_zero fun k _ ↦ by rw [le_antisymm (hneg k) (ht k), zero_smul]
 
-/-- **The `ℤ`-span of the dual basis is the weight lattice**: a functional lies in it exactly when
-it takes integer values on the lattice. In particular this span does not depend on `b`. -/
+/-- *The $`\mathbb{Z}`-span of the dual basis is the weight lattice*: a functional lies in it
+exactly when it takes integer values on the lattice. In particular this span does not depend on
+{lean}`b`. -/
 theorem span_dualBasis (b : Basis κ ℤ N) : span ℤ (range (h.dualBasis b)) = weightLattice i := by
   have := Fintype.ofFinite κ
   ext x
@@ -676,18 +697,19 @@ theorem span_dualBasis (b : Basis κ ℤ N) : span ℤ (range (h.dualBasis b)) =
   push_cast
   simp only [map_zsmul, zsmul_eq_mul, ← hm]
 
-/-- The `ℤ`-basis of the weight lattice given by the dual basis of an integral basis `b`. -/
+/-- The $`\mathbb{Z}`-basis of the weight lattice given by the dual basis of an integral basis
+{lean}`b`. -/
 noncomputable def weightLatticeBasis (b : Basis κ ℤ N) : Basis κ ℤ (weightLattice i) :=
   ((h.dualBasis b).restrictScalars ℤ).map (LinearEquiv.ofEq _ _ (h.span_dualBasis b))
 
-/-- The vectors of `weightLatticeBasis b` are those of the dual basis of `b`. -/
+/-- The vectors of {lean}`h.weightLatticeBasis b` are those of the dual basis of {lean}`b`. -/
 @[simp]
 theorem coe_weightLatticeBasis (b : Basis κ ℤ N) (j : κ) :
     (h.weightLatticeBasis b j : StrongDual ℝ V) = h.dualBasis b j := by
   simp [weightLatticeBasis]
 
-/-- The integer coordinates of a weight in `weightLatticeBasis b` are its values on the lattice
-vectors `i (b j)`. -/
+/-- The integer coordinates of a weight in {lean}`h.weightLatticeBasis b` are its values on the
+lattice vectors {lean}`i (b j)`. -/
 @[simp]
 theorem weightLatticeBasis_repr (b : Basis κ ℤ N) (x : weightLattice i) (j : κ) :
     ((h.weightLatticeBasis b).repr x j : ℝ) = (x : StrongDual ℝ V) (i (b j)) := by
@@ -695,14 +717,14 @@ theorem weightLatticeBasis_repr (b : Basis κ ℤ N) (x : weightLattice i) (j : 
     (LinearEquiv.ofEq _ _ (h.span_dualBasis b).symm x) j
 
 include h in
-/-- The weight lattice of an integral lattice is a discrete subgroup of `V*`. -/
+/-- The weight lattice of an integral lattice is a discrete subgroup of $`V^*`. -/
 theorem discreteTopology_weightLattice : DiscreteTopology (weightLattice i) := by
   let _ := h.free
   let _ := h.finite
   rw [← h.span_dualBasis (Module.Free.chooseBasis ℤ N)]
   infer_instance
 
-/-- The weight lattice of an integral lattice is a `ℤ`-lattice in Mathlib's sense. -/
+/-- The weight lattice of an integral lattice is a $`\mathbb{Z}`-lattice in Mathlib's sense. -/
 theorem isZLattice_weightLattice :
     haveI := h.discreteTopology_weightLattice
     IsZLattice ℝ (weightLattice i) := by
@@ -713,7 +735,7 @@ theorem isZLattice_weightLattice :
   rw [← h.span_dualBasis (Module.Free.chooseBasis ℤ N)]
   exact ZSpan.span_top _
 
-/-- The dual basis of `b` reads off the coordinates in `b` of a lattice vector. -/
+/-- The dual basis of {lean}`b` reads off the coordinates in {lean}`b` of a lattice vector. -/
 @[simp]
 theorem dualBasis_apply_apply_eq_repr (b : Basis κ ℤ N) (j : κ) (m : N) :
     h.dualBasis b j (i m) = b.repr m j := by
@@ -721,9 +743,10 @@ theorem dualBasis_apply_apply_eq_repr (b : Basis κ ℤ N) (j : κ) (m : N) :
 
 open Filter Topology in
 include h in
-/-- If near `v` the simplicial cone of `b` lies in that of `b'`, then every vector of `b'` has
-nonnegative coordinates in `b`: the points `v - t • δ_k` of the cone of `b`, for the dual basis
-`δ` of `b` and small `t > 0`, lie in the cone of `b'`. -/
+/-- If near {lean}`v` the simplicial cone of {lean}`b` lies in that of {lean}`b'`, then every vector
+of {lean}`b'` has nonnegative coordinates in {lean}`b`: the points $`v - t \cdot \delta_k` of the
+cone of {lean}`b`, for the dual basis $`\delta` of {lean}`b` and small $`t > 0`, lie in the cone of
+{lean}`b'`. -/
 private theorem repr_nonneg_of_eventually_forall_le_imp {κ' : Type*} (b : Basis κ ℤ N)
     (b' : Basis κ' ℤ N) {v : StrongDual ℝ V}
     (hv : ∀ᶠ y in 𝓝 v, (∀ k, y (i (b k)) ≤ v (i (b k))) → ∀ l, y (i (b' l)) ≤ v (i (b' l)))
@@ -746,11 +769,12 @@ private theorem repr_nonneg_of_eventually_forall_le_imp {κ' : Type*} (b : Basis
 open Filter Topology in
 omit [Finite κ] in
 include h in
-/-- **The cone of a smooth vertex determines its lattice basis.** If near a point `v` of `V*` the
-simplicial cones `{y | ⟨y, i(b k)⟩ ≤ ⟨v, i(b k)⟩ for all k}` and
-`{y | ⟨y, i(b' l)⟩ ≤ ⟨v, i(b' l)⟩ for all l}` of two `ℤ`-bases `b` and `b'` of the lattice agree,
-then `b` and `b'` consist of the same vectors: `b' (e k) = b k` for an equivalence `e` of their
-index sets. -/
+/-- *The cone of a smooth vertex determines its lattice basis.* If near a point {lean}`v` of $`V^*`
+the simplicial cones
+$`\{ y \mid \langle y, i(b(k)) \rangle \le \langle v, i(b(k)) \rangle \text{ for all } k \}` and
+$`\{ y \mid \langle y, i(b'(l)) \rangle \le \langle v, i(b'(l)) \rangle \text{ for all } l \}` of
+two $`\mathbb{Z}`-bases {lean}`b` and {lean}`b'` of the lattice agree, then {lean}`b` and {lean}`b'`
+consist of the same vectors: $`b'(e(k)) = b(k)` for an equivalence $`e` of their index sets. -/
 theorem exists_equiv_apply_eq_of_eventually_forall_le_iff {κ' : Type*}
     (b : Basis κ ℤ N) (b' : Basis κ' ℤ N) {v : StrongDual ℝ V}
     (hv : ∀ᶠ y in 𝓝 v, (∀ k, y (i (b k)) ≤ v (i (b k))) ↔ ∀ l, y (i (b' l)) ≤ v (i (b' l))) :
@@ -768,13 +792,13 @@ end DualBasis
 
 /-! ### The standard lattice -/
 
-/-- The standard lattice `ℤ ⊆ ℝ` given by the integer cast. -/
+/-- The standard lattice $`\mathbb{Z} \subseteq \mathbb{R}` given by the integer cast. -/
 theorem isIntegralLattice_castAddHom : IsIntegralLattice (Int.castAddHom ℝ) :=
   isIntegralLattice_of_basis (Module.Basis.singleton (Fin 1) ℤ) (Module.Basis.singleton (Fin 1) ℝ)
     fun _ ↦ by simp
 
-/-- The standard lattice `ℤ^κ ⊆ ℝ^κ` given by the coordinatewise integer cast, for a finite
-index type `κ`. -/
+/-- The standard lattice $`\mathbb{Z}^{\kappa} \subseteq \mathbb{R}^{\kappa}` given by the
+coordinatewise integer cast, for a finite index type {lean}`κ`. -/
 theorem isIntegralLattice_intCast_compLeft (κ : Type*) [Finite κ] :
     IsIntegralLattice ((Int.castAddHom ℝ).compLeft κ) :=
   isIntegralLattice_of_basis (Pi.basisFun ℤ κ) (Pi.basisFun ℝ κ) fun j ↦ by
@@ -782,7 +806,8 @@ theorem isIntegralLattice_intCast_compLeft (κ : Type*) [Finite κ] :
     ext k
     simp [Pi.basisFun_apply, Pi.single_apply, apply_ite]
 
-/-- The standard lattice `ℤ^n ⊆ ℝ^n` given by the coordinatewise integer cast. -/
+/-- The standard lattice $`\mathbb{Z}^n \subseteq \mathbb{R}^n` given by the coordinatewise integer
+cast. -/
 theorem isIntegralLattice_intCast (n : ℕ) :
     IsIntegralLattice ((Int.castAddHom ℝ).compLeft (Fin n)) :=
   isIntegralLattice_intCast_compLeft (Fin n)

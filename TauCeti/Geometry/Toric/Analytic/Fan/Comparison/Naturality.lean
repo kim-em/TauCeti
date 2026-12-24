@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Basic
 
+set_option doc.verso true
+
 /-!
 # Naturality of the algebraic–analytic toric comparison
 
@@ -22,8 +24,8 @@ even for nonregular fans. Identity and composition agree with those of scheme mo
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section

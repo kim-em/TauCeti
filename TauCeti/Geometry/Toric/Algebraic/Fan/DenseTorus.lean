@@ -7,34 +7,37 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.DenseTorus
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dense torus of a toric fan
 
-The zero cone is a cone of every nonempty finite fan.  This module places the generic dense-torus
-scheme from `Algebraic.DenseTorus` in the toric scheme of a finite fan and records the canonical
-open immersion into the realization.  The compatibility theorem says that this inclusion is
-obtained on every affine chart by the face localization from the zero cone.
+The zero cone is a cone of every nonempty finite fan. This module places the generic dense-torus
+scheme from {module}`TauCeti.Geometry.Toric.Algebraic.DenseTorus` in the toric scheme of a finite
+fan and records the canonical open immersion into the realization. The compatibility theorem says
+that this inclusion is obtained on every affine chart by the face localization from the zero cone.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.denseTorus`: the zero-cone dense torus attached to a fan.
-* `TauCeti.Toric.Fan.denseTorusι`: the canonical inclusion into a nonempty fan realization.
-* `TauCeti.Toric.Fan.denseTorusι_eq`: independence of the nonemptiness witness.
-* `TauCeti.Toric.Fan.isOpenImmersion_denseTorusι`: the inclusion is an open immersion.
-* `TauCeti.Toric.Fan.denseTorusι_face`: the inclusion agrees with face localization on every
-  affine chart.
-* `TauCeti.Toric.Fan.denseTorusι_eq_affineToricChartι`: the inclusion is the chart inclusion of
-  the zero cone.
-* `TauCeti.Toric.Fan.isIso_denseTorusι_ofCone_bot`: the toric scheme of the fan of the zero cone
-  is its dense torus.
-* `TauCeti.Toric.FanHom.denseTorusι_comp_algebraicMap`: a toric map restricts on dense tori to
-  the torus morphism induced by its lattice map.
+* {forward}`TauCeti.Toric.Fan.denseTorus`: the zero-cone dense torus attached to a fan.
+* {forward}`TauCeti.Toric.Fan.denseTorusι`: the canonical inclusion into a nonempty fan realization.
+* {forward}`TauCeti.Toric.Fan.denseTorusι_eq`: independence of the nonemptiness witness.
+* {forward}`TauCeti.Toric.Fan.isOpenImmersion_denseTorusι`: the inclusion is an open immersion.
+* {forward}`TauCeti.Toric.Fan.denseTorusι_face`: the inclusion agrees with face localization on
+  every affine chart.
+* {forward}`TauCeti.Toric.Fan.denseTorusι_eq_affineToricChartι`: the inclusion is the chart
+  inclusion of the zero cone.
+* {forward}`TauCeti.Toric.Fan.isIso_denseTorusι_ofCone_bot`: the toric scheme of the fan of the zero
+  cone is its dense torus.
+* {forward}`TauCeti.Toric.FanHom.denseTorusι_comp_algebraicMap`: a toric map restricts on dense tori
+  to the torus morphism induced by its lattice map.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3--1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3--1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
 -/
 
 public section

@@ -8,12 +8,14 @@ module
 public import Mathlib.RingTheory.Bialgebra.MonoidAlgebra
 public import TauCeti.Geometry.Toric.Algebraic.FaceLocalization
 
+set_option doc.verso true
+
 /-!
 # The affine toric coaction
 
 The coordinate ring of an affine toric chart is graded by the integral character lattice.
-Its grading gives the coaction of the dense torus: a monomial of character `m` maps to the
-monomial of `m` on the torus tensored with the original monomial. The torus factor is the
+Its grading gives the coaction of the dense torus: a monomial of character $`m` maps to the
+monomial of $`m` on the torus tensored with the original monomial. The torus factor is the
 coordinate ring of the zero cone, so this uses the same dense torus as the fan construction.
 
 We prove the counit and coassociativity identities as equalities of algebra homomorphisms,
@@ -26,8 +28,8 @@ maps. No rationality, salience, or regularity hypothesis on the cone is needed.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2--1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2--1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1 and 3.1.
 -/
 
 public section

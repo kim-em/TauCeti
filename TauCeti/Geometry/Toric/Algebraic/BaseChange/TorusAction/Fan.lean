@@ -8,52 +8,61 @@ module
 public import Mathlib.AlgebraicGeometry.Cover.Directed
 public import TauCeti.Geometry.Toric.Algebraic.BaseChange.Fan
 public import TauCeti.Geometry.Toric.Algebraic.BaseChange.TorusAction.Affine
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus action on the toric scheme of a fan over an arbitrary commutative ring
 
-For a finite fan `Φ` and a commutative ring `R`, the split torus `T = Spec R[M]` of the zero cone
-acts on every affine chart `Spec R[P_σ]` of `Φ` (`TauCeti.Toric.affineChartModObj`), and the face
-chart morphisms are equivariant. This file glues these actions to an internal action
-`T ×_{Spec R} X_{Φ,R} ⟶ X_{Φ,R}` of the split torus on the toric scheme `X_{Φ,R}` of the fan, in
-schemes over `Spec R`, for which every chart inclusion is equivariant.
+For a finite fan $`\Phi` and a commutative ring $`R`, the split torus
+$`T = \operatorname{Spec} R[M]` of the zero cone acts on every affine chart
+$`\operatorname{Spec} R[P_{\sigma}]` of $`\Phi` ({name}`TauCeti.Toric.affineChartModObj`), and the
+face chart morphisms are equivariant. This file glues these actions to an internal action
+$`T \times_{\operatorname{Spec} R} X_{\Phi,R} \longrightarrow X_{\Phi,R}` of the split torus on the
+toric scheme $`X_{\Phi,R}` of the fan, in schemes over $`\operatorname{Spec} R`, for which every
+chart inclusion is equivariant.
 
-The fibre product `T' ×_{Spec R} X_{Φ,R}`, for any scheme `T'` over `Spec R`, is covered by the
-open subschemes `T' ×_{Spec R} U_σ`: the pullback of the locally directed chart cover of `X_{Φ,R}`
-is again a locally directed open cover. Morphisms out of the fibre product are therefore
-determined on these opens (`TauCeti.Toric.Fan.whiskerLeft_affineChartι_hom_ext`), and the affine
-actions glue along the face maps. The unit and associativity laws are checked on these opens,
-where they are the laws of the affine actions. Changing coefficients along `R → S` intertwines
-the actions, because it does so on every chart.
+The fibre product $`T' \times_{\operatorname{Spec} R} X_{\Phi,R}`, for any scheme $`T'` over
+$`\operatorname{Spec} R`, is covered by the open subschemes
+$`T' \times_{\operatorname{Spec} R} U_{\sigma}`: the pullback of the locally directed chart cover of
+$`X_{\Phi,R}` is again a locally directed open cover. Morphisms out of the fibre product are
+therefore determined on these opens ({forward}`TauCeti.Toric.Fan.whiskerLeft_affineChartι_hom_ext`),
+and the affine actions glue along the face maps. The unit and associativity laws are checked on
+these opens, where they are the laws of the affine actions. Changing coefficients along $`R \to S`
+intertwines the actions, because it does so on every chart.
 
-No regularity or nonemptiness assumption is placed on the fan, and none on `R`: the ring may be
+No regularity or nonemptiness assumption is placed on the fan, and none on $`R`: the ring may be
 zero, nonreduced or non-noetherian.
 
 The gluing follows the complex-coefficient construction of
-`TauCeti.Toric.Fan.algebraicRealizationModObj` (in the modules
-`TauCeti.Geometry.Toric.Algebraic.Fan.TorusAction.Basic` and `.Action`), carried over to the toric
-scheme `finiteFanScheme R` over an arbitrary commutative ring.
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.TorusAction.Action")}`TauCeti.Toric.Fan.algebraicRealizationModObj`
+(in the modules {module -checked}`TauCeti.Geometry.Toric.Algebraic.Fan.TorusAction.Basic` and
+{module -checked}`TauCeti.Geometry.Toric.Algebraic.Fan.TorusAction.Action`), carried over to the
+toric scheme $`\operatorname{finiteFanScheme}(R)` over an arbitrary commutative ring.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.finiteFanSchemeAction`: the action morphism `T ⊗ X_{Φ,R} ⟶ X_{Φ,R}` over
-  `Spec R`, and `TauCeti.Toric.Fan.whiskerLeft_affineChartι_finiteFanSchemeAction`, its
-  restriction to the product of `T` with a chart.
-* `TauCeti.Toric.Fan.finiteFanSchemeModObj`: the internal action of the split torus on the toric
-  scheme of a fan over `Spec R`, with its unit and associativity laws.
-* `TauCeti.Toric.Fan.isModHom_affineChartι`: the affine chart inclusions are equivariant.
-* `TauCeti.Toric.Fan.whiskerLeft_affineChartι_hom_ext`: morphisms out of `T' ⊗ X_{Φ,R}` are
-  determined on the charts `T' ⊗ U_σ`.
-* `TauCeti.Toric.Fan.eq_finiteFanSchemeModObj_of_isModHom`: the action is the only one for which
-  every chart inclusion is equivariant.
-* `TauCeti.Toric.Fan.map_finiteFanSchemeMap_comp_finiteFanSchemeAction_left`: for an `R`-algebra
-  `S`, the coefficient change `X_{Φ,S} ⟶ X_{Φ,R}` intertwines the actions over `S` and over `R`.
+* {forward}`TauCeti.Toric.Fan.finiteFanSchemeAction`: the action morphism
+  $`T \otimes X_{\Phi,R} \longrightarrow X_{\Phi,R}` over $`\operatorname{Spec} R`, and
+  {forward}`TauCeti.Toric.Fan.whiskerLeft_affineChartι_finiteFanSchemeAction`, its restriction to
+  the product of $`T` with a chart.
+* {forward}`TauCeti.Toric.Fan.finiteFanSchemeModObj`: the internal action of the split torus on the
+  toric scheme of a fan over $`\operatorname{Spec} R`, with its unit and associativity laws.
+* {forward}`TauCeti.Toric.Fan.isModHom_affineChartι`: the affine chart inclusions are equivariant.
+* {forward}`TauCeti.Toric.Fan.whiskerLeft_affineChartι_hom_ext`: morphisms out of
+  $`T' \otimes X_{\Phi,R}` are determined on the charts $`T' \otimes U_{\sigma}`.
+* {forward}`TauCeti.Toric.Fan.eq_finiteFanSchemeModObj_of_isModHom`: the action is the only one for
+  which every chart inclusion is equivariant.
+* {forward}`TauCeti.Toric.Fan.map_finiteFanSchemeMap_comp_finiteFanSchemeAction_left`: for an
+  $`R`-algebra $`S`, the coefficient change $`X_{\Phi,S} \longrightarrow X_{\Phi,R}` intertwines the
+  actions over $`S` and over $`R`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3–1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
-* K.-W. Lan, *Arithmetic Compactifications of PEL-Type Shimura Varieties*, 6.1.1–6.1.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3–1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
+* K.-W. Lan, _Arithmetic Compactifications of PEL-Type Shimura Varieties_, 6.1.1–6.1.2.
 -/
 
 public section
@@ -74,9 +83,10 @@ section Cover
 
 variable (T : Over (Spec (.of R)))
 
-/-- The product of `T` with the chart of `σ` maps into the product of `T` with the toric scheme,
-by the identity on `T` and the chart inclusion. It is the underlying morphism of
-`T ◁ (Φ.affineChartι R σ).asOver (Spec (.of R))`, see `tensorChartMap_eq`. -/
+/-- The product of {lean}`T` with the chart of {lean}`σ` maps into the product of {lean}`T` with the
+toric scheme, by the identity on {lean}`T` and the chart inclusion. It is the underlying morphism of
+{lean}`T ◁ (Φ.affineChartι R σ).asOver (Spec (.of R))`, see
+{forward}`TauCeti.Toric.Fan.tensorChartMap_eq`. -/
 private noncomputable def tensorChartMap (σ : Φ.cones) :
     pullback T.hom (Spec.algebraMap R (affineChartRing R Φ.lattice σ.val)) ⟶
       pullback T.hom (Φ.finiteFanSchemeToSpec R) :=
@@ -87,8 +97,9 @@ private theorem tensorChartMap_eq (σ : Φ.cones) :
   rw [Over.whiskerLeft_left]
   rfl
 
-/-- The pullback to `T ×_{Spec R} X_{Φ,R}` of the chart cover of the toric scheme. Its member
-indexed by `σ` is identified with `T ×_{Spec R} U_σ` by `tensorChartIso`. -/
+/-- The pullback to $`T \times_{\operatorname{Spec} R} X_{\Phi,R}` of the chart cover of the toric
+scheme. Its member indexed by $`\sigma` is identified with
+$`T \times_{\operatorname{Spec} R} U_{\sigma}` by {forward}`TauCeti.Toric.Fan.tensorChartIso`. -/
 private noncomputable abbrev tensorChartCover :
     (pullback T.hom (Φ.finiteFanSchemeToSpec R)).OpenCover :=
   (Φ.affineChartOpenCover R).pullback₁ (pullback.snd T.hom (Φ.finiteFanSchemeToSpec R))
@@ -140,8 +151,9 @@ private theorem tensorChartMap_hom_ext {Y : Scheme.{u}}
 
 end Cover
 
-/-- Morphisms out of the product of a scheme `T` over `Spec R` with the toric scheme of a fan
-are determined by their restrictions to the products of `T` with the affine charts. -/
+/-- Morphisms out of the product of a scheme {lean}`T` over $`\operatorname{Spec} R` with the toric
+scheme of a fan are determined by their restrictions to the products of {lean}`T` with the affine
+charts. -/
 theorem whiskerLeft_affineChartι_hom_ext {T Y : Over (Spec (.of R))}
     {f g : T ⊗ (Φ.finiteFanScheme R).asOver (Spec (.of R)) ⟶ Y}
     (H : ∀ σ, T ◁ (Φ.affineChartι R σ).asOver (Spec (.of R)) ≫ f =
@@ -156,7 +168,7 @@ theorem whiskerLeft_affineChartι_hom_ext {T Y : Over (Spec (.of R))}
 private noncomputable abbrev torus : Over (Spec (.of R)) :=
   (affineChart R Φ.lattice (⊥ : PointedCone ℝ V)).asOver (Spec (.of R))
 
-/-- The action of the torus on the chart of `σ`, as a morphism of schemes. -/
+/-- The action of the torus on the chart of {lean}`σ`, as a morphism of schemes. -/
 private noncomputable def chartAction (σ : Φ.cones) :
     pullback (torus R Φ).hom (Spec.algebraMap R (affineChartRing R Φ.lattice σ.val)) ⟶
       affineChart R Φ.lattice σ.val :=
@@ -215,9 +227,10 @@ private theorem actionLeft_comp_over :
   rw [tensorChartMap_comp_actionLeft_assoc, affineChartι_finiteFanSchemeToSpec,
     chartAction_comp_specAlgebraMap, tensorChartMap, pullback.lift_fst_assoc, Category.comp_id]
 
-/-- The action of the split torus `Spec R[M]` on the toric scheme of a fan over `R`, as a
-morphism over `Spec R`: it is glued from the actions on the affine charts, which is expressed by
-`TauCeti.Toric.Fan.whiskerLeft_affineChartι_finiteFanSchemeAction`. -/
+/-- The action of the split torus $`\operatorname{Spec} R[M]` on the toric scheme of a fan over
+{lean}`R`, as a morphism over $`\operatorname{Spec} R`: it is glued from the actions on the affine
+charts, which is expressed by
+{forward}`TauCeti.Toric.Fan.whiskerLeft_affineChartι_finiteFanSchemeAction`. -/
 noncomputable def finiteFanSchemeAction :
     (affineChart R Φ.lattice (⊥ : PointedCone ℝ V)).asOver (Spec (.of R)) ⊗
         (Φ.finiteFanScheme R).asOver (Spec (.of R)) ⟶
@@ -261,8 +274,8 @@ private theorem action_mul :
     whiskerLeft_affineChartι_finiteFanSchemeAction, whiskerLeft_comp_assoc,
     whiskerLeft_affineChartι_finiteFanSchemeAction]
 
-/-- The split torus `Spec R[M]` acts on the toric scheme of a fan over `R`, in schemes over
-`Spec R`, by the glued actions of the affine charts. -/
+/-- The split torus $`\operatorname{Spec} R[M]` acts on the toric scheme of a fan over {lean}`R`, in
+schemes over $`\operatorname{Spec} R`, by the glued actions of the affine charts. -/
 noncomputable instance finiteFanSchemeModObj :
     ModObj ((affineChart R Φ.lattice (⊥ : PointedCone ℝ V)).asOver (Spec (.of R)))
       ((Φ.finiteFanScheme R).asOver (Spec (.of R))) where
@@ -273,7 +286,8 @@ noncomputable instance finiteFanSchemeModObj :
     simpa only [selfLeftAction_actionHomLeft, selfLeftAction_actionHomRight,
       selfLeftAction_actionAssocIso] using action_mul R Φ
 
-/-- The internal action of the torus on the toric scheme of a fan is `finiteFanSchemeAction`. -/
+/-- The internal action of the torus on the toric scheme of a fan is {name}`finiteFanSchemeAction`.
+-/
 theorem finiteFanSchemeModObj_smul :
     γ[(affineChart R Φ.lattice (⊥ : PointedCone ℝ V)).asOver (Spec (.of R)),
       (Φ.finiteFanScheme R).asOver (Spec (.of R))] = Φ.finiteFanSchemeAction R := (rfl)
@@ -344,9 +358,10 @@ private theorem tensorChartMap_comp_map_finiteFanSchemeMap {T' : Over (Spec (.of
         tensorChartMap R Φ T σ := by
   apply pullback.hom_ext <;> simp [tensorChartMap]
 
-/-- Changing coefficients along `R → S` intertwines the torus actions on toric schemes: the
-coefficient change of the torus and of the toric scheme, followed by the action over `R`, is the
-action over `S` followed by the coefficient change `X_{Φ,S} ⟶ X_{Φ,R}`. -/
+/-- Changing coefficients along $`R \to S` intertwines the torus actions on toric schemes: the
+coefficient change of the torus and of the toric scheme, followed by the action over {lean}`R`, is
+the action over {lean}`S` followed by the coefficient change
+$`X_{\Phi,S} \longrightarrow X_{\Phi,R}`. -/
 @[reassoc]
 theorem map_finiteFanSchemeMap_comp_finiteFanSchemeAction_left :
     pullback.map ((affineChart S Φ.lattice (⊥ : PointedCone ℝ V)).asOver (Spec (.of S))).hom

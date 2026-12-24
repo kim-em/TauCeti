@@ -8,6 +8,9 @@ module
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.AlgebraicGeometry.Scheme
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine toric schemes of cones
@@ -15,7 +18,7 @@ public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Basic
 The affine toric scheme associated to a cone is the spectrum of the complex monoid algebra of
 its dual semigroup.  A compatible map of lattices carrying one cone into another induces a map
 of dual semigroups in the opposite direction, hence a homomorphism of coordinate rings and,
-after applying `Spec`, a morphism of affine toric schemes in the original direction.
+after applying $`\operatorname{Spec}`, a morphism of affine toric schemes in the original direction.
 
 This file fixes those carriers and proves their identity and composition laws.  No finite
 generation hypothesis is needed to form the monoid algebra or its spectrum.  Finite generation
@@ -24,16 +27,16 @@ finite type.
 
 ## Main declarations
 
-* `TauCeti.Toric.affineCoordinateRing`: the complex monoid algebra of a dual semigroup.
-* `TauCeti.Toric.affineToricScheme`: its affine spectrum.
-* `TauCeti.Toric.affineCoordinateRingMap`: the contravariant coordinate-ring map induced by a
-  compatible map of lattice cones.
-* `TauCeti.Toric.affineToricSchemeMap`: the resulting covariant morphism of affine schemes.
+* {forward}`TauCeti.Toric.affineCoordinateRing`: the complex monoid algebra of a dual semigroup.
+* {forward}`TauCeti.Toric.affineToricScheme`: its affine spectrum.
+* {forward}`TauCeti.Toric.affineCoordinateRingMap`: the contravariant coordinate-ring map induced by
+  a compatible map of lattice cones.
+* {forward}`TauCeti.Toric.affineToricSchemeMap`: the resulting covariant morphism of affine schemes.
 
 ## References
 
-The construction follows §1.2 of W. Fulton, *Introduction to Toric Varieties*, and §§1.1–1.3 of
-D. Cox, J. Little and H. Schenck, *Toric Varieties*.
+The construction follows §1.2 of W. Fulton, _Introduction to Toric Varieties_, and §§1.1–1.3 of
+D. Cox, J. Little and H. Schenck, _Toric Varieties_.
 -/
 
 public section
@@ -60,8 +63,8 @@ dual semigroup. -/
 abbrev affineCoordinateRing (hi : IsIntegralLattice i) (σ : PointedCone ℝ V) :=
   MonoidAlgebra ℂ (Multiplicative (dualSemigroup hi σ))
 
-/-- A compatible map of lattices carrying `σ` into `τ` induces the homomorphism from the
-coordinate ring of `τ` to the coordinate ring of `σ`. -/
+/-- A compatible map of lattices carrying {lean}`σ` into {lean}`τ` induces the homomorphism from the
+coordinate ring of {lean}`τ` to the coordinate ring of {lean}`σ`. -/
 noncomputable def affineCoordinateRingMap (hi : IsIntegralLattice i)
     (hi' : IsIntegralLattice i') (f : N →+ N') (g : V →ₗ[ℝ] V')
     (hfg : ∀ n, g (i n) = i' (f n)) (hστ : Set.MapsTo g σ τ) :
@@ -146,7 +149,7 @@ noncomputable def affineToricSchemeMap (hi : IsIntegralLattice i)
     affineToricScheme hi σ ⟶ affineToricScheme hi' τ :=
   Spec.map (CommRingCat.ofHom (affineCoordinateRingMap hi hi' f g hfg hστ).toRingHom)
 
-/-- The affine toric morphism is `Spec` of the induced coordinate-ring map. -/
+/-- The affine toric morphism is {name}`Spec` of the induced coordinate-ring map. -/
 theorem affineToricSchemeMap_def (hi : IsIntegralLattice i)
     (hi' : IsIntegralLattice i') (f : N →+ N') (g : V →ₗ[ℝ] V')
     (hfg : ∀ n, g (i n) = i' (f n)) (hστ : Set.MapsTo g σ τ) :
@@ -162,7 +165,7 @@ theorem affineToricSchemeMap_id (hi : IsIntegralLattice i) (σ : PointedCone ℝ
   simp only [affineToricSchemeMap, affineCoordinateRingMap_id]
   exact Spec.map_id _
 
-/-- Applying `Spec` restores covariance: the morphism of a composite cone map is the composite
+/-- Applying {name}`Spec` restores covariance: the morphism of a composite cone map is the composite
 of the corresponding affine toric morphisms. -/
 @[simp]
 theorem affineToricSchemeMap_comp (hi : IsIntegralLattice i)
@@ -187,8 +190,8 @@ section Over
 /- The base `Spec ℂ` lives in the lowest universe, so here the lattices do too. -/
 variable {N N' : Type} [AddCommGroup N] [AddCommGroup N'] {i : N →+ V} {i' : N' →+ V'}
 
-/-- Affine toric morphisms are morphisms over `Spec ℂ`: they commute with the projections of their
-source and target to `Spec ℂ`. -/
+/-- Affine toric morphisms are morphisms over $`\operatorname{Spec} \mathbb{C}`: they commute with
+the projections of their source and target to $`\operatorname{Spec} \mathbb{C}`. -/
 @[reassoc]
 theorem affineToricSchemeMap_comp_specMap_algebraMap (hi : IsIntegralLattice i)
     (hi' : IsIntegralLattice i') (f : N →+ N') (g : V →ₗ[ℝ] V')

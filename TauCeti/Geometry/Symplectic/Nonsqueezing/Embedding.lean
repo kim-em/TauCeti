@@ -12,62 +12,75 @@ public import TauCeti.Geometry.Symplectic.Manifold.Torus.Basic
 public import TauCeti.Analysis.InnerProductSpace.PiL2
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
 import TauCeti.Geometry.Symplectic.Manifold.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Embedding a bounded piece of the cylinder into `S²(a) × T`
+# Embedding a bounded piece of the cylinder into $`S^2(a) \times T`
 
 Gromov's proof of the nonsqueezing theorem embeds a bounded part of the cylinder
-`{z ∈ ℂⁿ | |z₀| < R}` symplectically into the closed symplectic manifold `S²(a) × T²ⁿ⁻²`, for
-`a > π R²`, and counts holomorphic spheres there. This file constructs that embedding.
+$`\{z \in \mathbb{C}^n \mid |z_0| < R\}` symplectically into the closed symplectic manifold
+$`S^2(a) \times T^{2n-2}`, for $`a > \pi R^2`, and counts holomorphic spheres there. This file
+constructs that embedding.
 
-The target is the product of the sphere `S²(a) = (OnePoint ℂ, a • ω_FS)` of area `a` with a torus
-`T = ∀ i : ι ⊕ ι, AddCircle (p i)` carrying its standard symplectic form `ω_T`
-(`TauCeti.torusSymplecticForm`), with the product form `pr₁*(a • ω_FS) + pr₂*ω_T`
-(`TauCeti.SmoothTwoForm.prod`); it is closed for every `a`
-(`TauCeti.isClosed_smul_fubiniStudyForm_prod_torusSymplecticForm`) and symplectic for `a ≠ 0`
-(`TauCeti.isSymplectic_smul_fubiniStudyForm_prod_torusSymplecticForm`).
+The target is the product of the sphere $`S^2(a)` = ({lean}`OnePoint ℂ`, $`a \cdot \omega_{FS}`) of
+area $`a` with a torus $`T = \prod_{i : \iota \oplus \iota} \operatorname{AddCircle}(p(i))` carrying
+its standard symplectic form $`\omega_T` ({name}`TauCeti.torusSymplecticForm`), with the product
+form $`\operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^* \omega_T`
+({name}`TauCeti.SmoothTwoForm.prod`); it is closed for every $`a`
+({forward}`TauCeti.isClosed_smul_fubiniStudyForm_prod_torusSymplecticForm`) and symplectic for
+$`a \ne 0` ({forward}`TauCeti.isSymplectic_smul_fubiniStudyForm_prod_torusSymplecticForm`).
 
-* `TauCeti.sphereTorusChart a p c hr` is the product of the inverse of the disc chart
-  `OnePoint.areaDiscChart a`, which maps the open disc of radius `√(a / π)` onto the sphere minus
-  `∞`, with the torus chart `TauCeti.complexPiTorusChart p c hr` on the ball of radius `r` about `c`
-  in `ι → ℂ`. For `a > 0` it is a partial diffeomorphism from `ball 0 √(a / π) × ball c r` into
-  `S²(a) × T` pulling the product form back to the standard form `dx ∧ dy ⊕ ω₀` of `ℂ × (ι → ℂ)`
-  (`TauCeti.eval₂_mfderiv_sphereTorusChart`).
-* `TauCeti.euclideanSphereTorusChart a p c hr` reads the first chart on complex Euclidean space
-  `ℂᵐ⁺¹ = EuclideanSpace ℂ (Fin (m + 1))`, splitting off the first coordinate:
-  `x ↦ (x 0, (x (i + 1))ᵢ)`. For `a > 0` it pulls the product form back to the standard
-  symplectic form `Im ⟪v, w⟫` of `ℂᵐ⁺¹` (`TauCeti.eval₂_mfderiv_euclideanSphereTorusChart`).
+* {forward}`TauCeti.sphereTorusChart` of $`a`, $`p`, $`c` and hr is the product of the inverse of
+  the disc chart {forward_lean}`OnePoint.areaDiscChart a`, which maps the open disc of radius
+  $`\sqrt{a / \pi}` onto the sphere minus $`\infty`, with the torus chart
+  {name}`TauCeti.complexPiTorusChart` of $`p`, $`c` and hr on the ball of radius $`r` about $`c` in
+  $`\iota \to \mathbb{C}`. For $`a > 0` it is a partial diffeomorphism from
+  $`\operatorname{ball}(0, \sqrt{a / \pi}) \times \operatorname{ball}(c, r)` into $`S^2(a) \times T`
+  pulling the product form back to the standard form $`dx \land dy \oplus \omega_0` of
+  $`\mathbb{C} \times (\iota \to \mathbb{C})` ({forward}`TauCeti.eval₂_mfderiv_sphereTorusChart`).
+* {forward}`TauCeti.euclideanSphereTorusChart` of $`a`, $`p`, $`c` and hr reads the first chart on
+  complex Euclidean space $`\mathbb{C}^{m+1}` =
+  {forward_lean (ns := TauCeti)}`EuclideanSpace ℂ (Fin (m + 1))`, splitting off the first
+  coordinate: $`x \mapsto (x 0, (x (i + 1))_i)`. For $`a > 0` it pulls the product form back to the
+  standard symplectic form $`\operatorname{Im} \langle v, w \rangle` of $`\mathbb{C}^{m+1}`
+  ({forward}`TauCeti.eval₂_mfderiv_euclideanSphereTorusChart`).
 
-Every bounded set `s ⊆ ℂᵐ⁺¹` whose first coordinates satisfy `|x₀| < R`, with `π R² ≤ a`, lies in
-the source of `euclideanSphereTorusChart a p 0 hr` for one radius `r` and all periods `p i ≥ 2 r`
-(`TauCeti.exists_forall_subset_euclideanSphereTorusChart_source`). In particular this applies to
-the image of a compact ball under a continuous map into the cylinder of radius `R`, and composing a
-symplectic embedding of the ball into the cylinder with the chart gives a symplectic embedding into
-`S²(a) × T`.
+Every bounded set $`s \subseteq \mathbb{C}^{m+1}` whose first coordinates satisfy $`|x_0| < R`, with
+$`\pi R^2 \le a`, lies in the source of {forward}`TauCeti.euclideanSphereTorusChart` with centre
+$`c = 0` for one radius $`r` and all periods $`p i \ge 2 r`
+({forward}`TauCeti.exists_forall_subset_euclideanSphereTorusChart_source`). In particular this
+applies to the image of a compact ball under a continuous map into the cylinder of radius $`R`, and
+composing a symplectic embedding of the ball into the cylinder with the chart gives a symplectic
+embedding into $`S^2(a) \times T`.
 
 ## Main definitions
 
-* `TauCeti.sphereTorusChart`: for `a > 0`, the symplectic embedding of `ball 0 √(a / π) × ball c r`
-  in `ℂ × (ι → ℂ)` into `S²(a) × T`.
-* `TauCeti.euclideanSphereTorusChart`: the same embedding read on `EuclideanSpace ℂ (Fin (m + 1))`.
+* {forward}`TauCeti.sphereTorusChart`: for $`a > 0`, the symplectic embedding of
+  $`\operatorname{ball}(0, \sqrt{a / \pi}) \times \operatorname{ball}(c, r)` in
+  $`\mathbb{C} \times (\iota \to \mathbb{C})` into $`S^2(a) \times T`.
+* {forward}`TauCeti.euclideanSphereTorusChart`: the same embedding read on
+  {forward_lean}`EuclideanSpace ℂ (Fin (m + 1))`.
 
 ## Main results
 
-* `TauCeti.isClosed_smul_fubiniStudyForm_prod_torusSymplecticForm`: the product form on
-  `S²(a) × T` is closed for every `a`.
-* `TauCeti.isSymplectic_smul_fubiniStudyForm_prod_torusSymplecticForm`: `S²(a) × T` is symplectic.
-* `TauCeti.eval₂_mfderiv_sphereTorusChart`: for `a > 0`, the first chart pulls the product form
-  back to `dx ∧ dy ⊕ ω₀`.
-* `TauCeti.eval₂_mfderiv_euclideanSphereTorusChart`: for `a > 0`, the second chart pulls the
-  product form back to `Im ⟪v, w⟫`.
-* `TauCeti.exists_forall_subset_euclideanSphereTorusChart_source`: bounded pieces of the cylinder
-  lie in its source once the periods are large.
+* {forward}`TauCeti.isClosed_smul_fubiniStudyForm_prod_torusSymplecticForm`: the product form on
+  $`S^2(a) \times T` is closed for every $`a`.
+* {forward}`TauCeti.isSymplectic_smul_fubiniStudyForm_prod_torusSymplecticForm`: $`S^2(a) \times T`
+  is symplectic.
+* {forward}`TauCeti.eval₂_mfderiv_sphereTorusChart`: for $`a > 0`, the first chart pulls the product
+  form back to $`dx \land dy \oplus \omega_0`.
+* {forward}`TauCeti.eval₂_mfderiv_euclideanSphereTorusChart`: for $`a > 0`, the second chart pulls
+  the product form back to $`\operatorname{Im} \langle v, w \rangle`.
+* {forward}`TauCeti.exists_forall_subset_euclideanSphereTorusChart_source`: bounded pieces of the
+  cylinder lie in its source once the periods are large.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through `S² × T²ⁿ⁻²`).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through $`S^2 \times T^{2n-2}`).
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   Section 9.3.
 -/
 
@@ -80,31 +93,35 @@ open scoped Manifold ContDiff InnerProductSpace TauCeti.ComplexManifold
 
 namespace TauCeti
 
-/-! ### The symplectic manifold `S²(a) × T` -/
+/-! ### The symplectic manifold $`S^2(a) \times T` -/
 
 section Product
 
 variable {ι : Type*} [Fintype ι] (a : ℝ) (p : ι ⊕ ι → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- The product form `pr₁^*(a • ω_FS) + pr₂^*ω_T` on `S²(a) × T` is closed, for every `a`: a
-two-form on the real surface `OnePoint ℂ` is closed for degree reasons. -/
+/-- The product form $`\operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^* \omega_T`
+on $`S^2(a) \times T` is closed, for every {lean}`a`: a two-form on the real surface
+{lean}`OnePoint ℂ` is closed for degree reasons. -/
 theorem isClosed_smul_fubiniStudyForm_prod_torusSymplecticForm :
     ((a • OnePoint.fubiniStudyForm).prod (torusSymplecticForm p)).IsClosed :=
   SmoothTwoForm.isClosed_prod
     (SmoothForm.isClosed_of_finrank_le (by simp [Complex.finrank_real_complex]) _)
     (isSymplectic_torusSymplecticForm p).isClosed
 
-/-- **The product `S²(a) × T` is symplectic.** For `a ≠ 0`, the product of the sphere of area `a`,
-`(OnePoint ℂ, a • ω_FS)`, with the standard symplectic torus is a symplectic manifold. -/
+/-- *The product $`S^2(a) \times T` is symplectic.* For $`a \ne 0`, the product of the sphere of
+area {lean}`a`, ({lean}`OnePoint ℂ`, $`a \cdot \omega_{FS}`), with the standard symplectic torus is
+a symplectic manifold. -/
 theorem isSymplectic_smul_fubiniStudyForm_prod_torusSymplecticForm (ha : a ≠ 0) :
     ((a • OnePoint.fubiniStudyForm).prod (torusSymplecticForm p)).IsSymplectic :=
   (OnePoint.isSymplectic_fubiniStudyForm.smul a ha).prod (isSymplectic_torusSymplecticForm p)
 
-/-- **The symplectic embedding of a polydisc into `S²(a) × T`.** The product of the inverse of the
-disc chart of the sphere of area `a` with the torus chart on the ball of radius `r` about `c`, when
-`2 r` is at most every period. For `a > 0` its source is `ball 0 √(a / π) × ball c r`
-(`TauCeti.sphereTorusChart_source`), and it pulls the product form `a • ω_FS ⊕ ω_T` back to the
-standard form `dx ∧ dy ⊕ ω₀` (`TauCeti.eval₂_mfderiv_sphereTorusChart`). -/
+/-- *The symplectic embedding of a polydisc into $`S^2(a) \times T`.* The product of the inverse of
+the disc chart of the sphere of area {lean}`a` with the torus chart on the ball of radius {lean}`r`
+about {lean}`c`, when {lean}`2 * r` is at most every period. For $`a > 0` its source is
+$`\operatorname{ball}(0, \sqrt{a / \pi}) \times \operatorname{ball}(c, r)`
+({forward}`TauCeti.sphereTorusChart_source`), and it pulls the product form
+$`a \cdot \omega_{FS} \oplus \omega_T` back to the standard form $`dx \land dy \oplus \omega_0`
+({forward}`TauCeti.eval₂_mfderiv_sphereTorusChart`). -/
 def sphereTorusChart (c : ι → ℂ) {r : ℝ} (hr : ∀ i, 2 * r ≤ p i) :
     PartialDiffeomorph (𝓘(ℝ, ℂ).prod 𝓘(ℝ, ι → ℂ))
       (𝓘(ℝ, ℂ).prod (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ))) (ℂ × (ι → ℂ))
@@ -121,23 +138,24 @@ theorem sphereTorusChart_apply (z : ℂ × (ι → ℂ)) :
       ((OnePoint.areaDiscChart a).symm z.1, complexPiTorusCover p z.2) := by
   simp [sphereTorusChart]
 
-/-- For `a > 0`, the source of the chart is the polydisc `ball 0 √(a / π) × ball c r`. -/
+/-- For $`a > 0`, the source of the chart is the polydisc
+$`\operatorname{ball}(0, \sqrt{a / \pi}) \times \operatorname{ball}(c, r)`. -/
 @[simp]
 theorem sphereTorusChart_source (ha : 0 < a) :
     (sphereTorusChart a p c hr).source = ball 0 √(a / Real.pi) ×ˢ ball c r := by
   simp [sphereTorusChart, OnePoint.areaDiscChart_target ha]
 
-/-- The target of the chart is the product of the sphere minus `∞` with the image of the ball under
-the covering map of the torus. -/
+/-- The target of the chart is the product of the sphere minus $`\infty` with the image of the ball
+under the covering map of the torus. -/
 @[simp]
 theorem sphereTorusChart_target :
     (sphereTorusChart a p c hr).target =
       {(OnePoint.infty : OnePoint ℂ)}ᶜ ×ˢ (complexPiTorusCover p '' ball c r) := by
   simp [sphereTorusChart]
 
-/-- **The chart is symplectic.** For `a > 0`, at every point of its source the chart pulls the
-product form `a • ω_FS ⊕ ω_T` of `S²(a) × T` back to the standard form `dx ∧ dy ⊕ ω₀` of
-`ℂ × (ι → ℂ)`. -/
+/-- *The chart is symplectic.* For $`a > 0`, at every point of its source the chart pulls the
+product form $`a \cdot \omega_{FS} \oplus \omega_T` of $`S^2(a) \times T` back to the standard form
+$`dx \land dy \oplus \omega_0` of $`\mathbb{C} \times (\iota \to \mathbb{C})`. -/
 theorem eval₂_mfderiv_sphereTorusChart (ha : 0 < a) {z : ℂ × (ι → ℂ)}
     (hz : z ∈ (sphereTorusChart a p c hr).source) (v w : ℂ × (ι → ℂ)) :
     ((a • OnePoint.fubiniStudyForm).prod (torusSymplecticForm p)).eval₂
@@ -177,14 +195,17 @@ variable {m : ℕ}
 
 variable (a : ℝ) (p : Fin m ⊕ Fin m → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- **The symplectic embedding of a piece of the cylinder into `S²(a) × T`.** On complex Euclidean
-space `ℂᵐ⁺¹`, the map `x ↦ (φ⁻¹ (x 0), ρ (x (i + 1))ᵢ)`, where `φ` is the disc chart of the sphere
-of area `a` and `ρ = TauCeti.complexPiTorusCover p` the covering map of the torus, as a partial
-diffeomorphism. For `a > 0` it is defined where `|x 0| < √(a / π)` and `(x (i + 1))ᵢ` lies in the
-ball of radius `r` about `c` (`TauCeti.mem_euclideanSphereTorusChart_source`), and it pulls the
-product form `a • ω_FS ⊕ ω_T` back to the standard symplectic form `Im ⟪v, w⟫`
-(`TauCeti.eval₂_mfderiv_euclideanSphereTorusChart`). It is the splitting
-`EuclideanSpace.consPiEquivL` of `ℂᵐ⁺¹` into `ℂ × ℂᵐ` followed by `TauCeti.sphereTorusChart`. -/
+/-- *The symplectic embedding of a piece of the cylinder into $`S^2(a) \times T`.* On complex
+Euclidean space $`\mathbb{C}^{m+1}`, the map $`x \mapsto (\varphi^{-1} (x 0), \rho (x (i + 1))_i)`,
+where $`\varphi` is the disc chart of the sphere of area {lean}`a` and $`\rho` =
+{lean}`TauCeti.complexPiTorusCover p` the covering map of the torus, as a partial diffeomorphism.
+For $`a > 0` it is defined where $`|x 0| < \sqrt{a / \pi}` and $`(x (i + 1))_i` lies in the ball of
+radius {lean}`r` about {lean}`c` ({forward}`TauCeti.mem_euclideanSphereTorusChart_source`), and it
+pulls the product form $`a \cdot \omega_{FS} \oplus \omega_T` back to the standard symplectic form
+$`\operatorname{Im} \langle v, w \rangle`
+({forward}`TauCeti.eval₂_mfderiv_euclideanSphereTorusChart`). It is the splitting
+{name}`EuclideanSpace.consPiEquivL` of $`\mathbb{C}^{m+1}` into $`\mathbb{C} \times \mathbb{C}^m`
+followed by {name}`TauCeti.sphereTorusChart`. -/
 def euclideanSphereTorusChart (c : Fin m → ℂ) {r : ℝ} (hr : ∀ i, 2 * r ≤ p i) :
     PartialDiffeomorph 𝓘(ℝ, EuclideanSpace ℂ (Fin (m + 1)))
       (𝓘(ℝ, ℂ).prod (ModelWithCorners.pi fun _ : Fin m ⊕ Fin m ↦ 𝓘(ℝ)))
@@ -194,32 +215,33 @@ def euclideanSphereTorusChart (c : Fin m → ℂ) {r : ℝ} (hr : ∀ i, 2 * r �
 
 variable {a p} (c : Fin m → ℂ) {r : ℝ} (hr : ∀ i, 2 * r ≤ p i)
 
-/-- The chart sends `x` to `(φ⁻¹ (x 0), ρ (x (i + 1))ᵢ)`, where `φ` is the disc chart of the
-sphere and `ρ` the covering map of the torus. -/
+/-- The chart sends {lean}`x` to $`(\varphi^{-1} (x 0), \rho (x (i + 1))_i)`, where $`\varphi` is
+the disc chart of the sphere and $`\rho` the covering map of the torus. -/
 @[simp]
 theorem euclideanSphereTorusChart_apply (x : EuclideanSpace ℂ (Fin (m + 1))) :
     euclideanSphereTorusChart a p c hr x =
       ((OnePoint.areaDiscChart a).symm (x 0), complexPiTorusCover p fun i ↦ x i.succ) := by
   simp [euclideanSphereTorusChart]
 
-/-- For `a > 0`, a point `x` lies in the source of the chart exactly when `|x 0| < √(a / π)` and
-`(x (i + 1))ᵢ` lies in the ball of radius `r` about `c`. -/
+/-- For $`a > 0`, a point {lean}`x` lies in the source of the chart exactly when
+$`|x 0| < \sqrt{a / \pi}` and $`(x (i + 1))_i` lies in the ball of radius {lean}`r` about {lean}`c`.
+-/
 theorem mem_euclideanSphereTorusChart_source (ha : 0 < a) {x : EuclideanSpace ℂ (Fin (m + 1))} :
     x ∈ (euclideanSphereTorusChart a p c hr).source ↔
       ‖x 0‖ < √(a / Real.pi) ∧ (fun i ↦ x i.succ) ∈ ball c r := by
   simp [euclideanSphereTorusChart, sphereTorusChart_source c hr ha]
 
-/-- The target of the chart is the product of the sphere minus `∞` with the image of the ball under
-the covering map of the torus. -/
+/-- The target of the chart is the product of the sphere minus $`\infty` with the image of the ball
+under the covering map of the torus. -/
 @[simp]
 theorem euclideanSphereTorusChart_target :
     (euclideanSphereTorusChart a p c hr).target =
       {(OnePoint.infty : OnePoint ℂ)}ᶜ ×ˢ (complexPiTorusCover p '' ball c r) := by
   simp [euclideanSphereTorusChart]
 
-/-- **The chart is symplectic.** For `a > 0`, at every point of its source the chart pulls the
-product form `a • ω_FS ⊕ ω_T` of `S²(a) × T` back to the standard symplectic form `Im ⟪v, w⟫` of
-`ℂᵐ⁺¹`. -/
+/-- *The chart is symplectic.* For $`a > 0`, at every point of its source the chart pulls the
+product form $`a \cdot \omega_{FS} \oplus \omega_T` of $`S^2(a) \times T` back to the standard
+symplectic form $`\operatorname{Im} \langle v, w \rangle` of $`\mathbb{C}^{m+1}`. -/
 theorem eval₂_mfderiv_euclideanSphereTorusChart (ha : 0 < a) {x : EuclideanSpace ℂ (Fin (m + 1))}
     (hx : x ∈ (euclideanSphereTorusChart a p c hr).source) (v w : EuclideanSpace ℂ (Fin (m + 1))) :
     ((a • OnePoint.fubiniStudyForm).prod (torusSymplecticForm p)).eval₂
@@ -271,9 +293,10 @@ theorem eval₂_mfderiv_euclideanSphereTorusChart (ha : 0 < a) {x : EuclideanSpa
     ring
   · exact Finset.sum_congr rfl fun i _ ↦ by simp [Complex.mul_im]; ring
 
-/-- **Bounded pieces of the cylinder lie in the source for large periods.** If `s ⊆ ℂᵐ⁺¹` is bounded
-and `|x 0| < R` for every `x ∈ s`, with `π R² ≤ a`, then there is a radius `r` such that `s` lies in
-the source of `TauCeti.euclideanSphereTorusChart a p 0 hr` for all periods `p i ≥ 2 r`. -/
+/-- *Bounded pieces of the cylinder lie in the source for large periods.* If
+$`s \subseteq \mathbb{C}^{m+1}` is bounded and $`|x(0)| < R` for every $`x \in s`, with
+$`\pi R^2 \le a`, then there is a radius $`r` such that {lean}`s` lies in the source of
+{name}`TauCeti.euclideanSphereTorusChart` with centre $`c = 0` for all periods $`p i \ge 2 r`. -/
 theorem exists_forall_subset_euclideanSphereTorusChart_source
     {s : Set (EuclideanSpace ℂ (Fin (m + 1)))} (hs : Bornology.IsBounded s) {R : ℝ}
     (hR : Real.pi * R ^ 2 ≤ a) (hsR : ∀ x ∈ s, ‖x 0‖ < R) :

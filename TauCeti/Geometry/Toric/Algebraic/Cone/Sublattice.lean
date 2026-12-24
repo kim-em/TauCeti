@@ -8,42 +8,48 @@ module
 public import Mathlib.LinearAlgebra.FreeModule.PID
 public import TauCeti.Geometry.Toric.Algebraic.Cone.Basic
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sublattice spanned by a cone
 
-For a cone `σ` in the real vector space of a lattice `i : N →+ V`, the sublattice `N_σ` consists
-of the lattice vectors in the real span of `σ`. It is saturated: the quotient lattice
-`N(σ) = N ⧸ N_σ` is torsion free, and hence free when `N` is finitely generated. The torus of
-`N(σ)` is the torus acting simply transitively on the orbit of `σ` in a toric variety.
+For a cone $`\sigma` in the real vector space of a lattice an additive group homomorphism $`i` from
+$`N` to $`V`, the sublattice $`N_{\sigma}` consists of the lattice vectors in the real span of
+$`\sigma`. It is saturated: the quotient lattice $`N(\sigma) = N / N_{\sigma}` is torsion free, and
+hence free when $`N` is finitely generated. The torus of $`N(\sigma)` is the torus acting simply
+transitively on the orbit of $`\sigma` in a toric variety.
 
-An integral character vanishes on a lattice-rational cone `σ` exactly when it vanishes on `N_σ`.
-So the characters of `N(σ)` are the integral characters vanishing on `σ`; these are the characters
-whose monomials are units along the orbit of `σ`.
+An integral character vanishes on a lattice-rational cone $`\sigma` exactly when it vanishes on
+$`N_{\sigma}`. So the characters of $`N(\sigma)` are the integral characters vanishing on $`\sigma`;
+these are the characters whose monomials are units along the orbit of $`\sigma`.
 
 ## Main declarations
 
-* `TauCeti.Toric.coneSublattice`: the sublattice `N_σ` of lattice vectors in the span of `σ`.
-* `TauCeti.Toric.mem_coneSublattice_of_zsmul_mem` and
-  `TauCeti.Toric.hasUniqueDiv_quotient_coneSublattice`: `N_σ` is saturated, so the quotient
-  `N ⧸ N_σ` is torsion free.
-* `TauCeti.Toric.free_quotient_coneSublattice`: for finitely generated `N`, the quotient
-  `N ⧸ N_σ` is free.
-* `TauCeti.Toric.IsLatticeRational.finrank_coneSublattice`: for a lattice-rational cone, the rank
-  of `N_σ` is the dimension of the real span of `σ`.
-* `TauCeti.Toric.IsLatticeRational.exists_mem_notMem_coneSublattice`: if the span of a
-  lattice-rational cone `σ` is not contained in the span of `τ`, some lattice vector of `σ` lies
-  outside `N_τ`.
-* `TauCeti.Toric.IsLatticeRational.forall_realCharacter_eq_zero_iff_coneSublattice_le_ker`: an
-  integral character vanishes on a lattice-rational cone exactly when its kernel contains `N_σ`.
-* `TauCeti.Toric.IsLatticeRational.realCharacter_comp_mk'_eq_zero` and
-  `TauCeti.Toric.IsLatticeRational.comp_mk'_mem_dualSemigroup`: every character of `N ⧸ N_σ`
-  vanishes on `σ`, so it lies in the dual semigroup of `σ`.
+* {forward}`TauCeti.Toric.coneSublattice`: the sublattice $`N_{\sigma}` of lattice vectors in the
+  span of $`\sigma`.
+* {forward}`TauCeti.Toric.mem_coneSublattice_of_zsmul_mem` and
+  {forward}`TauCeti.Toric.hasUniqueDiv_quotient_coneSublattice`: $`N_{\sigma}` is saturated, so the
+  quotient $`N / N_{\sigma}` is torsion free.
+* {forward}`TauCeti.Toric.free_quotient_coneSublattice`: for finitely generated $`N`, the quotient
+  $`N / N_{\sigma}` is free.
+* {forward}`TauCeti.Toric.IsLatticeRational.finrank_coneSublattice`: for a lattice-rational cone,
+  the rank of $`N_{\sigma}` is the dimension of the real span of $`\sigma`.
+* {forward}`TauCeti.Toric.IsLatticeRational.exists_mem_notMem_coneSublattice`: if the span of a
+  lattice-rational cone $`\sigma` is not contained in the span of $`\tau`, some lattice vector of
+  $`\sigma` lies outside $`N_{\tau}`.
+* {forward}`TauCeti.Toric.IsLatticeRational.forall_realCharacter_eq_zero_iff_coneSublattice_le_ker`:
+  an integral character vanishes on a lattice-rational cone exactly when its kernel contains
+  $`N_{\sigma}`.
+* {forward}`TauCeti.Toric.IsLatticeRational.realCharacter_comp_mk'_eq_zero` and
+  {forward}`TauCeti.Toric.IsLatticeRational.comp_mk'_mem_dualSemigroup`: every character of
+  $`N / N_{\sigma}` vanishes on $`\sigma`, so it lies in the dual semigroup of $`\sigma`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2.
 -/
 
 public section
@@ -53,12 +59,13 @@ namespace TauCeti.Toric
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} {σ : PointedCone ℝ V}
 
-/-- The sublattice `N_σ` of a cone `σ`: the lattice vectors whose images lie in the real span
-of `σ`. -/
+/-- The sublattice $`N_{\sigma}` of a cone {lean}`σ`: the lattice vectors whose images lie in the
+real span of {lean}`σ`. -/
 def coneSublattice (i : N →+ V) (σ : PointedCone ℝ V) : AddSubgroup N :=
   (Submodule.span ℝ (σ : Set V)).toAddSubgroup.comap i
 
-/-- A lattice vector lies in `N_σ` exactly when its image lies in the real span of `σ`. -/
+/-- A lattice vector lies in $`N_{\sigma}` exactly when its image lies in the real span of
+{lean}`σ`. -/
 @[simp]
 theorem mem_coneSublattice {n : N} :
     n ∈ coneSublattice i σ ↔ i n ∈ Submodule.span ℝ (σ : Set V) :=
@@ -75,13 +82,14 @@ theorem coneSublattice_bot (hi : IsIntegralLattice i) : coneSublattice i ⊥ = �
   simp [hi.injective.eq_iff' (map_zero i)]
 
 /-- The sublattice of a cone is saturated: if a nonzero multiple of a lattice vector lies in
-`N_σ`, so does the vector. -/
+$`N_{\sigma}`, so does the vector. -/
 theorem mem_coneSublattice_of_zsmul_mem {k : ℤ} (hk : k ≠ 0) {n : N}
     (h : k • n ∈ coneSublattice i σ) : n ∈ coneSublattice i σ := by
   rw [mem_coneSublattice, map_zsmul, ← Int.cast_smul_eq_zsmul ℝ] at h
   simpa [Int.cast_ne_zero.2 hk] using Submodule.smul_mem _ (k : ℝ)⁻¹ h
 
-/-- The sublattice of a cone is saturated: the quotient lattice `N ⧸ N_σ` is torsion free. -/
+/-- The sublattice of a cone is saturated: the quotient lattice $`N / N_{\sigma}` is torsion free.
+-/
 instance hasUniqueDiv_quotient_coneSublattice :
     HasUniqueDiv (N ⧸ coneSublattice i σ) := by
   rw [← Module.isTorsionFree_int_iff_hasUniqueDiv, Module.isTorsionFree_iff_smul_eq_zero]
@@ -92,8 +100,8 @@ instance hasUniqueDiv_quotient_coneSublattice :
     rw [or_iff_not_imp_left, QuotientAddGroup.eq_zero_iff]
     exact fun hk ↦ mem_coneSublattice_of_zsmul_mem hk hkx
 
-/-- For a finitely generated lattice `N`, the quotient lattice `N ⧸ N_σ` is free: it is finitely
-generated and torsion free. -/
+/-- For a finitely generated lattice {lean}`N`, the quotient lattice $`N / N_{\sigma}` is free: it
+is finitely generated and torsion free. -/
 instance free_quotient_coneSublattice [Module.Finite ℤ N] :
     Module.Free ℤ (N ⧸ coneSublattice i σ) :=
   have : Module.Finite ℤ (N ⧸ coneSublattice i σ) :=
@@ -101,8 +109,8 @@ instance free_quotient_coneSublattice [Module.Finite ℤ N] :
       (QuotientAddGroup.mk'_surjective _)
   inferInstance
 
-/-- An integral character vanishes on a lattice-rational cone `σ` exactly when it vanishes on the
-sublattice `N_σ`. -/
+/-- An integral character vanishes on a lattice-rational cone {lean}`σ` exactly when it vanishes on
+the sublattice $`N_{\sigma}`. -/
 theorem IsLatticeRational.forall_realCharacter_eq_zero_iff_coneSublattice_le_ker
     (hσ : IsLatticeRational i σ) (hi : IsIntegralLattice i) (m : N →+ ℤ) :
     (∀ y ∈ σ, hi.realCharacter m y = 0) ↔ coneSublattice i σ ≤ m.ker := by
@@ -125,16 +133,16 @@ theorem IsLatticeRational.forall_realCharacter_eq_zero_iff_coneSublattice_le_ker
         AddMonoidHom.mem_ker.1 (hm hn'), Int.cast_zero]
     exact Submodule.span_le.2 hgen (PointedCone.hull_le_span ℝ _ hy)
 
-/-- Every character of the quotient lattice `N ⧸ N_σ` of a lattice-rational cone `σ` vanishes on
-`σ`. -/
+/-- Every character of the quotient lattice $`N / N_{\sigma}` of a lattice-rational cone {lean}`σ`
+vanishes on {lean}`σ`. -/
 theorem IsLatticeRational.realCharacter_comp_mk'_eq_zero (hσ : IsLatticeRational i σ)
     (hi : IsIntegralLattice i) (m : N ⧸ coneSublattice i σ →+ ℤ) {y : V} (hy : y ∈ σ) :
     hi.realCharacter (m.comp (QuotientAddGroup.mk' (coneSublattice i σ))) y = 0 :=
   (hσ.forall_realCharacter_eq_zero_iff_coneSublattice_le_ker hi _).2
     (fun n hn ↦ by simp [(QuotientAddGroup.eq_zero_iff n).2 hn]) y hy
 
-/-- Every character of the quotient lattice `N ⧸ N_σ` of a lattice-rational cone `σ` lies in the
-dual semigroup of `σ`. -/
+/-- Every character of the quotient lattice $`N / N_{\sigma}` of a lattice-rational cone {lean}`σ`
+lies in the dual semigroup of {lean}`σ`. -/
 theorem IsLatticeRational.comp_mk'_mem_dualSemigroup (hσ : IsLatticeRational i σ)
     (hi : IsIntegralLattice i) (m : N ⧸ coneSublattice i σ →+ ℤ) :
     m.comp (QuotientAddGroup.mk' (coneSublattice i σ)) ∈ dualSemigroup hi σ :=
@@ -154,16 +162,16 @@ theorem IsLatticeRational.span_image_coneSublattice (hσ : IsLatticeRational i �
     rw [hs] at hx
     exact Submodule.span_mono hsub (PointedCone.hull_le_span ℝ _ hx)
 
-/-- The integral rank of the sublattice `N_σ` of a lattice-rational cone is the dimension of the
-real span of `σ`. -/
+/-- The integral rank of the sublattice $`N_{\sigma}` of a lattice-rational cone is the dimension of
+the real span of {lean}`σ`. -/
 theorem IsLatticeRational.finrank_coneSublattice (hσ : IsLatticeRational i σ)
     (hi : IsIntegralLattice i) :
     Module.finrank ℤ (coneSublattice i σ).toIntSubmodule =
       Module.finrank ℝ (Submodule.span ℝ (σ : Set V)) := by
   rw [← hσ.span_image_coneSublattice, ← hi.finrank_span_image, AddSubgroup.coe_toIntSubmodule]
 
-/-- If the real span of a lattice-rational cone `σ` is not contained in the real span of `τ`, some
-lattice vector of `σ` lies outside `N_τ`. -/
+/-- If the real span of a lattice-rational cone {lean}`σ` is not contained in the real span of
+{lean}`τ`, some lattice vector of {lean}`σ` lies outside $`N_{\tau}`. -/
 theorem IsLatticeRational.exists_mem_notMem_coneSublattice (hσ : IsLatticeRational i σ)
     {τ : PointedCone ℝ V}
     (h : ¬ Submodule.span ℝ (σ : Set V) ≤ Submodule.span ℝ (τ : Set V)) :

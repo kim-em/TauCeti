@@ -14,94 +14,111 @@ import Mathlib.Analysis.SpecialFunctions.Complex.Arg
 import TauCeti.Algebra.AddCircle
 import TauCeti.Geometry.Toric.Delzant.Stabilizer
 import TauCeti.Topology.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertices of the Delzant quotient: fixed points and local models
 
-Let `i : N →+ V` be an integral lattice, let `(u, c)` be a facet presentation of the polytope
-`Δ = {y ∈ V* | c j ≤ ⟨y, u j⟩ for every j}`, and let `M_Δ = Z / N_Δ`
-(`TauCeti.Toric.DelzantQuotient i u c`) be its Delzant quotient, with the action of the residual
-torus `T = (ℝ / 2πℤ)^ι / N_Δ` and the reduced moment map `μ_Δ : M_Δ → V*`. This file describes
-`M_Δ` near the points over the vertices of `Δ`.
+Let $`i` (an additive group homomorphism from $`N` to $`V`) be an integral lattice, let $`(u, c)` be
+a facet presentation of the polytope
+$`\Delta = \{y \in V^* \mid c(j) \le \langle y, u(j)\rangle \text{ for every } j\}`, and let
+$`M_{\Delta} = Z / N_{\Delta}` ({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u`, $`c`) be its
+Delzant quotient, with the action of the residual torus
+$`T = (\mathbb{R} / 2\pi\mathbb{Z})^{\iota} / N_{\Delta}` and the reduced moment map
+$`\mu_{\Delta} : M_{\Delta} \to V^*`. This file describes $`M_{\Delta}` near the points over the
+vertices of $`\Delta`.
 
-**Fixed points.** A point of `M_Δ` is fixed by the whole residual torus exactly when its moment
-value is a vertex of `Δ` (`TauCeti.Toric.DelzantQuotient.mem_fixedPoints_iff`), and `μ_Δ`
-restricts to a bijection from the fixed points onto the vertices
-(`TauCeti.Toric.DelzantQuotient.bijOn_reducedMomentMap_fixedPoints`): over each vertex lies
-exactly one point, and it is fixed. Since the normals of the facets through a vertex span `V`, the
-divisors `μ_Δ⁻¹(F_j)` of these facets meet only in the point over the vertex
-(`TauCeti.Toric.DelzantQuotient.setOf_exists_reducedMomentMap_apply_ne_eq_compl_singleton`).
+*Fixed points.* A point of $`M_{\Delta}` is fixed by the whole residual torus exactly when its
+moment value is a vertex of $`\Delta`
+({forward}`TauCeti.Toric.DelzantQuotient.mem_fixedPoints_iff`), and $`\mu_{\Delta}` restricts to a
+bijection from the fixed points onto the vertices
+({forward}`TauCeti.Toric.DelzantQuotient.bijOn_reducedMomentMap_fixedPoints`): over each vertex lies
+exactly one point, and it is fixed. Since the normals of the facets through a vertex span $`V`, the
+divisors $`\mu_{\Delta}^{-1}(F_j)` of these facets meet only in the point over the vertex
+({forward}`TauCeti.Toric.DelzantQuotient.setOf_exists_reducedMomentMap_apply_ne_eq_compl_singleton`).
 
-**The torus at a smooth vertex.** Let `v` be a smooth vertex of the presentation: the normals of
-the set `A` of facets active at `v` form a basis `b` of `N`
-(`TauCeti.Toric.IsSmoothVertex.basis`). Write `u j = Σ_(k ∈ A) a_(j k) b_k` with integers
-`a_(j k)`. Reading `facetTorusHom` in the basis `i ∘ b` gives the homomorphism
-`D : (ℝ / 2πℤ)^ι → (ℝ / 2πℤ)^A`, `D(θ)_k = Σ_j a_(j k) θ_j`
-(`TauCeti.Toric.IsSmoothVertex.vertexTorusHom`), whose kernel is the kernel torus `N_Δ`
-(`TauCeti.Toric.IsSmoothVertex.ker_vertexTorusHom`). Since `D` is the identity on the angles
-supported on `A`, it induces an isomorphism of the residual torus with the standard torus
-`(ℝ / 2πℤ)^A` (`TauCeti.Toric.IsSmoothVertex.vertexTorusEquiv`), whose inverse sends `φ` to the
-class of `φ` extended by zero. These are constructed in `TauCeti.Geometry.Toric.Delzant.Torus`.
+*The torus at a smooth vertex.* Let $`v` be a smooth vertex of the presentation: the normals of the
+set $`A` of facets active at $`v` form a basis $`b` of $`N`
+({name}`TauCeti.Toric.IsSmoothVertex.basis`). Write $`u j = \Sigma_{k \in A} a_{j k} b_k` with
+integers $`a_{j k}`. Reading {name (full := TauCeti.Toric.facetTorusHom)}`facetTorusHom` in the
+basis $`i \circ b` gives the homomorphism
+$`D : (\mathbb{R} / 2\pi\mathbb{Z})^{\iota} \to (\mathbb{R} / 2\pi\mathbb{Z})^A`,
+$`D(\theta)_k = \Sigma_j a_{j k} \theta_j` ({name}`TauCeti.Toric.IsSmoothVertex.vertexTorusHom`),
+whose kernel is the kernel torus $`N_{\Delta}`
+({name}`TauCeti.Toric.IsSmoothVertex.ker_vertexTorusHom`). Since $`D` is the identity on the angles
+supported on $`A`, it induces an isomorphism of the residual torus with the standard torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^A` ({name}`TauCeti.Toric.IsSmoothVertex.vertexTorusEquiv`), whose
+inverse sends $`\varphi` to the class of $`\varphi` extended by zero. These are constructed in
+{module}`TauCeti.Geometry.Toric.Delzant.Torus`.
 
-**The local model.** Let `ε_k` be the inward edge basis at `v`, dual to the active normals
-(`TauCeti.Toric.IsSmoothVertex.edgeBasis`). The *vertex chart*
-(`TauCeti.Toric.DelzantQuotient.vertexChart`) is a homeomorphism from the open set of points of
-`M_Δ` whose active facets lie in `A` onto the open set `W ⊆ ℂ^A` of the `w` with
-`c j < ⟨v + Σ_k ½ |w_k|² ε_k, u j⟩` for every facet `j ∉ A`. Its inverse sends `w` to the class
-of the point `z ∈ Z` with `z_k = w_k` for `k ∈ A` and `z_j = √(2(⟨y, u j⟩ - c j))` for `j ∉ A`,
-where `y = v + Σ_k ½ |w_k|² ε_k` (`TauCeti.Toric.DelzantQuotient.vertexLift`,
-`TauCeti.Toric.DelzantQuotient.vertexChart_symm_apply`). In the other direction, a class `[z]` in
-the source of the chart is sent to the coordinates in `A` of the unique representative of `[z]`
-whose coordinates outside `A` are positive reals (`TauCeti.Toric.DelzantQuotient.vertexChart_mk`).
-In this chart
+*The local model.* Let $`\varepsilon_k` be the inward edge basis at $`v`, dual to the active normals
+({name}`TauCeti.Toric.IsSmoothVertex.edgeBasis`). The _vertex chart_
+({forward}`TauCeti.Toric.DelzantQuotient.vertexChart`) is a homeomorphism from the open set of
+points of $`M_{\Delta}` whose active facets lie in $`A` onto the open set
+$`W \subseteq \mathbb{C}^A` of the $`w` with
+$`c(j) < \langle v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k, u(j)\rangle` for every facet
+$`j \notin A`. Its inverse sends $`w` to the class of the point $`z \in Z` with $`z_k = w_k` for
+$`k \in A` and $`z_j = \sqrt{2(\langle y, u(j)\rangle - c(j))}` for $`j \notin A`, where
+$`y = v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k`
+({forward}`TauCeti.Toric.DelzantQuotient.vertexLift`,
+{forward}`TauCeti.Toric.DelzantQuotient.vertexChart_symm_apply`). In the other direction, a class
+$`[z]` in the source of the chart is sent to the coordinates in $`A` of the unique representative of
+$`[z]` whose coordinates outside $`A` are positive reals
+({forward}`TauCeti.Toric.DelzantQuotient.vertexChart_mk`). In this chart
 
-* the moment map is the translate of the weight model at `v`:
-  `μ_Δ = v + Σ_k ½ |w_k|² ε_k`
-  (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_vertexChart_symm`);
-* the residual torus acts by the standard rotation `w_k ↦ exp(-i φ_k) w_k` of `ℂ^A`, through the
-  isomorphism `(ℝ / 2πℤ)^A ≃ T` above
-  (`TauCeti.Toric.DelzantQuotient.vertexChart_symm_torusRotation`,
-  `TauCeti.Toric.DelzantQuotient.vertexChart_vadd`).
+* the moment map is the translate of the weight model at $`v`:
+  $`\mu_{\Delta} = v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k`
+  ({forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_vertexChart_symm`);
+* the residual torus acts by the standard rotation $`w_k \mapsto \exp(-i \varphi_k) w_k` of
+  $`\mathbb{C}^A`, through the isomorphism $`(\mathbb{R} / 2\pi\mathbb{Z})^A \simeq T` above
+  ({forward}`TauCeti.Toric.DelzantQuotient.vertexChart_symm_torusRotation`,
+  {forward}`TauCeti.Toric.DelzantQuotient.vertexChart_vadd`).
 
-So near the fixed point over a smooth vertex, `M_Δ` with its torus action and moment map is
-equivariantly homeomorphic to an open invariant subset of `ℂ^n`, `n = dim V`, with the standard
-action and a translated quadratic moment map. For a Delzant polytope every vertex is smooth, and
-every point of `Δ` has its active facets among those of some vertex
-(`TauCeti.Toric.exists_mem_extremePoints_activeSet_subset`), so by
-`TauCeti.Toric.DelzantQuotient.mem_vertexChart_source_iff` the charts at the vertices cover
-`M_Δ` (`TauCeti.Toric.IsDelzant.exists_mem_vertexChart_source`).
+So near the fixed point over a smooth vertex, $`M_{\Delta}` with its torus action and moment map is
+equivariantly homeomorphic to an open invariant subset of $`\mathbb{C}^n`, $`n = \dim V`, with the
+standard action and a translated quadratic moment map. For a Delzant polytope every vertex is
+smooth, and every point of $`\Delta` has its active facets among those of some vertex
+({name}`TauCeti.Toric.exists_mem_extremePoints_activeSet_subset`), so by
+{forward}`TauCeti.Toric.DelzantQuotient.mem_vertexChart_source_iff` the charts at the vertices cover
+$`M_{\Delta}` ({forward}`TauCeti.Toric.IsDelzant.exists_mem_vertexChart_source`).
 
 ## Main definitions
 
-* `TauCeti.Toric.DelzantQuotient.vertexLift`: the point of `ℂ^ι` over `w ∈ ℂ^A` that is a
-  nonnegative real outside `A`; it lies in the level when `v + Σ_k ½ |w_k|² ε_k ∈ Δ`
-  (`TauCeti.Toric.DelzantQuotient.vertexLift_mem_delzantLevel`).
-* `TauCeti.Toric.DelzantQuotient.vertexChart`: the equivariant chart of `M_Δ` at a smooth vertex.
+* {forward}`TauCeti.Toric.DelzantQuotient.vertexLift`: the point of $`\mathbb{C}^{\iota}` over
+  $`w \in \mathbb{C}^A` that is a nonnegative real outside $`A`; it lies in the level when
+  $`v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k \in \Delta`
+  ({forward}`TauCeti.Toric.DelzantQuotient.vertexLift_mem_delzantLevel`).
+* {forward}`TauCeti.Toric.DelzantQuotient.vertexChart`: the equivariant chart of $`M_{\Delta}` at a
+  smooth vertex.
 
 ## Main results
 
-* `TauCeti.Toric.DelzantQuotient.mem_fixedPoints_iff`,
-  `TauCeti.Toric.DelzantQuotient.bijOn_reducedMomentMap_fixedPoints`: fixed points correspond
-  exactly to vertices.
-* `TauCeti.Toric.DelzantQuotient.setOf_exists_reducedMomentMap_apply_ne_eq_compl_singleton`: the
-  facet divisors through a vertex meet only in the point over it.
-* `TauCeti.Toric.DelzantQuotient.mem_vertexChart_source_iff`: the source of the vertex chart is
-  the set of points whose active facets are active at `v`.
-* `TauCeti.Toric.IsDelzant.exists_mem_vertexChart_source`: for a Delzant polytope the charts at
-  the vertices cover `M_Δ`.
-* `TauCeti.Toric.DelzantQuotient.vertexChart_symm_apply`,
-  `TauCeti.Toric.DelzantQuotient.vertexChart_mk`: the chart and its inverse on representatives.
-* `TauCeti.Toric.DelzantQuotient.reducedMomentMap_vertexChart_symm`: the moment map in the chart.
-* `TauCeti.Toric.DelzantQuotient.vertexChart_symm_torusRotation`,
-  `TauCeti.Toric.DelzantQuotient.vertexChart_vadd`: equivariance of the chart.
+* {forward}`TauCeti.Toric.DelzantQuotient.mem_fixedPoints_iff`,
+  {forward}`TauCeti.Toric.DelzantQuotient.bijOn_reducedMomentMap_fixedPoints`: fixed points
+  correspond exactly to vertices.
+* {forward}`TauCeti.Toric.DelzantQuotient.setOf_exists_reducedMomentMap_apply_ne_eq_compl_singleton`:
+  the facet divisors through a vertex meet only in the point over it.
+* {forward}`TauCeti.Toric.DelzantQuotient.mem_vertexChart_source_iff`: the source of the vertex
+  chart is the set of points whose active facets are active at $`v`.
+* {forward}`TauCeti.Toric.IsDelzant.exists_mem_vertexChart_source`: for a Delzant polytope the
+  charts at the vertices cover $`M_{\Delta}`.
+* {forward}`TauCeti.Toric.DelzantQuotient.vertexChart_symm_apply`,
+  {forward}`TauCeti.Toric.DelzantQuotient.vertexChart_mk`: the chart and its inverse on
+  representatives.
+* {forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_vertexChart_symm`: the moment map in the
+  chart.
+* {forward}`TauCeti.Toric.DelzantQuotient.vertexChart_symm_torusRotation`,
+  {forward}`TauCeti.Toric.DelzantQuotient.vertexChart_vadd`: equivariance of the chart.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 28 and 29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -126,8 +143,8 @@ variable [Fintype ι]
   (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
 include hβ
 
-/-- **Fixed points are the points over the vertices.** A point of the Delzant quotient is fixed
-by the whole residual torus exactly when its moment value is a vertex of `Δ`. -/
+/-- *Fixed points are the points over the vertices.* A point of the Delzant quotient is fixed
+by the whole residual torus exactly when its moment value is a vertex of $`\Delta`. -/
 theorem mem_fixedPoints_iff (hi : IsIntegralLattice i) {q : DelzantQuotient i u c} :
     haveI := hi.finiteDimensional
     q ∈ AddAction.fixedPoints ((ι → AddCircle (2 * π)) ⧸ (facetTorusHom i u (2 * π)).ker)
@@ -160,8 +177,8 @@ theorem mem_fixedPoints_iff (hi : IsIntegralLattice i) {q : DelzantQuotient i u 
   obtain ⟨t, rfl⟩ := AddCircle.exists_pi_coe_eq θ
   exact (key t).2 (h t)
 
-/-- **Fixed points correspond exactly to vertices.** The reduced moment map restricts to a
-bijection from the fixed points of the residual torus onto the vertices of `Δ`. In particular
+/-- *Fixed points correspond exactly to vertices.* The reduced moment map restricts to a
+bijection from the fixed points of the residual torus onto the vertices of $`\Delta`. In particular
 exactly one point of the Delzant quotient lies over each vertex. -/
 theorem bijOn_reducedMomentMap_fixedPoints (hi : IsIntegralLattice i) :
     haveI := hi.finiteDimensional
@@ -179,9 +196,10 @@ theorem bijOn_reducedMomentMap_fixedPoints (hi : IsIntegralLattice i) :
       exact hy.1
     exact ⟨q, (mem_fixedPoints_iff hβ hi).2 hy, rfl⟩
 
-/-- **The facets through a vertex meet only at the point over it.** Let `v` be a vertex of `Δ`,
-`p` a point of `M_Δ` with `μ_Δ(p) = v`, and `l` a list of the facets through `v`. A point of `M_Δ`
-lies off one of the facet divisors `μ_Δ⁻¹(F_j)`, `j ∈ l`, exactly when it is not `p`. -/
+/-- *The facets through a vertex meet only at the point over it.* Let {lean}`v` be a vertex of
+$`\Delta`, {lean}`p` a point of $`M_{\Delta}` with $`\mu_{\Delta}(p) = v`, and {lean}`l` a list of
+the facets through {lean}`v`. A point of $`M_{\Delta}` lies off one of the facet divisors
+$`\mu_{\Delta}^{-1}(F_j)`, $`j \in l`, exactly when it is not {lean}`p`. -/
 theorem setOf_exists_reducedMomentMap_apply_ne_eq_compl_singleton (hi : IsIntegralLattice i)
     {v : StrongDual ℝ V} (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
     {l : List ι} (hl : ∀ j, j ∈ l ↔ j ∈ activeSet (facetPairing i u) c v)
@@ -214,8 +232,8 @@ section VertexLift
 variable [Finite ι] {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v)
   (hi : IsIntegralLattice i) [Fintype (activeSet (facetPairing i u) c v)]
 
-/-- The translated weight model `v + Σ_k ½ |w_k|² ε_k` pairs with an active normal `u_k` to
-`½ |w_k|² + c_k`. -/
+/-- The translated weight model $`v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k` pairs with an
+active normal $`u_k` to $`\tfrac{1}{2} |w_k|^2 + c_k`. -/
 private theorem vertexMoment_apply_active
     (w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v))
@@ -228,9 +246,10 @@ private theorem vertexMoment_apply_active
   ring
 
 open Classical in
-/-- The point of `ℂ^ι` over `w ∈ ℂ^A` used by the inverse of the vertex chart: its coordinates in
-`A` are those of `w`, and its coordinates outside `A` are the nonnegative reals
-`√(2(⟨y, u j⟩ - c j))`, for `y = v + Σ_k ½ |w_k|² ε_k`. -/
+/-- The point of $`\mathbb{C}^{\iota}` over $`w \in \mathbb{C}^A` used by the inverse of the vertex
+chart: its coordinates in $`A` are those of {lean}`w`, and its coordinates outside $`A` are the
+nonnegative reals $`\sqrt{2(\langle y, u(j)\rangle - c(j))}`, for
+$`y = v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k`. -/
 def vertexLift
     (w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)) :
@@ -239,7 +258,7 @@ def vertexLift
       √(2 * ((v + weightMomentMap (fun k ↦ -hv.edgeBasis hi k) w) (i (u j)) - c j)),
     WithLp.toLp 2 fun j ↦ if h : j ∈ activeSet (facetPairing i u) c v then w.2 ⟨j, h⟩ else 0)
 
-/-- The coordinates of `vertexLift w` in `A` are those of `w`. -/
+/-- The coordinates of {lean}`vertexLift hv hi w` in $`A` are those of {lean}`w`. -/
 @[simp]
 theorem vertexLift_fst_of_mem
     (w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
@@ -256,8 +275,8 @@ theorem vertexLift_snd_of_mem
     (vertexLift hv hi w).2 j = w.2 ⟨j, hj⟩ := by
   simp only [vertexLift, PiLp.toLp_apply, dite_eq_left_of_eq_true (eq_true hj)]
 
-/-- The coordinates of `vertexLift w` outside `A` are nonnegative reals, determined by the
-translated moment value of `w`. -/
+/-- The coordinates of {lean}`vertexLift hv hi w` outside $`A` are nonnegative reals, determined by
+the translated moment value of {lean}`w`. -/
 @[simp]
 theorem vertexLift_fst_of_notMem
     (w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
@@ -281,8 +300,8 @@ private theorem continuous_vertexLift : Continuous (vertexLift hv hi) := by
   by_cases hj : j ∈ activeSet (facetPairing i u) c v <;> simp only [hj, dite_true, dite_false] <;>
   fun_prop
 
-/-- Over a point `w` whose translated moment value lies in `Δ`, the lift has moment value
-`v + Σ_k ½ |w_k|² ε_k`. -/
+/-- Over a point {lean}`w` whose translated moment value lies in $`\Delta`, the lift has moment
+value $`v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k`. -/
 private theorem vertexLift_moment
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -297,8 +316,8 @@ private theorem vertexLift_moment
       Real.sq_sqrt (by linarith [hw j hj])]
     ring
 
-/-- At `w = 0`, the translated weight model is `v`, so it satisfies the facet inequalities
-outside `A`. -/
+/-- At $`w = 0`, the translated weight model is {lean}`v`, so it satisfies the facet inequalities
+outside $`A`. -/
 private theorem vertexMoment_zero_le (hvP : v ∈ facetPolyhedron i u c) :
     ∀ j ∉ activeSet (facetPairing i u) c v,
       c j ≤ (v + weightMomentMap (fun k ↦ -hv.edgeBasis hi k) 0) (i (u j)) := fun j _ ↦ by
@@ -312,8 +331,9 @@ section VertexLiftLevel
 variable [Fintype ι] {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v)
   (hi : IsIntegralLattice i) [Fintype (activeSet (facetPairing i u) c v)]
 
-/-- Over a point `w` whose translated moment value `v + Σ_k ½ |w_k|² ε_k` lies in `Δ`, the lift
-lies in the level set `Z`. -/
+/-- Over a point {lean}`w` whose translated moment value
+$`v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k` lies in $`\Delta`, the lift lies in the level set
+$`Z`. -/
 theorem vertexLift_mem_delzantLevel
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -322,7 +342,8 @@ theorem vertexLift_mem_delzantLevel
     vertexLift hv hi w ∈ delzantLevel i u c :=
   mem_delzantLevel_of_forall_eq (vertexLift_moment hv hi hw)
 
-/-- The rotation by `φ ∈ (ℝ / 2πℤ)^A` of the lift of `w` is the lift of the rotation of `w`. -/
+/-- The rotation by $`\varphi \in (\mathbb{R} / 2\pi\mathbb{Z})^A` of the lift of {lean}`w` is the
+lift of the rotation of {lean}`w`. -/
 private theorem vertexLift_torusRotation
     (φ : activeSet (facetPairing i u) c v → AddCircle (2 * π))
     (w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
@@ -347,14 +368,14 @@ section Normalizer
 variable [Fintype ι] {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v)
 
 open Classical in
-/-- The arguments of the coordinates of `x` outside the active facets. -/
+/-- The arguments of the coordinates of {lean}`x` outside the active facets. -/
 private def inactiveArg (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     ι → AddCircle (2 * π) :=
   fun j ↦ if j ∈ activeSet (facetPairing i u) c v then 0 else
     ((⟨x.1 j, x.2 j⟩ : ℂ).arg : AddCircle (2 * π))
 
-/-- The element of the kernel torus that rotates the coordinates of `x` outside the active facets
-to nonnegative reals. -/
+/-- The element of the kernel torus that rotates the coordinates of {lean}`x` outside the active
+facets to nonnegative reals. -/
 private def normalizer (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) : ι → AddCircle (2 * π) :=
   inactiveArg (i := i) (u := u) (c := c) (v := v) x -
     Function.extend Subtype.val
@@ -415,7 +436,7 @@ private theorem continuousAt_normalizer {x : EuclideanSpace ℝ ι × EuclideanS
   exact harg.sub (((continuous_extend_subtypeVal 0).comp
     (hv.continuous_vertexTorusHom (p := 2 * π))).continuousAt.comp harg)
 
-/-- The normalizer of a point whose coordinates outside `A` are already nonnegative reals is
+/-- The normalizer of a point whose coordinates outside $`A` are already nonnegative reals is
 trivial. -/
 private theorem normalizer_eq_zero {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     (hx : ∀ j ∉ activeSet (facetPairing i u) c v, 0 ≤ x.1 j ∧ x.2 j = 0) :
@@ -432,8 +453,8 @@ private theorem normalizer_eq_zero {x : EuclideanSpace ℝ ι × EuclideanSpace 
   rw [normalizer, harg, map_zero, hext, sub_zero]
 
 open Classical in
-/-- The coordinates in `A` of a point of `ℂ^ι`: the first factor of the splitting
-`EuclideanSpace.sumComplEquivProd` along `A`, applied to both real coordinates. -/
+/-- The coordinates in $`A` of a point of $`\mathbb{C}^{\iota}`: the first factor of the splitting
+{name}`EuclideanSpace.sumComplEquivProd` along $`A`, applied to both real coordinates. -/
 private def activeCoords :
     EuclideanSpace ℝ ι × EuclideanSpace ℝ ι →L[ℝ]
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
@@ -455,10 +476,10 @@ private theorem activeCoords_apply_snd (x : EuclideanSpace ℝ ι × EuclideanSp
     (activeCoords (i := i) (u := u) (c := c) (v := v) x).2 j = x.2 j := by
   simp [activeCoords]
 
-/-- The coordinates in `A` of the normalized representative do not change when the point is moved
+/-- The coordinates in $`A` of the normalized representative do not change when the point is moved
 by the kernel torus. Both normalized representatives lie in one orbit of the kernel torus and
-have the same nonnegative real coordinates outside `A`. The element relating them therefore
-vanishes outside `A`, and so is zero, since the active normals form a lattice basis. -/
+have the same nonnegative real coordinates outside $`A`. The element relating them therefore
+vanishes outside $`A`, and so is zero, since the active normals form a lattice basis. -/
 private theorem activeCoords_torusRotation_normalizer_torusRotation (hi : IsIntegralLattice i)
     {θ : ι → AddCircle (2 * π)} (hθ : θ ∈ (facetTorusHom i u (2 * π)).ker)
     {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
@@ -487,9 +508,9 @@ private theorem activeCoords_torusRotation_normalizer_torusRotation (hi : IsInte
   rw [hb, hδ, torusRotation_zero, ContinuousLinearMap.id_apply]
 
 open Classical in
-/-- The vertex chart: a class `[z]` in the source (whose coordinates outside `A` do not vanish) is
-sent to the coordinates in `A` of its representative whose coordinates outside `A` are positive
-reals, and `0` outside the source. -/
+/-- The vertex chart: a class $`[z]` in the source (whose coordinates outside $`A` do not vanish) is
+sent to the coordinates in $`A` of its representative whose coordinates outside $`A` are positive
+reals, and $`0` outside the source. -/
 private def vertexChartFun (hi : IsIntegralLattice i) (q : DelzantQuotient i u c) :
     EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v) :=
@@ -515,8 +536,8 @@ private theorem vertexChartFun_mk_of_not (hi : IsIntegralLattice i) {x : delzant
     vertexChartFun hv hi (mk x) = 0 := by
   rw [vertexChartFun, lift_mk, ite_eq_right hx]
 
-/-- A point of the level satisfies the strict facet inequalities outside `A` exactly when its
-coordinates outside `A` have positive squared modulus. -/
+/-- A point of the level satisfies the strict facet inequalities outside $`A` exactly when its
+coordinates outside $`A` have positive squared modulus. -/
 private theorem lt_reducedMomentMap_mk_iff_pos (hi : IsIntegralLattice i) {x : delzantLevel i u c} :
     (∀ j ∉ activeSet (facetPairing i u) c v,
       haveI := hi.finiteDimensional
@@ -576,7 +597,7 @@ private theorem vertexMoment_activeCoords_normalizer (x : delzantLevel i u c) :
     reducedMomentMap_mk_apply, activeCoords_apply_fst, activeCoords_apply_snd,
     torusRotation_apply_normSq]
 
-/-- `vertexLift` recovers a normalized representative from its coordinates in `A`. -/
+/-- {name}`vertexLift` recovers a normalized representative from its coordinates in $`A`. -/
 private theorem vertexLift_activeCoords_normalizer (x : delzantLevel i u c) :
     vertexLift hv hi
         (activeCoords (i := i) (u := u) (c := c) (v := v)
@@ -609,8 +630,8 @@ private theorem vertexChartFun_mem_target {q : DelzantQuotient i u c}
 variable (hvP : v ∈ facetPolyhedron i u c)
 
 open Classical in
-/-- The inverse of the vertex chart: the class of `vertexLift w`, when the translated moment
-value of `w` lies in `Δ`, and the class over `v` otherwise. -/
+/-- The inverse of the vertex chart: the class of {lean}`vertexLift hv hi w`, when the translated
+moment value of {lean}`w` lies in $`\Delta`, and the class over {lean}`v` otherwise. -/
 private def vertexChartSymm
     (w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)) : DelzantQuotient i u c :=
@@ -704,17 +725,20 @@ private theorem continuousOn_vertexChartSymm :
   · exact vertexLift_mem_delzantLevel hv hi fun j hj ↦ (w.property j hj).le
   · exact (vertexChartSymm_of_le hv hi hvP fun j hj ↦ (w.property j hj).le).symm
 
-/-- **The equivariant chart of the Delzant quotient at a smooth vertex.** Let `v` be a smooth
-vertex of `Δ`, with active facets `A` and inward edge basis `ε`. The vertex chart is a
-homeomorphism from the open set of points `q` of `M_Δ` with `c j < ⟨μ_Δ q, u j⟩` for every
-`j ∉ A`, that is with active facets in `A`
-(`TauCeti.Toric.DelzantQuotient.mem_vertexChart_source_iff`), onto the open set of `w ∈ ℂ^A`
-with `c j < ⟨v + Σ_k ½ |w_k|² ε_k, u j⟩` for every `j ∉ A`. Its inverse sends `w` to the class
-of the point `vertexLift w` of the level, with coordinates `w_k` in `A` and nonnegative real
-coordinates outside `A` (`TauCeti.Toric.DelzantQuotient.vertexChart_symm_apply`). It intertwines
-the moment map with the translated weight model
-(`TauCeti.Toric.DelzantQuotient.reducedMomentMap_vertexChart_symm`) and the residual torus with
-the standard rotation of `ℂ^A` (`TauCeti.Toric.DelzantQuotient.vertexChart_vadd`). -/
+/-- *The equivariant chart of the Delzant quotient at a smooth vertex.* Let {lean}`v` be a smooth
+vertex of $`\Delta`, with active facets $`A` and inward edge basis $`\varepsilon`. The vertex chart
+is a homeomorphism from the open set of points $`q` of $`M_{\Delta}` with
+$`c j < \langle\mu_{\Delta} q, u j\rangle` for every $`j \notin A`, that is with active facets in
+$`A` ({forward}`TauCeti.Toric.DelzantQuotient.mem_vertexChart_source_iff`), onto the open set of
+$`w \in \mathbb{C}^A` with
+$`c(j) < \langle v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k, u(j)\rangle` for every
+$`j \notin A`. Its inverse sends $`w` to the class of the point {name}`vertexLift` of $`w` on the
+level, with coordinates $`w_k` in $`A` and nonnegative real coordinates outside $`A`
+({forward}`TauCeti.Toric.DelzantQuotient.vertexChart_symm_apply`). It intertwines the moment map
+with the translated weight model
+({forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_vertexChart_symm`) and the residual torus
+with the standard rotation of $`\mathbb{C}^A`
+({forward}`TauCeti.Toric.DelzantQuotient.vertexChart_vadd`). -/
 def vertexChart :
     OpenPartialHomeomorph (DelzantQuotient i u c)
       (EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
@@ -771,7 +795,7 @@ theorem mem_vertexChart_target_iff
   Iff.rfl
 
 /-- Every point in the target of the vertex chart satisfies the weak facet inequalities outside
-`A`. -/
+$`A`. -/
 theorem le_of_mem_vertexChart_target
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -780,8 +804,8 @@ theorem le_of_mem_vertexChart_target
       c j ≤ (v + weightMomentMap (fun k ↦ -hv.edgeBasis hi k) w) (i (u j)) :=
   fun j hj ↦ ((mem_vertexChart_target_iff hv hi hvP).1 hw j hj).le
 
-/-- **The source of the vertex chart.** A point of the Delzant quotient lies in the source of the
-chart at `v` exactly when every facet active at its moment value is active at `v`. -/
+/-- *The source of the vertex chart.* A point of the Delzant quotient lies in the source of the
+chart at {lean}`v` exactly when every facet active at its moment value is active at {lean}`v`. -/
 theorem mem_vertexChart_source_iff {q : DelzantQuotient i u c} :
     haveI := hi.finiteDimensional
     q ∈ (vertexChart hv hi hvP).source ↔
@@ -794,7 +818,7 @@ theorem mem_vertexChart_source_iff {q : DelzantQuotient i u c} :
   refine ⟨fun h j hj ↦ by_contra fun hjv ↦ (h j hjv).ne hj.symm, fun h j hj ↦ ?_⟩
   exact (hq j).lt_of_ne fun he ↦ hj (h j he.symm)
 
-/-- The point over `v` lies in the source of the vertex chart at `v`. -/
+/-- The point over {lean}`v` lies in the source of the vertex chart at {lean}`v`. -/
 theorem mem_vertexChart_source_of_reducedMomentMap_eq {q : DelzantQuotient i u c}
     (h : haveI := hi.finiteDimensional
       reducedMomentMap (hv.surjective_linearCombination_real hi) q = v) :
@@ -802,7 +826,7 @@ theorem mem_vertexChart_source_of_reducedMomentMap_eq {q : DelzantQuotient i u c
   (mem_vertexChart_source_iff hv hi hvP).2 (by rw [h])
 
 /-- The class of a point of the level lies in the source of the vertex chart exactly when its
-coordinates outside `A` do not vanish. -/
+coordinates outside $`A` do not vanish. -/
 theorem mk_mem_vertexChart_source_iff {x : delzantLevel i u c} :
     mk x ∈ (vertexChart hv hi hvP).source ↔
       ∀ j ∉ activeSet (facetPairing i u) c v, x.val.1 j ≠ 0 ∨ x.val.2 j ≠ 0 := by
@@ -810,7 +834,7 @@ theorem mk_mem_vertexChart_source_iff {x : delzantLevel i u c} :
   refine forall₂_congr fun j _ ↦ ?_
   rw [(add_nonneg (sq_nonneg _) (sq_nonneg _)).lt_iff_ne', ne_eq, sq_add_sq_eq_zero, not_and_or]
 
-/-- The vertex chart is centred at the point over `v`: `0` lies in its target. -/
+/-- The vertex chart is centred at the point over {lean}`v`: $`0` lies in its target. -/
 theorem zero_mem_vertexChart_target : 0 ∈ (vertexChart hv hi hvP).target := by
   rw [mem_vertexChart_target_iff]
   intro j hj
@@ -818,10 +842,12 @@ theorem zero_mem_vertexChart_target : 0 ∈ (vertexChart hv hi hvP).target := by
   exact (mem_facetPolyhedron.1 hvP j).lt_of_ne fun h ↦
     hj (mem_activeSet.2 (by rw [facetPairing_apply, h]))
 
-/-- **The inverse of the vertex chart.** Whenever the translated moment value of `w` satisfies
-the facet inequalities outside `A` (in particular on the target of the chart), the inverse chart
-sends `w` to the class of the point `vertexLift w` of the level, with coordinates `w_k` in `A`
-and nonnegative real coordinates `√(2(⟨v + Σ_k ½ |w_k|² ε_k, u j⟩ - c j))` outside `A`. -/
+/-- *The inverse of the vertex chart.* Whenever the translated moment value of {lean}`w` satisfies
+the facet inequalities outside $`A` (in particular on the target of the chart), the inverse chart
+sends {lean}`w` to the class of the point {lean}`vertexLift hv hi w` of the level, with coordinates
+$`w_k` in $`A` and nonnegative real coordinates
+$`\sqrt{2(\langle v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k, u(j)\rangle - c(j))}` outside
+$`A`. -/
 theorem vertexChart_symm_apply
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -832,8 +858,8 @@ theorem vertexChart_symm_apply
   rw [coe_vertexChart_symm]
   exact vertexChartSymm_of_le hv hi hvP hw
 
-/-- When the translated moment value of `w` violates some facet inequality outside `A`, the
-inverse of the vertex chart falls back to its value at `0`. -/
+/-- When the translated moment value of {lean}`w` violates some facet inequality outside $`A`, the
+inverse of the vertex chart falls back to its value at $`0`. -/
 theorem vertexChart_symm_of_not_forall_le
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -844,9 +870,10 @@ theorem vertexChart_symm_of_not_forall_le
     vertexChartSymm_of_le hv hi hvP (vertexMoment_zero_le hv hi hvP)]
 
 open Classical in
-/-- **The vertex chart on a normalized representative.** If the coordinates outside `A` of a point
-`x` of the level are positive reals, then the chart sends the class of `x` to the coordinates of
-`x` in `A`. That this class lies in the source of the chart is `mk_mem_vertexChart_source_iff`. -/
+/-- *The vertex chart on a normalized representative.* If the coordinates outside $`A` of a point
+{lean}`x` of the level are positive reals, then the chart sends the class of {lean}`x` to the
+coordinates of {lean}`x` in $`A`. That this class lies in the source of the chart is
+{name}`mk_mem_vertexChart_source_iff`. -/
 theorem vertexChart_mk {x : delzantLevel i u c}
     (hx : ∀ j ∉ activeSet (facetPairing i u) c v, 0 < x.val.1 j ∧ x.val.2 j = 0) :
     vertexChart hv hi hvP (mk x) =
@@ -859,7 +886,7 @@ theorem vertexChart_mk {x : delzantLevel i u c}
     ContinuousLinearMap.id_apply]
   ext j <;> simp
 
-/-- Outside its source, the vertex chart takes the value `0`. -/
+/-- Outside its source, the vertex chart takes the value $`0`. -/
 theorem vertexChart_of_notMem_source {q : DelzantQuotient i u c}
     (hq : q ∉ (vertexChart hv hi hvP).source) :
     vertexChart hv hi hvP q = 0 := by
@@ -867,9 +894,9 @@ theorem vertexChart_of_notMem_source {q : DelzantQuotient i u c}
   rw [vertexChart_source, mem_ofPred_eq, lt_reducedMomentMap_mk_iff_pos hv hi] at hq
   rw [coe_vertexChart, vertexChartFun_mk_of_not hv hi hq]
 
-/-- **The moment map in the vertex chart** is the weight model translated to the vertex:
-`μ_Δ = v + Σ_k ½ |w_k|² ε_k`, whenever the translated moment value satisfies the facet
-inequalities outside `A` (in particular on the target of the chart). -/
+/-- *The moment map in the vertex chart* is the weight model translated to the vertex:
+$`\mu_{\Delta} = v + \Sigma_k \tfrac{1}{2} |w_k|^2 \varepsilon_k`, whenever the translated moment
+value satisfies the facet inequalities outside $`A` (in particular on the target of the chart). -/
 theorem reducedMomentMap_vertexChart_symm
     {w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v)}
@@ -894,9 +921,9 @@ theorem add_weightMomentMap_vertexChart {q : DelzantQuotient i u c}
       (le_of_mem_vertexChart_target hv hi hvP ((vertexChart hv hi hvP).map_source hq)),
     (vertexChart hv hi hvP).left_inv hq]
 
-/-- **The centre of the vertex chart.** A point of the source of the chart at `v` is sent to `0`
-exactly when it lies over `v`: the weights `-ε_k` of the translated weight model are linearly
-independent. -/
+/-- *The centre of the vertex chart.* A point of the source of the chart at {lean}`v` is sent to
+$`0` exactly when it lies over {lean}`v`: the weights $`-\varepsilon_k` of the translated weight
+model are linearly independent. -/
 theorem vertexChart_eq_zero_iff {q : DelzantQuotient i u c}
     (hq : q ∈ (vertexChart hv hi hvP).source) :
     haveI := hi.finiteDimensional
@@ -907,8 +934,9 @@ theorem vertexChart_eq_zero_iff {q : DelzantQuotient i u c}
     weightMomentMap_eq_zero_iff (α := fun k ↦ -hv.edgeBasis hi k)
       (hv.edgeBasis hi).linearIndependent.neg]
 
-/-- The point of the Delzant quotient at the centre of the vertex chart lies over `v`; it is the
-fixed point over `v` (`TauCeti.Toric.DelzantQuotient.bijOn_reducedMomentMap_fixedPoints`). -/
+/-- The point of the Delzant quotient at the centre of the vertex chart lies over {lean}`v`; it is
+the fixed point over {lean}`v`
+({name}`TauCeti.Toric.DelzantQuotient.bijOn_reducedMomentMap_fixedPoints`). -/
 theorem reducedMomentMap_vertexChart_symm_zero :
     haveI := hi.finiteDimensional
     reducedMomentMap (hv.surjective_linearCombination_real hi) ((vertexChart hv hi hvP).symm 0) =
@@ -918,9 +946,11 @@ theorem reducedMomentMap_vertexChart_symm_zero :
       (le_of_mem_vertexChart_target hv hi hvP (zero_mem_vertexChart_target hv hi hvP)),
     weightMomentMap_zero, add_zero]
 
-/-- **Equivariance of the vertex chart.** The inverse of the chart intertwines the rotation
-`w_k ↦ exp(-i φ_k) w_k` of `ℂ^A` with the action of the residual torus through the isomorphism
-`(ℝ / 2πℤ)^A ≃ (ℝ / 2πℤ)^ι / N_Δ` (`TauCeti.Toric.IsSmoothVertex.vertexTorusEquiv`). -/
+/-- *Equivariance of the vertex chart.* The inverse of the chart intertwines the rotation
+$`w_k \mapsto \exp(-i \varphi_k) w_k` of $`\mathbb{C}^A` with the action of the residual torus
+through the isomorphism
+$`(\mathbb{R} / 2\pi\mathbb{Z})^A \simeq (\mathbb{R} / 2\pi\mathbb{Z})^{\iota} / N_{\Delta}`
+({name}`TauCeti.Toric.IsSmoothVertex.vertexTorusEquiv`). -/
 theorem vertexChart_symm_torusRotation
     (w : EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
       EuclideanSpace ℝ (activeSet (facetPairing i u) c v))
@@ -945,8 +975,9 @@ theorem vertexChart_symm_torusRotation
     refine congrArg mk (Subtype.ext ?_)
     rw [coe_vadd_delzantLevel, ← vertexLift_torusRotation, map_zero]
 
-/-- **Equivariance of the vertex chart.** The vertex chart intertwines the action of the class of
-`φ ∈ (ℝ / 2πℤ)^A` in the residual torus with the rotation `w_k ↦ exp(-i φ_k) w_k`. -/
+/-- *Equivariance of the vertex chart.* The vertex chart intertwines the action of the class of
+$`\varphi \in (\mathbb{R} / 2\pi\mathbb{Z})^A` in the residual torus with the rotation
+$`w_k \mapsto \exp(-i \varphi_k) w_k`. -/
 theorem vertexChart_vadd (q : DelzantQuotient i u c)
     (φ : activeSet (facetPairing i u) c v → AddCircle (2 * π)) :
     vertexChart hv hi hvP (hv.vertexTorusEquiv (2 * π) hi φ +ᵥ q) =
@@ -976,8 +1007,8 @@ open DelzantQuotient
 variable [Fintype ι] (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
 
 open Classical in
-/-- **The vertex charts cover the Delzant quotient.** Every point of `M_Δ` lies in the
-source of the chart at some vertex of `Δ`: the facets active at its moment value are among those
+/-- *The vertex charts cover the Delzant quotient.* Every point of $`M_{\Delta}` lies in the source
+of the chart at some vertex of $`\Delta`: the facets active at its moment value are among those
 active at some vertex. -/
 theorem exists_mem_vertexChart_source (q : DelzantQuotient i u c) :
     ∃ (v : StrongDual ℝ V) (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ),

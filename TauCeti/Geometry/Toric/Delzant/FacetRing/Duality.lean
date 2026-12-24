@@ -8,78 +8,89 @@ module
 public import TauCeti.Geometry.Toric.Delzant.FacetRing.TopDegree
 public import TauCeti.LinearAlgebra.PerfectPairing.Basis
 import Mathlib.LinearAlgebra.Matrix.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poincaré duality for the facet ring of a Delzant polytope
 
-Let `Δ = {x | c j ≤ ⟨x, u j⟩ for every j}` be a Delzant polytope, with primitive inward normals
-`u : ι → N` in an integral lattice `i : N →+ V` of rank `n`, and let
-`FacetRing i u c k = k[D j | j ∈ ι] ⧸ (I_SR + J)` be its facet presentation ring
-(`TauCeti.Toric.FacetRing`), graded by `D j ↦ 1`, the expected presentation of the cohomology of
-the symplectic toric manifold `M_Δ`. Its degree-`n` part is free of rank one with basis the point
-class `pt` (`TauCeti.Toric.IsDelzant.facetRingHomogeneousSubmodule_finrank_eq_span_pointClass`),
-so `a ↦ a • pt` identifies `k` with it (`TauCeti.Toric.IsDelzant.pointClassEquiv`). For `m + m' = n`
-the product of a class of degree `m` and a class of degree `m'` is then a multiple of `pt`, which
-defines the **Poincaré pairing**
+Let $`\Delta = \{x \mid c(j) \le \langle x, u(j)\rangle \text{ for every } j\}` be a Delzant
+polytope, with primitive inward normals $`u : \iota \to N` in an integral lattice $`i`, an additive
+homomorphism from $`N` to $`V`, of rank $`n`, and let
+$`\operatorname{FacetRing}(i, u, c, k) = k[D(j) \mid j \in \iota] / (I_{SR} + J)` be its facet
+presentation ring ({name}`TauCeti.Toric.FacetRing`), graded by $`D j \mapsto 1`, the expected
+presentation of the cohomology of the symplectic toric manifold $`M_{\Delta}`. Its degree-$`n` part
+is free of rank one with basis the point class $`\mathrm{pt}`
+({name}`TauCeti.Toric.IsDelzant.facetRingHomogeneousSubmodule_finrank_eq_span_pointClass`), so
+$`a \mapsto a \cdot pt` identifies $`k` with it
+({forward}`TauCeti.Toric.IsDelzant.pointClassEquiv`). For $`m + m' = n` the product of a class of
+degree $`m` and a class of degree $`m'` is then a multiple of $`\mathrm{pt}`, which defines the
+*Poincaré pairing*
 
-`⟨a, b⟩ • pt = a b`
+$`\langle a, b\rangle \cdot pt = a b`
 
-(`TauCeti.Toric.IsDelzant.facetRingPairing`). This file proves that it is a perfect pairing over
-every commutative ring `k`, for instance `ℤ`
-(`TauCeti.Toric.IsDelzant.isPerfPair_facetRingPairing`): the facet ring of a Delzant polytope is a
-Poincaré duality algebra. In particular a class of degree `m` whose products with all classes of
-degree `n - m` vanish is zero (`TauCeti.Toric.IsDelzant.eq_zero_of_forall_mul_eq_zero`). Since the
-facet ring is the expected presentation of `H^*(M_Δ; ℤ)`, this is the algebraic counterpart of
-Poincaré duality for the compact oriented `2n`-manifold `M_Δ`; the identification of the facet ring
-with that cohomology is not proved here.
+({forward}`TauCeti.Toric.IsDelzant.facetRingPairing`). This file proves that it is a perfect pairing
+over every commutative ring $`k`, for instance $`\mathbb{Z}`
+({forward}`TauCeti.Toric.IsDelzant.isPerfPair_facetRingPairing`): the facet ring of a Delzant
+polytope is a Poincaré duality algebra. In particular a class of degree $`m` whose products with all
+classes of degree $`n - m` vanish is zero
+({forward}`TauCeti.Toric.IsDelzant.eq_zero_of_forall_mul_eq_zero`). Since the facet ring is the
+expected presentation of $`H^*(M_{\Delta}; \mathbb{Z})`, this is the algebraic counterpart of
+Poincaré duality for the compact oriented $`2n`-manifold $`M_{\Delta}`; the identification of the
+facet ring with that cohomology is not proved here.
 
-**Dual bases from opposite directions.** Choose a direction `x ∈ V` on which no edge vector of `Δ`
-vanishes. The classes of the descending monomials `τ_v = ∏_{j ∈ D_x(v)} D j` of the vertices `v`
-with `m` descending edges form a basis of the degree-`m` part
-(`TauCeti.Toric.IsDelzant.facetRingHomogeneousBasis`). For the opposite direction `-x` the
-descending facets of `v` are the remaining facets through `v`
-(`TauCeti.Toric.IsDelzant.mem_descendingFacets_neg_iff`), so the descending monomials `τ'_w` for
-`-x` of the vertices with `m` descending edges for `x` form a basis of the degree-`n - m` part, and
+*Dual bases from opposite directions.* Choose a direction $`x \in V` on which no edge vector of
+$`\Delta` vanishes. The classes of the descending monomials $`\tau_v = \prod_{j \in D_x(v)} D j` of
+the vertices $`v` with $`m` descending edges form a basis of the degree-$`m` part
+({name}`TauCeti.Toric.IsDelzant.facetRingHomogeneousBasis`). For the opposite direction $`-x` the
+descending facets of $`v` are the remaining facets through $`v`
+({forward}`TauCeti.Toric.IsDelzant.mem_descendingFacets_neg_iff`), so the descending monomials
+$`\tau'_w` for $`-x` of the vertices with $`m` descending edges for $`x` form a basis of the
+degree-$`n - m` part, and
 
-* `τ_v τ'_v` is the monomial of all the facets through `v`, whose class is `pt`
-  (`TauCeti.Toric.IsDelzant.mk_descendingMonomial_mul_descendingMonomial_neg_eq_pointClass`);
-* if `w ≠ v` is no higher than `v`, that is `⟨w, x⟩ ≤ ⟨v, x⟩`, then the facets of `τ_v` and `τ'_w`
-  form a nonface (`TauCeti.Toric.IsDelzant.isNonface_descendingFacets_union_descendingFacets_neg`),
-  so `τ_v τ'_w = 0` in the facet ring
-  (`TauCeti.Toric.IsDelzant.mk_descendingMonomial_mul_descendingMonomial_neg_eq_zero`). Indeed a
-  point `p` of `Δ` on all the descending facets of `v` for `x` is `v` or higher than `v`, and a
-  point on all the descending facets of `w` for `-x` is `w` or lower than `w`, by the comparison of
-  a point with a smooth vertex (`TauCeti.Toric.IsSmoothVertex.eq_or_apply_lt_apply`).
+* $`\tau_v \tau'_v` is the monomial of all the facets through $`v`, whose class is $`\mathrm{pt}`
+  ({forward}`TauCeti.Toric.IsDelzant.mk_descendingMonomial_mul_descendingMonomial_neg_eq_pointClass`);
+* if $`w \ne v` is no higher than $`v`, that is $`\langle w, x\rangle \le \langle v, x\rangle`, then
+  the facets of $`\tau_v` and $`\tau'_w` form a nonface
+  ({forward}`TauCeti.Toric.IsDelzant.isNonface_descendingFacets_union_descendingFacets_neg`), so
+  $`\tau_v \tau'_w = 0` in the facet ring
+  ({forward}`TauCeti.Toric.IsDelzant.mk_descendingMonomial_mul_descendingMonomial_neg_eq_zero`).
+  Indeed a point $`p` of $`\Delta` on all the descending facets of $`v` for $`x` is $`v` or higher
+  than $`v`, and a point on all the descending facets of $`w` for $`-x` is $`w` or lower than $`w`,
+  by the comparison of a point with a smooth vertex
+  ({name}`TauCeti.Toric.IsSmoothVertex.eq_or_apply_lt_apply`).
 
-Ordering the vertices by their height `⟨v, x⟩`, the Gram matrix of the pairing in these two bases
-is block triangular with identity diagonal blocks, so its determinant is `1`, and the pairing is
-perfect (`Module.Basis.isPerfPair_of_isUnit_det`).
+Ordering the vertices by their height $`\langle v, x\rangle`, the Gram matrix of the pairing in
+these two bases is block triangular with identity diagonal blocks, so its determinant is $`1`, and
+the pairing is perfect ({name}`Module.Basis.isPerfPair_of_isUnit_det`).
 
 ## Main definitions
 
-* `TauCeti.Toric.IsDelzant.pointClassEquiv`: the identification `a ↦ a • pt` of `k` with the
-  degree-`n` part of the facet ring.
-* `TauCeti.Toric.IsDelzant.facetRingPairing`: the Poincaré pairing of the degree-`m` and the
-  degree-`m'` parts of the facet ring, for `m + m' = n`.
+* {forward}`TauCeti.Toric.IsDelzant.pointClassEquiv`: the identification $`a \mapsto a \cdot pt` of
+  $`k` with the degree-$`n` part of the facet ring.
+* {forward}`TauCeti.Toric.IsDelzant.facetRingPairing`: the Poincaré pairing of the degree-$`m` and
+  the degree-$`m'` parts of the facet ring, for $`m + m' = n`.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.facetRingPairing_eq_iff`: `⟨a, b⟩ = r` exactly when `a b = r • pt`.
-* `TauCeti.Toric.IsDelzant.card_descendingFacets_neg_add_card_descendingFacets_eq_finrank`: a
-  vertex has `n` edges, each descending for exactly one of `x` and `-x`.
-* `TauCeti.Toric.IsDelzant.mk_descendingMonomial_mul_descendingMonomial_neg_eq_pointClass`,
-  `TauCeti.Toric.IsDelzant.mk_descendingMonomial_mul_descendingMonomial_neg_eq_zero`: the products
-  of the descending monomials for `x` and for `-x`.
-* `TauCeti.Toric.IsDelzant.isPerfPair_facetRingPairing`: the Poincaré pairing is perfect.
-* `TauCeti.Toric.IsDelzant.eq_zero_of_forall_mul_eq_zero`: a class of degree `m` killed by all
-  classes of degree `n - m` vanishes.
+* {forward}`TauCeti.Toric.IsDelzant.facetRingPairing_eq_iff`: $`\langle a, b\rangle = r` exactly
+  when $`a b = r \cdot pt`.
+* {forward}`TauCeti.Toric.IsDelzant.card_descendingFacets_neg_add_card_descendingFacets_eq_finrank`:
+  a vertex has $`n` edges, each descending for exactly one of $`x` and $`-x`.
+* {forward}`TauCeti.Toric.IsDelzant.mk_descendingMonomial_mul_descendingMonomial_neg_eq_pointClass`,
+  {forward}`TauCeti.Toric.IsDelzant.mk_descendingMonomial_mul_descendingMonomial_neg_eq_zero`: the
+  products of the descending monomials for $`x` and for $`-x`.
+* {forward}`TauCeti.Toric.IsDelzant.isPerfPair_facetRingPairing`: the Poincaré pairing is perfect.
+* {forward}`TauCeti.Toric.IsDelzant.eq_zero_of_forall_mul_eq_zero`: a class of degree $`m` killed by
+  all classes of degree $`n - m` vanishes.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Section 5.2 (the cohomology ring of a smooth projective toric variety).
-* M. Brion, *Piecewise polynomial functions, convex polytopes and enumerative geometry*, in
-  *Parameter Spaces*, Banach Center Publications 36, 1996, 25–44 (bases of the cohomology from a
+* M. Brion, _Piecewise polynomial functions, convex polytopes and enumerative geometry_, in
+  _Parameter Spaces_, Banach Center Publications 36, 1996, 25–44 (bases of the cohomology from a
   generic height function).
 -/
 
@@ -103,8 +114,8 @@ section Opposite
 
 variable {x : V} {v : (facetPolyhedron i u c).extremePoints ℝ}
 
-/-- For a direction `x` on which no edge vector at `v` vanishes, a facet descends at `v` for `-x`
-exactly when it passes through `v` and does not descend for `x`. -/
+/-- For a direction {lean}`x` on which no edge vector at {lean}`v` vanishes, a facet descends at
+{lean}`v` for $`-x` exactly when it passes through {lean}`v` and does not descend for {lean}`x`. -/
 theorem mem_descendingFacets_neg_iff
     (hx : ∀ j, (hΔ.isSmoothVertex v v.property).edgeBasis hi j x ≠ 0) {j : ι} :
     j ∈ hΔ.descendingFacets hi (-x) v ↔
@@ -113,7 +124,7 @@ theorem mem_descendingFacets_neg_iff
   exact ⟨fun ⟨hj, hpos⟩ ↦ ⟨hj, fun _ ↦ hpos.le⟩,
     fun ⟨hj, hle⟩ ↦ ⟨hj, (hle hj).lt_of_ne (hx ⟨j, hj⟩).symm⟩⟩
 
-/-- The descending facets of `v` for `-x` and for `x` are disjoint. -/
+/-- The descending facets of {lean}`v` for $`-x` and for {lean}`x` are disjoint. -/
 theorem disjoint_descendingFacets_neg :
     Disjoint (hΔ.descendingFacets hi (-x) v) (hΔ.descendingFacets hi x v) := by
   refine Finset.disjoint_left.2 fun _ hj hj' ↦ ?_
@@ -122,7 +133,8 @@ theorem disjoint_descendingFacets_neg :
   rw [map_neg, neg_neg_iff_pos] at hpos
   exact lt_asymm hpos hneg
 
-/-- Together, the descending facets of `v` for `-x` and for `x` are the facets through `v`. -/
+/-- Together, the descending facets of {lean}`v` for $`-x` and for {lean}`x` are the facets through
+{lean}`v`. -/
 theorem coe_descendingFacets_neg_union_descendingFacets_eq_activeSet [DecidableEq ι]
     (hx : ∀ j, (hΔ.isSmoothVertex v v.property).edgeBasis hi j x ≠ 0) :
     ((hΔ.descendingFacets hi (-x) v ∪ hΔ.descendingFacets hi x v : Finset ι) : Set ι) =
@@ -134,9 +146,9 @@ theorem coe_descendingFacets_neg_union_descendingFacets_eq_activeSet [DecidableE
   by_cases h : j ∈ hΔ.descendingFacets hi x v
   exacts [Or.inr h, Or.inl ⟨hj, h⟩]
 
-/-- **Each edge descends for exactly one of `x` and `-x`.** For a direction `x` on which no edge
-vector at `v` vanishes, the numbers of descending edges of `v` for `-x` and for `x` add up to the
-rank. -/
+/-- *Each edge descends for exactly one of {lean}`x` and $`-x`.* For a direction {lean}`x` on which
+no edge vector at {lean}`v` vanishes, the numbers of descending edges of {lean}`v` for $`-x` and for
+{lean}`x` add up to the rank. -/
 theorem card_descendingFacets_neg_add_card_descendingFacets_eq_finrank
     (hx : ∀ j, (hΔ.isSmoothVertex v v.property).edgeBasis hi j x ≠ 0) :
     (hΔ.descendingFacets hi (-x) v).card + (hΔ.descendingFacets hi x v).card =
@@ -146,8 +158,8 @@ theorem card_descendingFacets_neg_add_card_descendingFacets_eq_finrank
     ← (hΔ.isSmoothVertex v v.property).ncard_activeSet,
     ← hΔ.coe_descendingFacets_neg_union_descendingFacets_eq_activeSet hi hx, Set.ncard_coe_finset]
 
-/-- **The product of the descending monomials of a vertex for `x` and for `-x` is the point
-class.** It is the monomial of all the facets through the vertex. -/
+/-- *The product of the descending monomials of a vertex for {lean}`x` and for $`-x` is the point
+class.* It is the monomial of all the facets through the vertex. -/
 theorem mk_descendingMonomial_mul_descendingMonomial_neg_eq_pointClass
     (hx : ∀ j, (hΔ.isSmoothVertex v v.property).edgeBasis hi j x ≠ 0) :
     Ideal.Quotient.mk (facetIdeal i u c k)
@@ -159,9 +171,10 @@ theorem mk_descendingMonomial_mul_descendingMonomial_neg_eq_pointClass
     Finset.prod_union (hΔ.disjoint_descendingFacets_neg hi), descendingMonomial_def,
     descendingMonomial_def, mul_comm]
 
-/-- **Opposite descending facets of distinct vertices form a nonface.** For a direction `x` on
-which no edge vector at `v` or `w` vanishes, if `w ≠ v` and `w` is no higher than `v`, then no
-point of the polytope lies on all the descending facets of `v` for `x` and of `w` for `-x`. -/
+/-- *Opposite descending facets of distinct vertices form a nonface.* For a direction {lean}`x` on
+which no edge vector at {lean}`v` or {lean}`w` vanishes, if $`w \ne v` and {lean}`w` is no higher
+than {lean}`v`, then no point of the polytope lies on all the descending facets of {lean}`v` for
+{lean}`x` and of {lean}`w` for $`-x`. -/
 theorem isNonface_descendingFacets_union_descendingFacets_neg [DecidableEq ι]
     {w : (facetPolyhedron i u c).extremePoints ℝ}
     (hxv : ∀ j, (hΔ.isSmoothVertex v v.property).edgeBasis hi j x ≠ 0)
@@ -185,10 +198,10 @@ theorem isNonface_descendingFacets_union_descendingFacets_neg [DecidableEq ι]
     · exact hpv.not_ge hle
     · exact (hpv.trans h).not_ge hle
 
-/-- **The product of opposite descending monomials of distinct vertices vanishes.** For a direction
-`x` on which no edge vector at `v` or `w` vanishes, if `w ≠ v` and `w` is no higher than `v`, then
-the product of the descending monomial of `v` for `x` and that of `w` for `-x` vanishes in the
-facet ring. -/
+/-- *The product of opposite descending monomials of distinct vertices vanishes.* For a direction
+{lean}`x` on which no edge vector at {lean}`v` or {lean}`w` vanishes, if $`w \ne v` and {lean}`w` is
+no higher than {lean}`v`, then the product of the descending monomial of {lean}`v` for {lean}`x` and
+that of {lean}`w` for $`-x` vanishes in the facet ring. -/
 theorem mk_descendingMonomial_mul_descendingMonomial_neg_eq_zero
     {w : (facetPolyhedron i u c).extremePoints ℝ}
     (hxv : ∀ j, (hΔ.isSmoothVertex v v.property).edgeBasis hi j x ≠ 0)
@@ -208,9 +221,9 @@ end Opposite
 /-! ### The Poincaré pairing -/
 
 variable (k) in
-/-- **The point class identifies `k` with the top degree of the facet ring.** The linear
-equivalence `a ↦ a • pt` from `k` onto the degree-`rank N` part of the facet ring of a Delzant
-polytope. -/
+/-- *The point class identifies {lean}`k` with the top degree of the facet ring.* The linear
+equivalence $`a \mapsto a \cdot pt` from {lean}`k` onto the degree-$`\operatorname{rank} N` part of
+the facet ring of a Delzant polytope. -/
 def pointClassEquiv : k ≃ₗ[k] facetRingHomogeneousSubmodule i u c k (Module.finrank ℤ N) :=
   LinearEquiv.ofBijective
     ((LinearMap.toSpanSingleton k _ (hΔ.pointClass k hi)).codRestrict _ fun a ↦
@@ -225,7 +238,7 @@ def pointClassEquiv : k ≃ₗ[k] facetRingHomogeneousSubmodule i u c k (Module.
         obtain ⟨a, ha⟩ := Submodule.mem_span_singleton.1 hq
         exact ⟨a, Subtype.ext ha⟩⟩
 
-/-- The class of top degree corresponding to `a ∈ k` is `a • pt`. -/
+/-- The class of top degree corresponding to $`a \in k` is $`a \cdot pt`. -/
 @[simp]
 theorem coe_pointClassEquiv_apply (a : k) :
     (hΔ.pointClassEquiv k hi a : FacetRing i u c k) = a • hΔ.pointClass k hi :=
@@ -239,10 +252,12 @@ theorem pointClassEquiv_symm_apply_smul_pointClass
   rw [← coe_pointClassEquiv_apply, LinearEquiv.apply_symm_apply]
 
 variable (k) in
-/-- **The Poincaré pairing of the facet ring.** For `m + m' = rank N`, the product of a class `a`
-of degree `m` and a class `b` of degree `m'` of the facet ring of a Delzant polytope has degree
-`rank N`, so it is a multiple `⟨a, b⟩ • pt` of the point class; this is the pairing
-`(a, b) ↦ ⟨a, b⟩` (`TauCeti.Toric.IsDelzant.facetRingPairing_eq_iff`). -/
+/-- *The Poincaré pairing of the facet ring.* For $`m + m' = \operatorname{rank} N`, the product of
+a class $`a` of degree {lean}`m` and a class $`b` of degree {lean}`m'` of the facet ring of a
+Delzant polytope has degree $`\operatorname{rank} N`, so it is a multiple
+$`\langle a, b\rangle \cdot pt` of the point class; this is the pairing
+$`(a, b) \mapsto \langle a, b\rangle` ({forward}`TauCeti.Toric.IsDelzant.facetRingPairing_eq_iff`).
+-/
 def facetRingPairing {m m' : ℕ} (h : m + m' = Module.finrank ℤ N) :
     facetRingHomogeneousSubmodule i u c k m →ₗ[k]
       facetRingHomogeneousSubmodule i u c k m' →ₗ[k] k :=
@@ -255,7 +270,8 @@ def facetRingPairing {m m' : ℕ} (h : m + m' = Module.finrank ℤ N) :
     (fun _ _ _ ↦ by rw [← map_add]; congr 1; ext; simp [mul_add])
     (fun _ _ _ ↦ by rw [← map_smul]; congr 1; ext; simp [mul_smul_comm])
 
-/-- **The Poincaré pairing, characterized.** `⟨a, b⟩ = r` exactly when `a b = r • pt`. -/
+/-- *The Poincaré pairing, characterized.* $`\langle a, b\rangle = r` exactly when
+$`a b = r \cdot pt`. -/
 theorem facetRingPairing_eq_iff {m m' : ℕ} (h : m + m' = Module.finrank ℤ N)
     (a : facetRingHomogeneousSubmodule i u c k m) (b : facetRingHomogeneousSubmodule i u c k m')
     (r : k) :
@@ -264,8 +280,8 @@ theorem facetRingPairing_eq_iff {m m' : ℕ} (h : m + m' = Module.finrank ℤ N)
   rw [facetRingPairing, LinearMap.mk₂_apply, LinearEquiv.symm_apply_eq, Subtype.ext_iff,
     coe_pointClassEquiv_apply, eq_comm]
 
-/-- The product of a class of degree `m` and a class of degree `m'` is their Poincaré pairing
-times the point class. -/
+/-- The product of a class of degree {lean}`m` and a class of degree {lean}`m'` is their Poincaré
+pairing times the point class. -/
 @[simp]
 theorem facetRingPairing_smul_pointClass {m m' : ℕ} (h : m + m' = Module.finrank ℤ N)
     (a : facetRingHomogeneousSubmodule i u c k m) (b : facetRingHomogeneousSubmodule i u c k m') :
@@ -275,9 +291,9 @@ theorem facetRingPairing_smul_pointClass {m m' : ℕ} (h : m + m' = Module.finra
 /-! ### Perfectness of the pairing -/
 
 variable (k) in
-/-- **Poincaré duality for the facet ring.** For a Delzant polytope and `m + m' = rank N`, the
-Poincaré pairing of the degree-`m` and the degree-`m'` parts of the facet ring is perfect, over
-every commutative ring `k`. -/
+/-- *Poincaré duality for the facet ring.* For a Delzant polytope and
+$`m + m' = \operatorname{rank} N`, the Poincaré pairing of the degree-{lean}`m` and the
+degree-{lean}`m'` parts of the facet ring is perfect, over every commutative ring {lean}`k`. -/
 instance isPerfPair_facetRingPairing {m m' : ℕ} (h : m + m' = Module.finrank ℤ N) :
     (hΔ.facetRingPairing k hi h).IsPerfPair := by
   classical
@@ -332,9 +348,9 @@ instance isPerfPair_facetRingPairing {m m' : ℕ} (h : m + m' = Module.finrank �
   rw [hone, Matrix.det_one]
 
 include hΔ hi in
-/-- **A class killed by all complementary classes vanishes.** In the facet ring of a Delzant
-polytope, a class of degree `m` whose products with all classes of degree `rank N - m` vanish is
-zero. -/
+/-- *A class killed by all complementary classes vanishes.* In the facet ring of a Delzant polytope,
+a class of degree {lean}`m` whose products with all classes of degree $`\operatorname{rank} N - m`
+vanish is zero. -/
 theorem eq_zero_of_forall_mul_eq_zero {m : ℕ} {a : FacetRing i u c k}
     (ha : a ∈ facetRingHomogeneousSubmodule i u c k m)
     (h : ∀ b ∈ facetRingHomogeneousSubmodule i u c k (Module.finrank ℤ N - m), a * b = 0) :

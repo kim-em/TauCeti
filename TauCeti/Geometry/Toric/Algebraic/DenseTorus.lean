@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.AffineScheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dense torus of an integral lattice
@@ -15,22 +18,25 @@ whole character lattice.  This module records the resulting additive equivalence
 to the monoid algebra.  The resulting affine scheme is the coordinate-free dense torus used as
 the zero-cone chart of every toric fan.
 
-The definitions here depend only on an integral lattice.  The fan-specific open immersion into a
-realized fan lives in `Algebraic/Fan/DenseTorus.lean`, where the zero cone is known to belong to
-the fan.
+The definitions here depend only on an integral lattice. The fan-specific open immersion into a
+realized fan lives in {module -checked}`TauCeti.Geometry.Toric.Algebraic.Fan.DenseTorus`, where the
+zero cone is known to belong to the fan.
 
 ## Main declarations
 
-* `TauCeti.Toric.denseTorusScheme`: the affine spectrum of the zero-cone monoid algebra.
-* `TauCeti.Toric.denseTorusDualEquiv`: the zero-cone dual semigroup is the full character lattice.
-* `TauCeti.Toric.denseTorusDualEquiv_apply` and `_symm_apply`: the two computation lemmas.
-* `TauCeti.Toric.denseTorusCoordinateRingEquiv`: the corresponding algebra equivalence.
-* `TauCeti.Toric.denseTorusCoordinateRingEquiv_single` and `_symm_single`: monomial computations.
+* {forward}`TauCeti.Toric.denseTorusScheme`: the affine spectrum of the zero-cone monoid algebra.
+* {forward}`TauCeti.Toric.denseTorusDualEquiv`: the zero-cone dual semigroup is the full character
+  lattice.
+* {forward}`TauCeti.Toric.denseTorusDualEquiv_apply` and
+  {forward}`TauCeti.Toric.denseTorusDualEquiv_symm_apply`: the two computation lemmas.
+* {forward}`TauCeti.Toric.denseTorusCoordinateRingEquiv`: the corresponding algebra equivalence.
+* {forward}`TauCeti.Toric.denseTorusCoordinateRingEquiv_single` and
+  {forward}`TauCeti.Toric.denseTorusCoordinateRingEquiv_symm_single`: monomial computations.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2--1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2--1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.1.
 -/
 
 public section

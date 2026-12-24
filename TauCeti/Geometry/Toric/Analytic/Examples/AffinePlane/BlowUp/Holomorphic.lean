@@ -8,13 +8,15 @@ module
 public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 public import TauCeti.Geometry.Toric.Analytic.Examples.AffinePlane.BlowUp.Basic
 
+set_option doc.verso true
+
 /-!
 # Biholomorphic charts of the toric blow-up of the plane
 
-The explicit upper and lower affine coordinates on the diagonal subdivision are holomorphic in
-both directions. Composing these affine-chart coordinates with the canonical inclusions into the
-analytic realization gives two biholomorphic parametrizations by `ℂ × ℂ`. Their open images cover
-the toric blow-up.
+The explicit upper and lower affine coordinates on the diagonal subdivision are holomorphic in both
+directions. Composing these affine-chart coordinates with the canonical inclusions into the analytic
+realization gives two biholomorphic parametrizations by $`\mathbb{C} \times \mathbb{C}`. Their open
+images cover the toric blow-up.
 
 The inverse coordinate maps are holomorphic because every character monomial pulls back to a
 product of natural powers of the two coordinates. This uses the intrinsic monomial criterion for
@@ -23,8 +25,8 @@ chosen to define the charted spaces.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -154,8 +156,8 @@ private noncomputable def lowerPointDiffeomorph (n : ℕ∞ω) :
     (fun m ↦ ((m : PlaneLattice →+ ℤ) (1, 1)).toNat)
     affinePlaneBlowUpLowerPointHomeomorph_symm_apply_single n
 
-/-- The upper affine coordinate map is a biholomorphism from `ℂ × ℂ` onto the upper-cone open
-of the analytic toric blow-up. -/
+/-- The upper affine coordinate map is a biholomorphism from $`\mathbb{C} \times \mathbb{C}` onto
+the upper-cone open of the analytic toric blow-up. -/
 noncomputable def affinePlaneBlowUpUpperPartialDiffeomorph (n : ℕ∞ω) :
     letI := affinePlaneBlowUpFan.analyticChartedSpace isRegular_affinePlaneBlowUpFan
     PartialDiffeomorph (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ))
@@ -170,8 +172,8 @@ noncomputable def affinePlaneBlowUpUpperPartialDiffeomorph (n : ℕ∞ω) :
       ⟨affinePlaneBlowUpUpperCone, mem_affinePlaneBlowUpFan_cones.2 (Or.inr (.refl _))⟩
       upperBasis_extends upperRayNumbering upperGenerators n)
 
-/-- The lower affine coordinate map is a biholomorphism from `ℂ × ℂ` onto the lower-cone open
-of the analytic toric blow-up. -/
+/-- The lower affine coordinate map is a biholomorphism from $`\mathbb{C} \times \mathbb{C}` onto
+the lower-cone open of the analytic toric blow-up. -/
 noncomputable def affinePlaneBlowUpLowerPartialDiffeomorph (n : ℕ∞ω) :
     letI := affinePlaneBlowUpFan.analyticChartedSpace isRegular_affinePlaneBlowUpFan
     PartialDiffeomorph (𝓘(ℂ, ℂ).prod 𝓘(ℂ, ℂ))
@@ -186,14 +188,14 @@ noncomputable def affinePlaneBlowUpLowerPartialDiffeomorph (n : ℕ∞ω) :
       ⟨affinePlaneBlowUpLowerCone, mem_affinePlaneBlowUpFan_cones.2 (Or.inl (.refl _))⟩
       lowerBasis_extends lowerRayNumbering lowerGenerators n)
 
-/-- The upper biholomorphic parametrization is defined on all of `ℂ × ℂ`. -/
+/-- The upper biholomorphic parametrization is defined on all of $`\mathbb{C} \times \mathbb{C}`. -/
 @[simp]
 theorem affinePlaneBlowUpUpperPartialDiffeomorph_source (n : ℕ∞ω) :
     (affinePlaneBlowUpUpperPartialDiffeomorph n).source = univ := by
   simp [affinePlaneBlowUpUpperPartialDiffeomorph, PartialDiffeomorph.trans_toPartialEquiv,
     Diffeomorph.toPartialDiffeomorph_toPartialEquiv, PartialEquiv.trans_source]
 
-/-- The lower biholomorphic parametrization is defined on all of `ℂ × ℂ`. -/
+/-- The lower biholomorphic parametrization is defined on all of $`\mathbb{C} \times \mathbb{C}`. -/
 @[simp]
 theorem affinePlaneBlowUpLowerPartialDiffeomorph_source (n : ℕ∞ω) :
     (affinePlaneBlowUpLowerPartialDiffeomorph n).source = univ := by

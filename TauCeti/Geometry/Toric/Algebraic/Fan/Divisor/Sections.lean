@@ -11,21 +11,23 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.Weights
 
 import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Face
 
+set_option doc.verso true
+
 /-!
 # Monomial sections of toric divisors
 
-For integer ray coefficients `a` on a fan `Phi`, the global monomial section module for `a`
-consists of Laurent polynomials supported on `Phi.divisorWeights a`. The module on a cone
-uses only the rays of that cone. Both lie in the same character algebra, so restriction to a
-face retains each coefficient and gluing means agreement in that algebra. The support
-conditions are independent of the coefficient semiring, and convolution adds divisors.
-Restriction to a face is localization at its exposing monomial. A local Cartier character
-trivializes the section module over the chart ring.
+For integer ray coefficients $`a` on a fan $`\Phi`, the global monomial section module for $`a`
+consists of Laurent polynomials supported on $`\operatorname{divisorWeights}_{\Phi}(a)`. The module
+on a cone uses only the rays of that cone. Both lie in the same character algebra, so restriction to
+a face retains each coefficient and gluing means agreement in that algebra. The support conditions
+are independent of the coefficient semiring, and convolution adds divisors. Restriction to a face is
+localization at its exposing monomial. A local Cartier character trivializes the section module over
+the chart ring.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Proposition 4.3.3.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Proposition 4.3.3.
 -/
 
 public section
@@ -267,7 +269,7 @@ theorem supportedMap_smul_coneDivisorSections {S : Type*} [Semiring S] (φ : R �
   AddSubmonoid.supportedMap_smul _ φ (dualSemigroup_add_coneDivisorWeights_subset sigma a) g f
 
 /-- Multiplication by the Cartier character trivializes the local section module over the chart
-ring. The character has value `-a ρ` on each ray of the chart. -/
+ring. The character has value $`-a \rho` on each ray of the chart. -/
 def coneDivisorSectionsCartierEquiv {sigma : Phi.cones} {a : Phi.Ray → ℤ} {m : N →+ ℤ}
     (hm : ∀ rho : Phi.Ray, rho.toCone ≤ sigma → m rho.primitiveGenerator = -a rho) :
     AddMonoidAlgebra R (dualSemigroup Phi.lattice sigma.val) ≃ₗ[

@@ -11,52 +11,58 @@ public import TauCeti.GroupTheory.Amenable.Basic
 public import TauCeti.Topology.Algebra.Group.UCB.Orbit
 
 import TauCeti.GroupTheory.Amenable.FixedPoint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Barycenters of orbits and Day's fixed point theorem
 
-Let a topological group `G` act on a compact convex subset `K` of a real vector space `E` with a
-topology, with the action map `G × K → K` jointly continuous. A function `a : K → ℝ` is *affine*
-when `a (s • y + t • z) = s * a y + t * a z` for all `y, z ∈ K` and `s, t ≥ 0` with `s + t = 1`
-(`TauCeti.IsAffineOn`).
+Let a topological group $`G` act on a compact convex subset $`K` of a real vector space $`E` with a
+topology, with the action map $`G \times K \to K` jointly continuous. A function
+$`a : K \to \mathbb{R}` is _affine_ when $`a(s \cdot y + t \cdot z) = s \cdot a(y) + t \cdot a(z)`
+for all $`y, z \in K` and $`s, t \ge 0` with $`s + t = 1` ({name}`TauCeti.IsAffineOn`).
 
-For a mean `m` on `UCB G` and a point `x₀ ∈ K`, some point `x ∈ K` is a barycenter of the orbit
-of `x₀` with respect to `m`: every continuous affine `a : K → ℝ` satisfies
+For a mean $`m` on {name}`TauCeti.UCB` G and a point $`x_0 \in K`, some point $`x \in K` is a
+barycenter of the orbit of $`x_0` with respect to $`m`: every continuous affine
+$`a : K \to \mathbb{R}` satisfies
 
-```text
+```
 m (g ↦ a (g • x₀)) = a x,
 ```
 
-where `g ↦ a (g • x₀)` is the orbit function `TauCeti.UCB.compOrbitAlgHom x₀ a`. For finitely many
-continuous affine `a₁, …, aᵣ`, the image of `K` under `(a₁, …, aᵣ)` is a compact convex subset of
-`ℝʳ`. A point outside it is strictly separated from it by a linear form `λ`, and the continuous
-affine function `∑ⱼ λⱼ aⱼ` then contradicts `m (f) ≥ inf f`. Hence the conditions `a x = m (…)`
-have the finite intersection property, and compactness of `K` gives the barycenter. Neither the
-group action nor `E` needs to be affine or locally convex for this.
+where $`g \mapsto a (g \cdot x_0)` is the orbit function {name}`TauCeti.UCB.compOrbitAlgHom` applied
+to x₀ and a. For finitely many continuous affine $`a_1, \ldots, a_r`, the image of $`K` under
+$`(a_1, \ldots, a_r)` is a compact convex subset of $`\mathbb{R}^r`. A point outside it is strictly
+separated from it by a linear form $`\lambda`, and the continuous affine function
+$`\sum_j \lambda_j a_j` then contradicts $`m (f) \ge \inf f`. Hence the conditions
+$`a x = m (\ldots)` have the finite intersection property, and compactness of $`K` gives the
+barycenter. Neither the group action nor $`E` needs to be affine or locally convex for this.
 
-If moreover `m` is left invariant and every `h ∈ G` acts on `K` by an affine map, then for every
-continuous linear functional `φ` on `E`, applying the barycenter identity to `φ` and to the
-continuous affine function `y ↦ φ (h • y)` gives `φ (h • x) = φ x`. When continuous linear
-functionals separate the points of `E` (`SeparatingDual ℝ E`), as they do in every Hausdorff locally
-convex space, `x` is therefore fixed by `G`. This is the forward implication of Day's fixed point
-theorem: an amenable topological group acting jointly continuously by affine maps on a nonempty
-compact convex subset of a Hausdorff locally convex space has a fixed point. Together with the
-reverse implication `TauCeti.Amenable.of_forall_exists_smul_eq`, which applies the fixed point
-property to the action of `G` on its own means, it gives Day's theorem as an equivalence.
+If moreover $`m` is left invariant and every $`h \in G` acts on $`K` by an affine map, then for
+every continuous linear functional $`\varphi` on $`E`, applying the barycenter identity to
+$`\varphi` and to the continuous affine function $`y \mapsto \varphi (h \cdot y)` gives
+$`\varphi (h \cdot x) = \varphi x`. When continuous linear functionals separate the points of $`E`
+({name}`SeparatingDual` ℝ E), as they do in every Hausdorff locally convex space, $`x` is therefore
+fixed by $`G`. This is the forward implication of Day's fixed point theorem: an amenable topological
+group acting jointly continuously by affine maps on a nonempty compact convex subset of a Hausdorff
+locally convex space has a fixed point. Together with the reverse implication
+{name}`TauCeti.Amenable.of_forall_exists_smul_eq`, which applies the fixed point property to the
+action of $`G` on its own means, it gives Day's theorem as an equivalence.
 
 ## Main results
 
-* `TauCeti.Mean.exists_forall_apply_compOrbitAlgHom_eq`: barycenters of orbits exist.
-* `TauCeti.exists_forall_smul_eq_of_amenable`: the forward implication of Day's fixed point
+* {forward}`TauCeti.Mean.exists_forall_apply_compOrbitAlgHom_eq`: barycenters of orbits exist.
+* {forward}`TauCeti.exists_forall_smul_eq_of_amenable`: the forward implication of Day's fixed point
   theorem.
-* `TauCeti.amenable_iff_forall_exists_smul_eq`: Day's fixed point theorem, a topological group is
-  amenable exactly when its jointly continuous affine actions on nonempty compact convex subsets of
-  Hausdorff locally convex real spaces have fixed points.
+* {forward}`TauCeti.amenable_iff_forall_exists_smul_eq`: Day's fixed point theorem, a topological
+  group is amenable exactly when its jointly continuous affine actions on nonempty compact convex
+  subsets of Hausdorff locally convex real spaces have fixed points.
 
 ## References
 
-* M. M. Day, *Fixed-point theorems for compact convex sets*, Illinois J. Math. 5 (1961).
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G.1.
+* M. M. Day, _Fixed-point theorems for compact convex sets_, Illinois J. Math. 5 (1961).
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G.1.
 -/
 
 public section
@@ -70,10 +76,10 @@ variable {G E : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 namespace Mean
 
-/-- **Barycenters of orbits.** Let `G` act jointly continuously on a compact convex set `K`. For a
-mean `m` on `UCB G` and a point `x₀ ∈ K` there is a point `x ∈ K` such that every continuous
-affine function `a : K → ℝ` takes at `x` the value of `m` at the orbit function
-`g ↦ a (g • x₀)`. -/
+/-- *Barycenters of orbits.* Let {lean}`G` act jointly continuously on a compact convex set
+{lean}`K`. For a mean {lean}`m` on {lean}`UCB G` and a point $`x_0 \in K` there is a point
+$`x \in K` such that every continuous affine function $`a : K \to \mathbb{R}` takes at $`x` the
+value of {lean}`m` at the orbit function $`g \mapsto a (g \cdot x_0)`. -/
 theorem exists_forall_apply_compOrbitAlgHom_eq [CompactSpace K] (hKc : Convex ℝ K)
     [MulAction G K] [ContinuousSMul G K] (m : Mean G) (x₀ : K) :
     ∃ x : K, ∀ a : C(K, ℝ),
@@ -119,11 +125,11 @@ theorem exists_forall_apply_compOrbitAlgHom_eq [CompactSpace K] (hKc : Convex �
 
 end Mean
 
-/-- **Day's fixed point theorem**, forward implication. An amenable topological group acting on a
-nonempty compact convex subset `K` of a real vector space `E` with a topology by affine maps, with
-the action map `G × K → K` jointly continuous, has a fixed point in `K`, provided the continuous
-linear functionals on `E` separate points. By the Hahn–Banach theorem this is the case for every
-Hausdorff locally convex space. -/
+/-- *Day's fixed point theorem*, forward implication. An amenable topological group acting on a
+nonempty compact convex subset {lean}`K` of a real vector space {lean}`E` with a topology by affine
+maps, with the action map $`G \times K \to K` jointly continuous, has a fixed point in {lean}`K`,
+provided the continuous linear functionals on {lean}`E` separate points. By the Hahn–Banach theorem
+this is the case for every Hausdorff locally convex space. -/
 theorem exists_forall_smul_eq_of_amenable [Amenable G] [SeparatingDual ℝ E] (hK : IsCompact K)
     (hKc : Convex ℝ K) (hne : K.Nonempty) [MulAction G K] [ContinuousSMul G K]
     (haff : ∀ (g : G) (x y : K) (a b : ℝ) (ha : 0 ≤ a) (hb : 0 ≤ b) (hab : a + b = 1),
@@ -151,11 +157,11 @@ theorem exists_forall_smul_eq_of_amenable [Amenable G] [SeparatingDual ℝ E] (h
 
 universe u
 
-/-- **Day's fixed point theorem.** A topological group `G` is amenable exactly when every action
-of `G` by affine maps on a nonempty compact convex subset `K` of a Hausdorff locally convex real
-space `E`, with jointly continuous action map `G × K → K`, has a fixed point. The spaces `E` range
-over the universe of `G`; the forward implication `TauCeti.exists_forall_smul_eq_of_amenable`
-holds for spaces in every universe. -/
+/-- *Day's fixed point theorem.* A topological group {lean}`G` is amenable exactly when every action
+of {lean}`G` by affine maps on a nonempty compact convex subset $`K` of a Hausdorff locally convex
+real space $`E`, with jointly continuous action map $`G \times K \to K`, has a fixed point. The
+spaces $`E` range over the universe of {lean}`G`; the forward implication
+{name}`TauCeti.exists_forall_smul_eq_of_amenable` holds for spaces in every universe. -/
 theorem amenable_iff_forall_exists_smul_eq (G : Type u) [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] :
     Amenable G ↔

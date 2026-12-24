@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.Amenable.Basic
 public import TauCeti.Topology.Algebra.Group.UCB.Discrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discrete invariant means
@@ -17,22 +20,22 @@ correspondence preserves left invariance. This gives a bounded-function characte
 amenability suitable for constructing finitely additive probabilities from indicator functions.
 Amenability with the discrete topology also implies amenability with any group topology.
 
-A mean on a discrete group `G` also pushes forward along an arbitrary map `r : G → H`, by
-`f ↦ m (f ∘ r)` (`TauCeti.Mean.mapOfDiscrete`). When `r (φ h * x) = h * r x` for a homomorphism
-`φ : H →* G`, the pushforward of a left-invariant mean is left invariant. Both the bounded-function
-equivalence and discrete pushforwards have additive counterparts
-(`TauCeti.AddMean.boundedContinuousFunctionEquiv`, `TauCeti.AddMean.mapOfDiscrete`, and
-`TauCeti.AddAmenable` permanence).
+A mean on a discrete group $`G` also pushes forward along an arbitrary map $`r : G \to H`, by
+$`f \mapsto m (f \circ r)` ({forward}`TauCeti.Mean.mapOfDiscrete`). When
+$`r(\varphi(h) \cdot x) = h \cdot r(x)` for a homomorphism `φ : H →* G`, the pushforward of a
+left-invariant mean is left invariant. Both the bounded-function equivalence and discrete
+pushforwards have additive counterparts ({forward}`TauCeti.AddMean.boundedContinuousFunctionEquiv`,
+{forward}`TauCeti.AddMean.mapOfDiscrete`, and {name}`TauCeti.AddAmenable` permanence).
 
-The function-space identification is `TauCeti.UCB.discreteAlgEquiv` (and
-`TauCeti.AddUCB.discreteAlgEquiv`); the normalization and positivity use Mathlib's
-`PositiveLinearMap`, without an additional continuity assumption.
+The function-space identification is {name}`TauCeti.UCB.discreteAlgEquiv` (and
+{name}`TauCeti.AddUCB.discreteAlgEquiv`); the normalization and positivity use Mathlib's
+{name}`PositiveLinearMap`, without an additional continuity assumption.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Definitions 1.12–1.13 and Theorem 1.15
+* A. Garrido, _An introduction to amenable groups_, Definitions 1.12–1.13 and Theorem 1.15
   (for discrete groups).
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G.1.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G.1.
 -/
 
 public section
@@ -92,8 +95,8 @@ section MapOfDiscrete
 
 variable {H : Type*} [Group H] [TopologicalSpace H] [IsTopologicalGroup H]
 
-/-- The pushforward `f ↦ m (f ∘ r)` of a mean `m` on a discrete group `G` along an arbitrary map
-`r : G → H` into a topological group, as a mean on `UCB H`. -/
+/-- The pushforward $`f \mapsto m (f \circ r)` of a mean {lean}`m` on a discrete group {lean}`G`
+along an arbitrary map $`r : G \to H` into a topological group, as a mean on {lean}`UCB H`. -/
 @[to_additive
   /-- The pushforward `f ↦ m (f ∘ r)` of an additive mean `m` on a discrete additive group `G`
   along an arbitrary map `r : G → H` into an additive topological group, as an additive mean on
@@ -109,7 +112,7 @@ theorem mapOfDiscrete_apply (r : G → H) (m : Mean G) (f : UCB H) :
   mk₀_apply _ _ _ f
 
 /-- Along a continuous homomorphism, the pushforward out of a discrete group is the pushforward
-`TauCeti.Mean.map`. -/
+{name}`TauCeti.Mean.map`. -/
 @[to_additive (attr := simp)
   /-- Along a continuous additive homomorphism, the pushforward out of a discrete additive group
   is the pushforward `TauCeti.AddMean.map`. -/]
@@ -123,8 +126,8 @@ theorem mapOfDiscrete_coe (φ : G →ₜ* H) (m : Mean G) : m.mapOfDiscrete (φ 
 theorem mapOfDiscrete_id (m : Mean G) : m.mapOfDiscrete id = m :=
   (mapOfDiscrete_coe (ContinuousMonoidHom.id G) m).trans (map_id m)
 
-/-- If `r (φ b + x) = b + r x` for an additive homomorphism `φ : B →+ A`, then the pushforward
-of a left-invariant additive mean along `r` is left invariant. -/
+/-- If `r (φ b + x) = b + r x` for an additive homomorphism {lean}`φ : B →+ A`, then the pushforward
+of a left-invariant additive mean along {lean}`r` is left invariant. -/
 theorem _root_.TauCeti.AddMean.IsLeftInvariant.mapOfDiscrete {A : Type*} [AddGroup A]
     [TopologicalSpace A] [DiscreteTopology A] {B : Type*} [AddGroup B] [TopologicalSpace B]
     [IsTopologicalAddGroup B] {m : AddMean A} (hm : m.IsLeftInvariant) (φ : B →+ A) {r : A → B}
@@ -133,8 +136,8 @@ theorem _root_.TauCeti.AddMean.IsLeftInvariant.mapOfDiscrete {A : Type*} [AddGro
   rw [AddMean.mapOfDiscrete_apply, AddMean.mapOfDiscrete_apply,
     AddUCB.compRightAlgHomOfDiscrete_leftTranslation φ hr, hm.apply_leftTranslation]
 
-/-- If `r (φ h * x) = h * r x` for a homomorphism `φ : H →* G`, then the pushforward of a
-left-invariant mean along `r` is left invariant. -/
+/-- If $`r(\varphi(h) \cdot x) = h \cdot r(x)` for a homomorphism {lean}`φ : H →* G`, then the
+pushforward of a left-invariant mean along {lean}`r` is left invariant. -/
 @[to_additive existing]
 theorem IsLeftInvariant.mapOfDiscrete {m : Mean G} (hm : m.IsLeftInvariant) (φ : H →* G)
     {r : G → H} (hr : ∀ h x, r (φ h * x) = h * r x) : (m.mapOfDiscrete r).IsLeftInvariant := by
@@ -144,7 +147,8 @@ theorem IsLeftInvariant.mapOfDiscrete {m : Mean G} (hm : m.IsLeftInvariant) (φ 
 
 end MapOfDiscrete
 
-/-- Pushing forward a mean along `r` and then along `s` is pushing forward along `s ∘ r`. -/
+/-- Pushing forward a mean along {lean}`r` and then along {lean}`s` is pushing forward along
+$`s \circ r`. -/
 @[to_additive (attr := simp)
   /-- Pushing forward an additive mean along `r` and then along `s` is pushing forward along
   `s ∘ r`. -/]

@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Geometry.Manifold.Diffeomorph.Prod
 public import TauCeti.Geometry.Symplectic.Manifold.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted products of smooth symplectic forms
 
-The form on `M × N` used for Lagrangian correspondences is `pr₁*σ - pr₂*τ`.
-It is the product form `TauCeti.SmoothTwoForm.prod` of `σ` and `-τ`
-(`TauCeti.SmoothTwoForm.twistedProd_eq_prod_neg`), so nondegeneracy and closedness are
-inherited from the two factors through the product form. Its value on each tangent
-space is the existing linear twisted product. These comparisons let the linear theory
-of Lagrangian graphs apply to graphs of maps between manifolds. On each tangent space the
-twisted product is tamed by, or compatible with, the direct sum `J₁ ⊕ (-J₂)` of structures
-tamed by, or compatible with, the two factors
-(`TauCeti.SmoothTwoForm.IsNondegenerate.tames_symplecticFormAt_twistedProd` and
-`TauCeti.SmoothTwoForm.IsNondegenerate.compatible_symplecticFormAt_twistedProd`); these are the
-almost complex structures of strips in `M × N` with boundary on correspondences.
+The form on $`M \times N` used for Lagrangian correspondences is $`pr_1\cdot\sigma - pr_2\cdot\tau`.
+It is the product form {name}`TauCeti.SmoothTwoForm.prod` of $`\sigma` and $`-\tau`
+({forward}`TauCeti.SmoothTwoForm.twistedProd_eq_prod_neg`), so nondegeneracy and closedness are
+inherited from the two factors through the product form. Its value on each tangent space is the
+existing linear twisted product. These comparisons let the linear theory of Lagrangian graphs apply
+to graphs of maps between manifolds. On each tangent space the twisted product is tamed by, or
+compatible with, the direct sum $`J_1 \oplus (-J_2)` of structures tamed by, or compatible with, the
+two factors ({forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tames_symplecticFormAt_twistedProd` and
+{forward}`TauCeti.SmoothTwoForm.IsNondegenerate.compatible_symplecticFormAt_twistedProd`); these are
+the almost complex structures of strips in $`M \times N` with boundary on correspondences.
 
 Two sign laws govern the operations on correspondences. Exchanging the factors pulls
-`pr₁*τ - pr₂*σ` on `N × M` back to `-(pr₁*σ - pr₂*τ)` on `M × N`
-(`TauCeti.SmoothTwoForm.mpullback_prodComm_twistedProd`), so transposing a relation negates
-its form. Regrouping `(M × N) × (M' × N')` as `(M × M') × (N × N')` pulls the twisted product
-of the product forms back to the product of the twisted products
-(`TauCeti.SmoothTwoForm.mpullback_prodProdProdComm_twistedProd_prod`).
+$`pr_1\cdot\tau - pr_2\cdot\sigma` on $`N \times M` back to $`-(pr_1\cdot\sigma - pr_2\cdot\tau)` on
+$`M \times N` ({forward}`TauCeti.SmoothTwoForm.mpullback_prodComm_twistedProd`), so transposing a
+relation negates its form. Regrouping $`(M \times N) \times (M' \times N')` as
+$`(M \times M') \times (N \times N')` pulls the twisted product of the product forms back to the
+product of the twisted products
+({forward}`TauCeti.SmoothTwoForm.mpullback_prodProdProdComm_twistedProd_prod`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Sections 3 and 5.
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, Section 3.4.
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Sections 3 and 5.
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, Section 3.4.
 -/
 
 public noncomputable section
@@ -48,7 +51,7 @@ variable {E H M F H' N : Type*}
   [NormedAddCommGroup F] [NormedSpace ℝ F] [TopologicalSpace H']
   {J : ModelWithCorners ℝ F H'} [TopologicalSpace N] [ChartedSpace H' N] [IsManifold J ∞ N]
 
-/-- The twisted product `pr₁*σ - pr₂*τ` on `M × N`. -/
+/-- The twisted product $`pr_1\cdot\sigma - pr_2\cdot\tau` on $`M \times N`. -/
 def twistedProd (σ : SmoothTwoForm I M) (τ : SmoothTwoForm J N) :
     SmoothTwoForm (I.prod J) (M × N) :=
   SmoothForm.mpullback Prod.fst contMDiff_fst σ -
@@ -73,7 +76,8 @@ theorem twistedProd_apply (σ : SmoothTwoForm I M) (τ : SmoothTwoForm J N)
     SmoothForm.mpullback_apply, mfderiv_fst, mfderiv_snd]
   rfl
 
-/-- The twisted product `pr₁*σ - pr₂*τ` is the product form of `σ` and `-τ`. -/
+/-- The twisted product $`pr_1\cdot\sigma - pr_2\cdot\tau` is the product form of {lean}`σ` and
+$`-\tau`. -/
 theorem twistedProd_eq_prod_neg (σ : SmoothTwoForm I M) (τ : SmoothTwoForm J N) :
     twistedProd σ τ = prod σ (-τ) := by
   rw [twistedProd_def, prod_def, map_neg, sub_eq_add_neg]
@@ -111,9 +115,10 @@ theorem IsNondegenerate.symplecticFormAt_twistedProd
     eval₂_twistedProd]
   simp only [ContinuousLinearEquiv.coe_toLinearEquiv]
 
-/-- On each tangent space of `M × N`, the twisted product is tamed by the direct sum `J₁ ⊕ (-J₂)`
-of a structure tamed by `σ` and the negative of a structure tamed by `τ`, read through the
-identification of the tangent space of the product with the product of the tangent spaces. -/
+/-- On each tangent space of $`M \times N`, the twisted product is tamed by the direct sum
+$`J_1 \oplus (-J_2)` of a structure tamed by {lean}`σ` and the negative of a structure tamed by
+{lean}`τ`, read through the identification of the tangent space of the product with the product of
+the tangent spaces. -/
 theorem IsNondegenerate.tames_symplecticFormAt_twistedProd {σ : SmoothTwoForm I M}
     {τ : SmoothTwoForm J N} (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate) (p : M × N)
     {J₁ : AlmostComplexStructure (TangentSpace I p.1)}
@@ -126,10 +131,10 @@ theorem IsNondegenerate.tames_symplecticFormAt_twistedProd {σ : SmoothTwoForm I
   rwa [← hσ.symplecticFormAt_twistedProd hτ p, ContinuousLinearEquiv.toLinearEquiv_symm,
     SymplecticForm.transport_symm_transport] at h
 
-/-- On each tangent space of `M × N`, the twisted product is compatible with the direct sum
-`J₁ ⊕ (-J₂)` of a structure compatible with `σ` and the negative of a structure compatible with
-`τ`, read through the identification of the tangent space of the product with the product of the
-tangent spaces. -/
+/-- On each tangent space of $`M \times N`, the twisted product is compatible with the direct sum
+$`J_1 \oplus (-J_2)` of a structure compatible with {lean}`σ` and the negative of a structure
+compatible with {lean}`τ`, read through the identification of the tangent space of the product with
+the product of the tangent spaces. -/
 theorem IsNondegenerate.compatible_symplecticFormAt_twistedProd {σ : SmoothTwoForm I M}
     {τ : SmoothTwoForm J N} (hσ : σ.IsNondegenerate) (hτ : τ.IsNondegenerate) (p : M × N)
     {J₁ : AlmostComplexStructure (TangentSpace I p.1)}
@@ -154,8 +159,9 @@ theorem IsSymplectic.twistedProd {σ : SmoothTwoForm I M} {τ : SmoothTwoForm J 
   ⟨isClosed_twistedProd hσ.isClosed hτ.isClosed,
     hσ.isNondegenerate.twistedProd hτ.isNondegenerate⟩
 
-/-- Exchanging the factors turns the twisted product `pr₁*τ - pr₂*σ` on `N × M` into the
-negative of the twisted product `pr₁*σ - pr₂*τ` on `M × N`. -/
+/-- Exchanging the factors turns the twisted product $`pr_1\cdot\tau - pr_2\cdot\sigma` on
+$`N \times M` into the negative of the twisted product $`pr_1\cdot\sigma - pr_2\cdot\tau` on
+$`M \times N`. -/
 theorem mpullback_prodComm_twistedProd (σ : SmoothTwoForm I M) (τ : SmoothTwoForm J N) :
     SmoothForm.mpullback (Diffeomorph.prodComm I J M N ∞)
         (Diffeomorph.prodComm I J M N ∞).contMDiff (twistedProd τ σ) =
@@ -173,8 +179,8 @@ variable {E' H'' M' F' H''' N' : Type*}
   {J' : ModelWithCorners ℝ F' H'''} [TopologicalSpace N'] [ChartedSpace H''' N']
   [IsManifold J' ∞ N']
 
-/-- Regrouping `(M × N) × (M' × N')` as `(M × M') × (N × N')` pulls the twisted product of the
-product forms back to the product of the twisted products. -/
+/-- Regrouping $`(M \times N) \times (M' \times N')` as $`(M \times M') \times (N \times N')` pulls
+the twisted product of the product forms back to the product of the twisted products. -/
 theorem mpullback_prodProdProdComm_twistedProd_prod (σ : SmoothTwoForm I M)
     (τ : SmoothTwoForm J N) (σ' : SmoothTwoForm I' M') (τ' : SmoothTwoForm J' N') :
     SmoothForm.mpullback (Diffeomorph.prodProdProdComm I J I' J' M N M' N' ∞)

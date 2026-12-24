@@ -20,81 +20,93 @@ import TauCeti.Algebra.Group.Pi.Lemmas
 import TauCeti.Geometry.Toric.Delzant.Interior
 import TauCeti.MeasureTheory.Measure.Lebesgue.RegionBetween
 import TauCeti.MeasureTheory.Measure.Lebesgue.Weighted.Orthant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Volumes of Delzant polytopes
 
-The volume of a moment polytope `Δ ⊂ V*` is measured by the lattice-normalized Lebesgue measure
-`TauCeti.Toric.IsIntegralLattice.dualMeasure`, for which the weight lattice has covolume one. This
-is the volume in the formula `vol(M) = (2π)^n vol(Δ)` for a symplectic toric manifold `M` of
-dimension `2n` with moment polytope `Δ`. This file proves the general properties of these volumes
-and computes them for the basic examples.
+The volume of a moment polytope $`\Delta \subset V^*` is measured by the lattice-normalized Lebesgue
+measure {name}`TauCeti.Toric.IsIntegralLattice.dualMeasure`, for which the weight lattice has
+covolume one. This is the volume in the formula
+$`\operatorname{vol}(M) = (2\pi)^n \operatorname{vol}(\Delta)` for a symplectic toric manifold $`M`
+of dimension $`2n` with moment polytope $`\Delta`. This file proves the general properties of these
+volumes and computes them for the basic examples.
 
-A facet polyhedron is closed, hence measurable (`TauCeti.Toric.measurableSet_facetPolyhedron`).
-Its volume is unchanged by translating it, which is the freedom of shifting a moment map by a
-constant (`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_add`), and by integral
-changes of the lattice, under which the polyhedron of the mapped normals corresponds to the
-original one (`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_map`). The volume of a
+A facet polyhedron is closed, hence measurable
+({forward}`TauCeti.Toric.measurableSet_facetPolyhedron`). Its volume is unchanged by translating it,
+which is the freedom of shifting a moment map by a constant
+({forward}`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_add`), and by integral
+changes of the lattice, under which the polyhedron of the mapped normals corresponds to the original
+one ({forward}`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_map`). The volume of a
 product polyhedron is the product of the volumes
-(`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_prod`). A Delzant polytope has finite
-positive volume (`TauCeti.Toric.IsDelzant.dualMeasure_facetPolyhedron_lt_top`,
-`TauCeti.Toric.IsDelzant.dualMeasure_facetPolyhedron_pos`): it is compact, and it contains the
-open set of points lying on none of its facets, which is nonempty.
+({forward}`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_prod`). A Delzant polytope
+has finite positive volume ({forward}`TauCeti.Toric.IsDelzant.dualMeasure_facetPolyhedron_lt_top`,
+{forward}`TauCeti.Toric.IsDelzant.dualMeasure_facetPolyhedron_pos`): it is compact, and it contains
+the open set of points lying on none of its facets, which is nonempty.
 
-For the standard lattices, the volume is Lebesgue measure in the coordinates `x (eⱼ)`. The
-interval `[0, a]`, the moment polytope of the two-sphere, has length `a`
-(`TauCeti.Toric.dualMeasure_facetPolyhedron_interval`). The Hirzebruch trapezoid
-`{0 ≤ x(e₁), 0 ≤ x(e₂) ≤ b, x(e₁) + k x(e₂) ≤ a}` with `0 ≤ a`, `0 ≤ b` and `k b ≤ a` has area
-`a b - k b² / 2` (`TauCeti.Toric.dualMeasure_facetPolyhedron_hirzebruch`, which states the area as
-`ENNReal.ofReal (a b - k b² / 2)`, so that it also covers the empty trapezoid of `b < 0`). For
-`k = 0` this is the rectangle `[0, a] × [0, b]` of `S² × S²`, of area `a b`. The standard simplex
-`{0 ≤ x(eₖ), ∑ k, x(eₖ) ≤ a}` of size `a ≥ 0` in `ℝⁿ`, the moment polytope of `ℂPⁿ`, has volume
-`aⁿ / n!` (`TauCeti.Toric.dualMeasure_facetPolyhedron_simplex`).
+For the standard lattices, the volume is Lebesgue measure in the coordinates $`x (e_j)`. The
+interval $`[0, a]`, the moment polytope of the two-sphere, has length $`a`
+({forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_interval`). The Hirzebruch trapezoid
+$`\{0 \le x(e_1),\ 0 \le x(e_2) \le b,\ x(e_1) + k x(e_2) \le a\}` with $`0 \le a`, $`0 \le b` and
+$`k b \le a` has area $`a b - k b^2 / 2`
+({forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_hirzebruch`, which states the area as
+$`\operatorname{ENNReal.ofReal}(a b - k b^2 / 2)`, so that it also covers
+the empty trapezoid of $`b < 0`). For $`k = 0`
+this is the rectangle $`[0, a] \times [0, b]` of $`S^2 \times S^2`, of area $`a b`. The
+standard simplex $`\{0 \le x(e_k),\ \sum_k x(e_k) \le a\}` of size $`a \ge 0` in $`\mathbb{R}^n`,
+the moment polytope of $`\mathbb{CP}^n`, has volume $`a^n / n!`
+({forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_simplex`).
 
-Chopping a smooth vertex `v` off a polyhedron at a small depth `ε > 0`
-(`TauCeti.Toric.cornerChopNormal`, `TauCeti.Toric.cornerChopSupport`), the polytope operation of
-the toric symplectic blowup at the fixed point over `v`, removes `εⁿ / n!` from the volume
-(`TauCeti.Toric.IsIntegralLattice.eventually_dualMeasure_facetPolyhedron_cornerChop_add`). The
-removed part is the simplex `{y j ≥ 0, ∑ j, y j < ε}` in the coordinates `y j = ⟨x, u j⟩ - c j`
-relative to `v`, whenever this simplex lies in the polyhedron
-(`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_cornerChop_add`). Since the normals
-`u j` at `v` form a basis of the lattice, these coordinates carry the lattice-normalized measure to
-Lebesgue measure, and the simplex has volume `εⁿ / n!`. For small `ε` the simplex does lie in the
-polyhedron, as the constraints inactive at `v` stay inactive on it
-(`TauCeti.Toric.IsSmoothVertex.eventually_forall_mem_facetPolyhedron`). For the corner `0` of the
-standard simplex of size `a` it does so for every depth `ε ≤ a`, and the chopped simplex has volume
-`(aⁿ - εⁿ) / n!` at every depth `ε > 0`; for `0 < ε < a` it is the polytope of `ℂPⁿ` blown up at a
-point (`TauCeti.Toric.dualMeasure_facetPolyhedron_simplex_cornerChop`).
+Chopping a smooth vertex $`v` off a polyhedron at a small depth $`\varepsilon > 0`
+({name}`TauCeti.Toric.cornerChopNormal`, {name}`TauCeti.Toric.cornerChopSupport`), the polytope
+operation of the toric symplectic blowup at the fixed point over $`v`, removes $`\varepsilon^n / n!`
+from the volume
+({forward}`TauCeti.Toric.IsIntegralLattice.eventually_dualMeasure_facetPolyhedron_cornerChop_add`).
+The removed part is the simplex $`\{y j \ge 0,\ \sum_j y j < \varepsilon\}` in the coordinates
+$`y j = \langle x, u j\rangle - c j` relative to $`v`, whenever this simplex lies in the polyhedron
+({forward}`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_cornerChop_add`). Since the
+normals $`u j` at $`v` form a basis of the lattice, these coordinates carry the lattice-normalized
+measure to Lebesgue measure, and the simplex has volume $`\varepsilon^n / n!`. For small
+$`\varepsilon` the simplex does lie in the polyhedron, as the constraints inactive at $`v` stay
+inactive on it ({name}`TauCeti.Toric.IsSmoothVertex.eventually_forall_mem_facetPolyhedron`). For the
+corner $`0` of the standard simplex of size $`a` it does so for every depth $`\varepsilon \le a`,
+and the chopped simplex has volume $`(a^n - \varepsilon^n) / n!` at every depth $`\varepsilon > 0`;
+for $`0 < \varepsilon < a` it is the polytope of $`\mathbb{CP}^n` blown up at a point
+({forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_simplex_cornerChop`).
 
 ## Main results
 
-* `TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_add`: translation invariance.
-* `TauCeti.Toric.IsSmoothVertex.addHaar_edgeBasis`: the edge basis at a smooth vertex has the
-  lattice-normalized Haar measure.
-* `TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_map`: invariance under lattice
-  isomorphisms.
-* `TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_prod`: volumes of products.
-* `TauCeti.Toric.IsDelzant.dualMeasure_facetPolyhedron_pos`,
-  `TauCeti.Toric.IsDelzant.dualMeasure_facetPolyhedron_lt_top`: Delzant polytopes have finite
-  positive volume.
-* `TauCeti.Toric.dualMeasure_facetPolyhedron_interval`: the interval `[0, a]` has length `a`.
-* `TauCeti.Toric.dualMeasure_facetPolyhedron_hirzebruch`: the Hirzebruch trapezoid has area
-  `ENNReal.ofReal (a b - k b² / 2)`.
-* `TauCeti.Toric.dualMeasure_facetPolyhedron_simplex`: the standard simplex of size `a` in `ℝⁿ`
-  has volume `aⁿ / n!`.
-* `TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_cornerChop_add`: a corner chop
-  whose removed simplex lies in the polyhedron removes volume `εⁿ / n!`.
-* `TauCeti.Toric.IsIntegralLattice.eventually_dualMeasure_facetPolyhedron_cornerChop_add`: a small
-  corner chop at a smooth vertex removes volume `εⁿ / n!`.
-* `TauCeti.Toric.dualMeasure_facetPolyhedron_simplex_cornerChop`: the simplex of size `a` with the
-  corner `0` chopped at depth `ε`, for `0 < ε < a` the polytope of `ℂPⁿ` blown up at a point, has
-  volume `(aⁿ - εⁿ) / n!`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_add`: translation
+  invariance.
+* {forward}`TauCeti.Toric.IsSmoothVertex.addHaar_edgeBasis`: the edge basis at a smooth vertex has
+  the lattice-normalized Haar measure.
+* {forward}`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_map`: invariance under
+  lattice isomorphisms.
+* {forward}`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_prod`: volumes of products.
+* {forward}`TauCeti.Toric.IsDelzant.dualMeasure_facetPolyhedron_pos`,
+  {forward}`TauCeti.Toric.IsDelzant.dualMeasure_facetPolyhedron_lt_top`: Delzant polytopes have
+  finite positive volume.
+* {forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_interval`: the interval $`[0, a]` has length
+  $`a`.
+* {forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_hirzebruch`: the Hirzebruch trapezoid has area
+  $`\operatorname{ENNReal.ofReal}(a b - k b^2 / 2)`.
+* {forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_simplex`: the standard simplex of size $`a` in
+  $`\mathbb{R}^n` has volume $`a^n / n!`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.dualMeasure_facetPolyhedron_cornerChop_add`: a corner
+  chop whose removed simplex lies in the polyhedron removes volume $`\varepsilon^n / n!`.
+* {forward}`TauCeti.Toric.IsIntegralLattice.eventually_dualMeasure_facetPolyhedron_cornerChop_add`:
+  a small corner chop at a smooth vertex removes volume $`\varepsilon^n / n!`.
+* {forward}`TauCeti.Toric.dualMeasure_facetPolyhedron_simplex_cornerChop`: the simplex of size $`a`
+  with the corner $`0` chopped at depth $`\varepsilon`, for $`0 < \varepsilon < a` the polytope of
+  $`\mathbb{CP}^n` blown up at a point, has volume $`(a^n - \varepsilon^n) / n!`.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 28–30.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 2.
 -/
 
@@ -117,15 +129,15 @@ theorem measurableSet_facetPolyhedron [MeasurableSpace (StrongDual ℝ V)]
 
 variable [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)]
 
-/-- **Translating a polyhedron does not change its volume.** Shifting the support constants by the
-values `y (i (u j))` of a functional `y` translates the polyhedron by `y`. -/
+/-- *Translating a polyhedron does not change its volume.* Shifting the support constants by the
+values $`y(i(u(j)))` of a functional {lean}`y` translates the polyhedron by {lean}`y`. -/
 theorem IsIntegralLattice.dualMeasure_facetPolyhedron_add (h : IsIntegralLattice i)
     (y : StrongDual ℝ V) :
     h.dualMeasure (facetPolyhedron i u fun j ↦ c j + y (i (u j))) =
       h.dualMeasure (facetPolyhedron i u c) := by
   rw [facetPolyhedron_add, measure_vadd]
 
-/-- **The edge basis at a smooth vertex is lattice-normalized.** Its Haar measure is the
+/-- *The edge basis at a smooth vertex is lattice-normalized.* Its Haar measure is the
 lattice-normalized measure, since it is the dual basis of an integral basis. -/
 @[simp]
 theorem IsSmoothVertex.addHaar_edgeBasis [Finite ι] {x : StrongDual ℝ V}
@@ -141,8 +153,8 @@ theorem dualMeasure_facetPolyhedron_lt_top (hΔ : IsDelzant i u c) (h : IsIntegr
   have := h.finiteDimensional
   exact hΔ.isCompact.measure_lt_top
 
-/-- **A Delzant polytope has positive volume.** Its interior, the open set of its points lying on
-none of its facets, is nonempty (`TauCeti.Toric.IsDelzant.interior_nonempty`). -/
+/-- *A Delzant polytope has positive volume.* Its interior, the open set of its points lying on
+none of its facets, is nonempty ({name}`TauCeti.Toric.IsDelzant.interior_nonempty`). -/
 theorem dualMeasure_facetPolyhedron_pos [Finite ι] (hΔ : IsDelzant i u c)
     (h : IsIntegralLattice i) : 0 < h.dualMeasure (facetPolyhedron i u c) := by
   have := h.finiteDimensional
@@ -154,9 +166,9 @@ end IsDelzant
 variable {ι' N' V' : Type*} [AddCommGroup N'] [NormedAddCommGroup V'] [NormedSpace ℝ V']
   {i' : N' →+ V'} [MeasurableSpace (StrongDual ℝ V')] [BorelSpace (StrongDual ℝ V')]
 
-/-- **Volumes are invariant under lattice isomorphisms.** If `f : N ≃+ N'` and `g : V ≃L[ℝ] V'`
-are compatible, the polyhedron of the mapped normals `f ∘ u` has the volume of the polyhedron of
-`u`. -/
+/-- *Volumes are invariant under lattice isomorphisms.* If {lean}`f : N ≃+ N'` and
+{lean}`g : V ≃L[ℝ] V'` are compatible, the polyhedron of the mapped normals $`f \circ u` has the
+volume of the polyhedron of {lean}`u`. -/
 theorem IsIntegralLattice.dualMeasure_facetPolyhedron_map (h : IsIntegralLattice i)
     (h' : IsIntegralLattice i') (f : N ≃+ N') (g : V ≃L[ℝ] V') (hfg : ∀ n, g (i n) = i' (f n)) :
     h'.dualMeasure (facetPolyhedron i' (f ∘ u) c) = h.dualMeasure (facetPolyhedron i u c) := by
@@ -171,7 +183,7 @@ theorem IsIntegralLattice.dualMeasure_facetPolyhedron_map (h : IsIntegralLattice
 variable {u' : ι' → N'} {c' : ι' → ℝ}
   [MeasurableSpace (StrongDual ℝ (V × V'))] [BorelSpace (StrongDual ℝ (V × V'))]
 
-/-- **The volume of a product polyhedron** is the product of the volumes of its factors. -/
+/-- *The volume of a product polyhedron* is the product of the volumes of its factors. -/
 theorem IsIntegralLattice.dualMeasure_facetPolyhedron_prod (h : IsIntegralLattice i)
     (h' : IsIntegralLattice i') :
     (h.prod h').dualMeasure (facetPolyhedron (i.prodMap i') (prodNormal u u') (Sum.elim c c')) =
@@ -187,13 +199,15 @@ theorem IsIntegralLattice.dualMeasure_facetPolyhedron_prod (h : IsIntegralLattic
     exact coprod_mem_facetPolyhedron_prod_iff y y'
   rw [hpre, Measure.prod_prod]
 
-/-- **The volume removed by a corner chop.** Let `Δ = {x | c j ≤ ⟨x, u j⟩}` be a polyhedron in an
-integral lattice, let `s` index facets whose normals form a basis of the lattice, and let
-`n = dim V`. If the simplex `{y j ≥ 0, ∑ j, y j ≤ ε}` of size `ε > 0` in the coordinates
-`y j = ⟨x, u j⟩ - c j`, `j ∈ s`, lies in `Δ`, then chopping it off removes the volume `εⁿ / n!`,
-since these coordinates carry the lattice-normalized measure to Lebesgue measure:
+/-- *The volume removed by a corner chop.* Let $`\Delta = \{x \mid c j \le \langle x, u j\rangle\}`
+be a polyhedron in an integral lattice, let {lean}`s` index facets whose normals form a basis of the
+lattice, and let $`n = \dim V`. If the simplex $`\{y j \ge 0,\ \sum_j y j \le \varepsilon\}` of size
+$`\varepsilon > 0` in the coordinates $`y j = \langle x, u j\rangle - c j`, $`j \in s`, lies in
+$`\Delta`, then chopping it off removes the volume $`\varepsilon^n / n!`, since these coordinates
+carry the lattice-normalized measure to Lebesgue measure:
 
-`vol(Δ chopped at depth ε) + εⁿ / n! = vol(Δ)`. -/
+$`\operatorname{vol}(\Delta \text{ chopped at depth } \varepsilon) + \varepsilon^n / n! = \operatorname{vol}(\Delta)`.
+-/
 theorem IsIntegralLattice.dualMeasure_facetPolyhedron_cornerChop_add (h : IsIntegralLattice i)
     {s : Finset ι} (b : Basis s ℤ N) (hb : ∀ j, b j = u j) {ε : ℝ} (hε0 : 0 < ε)
     (hε : ∀ x : StrongDual ℝ V, (∀ j ∈ s, c j ≤ x (i (u j))) →
@@ -232,16 +246,18 @@ theorem IsIntegralLattice.dualMeasure_facetPolyhedron_cornerChop_add (h : IsInte
     hcard]
   simp
 
-/-- **The volume removed by a small corner chop.** Let `v` be a smooth vertex of the polyhedron
-`Δ = {x | c j ≤ ⟨x, u j⟩}` in an integral lattice, at which the facets indexed by `s` meet, and
-let `n = dim V`. For every sufficiently small `ε > 0`, chopping the corner `v` off `Δ` at depth `ε`
-removes the simplex `{y j ≥ 0, ∑ j, y j < ε}` in the coordinates `y j = ⟨x, u j⟩ - c j` relative to
-`v`, which has volume `εⁿ / n!` since the normals `u j` at `v` form a basis of the lattice:
+/-- *The volume removed by a small corner chop.* Let {lean}`v` be a smooth vertex of the polyhedron
+$`\Delta = \{x \mid c j \le \langle x, u j\rangle\}` in an integral lattice, at which the facets
+indexed by {lean}`s` meet, and let $`n = \dim V`. For every sufficiently small $`\varepsilon > 0`,
+chopping the corner {lean}`v` off $`\Delta` at depth $`\varepsilon` removes the simplex
+$`\{y j \ge 0,\ \sum_j y j < \varepsilon\}` in the coordinates $`y j = \langle x, u j\rangle - c j`
+relative to {lean}`v`, which has volume $`\varepsilon^n / n!` since the normals $`u j` at {lean}`v`
+form a basis of the lattice:
 
-`vol(Δ chopped at depth ε) + εⁿ / n! = vol(Δ)`.
+$`\operatorname{vol}(\Delta \text{ chopped at depth } \varepsilon) + \varepsilon^n / n! = \operatorname{vol}(\Delta)`.
 
-On the symplectic side, `(2π)ⁿ εⁿ / n!` is the volume of the ball of capacity `2π ε` removed by
-the toric symplectic blowup at the fixed point over `v`. -/
+On the symplectic side, $`(2\pi)^n \varepsilon^n / n!` is the volume of the ball of capacity
+$`2\pi \varepsilon` removed by the toric symplectic blowup at the fixed point over {lean}`v`. -/
 theorem IsIntegralLattice.eventually_dualMeasure_facetPolyhedron_cornerChop_add [Finite ι]
     (h : IsIntegralLattice i) {s : Finset ι} {v : StrongDual ℝ V} (hv : IsSmoothVertex i u c v)
     (hvP : v ∈ facetPolyhedron i u c) (hs : (s : Set ι) = activeSet (facetPairing i u) c v) :
@@ -262,7 +278,8 @@ end General
 
 /-! ### Examples -/
 
-/-- **The interval `[0, a]` has length `a`** for the lattice-normalized measure of `ℤ ⊂ ℝ`. -/
+/-- *The interval $`[0, a]` has length {lean}`a`* for the lattice-normalized measure of
+$`\mathbb{Z} \subset \mathbb{R}`. -/
 theorem dualMeasure_facetPolyhedron_interval (a : ℝ) :
     isIntegralLattice_castAddHom.dualMeasure
         (facetPolyhedron (Int.castAddHom ℝ) ![1, -1] ![0, -a]) = ENNReal.ofReal a := by
@@ -276,11 +293,12 @@ theorem dualMeasure_facetPolyhedron_interval (a : ℝ) :
   rw [hpre, isIntegralLattice_castAddHom.dualMeasure_preimage_dualBasis_equivFun, volume_pi_pi]
   simp
 
-/-- **The area of a Hirzebruch trapezoid.** For `0 ≤ a` and `k b ≤ a`, the trapezoid
-`{0 ≤ x(e₁), 0 ≤ x(e₂) ≤ b, x(e₁) + k x(e₂) ≤ a}` has area `ENNReal.ofReal (a b - k b² / 2)` for
-the lattice-normalized measure of `ℤ² ⊂ ℝ²`: this is `a b - k b² / 2` when `0 ≤ b`, while for
-`b < 0` the trapezoid is empty and has area zero. For `k = 0` it is the rectangle
-`[0, a] × [0, b]`. -/
+/-- *The area of a Hirzebruch trapezoid.* For $`0 \le a` and $`k b \le a`, the trapezoid
+$`\{0 \le x(e_1),\ 0 \le x(e_2) \le b,\ x(e_1) + k x(e_2) \le a\}` has area
+$`\operatorname{ENNReal.ofReal}(a b - k b^2 / 2)` for the lattice-normalized measure of
+$`\mathbb{Z}^2 \subset \mathbb{R}^2`: this is $`a b - k b^2 / 2` when $`0 \le b`, while for $`b < 0`
+the trapezoid is empty and has area zero. For $`k = 0` it is the rectangle $`[0, a] \times [0, b]`.
+-/
 theorem dualMeasure_facetPolyhedron_hirzebruch {k : ℤ} {a b : ℝ} (ha : 0 ≤ a) (hkb : k * b ≤ a) :
     (isIntegralLattice_intCast 2).dualMeasure
         (facetPolyhedron ((Int.castAddHom ℝ).compLeft (Fin 2)) (hirzebruchNormal k)
@@ -307,10 +325,10 @@ theorem dualMeasure_facetPolyhedron_hirzebruch {k : ℤ} {a b : ℝ} (ha : 0 ≤
   rw [hpre, hmp.measure_preimage (measurableSet_closedRegionBetween measurable_zero (by fun_prop)
     measurableSet_Icc).nullMeasurableSet, volume_closedRegionBetween_zero_sub_mul ha hkb]
 
-/-- **The volume of the standard simplex.** For `0 ≤ a`, the simplex
-`{0 ≤ x(eₖ) for every k, ∑ k, x(eₖ) ≤ a}` of size `a` in `ℝⁿ`, the moment polytope of `ℂPⁿ`, has
-volume `aⁿ / n!` for the lattice-normalized measure of `ℤⁿ ⊂ ℝⁿ`. For `n = 0` it is a point, of
-volume one. -/
+/-- *The volume of the standard simplex.* For $`0 \le a`, the simplex
+$`\{0 \le x(e_k) \text{ for every } k,\ \sum_k x(e_k) \le a\}` of size {lean}`a` in $`\mathbb{R}^n`,
+the moment polytope of $`\mathbb{CP}^n`, has volume $`a^n / n!` for the lattice-normalized measure
+of $`\mathbb{Z}^n \subset \mathbb{R}^n`. For $`n = 0` it is a point, of volume one. -/
 theorem dualMeasure_facetPolyhedron_simplex (n : ℕ) {a : ℝ} (ha : 0 ≤ a) :
     (isIntegralLattice_intCast n).dualMeasure
         (facetPolyhedron ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
@@ -325,12 +343,15 @@ theorem dualMeasure_facetPolyhedron_simplex (n : ℕ) {a : ℝ} (ha : 0 ≤ a) :
     volume_setOf_forall_nonneg_and_sum_mul_le (fun _ ↦ one_pos) ha]
   simp
 
-/-- **The volume of a blown-up projective space.** Chopping the corner `0` off the standard simplex
-of size `a ≥ 0` in `ℝⁿ` at a depth `ε > 0` gives the polytope
-`{0 ≤ x(eₖ) for every k, ε ≤ ∑ k, x(eₖ) ≤ a}`, for `ε < a` the moment polytope of the blowup of
-`ℂPⁿ` at a fixed point. Its volume is `(aⁿ - εⁿ) / n!` for the lattice-normalized measure of
-`ℤⁿ ⊂ ℝⁿ`, which is `0` when `a < ε` and the polytope is empty. For `n = 2` and `ε ≤ a` this is the
-area `(a² - ε²) / 2` of the Hirzebruch trapezoid with `k = 1` and `b = a - ε`. -/
+/-- *The volume of a blown-up projective space.* Chopping the corner $`0` off the standard simplex
+of size $`a \ge 0` in $`\mathbb{R}^n` at a depth $`\varepsilon > 0` gives the polytope
+$`\{0 \le x(e_k) \text{ for every } k,\ \varepsilon \le \sum_k x(e_k) \le a\}`, for
+$`\varepsilon < a` the moment polytope of the blowup of $`\mathbb{CP}^n` at a fixed point. Its
+volume is $`(a^n - \varepsilon^n) / n!` for the lattice-normalized measure of
+$`\mathbb{Z}^n \subset \mathbb{R}^n`, which is $`0` when $`a < \varepsilon` and the polytope is
+empty. For $`n = 2` and $`\varepsilon \le a` this is the area $`(a^2 - \varepsilon^2) / 2` of the
+Hirzebruch trapezoid with $`k = 1` and $`b = a - \varepsilon`.
+-/
 theorem dualMeasure_facetPolyhedron_simplex_cornerChop (n : ℕ) {a ε : ℝ} (ha : 0 ≤ a)
     (hε : 0 < ε) :
     (isIntegralLattice_intCast n).dualMeasure

@@ -7,37 +7,48 @@ module
 
 public import Mathlib.Algebra.Category.Grp.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of finite toric fans
 
-`TauCeti.Toric.FanCat` bundles a finite fan together with its integral lattice, its ambient real
-vector space and the lattice map, so that fans and fan morphisms form a category.
+{forward}`TauCeti.Toric.FanCat` bundles a finite fan together with its integral lattice, its ambient
+real vector space and the lattice map, so that fans and fan morphisms form a category.
 
-This is not the category of cones of a single fan, which is the face poset `Φ.cones` used to index
-the affine charts of a toric realization.
+This is not the category of cones of a single fan, which is the face poset of cones of $`\Phi` used
+to index the affine charts of a toric realization.
 
 ## Main definitions and results
 
-* `TauCeti.Toric.FanCat`: the bundled category, with object constructor `FanCat.of`.
-* `TauCeti.Toric.FanCat.Hom.hom` and `TauCeti.Toric.FanCat.ofHom`: conversions between categorical
-  morphisms and fan morphisms, with `hom_id`, `hom_comp`, `hom_ofHom`, `ofHom_hom` and `hom_ext`.
-* `TauCeti.Toric.FanCat.forgetLattice`: the faithful functor to abelian groups taking a fan to its
-  integral lattice.
+* {forward}`TauCeti.Toric.FanCat`: the bundled category, with object constructor
+  {forward (full := TauCeti.Toric.FanCat.of)}`FanCat.of`.
+* {forward}`TauCeti.Toric.FanCat.Hom.hom` and {forward}`TauCeti.Toric.FanCat.ofHom`: conversions
+  between categorical morphisms and fan morphisms, with
+  {forward (full := TauCeti.Toric.FanCat.hom_id)}`hom_id`,
+  {forward (full := TauCeti.Toric.FanCat.hom_comp)}`hom_comp`,
+  {forward (full := TauCeti.Toric.FanCat.hom_ofHom)}`hom_ofHom`,
+  {forward (full := TauCeti.Toric.FanCat.ofHom_hom)}`ofHom_hom` and
+  {forward (full := TauCeti.Toric.FanCat.hom_ext)}`hom_ext`.
+* {forward}`TauCeti.Toric.FanCat.forgetLattice`: the faithful functor to abelian groups taking a fan
+  to its integral lattice.
 
 ## Implementation notes
 
-The lattice and the ambient space of an object of `FanCat.{u, v}` live in the universes `u` and
-`v`, as in the fan scheme API, which allows a small lattice in an ambient space of any universe.
+The lattice and the ambient space of an object of
+{forward_lean (ns := TauCeti.Toric.FanCat.Hom)}`FanCat.{u, v}` live in the universes $`u` and $`v`,
+as in the fan scheme API, which allows a small lattice in an ambient space of any universe.
 
-No `ConcreteCategory` instance is provided. The faithful functor `FanCat.forgetLattice` records
-the underlying additive maps of the integral lattices.
+No {name}`CategoryTheory.ConcreteCategory` instance is provided. The faithful functor
+{forward (full := TauCeti.Toric.FanCat.forgetLattice)}`FanCat.forgetLattice` records the underlying
+additive maps of the integral lattices.
 
 ## References
 
-Fan morphisms follow §1.4 of W. Fulton, *Introduction to Toric Varieties*, and §3.3 of D. Cox,
-J. Little and H. Schenck, *Toric Varieties*. The bundled morphism API follows
-`TauCeti.Algebra.Category.LieAlgCat.Basic`.
+Fan morphisms follow §1.4 of W. Fulton, _Introduction to Toric Varieties_, and §3.3 of D. Cox,
+J. Little and H. Schenck, _Toric Varieties_. The bundled morphism API follows
+{module -checked}`TauCeti.Algebra.Category.LieAlgCat.Basic`.
 -/
 
 public section
@@ -48,8 +59,9 @@ universe u v
 
 namespace TauCeti.Toric
 
-/-- A finite fan, bundled with its integral lattice `N`, its ambient real vector space `V` and the
-lattice map `i : N →+ V`. -/
+/-- A finite fan, bundled with its integral lattice {forward (full := TauCeti.Toric.FanCat.N)}`N`,
+its ambient real vector space {forward (full := TauCeti.Toric.FanCat.V)}`V` and the lattice map
+$`i`, an additive group homomorphism from $`N` to $`V`. -/
 structure FanCat where
   /-- The integral lattice. -/
   N : Type u
@@ -72,13 +84,13 @@ namespace FanCat
 
 variable {N : Type u} {V : Type v} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
 
-/-- Bundle a finite fan as an object of `FanCat`. -/
+/-- Bundle a finite fan as an object of {name}`FanCat`. -/
 abbrev of (Φ : Fan i) : FanCat.{u, v} := ⟨N, V, i, Φ⟩
 
 /-- A morphism of bundled fans. -/
 @[ext]
 structure Hom (X Y : FanCat.{u, v}) where
-  /-- The underlying fan morphism. Use `Hom.hom` to access it. -/
+  /-- The underlying fan morphism. Use {forward}`Hom.hom` to access it. -/
   hom' : FanHom X.fan Y.fan
 
 instance : Category FanCat.{u, v} where
@@ -134,7 +146,8 @@ def forgetLattice : FanCat.{u, v} ⥤ AddCommGrpCat.{u} where
 @[simp]
 theorem forgetLattice_map_hom (f : X ⟶ Y) : (forgetLattice.map f).hom = f.hom.latticeMap := (rfl)
 
-/-- A fan morphism is determined by its map of integral vectors, so `forgetLattice` is faithful. -/
+/-- A fan morphism is determined by its map of integral vectors, so {name}`forgetLattice` is
+faithful. -/
 instance : forgetLattice.{u, v}.Faithful where
   map_injective h := hom_ext <| FanHom.ext <| congrArg AddCommGrpCat.Hom.hom h
 

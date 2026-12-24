@@ -10,51 +10,57 @@ public import TauCeti.Geometry.Symplectic.Manifold.RelativeMoser
 import TauCeti.Geometry.Manifold.SmoothEmbedding.LeftInverse
 import TauCeti.Topology.FiberBundle.Countable
 import TauCeti.Topology.FiberBundle.Separation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing the connection in the minimal coupling form of a vector bundle
 
-Let `V → M` be a smooth real vector bundle of finite rank over a finite-dimensional manifold, let
-`Ω` be a smooth field of skew-symmetric nondegenerate bilinear forms on its fibres, and let `σ` be
-a closed nondegenerate two-form on `M`. Every smooth connection `∇` on `V` gives a minimal coupling
-form `ω_∇ = π^* σ + dλ_∇` on the total space (`CovariantDerivative.minimalCouplingForm`), closed and
-nondegenerate near the zero section. This file shows that, up to a diffeomorphism fixing the zero
-section to first order, its germ along the zero section does not depend on the connection when `M`
-is compact.
+Let $`V \to M` be a smooth real vector bundle of finite rank over a finite-dimensional manifold, let
+$`\Omega` be a smooth field of skew-symmetric nondegenerate bilinear forms on its fibres, and let
+$`\sigma` be a closed nondegenerate two-form on $`M`. Every smooth connection $`\nabla` on $`V`
+gives a minimal coupling form $`\omega_\nabla = \pi^* \sigma + d\lambda_\nabla` on the total space
+({name}`CovariantDerivative.minimalCouplingForm`), closed and nondegenerate near the zero section.
+This file shows that, up to a diffeomorphism fixing the zero section to first order, its germ along
+the zero section does not depend on the connection when $`M` is compact.
 
-At the zero vector over `x`, the connector of every connection is the vertical projection of the
-canonical splitting `T_(0_x) V ≅ T_x M × V_x` (`IsCovariantDerivativeOn.connector_zeroSection`), so
-the value of `ω_∇` there is `σ` on the base components plus `Ω` on the fibre components, whatever
-`∇` is. Hence the minimal coupling forms of two connections agree, as bilinear forms on the whole
-tangent space of the total space, at every point of the zero section
-(`CovariantDerivative.minimalCouplingForm_zeroSection_eq`). Both are closed, and nondegenerate
-along the zero section, which is a compact embedded submanifold when `M` is compact. The relative
-Moser theorem (`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`)
-then gives a compactly supported diffeomorphism `Φ` of the total space which fixes the zero section
-pointwise, has the identity as differential there, and pulls `ω_∇₁` back to `ω_∇₀` on a
-neighbourhood of the zero section
-(`CovariantDerivative.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`). Neither
-connection needs to preserve `Ω`.
+At the zero vector over $`x`, the connector of every connection is the vertical projection of the
+canonical splitting $`T_{0_x} V \cong T_x M \times V_x`
+({name}`IsCovariantDerivativeOn.connector_zeroSection`), so the value of $`\omega_\nabla` there is
+$`\sigma` on the base components plus $`\Omega` on the fibre components, whatever $`\nabla` is.
+Hence the minimal coupling forms of two connections agree, as bilinear forms on the whole tangent
+space of the total space, at every point of the zero section
+({forward}`CovariantDerivative.minimalCouplingForm_zeroSection_eq`). Both are closed, and
+nondegenerate along the zero section, which is a compact embedded submanifold when $`M` is compact.
+The relative Moser theorem
+({name}`TauCeti.SmoothTwoForm.exists_diffeomorph_fix_embedding_eventually_mpullback_eq`) then gives
+a compactly supported diffeomorphism $`\Phi` of the total space which fixes the zero section
+pointwise, has the identity as differential there, and pulls $`\omega_{\nabla_1}` back to
+$`\omega_{\nabla_0}` on a neighbourhood of the zero section
+({forward}`CovariantDerivative.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`). Neither
+connection needs to preserve $`\Omega`.
 
-This is the statement that the model of a symplectic manifold near a compact symplectic
-submanifold with symplectic normal bundle `(V, Ω)` is well defined up to such a diffeomorphism.
-For the trivial bundle `E × V` and connection forms, over a compact subset of the base, the same
-statement is `TauCeti.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`.
+This is the statement that the model of a symplectic manifold near a compact symplectic submanifold
+with symplectic normal bundle $`(V, \Omega)` is well defined up to such a diffeomorphism. For the
+trivial bundle $`E \times V` and connection forms, over a compact subset of the base, the same
+statement is
+{name (scope := "TauCeti.Geometry.Symplectic.MinimalCoupling.ChangeOfConnection")}`TauCeti.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`.
 
 ## Main results
 
-* `CovariantDerivative.minimalCouplingForm_zeroSection_eq`: along the zero section the minimal
-  coupling form does not depend on the connection.
-* `CovariantDerivative.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`: over a compact
-  base, the minimal coupling forms of two connections are related near the zero section by a
+* {forward}`CovariantDerivative.minimalCouplingForm_zeroSection_eq`: along the zero section the
+  minimal coupling form does not depend on the connection.
+* {forward}`CovariantDerivative.exists_diffeomorph_fix_eventually_minimalCouplingForm_eq`: over a
+  compact base, the minimal coupling forms of two connections are related near the zero section by a
   diffeomorphism fixing it to first order.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 3.4 (the symplectic neighbourhood theorem and the minimal
   coupling form).
-* V. Guillemin, E. Lerman and S. Sternberg, *Symplectic fibrations and multiplicity diagrams*,
+* V. Guillemin, E. Lerman and S. Sternberg, _Symplectic fibrations and multiplicity diagrams_,
   Cambridge University Press, 1996, Section 1.4 (minimal coupling).
 -/
 
@@ -85,11 +91,11 @@ variable [FiniteDimensional ℝ E] [T2Space M]
   (hΩ : ContMDiff I (I.prod 𝓘(ℝ, F →L[ℝ] F →L[ℝ] ℝ)) ∞
     (fun x ↦ TotalSpace.mk' (F →L[ℝ] F →L[ℝ] ℝ) (E := fun y ↦ V y →L[ℝ] V y →L[ℝ] ℝ) x (Ω x)))
 
-/-- **Along the zero section the minimal coupling form does not depend on the connection.** At the
-zero vector over `x`, the minimal coupling forms of two connections agree on the whole tangent
-space of the total space: both are `σ` on the base components plus the skew part of `Ω` on the
-fibre components, since the connector of every connection is the canonical vertical projection
-there (`IsCovariantDerivativeOn.connector_zeroSection`). -/
+/-- *Along the zero section the minimal coupling form does not depend on the connection.* At the
+zero vector over {lean}`x`, the minimal coupling forms of two connections agree on the whole tangent
+space of the total space: both are {lean}`σ` on the base components plus the skew part of {lean}`Ω`
+on the fibre components, since the connector of every connection is the canonical vertical
+projection there ({name}`IsCovariantDerivativeOn.connector_zeroSection`). -/
 theorem minimalCouplingForm_zeroSection_eq (σ : SmoothTwoForm I M) (x : M) :
     (cov₁.minimalCouplingForm Ω hΩ σ).val (zeroSection F V x) =
       (cov₀.minimalCouplingForm Ω hΩ σ).val (zeroSection F V x) := by
@@ -100,13 +106,14 @@ theorem minimalCouplingForm_zeroSection_eq (σ : SmoothTwoForm I M) (x : M) :
   rw [hv, minimalCouplingForm_zeroSection_apply, minimalCouplingForm_zeroSection_apply]
   simp only [IsCovariantDerivativeOn.connector_zeroSection]
 
-/-- **The minimal coupling form does not depend on the connection near the zero section.** Let `M`
-be a compact boundaryless manifold with a closed nondegenerate two-form `σ`, and let `Ω` be a
-smooth field of skew-symmetric nondegenerate bilinear forms on the fibres of `V`. For two smooth
-connections `∇₀` and `∇₁` on `V`, some diffeomorphism `Φ` of the total space fixes every point of
-the zero section, moves only the points of a compact set, pulls `ω_∇₁` back to `ω_∇₀` on a
-neighbourhood of the zero section, and has the identity as differential at every point of the zero
-section. Neither connection needs to preserve `Ω`. -/
+/-- *The minimal coupling form does not depend on the connection near the zero section.* Let
+{lean}`M` be a compact boundaryless manifold with a closed nondegenerate two-form {lean}`σ`, and let
+{lean}`Ω` be a smooth field of skew-symmetric nondegenerate bilinear forms on the fibres of
+{lean}`V`. For two smooth connections $`\nabla_0` and $`\nabla_1` on {lean}`V`, some diffeomorphism
+$`\Phi` of the total space fixes every point of the zero section, moves only the points of a compact
+set, pulls $`\omega_{\nabla_1}` back to $`\omega_{\nabla_0}` on a neighbourhood of the zero section,
+and has the identity as differential at every point of the zero section. Neither connection needs to
+preserve {lean}`Ω`. -/
 theorem exists_diffeomorph_fix_eventually_minimalCouplingForm_eq [CompactSpace M] [I.Boundaryless]
     {σ : SmoothTwoForm I M} (hσc : SmoothForm.IsClosed σ) (hσ : σ.IsNondegenerate)
     (hskew : ∀ x a b, Ω x a b = -Ω x b a) (hsep : ∀ x a, (∀ b, Ω x a b = 0) → a = 0) :

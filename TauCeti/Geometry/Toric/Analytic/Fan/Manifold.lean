@@ -7,44 +7,47 @@ module
 
 public import TauCeti.Geometry.Manifold.Gluing.GlueData
 public import TauCeti.Geometry.Toric.Analytic.Fan.GlueData
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex manifold of a regular fan
 
-The analytic realization `TauCeti.Toric.Fan.analyticRealization` of a regular fan is glued from
-the affine analytic charts of its cones along the face localizations. This file installs its
-complex atlas and proves that it is a complex manifold, modelled on `ℂ ^ n` for `n` the rank of
-the lattice.
+The analytic realization {name}`TauCeti.Toric.Fan.analyticRealization` of a regular fan is glued
+from the affine analytic charts of its cones along the face localizations. This file installs its
+complex atlas and proves that it is a complex manifold, modelled on $`\mathbb{C}^n` for $`n` the
+rank of the lattice.
 
-The complex structure on the affine chart of a regular cone comes from an extending integral
-basis, which identifies the chart with the open subset `ℂ ^ k × (ℂˣ) ^ l` of `ℂ ^ k × ℂ ^ l`,
-where `k` is the number of rays and `k + l = n`. Choosing such a basis for every cone and
-identifying `ℂ ^ k × ℂ ^ l` linearly with `ℂ ^ n` makes every affine chart a manifold modelled on
-`ℂ ^ n`. A map into an affine chart is holomorphic for this structure exactly when its values on
-all monomials are, which lets every statement be transferred to the structure of any other
-extending basis.
+The complex structure on the affine chart of a regular cone comes from an extending integral basis,
+which identifies the chart with the open subset $`\mathbb{C}^k \times (\mathbb{C}^x)^l` of
+$`\mathbb{C}^k \times \mathbb{C}^l`, where $`k` is the number of rays and $`k + l = n`. Choosing
+such a basis for every cone and identifying $`\mathbb{C}^k \times \mathbb{C}^l` linearly with
+$`\mathbb{C}^n` makes every affine chart a manifold modelled on $`\mathbb{C}^n`. A map into an
+affine chart is holomorphic for this structure exactly when its values on all monomials are, which
+lets every statement be transferred to the structure of any other extending basis.
 
 Two affine charts are glued along the chart of the intersection cone, through the open face
 localizations into both. A face localization is a biholomorphism onto its open image, so the
-charts are glued along holomorphic maps, and `TopCat.GlueData.chartedSpace` gives the
+charts are glued along holomorphic maps, and {name}`TopCat.GlueData.chartedSpace` gives the
 realization a complex atlas making it a complex manifold. For this atlas, the inclusion of every
 affine chart, with the complex structure of any extending basis, is a biholomorphism onto its
 open image.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticChartedSpace`: the complex atlas of the analytic realization.
-* `TauCeti.Toric.Fan.isManifold_analyticRealization`: the analytic realization is a complex
+* {forward}`TauCeti.Toric.Fan.analyticChartedSpace`: the complex atlas of the analytic realization.
+* {forward}`TauCeti.Toric.Fan.isManifold_analyticRealization`: the analytic realization is a complex
   manifold.
-* `TauCeti.Toric.Fan.analyticAffineChartPartialDiffeomorph`: the inclusion of an affine analytic
-  chart is a biholomorphism onto its open image.
-* `TauCeti.Toric.Fan.contMDiff_analyticAffineChartι`: the inclusion of an affine analytic chart is
-  holomorphic.
+* {forward}`TauCeti.Toric.Fan.analyticAffineChartPartialDiffeomorph`: the inclusion of an affine
+  analytic chart is a biholomorphism onto its open image.
+* {forward}`TauCeti.Toric.Fan.contMDiff_analyticAffineChartι`: the inclusion of an affine analytic
+  chart is holomorphic.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.4.
 -/
 
 public section
@@ -56,9 +59,9 @@ namespace TauCeti.Toric
 
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
 
-/-- The data of a regular affine chart of a cone modelled on `ℂ ^ n`, for `n` the rank of the
-lattice: an extending basis, a numbering of the rays, and a linear identification of the mixed
-coordinate space `ℂ ^ k × ℂ ^ l` with `ℂ ^ n`. -/
+/-- The data of a regular affine chart of a cone modelled on $`\mathbb{C}^n`, for $`n` the rank of
+the lattice: an extending basis, a numbering of the rays, and a linear identification of the mixed
+coordinate space $`\mathbb{C}^k \times \mathbb{C}^l` with $`\mathbb{C}^n`. -/
 private structure RankChartData (i : N →+ V) (σ : PointedCone ℝ V) where
   /-- The number of rays. -/
   k : ℕ
@@ -70,11 +73,11 @@ private structure RankChartData (i : N →+ V) (σ : PointedCone ℝ V) where
   hB : ∀ ρ, IsPrimitiveGenerator i ρ (B (Sum.inl ρ))
   /-- A numbering of the rays. -/
   κ : ToricRay σ ≃ Fin k
-  /-- A linear identification of the mixed coordinate space with `ℂ ^ n`. -/
+  /-- A linear identification of the mixed coordinate space with $`\mathbb{C}^n`. -/
   L : ((Fin k → ℂ) × (Fin l → ℂ)) ≃L[ℂ] (Fin (Module.finrank ℤ N) → ℂ)
 
-/-- Every regular cone has a regular affine chart modelled on `ℂ ^ n`: the ray coordinates and the
-complementary coordinates of an extending basis are `n` coordinates in total. -/
+/-- Every regular cone has a regular affine chart modelled on $`\mathbb{C}^n`: the ray coordinates
+and the complementary coordinates of an extending basis are $`n` coordinates in total. -/
 private theorem nonempty_rankChartData {σ : PointedCone ℝ V} (hσ : IsRegularCone i σ) :
     Nonempty (RankChartData i σ) := by
   obtain ⟨l, B, hB⟩ := hσ.exists_basis_sum
@@ -95,18 +98,18 @@ universe u
 variable {N V : Type u} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} (Φ : Fan i) (hΦ : Φ.IsRegular)
 
-/-- A chosen regular affine chart of each cone of a regular fan, modelled on `ℂ ^ n`. -/
+/-- A chosen regular affine chart of each cone of a regular fan, modelled on $`\mathbb{C}^n`. -/
 private noncomputable def chartData (σ : Φ.cones) : RankChartData i σ.val :=
   Classical.choice (nonempty_rankChartData ((isRegular_iff.mp hΦ) σ.val σ.property))
 
-/-- The chosen chart of the affine analytic chart of a cone, in `ℂ ^ n`. -/
+/-- The chosen chart of the affine analytic chart of a cone, in $`\mathbb{C}^n`. -/
 private noncomputable def rankChart (σ : Φ.cones) :
     (Φ.analyticGlueData hΦ).U σ → (Fin (Module.finrank ℤ N) → ℂ) :=
   fun x ↦ (Φ.chartData hΦ σ).L (coneChartAmbient Φ.lattice
     ((isRegular_iff.mp hΦ) σ.val σ.property).toIsToricCone (Φ.chartData hΦ σ).hB
         (Φ.chartData hΦ σ).κ x)
 
-/-- The chosen chart is an open embedding into `ℂ ^ n`. -/
+/-- The chosen chart is an open embedding into $`\mathbb{C}^n`. -/
 private theorem isOpenEmbedding_rankChart (σ : Φ.cones) :
     IsOpenEmbedding (Φ.rankChart hΦ σ) :=
   (Φ.chartData hΦ σ).L.toHomeomorph.isOpenEmbedding.comp
@@ -133,7 +136,7 @@ private theorem isManifold_piece (σ : Φ.cones) (n : ℕ∞ω) :
 attribute [local instance] isManifold_piece
 
 /-! The same structures, indexed by the index type of the gluing data. Instance search does not
-identify this index type with `Φ.cones`, so the gluing theorems need these forms. -/
+identify this index type with {lean}`Φ.cones`, so the gluing theorems need these forms. -/
 
 private instance nonempty_piece' (j : (Φ.analyticGlueData hΦ).J) :
     Nonempty ((Φ.analyticGlueData hΦ).U j) :=
@@ -314,9 +317,9 @@ private theorem exists_contMDiffAt_transition (σ τ : Φ.cones) (x : (Φ.analyt
 
 /-! ### The complex manifold -/
 
-/-- The complex atlas of the analytic realization of a regular fan, modelled on `ℂ ^ n` for `n` the
-rank of the lattice. Its charts are regular affine charts of the cones, transported along the chart
-inclusions. -/
+/-- The complex atlas of the analytic realization of a regular fan, modelled on $`\mathbb{C}^n` for
+$`n` the rank of the lattice. Its charts are regular affine charts of the cones, transported along
+the chart inclusions. -/
 @[instance_reducible]
 noncomputable def analyticChartedSpace :
     ChartedSpace (Fin (Module.finrank ℤ N) → ℂ) (Φ.analyticRealization hΦ) :=

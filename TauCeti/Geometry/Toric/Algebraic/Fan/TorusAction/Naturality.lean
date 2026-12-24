@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Fan.TorusAction.Action
 
+set_option doc.verso true
+
 /-!
 # Naturality of algebraic toric actions
 
@@ -17,8 +19,8 @@ No regularity or nonemptiness assumption on either fan is needed.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3--1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3--1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
 -/
 
 public section

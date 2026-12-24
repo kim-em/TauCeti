@@ -8,53 +8,59 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Divisor.ClassGroup
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Ray
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Generation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character weights of invariant divisors
 
-An invariant divisor `D = ∑ a_ρ D_ρ` on the toric variety of a fan is recorded by its integer
-coefficients `a : Phi.Ray → ℤ`, one for each ray. Its *character weights* are the integral
-characters `u : N →+ ℤ` with `u v_ρ ≥ -a_ρ` for the primitive generator `v_ρ` of every ray `ρ`.
-The global sections of `O(D)` are spanned by the characters `χ ^ u` with `u` a weight
+An invariant divisor $`D = \sum a_{\rho} D_{\rho}` on the toric variety of a fan is recorded by its
+integer coefficients $`a`, a function from the rays of $`\Phi` to $`\mathbb{Z}`, one for each ray.
+Its _character weights_ are the integral characters $`u`, additive homomorphisms from $`N` to
+$`\mathbb{Z}`, with $`u v_{\rho} \ge -a_{\rho}` for the primitive generator $`v_{\rho}` of every ray
+$`\rho`. The global sections of $`O(D)` are spanned by the characters $`\chi^u` with $`u` a weight
 (Cox–Little–Schenck, Proposition 4.3.3), so the weights index the monomial basis of the module of
-sections. For a single cone `σ` of the fan only the inequalities for the rays of `σ` are imposed;
-these local weights index the monomial sections of `O(D)` over the affine chart of `σ`.
+sections. For a single cone $`\sigma` of the fan only the inequalities for the rays of $`\sigma` are
+imposed; these local weights index the monomial sections of $`O(D)` over the affine chart of
+$`\sigma`.
 
-The global weights are the intersection of the local ones. The local weights of `σ` are stable
-under adding characters of the dual semigroup `P_σ` of `σ`, which is the module structure of the
-sections over the affine chart. The weights of `0` on `σ` are exactly `P_σ`. If a character
-`m_σ` satisfies the Cartier equations `m_σ v_ρ = -a_ρ` on the rays of `σ`, the local weights are
-the translate `m_σ + P_σ`, and on a regular cone such a character always exists. Adding the
-divisor of a character `χ ^ m`, whose coefficient at `ρ` is `m v_ρ`, translates the weights by
-`-m`, and weights of two divisors add to weights of their sum.
+The global weights are the intersection of the local ones. The local weights of $`\sigma` are stable
+under adding characters of the dual semigroup $`P_{\sigma}` of $`\sigma`, which is the module
+structure of the sections over the affine chart. The weights of $`0` on $`\sigma` are exactly
+$`P_{\sigma}`. If a character $`m_{\sigma}` satisfies the Cartier equations
+$`m_{\sigma} v_{\rho} = -a_{\rho}` on the rays of $`\sigma`, the local weights are the translate
+$`m_{\sigma} + P_{\sigma}`, and on a regular cone such a character always exists. Adding the divisor
+of a character $`\chi^m`, whose coefficient at $`\rho` is $`m v_{\rho}`, translates the weights by
+$`-m`, and weights of two divisors add to weights of their sum.
 
-No effectivity or ampleness is assumed: the weights need not contain `0` (this happens exactly
-when `D` is effective), and they need not be closed under addition.
+No effectivity or ampleness is assumed: the weights need not contain $`0` (this happens exactly
+when $`D` is effective), and they need not be closed under addition.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.characterDivisor`: the coefficients `u v_ρ` of the divisor of a character,
-  `TauCeti.Toric.characterDivisor` of the primitive ray generators.
-* `TauCeti.Toric.Fan.divisorWeights`: the character weights of an invariant divisor.
-* `TauCeti.Toric.Fan.coneDivisorWeights`: the character weights on a single cone.
-* `TauCeti.Toric.Fan.divisorWeights_add_characterDivisor`: adding the divisor of `χ ^ m`
-  translates the weights by `-m`.
-* `TauCeti.Toric.Fan.divisorWeights_add_subset`: weights of two divisors add to weights of their
-  sum.
-* `TauCeti.Toric.Fan.iInter_coneDivisorWeights`: the global weights are the intersection of the
-  local ones.
-* `TauCeti.Toric.Fan.add_mem_coneDivisorWeights`: the local weights are stable under the dual
-  semigroup.
-* `TauCeti.Toric.Fan.coneDivisorWeights_eq_vadd`: Cartier data `m_σ` identify the local weights
-  with `m_σ + P_σ`, and `TauCeti.Toric.Fan.exists_coneDivisorWeights_eq_vadd` provides it on a
-  regular cone.
+* {forward}`TauCeti.Toric.Fan.characterDivisor`: the coefficients $`u v_{\rho}` of the divisor of a
+  character, {name}`TauCeti.Toric.characterDivisor` of the primitive ray generators.
+* {forward}`TauCeti.Toric.Fan.divisorWeights`: the character weights of an invariant divisor.
+* {forward}`TauCeti.Toric.Fan.coneDivisorWeights`: the character weights on a single cone.
+* {forward}`TauCeti.Toric.Fan.divisorWeights_add_characterDivisor`: adding the divisor of $`\chi^m`
+  translates the weights by $`-m`.
+* {forward}`TauCeti.Toric.Fan.divisorWeights_add_subset`: weights of two divisors add to weights of
+  their sum.
+* {forward}`TauCeti.Toric.Fan.iInter_coneDivisorWeights`: the global weights are the intersection of
+  the local ones.
+* {forward}`TauCeti.Toric.Fan.add_mem_coneDivisorWeights`: the local weights are stable under the
+  dual semigroup.
+* {forward}`TauCeti.Toric.Fan.coneDivisorWeights_eq_vadd`: Cartier data $`m_{\sigma}` identify the
+  local weights with $`m_{\sigma} + P_{\sigma}`, and
+  {forward}`TauCeti.Toric.Fan.exists_coneDivisorWeights_eq_vadd` provides it on a regular cone.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4
   and the proof of Proposition 8.7.
-* W. Fulton, *Introduction to Toric Varieties*, §§3.3 and 3.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §4.2 and Proposition 4.3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§3.3 and 3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §4.2 and Proposition 4.3.3.
 -/
 
 public section
@@ -68,17 +74,18 @@ variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N �
 
 /-! ### The divisor of a character -/
 
-/-- The coefficients of the divisor of the character `χ ^ u` along the invariant divisors: the
-coefficient at a ray is the value of `u` on its primitive generator
-(`TauCeti.Toric.characterDivisor_apply`). This is the character map
-`TauCeti.Toric.characterDivisor` of the family of primitive ray generators. -/
+/-- The coefficients of the divisor of the character $`\chi^u` along the invariant divisors: the
+coefficient at a ray is the value of $`u` on its primitive generator
+({name}`TauCeti.Toric.characterDivisor_apply`). This is the character map
+{name}`TauCeti.Toric.characterDivisor` of the family of primitive ray generators. -/
 noncomputable abbrev characterDivisor : (N →+ ℤ) →ₗ[ℤ] (Phi.Ray → ℤ) :=
   Toric.characterDivisor Ray.primitiveGenerator
 
 /-! ### Global character weights -/
 
-/-- The character weights of the invariant divisor with ray coefficients `a`: the integral
-characters `u` with `u v_ρ ≥ -a ρ` for the primitive generator `v_ρ` of every ray `ρ`. -/
+/-- The character weights of the invariant divisor with ray coefficients {lean}`a`: the integral
+characters $`u` with $`u v_{\rho} \ge -a \rho` for the primitive generator $`v_{\rho}` of every ray
+$`\rho`. -/
 def divisorWeights (a : Phi.Ray → ℤ) : Set (N →+ ℤ) :=
   {u | ∀ rho, -a rho ≤ u rho.primitiveGenerator}
 
@@ -89,7 +96,8 @@ theorem mem_divisorWeights {a : Phi.Ray → ℤ} {u : N →+ ℤ} :
     u ∈ Phi.divisorWeights a ↔ ∀ rho, -a rho ≤ u rho.primitiveGenerator :=
   Iff.rfl
 
-/-- Membership in the character weights is the nonnegativity of `u v_ρ + a ρ` at every ray. -/
+/-- Membership in the character weights is the nonnegativity of $`u v_{\rho} + a \rho` at every ray.
+-/
 theorem mem_divisorWeights_iff_add_nonneg {a : Phi.Ray → ℤ} {u : N →+ ℤ} :
     u ∈ Phi.divisorWeights a ↔ ∀ rho, 0 ≤ u rho.primitiveGenerator + a rho := by
   simp only [mem_divisorWeights, neg_le_iff_add_nonneg]
@@ -110,13 +118,14 @@ theorem divisorWeights_of_isEmpty [IsEmpty Phi.Ray] (a : Phi.Ray → ℤ) :
     Phi.divisorWeights a = Set.univ :=
   Set.eq_univ_of_forall fun _ rho ↦ isEmptyElim rho
 
-/-- `u` is a weight of `D + div χ ^ m` exactly when `u + m` is a weight of `D`. -/
+/-- {lean}`u` is a weight of $`D + \operatorname{div}(\chi)^m` exactly when $`u + m` is a weight of
+$`D`. -/
 theorem mem_divisorWeights_add_characterDivisor {a : Phi.Ray → ℤ} {m u : N →+ ℤ} :
     u ∈ Phi.divisorWeights (a + Phi.characterDivisor m) ↔ u + m ∈ Phi.divisorWeights a := by
   simp only [mem_divisorWeights, Pi.add_apply, characterDivisor_apply, AddMonoidHom.add_apply]
   exact forall_congr' fun _ ↦ by omega
 
-/-- Adding the divisor of the character `χ ^ m` translates the character weights by `-m`. -/
+/-- Adding the divisor of the character $`\chi^m` translates the character weights by $`-m`. -/
 theorem divisorWeights_add_characterDivisor (a : Phi.Ray → ℤ) (m : N →+ ℤ) :
     Phi.divisorWeights (a + Phi.characterDivisor m) = -m +ᵥ Phi.divisorWeights a := by
   ext u
@@ -140,9 +149,9 @@ theorem divisorWeights_add_subset (a b : Phi.Ray → ℤ) :
 /-! ### Character weights on a cone -/
 
 variable (Phi) in
-/-- The character weights on the cone `σ` of the invariant divisor with ray coefficients `a`: the
-integral characters `u` with `u v_ρ ≥ -a ρ` for the primitive generator `v_ρ` of every ray `ρ`
-contained in `σ`. -/
+/-- The character weights on the cone $`\sigma` of the invariant divisor with ray coefficients
+{lean}`a`: the integral characters $`u` with $`u v_{\rho} \ge -a \rho` for the primitive generator
+$`v_{\rho}` of every ray $`\rho` contained in $`\sigma`. -/
 def coneDivisorWeights (sigma : Phi.cones) (a : Phi.Ray → ℤ) : Set (N →+ ℤ) :=
   {u | ∀ rho : Phi.Ray, rho.toCone ≤ sigma → -a rho ≤ u rho.primitiveGenerator}
 
@@ -176,7 +185,8 @@ theorem iInter_coneDivisorWeights (a : Phi.Ray → ℤ) :
     Set.mem_iInter.2 fun sigma ↦ divisorWeights_subset_coneDivisorWeights sigma a hu
   exact Set.mem_iInter.1 hu rho.toCone rho le_rfl
 
-/-- `u` is a weight of `D + div χ ^ m` on a cone exactly when `u + m` is a weight of `D` there. -/
+/-- {lean}`u` is a weight of $`D + \operatorname{div}(\chi)^m` on a cone exactly when $`u + m` is a
+weight of $`D` there. -/
 theorem mem_coneDivisorWeights_add_characterDivisor {sigma : Phi.cones} {a : Phi.Ray → ℤ}
     {m u : N →+ ℤ} :
     u ∈ Phi.coneDivisorWeights sigma (a + Phi.characterDivisor m) ↔
@@ -185,8 +195,8 @@ theorem mem_coneDivisorWeights_add_characterDivisor {sigma : Phi.cones} {a : Phi
     AddMonoidHom.add_apply]
   exact forall_congr' fun _ ↦ imp_congr_right fun _ ↦ by omega
 
-/-- Adding the divisor of the character `χ ^ m` translates the character weights on a cone by
-`-m`. -/
+/-- Adding the divisor of the character $`\chi^m` translates the character weights on a cone by
+$`-m`. -/
 theorem coneDivisorWeights_add_characterDivisor (sigma : Phi.cones) (a : Phi.Ray → ℤ)
     (m : N →+ ℤ) :
     Phi.coneDivisorWeights sigma (a + Phi.characterDivisor m) =
@@ -236,8 +246,8 @@ theorem coneDivisorWeights_zero (sigma : Phi.cones) :
   rw [SetLike.mem_coe, mem_dualSemigroup_iff_forall_ray_le, mem_coneDivisorWeights]
   simp only [Pi.zero_apply, neg_zero]
 
-/-- If `m` satisfies the Cartier equations `m v_ρ = -a ρ` on the rays of a cone, then the character
-weights on that cone are the translate of its dual semigroup by `m`. -/
+/-- If {lean}`m` satisfies the Cartier equations $`m v_{\rho} = -a \rho` on the rays of a cone, then
+the character weights on that cone are the translate of its dual semigroup by {lean}`m`. -/
 theorem coneDivisorWeights_eq_vadd {sigma : Phi.cones} {a : Phi.Ray → ℤ} {m : N →+ ℤ}
     (hm : ∀ rho : Phi.Ray, rho.toCone ≤ sigma → m rho.primitiveGenerator = -a rho) :
     Phi.coneDivisorWeights sigma a = m +ᵥ (dualSemigroup Phi.lattice sigma.val : Set (N →+ ℤ)) := by
@@ -248,8 +258,9 @@ theorem coneDivisorWeights_eq_vadd {sigma : Phi.cones} {a : Phi.Ray → ℤ} {m 
   rw [vadd_eq_add, AddMonoidHom.add_apply, AddMonoidHom.neg_apply, ← hm rho hrho]
   omega
 
-/-- On a regular cone the Cartier equations `m v_ρ = -a ρ` on the rays of the cone have an integral
-solution, because the primitive ray generators extend to an integral basis of the lattice. -/
+/-- On a regular cone the Cartier equations $`m v_{\rho} = -a \rho` on the rays of the cone have an
+integral solution, because the primitive ray generators extend to an integral basis of the lattice.
+-/
 theorem exists_forall_ray_le_eq_neg {sigma : Phi.cones} (hsigma : IsRegularCone i sigma.val)
     (a : Phi.Ray → ℤ) :
     ∃ m : N →+ ℤ, ∀ rho : Phi.Ray, rho.toCone ≤ sigma → m rho.primitiveGenerator = -a rho := by
@@ -263,7 +274,8 @@ theorem exists_forall_ray_le_eq_neg {sigma : Phi.cones} (hsigma : IsRegularCone 
     r.injective.extend_apply]
   simp only [g, Ray.ofToricRay_toToricRay]
 
-/-- On a regular cone the character weights are a translate `m_σ + P_σ` of the dual semigroup. -/
+/-- On a regular cone the character weights are a translate $`m_{\sigma} + P_{\sigma}` of the dual
+semigroup. -/
 theorem exists_coneDivisorWeights_eq_vadd {sigma : Phi.cones}
     (hsigma : IsRegularCone i sigma.val) (a : Phi.Ray → ℤ) :
     ∃ m : N →+ ℤ,

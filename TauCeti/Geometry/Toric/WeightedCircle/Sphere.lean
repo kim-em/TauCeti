@@ -14,68 +14,79 @@ public import Mathlib.Geometry.Manifold.Instances.Sphere
 public import Mathlib.Analysis.InnerProductSpace.Calculus
 public import Mathlib.Analysis.Complex.Isometry
 import TauCeti.Geometry.Manifold.SmoothEmbedding.Diffeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted ellipsoid is an analytic three-sphere
 
-For natural numbers `a`, `b` and a real number `ε`, the ellipsoid
+For natural numbers $`a`, $`b` and a real number $`\varepsilon`, the ellipsoid
 
-`E = {z ∈ ℂ² | a |z₁|² + b |z₂|² = 2 ε}`
+$`E = \{z \in \mathbb{C}^2 \mid a |z_1|^2 + b |z_2|^2 = 2 \varepsilon\}`
 
-(`TauCeti.Toric.weightedEllipsoid a b ε`) is the level `ε` of the moment map
-`μ(z) = (a |z₁|² + b |z₂|²) / 2` of the circle acting on `ℂ²` with weights `a` and `b`. This file
-gives it its smooth structure as a regular level and identifies it with the unit sphere.
+({forward_lean}`TauCeti.Toric.weightedEllipsoid a b ε`) is the level $`\varepsilon` of the moment
+map $`\mu(z) = (a |z_1|^2 + b |z_2|^2) / 2` of the circle acting on $`\mathbb{C}^2` with weights
+$`a` and $`b`. This file gives it its smooth structure as a regular level and identifies it with the
+unit sphere.
 
-* **The smooth structure.** At a point `z` of `E` the differential of
-  `z ↦ a |z₁|² + b |z₂|²` (`TauCeti.Toric.weightedNormSq a b`) sends `z` itself to
-  `2 (a |z₁|² + b |z₂|²) = 4 ε`, so for `ε ≠ 0` the value `2 ε` is regular
-  (`TauCeti.Toric.isRegularValue_weightedNormSq`). The regular-level
-  atlas `TauCeti.regularLevelChartedSpace` then makes `E` an analytic three-manifold, modelled on
-  `ℝ³`, and its inclusion into `ℂ²` is an analytic embedding
-  (`TauCeti.Toric.isSmoothEmbedding_coe_weightedEllipsoid`). No positivity of the weights is
-  needed for this, and for `ε < 0`, or for `a = b = 0`, the level is empty. The weighted
-  rotations are restrictions of the polynomial map `(u, z) ↦ (u ^ a z₁, u ^ b z₂)`, so the
-  circle acts jointly analytically on `E` (a `ContMDiffSMul` instance).
-* **The unit sphere.** For positive weights and `ε > 0` the real rescaling
+* *The smooth structure.* At a point $`z` of $`E` the differential of
+  $`z \mapsto a |z_1|^2 + b |z_2|^2` ({forward_lean}`TauCeti.Toric.weightedNormSq a b`) sends $`z`
+  itself to $`2 (a |z_1|^2 + b |z_2|^2) = 4 \varepsilon`, so for $`\varepsilon \ne 0` the value
+  $`2 \varepsilon` is regular ({forward}`TauCeti.Toric.isRegularValue_weightedNormSq`). The
+  regular-level atlas {name}`TauCeti.regularLevelChartedSpace` then makes $`E` an analytic
+  three-manifold, modelled on $`\mathbb{R}^3`, and its inclusion into $`\mathbb{C}^2` is an analytic
+  embedding ({forward}`TauCeti.Toric.isSmoothEmbedding_coe_weightedEllipsoid`). No positivity of the
+  weights is needed for this, and for $`\varepsilon < 0`, or for $`a = b = 0`, the level is empty.
+  The weighted rotations are restrictions of the polynomial map
+  $`(u, z) \mapsto (u^a z_1, u^b z_2)`, so the circle acts jointly analytically on $`E` (a
+  {name}`ContMDiffSMul` instance).
+* *The unit sphere.* For positive weights and $`\varepsilon > 0` the real rescaling
 
-  `(z₁, z₂) ↦ (√(a / (2 ε)) z₁, √(b / (2 ε)) z₂)`
+  $`(z_1, z_2) \mapsto (\sqrt{a / (2 \varepsilon)} z_1, \sqrt{b / (2 \varepsilon)} z_2)`
 
-  carries `E` onto the unit sphere `S³` of `ℂ²` with its Euclidean norm, with inverse
-  `(w₁, w₂) ↦ (√(2 ε / a) w₁, √(2 ε / b) w₂)`. Both maps are restrictions of linear maps of `ℂ²`,
-  so they are analytic, and this is an analytic diffeomorphism
-  `TauCeti.Toric.weightedEllipsoidSphereDiffeomorph` from `E` to Mathlib's sphere
-  `sphere (0 : EuclideanSpace ℂ (Fin 2)) 1`. Its real scalars commute with complex
-  multiplication, so it intertwines the weighted circle action `(z₁, z₂) ↦ (u ^ a z₁, u ^ b z₂)` on
-  `E` with the action of the same weights on `S³` by the linear isometries
-  `TauCeti.Toric.euclideanWeightedRotation a b u`
-  (`TauCeti.Toric.weightedEllipsoidSphereDiffeomorph_smul`).
+  carries $`E` onto the unit sphere $`S^3` of $`\mathbb{C}^2` with its Euclidean norm, with inverse
+  $`(w_1, w_2) \mapsto (\sqrt{2 \varepsilon / a} w_1, \sqrt{2 \varepsilon / b} w_2)`. Both maps are
+  restrictions of linear maps of $`\mathbb{C}^2`, so they are analytic, and this is an analytic
+  diffeomorphism {forward}`TauCeti.Toric.weightedEllipsoidSphereDiffeomorph` from $`E` to Mathlib's
+  sphere {lean}`Metric.sphere (0 : EuclideanSpace ℂ (Fin 2)) 1`. Its real scalars commute with
+  complex multiplication, so it intertwines the weighted circle action
+  $`(z_1, z_2) \mapsto (u^a z_1, u^b z_2)` on $`E` with the action of the same weights on $`S^3` by
+  the linear isometries {forward_lean}`TauCeti.Toric.euclideanWeightedRotation a b u`
+  ({forward}`TauCeti.Toric.weightedEllipsoidSphereDiffeomorph_smul`).
 
-So the reduced space `E / S¹` of the weighted oscillator is the quotient of the round three-sphere
-by the circle acting with weights `a` and `b`. For `a = b = 1` this is the Hopf action.
+So the reduced space $`E / S^1` of the weighted oscillator is the quotient of the round three-sphere
+by the circle acting with weights $`a` and $`b`. For $`a = b = 1` this is the Hopf action.
 
 ## Main declarations
 
-* `TauCeti.Toric.weightedNormSq a b`: the function `z ↦ a |z₁|² + b |z₂|²` on `ℂ²`.
-* `TauCeti.Toric.isRegularValue_weightedNormSq`: `2 ε` is a regular value of
-  `z ↦ a |z₁|² + b |z₂|²` for `ε ≠ 0`.
-* The instances `ChartedSpace (Fin 3 → ℝ) (weightedEllipsoid a b ε)` and
-  `IsManifold 𝓘(ℝ, Fin 3 → ℝ) ω (weightedEllipsoid a b ε)`, for `[NeZero ε]`.
-* `TauCeti.Toric.isSmoothEmbedding_coe_weightedEllipsoid`: the ellipsoid is an analytically
-  embedded submanifold of `ℂ²`.
-* The instance `ContMDiffSMul (𝓡 1) 𝓘(ℝ, Fin 3 → ℝ) n Circle (weightedEllipsoid a b ε)`, for
-  `[NeZero ε]` and every `n`: the weighted circle action on the ellipsoid is jointly analytic.
-* `TauCeti.Toric.weightedEllipsoidSphereDiffeomorph`: the diffeomorphism of the ellipsoid with the
-  unit sphere of `ℂ²`.
-* `TauCeti.Toric.euclideanWeightedRotation a b`: the circle acting on `ℂ²`, and so on `S³`, with
-  weights `a` and `b`.
-* `TauCeti.Toric.weightedEllipsoidSphereDiffeomorph_smul`,
-  `TauCeti.Toric.weightedEllipsoidSphereDiffeomorph_symm_smul`: it is equivariant for the circle
-  actions with weights `a` and `b`.
+* {forward_lean}`TauCeti.Toric.weightedNormSq a b`: the function $`z \mapsto a |z_1|^2 + b |z_2|^2`
+  on $`\mathbb{C}^2`.
+* {forward}`TauCeti.Toric.isRegularValue_weightedNormSq`: $`2 \varepsilon` is a regular value of
+  $`z \mapsto a |z_1|^2 + b |z_2|^2` for $`\varepsilon \ne 0`.
+* The instances
+  {forward_lean (ns := TauCeti.Toric)}`ChartedSpace (Fin 3 → ℝ) (weightedEllipsoid a b ε)` and
+  {forward_lean (ns := TauCeti.Toric)}`∀ [NeZero (ε : ℝ)], IsManifold 𝓘(ℝ, Fin 3 → ℝ) ω (weightedEllipsoid a b ε)`,
+  for an instance {forward_lean}`NeZero (ε : ℝ)`.
+* {forward}`TauCeti.Toric.isSmoothEmbedding_coe_weightedEllipsoid`: the ellipsoid is an analytically
+  embedded submanifold of $`\mathbb{C}^2`.
+* The instance
+  {forward_lean (ns := TauCeti.Toric)}`∀ [NeZero (ε : ℝ)], ContMDiffSMul (𝓡 1) 𝓘(ℝ, Fin 3 → ℝ) n Circle (weightedEllipsoid a b ε)`,
+  for an instance {forward_lean}`NeZero (ε : ℝ)` and every $`n`: the weighted circle action on the
+  ellipsoid is jointly analytic.
+* {forward}`TauCeti.Toric.weightedEllipsoidSphereDiffeomorph`: the diffeomorphism of the ellipsoid
+  with the unit sphere of $`\mathbb{C}^2`.
+* {forward_lean}`TauCeti.Toric.euclideanWeightedRotation a b`: the circle acting on $`\mathbb{C}^2`,
+  and so on $`S^3`, with weights $`a` and $`b`.
+* {forward}`TauCeti.Toric.weightedEllipsoidSphereDiffeomorph_smul`,
+  {forward}`TauCeti.Toric.weightedEllipsoidSphereDiffeomorph_symm_smul`: it is equivariant for the
+  circle actions with weights $`a` and $`b`.
 
 ## References
 
-* Ana Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Math. 1764, Springer
-  (2001), Part IX (symplectic reduction of `ℂⁿ` by circle actions, and the ellipsoid as a sphere).
+* Ana Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Math. 1764, Springer
+  (2001), Part IX (symplectic reduction of $`\mathbb{C}^n` by circle actions, and the ellipsoid as a
+  sphere).
 * Eugene Lerman and Susan Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (weighted projective spaces as
   symplectic quotients).
@@ -95,8 +106,9 @@ variable {a b : ℕ} {ε : ℝ}
 /-! ### The ellipsoid as a regular level -/
 
 variable (a b) in
-/-- The function `z ↦ a |z₁|² + b |z₂|²` on `ℂ²`, twice the moment map of the circle acting with
-weights `a` and `b`. The ellipsoid `TauCeti.Toric.weightedEllipsoid a b ε` is its level `2 ε`. -/
+/-- The function $`z \mapsto a |z_1|^2 + b |z_2|^2` on $`\mathbb{C}^2`, twice the moment map of the
+circle acting with weights {lean}`a` and {lean}`b`. The ellipsoid
+{forward_lean}`TauCeti.Toric.weightedEllipsoid a b ε` is its level $`2 \varepsilon`. -/
 def weightedNormSq (z : ℂ × ℂ) : ℝ :=
   a * ‖z.1‖ ^ 2 + b * ‖z.2‖ ^ 2
 
@@ -108,13 +120,14 @@ theorem mem_weightedEllipsoid_iff_weightedNormSq {z : ℂ × ℂ} :
   rw [mem_weightedEllipsoid, weightedNormSq_apply]
 
 variable (a b) in
-/-- The function `z ↦ a |z₁|² + b |z₂|²` cutting out the ellipsoid is analytic. -/
+/-- The function $`z \mapsto a |z_1|^2 + b |z_2|^2` cutting out the ellipsoid is analytic. -/
 theorem contDiff_weightedNormSq {n : ℕ∞ω} : ContDiff ℝ n (weightedNormSq a b) :=
   ((contDiff_norm_sq ℝ).comp contDiff_fst).const_smul (a : ℝ) |>.add
     (((contDiff_norm_sq ℝ).comp contDiff_snd).const_smul (b : ℝ))
 
-/-- The differential of `z ↦ a |z₁|² + b |z₂|²` at `z` sends `v` to
-`2 a ⟪z₁, v₁⟫ + 2 b ⟪z₂, v₂⟫`, for the real inner product of `ℂ`. -/
+/-- The differential of $`z \mapsto a |z_1|^2 + b |z_2|^2` at {lean}`z` sends {lean}`v` to
+$`2 a \langle z_1, v_1 \rangle + 2 b \langle z_2, v_2 \rangle`, for the real inner product of
+$`\mathbb{C}`. -/
 theorem fderiv_weightedNormSq_apply (z v : ℂ × ℂ) :
     fderiv ℝ (weightedNormSq a b) z v = 2 * a * inner ℝ z.1 v.1 + 2 * b * inner ℝ z.2 v.2 := by
   have h₁ := ((hasStrictFDerivAt_norm_sq z.1).hasFDerivAt.comp z hasFDerivAt_fst).const_mul
@@ -128,8 +141,9 @@ theorem fderiv_weightedNormSq_apply (z v : ℂ × ℂ) :
     nsmul_eq_mul, Nat.cast_ofNat]
   ring
 
-/-- **The ellipsoid is a regular level.** For `ε ≠ 0`, the value `2 ε` is a regular value of
-`z ↦ a |z₁|² + b |z₂|²`: at a point `z` of the level the differential sends `z` to `4 ε`. -/
+/-- *The ellipsoid is a regular level.* For $`\varepsilon \ne 0`, the value $`2 \varepsilon` is a
+regular value of $`z \mapsto a |z_1|^2 + b |z_2|^2`: at a point $`z` of the level the differential
+sends $`z` to $`4 \varepsilon`. -/
 theorem isRegularValue_weightedNormSq (hε : ε ≠ 0) :
     IsRegularValue 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) (weightedNormSq a b) (2 * ε) := by
   refine isRegularValue_iff.2 fun z hz ↦ ?_
@@ -142,26 +156,28 @@ theorem isRegularValue_weightedNormSq (hε : ε ≠ 0) :
   field_simp
   linear_combination (2 * t) * hz
 
-/-- The ellipsoid as a subtype of `ℂ²` is the level `2 ε` of `z ↦ a |z₁|² + b |z₂|²`, as a
-homeomorphism which is the identity on points. -/
+/-- The ellipsoid as a subtype of $`\mathbb{C}^2` is the level $`2 \varepsilon` of
+$`z \mapsto a |z_1|^2 + b |z_2|^2`, as a homeomorphism which is the identity on points. -/
 private def levelHomeomorph (a b : ℕ) (ε : ℝ) :
     weightedEllipsoid a b ε ≃ₜ {z : ℂ × ℂ // weightedNormSq a b z = 2 * ε} :=
   (Homeomorph.refl _).subtype fun _ ↦ mem_weightedEllipsoid_iff_weightedNormSq
 
-/-- `levelHomeomorph` is the identity on points: it is the restriction of `Homeomorph.refl`. -/
+/-- {name}`levelHomeomorph` is the identity on points: it is the restriction of
+{name}`Homeomorph.refl`. -/
 @[simp]
 private theorem coe_levelHomeomorph (x : weightedEllipsoid a b ε) :
     (levelHomeomorph a b ε x : ℂ × ℂ) = x :=
   rfl
 
-/-- `z ↦ a |z₁|² + b |z₂|²` is `C^n` at every point of the level, in the form the regular-level
-API takes. -/
+/-- $`z \mapsto a |z_1|^2 + b |z_2|^2` is $`C^n` at every point of the level, in the form the
+regular-level API takes. -/
 private theorem contMDiffAt_weightedNormSq {n : ℕ∞ω} (z : ℂ × ℂ)
     (_ : weightedNormSq a b z = 2 * ε) :
     ContMDiffAt 𝓘(ℝ, ℂ × ℂ) 𝓘(ℝ, ℝ) n (weightedNormSq a b) z :=
   (contDiff_weightedNormSq a b).contMDiff.contMDiffAt
 
-/-- The regular level `2 ε` of `z ↦ a |z₁|² + b |z₂|²` has dimension `4 - 1 = 3`. -/
+/-- The regular level $`2 \varepsilon` of $`z \mapsto a |z_1|^2 + b |z_2|^2` has dimension
+$`4 - 1 = 3`. -/
 private theorem finrank_sub_finrank_weightedNormSq :
     finrank ℝ (ℂ × ℂ) - finrank ℝ ℝ = 3 := by
   simp [Complex.finrank_real_complex]
@@ -180,8 +196,9 @@ private theorem isManifold_levelChartedSpace [NeZero ε] :
   isManifold_regularLevel (m := ω) (by simp) contMDiffAt_weightedNormSq
     (isRegularValue_weightedNormSq (NeZero.ne ε)) finrank_sub_finrank_weightedNormSq
 
-/-- The ellipsoid `a |z₁|² + b |z₂|² = 2 ε`, for `ε ≠ 0`, with the atlas of the regular level of
-`z ↦ a |z₁|² + b |z₂|²` (`TauCeti.regularLevelChartedSpace`), modelled on `ℝ³`. -/
+/-- The ellipsoid $`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`, for $`\varepsilon \ne 0`, with the atlas
+of the regular level of $`z \mapsto a |z_1|^2 + b |z_2|^2`
+({name}`TauCeti.regularLevelChartedSpace`), modelled on $`\mathbb{R}^3`. -/
 instance [NeZero ε] : ChartedSpace (Fin 3 → ℝ) (weightedEllipsoid a b ε) :=
   -- The body of a public instance is exposed, so it cannot mention the private
   -- `levelChartedSpace`, `levelHomeomorph` and `contMDiffAt_weightedNormSq`; this is the same term.
@@ -192,13 +209,14 @@ instance [NeZero ε] : ChartedSpace (Fin 3 → ℝ) (weightedEllipsoid a b ε) :
     (q := fun z ↦ weightedNormSq a b z = 2 * ε)
     fun _ ↦ mem_weightedEllipsoid_iff_weightedNormSq).pullbackChartedSpace
 
-/-- **The ellipsoid is an analytic three-manifold** for `ε ≠ 0`. -/
+/-- *The ellipsoid is an analytic three-manifold* for $`\varepsilon \ne 0`. -/
 instance [NeZero ε] : IsManifold 𝓘(ℝ, Fin 3 → ℝ) ω (weightedEllipsoid a b ε) :=
   letI := levelChartedSpace a b ε
   haveI := isManifold_levelChartedSpace (a := a) (b := b) (ε := ε)
   (levelHomeomorph a b ε).pullback_isManifold _ _
 
-/-- **The ellipsoid is an analytically embedded submanifold** of `ℂ²`, for `ε ≠ 0`. -/
+/-- *The ellipsoid is an analytically embedded submanifold* of $`\mathbb{C}^2`, for
+$`\varepsilon \ne 0`. -/
 theorem isSmoothEmbedding_coe_weightedEllipsoid [NeZero ε] :
     Manifold.IsSmoothEmbedding 𝓘(ℝ, Fin 3 → ℝ) 𝓘(ℝ, ℂ × ℂ) ω
       (Subtype.val : weightedEllipsoid a b ε → ℂ × ℂ) := by
@@ -213,12 +231,12 @@ theorem isSmoothEmbedding_coe_weightedEllipsoid [NeZero ε] :
     (isSmoothEmbedding_coe_regularLevel (m := ω) (by simp) contMDiffAt_weightedNormSq
       (isRegularValue_weightedNormSq (NeZero.ne ε)) finrank_sub_finrank_weightedNormSq)
 
-/-- The inclusion of the ellipsoid into `ℂ²` is analytic. -/
+/-- The inclusion of the ellipsoid into $`\mathbb{C}^2` is analytic. -/
 theorem contMDiff_coe_weightedEllipsoid [NeZero ε] {n : ℕ∞ω} :
     ContMDiff 𝓘(ℝ, Fin 3 → ℝ) 𝓘(ℝ, ℂ × ℂ) n (Subtype.val : weightedEllipsoid a b ε → ℂ × ℂ) :=
   isSmoothEmbedding_coe_weightedEllipsoid.contMDiff.of_le le_top
 
-/-- A map into the ellipsoid is `C^n` exactly when it is `C^n` as a map into `ℂ²`. -/
+/-- A map into the ellipsoid is $`C^n` exactly when it is $`C^n` as a map into $`\mathbb{C}^2`. -/
 theorem contMDiff_weightedEllipsoid_iff [NeZero ε] {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [TopologicalSpace H] {I : ModelWithCorners ℝ E H} [TopologicalSpace M]
     [ChartedSpace H M] {f : M → weightedEllipsoid a b ε} {n : ℕ∞ω} :
@@ -229,8 +247,9 @@ theorem contMDiff_weightedEllipsoid_iff [NeZero ε] {E H M : Type*} [NormedAddCo
 
 attribute [local instance] finrank_real_complex_fact'
 
-/-- **The circle acts analytically on the ellipsoid**, for `ε ≠ 0`: the weighted rotations
-`(u, z) ↦ (u ^ a z₁, u ^ b z₂)` form a jointly `C^n` action `Circle × E → E`, for every `n`. -/
+/-- *The circle acts analytically on the ellipsoid*, for $`\varepsilon \ne 0`: the weighted
+rotations $`(u, z) \mapsto (u^a z_1, u^b z_2)` form a jointly $`C^n` action
+{forward_lean}`Circle × E → E`, for every {lean}`n`. -/
 instance [NeZero ε] {n : ℕ∞ω} :
     ContMDiffSMul (𝓡 1) 𝓘(ℝ, Fin 3 → ℝ) n Circle (weightedEllipsoid a b ε) where
   contMDiff_smul := by
@@ -253,8 +272,10 @@ instance [NeZero ε] {n : ℕ∞ω} :
 
 /-! ### The diffeomorphism with the unit sphere -/
 
-/-- The real rescaling `(z₁, z₂) ↦ (√(a / (2 ε)) z₁, √(b / (2 ε)) z₂)` of `ℂ²`, with values in
-`ℂ²` with its Euclidean norm. It carries the ellipsoid onto the unit sphere. -/
+/-- The real rescaling
+$`(z_1, z_2) \mapsto (\sqrt{a / (2 \varepsilon)} z_1, \sqrt{b / (2 \varepsilon)} z_2)` of
+$`\mathbb{C}^2`, with values in $`\mathbb{C}^2` with its Euclidean norm. It carries the ellipsoid
+onto the unit sphere. -/
 def weightedEllipsoidToSphere (a b : ℕ) (ε : ℝ) : ℂ × ℂ →L[ℝ] EuclideanSpace ℂ (Fin 2) :=
   ((EuclideanSpace.equiv (Fin 2) ℂ).symm.toContinuousLinearMap.restrictScalars ℝ).comp
     (ContinuousLinearMap.pi fun i ↦ ![(√(a / (2 * ε)) : ℂ) • ContinuousLinearMap.fst ℝ ℂ ℂ,
@@ -270,8 +291,9 @@ theorem weightedEllipsoidToSphere_apply_one (z : ℂ × ℂ) :
     weightedEllipsoidToSphere a b ε z 1 = (√(b / (2 * ε)) : ℂ) * z.2 :=
   (rfl)
 
-/-- The inverse rescaling `(w₁, w₂) ↦ (√(2 ε / a) w₁, √(2 ε / b) w₂)` from `ℂ²` with its
-Euclidean norm. It carries the unit sphere onto the ellipsoid. -/
+/-- The inverse rescaling
+$`(w_1, w_2) \mapsto (\sqrt{2 \varepsilon / a} w_1, \sqrt{2 \varepsilon / b} w_2)` from
+$`\mathbb{C}^2` with its Euclidean norm. It carries the unit sphere onto the ellipsoid. -/
 def sphereToWeightedEllipsoid (a b : ℕ) (ε : ℝ) : EuclideanSpace ℂ (Fin 2) →L[ℝ] ℂ × ℂ :=
   (((√(2 * ε / a) : ℂ) • EuclideanSpace.proj (𝕜 := ℂ) (0 : Fin 2)).restrictScalars ℝ).prod
     (((√(2 * ε / b) : ℂ) • EuclideanSpace.proj (𝕜 := ℂ) (1 : Fin 2)).restrictScalars ℝ)
@@ -308,7 +330,8 @@ theorem sphereToWeightedEllipsoid_mem_weightedEllipsoid (ha : 0 < a) (hb : 0 < b
   field_simp
   linear_combination hw'
 
-/-- `√(c / (2 ε)) √(2 ε / c) = 1` for `c > 0` and `ε > 0`, as complex numbers. -/
+/-- $`\sqrt{c / (2 \varepsilon)} \sqrt{2 \varepsilon / c} = 1` for $`c > 0` and $`\varepsilon > 0`,
+as complex numbers. -/
 private theorem sqrt_div_mul_sqrt_div (c : ℕ) (hc : 0 < c) (hε : 0 < ε) :
     (√(c / (2 * ε)) : ℂ) * √(2 * ε / c) = 1 ∧ (√(2 * ε / c) : ℂ) * √(c / (2 * ε)) = 1 := by
   have h : √(c / (2 * ε)) * √(2 * ε / c) = 1 := by
@@ -337,10 +360,11 @@ theorem weightedEllipsoidToSphere_sphereToWeightedEllipsoid (ha : 0 < a) (hb : 0
 `ℝ³`. -/
 local notation "S³" => sphere (0 : EuclideanSpace ℂ (Fin 2)) 1
 
-/-- **The weighted ellipsoid is the unit three-sphere.** For positive weights and `ε > 0`, the
-rescaling `(z₁, z₂) ↦ (√(a / (2 ε)) z₁, √(b / (2 ε)) z₂)` is an analytic diffeomorphism from the
-ellipsoid `a |z₁|² + b |z₂|² = 2 ε`, with its regular-level structure, to the unit sphere of `ℂ²`.
-Its inverse is `(w₁, w₂) ↦ (√(2 ε / a) w₁, √(2 ε / b) w₂)`. -/
+/-- *The weighted ellipsoid is the unit three-sphere.* For positive weights and $`\varepsilon > 0`,
+the rescaling $`(z_1, z_2) \mapsto (\sqrt{a / (2 \varepsilon)} z_1, \sqrt{b / (2 \varepsilon)} z_2)`
+is an analytic diffeomorphism from the ellipsoid $`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`, with its
+regular-level structure, to the unit sphere of $`\mathbb{C}^2`. Its inverse is
+$`(w_1, w_2) \mapsto (\sqrt{2 \varepsilon / a} w_1, \sqrt{2 \varepsilon / b} w_2)`. -/
 def weightedEllipsoidSphereDiffeomorph (ha : 0 < a) (hb : 0 < b) (hε : 0 < ε) [NeZero ε] :
     weightedEllipsoid a b ε ≃ₘ^ω⟮𝓘(ℝ, Fin 3 → ℝ), 𝓡 3⟯ S³ where
   toFun z := ⟨weightedEllipsoidToSphere a b ε z, weightedEllipsoidToSphere_mem_sphere hε z.property⟩
@@ -369,9 +393,9 @@ theorem coe_weightedEllipsoidSphereDiffeomorph_symm_apply (ha : 0 < a) (hb : 0 <
       sphereToWeightedEllipsoid a b ε w :=
   (rfl)
 
-/-- The weighted rotation `(w₁, w₂) ↦ (u ^ a w₁, u ^ b w₂)` of `ℂ²` with its Euclidean norm, as a
-homomorphism from the circle to the real linear isometries. Through
-`LinearIsometryEquiv.instMulActionUnitSphere` it acts on the unit sphere `S³`. -/
+/-- The weighted rotation $`(w_1, w_2) \mapsto (u^a w_1, u^b w_2)` of $`\mathbb{C}^2` with its
+Euclidean norm, as a homomorphism from the circle to the real linear isometries. Through
+{name}`LinearIsometryEquiv.instMulActionUnitSphere` it acts on the unit sphere $`S^3`. -/
 def euclideanWeightedRotation (a b : ℕ) :
     Circle →* (EuclideanSpace ℂ (Fin 2) ≃ₗᵢ[ℝ] EuclideanSpace ℂ (Fin 2)) where
   toFun u := LinearIsometryEquiv.piLpCongrRight 2 ![rotation (u ^ a), rotation (u ^ b)]
@@ -388,9 +412,9 @@ theorem euclideanWeightedRotation_apply_one (u : Circle) (w : EuclideanSpace ℂ
     euclideanWeightedRotation a b u w 1 = (u : ℂ) ^ b * w 1 := by
   simp [euclideanWeightedRotation, -map_pow]
 
-/-- **The diffeomorphism with the unit sphere is equivariant.** It carries the weighted rotation
-`(z₁, z₂) ↦ (u ^ a z₁, u ^ b z₂)` of the ellipsoid to the rotation of the sphere with the same
-weights. -/
+/-- *The diffeomorphism with the unit sphere is equivariant.* It carries the weighted rotation
+$`(z_1, z_2) \mapsto (u^a z_1, u^b z_2)` of the ellipsoid to the rotation of the sphere with the
+same weights. -/
 @[simp]
 theorem weightedEllipsoidSphereDiffeomorph_smul (ha : 0 < a) (hb : 0 < b) (hε : 0 < ε)
     [NeZero ε] (u : Circle) (z : weightedEllipsoid a b ε) :

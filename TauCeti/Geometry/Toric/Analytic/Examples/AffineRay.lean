@@ -10,19 +10,21 @@ public import TauCeti.Geometry.Toric.Analytic.Cone.FaceLocalization
 public import TauCeti.Geometry.Toric.Analytic.Fan.Affine.Basic
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 
+set_option doc.verso true
+
 /-!
 # The affine toric line and its punctured-line face chart
 
-The positive ray in the standard rank-one lattice has affine complex-point chart `ℂ`.
-Its zero face has chart `ℂˣ`, and face localization is the ordinary inclusion into `ℂ`.
-The identifications use the regular-cone coordinate maps, with the standard lattice basis;
-in particular, the coordinate on the affine line is evaluation of the standard character.
-The same coordinate identifies the analytic realization of the affine-line fan with `ℂ`.
+The positive ray in the standard rank-one lattice has affine complex-point chart $`\mathbb{C}`. Its
+zero face has chart $`\mathbb{C}^x`, and face localization is the ordinary inclusion into
+$`\mathbb{C}`. The identifications use the regular-cone coordinate maps, with the standard lattice
+basis; in particular, the coordinate on the affine line is evaluation of the standard character. The
+same coordinate identifies the analytic realization of the affine-line fan with $`\mathbb{C}`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.2.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.2.
+* W. Fulton, _Introduction to Toric Varieties_, §1.2.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.2.
 -/
 
 public section
@@ -94,7 +96,8 @@ theorem affineRayPointHomeomorph_apply
     coe_coneChartHomeomorph] using coneChartEquiv_fst_apply (isIntegralLattice_intCast 1)
     isRegularCone_affineRayCone.toIsToricCone rayBasis_extends x default
 
-/-- The complex point with coordinate `z` evaluates the standard character monomial to `z`. -/
+/-- The complex point with coordinate {lean}`z` evaluates the standard character monomial to
+{lean}`z`. -/
 @[simp]
 theorem affineRayPointHomeomorph_symm_apply_single (z : ℂ) :
     let _ := affinePointTopology g
@@ -116,7 +119,7 @@ theorem affineRayPointHomeomorph_symm_apply
   rw [← affineRayPointHomeomorph_apply]
   exact (affineRayPointHomeomorph g).symm_apply_apply x
 
-/-- The standard character takes the value `n 0` on an integer lattice vector `n`. -/
+/-- The standard character takes the value {lean}`n 0` on an integer lattice vector {lean}`n`. -/
 @[simp]
 theorem affineRayCharacter_apply (n : Fin 1 → ℤ) :
     (affineRayCharacter : _ →+ ℤ) n = n 0 := by
@@ -194,7 +197,7 @@ private theorem rayModelEquiv_coneChartAmbient
       coneChartEquiv_fst_apply (isIntegralLattice_intCast 1)
         isRegularCone_affineRayCone.toIsToricCone rayBasis_extends x default
 
-/-- The standard coordinate identifies the affine ray chart biholomorphically with `ℂ`,
+/-- The standard coordinate identifies the affine ray chart biholomorphically with $`\mathbb{C}`,
 for the existing regular-cone complex structure. -/
 noncomputable def affineRayPointDiffeomorph (n : ℕ∞ω) :
     let _ := affinePointTopology g
@@ -312,7 +315,8 @@ theorem affineRayZeroFacePoint_apply_single_ne_zero
       zeroFaceBasis_extends x 0]
   exact Units.ne_zero _
 
-/-- The zero-face point with unit coordinate `z` evaluates its standard Laurent monomial to `z`. -/
+/-- The zero-face point with unit coordinate {lean}`z` evaluates its standard Laurent monomial to
+{lean}`z`. -/
 @[simp]
 theorem affineRayZeroFacePointHomeomorph_symm_apply_single (z : ℂˣ) :
     let _ := affinePointTopology g₀
@@ -384,7 +388,7 @@ private theorem zeroFaceModelEquiv_coneChartAmbient
         zeroFaceBasis_extends x 0
 
 /-- The standard Laurent coordinate identifies the zero-face chart biholomorphically with
-the usual complex manifold `ℂˣ`. -/
+the usual complex manifold $`\mathbb{C}^x`. -/
 noncomputable def affineRayZeroFacePointDiffeomorph (n : ℕ∞ω) :
     let _ := affinePointTopology g₀
     let _ := affineRayZeroFaceChartedSpace g₀
@@ -448,7 +452,8 @@ theorem affineRayZeroFacePointDiffeomorph_symm_apply (n : ℕ∞ω)
   let _ := affineRayZeroFaceChartedSpace g₀
   exact affineRayZeroFacePointHomeomorph_symm_apply g₀ x
 
-/-- In the standard coordinates, localization along the zero face is `ℂˣ → ℂ`. -/
+/-- In the standard coordinates, localization along the zero face is $`\mathbb{C}^x \to \mathbb{C}`.
+-/
 theorem affineRayPointHomeomorph_faceAffinePointMap
     (x : AffineSemigroupComplexPoint
       (dualSemigroup (isIntegralLattice_intCast 1) (⊥ : PointedCone ℝ (Fin 1 → ℝ)))) :

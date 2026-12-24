@@ -13,66 +13,82 @@ public import TauCeti.RingTheory.Derivation.Coordinates
 import Mathlib.RingTheory.Derivation.Lie
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.Data.Finsupp.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Euler operator on polynomial jets and the first variation formula
 
-For a field component `a`, the Euler operator of polynomial jet expressions is
+For a field component $`a`, the Euler operator of polynomial jet expressions is
 
-`E_a(L) = ∑_I (-D)_I (∂L/∂uᵃ_I)`,
+$`E_a(L) = \sum_I (-D)_I (\partial L/\partial u^a_I)`,
 
-where `I` runs over symmetric multi-indices, `D_I = ∏ᵢ Dᵢ ^ I i` is the iterated total
-derivative (`PolynomialJet.iteratedTotalDeriv`, the monomial `TauCeti.multiIndexDeriv` in the
-commuting total derivatives) and `(-D)_I = (-1)^|I| D_I`. Only finitely many partial derivatives
-of `L` are nonzero, so the sum is finite (`PolynomialJet.euler_eq_sum`). From here on the base
-dimension is finite: the base coordinates are indexed by a `Fintype`.
+where $`I` runs over symmetric multi-indices, $`D_I = \prod_i D_i^{I(i)}` is the iterated total
+derivative
+({forward (full := TauCeti.PolynomialJet.iteratedTotalDeriv)}`PolynomialJet.iteratedTotalDeriv`, the
+monomial {name}`TauCeti.multiIndexDeriv` in the commuting total derivatives) and
+$`(-D)_I = (-1)^{|I|} D_I`. Only finitely many partial derivatives of $`L` are nonzero, so the sum
+is finite ({forward (full := TauCeti.PolynomialJet.euler_eq_sum)}`PolynomialJet.euler_eq_sum`). From
+here on the base dimension is finite: the base coordinates are indexed by a {name}`Fintype`.
 
-A characteristic `Q = (Qᵃ)ₐ` defines the prolonged evolutionary derivation
-`pr Q = ∑_(a,I) (D_I Qᵃ) ∂/∂uᵃ_I` (`PolynomialJet.evolutionaryDeriv`), which commutes with every
-total derivative. Top-degree horizontal forms `L dⁿx` are modelled by jet expressions `L`, and
-the image of the horizontal differential in top degree by the total divergences
-`∑ᵢ Dᵢ Θⁱ` (`PolynomialJet.totalDivergence`).
+A characteristic $`Q = (Q^a)_a` defines the prolonged evolutionary derivation
+$`pr Q = \sum_{a,I} (D_I Q^a) \partial/\partial u^a_I`
+({forward (full := TauCeti.PolynomialJet.evolutionaryDeriv)}`PolynomialJet.evolutionaryDeriv`),
+which commutes with every total derivative. Top-degree horizontal forms $`L d^nx` are modelled by
+jet expressions $`L`, and the image of the horizontal differential in top degree by the total
+divergences $`\sum_i D_i \Theta^i`
+({forward (full := TauCeti.PolynomialJet.totalDivergence)}`PolynomialJet.totalDivergence`).
 
-The linearization of a jet expression `g` sends a characteristic `Q` to `pr Q (g)`. Its formal
-transpose `PolynomialJet.linearizationTranspose g` sends `F` to the family
+The linearization of a jet expression $`g` sends a characteristic $`Q` to
+$`\operatorname{pr}(Q, g)`. Its formal transpose
+{forward (full := TauCeti.PolynomialJet.linearizationTranspose)}`PolynomialJet.linearizationTranspose`
+applied to $`g` sends $`F` to the family
 
-`ℓ_gᵗ(F)_a = ∑_J (-D)_J ((∂g/∂uᵃ_J) F)`,
+$`\mathcal{l}_g^t(F)_a = \sum_J (-D)_J ((\partial g/\partial u^a_J) F)`,
 
-with the coefficients inside the total derivatives. It is the transpose for the pairing modulo
-total divergences, taken with respect to the coordinate density `dⁿx`:
-`F · pr Q (g) = ∑ₐ Qᵃ ℓ_gᵗ(F)_a + ∑ᵢ Dᵢ Θⁱ` for a current `Θ` (Green's identity). The Euler
-operator is its value at `F = 1`: `E_a(g) = ℓ_gᵗ(1)_a` (`PolynomialJet.linearizationTranspose_one`).
+with the coefficients inside the total derivatives. It is the transpose for the pairing modulo total
+divergences, taken with respect to the coordinate density $`d^nx`:
+$`F \cdot \operatorname{pr} Q(g) = \sum_a Q^a \ell_g^t(F)_a + \sum_i D_i \Theta^i` for a current
+$`\Theta` (Green's identity). The Euler operator is its value at $`F = 1`:
+$`E_a(g) = \mathcal{l}_g^t(1)_a`
+({forward (full := TauCeti.PolynomialJet.linearizationTranspose_one)}`PolynomialJet.linearizationTranspose_one`).
 
 ## Main results
 
-* `exists_mul_evolutionaryDeriv_eq_finsum_mul_linearizationTranspose_add_totalDivergence`:
-  Green's identity for the linearization of `g` and its transpose.
-* `PolynomialJet.linearizationTranspose_totalDeriv`: `ℓ_(Dᵢ g)ᵗ(F) = -ℓ_gᵗ(Dᵢ F)`.
-* `PolynomialJet.linearizationTranspose_mul`: the product rule
-  `ℓ_(g h)ᵗ(F) = ℓ_gᵗ(h F) + ℓ_hᵗ(g F)`; for `F = 1` it gives
-  `E_a(g h) = ℓ_gᵗ(h)_a + ℓ_hᵗ(g)_a` (`PolynomialJet.euler_mul`).
-* `PolynomialJet.euler_totalDeriv`: the Euler operator annihilates total derivatives,
-  `E_a(Dᵢ f) = 0`; hence it annihilates total divergences (`euler_totalDivergence`).
-* `PolynomialJet.mul_iteratedTotalDeriv_sub_mem_range_totalDivergence`: integration by parts,
-  `g · D_I h ≡ (-1)^|I| (D_I g) · h` modulo total divergences.
-* `PolynomialJet.exists_evolutionaryDeriv_eq_finsum_mul_euler_add_totalDivergence`: the first
-  variation formula `pr Q (L) = ∑ₐ Qᵃ E_a(L) + ∑ᵢ Dᵢ Θⁱ` for some boundary family `Θ`, the case
-  `F = 1` of Green's identity.
-* `PolynomialJet.euler_mem_stage`: the Euler expression of an order-`r` expression has order at
-  most `2r`.
-* `PolynomialJet.euler_of_mem_stage_zero`: for an expression of jet order zero, such as a
-  potential `V(x, u)`, the Euler expression is the partial derivative `∂L/∂uᵃ`.
+* {forward (full := TauCeti.PolynomialJet.exists_mul_evolutionaryDeriv_eq_finsum_mul_linearizationTranspose_add_totalDivergence)}`exists_mul_evolutionaryDeriv_eq_finsum_mul_linearizationTranspose_add_totalDivergence`:
+  Green's identity for the linearization of $`g` and its transpose.
+* {forward (full := TauCeti.PolynomialJet.linearizationTranspose_totalDeriv)}`PolynomialJet.linearizationTranspose_totalDeriv`:
+  $`\mathcal{l}_{D_i g}^t(F) = -\mathcal{l}_g^t(D_i F)`.
+* {forward (full := TauCeti.PolynomialJet.linearizationTranspose_mul)}`PolynomialJet.linearizationTranspose_mul`:
+  the product rule $`\mathcal{l}_{g h}^t(F) = \mathcal{l}_g^t(h F) + \mathcal{l}_h^t(g F)`; for
+  $`F = 1` it gives $`E_a(g h) = \mathcal{l}_g^t(h)_a + \mathcal{l}_h^t(g)_a`
+  ({forward (full := TauCeti.PolynomialJet.euler_mul)}`PolynomialJet.euler_mul`).
+* {forward (full := TauCeti.PolynomialJet.euler_totalDeriv)}`PolynomialJet.euler_totalDeriv`: the
+  Euler operator annihilates total derivatives, $`E_a(D_i f) = 0`; hence it annihilates total
+  divergences
+  ({forward (full := TauCeti.PolynomialJet.euler_totalDivergence)}`euler_totalDivergence`).
+* {forward (full := TauCeti.PolynomialJet.mul_iteratedTotalDeriv_sub_mem_range_totalDivergence)}`PolynomialJet.mul_iteratedTotalDeriv_sub_mem_range_totalDivergence`:
+  integration by parts, $`g \cdot D_I h \equiv (-1)^{|I|} (D_I g) \cdot h` modulo total divergences.
+* {forward (full := TauCeti.PolynomialJet.exists_evolutionaryDeriv_eq_finsum_mul_euler_add_totalDivergence)}`PolynomialJet.exists_evolutionaryDeriv_eq_finsum_mul_euler_add_totalDivergence`:
+  the first variation formula $`\operatorname{pr} Q(L) = \sum_a Q^a E_a(L) + \sum_i D_i \Theta^i`
+  for some boundary family $`\Theta`, the case $`F = 1` of Green's identity.
+* {forward (full := TauCeti.PolynomialJet.euler_mem_stage)}`PolynomialJet.euler_mem_stage`: the
+  Euler expression of an order-$`r` expression has order at most $`2r`.
+* {forward (full := TauCeti.PolynomialJet.euler_of_mem_stage_zero)}`PolynomialJet.euler_of_mem_stage_zero`:
+  for an expression of jet order zero, such as a potential $`V(x, u)`, the Euler expression is the
+  partial derivative $`\partial L/\partial u^a`.
 
 These are identities of polynomial jet expressions over an arbitrary commutative ring: no smooth
 jet bundle, integral, or fundamental lemma of the calculus of variations is involved.
 
 ## References
 
-* P. J. Olver, *Applications of Lie Groups to Differential Equations*, 2nd ed. (1993), §4.1 (the
-  Euler operator, integration by parts and the vanishing of Euler expressions of total
-  divergences), §5.1 (evolutionary vector fields) and Chapter 5 (Fréchet derivatives of
-  differential functions, their adjoints and the product rule `E(P · Q) = D_P^*(Q) + D_Q^*(P)`).
-* I. M. Anderson, *The Variational Bicomplex* (1989), Chapters 1 and 2.
+* P. J. Olver, _Applications of Lie Groups to Differential Equations_, 2nd ed. (1993), §4.1 (the
+  Euler operator, integration by parts and the vanishing of Euler expressions of total divergences),
+  §5.1 (evolutionary vector fields) and Chapter 5 (Fréchet derivatives of differential functions,
+  their adjoints and the product rule $`E(P \cdot Q) = D_P^*(Q) + D_Q^*(P)`).
+* I. M. Anderson, _The Variational Bicomplex_ (1989), Chapters 1 and 2.
 * G. Barnich, R. Fulp, T. Lada, J. Stasheff, *The sh Lie structure of Poisson brackets in field
   theory*, arXiv:hep-th/9702176v1, §3.2, equations (25)–(26), for the transpose of a differential
   operator by integration by parts.
@@ -101,8 +117,8 @@ theorem pderiv_mem_stage (v : ι ⊕ (α × (ι →₀ ℕ))) {r : ℕ} {p : Pol
   exact fun a I hI ↦ hp a I (vars_pderiv_subset v p hI)
 
 variable (R ι α) in
-/-- The total divergence `(Θⁱ)ᵢ ↦ ∑ᵢ Dᵢ Θⁱ` of a finitely supported family of jet
-expressions. -/
+/-- The total divergence $`(\Theta^i)_i \mapsto \sum_i D_i \Theta^i` of a finitely supported family
+of jet expressions. -/
 def totalDivergence : (ι →₀ PolynomialJet R ι α) →ₗ[R] PolynomialJet R ι α :=
   Finsupp.lsum R fun i ↦ (totalDeriv i).toLinearMap
 
@@ -131,8 +147,9 @@ theorem commute_totalDeriv (i j : ι) :
       (totalDeriv (R := R) (α := α) j : Module.End R (PolynomialJet R ι α)) :=
   LinearMap.ext fun p ↦ totalDeriv_comm i j p
 
-/-- Differentiating a total derivative in a field coordinate: the partial derivative in `uᵃ_I`
-of `Dᵢ f` is `Dᵢ (∂f/∂uᵃ_I)`, plus `∂f/∂uᵃ_(I-eᵢ)` when `I` involves the direction `i`. -/
+/-- Differentiating a total derivative in a field coordinate: the partial derivative in $`u^a_I` of
+$`D_i f` is $`D_i (\partial f/\partial u^a_I)`, plus $`\partial f/\partial u^a_{I-e_i}` when
+{lean}`I` involves the direction {lean}`i`. -/
 theorem pderiv_totalDeriv (i : ι) (a : α) (I : ι →₀ ℕ) (f : PolynomialJet R ι α) :
     pderiv (Sum.inr (a, I)) (totalDeriv i f) =
       totalDeriv i (pderiv (Sum.inr (a, I)) f) +
@@ -158,8 +175,8 @@ theorem pderiv_totalDeriv (i : ι) (a : α) (I : ι →₀ ℕ) (f : PolynomialJ
   rw [← sub_eq_iff_eq_add', this]
   split <;> simp
 
-/-- For a fixed field component `a`, distinct multi-indices give distinct field coordinates
-`uᵃ_I`. -/
+/-- For a fixed field component {lean}`a`, distinct multi-indices give distinct field coordinates
+$`u^a_I`. -/
 theorem injective_field (a : α) :
     Function.Injective fun I : ι →₀ ℕ ↦ (Sum.inr (a, I) : ι ⊕ (α × (ι →₀ ℕ))) :=
   fun I J h ↦ by simpa using h
@@ -171,8 +188,8 @@ theorem totalDivergence_eq_sum (Θ : ι →₀ PolynomialJet R ι α) :
     totalDivergence R ι α Θ = ∑ i, totalDeriv i (Θ i) := by
   rw [totalDivergence_apply, Finsupp.sum_fintype _ _ fun i ↦ map_zero _]
 
-/-- The iterated total derivative `D_I = ∏ᵢ Dᵢ ^ I i` for a multi-index `I`: the monomial
-`TauCeti.multiIndexDeriv` in the commuting total derivatives. -/
+/-- The iterated total derivative $`D_I = \prod_i D_i^{I(i)}` for a multi-index {lean}`I`: the
+monomial {name}`TauCeti.multiIndexDeriv` in the commuting total derivatives. -/
 def iteratedTotalDeriv (I : ι →₀ ℕ) : Module.End R (PolynomialJet R ι α) :=
   multiIndexDeriv (fun i ↦ totalDeriv i) commute_totalDeriv I
 
@@ -185,7 +202,7 @@ theorem iteratedTotalDeriv_zero :
     iteratedTotalDeriv (R := R) (α := α) (0 : ι →₀ ℕ) = 1 := by
   simp [iteratedTotalDeriv]
 
-/-- Iterated total derivatives compose by adding their multi-indices: `D_{I+J} = D_I ∘ D_J`. -/
+/-- Iterated total derivatives compose by adding their multi-indices: $`D_{I+J} = D_I \circ D_J`. -/
 theorem iteratedTotalDeriv_add (I J : ι →₀ ℕ) :
     iteratedTotalDeriv (R := R) (α := α) (I + J) =
       iteratedTotalDeriv I * iteratedTotalDeriv J := by
@@ -251,7 +268,7 @@ theorem iteratedTotalDeriv_one (I : ι →₀ ℕ) :
     iteratedTotalDeriv (R := R) (α := α) I 1 = if I = 0 then 1 else 0 := by
   simpa using iteratedTotalDeriv_C (α := α) I (1 : R)
 
-/-- An iterated total derivative `D_I` raises field-jet order by at most `|I|`. -/
+/-- An iterated total derivative $`D_I` raises field-jet order by at most $`|I|`. -/
 theorem iteratedTotalDeriv_mem_stage (I : ι →₀ ℕ) {r : ℕ} {p : PolynomialJet R ι α}
     (hp : p ∈ stage R ι α r) : iteratedTotalDeriv I p ∈ stage R ι α (r + I.degree) := by
   induction I using Finsupp.induction_add_single_one with
@@ -260,8 +277,8 @@ theorem iteratedTotalDeriv_mem_stage (I : ι →₀ ℕ) {r : ℕ} {p : Polynomi
     rw [iteratedTotalDeriv_add_single_one, map_add, Finsupp.degree_single, ← add_assoc]
     exact totalDeriv_mem_stage i ih
 
-/-- The prolonged evolutionary derivation `pr Q` with characteristic `Q`: it annihilates the
-base coordinates and sends `uᵃ_I` to `D_I Qᵃ`. -/
+/-- The prolonged evolutionary derivation $`\operatorname{pr}(Q)` with characteristic {lean}`Q`: it
+annihilates the base coordinates and sends $`u^a_I` to $`D_I Q^a`. -/
 def evolutionaryDeriv (Q : α → PolynomialJet R ι α) :
     Derivation R (PolynomialJet R ι α) (PolynomialJet R ι α) :=
   mkDerivation R (Sum.elim 0 fun aI ↦ iteratedTotalDeriv aI.2 (Q aI.1))
@@ -276,8 +293,8 @@ theorem evolutionaryDeriv_X_field (Q : α → PolynomialJet R ι α) (a : α) (I
     evolutionaryDeriv Q (X (Sum.inr (a, I))) = iteratedTotalDeriv I (Q a) := by
   simp [evolutionaryDeriv]
 
-/-- A derivation that annihilates the base coordinates and sends each `uᵃ_I` to `D_I Qᵃ` is the
-prolonged evolutionary derivation `pr Q`. -/
+/-- A derivation that annihilates the base coordinates and sends each $`u^a_I` to $`D_I Q^a` is the
+prolonged evolutionary derivation $`\operatorname{pr}(Q)`. -/
 theorem evolutionaryDeriv_unique (Q : α → PolynomialJet R ι α)
     (D : Derivation R (PolynomialJet R ι α) (PolynomialJet R ι α))
     (hx : ∀ j, D (X (Sum.inl j)) = 0)
@@ -305,14 +322,15 @@ theorem evolutionaryDeriv_totalDeriv_comm (Q : α → PolynomialJet R ι α) (i 
     ring
 
 /-- The prolonged evolutionary derivation commutes with the total divergence:
-`pr Q (∑ᵢ Dᵢ Bⁱ) = ∑ᵢ Dᵢ (pr Q Bⁱ)`. -/
+$`\operatorname{pr} Q\left(\sum_i D_i B^i\right) = \sum_i D_i (\operatorname{pr} Q(B^i))`. -/
 theorem evolutionaryDeriv_totalDivergence (Q : α → PolynomialJet R ι α)
     (B : ι →₀ PolynomialJet R ι α) :
     evolutionaryDeriv Q (totalDivergence R ι α B) =
       totalDivergence R ι α (B.mapRange (evolutionaryDeriv Q) (map_zero _)) := by
   simp [totalDivergence_eq_sum, evolutionaryDeriv_totalDeriv_comm]
 
-/-- The prolonged evolutionary derivation is `pr Q = ∑_(a,I) (D_I Qᵃ) ∂/∂uᵃ_I`. -/
+/-- The prolonged evolutionary derivation is $`pr Q = \sum_{a,I} (D_I Q^a) \partial/\partial u^a_I`.
+-/
 theorem evolutionaryDeriv_apply (Q : α → PolynomialJet R ι α) (p : PolynomialJet R ι α) :
     evolutionaryDeriv Q p =
       ∑ᶠ aI : α × (ι →₀ ℕ), pderiv (Sum.inr aI) p * iteratedTotalDeriv aI.2 (Q aI.1) := by
@@ -340,8 +358,8 @@ theorem evolutionaryDeriv_apply (Q : α → PolynomialJet R ι α) (p : Polynomi
     · exact (hfin (X v)).subset fun aI h ↦ by simpa [mul_assoc] using right_ne_zero_of_mul h
     · exact (hfin p).subset fun aI h ↦ by simpa [mul_assoc] using right_ne_zero_of_mul h
 
-/-- **Integration by parts** modulo total divergences:
-`g · D_I h ≡ (-1)^|I| (D_I g) · h`. -/
+/-- *Integration by parts* modulo total divergences:
+$`g \cdot D_I h \equiv (-1)^{|I|} (D_I g) \cdot h`. -/
 theorem mul_iteratedTotalDeriv_sub_mem_range_totalDivergence (I : ι →₀ ℕ)
     (g h : PolynomialJet R ι α) :
     g * iteratedTotalDeriv I h - (-1 : R) ^ I.degree • (iteratedTotalDeriv I g * h) ∈
@@ -365,7 +383,8 @@ theorem mul_iteratedTotalDeriv_sub_mem_range_totalDivergence (I : ι →₀ ℕ)
 
 /-! ### The transpose of a linearization -/
 
-/-- Only finitely many terms of the sum defining `linearizationTranspose g a F` are nonzero. -/
+/-- Only finitely many terms of the sum defining {lean}`linearizationTranspose g a F` are nonzero.
+-/
 theorem hasFiniteSupport_linearizationTranspose (g : PolynomialJet R ι α) (a : α)
     (F : PolynomialJet R ι α) :
     Function.HasFiniteSupport fun J : ι →₀ ℕ ↦
@@ -373,9 +392,9 @@ theorem hasFiniteSupport_linearizationTranspose (g : PolynomialJet R ι α) (a :
   hasFiniteSupport_pderiv (injective_field a) g
     (fun J x ↦ (-1 : R) ^ J.degree • iteratedTotalDeriv J (x * F)) (by simp)
 
-/-- The formal transpose of the linearization `Q ↦ pr Q (g)` of a jet expression `g`, for the
-pairing modulo total divergences: its component `a` sends `F` to
-`ℓ_gᵗ(F)_a = ∑_J (-D)_J ((∂g/∂uᵃ_J) F)`. -/
+/-- The formal transpose of the linearization $`Q \mapsto pr Q (g)` of a jet expression {lean}`g`,
+for the pairing modulo total divergences: its component {lean}`a` sends $`F` to
+$`\mathcal{l}_g^t(F)_a = \sum_J (-D)_J ((\partial g/\partial u^a_J) F)`. -/
 def linearizationTranspose (g : PolynomialJet R ι α) (a : α) :
     PolynomialJet R ι α →ₗ[R] PolynomialJet R ι α where
   toFun F := ∑ᶠ J, (-1 : R) ^ J.degree • iteratedTotalDeriv J (pderiv (Sum.inr (a, J)) g * F)
@@ -450,7 +469,8 @@ theorem linearizationTranspose_smul (c : R) (g : PolynomialJet R ι α) (a : α)
   refine finsum_congr fun J ↦ ?_
   rw [Derivation.map_smul, smul_mul_assoc, LinearMap.map_smul, smul_comm]
 
-/-- **The product rule** for transposes of linearizations: `ℓ_(g h)ᵗ(F) = ℓ_gᵗ(h F) + ℓ_hᵗ(g F)`. -/
+/-- *The product rule* for transposes of linearizations:
+$`\mathcal{l}_{g h}^t(F) = \mathcal{l}_g^t(h F) + \mathcal{l}_h^t(g F)`. -/
 theorem linearizationTranspose_mul (g h : PolynomialJet R ι α) (a : α) (F : PolynomialJet R ι α) :
     linearizationTranspose (g * h) a F =
       linearizationTranspose g a (h * F) + linearizationTranspose h a (g * F) := by
@@ -464,8 +484,8 @@ theorem linearizationTranspose_mul (g h : PolynomialJet R ι α) (a : α) (F : P
   ring
 
 open Classical in
-/-- The linearization of a field coordinate `uᵇ_K` is `D_K` on the component `b`, and its
-transpose is `(-D)_K`. -/
+/-- The linearization of a field coordinate $`u^b_K` is $`D_K` on the component {lean}`b`, and its
+transpose is $`(-D)_K`. -/
 @[simp]
 theorem linearizationTranspose_X_field (a b : α) (K : ι →₀ ℕ) (F : PolynomialJet R ι α) :
     linearizationTranspose (X (Sum.inr (b, K))) a F =
@@ -478,8 +498,9 @@ theorem linearizationTranspose_X_field (a b : α) (K : ι →₀ ℕ) (F : Polyn
     simp
   · simp [hab]
 
-/-- **Moving a total derivative across the transpose**: `ℓ_(Dᵢ g)ᵗ(F) = -ℓ_gᵗ(Dᵢ F)`. For `F = 1`
-this is the vanishing of Euler expressions of total derivatives, `euler_totalDeriv`. -/
+/-- *Moving a total derivative across the transpose*:
+$`\mathcal{l}_{D_i g}^t(F) = -\mathcal{l}_g^t(D_i F)`. For $`F = 1` this is the vanishing of Euler
+expressions of total derivatives, {forward}`euler_totalDeriv`. -/
 theorem linearizationTranspose_totalDeriv (g : PolynomialJet R ι α) (a : α) (i : ι)
     (F : PolynomialJet R ι α) :
     linearizationTranspose (totalDeriv i g) a F =
@@ -511,7 +532,7 @@ theorem linearizationTranspose_totalDeriv (g : PolynomialJet R ι α) (a : α) (
     Derivation.leibniz, mul_comm F]
 
 /-- Moving an iterated total derivative across the transpose:
-`ℓ_(D_K g)ᵗ(F) = (-1)^|K| ℓ_gᵗ(D_K F)`. -/
+$`\ell_{D_K g}^t(F) = (-1)^{|K|} \ell_g^t(D_K F)`. -/
 theorem linearizationTranspose_iteratedTotalDeriv (g : PolynomialJet R ι α) (a : α)
     (K : ι →₀ ℕ) (F : PolynomialJet R ι α) :
     linearizationTranspose (iteratedTotalDeriv K g) a F =
@@ -523,9 +544,10 @@ theorem linearizationTranspose_iteratedTotalDeriv (g : PolynomialJet R ι α) (a
       ← totalDeriv_iteratedTotalDeriv_comm, ← iteratedTotalDeriv_add_single_one]
     simp [pow_succ]
 
-/-- **Green's identity** for the linearization of `g`: for every characteristic `Q` and every
-`F` there is a current `Θ` with `F · pr Q (g) = ∑ₐ Qᵃ ℓ_gᵗ(F)_a + ∑ᵢ Dᵢ Θⁱ`. For `F = 1` this is
-the first variation formula. -/
+/-- *Green's identity* for the linearization of {lean}`g`: for every characteristic {lean}`Q` and
+every {lean}`F` there is a current $`\Theta` with
+$`F \cdot \operatorname{pr} Q(g) = \sum_a Q^a \ell_g^t(F)_a + \sum_i D_i \Theta^i`. For $`F = 1`
+this is the first variation formula. -/
 theorem exists_mul_evolutionaryDeriv_eq_finsum_mul_linearizationTranspose_add_totalDivergence
     (Q : α → PolynomialJet R ι α) (g F : PolynomialJet R ι α) :
     ∃ Θ : ι →₀ PolynomialJet R ι α,
@@ -556,15 +578,15 @@ theorem exists_mul_evolutionaryDeriv_eq_finsum_mul_linearizationTranspose_add_to
 
 /-! ### The Euler operator -/
 
-/-- The Euler operator `E_a(f) = ∑_I (-D)_I (∂f/∂uᵃ_I)` of the field component `a`
-(`euler_apply`): the transpose of the linearization of `f` applied to `1`. -/
+/-- The Euler operator $`E_a(f) = \sum_I (-D)_I (\partial f/\partial u^a_I)` of the field component
+{lean}`a` ({forward}`euler_apply`): the transpose of the linearization of $`f` applied to $`1`. -/
 def euler (a : α) : PolynomialJet R ι α →ₗ[R] PolynomialJet R ι α where
   toFun f := linearizationTranspose f a 1
   map_add' f g := by rw [linearizationTranspose_add, LinearMap.add_apply]
   map_smul' c f := by rw [linearizationTranspose_smul, LinearMap.smul_apply, RingHom.id_apply]
 
-/-- The Euler expression is the transpose of the linearization applied to `1`:
-`E_a(g) = ℓ_gᵗ(1)_a`. -/
+/-- The Euler expression is the transpose of the linearization applied to $`1`:
+$`E_a(g) = \mathcal{l}_g^t(1)_a`. -/
 @[simp]
 theorem linearizationTranspose_one (g : PolynomialJet R ι α) (a : α) :
     linearizationTranspose g a 1 = euler a g :=
@@ -600,12 +622,12 @@ theorem euler_X_field (a b : α) (J : ι →₀ ℕ) :
   rw [← linearizationTranspose_one, linearizationTranspose_X_field]
   by_cases hab : a = b <;> by_cases hJ : J = 0 <;> simp [hab, hJ]
 
-/-- The Euler expression of a product: `E_a(g h) = ℓ_gᵗ(h)_a + ℓ_hᵗ(g)_a`. -/
+/-- The Euler expression of a product: $`E_a(g h) = \mathcal{l}_g^t(h)_a + \mathcal{l}_h^t(g)_a`. -/
 theorem euler_mul (g h : PolynomialJet R ι α) (a : α) :
     euler a (g * h) = linearizationTranspose g a h + linearizationTranspose h a g := by
   simpa using linearizationTranspose_mul g h a 1
 
-/-- **The Euler operator annihilates total derivatives**: `E_a(Dᵢ f) = 0`. -/
+/-- *The Euler operator annihilates total derivatives*: $`E_a(D_i f) = 0`. -/
 @[simp]
 theorem euler_totalDeriv (a : α) (i : ι) (f : PolynomialJet R ι α) :
     euler a (totalDeriv i f) = 0 := by
@@ -618,8 +640,9 @@ theorem euler_totalDivergence (a : α) (Θ : ι →₀ PolynomialJet R ι α) :
     euler a (totalDivergence R ι α Θ) = 0 := by
   simp [totalDivergence_apply, Finsupp.sum]
 
-/-- **The first variation formula**: for every characteristic `Q` there is a boundary family
-`Θ` with `pr Q (L) = ∑ₐ Qᵃ E_a(L) + ∑ᵢ Dᵢ Θⁱ`. It is Green's identity for `F = 1`. -/
+/-- *The first variation formula*: for every characteristic {lean}`Q` there is a boundary family
+$`\Theta` with $`\operatorname{pr} Q(L) = \sum_a Q^a E_a(L) + \sum_i D_i \Theta^i`. It is Green's
+identity for $`F = 1`. -/
 theorem exists_evolutionaryDeriv_eq_finsum_mul_euler_add_totalDivergence
     (Q : α → PolynomialJet R ι α) (L : PolynomialJet R ι α) :
     ∃ Θ : ι →₀ PolynomialJet R ι α,
@@ -627,8 +650,8 @@ theorem exists_evolutionaryDeriv_eq_finsum_mul_euler_add_totalDivergence
   simpa using
     exists_mul_evolutionaryDeriv_eq_finsum_mul_linearizationTranspose_add_totalDivergence Q L 1
 
-/-- The Euler expression of an expression of field-jet order at most `r` has order at most
-`2 r`. -/
+/-- The Euler expression of an expression of field-jet order at most {lean}`r` has order at most
+{lean}`2 * r`. -/
 theorem euler_mem_stage (a : α) {r : ℕ} {f : PolynomialJet R ι α}
     (hf : f ∈ stage R ι α r) : euler a f ∈ stage R ι α (2 * r) := by
   classical
@@ -638,8 +661,8 @@ theorem euler_mem_stage (a : α) {r : ℕ} {f : PolynomialJet R ι α}
   have hI : I.degree ≤ r := (mem_stage_iff f r).1 hf a I (by simpa [T] using hI)
   exact stage_mono (by omega) (iteratedTotalDeriv_mem_stage I (pderiv_mem_stage _ hf))
 
-/-- For an expression of jet order zero, such as a potential `V(x, u)`, the Euler expression is
-the partial derivative in the undifferentiated field coordinate: `E_a(L) = ∂L/∂uᵃ`. -/
+/-- For an expression of jet order zero, such as a potential $`V(x, u)`, the Euler expression is the
+partial derivative in the undifferentiated field coordinate: $`E_a(L) = \partial L/\partial u^a`. -/
 theorem euler_of_mem_stage_zero (a : α) {L : PolynomialJet R ι α}
     (hL : L ∈ stage R ι α 0) : euler a L = pderiv (Sum.inr (a, 0)) L := by
   rw [euler_eq_sum a L {0} fun I hI ↦ pderiv_eq_zero_of_notMem_vars fun h ↦ hI <| by

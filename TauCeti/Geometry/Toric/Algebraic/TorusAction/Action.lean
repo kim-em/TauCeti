@@ -10,27 +10,30 @@ public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 public import TauCeti.Geometry.Toric.Algebraic.DenseTorus
 public import TauCeti.Geometry.Toric.Algebraic.TorusAction.Internal
 
+set_option doc.verso true
+
 /-!
 # Internal torus actions on affine toric schemes
 
-Each affine toric scheme is a module object for the dense torus in the category of schemes
-over `Spec ℂ`. The action is obtained by applying Mathlib's monoidal spectrum functor
-`AlgebraicGeometry.algSpec` to `affineCoordinateRingCoactionModObj`, using
-`CategoryTheory.Functor.modObjObj`. Thus the coaction identities give the unit and
+Each affine toric scheme is a module object for the dense torus in the category of schemes over
+$`\operatorname{Spec} \mathbb{C}`. The action is obtained by applying Mathlib's monoidal spectrum
+functor {name}`AlgebraicGeometry.algSpec` to
+{name}`TauCeti.Toric.affineCoordinateRingCoactionModObj`, using
+{name}`CategoryTheory.Functor.modObjObj`. Thus the coaction identities give the unit and
 associativity laws on schemes, rather than just a morphism with the expected source and target.
 
-The computation of the underlying scheme morphism identifies the action with the spectrum
-of the grading coaction after the affine fibre-product comparison. Face maps are equivariant
-module morphisms, so the actions are compatible with the open immersions used to glue fan
-schemes. On the zero cone this is the regular action of the same dense torus on itself.
-No regularity or rationality assumption on the cone is needed. As for Mathlib's affine
-scheme structures over `Spec ℂ`, the lattice carrier lies in `Type`; the ambient real
-vector space may lie in any universe.
+The computation of the underlying scheme morphism identifies the action with the spectrum of the
+grading coaction after the affine fibre-product comparison. Face maps are equivariant module
+morphisms, so the actions are compatible with the open immersions used to glue fan schemes. On the
+zero cone this is the regular action of the same dense torus on itself. No regularity or rationality
+assumption on the cone is needed. As for Mathlib's affine scheme structures over
+$`\operatorname{Spec} \mathbb{C}`, the lattice carrier lies in {lean}`Type`; the ambient real vector
+space may lie in any universe.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2--1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2--1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1 and 3.1.
 -/
 
 public noncomputable section
@@ -42,8 +45,9 @@ namespace TauCeti.Toric
 variable {N : Type} {V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V}
 
-/-- The dense torus acts on each affine toric scheme over `Spec ℂ`. This is the internal
-action transported from the coordinate-ring coaction, with its unit and associativity laws. -/
+/-- The dense torus acts on each affine toric scheme over $`\operatorname{Spec} \mathbb{C}`. This is
+the internal action transported from the coordinate-ring coaction, with its unit and associativity
+laws. -/
 noncomputable instance affineToricSchemeModObj (hi : IsIntegralLattice i)
     (σ : PointedCone ℝ V) :
     ModObj ((denseTorusScheme hi).asOver (Spec (.of ℂ)))

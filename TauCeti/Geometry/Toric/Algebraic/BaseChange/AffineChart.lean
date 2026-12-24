@@ -11,52 +11,60 @@ public import TauCeti.AlgebraicGeometry.MonoidAlgebra.BaseChange
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Separation
 import TauCeti.Algebra.MonoidAlgebra.UniqueFactorization
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine toric charts over an arbitrary commutative ring
 
-For a commutative ring `R` and a cone `σ` with dual semigroup `P_σ`, the affine toric chart of
-`σ` over `R` is `Spec R[P_σ]`, where `R[P_σ]` is the additive monoid algebra with coefficients
-in `R`. No hypothesis is placed on `R`: it may be the zero ring, nonreduced, or non-noetherian,
-and nilpotent coefficients are kept.
+For a commutative ring $`R` and a cone $`\sigma` with dual semigroup $`P_{\sigma}`, the affine toric
+chart of $`\sigma` over $`R` is $`\operatorname{Spec} R[P_{\sigma}]`, where $`R[P_{\sigma}]` is the
+additive monoid algebra with coefficients in $`R`. No hypothesis is placed on $`R`: it may be the
+zero ring, nonreduced, or non-noetherian, and nilpotent coefficients are kept.
 
-A face `τ` of `σ` has the larger dual semigroup `P_τ ⊇ P_σ`, and the inclusion induces the
-restriction map `R[P_σ] → R[P_τ]`. When `σ` is lattice rational, `τ = σ ⊓ ker m` for a character
-`m ∈ P_σ`, and this map is the localization away from the monomial `e_m`: the affine chart of `τ`
-is the basic open subscheme of the affine chart of `σ` where `e_m` is invertible. These open
-immersions are the maps along which the affine charts of a fan are glued.
+A face $`\tau` of $`\sigma` has the larger dual semigroup $`P_{\tau} \supseteq P_{\sigma}`, and the
+inclusion induces the restriction map $`R[P_{\sigma}] \to R[P_{\tau}]`. When $`\sigma` is lattice
+rational, $`\tau = \sigma \sqcap \ker m` for a character $`m \in P_{\sigma}`, and this map is the
+localization away from the monomial $`e_m`: the affine chart of $`\tau` is the basic open subscheme
+of the affine chart of $`\sigma` where $`e_m` is invertible. These open immersions are the maps
+along which the affine charts of a fan are glued.
 
-A homomorphism `R → S` of coefficient rings changes coefficients in the charts. This commutes
-with the face maps, and the square formed by the face maps of `τ ≼ σ` over `R` and over `S` is
-cartesian. Both facts follow from the affine base-change square
-`TauCeti.AlgebraicGeometry.isPullback_addMonoidAlgebraSpec`, which identifies `Spec S[P]` with
-`Spec R[P] ×_{Spec R} Spec S` with no flatness hypothesis.
+A homomorphism $`R \to S` of coefficient rings changes coefficients in the charts. This commutes
+with the face maps, and the square formed by the face maps of $`\tau \preceq \sigma` over $`R` and
+over $`S` is cartesian. Both facts follow from the affine base-change square
+{name}`TauCeti.AlgebraicGeometry.isPullback_addMonoidAlgebraSpec`, which identifies
+$`\operatorname{Spec} S[P]` with
+$`\operatorname{Spec} R[P] \times_{\operatorname{Spec} R} \operatorname{Spec} S` with no flatness
+hypothesis.
 
 ## Main declarations
 
-* `TauCeti.Toric.affineChartRing`, `TauCeti.Toric.affineChart`: the coordinate ring `R[P_σ]` and
-  the affine toric chart `Spec R[P_σ]`.
-* `TauCeti.Toric.faceAffineChartRingMap`, `TauCeti.Toric.faceAffineChartMap`: the restriction map
-  and the chart morphism attached to a face inclusion, with identity and composition laws.
-* `TauCeti.Toric.IsLatticeRational.exists_isLocalization_away_faceAffineChartRingMap`,
-  `TauCeti.Toric.IsLatticeRational.isOpenImmersion_faceAffineChartMap`,
-  `TauCeti.Toric.rayMonomial`, and
-  `TauCeti.Toric.isLocalization_away_faceAffineChartRingMap_rayCone`: face maps of a lattice
-  rational cone are localizations at one monomial and open immersions, and inverting a character
-  taking value `1` on `v` localizes the ray-cone chart ring to the zero-cone chart ring.
-* `TauCeti.Toric.IsLatticeRational.range_faceAffineChartMap_inf`: the images of two faces meet in
-  the image of their intersection.
-* `TauCeti.Toric.isPullback_faceAffineChartMap`: coefficient change and face maps form cartesian
-  squares.
-* `TauCeti.Toric.IsRegularCone.uniqueFactorizationMonoid_affineChartRing` and
-  `TauCeti.Toric.uniqueFactorizationMonoid_affineChartRing_bot`: the coordinate ring of a regular
-  toric cone (in particular of the zero cone) over a unique factorization domain is factorial.
+* {forward}`TauCeti.Toric.affineChartRing`, {forward}`TauCeti.Toric.affineChart`: the coordinate
+  ring $`R[P_{\sigma}]` and the affine toric chart $`\operatorname{Spec} R[P_{\sigma}]`.
+* {forward}`TauCeti.Toric.faceAffineChartRingMap`, {forward}`TauCeti.Toric.faceAffineChartMap`: the
+  restriction map and the chart morphism attached to a face inclusion, with identity and composition
+  laws.
+* {forward}`TauCeti.Toric.IsLatticeRational.exists_isLocalization_away_faceAffineChartRingMap`,
+  {forward}`TauCeti.Toric.IsLatticeRational.isOpenImmersion_faceAffineChartMap`,
+  {forward}`TauCeti.Toric.rayMonomial`, and
+  {forward}`TauCeti.Toric.isLocalization_away_faceAffineChartRingMap_rayCone`: face maps of a
+  lattice rational cone are localizations at one monomial and open immersions, and inverting a
+  character taking value $`1` on $`v` localizes the ray-cone chart ring to the zero-cone chart ring.
+* {forward}`TauCeti.Toric.IsLatticeRational.range_faceAffineChartMap_inf`: the images of two faces
+  meet in the image of their intersection.
+* {forward}`TauCeti.Toric.isPullback_faceAffineChartMap`: coefficient change and face maps form
+  cartesian squares.
+* {forward}`TauCeti.Toric.IsRegularCone.uniqueFactorizationMonoid_affineChartRing` and
+  {forward}`TauCeti.Toric.uniqueFactorizationMonoid_affineChartRing_bot`: the coordinate ring of a
+  regular toric cone (in particular of the zero cone) over a unique factorization domain is
+  factorial.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2–1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1–1.3.
-* K.-W. Lan, *Arithmetic Compactifications of PEL-Type Shimura Varieties*, 6.1.1–6.1.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2–1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1–1.3.
+* K.-W. Lan, _Arithmetic Compactifications of PEL-Type Shimura Varieties_, 6.1.1–6.1.2.
 -/
 
 public section
@@ -73,14 +81,15 @@ section Ring
 variable (R : Type*) [CommSemiring R] {N V : Type*} [AddCommGroup N] [AddCommGroup V]
   [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i) {σ τ υ : PointedCone ℝ V}
 
-/-- The coordinate ring `R[P_σ]` of the affine toric chart of a cone `σ` over a commutative ring
-`R`: the additive monoid algebra of the dual semigroup of `σ` with coefficients in `R`. -/
+/-- The coordinate ring $`R[P_{\sigma}]` of the affine toric chart of a cone {lean}`σ` over a
+commutative ring {lean}`R`: the additive monoid algebra of the dual semigroup of {lean}`σ` with
+coefficients in {lean}`R`. -/
 abbrev affineChartRing (σ : PointedCone ℝ V) : Type _ :=
   AddMonoidAlgebra R (dualSemigroup hi σ)
 
-/-- A face inclusion `τ ≼ σ` induces the restriction map `R[P_σ] → R[P_τ]`, sending the monomial
-of a character of `σ` to the monomial of the same character, viewed in the dual semigroup of
-`τ`. -/
+/-- A face inclusion $`\tau \preceq \sigma` induces the restriction map
+$`R[P_{\sigma}] \to R[P_{\tau}]`, sending the monomial of a character of {lean}`σ` to the monomial
+of the same character, viewed in the dual semigroup of {lean}`τ`. -/
 noncomputable def faceAffineChartRingMap (hτσ : τ.IsFaceOf σ) :
     affineChartRing R hi σ →ₐ[R] affineChartRing R hi τ :=
   mapDomainAlgHom R R (AddSubmonoid.inclusion (dualSemigroup_anti hi hτσ.le))
@@ -131,7 +140,7 @@ theorem faceAffineChartRingMap_comp (hυτ : υ.IsFaceOf τ) (hτσ : τ.IsFaceO
       (AddSubmonoid.inclusion (dualSemigroup_anti hi hτσ.le) m) =
     AddSubmonoid.inclusion (dualSemigroup_anti hi (hυτ.trans hτσ).le) m)
 
-/-- Changing coefficients along `R → S` commutes with restriction to a face. -/
+/-- Changing coefficients along $`R \to S` commutes with restriction to a face. -/
 theorem faceAffineChartRingMap_comp_algebraMap (S : Type*) [CommSemiring S] [Algebra R S]
     (hτσ : τ.IsFaceOf σ) :
     (faceAffineChartRingMap S hi hτσ).toRingHom.comp
@@ -144,9 +153,9 @@ theorem faceAffineChartRingMap_comp_algebraMap (S : Type*) [CommSemiring S] [Alg
   · intro m
     simp
 
-/-- For a character `m` in the dual semigroup of a finitely generated cone `σ`, restriction from
-`R[P_σ]` to the coordinate ring of the face `σ ⊓ ker m` is the localization away from the monomial
-of `m`. -/
+/-- For a character {lean}`m` in the dual semigroup of a finitely generated cone {lean}`σ`,
+restriction from $`R[P_{\sigma}]` to the coordinate ring of the face $`\sigma \sqcap \ker m` is the
+localization away from the monomial of {lean}`m`. -/
 theorem isLocalization_away_faceAffineChartRingMap_inf_ker (hσ : σ.FG) (m : dualSemigroup hi σ) :
     letI := (faceAffineChartRingMap R hi
       (PointedCone.isFaceOf_inf_ker ((mem_dualSemigroup hi m).1 m.property))).toRingHom.toAlgebra
@@ -162,8 +171,9 @@ theorem isLocalization_away_faceAffineChartRingMap_inf_ker (hσ : σ.FG) (m : du
   · obtain ⟨n, hn⟩ := exists_add_nsmul_mem_dualSemigroup hi hσ m.property y.property
     exact ⟨n, ⟨_, hn⟩, Subtype.ext (by simp)⟩
 
-/-- For a face `τ` of a lattice-rational cone `σ`, restriction from `R[P_σ]` to `R[P_τ]` is the
-localization away from the monomial of a character in the dual semigroup of `σ`. -/
+/-- For a face {lean}`τ` of a lattice-rational cone {lean}`σ`, restriction from $`R[P_{\sigma}]` to
+$`R[P_{\tau}]` is the localization away from the monomial of a character in the dual semigroup of
+{lean}`σ`. -/
 theorem IsLatticeRational.exists_isLocalization_away_faceAffineChartRingMap
     (hσ : IsLatticeRational i σ) (hτσ : τ.IsFaceOf σ) :
     ∃ m : dualSemigroup hi σ,
@@ -174,13 +184,13 @@ theorem IsLatticeRational.exists_isLocalization_away_faceAffineChartRingMap
 
 /-! ### Ray cone localization -/
 
-/-- The monomial `z^e` in `affineChartRing R hi (rayCone i v)` for `e v = 1`. -/
+/-- The monomial $`z^e` in {lean}`affineChartRing R hi (rayCone i v)` for {lean}`e v = 1`. -/
 noncomputable abbrev rayMonomial {v : N} (e : N →+ ℤ) (he : e v = 1) :
     affineChartRing R hi (rayCone i v) :=
   single (rayCharacter hi e he) 1
 
-/-- The `affineChartRing R hi (rayCone i v)`-algebra structure on `affineChartRing R hi ⊥`
-given by the face restriction map. -/
+/-- The {lean}`affineChartRing R hi (rayCone i v)`-algebra structure on
+{lean}`affineChartRing R hi ⊥` given by the face restriction map. -/
 noncomputable abbrev rayToBotAlgebra (v : N) :
     Algebra (affineChartRing R hi (rayCone i v))
       (affineChartRing R hi (⊥ : PointedCone ℝ V)) :=
@@ -194,8 +204,8 @@ private theorem rayCone_inf_ker_eq_bot {v : N} {e : N →+ ℤ} (he : e v = 1) :
   rw [map_smul, hi.realCharacter_apply, he, Int.cast_one, smul_eq_mul, mul_one] at hr
   simp [hr]
 
-/-- Inverting a character `e` with `e v = 1` localizes the chart ring of `rayCone i v` to the
-zero-cone chart ring. -/
+/-- Inverting a character {lean}`e` with {lean}`e v = 1` localizes the chart ring of
+{lean}`rayCone i v` to the zero-cone chart ring. -/
 theorem isLocalization_away_faceAffineChartRingMap_rayCone {v : N} {e : N →+ ℤ}
     (he : e v = 1) :
     letI := rayToBotAlgebra R hi v
@@ -222,7 +232,7 @@ noncomputable scoped instance instRayToBotAlgebra {v : N} :
   rayToBotAlgebra R hi v
 
 /-- The zero-cone chart ring is the localization of the ray chart ring away from
-the monomial of a character `e` with `e v = 1`. -/
+the monomial of a character {lean}`e` with {lean}`e v = 1`. -/
 scoped instance instIsLocalizationAwayRayMonomial {v : N} (e : N →+ ℤ) (he : e v = 1) :
     IsLocalization.Away (rayMonomial R hi e he)
       (affineChartRing R hi (⊥ : PointedCone ℝ V)) :=
@@ -241,12 +251,13 @@ in the same universe; the ambient real vector space remains universe polymorphic
 variable (R : Type u) [CommRing R] {N : Type u} {V : Type*} [AddCommGroup N] [AddCommGroup V]
   [Module ℝ V] {i : N →+ V} (hi : IsIntegralLattice i) {σ τ υ : PointedCone ℝ V}
 
-/-- The affine toric chart `Spec R[P_σ]` of a cone `σ` over a commutative ring `R`. -/
+/-- The affine toric chart $`\operatorname{Spec} R[P_{\sigma}]` of a cone {lean}`σ` over a
+commutative ring {lean}`R`. -/
 noncomputable abbrev affineChart (σ : PointedCone ℝ V) : Scheme.{u} :=
   Spec (.of (affineChartRing R hi σ))
 
-/-- The chart morphism attached to a face inclusion `τ ≼ σ`, from the affine chart of `τ` to the
-affine chart of `σ`. -/
+/-- The chart morphism attached to a face inclusion $`\tau \preceq \sigma`, from the affine chart of
+{lean}`τ` to the affine chart of {lean}`σ`. -/
 noncomputable def faceAffineChartMap (hτσ : τ.IsFaceOf σ) :
     affineChart R hi τ ⟶ affineChart R hi σ :=
   Spec.map (CommRingCat.ofHom (faceAffineChartRingMap R hi hτσ).toRingHom)
@@ -282,7 +293,7 @@ theorem faceAffineChartMap_comp (hυτ : υ.IsFaceOf τ) (hτσ : τ.IsFaceOf σ
     ← CommRingCat.ofHom_comp, ← faceAffineChartRingMap_comp R hi hυτ hτσ]
   rfl
 
-/-- Face chart morphisms are morphisms over `Spec R`. -/
+/-- Face chart morphisms are morphisms over $`\operatorname{Spec} R`. -/
 @[reassoc (attr := simp)]
 theorem faceAffineChartMap_comp_specAlgebraMap (hτσ : τ.IsFaceOf σ) :
     faceAffineChartMap R hi hτσ ≫ Spec.algebraMap R (affineChartRing R hi σ) =
@@ -291,9 +302,9 @@ theorem faceAffineChartMap_comp_specAlgebraMap (hτσ : τ.IsFaceOf σ) :
   exact congrArg (fun φ ↦ Spec.map (CommRingCat.ofHom φ))
     (faceAffineChartRingMap R hi hτσ).comp_algebraMap
 
-/-- If the face `τ` of a finitely generated cone `σ` is cut out by a character `m` in the dual
-semigroup of `σ`, the image of the affine chart of `τ` in that of `σ` is the basic open set where
-the monomial of `m` does not vanish. -/
+/-- If the face {lean}`τ` of a finitely generated cone {lean}`σ` is cut out by a character {lean}`m`
+in the dual semigroup of {lean}`σ`, the image of the affine chart of {lean}`τ` in that of {lean}`σ`
+is the basic open set where the monomial of {lean}`m` does not vanish. -/
 theorem range_faceAffineChartMap (hσ : σ.FG) (hτσ : τ.IsFaceOf σ)
     (m : dualSemigroup hi σ)
     (hm : σ ⊓ PointedCone.ofSubmodule (LinearMap.ker (hi.realCharacter m)) = τ) :
@@ -308,8 +319,8 @@ theorem range_faceAffineChartMap (hσ : σ.FG) (hτσ : τ.IsFaceOf σ)
 
 namespace IsLatticeRational
 
-/-- For a face `τ` of a lattice-rational cone `σ`, the chart morphism from the affine chart of `τ`
-to that of `σ` is an open immersion. -/
+/-- For a face {lean}`τ` of a lattice-rational cone {lean}`σ`, the chart morphism from the affine
+chart of {lean}`τ` to that of {lean}`σ` is an open immersion. -/
 theorem isOpenImmersion_faceAffineChartMap (hσ : IsLatticeRational i σ) (hτσ : τ.IsFaceOf σ) :
     IsOpenImmersion (faceAffineChartMap R hi hτσ) := by
   obtain ⟨m, hm⟩ := hσ.exists_isLocalization_away_faceAffineChartRingMap R hi hτσ
@@ -317,8 +328,9 @@ theorem isOpenImmersion_faceAffineChartMap (hσ : IsLatticeRational i σ) (hτσ
   have h := IsOpenImmersion.of_isLocalization (S := affineChartRing R hi τ) (single m (1 : R))
   rwa [RingHom.algebraMap_toAlgebra] at h
 
-/-- For two faces `τ` and `υ` of a lattice-rational cone `σ`, the image of the affine chart of
-`τ ⊓ υ` in that of `σ` is the intersection of the images of the affine charts of `τ` and `υ`. -/
+/-- For two faces {lean}`τ` and {lean}`υ` of a lattice-rational cone {lean}`σ`, the image of the
+affine chart of $`\tau \sqcap \upsilon` in that of {lean}`σ` is the intersection of the images of
+the affine charts of {lean}`τ` and {lean}`υ`. -/
 theorem range_faceAffineChartMap_inf (hσ : IsLatticeRational i σ) (hτσ : τ.IsFaceOf σ)
     (hυσ : υ.IsFaceOf σ) :
     Set.range (faceAffineChartMap R hi (hτσ.inf_left hυσ)) =
@@ -342,7 +354,7 @@ end IsLatticeRational
 
 variable (S : Type u) [CommRing S] [Algebra R S]
 
-/-- Changing coefficients along `R → S` commutes with the face chart morphisms. -/
+/-- Changing coefficients along $`R \to S` commutes with the face chart morphisms. -/
 @[reassoc]
 theorem faceAffineChartMap_comp_specAlgebraMap_affineChartRing (hτσ : τ.IsFaceOf σ) :
     faceAffineChartMap S hi hτσ ≫
@@ -353,8 +365,9 @@ theorem faceAffineChartMap_comp_specAlgebraMap_affineChartRing (hτσ : τ.IsFac
     ← CommRingCat.ofHom_comp, ← CommRingCat.ofHom_comp,
     faceAffineChartRingMap_comp_algebraMap R hi S hτσ]
 
-/-- The face chart morphisms of `τ ≼ σ` over `R` and over `S` form a cartesian square with the
-coefficient changes: the face chart over `S` is the inverse image of the face chart over `R`. -/
+/-- The face chart morphisms of $`\tau \preceq \sigma` over {lean}`R` and over {lean}`S` form a
+cartesian square with the coefficient changes: the face chart over {lean}`S` is the inverse image of
+the face chart over {lean}`R`. -/
 theorem isPullback_faceAffineChartMap (hτσ : τ.IsFaceOf σ) :
     IsPullback (faceAffineChartMap S hi hτσ)
       (Spec.algebraMap (affineChartRing R hi τ) (affineChartRing S hi τ))
@@ -371,8 +384,9 @@ end Scheme
 section RegularChart
 
 /-- The coordinate ring of a regular toric cone over a unique factorization domain is a unique
-factorization domain, being isomorphic to a mixed polynomial–Laurent ring `R[(ToricRay σ →₀ ℕ) ×
-(Fin l →₀ ℤ)]`. -/
+factorization domain, being isomorphic to a mixed polynomial–Laurent ring
+$`R[(\operatorname{ToricRay}(\sigma) \to_0 \mathbb{N}) \times (\operatorname{Fin}(l) \to_0 \mathbb{Z})]`.
+-/
 theorem IsRegularCone.uniqueFactorizationMonoid_affineChartRing
     (R : Type*) [CommRing R] [UniqueFactorizationMonoid R]
     {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
@@ -382,7 +396,7 @@ theorem IsRegularCone.uniqueFactorizationMonoid_affineChartRing
   have e := regularDualSemigroupEquiv hi hσ.toIsToricCone hb
   exact (mapDomainRingEquiv R e).symm.toMulEquiv.uniqueFactorizationMonoid inferInstance
 
-/-- Over a unique factorization domain, the coordinate ring `R[M]` of the dense torus is a unique
+/-- Over a unique factorization domain, the coordinate ring $`R[M]` of the dense torus is a unique
 factorization domain. -/
 instance uniqueFactorizationMonoid_affineChartRing_bot (R : Type*) [CommRing R]
     [UniqueFactorizationMonoid R] {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]

@@ -11,6 +11,8 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.Manifold
 import TauCeti.Geometry.Manifold.Immersion.Basic
 import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # Boundary hypersurfaces in the algebraic–analytic comparison
 
@@ -22,16 +24,16 @@ biholomorphism. If the analytic inclusion is a smooth embedding, so is the algeb
 In particular the algebraic boundary components are closed embedded complex hypersurfaces of
 dimension one less than the lattice rank.
 
-The comparison also carries the simultaneous holomorphic coordinate-hyperplane normal form
-to algebraic complex points. The analytic hypersurface theorem
-`exists_isManifold_analyticBoundaryComponent_isSmoothEmbedding` supplies the component atlas,
-and `IsLocalHomeomorph.chartedSpaceComap` transports it. The complex points carry the complex
-affine-chart topology throughout.
+The comparison also carries the simultaneous holomorphic coordinate-hyperplane normal form to
+algebraic complex points. The analytic hypersurface theorem
+{name (full := TauCeti.Toric.Fan.exists_isManifold_analyticBoundaryComponent_isSmoothEmbedding)}`exists_isManifold_analyticBoundaryComponent_isSmoothEmbedding`
+supplies the component atlas, and {name}`IsLocalHomeomorph.chartedSpaceComap` transports it. The
+complex points carry the complex affine-chart topology throughout.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§2.1 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.2 and 4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§2.1 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.2 and 4.1.
 -/
 
 public section
@@ -91,7 +93,7 @@ theorem isManifold_algebraicBoundaryComponent (n : ℕ∞ω)
   (algebraicAnalyticBoundaryHomeomorph hΦ ρ).isLocalHomeomorph.isManifold_chartedSpaceComap
 
 /-- The boundary restriction of the algebraic–analytic comparison is a complex diffeomorphism
-of order `n` for the pulled-back component atlas. At analytic order `n = ω`, it is a
+of order {lean}`n` for the pulled-back component atlas. At analytic order $`n = \omega`, it is a
 biholomorphism. -/
 noncomputable def algebraicAnalyticBoundaryDiffeomorph (n : ℕ∞ω) :
     letI := algebraicBoundaryComponentChartedSpace hΦ ρ
@@ -103,7 +105,7 @@ noncomputable def algebraicAnalyticBoundaryDiffeomorph (n : ℕ∞ω) :
   exact (h.isLocalDiffeomorph_chartedSpaceComap (n := n)).diffeomorphOfBijective
     (algebraicAnalyticBoundaryHomeomorph hΦ ρ).bijective
 
-/-- The component complex diffeomorphism of order `n` commutes with the ambient boundary
+/-- The component complex diffeomorphism of order {lean}`n` commutes with the ambient boundary
 inclusions. -/
 @[simp]
 theorem coe_algebraicAnalyticBoundaryDiffeomorph_apply (n : ℕ∞ω)
@@ -113,8 +115,8 @@ theorem coe_algebraicAnalyticBoundaryDiffeomorph_apply (n : ℕ∞ω)
   simp only [algebraicAnalyticBoundaryDiffeomorph, IsLocalDiffeomorph.coe_diffeomorphOfBijective,
     coe_algebraicAnalyticBoundaryHomeomorph_apply]
 
-/-- The inverse component complex diffeomorphism of order `n` commutes with the inverse ambient
-comparison. -/
+/-- The inverse component complex diffeomorphism of order {lean}`n` commutes with the inverse
+ambient comparison. -/
 @[simp]
 theorem coe_algebraicAnalyticBoundaryDiffeomorph_symm_apply (n : ℕ∞ω)
     (x : Φ.analyticBoundaryComponent hΦ ρ) :
@@ -126,9 +128,9 @@ theorem coe_algebraicAnalyticBoundaryDiffeomorph_symm_apply (n : ℕ∞ω)
   rw [← coe_algebraicAnalyticBoundaryDiffeomorph_apply hΦ ρ n,
     Diffeomorph.apply_symm_apply, Equiv.apply_symm_apply]
 
-/-- If the analytic boundary-component inclusion is a complex smooth embedding of order `n`,
+/-- If the analytic boundary-component inclusion is a complex smooth embedding of order {lean}`n`,
 the algebraic complex-point inclusion is one too, for the component comparison atlas.
-At analytic order `n = ω`, these are holomorphic embeddings. -/
+At analytic order $`n = \omega`, these are holomorphic embeddings. -/
 theorem isSmoothEmbedding_subtypeVal_boundaryComponent (n : ℕ∞ω)
     [IsManifold 𝓘(ℂ, Fin (Module.finrank ℤ N - 1) → ℂ) n
       (Φ.analyticBoundaryComponent hΦ ρ)]
@@ -156,8 +158,9 @@ theorem isSmoothEmbedding_subtypeVal_boundaryComponent (n : ℕ∞ω)
 end ComponentAtlas
 
 /-- Every algebraic complex-point boundary component, with its subspace topology, is a closed
-embedded complex hypersurface of dimension `rank N - 1`. Closedness is
-`AlgebraicComplexPoint.isClosed_boundaryComponent`; the atlas and embedding are supplied here. -/
+embedded complex hypersurface of dimension $`\operatorname{rank} N - 1`. Closedness is
+{name}`AlgebraicComplexPoint.isClosed_boundaryComponent`; the atlas and embedding are supplied here.
+-/
 theorem exists_isManifold_boundaryComponent_isSmoothEmbedding :
     letI := algebraicComplexPointChartedSpace hΦ
     ∃ C : ChartedSpace (Fin (Module.finrank ℤ N - 1) → ℂ)
@@ -177,8 +180,8 @@ theorem exists_isManifold_boundaryComponent_isSmoothEmbedding :
     isSmoothEmbedding_subtypeVal_boundaryComponent hΦ ρ ω hι⟩
 
 /-- At every algebraic complex point, one complex coordinate chart of differentiability order
-`n` simultaneously presents all boundary components through that point as distinct coordinate
-hyperplanes. At analytic order `n = ω`, the chart is holomorphic. -/
+{lean}`n` simultaneously presents all boundary components through that point as distinct coordinate
+hyperplanes. At analytic order $`n = \omega`, the chart is holomorphic. -/
 theorem exists_partialDiffeomorph_boundaryComponent_normalForm
     (x : Φ.AlgebraicComplexPoint) (n : ℕ∞ω) :
     letI := algebraicComplexPointChartedSpace hΦ

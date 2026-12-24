@@ -8,36 +8,42 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Product.Basic
 public import TauCeti.Geometry.Toric.Delzant.NormalFan.Basic
 public import TauCeti.Geometry.Toric.Delzant.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal fan of a product of Delzant polytopes
 
-Let `Δ` and `Δ'` be polytopes with facet presentations `(u, c)` and `(u', c')` in lattices
-`i : N →+ V` and `i' : N' →+ V'`. Their product `Δ × Δ'` has the facet presentation
-`(prodNormal u u', Sum.elim c c')` in the product lattice `i × i'`, with normals `(u j, 0)` and
-`(0, u' j')` (`TauCeti.Geometry.Toric.Delzant.Prod`); it is the moment polytope of the product of
-the two symplectic toric manifolds. This file proves that its normal fan is the product of the
-normal fans of the factors (`TauCeti.Toric.IsDelzant.normalFan_prod`), the fan of the product of
-the two toric varieties.
+Let $`\Delta` and $`\Delta'` be polytopes with facet presentations $`(u, c)` and $`(u', c')` in
+lattices $`i`, an additive group homomorphism from $`N` to $`V` and $`i'`, an additive group
+homomorphism from $`N'` to $`V'`. Their product $`\Delta \times \Delta'` has the facet presentation
+with normals {name (full := TauCeti.Toric.prodNormal)}`prodNormal` of $`u` and $`u'` and constants
+{name}`Sum.elim` of $`c` and $`c'` in the product lattice $`i \times i'`, with normals $`(u(j), 0)`
+and $`(0, u'(j'))` ({module}`TauCeti.Geometry.Toric.Delzant.Prod`); it is the moment polytope of the
+product of the two symplectic toric manifolds. This file proves that its normal fan is the product
+of the normal fans of the factors ({forward}`TauCeti.Toric.IsDelzant.normalFan_prod`), the fan of
+the product of the two toric varieties.
 
-A point of the product is a pair `y.coprod y'` of points of the factors, and the facets through it
-are those through `y` together with those through `y'`. So its normal cone is spanned by the
-vectors `(n, 0)` and `(0, n')` for the normals `n` at `y` and `n'` at `y'`, which span the product
-of the normal cones at `y` and at `y'` (`TauCeti.Toric.normalCone_prod`). As `y` and `y'` range
-independently over the factors, these products are exactly the cones of the product fan.
+A point of the product is a pair $`\operatorname{coprod}(y, y')` of points of the factors, and the
+facets through it are those through $`y` together with those through $`y'`. So its normal cone is
+spanned by the vectors $`(n, 0)` and $`(0, n')` for the normals $`n` at $`y` and $`n'` at $`y'`,
+which span the product of the normal cones at $`y` and at $`y'`
+({forward}`TauCeti.Toric.normalCone_prod`). As $`y` and $`y'` range independently over the factors,
+these products are exactly the cones of the product fan.
 
 ## Main results
 
-* `TauCeti.Toric.normalCone_prod`: the normal cone of the product at `y.coprod y'` is the product
-  of the normal cones at `y` and at `y'`.
-* `TauCeti.Toric.IsDelzant.normalFan_prod`: the normal fan of a product of Delzant polytopes is
-  the product of their normal fans.
+* {forward}`TauCeti.Toric.normalCone_prod`: the normal cone of the product at
+  $`\operatorname{coprod}(y, y')` is the product of the normal cones at $`y` and at $`y'`.
+* {forward}`TauCeti.Toric.IsDelzant.normalFan_prod`: the normal fan of a product of Delzant
+  polytopes is the product of their normal fans.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Sections 1.4 and 1.5.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Graduate Studies in Mathematics 124,
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Graduate Studies in Mathematics 124,
   American Mathematical Society, 2011, Section 3.1 (products of fans).
 -/
 
@@ -53,8 +59,9 @@ variable {ι ι' N N' V V' : Type*} [AddCommGroup N] [AddCommGroup N'] [NormedAd
   [NormedSpace ℝ V] [NormedAddCommGroup V'] [NormedSpace ℝ V'] {i : N →+ V} {i' : N' →+ V'}
   {u : ι → N} {u' : ι' → N'} {c : ι → ℝ} {c' : ι' → ℝ}
 
-/-- **Normal cones of a product.** The normal cone of the product polytope at the point
-`y.coprod y'` is the product of the normal cones of the factors at `y` and at `y'`. -/
+/-- *Normal cones of a product.* The normal cone of the product polytope at the point
+{lean}`y.coprod y'` is the product of the normal cones of the factors at {lean}`y` and at
+{lean}`y'`. -/
 @[simp]
 theorem normalCone_prod (y : StrongDual ℝ V) (y' : StrongDual ℝ V') :
     normalCone (i.prodMap i') (prodNormal u u') (Sum.elim c c') (y.coprod y') =
@@ -65,7 +72,7 @@ theorem normalCone_prod (y : StrongDual ℝ V) (y' : StrongDual ℝ V') :
 
 namespace IsDelzant
 
-/-- **The normal fan of a product.** The normal fan of the product of two Delzant polytopes, the
+/-- *The normal fan of a product.* The normal fan of the product of two Delzant polytopes, the
 moment polytope of the product of their symplectic toric manifolds, is the product of their normal
 fans. -/
 theorem normalFan_prod [Finite ι] [Finite ι'] (hΔ : IsDelzant i u c) (hΔ' : IsDelzant i' u' c')

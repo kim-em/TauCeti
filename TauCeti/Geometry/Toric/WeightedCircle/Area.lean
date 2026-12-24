@@ -13,91 +13,105 @@ import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 import TauCeti.MeasureTheory.Integral.Circle.LIntegral
 import TauCeti.MeasureTheory.Function.Jacobian.OneDim
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Periodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted area of the weighted ellipsoid quotient
 
-Let `a, b` be positive integers and `ε : ℝ`. The circle acts on `ℂ²` by the weighted rotations
-`u • (z₁, z₂) = (u ^ a z₁, u ^ b z₂)` (`TauCeti.Toric.weightedRotation`), with moment map
-`(a |z₁|² + b |z₂|²) / 2` for the symplectic form `dx₁ ∧ dy₁ + dx₂ ∧ dy₂`, and the reduced space at
-the level `ε` is the orbit space `E / S¹` of the ellipsoid `E : a |z₁|² + b |z₂|² = 2 ε`
-(`TauCeti.Toric.weightedEllipsoid`), for `ε > 0` and coprime weights a sphere with at most two cone
-points, of orders `a` (at `z₂ = 0`) and `b` (at `z₁ = 0`). When `g = gcd(a, b) > 1` the action is
-not effective, and every orbit off the axes has a stabilizer of order `g`. It has two slice charts
-(`TauCeti.Geometry.Toric.WeightedCircle.Slice.Basic`): the disc `b |w|² < 2 ε`, sent to the orbit of
-`(√((2 ε - b |w|²) / a), w)`, which covers every orbit with `z₁ ≠ 0` through the residual group
-`ℤ / a`, and the disc `a |u|² < 2 ε`, sent to the orbit of `(u, √((2 ε - a |u|²) / b))`, which
-covers every orbit with `z₂ ≠ 0` through `ℤ / b`. Each slice pulls the symplectic form back to the
-area form of its disc (`TauCeti.Toric.stdComplexSymplecticForm_prod_fderiv_weightedSliceFst`), so
+Let $`a, b` be positive integers and $`\varepsilon : \mathbb{R}`. The circle acts on $`\mathbb{C}^2`
+by the weighted rotations $`u \cdot (z_1, z_2) = (u^a z_1, u^b z_2)`
+({name}`TauCeti.Toric.weightedRotation`), with moment map $`(a |z_1|^2 + b |z_2|^2) / 2` for the
+symplectic form $`dx_1 \land dy_1 + dx_2 \land dy_2`, and the reduced space at the level
+$`\varepsilon` is the orbit space $`E / S^1` of the ellipsoid
+$`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon` ({name}`TauCeti.Toric.weightedEllipsoid`), for
+$`\varepsilon > 0` and coprime weights a sphere with at most two cone points, of orders $`a` (at
+$`z_2 = 0`) and $`b` (at $`z_1 = 0`). When $`g = \gcd(a, b) > 1` the action is not effective, and
+every orbit off the axes has a stabilizer of order $`g`. It has two slice charts
+({module}`TauCeti.Geometry.Toric.WeightedCircle.Slice.Basic`): the disc $`b |w|^2 < 2 \varepsilon`,
+sent to the orbit of $`(\sqrt{(2 \varepsilon - b |w|^2) / a}, w)`, which covers every orbit with
+$`z_1 \ne 0` through the residual group $`\mathbb{Z} / a`, and the disc $`a |u|^2 < 2 \varepsilon`,
+sent to the orbit of $`(u, \sqrt{(2 \varepsilon - a |u|^2) / b})`, which covers every orbit with
+$`z_2 \ne 0` through $`\mathbb{Z} / b`. Each slice pulls the symplectic form back to the area form
+of its disc ({name}`TauCeti.Toric.stdComplexSymplecticForm_prod_fderiv_weightedSliceFst`), so
 Lebesgue measure on a disc is the symplectic area measure in that chart.
 
-Orbifold integration weights a chart `U / G` by the inverse order `1 / |G|` of its group. This file
-defines the **weighted area measure** of `E / S¹` (`TauCeti.Toric.weightedReducedMeasure`) as the
-area measure of the first slice chart, pushed forward to `E / S¹` and divided by `a`, and proves:
+Orbifold integration weights a chart $`U / G` by the inverse order $`1 / |G|` of its group. This
+file defines the *weighted area measure* of $`E / S^1`
+({forward}`TauCeti.Toric.weightedReducedMeasure`) as the area measure of the first slice chart,
+pushed forward to $`E / S^1` and divided by $`a`, and proves:
 
-* **A common weight factor.** For `k ≠ 0`, the ellipsoids `E(k a, k b, k ε)` and `E(a, b, ε)`
-  are the same subset of `ℂ²` with the same orbits, and their orbit spaces are identified by the
-  identity on points (`TauCeti.Toric.commonFactorOrbitHomeomorph`). The measure of the weights
-  `(k a, k b)` weights each orbit by the inverse order of its full stabilizer, ineffective part
-  included, and this identification carries it to `1 / k` times the measure of the weights
-  `(a, b)` (`TauCeti.Toric.map_commonFactorOrbitHomeomorph_weightedReducedMeasure`). So
-  `∫_effective = k ∫_full`
-  (`lintegral_weightedReducedMeasure_eq_mul_lintegral_commonFactorOrbitHomeomorph`, in the
-  namespace `TauCeti.Toric`). For the weights `(k, k)` at the level `c`, the full-isotropy area is
-  `2 π c / k²` and the area of the effective quotient, with weights `(1, 1)` at the level `c / k`,
-  is `2 π c / k`; for `k = 2` these are `π c / 2` and `π c`.
-* **Chart independence.** The second slice chart, divided by `b`, gives the same measure
-  (`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd`). Equivalently, for
-  every measurable `g` on `E / S¹`,
-  `(1 / a) ∫ g (chart₁ w) dw = (1 / b) ∫ g (chart₂ u) du`
-  (`inv_mul_lintegral_weightedSliceChartFst_eq_inv_mul_lintegral_weightedSliceChartSnd`, in the
-  namespace `TauCeti.Toric`). This holds for all positive weights: the common factor reduces it to
-  coprime weights.
-* **The poles are null.** The orbit `z₁ = 0`, omitted by the first chart, and the orbit `z₂ = 0`,
+* *A common weight factor.* For $`k \ne 0`, the ellipsoids $`E(k a, k b, k \varepsilon)` and
+  $`E(a, b, \varepsilon)` are the same subset of $`\mathbb{C}^2` with the same orbits, and their
+  orbit spaces are identified by the identity on points
+  ({name}`TauCeti.Toric.commonFactorOrbitHomeomorph`). The measure of the weights $`(k a, k b)`
+  weights each orbit by the inverse order of its full stabilizer, ineffective part included, and
+  this identification carries it to $`1 / k` times the measure of the weights $`(a, b)`
+  ({forward}`TauCeti.Toric.map_commonFactorOrbitHomeomorph_weightedReducedMeasure`). So
+  $`\int_{\text{effective}} = k \int_{\text{full}}`
+  ({forward (full := TauCeti.Toric.lintegral_weightedReducedMeasure_eq_mul_lintegral_commonFactorOrbitHomeomorph)}`lintegral_weightedReducedMeasure_eq_mul_lintegral_commonFactorOrbitHomeomorph`,
+  in the namespace TauCeti.Toric). For the weights $`(k, k)` at the level $`c`, the full-isotropy
+  area is $`2 \pi c / k^2` and the area of the effective quotient, with weights $`(1, 1)` at the
+  level $`c / k`, is $`2 \pi c / k`; for $`k = 2` these are $`\pi c / 2` and $`\pi c`.
+* *Chart independence.* The second slice chart, divided by $`b`, gives the same measure
+  ({forward}`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd`). Equivalently,
+  for every measurable $`g` on $`E / S^1`,
+  $`(1 / a) \int g(\operatorname{chart}_1(w))\, dw = (1 / b) \int g(\operatorname{chart}_2(u))\, du`
+  ({forward (full := TauCeti.Toric.inv_mul_lintegral_weightedSliceChartFst_eq_inv_mul_lintegral_weightedSliceChartSnd)}`inv_mul_lintegral_weightedSliceChartFst_eq_inv_mul_lintegral_weightedSliceChartSnd`,
+  in the namespace TauCeti.Toric). This holds for all positive weights: the common factor reduces it
+  to coprime weights.
+* *The poles are null.* The orbit $`z_1 = 0`, omitted by the first chart, and the orbit $`z_2 = 0`,
   omitted by the second, have measure zero
-  (`TauCeti.Toric.weightedReducedMeasure_image_mk_setOf_fst_eq_zero`,
-  `TauCeti.Toric.weightedReducedMeasure_image_mk_setOf_snd_eq_zero`).
-* **The area.** The total mass is
-  `area(E / S¹) = (1 / a) π (2 ε / b) = 2 π ε / (a b)`
-  (`TauCeti.Toric.weightedReducedMeasure_univ`). For `a = b = 1` this is the area `2 π ε` of the
-  reduced space `S²` of Hopf reduction
-  (`liouvilleMeasure_univ_of_mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq`
-  in `TauCeti.Geometry.Toric.WeightedCircle.Hopf`); for
-  `(a, b) = (2, 3)` it is `π ε / 3`, a sixth of the area `2 π ε` of the round sphere: the finite
+  ({forward}`TauCeti.Toric.weightedReducedMeasure_image_mk_setOf_fst_eq_zero`,
+  {forward}`TauCeti.Toric.weightedReducedMeasure_image_mk_setOf_snd_eq_zero`).
+* *The area.* The total mass is
+  $`\operatorname{area}(E / S^1) = (1 / a)(\pi, 2 \varepsilon / b) = 2 \pi \varepsilon / (a(b))`
+  ({forward}`TauCeti.Toric.weightedReducedMeasure_univ`). For $`a = b = 1` this is the area
+  $`2 \pi \varepsilon` of the reduced space $`S^2` of Hopf reduction
+  ({name (scope := "TauCeti.Geometry.Toric.WeightedCircle.Hopf")}`TauCeti.Toric.liouvilleMeasure_univ_of_mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq`
+  in {module -checked}`TauCeti.Geometry.Toric.WeightedCircle.Hopf`); for $`(a, b) = (2, 3)` it is
+  $`\pi \varepsilon / 3`, a sixth of the area $`2 \pi \varepsilon` of the round sphere: the finite
   stabilizers of the cone points are not erased.
 
 For coprime weights, the chart independence is computed in invariant coordinates. A
 rotation-invariant function on the ellipsoid is a function of the orbit, which is determined by
-`s = |z₂|²` and the phase `θ` of `z₂ ^ a conj z₁ ^ b`; write `K(s, θ)` for its value at the point
-`(√((2 ε - b s) / a), √s e^{iθ/a})` of the first slice. In polar coordinates `w = ρ e^{iφ}` on the
-first disc the function is `K(ρ², a φ)`, and on the second disc, `u = σ e^{iψ}`, it is
-`K((2 ε - a σ²) / b, -b ψ)`, after rotating by `e^{-iψ/a}`. Since `a` and `b` are coprime, the
-residual group `ℤ / a` shifts `θ` by `2π`, so `K` is `2π`-periodic in `θ`, and the integer dilations
-`θ = a φ` and `θ = -b ψ` preserve integrals over a period
-(`Function.Periodic.setLIntegral_Ioc_comp_int_mul`). The radial substitutions `s = ρ²` and
-`s = (2 ε - a σ²) / b` then turn both chart integrals into
-`(1 / (2 a)) ∫₀^{2ε/b} ∫₀^{2π} K(s, θ) dθ ds`.
+$`s = |z_2|^2` and the phase $`\theta` of $`z_2^a \, \overline{z_1}^{\,b}`; write $`K(s, \theta)`
+for its value at the point $`(\sqrt{(2 \varepsilon - b s) / a}, \sqrt{s}\, e^{i\theta/a})` of the
+first slice. In polar coordinates $`w = \rho e^{i\varphi}` on the first disc the function is
+$`K(\rho^2, a \varphi)`, and on the second disc, $`u = \sigma e^{i\psi}`, it is
+$`K((2 \varepsilon - a \sigma^2) / b, -b \psi)`, after rotating by $`e^{-i\psi/a}`. Since $`a` and
+$`b` are coprime, the residual group $`\mathbb{Z} / a` shifts $`\theta` by $`2\pi`, so $`K` is
+$`2\pi`-periodic in $`\theta`, and the integer dilations $`\theta = a \varphi` and
+$`\theta = -b \psi` preserve integrals over a period
+({name}`Function.Periodic.setLIntegral_Ioc_comp_int_mul`). The radial substitutions $`s = \rho^2`
+and $`s = (2 \varepsilon - a \sigma^2) / b` then turn both chart integrals into
+$`(1 / (2 a)) \int_0^{2\varepsilon/b} \int_0^{2\pi} K(s, \theta)\, d\theta\, ds`.
 
 ## Main definitions
 
-* `TauCeti.Toric.weightedReducedMeasure a b ε`: the weighted area measure of `E / S¹`.
+* {forward}`TauCeti.Toric.weightedReducedMeasure`, for weights $`a, b` and level $`\varepsilon`:
+  the weighted area measure of $`E / S^1`.
 
 ## Main results
 
-* `inv_mul_setLIntegral_weightedSliceFst_eq_inv_mul_setLIntegral_weightedSliceSnd`, in the
-  namespace `TauCeti.Toric`: for a measurable function `F` on `ℂ²` invariant under the weighted
-  rotations along the ellipsoid, the two slices give the same weighted integral of `F`.
-* `TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd`: chart independence.
-* `TauCeti.Toric.weightedReducedMeasure_univ`: the weighted area is `2 π ε / (a b)`.
-* `TauCeti.Toric.map_commonFactorOrbitHomeomorph_weightedReducedMeasure`: a common factor `k` of
-  the weights divides the weighted area measure by `k`.
+* {forward (full := TauCeti.Toric.inv_mul_setLIntegral_weightedSliceFst_eq_inv_mul_setLIntegral_weightedSliceSnd)}`inv_mul_setLIntegral_weightedSliceFst_eq_inv_mul_setLIntegral_weightedSliceSnd`,
+  in the namespace TauCeti.Toric: for a measurable function $`F` on $`\mathbb{C}^2` invariant under
+  the weighted rotations along the ellipsoid, the two slices give the same weighted integral of
+  $`F`.
+* {forward}`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd`: chart
+  independence.
+* {forward}`TauCeti.Toric.weightedReducedMeasure_univ`: the weighted area is
+  $`2 \pi \varepsilon / (a b)`.
+* {forward}`TauCeti.Toric.map_commonFactorOrbitHomeomorph_weightedReducedMeasure`: a common factor
+  $`k` of the weights divides the weighted area measure by $`k`.
 
 ## References
 
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
-  varieties*, Trans. Amer. Math. Soc. **349** (1997), 4201–4230 (weighted projective spaces as
+  varieties*, Trans. Amer. Math. Soc. *349* (1997), 4201–4230 (weighted projective spaces as
   symplectic orbifold quotients).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 2 (integration on orbifolds, with
   each chart weighted by the inverse order of its group).
 -/
@@ -114,9 +128,9 @@ namespace TauCeti.Toric
 variable {a b : ℕ} {ε : ℝ}
 
 variable (a b ε) in
-/-- The value of `F` at the slice point over `√s exp(i θ / a)`. For a function `F` invariant under
-the weighted rotations, it depends only on the orbit, whose invariants are `|z₂|² = s` and the
-phase `θ` of `z₂ ^ a conj z₁ ^ b`. -/
+/-- The value of {lean}`F` at the slice point over $`\sqrt{s} \exp(i \theta / a)`. For a function
+{lean}`F` invariant under the weighted rotations, it depends only on the orbit, whose invariants are
+$`|z_2|^2 = s` and the phase {lean}`θ` of $`z_2^a \, \overline{z_1}^{\,b}`. -/
 private def orbitIntegrand (F : ℂ × ℂ → ℝ≥0∞) (s θ : ℝ) : ℝ≥0∞ :=
   F (weightedSliceFst a b ε (circleMap 0 √s (θ / a)))
 
@@ -127,7 +141,7 @@ private theorem measurable_orbitIntegrand {F : ℂ × ℂ → ℝ≥0∞} (hF : 
   exact (Real.circleMap.continuous (c := 0)).comp
     ((Real.continuous_sqrt.comp continuous_fst).prodMk (continuous_snd.div_const _))
 
-/-- For an invariant `F`, the orbit integrand is `2π`-periodic in the phase. -/
+/-- For an invariant {lean}`F`, the orbit integrand is $`2\pi`-periodic in the phase. -/
 private theorem periodic_orbitIntegrand [NeZero a] (hab : a.Coprime b) {F : ℂ × ℂ → ℝ≥0∞}
     (hF : ∀ u, ∀ z ∈ weightedEllipsoid a b ε, F (weightedRotation a b u z) = F z) {s : ℝ}
     (hs : 0 ≤ s) (hsb : b * s ≤ 2 * ε) :
@@ -150,17 +164,18 @@ private theorem periodic_orbitIntegrand [NeZero a] (hab : a.Coprime b) {F : ℂ 
   rw [hmap, ← weightedRotation_weightedSliceFst hua,
     hF u _ (weightedSliceFst_mem_weightedEllipsoid (NeZero.pos a) hw)]
 
-/-- On the slice over `z₁ ≠ 0`, in polar coordinates `w = ρ exp(i φ)`, the invariant `F` is the
-orbit integrand at `s = ρ²` and phase `a φ`. -/
+/-- On the slice over $`z_1 \ne 0`, in polar coordinates $`w = \rho \exp(i \varphi)`, the invariant
+{lean}`F` is the orbit integrand at $`s = \rho^2` and phase $`a \varphi`. -/
 private theorem apply_weightedSliceFst_circleMap [NeZero a] {F : ℂ × ℂ → ℝ≥0∞} {ρ : ℝ}
     (hρ : 0 ≤ ρ) (φ : ℝ) :
     F (weightedSliceFst a b ε (circleMap 0 ρ φ)) = orbitIntegrand a b ε F (ρ ^ 2) (a * φ) := by
   have ha : (a : ℝ) ≠ 0 := by exact_mod_cast NeZero.ne a
   rw [orbitIntegrand, Real.sqrt_sq hρ, mul_div_cancel_left₀ _ ha]
 
-/-- On the slice over `z₂ ≠ 0`, in polar coordinates `u = σ exp(i ψ)`, the invariant `F` is the
-orbit integrand at `s = (2 ε - a σ²) / b` and phase `-b ψ`: the circle element `exp(-i ψ / a)`
-rotates the slice point over `u` onto the slice over `z₁ ≠ 0`. -/
+/-- On the slice over $`z_2 \ne 0`, in polar coordinates $`u = \sigma \exp(i \psi)`, the invariant
+{lean}`F` is the orbit integrand at $`s = (2 \varepsilon - a \sigma^2) / b` and phase $`-b \psi`:
+the circle element $`\exp(-i \psi / a)` rotates the slice point over $`u` onto the slice over
+$`z_1 \ne 0`. -/
 private theorem apply_weightedSliceSnd_circleMap [NeZero a] [NeZero b] {F : ℂ × ℂ → ℝ≥0∞}
     (hF : ∀ u, ∀ z ∈ weightedEllipsoid a b ε, F (weightedRotation a b u z) = F z) {σ : ℝ}
     (hσ : 0 ≤ σ) (hσa : a * σ ^ 2 ≤ 2 * ε) (ψ : ℝ) :
@@ -196,11 +211,11 @@ private theorem apply_weightedSliceSnd_circleMap [NeZero a] [NeZero b] {F : ℂ 
 private def orbitPhaseIntegral (F : ℂ × ℂ → ℝ≥0∞) (s : ℝ) : ℝ≥0∞ :=
   ∫⁻ θ in Ioc 0 (2 * π), orbitIntegrand a b ε F s θ
 
-/-- **A slice disc in polar coordinates.** Let `G` be a measurable function on the disc
-`c |w|² < 2 ε` that, in polar coordinates `w = ρ exp(i φ)`, is the orbit integrand of an invariant
-`F` at a radius-dependent level `s ρ` and phase `n φ` for a nonzero integer `n`. Then the integral
-of `G` over the disc is the integral against `ρ dρ` of the phase integrals of the orbit integrand
-at `s ρ`. -/
+/-- *A slice disc in polar coordinates.* Let {lean}`G` be a measurable function on the disc
+$`c |w|^2 < 2 \varepsilon` that, in polar coordinates $`w = \rho \exp(i \varphi)`, is the orbit
+integrand of an invariant {lean}`F` at a radius-dependent level $`s \rho` and phase $`n \varphi` for
+a nonzero integer {lean}`n`. Then the integral of {lean}`G` over the disc is the integral against
+$`\rho \, d\rho` of the phase integrals of the orbit integrand at $`s \rho`. -/
 private theorem setLIntegral_weightedSliceDisc_eq [NeZero a] (hab : a.Coprime b)
     {F : ℂ × ℂ → ℝ≥0∞} (hFm : Measurable F)
     (hF : ∀ u, ∀ z ∈ weightedEllipsoid a b ε, F (weightedRotation a b u z) = F z)
@@ -237,9 +252,9 @@ private theorem setLIntegral_weightedSliceDisc_eq [NeZero a] (hab : a.Coprime b)
   · rw [indicator_of_notMem (show ρ ∉ Iio _ from hρR)]
     simp_rw [g, indicator_of_notMem (mt (hmem _).1 hρR), lintegral_zero, mul_zero]
 
-/-- **The slice over `z₁ ≠ 0` in polar coordinates.** For an invariant `F`, the integral of `F`
-over the slice is the integral against `ρ dρ` of the phase integrals of the orbit integrand at
-`s = ρ²`. -/
+/-- *The slice over $`z_1 \ne 0` in polar coordinates.* For an invariant {lean}`F`, the integral of
+{lean}`F` over the slice is the integral against $`\rho \, d\rho` of the phase integrals of the
+orbit integrand at $`s = \rho^2`. -/
 private theorem setLIntegral_weightedSliceFst_eq [NeZero a] [NeZero b] (hab : a.Coprime b)
     {F : ℂ × ℂ → ℝ≥0∞} (hFm : Measurable F)
     (hF : ∀ u, ∀ z ∈ weightedEllipsoid a b ε, F (weightedRotation a b u z) = F z) :
@@ -250,9 +265,9 @@ private theorem setLIntegral_weightedSliceFst_eq [NeZero a] [NeZero b] (hab : a.
     (Int.natCast_ne_zero.2 (NeZero.ne a)) (fun ρ _ hρb ↦ ⟨sq_nonneg ρ, hρb.le⟩)
     fun ρ hρ _ φ ↦ by rw [Int.cast_natCast]; exact apply_weightedSliceFst_circleMap hρ.le φ
 
-/-- **The slice over `z₂ ≠ 0` in polar coordinates.** For an invariant `F`, the integral of `F`
-over the slice is the integral against `σ dσ` of the phase integrals of the orbit integrand at
-`s = (2 ε - a σ²) / b`. -/
+/-- *The slice over $`z_2 \ne 0` in polar coordinates.* For an invariant {lean}`F`, the integral of
+{lean}`F` over the slice is the integral against $`\sigma \, d\sigma` of the phase integrals of the
+orbit integrand at $`s = (2 \varepsilon - a \sigma^2) / b`. -/
 private theorem setLIntegral_weightedSliceSnd_eq [NeZero a] [NeZero b] (hab : a.Coprime b)
     {F : ℂ × ℂ → ℝ≥0∞} (hFm : Measurable F)
     (hF : ∀ u, ∀ z ∈ weightedEllipsoid a b ε, F (weightedRotation a b u z) = F z) :
@@ -269,9 +284,9 @@ private theorem setLIntegral_weightedSliceSnd_eq [NeZero a] [NeZero b] (hab : a.
   exact apply_weightedSliceSnd_circleMap hF hσ.le hσa.le ψ
 
 /-- The two slices give the same weighted integral of an invariant function, for coprime weights,
-computed in the invariant coordinates `(s, θ)`;
-`inv_mul_setLIntegral_weightedSliceFst_eq_inv_mul_setLIntegral_weightedSliceSnd` holds for all
-positive weights. -/
+computed in the invariant coordinates $`(s, \theta)`;
+{forward}`inv_mul_setLIntegral_weightedSliceFst_eq_inv_mul_setLIntegral_weightedSliceSnd` holds for
+all positive weights. -/
 private theorem inv_mul_setLIntegral_weightedSliceFst_eq_of_coprime [NeZero a]
     [NeZero b] (hab : a.Coprime b) {F : ℂ × ℂ → ℝ≥0∞} (hFm : Measurable F)
     (hF : ∀ u, ∀ z ∈ weightedEllipsoid a b ε, F (weightedRotation a b u z) = F z) :
@@ -295,14 +310,16 @@ private theorem inv_mul_setLIntegral_weightedSliceFst_eq_of_coprime [NeZero a]
 
 /-! ### The weighted area measure of the orbit space -/
 
-/-- The slice chart over `z₁ ≠ 0` is measurable for the quotient σ-algebra of the orbit space. -/
+/-- The slice chart over $`z_1 \ne 0` is measurable for the quotient σ-algebra of the orbit space.
+-/
 theorem measurable_weightedSliceChartFst [NeZero a] :
     Measurable (weightedSliceChartFst a b ε) := by
   rw [show weightedSliceChartFst a b ε = _ from funext weightedSliceChartFst_apply]
   exact measurable_quotient_mk''.comp
     ((continuous_weightedSliceFst.measurable.comp measurable_subtypeVal).subtype_mk)
 
-/-- The slice chart over `z₂ ≠ 0` is measurable for the quotient σ-algebra of the orbit space. -/
+/-- The slice chart over $`z_2 \ne 0` is measurable for the quotient σ-algebra of the orbit space.
+-/
 theorem measurable_weightedSliceChartSnd [NeZero b] :
     Measurable (weightedSliceChartSnd a b ε) := by
   rw [show weightedSliceChartSnd a b ε = _ from funext weightedSliceChartSnd_apply]
@@ -311,8 +328,8 @@ theorem measurable_weightedSliceChartSnd [NeZero b] :
 
 open scoped Classical in
 variable (a b ε) in
-/-- A function on the orbit space, read as a rotation-invariant function on `ℂ²` vanishing off the
-ellipsoid. -/
+/-- A function on the orbit space, read as a rotation-invariant function on $`\mathbb{C}^2`
+vanishing off the ellipsoid. -/
 private def orbitExtend (g : MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) → ℝ≥0∞)
     (z : ℂ × ℂ) : ℝ≥0∞ :=
   if h : z ∈ weightedEllipsoid a b ε then g (Quotient.mk _ ⟨z, h⟩) else 0
@@ -350,9 +367,10 @@ private theorem orbitExtend_weightedSliceSnd [NeZero b]
     (mem_weightedSliceDisc.1 u.property).le
   simp only [orbitExtend, hu, dite_true, weightedSliceChartSnd_apply]
 
-/-- The change of slice charts for coprime weights, computed in the invariant coordinates `(s, θ)`;
-`inv_mul_lintegral_weightedSliceChartFst_eq_inv_mul_lintegral_weightedSliceChartSnd` drops the
-coprimality through a common weight factor. -/
+/-- The change of slice charts for coprime weights, computed in the invariant coordinates
+$`(s, \theta)`;
+{forward}`inv_mul_lintegral_weightedSliceChartFst_eq_inv_mul_lintegral_weightedSliceChartSnd` drops
+the coprimality through a common weight factor. -/
 private theorem inv_mul_lintegral_weightedSliceChartFst_eq_of_coprime
     [NeZero a] [NeZero b] (hab : a.Coprime b)
     {g : MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) → ℝ≥0∞} (hg : Measurable g) :
@@ -374,27 +392,28 @@ private theorem inv_mul_lintegral_weightedSliceChartFst_eq_of_coprime
     (measurable_orbitExtend hg) fun u _ hz ↦ orbitExtend_weightedRotation g u hz
 
 variable (a b ε) in
-/-- The **weighted area measure** of the orbit space `E / S¹` of the ellipsoid
-`E : a |z₁|² + b |z₂|² = 2 ε`: the area measure of the slice chart over `z₁ ≠ 0`, the Lebesgue
-measure of the disc `b |w|² < 2 ε` on which the standard symplectic form of `ℂ²` restricts to the
-area form, pushed forward to `E / S¹` and divided by the order `a` of the residual group `ℤ / a`
-of the chart. This is the inverse-stabilizer weighting of orbifold integration in this chart,
-which covers `E / S¹` up to the single orbit `z₁ = 0`. When the weights have a common factor, the
-residual group contains the ineffective generic stabilizer, and the measure keeps its order: it is
-the full-isotropy measure. For all positive weights the slice chart over `z₂ ≠ 0`, divided by `b`,
-gives the same measure (`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd`),
-and its total mass is `2 π ε / (a b)` (`TauCeti.Toric.weightedReducedMeasure_univ`). -/
+/-- The *weighted area measure* of the orbit space $`E / S^1` of the ellipsoid
+$`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`: the area measure of the slice chart over $`z_1 \ne 0`,
+the Lebesgue measure of the disc $`b |w|^2 < 2 \varepsilon` on which the standard symplectic form of
+$`\mathbb{C}^2` restricts to the area form, pushed forward to $`E / S^1` and divided by the order
+{lean}`a` of the residual group $`\mathbb{Z} / a` of the chart. This is the inverse-stabilizer
+weighting of orbifold integration in this chart, which covers $`E / S^1` up to the single orbit
+$`z_1 = 0`. When the weights have a common factor, the residual group contains the ineffective
+generic stabilizer, and the measure keeps its order: it is the full-isotropy measure. For all
+positive weights the slice chart over $`z_2 \ne 0`, divided by {lean}`b`, gives the same measure
+({forward}`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd`), and its total
+mass is $`2 \pi \varepsilon / (a b)` ({forward}`TauCeti.Toric.weightedReducedMeasure_univ`). -/
 def weightedReducedMeasure [NeZero a] :
     Measure (MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε)) :=
   (a : ℝ≥0∞)⁻¹ • (volume.comap ((↑) : weightedSliceDisc b ε → ℂ)).map (weightedSliceChartFst a b ε)
 
-/-- The defining formula of the weighted area measure, through the slice chart over `z₁ ≠ 0`. -/
+/-- The defining formula of the weighted area measure, through the slice chart over $`z_1 \ne 0`. -/
 theorem weightedReducedMeasure_def [NeZero a] :
     weightedReducedMeasure a b ε =
       (a : ℝ≥0∞)⁻¹ • (volume.comap Subtype.val).map (weightedSliceChartFst a b ε) := by
   rw [weightedReducedMeasure]
 
-/-- Integration against the weighted area measure, in the slice chart over `z₁ ≠ 0`. -/
+/-- Integration against the weighted area measure, in the slice chart over $`z_1 \ne 0`. -/
 theorem lintegral_weightedReducedMeasure [NeZero a]
     {g : MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ x, g x ∂weightedReducedMeasure a b ε =
@@ -402,7 +421,7 @@ theorem lintegral_weightedReducedMeasure [NeZero a]
   rw [weightedReducedMeasure_def, lintegral_smul_measure, smul_eq_mul,
     lintegral_map hg measurable_weightedSliceChartFst]
 
-/-- The weighted area of a measurable set of orbits, in the slice chart over `z₁ ≠ 0`. -/
+/-- The weighted area of a measurable set of orbits, in the slice chart over $`z_1 \ne 0`. -/
 theorem weightedReducedMeasure_apply [NeZero a]
     {S : Set (MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε))}
     (hS : MeasurableSet S) :
@@ -412,8 +431,8 @@ theorem weightedReducedMeasure_apply [NeZero a]
     smul_eq_mul]
 
 /-- Chart independence for coprime weights;
-`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd` holds for all positive
-weights. -/
+{forward}`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd` holds for all
+positive weights. -/
 private theorem weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd_of_coprime [NeZero a]
     [NeZero b] (hab : a.Coprime b) :
     weightedReducedMeasure a b ε =
@@ -425,9 +444,10 @@ private theorem weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd_of_copr
     lintegral_smul_measure, smul_eq_mul,
     lintegral_map (measurable_one.indicator hS) measurable_weightedSliceChartSnd]
 
-/-- **The weighted area of the orbit space** `E / S¹` of the ellipsoid
-`E : a |z₁|² + b |z₂|² = 2 ε` is `2 π ε / (a b)`: the area `π (2 ε / b)` of the slice disc over
-`z₁ ≠ 0`, divided by the order `a` of its residual group. For `ε ≤ 0` both sides vanish. -/
+/-- *The weighted area of the orbit space* $`E / S^1` of the ellipsoid
+$`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon` is $`2 \pi \varepsilon / (a b)`: the area
+$`\pi (2 \varepsilon / b)` of the slice disc over $`z_1 \ne 0`, divided by the order {lean}`a` of
+its residual group. For $`\varepsilon \le 0` both sides vanish. -/
 theorem weightedReducedMeasure_univ [NeZero a] [NeZero b] :
     weightedReducedMeasure a b ε univ = ENNReal.ofReal (2 * π * ε / (a * b)) := by
   have ha : (0 : ℝ) < a := by exact_mod_cast NeZero.pos a
@@ -453,8 +473,8 @@ theorem weightedReducedMeasure_univ [NeZero a] [NeZero b] :
       ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (Real.sqrt_nonneg _),
       ENNReal.ofReal_natCast, ENNReal.ofReal_coe_nnreal]
 
-/-- The weighted area measure is finite: its total mass is `2 π ε / (a b)`
-(`TauCeti.Toric.weightedReducedMeasure_univ`). -/
+/-- The weighted area measure is finite: its total mass is $`2 \pi \varepsilon / (a b)`
+({name}`TauCeti.Toric.weightedReducedMeasure_univ`). -/
 instance isFiniteMeasure_weightedReducedMeasure [NeZero a] [NeZero b] :
     IsFiniteMeasure (weightedReducedMeasure a b ε) :=
   ⟨by rw [weightedReducedMeasure_univ]; exact ENNReal.ofReal_lt_top⟩
@@ -465,8 +485,8 @@ section CommonFactor
 
 variable {k a' b' : ℕ} {ε' : ℝ}
 
-/-- The homeomorphism `TauCeti.Toric.commonFactorOrbitHomeomorph` of orbit spaces, the identity on
-points, is measurable for the quotient σ-algebras. -/
+/-- The homeomorphism {name}`TauCeti.Toric.commonFactorOrbitHomeomorph` of orbit spaces, the
+identity on points, is measurable for the quotient σ-algebras. -/
 theorem measurable_commonFactorOrbitHomeomorph (hk : k ≠ 0) (ha : a = k * a') (hb : b = k * b')
     (hε : ε = k * ε') : Measurable (commonFactorOrbitHomeomorph hk ha hb hε) := by
   have hE := weightedEllipsoid_eq_of_eq_mul hk ha hb hε
@@ -477,7 +497,7 @@ theorem measurable_commonFactorOrbitHomeomorph (hk : k ≠ 0) (ha : a = k * a') 
     funext fun z ↦ commonFactorOrbitHomeomorph_mk hk ha hb hε z _]
   exact measurable_quotient_mk''.comp measurable_subtypeVal.subtype_mk
 
-/-- The inverse of `TauCeti.Toric.commonFactorOrbitHomeomorph` is measurable for the quotient
+/-- The inverse of {name}`TauCeti.Toric.commonFactorOrbitHomeomorph` is measurable for the quotient
 σ-algebras. -/
 theorem measurable_commonFactorOrbitHomeomorph_symm (hk : k ≠ 0) (ha : a = k * a')
     (hb : b = k * b') (hε : ε = k * ε') :
@@ -492,8 +512,8 @@ theorem measurable_commonFactorOrbitHomeomorph_symm (hk : k ≠ 0) (ha : a = k *
         z.property).symm]
   exact measurable_quotient_mk''.comp measurable_subtypeVal.subtype_mk
 
-/-- The homeomorphism `TauCeti.Toric.commonFactorOrbitHomeomorph` of orbit spaces, as a measurable
-equivalence for the quotient σ-algebras. -/
+/-- The homeomorphism {name}`TauCeti.Toric.commonFactorOrbitHomeomorph` of orbit spaces, as a
+measurable equivalence for the quotient σ-algebras. -/
 private def commonFactorOrbitMeasurableEquiv (hk : k ≠ 0) (ha : a = k * a') (hb : b = k * b')
     (hε : ε = k * ε') :
     MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) ≃ᵐ
@@ -516,9 +536,9 @@ private theorem comap_val_preimage_eq_of_eq {α X : Type*} [MeasureSpace α] {U 
   subst hUV
   rw [show f = f' from funext fun w ↦ hf w w.property]
 
-/-- The homeomorphism of orbit spaces carries the slice chart over `z₁ ≠ 0` for the weights
-`(k a, k b)` at the level `k ε` to the slice chart for `(a, b)` at the level `ε`, on the same
-disc. -/
+/-- The homeomorphism of orbit spaces carries the slice chart over $`z_1 \ne 0` for the weights
+$`(k a, k b)` at the level $`k \varepsilon` to the slice chart for $`(a, b)` at the level {lean}`ε`,
+on the same disc. -/
 private theorem commonFactorOrbitHomeomorph_weightedSliceChartFst [NeZero a] [NeZero (k * a)]
     (hk : k ≠ 0) (w : weightedSliceDisc (k * b) (k * ε)) (hw : (w : ℂ) ∈ weightedSliceDisc b ε) :
     commonFactorOrbitHomeomorph hk rfl rfl rfl (weightedSliceChartFst (k * a) (k * b) (k * ε) w) =
@@ -530,9 +550,9 @@ private theorem commonFactorOrbitHomeomorph_weightedSliceChartFst [NeZero a] [Ne
     commonFactorOrbitHomeomorph_mk hk rfl rfl rfl _ hmem]
   exact congrArg (Quotient.mk _) (Subtype.ext (congrFun (weightedSliceFst_mul_mul_mul hk) w))
 
-/-- The homeomorphism of orbit spaces carries the slice chart over `z₂ ≠ 0` for the weights
-`(k a, k b)` at the level `k ε` to the slice chart for `(a, b)` at the level `ε`, on the same
-disc. -/
+/-- The homeomorphism of orbit spaces carries the slice chart over $`z_2 \ne 0` for the weights
+$`(k a, k b)` at the level $`k \varepsilon` to the slice chart for $`(a, b)` at the level {lean}`ε`,
+on the same disc. -/
 private theorem commonFactorOrbitHomeomorph_weightedSliceChartSnd [NeZero b] [NeZero (k * b)]
     (hk : k ≠ 0) (u : weightedSliceDisc (k * a) (k * ε)) (hu : (u : ℂ) ∈ weightedSliceDisc a ε) :
     commonFactorOrbitHomeomorph hk rfl rfl rfl (weightedSliceChartSnd (k * a) (k * b) (k * ε) u) =
@@ -544,9 +564,10 @@ private theorem commonFactorOrbitHomeomorph_weightedSliceChartSnd [NeZero b] [Ne
     commonFactorOrbitHomeomorph_mk hk rfl rfl rfl _ hmem]
   exact congrArg (Quotient.mk _) (Subtype.ext (congrFun (weightedSliceSnd_mul_mul_mul hk) u))
 
-/-- The area of the set of points of the slice disc whose slice chart over `z₁ ≠ 0` for
-`(k a, k b, k ε)` lands in the preimage of `S` is the area of the set of points whose slice
-chart for `(a, b, ε)` lands in `S`: the two charts agree on the common disc. -/
+/-- The area of the set of points of the slice disc whose slice chart over $`z_1 \ne 0` for
+$`(k a, k b, k \varepsilon)` lands in the preimage of {lean}`S` is the area of the set of points
+whose slice chart for $`(a, b, \varepsilon)` lands in {lean}`S`: the two charts agree on the common
+disc. -/
 private theorem comap_val_preimage_weightedSliceChartFst_commonFactorOrbitHomeomorph [NeZero a]
     [NeZero (k * a)] (hk : k ≠ 0)
     (S : Set (MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε))) :
@@ -556,9 +577,10 @@ private theorem comap_val_preimage_weightedSliceChartFst_commonFactorOrbitHomeom
   comap_val_preimage_eq_of_eq (congrArg SetLike.coe (weightedSliceDisc_mul_mul hk))
     (commonFactorOrbitHomeomorph_weightedSliceChartFst hk) S
 
-/-- The area of the set of points of the slice disc whose slice chart over `z₂ ≠ 0` for
-`(k a, k b, k ε)` lands in the preimage of `S` is the area of the set of points whose slice
-chart for `(a, b, ε)` lands in `S`: the two charts agree on the common disc. -/
+/-- The area of the set of points of the slice disc whose slice chart over $`z_2 \ne 0` for
+$`(k a, k b, k \varepsilon)` lands in the preimage of {lean}`S` is the area of the set of points
+whose slice chart for $`(a, b, \varepsilon)` lands in {lean}`S`: the two charts agree on the common
+disc. -/
 private theorem comap_val_preimage_weightedSliceChartSnd_commonFactorOrbitHomeomorph [NeZero b]
     [NeZero (k * b)] (hk : k ≠ 0)
     (S : Set (MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε))) :
@@ -568,15 +590,16 @@ private theorem comap_val_preimage_weightedSliceChartSnd_commonFactorOrbitHomeom
   comap_val_preimage_eq_of_eq (congrArg SetLike.coe (weightedSliceDisc_mul_mul hk))
     (commonFactorOrbitHomeomorph_weightedSliceChartSnd hk) S
 
-/-- **The full-isotropy area of an ineffective weighted quotient.** Let `k ≠ 0`, `a = k a'`,
-`b = k b'` and `ε = k ε'`. The ellipsoids `E(a, b, ε)` and `E(a', b', ε')` are the same subset of
-`ℂ²`, with the same circle orbits, and `TauCeti.Toric.commonFactorOrbitHomeomorph` identifies their
-orbit spaces by the identity on points. It carries the weighted area measure of the weights
-`(a, b)`, which weights every orbit by the inverse order of its full stabilizer, including the
-ineffective `k`-th roots of unity, to `1 / k` times the weighted area measure of the weights
-`(a', b')`. For `(a', b') = (1, 1)` at the level `ε' = c / k` this compares the area `2 π c / k` of
-the effective quotient with the full-isotropy area `2 π c / k²` of the action with weights `(k, k)`
-at the level `c` (`TauCeti.Toric.weightedReducedMeasure_univ`). -/
+/-- *The full-isotropy area of an ineffective weighted quotient.* Let $`k \ne 0`, $`a = k a'`,
+$`b = k b'` and $`\varepsilon = k \varepsilon'`. The ellipsoids $`E(a, b, \varepsilon)` and
+$`E(a', b', \varepsilon')` are the same subset of $`\mathbb{C}^2`, with the same circle orbits, and
+{name}`TauCeti.Toric.commonFactorOrbitHomeomorph` identifies their orbit spaces by the identity on
+points. It carries the weighted area measure of the weights $`(a, b)`, which weights every orbit by
+the inverse order of its full stabilizer, including the ineffective {lean}`k`-th roots of unity, to
+$`1 / k` times the weighted area measure of the weights $`(a', b')`. For $`(a', b') = (1, 1)` at the
+level $`\varepsilon' = c / k` this compares the area $`2 \pi c / k` of the effective quotient with
+the full-isotropy area $`2 \pi c / k^2` of the action with weights $`(k, k)` at the level $`c`
+({name}`TauCeti.Toric.weightedReducedMeasure_univ`). -/
 theorem map_commonFactorOrbitHomeomorph_weightedReducedMeasure [NeZero a] [NeZero a'] (hk : k ≠ 0)
     (ha : a = k * a') (hb : b = k * b') (hε : ε = k * ε') :
     (weightedReducedMeasure a b ε).map (commonFactorOrbitHomeomorph hk ha hb hε) =
@@ -590,12 +613,13 @@ theorem map_commonFactorOrbitHomeomorph_weightedReducedMeasure [NeZero a] [NeZer
     ENNReal.mul_inv (Or.inr (ENNReal.natCast_ne_top _)) (Or.inl (ENNReal.natCast_ne_top _))]
   ring
 
-/-- **`∫_effective = k ∫_full`.** With `k ≠ 0`, `a = k a'`, `b = k b'` and `ε = k ε'`, the integral
-of a function over the orbit space of `E(a', b', ε')` against the weighted area measure
-of the weights `(a', b')` is `k` times the integral of the same function, read through the identity
-on points `TauCeti.Toric.commonFactorOrbitHomeomorph`, against the full-isotropy weighted area
-measure of the weights `(a, b)`. When `a'` and `b'` are coprime, the first measure is the area of
-the effective quotient. -/
+/-- *$`\int_{\text{effective}} = k \int_{\text{full}}`.* With $`k \ne 0`, $`a = k a'`, $`b = k b'`
+and $`\varepsilon = k \varepsilon'`, the integral of a function over the orbit space of
+$`E(a', b', \varepsilon')` against the weighted area measure of the weights $`(a', b')` is {lean}`k`
+times the integral of the same function, read through the identity on points
+{name}`TauCeti.Toric.commonFactorOrbitHomeomorph`, against the full-isotropy weighted area measure
+of the weights $`(a, b)`. When {lean}`a'` and {lean}`b'` are coprime, the first measure is the area
+of the effective quotient. -/
 theorem lintegral_weightedReducedMeasure_eq_mul_lintegral_commonFactorOrbitHomeomorph [NeZero a]
     [NeZero a'] (hk : k ≠ 0) (ha : a = k * a') (hb : b = k * b') (hε : ε = k * ε')
     (g : MulAction.orbitRel.Quotient Circle (weightedEllipsoid a' b' ε') → ℝ≥0∞) :
@@ -608,8 +632,8 @@ theorem lintegral_weightedReducedMeasure_eq_mul_lintegral_commonFactorOrbitHomeo
     smul_eq_mul, ← mul_assoc, ENNReal.mul_inv_cancel (Nat.cast_ne_zero.2 hk)
       (ENNReal.natCast_ne_top k), one_mul]
 
-/-- The area measure of the slice chart over `z₂ ≠ 0`, divided by `b`, behaves like the weighted
-area measure under a common factor of the weights. -/
+/-- The area measure of the slice chart over $`z_2 \ne 0`, divided by {lean}`b`, behaves like the
+weighted area measure under a common factor of the weights. -/
 private theorem map_commonFactorOrbitHomeomorph_smul_map_weightedSliceChartSnd [NeZero b]
     [NeZero b'] (hk : k ≠ 0) (ha : a = k * a') (hb : b = k * b') (hε : ε = k * ε') :
     ((b : ℝ≥0∞)⁻¹ • (volume.comap Subtype.val).map (weightedSliceChartSnd a b ε)).map
@@ -631,11 +655,11 @@ end CommonFactor
 
 /-! ### Chart independence -/
 
-/-- **The weighted area measure does not depend on the slice chart.** For all positive weights,
-it is also the area measure of the slice chart over `z₂ ≠ 0`, divided by the order `b` of its
-residual group `ℤ / b`. For weights with greatest common divisor `g`, both measures are carried by
-`TauCeti.Toric.commonFactorOrbitHomeomorph` to `1 / g` times the corresponding measures of the
-coprime weights `(a / g, b / g)`, where they agree. -/
+/-- *The weighted area measure does not depend on the slice chart.* For all positive weights, it is
+also the area measure of the slice chart over $`z_2 \ne 0`, divided by the order {lean}`b` of its
+residual group $`\mathbb{Z} / b`. For weights with greatest common divisor $`g`, both measures are
+carried by {name}`TauCeti.Toric.commonFactorOrbitHomeomorph` to $`1 / g` times the corresponding
+measures of the coprime weights $`(a / g, b / g)`, where they agree. -/
 theorem weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd [NeZero a] [NeZero b] :
     weightedReducedMeasure a b ε =
       (b : ℝ≥0∞)⁻¹ • (volume.comap Subtype.val).map (weightedSliceChartSnd a b ε) := by
@@ -653,12 +677,13 @@ theorem weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd [NeZero a] [NeZ
     weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd_of_coprime
       (Nat.coprime_div_gcd_div_gcd hg)]
 
-/-- **The change of slice charts preserves the weighted integral.** For a measurable function `g`
-on the orbit space `E / S¹` of the ellipsoid `E : a |z₁|² + b |z₂|² = 2 ε`, with positive weights,
-the integral of `g` over the slice chart over `z₁ ≠ 0`, weighted by the inverse order `1 / a` of its
-residual group `ℤ / a`, equals the integral of `g` over the slice chart over `z₂ ≠ 0`, weighted by
-`1 / b`. Both discs carry Lebesgue measure, the area measure of the restriction of
-`dx₁ ∧ dy₁ + dx₂ ∧ dy₂` to each slice. -/
+/-- *The change of slice charts preserves the weighted integral.* For a measurable function
+{lean}`g` on the orbit space $`E / S^1` of the ellipsoid
+$`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`, with positive weights, the integral of {lean}`g` over
+the slice chart over $`z_1 \ne 0`, weighted by the inverse order $`1 / a` of its residual group
+$`\mathbb{Z} / a`, equals the integral of {lean}`g` over the slice chart over $`z_2 \ne 0`, weighted
+by $`1 / b`. Both discs carry Lebesgue measure, the area measure of the restriction of
+$`dx_1 \land dy_1 + dx_2 \land dy_2` to each slice. -/
 theorem inv_mul_lintegral_weightedSliceChartFst_eq_inv_mul_lintegral_weightedSliceChartSnd
     [NeZero a] [NeZero b]
     {g : MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) → ℝ≥0∞} (hg : Measurable g) :
@@ -668,11 +693,12 @@ theorem inv_mul_lintegral_weightedSliceChartFst_eq_inv_mul_lintegral_weightedSli
     weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd, lintegral_smul_measure, smul_eq_mul,
     lintegral_map hg measurable_weightedSliceChartSnd]
 
-/-- **The two slices give the same weighted integral.** Let `F` be a measurable function on `ℂ²`
-invariant under the weighted rotations along the ellipsoid `a |z₁|² + b |z₂|² = 2 ε`, with positive
-weights. Its integral over the slice over `z₁ ≠ 0`, weighted by the inverse order `1 / a` of the
-residual group of that slice, equals its integral over the slice over `z₂ ≠ 0`, weighted by
-`1 / b`. The function `F` descends to the orbit space, where the charts agree. -/
+/-- *The two slices give the same weighted integral.* Let {lean}`F` be a measurable function on
+$`\mathbb{C}^2` invariant under the weighted rotations along the ellipsoid
+$`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`, with positive weights. Its integral over the slice over
+$`z_1 \ne 0`, weighted by the inverse order $`1 / a` of the residual group of that slice, equals its
+integral over the slice over $`z_2 \ne 0`, weighted by $`1 / b`. The function {lean}`F` descends to
+the orbit space, where the charts agree. -/
 theorem inv_mul_setLIntegral_weightedSliceFst_eq_inv_mul_setLIntegral_weightedSliceSnd [NeZero a]
     [NeZero b] {F : ℂ × ℂ → ℝ≥0∞} (hFm : Measurable F)
     (hF : ∀ u, ∀ z ∈ weightedEllipsoid a b ε, F (weightedRotation a b u z) = F z) :
@@ -689,7 +715,7 @@ theorem inv_mul_setLIntegral_weightedSliceFst_eq_inv_mul_setLIntegral_weightedSl
   simp only [weightedSliceChartFst_apply, weightedSliceChartSnd_apply] at h
   exact h
 
-/-- Integration against the weighted area measure, in the slice chart over `z₂ ≠ 0`. -/
+/-- Integration against the weighted area measure, in the slice chart over $`z_2 \ne 0`. -/
 theorem lintegral_weightedReducedMeasure_eq_weightedSliceChartSnd [NeZero a] [NeZero b]
     {g : MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ x, g x ∂weightedReducedMeasure a b ε =
@@ -697,7 +723,7 @@ theorem lintegral_weightedReducedMeasure_eq_weightedSliceChartSnd [NeZero a] [Ne
   rw [lintegral_weightedReducedMeasure hg,
     inv_mul_lintegral_weightedSliceChartFst_eq_inv_mul_lintegral_weightedSliceChartSnd hg]
 
-/-- The weighted area of a measurable set of orbits, in the slice chart over `z₂ ≠ 0`. -/
+/-- The weighted area of a measurable set of orbits, in the slice chart over $`z_2 \ne 0`. -/
 theorem weightedReducedMeasure_apply_eq_weightedSliceChartSnd [NeZero a] [NeZero b]
     {S : Set (MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε))}
     (hS : MeasurableSet S) :
@@ -724,8 +750,8 @@ private theorem measurableSet_image_mk_setOf {p : ℂ × ℂ → Prop}
   rw [Quotient.mk''_eq_mk, hpre]
   exact (hpc.preimage continuous_subtypeVal).measurableSet
 
-/-- **The pole `z₁ = 0` is null.** The orbit of the points of the ellipsoid with `z₁ = 0`, the only
-orbit the slice chart over `z₁ ≠ 0` omits, has weighted area zero. -/
+/-- *The pole $`z_1 = 0` is null.* The orbit of the points of the ellipsoid with $`z_1 = 0`, the
+only orbit the slice chart over $`z_1 \ne 0` omits, has weighted area zero. -/
 theorem weightedReducedMeasure_image_mk_setOf_fst_eq_zero [NeZero a] :
     weightedReducedMeasure a b ε
       (Quotient.mk _ '' {z : weightedEllipsoid a b ε | (z : ℂ × ℂ).1 = 0}) = 0 := by
@@ -739,8 +765,8 @@ theorem weightedReducedMeasure_image_mk_setOf_fst_eq_zero [NeZero a] :
   rw [weightedReducedMeasure_apply (measurableSet_image_mk_setOf (fun u z ↦ by simp)
     (isClosed_eq continuous_fst continuous_const)), hpre, measure_empty, mul_zero]
 
-/-- **The pole `z₂ = 0` is null.** For positive weights, the orbit of the points of the ellipsoid
-with `z₂ = 0`, the only orbit the slice chart over `z₂ ≠ 0` omits, has weighted area zero. -/
+/-- *The pole $`z_2 = 0` is null.* For positive weights, the orbit of the points of the ellipsoid
+with $`z_2 = 0`, the only orbit the slice chart over $`z_2 \ne 0` omits, has weighted area zero. -/
 theorem weightedReducedMeasure_image_mk_setOf_snd_eq_zero [NeZero a] [NeZero b] :
     weightedReducedMeasure a b ε
       (Quotient.mk _ '' {z : weightedEllipsoid a b ε | (z : ℂ × ℂ).2 = 0}) = 0 := by

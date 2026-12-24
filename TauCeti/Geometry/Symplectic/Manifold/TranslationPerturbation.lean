@@ -11,53 +11,62 @@ import TauCeti.Geometry.Symplectic.Hamiltonian.TranslationPerturbation
 import TauCeti.Dynamics.PeriodicPts.LocalPerturbation
 import TauCeti.Data.Set.Function
 import TauCeti.Topology.OpenPartialHomeomorph.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian perturbations in a chart making periodic points nondegenerate
 
-Let `σ` be a symplectic form on a boundaryless Hausdorff manifold `M`, and `κ` a partial
-diffeomorphism from `M` to a finite-dimensional vector space `V` pulling a constant symplectic
-form `ω₀` back to `σ` on its source, such as a Darboux chart of a symplectic surface. Let `φ` be a
-self-map of `M`, `k > 0` a period, and `W` an open subset of the source of `κ` such that
+Let $`\sigma` be a symplectic form on a boundaryless Hausdorff manifold $`M`, and $`\kappa` a
+partial diffeomorphism from $`M` to a finite-dimensional vector space $`V` pulling a constant
+symplectic form $`\omega_0` back to $`\sigma` on its source, such as a Darboux chart of a symplectic
+surface. Let $`\varphi` be a self-map of $`M`, $`k > 0` a period, and $`W` an open subset of the
+source of $`\kappa` such that
 
-* `φ^[k]` is differentiable at every point of `W` and maps `W` into the source of `κ`, and
-* orbits starting in `W` leave `W` until time `k`: `φ^[j] y ∉ W` for `y ∈ W` and `0 < j < k`,
+* $`\varphi^k` is differentiable at every point of $`W` and maps $`W` into the source of $`\kappa`,
+  and
+* orbits starting in $`W` leave $`W` until time $`k`: $`\varphi^j y \notin W` for $`y \in W` and
+  $`0 < j < k`,
 
-as happens on a small ball around a point of least period `k`. This file shows that, for every
-compact `K ⊆ W` and every `ε > 0`, some element `Φ` of the compactly supported Hamiltonian group
-`Ham_c(M, σ)` (`TauCeti.SmoothForm.compactHamiltonianGroup`), supported in a compact subset of
-`W`, makes every point `x ∈ K` with `(φ ∘ Φ)^[k] x = x` a nondegenerate fixed point of
-`(φ ∘ Φ)^[k]`, and is read through `κ` as a map `ψ` of `V` within `ε` of the identity in value and
-derivative
-(`IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp`, in the
-namespace `TauCeti.SmoothTwoForm`). This is the step on one chart of Robinson's Baire argument
-for the genericity of nondegenerate periodic points of symplectic maps; on a vector space it is
-`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`.
+as happens on a small ball around a point of least period $`k`. This file shows that, for every
+compact $`K \subseteq W` and every $`\varepsilon > 0`, some element $`\Phi` of the compactly
+supported Hamiltonian group $`\operatorname{Ham}_c(M, \sigma)`
+({name}`TauCeti.SmoothForm.compactHamiltonianGroup`), supported in a compact subset of $`W`, makes
+every point $`x \in K` with $`(\varphi \circ \Phi)^k x = x` a nondegenerate fixed point of
+$`(\varphi \circ \Phi)^k`, and is read through $`\kappa` as a map $`\psi` of $`V` within
+$`\varepsilon` of the identity in value and derivative
+({forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp)}`IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp`,
+in the namespace {name}`TauCeti.SmoothTwoForm`). This is the step on one chart of Robinson's Baire
+argument for the genericity of nondegenerate periodic points of symplectic maps; on a vector space
+it is {name}`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`.
 
-**The proof.** Read through `κ`, the return map `φ^[k]` near `W` is the map
-`F = κ ∘ φ^[k] ∘ κ⁻¹` of `κ '' W`, a single map without intermediate returns. A localized
-Hamiltonian translation `ψ` of `V`, supported in `κ '' W`, makes the fixed points of `F ∘ ψ` in
-`κ '' K` nondegenerate
-(`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`), and is
-realized on `M` by an element `Φ` of `Ham_c(M, σ)` equal to `κ⁻¹ ∘ ψ ∘ κ` on the source of `κ`
-(`IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow`).
-Since `Φ` is the identity outside `W` and maps `W` to itself, and orbits from `W` leave `W`
-before time `k`, on `W` the return map is `(φ ∘ Φ)^[k] = φ^[k] ∘ Φ = κ⁻¹ ∘ (F ∘ ψ) ∘ κ`
-(`Function.iterate_comp_apply_eq_iterate_apply`), and nondegeneracy passes through the chart
-(`PartialDiffeomorph.isNondegenerateFixedPt_of_eventuallyEq_symm_comp`).
+*The proof.* Read through $`\kappa`, the return map $`\varphi^k` near $`W` is the map
+$`F = \kappa \circ \varphi^k \circ \kappa^{-1}` of $`\kappa '' W`, a single map without intermediate
+returns. A localized Hamiltonian translation $`\psi` of $`V`, supported in $`\kappa '' W`, makes the
+fixed points of $`F \circ \psi` in $`\kappa '' K` nondegenerate
+({name}`TauCeti.SymplecticForm.exists_hamiltonianFlow_isNondegenerateFixedPt_iterate`), and is
+realized on $`M` by an element $`\Phi` of $`\operatorname{Ham}_c(M, \sigma)` equal to
+$`\kappa^{-1} \circ \psi \circ \kappa` on the source of $`\kappa`
+({name (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow)}`IsSymplectic.exists_mem_compactHamiltonianGroup_eq_symm_hamiltonianFlow`).
+Since $`\Phi` is the identity outside $`W` and maps $`W` to itself, and orbits from $`W` leave $`W`
+before time $`k`, on $`W` the return map is
+$`(\varphi \circ \Phi)^k = \varphi^k \circ \Phi = \kappa^{-1} \circ (F \circ \psi) \circ \kappa`
+({name}`Function.iterate_comp_apply_eq_iterate_apply`), and nondegeneracy passes through the chart
+({name}`PartialDiffeomorph.isNondegenerateFixedPt_of_eventuallyEq_symm_comp`).
 
 ## Main results
 
-* `IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp`: a
-  compactly supported Hamiltonian diffeomorphism, `C¹`-close to the identity in the chart, makes
-  the points of period `k` in a compact subset of the chart nondegenerate.
+* {forward (full := TauCeti.SmoothTwoForm.IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp)}`IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp`:
+  a compactly supported Hamiltonian diffeomorphism, $`C^1`-close to the identity in the chart, makes
+  the points of period $`k` in a compact subset of the chart nondegenerate.
 
 ## References
 
-* R. C. Robinson, *Generic properties of conservative systems*, Amer. J. Math. 92 (1970),
+* R. C. Robinson, _Generic properties of conservative systems_, Amer. J. Math. 92 (1970),
   562–603, for the genericity of nondegenerate periodic points of conservative maps by local
   perturbations.
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 3.2 (Darboux charts) and Section 10.2 (the Hamiltonian group).
 -/
 
@@ -80,11 +89,13 @@ variable {E H M V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDim
 
 omit [FiniteDimensional ℝ E] [IsManifold I ∞ M] [I.Boundaryless] [T2Space M]
   [FiniteDimensional ℝ V] in
-/-- **The return map of a perturbation read in the chart.** Let `Φ` be a bijection of `M` that is
-the identity outside a set `S ⊆ W` and is read through `κ` as `ψ` on the source of `κ`, and let
-the orbits of `φ` starting in `W` leave `W` until time `k`, with `φ^[k]` mapping `W` into the
-source of `κ`. Then on `W` the `k`-th iterate of `φ ∘ Φ` is `κ⁻¹ ∘ F ∘ ψ ∘ κ`, for the return map
-`F = κ ∘ φ^[k] ∘ κ⁻¹` read in the chart, and `F ∘ ψ ∘ κ` takes values in the target of `κ`. -/
+/-- *The return map of a perturbation read in the chart.* Let {lean}`Φ` be a bijection of {lean}`M`
+that is the identity outside a set $`S \subseteq W` and is read through {lean}`κ` as {lean}`ψ` on
+the source of {lean}`κ`, and let the orbits of {lean}`φ` starting in {lean}`W` leave {lean}`W` until
+time {lean}`k`, with $`\varphi^k` mapping {lean}`W` into the source of {lean}`κ`. Then on {lean}`W`
+the {lean}`k`-th iterate of $`\varphi \circ \Phi` is $`\kappa^{-1} \circ F \circ \psi \circ \kappa`,
+for the return map $`F = \kappa \circ \varphi^k \circ \kappa^{-1}` read in the chart, and
+$`F \circ \psi \circ \kappa` takes values in the target of {lean}`κ`. -/
 private theorem iterate_comp_apply_eq_symm_apply {φ : M → M} {k : ℕ} (hk : 0 < k) {W S : Set M}
     (hWκ : W ⊆ κ.source) (hφκ : ∀ y ∈ W, φ^[k] y ∈ κ.source)
     (hret : ∀ y ∈ W, ∀ j, 0 < j → j < k → φ^[j] y ∉ W) {Φ : M → M} (hΦi : Injective Φ)
@@ -98,16 +109,18 @@ private theorem iterate_comp_apply_eq_symm_apply {φ : M → M} {k : ℕ} (hk : 
     hΦS _ fun h ↦ hret _ (hΦW hy) j hj hjk (hSW h), ← hΦκ y (hWκ hy)]
   exact ⟨κ.map_source (hφκ _ (hΦW hy)), (κ.left_inv (hφκ _ (hΦW hy))).symm⟩
 
-/-- **Hamiltonian perturbations in a chart make the points of period `k` nondegenerate.** Let `σ`
-be a symplectic form on a boundaryless Hausdorff manifold `M` and `κ` a partial diffeomorphism
-to a finite-dimensional vector space `V` pulling a constant symplectic form `ω₀` back to `σ` on
-its source, such as a Darboux chart. Let `K` be a compact subset of an open set `W` inside the
-source of `κ`, `k > 0`, and `φ : M → M` a map such that `φ^[k]` is differentiable at the points
-of `W` and maps them into the source of `κ`, and whose orbits starting in `W` leave `W` until time
-`k`. Then for every `ε > 0` some `Φ ∈ Ham_c(M, σ)`, the identity outside a compact subset of `W`,
-is read through `κ` as a map `ψ` of `V` moving no point by more than `ε` and with derivative
-within `ε` of the identity, and makes every point `x ∈ K` with `(φ ∘ Φ)^[k] x = x` a nondegenerate
-fixed point of `(φ ∘ Φ)^[k]`. -/
+/-- *Hamiltonian perturbations in a chart make the points of period {lean}`k` nondegenerate.* Let
+{lean}`σ` be a symplectic form on a boundaryless Hausdorff manifold {lean}`M` and {lean}`κ` a
+partial diffeomorphism to a finite-dimensional vector space {lean}`V` pulling a constant symplectic
+form {lean}`ω₀` back to {lean}`σ` on its source, such as a Darboux chart. Let {lean}`K` be a compact
+subset of an open set {lean}`W` inside the source of {lean}`κ`, $`k > 0`, and $`\varphi : M \to M` a
+map such that $`\varphi^k` is differentiable at the points of {lean}`W` and maps them into the
+source of {lean}`κ`, and whose orbits starting in {lean}`W` leave {lean}`W` until time {lean}`k`.
+Then for every $`\varepsilon > 0` some $`\Phi \in \operatorname{Ham}_c(M, \sigma)`, the identity
+outside a compact subset of {lean}`W`, is read through {lean}`κ` as a map $`\psi` of {lean}`V`
+moving no point by more than {lean}`ε` and with derivative within {lean}`ε` of the identity, and
+makes every point $`x \in K` with $`(\varphi \circ \Phi)^k x = x` a nondegenerate fixed point of
+$`(\varphi \circ \Phi)^k`. -/
 theorem IsSymplectic.exists_mem_compactHamiltonianGroup_isNondegenerateFixedPt_iterate_comp
     (hσ : σ.IsSymplectic)
     (hκσ : ∀ y ∈ κ.source, ∀ v w : TangentSpace I y,

@@ -8,77 +8,93 @@ module
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 public import TauCeti.Geometry.Symplectic.Manifold.Descent
 public import TauCeti.Geometry.Toric.Delzant.Quotient.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic form of the Delzant quotient
 
-Let `i : N →+ V` be an integral lattice and `(u, c)` the facet presentation of a Delzant polytope
-`Δ` with `d` facets in a space `V` of dimension `n`. Delzant's construction realizes `Δ` as the
-moment polytope of the symplectic reduction `M_Δ = Z / N_Δ` of `ℂ^ι`: `Z` is the zero level of the
-moment map `z ↦ μ(z)|_𝔫` of the kernel torus `N_Δ ⊆ (ℝ / 2πℤ)^ι`, whose Lie algebra is
-`𝔫 = ker β_ℝ`. `TauCeti.Geometry.Toric.Delzant.Quotient.Manifold` makes `M_Δ` a smooth manifold
-for which the projection `Z → M_Δ` is a submersion. This file puts the reduced symplectic form on
-it: the restriction `i^* ω` to `Z` of the standard symplectic form `ω = Σ dq_j ∧ dp_j` of `ℂ^ι`
-descends to a symplectic form `ω_Δ` on `M_Δ`
-(`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`,
-`TauCeti.Toric.IsDelzant.isSymplectic_delzantQuotientSymplecticForm`), the unique two-form with
-`π^* ω_Δ = i^* ω` (`TauCeti.Toric.IsDelzant.eq_delzantQuotientSymplecticForm_iff`). This is the
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice and $`(u, c)` the
+facet presentation of a Delzant polytope $`\Delta` with $`d` facets in a space $`V` of dimension
+$`n`. Delzant's construction realizes $`\Delta` as the moment polytope of the symplectic reduction
+$`M_{\Delta} = Z / N_{\Delta}` of $`\mathbb{C}^{\iota}`: $`Z` is the zero level of the moment map
+$`z \mapsto \mu(z)|_{\mathfrak{n}}` of the kernel torus
+$`N_{\Delta} \subseteq (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, whose Lie algebra is
+$`\mathfrak{n} = \ker \beta_{\mathbb{R}}`.
+{module}`TauCeti.Geometry.Toric.Delzant.Quotient.Manifold` makes $`M_{\Delta}` a smooth manifold for
+which the projection $`Z \to M_{\Delta}` is a submersion. This file puts the reduced symplectic form
+on it: the restriction $`i^* \omega` to $`Z` of the standard symplectic form
+$`\omega = \Sigma dq_j \land dp_j` of $`\mathbb{C}^{\iota}` descends to a symplectic form
+$`\omega_{\Delta}` on $`M_{\Delta}`
+({forward}`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`,
+{forward}`TauCeti.Toric.IsDelzant.isSymplectic_delzantQuotientSymplecticForm`), the unique two-form
+with $`\pi^* \omega_{\Delta} = i^* \omega`
+({forward}`TauCeti.Toric.IsDelzant.eq_delzantQuotientSymplecticForm_iff`). This is the
 Marsden–Weinstein–Meyer reduced form of the Delzant quotient.
 
-The descent `TauCeti.SmoothForm.descendedForm` along the surjective submersion `Z → M_Δ` needs
-`i^* ω` to be basic, and is symplectic exactly when the null directions of `i^* ω` are the
-vertical directions of the projection (`TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff`).
-Both are identified with the orbit directions `𝔫 · x` of the kernel torus
-(`TauCeti.Toric.kernelTorusOrbitTangent`).
+The descent {name}`TauCeti.SmoothForm.descendedForm` along the surjective submersion
+$`Z \to M_{\Delta}` needs $`i^* \omega` to be basic, and is symplectic exactly when the null
+directions of $`i^* \omega` are the vertical directions of the projection
+({name}`TauCeti.SmoothTwoForm.isSymplectic_descendedForm_iff`). Both are identified with the orbit
+directions $`\mathfrak{n} \cdot x` of the kernel torus
+({name}`TauCeti.Toric.kernelTorusOrbitTangent`).
 
-* **The vertical directions of the projection.** The vertical tangent vectors of `Z → M_Δ` are
-  exactly those carried by the inclusion into `𝔫 · x`
-  (`TauCeti.Toric.IsDelzant.ker_mfderiv_delzantQuotientMk_eq_comap`, in
-  `TauCeti.Geometry.Toric.Delzant.Quotient.Manifold`).
-* **The null directions of `i^* ω`.** By the moment map equation `ω(t_M(x), v) = d⟨μ, t⟩_x(v)`
-  (`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`),
-  the tangent space `ker dμ_𝔫` of the level is the symplectic orthogonal of `𝔫 · x`
-  (`TauCeti.Toric.ker_fderiv_delzantMomentMap_comp`). So the null directions of `i^* ω` at `x`
-  are the vectors carried by the inclusion into `(𝔫 · x)^ω^ω = 𝔫 · x`
-  (`TauCeti.Toric.IsDelzant.ker_bilinFormAt_mpullback_coe_delzantLevel`).
-* **Basicness.** The torus `(ℝ / 2πℤ)^ι` acts by rotations, which preserve `ω`, so it preserves
-  `i^* ω` (`TauCeti.Toric.IsDelzant.mpullback_vadd_mpullback_coe_delzantLevel`), and so does the
-  kernel torus (`TauCeti.Toric.IsDelzant.mpullback_smul_mpullback_coe_delzantLevel`); its orbits
-  are the fibres of the projection, and the vertical vectors are null for `i^* ω`
-  (`TauCeti.Toric.IsDelzant.isBasic_mpullback_coe_delzantLevel`).
+* *The vertical directions of the projection.* The vertical tangent vectors of $`Z \to M_{\Delta}`
+  are exactly those carried by the inclusion into $`\mathfrak{n} \cdot x`
+  ({name}`TauCeti.Toric.IsDelzant.ker_mfderiv_delzantQuotientMk_eq_comap`, in
+  {module}`TauCeti.Geometry.Toric.Delzant.Quotient.Manifold`).
+* *The null directions of $`i^* \omega`.* By the moment map equation
+  $`\omega(t_M(x), v) = d\langle\mu, t\rangle_x(v)`
+  ({name}`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`), the tangent space
+  $`\ker d\mu_{\mathfrak{n}}` of the level is the symplectic orthogonal of $`\mathfrak{n} \cdot x`
+  ({forward}`TauCeti.Toric.ker_fderiv_delzantMomentMap_comp`). So the null directions of
+  $`i^* \omega` at $`x` are the vectors carried by the inclusion into
+  $`(\mathfrak{n} \cdot x)^{\omega^{\omega}} = \mathfrak{n} \cdot x`
+  ({forward}`TauCeti.Toric.IsDelzant.ker_bilinFormAt_mpullback_coe_delzantLevel`).
+* *Basicness.* The torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acts by rotations, which preserve
+  $`\omega`, so it preserves $`i^* \omega`
+  ({forward}`TauCeti.Toric.IsDelzant.mpullback_vadd_mpullback_coe_delzantLevel`), and so does the
+  kernel torus ({forward}`TauCeti.Toric.IsDelzant.mpullback_smul_mpullback_coe_delzantLevel`); its
+  orbits are the fibres of the projection, and the vertical vectors are null for $`i^* \omega`
+  ({forward}`TauCeti.Toric.IsDelzant.isBasic_mpullback_coe_delzantLevel`).
 
-The level-form statements do not need the Delzant condition. For any simple presentation whose
-real normals `i (u j)` span `V`, the tangent space of the level is the symplectic orthogonal of
-`𝔫 · x` (`TauCeti.Toric.range_mfderiv_coe_delzantLevel_eq_orthogonal`), the null directions of
-`i^* ω` are those carried into `𝔫 · x` (`TauCeti.Toric.ker_bilinFormAt_mpullback_coe_delzantLevel`),
-and `i^* ω` is invariant under the torus and the kernel torus
-(`TauCeti.Toric.mpullback_vadd_mpullback_coe_delzantLevel`,
-`TauCeti.Toric.mpullback_smul_mpullback_coe_delzantLevel`). The `IsDelzant` versions above are
-their specializations, and the general versions feed the orbifold charts of
-`TauCeti.Geometry.Toric.Delzant.Quotient.Orbifold`.
+The level-form statements do not need the Delzant condition. For any simple presentation whose real
+normals $`i(u(j))` span $`V`, the tangent space of the level is the symplectic orthogonal of
+$`\mathfrak{n} \cdot x` ({forward}`TauCeti.Toric.range_mfderiv_coe_delzantLevel_eq_orthogonal`), the
+null directions of $`i^* \omega` are those carried into $`\mathfrak{n} \cdot x`
+({forward}`TauCeti.Toric.ker_bilinFormAt_mpullback_coe_delzantLevel`), and $`i^* \omega` is
+invariant under the torus and the kernel torus
+({forward}`TauCeti.Toric.mpullback_vadd_mpullback_coe_delzantLevel`,
+{forward}`TauCeti.Toric.mpullback_smul_mpullback_coe_delzantLevel`). The
+{name}`TauCeti.Toric.IsDelzant` versions above are their specializations, and the general versions
+feed the orbifold charts of {module -checked}`TauCeti.Geometry.Toric.Delzant.Quotient.Orbifold`.
 
 ## Main definitions
 
-* `TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm hΔ hi`: the symplectic form `ω_Δ` of the
-  Delzant quotient.
+* {forward}`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm` applied to hΔ and hi: the
+  symplectic form $`\omega_{\Delta}` of the Delzant quotient.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.isSymplectic_delzantQuotientSymplecticForm`: `ω_Δ` is symplectic.
-* `TauCeti.Toric.IsDelzant.mpullback_delzantQuotientMk_delzantQuotientSymplecticForm`,
-  `TauCeti.Toric.IsDelzant.eq_delzantQuotientSymplecticForm_iff`: `ω_Δ` is the unique two-form
-  pulling back along `Z → M_Δ` to the restriction of the standard symplectic form of `ℂ^ι`.
-* `TauCeti.Toric.IsDelzant.ker_bilinFormAt_mpullback_coe_delzantLevel`: the null directions of
-  the restricted form are those carried into the orbit directions `𝔫 · x`.
-* `TauCeti.Toric.ker_bilinFormAt_mpullback_coe_delzantLevel`,
-  `TauCeti.Toric.mpullback_smul_mpullback_coe_delzantLevel`: the kernel formula and kernel-torus
-  invariance of the restricted form for any simple presentation whose real normals span `V`.
+* {forward}`TauCeti.Toric.IsDelzant.isSymplectic_delzantQuotientSymplecticForm`: $`\omega_{\Delta}`
+  is symplectic.
+* {forward}`TauCeti.Toric.IsDelzant.mpullback_delzantQuotientMk_delzantQuotientSymplecticForm`,
+  {forward}`TauCeti.Toric.IsDelzant.eq_delzantQuotientSymplecticForm_iff`: $`\omega_{\Delta}` is the
+  unique two-form pulling back along $`Z \to M_{\Delta}` to the restriction of the standard
+  symplectic form of $`\mathbb{C}^{\iota}`.
+* {forward}`TauCeti.Toric.IsDelzant.ker_bilinFormAt_mpullback_coe_delzantLevel`: the null directions
+  of the restricted form are those carried into the orbit directions $`\mathfrak{n} \cdot x`.
+* {forward}`TauCeti.Toric.ker_bilinFormAt_mpullback_coe_delzantLevel`,
+  {forward}`TauCeti.Toric.mpullback_smul_mpullback_coe_delzantLevel`: the kernel formula and
+  kernel-torus invariance of the restricted form for any simple presentation whose real normals span
+  $`V`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 23 and 29.
 -/
 
@@ -100,9 +116,10 @@ variable {ι N V : Type*} [Fintype ι] [AddCommGroup N] [NormedAddCommGroup V] [
 
 /-! ### The orbit directions and the tangent spaces of the level -/
 
-/-- **The tangent space of the level is the symplectic orthogonal of the orbit directions.** The
-kernel of the derivative at `x` of the moment map `z ↦ μ(z)|_𝔫` of the kernel torus is the
-symplectic orthogonal of the tangent space `𝔫 · x` of its orbit through `x`. -/
+/-- *The tangent space of the level is the symplectic orthogonal of the orbit directions.* The
+kernel of the derivative at {lean}`x` of the moment map $`z \mapsto \mu(z)|_{\mathfrak{n}}` of the
+kernel torus is the symplectic orthogonal of the tangent space $`\mathfrak{n} \cdot x` of its orbit
+through {lean}`x`. -/
 theorem ker_fderiv_delzantMomentMap_comp (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     (fderiv ℝ (fun y ↦ (delzantMomentMap c y).comp
         (LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))).subtypeL) x).ker =
@@ -145,9 +162,9 @@ variable (hΔ : ∀ y ∈ facetPolyhedron i u c,
     LinearIndepOn ℝ (fun j ↦ i (u j)) (activeSet (facetPairing i u) c y))
   (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
 
-/-- **The tangent space of the level.** The tangent space at `x` of the level `Z`, embedded in
-`ℂ^ι` by the differential of the inclusion, is the symplectic orthogonal of the tangent space
-`𝔫 · x` of the orbit of the kernel torus through `x`. -/
+/-- *The tangent space of the level.* The tangent space at {lean}`x` of the level $`Z`, embedded in
+$`\mathbb{C}^{\iota}` by the differential of the inclusion, is the symplectic orthogonal of the
+tangent space $`\mathfrak{n} \cdot x` of the orbit of the kernel torus through {lean}`x`. -/
 theorem range_mfderiv_coe_delzantLevel_eq_orthogonal (x : delzantLevel i u c) :
     letI := delzantLevelChartedSpace hΔ hβ
     LinearMap.range (mfderiv 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ)
@@ -159,10 +176,11 @@ theorem range_mfderiv_coe_delzantLevel_eq_orthogonal (x : delzantLevel i u c) :
 
 /-! ### The restricted form on the level -/
 
-/-- **The null directions of the restricted form are the orbit directions.** The kernel at `x` of
-the restriction `i^* ω` to the level `Z` of the standard symplectic form `ω` of `ℂ^ι` consists of
-the tangent vectors whose image in `ℂ^ι` lies in the tangent space `𝔫 · x` of the orbit of the
-kernel torus: the tangent space of the level is the symplectic orthogonal of `𝔫 · x`. -/
+/-- *The null directions of the restricted form are the orbit directions.* The kernel at {lean}`x`
+of the restriction $`i^* \omega` to the level $`Z` of the standard symplectic form $`\omega` of
+$`\mathbb{C}^{\iota}` consists of the tangent vectors whose image in $`\mathbb{C}^{\iota}` lies in
+the tangent space $`\mathfrak{n} \cdot x` of the orbit of the kernel torus: the tangent space of the
+level is the symplectic orthogonal of $`\mathfrak{n} \cdot x`. -/
 theorem ker_bilinFormAt_mpullback_coe_delzantLevel (x : delzantLevel i u c) :
     letI := delzantLevelChartedSpace hΔ hβ
     haveI := isManifold_delzantLevel hΔ hβ ∞
@@ -196,9 +214,9 @@ theorem ker_bilinFormAt_mpullback_coe_delzantLevel (x : delzantLevel i u c) :
         (range_mfderiv_coe_delzantLevel_eq_orthogonal hΔ hβ x)).trans
         (SymplecticForm.orthogonal_orthogonal stdSymplecticForm (kernelTorusOrbitTangent i u x))))
 
-/-- **The torus preserves the restricted form.** Each element `θ` of the torus acts on `ℂ^ι` by a
-rotation, which preserves the standard symplectic form `ω`, so it preserves the restriction
-`i^* ω` of `ω` to the level. -/
+/-- *The torus preserves the restricted form.* Each element {lean}`θ` of the torus acts on
+$`\mathbb{C}^{\iota}` by a rotation, which preserves the standard symplectic form $`\omega`, so it
+preserves the restriction $`i^* \omega` of $`\omega` to the level. -/
 theorem mpullback_vadd_mpullback_coe_delzantLevel (θ : ι → AddCircle (2 * π)) :
     letI := delzantLevelChartedSpace hΔ hβ
     haveI := isManifold_delzantLevel hΔ hβ ∞
@@ -225,7 +243,7 @@ theorem mpullback_vadd_mpullback_coe_delzantLevel (θ : ι → AddCircle (2 * π
   rw [SmoothForm.mpullback_mpullback_of_comp_eq _ _ (contMDiff_coe_delzantLevel hΔ hβ) hRs
     (funext fun z ↦ coe_vadd_delzantLevel θ z), hR]
 
-/-- **The restricted form is invariant under the kernel torus**, which acts on the level through
+/-- *The restricted form is invariant under the kernel torus*, which acts on the level through
 its angles. -/
 theorem mpullback_smul_mpullback_coe_delzantLevel (hi : IsIntegralLattice i)
     (k : kernelTorus i u) :
@@ -251,10 +269,11 @@ include hΔ hi
 
 /-! ### The restricted form on the level -/
 
-/-- **The null directions of the restricted form are the orbit directions.** The kernel at `x` of
-the restriction `i^* ω` to the level `Z` of the standard symplectic form `ω` of `ℂ^ι` consists of
-the tangent vectors whose image in `ℂ^ι` lies in the tangent space `𝔫 · x` of the orbit of the
-kernel torus: the tangent space of the level is the symplectic orthogonal of `𝔫 · x`. -/
+/-- *The null directions of the restricted form are the orbit directions.* The kernel at {lean}`x`
+of the restriction $`i^* \omega` to the level $`Z` of the standard symplectic form $`\omega` of
+$`\mathbb{C}^{\iota}` consists of the tangent vectors whose image in $`\mathbb{C}^{\iota}` lies in
+the tangent space $`\mathfrak{n} \cdot x` of the orbit of the kernel torus: the tangent space of the
+level is the symplectic orthogonal of $`\mathfrak{n} \cdot x`. -/
 theorem ker_bilinFormAt_mpullback_coe_delzantLevel (x : delzantLevel i u c) :
     letI := hΔ.delzantLevelChartedSpace hi
     haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -267,9 +286,9 @@ theorem ker_bilinFormAt_mpullback_coe_delzantLevel (x : delzantLevel i u c) :
           ((↑) : delzantLevel i u c → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) x).toLinearMap :=
   Toric.ker_bilinFormAt_mpullback_coe_delzantLevel _ _ x
 
-/-- **The torus preserves the restricted form.** Each element `θ` of the torus acts on `ℂ^ι` by a
-rotation, which preserves the standard symplectic form `ω`, so it preserves the restriction
-`i^* ω` of `ω` to the level. -/
+/-- *The torus preserves the restricted form.* Each element {lean}`θ` of the torus acts on
+$`\mathbb{C}^{\iota}` by a rotation, which preserves the standard symplectic form $`\omega`, so it
+preserves the restriction $`i^* \omega` of $`\omega` to the level. -/
 theorem mpullback_vadd_mpullback_coe_delzantLevel (θ : ι → AddCircle (2 * π)) :
     letI := hΔ.delzantLevelChartedSpace hi
     haveI := hΔ.isManifold_delzantLevel hi ∞
@@ -282,7 +301,7 @@ theorem mpullback_vadd_mpullback_coe_delzantLevel (θ : ι → AddCircle (2 * π
         (hΔ.contMDiff_coe_delzantLevel hi) stdSymplecticForm.constSmooth :=
   Toric.mpullback_vadd_mpullback_coe_delzantLevel _ _ θ
 
-/-- **The restricted form is invariant under the kernel torus**, which acts on the level through
+/-- *The restricted form is invariant under the kernel torus*, which acts on the level through
 its angles. -/
 theorem mpullback_smul_mpullback_coe_delzantLevel (k : kernelTorus i u) :
     letI := hΔ.delzantLevelChartedSpace hi
@@ -297,7 +316,7 @@ theorem mpullback_smul_mpullback_coe_delzantLevel (k : kernelTorus i u) :
         (hΔ.contMDiff_coe_delzantLevel hi) stdSymplecticForm.constSmooth :=
   Toric.mpullback_smul_mpullback_coe_delzantLevel _ _ hi k
 
-/-- **The restricted form is basic** for the projection onto the Delzant quotient: it is invariant
+/-- *The restricted form is basic* for the projection onto the Delzant quotient: it is invariant
 under the kernel torus, whose orbits are the fibres of the projection, and the vertical tangent
 vectors of the projection are its null directions. -/
 theorem isBasic_mpullback_coe_delzantLevel :
@@ -330,11 +349,12 @@ theorem isBasic_mpullback_coe_delzantLevel :
 
 /-! ### The symplectic form of the Delzant quotient -/
 
-/-- **The symplectic form of the Delzant quotient** `M_Δ = Z / N_Δ`: the descent along the
-projection `Z → M_Δ` of the restriction `i^* ω` to the level `Z` of the standard symplectic form
-`ω = Σ dq_j ∧ dp_j` of `ℂ^ι`. It is the unique two-form on `M_Δ` pulling back to `i^* ω`
-(`TauCeti.Toric.IsDelzant.eq_delzantQuotientSymplecticForm_iff`), and it is symplectic
-(`TauCeti.Toric.IsDelzant.isSymplectic_delzantQuotientSymplecticForm`). -/
+/-- *The symplectic form of the Delzant quotient* $`M_{\Delta} = Z / N_{\Delta}`: the descent along
+the projection $`Z \to M_{\Delta}` of the restriction $`i^* \omega` to the level $`Z` of the
+standard symplectic form $`\omega = \Sigma dq_j \land dp_j` of $`\mathbb{C}^{\iota}`. It is the
+unique two-form on $`M_{\Delta}` pulling back to $`i^* \omega`
+({forward}`TauCeti.Toric.IsDelzant.eq_delzantQuotientSymplecticForm_iff`), and it is symplectic
+({forward}`TauCeti.Toric.IsDelzant.isSymplectic_delzantQuotientSymplecticForm`). -/
 def delzantQuotientSymplecticForm :
     letI := hΔ.delzantQuotientChartedSpace hi
     haveI := hΔ.isManifold_delzantQuotient hi
@@ -347,8 +367,8 @@ def delzantQuotientSymplecticForm :
   SmoothForm.descendedForm (hΔ.isSubmersion_delzantQuotientMk hi) DelzantQuotient.mk_surjective
     _ (hΔ.isBasic_mpullback_coe_delzantLevel hi)
 
-/-- The symplectic form of the Delzant quotient pulls back along the projection `Z → M_Δ` to the
-restriction to the level `Z` of the standard symplectic form of `ℂ^ι`. -/
+/-- The symplectic form of the Delzant quotient pulls back along the projection $`Z \to M_{\Delta}`
+to the restriction to the level $`Z` of the standard symplectic form of $`\mathbb{C}^{\iota}`. -/
 theorem mpullback_delzantQuotientMk_delzantQuotientSymplecticForm :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -364,9 +384,10 @@ theorem mpullback_delzantQuotientMk_delzantQuotientSymplecticForm :
   have := hΔ.isManifold_delzantQuotient hi
   exact SmoothForm.mpullback_descendedForm
 
-/-- **The symplectic form of the Delzant quotient is characterized by its pullback**: a two-form on
-`M_Δ` is the symplectic form of the Delzant quotient exactly when it pulls back along the
-projection `Z → M_Δ` to the restriction to `Z` of the standard symplectic form of `ℂ^ι`. -/
+/-- *The symplectic form of the Delzant quotient is characterized by its pullback*: a two-form on
+$`M_{\Delta}` is the symplectic form of the Delzant quotient exactly when it pulls back along the
+projection $`Z \to M_{\Delta}` to the restriction to $`Z` of the standard symplectic form of
+$`\mathbb{C}^{\iota}`. -/
 theorem eq_delzantQuotientSymplecticForm_iff
     {η : letI := hΔ.delzantQuotientChartedSpace hi
       haveI := hΔ.isManifold_delzantQuotient hi
@@ -387,10 +408,10 @@ theorem eq_delzantQuotientSymplecticForm_iff
   have := hΔ.isManifold_delzantQuotient hi
   exact SmoothForm.eq_descendedForm_iff
 
-/-- **The Delzant quotient is a symplectic manifold.** The descent of the standard symplectic form
-of `ℂ^ι` to `M_Δ` is closed and nondegenerate: closed because the restriction to the level is, and
-nondegenerate because the null directions of the restriction are exactly the orbit directions of
-the kernel torus, the vertical directions of the projection. -/
+/-- *The Delzant quotient is a symplectic manifold.* The descent of the standard symplectic form of
+$`\mathbb{C}^{\iota}` to $`M_{\Delta}` is closed and nondegenerate: closed because the restriction
+to the level is, and nondegenerate because the null directions of the restriction are exactly the
+orbit directions of the kernel torus, the vertical directions of the projection. -/
 theorem isSymplectic_delzantQuotientSymplecticForm :
     letI := hΔ.delzantQuotientChartedSpace hi
     haveI := hΔ.isManifold_delzantQuotient hi

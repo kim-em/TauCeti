@@ -20,48 +20,64 @@ import TauCeti.LinearAlgebra.Finsupp.LinearCombination
 import TauCeti.LinearAlgebra.Finsupp.LinearCombination.Ker
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.Quotient.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toric coordinates on the orthogonal complement of the boundary
 
-Let `u` be a ray cycle in a rank-two lattice `N` with orientation `ω`, modeling the boundary rays
-of a smooth complete split toric surface `Y₀`, and let `j : κ → ι` assign to each of a finite family
-of interior blow-up centers (infinitely near centers allowed) the index of the boundary component
-containing its image in `Y₀`. On the blown-up Picard group `ClassGroup u.ray × (κ → ℤ)`, where the
-second factor records coefficients of the total exceptional classes `E_i`, the intersection form is
+Let $`u` be a ray cycle in a rank-two lattice $`N` with orientation $`\omega`, modeling the boundary
+rays of a smooth complete split toric surface $`Y_0`, and let $`j : \kappa \to \iota` assign to each
+of a finite family of interior blow-up centers (infinitely near centers allowed) the index of the
+boundary component containing its image in $`Y_0`. On the blown-up Picard group
+$`\operatorname{ClassGroup}(\operatorname{ray}(u)) \times (\kappa \to \mathbb{Z})`, where the second
+factor records coefficients of the total exceptional classes $`E_i`, the intersection form is
 
-`(H₁, a₁) · (H₂, a₂) = H₁ · H₂ - ∑ i, a₁ i * a₂ i`,
+$`(H_1, a_1) \cdot (H_2, a_2) = H_1 \cdot H_2 - \sum_i a_1(i) a_2(i)`,
 
-and the strict transform of the `c`-th boundary component has class
-`D_c = (B_c, -∑_{j(i)=c} e_i)`.
+and the strict transform of the $`c`-th boundary component has class
+$`D_c = (B_c, -\sum_{j(i)=c} e_i)`.
 
-This file develops the orthogonal complement `D^⊥` of the strict boundary classes and its toric
+This file develops the orthogonal complement $`D^\perp` of the strict boundary classes and its toric
 coordinate description:
 
-* `blowupIntersectionForm` and `strictBoundaryClass`: the blown-up intersection pairing and the
-  strict boundary classes, satisfying `E_i · E_l = -δ_{il}`, `π^*H · E_i = 0`, and
-  `∑_c D_c = (-K_Y₀, -1)`.
-* `boundaryOrthogonal`: the submodule `D^⊥`, shown to be saturated (with torsion-free quotient).
-* `toricCoordEquiv`: the `ℤ`-linear isomorphism `Φ : D^⊥ ≃ₗ[ℤ] ker V`, where
-  `V = Fintype.linearCombination ℤ (u ∘ j)`, sending `p = (H, a)` to `-a = (p · E_i)_i`.
-* `finrank_boundaryOrthogonal_of_span_baseChange` and `boundaryOrthogonal_eq_bot_of_card_le_one`:
-  the rank formula `rank D^⊥ = #κ - 2` when the `u (j i)` span `ℚ ⊗[ℤ] N`, and vanishing for
-  `#κ ≤ 1`.
-* `orderedForm_toricCoordEquiv` and `negBoundaryOrthogonalLatticeIsometry`: when `κ` is linearly
-  ordered so that the component labels appear in clockwise order along `u`, the ordered form
-  `ω.toMultilinearMap.toBilinMap.orderedForm (u ∘ j)` satisfies `b(Φ p, Φ q) = -(p · q)`, giving an
-  isometry of integral lattices between `-D^⊥` and `orderedFormLattice`.
-* `blowupLattice`, `boundaryOrthogonalLattice`, and
-  `isPrimitiveEmbedding_boundaryOrthogonalLattice`: the integral-lattice models and primitivity of
-  `D^⊥` inside the blown-up Picard lattice.
+* {forward (full := TauCeti.Toric.RayCycle.blowupIntersectionForm)}`blowupIntersectionForm` and
+  {forward (full := TauCeti.Toric.RayCycle.strictBoundaryClass)}`strictBoundaryClass`: the blown-up
+  intersection pairing and the strict boundary classes, satisfying $`E_i \cdot E_l = -\delta_{il}`,
+  $`\pi^*H \cdot E_i = 0`, and $`\sum_c D_c = (-K_{Y_0}, -1)`.
+* {forward (full := TauCeti.Toric.RayCycle.boundaryOrthogonal)}`boundaryOrthogonal`: the submodule
+  $`D^\perp`, shown to be saturated (with torsion-free quotient).
+* {forward (full := TauCeti.Toric.RayCycle.toricCoordEquiv)}`toricCoordEquiv`: the
+  $`\mathbb{Z}`-linear isomorphism $`\Phi : D^\perp \simeq_{\mathbb{Z}} \ker V` (a
+  $`\mathbb{Z}`-linear equivalence), where $`V` is {name}`Fintype.linearCombination` over
+  $`\mathbb{Z}` for the family $`u \circ j`, sending $`p = (H, a)` to $`-a = (p \cdot E_i)_i`.
+* {forward (full := TauCeti.Toric.RayCycle.finrank_boundaryOrthogonal_of_span_baseChange)}`finrank_boundaryOrthogonal_of_span_baseChange`
+  and
+  {forward (full := TauCeti.Toric.RayCycle.boundaryOrthogonal_eq_bot_of_card_le_one)}`boundaryOrthogonal_eq_bot_of_card_le_one`:
+  the rank formula $`\operatorname{rank} D^\perp = \#\kappa - 2` when the $`u(j(i))` span
+  $`\mathbb{Q} \otimes_{\mathbb{Z}} N`, and vanishing for $`\#\kappa \le 1`.
+* {forward (full := TauCeti.Toric.RayCycle.orderedForm_toricCoordEquiv)}`orderedForm_toricCoordEquiv`
+  and
+  {forward (full := TauCeti.Toric.RayCycle.negBoundaryOrthogonalLatticeIsometry)}`negBoundaryOrthogonalLatticeIsometry`:
+  when $`\kappa` is linearly ordered so that the component labels appear in clockwise order along
+  $`u`, the ordered form $`b` ({name}`LinearMap.BilinForm.orderedForm` of $`\omega`, viewed as a
+  bilinear form, along $`u \circ j`) satisfies $`b(\Phi p, \Phi q) = -(p \cdot q)`, giving an
+  isometry of integral lattices between
+  {forward_lean}`-D^⊥` and {name}`LinearMap.BilinForm.orderedFormLattice`.
+* {forward (full := TauCeti.Toric.RayCycle.blowupLattice)}`blowupLattice`,
+  {forward (full := TauCeti.Toric.RayCycle.boundaryOrthogonalLattice)}`boundaryOrthogonalLattice`,
+  and
+  {forward (full := TauCeti.Toric.RayCycle.isPrimitiveEmbedding_boundaryOrthogonalLattice)}`isPrimitiveEmbedding_boundaryOrthogonalLattice`:
+  the integral-lattice models and primitivity of $`D^\perp` inside the blown-up Picard lattice.
 * Concrete checks for two centers on the same component, distinguishing pairing with the total
-  exceptional class `E₁` from pairing with the strict transform `E₁ - E₂`.
+  exceptional class $`E_1` from pairing with the strict transform $`E_1 - E_2`.
 
 ## References
 
-* Y. Mizuno, *q-Painlevé equations on cluster Poisson varieties via toric geometry*, Selecta Math.
+* Y. Mizuno, _q-Painlevé equations on cluster Poisson varieties via toric geometry_, Selecta Math.
   (N.S.) 30 (2024), article 19, Proposition 3.8.
-* M. Gross, P. Hacking, and S. Keel, *Moduli of surfaces with an anti-canonical cycle*,
+* M. Gross, P. Hacking, and S. Keel, _Moduli of surfaces with an anti-canonical cycle_,
   Compositio Math. 151 (2015), §1–2.
 -/
 
@@ -77,16 +93,16 @@ section BlowupGroup
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι]
 
-/-- The intersection form on the blown-up Picard group `ClassGroup u.ray × (κ → ℤ)`, where the
-second factor records coefficients of the total exceptional classes `E_i`:
-`(H₁, a₁) · (H₂, a₂) = H₁ · H₂ - ∑ i, a₁ i * a₂ i`. -/
+/-- The intersection form on the blown-up Picard group {lean}`ClassGroup u.ray × (κ → ℤ)`, where the
+second factor records coefficients of the total exceptional classes $`E_i`:
+$`(H_1, a_1) \cdot (H_2, a_2) = H_1 \cdot H_2 - \sum_i a_1(i) a_2(i)`. -/
 def blowupIntersectionForm (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (κ : Type*) [Fintype κ] :
     LinearMap.BilinForm ℤ (ClassGroup u.ray × (κ → ℤ)) :=
   (u.classIntersectionForm hN).prod
     (-(LinearMap.BilinForm.pi fun _ : κ ↦ LinearMap.mul ℤ ℤ))
 
-/-- Evaluation rule for `blowupIntersectionForm`. -/
+/-- Evaluation rule for {name}`blowupIntersectionForm`. -/
 @[simp]
 theorem blowupIntersectionForm_apply (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (κ : Type*) [Fintype κ]
@@ -104,14 +120,15 @@ theorem isSymm_blowupIntersectionForm (u : RayCycle ω n ι) [Fintype ι] [Modul
     LinearMap.BilinForm.isSymm_def.mpr fun x y ↦ by
       simp [LinearMap.BilinForm.pi_apply, mul_comm]⟩
 
-/-- Pulled-back classes pair as on the base toric surface: `π^*H₁ · π^*H₂ = H₁ · H₂`. -/
+/-- Pulled-back classes pair as on the base toric surface:
+$`\pi^*H_1 \cdot \pi^*H_2 = H_1 \cdot H_2`. -/
 theorem blowupIntersectionForm_pullback_pullback (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (κ : Type*) [Fintype κ]
     (H₁ H₂ : ClassGroup u.ray) :
     u.blowupIntersectionForm hN κ (H₁, 0) (H₂, 0) = u.classIntersectionForm hN H₁ H₂ := by
   simp
 
-/-- Pairing any class with the total exceptional class `E_i` reads off minus its `i`-th
+/-- Pairing any class with the total exceptional class $`E_i` reads off minus its {lean}`i`-th
 exceptional coefficient. -/
 theorem blowupIntersectionForm_exceptional_right (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] [DecidableEq κ]
@@ -119,14 +136,14 @@ theorem blowupIntersectionForm_exceptional_right (u : RayCycle ω n ι) [Fintype
     u.blowupIntersectionForm hN κ p (0, Pi.single i 1) = -p.2 i := by
   simp [Pi.single_apply]
 
-/-- Total exceptional classes are orthogonal to pulled-back classes: `π^*H · E_i = 0`. -/
+/-- Total exceptional classes are orthogonal to pulled-back classes: $`\pi^*H \cdot E_i = 0`. -/
 theorem blowupIntersectionForm_pullback_exceptional (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] [DecidableEq κ]
     (H : ClassGroup u.ray) (i : κ) :
     u.blowupIntersectionForm hN κ (H, 0) (0, Pi.single i 1) = 0 := by
   simp
 
-/-- Every total exceptional class has self-intersection `E_i · E_i = -1`. -/
+/-- Every total exceptional class has self-intersection $`E_i \cdot E_i = -1`. -/
 theorem blowupIntersectionForm_exceptional_self (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] [DecidableEq κ]
     (i : κ) :
@@ -134,7 +151,7 @@ theorem blowupIntersectionForm_exceptional_self (u : RayCycle ω n ι) [Fintype 
   rw [blowupIntersectionForm_exceptional_right]
   simp
 
-/-- Distinct total exceptional classes are orthogonal: `E_i · E_l = 0` for `i ≠ l`. -/
+/-- Distinct total exceptional classes are orthogonal: $`E_i \cdot E_l = 0` for $`i \ne l`. -/
 theorem blowupIntersectionForm_exceptional_of_ne (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] [DecidableEq κ]
     {i l : κ} (hne : i ≠ l) :
@@ -142,13 +159,13 @@ theorem blowupIntersectionForm_exceptional_of_ne (u : RayCycle ω n ι) [Fintype
   rw [blowupIntersectionForm_exceptional_right]
   simp [Pi.single_eq_of_ne hne.symm]
 
-/-- The class `D_c = π^*B_c - ∑_{j(i)=c} E_i` of the strict transform of the `c`-th boundary
-component. -/
+/-- The class $`D_c = \pi^*B_c - \sum_{j(i)=c} E_i` of the strict transform of the {lean}`c`-th
+boundary component. -/
 noncomputable def strictBoundaryClass (u : RayCycle ω n ι) {κ : Type*} (j : κ → ι)
     [DecidableEq ι] (c : ι) : ClassGroup u.ray × (κ → ℤ) :=
   (u.rayDivisorClass c, fun i ↦ if j i = c then -1 else 0)
 
-/-- Definitional expansion of `strictBoundaryClass`. -/
+/-- Definitional expansion of {name}`strictBoundaryClass`. -/
 theorem strictBoundaryClass_def (u : RayCycle ω n ι) {κ : Type*} (j : κ → ι) [DecidableEq ι]
     (c : ι) :
     u.strictBoundaryClass j c = (u.rayDivisorClass c, fun i ↦ if j i = c then -1 else 0) :=
@@ -166,7 +183,7 @@ theorem strictBoundaryClass_snd (u : RayCycle ω n ι) {κ : Type*} (j : κ → 
     (u.strictBoundaryClass j c).2 i = if j i = c then -1 else 0 :=
   (rfl)
 
-/-- The strict boundary class expressed as `π^*B_c - ∑_{j(i)=c} E_i`. -/
+/-- The strict boundary class expressed as $`\pi^*B_c - \sum_{j(i)=c} E_i`. -/
 theorem strictBoundaryClass_eq_sub_sum (u : RayCycle ω n ι) {κ : Type*} [Fintype κ]
     [DecidableEq κ] (j : κ → ι) [DecidableEq ι] (c : ι) :
     u.strictBoundaryClass j c =
@@ -177,7 +194,7 @@ theorem strictBoundaryClass_eq_sub_sum (u : RayCycle ω n ι) {κ : Type*} [Fint
   · by_cases hi : j i = c <;> simp [strictBoundaryClass_def, Prod.snd_sum, Pi.single_apply, hi]
 
 /-- The sum of the strict boundary classes equals the anticanonical class
-`-K_Y = π^*(-K_Y₀) - ∑ E_i`. -/
+$`-K_Y = \pi^*(-K_{Y_0}) - \sum E_i`. -/
 theorem sum_strictBoundaryClass (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι] {κ : Type*}
     (j : κ → ι) :
     ∑ c : ι, u.strictBoundaryClass j c = (u.anticanonicalClass, fun _ ↦ -1) := by
@@ -185,8 +202,8 @@ theorem sum_strictBoundaryClass (u : RayCycle ω n ι) [Fintype ι] [DecidableEq
   · simp [Prod.fst_sum, u.anticanonicalClass_eq_sum_rayDivisorClass]
   · simp [Prod.snd_sum]
 
-/-- Pairing a class `(H, a)` with the strict boundary class `D_c` yields
-`H · B_c + ∑_{j(i)=c} a_i`. -/
+/-- Pairing a class $`(H, a)` with the strict boundary class $`D_c` yields
+$`H \cdot B_c + \sum_{j(i)=c} a_i`. -/
 theorem blowupIntersectionForm_strictBoundaryClass_right (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ]
     (j : κ → ι) (p : ClassGroup u.ray × (κ → ℤ)) (c : ι) :
@@ -208,14 +225,15 @@ section BoundaryOrthogonal
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι] {κ : Type*} [Fintype κ]
 
-/-- The orthogonal complement `D^⊥` of the strict boundary classes in the blown-up Picard group. -/
+/-- The orthogonal complement $`D^\perp` of the strict boundary classes in the blown-up Picard
+group. -/
 noncomputable def boundaryOrthogonal (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι) :
     Submodule ℤ (ClassGroup u.ray × (κ → ℤ)) :=
   (u.blowupIntersectionForm hN κ).orthogonal
     (Submodule.span ℤ (Set.range (u.strictBoundaryClass j)))
 
-/-- Definitional expansion of `boundaryOrthogonal`. -/
+/-- Definitional expansion of {name}`boundaryOrthogonal`. -/
 theorem boundaryOrthogonal_def (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι) :
     u.boundaryOrthogonal hN j =
@@ -223,7 +241,8 @@ theorem boundaryOrthogonal_def (u : RayCycle ω n ι) [Fintype ι] [DecidableEq 
         (Submodule.span ℤ (Set.range (u.strictBoundaryClass j))) :=
   (rfl)
 
-/-- A class lies in `D^⊥` iff it has zero intersection with every strict boundary component `D_c`.
+/-- A class lies in $`D^\perp` iff it has zero intersection with every strict boundary component
+$`D_c`.
 -/
 @[simp]
 theorem mem_boundaryOrthogonal_iff (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
@@ -235,8 +254,8 @@ theorem mem_boundaryOrthogonal_iff (u : RayCycle ω n ι) [Fintype ι] [Decidabl
   refine forall_congr' fun c ↦ ?_
   rw [(u.isSymm_blowupIntersectionForm hN κ).eq]
 
-/-- A class `(H, a)` lies in `D^⊥` iff for every component `c`,
-`H · B_c = ∑_{j(i)=c} (-a_i)`. -/
+/-- A class $`(H, a)` lies in $`D^\perp` iff for every component $`c`,
+$`H \cdot B_c = \sum_{j(i)=c} (-a_i)`. -/
 theorem mem_boundaryOrthogonal_iff_classDegree (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι)
     (p : ClassGroup u.ray × (κ → ℤ)) :
@@ -247,7 +266,7 @@ theorem mem_boundaryOrthogonal_iff_classDegree (u : RayCycle ω n ι) [Fintype �
   rw [blowupIntersectionForm_strictBoundaryClass_right, Finset.sum_neg_distrib,
     add_eq_zero_iff_eq_neg]
 
-/-- `D^⊥` is saturated in the blown-up Picard group. -/
+/-- $`D^\perp` is saturated in the blown-up Picard group. -/
 theorem isClosed_saturation_boundaryOrthogonal (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι) :
     (Submodule.saturation (nonZeroDivisors ℤ)).IsClosed (u.boundaryOrthogonal hN j) := by
@@ -256,10 +275,11 @@ theorem isClosed_saturation_boundaryOrthogonal (u : RayCycle ω n ι) [Fintype �
     (LinearMap.BilinForm.isTorsionFree_quotient_orthogonal _ _) k p
     (isRegular_iff_mem_nonZeroDivisors.mpr hk) hp
 
-/-- **Toric coordinates on `D^⊥`.** The map `Φ : D^⊥ ≃ₗ[ℤ] ker V`, where
-`V = Fintype.linearCombination ℤ (u ∘ j)`, sends `p = (H, a)` to `-a = (p · E_i)_i`. Its inverse
-sends `x ∈ ker V` to `(H_x, -x)`, where `H_x` is the unique class in `ClassGroup u.ray` with
-`H_x · B_c = ∑_{j(i)=c} x_i`. -/
+/-- *Toric coordinates on $`D^\perp`.* The map $`\Phi : D^\perp \simeq_{\mathbb{Z}} \ker V` (a
+$`\mathbb{Z}`-linear equivalence), where $`V` is {name}`Fintype.linearCombination` over
+$`\mathbb{Z}` for the family $`u \circ j`, sends $`p = (H, a)` to $`-a = (p \cdot E_i)_i`. Its
+inverse sends $`x \in \ker V` to $`(H_x, -x)`, where $`H_x` is the unique class in
+{lean}`ClassGroup u.ray` with $`H_x \cdot B_c = \sum_{j(i)=c} x_i`. -/
 noncomputable def toricCoordEquiv (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι) :
     u.boundaryOrthogonal hN j ≃ₗ[ℤ] LinearMap.ker (Fintype.linearCombination ℤ (u ∘ j)) where
@@ -288,7 +308,7 @@ noncomputable def toricCoordEquiv (u : RayCycle ω n ι) [Fintype ι] [Decidable
     · exact neg_neg p.val.2
   right_inv x := Subtype.ext (neg_neg x.val)
 
-/-- Forward evaluation of `toricCoordEquiv`: `Φ(H, a) = -a`. -/
+/-- Forward evaluation of {name}`toricCoordEquiv`: $`\Phi(H, a) = -a`. -/
 @[simp]
 theorem coe_toricCoordEquiv_apply (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι)
@@ -296,8 +316,8 @@ theorem coe_toricCoordEquiv_apply (u : RayCycle ω n ι) [Fintype ι] [Decidable
     (u.toricCoordEquiv hN j p : κ → ℤ) = -p.val.2 :=
   (rfl)
 
-/-- The `i`-th toric coordinate of `p ∈ D^⊥` is its intersection number `p · E_i` with the total
-exceptional class `E_i`. -/
+/-- The {lean}`i`-th toric coordinate of $`p \in D^\perp` is its intersection number $`p \cdot E_i`
+with the total exceptional class $`E_i`. -/
 theorem toricCoordEquiv_apply_eq_blowupIntersectionForm (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) [DecidableEq κ]
     (j : κ → ι) (p : u.boundaryOrthogonal hN j) (i : κ) :
@@ -305,7 +325,7 @@ theorem toricCoordEquiv_apply_eq_blowupIntersectionForm (u : RayCycle ω n ι) [
       u.blowupIntersectionForm hN κ p.val (0, Pi.single i 1) := by
   rw [coe_toricCoordEquiv_apply, blowupIntersectionForm_exceptional_right, Pi.neg_apply]
 
-/-- The exceptional coefficients of `Φ⁻¹(x)` are `-x`. -/
+/-- The exceptional coefficients of $`\Phi^{-1}(x)` are $`-x`. -/
 @[simp]
 theorem toricCoordEquiv_symm_snd (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι)
@@ -313,7 +333,8 @@ theorem toricCoordEquiv_symm_snd (u : RayCycle ω n ι) [Fintype ι] [DecidableE
     ((u.toricCoordEquiv hN j).symm x).val.2 = -x.val :=
   (rfl)
 
-/-- The pulled-back class `H_x` of `Φ⁻¹(x)` satisfies `H_x · B_c = ∑_{j(i)=c} x_i`. -/
+/-- The pulled-back class $`H_x` of $`\Phi^{-1}(x)` satisfies $`H_x \cdot B_c = \sum_{j(i)=c} x_i`.
+-/
 @[simp]
 theorem classDegree_toricCoordEquiv_symm_fst (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι)
@@ -341,14 +362,15 @@ theorem toricCoordEquiv_symm_eq_iff (u : RayCycle ω n ι) [Fintype ι] [Decidab
     refine Prod.ext (u.classDegree_injective hN ?_) (u.toricCoordEquiv_symm_snd hN j x)
     exact funext fun c ↦ (u.classDegree_toricCoordEquiv_symm_fst hN j x c).trans (hdeg c).symm
 
-/-- The rank of `D^⊥` equals the rank of `ker V`. -/
+/-- The rank of $`D^\perp` equals the rank of $`\ker V`. -/
 theorem finrank_boundaryOrthogonal_eq_finrank_ker (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι) :
     Module.finrank ℤ (u.boundaryOrthogonal hN j) =
       Module.finrank ℤ (LinearMap.ker (Fintype.linearCombination ℤ (u ∘ j))) :=
   (u.toricCoordEquiv hN j).finrank_eq
 
-/-- If the rays `u (j i)` span `ℚ ⊗[ℤ] N`, then `rank D^⊥ = #κ - 2`. -/
+/-- If the rays $`u(j(i))` span $`\mathbb{Q} \otimes_{\mathbb{Z}} N`, then
+$`\operatorname{rank} D^\perp = \#\kappa - 2`. -/
 theorem finrank_boundaryOrthogonal_of_span_baseChange (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι)
     (hspan : Submodule.span ℚ (Set.range fun i ↦ (1 : ℚ) ⊗ₜ[ℤ] u (j i)) = ⊤) :
@@ -357,7 +379,8 @@ theorem finrank_boundaryOrthogonal_of_span_baseChange (u : RayCycle ω n ι) [Fi
   simpa only [Function.comp_def, hN] using
     Fintype.finrank_ker_linearCombination_of_span_baseChange (v := u ∘ j) hspan
 
-/-- For at most one blow-up centre (`#κ ≤ 1`), the boundary orthogonal complement `D^⊥` is trivial.
+/-- For at most one blow-up centre ($`\#\kappa \le 1`), the boundary orthogonal complement
+$`D^\perp` is trivial.
 -/
 theorem boundaryOrthogonal_eq_bot_of_card_le_one (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : κ → ι) (hκ : Fintype.card κ ≤ 1) :
@@ -386,9 +409,9 @@ section OrderedForm
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι]
 
-/-- **Diagonal ordered-form identity.** When `κ` is linearly ordered so that the component labels
-appear in clockwise order starting at `i₀`, the ordered form on `ker V` satisfies
-`b(Φ p, Φ p) = -(p · p)`. -/
+/-- *Diagonal ordered-form identity.* When {lean}`κ` is linearly ordered so that the component
+labels appear in clockwise order starting at {lean}`i₀`, the ordered form on $`\ker V` satisfies
+$`b(\Phi p, \Phi p) = -(p \cdot p)`. -/
 theorem orderedForm_toricCoordEquiv_self (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] [LinearOrder κ]
     (j : κ → ι) (i₀ : ι) (hj : Monotone ((TauCeti.zmodTorsorClockwiseEquiv i₀).symm ∘ j))
@@ -432,9 +455,9 @@ theorem orderedForm_toricCoordEquiv_self (u : RayCycle ω n ι) [Fintype ι] [De
   simp only [Pi.neg_apply, neg_mul_neg]
   ring
 
-/-- **Ordered-form identity.** When `κ` is linearly ordered so that the component labels appear in
-clockwise order starting at `i₀`, the ordered form on `ker V` satisfies
-`b(Φ p, Φ q) = -(p · q)` for all `p, q ∈ D^⊥`. -/
+/-- *Ordered-form identity.* When {lean}`κ` is linearly ordered so that the component labels appear
+in clockwise order starting at {lean}`i₀`, the ordered form on $`\ker V` satisfies
+$`b(\Phi p, \Phi q) = -(p \cdot q)` for all $`p, q \in D^\perp`. -/
 theorem orderedForm_toricCoordEquiv (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] [LinearOrder κ]
     (j : κ → ι) (i₀ : ι) (hj : Monotone ((TauCeti.zmodTorsorClockwiseEquiv i₀).symm ∘ j))
@@ -467,13 +490,14 @@ section IntegralLattices
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι]
 
-/-- The integral lattice on the blown-up Picard group: `classGroupLattice ⊕ -I_κ`. -/
+/-- The integral lattice on the blown-up Picard group:
+$`\operatorname{classGroupLattice} \oplus -I_\kappa`. -/
 noncomputable def blowupLattice (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (κ : Type*) [Fintype κ] :
     IntegralLattice ((ℚ ⊗[ℤ] ClassGroup u.ray) × (κ → ℚ)) :=
   (u.classGroupLattice hN).orthogonalSum (-IntegralLattice.unitLattice κ)
 
-/-- Definitional expansion of `blowupLattice`. -/
+/-- Definitional expansion of {name}`blowupLattice`. -/
 theorem blowupLattice_def (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (κ : Type*) [Fintype κ] :
     u.blowupLattice hN κ =
@@ -496,8 +520,8 @@ theorem blowupLattice_def (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N
       (u.classGroupLattice hN).form.prod (-(IntegralLattice.unitLattice κ).form) := by
   rw [blowupLattice_def, IntegralLattice.orthogonalSum_form, IntegralLattice.neg_form]
 
-/-- Canonical `ℤ`-linear equivalence identifying `ClassGroup u.ray × (κ → ℤ)` with the carrier of
-`blowupLattice`. -/
+/-- Canonical $`\mathbb{Z}`-linear equivalence identifying {lean}`ClassGroup u.ray × (κ → ℤ)` with
+the carrier of {name}`blowupLattice`. -/
 noncomputable def blowupLatticeCarrierEquiv (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (κ : Type*) [Fintype κ] :
     (ClassGroup u.ray × (κ → ℤ)) ≃ₗ[ℤ] u.blowupLattice hN κ :=
@@ -526,8 +550,8 @@ private theorem blowupLatticeCarrierEquiv_apply (u : RayCycle ω n ι) [Fintype 
   IntegralLattice.coe_orthogonalSumCarrierEquiv_symm_apply _ (-IntegralLattice.unitLattice κ)
     (u.classGroupLatticeCarrierEquiv hN p.1) (IntegralLattice.unitLatticeCarrierEquiv κ p.2)
 
-/-- Under `blowupLatticeCarrierEquiv`, the integral form of `blowupLattice` is
-`blowupIntersectionForm`. -/
+/-- Under {name}`blowupLatticeCarrierEquiv`, the integral form of {name}`blowupLattice` is
+{name}`blowupIntersectionForm`. -/
 @[simp]
 theorem integralForm_blowupLatticeCarrierEquiv (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (κ : Type*) [Fintype κ]
@@ -542,7 +566,7 @@ theorem integralForm_blowupLatticeCarrierEquiv (u : RayCycle ω n ι) [Fintype �
     IntegralLattice.integralForm_unitLatticeCarrierEquiv, blowupIntersectionForm_apply,
     sub_eq_add_neg]
 
-/-- The blown-up Picard lattice has rank `n + #κ - 2`. -/
+/-- The blown-up Picard lattice has rank $`n + \#\kappa - 2`. -/
 theorem finrank_blowupLattice_add_two (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (κ : Type*) [Fintype κ] :
     Module.finrank ℤ (u.blowupLattice hN κ) + 2 = n + Fintype.card κ := by
@@ -550,7 +574,7 @@ theorem finrank_blowupLattice_add_two (u : RayCycle ω n ι) [Fintype ι] [Modul
   rw [(u.blowupLatticeCarrierEquiv hN κ).symm.finrank_eq, Module.finrank_prod,
     Module.finrank_pi, add_right_comm, u.finrank_classGroup_add_two hN]
 
-/-- The boundary orthogonal complement `D^⊥` viewed as a submodule of `blowupLattice`. -/
+/-- The boundary orthogonal complement $`D^\perp` viewed as a submodule of {name}`blowupLattice`. -/
 noncomputable def boundaryOrthogonalSubmodule (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] (j : κ → ι) :
     Submodule ℤ (u.blowupLattice hN κ) :=
@@ -565,8 +589,8 @@ theorem mem_boundaryOrthogonalSubmodule_iff (u : RayCycle ω n ι) [Fintype ι] 
       (u.blowupLatticeCarrierEquiv hN κ).symm x ∈ u.boundaryOrthogonal hN j := by
   simp [boundaryOrthogonalSubmodule]
 
-/-- `boundaryOrthogonalSubmodule` is the orthogonal complement in `blowupLattice` of the strict
-boundary classes. -/
+/-- {name}`boundaryOrthogonalSubmodule` is the orthogonal complement in {name}`blowupLattice` of the
+strict boundary classes. -/
 theorem boundaryOrthogonalSubmodule_eq_orthogonal (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] (j : κ → ι) :
     u.boundaryOrthogonalSubmodule hN j =
@@ -580,13 +604,13 @@ theorem boundaryOrthogonalSubmodule_eq_orthogonal (u : RayCycle ω n ι) [Fintyp
   refine forall_congr' fun c ↦ ?_
   rw [(u.blowupLattice hN κ).isSymm_integralForm.eq, integralForm_blowupLatticeCarrierEquiv]
 
-/-- The integral lattice on `D^⊥`, obtained by restricting `blowupLattice`. -/
+/-- The integral lattice on $`D^\perp`, obtained by restricting {name}`blowupLattice`. -/
 noncomputable def boundaryOrthogonalLattice (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] (j : κ → ι) :
     IntegralLattice (ℚ ⊗[ℤ] u.boundaryOrthogonalSubmodule hN j) :=
   (u.blowupLattice hN κ).restrict (u.boundaryOrthogonalSubmodule hN j)
 
-/-- Definitional expansion of `boundaryOrthogonalLattice`. -/
+/-- Definitional expansion of {name}`boundaryOrthogonalLattice`. -/
 theorem boundaryOrthogonalLattice_def (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ] (j : κ → ι) :
     u.boundaryOrthogonalLattice hN j =
@@ -610,8 +634,8 @@ theorem boundaryOrthogonalLattice_def (u : RayCycle ω n ι) [Fintype ι] [Decid
         ℚ := by
   rw [boundaryOrthogonalLattice_def, IntegralLattice.restrict_form]
 
-/-- Canonical `ℤ`-linear equivalence identifying `u.boundaryOrthogonal hN j` with the carrier of
-`boundaryOrthogonalLattice`. -/
+/-- Canonical $`\mathbb{Z}`-linear equivalence identifying {lean}`u.boundaryOrthogonal hN j` with
+the carrier of {name}`boundaryOrthogonalLattice`. -/
 noncomputable def boundaryOrthogonalLatticeCarrierEquiv (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ]
     (j : κ → ι) :
@@ -643,8 +667,8 @@ private theorem boundaryOrthogonalLatticeCarrierEquiv_apply (u : RayCycle ω n �
   IntegralLattice.coe_restrictCarrierEquiv_apply (u.blowupLattice hN κ)
     (u.boundaryOrthogonalSubmodule hN j) _
 
-/-- Under `boundaryOrthogonalLatticeCarrierEquiv`, the integral form of `boundaryOrthogonalLattice`
-is the restriction of `blowupIntersectionForm`. -/
+/-- Under {name}`boundaryOrthogonalLatticeCarrierEquiv`, the integral form of
+{name}`boundaryOrthogonalLattice` is the restriction of {name}`blowupIntersectionForm`. -/
 @[simp]
 theorem integralForm_boundaryOrthogonalLatticeCarrierEquiv (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ]
@@ -658,7 +682,7 @@ theorem integralForm_boundaryOrthogonalLatticeCarrierEquiv (u : RayCycle ω n ι
   simp only [Submodule.coe_equivMapOfInjective_apply, LinearEquiv.coe_toLinearMap,
     integralForm_blowupLatticeCarrierEquiv]
 
-/-- The inclusion of `D^⊥` into the blown-up Picard lattice is a primitive embedding. -/
+/-- The inclusion of $`D^\perp` into the blown-up Picard lattice is a primitive embedding. -/
 theorem isPrimitiveEmbedding_boundaryOrthogonalLattice (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ]
     (j : κ → ι) :
@@ -675,7 +699,8 @@ theorem isPrimitiveEmbedding_boundaryOrthogonalLattice (u : RayCycle ω n ι) [F
   exact Submodule.isClosed_saturation_iff.mp
     (u.isClosed_saturation_boundaryOrthogonal hN j) k hk _ hx
 
-/-- If the rays `u (j i)` span `ℚ ⊗[ℤ] N`, then `boundaryOrthogonalLattice` has rank `#κ - 2`. -/
+/-- If the rays $`u(j(i))` span $`\mathbb{Q} \otimes_{\mathbb{Z}} N`, then
+{name}`boundaryOrthogonalLattice` has rank $`\#\kappa - 2`. -/
 theorem finrank_boundaryOrthogonalLattice_of_span_baseChange (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ]
     (j : κ → ι) (hspan : Submodule.span ℚ (Set.range fun i ↦ (1 : ℚ) ⊗ₜ[ℤ] u (j i)) = ⊤) :
@@ -683,9 +708,10 @@ theorem finrank_boundaryOrthogonalLattice_of_span_baseChange (u : RayCycle ω n 
   rw [(u.boundaryOrthogonalLatticeCarrierEquiv hN j).symm.finrank_eq,
     u.finrank_boundaryOrthogonal_of_span_baseChange hN j hspan]
 
-/-- **Toric-coordinates lattice isometry.** When `κ` is linearly ordered so that the component
-labels appear in clockwise order starting at `i₀`, `toricCoordEquiv` induces an isometry of
-integral lattices from `-D^⊥` to `orderedFormLattice (u ∘ j)`. -/
+/-- *Toric-coordinates lattice isometry.* When {lean}`κ` is linearly ordered so that the component
+labels appear in clockwise order starting at {lean}`i₀`, {name}`toricCoordEquiv` induces an isometry
+of integral lattices from {forward_lean}`-D^⊥` to $`\operatorname{orderedFormLattice}(u \circ j)`.
+-/
 noncomputable def negBoundaryOrthogonalLatticeIsometry (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ]
     [LinearOrder κ] (j : κ → ι) (i₀ : ι)
@@ -709,7 +735,7 @@ noncomputable def negBoundaryOrthogonalLatticeIsometry (u : RayCycle ω n ι) [F
         rw [← u.integralForm_boundaryOrthogonalLatticeCarrierEquiv hN j p q,
           ← IntegralLattice.integralForm_neg_apply])
 
-/-- Action of `negBoundaryOrthogonalLatticeIsometry` on carrier elements. -/
+/-- Action of {name}`negBoundaryOrthogonalLatticeIsometry` on carrier elements. -/
 @[simp]
 theorem negBoundaryOrthogonalLatticeIsometry_carrierEquiv_apply (u : RayCycle ω n ι) [Fintype ι]
     [DecidableEq ι] [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) {κ : Type*} [Fintype κ]
@@ -733,10 +759,10 @@ section Checks
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι]
 
-/-- Two blow-up centers on the same boundary component `c` produce the `(-2)`-class `E₂ - E₁`
-corresponding to `(1, -1) ∈ ker V`, with ordered-form value `2`. In the infinitely near case,
-pairing with the total exceptional class `E₁` gives `1` while pairing with the strict transform
-`E₁ - E₂` gives `2`. -/
+/-- Two blow-up centers on the same boundary component {lean}`c` produce the $`(-2)`-class
+$`E_2 - E_1` corresponding to $`(1, -1) \in \ker V`, with ordered-form value $`2`. In the infinitely
+near case, pairing with the total exceptional class $`E_1` gives $`1` while pairing with the strict
+transform $`E_1 - E_2` gives $`2`. -/
 theorem two_centers_same_component_check (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (c : ι) :
     let j : Fin 2 → ι := fun _ ↦ c

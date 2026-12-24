@@ -7,62 +7,68 @@ module
 
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation
 public import TauCeti.Geometry.Toric.WeightedCircle.Hamiltonian
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The slice presentation of a weighted circle reduced space
 
-Let `a` and `b` be positive integers. The circle acts on `ℂ²` by the weighted rotations
-`u • (z₁, z₂) = (u ^ a z₁, u ^ b z₂)`, a Hamiltonian action on the weighted plane
-`TauCeti.Toric.WeightedPlane a b` with moment map `μ(z) = -((a |z₁|² + b |z₂|²) / 2) ψ₀`
-(`TauCeti.Toric.WeightedPlane.isEquivariantMomentMap_momentMap`). For `ε > 0` the level
-`Z = μ⁻¹(-ε ψ₀)` is the ellipsoid `a |z₁|² + b |z₂|² = 2 ε`, a regular level on which the circle
-acts with finite stabilizers: of order `gcd(a, b)` off the two coordinate axes, `a` on the axis
-`z₂ = 0` and `b` on the axis `z₁ = 0`. The reduced space `Z / S¹`, the weighted projective line
-`ℙ(a, b)` for coprime weights, is therefore an orbifold, and for weights with a common factor its
-isotropy is ineffective: for the weights `(2, 2)` every point of `Z` has stabilizer `ℤ / 2`, and
-the element `-1` acts trivially on all of `Z`.
+Let $`a` and $`b` be positive integers. The circle acts on $`\mathbb{C}^2` by the weighted rotations
+$`u \cdot (z_1, z_2) = (u^a z_1, u^b z_2)`, a Hamiltonian action on the weighted plane
+{forward_lean}`TauCeti.Toric.WeightedPlane a b` with moment map
+$`\mu(z) = -\left(\frac{a |z_1|^2 + b |z_2|^2}{2}\right) \psi_0`
+({name}`TauCeti.Toric.WeightedPlane.isEquivariantMomentMap_momentMap`). For $`\varepsilon > 0` the
+level $`Z = \mu^{-1}(-\varepsilon \psi_0)` is the ellipsoid
+$`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`, a regular level on which the circle acts with finite
+stabilizers: of order $`\gcd(a, b)` off the two coordinate axes, $`a` on the axis $`z_2 = 0` and
+$`b` on the axis $`z_1 = 0`. The reduced space $`Z / S^1`, the weighted projective line
+$`\mathbb{P}(a, b)` for coprime weights, is therefore an orbifold, and for weights with a common
+factor its isotropy is ineffective: for the weights $`(2, 2)` every point of $`Z` has stabilizer
+$`\mathbb{Z} / 2`, and the element $`-1` acts trivially on all of $`Z`.
 
 This file presents that orbifold by the étale groupoid of a family of slices, with its reduced
 symplectic form, as the general theory of locally free levels provides
-(`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation`), and computes the
+({module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.SlicePresentation`), and computes the
 isotropy groups of the presentation.
 
-* **The presentation.** Countably many slices `s : Σ z : S, U z → Z`, modelled on any space of
-  dimension `dim Z - 1 = 2`, sweep out the level: the slice map `(u, x) ↦ u • s x` is a local
-  diffeomorphism `S¹ × (Σ z : S, U z) → Z` and every point of `Z` is some `u • s x`. The pullback
-  of the action groupoid `S¹ ⋉ Z` along `s`, whose arrows from `x` to `y` are the `u` with
-  `u • s x = s y`, is a proper étale Lie groupoid, and the level form pulled back to the slices is
-  a symplectic form on `Σ z : S, U z` which is invariant under its arrows
-  (`TauCeti.Toric.WeightedPlane.exists_isLocalDiffeomorph_smul_sigma_isSymplectic_mpullback`).
-* **Isotropy.** For any map `s` into the level, the automorphism group of an object `x` of the
-  pullback of `S¹ ⋉ Z` along `s` has as many elements as the stabilizer of the point `s x` of the
-  ellipsoid (`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory`). So it has `gcd(a, b)`
-  elements over a point off the axes
-  (`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory_of_ne_zero`), which is one for
-  coprime weights, `a` elements over a point of the axis `z₂ = 0`
-  (`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory_of_snd_eq_zero`) and `b` elements
-  over a point of the axis `z₁ = 0`
-  (`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory_of_fst_eq_zero`). For equal weights
-  `a = b` every object has exactly `a` automorphisms
-  (`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory_of_eq`). For the weights `(2, 2)`
-  every object of the presentation has two automorphisms, although `-1` acts trivially on the
-  whole level `Z`: the presentation keeps the elements acting trivially on the slices, which an
+* *The presentation.* Countably many slices $`s : \Sigma z : S, U z \to Z`, modelled on any space of
+  dimension $`\dim Z - 1 = 2`, sweep out the level: the slice map $`(u, x) \mapsto u \cdot s x` is a
+  local diffeomorphism $`S^1 \times (\Sigma z : S, U z) \to Z` and every point of $`Z` is some
+  $`u \cdot s x`. The pullback of the action groupoid $`S^1 \ltimes Z` along $`s`, whose arrows from
+  $`x` to $`y` are the $`u` with $`u \cdot s x = s y`, is a proper étale Lie groupoid, and the level
+  form pulled back to the slices is a symplectic form on $`\Sigma z : S, U z` which is invariant
+  under its arrows
+  ({forward}`TauCeti.Toric.WeightedPlane.exists_isLocalDiffeomorph_smul_sigma_isSymplectic_mpullback`).
+* *Isotropy.* For any map $`s` into the level, the automorphism group of an object $`x` of the
+  pullback of $`S^1 \ltimes Z` along $`s` has as many elements as the stabilizer of the point $`s x`
+  of the ellipsoid ({forward}`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory`). So it has
+  $`\gcd(a, b)` elements over a point off the axes
+  ({forward}`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory_of_ne_zero`), which is one for
+  coprime weights, $`a` elements over a point of the axis $`z_2 = 0`
+  ({forward}`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory_of_snd_eq_zero`) and $`b`
+  elements over a point of the axis $`z_1 = 0`
+  ({forward}`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory_of_fst_eq_zero`). For equal
+  weights $`a = b` every object has exactly $`a` automorphisms
+  ({forward}`TauCeti.Toric.WeightedPlane.natCard_aut_inducedCategory_of_eq`). For the weights
+  $`(2, 2)` every object of the presentation has two automorphisms, although $`-1` acts trivially on
+  the whole level $`Z`: the presentation keeps the elements acting trivially on the slices, which an
   effective quotient would discard.
 
-The coadjoint stabilizer `G_c` of the value `c = -ε ψ₀` is the whole circle, since the coadjoint
-action of a commutative group is trivial; as in
-`TauCeti.Toric.WeightedPlane.exists_slice_isSymplectic_mpullback`, its Lie group structure is
-supplied as an embedded Lie subgroup structure `d` of the circle.
+The coadjoint stabilizer $`G_c` of the value $`c = -\varepsilon \psi_0` is the whole circle, since
+the coadjoint action of a commutative group is trivial; as in
+{name}`TauCeti.Toric.WeightedPlane.exists_slice_isSymplectic_mpullback`, its Lie group structure is
+supplied as an embedded Lie subgroup structure $`d` of the circle.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 24.5 (reduction at values with finite stabilizers, and the weighted
-  circle actions on `ℂ²`).
+  circle actions on $`\mathbb{C}^2`).
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (weighted projective spaces as
   symplectic quotients).
-* I. Moerdijk, *Orbifolds as groupoids: an introduction*, Section 2 (the étale groupoid of a
+* I. Moerdijk, _Orbifolds as groupoids: an introduction_, Section 2 (the étale groupoid of a
   locally free proper action, built from slices).
 -/
 
@@ -81,19 +87,20 @@ variable {a b : ℕ} {ε : ℝ}
 
 /-! ### The slice presentation -/
 
-/-- **The weighted reduced space has a proper étale slice presentation with a symplectic form.**
-For positive weights and `ε > 0`, give the coadjoint stabilizer `G_c` of `c = -ε ψ₀` the Lie group
-structure `d`. For any model space `F'` with `dim F' + dim G_c = dim μ⁻¹(c)` there are a countable
-set `S` of points of the level, open sets `U z ⊆ F'` for `z ∈ S` and a map `s` from
-`Σ z : S, U z` to the level such that:
+/-- *The weighted reduced space has a proper étale slice presentation with a symplectic form.* For
+positive weights and $`\varepsilon > 0`, give the coadjoint stabilizer $`G_c` of
+$`c = -\varepsilon \psi_0` the Lie group structure {lean}`d`. For any model space {lean}`F'` with
+$`\dim F' + \dim G_c = \dim \mu^{-1}(c)` there are a countable set $`S` of points of the level, open
+sets $`U z \subseteq F'` for $`z \in S` and a map $`s` from $`\Sigma z : S, U z` to the level such
+that:
 
-* the slice map `(u, x) ↦ u • s x` is a smooth local diffeomorphism
-  `G_c × (Σ z : S, U z) → μ⁻¹(c)`, and every point of the level is `u • s x` for some `u ∈ G_c`
-  and `x`;
-* the level form pulled back to the slices is a symplectic form on `Σ z : S, U z`;
+* the slice map $`(u, x) \mapsto u \cdot s x` is a smooth local diffeomorphism
+  $`G_c \times (\Sigma z : S, U z) \to \mu^{-1}(c)`, and every point of the level is $`u \cdot s x`
+  for some $`u \in G_c` and $`x`;
+* the level form pulled back to the slices is a symplectic form on $`\Sigma z : S, U z`;
 * for the charts of its total arrows pulled back along the source, the pullback of the action
-  groupoid `G_c ⋉ μ⁻¹(c)` along `s` is a proper étale Lie groupoid, and the level form pulled back
-  to the slices is an invariant form of it. -/
+  groupoid $`G_c \ltimes \mu^{-1}(c)` along $`s` is a proper étale Lie groupoid, and the level form
+  pulled back to the slices is an invariant form of it. -/
 theorem exists_isLocalDiffeomorph_smul_sigma_isSymplectic_mpullback (ha : 0 < a) (hb : 0 < b)
     (hε : 0 < ε) {n : ℕ}
     (hn : finrank ℝ (WeightedPlane a b) - finrank ℝ (GroupLieAlgebra (𝓡 1) Circle) = n)
@@ -185,10 +192,11 @@ theorem exists_isLocalDiffeomorph_smul_sigma_isSymplectic_mpullback (ha : 0 < a)
 
 /-! ### Isotropy groups of the presentation -/
 
-/-- **The isotropy groups of the presentation are the stabilizers on the ellipsoid.** For any map
-`s` into the level of `-ε ψ₀`, the automorphism group of an object `x` of the pullback of the action
-groupoid `G_c ⋉ μ⁻¹(-ε ψ₀)` along `s` has as many elements as the stabilizer in the circle of the
-point of the ellipsoid `a |z₁|² + b |z₂|² = 2 ε` corresponding to `s x`. -/
+/-- *The isotropy groups of the presentation are the stabilizers on the ellipsoid.* For any map
+{lean}`s` into the level of $`-\varepsilon \psi_0`, the automorphism group of an object {lean}`x` of
+the pullback of the action groupoid $`G_c \ltimes \mu^{-1}(-\varepsilon \psi_0)` along {lean}`s` has
+as many elements as the stabilizer in the circle of the point of the ellipsoid
+$`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon` corresponding to {lean}`s x`. -/
 theorem natCard_aut_inducedCategory {X : Type*}
     (s : X → (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra))
     (x : X) :
@@ -200,9 +208,10 @@ theorem natCard_aut_inducedCategory {X : Type*}
   rw [← Nat.card_congr (ActionCategory.stabilizerMulEquivAutInducedCategory _ s x).toEquiv,
     natCard_stabilizer_levelSubMulAction]
 
-/-- **Off the axes the isotropy has order `gcd(a, b)`.** For an object `x` of the pullback of
-`G_c ⋉ μ⁻¹(-ε ψ₀)` along a map `s` into the level, if both coordinates of `s x` are nonzero, the
-automorphism group of `x` has `gcd(a, b)` elements; it is trivial for coprime weights. -/
+/-- *Off the axes the isotropy has order $`\gcd(a, b)`.* For an object {lean}`x` of the pullback of
+$`G_c \ltimes \mu^{-1}(-\varepsilon \psi_0)` along a map {lean}`s` into the level, if both
+coordinates of {lean}`s x` are nonzero, the automorphism group of {lean}`x` has $`\gcd(a, b)`
+elements; it is trivial for coprime weights. -/
 theorem natCard_aut_inducedCategory_of_ne_zero (hab : a.gcd b ≠ 0) {X : Type*}
     (s : X → (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra))
     {x : X} (h₁ : (equivProd a b (s x)).1 ≠ 0) (h₂ : (equivProd a b (s x)).2 ≠ 0) :
@@ -214,9 +223,10 @@ theorem natCard_aut_inducedCategory_of_ne_zero (hab : a.gcd b ≠ 0) {X : Type*}
   exact natCard_stabilizer_weightedEllipsoid_of_ne_zero hab (by rwa [coe_levelHomeomorph_apply])
     (by rwa [coe_levelHomeomorph_apply])
 
-/-- **On the axis `z₂ = 0` the isotropy has order `a`.** For an object `x` of the pullback of
-`G_c ⋉ μ⁻¹(-ε ψ₀)` along a map `s` into the level, if the first coordinate of `s x` is nonzero and
-the second vanishes, the automorphism group of `x` has `a` elements. -/
+/-- *On the axis $`z_2 = 0` the isotropy has order {lean}`a`.* For an object {lean}`x` of the
+pullback of $`G_c \ltimes \mu^{-1}(-\varepsilon \psi_0)` along a map {lean}`s` into the level, if
+the first coordinate of {lean}`s x` is nonzero and the second vanishes, the automorphism group of
+{lean}`x` has {lean}`a` elements. -/
 theorem natCard_aut_inducedCategory_of_snd_eq_zero (ha : 0 < a) {X : Type*}
     (s : X → (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra))
     {x : X} (h₁ : (equivProd a b (s x)).1 ≠ 0) (h₂ : (equivProd a b (s x)).2 = 0) :
@@ -228,9 +238,10 @@ theorem natCard_aut_inducedCategory_of_snd_eq_zero (ha : 0 < a) {X : Type*}
   exact natCard_stabilizer_weightedEllipsoid_of_snd_eq_zero ha
     (by rwa [coe_levelHomeomorph_apply]) (by rwa [coe_levelHomeomorph_apply])
 
-/-- **On the axis `z₁ = 0` the isotropy has order `b`.** For an object `x` of the pullback of
-`G_c ⋉ μ⁻¹(-ε ψ₀)` along a map `s` into the level, if the first coordinate of `s x` vanishes and
-the second is nonzero, the automorphism group of `x` has `b` elements. -/
+/-- *On the axis $`z_1 = 0` the isotropy has order {lean}`b`.* For an object {lean}`x` of the
+pullback of $`G_c \ltimes \mu^{-1}(-\varepsilon \psi_0)` along a map {lean}`s` into the level, if
+the first coordinate of {lean}`s x` vanishes and the second is nonzero, the automorphism group of
+{lean}`x` has {lean}`b` elements. -/
 theorem natCard_aut_inducedCategory_of_fst_eq_zero (hb : 0 < b) {X : Type*}
     (s : X → (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra))
     {x : X} (h₁ : (equivProd a b (s x)).1 = 0) (h₂ : (equivProd a b (s x)).2 ≠ 0) :
@@ -242,9 +253,10 @@ theorem natCard_aut_inducedCategory_of_fst_eq_zero (hb : 0 < b) {X : Type*}
   exact natCard_stabilizer_weightedEllipsoid_of_fst_eq_zero hb
     (by rwa [coe_levelHomeomorph_apply]) (by rwa [coe_levelHomeomorph_apply])
 
-/-- **Equal weights give ineffective isotropy at every object.** For equal weights `a = b` and
-`ε > 0`, every object of the pullback of `G_c ⋉ μ⁻¹(-ε ψ₀)` along a map `s` into the level has
-exactly `a` automorphisms. For the weights `(2, 2)` every object has two automorphisms. -/
+/-- *Equal weights give ineffective isotropy at every object.* For equal weights $`a = b` and
+$`\varepsilon > 0`, every object of the pullback of $`G_c \ltimes \mu^{-1}(-\varepsilon \psi_0)`
+along a map {lean}`s` into the level has exactly {lean}`a` automorphisms. For the weights $`(2, 2)`
+every object has two automorphisms. -/
 theorem natCard_aut_inducedCategory_of_eq (hab : a = b) (hε : 0 < ε) {X : Type*}
     (s : X → (isEquivariantMomentMap_momentMap a b).levelSubMulAction ((-ε) • imCircleLieAlgebra))
     (x : X) :

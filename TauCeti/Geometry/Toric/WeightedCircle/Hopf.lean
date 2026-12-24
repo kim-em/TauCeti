@@ -10,62 +10,69 @@ public import TauCeti.Geometry.Toric.WeightedCircle.Sphere
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Hopf
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Cotangent.Magnetic.Hopf
 import TauCeti.Geometry.Symplectic.Manifold.Sphere.Area
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weighted ellipsoid quotient with weights one is Hopf reduction
 
-For coprime positive weights `a, b` and `ε > 0`, the circle acts on the ellipsoid
-`E : a |z₁|² + b |z₂|² = 2 ε` of `ℂ²` by the weighted rotations `(z₁, z₂) ↦ (u ^ a z₁, u ^ b z₂)`,
-and the orbit space `E / S¹` has two slice charts, over `z₁ ≠ 0` and over `z₂ ≠ 0`
-(`TauCeti.Geometry.Toric.WeightedCircle.Slice.Basic`), with residual groups `ℤ / a` and `ℤ / b`,
-on which the standard symplectic form `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` restricts to the area form. This file
-compares the case `a = b = 1` with Hopf reduction
-(`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Hopf`). For weights one, `E` is the round
-sphere `‖z‖² / 2 = ε`, the weighted rotation is the diagonal action `z ↦ u z`, and the rescaling
-`z ↦ z / √(2 ε)` of `E` onto the unit sphere `S³`
-(`TauCeti.Toric.weightedEllipsoidSphereDiffeomorph`) followed by the Hopf map `h : S³ → S²` is the
-Hopf reduction of the level `ε`.
+For coprime positive weights $`a, b` and $`\varepsilon > 0`, the circle acts on the ellipsoid
+$`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon` of $`\mathbb{C}^2` by the weighted rotations
+$`(z_1, z_2) \mapsto (u^a z_1, u^b z_2)`, and the orbit space $`E / S^1` has two slice charts, over
+$`z_1 \ne 0` and over $`z_2 \ne 0` ({module}`TauCeti.Geometry.Toric.WeightedCircle.Slice.Basic`),
+with residual groups $`\mathbb{Z} / a` and $`\mathbb{Z} / b`, on which the standard symplectic form
+$`dx_1 \land dy_1 + dx_2 \land dy_2` restricts to the area form. This file compares the case
+$`a = b = 1` with Hopf reduction ({module}`TauCeti.Geometry.Symplectic.Hamiltonian.Reduction.Hopf`).
+For weights one, $`E` is the round sphere $`\|z\|^2 / 2 = \varepsilon`, the weighted rotation is the
+diagonal action $`z \mapsto u z`, and the rescaling $`z \mapsto z / \sqrt{2 \varepsilon}` of $`E`
+onto the unit sphere $`S^3` ({name}`TauCeti.Toric.weightedEllipsoidSphereDiffeomorph`) followed by
+the Hopf map $`h : S^3 \to S^2` is the Hopf reduction of the level $`\varepsilon`.
 
-* **The orbit space.** The fibres of `z ↦ h(z / √(2 ε))` on `E` are the circle orbits
-  (`TauCeti.Toric.weightedEllipsoidHopf_eq_weightedEllipsoidHopf_iff`), so it induces a
-  homeomorphism `E / S¹ ≃ S²` (`TauCeti.Toric.weightedEllipsoidHopfHomeomorph`).
-* **The reduced form.** This map pulls `ε / 2` times the area form `σ` of `S²` back to the
-  restriction of `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` to `E`
-  (`TauCeti.Toric.mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph`), and `(ε / 2) σ` is
-  the only form on `S²` with this property
-  (`TauCeti.Toric.mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq_iff`). So the
-  reduced form of the weighted oscillator with weights one at the level `ε` is the reduced form of
-  Hopf reduction at `c = ε`, the reduced space has area `2πε`
-  (`liouvilleMeasure_univ_of_mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq`), and,
-  in the curvature convention of the Hopf connection `A = 2 λ|S³`, which takes the value `1` on the
-  generator `i z` of `z ↦ e^(iθ) z` and has curvature `dA = h^* (σ / 2)`, the reduced form is
-  `ε` times the curvature
-  (`mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq_iff_mpullback_hopfMap_eq`).
-* **The slices are ordinary discs.** For `a = 1` the residual group of the slice over `z₁ ≠ 0` is
-  trivial, so that slice chart is injective (`TauCeti.Toric.weightedSliceChartFst_one_injective`),
-  and likewise for `b = 1` and the slice over `z₂ ≠ 0`
-  (`TauCeti.Toric.weightedSliceChartSnd_one_injective`). For weights one, read in `S²`, the two
-  slice charts are smooth maps on the disc `|w|² < 2 ε`
-  (`TauCeti.Toric.weightedSliceDisc`,
-  `TauCeti.Toric.contMDiff_weightedEllipsoidHopfHomeomorph_weightedSliceChartFst`), with images
-  the complements of the south pole `(0, 0, -1)` and of the north pole `(0, 0, 1)`
-  (`TauCeti.Toric.range_weightedEllipsoidHopfHomeomorph_comp_weightedSliceChartFst`,
-  `TauCeti.Toric.range_weightedEllipsoidHopfHomeomorph_comp_weightedSliceChartSnd`), since the
-  third coordinate of `h(z / √(2 ε))` is `(|z₁|² - |z₂|²) / (2 ε)`.
-* **The slices agree with Hopf reduction.** Each of the two slice charts, read in `S²`, pulls the
-  reduced form `(ε / 2) σ` of Hopf reduction back to the area form of the disc
-  (`TauCeti.Toric.mpullback_weightedEllipsoidHopfHomeomorph_weightedSliceChartFst`,
-  `TauCeti.Toric.mpullback_weightedEllipsoidHopfHomeomorph_weightedSliceChartSnd`). This follows
-  from the identity for the reduced form and the computation of the slices' pullbacks of
-  `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` (`TauCeti.Toric.stdComplexSymplecticForm_prod_fderiv_weightedSliceFst`).
+* *The orbit space.* The fibres of $`z \mapsto h(z / \sqrt{2 \varepsilon})` on $`E` are the circle
+  orbits ({forward}`TauCeti.Toric.weightedEllipsoidHopf_eq_weightedEllipsoidHopf_iff`), so it
+  induces a homeomorphism $`E / S^1 \simeq S^2`
+  ({forward}`TauCeti.Toric.weightedEllipsoidHopfHomeomorph`).
+* *The reduced form.* This map pulls $`\varepsilon / 2` times the area form $`\sigma` of $`S^2` back
+  to the restriction of $`dx_1 \land dy_1 + dx_2 \land dy_2` to $`E`
+  ({forward}`TauCeti.Toric.mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph`), and
+  $`(\varepsilon / 2) \sigma` is the only form on $`S^2` with this property
+  ({forward}`TauCeti.Toric.mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq_iff`). So
+  the reduced form of the weighted oscillator with weights one at the level $`\varepsilon` is the
+  reduced form of Hopf reduction at $`c = \varepsilon`, the reduced space has area
+  $`2 \pi \varepsilon`
+  ({forward (full := TauCeti.Toric.liouvilleMeasure_univ_of_mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq)}`liouvilleMeasure_univ_of_mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq`),
+  and, in the curvature convention of the Hopf connection $`A = 2 \lambda|_{S^3}`, which takes the
+  value $`1` on the generator $`i z` of $`z \mapsto e^{i\theta} z` and has curvature
+  $`dA = h^* (\sigma / 2)`, the reduced form is $`\varepsilon` times the curvature
+  ({forward (full := TauCeti.Toric.mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq_iff_mpullback_hopfMap_eq)}`mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq_iff_mpullback_hopfMap_eq`).
+* *The slices are ordinary discs.* For $`a = 1` the residual group of the slice over $`z_1 \ne 0` is
+  trivial, so that slice chart is injective
+  ({name}`TauCeti.Toric.weightedSliceChartFst_one_injective`), and likewise for $`b = 1` and the
+  slice over $`z_2 \ne 0` ({name}`TauCeti.Toric.weightedSliceChartSnd_one_injective`). For weights
+  one, read in $`S^2`, the two slice charts are smooth maps on the disc $`|w|^2 < 2 \varepsilon`
+  ({name}`TauCeti.Toric.weightedSliceDisc`,
+  {forward}`TauCeti.Toric.contMDiff_weightedEllipsoidHopfHomeomorph_weightedSliceChartFst`), with
+  images the complements of the south pole $`(0, 0, -1)` and of the north pole $`(0, 0, 1)`
+  ({forward}`TauCeti.Toric.range_weightedEllipsoidHopfHomeomorph_comp_weightedSliceChartFst`,
+  {forward}`TauCeti.Toric.range_weightedEllipsoidHopfHomeomorph_comp_weightedSliceChartSnd`), since
+  the third coordinate of $`h(z / \sqrt{2 \varepsilon})` is
+  $`(|z_1|^2 - |z_2|^2) / (2 \varepsilon)`.
+* *The slices agree with Hopf reduction.* Each of the two slice charts, read in $`S^2`, pulls the
+  reduced form $`(\varepsilon / 2) \sigma` of Hopf reduction back to the area form of the disc
+  ({forward}`TauCeti.Toric.mpullback_weightedEllipsoidHopfHomeomorph_weightedSliceChartFst`,
+  {forward}`TauCeti.Toric.mpullback_weightedEllipsoidHopfHomeomorph_weightedSliceChartSnd`). This
+  follows from the identity for the reduced form and the computation of the slices' pullbacks of
+  $`dx_1 \land dy_1 + dx_2 \land dy_2`
+  ({name}`TauCeti.Toric.stdComplexSymplecticForm_prod_fderiv_weightedSliceFst`).
 
 ## References
 
 * Eugene Lerman and Susan Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230 (weighted projective spaces as
   symplectic quotients).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Lecture 23 (the reduction of `ℂⁿ` by the diagonal circle).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Lecture 23 (the reduction of $`\mathbb{C}^n` by the diagonal circle).
 -/
 
 public section
@@ -89,7 +96,8 @@ variable {ε : ℝ}
 /-! ### The level and the action -/
 
 /-- For weights one, the rescaling of the ellipsoid to the sphere is multiplication by
-`1 / √(2 ε)`: multiplied by `√(2 ε)` it is the identification of `ℂ × ℂ` with `ℂ²`. -/
+$`1 / \sqrt{2 \varepsilon}`: multiplied by $`\sqrt{2 \varepsilon}` it is the identification of
+$`\mathbb{C} \times \mathbb{C}` with $`\mathbb{C}^2`. -/
 theorem sqrt_smul_weightedEllipsoidToSphere_one_one (hε : 0 < ε) (z : ℂ × ℂ) :
     √(2 * ε) • weightedEllipsoidToSphere 1 1 ε z = WithLp.toLp 2 ![z.1, z.2] := by
   have h : √(2 * ε) * √(1 / (2 * ε)) = 1 := by
@@ -103,16 +111,16 @@ theorem sqrt_smul_weightedEllipsoidToSphere_one_one (hε : 0 < ε) (z : ℂ × �
 
 /-! ### The orbit space -/
 
-/-- The rescaling of `S³` to the ellipsoid intertwines the diagonal circle action with the weighted
-rotation with weights one. -/
+/-- The rescaling of $`S^3` to the ellipsoid intertwines the diagonal circle action with the
+weighted rotation with weights one. -/
 private theorem sphereToWeightedEllipsoid_one_one_smul (u : Circle) (y : ℂ²) :
     sphereToWeightedEllipsoid 1 1 ε ((u : ℂ) • y) =
       weightedRotation 1 1 u (sphereToWeightedEllipsoid 1 1 ε y) :=
   Prod.ext (by simp [weightedRotation_fst, mul_left_comm])
     (by simp [weightedRotation_snd, mul_left_comm])
 
-/-- The Hopf map read on the ellipsoid `|z₁|² + |z₂|² = 2 ε`: the point `z` goes to the image under
-the Hopf map `S³ → S²` of `z / √(2 ε)`. -/
+/-- The Hopf map read on the ellipsoid $`|z_1|^2 + |z_2|^2 = 2 \varepsilon`: the point {lean}`z`
+goes to the image under the Hopf map $`S^3 \to S^2` of $`z / \sqrt{2 \varepsilon}`. -/
 def weightedEllipsoidHopf (hε : 0 < ε) (z : weightedEllipsoid 1 1 ε) : S² :=
   hopfMap ⟨weightedEllipsoidToSphere 1 1 ε z, weightedEllipsoidToSphere_mem_sphere hε z.property⟩
 
@@ -127,8 +135,8 @@ theorem continuous_weightedEllipsoidHopf (hε : 0 < ε) :
   contMDiff_hopfMap.continuous.comp
     (((weightedEllipsoidToSphere 1 1 ε).continuous.comp continuous_subtypeVal).subtype_mk _)
 
-/-- **The fibres of the Hopf map on the ellipsoid are the orbits** of the weighted circle action
-with weights one, the diagonal action `z ↦ u z`. -/
+/-- *The fibres of the Hopf map on the ellipsoid are the orbits* of the weighted circle action
+with weights one, the diagonal action $`z \mapsto u z`. -/
 theorem weightedEllipsoidHopf_eq_weightedEllipsoidHopf_iff (hε : 0 < ε)
     {z w : weightedEllipsoid 1 1 ε} :
     weightedEllipsoidHopf hε z = weightedEllipsoidHopf hε w ↔ z ∈ MulAction.orbit Circle w := by
@@ -156,9 +164,9 @@ theorem weightedEllipsoidHopf_surjective (hε : 0 < ε) :
   congr 1
   exact Subtype.ext (weightedEllipsoidToSphere_sphereToWeightedEllipsoid one_pos one_pos hε z)
 
-/-- **The weighted quotient with weights one is the Hopf two-sphere.** For `ε > 0`, the Hopf map
-induces a homeomorphism from the orbit space of the circle action on the ellipsoid
-`|z₁|² + |z₂|² = 2 ε` onto the unit sphere `S²`. -/
+/-- *The weighted quotient with weights one is the Hopf two-sphere.* For $`\varepsilon > 0`, the
+Hopf map induces a homeomorphism from the orbit space of the circle action on the ellipsoid
+$`|z_1|^2 + |z_2|^2 = 2 \varepsilon` onto the unit sphere $`S^2`. -/
 def weightedEllipsoidHopfHomeomorph (hε : 0 < ε) :
     MulAction.orbitRel.Quotient Circle (weightedEllipsoid 1 1 ε) ≃ₜ S² :=
   have : CompactSpace (weightedEllipsoid 1 1 ε) :=
@@ -183,8 +191,9 @@ theorem weightedEllipsoidHopfHomeomorph_mk (hε : 0 < ε) (z : weightedEllipsoid
 
 /-! ### The reduced form -/
 
-/-- For weights one, the rescaling `z ↦ z / √(2 ε)` of the ellipsoid to the sphere multiplies the
-form `Im ⟪v, w⟫_ℂ` of `ℂ²`, read on `ℂ × ℂ`, by `1 / (2 ε)`. -/
+/-- For weights one, the rescaling $`z \mapsto z / \sqrt{2 \varepsilon}` of the ellipsoid to the
+sphere multiplies the form $`\operatorname{Im} \langle v, w \rangle_{\mathbb{C}}` of
+$`\mathbb{C}^2`, read on $`\mathbb{C} \times \mathbb{C}`, by $`1 / (2 \varepsilon)`. -/
 theorem im_inner_weightedEllipsoidToSphere_one_one (hε : 0 < ε) (v w : ℂ × ℂ) :
     (⟪weightedEllipsoidToSphere 1 1 ε v, weightedEllipsoidToSphere 1 1 ε w⟫_ℂ).im =
       (2 * ε)⁻¹ * stdComplexSymplecticForm.prod stdComplexSymplecticForm v w := by
@@ -208,7 +217,7 @@ section ReducedForm
 
 variable [NeZero ε]
 
-/-- Through the diffeomorphism of the ellipsoid with `S³`, the Hopf map on the ellipsoid is the
+/-- Through the diffeomorphism of the ellipsoid with $`S^3`, the Hopf map on the ellipsoid is the
 Hopf map. -/
 theorem weightedEllipsoidHopf_eq_hopfMap_weightedEllipsoidSphereDiffeomorph (hε : 0 < ε)
     (z : weightedEllipsoid 1 1 ε) :
@@ -216,12 +225,13 @@ theorem weightedEllipsoidHopf_eq_hopfMap_weightedEllipsoidSphereDiffeomorph (hε
       hopfMap (weightedEllipsoidSphereDiffeomorph one_pos one_pos hε z) :=
   congrArg hopfMap (Subtype.ext (coe_weightedEllipsoidSphereDiffeomorph_apply _ _ _ _).symm)
 
-/-- **The reduced form of the weighted oscillator with weights one is Hopf's.** For `ε > 0`, the
-Hopf map, read on the ellipsoid `E : |z₁|² + |z₂|² = 2 ε` through its diffeomorphism with `S³`,
-pulls `ε / 2` times the area form `σ` of `S²` back to the restriction to `E` of the standard
-symplectic form `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` of `ℂ × ℂ`. So through
-`TauCeti.Toric.weightedEllipsoidHopfHomeomorph`, the reduced form of the level `ε` is `(ε / 2) σ`,
-the reduced form of Hopf reduction at `c = ε`. -/
+/-- *The reduced form of the weighted oscillator with weights one is Hopf's.* For
+$`\varepsilon > 0`, the Hopf map, read on the ellipsoid $`E : |z_1|^2 + |z_2|^2 = 2 \varepsilon`
+through its diffeomorphism with $`S^3`, pulls $`\varepsilon / 2` times the area form $`\sigma` of
+$`S^2` back to the restriction to $`E` of the standard symplectic form
+$`dx_1 \land dy_1 + dx_2 \land dy_2` of $`\mathbb{C} \times \mathbb{C}`. So through
+{name}`TauCeti.Toric.weightedEllipsoidHopfHomeomorph`, the reduced form of the level {lean}`ε` is
+$`(\varepsilon / 2) \sigma`, the reduced form of Hopf reduction at $`c = \varepsilon`. -/
 theorem mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph (hε : 0 < ε) :
     SmoothForm.mpullback (hopfMap ∘ weightedEllipsoidSphereDiffeomorph one_pos one_pos hε)
         (contMDiff_hopfMap.comp
@@ -255,10 +265,11 @@ theorem mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph (hε : 0 < ε)
   field_simp
   ring
 
-/-- **The reduced form of the weighted oscillator with weights one is unique.** For `ε > 0`, a
-two-form `η` on `S²` pulls back along the Hopf map, read on the ellipsoid
-`E : |z₁|² + |z₂|² = 2 ε`, to the restriction to `E` of the standard symplectic form of `ℂ × ℂ`
-exactly when `η` is `ε / 2` times the area form. -/
+/-- *The reduced form of the weighted oscillator with weights one is unique.* For
+$`\varepsilon > 0`, a two-form {lean}`η` on $`S^2` pulls back along the Hopf map, read on the
+ellipsoid $`E : |z_1|^2 + |z_2|^2 = 2 \varepsilon`, to the restriction to $`E` of the standard
+symplectic form of $`\mathbb{C} \times \mathbb{C}` exactly when {lean}`η` is $`\varepsilon / 2`
+times the area form. -/
 theorem mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq_iff (hε : 0 < ε)
     {η : SmoothTwoForm (𝓡 2) S²} :
     SmoothForm.mpullback (hopfMap ∘ weightedEllipsoidSphereDiffeomorph one_pos one_pos hε)
@@ -282,10 +293,11 @@ theorem mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq_iff (hε : 
     mpullback_symm_mpullback (by simp), mpullback_symm_mpullback (by simp)] at h'
   simpa only [SmoothForm.coe_mpullback] using h'
 
-/-- **The reduced space of the weighted oscillator with weights one has area `2πε`.** For `ε > 0`,
-a two-form `η` on `S²` which pulls back along the Hopf map, read on the ellipsoid
-`E : |z₁|² + |z₂|² = 2 ε`, to the restriction to `E` of the standard symplectic form of `ℂ × ℂ`
-gives `S²` the symplectic area `2πε`, the area of Hopf reduction at `c = ε`. -/
+/-- *The reduced space of the weighted oscillator with weights one has area $`2 \pi \varepsilon`.*
+For $`\varepsilon > 0`, a two-form {lean}`η` on $`S^2` which pulls back along the Hopf map, read on
+the ellipsoid $`E : |z_1|^2 + |z_2|^2 = 2 \varepsilon`, to the restriction to $`E` of the standard
+symplectic form of $`\mathbb{C} \times \mathbb{C}` gives $`S^2` the symplectic area
+$`2 \pi \varepsilon`, the area of Hopf reduction at $`c = \varepsilon`. -/
 theorem liouvilleMeasure_univ_of_mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq
     (hε : 0 < ε) {η : SmoothTwoForm (𝓡 2) S²}
     (hη : SmoothForm.mpullback (hopfMap ∘ weightedEllipsoidSphereDiffeomorph one_pos one_pos hε)
@@ -301,13 +313,15 @@ theorem liouvilleMeasure_univ_of_mpullback_hopfMap_comp_weightedEllipsoidSphereD
   congr 1
   ring
 
-/-- **The reduced form of the weighted oscillator with weights one is `ε` times the curvature of the
-Hopf connection.** Let `Ω(v, w) = Im ⟪v, w⟫_ℂ` be the Kähler form of `ℂ²`, so that the Hopf
-connection `A = 2 λ|S³` takes the value `1` on the generator `i z` of the rotation `z ↦ e^(iθ) z`
-and has curvature `dA = h^* (σ / 2)`
-(`TauCeti.mextDerivₗ_sphereContactForm_eq_mpullback_hopfMap`). For `ε > 0`, a two-form `η` on `S²`
-is the reduced form of the level `ε` of the weighted oscillator with weights one exactly when it
-pulls back along the Hopf map to `ε dA = d(2 ε λ|S³)`. Both conditions say `η = (ε / 2) σ`. -/
+/-- *The reduced form of the weighted oscillator with weights one is {lean}`ε` times the curvature
+of the Hopf connection.* Let $`\Omega(v, w) = \operatorname{Im} \langle v, w \rangle_{\mathbb{C}}`
+be the Kähler form of $`\mathbb{C}^2`, so that the Hopf connection $`A = 2 \lambda|_{S^3}` takes the
+value $`1` on the generator $`i z` of the rotation $`z \mapsto e^{i\theta} z` and has curvature
+$`dA = h^* (\sigma / 2)` ({name}`TauCeti.mextDerivₗ_sphereContactForm_eq_mpullback_hopfMap`). For
+$`\varepsilon > 0`, a two-form {lean}`η` on $`S^2` is the reduced form of the level {lean}`ε` of the
+weighted oscillator with weights one exactly when it pulls back along the Hopf map to
+$`\varepsilon \, dA = d(2 \varepsilon \lambda|_{S^3})`. Both conditions say
+$`\eta = (\varepsilon / 2) \sigma`. -/
 theorem mpullback_hopfMap_comp_weightedEllipsoidSphereDiffeomorph_eq_iff_mpullback_hopfMap_eq
     {Ω : SymplecticForm ℂ²} (hΩ : ∀ v w, Ω v w = (⟪v, w⟫_ℂ).im) (hε : 0 < ε)
     {η : SmoothTwoForm (𝓡 2) S²} :
@@ -330,8 +344,8 @@ section Slice
 
 variable {a b : ℕ}
 
-/-- The third coordinate of the Hopf map on the ellipsoid `|z₁|² + |z₂|² = 2 ε` is
-`(|z₁|² - |z₂|²) / (2 ε)`. -/
+/-- The third coordinate of the Hopf map on the ellipsoid $`|z_1|^2 + |z_2|^2 = 2 \varepsilon` is
+$`(|z_1|^2 - |z_2|^2) / (2 \varepsilon)`. -/
 theorem coe_weightedEllipsoidHopf_apply_two (hε : 0 < ε) (z : weightedEllipsoid 1 1 ε) :
     (weightedEllipsoidHopf hε z : ℝ³) 2 =
       (‖(z : ℂ × ℂ).1‖ ^ 2 - ‖(z : ℂ × ℂ).2‖ ^ 2) / (2 * ε) := by
@@ -343,8 +357,8 @@ theorem coe_weightedEllipsoidHopf_apply_two (hε : 0 < ε) (z : weightedEllipsoi
     Real.sq_sqrt (by positivity : (0 : ℝ) ≤ 1 / (2 * ε))]
   ring
 
-/-- The Hopf map on the ellipsoid `|z₁|² + |z₂|² = 2 ε` sends `z` to the south pole `(0, 0, -1)`
-exactly when `z₁ = 0`. -/
+/-- The Hopf map on the ellipsoid $`|z_1|^2 + |z_2|^2 = 2 \varepsilon` sends {lean}`z` to the south
+pole $`(0, 0, -1)` exactly when $`z_1 = 0`. -/
 theorem coe_weightedEllipsoidHopf_apply_two_eq_neg_one_iff (hε : 0 < ε)
     (z : weightedEllipsoid 1 1 ε) :
     (weightedEllipsoidHopf hε z : ℝ³) 2 = -1 ↔ (z : ℂ × ℂ).1 = 0 := by
@@ -354,8 +368,8 @@ theorem coe_weightedEllipsoidHopf_apply_two_eq_neg_one_iff (hε : 0 < ε)
     ← pow_eq_zero_iff two_ne_zero]
   constructor <;> intro h <;> linarith
 
-/-- The Hopf map on the ellipsoid `|z₁|² + |z₂|² = 2 ε` sends `z` to the north pole `(0, 0, 1)`
-exactly when `z₂ = 0`. -/
+/-- The Hopf map on the ellipsoid $`|z_1|^2 + |z_2|^2 = 2 \varepsilon` sends {lean}`z` to the north
+pole $`(0, 0, 1)` exactly when $`z_2 = 0`. -/
 theorem coe_weightedEllipsoidHopf_apply_two_eq_one_iff (hε : 0 < ε)
     (z : weightedEllipsoid 1 1 ε) :
     (weightedEllipsoidHopf hε z : ℝ³) 2 = 1 ↔ (z : ℂ × ℂ).2 = 0 := by
@@ -365,9 +379,10 @@ theorem coe_weightedEllipsoidHopf_apply_two_eq_one_iff (hε : 0 < ε)
     ← pow_eq_zero_iff two_ne_zero]
   constructor <;> intro h <;> linarith
 
-/-- **The slice over `z₁ ≠ 0` covers the Hopf sphere minus its south pole.** For `ε > 0`, the slice
-chart over `z₁ ≠ 0` of the orbit space of the ellipsoid `|z₁|² + |z₂|² = 2 ε`, followed by its
-identification with `S²`, has image the complement of the point `(0, 0, -1)`. -/
+/-- *The slice over $`z_1 \ne 0` covers the Hopf sphere minus its south pole.* For
+$`\varepsilon > 0`, the slice chart over $`z_1 \ne 0` of the orbit space of the ellipsoid
+$`|z_1|^2 + |z_2|^2 = 2 \varepsilon`, followed by its identification with $`S^2`, has image the
+complement of the point $`(0, 0, -1)`. -/
 theorem range_weightedEllipsoidHopfHomeomorph_comp_weightedSliceChartFst (hε : 0 < ε) :
     Set.range (weightedEllipsoidHopfHomeomorph hε ∘ weightedSliceChartFst 1 1 ε) =
       {p : S² | (p : ℝ³) 2 ≠ -1} := by
@@ -380,9 +395,10 @@ theorem range_weightedEllipsoidHopfHomeomorph_comp_weightedSliceChartFst (hε : 
   exact ⟨fun ⟨w, hw, h⟩ ↦ by rwa [← coe_weightedEllipsoidHopf_apply_two_eq_neg_one_iff hε, ← h,
     coe_weightedEllipsoidHopf_apply_two_eq_neg_one_iff], fun hz ↦ ⟨z, hz, rfl⟩⟩
 
-/-- **The slice over `z₂ ≠ 0` covers the Hopf sphere minus its north pole.** For `ε > 0`, the slice
-chart over `z₂ ≠ 0` of the orbit space of the ellipsoid `|z₁|² + |z₂|² = 2 ε`, followed by its
-identification with `S²`, has image the complement of the point `(0, 0, 1)`. -/
+/-- *The slice over $`z_2 \ne 0` covers the Hopf sphere minus its north pole.* For
+$`\varepsilon > 0`, the slice chart over $`z_2 \ne 0` of the orbit space of the ellipsoid
+$`|z_1|^2 + |z_2|^2 = 2 \varepsilon`, followed by its identification with $`S^2`, has image the
+complement of the point $`(0, 0, 1)`. -/
 theorem range_weightedEllipsoidHopfHomeomorph_comp_weightedSliceChartSnd (hε : 0 < ε) :
     Set.range (weightedEllipsoidHopfHomeomorph hε ∘ weightedSliceChartSnd 1 1 ε) =
       {p : S² | (p : ℝ³) 2 ≠ 1} := by
@@ -397,8 +413,8 @@ theorem range_weightedEllipsoidHopfHomeomorph_comp_weightedSliceChartSnd (hε : 
 
 variable [NeZero ε]
 
-/-- A smooth map from an open set of `ℂ` to the ellipsoid `|z₁|² + |z₂|² = 2 ε`, followed by the
-Hopf map, is smooth. -/
+/-- A smooth map from an open set of $`\mathbb{C}` to the ellipsoid
+$`|z_1|^2 + |z_2|^2 = 2 \varepsilon`, followed by the Hopf map, is smooth. -/
 private theorem contMDiff_hopfMap_comp_of_contDiffOn (hε : 0 < ε) {U : TopologicalSpace.Opens ℂ}
     {s : ℂ → ℂ × ℂ} (hs : ContDiffOn ℝ ∞ s U) (hsE : ∀ w : U, s w ∈ weightedEllipsoid 1 1 ε) :
     ContMDiff 𝓘(ℝ, ℂ) (𝓡 2) ∞
@@ -408,9 +424,10 @@ private theorem contMDiff_hopfMap_comp_of_contDiffOn (hε : 0 < ε) {U : Topolog
       (contMDiff_weightedEllipsoid_iff.2
         (hs.contMDiffOn.comp_contMDiff contMDiff_subtypeVal fun w ↦ w.property)))
 
-/-- A smooth map from an open set of `ℂ` to the ellipsoid `|z₁|² + |z₂|² = 2 ε` which pulls the
-standard symplectic form of `ℂ × ℂ` back to the area form of `ℂ`, followed by the Hopf map, pulls
-`ε / 2` times the area form of `S²` back to the area form. -/
+/-- A smooth map from an open set of $`\mathbb{C}` to the ellipsoid
+$`|z_1|^2 + |z_2|^2 = 2 \varepsilon` which pulls the standard symplectic form of
+$`\mathbb{C} \times \mathbb{C}` back to the area form of $`\mathbb{C}`, followed by the Hopf map,
+pulls $`\varepsilon / 2` times the area form of $`S^2` back to the area form. -/
 private theorem mpullback_hopfMap_comp_of_contDiffOn (hε : 0 < ε) {U : TopologicalSpace.Opens ℂ}
     {s : ℂ → ℂ × ℂ} (hs : ContDiffOn ℝ ∞ s U) (hsE : ∀ w : U, s w ∈ weightedEllipsoid 1 1 ε)
     (hω : ∀ w ∈ U, ∀ v v', stdComplexSymplecticForm.prod stdComplexSymplecticForm
@@ -446,7 +463,7 @@ private theorem mpullback_hopfMap_comp_of_contDiffOn (hε : 0 < ε) {U : Topolog
     SymplecticForm.eval₂_constSmooth_mfderiv_eq, hd, hd]
   exact hω _ w.property _ _
 
-/-- The slice chart over `z₁ ≠ 0`, read in `S²`, is the Hopf map after the slice. -/
+/-- The slice chart over $`z_1 \ne 0`, read in $`S^2`, is the Hopf map after the slice. -/
 private theorem weightedEllipsoidHopfHomeomorph_weightedSliceChartFst_eq (hε : 0 < ε) :
     (fun w : weightedSliceDisc 1 ε ↦
         weightedEllipsoidHopfHomeomorph hε (weightedSliceChartFst 1 1 ε w)) =
@@ -457,7 +474,7 @@ private theorem weightedEllipsoidHopfHomeomorph_weightedSliceChartFst_eq (hε : 
     rw [weightedSliceChartFst_apply, weightedEllipsoidHopfHomeomorph_mk,
       weightedEllipsoidHopf_eq_hopfMap_weightedEllipsoidSphereDiffeomorph]
 
-/-- The slice chart over `z₂ ≠ 0`, read in `S²`, is the Hopf map after the slice. -/
+/-- The slice chart over $`z_2 \ne 0`, read in $`S^2`, is the Hopf map after the slice. -/
 private theorem weightedEllipsoidHopfHomeomorph_weightedSliceChartSnd_eq (hε : 0 < ε) :
     (fun u : weightedSliceDisc 1 ε ↦
         weightedEllipsoidHopfHomeomorph hε (weightedSliceChartSnd 1 1 ε u)) =
@@ -468,28 +485,31 @@ private theorem weightedEllipsoidHopfHomeomorph_weightedSliceChartSnd_eq (hε : 
     rw [weightedSliceChartSnd_apply, weightedEllipsoidHopfHomeomorph_mk,
       weightedEllipsoidHopf_eq_hopfMap_weightedEllipsoidSphereDiffeomorph]
 
-/-- **The slice over `z₁ ≠ 0`, read in `S²`, is smooth.** For `ε > 0`, the slice
-chart over `z₁ ≠ 0` of the orbit space of the ellipsoid `|z₁|² + |z₂|² = 2 ε`, followed by its
-identification with `S²`, is a smooth map from the open disc `|w|² < 2 ε` to `S²`. -/
+/-- *The slice over $`z_1 \ne 0`, read in $`S^2`, is smooth.* For $`\varepsilon > 0`, the slice
+chart over $`z_1 \ne 0` of the orbit space of the ellipsoid $`|z_1|^2 + |z_2|^2 = 2 \varepsilon`,
+followed by its identification with $`S^2`, is a smooth map from the open disc
+$`|w|^2 < 2 \varepsilon` to $`S^2`. -/
 theorem contMDiff_weightedEllipsoidHopfHomeomorph_weightedSliceChartFst (hε : 0 < ε) :
     ContMDiff 𝓘(ℝ, ℂ) (𝓡 2) ∞ fun w : weightedSliceDisc 1 ε ↦
       weightedEllipsoidHopfHomeomorph hε (weightedSliceChartFst 1 1 ε w) := by
   rw [weightedEllipsoidHopfHomeomorph_weightedSliceChartFst_eq]
   exact contMDiff_hopfMap_comp_of_contDiffOn hε (contDiffOn_weightedSliceFst one_pos) _
 
-/-- **The slice over `z₂ ≠ 0`, read in `S²`, is smooth.** For `ε > 0`, the slice
-chart over `z₂ ≠ 0` of the orbit space of the ellipsoid `|z₁|² + |z₂|² = 2 ε`, followed by its
-identification with `S²`, is a smooth map from the open disc `|u|² < 2 ε` to `S²`. -/
+/-- *The slice over $`z_2 \ne 0`, read in $`S^2`, is smooth.* For $`\varepsilon > 0`, the slice
+chart over $`z_2 \ne 0` of the orbit space of the ellipsoid $`|z_1|^2 + |z_2|^2 = 2 \varepsilon`,
+followed by its identification with $`S^2`, is a smooth map from the open disc
+$`|u|^2 < 2 \varepsilon` to $`S^2`. -/
 theorem contMDiff_weightedEllipsoidHopfHomeomorph_weightedSliceChartSnd (hε : 0 < ε) :
     ContMDiff 𝓘(ℝ, ℂ) (𝓡 2) ∞ fun u : weightedSliceDisc 1 ε ↦
       weightedEllipsoidHopfHomeomorph hε (weightedSliceChartSnd 1 1 ε u) := by
   rw [weightedEllipsoidHopfHomeomorph_weightedSliceChartSnd_eq]
   exact contMDiff_hopfMap_comp_of_contDiffOn hε (contDiffOn_weightedSliceSnd one_pos) _
 
-/-- **The slice over `z₁ ≠ 0` agrees with Hopf reduction.** For `ε > 0`, the slice chart over
-`z₁ ≠ 0` of the orbit space of the ellipsoid `|z₁|² + |z₂|² = 2 ε`, followed by its identification
-with `S²`, pulls the reduced form `(ε / 2) σ` of Hopf reduction back to the area form
-`d(Re w) ∧ d(Im w)` of the disc `|w|² < 2 ε`. -/
+/-- *The slice over $`z_1 \ne 0` agrees with Hopf reduction.* For $`\varepsilon > 0`, the slice
+chart over $`z_1 \ne 0` of the orbit space of the ellipsoid $`|z_1|^2 + |z_2|^2 = 2 \varepsilon`,
+followed by its identification with $`S^2`, pulls the reduced form $`(\varepsilon / 2) \sigma` of
+Hopf reduction back to the area form $`d(\operatorname{Re} w) \land d(\operatorname{Im} w)` of the
+disc $`|w|^2 < 2 \varepsilon`. -/
 theorem mpullback_weightedEllipsoidHopfHomeomorph_weightedSliceChartFst (hε : 0 < ε) :
     SmoothForm.mpullback _ (contMDiff_weightedEllipsoidHopfHomeomorph_weightedSliceChartFst hε)
         ((ε / 2) • sphereAreaForm) =
@@ -500,10 +520,11 @@ theorem mpullback_weightedEllipsoidHopfHomeomorph_weightedSliceChartFst (hε : 0
     fun w hw ↦
       stdComplexSymplecticForm_prod_fderiv_weightedSliceFst one_pos (mem_weightedSliceDisc.1 hw)
 
-/-- **The slice over `z₂ ≠ 0` agrees with Hopf reduction.** For `ε > 0`, the slice chart over
-`z₂ ≠ 0` of the orbit space of the ellipsoid `|z₁|² + |z₂|² = 2 ε`, followed by its identification
-with `S²`, pulls the reduced form `(ε / 2) σ` of Hopf reduction back to the area form
-`d(Re u) ∧ d(Im u)` of the disc `|u|² < 2 ε`. -/
+/-- *The slice over $`z_2 \ne 0` agrees with Hopf reduction.* For $`\varepsilon > 0`, the slice
+chart over $`z_2 \ne 0` of the orbit space of the ellipsoid $`|z_1|^2 + |z_2|^2 = 2 \varepsilon`,
+followed by its identification with $`S^2`, pulls the reduced form $`(\varepsilon / 2) \sigma` of
+Hopf reduction back to the area form $`d(\operatorname{Re} u) \land d(\operatorname{Im} u)` of the
+disc $`|u|^2 < 2 \varepsilon`. -/
 theorem mpullback_weightedEllipsoidHopfHomeomorph_weightedSliceChartSnd (hε : 0 < ε) :
     SmoothForm.mpullback _ (contMDiff_weightedEllipsoidHopfHomeomorph_weightedSliceChartSnd hε)
         ((ε / 2) • sphereAreaForm) =

@@ -7,28 +7,35 @@ module
 
 public import TauCeti.Geometry.Manifold.Instances.AddCircle.RectangularLattice.FundamentalClass
 public import TauCeti.Geometry.Symplectic.Manifold.Torus.RiemannSurface
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class of an embedded pseudoholomorphic torus
 
-An embedded pseudoholomorphic curve parametrized by an injective pseudoholomorphic immersion `u`
-of the torus `ℝ / pℤ × ℝ / qℤ` (`TauCeti.EmbeddedPseudoholomorphicCurve.ofAddCircleProd`) has
-class `u_*[ℂ ⧸ Λ]`, the image of the fundamental class of the complex orientation of the Riemann
-surface `ℂ ⧸ Λ`, `Λ = pℤ + qiℤ`. The classes of parametrized orbit tori of symplectic suspensions
-are instead expressed through the ordered cross product `[ℝ / pℤ] × [ℝ / qℤ]` of the circuit
-classes of the two circles (`TauCeti.addCircleProdFundamentalClass`). Since `[ℂ ⧸ Λ]` corresponds
-to `-([ℝ / pℤ] × [ℝ / qℤ])`
-(`TauCeti.singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass`), the
-class of the curve, read with coefficients `ℤ`, is `-u_*([ℝ / pℤ] × [ℝ / qℤ])`.
+An embedded pseudoholomorphic curve parametrized by an injective pseudoholomorphic immersion $`u` of
+the torus $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}`
+({name}`TauCeti.EmbeddedPseudoholomorphicCurve.ofAddCircleProd`) has class
+$`u_*[\mathbb{C} / \Lambda]`, the image of the fundamental class of the complex orientation of the
+Riemann surface $`\mathbb{C} / \Lambda`, $`\Lambda = p\mathbb{Z} + qi\mathbb{Z}`. The classes of
+parametrized orbit tori of symplectic suspensions are instead expressed through the ordered cross
+product $`[\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}]` of the circuit classes of
+the two circles ({name}`TauCeti.addCircleProdFundamentalClass`). Since $`[\mathbb{C} / \Lambda]`
+corresponds to $`-([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`
+({name}`TauCeti.singularHomologyMap_rectangularLatticeQuotientDiffeomorph_intFundamentalClass`), the
+class of the curve, read with coefficients $`\mathbb{Z}`, is
+$`-u_*([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`.
 
 ## Main results
 
-* `TauCeti.EmbeddedPseudoholomorphicCurve.uliftIntHomologyIso_homologyClass_ofAddCircleProd`: the
-  class of an embedded pseudoholomorphic torus parametrized by `u` is `-u_*([ℝ / pℤ] × [ℝ / qℤ])`.
+* {forward}`TauCeti.EmbeddedPseudoholomorphicCurve.uliftIntHomologyIso_homologyClass_ofAddCircleProd`:
+  the class of an embedded pseudoholomorphic torus parametrized by $`u` is
+  $`-u_*([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`.
 
 ## References
 
-* A. Hatcher, [*Algebraic Topology*](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
+* A. Hatcher, [_Algebraic Topology_](https://pi.math.cornell.edu/~hatcher/AT/AT.pdf),
   Section 3.3 (orientations and fundamental classes).
 -/
 
@@ -48,11 +55,12 @@ variable {E H : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [TopologicalSp
   [IsManifold I ∞ X] {J : SmoothAlmostComplexStructure I X} {p q : ℝ} [Fact (0 < p)]
   [Fact (0 < q)] {u : AddCircle p × AddCircle q → X}
 
-/-- **The class of an embedded pseudoholomorphic torus.** Let `u` be an injective `C¹` immersion
-of the torus `ℝ / pℤ × ℝ / qℤ` which is pseudoholomorphic for its standard almost complex structure.
-Read with coefficients `ℤ`, the class `[C] ∈ H₂(X; ℤ)` of the embedded pseudoholomorphic curve `C`
-that `u` parametrizes is `-u_*([ℝ / pℤ] × [ℝ / qℤ])`, minus the image of the ordered cross product
-of the circuit classes of the two circles. -/
+/-- *The class of an embedded pseudoholomorphic torus.* Let {lean}`u` be an injective $`C^1`
+immersion of the torus $`\mathbb{R} / p\mathbb{Z} \times \mathbb{R} / q\mathbb{Z}` which is
+pseudoholomorphic for its standard almost complex structure. Read with coefficients $`\mathbb{Z}`,
+the class $`[C] \in H_2(X; \mathbb{Z})` of the embedded pseudoholomorphic curve $`C` that {lean}`u`
+parametrizes is $`-u_*([\mathbb{R} / p\mathbb{Z}] \times [\mathbb{R} / q\mathbb{Z}])`, minus the
+image of the ordered cross product of the circuit classes of the two circles. -/
 theorem uliftIntHomologyIso_homologyClass_ofAddCircleProd
     (hu : Manifold.IsImmersion (𝓘(ℝ).prod 𝓘(ℝ)) I 1 u) (hinj : Injective u)
     (hhol : IsPseudoholomorphic (SmoothAlmostComplexStructure.addCircleProd p q) J u) :

@@ -7,24 +7,28 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Examples.AffineRay
 public import TauCeti.Geometry.Toric.Arithmetic.Fan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive ray as an arithmetic cone system
 
-This is the cone system at a cusp of a modular curve, for the component of the upper half-plane:
-the positivity cone is the open positive ray `ℝ_{>0}`, its rational closure is the closed ray
-`ℝ_{≥0}`, and the faces of the closed ray form an arithmetic cone system for the trivial group.
-It is complete, because its support is the closed ray. Since `ArithmeticFan` takes the set
-`Cstar` as a parameter, the same cones also form an arithmetic cone system for `Cstar = ℝ`. The
-whole line is not the rational closure of `ℝ_{>0}`, and that system is not complete: the example
-only shows that completeness is measured against the parameter `Cstar`, not the ambient space.
+This is the cone system at a cusp of a modular curve, for the component of the upper half-plane: the
+positivity cone is the open positive ray $`\mathbb{R}_{>0}`, its rational closure is the closed ray
+$`\mathbb{R}_{\ge0}`, and the faces of the closed ray form an arithmetic cone system for the trivial
+group. It is complete, because its support is the closed ray. Since
+{name}`TauCeti.Toric.ArithmeticFan` takes the set $`\mathit{Cstar}` as a parameter, the same cones
+also form an arithmetic cone system for $`\mathit{Cstar} = \mathbb{R}`. The whole line is not the
+rational closure of $`\mathbb{R}_{>0}`, and that system is not complete: the example only shows that
+completeness is measured against the parameter $`\mathit{Cstar}`, not the ambient space.
 
 ## Main declarations
 
-* `TauCeti.Toric.affineRayArithmeticFan`: the faces of the positive ray, as an arithmetic cone
-  system for any parameter `Cstar` containing the closed ray.
-* `TauCeti.Toric.isComplete_affineRayArithmeticFan_iff`: this system is complete exactly when
-  `Cstar` is the closed positive ray, the rational closure of the open positive ray.
+* {forward}`TauCeti.Toric.affineRayArithmeticFan`: the faces of the positive ray, as an arithmetic
+  cone system for any parameter $`\mathit{Cstar}` containing the closed ray.
+* {forward}`TauCeti.Toric.isComplete_affineRayArithmeticFan_iff`: this system is complete exactly
+  when $`\mathit{Cstar}` is the closed positive ray, the rational closure of the open positive ray.
 -/
 
 public section
@@ -32,7 +36,7 @@ public section
 namespace TauCeti.Toric
 
 /-- The faces of the positive ray, as an arithmetic cone system for the trivial group, the open
-positive ray as positivity cone, and any set `Cstar` containing the closed ray in place of the
+positive ray as positivity cone, and any set {lean}`Cstar` containing the closed ray in place of the
 rational closure. The rational closure of the open positive ray is the closed positive ray. -/
 def affineRayArithmeticFan {Cstar : Set (Fin 1 → ℝ)} (h : (affineRayCone : Set _) ⊆ Cstar) :
     ArithmeticFan ((Int.castAddHom ℝ).compLeft (Fin 1)) ⊥ {x | 0 < x 0} Cstar :=
@@ -51,9 +55,10 @@ theorem support_affineRayArithmeticFan {Cstar : Set (Fin 1 → ℝ)}
     (affineRayArithmeticFan h).support = affineRayCone := by
   rw [affineRayArithmeticFan, Fan.support_toArithmeticFan, support_affineRayFan]
 
-/-- The positive-ray system is complete exactly when `Cstar` is the closed positive ray, which is
-the rational closure of the positivity cone. In particular it is complete for `Cstar = ℝ_{≥0}`,
-and not complete for `Cstar = ℝ`, which is not the rational closure of the positivity cone. -/
+/-- The positive-ray system is complete exactly when {lean}`Cstar` is the closed positive ray, which
+is the rational closure of the positivity cone. In particular it is complete for
+$`\mathit{Cstar} = \mathbb{R}_{\ge0}`, and not complete for {lean}`Cstar = ℝ`, which is not the
+rational closure of the positivity cone. -/
 theorem isComplete_affineRayArithmeticFan_iff {Cstar : Set (Fin 1 → ℝ)}
     (h : (affineRayCone : Set _) ⊆ Cstar) :
     (affineRayArithmeticFan h).IsComplete ↔ Cstar = affineRayCone := by
@@ -64,9 +69,9 @@ theorem isComplete_affineRayArithmeticFan :
     (affineRayArithmeticFan subset_rfl).IsComplete :=
   (isComplete_affineRayArithmeticFan_iff _).2 rfl
 
-/-- The positive-ray system with `Cstar` the whole line is not complete. The whole line is not
-the rational closure of the positivity cone: this only shows that completeness is relative to the
-parameter `Cstar`, not to the ambient space. -/
+/-- The positive-ray system with $`\mathit{Cstar}` the whole line is not complete. The whole line is
+not the rational closure of the positivity cone: this only shows that completeness is relative to
+the parameter $`\mathit{Cstar}`, not to the ambient space. -/
 theorem not_isComplete_affineRayArithmeticFan_univ :
     ¬ (affineRayArithmeticFan (Set.subset_univ _)).IsComplete := by
   rw [isComplete_affineRayArithmeticFan_iff]

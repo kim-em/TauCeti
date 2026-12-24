@@ -7,26 +7,30 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Cone.FaceLocalization
 public import TauCeti.Geometry.Toric.Analytic.Cone.Orbit.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit strata under face localization
 
-If `τ` is a face of `σ`, every face `F` of `τ` is also a face of `σ`, and the restriction of
-complex points along the face inclusion maps the stratum of `F` in the affine chart of `τ` into
-the stratum of `F` in the affine chart of `σ`. In particular it maps distinguished points to
-distinguished points. These are the compatibilities that let the affine orbit strata of the cones
-of a fan be glued into torus orbits of the fan realization.
+If $`\tau` is a face of $`\sigma`, every face $`F` of $`\tau` is also a face of $`\sigma`, and the
+restriction of complex points along the face inclusion maps the stratum of $`F` in the affine chart
+of $`\tau` into the stratum of $`F` in the affine chart of $`\sigma`. In particular it maps
+distinguished points to distinguished points. These are the compatibilities that let the affine
+orbit strata of the cones of a fan be glued into torus orbits of the fan realization.
 
 ## Main declarations
 
-* `TauCeti.Toric.faceAffinePointMap_mem_affineConeOrbit`: face localization preserves strata.
-* `TauCeti.Toric.faceAffinePointMap_distinguishedPoint`: face localization preserves
+* {forward}`TauCeti.Toric.faceAffinePointMap_mem_affineConeOrbit`: face localization preserves
+  strata.
+* {forward}`TauCeti.Toric.faceAffinePointMap_distinguishedPoint`: face localization preserves
   distinguished points.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2.
 -/
 
 public section
@@ -38,8 +42,9 @@ namespace TauCeti.Toric
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} {σ τ : PointedCone ℝ V} (hi : IsIntegralLattice i) (hτσ : τ.IsFaceOf σ)
 
-/-- Restriction along a face inclusion `τ ≼ σ` maps the stratum of a face `F` of `τ` into the
-stratum of the same cone `F`, viewed as a face `G` of `σ`. -/
+/-- Restriction along a face inclusion $`\tau \preceq \sigma` maps the stratum of a face {lean}`F`
+of {lean}`τ` into the stratum of the same cone {lean}`F`, viewed as a face {lean}`G` of {lean}`σ`.
+-/
 theorem faceAffinePointMap_mem_affineConeOrbit {F : τ.Face} {G : σ.Face}
     (hFG : (F : PointedCone ℝ V) = G) {x : AffineSemigroupComplexPoint (dualSemigroup hi τ)}
     (hx : x ∈ affineConeOrbit hi F) :
@@ -50,8 +55,9 @@ theorem faceAffinePointMap_mem_affineConeOrbit {F : τ.Face} {G : σ.Face}
   simp only [faceAffinePointMap_apply_single, hmem]
   exact hx _
 
-/-- Restriction along a face inclusion `τ ≼ σ` sends the distinguished point of a face `F` of `τ`
-to the distinguished point of the same cone `F`, viewed as a face `G` of `σ`. -/
+/-- Restriction along a face inclusion $`\tau \preceq \sigma` sends the distinguished point of a
+face {lean}`F` of {lean}`τ` to the distinguished point of the same cone {lean}`F`, viewed as a face
+{lean}`G` of {lean}`σ`. -/
 theorem faceAffinePointMap_distinguishedPoint {F : τ.Face} {G : σ.Face}
     (hFG : (F : PointedCone ℝ V) = G) :
     faceAffinePointMap hi hτσ (distinguishedPoint hi F) = distinguishedPoint hi G := by

@@ -16,71 +16,76 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import TauCeti.Algebra.Group.Conj
 public import TauCeti.Algebra.Group.Subgroup.Pointwise
 public import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-conjugate subgroups
 
-Two subgroups `H` and `K` of a group `G` are **almost conjugate** (also called *Gassmann
-equivalent*, or *locally conjugate*) when they meet every conjugacy class of `G` in the same
-number of elements. This is the classical notion for finite `H` and `K` (in particular for finite
-`G`). The definition counts with `Nat.card`, which is `0` on an infinite set, so for infinite
-subgroups it is coarser than comparing cardinalities. Conjugate subgroups are almost conjugate,
-but the converse fails: there are finite groups with non-conjugate almost-conjugate subgroups.
-These are Gassmann's examples, and they are the group-theoretic input to the construction of
-non-isomorphic arithmetically equivalent number fields.
+Two subgroups $`H` and $`K` of a group $`G` are *almost conjugate* (also called *Gassmann
+equivalent*, or _locally conjugate_) when they meet every conjugacy class of $`G` in the same number
+of elements. This is the classical notion for finite $`H` and $`K` (in particular for finite $`G`).
+The definition counts with {name}`Nat.card`, which is $`0` on an infinite set, so for infinite
+subgroups it is coarser than comparing cardinalities. Conjugate subgroups are almost conjugate, but
+the converse fails: there are finite groups with non-conjugate almost-conjugate subgroups. These are
+Gassmann's examples, and they are the group-theoretic input to the construction of non-isomorphic
+arithmetically equivalent number fields.
 
-The notion is equivalently a statement about the coset spaces. For `g : G` the number of cosets
-of `H` fixed by `g` is related to the number of elements of `H` conjugate to `g` by the
+The notion is equivalently a statement about the coset spaces. For $`g : G` the number of cosets
+of $`H` fixed by $`g` is related to the number of elements of $`H` conjugate to $`g` by the
 division-free identity
 
-`#(G ⧸ H)^g · |H| = |C_G(g)| · #(H ∩ [g])`
+$`\#(G / H)^g \cdot |H| = |C_G(g)| \cdot \#(H \cap [g])`
 
-(`Subgroup.natCard_fixedBy_mul_natCard`, in `TauCeti.GroupTheory.QuotientGroup.Basic`), where
-`C_G(g)` is the centralizer of `g`, written as the stabilizer of `g` for the conjugation action
-`ConjAct G`, and `[g]` is the conjugacy class of `g`. Both sides count the `x : G` with
-`x⁻¹ g x ∈ H`: on the left they are grouped by their coset `x H`, which `g` then fixes, and on the
-right by the conjugate `x⁻¹ g x`, whose fibre is a coset of the centralizer. Summing the defining
-counts over the conjugacy classes shows that almost-conjugate subgroups of a finite group have the
-same order, hence the same index. Dividing the fixed-coset identity by the common order then shows
-that `H` and `K` are almost conjugate exactly when every `g : G` fixes as many cosets of `H` as of
-`K`.
-Through the classification of permutation representations by fixed-point counts this says that
-`H` and `K` are almost conjugate exactly when the permutation representations on `G ⧸ H` and
-`G ⧸ K` are equivalent in characteristic zero; that consequence is
-`TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction`.
+({name}`Subgroup.natCard_fixedBy_mul_natCard`, in
+{module}`TauCeti.GroupTheory.QuotientGroup.Basic`), where $`C_G(g)` is the centralizer of $`g`,
+written as the stabilizer of $`g` for the conjugation action {forward_lean}`ConjAct G`, and $`[g]`
+is the conjugacy class of $`g`. Both sides count the $`x : G` with $`x^{-1} g x \in H`: on the left
+they are grouped by their coset $`x H`, which $`g` then fixes, and on the right by the conjugate
+$`x^{-1} g x`, whose fibre is a coset of the centralizer. Summing the defining counts over the
+conjugacy classes shows that almost-conjugate subgroups of a finite group have the same order, hence
+the same index. Dividing the fixed-coset identity by the common order then shows that $`H` and $`K`
+are almost conjugate exactly when every $`g : G` fixes as many cosets of $`H` as of $`K`. Through
+the classification of permutation representations by fixed-point counts this says that $`H` and $`K`
+are almost conjugate exactly when the permutation representations on $`G / H` and $`G / K` are
+equivalent in characteristic zero; that consequence is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.FixedPointCount")}`TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction`.
 
 ## Main definitions
 
-* `Subgroup.AlmostConjugate H K`: `H` and `K` meet every conjugacy class of `G` in the same
-  `Nat.card` (the same number of elements when `H` and `K` are finite). It is decidable for a
-  finite group with decidable equality and decidable subgroup membership.
+* {forward}`Subgroup.AlmostConjugate` $`H` $`K`: $`H` and $`K` meet every conjugacy class of $`G` in
+  the same {name}`Nat.card` (the same number of elements when $`H` and $`K` are finite). It is
+  decidable for a finite group with decidable equality and decidable subgroup membership.
 
 ## Main statements
 
-* `Subgroup.AlmostConjugate.refl`, `.symm`, `.trans`: almost-conjugacy is an equivalence relation.
-* `Subgroup.AlmostConjugate.map` and `Subgroup.AlmostConjugate.comap`: it is transported along
-  group isomorphisms, by `Subgroup.natCard_mem_carrier_map_and_mem_map`. The matching statement
-  for conjugacy itself is `Subgroup.exists_map_conj_comap_eq_iff`, in
-  `TauCeti.Algebra.Group.Subgroup.Conjugates`.
-* `Subgroup.almostConjugate_conj_smul` and `Subgroup.almostConjugate_conj_smul_iff`: conjugate
-  subgroups are almost conjugate, and almost-conjugacy is invariant under simultaneous
-  conjugation.
-* `Subgroup.almostConjugate_of_equiv_of_isConj`: a bijection between two subgroups that sends each
-  element to a conjugate of it makes them almost conjugate.
-* `Subgroup.natCard_eq_sum_natCard_mem_carrier`: the order of a subgroup of a finite group is the
-  sum over the conjugacy classes of the number of its elements in each.
-* `Subgroup.AlmostConjugate.natCard_eq` and `Subgroup.AlmostConjugate.index_eq`: almost-conjugate
-  subgroups of a finite group have the same order and the same index.
-* `Subgroup.almostConjugate_iff_forall_natCard_fixedBy_eq`: almost-conjugacy is equality of the
-  fixed-coset counts.
-* `Subgroup.almostConjugate_iff_forall_natCard_cycleType_eq`: two subgroups of a finite symmetric
-  group are almost conjugate exactly when they contain equally many permutations of each cycle
-  type.
+* {forward}`Subgroup.AlmostConjugate.refl`, {forward}`Subgroup.AlmostConjugate.symm`,
+  {forward}`Subgroup.AlmostConjugate.trans`: almost-conjugacy is an equivalence relation.
+* {forward}`Subgroup.AlmostConjugate.map` and {forward}`Subgroup.AlmostConjugate.comap`: it is
+  transported along group isomorphisms, by {forward}`Subgroup.natCard_mem_carrier_map_and_mem_map`.
+  The matching statement for conjugacy itself is
+  {name (scope := "TauCeti.Algebra.Group.Subgroup.Conjugates")}`Subgroup.exists_map_conj_comap_eq_iff`,
+  in {module -checked}`TauCeti.Algebra.Group.Subgroup.Conjugates`.
+* {forward}`Subgroup.almostConjugate_conj_smul` and
+  {forward}`Subgroup.almostConjugate_conj_smul_iff`: conjugate subgroups are almost conjugate, and
+  almost-conjugacy is invariant under simultaneous conjugation.
+* {forward}`Subgroup.almostConjugate_of_equiv_of_isConj`: a bijection between two subgroups that
+  sends each element to a conjugate of it makes them almost conjugate.
+* {forward}`Subgroup.natCard_eq_sum_natCard_mem_carrier`: the order of a subgroup of a finite group
+  is the sum over the conjugacy classes of the number of its elements in each.
+* {forward}`Subgroup.AlmostConjugate.natCard_eq` and {forward}`Subgroup.AlmostConjugate.index_eq`:
+  almost-conjugate subgroups of a finite group have the same order and the same index.
+* {forward}`Subgroup.almostConjugate_iff_forall_natCard_fixedBy_eq`: almost-conjugacy is equality of
+  the fixed-coset counts.
+* {forward}`Subgroup.almostConjugate_iff_forall_natCard_cycleType_eq`: two subgroups of a finite
+  symmetric group are almost conjugate exactly when they contain equally many permutations of each
+  cycle type.
 
 ## References
 
-* F. Gassmann, *Bemerkungen zur vorstehenden Arbeit von Hurwitz*, Math. Z. **25** (1926), 665–675.
-* R. Perlis, *On the equation `ζ_K(s) = ζ_K'(s)`*, J. Number Theory **9** (1977), 342–360.
+* F. Gassmann, _Bemerkungen zur vorstehenden Arbeit von Hurwitz_, Math. Z. *25* (1926), 665–675.
+* R. Perlis, _On the equation $`\zeta_K(s) = \zeta_K'(s)`_, J. Number Theory *9* (1977), 342–360.
 -/
 
 public section
@@ -91,9 +96,10 @@ namespace Subgroup
 
 variable {G Γ : Type*} [Group G] [Group Γ]
 
-/-- Two subgroups `H` and `K` of `G` are **almost conjugate** when they meet every conjugacy class
-of `G` in the same number of elements. This is the classical notion for finite `H` and `K`; the
-number of elements is `Nat.card`, so an infinite intersection counts as `0`. -/
+/-- Two subgroups {lean}`H` and {lean}`K` of {lean}`G` are *almost conjugate* when they meet every
+conjugacy class of {lean}`G` in the same number of elements. This is the classical notion for finite
+{lean}`H` and {lean}`K`; the number of elements is {name}`Nat.card`, so an infinite intersection
+counts as $`0`. -/
 def AlmostConjugate (H K : Subgroup G) : Prop :=
   ∀ C : ConjClasses G,
     Nat.card {x : G // x ∈ C.carrier ∧ x ∈ H} = Nat.card {x : G // x ∈ C.carrier ∧ x ∈ K}
@@ -106,10 +112,10 @@ theorem almostConjugate_iff :
       Nat.card {x : G // x ∈ C.carrier ∧ x ∈ H} = Nat.card {x : G // x ∈ C.carrier ∧ x ∈ K} :=
   Iff.rfl
 
-/-- Almost-conjugacy read on conjugacy classes through their representatives: `H` and `K` are
-almost conjugate exactly when, for every `g : G`, the conjugates of `g` in `H` and in `K` have the
-same `Nat.card` (infinite sets count as `0`), that is, `H` and `K` contain equally many conjugates
-of `g` when they are finite. -/
+/-- Almost-conjugacy read on conjugacy classes through their representatives: {lean}`H` and
+{lean}`K` are almost conjugate exactly when, for every $`g : G`, the conjugates of $`g` in {lean}`H`
+and in {lean}`K` have the same {name}`Nat.card` (infinite sets count as $`0`), that is, {lean}`H`
+and {lean}`K` contain equally many conjugates of $`g` when they are finite. -/
 theorem almostConjugate_iff_forall_natCard_isConj :
     H.AlmostConjugate K ↔ ∀ g : G,
       Nat.card {x : G // IsConj g x ∧ x ∈ H} = Nat.card {x : G // IsConj g x ∧ x ∈ K} := by
@@ -134,7 +140,7 @@ theorem refl (H : Subgroup G) : H.AlmostConjugate H :=
   fun _ ↦ rfl
 
 /-- Every subgroup is almost conjugate to itself; the implicit form of
-`Subgroup.AlmostConjugate.refl`. -/
+{name}`Subgroup.AlmostConjugate.refl`. -/
 theorem rfl : H.AlmostConjugate H :=
   refl H
 
@@ -152,7 +158,7 @@ theorem comm : H.AlmostConjugate K ↔ K.AlmostConjugate H :=
 theorem trans (h : H.AlmostConjugate K) (h' : K.AlmostConjugate L) : H.AlmostConjugate L :=
   fun C ↦ (h C).trans (h' C)
 
-/-- Almost-conjugacy is an equivalence relation on the subgroups of `G`. -/
+/-- Almost-conjugacy is an equivalence relation on the subgroups of {lean}`G`. -/
 theorem equivalence : Equivalence (AlmostConjugate (G := G)) :=
   ⟨refl, symm, trans⟩
 
@@ -160,8 +166,8 @@ end AlmostConjugate
 
 /-! ### Transport along isomorphisms and conjugation -/
 
-/-- A group isomorphism `e` identifies the elements of `H` in a conjugacy class `C` with the
-elements of `e(H)` in the conjugacy class `e(C)`. -/
+/-- A group isomorphism {lean}`e` identifies the elements of {lean}`H` in a conjugacy class
+{lean}`C` with the elements of $`e(H)` in the conjugacy class $`e(C)`. -/
 theorem natCard_mem_carrier_map_and_mem_map (e : G ≃* Γ) (H : Subgroup G)
     (C : ConjClasses G) :
     Nat.card {y : Γ // y ∈ (C.map (e : G →* Γ)).carrier ∧ y ∈ H.map (e : G →* Γ)} =
@@ -174,7 +180,7 @@ theorem natCard_mem_carrier_map_and_mem_map (e : G ≃* Γ) (H : Subgroup G)
     simpa using (e.symm : Γ →* G).map_isConj hx
   · simp
 
-/-- **Almost-conjugacy is transported along group isomorphisms.** -/
+/-- *Almost-conjugacy is transported along group isomorphisms.* -/
 theorem AlmostConjugate.map (h : H.AlmostConjugate K) (e : G ≃* Γ) :
     (H.map (e : G →* Γ)).AlmostConjugate (K.map (e : G →* Γ)) := by
   intro D
@@ -182,13 +188,13 @@ theorem AlmostConjugate.map (h : H.AlmostConjugate K) (e : G ≃* Γ) :
   rw [natCard_mem_carrier_map_and_mem_map, natCard_mem_carrier_map_and_mem_map]
   exact h C
 
-/-- **Almost-conjugacy is pulled back along group isomorphisms.** -/
+/-- *Almost-conjugacy is pulled back along group isomorphisms.* -/
 theorem AlmostConjugate.comap {H K : Subgroup Γ} (h : H.AlmostConjugate K) (e : G ≃* Γ) :
     (H.comap (e : G →* Γ)).AlmostConjugate (K.comap (e : G →* Γ)) := by
   rw [comap_equiv_eq_map_symm, comap_equiv_eq_map_symm]
   exact h.map e.symm
 
-/-- **Conjugate subgroups are almost conjugate.** An inner automorphism maps every conjugacy class
+/-- *Conjugate subgroups are almost conjugate.* An inner automorphism maps every conjugacy class
 to itself, so it does not change the number of elements a subgroup has in it. -/
 @[simp]
 theorem almostConjugate_conj_smul (g : G) (H : Subgroup G) :
@@ -199,16 +205,17 @@ theorem almostConjugate_conj_smul (g : G) (H : Subgroup G) :
   rw [← TauCeti.map_conj_eq_conj_smul,
     ← natCard_mem_carrier_map_and_mem_map (MulAut.conj g) H C, hC]
 
-/-- **Almost-conjugacy is invariant under simultaneous conjugation.** -/
+/-- *Almost-conjugacy is invariant under simultaneous conjugation.* -/
 @[simp]
 theorem almostConjugate_conj_smul_iff (g : G) :
     (MulAut.conj g • H).AlmostConjugate (MulAut.conj g • K) ↔ H.AlmostConjugate K :=
   ⟨fun h ↦ ((almostConjugate_conj_smul g H).trans h).trans (almostConjugate_conj_smul g K).symm,
     fun h ↦ ((almostConjugate_conj_smul g H).symm.trans h).trans (almostConjugate_conj_smul g K)⟩
 
-/-- **A class-preserving bijection gives almost-conjugacy.** If some bijection `H ≃ K` sends each
-element of `H` to a conjugate of it in `G`, then `H` and `K` are almost conjugate: it restricts to
-a bijection between the elements of `H` and of `K` in each conjugacy class. -/
+/-- *A class-preserving bijection gives almost-conjugacy.* If some bijection $`H \simeq K` sends
+each element of {lean}`H` to a conjugate of it in {lean}`G`, then {lean}`H` and {lean}`K` are almost
+conjugate: it restricts to a bijection between the elements of {lean}`H` and of {lean}`K` in each
+conjugacy class. -/
 theorem almostConjugate_of_equiv_of_isConj (e : H ≃ K) (he : ∀ h : H, IsConj (h : G) (e h)) :
     H.AlmostConjugate K := by
   intro C
@@ -225,9 +232,9 @@ section Finite
 
 variable [Finite G]
 
-/-- **The class equation of a subgroup.** A subgroup `H` of a finite group `G` is the disjoint union
-of its intersections with the conjugacy classes of `G`, so its order is the sum of the numbers of
-elements of `H` in each conjugacy class. -/
+/-- *The class equation of a subgroup.* A subgroup {lean}`H` of a finite group {lean}`G` is the
+disjoint union of its intersections with the conjugacy classes of {lean}`G`, so its order is the sum
+of the numbers of elements of {lean}`H` in each conjugacy class. -/
 theorem natCard_eq_sum_natCard_mem_carrier [Fintype (ConjClasses G)] (H : Subgroup G) :
     Nat.card H = ∑ C : ConjClasses G, Nat.card {x : G // x ∈ C.carrier ∧ x ∈ H} := by
   rw [← Nat.card_sigma]
@@ -238,18 +245,19 @@ theorem natCard_eq_sum_natCard_mem_carrier [Fintype (ConjClasses G)] (H : Subgro
   exact (Equiv.subtypeSubtypeEquivSubtypeInter (· ∈ H) (ConjClasses.mk · = C)).trans <|
     Equiv.subtypeEquivRight fun x ↦ by rw [and_comm, ConjClasses.mem_carrier_iff_mk_eq]
 
-/-- **Almost-conjugate subgroups have the same order.** -/
+/-- *Almost-conjugate subgroups have the same order.* -/
 theorem AlmostConjugate.natCard_eq (h : H.AlmostConjugate K) : Nat.card H = Nat.card K := by
   have := Fintype.ofFinite (ConjClasses G)
   rw [natCard_eq_sum_natCard_mem_carrier H, natCard_eq_sum_natCard_mem_carrier K]
   exact Finset.sum_congr _root_.rfl fun C _ ↦ h C
 
-/-- **Almost-conjugate subgroups have the same index.** -/
+/-- *Almost-conjugate subgroups have the same index.* -/
 theorem AlmostConjugate.index_eq (h : H.AlmostConjugate K) : H.index = K.index := by
   rw [index_eq_card_div, index_eq_card_div, h.natCard_eq]
 
-/-- **Almost-conjugacy is equality of fixed-coset counts.** Two subgroups `H` and `K` of a finite
-group `G` are almost conjugate exactly when every `g : G` fixes as many cosets of `H` as of `K`. -/
+/-- *Almost-conjugacy is equality of fixed-coset counts.* Two subgroups {lean}`H` and {lean}`K` of a
+finite group {lean}`G` are almost conjugate exactly when every $`g : G` fixes as many cosets of
+{lean}`H` as of {lean}`K`. -/
 theorem almostConjugate_iff_forall_natCard_fixedBy_eq :
     H.AlmostConjugate K ↔
       ∀ g : G, Nat.card (fixedBy (G ⧸ H) g) = Nat.card (fixedBy (G ⧸ K) g) := by
@@ -274,10 +282,10 @@ end Finite
 
 /-! ### Subgroups of permutation groups -/
 
-/-- **Almost-conjugacy of permutation groups is equality of cycle-type counts.** Two subgroups of
-`Equiv.Perm α`, for a finite type `α`, are almost conjugate exactly when they contain equally many
-permutations of each cycle type, because two permutations are conjugate exactly when they have the
-same cycle type (`Equiv.Perm.isConj_iff_cycleType_eq`). -/
+/-- *Almost-conjugacy of permutation groups is equality of cycle-type counts.* Two subgroups of
+{lean}`Equiv.Perm α`, for a finite type {lean}`α`, are almost conjugate exactly when they contain
+equally many permutations of each cycle type, because two permutations are conjugate exactly when
+they have the same cycle type ({name}`Equiv.Perm.isConj_iff_cycleType_eq`). -/
 theorem almostConjugate_iff_forall_natCard_cycleType_eq {α : Type*} [Fintype α] [DecidableEq α]
     {H K : Subgroup (Equiv.Perm α)} :
     H.AlmostConjugate K ↔ ∀ m : Multiset ℕ,

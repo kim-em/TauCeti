@@ -7,40 +7,52 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Product.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Boundary components of product toric realizations
 
 Under the canonical homeomorphism between the realization of a product of regular fans and the
 product of their realizations, boundary components are products. The corresponding formulas for
-distinguished points and torus orbits are in `TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Product`.
+distinguished points and torus orbits are in
+{module -checked}`TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Product`.
 
 This homeomorphism is the underlying map of the canonical complex-manifold equivalence
-`TauCeti.Toric.Fan.analyticProdDiffeomorph`, established in `Product.Manifold`.
-The lemma `TauCeti.Toric.Fan.coe_analyticProdDiffeomorph` identifies the maps definitionally,
-so rewriting with it applies the formulas below to the biholomorphism as well.
-For canonical product rays, supply the cone identifications from `Product.Ray` directly.
+{name (scope := "TauCeti.Geometry.Toric.Analytic.Fan.Product.Manifold")}`TauCeti.Toric.Fan.analyticProdDiffeomorph`,
+established in {module -checked}`TauCeti.Geometry.Toric.Analytic.Fan.Product.Manifold`. The
+lemma
+{name (scope := "TauCeti.Geometry.Toric.Analytic.Fan.Product.Manifold")}`TauCeti.Toric.Fan.coe_analyticProdDiffeomorph`
+identifies the maps definitionally, so rewriting with it applies the formulas below to the
+biholomorphism as well. For canonical product rays, supply the cone identifications from the
+algebraic product ray module directly.
 
 A ray of the product fan is a ray of one factor times the zero cone of the other, by
-`TauCeti.Toric.Fan.prodRayEquiv`. Its boundary component is the product of the component of
-that factor ray with the whole realization of the other factor, so the boundary components of a
-product are exactly the pullbacks of the boundary components of its two factors.
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.Product.Ray")}`TauCeti.Toric.Fan.prodRayEquiv`.
+Its boundary component is the product of the component of that factor ray with the whole realization
+of the other factor, so the boundary components of a product are exactly the pullbacks of the
+boundary components of its two factors.
 
-The boundary statements take the product ray together with the identification of its cone, so
-they need no nonemptiness hypothesis; `TauCeti.Toric.Fan.toCone_prodRayEquiv_symm_inl` and
-`TauCeti.Toric.Fan.toCone_prodRayEquiv_symm_inr` supply that identification for the rays
-given by `TauCeti.Toric.Fan.prodRayEquiv`.
+The boundary statements take the product ray together with the identification of its cone, so they
+need no nonemptiness hypothesis;
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.Product.Ray")}`TauCeti.Toric.Fan.toCone_prodRayEquiv_symm_inl`
+and
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.Product.Ray")}`TauCeti.Toric.Fan.toCone_prodRayEquiv_symm_inr`
+supply that identification for the rays given by
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.Product.Ray")}`TauCeti.Toric.Fan.prodRayEquiv`.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.image_analyticProdHomeomorph_analyticBoundaryComponent_of_eq_prod_bot` and
-  `TauCeti.Toric.Fan.image_analyticProdHomeomorph_analyticBoundaryComponent_of_eq_bot_prod`:
+* {forward}`TauCeti.Toric.Fan.image_analyticProdHomeomorph_analyticBoundaryComponent_of_eq_prod_bot`
+  and
+  {forward}`TauCeti.Toric.Fan.image_analyticProdHomeomorph_analyticBoundaryComponent_of_eq_bot_prod`:
   boundary components of the product are products of a factor component with a whole factor.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4, 2.1 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1--3.2 and 4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4, 2.1 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1--3.2 and 4.1.
 -/
 
 public section
@@ -56,8 +68,8 @@ variable {N N' V V' : Type u} [AddCommGroup N] [AddCommGroup N']
   {i : N →+ V} {i' : N' →+ V'} (Φ : Fan i) (Ψ : Fan i')
   (hΦ : Φ.IsRegular) (hΨ : Ψ.IsRegular)
 
-/-- The boundary component of a product ray `ρ × 0` is the preimage of the component of `ρ` times
-the whole second factor. -/
+/-- The boundary component of a product ray $`\rho \times 0` is the preimage of the component of
+{lean}`ρ` times the whole second factor. -/
 theorem preimage_analyticProdHomeomorph_analyticBoundaryComponent_prod_univ {ρ : Φ.Ray}
     {ξ : (Φ.prod Ψ).Ray} (h : ξ.toCone.val = ρ.toCone.val.prod ⊥) :
     Φ.analyticProdHomeomorph Ψ hΦ hΨ ⁻¹' (Φ.analyticBoundaryComponent hΦ ρ ×ˢ univ) =
@@ -69,8 +81,8 @@ theorem preimage_analyticProdHomeomorph_analyticBoundaryComponent_prod_univ {ρ 
     (Φ.prod Ψ).mem_analyticBoundaryComponent_iff _ hx, ← Subtype.coe_le_coe, h,
     Submodule.le_prod_iff]
 
-/-- The boundary component of a product ray `0 × ρ` is the preimage of the whole first factor
-times the component of `ρ`. -/
+/-- The boundary component of a product ray $`0 \times \rho` is the preimage of the whole first
+factor times the component of {lean}`ρ`. -/
 theorem preimage_analyticProdHomeomorph_analyticBoundaryComponent_univ_prod {ρ : Ψ.Ray}
     {ξ : (Φ.prod Ψ).Ray} (h : ξ.toCone.val = (⊥ : PointedCone ℝ V).prod ρ.toCone.val) :
     Φ.analyticProdHomeomorph Ψ hΦ hΨ ⁻¹' (univ ×ˢ Ψ.analyticBoundaryComponent hΨ ρ) =
@@ -82,8 +94,8 @@ theorem preimage_analyticProdHomeomorph_analyticBoundaryComponent_univ_prod {ρ 
     (Φ.prod Ψ).mem_analyticBoundaryComponent_iff _ hx, ← Subtype.coe_le_coe, h,
     Submodule.le_prod_iff]
 
-/-- **Boundary components of a product, first factor.** The product homeomorphism carries the
-boundary component of a product ray `ρ × 0` onto the component of `ρ` times the whole second
+/-- *Boundary components of a product, first factor.* The product homeomorphism carries the boundary
+component of a product ray $`\rho \times 0` onto the component of {lean}`ρ` times the whole second
 factor. -/
 theorem image_analyticProdHomeomorph_analyticBoundaryComponent_of_eq_prod_bot {ρ : Φ.Ray}
     {ξ : (Φ.prod Ψ).Ray} (h : ξ.toCone.val = ρ.toCone.val.prod ⊥) :
@@ -93,9 +105,9 @@ theorem image_analyticProdHomeomorph_analyticBoundaryComponent_of_eq_prod_bot {�
   rw [← Φ.preimage_analyticProdHomeomorph_analyticBoundaryComponent_prod_univ Ψ hΦ hΨ h,
     Homeomorph.image_preimage]
 
-/-- **Boundary components of a product, second factor.** The product homeomorphism carries the
-boundary component of a product ray `0 × ρ` onto the whole first factor times the component of
-`ρ`. -/
+/-- *Boundary components of a product, second factor.* The product homeomorphism carries the
+boundary component of a product ray $`0 \times \rho` onto the whole first factor times the component
+of {lean}`ρ`. -/
 theorem image_analyticProdHomeomorph_analyticBoundaryComponent_of_eq_bot_prod {ρ : Ψ.Ray}
     {ξ : (Φ.prod Ψ).Ray} (h : ξ.toCone.val = (⊥ : PointedCone ℝ V).prod ρ.toCone.val) :
     Φ.analyticProdHomeomorph Ψ hΦ hΨ ''

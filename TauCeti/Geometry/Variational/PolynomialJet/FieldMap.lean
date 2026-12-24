@@ -8,48 +8,62 @@ module
 public import Mathlib.Algebra.Star.Module
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 public import TauCeti.Geometry.Variational.PolynomialJet.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semilinear maps of field generators and conjugation of polynomial jets
 
-The field coordinates `uᵃ_I` of `TauCeti.PolynomialJet R ι α` are the jets of a basis of the
-module of field generators `α →₀ R`: a generator `v` has the jet coordinate
-`PolynomialJet.fieldJet I v = ∑ₐ vₐ uᵃ_I` at the multi-index `I`.
+The field coordinates $`u^a_I` of {name}`TauCeti.PolynomialJet` R ι α are the jets of a basis of
+the module of field generators $`\alpha \to_0 R`: a generator $`v` has the jet coordinate
+$`\operatorname{fieldJet}(I, v) = \sum_a v_a u^a_I`
+({forward (full := TauCeti.PolynomialJet.fieldJet)}`PolynomialJet.fieldJet`) at the multi-index
+$`I`.
 
-A map `f : (α →₀ R) →ₛₗ[σ] (β →₀ S)` of field generators, semilinear over a ring map
-`σ : R →+* S`, extends to the ring map `PolynomialJet.fieldMap f` of polynomial jets which applies
-`σ` to the coefficients, fixes the base coordinates, and sends `uᵃ_I` to the jet coordinate of
-`f eₐ` at `I`. Linear field redefinitions (`σ = RingHom.id R`), complexification of real fields
-(`σ = algebraMap ℝ ℂ`) and conjugations of complex fields (`σ = starRingEnd R`) are the main
-instances. These extensions:
+A map $`f` from $`\alpha \to_0 R` to $`\beta \to_0 S` of field generators, semilinear over a ring
+map $`\sigma` from $`R` to $`S`, extends to the ring map {forward}`TauCeti.PolynomialJet.fieldMap`
+$`f` of polynomial jets which applies $`\sigma` to the coefficients, fixes the base coordinates, and
+sends $`u^a_I` to the jet coordinate of $`f e_a` at $`I`. Linear field redefinitions
+($`\sigma = \operatorname{id}_R`), complexification of real fields
+($`\sigma = \operatorname{algebraMap}(\mathbb{R}, \mathbb{C})`) and conjugations of complex fields
+($`\sigma = \operatorname{starRingEnd}(R)`) are the main instances. These extensions:
 
-* commute with all total derivatives (`PolynomialJet.totalDeriv_fieldMap`) and preserve the
-  finite stages (`PolynomialJet.fieldMap_mem_stage`);
-* are functorial (`PolynomialJet.fieldMap_id`, `PolynomialJet.fieldMap_comp`), so an involutive
-  conjugation of the field generators extends to an involution of polynomial jets
-  (`PolynomialJet.fieldMap_involutive`);
-* are compatible with field evaluations (`PolynomialJet.aeval_fieldMap`): evaluating the image
-  of an expression on one field configuration is evaluating the expression on a related one.
+* commute with all total derivatives
+  ({forward (full := TauCeti.PolynomialJet.totalDeriv_fieldMap)}`PolynomialJet.totalDeriv_fieldMap`)
+  and preserve the finite stages
+  ({forward (full := TauCeti.PolynomialJet.fieldMap_mem_stage)}`PolynomialJet.fieldMap_mem_stage`);
+* are functorial ({forward (full := TauCeti.PolynomialJet.fieldMap_id)}`PolynomialJet.fieldMap_id`,
+  {forward (full := TauCeti.PolynomialJet.fieldMap_comp)}`PolynomialJet.fieldMap_comp`), so an
+  involutive conjugation of the field generators extends to an involution of polynomial jets
+  ({forward (full := TauCeti.PolynomialJet.fieldMap_involutive)}`PolynomialJet.fieldMap_involutive`);
+* are compatible with field evaluations
+  ({forward (full := TauCeti.PolynomialJet.aeval_fieldMap)}`PolynomialJet.aeval_fieldMap`):
+  evaluating the image of an expression on one field configuration is evaluating the expression on a
+  related one.
 
-For a conjugation `c` of the field generators, a field configuration with values in a
-commutative star algebra is *real* when its base coordinates are self-adjoint and the
-evaluation of `c eₐ` is the conjugate of the value of `uᵃ_I`. Real field configurations take the
-conjugate of an expression to the conjugate of its value (`PolynomialJet.aeval_fieldMap_star`),
+For a conjugation $`c` of the field generators, a field configuration with values in a commutative
+star algebra is _real_ when its base coordinates are self-adjoint and the evaluation of $`c e_a` is
+the conjugate of the value of $`u^a_I`. Real field configurations take the conjugate of an
+expression to the conjugate of its value
+({forward (full := TauCeti.PolynomialJet.aeval_fieldMap_star)}`PolynomialJet.aeval_fieldMap_star`),
 so expressions fixed by the conjugation evaluate to self-adjoint values
-(`PolynomialJet.isSelfAdjoint_aeval_of_fieldMap_eq_self`). Two instances are real fields, with `c`
-conjugating coefficients, and conjugate pairs (a field `ψ` together with its conjugate field), with
-`c` also exchanging their generators (`PolynomialJet.aeval_fieldMap_mapDomain_star`).
+({forward (full := TauCeti.PolynomialJet.isSelfAdjoint_aeval_of_fieldMap_eq_self)}`PolynomialJet.isSelfAdjoint_aeval_of_fieldMap_eq_self`).
+Two instances are real fields, with $`c` conjugating coefficients, and conjugate pairs (a field
+$`\psi` together with its conjugate field), with $`c` also exchanging their generators
+({forward (full := TauCeti.PolynomialJet.aeval_fieldMap_mapDomain_star)}`PolynomialJet.aeval_fieldMap_mapDomain_star`).
 
-The coordinatewise conjugation of the field generators extends to the coefficientwise
-conjugation `MvPolynomial.map (starRingEnd R)` (`PolynomialJet.fieldMap_mapRange`). Over `ℂ`, the
-jets it fixes are exactly the complexifications of real polynomial jets
-(`MvPolynomial.map_starRingEnd_eq_self_iff`).
+The coordinatewise conjugation of the field generators extends to the coefficientwise conjugation
+{name}`MvPolynomial.map` of {name}`starRingEnd` $`R`
+({forward (full := TauCeti.PolynomialJet.fieldMap_mapRange)}`PolynomialJet.fieldMap_mapRange`). Over
+$`\mathbb{C}`, the jets it fixes are exactly the complexifications of real polynomial jets
+({name (scope := "TauCeti.Algebra.MvPolynomial.Conjugation")}`MvPolynomial.map_starRingEnd_eq_self_iff`).
 
 ## References
 
-* I. M. Anderson, *The Variational Bicomplex* (1989), Chapter 1, §A, for jet coordinates and
+* I. M. Anderson, _The Variational Bicomplex_ (1989), Chapter 1, §A, for jet coordinates and
   total derivatives.
-* R. E. Borcherds, *Quantum Field Theory*, lecture notes (2001), p.35, the source model for real
+* R. E. Borcherds, _Quantum Field Theory_, lecture notes (2001), p.35, the source model for real
   fields versus conjugate-paired fields (a complex field together with its conjugate field).
 -/
 
@@ -67,7 +81,8 @@ variable {R S T ι α β γ : Type*} [CommSemiring R] [CommSemiring S] [CommSemi
 
 /-! ### Jet coordinates of field generators -/
 
-/-- The jet coordinate `∑ₐ vₐ uᵃ_I` at the multi-index `I` of a field generator `v`. -/
+/-- The jet coordinate $`\sum_a v_a u^a_I` at the multi-index {lean}`I` of a field generator $`v`.
+-/
 def fieldJet (I : ι →₀ ℕ) : (α →₀ R) →ₗ[R] PolynomialJet R ι α :=
   Finsupp.linearCombination R fun a ↦ X (Sum.inr (a, I))
 
@@ -99,9 +114,9 @@ theorem fieldJet_mem_stage {r : ℕ} {I : ι →₀ ℕ} (hI : I.degree ≤ r) (
 
 variable {σ : R →+* S} {τ : S →+* T} {ρ : R →+* T}
 
-/-- The extension of a semilinear map of field generators to polynomial jets: it applies `σ` to
-the coefficients, fixes the base coordinates and sends `uᵃ_I` to the jet coordinate of `f eₐ`
-at `I`. -/
+/-- The extension of a semilinear map of field generators to polynomial jets: it applies {lean}`σ`
+to the coefficients, fixes the base coordinates and sends $`u^a_I` to the jet coordinate of $`f e_a`
+at $`I`. -/
 def fieldMap (f : (α →₀ R) →ₛₗ[σ] (β →₀ S)) : PolynomialJet R ι α →+* PolynomialJet S ι β :=
   eval₂Hom (C.comp σ)
     (Sum.elim (fun j ↦ X (Sum.inl j)) fun aI ↦ fieldJet aI.2 (f (Finsupp.single aI.1 1)))
@@ -121,13 +136,14 @@ theorem fieldMap_X_field (f : (α →₀ R) →ₛₗ[σ] (β →₀ S)) (a : α
     fieldMap f (X (Sum.inr (a, I))) = fieldJet I (f (Finsupp.single a 1)) := by
   simp [fieldMap]
 
-/-- The extension is `σ`-semilinear. -/
+/-- The extension is {lean}`σ`-semilinear. -/
 @[simp]
 theorem fieldMap_smul (f : (α →₀ R) →ₛₗ[σ] (β →₀ S)) (r : R) (p : PolynomialJet R ι α) :
     fieldMap f (r • p) = σ r • fieldMap f p := by
   rw [smul_eq_C_mul, map_mul, fieldMap_C, ← smul_eq_C_mul]
 
-/-- The extension takes the jet coordinate of a generator `v` to the jet coordinate of `f v`. -/
+/-- The extension takes the jet coordinate of a generator {lean}`v` to the jet coordinate of
+{lean}`f v`. -/
 @[simp]
 theorem fieldMap_fieldJet (f : (α →₀ R) →ₛₗ[σ] (β →₀ S)) (I : ι →₀ ℕ) (v : α →₀ R) :
     fieldMap f (fieldJet I v) = fieldJet I (f v) := by
@@ -238,10 +254,10 @@ theorem aeval_fieldJet (w : ι ⊕ α × (ι →₀ ℕ) → A) (I : ι →₀ �
   | add v₁ v₂ h₁ h₂ => simp [h₁, h₂]
   | single a r => simp [Algebra.smul_def]
 
-/-- Evaluating the image of an expression under the extension of `f` on a field configuration
-`(y, v)` is applying `κ` to the value of the expression on `(x, u)`, provided `κ` is compatible
-with `σ` on scalars, `y = κ ∘ x`, and on each generator the evaluation of `f eₐ` under `v` is the
-image under `κ` of the value of `uᵃ`. -/
+/-- Evaluating the image of an expression under the extension of {lean}`f` on a field configuration
+$`(y, v)` is applying {lean}`κ` to the value of the expression on $`(x, u)`, provided {lean}`κ` is
+compatible with {lean}`σ` on scalars, $`y = \kappa \circ x`, and on each generator the evaluation of
+$`f e_a` under {lean}`v` is the image under {lean}`κ` of the value of $`u^a`. -/
 theorem aeval_fieldMap (f : (α →₀ R) →ₛₗ[σ] (β →₀ S)) (κ : A →+* B)
     (hκ : ∀ r, κ (algebraMap R A r) = algebraMap S B (σ r)) (x : ι → A)
     (u : α → (ι →₀ ℕ) → A) (v : β → (ι →₀ ℕ) → B)
@@ -259,9 +275,9 @@ theorem aeval_fieldMap (f : (α →₀ R) →ₛₗ[σ] (β →₀ S)) (κ : A �
     · rintro (j | ⟨a, I⟩) <;> simp [huv]
   exact congrArg (fun φ : PolynomialJet R ι α →+* B ↦ φ p) h
 
-/-- On a real field configuration for a conjugation `c`, the conjugate of an expression
+/-- On a real field configuration for a conjugation {lean}`c`, the conjugate of an expression
 evaluates to the conjugate of its value. The configuration is real when the base coordinates
-are self-adjoint and the evaluation of `c eₐ` is the conjugate of the value of each `uᵃ_I`. -/
+are self-adjoint and the evaluation of $`c e_a` is the conjugate of the value of each $`u^a_I`. -/
 theorem aeval_fieldMap_star [StarRing R] [StarRing A] [StarModule R A]
     (c : (α →₀ R) →ₛₗ[starRingEnd R] (α →₀ R)) (x : ι → A) (hx : ∀ j, star (x j) = x j)
     (u : α → (ι →₀ ℕ) → A)
@@ -289,9 +305,9 @@ theorem isSelfAdjoint_aeval_of_fieldMap_eq_self [StarRing R] [StarRing A] [StarM
   rw [IsSelfAdjoint, ← aeval_fieldMap_star c x hx u hu, hp]
 
 /-- Conjugate-paired fields: let the conjugation of field generators conjugate coefficients and
-relabel generators by `e`, as for a field `ψ` and its conjugate field exchanged by `e`, or a real
-field fixed by `e`. If each field `u (e a)` is the conjugate of `u a`, the conjugate of an
-expression evaluates to the conjugate of its value. -/
+relabel generators by {lean}`e`, as for a field $`\psi` and its conjugate field exchanged by
+{lean}`e`, or a real field fixed by {lean}`e`. If each field $`u(e(a))` is the conjugate of $`u(a)`,
+the conjugate of an expression evaluates to the conjugate of its value. -/
 theorem aeval_fieldMap_mapDomain_star [StarRing R] [StarRing A] [StarModule R A] (e : α → α)
     (x : ι → A) (hx : ∀ j, star (x j) = x j) (u : α → (ι →₀ ℕ) → A)
     (hu : ∀ a I, u (e a) I = star (u a I)) (p : PolynomialJet R ι α) :

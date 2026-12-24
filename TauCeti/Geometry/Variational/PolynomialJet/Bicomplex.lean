@@ -12,67 +12,85 @@ import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.LinearAlgebra.ExteriorAlgebra.Contraction
 import TauCeti.LinearAlgebra.ExteriorAlgebra.IotaMulti
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The variational bicomplex of polynomial jets
 
 Differential forms on polynomial jet expressions are the algebraic de Rham complex
-`PolynomialJet.Forms R ι α = Λ Ω[PolynomialJet R ι α⁄R]`, with exterior derivative `d`
-(`TauCeti.KaehlerDeRham.extDeriv`). Besides the horizontal coframe `dxⁱ`
-(`PolynomialJet.horizontalForm`) it carries the contact forms
+$`\operatorname{Forms}(R, \iota, \alpha) = \Lambda\, \Omega_{\operatorname{PolynomialJet}(R, \iota, \alpha)/R}`
+({forward (full := TauCeti.PolynomialJet.Forms)}`PolynomialJet.Forms`), with exterior derivative
+$`d` ({name}`TauCeti.KaehlerDeRham.extDeriv`). Besides the horizontal coframe $`dx^i`
+({forward (full := TauCeti.PolynomialJet.horizontalForm)}`PolynomialJet.horizontalForm`) it carries
+the contact forms
 
-`θᵃ_I = duᵃ_I - ∑ᵢ uᵃ_(I+eᵢ) dxⁱ`
+$`\theta^a_I = du^a_I - \sum_i u^a_{I+e_i} dx^i`
 
-(`PolynomialJet.contactForm`), the vertical parts of the differentials `duᵃ_I`. The total
-derivative `Dᵢ` acts on forms as the Lie derivative along the total derivation
-(`PolynomialJet.totalLieDeriv`); it annihilates `dxʲ`, sends `θᵃ_I` to `θᵃ_(I+eᵢ)`, and these
-operators commute with each other and with `d`. For a finite-dimensional base the horizontal
-differential is
+({forward (full := TauCeti.PolynomialJet.contactForm)}`PolynomialJet.contactForm`), the vertical
+parts of the differentials $`du^a_I`. The total derivative $`D_i` acts on forms as the Lie
+derivative along the total derivation
+({forward (full := TauCeti.PolynomialJet.totalLieDeriv)}`PolynomialJet.totalLieDeriv`); it
+annihilates $`dx^j`, sends $`\theta^a_I` to $`\theta^a_{I+e_i}`, and these operators commute with
+each other and with $`d`. For a finite-dimensional base the horizontal differential is
 
-`d_H ω = ∑ᵢ dxⁱ ∧ Dᵢ ω`
+$`d_H \omega = \sum_i dx^i \land D_i \omega`
 
-(`PolynomialJet.horizontalDiff`) and the vertical differential is `d_V = d - d_H`
-(`PolynomialJet.verticalDiff`). On generators they are given by the defining formulas of the
-variational bicomplex,
+({forward (full := TauCeti.PolynomialJet.horizontalDiff)}`PolynomialJet.horizontalDiff`) and the
+vertical differential is $`d_V = d - d_H`
+({forward (full := TauCeti.PolynomialJet.verticalDiff)}`PolynomialJet.verticalDiff`). On generators
+they are given by the defining formulas of the variational bicomplex,
 
-* `d_H f = ∑ᵢ (Dᵢ f) dxⁱ`, `d_H dxʲ = 0`, `d_H θᵃ_I = ∑ᵢ dxⁱ ∧ θᵃ_(I+eᵢ)`;
-* `d_V f = ∑_(a,I) (∂f/∂uᵃ_I) θᵃ_I`, `d_V dxʲ = 0`, `d_V θᵃ_I = 0`,
+* $`d_H f = \sum_i (D_i f) dx^i`, $`d_H dx^j = 0`,
+  $`d_H \theta^a_I = \sum_i dx^i \land \theta^a_{I+e_i}`;
+* $`d_V f = \sum_{a,I} (\partial f/\partial u^a_I) \theta^a_I`, $`d_V dx^j = 0`,
+  $`d_V \theta^a_I = 0`,
 
 and both obey the graded Leibniz rule. The bicomplex identities
 
-`d_H² = 0`, `d_V² = 0`, `d_H d_V + d_V d_H = 0`
+$`d_H^2 = 0`, $`d_V^2 = 0`, $`d_H d_V + d_V d_H = 0`
 
 hold on all forms, over an arbitrary commutative ring. Since every polynomial expression involves
 finitely many jet coordinates, this is the colimit over all jet orders; no finite stage is claimed
-to be closed under `d_H`.
+to be closed under $`d_H`.
 
 ## Main definitions
 
-* `TauCeti.PolynomialJet.Forms`: differential forms on polynomial jets.
-* `TauCeti.PolynomialJet.horizontalForm`, `TauCeti.PolynomialJet.contactForm`: the horizontal
-  coframe `dxⁱ` and the contact forms `θᵃ_I`.
-* `TauCeti.PolynomialJet.totalLieDeriv`: the total derivative acting on forms.
-* `TauCeti.PolynomialJet.horizontalVolume`: the horizontal volume form `dx⁰ ∧ ⋯ ∧ dxⁿ⁻¹`.
-* `TauCeti.PolynomialJet.horizontalDiff`, `TauCeti.PolynomialJet.verticalDiff`: the horizontal and
-  vertical differentials.
+* {forward}`TauCeti.PolynomialJet.Forms`: differential forms on polynomial jets.
+* {forward}`TauCeti.PolynomialJet.horizontalForm`, {forward}`TauCeti.PolynomialJet.contactForm`: the
+  horizontal coframe $`dx^i` and the contact forms $`\theta^a_I`.
+* {forward}`TauCeti.PolynomialJet.totalLieDeriv`: the total derivative acting on forms.
+* {forward}`TauCeti.PolynomialJet.horizontalVolume`: the horizontal volume form
+  $`dx^0 \land \cdots \land dx^{n-1}`.
+* {forward}`TauCeti.PolynomialJet.horizontalDiff`, {forward}`TauCeti.PolynomialJet.verticalDiff`:
+  the horizontal and vertical differentials.
 
 ## Main results
 
-* `PolynomialJet.horizontalDiff_algebraMap`, `PolynomialJet.horizontalDiff_horizontalForm`,
-  `PolynomialJet.horizontalDiff_contactForm`, `PolynomialJet.verticalDiff_algebraMap`,
-  `PolynomialJet.verticalDiff_horizontalForm`, `PolynomialJet.verticalDiff_contactForm`: the
-  formulas on generators.
-* `PolynomialJet.horizontalDiff_mul`, `PolynomialJet.verticalDiff_mul`: the graded Leibniz rules.
-* `PolynomialJet.horizontalDiff_horizontalDiff`, `PolynomialJet.verticalDiff_verticalDiff`,
-  `PolynomialJet.verticalDiff_horizontalDiff`: the bicomplex identities.
-* `PolynomialJet.isDGAlgebra_horizontalDiff`, `PolynomialJet.isDGAlgebra_verticalDiff`: with
-  either differential, the forms are a differential graded algebra for the exterior degree.
+* {forward (full := TauCeti.PolynomialJet.horizontalDiff_algebraMap)}`PolynomialJet.horizontalDiff_algebraMap`,
+  {forward (full := TauCeti.PolynomialJet.horizontalDiff_horizontalForm)}`PolynomialJet.horizontalDiff_horizontalForm`,
+  {forward (full := TauCeti.PolynomialJet.horizontalDiff_contactForm)}`PolynomialJet.horizontalDiff_contactForm`,
+  {forward (full := TauCeti.PolynomialJet.verticalDiff_algebraMap)}`PolynomialJet.verticalDiff_algebraMap`,
+  {forward (full := TauCeti.PolynomialJet.verticalDiff_horizontalForm)}`PolynomialJet.verticalDiff_horizontalForm`,
+  {forward (full := TauCeti.PolynomialJet.verticalDiff_contactForm)}`PolynomialJet.verticalDiff_contactForm`:
+  the formulas on generators.
+* {forward (full := TauCeti.PolynomialJet.horizontalDiff_mul)}`PolynomialJet.horizontalDiff_mul`,
+  {forward (full := TauCeti.PolynomialJet.verticalDiff_mul)}`PolynomialJet.verticalDiff_mul`: the
+  graded Leibniz rules.
+* {forward (full := TauCeti.PolynomialJet.horizontalDiff_horizontalDiff)}`PolynomialJet.horizontalDiff_horizontalDiff`,
+  {forward (full := TauCeti.PolynomialJet.verticalDiff_verticalDiff)}`PolynomialJet.verticalDiff_verticalDiff`,
+  {forward (full := TauCeti.PolynomialJet.verticalDiff_horizontalDiff)}`PolynomialJet.verticalDiff_horizontalDiff`:
+  the bicomplex identities.
+* {forward (full := TauCeti.PolynomialJet.isDGAlgebra_horizontalDiff)}`PolynomialJet.isDGAlgebra_horizontalDiff`,
+  {forward (full := TauCeti.PolynomialJet.isDGAlgebra_verticalDiff)}`PolynomialJet.isDGAlgebra_verticalDiff`:
+  with either differential, the forms are a differential graded algebra for the exterior degree.
 
 ## References
 
-* I. M. Anderson, *The Variational Bicomplex* (1989), Chapter 1, §§A–B, for contact forms, the
-  total Lie derivative and the decomposition `d = d_H + d_V`.
-* P. J. Olver, *Applications of Lie Groups to Differential Equations*, 2nd ed. (1993), §5.4.
+* I. M. Anderson, _The Variational Bicomplex_ (1989), Chapter 1, §§A–B, for contact forms, the
+  total Lie derivative and the decomposition $`d = d_H + d_V`.
+* P. J. Olver, _Applications of Lie Groups to Differential Equations_, 2nd ed. (1993), §5.4.
 -/
 
 public section
@@ -95,7 +113,7 @@ coordinates. -/
 abbrev Forms := ExteriorAlgebra (PolynomialJet R ι α) Ω[PolynomialJet R ι α⁄R]
 
 variable (R α) in
-/-- The horizontal coframe form `dxⁱ`, the differential of the base coordinate `xⁱ`. -/
+/-- The horizontal coframe form $`dx^i`, the differential of the base coordinate $`x^i`. -/
 def horizontalForm (i : ι) : Forms R ι α :=
   ExteriorAlgebra.ι _ (KaehlerDifferential.D R _ (X (Sum.inl i)))
 
@@ -103,14 +121,14 @@ theorem horizontalForm_def (i : ι) :
     horizontalForm R α i = ExteriorAlgebra.ι _ (KaehlerDifferential.D R _ (X (Sum.inl i))) :=
   (rfl)
 
-/-- The simp normal form of `dxⁱ` is `horizontalForm`: this folds the raw form
-`ι (D xⁱ)` produced by the de Rham simp lemmas such as `extDeriv_algebraMap`. -/
+/-- The simp normal form of $`dx^i` is {name}`horizontalForm`: this folds the raw form
+$`\iota(D(x^i))` produced by the de Rham simp lemmas such as {name}`extDeriv_algebraMap`. -/
 @[simp]
 theorem ι_D_X_base (i : ι) :
     ExteriorAlgebra.ι _ (KaehlerDifferential.D R _ (X (Sum.inl i))) = horizontalForm R α i :=
   (rfl)
 
-/-- The horizontal coframe form `dxⁱ` is the exterior derivative of the base coordinate. -/
+/-- The horizontal coframe form $`dx^i` is the exterior derivative of the base coordinate. -/
 theorem extDeriv_algebraMap_X_base (i : ι) :
     extDeriv R (PolynomialJet R ι α) (algebraMap (PolynomialJet R ι α) (Forms R ι α)
       (X (Sum.inl i))) = horizontalForm R α i :=
@@ -135,9 +153,10 @@ theorem horizontalForm_mem_grading (i : ι) :
 
 /-! ### The total derivative on forms -/
 
-/-- The total derivative `Dᵢ` acting on forms: the Lie derivative along the total derivation
-`PolynomialJet.totalDeriv i`. It extends `Dᵢ` on functions, commutes with `d`, annihilates `dxʲ`
-and sends `duᵃ_I` to `duᵃ_(I+eᵢ)`. -/
+/-- The total derivative $`D_i` acting on forms: the Lie derivative along the total derivation
+{lean}`(PolynomialJet.totalDeriv i : Derivation R (PolynomialJet R ι α) (PolynomialJet R ι α))`. It
+extends $`D_i` on functions, commutes with $`d`, annihilates $`dx^j` and sends $`du^a_I` to
+$`du^a_{I+e_i}`. -/
 def totalLieDeriv (i : ι) : Module.End R (Forms R ι α) :=
   (totalDeriv i).deRhamLieDeriv (Derivation.D_apply_algebraMap_eq_zero (totalDeriv i))
 
@@ -181,7 +200,7 @@ theorem totalLieDeriv_mem_grading (i : ι) {p : ℤ} {x : Forms R ι α}
       restrictScalarsIntegerGrading R (PolynomialJet R ι α) Ω[PolynomialJet R ι α⁄R] p :=
   Derivation.deRhamLieDeriv_mem_grading _ _ hx
 
-/-- The total derivative annihilates the horizontal coframe, `Dᵢ dxʲ = 0`. -/
+/-- The total derivative annihilates the horizontal coframe, $`D_i dx^j = 0`. -/
 @[simp]
 theorem totalLieDeriv_horizontalForm (i j : ι) :
     totalLieDeriv i (horizontalForm R α j) = 0 := by
@@ -191,8 +210,8 @@ theorem totalLieDeriv_horizontalForm (i j : ι) :
 
 /-! ### Horizontal volume forms -/
 
-/-- The total derivative annihilates every wedge product `dx^(v 0) ∧ ⋯ ∧ dx^(v (m-1))` of
-horizontal coframe forms. -/
+/-- The total derivative annihilates every wedge product $`dx^{v 0} \land \cdots \land dx^{v (m-1)}`
+of horizontal coframe forms. -/
 @[simp]
 theorem totalLieDeriv_ιMulti_D_X_base (i : ι) {m : ℕ} (v : Fin m → ι) :
     totalLieDeriv i (ExteriorAlgebra.ιMulti (PolynomialJet R ι α) m
@@ -205,7 +224,8 @@ theorem totalLieDeriv_ιMulti_D_X_base (i : ι) {m : ℕ} (v : Fin m → ι) :
     exact mul_eq_zero_of_right _ (ih (v ∘ Fin.succ))
 
 variable (R α) in
-/-- The horizontal volume form `dx⁰ ∧ ⋯ ∧ dxⁿ⁻¹` on the base coordinates indexed by `Fin n`. -/
+/-- The horizontal volume form $`dx^0 \land \cdots \land dx^{n-1}` on the base coordinates indexed
+by {lean}`Fin n`. -/
 def horizontalVolume (n : ℕ) : Forms R (Fin n) α :=
   ExteriorAlgebra.ιMulti _ n fun k ↦ KaehlerDifferential.D R _ (X (Sum.inl k))
 
@@ -214,8 +234,9 @@ theorem horizontalVolume_def (n : ℕ) :
       ExteriorAlgebra.ιMulti _ n fun k ↦ KaehlerDifferential.D R _ (X (Sum.inl k)) :=
   (rfl)
 
-/-- Wedging `dxⁱ` with `dx⁰ ∧ ⋯ ∧ dx^μ-hat ∧ ⋯ ∧ dxⁿ` (the factor `dx^μ` omitted) gives
-`(-1)^μ dx⁰ ∧ ⋯ ∧ dxⁿ` when `i = μ`, and `0` otherwise. -/
+/-- Wedging $`dx^i` with $`dx^0 \land \cdots \land \widehat{dx^{\mu}} \land \cdots \land dx^n` (the
+factor $`dx^{\mu}` omitted) gives $`(-1)^{\mu} dx^0 \land \cdots \land dx^n` when $`i = \mu`, and
+$`0` otherwise. -/
 theorem horizontalForm_mul_ιMulti_succAbove {n : ℕ} (i μ : Fin (n + 1)) :
     horizontalForm R α i * ExteriorAlgebra.ιMulti _ n
         (fun k ↦ KaehlerDifferential.D R _ (X (Sum.inl (μ.succAbove k)))) =
@@ -237,7 +258,8 @@ theorem horizontalForm_mul_ιMulti_succAbove {n : ℕ} (i μ : Fin (n + 1)) :
 variable [Fintype ι]
 
 variable (R) in
-/-- The contact form `θᵃ_I = duᵃ_I - ∑ᵢ uᵃ_(I+eᵢ) dxⁱ`, the vertical part of `duᵃ_I`. -/
+/-- The contact form $`\theta^a_I = du^a_I - \sum_i u^a_{I+e_i} dx^i`, the vertical part of
+$`du^a_I`. -/
 def contactForm (a : α) (I : ι →₀ ℕ) : Forms R ι α :=
   ExteriorAlgebra.ι _ (KaehlerDifferential.D R _ (X (Sum.inr (a, I)))) -
     ∑ i, (X (Sum.inr (a, I + Finsupp.single i 1)) : PolynomialJet R ι α) • horizontalForm R α i
@@ -278,7 +300,8 @@ theorem contactForm_mem_grading (a : α) (I : ι →₀ ℕ) :
 /-! ### The horizontal differential -/
 
 variable (R ι α) in
-/-- The horizontal differential `d_H ω = ∑ᵢ dxⁱ ∧ Dᵢ ω` of the variational bicomplex. -/
+/-- The horizontal differential $`d_H \omega = \sum_i dx^i \land D_i \omega` of the variational
+bicomplex. -/
 def horizontalDiff : Module.End R (Forms R ι α) :=
   ∑ i, LinearMap.mulLeft R (horizontalForm R α i) ∘ₗ totalLieDeriv i
 
@@ -286,27 +309,28 @@ theorem horizontalDiff_apply (ω : Forms R ι α) :
     horizontalDiff R ι α ω = ∑ i, horizontalForm R α i * totalLieDeriv i ω := by
   simp [horizontalDiff]
 
-/-- The horizontal differential of a function is `d_H f = ∑ᵢ (Dᵢ f) dxⁱ`. -/
+/-- The horizontal differential of a function is $`d_H f = \sum_i (D_i f) dx^i`. -/
 @[simp]
 theorem horizontalDiff_algebraMap (f : PolynomialJet R ι α) :
     horizontalDiff R ι α (algebraMap _ (Forms R ι α) f) =
       ∑ i, totalDeriv i f • horizontalForm R α i := by
   simp only [horizontalDiff_apply, totalLieDeriv_algebraMap, Algebra.smul_def, Algebra.commutes]
 
-/-- The horizontal coframe is `d_H`-closed, `d_H dxʲ = 0`. -/
+/-- The horizontal coframe is $`d_H`-closed, $`d_H dx^j = 0`. -/
 @[simp]
 theorem horizontalDiff_horizontalForm (j : ι) :
     horizontalDiff R ι α (horizontalForm R α j) = 0 := by
   simp [horizontalDiff_apply]
 
-/-- The horizontal differential of a contact form is `d_H θᵃ_I = ∑ᵢ dxⁱ ∧ θᵃ_(I+eᵢ)`. -/
+/-- The horizontal differential of a contact form is
+$`d_H \theta^a_I = \sum_i dx^i \land \theta^a_{I+e_i}`. -/
 @[simp]
 theorem horizontalDiff_contactForm (a : α) (I : ι →₀ ℕ) :
     horizontalDiff R ι α (contactForm R a I) =
       ∑ i, horizontalForm R α i * contactForm R a (I + Finsupp.single i 1) := by
   simp [horizontalDiff_apply]
 
-/-- **The graded Leibniz rule** for the horizontal differential. -/
+/-- *The graded Leibniz rule* for the horizontal differential. -/
 theorem horizontalDiff_mul (x y : Forms R ι α) :
     horizontalDiff R ι α (x * y) =
       horizontalDiff R ι α x * y + involute (Q := 0) x * horizontalDiff R ι α y := by
@@ -316,8 +340,8 @@ theorem horizontalDiff_mul (x y : Forms R ι α) :
   refine Finset.sum_congr rfl fun i _ ↦ ?_
   rw [horizontalForm, ExteriorAlgebra.ι_mul_eq_involute_mul]
 
-/-- Scalar multiplication by a function `f` obeys the Leibniz rule
-`d_H (f • ω) = (∑ᵢ (Dᵢ f) dxⁱ) ∧ ω + f • d_H ω`. -/
+/-- Scalar multiplication by a function {lean}`f` obeys the Leibniz rule
+$`d_H (f \cdot \omega) = \left(\sum_i (D_i f) dx^i\right) \land \omega + f \cdot d_H \omega`. -/
 @[simp]
 theorem horizontalDiff_smul (f : PolynomialJet R ι α) (x : Forms R ι α) :
     horizontalDiff R ι α (f • x) =
@@ -335,7 +359,7 @@ theorem horizontalDiff_mem_grading {p : ℤ} {x : Forms R ι α}
     TauCeti.ExteriorAlgebra.ι_mul_mem_integerGrading _
       (mem_restrictScalarsIntegerGrading_iff.mp (totalLieDeriv_mem_grading i hx))
 
-/-- **The horizontal differential squares to zero**: `d_H² = 0`. -/
+/-- *The horizontal differential squares to zero*: $`d_H^2 = 0`. -/
 @[simp]
 theorem horizontalDiff_horizontalDiff (ω : Forms R ι α) :
     horizontalDiff R ι α (horizontalDiff R ι α ω) = 0 := by
@@ -345,7 +369,7 @@ theorem horizontalDiff_horizontalDiff (ω : Forms R ι α) :
   rw [totalLieDeriv_comm j i, ← add_mul, horizontalForm, horizontalForm,
     ExteriorAlgebra.ι_add_mul_swap, zero_mul]
 
-/-- **The horizontal differential anticommutes with the exterior derivative**. -/
+/-- *The horizontal differential anticommutes with the exterior derivative*. -/
 theorem extDeriv_horizontalDiff (ω : Forms R ι α) :
     extDeriv R _ (horizontalDiff R ι α ω) = -horizontalDiff R ι α (extDeriv R _ ω) := by
   simp [horizontalDiff_apply, extDeriv_mul, horizontalForm_def, extDeriv_totalLieDeriv,
@@ -354,7 +378,7 @@ theorem extDeriv_horizontalDiff (ω : Forms R ι α) :
 /-! ### The vertical differential -/
 
 variable (R ι α) in
-/-- The vertical differential `d_V = d - d_H` of the variational bicomplex. -/
+/-- The vertical differential $`d_V = d - d_H` of the variational bicomplex. -/
 def verticalDiff : Module.End R (Forms R ι α) :=
   extDeriv R (PolynomialJet R ι α) - horizontalDiff R ι α
 
@@ -362,20 +386,20 @@ theorem verticalDiff_apply (ω : Forms R ι α) :
     verticalDiff R ι α ω = extDeriv R _ ω - horizontalDiff R ι α ω := by
   rw [verticalDiff, LinearMap.sub_apply]
 
-/-- The exterior derivative splits as `d = d_H + d_V`. -/
+/-- The exterior derivative splits as $`d = d_H + d_V`. -/
 theorem horizontalDiff_add_verticalDiff :
     horizontalDiff R ι α + verticalDiff R ι α = extDeriv R (PolynomialJet R ι α) :=
   add_sub_cancel _ _
 
-/-- **The graded Leibniz rule** for the vertical differential. -/
+/-- *The graded Leibniz rule* for the vertical differential. -/
 theorem verticalDiff_mul (x y : Forms R ι α) :
     verticalDiff R ι α (x * y) =
       verticalDiff R ι α x * y + involute (Q := 0) x * verticalDiff R ι α y := by
   simp only [verticalDiff_apply, extDeriv_mul, horizontalDiff_mul, sub_mul, mul_sub]
   abel
 
-/-- Scalar multiplication by a function `f` obeys the Leibniz rule
-`d_V (f • ω) = d_V f ∧ ω + f • d_V ω`. -/
+/-- Scalar multiplication by a function {lean}`f` obeys the Leibniz rule
+$`d_V (f \cdot \omega) = d_V f \land \omega + f \cdot d_V \omega`. -/
 @[simp]
 theorem verticalDiff_smul (f : PolynomialJet R ι α) (x : Forms R ι α) :
     verticalDiff R ι α (f • x) =
@@ -389,7 +413,7 @@ theorem verticalDiff_mem_grading {p : ℤ} {x : Forms R ι α}
       restrictScalarsIntegerGrading R (PolynomialJet R ι α) Ω[PolynomialJet R ι α⁄R] (p + 1) :=
   sub_mem (extDeriv_mem_grading hx) (horizontalDiff_mem_grading hx)
 
-/-- **The vertical differential squares to zero**: `d_V² = 0`. -/
+/-- *The vertical differential squares to zero*: $`d_V^2 = 0`. -/
 @[simp]
 theorem verticalDiff_verticalDiff (ω : Forms R ι α) :
     verticalDiff R ι α (verticalDiff R ι α ω) = 0 := by
@@ -410,14 +434,14 @@ theorem totalLieDeriv_verticalDiff (i : ι) (ω : Forms R ι α) :
   rw [verticalDiff_apply, verticalDiff_apply, map_sub, totalLieDeriv_horizontalDiff,
     extDeriv_totalLieDeriv]
 
-/-- **The horizontal and vertical differentials anticommute**: `d_V d_H = -d_H d_V`. -/
+/-- *The horizontal and vertical differentials anticommute*: $`d_V d_H = -d_H d_V`. -/
 theorem verticalDiff_horizontalDiff (ω : Forms R ι α) :
     verticalDiff R ι α (horizontalDiff R ι α ω) =
       -horizontalDiff R ι α (verticalDiff R ι α ω) := by
   simp only [verticalDiff_apply, map_sub, extDeriv_horizontalDiff, horizontalDiff_horizontalDiff]
   abel
 
-/-- Base coordinates are `d_V`-closed, `d_V xⁱ = 0`. -/
+/-- Base coordinates are $`d_V`-closed, $`d_V x^i = 0`. -/
 @[simp]
 theorem verticalDiff_algebraMap_X_base (i : ι) :
     verticalDiff R ι α (algebraMap (PolynomialJet R ι α) (Forms R ι α) (X (Sum.inl i))) =
@@ -425,26 +449,28 @@ theorem verticalDiff_algebraMap_X_base (i : ι) :
   classical
   simp [verticalDiff_apply, totalDeriv_X_base]
 
-/-- The vertical differential of a field coordinate is its contact form, `d_V uᵃ_I = θᵃ_I`. -/
+/-- The vertical differential of a field coordinate is its contact form, $`d_V u^a_I = \theta^a_I`.
+-/
 @[simp]
 theorem verticalDiff_algebraMap_X_field (a : α) (I : ι →₀ ℕ) :
     verticalDiff R ι α (algebraMap (PolynomialJet R ι α) (Forms R ι α) (X (Sum.inr (a, I)))) =
       contactForm R a I := by
   simp [verticalDiff_apply, contactForm, extDeriv_algebraMap]
 
-/-- The horizontal coframe is `d_V`-closed, `d_V dxⁱ = 0`. -/
+/-- The horizontal coframe is $`d_V`-closed, $`d_V dx^i = 0`. -/
 @[simp]
 theorem verticalDiff_horizontalForm (i : ι) :
     verticalDiff R ι α (horizontalForm R α i) = 0 := by
   simp [verticalDiff_apply]
 
-/-- Contact forms are `d_V`-closed, `d_V θᵃ_I = 0`. -/
+/-- Contact forms are $`d_V`-closed, $`d_V \theta^a_I = 0`. -/
 @[simp]
 theorem verticalDiff_contactForm (a : α) (I : ι →₀ ℕ) :
     verticalDiff R ι α (contactForm R a I) = 0 := by
   rw [← verticalDiff_algebraMap_X_field, verticalDiff_verticalDiff]
 
-/-- The exterior derivative of a contact form is `dθᵃ_I = ∑ᵢ dxⁱ ∧ θᵃ_(I+eᵢ)`. -/
+/-- The exterior derivative of a contact form is
+$`d\theta^a_I = \sum_i dx^i \land \theta^a_{I+e_i}`. -/
 @[simp]
 theorem extDeriv_contactForm (a : α) (I : ι →₀ ℕ) :
     extDeriv R (PolynomialJet R ι α) (contactForm R a I) =
@@ -464,8 +490,9 @@ private theorem verticalDiffDerivation_apply (f : PolynomialJet R ι α) :
     verticalDiffDerivation f = verticalDiff R ι α (algebraMap _ (Forms R ι α) f) :=
   rfl
 
-/-- The vertical differential of a function is `d_V f = ∑_(a,I) (∂f/∂uᵃ_I) θᵃ_I`, the sum running
-over the field coordinates occurring in `f`. -/
+/-- The vertical differential of a function is
+$`d_V f = \sum_{a,I} (\partial f/\partial u^a_I) \theta^a_I`, the sum running over the field
+coordinates occurring in {lean}`f`. -/
 theorem verticalDiff_algebraMap (f : PolynomialJet R ι α) :
     verticalDiff R ι α (algebraMap _ (Forms R ι α) f) =
       ∑ aI ∈ f.vars.toRight, pderiv (Sum.inr aI) f • contactForm R aI.1 aI.2 := by
@@ -478,7 +505,7 @@ theorem verticalDiff_algebraMap (f : PolynomialJet R ι α) :
 
 /-! ### The bicomplex as differential graded algebras -/
 
-/-- **The horizontal differential makes the forms a differential graded algebra** for the exterior
+/-- *The horizontal differential makes the forms a differential graded algebra* for the exterior
 degree. -/
 theorem isDGAlgebra_horizontalDiff :
     TauCeti.IsDGAlgebra
@@ -490,7 +517,7 @@ theorem isDGAlgebra_horizontalDiff :
     rw [horizontalDiff_mul, ExteriorAlgebra.involute_of_mem_restrictScalarsIntegerGrading hx,
       smul_mul_assoc]
 
-/-- **The vertical differential makes the forms a differential graded algebra** for the exterior
+/-- *The vertical differential makes the forms a differential graded algebra* for the exterior
 degree. -/
 theorem isDGAlgebra_verticalDiff :
     TauCeti.IsDGAlgebra

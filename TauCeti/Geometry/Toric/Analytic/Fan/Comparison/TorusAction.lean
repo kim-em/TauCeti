@@ -13,57 +13,67 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Compact
 public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Torus
 public import TauCeti.Geometry.Toric.Analytic.Fan.TorusAction.Holomorphic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torus action and character naturality of the algebraic–analytic toric comparison
 
-The coordinate-free complex torus `ComplexTorus N` acts on the affine complex points of each cone
-through the algebraic coordinate-ring coaction (`TauCeti.Toric.affineCoordinateRingCoaction_eval`).
-Because face localizations are equivariant for this coaction, the affine actions glue to a
-continuous torus action on the complex points `Φ.AlgebraicComplexPoint` of the toric scheme of any
-finite fan `Φ`, without assuming regularity.
+The coordinate-free complex torus {name}`TauCeti.Toric.ComplexTorus` of $`N` acts on the affine
+complex points of each cone through the algebraic coordinate-ring coaction
+({name}`TauCeti.Toric.affineCoordinateRingCoaction_eval`). Because face localizations are
+equivariant for this coaction, the affine actions glue to a continuous torus action on the complex
+points {name (full := TauCeti.Toric.Fan.AlgebraicComplexPoint)}`Fan.AlgebraicComplexPoint` $`\Phi`
+of the toric scheme of any finite fan $`\Phi`, without assuming regularity.
 
-For a regular fan, the chartwise algebraic–analytic comparison `algebraicAnalyticEquiv` is the
-identity on every affine chart, so it is torus-equivariant. Moreover:
+For a regular fan, the chartwise algebraic–analytic comparison
+{name}`TauCeti.Toric.Fan.algebraicAnalyticEquiv` is the identity on every affine chart, so it is
+torus-equivariant. Moreover:
 
 * toric maps of algebraic complex points are equivariant for the torus homomorphism induced by the
   lattice map, and on the canonical dense torus inclusion they agree with that homomorphism;
-* global character functions on algebraic complex points agree with `analyticCharacter` through the
-  comparison, transform by their character under torus translation, and pull back along fan
-  morphisms by precomposing with the lattice map;
-* for a nonempty regular fan, compactness of `Φ.AlgebraicComplexPoint` is equivalent to
-  completeness of `Φ`.
+* global character functions on algebraic complex points agree with
+  {name}`TauCeti.Toric.Fan.analyticCharacter` through the comparison, transform by their character
+  under torus translation, and pull back along fan morphisms by precomposing with the lattice map;
+* for a nonempty regular fan, compactness of
+  {name (full := TauCeti.Toric.Fan.AlgebraicComplexPoint)}`Fan.AlgebraicComplexPoint` $`\Phi` is
+  equivalent to completeness of $`\Phi`.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.instMulActionComplexTorus`: the glued torus action on
-  the complex points of the toric scheme of a fan.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.coe_smul`: this action on complex points is induced by
-  the scheme-level torus action `algebraicRealizationAction`.
-* `TauCeti.Toric.Fan.continuousSMul_algebraicComplexPoint` and
-  `TauCeti.Toric.Fan.contMDiffSMul_complexTorus_algebraicComplexPoint`: joint continuity and
-  holomorphy of the torus action on algebraic complex points of a regular fan.
-* `TauCeti.Toric.Fan.algebraicAnalyticEquiv_smul` and
-  `TauCeti.Toric.Fan.algebraicAnalyticEquiv_symm_smul`: torus equivariance of the
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.instMulActionComplexTorus`: the glued torus
+  action on the complex points of the toric scheme of a fan.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.coe_smul`: this action on complex points is
+  induced by the scheme-level torus action {name}`TauCeti.Toric.Fan.algebraicRealizationAction`.
+* {forward}`TauCeti.Toric.Fan.continuousSMul_algebraicComplexPoint` and
+  {forward}`TauCeti.Toric.Fan.contMDiffSMul_complexTorus_algebraicComplexPoint`: joint continuity
+  and holomorphy of the torus action on algebraic complex points of a regular fan.
+* {forward}`TauCeti.Toric.Fan.algebraicAnalyticEquiv_smul` and
+  {forward}`TauCeti.Toric.Fan.algebraicAnalyticEquiv_symm_smul`: torus equivariance of the
   algebraic–analytic comparison.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.torusι`: the canonical dense-torus inclusion into the
-  complex points of a nonempty fan scheme, intertwined with `analyticTorusι` by
-  `TauCeti.Toric.Fan.algebraicAnalyticEquiv_torusι`.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.character`: the global character function on algebraic
-  complex points, holomorphic on regular fans and intertwined with `analyticCharacter` by
-  `TauCeti.Toric.Fan.analyticCharacter_algebraicAnalyticEquiv`.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.coneOrbit` and
-  `TauCeti.Toric.Fan.AlgebraicComplexPoint.boundaryComponent`: the orbit strata and ray-indexed
-  boundary components on algebraic complex points, matched with their analytic counterparts by
-  `TauCeti.Toric.Fan.image_algebraicAnalyticEquiv_coneOrbit` and
-  `TauCeti.Toric.Fan.image_algebraicAnalyticEquiv_boundaryComponent`.
-* `TauCeti.Toric.Fan.compactSpace_algebraicComplexPoint_iff_isComplete`: for a nonempty regular
-  fan, compactness of `Φ.AlgebraicComplexPoint` is equivalent to completeness of `Φ`.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.torusι`: the canonical dense-torus inclusion
+  into the complex points of a nonempty fan scheme, intertwined with
+  {name}`TauCeti.Toric.Fan.analyticTorusι` by
+  {forward}`TauCeti.Toric.Fan.algebraicAnalyticEquiv_torusι`.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.character`: the global character function on
+  algebraic complex points, holomorphic on regular fans and intertwined with
+  {name}`TauCeti.Toric.Fan.analyticCharacter` by
+  {forward}`TauCeti.Toric.Fan.analyticCharacter_algebraicAnalyticEquiv`.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.coneOrbit` and
+  {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.boundaryComponent`: the orbit strata and
+  ray-indexed boundary components on algebraic complex points, matched with their analytic
+  counterparts by {forward}`TauCeti.Toric.Fan.image_algebraicAnalyticEquiv_coneOrbit` and
+  {forward}`TauCeti.Toric.Fan.image_algebraicAnalyticEquiv_boundaryComponent`.
+* {forward}`TauCeti.Toric.Fan.compactSpace_algebraicComplexPoint_iff_isComplete`: for a nonempty
+  regular fan, compactness of
+  {name (full := TauCeti.Toric.Fan.AlgebraicComplexPoint)}`Fan.AlgebraicComplexPoint` $`\Phi` is
+  equivalent to completeness of $`\Phi`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3–1.4, 2.1 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1, 3.1 and 3.4.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3–1.4, 2.1 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1, 3.1 and 3.4.
 -/
 
 public section
@@ -111,8 +121,8 @@ theorem smul_ofAffinePoint (t : ComplexTorus N) (σ : Φ.cones)
   exact ofAffinePoint_smul_eq_of_eq h.choose_spec.choose x t h.choose_spec.choose_spec
 
 /-- The chartwise action on complex points is induced by the scheme-level torus action
-`algebraicRealizationAction`. The torus point and
-scheme point are paired by the fibre-product universal property over `Spec ℂ`. -/
+{name}`algebraicRealizationAction`. The torus point and scheme point are paired by the fibre-product
+universal property over $`\operatorname{Spec} \mathbb{C}`. -/
 @[simp]
 theorem coe_smul (t : ComplexTorus N) (p : Φ.AlgebraicComplexPoint) :
     (t • p).val =
@@ -176,8 +186,8 @@ theorem continuous_const_smul (t : ComplexTorus N) :
 instance : ContinuousConstSMul (ComplexTorus N) Φ.AlgebraicComplexPoint :=
   ⟨continuous_const_smul⟩
 
-/-- The distinguished complex point of a cone `σ` in the toric scheme: the image of the
-distinguished point of the top face of `σ` in the affine chart of `σ`. -/
+/-- The distinguished complex point of a cone {lean}`σ` in the toric scheme: the image of the
+distinguished point of the top face of {lean}`σ` in the affine chart of {lean}`σ`. -/
 noncomputable def distinguishedPoint (σ : Φ.cones) : Φ.AlgebraicComplexPoint :=
   ofAffinePoint σ (TauCeti.Toric.distinguishedPoint Φ.lattice (⊤ : σ.val.Face))
 
@@ -210,8 +220,8 @@ theorem torusι_def (hΦ0 : Nonempty Φ.cones) (t : ComplexTorus N) :
     torusι hΦ0 t = t • distinguishedPoint ⟨⊥, Φ.bot_mem hΦ0.some.property⟩ :=
   (rfl)
 
-/-- In every affine chart, the canonical torus inclusion is translation of the point `default`
-where every monomial takes the value `1`. -/
+/-- In every affine chart, the canonical torus inclusion is translation of the point {name}`default`
+where every monomial takes the value $`1`. -/
 theorem torusι_eq_ofAffinePoint (hΦ0 : Nonempty Φ.cones) (σ : Φ.cones) (t : ComplexTorus N) :
     torusι hΦ0 t = ofAffinePoint σ
       (t • (default : AffineSemigroupComplexPoint (dualSemigroup Φ.lattice σ.val))) := by
@@ -252,9 +262,9 @@ private theorem chartCharacter_eq_of_ofAffinePoint_eq
   rfl
 
 variable (Φ) in
-/-- An integral character `m` nonnegative on every cone of a fan defines a continuous function on
-the complex points of the toric scheme, evaluating each affine chart point on the monomial of
-`m`. -/
+/-- An integral character {lean}`m` nonnegative on every cone of a fan defines a continuous function
+on the complex points of the toric scheme, evaluating each affine chart point on the monomial of
+{lean}`m`. -/
 noncomputable def character (m : IntegralCharacter N)
     (hm : ∀ σ : Φ.cones, m ∈ dualSemigroup Φ.lattice σ.val) :
     C(Φ.AlgebraicComplexPoint, ℂ) where
@@ -299,7 +309,7 @@ theorem character_smul (m : IntegralCharacter N)
   rw [smul_ofAffinePoint, character_ofAffinePoint, character_ofAffinePoint,
     AffineSemigroupComplexPoint.ambient_smul_apply_single]
 
-/-- The zero character defines the constant function `1` on algebraic complex points. -/
+/-- The zero character defines the constant function $`1` on algebraic complex points. -/
 @[simp]
 theorem character_zero (p : Φ.AlgebraicComplexPoint) :
     character Φ 0 (fun σ ↦ (dualSemigroup Φ.lattice σ.val).zero_mem) p = 1 := by
@@ -333,8 +343,8 @@ theorem character_torusι (m : IntegralCharacter N)
 /-! ### Orbit strata and boundary components on algebraic complex points -/
 
 variable (Φ) in
-/-- The torus orbit of a cone `σ` in the complex points of the toric scheme: the image of the
-stratum of the top face of `σ` in the affine chart of `σ`. -/
+/-- The torus orbit of a cone {lean}`σ` in the complex points of the toric scheme: the image of the
+stratum of the top face of {lean}`σ` in the affine chart of {lean}`σ`. -/
 noncomputable def coneOrbit (σ : Φ.cones) : Set Φ.AlgebraicComplexPoint :=
   ofAffinePoint σ '' affineConeOrbit Φ.lattice (⊤ : σ.val.Face)
 
@@ -451,7 +461,7 @@ theorem algebraicAnalyticEquiv_symm_analyticTorusι (hΦ0 : Nonempty Φ.cones) (
   apply (algebraicAnalyticEquiv hΦ).injective
   simp
 
-/-- The global character function on algebraic complex points agrees with `analyticCharacter`
+/-- The global character function on algebraic complex points agrees with {name}`analyticCharacter`
 through the algebraic–analytic comparison. -/
 @[simp]
 theorem analyticCharacter_algebraicAnalyticEquiv (m : IntegralCharacter N)
@@ -462,8 +472,8 @@ theorem analyticCharacter_algebraicAnalyticEquiv (m : IntegralCharacter N)
   rw [character_ofAffinePoint]
   erw [algebraicAnalyticEquiv_ofAffinePoint, Φ.analyticCharacter_analyticAffineChartι hΦ m hm σ x]
 
-/-- Pulling back `AlgebraicComplexPoint.character` along the inverse comparison recovers
-`analyticCharacter`. -/
+/-- Pulling back {name}`AlgebraicComplexPoint.character` along the inverse comparison recovers
+{name}`analyticCharacter`. -/
 @[simp]
 theorem character_algebraicAnalyticEquiv_symm (m : IntegralCharacter N)
     (hm : ∀ σ : Φ.cones, m ∈ dualSemigroup Φ.lattice σ.val) (x : Φ.analyticRealization hΦ) :
@@ -525,8 +535,8 @@ theorem preimage_algebraicAnalyticEquiv_analyticConeOrbit (σ : Φ.cones) :
     (algebraicAnalyticEquiv hΦ).preimage_image]
 
 include hΦ in
-/-- For a regular fan, the algebraic orbit of a cone `σ` is the torus orbit of its distinguished
-point. -/
+/-- For a regular fan, the algebraic orbit of a cone {lean}`σ` is the torus orbit of its
+distinguished point. -/
 theorem coneOrbit_eq_orbit (σ : Φ.cones) :
     AlgebraicComplexPoint.coneOrbit Φ σ =
       MulAction.orbit (ComplexTorus N) (AlgebraicComplexPoint.distinguishedPoint σ) := by

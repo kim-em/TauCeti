@@ -8,14 +8,16 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Examples.AffinePlane.BlowUp.ProjectiveDirection
 public import TauCeti.Geometry.Toric.Analytic.Examples.AffinePlane.BlowUp.Transition
 
+set_option doc.verso true
+
 /-!
 # The toric plane blow-up and the incidence model
 
-Blow-down paired with projective direction identifies the toric plane blow-up homeomorphically
-with the incidence locus `x * b = y * a` in `ℂ² × ℙ¹`. Here `ℙ¹` is the existing toric
-projective line, with its two standard affine coordinates. The inverse comparison sends
-`((x, x * v), [1 : v])` to the upper-chart point `(x, v)` and
-`((s * y, y), [s : 1])` to the lower-chart point `(s, y)`, including above the origin.
+Blow-down paired with projective direction identifies the toric plane blow-up homeomorphically with
+the incidence locus $`x \cdot b = y \cdot a` in $`\mathbb{C}^2 \times \mathbb{P}^1`. Here
+$`\mathbb{P}^1` is the existing toric projective line, with its two standard affine coordinates. The
+inverse comparison sends $`((x, x \cdot v), [1 : v])` to the upper-chart point $`(x, v)` and
+$`((s \cdot y, y), [s : 1])` to the lower-chart point $`(s, y)`, including above the origin.
 
 Injectivity follows from these chart coordinates and their transition on the overlap.
 Properness of the incidence map then gives the subspace topology, rather than transporting a
@@ -23,8 +25,8 @@ new topology to the incidence locus. No complex structure on that locus is defin
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -69,7 +71,8 @@ theorem injective_affinePlaneBlowUpIncidenceMap :
       (isOpenEmbedding_projectiveLineNegativeChartMap.injective (congrArg Prod.snd h))
       (congrArg (fun q ↦ q.1.2) h))
 
-/-- The incidence map realizes the toric blow-up as a closed subspace of `ℂ² × ℙ¹`. -/
+/-- The incidence map realizes the toric blow-up as a closed subspace of
+$`\mathbb{C}^2 \times \mathbb{P}^1`. -/
 theorem isClosedEmbedding_affinePlaneBlowUpIncidenceMap :
     IsClosedEmbedding affinePlaneBlowUpIncidenceMap :=
   IsClosedEmbedding.isClosedEmbedding_iff_continuous_injective_isClosedMap.2

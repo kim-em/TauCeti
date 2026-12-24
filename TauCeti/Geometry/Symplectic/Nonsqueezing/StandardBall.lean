@@ -9,50 +9,57 @@ public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Injective
 public import TauCeti.Geometry.Symplectic.Complex.ImInner.Manifold
 public import TauCeti.Geometry.Symplectic.Nonsqueezing.Embedding
 import TauCeti.Geometry.Manifold.LocalDiffeomorph.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard ball of a symplectic embedding into the cylinder
 
-Gromov's nonsqueezing theorem concerns a smooth map `f` from the open ball `B(r) ⊆ ℂⁿ` into the
-cylinder `{z ∈ ℂⁿ | |z₀| < R}` which is injective on `B(r)` and whose derivative preserves the
-standard symplectic form `ω(v, w) = Im ⟪v, w⟫` at every point of `B(r)`. Its proof composes `f`
-with the symplectic embedding `TauCeti.euclideanSphereTorusChart` of a bounded piece of the
-cylinder into the closed symplectic manifold `S²(a) × T²ⁿ⁻²`, for `a ≥ π R²`, and needs the result
-as a *standard ball* of `S²(a) × T`: a partial diffeomorphism from a ball of `ℂⁿ` pulling the
-product form back to `ω`, as in `TauCeti.pi_mul_sq_le_integralTopForm_mpullback`. This file
-constructs it.
+Gromov's nonsqueezing theorem concerns a smooth map $`f` from the open ball
+$`B(r) \subseteq \mathbb{C}^n` into the cylinder $`\{z \in \mathbb{C}^n \mid |z_0| < R\}` which is
+injective on $`B(r)` and whose derivative preserves the standard symplectic form
+$`\omega(v, w) = \operatorname{Im} \langle v, w \rangle` at every point of $`B(r)`. Its proof
+composes $`f` with the symplectic embedding {name}`TauCeti.euclideanSphereTorusChart` of a bounded
+piece of the cylinder into the closed symplectic manifold $`S^2(a) \times T^{2n-2}`, for
+$`a \ge \pi R^2`, and needs the result as a _standard ball_ of $`S^2(a) \times T`: a partial
+diffeomorphism from a ball of $`\mathbb{C}^n` pulling the product form back to $`\omega`, as in
+{name (scope := "TauCeti.Geometry.Symplectic.Nonsqueezing.Monotonicity")}`TauCeti.pi_mul_sq_le_integralTopForm_mpullback`.
+This file constructs it.
 
-A map which is `C¹` on an open set `s` and whose derivative preserves `ω` there is a local
-diffeomorphism on `s` (`TauCeti.isLocalDiffeomorphOn_of_forall_im_inner_fderiv`). If it is
-moreover injective on `s`, it is a partial diffeomorphism from `s` onto its open image
-(`IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn`). Following it by the chart of `S²(a) × T`
-gives the partial diffeomorphism `TauCeti.symplecticEmbeddingSphereTorusChart`, defined on the
-points of `s` which `f` maps into the source of the chart. For `a > 0` it pulls the product form
-`a • ω_FS ⊕ ω_T` back to `ω` at every point of its source
-(`TauCeti.eval₂_mfderiv_symplecticEmbeddingSphereTorusChart`). Every compact subset `K` of `s`
-which `f` maps into the cylinder of radius `R`, with `π R² ≤ a`, lies in its source once the
-periods of the torus are large
-(`TauCeti.exists_forall_subset_symplecticEmbeddingSphereTorusChart_source`). Applied to the
-compact inner balls `K = closedBall 0 r'`, `r' < r`, of a symplectic embedding of `B(r)` into the
-cylinder, this is the standard ball `B(r')` of `S²(a) × T` centred at the image of `f 0`.
+A map which is $`C^1` on an open set $`s` and whose derivative preserves $`\omega` there is a local
+diffeomorphism on $`s` ({name}`TauCeti.isLocalDiffeomorphOn_of_forall_im_inner_fderiv`). If it is
+moreover injective on $`s`, it is a partial diffeomorphism from $`s` onto its open image
+({name}`IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn`). Following it by the chart of
+$`S^2(a) \times T` gives the partial diffeomorphism
+{forward}`TauCeti.symplecticEmbeddingSphereTorusChart`, defined on the points of $`s` which $`f`
+maps into the source of the chart. For $`a > 0` it pulls the product form
+$`a \cdot \omega_{FS} \oplus \omega_T` back to $`\omega` at every point of its source
+({forward}`TauCeti.eval₂_mfderiv_symplecticEmbeddingSphereTorusChart`). Every compact subset $`K` of
+$`s` which $`f` maps into the cylinder of radius $`R`, with $`\pi R^2 \le a`, lies in its source
+once the periods of the torus are large
+({forward}`TauCeti.exists_forall_subset_symplecticEmbeddingSphereTorusChart_source`). Applied to the
+compact inner balls $`K = \operatorname{closedBall}(0, r')`, $`r' < r`, of a symplectic embedding of
+$`B(r)` into the cylinder, this is the standard ball $`B(r')` of $`S^2(a) \times T` centred at the
+image of $`f(0)`.
 
 ## Main definitions
 
-* `TauCeti.symplecticEmbeddingSphereTorusChart`: a symplectic embedding of an open set of
-  `ℂᵐ⁺¹`, followed by the chart of `S²(a) × T`, as a partial diffeomorphism.
+* {forward}`TauCeti.symplecticEmbeddingSphereTorusChart`: a symplectic embedding of an open set of
+  $`\mathbb{C}^{m+1}`, followed by the chart of $`S^2(a) \times T`, as a partial diffeomorphism.
 
 ## Main results
 
-* `TauCeti.eval₂_mfderiv_symplecticEmbeddingSphereTorusChart`: for `a > 0` the partial
-  diffeomorphism pulls the product form back to `Im ⟪v, w⟫`.
-* `TauCeti.exists_forall_subset_symplecticEmbeddingSphereTorusChart_source`: compact pieces of
-  the domain mapped into the cylinder lie in its source for large periods.
+* {forward}`TauCeti.eval₂_mfderiv_symplecticEmbeddingSphereTorusChart`: for $`a > 0` the partial
+  diffeomorphism pulls the product form back to $`\operatorname{Im} \langle v, w \rangle`.
+* {forward}`TauCeti.exists_forall_subset_symplecticEmbeddingSphereTorusChart_source`: compact pieces
+  of the domain mapped into the cylinder lie in its source for large periods.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through `S² × T²ⁿ⁻²`).
-* D. McDuff, D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS, 2012,
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through $`S^2 \times T^{2n-2}`).
+* D. McDuff, D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS, 2012,
   Section 9.3.
 -/
 
@@ -69,13 +76,15 @@ variable {m : ℕ} (a : ℝ) (p : Fin m ⊕ Fin m → ℝ) [∀ i, Fact (0 < p i
   {f : EuclideanSpace ℂ (Fin (m + 1)) → EuclideanSpace ℂ (Fin (m + 1))}
   {s : Set (EuclideanSpace ℂ (Fin (m + 1)))}
 
-/-- **A symplectic embedding into the cylinder as a chart of `S²(a) × T`.** Let `f` be smooth and
-injective on an open set `s ⊆ ℂᵐ⁺¹`, with derivative preserving `Im ⟪·, ·⟫` at every point of `s`.
-This is `f`, as a partial diffeomorphism from `s` onto its image, followed by the symplectic
-embedding `TauCeti.euclideanSphereTorusChart a p c hr` of a piece of the cylinder into
-`S²(a) × T`. Its source is the set of points of `s` which `f` maps into the source of that chart
-(`TauCeti.symplecticEmbeddingSphereTorusChart_source`), and for `a > 0` it pulls the product form
-back to `Im ⟪·, ·⟫` (`TauCeti.eval₂_mfderiv_symplecticEmbeddingSphereTorusChart`). -/
+/-- *A symplectic embedding into the cylinder as a chart of $`S^2(a) \times T`.* Let {lean}`f` be
+smooth and injective on an open set $`s \subseteq \mathbb{C}^{m+1}`, with derivative preserving
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` at every point of {lean}`s`. This is {lean}`f`, as
+a partial diffeomorphism from {lean}`s` onto its image, followed by the symplectic embedding
+{lean}`TauCeti.euclideanSphereTorusChart a p c hr` of a piece of the cylinder into
+$`S^2(a) \times T`. Its source is the set of points of {lean}`s` which {lean}`f` maps into the
+source of that chart ({forward}`TauCeti.symplecticEmbeddingSphereTorusChart_source`), and for
+$`a > 0` it pulls the product form back to $`\operatorname{Im} \langle \cdot, \cdot \rangle`
+({forward}`TauCeti.eval₂_mfderiv_symplecticEmbeddingSphereTorusChart`). -/
 def symplecticEmbeddingSphereTorusChart (hf : ContDiffOn ℝ ∞ f s) (hs : IsOpen s)
     (hinj : InjOn f s)
     (hω : ∀ x ∈ s, ∀ v w, (⟪fderiv ℝ f x v, fderiv ℝ f x w⟫_ℂ).im = (⟪v, w⟫_ℂ).im)
@@ -90,23 +99,23 @@ variable {a p} (hf : ContDiffOn ℝ ∞ f s) (hs : IsOpen s) (hinj : InjOn f s)
   (hω : ∀ x ∈ s, ∀ v w, (⟪fderiv ℝ f x v, fderiv ℝ f x w⟫_ℂ).im = (⟪v, w⟫_ℂ).im)
   (c : Fin m → ℂ) {r : ℝ} (hr : ∀ i, 2 * r ≤ p i)
 
-/-- The chart is the chart of `S²(a) × T` composed with `f`. -/
+/-- The chart is the chart of $`S^2(a) \times T` composed with {lean}`f`. -/
 @[simp]
 theorem coe_symplecticEmbeddingSphereTorusChart :
     ⇑(symplecticEmbeddingSphereTorusChart a p hf hs hinj hω c hr) =
       euclideanSphereTorusChart a p c hr ∘ f := by
   simp [symplecticEmbeddingSphereTorusChart]
 
-/-- The source of the chart is the set of points of `s` which `f` maps into the source of the
-chart of `S²(a) × T`. -/
+/-- The source of the chart is the set of points of {lean}`s` which {lean}`f` maps into the source
+of the chart of $`S^2(a) \times T`. -/
 @[simp]
 theorem symplecticEmbeddingSphereTorusChart_source :
     (symplecticEmbeddingSphereTorusChart a p hf hs hinj hω c hr).source =
       s ∩ f ⁻¹' (euclideanSphereTorusChart a p c hr).source := by
   simp [symplecticEmbeddingSphereTorusChart]
 
-/-- The target of the chart is the image under the chart of `S²(a) × T` of the points of `f '' s`
-in its source. -/
+/-- The target of the chart is the image under the chart of $`S^2(a) \times T` of the points of
+$`f '' s` in its source. -/
 @[simp]
 theorem symplecticEmbeddingSphereTorusChart_target :
     (symplecticEmbeddingSphereTorusChart a p hf hs hinj hω c hr).target =
@@ -116,8 +125,8 @@ theorem symplecticEmbeddingSphereTorusChart_target :
     symplecticEmbeddingSphereTorusChart_source, ← image_inter_preimage, ← image_comp]
   exact congrArg (· '' _) (coe_symplecticEmbeddingSphereTorusChart hf hs hinj hω c hr)
 
-/-- The inverse of the chart is the inverse of `f` on `s` after the inverse of the chart of
-`S²(a) × T`. -/
+/-- The inverse of the chart is the inverse of {lean}`f` on {lean}`s` after the inverse of the chart
+of $`S^2(a) \times T`. -/
 @[simp]
 theorem coe_symplecticEmbeddingSphereTorusChart_symm :
     ⇑(symplecticEmbeddingSphereTorusChart a p hf hs hinj hω c hr).toPartialEquiv.symm =
@@ -125,9 +134,9 @@ theorem coe_symplecticEmbeddingSphereTorusChart_symm :
   exact (PartialDiffeomorph.coe_trans_symm _ _).trans <| congrArg (· ∘ _)
     (funext (IsLocalDiffeomorphOn.partialDiffeomorphOfInjOn_symm_apply _ hs hinj))
 
-/-- **The chart is symplectic.** For `a > 0`, at every point of its source the chart pulls the
-product form `a • ω_FS ⊕ ω_T` of `S²(a) × T` back to the standard symplectic form `Im ⟪v, w⟫` of
-`ℂᵐ⁺¹`. -/
+/-- *The chart is symplectic.* For $`a > 0`, at every point of its source the chart pulls the
+product form $`a \cdot \omega_{FS} \oplus \omega_T` of $`S^2(a) \times T` back to the standard
+symplectic form $`\operatorname{Im} \langle v, w \rangle` of $`\mathbb{C}^{m+1}`. -/
 theorem eval₂_mfderiv_symplecticEmbeddingSphereTorusChart (ha : 0 < a)
     {x : EuclideanSpace ℂ (Fin (m + 1))}
     (hx : x ∈ (symplecticEmbeddingSphereTorusChart a p hf hs hinj hω c hr).source)
@@ -162,10 +171,11 @@ theorem eval₂_mfderiv_symplecticEmbeddingSphereTorusChart (ha : 0 < a)
   rw [hcomp, hcomp, coe_symplecticEmbeddingSphereTorusChart, comp_apply,
     eval₂_mfderiv_euclideanSphereTorusChart c hr ha hfx, hω x hxs]
 
-/-- **Compact pieces mapped into the cylinder lie in the source for large periods.** If `K ⊆ s`
-is compact and `|f(x) 0| < R` for every `x ∈ K`, with `π R² ≤ a`, then there is a radius `ρ` such
-that `K` lies in the source of `TauCeti.symplecticEmbeddingSphereTorusChart a p hf hs hinj hω 0 hρ`
-for all periods `p i ≥ 2 ρ`. -/
+/-- *Compact pieces mapped into the cylinder lie in the source for large periods.* If
+$`K \subseteq s` is compact and $`|f(x)(0)| < R` for every $`x \in K`, with $`\pi R^2 \le a`, then
+there is a radius $`\rho` such that {lean}`K` lies in the source of
+{name}`TauCeti.symplecticEmbeddingSphereTorusChart` applied to a, p, hf, hs, hinj, hω, 0 and the
+bound hρ for all periods $`p i \ge 2 \rho`. -/
 theorem exists_forall_subset_symplecticEmbeddingSphereTorusChart_source
     {K : Set (EuclideanSpace ℂ (Fin (m + 1)))} (hK : IsCompact K) (hKs : K ⊆ s) {R : ℝ}
     (hR : Real.pi * R ^ 2 ≤ a) (hKR : ∀ x ∈ K, ‖f x 0‖ < R) :

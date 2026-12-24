@@ -17,47 +17,55 @@ import TauCeti.Geometry.Symplectic.WittExtension
 import TauCeti.LinearAlgebra.BilinearForm.Isometry
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.Topology.Algebra.Order.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Smooth paths of linear symplectic maps and quasi-periodic symplectic frames
 
-Let `(V, ω)` be a finite-dimensional symplectic vector space. Every linear map `Q` preserving `ω`
-is joined to the identity by a smooth path of linear maps preserving `ω`, which is the identity
-for times `s ≤ 0` and `Q` for times `s ≥ 1`
-(`TauCeti.SymplecticForm.exists_contDiff_symplectic_path`). In a symplectic basis, the matrix of
-`Q` factors as `exp X * realify U` with `X` symmetric in the symplectic Lie algebra and `U` unitary
-(`TauCeti.GLSymplectic.leftCartanHomeomorph`), and `U = exp (i H)` for a Hermitian `H`
-(`Matrix.UnitaryGroup.exists_expUnitary_eq`). Rescaling `X` and `H` by a smooth transition
-`β(s)` from `0` to `1` stays inside the symplectic group, and the path
-`s ↦ exp (β(s) X) * realify (exp (i β(s) H))` is smooth.
+Let $`(V, \omega)` be a finite-dimensional symplectic vector space. Every linear map $`Q` preserving
+$`\omega` is joined to the identity by a smooth path of linear maps preserving $`\omega`, which is
+the identity for times $`s \le 0` and $`Q` for times $`s \ge 1`
+({forward}`TauCeti.SymplecticForm.exists_contDiff_symplectic_path`). In a symplectic basis, the
+matrix of $`Q` factors as $`\exp X \cdot \operatorname{realify}(U)` with $`X` symmetric in the
+symplectic Lie algebra and $`U` unitary ({name}`TauCeti.GLSymplectic.leftCartanHomeomorph`), and
+$`U = \exp(i(H))` for a Hermitian $`H` ({name}`Matrix.UnitaryGroup.exists_expUnitary_eq`). Rescaling
+$`X` and $`H` by a smooth transition $`\beta(s)` from $`0` to $`1` stays inside the symplectic
+group, and the path $`s \mapsto \exp(\beta(s) X) \cdot \operatorname{realify}(\exp(i \beta(s) H))`
+is smooth.
 
-Such a path gives frames that are periodic up to a fixed linear symplectic map. Let `F` be a
-complex inner product space of the same real dimension as `V`, with its symplectic form
-`Im ⟪·, ·⟫`, and `P` a linear map of `V` preserving `ω`. Then there is a smooth family
-`Ψ_t : F → V` of invertible maps carrying `Im ⟪·, ·⟫` to `ω`, with `P ∘ Ψ_{t + 1} = Ψ_t` for every
-`t` (`TauCeti.SymplecticForm.exists_contDiff_frame_comp_add_one`). It is `G_t ∘ Ψ₀` for a linear
-symplectomorphism `Ψ₀ : F ≃ V` and `G_t = (P⁻¹)^⌊t⌋ ∘ g(3 fract(t) - 1)`, where `g` is a smooth
-path from the identity to `P⁻¹` as above: `G` is constant near every integer, so it is smooth.
+Such a path gives frames that are periodic up to a fixed linear symplectic map. Let $`F` be a
+complex inner product space of the same real dimension as $`V`, with its symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle`, and $`P` a linear map of $`V` preserving
+$`\omega`. Then there is a smooth family $`\Psi_t : F \to V` of invertible maps carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to $`\omega`, with
+$`P \circ \Psi_{t + 1} = \Psi_t` for every $`t`
+({forward}`TauCeti.SymplecticForm.exists_contDiff_frame_comp_add_one`). It is $`G_t \circ \Psi_0`
+for a linear symplectomorphism $`\Psi_0 : F \simeq V` and
+$`G_t = (P^{-1})^{\lfloor t \rfloor} \circ g(3 \operatorname{fract}(t) - 1)`, where $`g` is a smooth
+path from the identity to $`P^{-1}` as above: $`G` is constant near every integer, so it is smooth.
 
-Along a one-periodic orbit `x` of a time-dependent vector field on a manifold, with `P` the
-derivative of the return map at `x(0)`, the frames `dφ_{0, t}(x(0)) ∘ Ψ_t` along the orbit are
-then one-periodic. This is the frame in which the linearized Floer operator at a nondegenerate
-orbit becomes an invertible stationary cylinder operator
-(`TauCeti.Floer.exists_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`).
+Along a one-periodic orbit $`x` of a time-dependent vector field on a manifold, with $`P` the
+derivative of the return map at $`x(0)`, the frames $`d\varphi_{0, t}(x(0)) \circ \Psi_t` along the
+orbit are then one-periodic. This is the frame in which the linearized Floer operator at a
+nondegenerate orbit becomes an invertible stationary cylinder operator
+({name (scope := "TauCeti.Geometry.Symplectic.Floer.CovariantLinearization.UnitaryFrame")}`TauCeti.Floer.exists_loop_isInvertible_jetOperator_stationaryJetCoeff_of_isNondegenerateFixedPt`).
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_contDiff_symplectic_path`: a smooth path of linear symplectic
-  maps from the identity to any linear symplectic map, constant near its ends.
-* `TauCeti.SymplecticForm.exists_contDiff_frame_comp_add_one`: a smooth family of symplectic
-  frames `Ψ_t : (F, Im ⟪·, ·⟫) → (V, ω)` with `P ∘ Ψ_{t + 1} = Ψ_t`.
+* {forward}`TauCeti.SymplecticForm.exists_contDiff_symplectic_path`: a smooth path of linear
+  symplectic maps from the identity to any linear symplectic map, constant near its ends.
+* {forward}`TauCeti.SymplecticForm.exists_contDiff_frame_comp_add_one`: a smooth family of
+  symplectic frames $`\Psi_t : (F, \operatorname{Im} \langle \cdot, \cdot \rangle) \to (V, \omega)`
+  with $`P \circ \Psi_{t + 1} = \Psi_t`.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.2 (the polar decomposition and connectedness of the linear
   symplectic group).
-* D. Salamon, *Lectures on Floer homology*, in *Symplectic geometry and topology*, IAS/Park City
+* D. Salamon, _Lectures on Floer homology_, in _Symplectic geometry and topology_, IAS/Park City
   Math. Ser. 7 (1999), Lecture 2 (trivializations along periodic orbits).
 -/
 
@@ -75,10 +83,10 @@ variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] [FiniteDimension
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 open scoped Matrix.Norms.L2Operator in
-/-- **A smooth path of linear symplectic maps, constant near its ends.** Every linear map `Q`
-preserving a symplectic form `ω` on a finite-dimensional space is joined to the identity by a
-smooth path `g` of linear maps preserving `ω`, with `g s = 1` for `s ≤ 0` and `g s = Q` for
-`s ≥ 1`. -/
+/-- *A smooth path of linear symplectic maps, constant near its ends.* Every linear map {lean}`Q`
+preserving a symplectic form {lean}`ω` on a finite-dimensional space is joined to the identity by a
+smooth path $`g` of linear maps preserving {lean}`ω`, with $`g(s) = 1` for $`s \le 0` and
+$`g(s) = Q` for $`s \ge 1`. -/
 theorem exists_contDiff_symplectic_path (Q : V →L[ℝ] V) (hQ : ∀ u v, ω (Q u) (Q v) = ω u v) :
     ∃ g : ℝ → V →L[ℝ] V, ContDiff ℝ ((⊤ : ℕ∞) : WithTop ℕ∞) g ∧
       (∀ s u v, ω (g s u) (g s v) = ω u v) ∧ (∀ s ≤ 0, g s = 1) ∧ ∀ s, 1 ≤ s → g s = Q := by
@@ -127,11 +135,12 @@ theorem exists_contDiff_symplectic_path (Q : V →L[ℝ] V) (hQ : ∀ u v, ω (Q
   · ext v
     simp [hL, Real.smoothTransition.one_of_one_le hs, hone]
 
-/-- **Smooth symplectic frames periodic up to a linear symplectic map.** Let `(V, ω)` be a
-finite-dimensional symplectic vector space, `F` a finite-dimensional complex inner product space
-of the same real dimension, and `P` a linear map of `V` preserving `ω`. Then there is a smooth
-family `Ψ_t : F → V` of invertible linear maps carrying `Im ⟪·, ·⟫` to `ω`, with
-`P ∘ Ψ_{t + 1} = Ψ_t` for every `t`. -/
+/-- *Smooth symplectic frames periodic up to a linear symplectic map.* Let $`(V, \omega)` be a
+finite-dimensional symplectic vector space, {lean}`F` a finite-dimensional complex inner product
+space of the same real dimension, and {lean}`P` a linear map of {lean}`V` preserving {lean}`ω`. Then
+there is a smooth family $`\Psi_t : F \to V` of invertible linear maps carrying
+$`\operatorname{Im} \langle \cdot, \cdot \rangle` to {lean}`ω`, with
+$`P \circ \Psi_{t + 1} = \Psi_t` for every $`t`. -/
 theorem exists_contDiff_frame_comp_add_one {F : Type*} [NormedAddCommGroup F]
     [InnerProductSpace ℂ F] [FiniteDimensional ℂ F] (hF : finrank ℝ F = finrank ℝ V)
     (P : V →L[ℝ] V) (hP : ∀ u v, ω (P u) (P v) = ω u v) :

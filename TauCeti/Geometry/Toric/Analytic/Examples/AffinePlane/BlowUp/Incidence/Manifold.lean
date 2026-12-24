@@ -9,24 +9,26 @@ public import TauCeti.Geometry.Toric.Analytic.Examples.AffinePlane.BlowUp.Incide
 public import TauCeti.Geometry.Toric.Analytic.Examples.AffinePlane.BlowUp.Holomorphic
 public import TauCeti.Geometry.Manifold.LocalDiffeomorph.Basic
 
+set_option doc.verso true
+
 /-!
 # The complex incidence model of the plane blow-up
 
-The incidence locus in `ℂ² × ℙ¹` has two explicit parametrizations:
-`(u, v) ↦ ((u, u * v), [1 : v])` and `(s, t) ↦ ((s * t, t), [s : 1])`.
+The incidence locus in $`\mathbb{C}^2 \times \mathbb{P}^1` has two explicit parametrizations:
+$`(u, v) \mapsto ((u, u \cdot v), [1 : v])` and $`(s, t) \mapsto ((s \cdot t, t), [s : 1])`.
 Their images are the inverse images of the two projective coordinate opens. They give a
 complex atlas for the existing subspace topology, with transition
-`(u, v) ↦ (v⁻¹, u * v)` where `v ≠ 0`.
+$`(u, v) \mapsto (v^{-1}, u \cdot v)` where $`v \ne 0`.
 
 For this atlas the incidence comparison from the toric blow-up is biholomorphic. Thus the
 identification respects the complex structures, including on the exceptional fibre, rather
 than merely identifying the underlying topological spaces. The atlas is assembled by
-`TauCeti.chartedSpaceOfIsOpenEmbedding` from the explicit incidence parametrizations.
+{name}`TauCeti.chartedSpaceOfIsOpenEmbedding` from the explicit incidence parametrizations.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -40,8 +42,8 @@ local notation "B" => affinePlaneBlowUpFan.analyticRealization isRegular_affineP
 local notation "I" => 𝓘(ℂ, ℂ × ℂ)
 local notation "IB" => 𝓘(ℂ, Fin (Module.finrank ℤ ((Fin 1 → ℤ) × (Fin 1 → ℤ))) → ℂ)
 
-/-- The two incidence parametrizations. `false` is the positive projective chart, with
-coordinates `(u, v)`; `true` is the negative chart, with coordinates `(s, t)`. -/
+/-- The two incidence parametrizations. {name}`false` is the positive projective chart, with
+coordinates $`(u, v)`; {name}`true` is the negative chart, with coordinates $`(s, t)`. -/
 noncomputable def planeBlowUpIncidenceChartMap : Bool → (ℂ × ℂ) → planeBlowUpIncidence
   | false, z => ⟨((z.1, z.1 * z.2), projectiveLinePositiveChartMap z.2), by simp⟩
   | true, z => ⟨((z.1 * z.2, z.2), projectiveLineNegativeChartMap z.1), by simp [mul_comm]⟩
@@ -252,7 +254,8 @@ theorem affinePlaneBlowUpIncidenceDiffeomorph_symm_apply (n : ℕ∞ω)
   rw [← affinePlaneBlowUpIncidenceDiffeomorph_apply n,
     Diffeomorph.apply_symm_apply, Homeomorph.apply_symm_apply]
 
-/-- The inclusion of the incidence model in `ℂ² × ℙ¹` is holomorphic for its explicit atlas. -/
+/-- The inclusion of the incidence model in $`\mathbb{C}^2 \times \mathbb{P}^1` is holomorphic for
+its explicit atlas. -/
 theorem contMDiff_planeBlowUpIncidence_val (n : ℕ∞ω) :
     letI := planeBlowUpIncidenceChartedSpace
     letI := projectiveLineFan.analyticChartedSpace isRegular_projectiveLineFan

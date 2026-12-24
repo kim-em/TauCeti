@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Boundary.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intersections of toric boundary components
@@ -24,17 +27,17 @@ and it is nonempty exactly when the fan is nonempty.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.iInter_analyticBoundaryComponent_eq_closure_analyticConeOrbit`: the
+* {forward}`TauCeti.Toric.Fan.iInter_analyticBoundaryComponent_eq_closure_analyticConeOrbit`: the
   intersection indexed by the rays of a cone is its orbit closure.
-* `TauCeti.Toric.Fan.nonempty_iInter_analyticBoundaryComponent_iff`: boundary components meet
-  exactly when their rays lie in a common cone.
-* `TauCeti.Toric.Fan.existsUnique_iInter_analyticBoundaryComponent_eq_closure`: every nonempty
-  boundary intersection is the orbit closure of the unique cone with the prescribed rays.
+* {forward}`TauCeti.Toric.Fan.nonempty_iInter_analyticBoundaryComponent_iff`: boundary components
+  meet exactly when their rays lie in a common cone.
+* {forward}`TauCeti.Toric.Fan.existsUnique_iInter_analyticBoundaryComponent_eq_closure`: every
+  nonempty boundary intersection is the orbit closure of the unique cone with the prescribed rays.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§2.1 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2 and §4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§2.1 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2 and §4.1.
 -/
 
 public section

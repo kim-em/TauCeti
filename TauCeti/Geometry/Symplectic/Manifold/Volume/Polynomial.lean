@@ -7,43 +7,46 @@ module
 
 public import TauCeti.Geometry.Manifold.DeRham.Integration.WedgePow
 public import TauCeti.Geometry.Symplectic.Manifold.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic volumes of an affine family of cohomology classes
 
-Let `M` be a compact oriented boundaryless manifold of dimension `2 n`, and let `σ_c` be closed
-two-forms on `M`, indexed by the points `c` of a set `U ⊆ ℝ^r`, whose de Rham classes vary
-affinely:
+Let $`M` be a compact oriented boundaryless manifold of dimension $`2n`, and let $`\sigma_c` be
+closed two-forms on $`M`, indexed by the points $`c` of a set $`U \subseteq \mathbb{R}^r`, whose de
+Rham classes vary affinely:
 
-`[σ_c] = [β] + Σ cᵢ [Fᵢ]` for `c ∈ U`,
+$`[\sigma_c] = [\beta] + \Sigma c_i [F_i]` for $`c \in U`,
 
-for two-forms `β` and `F₁, …, F_r`, in the sense that `σ_c - (β + Σ cᵢ Fᵢ)` is exact. Then the
-symplectic volume `∫_M σ_c ^ n / n!` agrees on `U` with a polynomial in `c` of total degree at
-most `n`
-(`TauCeti.SmoothTwoForm.exists_totalDegree_le_integralTopForm_volumeForm_eq_eval`). The volume
-form `σ ^ n / n!` is `TauCeti.SmoothTwoForm.volumeForm`, and the polynomial is the one for the
-top power `σ_c ^ n` of the affine class, divided by `n!`
-(`TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_eq_eval_of_sub_mem_exactForms`).
+for two-forms $`\beta` and $`F_1, \ldots, F_r`, in the sense that
+$`\sigma_c - (\beta + \Sigma c_i F_i)` is exact. Then the symplectic volume
+$`\int_M \sigma_c^n / n!` agrees on $`U` with a polynomial in $`c` of total degree at most $`n`
+({forward}`TauCeti.SmoothTwoForm.exists_totalDegree_le_integralTopForm_volumeForm_eq_eval`). The
+volume form $`\sigma^n / n!` is {name}`TauCeti.SmoothTwoForm.volumeForm`, and the polynomial is the
+one for the top power $`\sigma_c^n` of the affine class, divided by $`n!`
+({name}`TauCeti.SmoothForm.exists_totalDegree_le_integralTopForm_wedgePow_eq_eval_of_sub_mem_exactForms`).
 
 This is the form in which the variation of reduced spaces enters the Duistermaat–Heckman theorem.
-Over a chamber `U` of regular values of the moment map of a free Hamiltonian action of an
-`r`-dimensional torus on a `2 N`-dimensional manifold, the reduced spaces `M_c` are identified with
-a fixed one, of dimension `2 n = 2 (N - r)`, and their symplectic forms satisfy
-`[ω_c] = [ω_(c₀)] + ⟨c - c₀, [F]⟩`, with `F` the curvature of the level bundle. Taking
-`β = ω_(c₀) - Σ c₀ᵢ Fᵢ`, the theorem shows that the reduced volumes are polynomial in `c` of degree
-at most `N - r`.
+Over a chamber $`U` of regular values of the moment map of a free Hamiltonian action of an
+$`r`-dimensional torus on a $`2N`-dimensional manifold, the reduced spaces $`M_c` are identified
+with a fixed one, of dimension $`2n = 2(N - r)`, and their symplectic forms satisfy
+$`[\omega_c] = [\omega_{c_0}] + \langle c - c_0, [F]\rangle`, with $`F` the curvature of the level
+bundle. Taking $`\beta = \omega_{c_0} - \Sigma c_{0i} F_i`, the theorem shows that the reduced
+volumes are polynomial in $`c` of degree at most $`N - r`.
 
 ## Main results
 
-* `TauCeti.SmoothTwoForm.exists_totalDegree_le_integralTopForm_volumeForm_eq_eval`: the symplectic
-  volume of a family of closed two-forms with affinely varying classes is polynomial of total degree
-  at most half the dimension.
+* {forward}`TauCeti.SmoothTwoForm.exists_totalDegree_le_integralTopForm_volumeForm_eq_eval`: the
+  symplectic volume of a family of closed two-forms with affinely varying classes is polynomial of
+  total degree at most half the dimension.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 30.3.
 -/
 
@@ -62,12 +65,13 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimen
   [IsManifold I ∞ M] [BoundarylessManifold I M] [T2Space M] [CompactSpace M]
   {ι : Type*} [Fintype ι]
 
-/-- **Polynomial symplectic volumes.** On a compact oriented boundaryless manifold of dimension
-`2 n`, let `σ_c` be closed two-forms, indexed by the points `c` of a set `U ⊆ ℝ^ι`, whose de Rham
-classes vary affinely: `σ_c - (β + Σ cᵢ Fᵢ)` is exact for `c ∈ U`, that is
-`[σ_c] = [β] + Σ cᵢ [Fᵢ]` when `β` and the `Fᵢ` are closed. Then the
-symplectic volume `c ↦ ∫_M σ_c ^ n / n!` agrees on `U` with a polynomial of total degree at
-most `n`. -/
+/-- *Polynomial symplectic volumes.* On a compact oriented boundaryless manifold of dimension $`2n`,
+let $`\sigma_c` be closed two-forms, indexed by the points $`c` of a set
+$`U \subseteq \mathbb{R}^{\iota}`, whose de Rham classes vary affinely:
+$`\sigma_c - (\beta + \Sigma c_i F_i)` is exact for $`c \in U`, that is
+$`[\sigma_c] = [\beta] + \Sigma c_i [F_i]` when {lean}`β` and the $`F_i` are closed. Then the
+symplectic volume $`c \mapsto \int_M \sigma_c^n / n!` agrees on {lean}`U` with a polynomial of total
+degree at most {lean}`n`. -/
 theorem exists_totalDegree_le_integralTopForm_volumeForm_eq_eval {n : ℕ}
     (o : Manifold.Orientation I M (Fin (2 * n))) {β : SmoothTwoForm I M}
     {F : ι → SmoothTwoForm I M} {U : Set (ι → ℝ)} {σ : (ι → ℝ) → SmoothTwoForm I M}

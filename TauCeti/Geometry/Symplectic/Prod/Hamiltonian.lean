@@ -8,24 +8,29 @@ module
 public import TauCeti.Geometry.Symplectic.Prod.Metric
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Basic
 public import TauCeti.Analysis.Normed.Lp.ProdLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hamiltonian vector fields of split Hamiltonians on a direct sum
 
-On the Euclidean direct sum `WithLp 2 (V × W)` of two finite-dimensional symplectic vector spaces,
-with the direct-sum form `ω₁ ⊕ ω₂` (`TauCeti.SymplecticForm.prodL2`), a *split* Hamiltonian
-`(v, w) ↦ K₁ v + K₂ w` generates the direct sum of the two Hamiltonian vector fields:
+On the Euclidean direct sum {forward_lean}`WithLp 2 (V × W)` of two finite-dimensional symplectic
+vector spaces, with the direct-sum form $`\omega_1 \oplus \omega_2`
+({name}`TauCeti.SymplecticForm.prodL2`), a _split_ Hamiltonian $`(v, w) \mapsto K_1 v + K_2 w`
+generates the direct sum of the two Hamiltonian vector fields:
 
-`X_{K₁ ⊕ K₂}(v, w) = (X_{K₁}(v), X_{K₂}(w))`
+$`X_{K_1 \oplus K_2}(v, w) = (X_{K_1}(v), X_{K_2}(w))`
 
-(`TauCeti.SymplecticForm.hamiltonianVectorField_prodL2`), and so its derivative is the block sum of
-the derivatives of the two fields
-(`TauCeti.SymplecticForm.fderiv_hamiltonianVectorField_prodL2`). These are the linear-algebra
-inputs for splitting linearized Floer operators of split Floer data into their blocks.
+({forward}`TauCeti.SymplecticForm.hamiltonianVectorField_prodL2`), and so its derivative is the
+block sum of the derivatives of the two fields
+({forward}`TauCeti.SymplecticForm.fderiv_hamiltonianVectorField_prodL2`). These are the
+linear-algebra inputs for splitting linearized Floer operators of split Floer data into their
+blocks.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to symplectic topology*, 3rd ed., Oxford Graduate Texts
+* D. McDuff and D. Salamon, _Introduction to symplectic topology_, 3rd ed., Oxford Graduate Texts
   in Mathematics, 2017, Section 1.1, on Hamiltonian vector fields and product symplectic forms.
 -/
 
@@ -38,9 +43,9 @@ namespace TauCeti.SymplecticForm
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [FiniteDimensional ℝ V]
   [NormedAddCommGroup W] [InnerProductSpace ℝ W] [FiniteDimensional ℝ W]
 
-/-- **The Hamiltonian vector field of a split Hamiltonian** `(v, w) ↦ K₁ v + K₂ w` for the
-direct-sum form `ω₁ ⊕ ω₂` on `WithLp 2 (V × W)` is `(X_{K₁}(v), X_{K₂}(w))`, at a point where
-both Hamiltonians are differentiable. -/
+/-- *The Hamiltonian vector field of a split Hamiltonian* $`(v, w) \mapsto K_1 v + K_2 w` for the
+direct-sum form $`\omega_1 \oplus \omega_2` on {lean}`WithLp 2 (V × W)` is
+$`(X_{K_1}(v), X_{K_2}(w))`, at a point where both Hamiltonians are differentiable. -/
 theorem hamiltonianVectorField_prodL2 (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W)
     {K₁ : V → ℝ} {K₂ : W → ℝ} {p : WithLp 2 (V × W)} (hK₁ : DifferentiableAt ℝ K₁ p.fst)
     (hK₂ : DifferentiableAt ℝ K₂ p.snd) :
@@ -54,9 +59,9 @@ theorem hamiltonianVectorField_prodL2 (ω₁ : SymplecticForm V) (ω₂ : Symple
   refine ((eq_hamiltonianVectorField_iff _ _ _ _).2 fun v ↦ ?_).symm
   simp [hd.fderiv]
 
-/-- **The derivative of the Hamiltonian vector field of a split Hamiltonian** is the block sum of
+/-- *The derivative of the Hamiltonian vector field of a split Hamiltonian* is the block sum of
 the derivatives of the Hamiltonian vector fields of its two summands, at a point near which both
-Hamiltonians are `C²`. -/
+Hamiltonians are $`C^2`. -/
 theorem fderiv_hamiltonianVectorField_prodL2 (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W)
     {K₁ : V → ℝ} {K₂ : W → ℝ} {p : WithLp 2 (V × W)} (hK₁ : ContDiffAt ℝ 2 K₁ p.fst)
     (hK₂ : ContDiffAt ℝ 2 K₂ p.snd) :

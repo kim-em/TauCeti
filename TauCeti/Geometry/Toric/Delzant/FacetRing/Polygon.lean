@@ -7,45 +7,53 @@ module
 
 public import TauCeti.Geometry.Toric.Delzant.Edge
 public import TauCeti.Geometry.Toric.Delzant.FacetRing.PointClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class of a divisor of a Delzant polygon
 
-Let `Δ = {x | c j ≤ ⟨x, u j⟩ for every j}` be a Delzant polygon, a Delzant polytope in a lattice of
-rank two, and let `FacetRing i u c ℝ = ℝ[D j | j ∈ ι] ⧸ (I_SR + J)` be its facet presentation ring
-(`TauCeti.Toric.FacetRing`), the presentation of the cohomology ring of its toric surface `M_Δ`.
-Write `h = -∑ j, c j D j`, the class corresponding to `[ω] / 2π`. This file computes the product of
-`h` with each divisor class explicitly, in terms of the lattice length of the corresponding edge of
-the polygon: the rank-two case of `D j hⁿ⁻¹ = (n - 1)! vol(F j) pt`
-(`TauCeti.Toric.IsDelzant.mk_X_mul_mk_neg_supportClass_pow`), with the volume of the edge `F j`
-read off its vertices. The volume identity `h² = 2 vol(Δ) pt` is the rank-two case of the volume
-identity of every Delzant polytope (`TauCeti.Toric.IsDelzant.mk_neg_supportClass_pow`).
+Let $`\Delta = \{x \mid c(j) \le \langle x, u(j)\rangle \text{ for every } j\}` be a Delzant
+polygon, a Delzant polytope in a lattice of rank two, and let
+$`\operatorname{FacetRing}(i, u, c, \mathbb{R}) = \mathbb{R}[D(j) \mid j \in \iota] / (I_{SR} + J)`
+be its facet presentation ring ({name}`TauCeti.Toric.FacetRing`), the presentation of the cohomology
+ring of its toric surface $`M_{\Delta}`. Write $`h = -\sum_j c(j) D(j)`, the class corresponding to
+$`[\omega] / 2\pi`. This file computes the product of $`h` with each divisor class explicitly, in
+terms of the lattice length of the corresponding edge of the polygon: the rank-two case of
+$`D j h^{n-1} = (n - 1)! \operatorname{vol}(F j) pt`
+({name (scope := "TauCeti.Geometry.Toric.Delzant.FacetRing.Volume")}`TauCeti.Toric.IsDelzant.mk_X_mul_mk_neg_supportClass_pow`),
+with the volume of the edge $`F(j)` read off its vertices. The volume identity
+$`h^2 = 2 \operatorname{vol}(\Delta) pt` is the rank-two case of the volume identity of every
+Delzant polytope
+({name (scope := "TauCeti.Geometry.Toric.Delzant.FacetRing.Volume")}`TauCeti.Toric.IsDelzant.mk_neg_supportClass_pow`).
 
-**The class times a divisor.** Let the facet `j` run from the vertex `v`, where it meets the facet
-`m`, to the vertex `w`, where it meets the facet `m'`, and let `t = ⟨w, u m⟩ - c m` be the lattice
-length of this edge. Then
+*The class times a divisor.* Let the facet $`j` run from the vertex $`v`, where it meets the facet
+$`m`, to the vertex $`w`, where it meets the facet $`m'`, and let $`t = \langle w, u m\rangle - c m`
+be the lattice length of this edge. Then
 
-`h D j = t pt`
+$`h D(j) = t \operatorname{pt}`
 
-(`TauCeti.Toric.IsDelzant.mk_neg_supportClass_mul_mk_X`). Translating the polygon so that `v` is
-the origin does not change `h` (`TauCeti.Toric.mk_supportClass_add`), and makes the support
-constants of `j` and `m` vanish. Of the other facets only `m'` meets the facet `j`, so the other
-products `D l D j` are monomials of nonfaces and vanish. What remains is
-`(⟨v, u m'⟩ - c m') D m' D j`, and `D m' D j` is the monomial of the vertex `w`, the point class.
-Finally `⟨v, u m'⟩ - c m' = t`, by the wall relation `⟨ε_m, u m'⟩ = -1` for the edge vector `ε_m`
-along which `w = v + t ε_m`.
+({forward}`TauCeti.Toric.IsDelzant.mk_neg_supportClass_mul_mk_X`). Translating the polygon so that
+$`v` is the origin does not change $`h` ({name}`TauCeti.Toric.mk_supportClass_add`), and makes the
+support constants of $`j` and $`m` vanish. Of the other facets only $`m'` meets the facet $`j`, so
+the other products $`D(l) D(j)` are monomials of nonfaces and vanish. What remains is
+$`(\langle v, u m'\rangle - c m') D m' D j`, and $`D(m') D(j)` is the monomial of the vertex $`w`,
+the point class. Finally $`\langle v, u m'\rangle - c m' = t`, by the wall relation
+$`\langle\varepsilon_m, u m'\rangle = -1` for the edge vector $`\varepsilon_m` along which
+$`w = v + t \varepsilon_m`.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.mk_neg_supportClass_mul_mk_X`: for a Delzant polygon, `h D j` is the
-  lattice length of the edge `j` times the point class.
+* {forward}`TauCeti.Toric.IsDelzant.mk_neg_supportClass_mul_mk_X`: for a Delzant polygon, $`h D(j)`
+  is the lattice length of the edge $`j` times the point class.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Sections 2.5 (toric surfaces), 5.2 (the cohomology ring) and 5.3 (the
   volume of a polytope as an intersection number).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1 and Appendix 2.
 -/
 
@@ -66,12 +74,13 @@ namespace IsDelzant
 variable (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
 include hΔ hi
 
-/-- **The class `-∑ j, c j D j` times a divisor of a polygon.** Let `v` be a vertex of a Delzant
-polygon at which the facets `j` and `m` meet, and let `w` be the other end of the edge leaving `v`
-off the facet `m`, which runs along the facet `j`. In the facet ring,
-`(-∑ l, c l D l) D j = t pt`, where `t = ⟨w, u m⟩ - c m` is the lattice length of the edge `[v, w]`
-and `pt` is the point class. On the toric surface this is the symplectic area of the curve over
-the edge, divided by `2π`. -/
+/-- *The class $`-\sum_j c(j) D(j)` times a divisor of a polygon.* Let {lean}`v` be a vertex of a
+Delzant polygon at which the facets {lean}`j` and {lean}`m` meet, and let $`w` be the other end of
+the edge leaving {lean}`v` off the facet {lean}`m`, which runs along the facet {lean}`j`. In the
+facet ring, $`\left(-\sum_l c(l) D(l)\right) D(j) = t \operatorname{pt}`, where
+$`t = \langle w, u m\rangle - c m` is the lattice length of the edge $`[v, w]` and
+$`\operatorname{pt}` is the point class. On the toric surface this is the symplectic area of the
+curve over the edge, divided by $`2\pi`. -/
 theorem mk_neg_supportClass_mul_mk_X (hn : finrank ℤ N = 2)
     (v : (facetPolyhedron i u c).extremePoints ℝ) (m : activeSet (facetPairing i u) c v) {j : ι}
     (hj : j ∈ activeSet (facetPairing i u) c v) (hjm : j ≠ m) :

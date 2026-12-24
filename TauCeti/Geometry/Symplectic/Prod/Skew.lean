@@ -8,42 +8,51 @@ module
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 public import TauCeti.Geometry.Symplectic.Transport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew products of almost complex structures and symplectic forms
 
-Let `A : V →ₗ[ℝ] W` be a linear map, and let `e_A : V × W ≃ₗ[ℝ] V × W` be the shear
-`(v, w) ↦ (v, w + A v)` (`LinearEquiv.skewProd`). Transporting the direct-sum structure
-`J₁ ⊕ J₂` and the direct-sum form `ω₁ ⊕ ω₂` of `TauCeti.Geometry.Symplectic.Prod.Basic` along
-`e_A` gives the *skew products*
+Let $`A \colon V \to W` ($`\mathbb{R}`-linear) be a linear map, and let $`e_A`, the
+$`\mathbb{R}`-linear automorphism of $`V \times W`, be the shear $`(v, w) \mapsto (v, w + A v)`
+({name}`LinearEquiv.skewProd`). Transporting the direct-sum structure $`J_1 \oplus J_2` and the
+direct-sum form $`\omega_1 \oplus \omega_2` of {module}`TauCeti.Geometry.Symplectic.Prod.Basic`
+along $`e_A` gives the _skew products_
 
-* `J_A(v, w) = (J₁ v, J₂ (w - A v) + A (J₁ v))`, and
-* `ω_A((v, w), (v', w')) = ω₁(v, v') + ω₂(w - A v, w' - A v')`.
+* $`J_A(v, w) = (J_1 v, J_2 (w - A v) + A (J_1 v))`, and
+* $`\omega_A((v, w), (v', w')) = \omega_1(v, v') + \omega_2(w - A v, w' - A v')`.
 
-Since `e_A` is a linear equivalence, a skew product of tame (respectively compatible) pairs is
-again tame (respectively compatible). The first projection is complex linear from `J_A` to `J₁`,
-and the inclusion of the second factor is complex linear from `J₂` to `J_A`: the vertical
-subspace `{0} × W` is `J_A`-complex with the structure `J₂`, so every affine fibre `{v} × W` has
-tangent spaces carrying `J₂`.
+Since $`e_A` is a linear equivalence, a skew product of tame (respectively compatible) pairs is
+again tame (respectively compatible). The first projection is complex linear from $`J_A` to $`J_1`,
+and the inclusion of the second factor is complex linear from $`J_2` to $`J_A`: the vertical
+subspace $`\{0\} \times W` is $`J_A`-complex with the structure $`J_2`, so every affine fibre
+$`\{v\} \times W` has tangent spaces carrying $`J_2`.
 
-This is the pointwise linear algebra of Gromov's graph construction. For a map `L : V →ₗ[ℝ] W`,
-the graph map `v ↦ (v, L v)` is complex linear from `J₁` to `J_A` exactly when `L - A` is complex
-linear from `J₁` to `J₂` (`TauCeti.AlmostComplexStructure.isComplexLinearMap_id_prod_skewProd_iff`).
-For `A` the Hamiltonian vector field one-form of an inhomogeneous Cauchy–Riemann equation, this
-turns its solutions into holomorphic graphs.
+This is the pointwise linear algebra of Gromov's graph construction. For a map $`L \colon V \to W`
+($`\mathbb{R}`-linear), the graph map $`v \mapsto (v, L v)` is complex linear from $`J_1` to $`J_A`
+exactly when $`L - A` is complex linear from $`J_1` to $`J_2`
+({forward}`TauCeti.AlmostComplexStructure.isComplexLinearMap_id_prod_skewProd_iff`). For $`A` the
+Hamiltonian vector field one-form of an inhomogeneous Cauchy–Riemann equation, this turns its
+solutions into holomorphic graphs.
 
 ## Main declarations
 
-* `TauCeti.AlmostComplexStructure.skewProd`: the skew product `J_A` of `J₁` and `J₂` along `A`.
-* `TauCeti.SymplecticForm.skewProd`: the skew product `ω_A` of `ω₁` and `ω₂` along `A`.
-* `TauCeti.AlmostComplexStructure.isComplexLinearMap_skewProd_iff`: a linear map `f` into `V × W`
-  is complex linear for `J_A` exactly when its first component and `f.2 - A ∘ f.1` are.
-* `TauCeti.SymplecticForm.skewProd_tames`, `TauCeti.SymplecticForm.skewProd_compatible`: skew
-  products of tame (compatible) pairs are tame (compatible).
+* {forward}`TauCeti.AlmostComplexStructure.skewProd`: the skew product $`J_A` of $`J_1` and $`J_2`
+  along $`A`.
+* {forward}`TauCeti.SymplecticForm.skewProd`: the skew product $`\omega_A` of $`\omega_1` and
+  $`\omega_2` along $`A`.
+* {forward}`TauCeti.AlmostComplexStructure.isComplexLinearMap_skewProd_iff`: a linear map $`f` into
+  $`V \times W` is complex linear for $`J_A` exactly when its first component and
+  $`f_2 - A \circ f_1` are.
+* {forward}`TauCeti.SymplecticForm.skewProd_tames`,
+  {forward}`TauCeti.SymplecticForm.skewProd_compatible`: skew products of tame (compatible) pairs
+  are tame (compatible).
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic curves and symplectic topology*, Section 8.1, where
+* D. McDuff and D. Salamon, _J-holomorphic curves and symplectic topology_, Section 8.1, where
   this construction appears on the product of a Riemann surface with a symplectic manifold.
 -/
 
@@ -56,9 +65,10 @@ variable [AddCommGroup U] [Module ℝ U] [AddCommGroup V] [Module ℝ V] [AddCom
 
 namespace AlmostComplexStructure
 
-/-- The skew product of almost complex structures `J₁` on `V` and `J₂` on `W` along a linear map
-`A : V →ₗ[ℝ] W`: the direct sum `J₁ ⊕ J₂` transported along the shear `(v, w) ↦ (v, w + A v)`.
-It sends `(v, w)` to `(J₁ v, J₂ (w - A v) + A (J₁ v))`. -/
+/-- The skew product of almost complex structures {lean}`J₁` on {lean}`V` and {lean}`J₂` on
+{lean}`W` along a linear map {lean}`A : V →ₗ[ℝ] W`: the direct sum $`J_1 \oplus J_2` transported
+along the shear $`(v, w) \mapsto (v, w + A v)`. It sends $`(v, w)` to
+$`(J_1 v, J_2 (w - A v) + A (J_1 v))`. -/
 def skewProd (J₁ : AlmostComplexStructure V) (J₂ : AlmostComplexStructure W) (A : V →ₗ[ℝ] W) :
     AlmostComplexStructure (V × W) :=
   (J₁.prod J₂).transport ((LinearEquiv.refl ℝ V).skewProd (LinearEquiv.refl ℝ W) A)
@@ -75,9 +85,10 @@ lemma skewProd_zero (J₁ : AlmostComplexStructure V) (J₂ : AlmostComplexStruc
     J₁.skewProd J₂ 0 = J₁.prod J₂ :=
   ext fun p ↦ by simp
 
-/-- **Complex linearity into a skew product.** A linear map `f : U →ₗ[ℝ] V × W` is complex
-linear from `J` to the skew product `J₁.skewProd J₂ A` exactly when its first component is
-complex linear from `J` to `J₁` and `f.2 - A ∘ f.1` is complex linear from `J` to `J₂`. -/
+/-- *Complex linearity into a skew product.* A linear map {lean}`f : U →ₗ[ℝ] V × W` is complex
+linear from {lean}`J` to the skew product {lean}`J₁.skewProd J₂ A` exactly when its first component
+is complex linear from {lean}`J` to {lean}`J₁` and $`f_2 - A \circ f_1` is complex linear from
+{lean}`J` to {lean}`J₂`. -/
 lemma isComplexLinearMap_skewProd_iff {J : AlmostComplexStructure U}
     {J₁ : AlmostComplexStructure V} {J₂ : AlmostComplexStructure W} {A : V →ₗ[ℝ] W}
     {f : U →ₗ[ℝ] V × W} :
@@ -92,9 +103,9 @@ lemma isComplexLinearMap_skewProd_iff {J : AlmostComplexStructure U}
   · intro h u
     exact ⟨h.1 u, by rw [← h.2 u, h.1 u, sub_add_cancel]⟩
 
-/-- **Graphs in a skew product.** The graph map `v ↦ (v, L v)` of a linear map `L` is complex
-linear from `J₁` to `J₁.skewProd J₂ A` exactly when `L - A` is complex linear from `J₁` to
-`J₂`. -/
+/-- *Graphs in a skew product.* The graph map $`v \mapsto (v, L v)` of a linear map {lean}`L` is
+complex linear from {lean}`J₁` to {lean}`J₁.skewProd J₂ A` exactly when $`L - A` is complex linear
+from {lean}`J₁` to {lean}`J₂`. -/
 lemma isComplexLinearMap_id_prod_skewProd_iff {J₁ : AlmostComplexStructure V}
     {J₂ : AlmostComplexStructure W} {A L : V →ₗ[ℝ] W} :
     IsComplexLinearMap J₁ (J₁.skewProd J₂ A) (LinearMap.id.prod L) ↔
@@ -112,9 +123,9 @@ lemma isComplexLinearMap_skewProd_fst (J₁ : AlmostComplexStructure V)
   intro p
   simp
 
-/-- The inclusion of the second factor is complex linear into a skew product: the vertical
-subspace `{0} × W` is a complex subspace on which the skew product restricts to `J₂`, so every
-affine fibre `{v} × W` has tangent spaces carrying `J₂`. -/
+/-- The inclusion of the second factor is complex linear into a skew product: the vertical subspace
+$`\{0\} \times W` is a complex subspace on which the skew product restricts to {lean}`J₂`, so every
+affine fibre $`\{v\} \times W` has tangent spaces carrying {lean}`J₂`. -/
 @[simp]
 lemma isComplexLinearMap_skewProd_inr (J₁ : AlmostComplexStructure V)
     (J₂ : AlmostComplexStructure W) (A : V →ₗ[ℝ] W) :
@@ -127,9 +138,10 @@ end AlmostComplexStructure
 
 namespace SymplecticForm
 
-/-- The skew product of symplectic forms `ω₁` on `V` and `ω₂` on `W` along a linear map
-`A : V →ₗ[ℝ] W`: the direct sum `ω₁ ⊕ ω₂` transported along the shear `(v, w) ↦ (v, w + A v)`.
-Its value on `(v, w)` and `(v', w')` is `ω₁(v, v') + ω₂(w - A v, w' - A v')`. -/
+/-- The skew product of symplectic forms {lean}`ω₁` on {lean}`V` and {lean}`ω₂` on {lean}`W` along a
+linear map {lean}`A : V →ₗ[ℝ] W`: the direct sum $`\omega_1 \oplus \omega_2` transported along the
+shear $`(v, w) \mapsto (v, w + A v)`. Its value on $`(v, w)` and $`(v', w')` is
+$`\omega_1(v, v') + \omega_2(w - A v, w' - A v')`. -/
 noncomputable def skewProd (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) (A : V →ₗ[ℝ] W) :
     SymplecticForm (V × W) :=
   (ω₁.prod ω₂).transport ((LinearEquiv.refl ℝ V).skewProd (LinearEquiv.refl ℝ W) A)

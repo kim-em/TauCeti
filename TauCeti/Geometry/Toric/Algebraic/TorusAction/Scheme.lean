@@ -8,24 +8,26 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.TorusAction.Coaction
 public import Mathlib.AlgebraicGeometry.Group.Affine
 
+set_option doc.verso true
+
 /-!
 # The affine toric scheme action map
 
-The grading coaction of an affine toric coordinate ring gives a morphism from the product of
-the dense torus and the affine toric scheme to the affine toric scheme. The product is the fibre
-product over `Spec ℂ`, identified with the spectrum of the tensor product of coordinate rings.
-This is the affine action map that the global fan-scheme action glues along face opens.
-Compatible maps of lattice cones induce maps between the two action domains and intertwine
+The grading coaction of an affine toric coordinate ring gives a morphism from the product of the
+dense torus and the affine toric scheme to the affine toric scheme. The product is the fibre product
+over $`\operatorname{Spec} \mathbb{C}`, identified with the spectrum of the tensor product of
+coordinate rings. This is the affine action map that the global fan-scheme action glues along face
+opens. Compatible maps of lattice cones induce maps between the two action domains and intertwine
 the affine actions.
 
 The defining equation on the tensor-product affine chart keeps the construction tied to the
 coordinate-ring coaction, whose counit, coassociativity, and face-compatibility laws are proved
-in `Coaction`.
+in {module}`TauCeti.Geometry.Toric.Algebraic.TorusAction.Coaction`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2--1.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2--1.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1 and 3.1.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable {N : Type} {V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} (hi : IsIntegralLattice i) (σ : PointedCone ℝ V)
 
 /-- The affine toric scheme action induced by the character-grading coaction. The dense torus
-acts on the affine chart via the common base `Spec ℂ`. -/
+acts on the affine chart via the common base $`\operatorname{Spec} \mathbb{C}`. -/
 noncomputable def affineToricSchemeAction :
     pullback
       (Spec.map (CommRingCat.ofHom (algebraMap ℂ
@@ -51,7 +53,7 @@ noncomputable def affineToricSchemeAction :
     (affineCoordinateRing hi σ)).hom ≫
       Spec.map (CommRingCat.ofHom (affineCoordinateRingCoaction hi σ).toRingHom)
 
-/-- On the tensor-product affine chart, the scheme action is `Spec` of the toric coaction. -/
+/-- On the tensor-product affine chart, the scheme action is {name}`Spec` of the toric coaction. -/
 @[reassoc (attr := simp)]
 theorem pullbackSpecIso_inv_comp_affineToricSchemeAction :
     (pullbackSpecIso ℂ
@@ -60,8 +62,8 @@ theorem pullbackSpecIso_inv_comp_affineToricSchemeAction :
         Spec.map (CommRingCat.ofHom (affineCoordinateRingCoaction hi σ).toRingHom) := by
   simp [affineToricSchemeAction]
 
-/-- The affine torus action is a morphism over `Spec ℂ`: it commutes with the projections of its
-source and target to `Spec ℂ`. -/
+/-- The affine torus action is a morphism over $`\operatorname{Spec} \mathbb{C}`: it commutes with
+the projections of its source and target to $`\operatorname{Spec} \mathbb{C}`. -/
 @[reassoc]
 theorem affineToricSchemeAction_comp_specMap_algebraMap :
     affineToricSchemeAction hi σ ≫
@@ -127,7 +129,7 @@ theorem affineToricSchemeActionMap_comp_snd
       pullback.snd _ _ ≫ affineToricSchemeMap hi hi' f g hfg hστ := by
   simp [affineToricSchemeActionMap]
 
-/-- In tensor-product coordinates, the product map on action domains is `Spec` of the tensor
+/-- In tensor-product coordinates, the product map on action domains is {name}`Spec` of the tensor
 product of the two coordinate-ring maps. -/
 @[reassoc]
 theorem pullbackSpecIso_inv_comp_affineToricSchemeActionMap
@@ -206,7 +208,7 @@ theorem affineToricSchemeUnitSection_comp_snd :
   simp [affineToricSchemeUnitSection]
 
 /-- The projection of the unit section to the dense torus is the identity section after the
-structure map to `Spec ℂ`. -/
+structure map to $`\operatorname{Spec} \mathbb{C}`. -/
 @[reassoc (attr := simp)]
 theorem affineToricSchemeUnitSection_comp_fst :
     affineToricSchemeUnitSection hi σ ≫ pullback.fst _ _ =

@@ -9,20 +9,23 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.TorusAction.Basic
 public import TauCeti.Geometry.Toric.Algebraic.TorusAction.Internal
 public import TauCeti.CategoryTheory.Monoidal.Mod.Basic
 
+set_option doc.verso true
+
 /-!
 # The internal torus action on a fan scheme
 
-The glued torus morphism is an internal action in schemes over `Spec ℂ`. Its associativity
-is checked on the affine cone opens, where the coordinate-ring coaction supplies the action
-laws through the monoidal spectrum functor. The affine chart inclusions are equivariant.
+The glued torus morphism is an internal action in schemes over $`\operatorname{Spec} \mathbb{C}`.
+Its associativity is checked on the affine cone opens, where the coordinate-ring coaction supplies
+the action laws through the monoidal spectrum functor. The affine chart inclusions are equivariant.
 No regularity or nonemptiness assumption on the fan is needed.
 
-The construction uses `CategoryTheory.Functor.modObjObj` and Mathlib's monoidal `algSpec`.
+The construction uses {name}`CategoryTheory.Functor.modObjObj` and Mathlib's monoidal
+{name (full := AlgebraicGeometry.algSpec)}`algSpec`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3--1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3--1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
 -/
 
 public section
@@ -166,7 +169,8 @@ private theorem action_mul : μ[torus Φ] ▷ realization Φ ≫ action Φ =
   have hc := he.trans (h.trans he'.symm)
   simpa only [Over.comp_left, Category.assoc] using congrArg (fun k ↦ k.left) hc
 
-/-- The dense torus acts on the fan scheme over `Spec ℂ` by the glued affine torus actions. -/
+/-- The dense torus acts on the fan scheme over $`\operatorname{Spec} \mathbb{C}` by the glued
+affine torus actions. -/
 noncomputable instance algebraicRealizationModObj :
     ModObj
       ((affineToricScheme Φ.lattice (⊥ : PointedCone ℝ V)).asOver (Spec (.of ℂ)))
@@ -202,13 +206,14 @@ noncomputable instance algebraicRealizationModObj :
         (torus Φ ◁ action Φ).left ≫ Φ.algebraicRealizationAction
     exact congrArg (fun f ↦ f.left) (action_mul Φ)
 
-/-- The internal action is the existing glued torus morphism over `Spec ℂ`. -/
+/-- The internal action is the existing glued torus morphism over $`\operatorname{Spec} \mathbb{C}`.
+-/
 theorem algebraicRealizationModObj_smul :
     γ[(affineToricScheme Φ.lattice (⊥ : PointedCone ℝ V)).asOver (Spec (.of ℂ)),
       Φ.algebraicRealization.asOver (Spec (.of ℂ))] = Φ.algebraicRealizationActionOver := (rfl)
 
 /-- The affine chart inclusions intertwine the coaction-induced affine action and the global
-torus action, as morphisms of schemes over `Spec ℂ`. -/
+torus action, as morphisms of schemes over $`\operatorname{Spec} \mathbb{C}`. -/
 theorem isModHom_affineToricChartι (σ : Φ.cones) :
     letI : (algSpec (CommRingCat.of ℂ)).LaxMonoidal :=
       braidedAlgSpec.toMonoidal.toLaxMonoidal

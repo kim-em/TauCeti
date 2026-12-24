@@ -10,6 +10,9 @@ public import TauCeti.Geometry.Toric.Algebraic.Ray.Generation
 
 import TauCeti.Data.Fin.Tuple.Basic
 import TauCeti.Geometry.Convex.Cone.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The faces of a regular cone are indexed by subsets of its rays
@@ -26,9 +29,9 @@ cone index the coordinates of the mixed chart, a face is cut out by demanding th
 coordinates of its rays vanish, and the face lattice must match the lattice of such coordinate
 conditions.
 
-The subset-of-rays existence theorem is also provided directly for simplicial cones.
-Regularity is used only through simpliciality, and simpliciality cannot be dropped: the cone over
-a square in `ℝ³`, spanned by `(1, 0, 1)`, `(0, 1, 1)`, `(-1, 0, 1)` and `(0, -1, 1)`, is salient
+The subset-of-rays existence theorem is also provided directly for simplicial cones. Regularity is
+used only through simpliciality, and simpliciality cannot be dropped: the cone over a square in
+$`\mathbb{R}^3`, spanned by $`(1, 0, 1)`, $`(0, 1, 1)`, $`(-1, 0, 1)` and $`(0, -1, 1)`, is salient
 with four rays, but the cone spanned by two opposite rays is not a face, so its ten faces do not
 exhaust the sixteen subsets of its rays.
 
@@ -37,38 +40,42 @@ rays are indexed by those vectors, which are primitive, and the basis extends th
 
 ## Main declarations
 
-* `TauCeti.Toric.toricRayEquivOfLinearIndependent` and
-  `TauCeti.Toric.apply_mem_iff_toricRayEquivOfLinearIndependent`: the rays of the cone hull of a
-  linearly independent family are indexed by the family, each ray containing exactly one of its
+* {forward}`TauCeti.Toric.toricRayEquivOfLinearIndependent` and
+  {forward}`TauCeti.Toric.apply_mem_iff_toricRayEquivOfLinearIndependent`: the rays of the cone hull
+  of a linearly independent family are indexed by the family, each ray containing exactly one of its
   members.
-* `TauCeti.Toric.exists_face_rays_eq_of_isSimplicial`: any subset of the rays of a simplicial
-  cone is exactly the set of rays contained in one of its faces.
-* `TauCeti.Toric.IsRegularCone.faceOrderIso`: the face lattice of a regular cone is the lattice
-  of subsets of its rays.
-* `TauCeti.Toric.IsRegularCone.faceOrderIso_apply`: the subset attached to a face is the set of
-  rays of that face; for a ray, `TauCeti.Toric.IsRegularCone.faceOrderIso_toricRay`, it is that
-  ray alone.
-* `TauCeti.Toric.IsRegularCone.faceOrderIso_symm_apply_toPointedCone`: the face attached to a
-  subset of rays is the cone spanned by the corresponding primitive ray generators.
-* `TauCeti.Toric.isRegularCone_hull_image_basis`: the cone spanned by the images of some vectors
-  of an integral basis is regular.
-* `TauCeti.Toric.IsExtendingBasis.surjective_of_span_eq_top`: the primitive ray generators of a
-  regular cone spanning the ambient space form an integral basis.
-* `TauCeti.Toric.IsRegularCone.exists_basis_eq_hull_of_span_eq_top` and
-  `TauCeti.Toric.IsRegularCone.exists_basis_eq_hull_pair_of_finrank_eq_two`: a regular cone
+* {forward}`TauCeti.Toric.exists_face_rays_eq_of_isSimplicial`: any subset of the rays of a
+  simplicial cone is exactly the set of rays contained in one of its faces.
+* {forward}`TauCeti.Toric.IsRegularCone.faceOrderIso`: the face lattice of a regular cone is the
+  lattice of subsets of its rays.
+* {forward}`TauCeti.Toric.IsRegularCone.faceOrderIso_apply`: the subset attached to a face is the
+  set of rays of that face; for a ray, {forward}`TauCeti.Toric.IsRegularCone.faceOrderIso_toricRay`,
+  it is that ray alone.
+* {forward}`TauCeti.Toric.IsRegularCone.faceOrderIso_symm_apply_toPointedCone`: the face attached to
+  a subset of rays is the cone spanned by the corresponding primitive ray generators.
+* {forward}`TauCeti.Toric.isRegularCone_hull_image_basis`: the cone spanned by the images of some
+  vectors of an integral basis is regular.
+* {forward}`TauCeti.Toric.IsExtendingBasis.surjective_of_span_eq_top`: the primitive ray generators
+  of a regular cone spanning the ambient space form an integral basis.
+* {forward}`TauCeti.Toric.IsRegularCone.exists_basis_eq_hull_of_span_eq_top` and
+  {forward}`TauCeti.Toric.IsRegularCone.exists_basis_eq_hull_pair_of_finrank_eq_two`: a regular cone
   spanning the ambient space is the cone spanned by the images of an integral basis; in rank two,
   of an integral basis pair.
 
 The cone of a lattice basis is the positive orthant in its scalar extension.
-* `IsIntegralLattice.hull_basis_eq_hull_range` identifies the two cones.
-* `IsIntegralLattice.mem_hull_basis_iff` tests nonnegativity in all basis coordinates.
-* `IsIntegralLattice.finrank_span_hull_basis` computes the dimension for a finite basis.
-* `IsIntegralLattice.isFaceOf_hull_basis_singleton` gives the coordinate rays as faces.
+* {forward (full := TauCeti.Toric.IsIntegralLattice.hull_basis_eq_hull_range)}`IsIntegralLattice.hull_basis_eq_hull_range`
+  identifies the two cones.
+* {forward (full := TauCeti.Toric.IsIntegralLattice.mem_hull_basis_iff)}`IsIntegralLattice.mem_hull_basis_iff`
+  tests nonnegativity in all basis coordinates.
+* {forward (full := TauCeti.Toric.IsIntegralLattice.finrank_span_hull_basis)}`IsIntegralLattice.finrank_span_hull_basis`
+  computes the dimension for a finite basis.
+* {forward (full := TauCeti.Toric.IsIntegralLattice.isFaceOf_hull_basis_singleton)}`IsIntegralLattice.isFaceOf_hull_basis_singleton`
+  gives the coordinate rays as faces.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.2 and Proposition 1.2.10.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.2 and Proposition 1.2.10.
 -/
 
 public section
@@ -87,9 +94,9 @@ private theorem exists_faceOrderIsoSet_toricRay_eq_singleton
   simpa only [← Nat.card_coe_set_eq] using
     (finrank_span_face_eq_card_faceOrderIsoSet v hv hcone ρ.val).symm.trans ρ.property
 
-/-- The rays of the cone hull of a linearly independent family `v : ι → V` are indexed by
-`ι`: each ray is spanned by exactly one member of the family. The member attached to a ray is
-characterised by `TauCeti.Toric.apply_mem_iff_toricRayEquivOfLinearIndependent`. -/
+/-- The rays of the cone hull of a linearly independent family $`v : \iota \to V` are indexed by
+{lean}`ι`: each ray is spanned by exactly one member of the family. The member attached to a ray is
+characterised by {forward}`TauCeti.Toric.apply_mem_iff_toricRayEquivOfLinearIndependent`. -/
 noncomputable def toricRayEquivOfLinearIndependent
     {C : PointedCone ℝ V} {ι : Type*} (v : ι → V)
     (hv : LinearIndependent ℝ v) (hcone : C = PointedCone.hull ℝ (Set.range v)) :
@@ -214,8 +221,9 @@ noncomputable def faceOrderIso : σ.Face ≃o Set (ToricRay σ) :=
     exact (hσ.toIsToricCone.hull_primitiveGenerator hi).symm
 
 /-- A ray of a regular cone lies in the subset attached to a face exactly when the image of its
-primitive generator lies in that face. This is not a `simp` lemma: `faceOrderIso_apply` rewrites
-the left-hand side, whose `simp` normal form is containment of the ray in the face. -/
+primitive generator lies in that face. This is not a {tactic}`simp` lemma:
+{forward}`faceOrderIso_apply` rewrites the left-hand side, whose {tactic}`simp` normal form is
+containment of the ray in the face. -/
 theorem mem_faceOrderIso_iff (F : σ.Face) (ρ : ToricRay σ) :
     ρ ∈ faceOrderIso hi hσ F ↔ i (primitiveGenerator hi hσ.toIsToricCone ρ) ∈ F := by
   rw [faceOrderIso, PointedCone.faceOrderIsoSet_apply]
@@ -241,8 +249,8 @@ theorem faceOrderIso_apply (F : σ.Face) :
     (primitiveGenerator_mem hi hσ.toIsToricCone ρ)
     (by simpa using hi.injective.ne (primitiveGenerator_ne_zero hi hσ.toIsToricCone ρ)) h
 
-/-- A ray of a regular cone, viewed as a face, contains no other ray. This is not a `simp` lemma:
-`faceOrderIso_apply` rewrites its left-hand side. -/
+/-- A ray of a regular cone, viewed as a face, contains no other ray. This is not a {tactic}`simp`
+lemma: {name}`faceOrderIso_apply` rewrites its left-hand side. -/
 theorem faceOrderIso_toricRay (ρ : ToricRay σ) : faceOrderIso hi hσ ρ.val = {ρ} := by
   ext ν
   rw [faceOrderIso_apply, ToricRay.range_faceEmbedding, Set.mem_ofPred_eq, Set.mem_singleton_iff]

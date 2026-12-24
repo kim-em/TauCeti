@@ -11,91 +11,104 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An explicit extension from an isotropic subspace, by a tamed complex structure
 
-Let `ω` be a symplectic form on a real vector space `V`, let `J` be a complex structure tamed by
-`ω`, and write `g(u, v) = ω(u, J v)` for the associated bilinear form. Let `ι : E → V` be an
-injective linear map from a finite-dimensional space whose image `W` is isotropic,
-`ω(ι a, ι b) = 0`. This file splits `V` explicitly along `W`, by formulas built only from `ω`,
-`J`, `ι` and the inverse of the Gram map of `g` along `ι`, and uses the splitting to write down
-the linear extension of Witt's theorem with prescribed tangent and symplectic normal data.
+Let $`\omega` be a symplectic form on a real vector space $`V`, let $`J` be a complex structure
+tamed by $`\omega`, and write $`g(u, v) = \omega(u, J v)` for the associated bilinear form. Let
+$`\iota : E \to V` be an injective linear map from a finite-dimensional space whose image $`W` is
+isotropic, $`\omega(\iota a, \iota b) = 0`. This file splits $`V` explicitly along $`W`, by formulas
+built only from $`\omega`, $`J`, $`\iota` and the inverse of the Gram map of $`g` along $`\iota`,
+and uses the splitting to write down the linear extension of Witt's theorem with prescribed tangent
+and symplectic normal data.
 
-**The splitting.** The Gram map `a ↦ (b ↦ g(ι b, ι a))` is a linear isomorphism
-`E ≃ Dual E` (`TauCeti.SymplecticForm.Tames.gramEquiv`), since `g(v, v) > 0` for `v ≠ 0`.
-Composing its inverse with `v ↦ (b ↦ g(ι b, v))` gives the coefficient map
-`τ : V → E` of the projection onto `W` which is orthogonal for `g`
-(`TauCeti.SymplecticForm.Tames.projCoeff`): `g(ι b, ι (τ v)) = g(ι b, v)` for all `b`. The
-**normal part** (`TauCeti.SymplecticForm.Tames.normalPart`)
+*The splitting.* The Gram map $`a \mapsto (b \mapsto g(\iota b, \iota a))` is a linear isomorphism
+$`E \simeq \operatorname{Dual}(E)` ({forward}`TauCeti.SymplecticForm.Tames.gramEquiv`), since
+$`g(v, v) > 0` for $`v \ne 0`. Composing its inverse with $`v \mapsto (b \mapsto g(\iota b, v))`
+gives the coefficient map $`\tau : V \to E` of the projection onto $`W` which is orthogonal for $`g`
+({forward}`TauCeti.SymplecticForm.Tames.projCoeff`): $`g(\iota b, \iota(\tau(v))) = g(\iota b, v)`
+for all $`b`. The *normal part* ({forward}`TauCeti.SymplecticForm.Tames.normalPart`)
 
-`ν v = v - ι (τ v) + J (ι (τ (J v)))`
+$`\nu(v) = v - \iota(\tau(v)) + J(\iota(\tau(J(v))))`
 
-removes the components of `v` along `W` and along `J W`, so that every vector decomposes as
-`v = ι (τ v) - J (ι (τ (J v))) + ν v`. The normal part is `ω`-orthogonal to `W`, and when `ω` is
-compatible with `J` also to `J W`. On the `ω`-orthogonal `W^ω` it differs from the identity by a
-vector of `W`, so `[u] ↦ ν u` is a well-defined section of the quotient map
-`W^ω → W^ω ⧸ W` onto the symplectic normal space (`LinearMap.SymplecticNormal`)
-(`TauCeti.SymplecticForm.Tames.normalLift`): it is isometric for the induced form, and its values
-are orthogonal to `W` and, for compatible `J`, to `J W`.
+removes the components of $`v` along $`W` and along $`J W`, so that every vector decomposes as
+$`v = \iota(\tau(v)) - J(\iota(\tau(J(v)))) + \nu(v)`. The normal part is $`\omega`-orthogonal to
+$`W`, and when $`\omega` is compatible with $`J` also to $`J W`. On the $`\omega`-orthogonal
+$`W^{\omega}` it differs from the identity by a vector of $`W`, so $`[u] \mapsto \nu u` is a
+well-defined section of the quotient map $`W^{\omega} \to W^{\omega} / W` onto the symplectic normal
+space ({name}`LinearMap.SymplecticNormal`) ({forward}`TauCeti.SymplecticForm.Tames.normalLift`): it
+is isometric for the induced form, and its values are orthogonal to $`W` and, for compatible $`J`,
+to $`J W`.
 
-**The extension.** Let `(V', ω', J', ι')` be a second set of such data, `f : E ≃ E'` a linear
-isomorphism, `c` a real number and `S` a linear map of symplectic normal spaces with
-`ω'(S x, S y) = c ω(x, y)` for the induced forms. The **isotropic extension**
-(`TauCeti.SymplecticForm.Tames.isotropicExtension`) is the linear map `A : V → V'` given on the
-three summands by
+*The extension.* Let $`(V', \omega', J', \iota')` be a second set of such data, $`f : E \simeq E'` a
+linear isomorphism, $`c` a real number and $`S` a linear map of symplectic normal spaces with
+$`\omega'(S x, S y) = c \omega(x, y)` for the induced forms. The *isotropic extension*
+({forward}`TauCeti.SymplecticForm.Tames.isotropicExtension`) is the linear map $`A : V \to V'` given
+on the three summands by
 
-* `A (ι a) = ι' (f a)`;
-* `A (J (ι a)) = J' (ι' (M a))`, where `M` is the unique linear map with
-  `g'(ι' (f b), ι' (M a)) = c g(ι b, ι a)` (`TauCeti.SymplecticForm.Tames.gramTransport`);
-* `A (ν v) = ν' (S [ν v])`, the section of `W'^ω → W'^ω ⧸ W'` applied to `S`.
+* $`A(\iota(a)) = \iota'(f(a))`;
+* $`A(J(\iota(a))) = J'(\iota'(M(a)))`, where $`M` is the unique linear map with
+  $`g'(\iota'(f(b)), \iota'(M(a))) = c \, g(\iota b, \iota a)`
+  ({forward}`TauCeti.SymplecticForm.Tames.gramTransport`);
+* $`A(\nu(v)) = \nu'(S[\nu(v)])`, the section of $`W'^{\omega} \to W'^{\omega} / W'` applied to
+  $`S`.
 
-It maps `W^ω` into `W'^ω` and induces `S` on symplectic normal spaces
-(`TauCeti.SymplecticForm.Tames.mk_isotropicExtension`), and it is a linear isomorphism when
-`c ≠ 0` and `S` is bijective (`TauCeti.SymplecticForm.Tames.bijective_isotropicExtension`). For
-compatible complex structures, `A` multiplies the symplectic forms by `c`,
-`ω'(A u, A v) = c ω(u, v)` (`TauCeti.SymplecticForm.Compatible.apply_isotropicExtension`). The
-existence of such an extension is Witt's theorem with prescribed normal data
-(`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal`); the point here is the formula.
-Here `A` is an explicit composite of `ω`, `J`, `ι`, `ι'`, `f`, `S` and the inverses of the Gram
-maps.
-This is the form needed to choose the extension consistently along an isotropic submanifold, where
-these data vary with the base point; an extension chosen pointwise by Witt's theorem is not
-controlled from one point to the next.
+It maps $`W^{\omega}` into $`W'^{\omega}` and induces $`S` on symplectic normal spaces
+({forward}`TauCeti.SymplecticForm.Tames.mk_isotropicExtension`), and it is a linear isomorphism when
+$`c \ne 0` and $`S` is bijective
+({forward}`TauCeti.SymplecticForm.Tames.bijective_isotropicExtension`). For compatible complex
+structures, $`A` multiplies the symplectic forms by $`c`, $`\omega'(A u, A v) = c \omega(u, v)`
+({forward}`TauCeti.SymplecticForm.Compatible.apply_isotropicExtension`). The existence of such an
+extension is Witt's theorem with prescribed normal data
+({name (scope := "TauCeti.Geometry.Symplectic.WittExtension.SymplecticNormal")}`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal`);
+the point here is the formula. Here $`A` is an explicit composite of $`\omega`, $`J`, $`\iota`,
+$`\iota'`, $`f`, $`S` and the inverses of the Gram maps. This is the form needed to choose the
+extension consistently along an isotropic submanifold, where these data vary with the base point; an
+extension chosen pointwise by Witt's theorem is not controlled from one point to the next.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.Tames.gramEquiv`: the Gram isomorphism `E ≃ Dual E` of `g` along `ι`.
-* `TauCeti.SymplecticForm.Tames.projCoeff`: the coefficient map of the `g`-orthogonal projection
-  onto the image of `ι`.
-* `TauCeti.SymplecticForm.Tames.normalPart`: the component of a vector orthogonal to `W` and
-  `J W`.
-* `TauCeti.SymplecticForm.Tames.normalLift`: the section `W^ω ⧸ W → W^ω`, `[u] ↦ ν u`.
-* `TauCeti.SymplecticForm.Tames.gramTransport`: the map `M : E → E'` prescribing `A` on `J W`.
-* `TauCeti.SymplecticForm.Tames.isotropicExtension`: the extension `A : V → V'` of the tangent
-  map `f` and the normal map `S`.
+* {forward}`TauCeti.SymplecticForm.Tames.gramEquiv`: the Gram isomorphism
+  $`E \simeq \operatorname{Dual}(E)` of $`g` along $`\iota`.
+* {forward}`TauCeti.SymplecticForm.Tames.projCoeff`: the coefficient map of the $`g`-orthogonal
+  projection onto the image of $`\iota`.
+* {forward}`TauCeti.SymplecticForm.Tames.normalPart`: the component of a vector orthogonal to $`W`
+  and $`J W`.
+* {forward}`TauCeti.SymplecticForm.Tames.normalLift`: the section $`W^{\omega} / W \to W^{\omega}`,
+  $`[u] \mapsto \nu u`.
+* {forward}`TauCeti.SymplecticForm.Tames.gramTransport`: the map $`M : E \to E'` prescribing $`A` on
+  $`J W`.
+* {forward}`TauCeti.SymplecticForm.Tames.isotropicExtension`: the extension $`A : V \to V'` of the
+  tangent map $`f` and the normal map $`S`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.finrank_symplecticNormal_range_add_two_mul_finrank`: for an injective
-  `ι` with isotropic image `W`, `dim (W^ω ⧸ W) + 2 dim E = dim V`.
-* `TauCeti.SymplecticForm.Tames.sub_add_normalPart_eq_self`: the decomposition
-  `ι (τ v) - J (ι (τ (J v))) + ν v = v`.
-* `TauCeti.SymplecticForm.Tames.mk_normalLift`, `TauCeti.SymplecticForm.Tames.apply_normalLift`:
-  `[u] ↦ ν u` is an isometric section of `W^ω → W^ω ⧸ W`.
-* `TauCeti.SymplecticForm.Compatible.apply_isotropicExtension`: `ω'(A u, A v) = c ω(u, v)`.
-* `TauCeti.SymplecticForm.Tames.mk_isotropicExtension`: `A` induces `S` on symplectic normal
-  spaces.
-* `TauCeti.SymplecticForm.Tames.bijective_isotropicExtension`: `A` is bijective when `c ≠ 0` and
-  `S` is.
+* {forward}`TauCeti.SymplecticForm.finrank_symplecticNormal_range_add_two_mul_finrank`: for an
+  injective $`\iota` with isotropic image $`W`, $`\dim (W^{\omega} / W) + 2 \dim E = \dim V`.
+* {forward}`TauCeti.SymplecticForm.Tames.sub_add_normalPart_eq_self`: the decomposition
+  $`\iota(\tau(v)) - J(\iota(\tau(J(v)))) + \nu(v) = v`.
+* {forward}`TauCeti.SymplecticForm.Tames.mk_normalLift`,
+  {forward}`TauCeti.SymplecticForm.Tames.apply_normalLift`: $`[u] \mapsto \nu u` is an isometric
+  section of $`W^{\omega} \to W^{\omega} / W`.
+* {forward}`TauCeti.SymplecticForm.Compatible.apply_isotropicExtension`:
+  $`\omega'(A u, A v) = c \omega(u, v)`.
+* {forward}`TauCeti.SymplecticForm.Tames.mk_isotropicExtension`: $`A` induces $`S` on symplectic
+  normal spaces.
+* {forward}`TauCeti.SymplecticForm.Tames.bijective_isotropicExtension`: $`A` is bijective when
+  $`c \ne 0` and $`S` is.
 
 ## References
 
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
-  (2008), Section 2.5 (the splitting `W ⊕ J W ⊕ (W ⊕ J W)^ω` along an isotropic subspace).
-* D. McDuff, D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
+  (2008), Section 2.5 (the splitting $`W \oplus J W \oplus (W \oplus J W)^{\omega}` along an
+  isotropic subspace).
+* D. McDuff, D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 3.4 (the analogous splitting for isotropic submanifolds of symplectic manifolds).
 -/
 
@@ -110,8 +123,8 @@ namespace TauCeti.SymplecticForm
 variable {V E : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup E] [Module ℝ E]
   {ω : SymplecticForm V} {J : AlmostComplexStructure V} {ι : E →ₗ[ℝ] V}
 
-/-- For an injective `ι : E → V` with isotropic image `W`, the symplectic normal space has
-dimension `dim V - 2 dim E`: `dim (W^ω ⧸ W) + 2 dim E = dim V`. -/
+/-- For an injective $`\iota : E \to V` with isotropic image $`W`, the symplectic normal space has
+dimension $`\dim V - 2 \dim E`: $`\dim (W^{\omega} / W) + 2 \dim E = \dim V`. -/
 theorem finrank_symplecticNormal_range_add_two_mul_finrank [FiniteDimensional ℝ V]
     (hι : Injective ι) (hιω : ∀ a b, ω (ι a) (ι b) = 0) :
     finrank ℝ (LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι)) + 2 * finrank ℝ E =
@@ -133,16 +146,18 @@ variable [FiniteDimensional ℝ E] (hJ : ω.Tames J) (hι : Injective ι)
 include hJ hι
 
 omit [FiniteDimensional ℝ E] in
-/-- The Gram map `a ↦ (b ↦ ω(ι b, J (ι a)))` is injective, since `ω(v, J v) > 0` for `v ≠ 0`. -/
+/-- The Gram map $`a \mapsto (b \mapsto \omega(\iota b, J(\iota a)))` is injective, since
+$`\omega(v, J v) > 0` for $`v \ne 0`. -/
 private theorem injective_gram :
     Injective ((ω.associatedBilinForm J).compl₁₂ ι ι).flip := by
   refine (injective_iff_map_eq_zero _).2 fun a ha ↦ ?_
   by_contra hne
   exact (hJ (ι a) ((map_ne_zero_iff ι hι).2 hne)).ne' (by simpa using LinearMap.congr_fun ha a)
 
-/-- The **Gram isomorphism** `E ≃ Dual E` of the bilinear form `g(u, v) = ω(u, J v)` along an
-injective linear map `ι : E → V`: it sends `a` to `b ↦ g(ι b, ι a)`. It is invertible because a
-tamed `J` makes `g(v, v)` positive for `v ≠ 0`. -/
+/-- The *Gram isomorphism* $`E \simeq \operatorname{Dual}(E)` of the bilinear form
+$`g(u, v) = \omega(u, J v)` along an injective linear map $`\iota : E \to V`: it sends $`a` to
+$`b \mapsto g(\iota b, \iota a)`. It is invertible because a tamed {lean}`J` makes $`g(v, v)`
+positive for $`v \ne 0`. -/
 def gramEquiv : E ≃ₗ[ℝ] Module.Dual ℝ E :=
   LinearMap.linearEquivOfInjective _ (injective_gram hJ hι) Subspace.dual_finrank_eq.symm
 
@@ -150,9 +165,10 @@ def gramEquiv : E ≃ₗ[ℝ] Module.Dual ℝ E :=
 theorem gramEquiv_apply (a b : E) : hJ.gramEquiv hι a b = ω (ι b) (J (ι a)) := by
   simp [gramEquiv, LinearMap.linearEquivOfInjective_apply]
 
-/-- The coefficient map `τ : V → E` of the projection onto the image of `ι` which is orthogonal for
-`g(u, v) = ω(u, J v)`: `τ v` is the unique `a` with `g(ι b, ι a) = g(ι b, v)` for all `b`
-(`TauCeti.SymplecticForm.Tames.projCoeff_eq_iff`). -/
+/-- The coefficient map $`\tau : V \to E` of the projection onto the image of {lean}`ι` which is
+orthogonal for $`g(u, v) = \omega(u, J v)`: $`\tau v` is the unique $`a` with
+$`g(\iota b, \iota a) = g(\iota b, v)` for all $`b`
+({forward}`TauCeti.SymplecticForm.Tames.projCoeff_eq_iff`). -/
 def projCoeff : V →ₗ[ℝ] E :=
   (hJ.gramEquiv hι).symm.toLinearMap ∘ₗ ((ω.associatedBilinForm J).compl₁₂ ι LinearMap.id).flip
 
@@ -161,47 +177,49 @@ theorem projCoeff_apply (v : V) :
       (hJ.gramEquiv hι).symm (((ω.associatedBilinForm J).compl₁₂ ι LinearMap.id).flip v) :=
   (rfl)
 
-/-- The Gram isomorphism sends `τ v` to the functional `b ↦ g(ι b, v)`. -/
+/-- The Gram isomorphism sends $`\tau v` to the functional $`b \mapsto g(\iota b, v)`. -/
 theorem gramEquiv_projCoeff (v : V) (b : E) :
     hJ.gramEquiv hι (hJ.projCoeff hι v) b = ω (ι b) (J v) := by
   simp [projCoeff]
 
-/-- The defining property of `τ`: `g(ι b, ι (τ v)) = g(ι b, v)` for all `b`. -/
+/-- The defining property of $`\tau`: $`g(\iota b, \iota(\tau(v))) = g(\iota b, v)` for all
+{lean}`b`. -/
 @[simp]
 theorem apply_projCoeff (v : V) (b : E) :
     ω (ι b) (J (ι (hJ.projCoeff hι v))) = ω (ι b) (J v) := by
   rw [← gramEquiv_apply hJ hι, gramEquiv_projCoeff]
 
-/-- `τ v` is the unique `a` with `g(ι b, ι a) = g(ι b, v)` for all `b`. -/
+/-- $`\tau v` is the unique {lean}`a` with $`g(\iota b, \iota a) = g(\iota b, v)` for all $`b`. -/
 theorem projCoeff_eq_iff {v : V} {a : E} :
     hJ.projCoeff hι v = a ↔ ∀ b, ω (ι b) (J (ι a)) = ω (ι b) (J v) := by
   refine ⟨fun h b ↦ h ▸ hJ.apply_projCoeff hι v b, fun h ↦ (hJ.gramEquiv hι).injective ?_⟩
   ext b
   rw [gramEquiv_projCoeff, gramEquiv_apply, h]
 
-/-- `τ v = 0` exactly when `v` is `g`-orthogonal to the image of `ι`. -/
+/-- $`\tau v = 0` exactly when {lean}`v` is $`g`-orthogonal to the image of {lean}`ι`. -/
 theorem projCoeff_eq_zero_iff {v : V} :
     hJ.projCoeff hι v = 0 ↔ ∀ b, ω (ι b) (J v) = 0 := by
   rw [hJ.projCoeff_eq_iff hι]
   simp [eq_comm]
 
-/-- The projection fixes the image of `ι`: `τ (ι a) = a`. -/
+/-- The projection fixes the image of {lean}`ι`: $`\tau(\iota(a)) = a`. -/
 @[simp]
 theorem projCoeff_apply_self (a : E) : hJ.projCoeff hι (ι a) = a :=
   (hJ.projCoeff_eq_iff hι).2 fun _ ↦ rfl
 
-/-- `τ (J u) = 0` exactly when `u` is `ω`-orthogonal to the image of `ι`. -/
+/-- $`\tau(J(u)) = 0` exactly when {lean}`u` is {lean}`ω`-orthogonal to the image of {lean}`ι`. -/
 theorem projCoeff_apply_J_eq_zero_iff {u : V} :
     hJ.projCoeff hι (J u) = 0 ↔ ∀ b, ω (ι b) u = 0 := by
   simp only [projCoeff_eq_zero_iff, J.apply_apply, ω.apply_neg, neg_eq_zero]
 
-/-- For an isotropic image, `J (ι a)` is `g`-orthogonal to the image: `τ (J (ι a)) = 0`. -/
+/-- For an isotropic image, {lean}`J (ι a)` is $`g`-orthogonal to the image:
+$`\tau(J(\iota(a))) = 0`. -/
 theorem projCoeff_apply_J (hιω : ∀ a b, ω (ι a) (ι b) = 0) (a : E) :
     hJ.projCoeff hι (J (ι a)) = 0 :=
   (hJ.projCoeff_apply_J_eq_zero_iff hι).2 fun b ↦ hιω b a
 
-/-- A vector `ω`-orthogonal to the image of `ι` is sent by `J` to a vector `g`-orthogonal to it:
-`τ (J u) = 0` for `u ∈ W^ω`. -/
+/-- A vector {lean}`ω`-orthogonal to the image of {lean}`ι` is sent by {lean}`J` to a vector
+$`g`-orthogonal to it: $`\tau(J(u)) = 0` for $`u \in W^{\omega}`. -/
 theorem projCoeff_apply_J_of_mem {u : V}
     (hu : u ∈ (LinearMap.range ι).orthogonalBilin ω.toBilinForm) :
     hJ.projCoeff hι (J u) = 0 :=
@@ -209,11 +227,11 @@ theorem projCoeff_apply_J_of_mem {u : V}
 
 /-! ### The normal part -/
 
-/-- The **normal part** `ν v = v - ι (τ v) + J (ι (τ (J v)))` of a vector: it removes the
-`g`-orthogonal component `ι (τ v)` of `v` along the image `W` of `ι` and the component
-`-J (ι (τ (J v)))` along `J W`; the latter is the `g`-orthogonal projection onto `J W` when `J` is
-compatible with `ω`. For isotropic `W` the result is `ω`-orthogonal to `W`, and also to `J W` when
-`J` is compatible with `ω`. -/
+/-- The *normal part* $`\nu(v) = v - \iota(\tau(v)) + J(\iota(\tau(J(v))))` of a vector: it removes
+the $`g`-orthogonal component $`\iota(\tau(v))` of $`v` along the image $`W` of {lean}`ι` and the
+component $`-J(\iota(\tau(J(v))))` along $`J W`; the latter is the $`g`-orthogonal projection onto
+$`J W` when {lean}`J` is compatible with {lean}`ω`. For isotropic $`W` the result is
+{lean}`ω`-orthogonal to $`W`, and also to $`J W` when {lean}`J` is compatible with {lean}`ω`. -/
 def normalPart : V →ₗ[ℝ] V :=
   LinearMap.id - ι ∘ₗ hJ.projCoeff hι + J.toLinearMap ∘ₗ ι ∘ₗ hJ.projCoeff hι ∘ₗ J.toLinearMap
 
@@ -221,14 +239,15 @@ theorem normalPart_apply (v : V) :
     hJ.normalPart hι v = v - ι (hJ.projCoeff hι v) + J (ι (hJ.projCoeff hι (J v))) :=
   (rfl)
 
-/-- Every vector is the sum of its components along `W`, along `J W` and of its normal part:
-`ι (τ v) - J (ι (τ (J v))) + ν v = v`. -/
+/-- Every vector is the sum of its components along $`W`, along $`J W` and of its normal part:
+$`\iota(\tau(v)) - J(\iota(\tau(J(v)))) + \nu(v) = v`. -/
 theorem sub_add_normalPart_eq_self (v : V) :
     ι (hJ.projCoeff hι v) - J (ι (hJ.projCoeff hι (J v))) + hJ.normalPart hι v = v := by
   rw [normalPart_apply]
   abel
 
-/-- On `W^ω` the normal part differs from the identity by a vector of `W`: `ν u = u - ι (τ u)`. -/
+/-- On $`W^{\omega}` the normal part differs from the identity by a vector of $`W`:
+$`\nu(u) = u - \iota(\tau(u))`. -/
 theorem normalPart_apply_of_mem {u : V}
     (hu : u ∈ (LinearMap.range ι).orthogonalBilin ω.toBilinForm) :
     hJ.normalPart hι u = u - ι (hJ.projCoeff hι u) := by
@@ -237,22 +256,23 @@ theorem normalPart_apply_of_mem {u : V}
 variable (hιω : ∀ a b, ω (ι a) (ι b) = 0)
 include hιω
 
-/-- The normal part vanishes on the image of `ι`. -/
+/-- The normal part vanishes on the image of {lean}`ι`. -/
 @[simp]
 theorem normalPart_apply_self (a : E) : hJ.normalPart hι (ι a) = 0 := by
   simp [normalPart_apply, projCoeff_apply_J hJ hι hιω]
 
-/-- The normal part vanishes on the image of `J ∘ ι`. -/
+/-- The normal part vanishes on the image of $`J \circ \iota`. -/
 @[simp]
 theorem normalPart_apply_J (a : E) : hJ.normalPart hι (J (ι a)) = 0 := by
   simp [normalPart_apply, projCoeff_apply_J hJ hι hιω, J.apply_apply]
 
-/-- The normal part is `g`-orthogonal to the image of `ι`: `τ (ν v) = 0`. -/
+/-- The normal part is $`g`-orthogonal to the image of {lean}`ι`: $`\tau(\nu(v)) = 0`. -/
 @[simp]
 theorem projCoeff_normalPart (v : V) : hJ.projCoeff hι (hJ.normalPart hι v) = 0 := by
   simp [normalPart_apply, projCoeff_apply_J hJ hι hιω]
 
-/-- `J` of the normal part is `g`-orthogonal to the image of `ι`: `τ (J (ν v)) = 0`. -/
+/-- {lean}`J` of the normal part is $`g`-orthogonal to the image of {lean}`ι`:
+$`\tau(J(\nu(v))) = 0`. -/
 @[simp]
 theorem projCoeff_apply_J_normalPart (v : V) :
     hJ.projCoeff hι (J (hJ.normalPart hι v)) = 0 := by
@@ -266,7 +286,7 @@ theorem normalPart_normalPart (v : V) :
   rw [projCoeff_normalPart hJ hι hιω, projCoeff_apply_J_normalPart hJ hι hιω]
   simp
 
-/-- The normal part is `ω`-orthogonal to the image of `ι`. -/
+/-- The normal part is {lean}`ω`-orthogonal to the image of {lean}`ι`. -/
 theorem apply_normalPart_eq_zero (b : E) (v : V) : ω (ι b) (hJ.normalPart hι v) = 0 :=
   (hJ.projCoeff_apply_J_eq_zero_iff hι).1 (projCoeff_apply_J_normalPart hJ hι hιω v) b
 
@@ -276,9 +296,10 @@ theorem normalPart_mem_orthogonalBilin (v : V) :
 
 /-! ### The section of the symplectic normal space -/
 
-/-- The **normal lift** `[u] ↦ ν u`, a section of the quotient map `W^ω → W^ω ⧸ W` onto the
-symplectic normal space of the isotropic image `W` of `ι`
-(`TauCeti.SymplecticForm.Tames.mk_normalLift`). It is well defined because `ν` vanishes on `W`. -/
+/-- The *normal lift* $`[u] \mapsto \nu u`, a section of the quotient map
+$`W^{\omega} \to W^{\omega} / W` onto the symplectic normal space of the isotropic image $`W` of
+{lean}`ι` ({forward}`TauCeti.SymplecticForm.Tames.mk_normalLift`). It is well defined because $`\nu`
+vanishes on $`W`. -/
 def normalLift :
     LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι) →ₗ[ℝ]
       (LinearMap.range ι).orthogonalBilin ω.toBilinForm :=
@@ -296,7 +317,8 @@ theorem coe_normalLift_mk (u : (LinearMap.range ι).orthogonalBilin ω.toBilinFo
     (hJ.normalLift hι hιω (Submodule.Quotient.mk u) : V) = hJ.normalPart hι u := by
   simp [normalLift]
 
-/-- The normal lift is `g`-orthogonal to the image of `ι`: `τ (normalLift x) = 0`. -/
+/-- The normal lift is $`g`-orthogonal to the image of {lean}`ι`:
+$`\tau(\operatorname{normalLift}(x)) = 0`. -/
 @[simp]
 theorem projCoeff_normalLift (x : LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι)) :
     hJ.projCoeff hι (hJ.normalLift hι hιω x) = 0 := by
@@ -325,8 +347,8 @@ theorem apply_normalLift (x y : LinearMap.SymplecticNormal ω.toBilinForm (Linea
   rw [mk_normalLift, mk_normalLift] at h
   exact h.symm
 
-/-- The **normal class** `v ↦ [ν v]` in the symplectic normal space; on `W^ω` it is the quotient
-map (`TauCeti.SymplecticForm.Tames.normalClass_apply_of_mem`). -/
+/-- The *normal class* $`v \mapsto [\nu v]` in the symplectic normal space; on $`W^{\omega}` it is
+the quotient map ({forward}`TauCeti.SymplecticForm.Tames.normalClass_apply_of_mem`). -/
 def normalClass : V →ₗ[ℝ] LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι) :=
   Submodule.mkQ _ ∘ₗ
     (hJ.normalPart hι).codRestrict _ (hJ.normalPart_mem_orthogonalBilin hι hιω)
@@ -351,7 +373,8 @@ theorem normalClass_apply_of_mem {u : V}
   refine congrArg Submodule.Quotient.mk (Subtype.ext ?_)
   simp
 
-/-- The normal lift is a right inverse of the normal class: `normalClass (normalLift x) = x`. -/
+/-- The normal lift is a right inverse of the normal class:
+{lean}`hJ.normalClass hι hιω (hJ.normalLift hι hιω x) = x`. -/
 @[simp]
 theorem normalClass_normalLift
     (x : LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι)) :
@@ -377,10 +400,11 @@ variable {V' E' : Type*} [AddCommGroup V'] [Module ℝ V'] [AddCommGroup E'] [Mo
   [FiniteDimensional ℝ E] [FiniteDimensional ℝ E'] (hJ : ω.Tames J) (hJ' : ω'.Tames J')
   (hι : Injective ι) (hι' : Injective ι') (f : E ≃ₗ[ℝ] E') (c : ℝ)
 
-/-- The **Gram transport** `M : E → E'` of `f` with factor `c`: the unique linear map with
-`g'(ι' (f b), ι' (M a)) = c g(ι b, ι a)` for all `a` and `b`
-(`TauCeti.SymplecticForm.Tames.gramTransport_eq_iff`), where `g = ω(·, J ·)` and
-`g' = ω'(·, J' ·)`. It is `c` times the inverse of the adjoint of `f` for the Gram forms. -/
+/-- The *Gram transport* $`M : E \to E'` of {lean}`f` with factor {lean}`c`: the unique linear map
+with $`g'(\iota'(f(b)), \iota'(M(a))) = c \, g(\iota b, \iota a)` for all $`a` and $`b`
+({forward}`TauCeti.SymplecticForm.Tames.gramTransport_eq_iff`), where $`g = \omega(\cdot, J \cdot)`
+and $`g' = \omega'(\cdot, J' \cdot)`. It is {lean}`c` times the inverse of the adjoint of {lean}`f`
+for the Gram forms. -/
 def gramTransport : E →ₗ[ℝ] E' :=
   (hJ'.gramEquiv hι').symm.toLinearMap ∘ₗ (c • f.symm.toLinearMap.dualMap) ∘ₗ
     (hJ.gramEquiv hι).toLinearMap
@@ -410,21 +434,22 @@ variable (hιω : ∀ a b, ω (ι a) (ι b) = 0) (hιω' : ∀ a b, ω' (ι' a) 
   (S : LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι) →ₗ[ℝ]
     LinearMap.SymplecticNormal ω'.toBilinForm (LinearMap.range ι'))
 
-/-- The **isotropic extension** `A : V → V'` of a linear isomorphism `f : E ≃ E'` between the
-sources of two isotropic embeddings `ι`, `ι'` and of a linear map `S` of their symplectic normal
-spaces, with conformal factor `c`. With the splittings `V = W ⊕ J W ⊕ N` and
-`V' = W' ⊕ J' W' ⊕ N'` given by the tamed complex structures `J` and `J'`, where `N` and `N'` are
-the images of the normal parts `ν` and `ν'` (these are `(W ⊕ J W)^ω` and `(W' ⊕ J' W')^ω'` when
-`J` and `J'` are compatible with `ω` and `ω'`), it is `ι a ↦ ι' (f a)` on `W`,
-`J (ι a) ↦ J' (ι' (M a))` on `J W` for the Gram transport `M`, and `ν u ↦ ν' (S [u])` on the
-normal summand:
+/-- The *isotropic extension* $`A : V \to V'` of a linear isomorphism $`f : E \simeq E'` between the
+sources of two isotropic embeddings {lean}`ι`, {lean}`ι'` and of a linear map {lean}`S` of their
+symplectic normal spaces, with conformal factor {lean}`c`. With the splittings
+$`V = W \oplus J W \oplus N` and $`V' = W' \oplus J' W' \oplus N'` given by the tamed complex
+structures {lean}`J` and {lean}`J'`, where $`N` and $`N'` are the images of the normal parts $`\nu`
+and $`\nu'` (these are $`(W \oplus J W)^{\omega}` and $`(W' \oplus J' W')^{\omega'}` when {lean}`J`
+and {lean}`J'` are compatible with {lean}`ω` and {lean}`ω'`), it is $`\iota(a) \mapsto \iota'(f(a))`
+on $`W`, $`J(\iota(a)) \mapsto J'(\iota'(M(a)))` on $`J W` for the Gram transport $`M`, and
+$`\nu u \mapsto \nu' (S [u])` on the normal summand:
 
-`A v = ι' (f (τ v)) - J' (ι' (M (τ (J v)))) + ν' (S [ν v])`.
+$`A(v) = \iota'(f(\tau(v))) - J'(\iota'(M(\tau(J(v))))) + \nu'(S[\nu(v)])`.
 
-It induces `S` on symplectic normal spaces
-(`TauCeti.SymplecticForm.Tames.mk_isotropicExtension`). When `J` and `J'` are compatible with
-`ω` and `ω'`, it multiplies the symplectic forms by `c` when `S` does
-(`TauCeti.SymplecticForm.Compatible.apply_isotropicExtension`). -/
+It induces {lean}`S` on symplectic normal spaces
+({forward}`TauCeti.SymplecticForm.Tames.mk_isotropicExtension`). When {lean}`J` and {lean}`J'` are
+compatible with {lean}`ω` and {lean}`ω'`, it multiplies the symplectic forms by {lean}`c` when
+{lean}`S` does ({forward}`TauCeti.SymplecticForm.Compatible.apply_isotropicExtension`). -/
 def isotropicExtension : V →ₗ[ℝ] V' :=
   ι' ∘ₗ f.toLinearMap ∘ₗ hJ.projCoeff hι -
     J'.toLinearMap ∘ₗ ι' ∘ₗ gramTransport hJ hJ' hι hι' f c ∘ₗ hJ.projCoeff hι ∘ₗ J.toLinearMap +
@@ -437,13 +462,15 @@ theorem isotropicExtension_apply (v : V) :
         hJ'.normalLift hι' hιω' (S (hJ.normalClass hι hιω v)) :=
   (rfl)
 
-/-- The isotropic extension extends `f`: `A (ι a) = ι' (f a)`. -/
+/-- The isotropic extension extends {lean}`f`: $`A(\iota(a)) = \iota'(f(a))`. -/
 @[simp]
 theorem isotropicExtension_apply_self (a : E) :
     isotropicExtension hJ hJ' hι hι' f c hιω hιω' S (ι a) = ι' (f a) := by
   simp [isotropicExtension_apply, projCoeff_apply_J hJ hι hιω, normalClass_apply_self hJ hι hιω]
 
-/-- The isotropic extension sends `J (ι a)` to `J' (ι' (M a))`, for the Gram transport `M`. -/
+/-- The isotropic extension sends {lean}`J (ι a)` to $`J'(\iota'(M(a)))`, for the Gram transport
+$`M`.
+-/
 @[simp]
 theorem isotropicExtension_apply_J (a : E) :
     isotropicExtension hJ hJ' hι hι' f c hιω hιω' S (J (ι a)) =
@@ -451,7 +478,7 @@ theorem isotropicExtension_apply_J (a : E) :
   simp [isotropicExtension_apply, projCoeff_apply_J hJ hι hιω, normalClass_apply_J hJ hι hιω,
     J.apply_apply]
 
-/-- The isotropic extension sends the normal lift of `x` to the normal lift of `S x`. -/
+/-- The isotropic extension sends the normal lift of {lean}`x` to the normal lift of {lean}`S x`. -/
 @[simp]
 theorem isotropicExtension_normalLift
     (x : LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι)) :
@@ -461,8 +488,8 @@ theorem isotropicExtension_normalLift
     projCoeff_apply_J_of_mem hJ hι (hJ.normalLift hι hιω x).property, normalClass_normalLift]
   simp [projCoeff_normalLift hJ hι hιω]
 
-/-- The isotropic extension maps the `ω`-orthogonal `W^ω` of the image of `ι` into the
-`ω'`-orthogonal of the image of `ι'`. -/
+/-- The isotropic extension maps the {lean}`ω`-orthogonal $`W^{\omega}` of the image of {lean}`ι`
+into the {lean}`ω'`-orthogonal of the image of {lean}`ι'`. -/
 theorem isotropicExtension_mem_orthogonalBilin {u : V}
     (hu : u ∈ (LinearMap.range ι).orthogonalBilin ω.toBilinForm) :
     isotropicExtension hJ hJ' hι hι' f c hιω hιω' S u ∈
@@ -471,8 +498,8 @@ theorem isotropicExtension_mem_orthogonalBilin {u : V}
   exact add_mem (Submodule.mem_orthogonalBilin_range.2 fun e ↦ hιω' e _)
     (hJ'.normalLift hι' hιω' _).property
 
-/-- **The isotropic extension induces `S` on symplectic normal spaces**: for `u ∈ W^ω`, the class
-of `A u` in `W'^ω ⧸ W'` is `S [u]`. -/
+/-- *The isotropic extension induces {lean}`S` on symplectic normal spaces*: for
+$`u \in W^{\omega}`, the class of $`A u` in $`W'^{\omega} / W'` is $`S[u]`. -/
 theorem mk_isotropicExtension (u : (LinearMap.range ι).orthogonalBilin ω.toBilinForm) :
     (Submodule.Quotient.mk
         ⟨isotropicExtension hJ hJ' hι hι' f c hιω hιω' S u,
@@ -486,9 +513,9 @@ theorem mk_isotropicExtension (u : (LinearMap.range ι).orthogonalBilin ω.toBil
     normalClass_apply_of_mem hJ hι hιω u.property]
   simp
 
-/-- **The isotropic extension is a linear isomorphism** when `c ≠ 0` and `S` is bijective: it
-maps the three summands `W`, `J W` and the normal summand bijectively onto the corresponding
-summands of `V'`. -/
+/-- *The isotropic extension is a linear isomorphism* when $`c \ne 0` and {lean}`S` is bijective: it
+maps the three summands $`W`, $`J W` and the normal summand bijectively onto the corresponding
+summands of {lean}`V'`. -/
 theorem bijective_isotropicExtension (hc : c ≠ 0) (hSb : Bijective S) :
     Bijective (isotropicExtension hJ hJ' hι hι' f c hιω hιω' S) := by
   have hMi : Injective (gramTransport hJ hJ' hι hι' f c) := by
@@ -530,9 +557,10 @@ end Extension
 
 end Tames
 
-/-- The form `ω` on the splitting `V = W ⊕ J W ⊕ (W ⊕ J W)^ω`: for vectors `n`, `n₂` orthogonal
-to `W` and `J W`,
-`ω(ι a - J (ι b) + n, ι a₂ - J (ι b₂) + n₂) = g(ι a₂, ι b) - g(ι a, ι b₂) + ω(n, n₂)`. -/
+/-- The form {lean}`ω` on the splitting $`V = W \oplus J W \oplus (W \oplus J W)^{\omega}`: for
+vectors {lean}`n`, {lean}`n₂` orthogonal to $`W` and $`J W`,
+$`\omega(\iota(a) - J(\iota(b)) + n, \iota(a_2) - J(\iota(b_2)) + n_2) = g(\iota(a_2), \iota(b)) - g(\iota(a), \iota(b_2)) + \omega(n, n_2)`.
+-/
 private theorem apply_sub_add (hJ : ω.Invariant J) (hιω : ∀ a b, ω (ι a) (ι b) = 0)
     {a b a₂ b₂ : E} {n n₂ : V} (hn : ∀ e, ω (ι e) n = 0)
     (hJn : ∀ e, ω (J (ι e)) n = 0) (hn₂ : ∀ e, ω (ι e) n₂ = 0)
@@ -559,22 +587,22 @@ variable [FiniteDimensional ℝ E] (hJ : ω.Compatible J) (hι : Injective ι)
   (hιω : ∀ a b, ω (ι a) (ι b) = 0)
 include hJ hι hιω
 
-/-- For a compatible complex structure, the normal part is `ω`-orthogonal to `J W`. -/
+/-- For a compatible complex structure, the normal part is {lean}`ω`-orthogonal to $`J W`. -/
 theorem apply_J_normalPart_eq_zero (b : E) (v : V) :
     ω (J (ι b)) (hJ.tames.normalPart hι v) = 0 := by
   rw [hJ.invariant.apply_apply_eq_neg, ← hJ.tames.apply_projCoeff hι,
     Tames.projCoeff_normalPart hJ.tames hι hιω]
   simp
 
-/-- For a compatible complex structure, the normal lift is `ω`-orthogonal to `J W`. -/
+/-- For a compatible complex structure, the normal lift is {lean}`ω`-orthogonal to $`J W`. -/
 theorem apply_J_normalLift_eq_zero (b : E)
     (x : LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι)) :
     ω (J (ι b)) (hJ.tames.normalLift hι hιω x) = 0 := by
   induction x using Submodule.Quotient.induction_on with
   | H u => rw [Tames.coe_normalLift_mk, hJ.apply_J_normalPart_eq_zero hι hιω]
 
-/-- Every vector is `ι (τ v) - J (ι (τ (J v)))` plus its normal part, and the form `ω` pairs two
-vectors through these components. -/
+/-- Every vector is $`\iota(\tau(v)) - J(\iota(\tau(J(v))))` plus its normal part, and the form
+{lean}`ω` pairs two vectors through these components. -/
 private theorem apply_eq (u v : V) :
     ω u v = ω (ι (hJ.tames.projCoeff hι v)) (J (ι (hJ.tames.projCoeff hι (J u)))) -
       ω (ι (hJ.tames.projCoeff hι u)) (J (ι (hJ.tames.projCoeff hι (J v)))) +
@@ -598,8 +626,8 @@ variable {V' E' : Type*} [AddCommGroup V'] [Module ℝ V'] [AddCommGroup E'] [Mo
   {S : LinearMap.SymplecticNormal ω.toBilinForm (LinearMap.range ι) →ₗ[ℝ]
     LinearMap.SymplecticNormal ω'.toBilinForm (LinearMap.range ι')}
 
-/-- The form `ω'` on two values of the isotropic extension, computed through the splitting of `V'`
-along the image of `ι'`. -/
+/-- The form {lean}`ω'` on two values of the isotropic extension, computed through the splitting of
+{lean}`V'` along the image of {lean}`ι'`. -/
 private theorem apply_isotropicExtension_eq (u v : V) :
     ω' (Tames.isotropicExtension hJ.tames hJ'.tames hι hι' f c hιω hιω' S u)
         (Tames.isotropicExtension hJ.tames hJ'.tames hι hι' f c hιω hιω' S v) =
@@ -618,9 +646,9 @@ private theorem apply_isotropicExtension_eq (u v : V) :
     (Submodule.mem_orthogonalBilin_range.1 (hJ'.tames.normalLift hι' hιω' _).property)
     (fun e ↦ hJ'.apply_J_normalLift_eq_zero hι' hιω' e _)
 
-/-- **The isotropic extension is conformally symplectic.** If `S` multiplies the forms induced
-on the symplectic normal spaces by `c`, then so does the isotropic extension on `V`:
-`ω'(A u, A v) = c ω(u, v)`. -/
+/-- *The isotropic extension is conformally symplectic.* If {lean}`S` multiplies the forms induced
+on the symplectic normal spaces by {lean}`c`, then so does the isotropic extension on {lean}`V`:
+$`\omega'(A u, A v) = c \omega(u, v)`. -/
 theorem apply_isotropicExtension
     (hS : ∀ x y, ω'.isRefl.symplecticNormalForm _ (S x) (S y) =
       c * ω.isRefl.symplecticNormalForm _ x y) (u v : V) :

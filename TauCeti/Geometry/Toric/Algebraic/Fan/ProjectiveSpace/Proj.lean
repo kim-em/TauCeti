@@ -12,52 +12,58 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.ProjectiveSpace.Coordinates
 public import TauCeti.LinearAlgebra.SymmetricAlgebra.Grading
 public import TauCeti.RingTheory.GradedAlgebra.HomogeneousLocalization.Basic
 import TauCeti.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The toric scheme of the fan of projective space is `Proj`
+# The toric scheme of the fan of projective space is $`\operatorname{Proj}`
 
-Let `b` be an integral basis of the lattice `N`, indexed by `ι`, and let `X_j`, for `j : Option ι`,
-be the homogeneous coordinates of projective space `Proj ℂ[X_j]`, the projective spectrum of the
-symmetric algebra of `Option ι → ℂ`. The coordinate `X_j` corresponds to the ray generator of the
-fan of projective space indexed by `j`. This file identifies the toric scheme of that fan,
-`TauCeti.Toric.Fan.algebraicRealization`, with `Proj ℂ[X_j]` over `Spec ℂ`.
+Let $`b` be an integral basis of the lattice $`N`, indexed by $`\iota`, and let $`X_j`, for
+{forward_lean}`fun (j : Option ι) => j`, be the homogeneous coordinates of projective space
+$`\operatorname{Proj} \mathbb{C}[X_j]`, the projective spectrum of the symmetric algebra of
+{forward_lean}`Option ι → ℂ`. The coordinate $`X_j` corresponds to the ray generator of the fan of
+projective space indexed by $`j`. This file identifies the toric scheme of that fan,
+{name}`TauCeti.Toric.Fan.algebraicRealization`, with $`\operatorname{Proj} \mathbb{C}[X_j]` over
+$`\operatorname{Spec} \mathbb{C}`.
 
-On the affine chart of a cone contained in the maximal cone omitting the ray `k`, the ratio
-`X_j / X_k` is the monomial of the character `TauCeti.Toric.projectiveSpaceRatioCharacter`. These
-monomials are homogeneous coordinates normalized by `X_k = 1`, so they define a morphism from the
-chart to the standard open `D₊(X_k)` of `Proj`. Changing the normalizing coordinate rescales the
-homogeneous coordinates by a unit, so the morphism does not depend on `k`, and it is compatible
-with restriction to faces. The morphisms therefore glue to a morphism from the toric scheme.
+On the affine chart of a cone contained in the maximal cone omitting the ray $`k`, the ratio
+$`X_j / X_k` is the monomial of the character {name}`TauCeti.Toric.projectiveSpaceRatioCharacter`.
+These monomials are homogeneous coordinates normalized by $`X_k = 1`, so they define a morphism from
+the chart to the standard open $`D_+(X_k)` of $`\operatorname{Proj}`. Changing the normalizing
+coordinate rescales the homogeneous coordinates by a unit, so the morphism does not depend on $`k`,
+and it is compatible with restriction to faces. The morphisms therefore glue to a morphism from the
+toric scheme.
 
-On the maximal cone omitting `k`, the ratios `X_j / X_k`, for `j ≠ k`, freely generate the dual
-semigroup (`TauCeti.Toric.projectiveSpaceDualSemigroupEquiv`), so the coordinate ring of its chart
-is the degree-zero part of the localization of `ℂ[X_j]` away from `X_k`, and its chart maps
-isomorphically onto `D₊(X_k)`. Over `D₊(X_l)`, the chart of the maximal cone omitting `k` is the
-locus where `X_l / X_k` does not vanish, which is the chart of the common face of the two maximal
-cones. Hence the glued morphism is injective, so it is an open immersion, and it is surjective
-because the opens `D₊(X_k)` cover `Proj`.
+On the maximal cone omitting $`k`, the ratios $`X_j / X_k`, for $`j \ne k`, freely generate the dual
+semigroup ({name}`TauCeti.Toric.projectiveSpaceDualSemigroupEquiv`), so the coordinate ring of its
+chart is the degree-zero part of the localization of $`\mathbb{C}[X_j]` away from $`X_k`, and its
+chart maps isomorphically onto $`D_+(X_k)`. Over $`D_+(X_l)`, the chart of the maximal cone omitting
+$`k` is the locus where $`X_l / X_k` does not vanish, which is the chart of the common face of the
+two maximal cones. Hence the glued morphism is injective, so it is an open immersion, and it is
+surjective because the opens $`D_+(X_k)` cover $`\operatorname{Proj}`.
 
 ## Main declarations
 
-* `TauCeti.Toric.projectiveSpaceHomogeneousCoordinates`: the homogeneous coordinates on the chart
-  of a cone contained in the maximal cone omitting `k`, normalized by `X_k = 1`.
-* `TauCeti.Toric.projectiveSpaceAwayEquiv`: the ring of the standard chart `D₊(X_k)` is the
-  coordinate ring of the maximal cone omitting `k`.
-* `TauCeti.Toric.projectiveSpaceChartToProj`: the morphism from the chart of a cone to `Proj`,
-  independent of the normalizing coordinate by `TauCeti.Toric.projectiveSpaceChartToProj_eq`;
-  for a maximal cone it is an open immersion onto `D₊(X_k)`
-  (`TauCeti.Toric.opensRange_projectiveSpaceChartToProj`).
-* `TauCeti.Toric.Fan.projectiveSpaceToProj`: the morphism from the toric scheme of the fan of
-  projective space to `Proj ℂ[X_j]`, computed on charts by
-  `TauCeti.Toric.Fan.affineToricChartι_comp_projectiveSpaceToProj`, a morphism over `Spec ℂ`
-  (`TauCeti.Toric.Fan.isOver_projectiveSpaceToProj`).
-* `TauCeti.Toric.Fan.isIso_projectiveSpaceToProj`: this morphism is an isomorphism.
+* {forward}`TauCeti.Toric.projectiveSpaceHomogeneousCoordinates`: the homogeneous coordinates on the
+  chart of a cone contained in the maximal cone omitting $`k`, normalized by $`X_k = 1`.
+* {forward}`TauCeti.Toric.projectiveSpaceAwayEquiv`: the ring of the standard chart $`D_+(X_k)` is
+  the coordinate ring of the maximal cone omitting $`k`.
+* {forward}`TauCeti.Toric.projectiveSpaceChartToProj`: the morphism from the chart of a cone to
+  $`\operatorname{Proj}`, independent of the normalizing coordinate by
+  {forward}`TauCeti.Toric.projectiveSpaceChartToProj_eq`; for a maximal cone it is an open immersion
+  onto $`D_+(X_k)` ({forward}`TauCeti.Toric.opensRange_projectiveSpaceChartToProj`).
+* {forward}`TauCeti.Toric.Fan.projectiveSpaceToProj`: the morphism from the toric scheme of the fan
+  of projective space to $`\operatorname{Proj} \mathbb{C}[X_j]`, computed on charts by
+  {forward}`TauCeti.Toric.Fan.affineToricChartι_comp_projectiveSpaceToProj`, a morphism over
+  $`\operatorname{Spec} \mathbb{C}` ({forward}`TauCeti.Toric.Fan.isOver_projectiveSpaceToProj`).
+* {forward}`TauCeti.Toric.Fan.isIso_projectiveSpaceToProj`: this morphism is an isomorphism.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
-* R. Hartshorne, *Algebraic Geometry*, GTM 52, Springer, 1977, Proposition II.2.5.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
+* R. Hartshorne, _Algebraic Geometry_, GTM 52, Springer, 1977, Proposition II.2.5.
 -/
 
 public section
@@ -74,8 +80,8 @@ variable {N V ι : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   [Fintype ι] (b : Module.Basis ι ℤ N) {i : N →+ V} (hi : IsIntegralLattice i)
   {σ : PointedCone ℝ V}
 
-/-- The monomial of the homogeneous-coordinate ratio `X_j / X_k` on the affine chart of a cone
-contained in the maximal cone omitting the ray `k`. -/
+/-- The monomial of the homogeneous-coordinate ratio $`X_j / X_k` on the affine chart of a cone
+contained in the maximal cone omitting the ray {lean}`k`. -/
 noncomputable def projectiveSpaceRatioMonomial {k : Option ι}
     (hσ : σ ≤ projectiveSpaceCone b i {k}ᶜ) (j : Option ι) : affineCoordinateRing hi σ :=
   MonoidAlgebra.single (ofAdd ⟨projectiveSpaceRatioCharacter b j k,
@@ -84,7 +90,7 @@ noncomputable def projectiveSpaceRatioMonomial {k : Option ι}
 
 variable {b hi}
 
-/-- The ratio monomial `X_j / X_k` is the monomial of the ratio character. -/
+/-- The ratio monomial $`X_j / X_k` is the monomial of the ratio character. -/
 theorem projectiveSpaceRatioMonomial_def {k : Option ι}
     (hσ : σ ≤ projectiveSpaceCone b i {k}ᶜ) (j : Option ι) :
     projectiveSpaceRatioMonomial b hi hσ j =
@@ -93,17 +99,17 @@ theorem projectiveSpaceRatioMonomial_def {k : Option ι}
           (projectiveSpaceRatioCharacter_mem_dualSemigroup b hi j k (by simp))⟩) 1 :=
   (rfl)
 
-/-- Raising monomials to the `q`-th power sends the ratio `X_j / X_k` to its `q`-th power. This
-ring map is the coordinate-ring map of the toric power morphism on the chart
-(`TauCeti.Toric.Fan.affineToricChartι_comp_algebraicMap_nsmulHom`), so in homogeneous coordinates
-that morphism is `[X_j] ↦ [X_j ^ q]`. -/
+/-- Raising monomials to the {lean}`q`-th power sends the ratio $`X_j / X_k` to its {lean}`q`-th
+power. This ring map is the coordinate-ring map of the toric power morphism on the chart
+({name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.Power")}`TauCeti.Toric.Fan.affineToricChartι_comp_algebraicMap_nsmulHom`),
+so in homogeneous coordinates that morphism is $`[X_j] \mapsto [X_j^q]`. -/
 theorem mapDomainRingHom_powMonoidHom_projectiveSpaceRatioMonomial (q : ℕ) {k : Option ι}
     (hσ : σ ≤ projectiveSpaceCone b i {k}ᶜ) (j : Option ι) :
     MonoidAlgebra.mapDomainRingHom ℂ (powMonoidHom q) (projectiveSpaceRatioMonomial b hi hσ j) =
       projectiveSpaceRatioMonomial b hi hσ j ^ q := by
   simp [projectiveSpaceRatioMonomial_def, MonoidAlgebra.single_pow]
 
-/-- The ratio `X_k / X_k` is `1`. -/
+/-- The ratio $`X_k / X_k` is $`1`. -/
 @[simp]
 theorem projectiveSpaceRatioMonomial_self {k : Option ι}
     (hσ : σ ≤ projectiveSpaceCone b i {k}ᶜ) : projectiveSpaceRatioMonomial b hi hσ k = 1 := by
@@ -112,7 +118,7 @@ theorem projectiveSpaceRatioMonomial_self {k : Option ι}
   ext1
   simp
 
-/-- The ratio monomials multiply as the ratios do: `(X_k / X_l) (X_j / X_k) = X_j / X_l`. -/
+/-- The ratio monomials multiply as the ratios do: $`(X_k / X_l) (X_j / X_k) = X_j / X_l`. -/
 theorem projectiveSpaceRatioMonomial_mul {k l : Option ι}
     (hk : σ ≤ projectiveSpaceCone b i {k}ᶜ) (hl : σ ≤ projectiveSpaceCone b i {l}ᶜ)
     (j : Option ι) :
@@ -123,8 +129,8 @@ theorem projectiveSpaceRatioMonomial_mul {k l : Option ι}
   congr
   exact Subtype.ext ((add_comm _ _).trans (projectiveSpaceRatioCharacter_add b j k l))
 
-/-- On a cone contained in the maximal cones omitting `k` and `l`, the ratio `X_l / X_k` is a
-unit. -/
+/-- On a cone contained in the maximal cones omitting {lean}`k` and {lean}`l`, the ratio
+$`X_l / X_k` is a unit. -/
 theorem isUnit_projectiveSpaceRatioMonomial {k l : Option ι}
     (hk : σ ≤ projectiveSpaceCone b i {k}ᶜ) (hl : σ ≤ projectiveSpaceCone b i {l}ᶜ) :
     IsUnit (projectiveSpaceRatioMonomial b hi hk l) :=
@@ -154,9 +160,9 @@ variable {N V ι : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
 local notation "𝒜" => SymmetricAlgebra.homogeneousSubmodule ℂ (Option ι → ℂ)
 local notation "X" j => _root_.SymmetricAlgebra.ι ℂ (Option ι → ℂ) (Pi.single j 1)
 
-/-- The homogeneous coordinates on the affine chart of a cone contained in the maximal cone
-omitting the ray `k`, normalized by `X_k = 1`: the coordinate `X_j` is the monomial of the ratio
-`X_j / X_k`. -/
+/-- The homogeneous coordinates on the affine chart of a cone contained in the maximal cone omitting
+the ray {lean}`k`, normalized by $`X_k = 1`: the coordinate $`X_j` is the monomial of the ratio
+$`X_j / X_k`. -/
 noncomputable def projectiveSpaceHomogeneousCoordinates {k : Option ι}
     (hσ : σ ≤ projectiveSpaceCone b i {k}ᶜ) :
     _root_.SymmetricAlgebra ℂ (Option ι → ℂ) →ₐ[ℂ] affineCoordinateRing hi σ :=
@@ -165,7 +171,7 @@ noncomputable def projectiveSpaceHomogeneousCoordinates {k : Option ι}
 
 variable {b hi}
 
-/-- The homogeneous coordinate `X_j` is the monomial of the ratio `X_j / X_k`. -/
+/-- The homogeneous coordinate $`X_j` is the monomial of the ratio $`X_j / X_k`. -/
 @[simp]
 theorem projectiveSpaceHomogeneousCoordinates_coord [DecidableEq ι] {k : Option ι}
     (hσ : σ ≤ projectiveSpaceCone b i {k}ᶜ) (j : Option ι) :
@@ -174,7 +180,7 @@ theorem projectiveSpaceHomogeneousCoordinates_coord [DecidableEq ι] {k : Option
   rw [projectiveSpaceHomogeneousCoordinates, _root_.SymmetricAlgebra.lift_ι_apply,
     ← Pi.basisFun_apply ℂ, Module.Basis.constr_basis]
 
-/-- On a cone contained in the maximal cone omitting `l`, the homogeneous coordinate `X_l` is
+/-- On a cone contained in the maximal cone omitting {lean}`l`, the homogeneous coordinate $`X_l` is
 invertible. -/
 theorem isUnit_projectiveSpaceHomogeneousCoordinates_coord [DecidableEq ι] {k l : Option ι}
     (hk : σ ≤ projectiveSpaceCone b i {k}ᶜ) (hl : σ ≤ projectiveSpaceCone b i {l}ᶜ) :
@@ -182,8 +188,8 @@ theorem isUnit_projectiveSpaceHomogeneousCoordinates_coord [DecidableEq ι] {k l
   rw [projectiveSpaceHomogeneousCoordinates_coord]
   exact isUnit_projectiveSpaceRatioMonomial hk hl
 
-/-- Changing the normalizing coordinate from `X_k` to `X_l` multiplies the linear homogeneous
-coordinates by the ratio `X_k / X_l`. -/
+/-- Changing the normalizing coordinate from $`X_k` to $`X_l` multiplies the linear homogeneous
+coordinates by the ratio $`X_k / X_l`. -/
 theorem projectiveSpaceHomogeneousCoordinates_ι_eq_mul {k l : Option ι}
     (hk : σ ≤ projectiveSpaceCone b i {k}ᶜ) (hl : σ ≤ projectiveSpaceCone b i {l}ᶜ)
     (m : Option ι → ℂ) :
@@ -200,8 +206,8 @@ theorem projectiveSpaceHomogeneousCoordinates_ι_eq_mul {k l : Option ι}
       simp [projectiveSpaceRatioMonomial_mul hk hl]
   exact LinearMap.congr_fun h m
 
-/-- Changing the normalizing coordinate from `X_k` to `X_l` multiplies the homogeneous
-polynomials of degree `n` by the `n`-th power of the ratio `X_k / X_l`. -/
+/-- Changing the normalizing coordinate from $`X_k` to $`X_l` multiplies the homogeneous
+polynomials of degree {lean}`n` by the {lean}`n`-th power of the ratio $`X_k / X_l`. -/
 theorem projectiveSpaceHomogeneousCoordinates_eq_pow_mul {k l : Option ι}
     (hk : σ ≤ projectiveSpaceCone b i {k}ᶜ) (hl : σ ≤ projectiveSpaceCone b i {l}ᶜ) {n : ℕ}
     {a : _root_.SymmetricAlgebra ℂ (Option ι → ℂ)} (ha : a ∈ 𝒜 n) :
@@ -229,11 +235,11 @@ theorem faceAffineCoordinateRingMap_comp_projectiveSpaceHomogeneousCoordinates
 variable [DecidableEq ι] (b hi) (k : Option ι)
 
 omit [Fintype ι] in
-/-- The homogeneous coordinate `X_j` has degree one. -/
+/-- The homogeneous coordinate $`X_j` has degree one. -/
 private theorem coord_mem (j : Option ι) : (X j) ∈ 𝒜 1 :=
   SymmetricAlgebra.ι_mem_homogeneousSubmodule ℂ _ _
 
-/-- The fraction `X_j / X_k` in the ring of the standard chart `D₊(X_k)`. -/
+/-- The fraction $`X_j / X_k` in the ring of the standard chart $`D_+(X_k)`. -/
 private noncomputable def awayRatio (j : Option ι) : Away 𝒜 (X k) :=
   Away.mk 𝒜 (coord_mem k) 1 (X j) (by simp)
 
@@ -248,8 +254,8 @@ omit [Fintype ι] in
 private theorem awayRatio_self : awayRatio k k = 1 :=
   Away.mk_self _ _
 
-/-- The characters of the maximal cone omitting `k` act on the chart `D₊(X_k)`: a character with
-exponents `a_j` along the rays `j ≠ k` goes to `∏ (X_j / X_k) ^ a_j`. -/
+/-- The characters of the maximal cone omitting {lean}`k` act on the chart $`D_+(X_k)`: a character
+with exponents $`a_j` along the rays $`j \ne k` goes to $`\prod_j (X_j / X_k)^{a_j}`. -/
 private noncomputable def awayMonoidHom :
     Multiplicative (dualSemigroup hi (projectiveSpaceCone b i {k}ᶜ)) →* Away 𝒜 (X k) where
   toFun m := ∏ j, awayRatio k j.val ^ projectiveSpaceDualSemigroupEquiv b hi k (toAdd m) j
@@ -257,8 +263,8 @@ private noncomputable def awayMonoidHom :
   map_mul' m m' := by
     simp only [toAdd_mul, map_add, Pi.add_apply, pow_add, Finset.prod_mul_distrib]
 
-/-- The homomorphism from the coordinate ring of the maximal cone omitting `k` to the ring of the
-chart `D₊(X_k)`. -/
+/-- The homomorphism from the coordinate ring of the maximal cone omitting {lean}`k` to the ring of
+the chart $`D_+(X_k)`. -/
 private noncomputable def toAway :
     affineCoordinateRing hi (projectiveSpaceCone b i {k}ᶜ) →ₐ[ℂ] Away 𝒜 (X k) :=
   MonoidAlgebra.lift ℂ _ _ (awayMonoidHom b hi k)
@@ -287,8 +293,8 @@ private theorem toAway_projectiveSpaceRatioMonomial (j : Option ι) :
       Finset.prod_eq_single ⟨j, hj⟩ (fun l _ hl ↦ by simp [hl]) (by simp)]
     simp
 
-/-- The homomorphism from the ring of the chart `D₊(X_k)` to the coordinate ring of the maximal
-cone omitting `k`, given by the homogeneous coordinates with `X_k = 1`. -/
+/-- The homomorphism from the ring of the chart $`D_+(X_k)` to the coordinate ring of the maximal
+cone omitting {lean}`k`, given by the homogeneous coordinates with $`X_k = 1`. -/
 private noncomputable def ofAway :
     Away 𝒜 (X k) →ₐ[ℂ] affineCoordinateRing hi (projectiveSpaceCone b i {k}ᶜ) where
   __ := Away.lift 𝒜 (projectiveSpaceHomogeneousCoordinates b hi (le_refl _)).toRingHom
@@ -304,7 +310,7 @@ private theorem ofAway_mk {n : ℕ} {a : _root_.SymmetricAlgebra ℂ (Option ι 
       projectiveSpaceHomogeneousCoordinates b hi le_rfl a := by
   simp [ofAway]
 
-/-- A product of powers of the ratios `X_j / X_k` is the monomial of the corresponding sum of
+/-- A product of powers of the ratios $`X_j / X_k` is the monomial of the corresponding sum of
 ratio characters. -/
 private theorem prod_projectiveSpaceRatioMonomial_pow (a : {j : Option ι // j ≠ k} → ℕ) :
     ∏ j, projectiveSpaceRatioMonomial b hi le_rfl j.val ^ a j =
@@ -340,17 +346,17 @@ private theorem toAway_comp_ofAway : (toAway b hi k).comp (ofAway b hi k) = AlgH
         val_awayRatio]
   exact LinearMap.congr_fun h m
 
-/-- **The affine chart of the maximal cone omitting `k` is the standard chart `D₊(X_k)` of
-projective space**: the ring of `D₊(X_k)`, the degree-zero part of the localization of the
-homogeneous coordinate ring away from `X_k`, is the coordinate ring of the cone. A fraction
-`a / X_kⁿ` goes to the value of `a` at the homogeneous coordinates with `X_k = 1`. -/
+/-- *The affine chart of the maximal cone omitting {lean}`k` is the standard chart $`D_+(X_k)` of
+projective space*: the ring of $`D_+(X_k)`, the degree-zero part of the localization of the
+homogeneous coordinate ring away from $`X_k`, is the coordinate ring of the cone. A fraction
+$`a / X_k^n` goes to the value of $`a` at the homogeneous coordinates with $`X_k = 1`. -/
 noncomputable def projectiveSpaceAwayEquiv :
     Away 𝒜 (X k) ≃ₐ[ℂ] affineCoordinateRing hi (projectiveSpaceCone b i {k}ᶜ) :=
   AlgEquiv.ofAlgHom (ofAway b hi k) (toAway b hi k) (ofAway_comp_toAway b hi k)
     (toAway_comp_ofAway b hi k)
 
-/-- The isomorphism `projectiveSpaceAwayEquiv` sends `a / X_kⁿ` to the value of `a` at the
-homogeneous coordinates with `X_k = 1`. -/
+/-- The isomorphism {name}`projectiveSpaceAwayEquiv` sends $`a / X_k^n` to the value of {lean}`a` at
+the homogeneous coordinates with $`X_k = 1`. -/
 @[simp]
 theorem projectiveSpaceAwayEquiv_mk {n : ℕ} {a : _root_.SymmetricAlgebra ℂ (Option ι → ℂ)}
     (ha : a ∈ 𝒜 (n • 1)) :
@@ -359,16 +365,16 @@ theorem projectiveSpaceAwayEquiv_mk {n : ℕ} {a : _root_.SymmetricAlgebra ℂ (
       projectiveSpaceHomogeneousCoordinates b hi le_rfl a :=
   ofAway_mk b hi k ha
 
-/-- The isomorphism `projectiveSpaceAwayEquiv` is the homomorphism `Away.lift` induced by the
-homogeneous coordinates with `X_k = 1`. -/
+/-- The isomorphism {name}`projectiveSpaceAwayEquiv` is the homomorphism {name}`Away.lift` induced
+by the homogeneous coordinates with $`X_k = 1`. -/
 theorem projectiveSpaceAwayEquiv_toRingHom :
     (projectiveSpaceAwayEquiv b hi k).toAlgHom.toRingHom =
       Away.lift 𝒜 (projectiveSpaceHomogeneousCoordinates b hi le_rfl).toRingHom
         (isUnit_projectiveSpaceHomogeneousCoordinates_coord le_rfl le_rfl) :=
   (rfl)
 
-/-- The inverse of `projectiveSpaceAwayEquiv` sends the monomial of the ratio `X_j / X_k` to the
-fraction `X_j / X_k`. -/
+/-- The inverse of {name}`projectiveSpaceAwayEquiv` sends the monomial of the ratio $`X_j / X_k` to
+the fraction $`X_j / X_k`. -/
 @[simp]
 theorem projectiveSpaceAwayEquiv_symm_projectiveSpaceRatioMonomial (j : Option ι) :
     (projectiveSpaceAwayEquiv b hi k).symm (projectiveSpaceRatioMonomial b hi le_rfl j) =
@@ -378,7 +384,7 @@ theorem projectiveSpaceAwayEquiv_symm_projectiveSpaceRatioMonomial (j : Option �
 
 end HomogeneousCoordinates
 
-/-! ### The morphism to `Proj` -/
+/-! ### The morphism to {name}`Proj` -/
 
 section Scheme
 
@@ -390,9 +396,9 @@ local notation "𝒜" => SymmetricAlgebra.homogeneousSubmodule ℂ (Option ι �
 local notation "X" j => _root_.SymmetricAlgebra.ι ℂ (Option ι → ℂ) (Pi.single j 1)
 
 /-- The morphism from the affine toric scheme of a cone contained in the maximal cone omitting
-`k` to projective space `Proj ℂ[X_j]`: the point with the homogeneous coordinates of the chart,
-read on the standard chart `D₊(X_k)`. By `projectiveSpaceChartToProj_eq` it does not depend
-on `k`. -/
+{lean}`k` to projective space $`\operatorname{Proj} \mathbb{C}[X_j]`: the point with the homogeneous
+coordinates of the chart, read on the standard chart $`D_+(X_k)`. By
+{forward}`projectiveSpaceChartToProj_eq` it does not depend on {lean}`k`. -/
 noncomputable def projectiveSpaceChartToProj {k : Option ι}
     (hσ : σ ≤ projectiveSpaceCone b i {k}ᶜ) : affineToricScheme hi σ ⟶ Proj 𝒜 :=
   Spec.map (CommRingCat.ofHom
@@ -402,7 +408,8 @@ noncomputable def projectiveSpaceChartToProj {k : Option ι}
 
 variable {b hi}
 
-/-- The morphism `projectiveSpaceChartToProj` does not depend on the normalizing coordinate. -/
+/-- The morphism {name}`projectiveSpaceChartToProj` does not depend on the normalizing coordinate.
+-/
 theorem projectiveSpaceChartToProj_eq {k l : Option ι}
     (hk : σ ≤ projectiveSpaceCone b i {k}ᶜ) (hl : σ ≤ projectiveSpaceCone b i {l}ᶜ) :
     projectiveSpaceChartToProj b hi hk = projectiveSpaceChartToProj b hi hl := by
@@ -415,7 +422,7 @@ theorem projectiveSpaceChartToProj_eq {k l : Option ι}
     (fun n a ha ↦ by simpa using projectiveSpaceHomogeneousCoordinates_eq_pow_mul hk hl ha)
     (SymmetricAlgebra.ι_mem_homogeneousSubmodule ℂ _ _) _ _).symm
 
-/-- Restricting `projectiveSpaceChartToProj` to the chart of a face gives the morphism of the
+/-- Restricting {name}`projectiveSpaceChartToProj` to the chart of a face gives the morphism of the
 face. -/
 @[reassoc (attr := simp)]
 theorem faceAffineToricSchemeMap_comp_projectiveSpaceChartToProj {τ : PointedCone ℝ V}
@@ -429,35 +436,38 @@ theorem faceAffineToricSchemeMap_comp_projectiveSpaceChartToProj {τ : PointedCo
   exact congrArg AlgHom.toRingHom
     (faceAffineCoordinateRingMap_comp_projectiveSpaceHomogeneousCoordinates hτσ hσ)
 
-/-- On the chart of the maximal cone omitting `k`, the morphism to `Proj` is the spectrum of the
-isomorphism `projectiveSpaceAwayEquiv` followed by the standard chart `D₊(X_k)`. -/
+/-- On the chart of the maximal cone omitting {lean}`k`, the morphism to {name}`Proj` is the
+spectrum of the isomorphism {name}`projectiveSpaceAwayEquiv` followed by the standard chart
+$`D_+(X_k)`. -/
 theorem projectiveSpaceChartToProj_self (k : Option ι) :
     projectiveSpaceChartToProj b hi (le_refl (projectiveSpaceCone b i {k}ᶜ)) =
       Spec.map (CommRingCat.ofHom (projectiveSpaceAwayEquiv b hi k).toAlgHom.toRingHom) ≫
         Proj.awayι 𝒜 (X k) (SymmetricAlgebra.ι_mem_homogeneousSubmodule ℂ _ _) one_pos := by
   rw [projectiveSpaceChartToProj, projectiveSpaceAwayEquiv_toRingHom]
 
-/-- The chart-ring isomorphism `projectiveSpaceAwayEquiv` is an isomorphism in `CommRingCat`. -/
+/-- The chart-ring isomorphism {name}`projectiveSpaceAwayEquiv` is an isomorphism in
+{name}`CommRingCat`. -/
 private instance isIso_ofHom_projectiveSpaceAwayEquiv (k : Option ι) :
     IsIso (CommRingCat.ofHom (projectiveSpaceAwayEquiv b hi k).toAlgHom.toRingHom) :=
   (ConcreteCategory.isIso_iff_bijective _).2 (projectiveSpaceAwayEquiv b hi k).bijective
 
-/-- The affine chart of the maximal cone omitting `k` is an open subscheme of projective space. -/
+/-- The affine chart of the maximal cone omitting {lean}`k` is an open subscheme of projective
+space. -/
 instance isOpenImmersion_projectiveSpaceChartToProj (k : Option ι) :
     IsOpenImmersion (projectiveSpaceChartToProj b hi (le_refl (projectiveSpaceCone b i {k}ᶜ))) := by
   rw [projectiveSpaceChartToProj_self]
   infer_instance
 
-/-- The affine chart of the maximal cone omitting `k` is the standard open `D₊(X_k)` of projective
-space. -/
+/-- The affine chart of the maximal cone omitting {lean}`k` is the standard open $`D_+(X_k)` of
+projective space. -/
 theorem opensRange_projectiveSpaceChartToProj (k : Option ι) :
     (projectiveSpaceChartToProj b hi (le_refl (projectiveSpaceCone b i {k}ᶜ))).opensRange =
       Proj.basicOpen 𝒜 (X k) := by
   simp only [projectiveSpaceChartToProj_self, Scheme.Hom.opensRange_comp_of_isIso,
     Proj.opensRange_awayι]
 
-/-- In the chart of the maximal cone omitting `k`, the standard open `D₊(X_l)` of projective space
-is the locus where the ratio `X_l / X_k` does not vanish. -/
+/-- In the chart of the maximal cone omitting {lean}`k`, the standard open $`D_+(X_l)` of projective
+space is the locus where the ratio $`X_l / X_k` does not vanish. -/
 theorem projectiveSpaceChartToProj_preimage_basicOpen (k l : Option ι) :
     projectiveSpaceChartToProj b hi (le_refl (projectiveSpaceCone b i {k}ᶜ)) ⁻¹ᵁ
         Proj.basicOpen 𝒜 (X l) =
@@ -485,7 +495,8 @@ variable {N ι : Type} {V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ
 local notation "𝒜" => SymmetricAlgebra.homogeneousSubmodule ℂ (Option ι → ℂ)
 local notation "X" j => _root_.SymmetricAlgebra.ι ℂ (Option ι → ℂ) (Pi.single j 1)
 
-/-- The compatible morphisms from the affine charts of the fan of projective space to `Proj`. -/
+/-- The compatible morphisms from the affine charts of the fan of projective space to {name}`Proj`.
+-/
 private noncomputable def projCocone : Cocone (projectiveSpace b hi).affineToricDiagram where
   pt := Proj 𝒜
   ι :=
@@ -496,15 +507,16 @@ private noncomputable def projCocone : Cocone (projectiveSpace b hi).affineToric
           ((projectiveSpaceChartToProj_eq _ _).trans (Category.comp_id _).symm) }
 
 /-- The morphism from the toric scheme of the fan of projective space to projective space
-`Proj ℂ[X_j]`, given on the chart of each cone by its homogeneous coordinates. -/
+$`\operatorname{Proj} \mathbb{C}[X_j]`, given on the chart of each cone by its homogeneous
+coordinates. -/
 noncomputable def projectiveSpaceToProj :
     (projectiveSpace b hi).algebraicRealization ⟶ Proj 𝒜 :=
   (projectiveSpace b hi).isColimitAffineToricCocone.desc (projCocone b hi)
 
 variable {b hi}
 
-/-- On the chart of a cone contained in the maximal cone omitting `k`, the morphism to `Proj` is
-given by the homogeneous coordinates normalized by `X_k = 1`. -/
+/-- On the chart of a cone contained in the maximal cone omitting {lean}`k`, the morphism to
+{name}`Proj` is given by the homogeneous coordinates normalized by $`X_k = 1`. -/
 @[reassoc]
 theorem affineToricChartι_comp_projectiveSpaceToProj (σ : (projectiveSpace b hi).cones)
     {k : Option ι} (hσ : σ.val ≤ projectiveSpaceCone b i {k}ᶜ) :
@@ -514,8 +526,8 @@ theorem affineToricChartι_comp_projectiveSpaceToProj (σ : (projectiveSpace b h
   rw [affineToricCocone_ι_app] at h
   exact h.trans (projectiveSpaceChartToProj_eq _ _)
 
-/-- The morphism from the toric scheme of the fan of projective space to `Proj` is a morphism over
-`Spec ℂ`. -/
+/-- The morphism from the toric scheme of the fan of projective space to {name}`Proj` is a morphism
+over $`\operatorname{Spec} \mathbb{C}`. -/
 instance isOver_projectiveSpaceToProj :
     (projectiveSpaceToProj b hi).IsOver (Spec (.of ℂ)) where
   comp_over := by
@@ -542,9 +554,9 @@ private theorem exists_affineToricChartι_projectiveSpaceMaximalCone_apply_eq
   exact ⟨k, faceAffineToricSchemeMap _ hσk y, by
     rw [← Scheme.Hom.comp_apply, faceAffineToricSchemeMap_comp_affineToricChartι]⟩
 
-/-- A point of the chart of the maximal cone omitting `k` that lies over the standard open
-`D₊(X_l)` lies in the chart of the maximal cone omitting `l`: it lies in the chart of the
-common face, cut out by the ratio `X_l / X_k`. -/
+/-- A point of the chart of the maximal cone omitting {lean}`k` that lies over the standard open
+$`D_+(X_l)` lies in the chart of the maximal cone omitting {lean}`l`: it lies in the chart of the
+common face, cut out by the ratio $`X_l / X_k`. -/
 private theorem affineToricChartι_mem_range_of_mem_basicOpen {k : Option ι}
     (y : affineToricScheme hi (projectiveSpaceCone b i {k}ᶜ)) {l : Option ι}
     (hy : projectiveSpaceChartToProj b hi le_rfl y ∈ Proj.basicOpen 𝒜 (X l)) :
@@ -574,7 +586,8 @@ private theorem affineToricChartι_mem_range_of_mem_basicOpen {k : Option ι}
     faceAffineToricSchemeMap_comp_affineToricChartι (τ := ⟨_, hTmem⟩)
       (σ := projectiveSpaceMaximalCone b hi k)]
 
-/-- The morphism from the toric scheme of the fan of projective space to `Proj` is injective. -/
+/-- The morphism from the toric scheme of the fan of projective space to {name}`Proj` is injective.
+-/
 private theorem projectiveSpaceToProj_injective :
     Function.Injective (projectiveSpaceToProj b hi) := by
   intro x y hxy
@@ -594,8 +607,8 @@ private theorem projectiveSpaceToProj_injective :
   rw [← hz, (projectiveSpaceChartToProj b hi
     (le_refl (projectiveSpaceCone b i {l}ᶜ))).isOpenEmbedding.injective (h.trans hxy)]
 
-/-- The morphism from the toric scheme of the fan of projective space to `Proj` is surjective: the
-standard opens `D₊(X_k)` cover projective space. -/
+/-- The morphism from the toric scheme of the fan of projective space to {name}`Proj` is surjective:
+the standard opens $`D_+(X_k)` cover projective space. -/
 private theorem projectiveSpaceToProj_surjective :
     Function.Surjective (projectiveSpaceToProj b hi) := by
   intro p
@@ -608,7 +621,7 @@ private theorem projectiveSpaceToProj_surjective :
   exact ⟨(projectiveSpace b hi).affineToricChartι (projectiveSpaceMaximalCone b hi k) y, by
     rw [← Scheme.Hom.comp_apply, affineToricChartι_comp_projectiveSpaceToProj _ le_rfl]⟩
 
-/-- The morphism from the toric scheme of the fan of projective space to `Proj` is an open
+/-- The morphism from the toric scheme of the fan of projective space to {name}`Proj` is an open
 immersion: it is injective, and an open immersion on the chart of every maximal cone. -/
 instance isOpenImmersion_projectiveSpaceToProj : IsOpenImmersion (projectiveSpaceToProj b hi) :=
   .of_forall_source_exists _ projectiveSpaceToProj_injective fun x ↦ by
@@ -618,7 +631,8 @@ instance isOpenImmersion_projectiveSpaceToProj : IsOpenImmersion (projectiveSpac
     rw [affineToricChartι_comp_projectiveSpaceToProj _ le_rfl]
     infer_instance
 
-/-- **The toric scheme of the fan of projective space is projective space** `Proj ℂ[X_j]`. -/
+/-- *The toric scheme of the fan of projective space is projective space*
+$`\operatorname{Proj} \mathbb{C}[X_j]`. -/
 instance isIso_projectiveSpaceToProj : IsIso (projectiveSpaceToProj b hi) :=
   (isIso_iff_isOpenImmersion_and_surjective _).2
     ⟨inferInstance, ⟨projectiveSpaceToProj_surjective⟩⟩

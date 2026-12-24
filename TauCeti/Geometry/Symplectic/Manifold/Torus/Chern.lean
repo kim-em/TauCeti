@@ -12,49 +12,56 @@ import Mathlib.Topology.Homotopy.Lifting
 import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.ComplexTangentBundle
 import TauCeti.Topology.Homotopy.Cube.Basic
 import TauCeti.Topology.UnitInterval.PathConnected
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first Chern number of the standard symplectic torus vanishes on tori
 
-Let `T = ∀ i : ι ⊕ ι, AddCircle (p i)` be a torus with its standard symplectic form `ω_T`
-(`TauCeti.torusSymplecticForm`) and its standard almost complex structure `J_T`
-(`TauCeti.torusAlmostComplexStructure`), the descent of multiplication by `i` along the covering
-map `π : (ι → ℂ) → T`. This file proves that the first Chern number of `ω_T` vanishes on every map
-of the torus into `T` (`TauCeti.torusChernNumber_torusSymplecticForm_eq_zero`), as expected from
-the triviality of the tangent bundle of a torus.
+Let $`T = \prod_{i \in \iota \oplus \iota} \operatorname{AddCircle}(p(i))` be a torus with its
+standard symplectic form $`\omega_T` ({name}`TauCeti.torusSymplecticForm`) and its standard almost
+complex structure $`J_T` ({name}`TauCeti.torusAlmostComplexStructure`), the descent of
+multiplication by $`i` along the covering map $`\pi : (\iota \to \mathbb{C}) \to T`. This file
+proves that the first Chern number of $`\omega_T` vanishes on every map of the torus into $`T`
+({forward}`TauCeti.torusChernNumber_torusSymplecticForm_eq_zero`), as expected from the triviality
+of the tangent bundle of a torus.
 
-The tangent spaces of `T` are all the model space `ι ⊕ ι → ℝ`, and the differential of `π` is the
-same isomorphism `(ι → ℂ) ≃ (ι ⊕ ι → ℝ)` at every point (`TauCeti.mfderiv_complexPiTorusCover`),
-complex linear for `J_T`. So along a map `u` of the square into `T` this isomorphism is a complex
-frame of `(TT, J_T)` taking the same values on opposite edges. It is continuous into the tangent
-bundle because it is the differential of `π` along a lift of `u` to `ι → ℂ`, which exists since
-the square is simply connected. A frame over the square with no monodromy across its edges gives
-torus clutching number `0` (`TauCeti.torusClutchingNumber_eq_zero_of_frame`).
+The tangent spaces of $`T` are all the model space $`\iota \oplus \iota \to \mathbb{R}`, and the
+differential of $`\pi` is the same isomorphism
+$`(\iota \to \mathbb{C}) \simeq (\iota \oplus \iota \to \mathbb{R})` at every point
+({name}`TauCeti.mfderiv_complexPiTorusCover`), complex linear for $`J_T`. So along a map $`u` of the
+square into $`T` this isomorphism is a complex frame of $`(TT, J_T)` taking the same values on
+opposite edges. It is continuous into the tangent bundle because it is the differential of $`\pi`
+along a lift of $`u` to $`\iota \to \mathbb{C}`, which exists since the square is simply connected.
+A frame over the square with no monodromy across its edges gives torus clutching number $`0`
+({name}`TauCeti.torusClutchingNumber_eq_zero_of_frame`).
 
 Together with the nonvanishing of the symplectic area of the coordinate tori
-(`TauCeti.not_vanishesOnTori_torusSymplecticForm`), this says that the standard torus fails
-symplectic atoroidality through its area alone, not through its first Chern class.
+({name (scope := "TauCeti.Geometry.Symplectic.Manifold.Torus.Aspherical")}`TauCeti.not_vanishesOnTori_torusSymplecticForm`),
+this says that the standard torus fails symplectic atoroidality through its area alone, not through
+its first Chern class.
 
-For the identity of `T`, whose seamed paths are the free loops of `T`, the Chern transgression of
+For the identity of $`T`, whose seamed paths are the free loops of $`T`, the Chern transgression of
 every loop of free loops vanishes
-(`TauCeti.SmoothMappingTorus.chernTransgression_refl_torusSymplecticForm_eq_zero`): it is the first
-Chern number of `T` on the torus that the loop sweeps out
-(`TauCeti.SmoothMappingTorus.chernTransgression_refl_ofMul_mk`). In particular the Chern half
-`ψ_c(A)` of the index shift of the class `A` of the degree-one sweep of `T²` in `T² × S¹` is `0`,
-whereas it is `⟨c₁(TS²), [S²]⟩ = 2` for `S²`.
+({forward}`TauCeti.SmoothMappingTorus.chernTransgression_refl_torusSymplecticForm_eq_zero`): it is
+the first Chern number of $`T` on the torus that the loop sweeps out
+({name}`TauCeti.SmoothMappingTorus.chernTransgression_refl_ofMul_mk`). In particular the Chern half
+$`\psi_c(A)` of the index shift of the class $`A` of the degree-one sweep of $`T^2` in
+$`T^2 \times S^1` is $`0`, whereas it is $`\langle c_1(TS^2), [S^2] \rangle = 2` for $`S^2`.
 
 ## Main results
 
-* `TauCeti.torusChernNumber_torusSymplecticForm_eq_zero`: the first Chern number of the standard
-  symplectic torus vanishes on every map of the torus.
-* `TauCeti.SmoothMappingTorus.chernTransgression_refl_torusSymplecticForm_eq_zero`: the Chern
-  transgression of the identity of the torus vanishes.
+* {forward}`TauCeti.torusChernNumber_torusSymplecticForm_eq_zero`: the first Chern number of the
+  standard symplectic torus vanishes on every map of the torus.
+* {forward}`TauCeti.SmoothMappingTorus.chernTransgression_refl_torusSymplecticForm_eq_zero`: the
+  Chern transgression of the identity of the torus vanishes.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS (2012),
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS (2012),
   Appendix C.1 (the first Chern number of a bundle over a closed surface by clutching).
-* M. Hutchings and M. Sullivan, *The periodic Floer homology of a Dehn twist*, Algebraic &
+* M. Hutchings and M. Sullivan, _The periodic Floer homology of a Dehn twist_, Algebraic &
   Geometric Topology 5 (2005), 301–354, Section 2 (the vertical tangent bundle of a mapping torus).
 -/
 
@@ -69,10 +76,10 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] (p : ι ⊕ ι → ℝ) [∀ i, Fact (0 < p i)]
 
-/-- **The tangent bundle of the standard torus has torus clutching number `0`.** For the standard
-almost complex structure `J_T`, with model fibre `ι → ℂ`, the isomorphism `(ι → ℂ) ≃ T_x T` given
-by the differential of the covering map is a frame along every map `u` of the torus, without
-monodromy across the edges of the square. -/
+/-- *The tangent bundle of the standard torus has torus clutching number $`0`.* For the standard
+almost complex structure $`J_T`, with model fibre $`\iota \to \mathbb{C}`, the isomorphism
+$`(\iota \to \mathbb{C}) \simeq T_x T` given by the differential of the covering map is a frame
+along every map {lean}`u` of the torus, without monodromy across the edges of the square. -/
 private theorem torusClutchingNumber_torusAlmostComplexStructure_eq_zero
     (u : C(Fin 2 → unitInterval, ∀ i, AddCircle (p i))) (hR : ∀ t, u ![1, t] = u ![0, t])
     (hT : ∀ s, u ![s, 1] = u ![s, 0]) :
@@ -119,10 +126,11 @@ private theorem torusClutchingNumber_torusAlmostComplexStructure_eq_zero
     (((torusAlmostComplexStructure p).toContMDiff ⊤).continuous_complexFrame hχ hχJ)
     (fun t ↦ hframe _ _ (hR t)) fun s ↦ hframe _ _ (hT s)
 
-/-- **The first Chern number of the standard symplectic torus vanishes on tori.** For the standard
-symplectic form `ω_T` of `T = ∀ i : ι ⊕ ι, AddCircle (p i)`, the first Chern number
-`c₁(u^* TT)[T²]` is `0` on every map `u` of the square into `T` agreeing on opposite edges, and
-is `0` by convention on every other map of the square. -/
+/-- *The first Chern number of the standard symplectic torus vanishes on tori.* For the standard
+symplectic form $`\omega_T` of
+$`T = \prod_{i \in \iota \oplus \iota} \operatorname{AddCircle}(p(i))`, the first Chern number
+$`c_1(u^* TT)[T^2]` is $`0` on every map {lean}`u` of the square into $`T` agreeing on opposite
+edges, and is $`0` by convention on every other map of the square. -/
 theorem torusChernNumber_torusSymplecticForm_eq_zero
     (u : C(Fin 2 → unitInterval, ∀ i, AddCircle (p i))) :
     (isSymplectic_torusSymplecticForm p).isNondegenerate.torusChernNumber u = 0 := by
@@ -136,10 +144,11 @@ theorem torusChernNumber_torusSymplecticForm_eq_zero
 
 namespace SmoothMappingTorus
 
-/-- **The Chern transgression of the identity of the torus vanishes.** For the identity of the
-standard symplectic torus `T`, whose seamed paths are the free loops of `T`, the Chern
-transgression `π₁(𝓛T, γ) → ℤ` is zero at every free loop `γ`: on a loop of free loops it is the
-first Chern number of `T` on the torus it sweeps out, which vanishes. -/
+/-- *The Chern transgression of the identity of the torus vanishes.* For the identity of the
+standard symplectic torus $`T`, whose seamed paths are the free loops of $`T`, the Chern
+transgression $`\pi_1(\mathcal{L}T, \gamma) \to \mathbb{Z}` is zero at every free loop {lean}`γ`: on
+a loop of free loops it is the first Chern number of $`T` on the torus it sweeps out, which
+vanishes. -/
 theorem chernTransgression_refl_torusSymplecticForm_eq_zero (G : Type*) [NormedAddCommGroup G]
     [NormedSpace ℂ G] [FiniteDimensional ℂ G]
     [Fact (finrank ℝ (Fin (finrank ℝ (ι ⊕ ι → ℝ)) → ℝ) = 2 * finrank ℂ G)]

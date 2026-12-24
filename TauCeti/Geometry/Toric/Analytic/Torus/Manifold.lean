@@ -9,14 +9,19 @@ public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 public import TauCeti.Analysis.Calculus.ContDiffZPow
 public import TauCeti.Geometry.Toric.Analytic.Torus.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex manifold structure of the coordinate-free complex torus
 
-A free presentation `e : (N →+ ℤ) ≃+ (ι →₀ ℤ)` of the character lattice, with `ι` finite, embeds
-the complex torus `ComplexTorus N` openly into `ℂ^ι`, as the locus where every coordinate is
-nonzero.  Mathlib's singleton-chart construction therefore makes the torus a complex manifold
-modelled on `ℂ^ι`.
+A free presentation an additive equivalence $`e` from the additive homomorphisms from $`N` to
+$`\mathbb{Z}` to the finitely supported functions from $`\iota` to $`\mathbb{Z}` of the character
+lattice, with $`\iota` finite, embeds the complex torus
+{name (full := TauCeti.Toric.ComplexTorus)}`ComplexTorus` of $`N` openly into $`\mathbb{C}^{\iota}`,
+as the locus where every coordinate is nonzero. Mathlib's singleton-chart construction
+therefore makes the torus a complex manifold modelled on $`\mathbb{C}^{\iota}`.
 
 Although the chart names coordinates, the complex structure does not depend on the presentation:
 in the coordinates of two presentations, every torus map induced by a lattice map, and in
@@ -25,20 +30,22 @@ invertible.  Character evaluations are holomorphic for the same reason.
 
 ## Main declarations
 
-* `TauCeti.Toric.complexTorusChartedSpace`: the complex charted-space structure induced by a free
-  presentation of the character lattice.
-* `TauCeti.Toric.isManifold_complexTorusChartedSpace`: this charted space is a complex manifold.
-* `TauCeti.Toric.complexTorusAmbient_complexTorusMap`: in coordinates, a torus map induced by a
-  lattice map is a Laurent monomial map.
-* `TauCeti.Toric.contMDiff_complexTorusMap`: torus maps induced by lattice maps are holomorphic.
-* `TauCeti.Toric.contMDiff_id_complexTorusChartedSpace`: changing the presentation preserves the
-  complex structure.
-* `TauCeti.Toric.contMDiff_characterEvaluation`: character evaluations are holomorphic.
+* {forward}`TauCeti.Toric.complexTorusChartedSpace`: the complex charted-space structure induced by
+  a free presentation of the character lattice.
+* {forward}`TauCeti.Toric.isManifold_complexTorusChartedSpace`: this charted space is a complex
+  manifold.
+* {forward}`TauCeti.Toric.complexTorusAmbient_complexTorusMap`: in coordinates, a torus map induced
+  by a lattice map is a Laurent monomial map.
+* {forward}`TauCeti.Toric.contMDiff_complexTorusMap`: torus maps induced by lattice maps are
+  holomorphic.
+* {forward}`TauCeti.Toric.contMDiff_id_complexTorusChartedSpace`: changing the presentation
+  preserves the complex structure.
+* {forward}`TauCeti.Toric.contMDiff_characterEvaluation`: character evaluations are holomorphic.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.1 and §3.1.
-* W. Fulton, *Introduction to Toric Varieties*, §1.1 and §2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.1 and §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.1 and §2.1.
 -/
 
 public section
@@ -110,7 +117,7 @@ theorem contMDiff_prod_zpow_complexTorusAmbient (a : ι → ℤ) (n : ℕ∞ω) 
   exact hL.contMDiffOn.comp_contMDiff (contMDiff_complexTorusAmbient e n)
     fun x ↦ complexTorusAmbient_ne_zero e x
 
-/-- Evaluation of an integral character is a holomorphic map from the torus to `ℂˣ`. -/
+/-- Evaluation of an integral character is a holomorphic map from the torus to $`\mathbb{C}^x`. -/
 theorem contMDiff_characterEvaluation (m : IntegralCharacter N) (n : ℕ∞ω) :
     let _ := complexTorusChartedSpace e
     ContMDiff 𝓘(ℂ, ι → ℂ) 𝓘(ℂ, ℂ) n (characterEvaluation m) := by
@@ -121,8 +128,8 @@ theorem contMDiff_characterEvaluation (m : IntegralCharacter N) (n : ℕ∞ω) :
     Units.coe_prod]
   simp only [Units.val_zpow_eq_zpow_val, complexTorusAmbient_apply, complexTorusCoordinates_apply]
 
-/-- In the coordinates of two free presentations, the torus map induced by a lattice map `f` is
-the Laurent monomial map whose exponents are the coordinates of the pulled-back coordinate
+/-- In the coordinates of two free presentations, the torus map induced by a lattice map {lean}`f`
+is the Laurent monomial map whose exponents are the coordinates of the pulled-back coordinate
 characters. -/
 theorem complexTorusAmbient_complexTorusMap (f : N →+ N') (x : ComplexTorus N) (j : ι') :
     complexTorusAmbient e' (complexTorusMap f x) j =

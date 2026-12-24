@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Orbit
 public import TauCeti.Geometry.Toric.Analytic.Fan.Product.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of product toric realizations
@@ -17,15 +20,15 @@ distinguished points, and its torus orbit is the product of the factor orbits.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticProdHomeomorph_analyticDistinguishedPoint_prodCone`:
+* {forward}`TauCeti.Toric.Fan.analyticProdHomeomorph_analyticDistinguishedPoint_prodCone`:
   distinguished points of product cones are pairs of distinguished points.
-* `TauCeti.Toric.Fan.image_analyticProdHomeomorph_analyticConeOrbit_prodCone`: the orbit of a
-  product cone is the product of the factor orbits.
+* {forward}`TauCeti.Toric.Fan.image_analyticProdHomeomorph_analyticConeOrbit_prodCone`: the orbit of
+  a product cone is the product of the factor orbits.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1--3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1--3.2.
 -/
 
 public section
@@ -85,7 +88,7 @@ theorem preimage_analyticProdHomeomorph_prod_analyticConeOrbit (σ : Φ.cones) (
   ext x
   exact Φ.analyticProdHomeomorph_mem_prod_analyticConeOrbit_iff Ψ hΦ hΨ
 
-/-- **Orbits of a product.** The product homeomorphism carries the orbit of a product cone onto
+/-- *Orbits of a product.* The product homeomorphism carries the orbit of a product cone onto
 the product of the orbits of its factors. -/
 theorem image_analyticProdHomeomorph_analyticConeOrbit_prodCone (σ : Φ.cones) (τ : Ψ.cones) :
     Φ.analyticProdHomeomorph Ψ hΦ hΨ ''

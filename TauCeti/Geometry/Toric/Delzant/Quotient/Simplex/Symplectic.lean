@@ -12,46 +12,57 @@ public import TauCeti.Geometry.Symplectic.Manifold.SymplecticMap
 import TauCeti.Algebra.Group.Pi.Lemmas
 import TauCeti.Geometry.Manifold.MFDeriv.NormedSpace
 import TauCeti.Analysis.Normed.MulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Delzant quotient of the standard simplex is `(ℂPⁿ, 2π a ω_FS)`
+# The Delzant quotient of the standard simplex is $`(\mathbb{C}P^n, 2\pi a \omega_{FS})`
 
-Let `Δ_a ⊆ (ℝⁿ)*` be the standard simplex `{y | 0 ≤ y_k, ∑ k, y_k ≤ a}` of size `a > 0`, with
-Delzant quotient `M_Δ = Z / S¹` (`TauCeti.Toric.DelzantQuotient`): the level `Z` is the sphere
-`‖q‖² + ‖p‖² = 2a` of `ℂ^(Option (Fin n))` (`TauCeti.Toric.mem_delzantLevel_simplex_iff`) and the
-kernel torus is the diagonal circle. `TauCeti.Toric.DelzantQuotient.simplexHomeomorph` identifies
-`M_Δ` with the space of complex lines of `ℂⁿ⁺¹` as a topological space. This file identifies it with
-complex projective space `ℂPⁿ` (`TauCeti.ComplexProjectiveSpace n`), the quotient of the unit
-sphere `S²ⁿ⁺¹` by the circle, as a smooth manifold and as a symplectic manifold with its moment map.
+Let $`\Delta_a \subseteq (\mathbb{R}^n)^*` be the standard simplex
+$`\{y \mid 0 \le y_k, \sum_k y_k \le a\}` of size $`a > 0`, with Delzant quotient
+$`M_{\Delta} = Z / S^1` ({name}`TauCeti.Toric.DelzantQuotient`): the level $`Z` is the sphere
+$`\|q\|^2 + \|p\|^2 = 2a` of $`\mathbb{C}^{\operatorname{Option}(\operatorname{Fin}(n))}`
+({name}`TauCeti.Toric.mem_delzantLevel_simplex_iff`) and the kernel torus is the diagonal circle.
+{name}`TauCeti.Toric.DelzantQuotient.simplexHomeomorph` identifies $`M_{\Delta}` with the space of
+complex lines of $`\mathbb{C}^{n+1}` as a topological space. This file identifies it with complex
+projective space $`\mathbb{C}P^n` ({forward_lean}`TauCeti.ComplexProjectiveSpace n`), the quotient
+of the unit sphere $`S^{2n+1}` by the circle, as a smooth manifold and as a symplectic manifold with
+its moment map.
 
-* **The level.** Listing the complex coordinates `q_o + i p_o` of `ℂ^(Option (Fin n))` as
-  homogeneous coordinates of `ℂⁿ⁺¹`, with `none` first
-  (`TauCeti.Toric.simplexHomogeneousCoord`), and dividing by `√(2a)` identifies the level `Z` with
-  `S²ⁿ⁺¹` (`TauCeti.Toric.simplexLevelDiffeomorph`). These coordinates carry the standard symplectic
-  form `Σ dq_o ∧ dp_o` to `Im ⟪·, ·⟫_ℂ`
-  (`TauCeti.Toric.isSymplectomorphism_simplexHomogeneousCoord`).
-* **The quotient.** Two points of `Z` have the same class in `M_Δ` exactly when their images in
-  `S²ⁿ⁺¹` differ by a unit complex scalar
-  (`TauCeti.Toric.DelzantQuotient.mk_eq_mk_iff_complexProjectiveSpaceMk_eq`). As the projections
-  `Z → M_Δ` and `S²ⁿ⁺¹ → ℂPⁿ` are surjective submersions, the induced bijection
-  `[z] ↦ [z / √(2a)]` is a diffeomorphism `M_Δ ≃ ℂPⁿ`
-  (`TauCeti.Toric.DelzantQuotient.simplexDiffeomorph`).
-* **The symplectic form.** The Fubini–Study form `ω_FS` pulls back to `S²ⁿ⁺¹` as `1 / π` times the
-  restriction of `Im ⟪·, ·⟫_ℂ`, and the reduced form `ω_Δ` pulls back to `Z` as the restriction of
-  `Σ dq_o ∧ dp_o`. Rescaling by `1 / √(2a)` multiplies the latter by `1 / (2a)`, so
-  `simplexDiffeomorph` pulls `2π a ω_FS` back to `ω_Δ`
-  (`TauCeti.Toric.DelzantQuotient.mpullback_simplexDiffeomorph_smul_fubiniStudyForm`): it is a
-  symplectomorphism `(M_Δ, ω_Δ) ≃ (ℂPⁿ, 2π a ω_FS)`
-  (`TauCeti.Toric.DelzantQuotient.isSymplectomorphism_simplexDiffeomorph`).
-* **The moment map.** The reduced moment map of the residual torus sends the point of `ℂPⁿ` of a
-  unit vector `w` to `(a |w_(k + 1)|²)_k`
-  (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_simplexDiffeomorph_symm_mk_apply`).
+* *The level.* Listing the complex coordinates $`q_o + i p_o` of
+  $`\mathbb{C}^{\operatorname{Option}(\operatorname{Fin}(n))}` as homogeneous coordinates of
+  $`\mathbb{C}^{n+1}`, with {name}`none` first ({forward}`TauCeti.Toric.simplexHomogeneousCoord`),
+  and dividing by $`\sqrt{2a}` identifies the level $`Z` with $`S^{2n+1}`
+  ({forward}`TauCeti.Toric.simplexLevelDiffeomorph`). These coordinates carry the standard
+  symplectic form $`\Sigma dq_o \land dp_o` to
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`
+  ({forward}`TauCeti.Toric.isSymplectomorphism_simplexHomogeneousCoord`).
+* *The quotient.* Two points of $`Z` have the same class in $`M_{\Delta}` exactly when their images
+  in $`S^{2n+1}` differ by a unit complex scalar
+  ({forward}`TauCeti.Toric.DelzantQuotient.mk_eq_mk_iff_complexProjectiveSpaceMk_eq`). As the
+  projections $`Z \to M_{\Delta}` and $`S^{2n+1} \to \mathbb{C}P^n` are surjective submersions, the
+  induced bijection $`[z] \mapsto [z / \sqrt{2a}]` is a diffeomorphism
+  $`M_{\Delta} \simeq \mathbb{C}P^n` ({forward}`TauCeti.Toric.DelzantQuotient.simplexDiffeomorph`).
+* *The symplectic form.* The Fubini–Study form $`\omega_{FS}` pulls back to $`S^{2n+1}` as
+  $`1 / \pi` times the restriction of
+  $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}`, and the reduced form
+  $`\omega_{\Delta}` pulls back to $`Z` as the restriction of $`\Sigma dq_o \land dp_o`. Rescaling
+  by $`1 / \sqrt{2a}` multiplies the latter by $`1 / (2a)`, so
+  {forward (full := TauCeti.Toric.DelzantQuotient.simplexDiffeomorph)}`simplexDiffeomorph` pulls
+  $`2\pi a \omega_{FS}` back to $`\omega_{\Delta}`
+  ({forward}`TauCeti.Toric.DelzantQuotient.mpullback_simplexDiffeomorph_smul_fubiniStudyForm`): it
+  is a symplectomorphism $`(M_{\Delta}, \omega_{\Delta}) \simeq (\mathbb{C}P^n, 2\pi a \omega_{FS})`
+  ({forward}`TauCeti.Toric.DelzantQuotient.isSymplectomorphism_simplexDiffeomorph`).
+* *The moment map.* The reduced moment map of the residual torus sends the point of $`\mathbb{C}P^n`
+  of a unit vector $`w` to $`(a |w_{k + 1}|^2)_k`
+  ({forward}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_simplexDiffeomorph_symm_mk_apply`).
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
-  Springer, 2001, Sections 29.1–29.4 (Delzant's construction and the example of `ℂPⁿ`).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
+  Springer, 2001, Sections 29.1–29.4 (Delzant's construction and the example of $`\mathbb{C}P^n`).
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 -/
 
@@ -67,8 +78,10 @@ namespace TauCeti.Toric
 
 variable (n : ℕ) {a : ℝ}
 
-/-- The complex coordinates `q_o + i p_o` of `ℂ^(Option (Fin n))`, listed as the homogeneous
-coordinates of `ℂⁿ⁺¹`: the coordinate `none` comes first, and `some k` is in position `k + 1`. -/
+/-- The complex coordinates $`q_o + i p_o` of
+$`\mathbb{C}^{\operatorname{Option}(\operatorname{Fin}(n))}`, listed as the homogeneous coordinates
+of $`\mathbb{C}^{n+1}`: the coordinate {name}`none` comes first, and {forward_lean}`some k` is in
+position $`k + 1`. -/
 def simplexHomogeneousCoord :
     (EuclideanSpace ℝ (Option (Fin n)) × EuclideanSpace ℝ (Option (Fin n))) ≃L[ℝ]
       EuclideanSpace ℂ (Fin (n + 1)) :=
@@ -77,38 +90,40 @@ def simplexHomogeneousCoord :
 
 variable {n}
 
-/-- The homogeneous coordinate `k` of `(q, p)` is `q_o + i p_o` for the facet `o` listed in
-position `k`. -/
+/-- The homogeneous coordinate {lean}`k` of $`(q, p)` is $`q_o + i p_o` for the facet $`o` listed in
+position {lean}`k`. -/
 @[simp]
 theorem simplexHomogeneousCoord_apply
     (x : EuclideanSpace ℝ (Option (Fin n)) × EuclideanSpace ℝ (Option (Fin n))) (k : Fin (n + 1)) :
     simplexHomogeneousCoord n x k = x.1 (finSuccEquiv n k) + x.2 (finSuccEquiv n k) * I := by
   simp [simplexHomogeneousCoord]
 
-/-- The `q`-coordinate of the facet `o` of a point `z` of `ℂⁿ⁺¹` is the real part of its
-homogeneous coordinate in the position of `o`. -/
+/-- The $`q`-coordinate of the facet {lean}`o` of a point {lean}`z` of $`\mathbb{C}^{n+1}` is the
+real part of its homogeneous coordinate in the position of {lean}`o`. -/
 @[simp]
 theorem simplexHomogeneousCoord_symm_apply_fst (z : EuclideanSpace ℂ (Fin (n + 1)))
     (o : Option (Fin n)) :
     ((simplexHomogeneousCoord n).symm z).1 o = (z ((finSuccEquiv n).symm o)).re  := by
   simp [simplexHomogeneousCoord]
 
-/-- The `p`-coordinate of the facet `o` of a point `z` of `ℂⁿ⁺¹` is the imaginary part of its
-homogeneous coordinate in the position of `o`. -/
+/-- The $`p`-coordinate of the facet {lean}`o` of a point {lean}`z` of $`\mathbb{C}^{n+1}` is the
+imaginary part of its homogeneous coordinate in the position of {lean}`o`. -/
 @[simp]
 theorem simplexHomogeneousCoord_symm_apply_snd (z : EuclideanSpace ℂ (Fin (n + 1)))
     (o : Option (Fin n)) :
     ((simplexHomogeneousCoord n).symm z).2 o = (z ((finSuccEquiv n).symm o)).im  := by
   simp [simplexHomogeneousCoord]
 
-/-- The coordinates `simplexHomogeneousCoord` carry `‖q‖² + ‖p‖²` to the squared norm. -/
+/-- The coordinates {name}`simplexHomogeneousCoord` carry $`\|q\|^2 + \|p\|^2` to the squared norm.
+-/
 theorem norm_simplexHomogeneousCoord_sq
     (x : EuclideanSpace ℝ (Option (Fin n)) × EuclideanSpace ℝ (Option (Fin n))) :
     ‖simplexHomogeneousCoord n x‖ ^ 2 = ‖x.1‖ ^ 2 + ‖x.2‖ ^ 2 := by
   rw [← norm_complexEuclideanEquivRealProd_symm_sq]
   simp [simplexHomogeneousCoord]
 
-/-- On the level of the simplex of size `a`, the homogeneous coordinates have norm `√(2a)`. -/
+/-- On the level of the simplex of size {lean}`a`, the homogeneous coordinates have norm
+$`\sqrt{2a}`. -/
 theorem norm_simplexHomogeneousCoord_of_mem_delzantLevel
     {x : EuclideanSpace ℝ (Option (Fin n)) × EuclideanSpace ℝ (Option (Fin n))}
     (hx : x ∈ delzantLevel ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
@@ -117,8 +132,10 @@ theorem norm_simplexHomogeneousCoord_of_mem_delzantLevel
   rw [← mem_delzantLevel_simplex_iff.1 hx, ← norm_simplexHomogeneousCoord_sq,
     Real.sqrt_sq (norm_nonneg _)]
 
-/-- **The homogeneous coordinates are symplectic**: they carry the standard symplectic form
-`Σ dq_o ∧ dp_o` of `ℂ^(Option (Fin n))` to the symplectic form `Im ⟪·, ·⟫_ℂ` of `ℂⁿ⁺¹`. -/
+/-- *The homogeneous coordinates are symplectic*: they carry the standard symplectic form
+$`\Sigma dq_o \land dp_o` of $`\mathbb{C}^{\operatorname{Option}(\operatorname{Fin}(n))}` to the
+symplectic form $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of
+$`\mathbb{C}^{n+1}`. -/
 theorem isSymplectomorphism_simplexHomogeneousCoord :
     SymplecticForm.IsSymplectomorphism stdSymplecticForm
       (imInnerSymplecticForm (EuclideanSpace ℂ (Fin (n + 1))))
@@ -134,7 +151,7 @@ theorem isSymplectomorphism_simplexHomogeneousCoord :
   simp only [complexEuclideanEquivRealProd_symm_apply]
 
 variable (n) in
-/-- The homogeneous coordinates divided by `√(2a)`, as a real-linear map. -/
+/-- The homogeneous coordinates divided by $`\sqrt{2a}`, as a real-linear map. -/
 private def scaledHomogeneousCoord (a : ℝ) :
     (EuclideanSpace ℝ (Option (Fin n)) × EuclideanSpace ℝ (Option (Fin n))) →L[ℝ]
       EuclideanSpace ℂ (Fin (n + 1)) :=
@@ -142,14 +159,16 @@ private def scaledHomogeneousCoord (a : ℝ) :
     (EuclideanSpace ℝ (Option (Fin n)) × EuclideanSpace ℝ (Option (Fin n))) →L[ℝ]
       EuclideanSpace ℂ (Fin (n + 1)))
 
-/-- `scaledHomogeneousCoord` divides the homogeneous coordinates by `√(2a)`. -/
+/-- {name}`scaledHomogeneousCoord` divides the homogeneous coordinates by $`\sqrt{2a}`. -/
 private theorem scaledHomogeneousCoord_apply
     (x : EuclideanSpace ℝ (Option (Fin n)) × EuclideanSpace ℝ (Option (Fin n))) :
     scaledHomogeneousCoord n a x = (√(2 * a))⁻¹ • simplexHomogeneousCoord n x :=
   (rfl)
 
-/-- Pulled back along the homogeneous coordinates divided by `√(2a)`, the constant form
-`Im ⟪·, ·⟫_ℂ` of `ℂⁿ⁺¹` is `1 / (2a)` times the standard symplectic form of `ℂ^(Option (Fin n))`. -/
+/-- Pulled back along the homogeneous coordinates divided by $`\sqrt{2a}`, the constant form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` of $`\mathbb{C}^{n+1}` is $`1 / (2a)`
+times the standard symplectic form of $`\mathbb{C}^{\operatorname{Option}(\operatorname{Fin}(n))}`.
+-/
 private theorem mpullback_scaledHomogeneousCoord_imInnerSymplecticForm (ha : 0 < a) :
     SmoothForm.mpullback (scaledHomogeneousCoord n a)
         (scaledHomogeneousCoord n a).contDiff.contMDiff
@@ -171,8 +190,8 @@ private theorem mpullback_scaledHomogeneousCoord_imInnerSymplecticForm (ha : 0 <
     rw [h, ← mul_assoc, ← mul_inv, ← sq, Real.sq_sqrt (by positivity)]
   exact key v w
 
-/-- A point of the level of the simplex of size `a > 0`, rescaled by `1 / √(2a)`, is a unit vector
-in the homogeneous coordinates. -/
+/-- A point of the level of the simplex of size $`a > 0`, rescaled by $`1 / \sqrt{2a}`, is a unit
+vector in the homogeneous coordinates. -/
 private theorem smul_simplexHomogeneousCoord_mem_sphere (ha : 0 < a)
     (x : delzantLevel ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
       (simplexSupport a)) :
@@ -181,8 +200,9 @@ private theorem smul_simplexHomogeneousCoord_mem_sphere (ha : 0 < a)
   rw [mem_sphere_zero_iff_norm, norm_smul, norm_simplexHomogeneousCoord_of_mem_delzantLevel
     x.property, Real.norm_eq_abs, abs_inv, abs_of_pos hr, inv_mul_cancel₀ hr.ne']
 
-/-- A unit vector of `ℂⁿ⁺¹`, rescaled by `√(2a)` and read in the coordinates of
-`ℂ^(Option (Fin n))`, lies on the level of the simplex of size `a > 0`. -/
+/-- A unit vector of $`\mathbb{C}^{n+1}`, rescaled by $`\sqrt{2a}` and read in the coordinates of
+$`\mathbb{C}^{\operatorname{Option}(\operatorname{Fin}(n))}`, lies on the level of the simplex of
+size $`a > 0`. -/
 private theorem symm_simplexHomogeneousCoord_smul_mem_delzantLevel (ha : 0 < a)
     (w : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
     (simplexHomogeneousCoord n).symm (√(2 * a) • (w : EuclideanSpace ℂ (Fin (n + 1)))) ∈
@@ -234,10 +254,11 @@ private theorem contMDiff_sphereToSimplexLevel (ha : 0 < a) :
     (symm_simplexHomogeneousCoord_smul_mem_delzantLevel ha)
 
 variable (n) in
-/-- **The level of the simplex is a sphere.** For `a > 0`, the level of the simplex of size `a`,
-the sphere `‖q‖² + ‖p‖² = 2a` of `ℂ^(Option (Fin n))`, is diffeomorphic to the unit sphere
-`S²ⁿ⁺¹` of `ℂⁿ⁺¹` by `z ↦ z / √(2a)`, read in the homogeneous coordinates
-`simplexHomogeneousCoord`. -/
+/-- *The level of the simplex is a sphere.* For $`a > 0`, the level of the simplex of size
+{lean}`a`, the sphere $`\|q\|^2 + \|p\|^2 = 2a` of
+$`\mathbb{C}^{\operatorname{Option}(\operatorname{Fin}(n))}`, is diffeomorphic to the unit sphere
+$`S^{2n+1}` of $`\mathbb{C}^{n+1}` by $`z \mapsto z / \sqrt{2a}`, read in the homogeneous
+coordinates {name}`simplexHomogeneousCoord`. -/
 def simplexLevelDiffeomorph (ha : 0 < a) :
     letI := (isDelzant_simplex ha).delzantLevelChartedSpace (isIntegralLattice_intCast n)
     delzantLevel ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
@@ -255,7 +276,7 @@ def simplexLevelDiffeomorph (ha : 0 < a) :
     contMDiff_toFun := contMDiff_simplexLevelToSphere ha
     contMDiff_invFun := contMDiff_sphereToSimplexLevel ha }
 
-/-- `simplexLevelDiffeomorph` divides the homogeneous coordinates by `√(2a)`. -/
+/-- {name}`simplexLevelDiffeomorph` divides the homogeneous coordinates by $`\sqrt{2a}`. -/
 @[simp]
 theorem coe_simplexLevelDiffeomorph_apply (ha : 0 < a)
     (x : delzantLevel ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
@@ -265,7 +286,7 @@ theorem coe_simplexLevelDiffeomorph_apply (ha : 0 < a)
       (√(2 * a))⁻¹ • simplexHomogeneousCoord n x :=
   (rfl)
 
-/-- The inverse of `simplexLevelDiffeomorph` multiplies a unit vector by `√(2a)`. -/
+/-- The inverse of {name}`simplexLevelDiffeomorph` multiplies a unit vector by $`\sqrt{2a}`. -/
 @[simp]
 theorem coe_simplexLevelDiffeomorph_symm_apply (ha : 0 < a)
     (w : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
@@ -277,9 +298,9 @@ theorem coe_simplexLevelDiffeomorph_symm_apply (ha : 0 < a)
 
 namespace DelzantQuotient
 
-/-- **The fibres of the two quotient maps agree.** Two points of the level of the simplex have the
-same class in the Delzant quotient exactly when their images on the unit sphere `S²ⁿ⁺¹` have the
-same image in `ℂPⁿ`, that is, when they differ by a unit complex scalar. -/
+/-- *The fibres of the two quotient maps agree.* Two points of the level of the simplex have the
+same class in the Delzant quotient exactly when their images on the unit sphere $`S^{2n+1}` have the
+same image in $`\mathbb{C}P^n`, that is, when they differ by a unit complex scalar. -/
 theorem mk_eq_mk_iff_complexProjectiveSpaceMk_eq (ha : 0 < a)
     (x y : delzantLevel ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
       (simplexSupport a)) :
@@ -315,11 +336,12 @@ theorem mk_eq_mk_iff_complexProjectiveSpaceMk_eq (ha : 0 < a)
     exact ⟨c, (hcoord c).2 (congrArg Subtype.val hc)⟩
 
 variable (n) in
-/-- **The Delzant quotient of the standard simplex is `ℂPⁿ` as a smooth manifold.** For `a > 0`,
-the map `[z] ↦ [z / √(2a)]`, from the Delzant quotient of the simplex of size `a` in `ℝⁿ` to the
-complex projective space `ℂPⁿ`, the quotient of the unit sphere `S²ⁿ⁺¹` of `ℂⁿ⁺¹` by the circle,
-is a smooth diffeomorphism. The homogeneous coordinate `0` of `ℂPⁿ` corresponds to the facet
-`∑ k, y_k ≤ a` of the simplex, and the coordinate `k + 1` to the facet `0 ≤ y_k`. -/
+/-- *The Delzant quotient of the standard simplex is $`\mathbb{C}P^n` as a smooth manifold.* For
+$`a > 0`, the map $`[z] \mapsto [z / \sqrt{2a}]`, from the Delzant quotient of the simplex of size
+{lean}`a` in $`\mathbb{R}^n` to the complex projective space $`\mathbb{C}P^n`, the quotient of the
+unit sphere $`S^{2n+1}` of $`\mathbb{C}^{n+1}` by the circle, is a smooth diffeomorphism. The
+homogeneous coordinate $`0` of $`\mathbb{C}P^n` corresponds to the facet $`\sum_k y_k \le a` of the
+simplex, and the coordinate $`k + 1` to the facet $`0 \le y_k`. -/
 def simplexDiffeomorph (ha : 0 < a) :
     letI := (isDelzant_simplex ha).delzantQuotientChartedSpace (isIntegralLattice_intCast n)
     DelzantQuotient ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
@@ -356,8 +378,8 @@ def simplexDiffeomorph (ha : 0 < a) :
               (simplexLevelDiffeomorph n ha).symm.contMDiff using 1
           exact funext fun w ↦ ComplexProjectiveSpace.lift_mk _ _ _ w }
 
-/-- `simplexDiffeomorph` sends the class of a point `z` of the level to the point of `ℂPⁿ` of the
-unit vector `z / √(2a)`. -/
+/-- {name}`simplexDiffeomorph` sends the class of a point $`z` of the level to the point of
+$`\mathbb{C}P^n` of the unit vector $`z / \sqrt{2a}`. -/
 @[simp]
 theorem simplexDiffeomorph_mk (ha : 0 < a)
     (x : delzantLevel ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n))
@@ -368,8 +390,8 @@ theorem simplexDiffeomorph_mk (ha : 0 < a)
       ComplexProjectiveSpace.mk n (simplexLevelDiffeomorph n ha x) :=
   lift_mk _ _ x
 
-/-- The inverse of `simplexDiffeomorph` sends the point of `ℂPⁿ` of a unit vector `w` to the class
-of `√(2a) w`. -/
+/-- The inverse of {name}`simplexDiffeomorph` sends the point of $`\mathbb{C}P^n` of a unit vector
+{lean}`w` to the class of $`\sqrt{2a} w`. -/
 @[simp]
 theorem simplexDiffeomorph_symm_mk (ha : 0 < a)
     (w : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) :
@@ -379,9 +401,10 @@ theorem simplexDiffeomorph_symm_mk (ha : 0 < a)
       mk ((simplexLevelDiffeomorph n ha).symm w) :=
   ComplexProjectiveSpace.lift_mk _ _ _ w
 
-/-- **The Delzant quotient of the simplex of size `a` is `(ℂPⁿ, 2π a ω_FS)`.** The diffeomorphism
-`simplexDiffeomorph` pulls `2π a` times the Fubini–Study form `ω_FS` of `ℂPⁿ`
-(`TauCeti.ComplexProjectiveSpace.fubiniStudyForm`) back to the reduced symplectic form of the
+/-- *The Delzant quotient of the simplex of size {lean}`a` is
+$`(\mathbb{C}P^n, 2\pi a \omega_{FS})`.* The diffeomorphism {name}`simplexDiffeomorph` pulls
+$`2\pi a` times the Fubini–Study form $`\omega_{FS}` of $`\mathbb{C}P^n`
+({name}`TauCeti.ComplexProjectiveSpace.fubiniStudyForm`) back to the reduced symplectic form of the
 Delzant quotient. -/
 theorem mpullback_simplexDiffeomorph_smul_fubiniStudyForm (ha : 0 < a) :
     letI := (isDelzant_simplex ha).delzantQuotientChartedSpace (isIntegralLattice_intCast n)
@@ -427,8 +450,8 @@ theorem mpullback_simplexDiffeomorph_smul_fubiniStudyForm (ha : 0 < a) :
   convert one_smul ℝ _
   field_simp [ha.ne', Real.pi_ne_zero]
 
-/-- **The Delzant quotient of the simplex of size `a` is symplectomorphic to `(ℂPⁿ, 2π a ω_FS)`**,
-by `simplexDiffeomorph`. -/
+/-- *The Delzant quotient of the simplex of size {lean}`a` is symplectomorphic to
+$`(\mathbb{C}P^n, 2\pi a \omega_{FS})`*, by {name}`simplexDiffeomorph`. -/
 theorem isSymplectomorphism_simplexDiffeomorph (ha : 0 < a) :
     letI := (isDelzant_simplex ha).delzantQuotientChartedSpace (isIntegralLattice_intCast n)
     haveI := (isDelzant_simplex ha).isManifold_delzantQuotient (isIntegralLattice_intCast n)
@@ -440,9 +463,9 @@ theorem isSymplectomorphism_simplexDiffeomorph (ha : 0 < a) :
   SmoothTwoForm.isSymplectomorphism_iff_mpullback_eq.2
     (mpullback_simplexDiffeomorph_smul_fubiniStudyForm ha)
 
-/-- **The moment map of `ℂPⁿ`.** Under `simplexDiffeomorph`, the reduced moment map of the
-residual torus sends the point of `ℂPⁿ` of a unit vector `w` to the covector with coordinates
-`a |w_(k + 1)|²`. -/
+/-- *The moment map of $`\mathbb{C}P^n`.* Under {name}`simplexDiffeomorph`, the reduced moment map
+of the residual torus sends the point of $`\mathbb{C}P^n` of a unit vector {lean}`w` to the covector
+with coordinates $`a |w_{k + 1}|^2`. -/
 theorem reducedMomentMap_simplexDiffeomorph_symm_mk_apply (ha : 0 < a)
     (w : sphere (0 : EuclideanSpace ℂ (Fin (n + 1))) 1) (k : Fin n) :
     letI := (isDelzant_simplex ha).delzantQuotientChartedSpace (isIntegralLattice_intCast n)

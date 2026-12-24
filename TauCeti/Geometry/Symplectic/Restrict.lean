@@ -10,33 +10,39 @@ public import Mathlib.LinearAlgebra.Projection
 public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting a symplectic form to a subspace
 
-A symplectic form restricts to a subspace on which it stays nondegenerate. A subspace `L`
-complementary to its symplectic complement `L^ω` is automatically of that kind, as is `L^ω`, and
-then `ω` is the product of the two restrictions under the linear equivalence supplied by the
-splitting. A pair of vectors with nonzero symplectic pairing spans such a subspace.
+A symplectic form restricts to a subspace on which it stays nondegenerate. A subspace $`L`
+complementary to its symplectic complement $`L^{\omega}` is automatically of that kind, as is
+$`L^{\omega}`, and then $`\omega` is the product of the two restrictions under the linear
+equivalence supplied by the splitting. A pair of vectors with nonzero symplectic pairing spans such
+a subspace.
 
-A compatible pair `(ω, J)` restricts to a compatible pair on a `J`-invariant subspace, using
-`TauCeti.AlmostComplexStructure.restrict`.
+A compatible pair $`(\omega, J)` restricts to a compatible pair on a $`J`-invariant subspace, using
+{name}`TauCeti.AlmostComplexStructure.restrict`.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.restrict`: the restriction of `ω` to a subspace on which it stays
-  nondegenerate, again a symplectic form.
-* `TauCeti.SymplecticForm.nondegenerate_restrict_orthogonal_of_isCompl`: the splitting
-  `V = L ⊕ L^ω` already forces `ω` to restrict nondegenerately to `L^ω` (for `L` itself this is
-  Mathlib's `LinearMap.BilinForm.nondegenerate_restrict_of_disjoint_orthogonal`).
-* `TauCeti.SymplecticForm.disjoint_span_pair_orthogonal`: a pair with nonzero symplectic pairing
-  spans a subspace disjoint from its symplectic complement.
-* `TauCeti.SymplecticForm.isSymplectomorphism_prodEquivOfIsCompl`: the equivalence associated to
-  `V = L ⊕ L^ω` is a symplectomorphism from the product of the restricted forms to `ω`.
-* `TauCeti.SymplecticForm.restrict_mem_skewAdjointLieSubalgebra`: an element of `sp(V, ω)`
-  preserving such a subspace restricts to an element of the symplectic Lie algebra of the
-  restricted form.
-* `TauCeti.SymplecticForm.Compatible.restrict`: compatibility passes to these restrictions.
+* {forward}`TauCeti.SymplecticForm.restrict`: the restriction of $`\omega` to a subspace on which it
+  stays nondegenerate, again a symplectic form.
+* {forward}`TauCeti.SymplecticForm.nondegenerate_restrict_orthogonal_of_isCompl`: the splitting
+  $`V = L \oplus L^{\omega}` already forces $`\omega` to restrict nondegenerately to $`L^{\omega}`
+  (for $`L` itself this is Mathlib's
+  {name}`LinearMap.BilinForm.nondegenerate_restrict_of_disjoint_orthogonal`).
+* {forward}`TauCeti.SymplecticForm.disjoint_span_pair_orthogonal`: a pair with nonzero symplectic
+  pairing spans a subspace disjoint from its symplectic complement.
+* {forward}`TauCeti.SymplecticForm.isSymplectomorphism_prodEquivOfIsCompl`: the equivalence
+  associated to $`V = L \oplus L^{\omega}` is a symplectomorphism from the product of the restricted
+  forms to $`\omega`.
+* {forward}`TauCeti.SymplecticForm.restrict_mem_skewAdjointLieSubalgebra`: an element of
+  $`sp(V, \omega)` preserving such a subspace restricts to an element of the symplectic Lie algebra
+  of the restricted form.
+* {forward}`TauCeti.SymplecticForm.Compatible.restrict`: compatibility passes to these restrictions.
 -/
 
 public section
@@ -49,7 +55,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 /-- The restriction of a symplectic form to a subspace on which it remains nondegenerate.
 
-Nondegeneracy is genuinely a hypothesis: `ω` restricts to `0` on any isotropic subspace. -/
+Nondegeneracy is genuinely a hypothesis: {lean}`ω` restricts to $`0` on any isotropic subspace. -/
 @[expose] def restrict (ω : SymplecticForm V) (L : Submodule ℝ V)
     (h : (ω.toBilinForm.restrict L).Nondegenerate) : SymplecticForm L where
   toBilinForm := ω.toBilinForm.restrict L
@@ -67,8 +73,8 @@ lemma restrict_apply (ω : SymplecticForm V) (L : Submodule ℝ V)
     ω.restrict L h v w = ω (v : V) (w : V) :=
   rfl
 
-/-- The restriction of `A ∈ sp(V, ω)` to a subspace `L` that it preserves, and on which `ω` stays
-nondegenerate, lies in the symplectic Lie algebra of the restricted form. -/
+/-- The restriction of $`A \in sp(V, \omega)` to a subspace {lean}`L` that it preserves, and on
+which {lean}`ω` stays nondegenerate, lies in the symplectic Lie algebra of the restricted form. -/
 theorem restrict_mem_skewAdjointLieSubalgebra {ω : SymplecticForm V} {A : Module.End ℝ V}
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) {L : Submodule ℝ V}
     (hL : (ω.toBilinForm.restrict L).Nondegenerate) (hAL : Set.MapsTo A L L) :
@@ -79,9 +85,9 @@ theorem restrict_mem_skewAdjointLieSubalgebra {ω : SymplecticForm V} {A : Modul
     (LinearMap.mem_skewAdjointSubmodule A).1 hA u w
 
 /-- The symplectic complement of a subspace complementary to it also carries a nondegenerate
-restriction of `ω`: a vector of `L^ω` orthogonal to `L^ω` is orthogonal to `L` as well, hence to
-`L ⊔ L^ω = V`, and nondegeneracy of `ω` makes it zero. Unlike
-`LinearMap.BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal` this needs no
+restriction of {lean}`ω`: a vector of $`L^{\omega}` orthogonal to $`L^{\omega}` is orthogonal to
+{lean}`L` as well, hence to $`L \sqcup L^{\omega} = V`, and nondegeneracy of {lean}`ω` makes it
+zero. Unlike {name}`LinearMap.BilinForm.restrict_nondegenerate_iff_isCompl_orthogonal` this needs no
 finite-dimensionality. -/
 lemma nondegenerate_restrict_orthogonal_of_isCompl (ω : SymplecticForm V) {L : Submodule ℝ V}
     (hcompl : IsCompl L (ω.orthogonal L)) :
@@ -95,8 +101,9 @@ lemma nondegenerate_restrict_orthogonal_of_isCompl (ω : SymplecticForm V) {L : 
     have h₂ : ω v b = 0 := mem_orthogonal_iff'.1 hv' b hb
     simp [h₁, h₂]
 
-/-- Along the splitting `V = L ⊕ L^ω`, the symplectic form is the product of its restrictions to
-the two summands: the cross terms vanish by the very definition of the symplectic complement. -/
+/-- Along the splitting $`V = L \oplus L^{\omega}`, the symplectic form is the product of its
+restrictions to the two summands: the cross terms vanish by the very definition of the symplectic
+complement. -/
 lemma isSymplectomorphism_prodEquivOfIsCompl (ω : SymplecticForm V) {L : Submodule ℝ V}
     (hcompl : IsCompl L (ω.orthogonal L)) :
     IsSymplectomorphism
@@ -113,7 +120,7 @@ lemma isSymplectomorphism_prodEquivOfIsCompl (ω : SymplecticForm V) {L : Submod
   ring
 
 /-- A pair with nonzero symplectic pairing spans a symplectic plane: it is disjoint from its own
-symplectic complement, so `ω` restricts to it nondegenerately. -/
+symplectic complement, so {lean}`ω` restricts to it nondegenerately. -/
 lemma disjoint_span_pair_orthogonal (ω : SymplecticForm V) {x y : V} (h : ω x y ≠ 0) :
     Disjoint (Submodule.span ℝ ({x, y} : Set V))
       (ω.orthogonal (Submodule.span ℝ ({x, y} : Set V))) := by
@@ -126,8 +133,8 @@ lemma disjoint_span_pair_orthogonal (ω : SymplecticForm V) {x y : V} (h : ω x 
   have hb : b = 0 := by simpa [h] using mem_orthogonal_iff.1 hv' x hxmem
   simp [ha, hb]
 
-/-- A compatible pair `(ω, J)` restricts to a compatible pair on a `J`-invariant subspace on which
-`ω` stays nondegenerate. -/
+/-- A compatible pair $`(\omega, J)` restricts to a compatible pair on a {lean}`J`-invariant
+subspace on which {lean}`ω` stays nondegenerate. -/
 lemma Compatible.restrict {ω : SymplecticForm V} {J : AlmostComplexStructure V}
     (hJ : ω.Compatible J) (L : Submodule ℝ V) (h : (ω.toBilinForm.restrict L).Nondegenerate)
     (hL : ∀ x ∈ L, J x ∈ L) : (ω.restrict L h).Compatible (J.restrict L hL) :=

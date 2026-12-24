@@ -10,36 +10,43 @@ public import TauCeti.Geometry.Toric.Algebraic.BaseChange.FunctionField
 public import TauCeti.Geometry.Toric.Algebraic.BaseChange.InvariantDivisor
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.Weights
 import TauCeti.AlgebraicGeometry.StructureSheaf.Stalk.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Principal divisors of rational characters on toric schemes
 
-Let `Φ` be a nonempty finite fan in a lattice `N`, and let `X = X_{Φ,R}` be its toric scheme over
-a Noetherian domain `R`. Each integral character `m : N →+ ℤ` defines a nonzero rational function
-`χ^m` on `X` (`TauCeti.Toric.Fan.functionFieldCharacter`), regular and invertible on the dense
-torus, with order `m(v_ρ)` along the invariant prime divisor `D_ρ` of each ray `ρ`
-(`TauCeti.Toric.Fan.ord_functionFieldCharacter_rayGenericPoint`). Hence the principal Weil divisor
-of `χ^m` is the invariant divisor `∑_ρ m(v_ρ) D_ρ`
-(`TauCeti.Toric.Fan.principalDivisor_functionFieldCharacter`).
+Let $`\Phi` be a nonempty finite fan in a lattice $`N`, and let $`X = X_{\Phi,R}` be its toric
+scheme over a Noetherian domain $`R`. Each integral character $`m`, an additive group homomorphism
+from $`N` to $`\mathbb{Z}` defines a nonzero rational function $`\chi^m` on $`X`
+({name}`TauCeti.Toric.Fan.functionFieldCharacter`), regular and invertible on the dense torus, with
+order $`m(v_{\rho})` along the invariant prime divisor $`D_{\rho}` of each ray $`\rho`
+({forward}`TauCeti.Toric.Fan.ord_functionFieldCharacter_rayGenericPoint`). Hence the principal Weil
+divisor of $`\chi^m` is the invariant divisor $`\sum_{\rho} m(v_{\rho}) D_{\rho}`
+({forward}`TauCeti.Toric.Fan.principalDivisor_functionFieldCharacter`).
 
-When `R` is moreover integrally closed, a rational function regular and invertible on the dense
-torus is a unit of `R` times a character, so an invariant Weil divisor is principal on `X_{Φ,R}`
-exactly when its coefficients are those of the divisor of a character
-(`TauCeti.Toric.Fan.invariantWeilDivisor_mem_principalSubgroup_iff`).
+When $`R` is moreover integrally closed, a rational function regular and invertible on the dense
+torus is a unit of $`R` times a character, so an invariant Weil divisor is principal on
+$`X_{\Phi,R}` exactly when its coefficients are those of the divisor of a character
+({forward}`TauCeti.Toric.Fan.invariantWeilDivisor_mem_principalSubgroup_iff`).
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.ord_functionFieldCharacter_rayGenericPoint`: `ord_{D_ρ}(χ^m) = m(v_ρ)`.
-* `TauCeti.Toric.Fan.principalDivisor_functionFieldCharacter`: `div(χ^m) = ∑_ρ m(v_ρ) D_ρ`.
-* `TauCeti.Toric.Fan.principalDivisor_algebraMap_mul_functionFieldCharacter`: multiplying
-  `χ^m` by a unit of `R` leaves its principal divisor unchanged.
-* `TauCeti.Toric.Fan.invariantWeilDivisor_mem_principalSubgroup_iff`: an invariant Weil divisor is
-  principal on `X_{Φ,R}` exactly when its coefficient vector is `Φ.characterDivisor m`.
+* {forward}`TauCeti.Toric.Fan.ord_functionFieldCharacter_rayGenericPoint`:
+  $`\operatorname{ord}_{D_{\rho}}(\chi^m) = m(v_{\rho})`.
+* {forward}`TauCeti.Toric.Fan.principalDivisor_functionFieldCharacter`:
+  $`\operatorname{div}(\chi^m) = \sum_{\rho} m(v_{\rho}) D_{\rho}`.
+* {forward}`TauCeti.Toric.Fan.principalDivisor_algebraMap_mul_functionFieldCharacter`: multiplying
+  $`\chi^m` by a unit of $`R` leaves its principal divisor unchanged.
+* {forward}`TauCeti.Toric.Fan.invariantWeilDivisor_mem_principalSubgroup_iff`: an invariant Weil
+  divisor is principal on $`X_{\Phi,R}` exactly when its coefficient vector is the image of some
+  character $`m` under {name}`TauCeti.Toric.Fan.characterDivisor`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Proposition 4.1.2 and Theorem 4.1.3.
+* W. Fulton, _Introduction to Toric Varieties_, §3.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Proposition 4.1.2 and Theorem 4.1.3.
 -/
 
 public section
@@ -58,8 +65,8 @@ variable [IsDomain R] [IsNoetherianRing R]
 
 variable [Nonempty Φ.cones]
 
-/-- On the affine chart of `ρ`, the order of a rational character along `D_ρ` is the order of the
-corresponding monomial at the generic point of the orbit closure. -/
+/-- On the affine chart of {lean}`ρ`, the order of a rational character along $`D_{\rho}` is the
+order of the corresponding monomial at the generic point of the orbit closure. -/
 private theorem ord_functionFieldCharacter_rayGenericPoint_eq_ord_rayChartPoint (ρ : Φ.Ray)
     [IsLocallyNoetherian (affineChart R Φ.lattice ρ.toCone.val)]
     (a : dualSemigroup Φ.lattice ρ.toCone.val) :
@@ -73,8 +80,8 @@ private theorem ord_functionFieldCharacter_rayGenericPoint_eq_ord_rayChartPoint 
     ← (Φ.affineChartι R ρ.toCone).ord_functionFieldMap_of_isIso_stalkMap,
     functionFieldMap_affineChartι_functionFieldCharacter]
 
-/-- A character of a ray chart taking value `1` on the primitive generator of `ρ` has order `1`
-along the invariant prime divisor `D_ρ`. -/
+/-- A character of a ray chart taking value $`1` on the primitive generator of {lean}`ρ` has order
+$`1` along the invariant prime divisor $`D_{\rho}`. -/
 private theorem ord_functionFieldCharacter_rayGenericPoint_of_eq_one
     (ρ : Φ.Ray) (a : dualSemigroup Φ.lattice ρ.toCone.val)
     (ha : a.val (primitiveGenerator Φ.lattice (Φ.isToricCone ρ.toCone.property)
@@ -95,8 +102,8 @@ private theorem ord_functionFieldCharacter_rayGenericPoint_of_eq_one
   rw [rayChartPoint_asIdeal]
   exact rayChartIdeal_eq_span_singleton Φ.lattice hσ R hr a ha
 
-/-- A character vanishing on the primitive generator of `ρ` has order `0` along `D_ρ`, because it
-defines a unit on the affine chart of the ray `ρ`. -/
+/-- A character vanishing on the primitive generator of {lean}`ρ` has order $`0` along $`D_{\rho}`,
+because it defines a unit on the affine chart of the ray {lean}`ρ`. -/
 private theorem ord_functionFieldCharacter_rayGenericPoint_of_eq_zero
     (ρ : Φ.Ray) {u : N →+ ℤ} (hu : u ρ.primitiveGenerator = 0) :
     (Φ.finiteFanScheme R).ord (Φ.functionFieldCharacter R (ofAdd u))
@@ -121,8 +128,8 @@ private theorem ord_functionFieldCharacter_rayGenericPoint_of_eq_zero
     (Φ.functionFieldMap_affineChartι_functionFieldCharacter R σ uPos)
     ((Φ.rayGenericPoint_mem_range_affineChartι_iff R ρ σ).2 le_rfl)
 
-/-- **Order of a rational character along a boundary divisor.** The order of vanishing of `χ^m` at
-the generic point of `D_ρ` is `m(v_ρ)`. -/
+/-- *Order of a rational character along a boundary divisor.* The order of vanishing of $`\chi^m` at
+the generic point of $`D_{\rho}` is $`m(v_{\rho})`. -/
 @[simp]
 theorem ord_functionFieldCharacter_rayGenericPoint (ρ : Φ.Ray) (m : N →+ ℤ) :
     (Φ.finiteFanScheme R).ord (Φ.functionFieldCharacter R (ofAdd m)) (Φ.rayGenericPoint R ρ) =
@@ -154,8 +161,8 @@ theorem ord_functionFieldCharacter_rayGenericPoint (ρ : Φ.Ray) (m : N →+ ℤ
     Φ.ord_functionFieldCharacter_rayGenericPoint_of_eq_one R ρ a ha]
   simp [k]
 
-/-- **Divisor of a rational character.** The principal Weil divisor of `χ^m` on `X_{Φ,R}` is the
-invariant Weil divisor `∑_ρ m(v_ρ) D_ρ`. -/
+/-- *Divisor of a rational character.* The principal Weil divisor of $`\chi^m` on $`X_{\Phi,R}` is
+the invariant Weil divisor $`\sum_{\rho} m(v_{\rho}) D_{\rho}`. -/
 @[simp]
 theorem principalDivisor_functionFieldCharacter (m : N →+ ℤ) :
     (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).principalDivisor
@@ -182,8 +189,8 @@ theorem principalDivisor_algebraMap_mul_functionFieldCharacter (c : Rˣ) (m : N 
       Φ.invariantWeilDivisor R (Φ.characterDivisor m) := by
   simp
 
-/-- Over a Noetherian integrally closed domain, an invariant Weil divisor is principal on `X_{Φ,R}`
-exactly when its coefficients are those of the divisor of a character. -/
+/-- Over a Noetherian integrally closed domain, an invariant Weil divisor is principal on
+$`X_{\Phi,R}` exactly when its coefficients are those of the divisor of a character. -/
 theorem invariantWeilDivisor_mem_principalSubgroup_iff [IsIntegrallyClosed R] (a : Φ.Ray → ℤ) :
     Φ.invariantWeilDivisor R a ∈
         (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).principalSubgroup ↔

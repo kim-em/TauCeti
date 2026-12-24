@@ -10,11 +10,14 @@ public import TauCeti.Geometry.Symplectic.CompatibleMetric
 public import TauCeti.Geometry.Symplectic.Prod.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 public import TauCeti.Geometry.Symplectic.TameMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Metrics of direct sums of tame and compatible pairs
 
-`TauCeti.Geometry.Symplectic.Prod.Basic` records that direct sums preserve tameness and
+{module}`TauCeti.Geometry.Symplectic.Prod.Basic` records that direct sums preserve tameness and
 compatibility. This file records the matching normal forms: the symmetrized bilinear form of a
 direct sum is the sum of the factor symmetrized forms, the symmetric metric of a tame direct sum is
 the sum of the factor symmetric metrics, and the compatible metric of a compatible direct sum is the
@@ -27,24 +30,24 @@ either inner-product core.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.prod_symmetrizedBilinForm_apply`: the symmetrized bilinear form of a
-  direct sum is the sum of the factor symmetrized bilinear forms.
-* `TauCeti.SymplecticForm.Tames.prod_innerProductCore_inner`: the packaged tame inner product
-  of a direct sum evaluates as the sum of the two factor packaged tame inner products.
-* `TauCeti.SymplecticForm.Tames.prod_innerProductCore_inner_inl` and
-  `TauCeti.SymplecticForm.Tames.prod_innerProductCore_inner_inr`: the coordinate inclusions
+* {forward}`TauCeti.SymplecticForm.prod_symmetrizedBilinForm_apply`: the symmetrized bilinear form
+  of a direct sum is the sum of the factor symmetrized bilinear forms.
+* {forward}`TauCeti.SymplecticForm.Tames.prod_innerProductCore_inner`: the packaged tame inner
+  product of a direct sum evaluates as the sum of the two factor packaged tame inner products.
+* {forward}`TauCeti.SymplecticForm.Tames.prod_innerProductCore_inner_inl` and
+  {forward}`TauCeti.SymplecticForm.Tames.prod_innerProductCore_inner_inr`: the coordinate inclusions
   recover the factor tame metrics.
-* `TauCeti.SymplecticForm.Tames.prod_innerProductCore_inner_inl_inr`: the two coordinate
+* {forward}`TauCeti.SymplecticForm.Tames.prod_innerProductCore_inner_inl_inr`: the two coordinate
   summands are orthogonal for the direct-sum tame metric.
-* `TauCeti.SymplecticForm.Compatible.prod_innerProductCore_inner`: the analogous formula for
-  compatible metrics.
-* `TauCeti.SymplecticForm.prodL2` and `TauCeti.AlmostComplexStructure.prodL2`: the direct sums
-  on the Euclidean product `WithLp 2 (V × W)` of two inner product spaces.
-* `TauCeti.SymplecticForm.prodL2_apply_prodL2_eq_inner`: if the inner products of `V` and `W`
-  are the metrics `ω₁(·, J₁ ·)` and `ω₂(·, J₂ ·)`, the inner product of `WithLp 2 (V × W)` is
-  the metric of the direct sums.
+* {forward}`TauCeti.SymplecticForm.Compatible.prod_innerProductCore_inner`: the analogous formula
+  for compatible metrics.
+* {forward}`TauCeti.SymplecticForm.prodL2` and {forward}`TauCeti.AlmostComplexStructure.prodL2`: the
+  direct sums on the Euclidean product {forward_lean}`WithLp 2 (V × W)` of two inner product spaces.
+* {forward}`TauCeti.SymplecticForm.prodL2_apply_prodL2_eq_inner`: if the inner products of $`V` and
+  $`W` are the metrics $`\omega_1(\cdot, J_1 \cdot)` and $`\omega_2(\cdot, J_2 \cdot)`, the inner
+  product of {forward_lean}`WithLp 2 (V × W)` is the metric of the direct sums.
 
-The conventions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The conventions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Section 2.1: products of compatible triples carry the product metric.
 -/
 
@@ -62,9 +65,9 @@ variable {J₁ : AlmostComplexStructure V} {J₂ : AlmostComplexStructure W}
 /-- The symmetrized bilinear form of a direct sum is the direct sum of the factor symmetrized
 bilinear forms.
 
-Not a `simp` lemma: the `simp` lemma `symmetrizedBilinForm_apply` already rewrites the
-left-hand side, and the two rewrites reach sums grouped differently, so marking both would
-make the `simp` normal form depend on which lemma fires first. -/
+Not a {tactic}`simp` lemma: the {tactic}`simp` lemma {name}`symmetrizedBilinForm_apply` already
+rewrites the left-hand side, and the two rewrites reach sums grouped differently, so marking both
+would make the {tactic}`simp` normal form depend on which lemma fires first. -/
 lemma prod_symmetrizedBilinForm_apply (p q : V × W) :
     (ω₁.prod ω₂).symmetrizedBilinForm (J₁.prod J₂) p q =
       ω₁.symmetrizedBilinForm J₁ p.1 q.1 + ω₂.symmetrizedBilinForm J₂ p.2 q.2 := by
@@ -79,10 +82,10 @@ variable (h₁ : ω₁.Tames J₁) (h₂ : ω₂.Tames J₂)
 /-- The packaged tame inner product of a direct sum is the sum of the two packaged tame inner
 products.
 
-Not a `simp` lemma: the `simp` lemma `Tames.innerProductCore_inner` already rewrites the
-left-hand side, and the two rewrites reach sums grouped differently, so marking both would
-make the `simp` normal form depend on which lemma fires first. Use this as a named reduction
-to the factor metrics. -/
+Not a {tactic}`simp` lemma: the {tactic}`simp` lemma {name}`Tames.innerProductCore_inner` already
+rewrites the left-hand side, and the two rewrites reach sums grouped differently, so marking both
+would make the {tactic}`simp` normal form depend on which lemma fires first. Use this as a named
+reduction to the factor metrics. -/
 lemma prod_innerProductCore_inner (p q : V × W) :
     @inner ℝ (V × W) (prod_tames h₁ h₂).innerProductCore.toInner p q =
       @inner ℝ V h₁.innerProductCore.toInner p.1 q.1 +
@@ -132,9 +135,9 @@ variable (h₁ : ω₁.Compatible J₁) (h₂ : ω₂.Compatible J₂)
 /-- The packaged compatible inner product of a direct sum is the sum of the two factor packaged
 compatible inner products.
 
-Not a `simp` lemma: the `simp` lemma `Compatible.innerProductCore_inner` already rewrites the
-left-hand side, so this lemma would never fire from the default `simp` set. Use it as a named
-reduction to the factor metrics. -/
+Not a {tactic}`simp` lemma: the {tactic}`simp` lemma {name}`Compatible.innerProductCore_inner`
+already rewrites the left-hand side, so this lemma would never fire from the default {tactic}`simp`
+set. Use it as a named reduction to the factor metrics. -/
 lemma prod_innerProductCore_inner (p q : V × W) :
     @inner ℝ (V × W) (prod_compatible h₁ h₂).innerProductCore.toInner p q =
       @inner ℝ V h₁.innerProductCore.toInner p.1 q.1 +
@@ -184,8 +187,8 @@ section L2
 variable {V W : Type*} [NormedAddCommGroup V] [InnerProductSpace ℝ V] [NormedAddCommGroup W]
   [InnerProductSpace ℝ W]
 
-/-- The direct-sum almost complex structure `(v, w) ↦ (J₁ v, J₂ w)` on the Euclidean product
-`WithLp 2 (V × W)`. -/
+/-- The direct-sum almost complex structure $`(v, w) \mapsto (J_1 v, J_2 w)` on the Euclidean
+product {lean}`WithLp 2 (V × W)`. -/
 noncomputable def AlmostComplexStructure.prodL2 (J₁ : AlmostComplexStructure V)
     (J₂ : AlmostComplexStructure W) : AlmostComplexStructure (WithLp 2 (V × W)) :=
   (J₁.prod J₂).transport (WithLp.linearEquiv 2 ℝ (V × W)).symm
@@ -196,7 +199,8 @@ theorem AlmostComplexStructure.prodL2_apply (J₁ : AlmostComplexStructure V)
     J₁.prodL2 J₂ p = WithLp.toLp 2 (J₁ p.fst, J₂ p.snd) := by
   simp [AlmostComplexStructure.prodL2]
 
-/-- The direct-sum symplectic form `ω₁ ⊕ ω₂` on the Euclidean product `WithLp 2 (V × W)`. -/
+/-- The direct-sum symplectic form $`\omega_1 \oplus \omega_2` on the Euclidean product
+{lean}`WithLp 2 (V × W)`. -/
 noncomputable def SymplecticForm.prodL2 (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) :
     SymplecticForm (WithLp 2 (V × W)) :=
   (ω₁.prod ω₂).transport (WithLp.linearEquiv 2 ℝ (V × W)).symm
@@ -206,8 +210,9 @@ theorem SymplecticForm.prodL2_apply (ω₁ : SymplecticForm V) (ω₂ : Symplect
     (p q : WithLp 2 (V × W)) : ω₁.prodL2 ω₂ p q = ω₁ p.fst q.fst + ω₂ p.snd q.snd := by
   simp [SymplecticForm.prodL2]
 
-/-- If the inner products of `V` and `W` are the metrics `ω₁(·, J₁ ·)` and `ω₂(·, J₂ ·)`, the
-inner product of the Euclidean product `WithLp 2 (V × W)` is the metric of the direct sums. -/
+/-- If the inner products of {lean}`V` and {lean}`W` are the metrics $`\omega_1(\cdot, J_1 \cdot)`
+and $`\omega_2(\cdot, J_2 \cdot)`, the inner product of the Euclidean product
+{lean}`WithLp 2 (V × W)` is the metric of the direct sums. -/
 theorem SymplecticForm.prodL2_apply_prodL2_eq_inner {ω₁ : SymplecticForm V}
     {ω₂ : SymplecticForm W} {J₁ : AlmostComplexStructure V} {J₂ : AlmostComplexStructure W}
     (h₁ : ∀ v v', ω₁ v (J₁ v') = inner ℝ v v') (h₂ : ∀ w w', ω₂ w (J₂ w') = inner ℝ w w')

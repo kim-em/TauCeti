@@ -9,43 +9,48 @@ public import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 public import TauCeti.Geometry.Symplectic.SymplecticTransport
 import Mathlib.Tactic.FinCases
 import TauCeti.LinearAlgebra.BilinearForm.Isometry.WittExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Witt's extension theorem for symplectic vector spaces
 
-Let `(V, ω₁)` and `(W, ω₂)` be finite-dimensional real symplectic vector spaces of the same
-dimension, `S` a subspace of `V` and `f : S → W` an injective linear map preserving the
-restricted forms, `ω₂ (f x) (f y) = ω₁ x y`. **Witt's extension theorem** says that `f` is the
-restriction of a linear symplectomorphism `e : V ≃ₗ[ℝ] W`
-(`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`). The subspace `S` is arbitrary: it may
-be isotropic, symplectic, or degenerate, with no hypothesis on the rank of the restricted form. The
-case `S = 0` is the linear Darboux theorem, that any two symplectic vector spaces of the same
-dimension are symplectomorphic (`TauCeti.SymplecticForm.exists_isSymplectomorphism`).
+Let $`(V, \omega_1)` and $`(W, \omega_2)` be finite-dimensional real symplectic vector spaces of the
+same dimension, $`S` a subspace of $`V` and $`f : S \to W` an injective linear map preserving the
+restricted forms, $`\omega_2(f(x), f(y)) = \omega_1(x, y)`. *Witt's extension theorem* says that
+$`f` is the restriction of a linear symplectomorphism $`e` from $`V` to $`W` (an
+$`\mathbb{R}`-linear equivalence)
+({forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`). The subspace $`S` is
+arbitrary: it may be isotropic, symplectic, or degenerate, with no hypothesis on the rank of the
+restricted form. The case $`S = 0` is the linear Darboux theorem, that any two symplectic vector
+spaces of the same dimension are symplectomorphic
+({forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism`).
 
-This is the real case of `LinearMap.BilinForm.IsAlt.exists_isometryEquiv_extend`, Witt's extension
-theorem for nondegenerate alternating forms over an arbitrary field, from which the results here
-are derived.
+This is the real case of {name}`LinearMap.BilinForm.IsAlt.exists_isometryEquiv_extend`, Witt's
+extension theorem for nondegenerate alternating forms over an arbitrary field, from which the
+results here are derived.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`: an injective linear map from a
-  subspace preserving the forms extends to a symplectomorphism.
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism_extend_linearEquiv`: the same for a linear
-  isomorphism between two subspaces.
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism_extend_of_injective`: the same for a subspace
-  parametrized by an injective linear map.
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism_apply_eq`: a linear symplectomorphism matches
-  any two pairs `(q, p)` and `(q', p')` with `ω₁(q, p) = 1 = ω₂(q', p')`.
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism`: two symplectic vector spaces of the same
-  finite dimension are symplectomorphic.
-* `TauCeti.SymplecticForm.exists_isSymplectomorphism_map_eq`: a linear symplectomorphism carries
-  any Lagrangian subspace onto any other.
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend`: an injective linear map from
+  a subspace preserving the forms extends to a symplectomorphism.
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend_linearEquiv`: the same for a
+  linear isomorphism between two subspaces.
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend_of_injective`: the same for a
+  subspace parametrized by an injective linear map.
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_apply_eq`: a linear symplectomorphism
+  matches any two pairs $`(q, p)` and $`(q', p')` with $`\omega_1(q, p) = 1 = \omega_2(q', p')`.
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism`: two symplectic vector spaces of the
+  same finite dimension are symplectomorphic.
+* {forward}`TauCeti.SymplecticForm.exists_isSymplectomorphism_map_eq`: a linear symplectomorphism
+  carries any Lagrangian subspace onto any other.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
   Section 2.1 (linear symplectic geometry).
-* E. Artin, *Geometric Algebra*, Interscience, 1957, Chapter III, Theorem 3.9 (Witt's theorem).
+* E. Artin, _Geometric Algebra_, Interscience, 1957, Chapter III, Theorem 3.9 (Witt's theorem).
 -/
 
 public section
@@ -59,10 +64,11 @@ open Module
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module ℝ W]
 variable {ω₁ : SymplecticForm V} {ω₂ : SymplecticForm W}
 
-/-- **Witt's extension theorem** for symplectic vector spaces. Between two finite-dimensional
+/-- *Witt's extension theorem* for symplectic vector spaces. Between two finite-dimensional
 symplectic vector spaces of the same dimension, an injective linear map from an arbitrary subspace
-`S` preserving the restricted forms extends to a linear symplectomorphism. The subspace `S` need
-not be symplectic: the restricted form may be degenerate, with no hypothesis on its rank. -/
+{lean}`S` preserving the restricted forms extends to a linear symplectomorphism. The subspace
+{lean}`S` need not be symplectic: the restricted form may be degenerate, with no hypothesis on its
+rank. -/
 theorem exists_isSymplectomorphism_extend [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) (hdim : finrank ℝ V = finrank ℝ W)
     {S : Submodule ℝ V} (f : S →ₗ[ℝ] W) (hf : Function.Injective f)
@@ -73,9 +79,9 @@ theorem exists_isSymplectomorphism_extend [FiniteDimensional ℝ V] [FiniteDimen
   -- `simp` bridges the `IsometryEquiv` and `SymplecticForm` coercions and applies `map_app`.
   exact ⟨e.toLinearEquiv, isSymplectomorphism_iff.2 fun v w => by simp, hext⟩
 
-/-- **Witt's extension theorem**, for a linear isomorphism `f : S ≃ₗ[ℝ] T` between subspaces of two
-symplectic vector spaces of the same finite dimension: if `f` preserves the restricted forms, it
-is the restriction of a linear symplectomorphism. -/
+/-- *Witt's extension theorem*, for a linear isomorphism {lean}`f : S ≃ₗ[ℝ] T` between subspaces of
+two symplectic vector spaces of the same finite dimension: if {lean}`f` preserves the restricted
+forms, it is the restriction of a linear symplectomorphism. -/
 theorem exists_isSymplectomorphism_extend_linearEquiv [FiniteDimensional ℝ V]
     [FiniteDimensional ℝ W] (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W)
     (hdim : finrank ℝ V = finrank ℝ W) {S : Submodule ℝ V} {T : Submodule ℝ W} (f : S ≃ₗ[ℝ] T)
@@ -86,9 +92,9 @@ theorem exists_isSymplectomorphism_extend_linearEquiv [FiniteDimensional ℝ V]
     fun x y => by simpa using hω x y
   exact ⟨e, he, fun x => by simpa using hext x⟩
 
-/-- **Witt's extension theorem**, for a subspace given as the image of an injective linear map
-`g : X → V`: if `f : X → W` is injective and `ω₂(f x, f y) = ω₁(g x, g y)`, then some linear
-symplectomorphism `e` satisfies `e ∘ g = f`. -/
+/-- *Witt's extension theorem*, for a subspace given as the image of an injective linear map
+$`g : X \to V`: if $`f : X \to W` is injective and $`\omega_2(f x, f y) = \omega_1(g x, g y)`, then
+some linear symplectomorphism $`e` satisfies $`e \circ g = f`. -/
 theorem exists_isSymplectomorphism_extend_of_injective [FiniteDimensional ℝ V]
     [FiniteDimensional ℝ W] (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W)
     (hdim : finrank ℝ V = finrank ℝ W) {X : Type*} [AddCommGroup X] [Module ℝ X]
@@ -103,9 +109,10 @@ theorem exists_isSymplectomorphism_extend_of_injective [FiniteDimensional ℝ V]
       simpa [φ] using hω x y
   exact ⟨e, he, fun x => by simpa [φ] using hext (φ x)⟩
 
-/-- If `ω₁(q, p) = 1` and `ω₂(q', p') = 1` in two symplectic vector spaces of the same finite
-dimension, some linear symplectomorphism sends `q` to `q'` and `p` to `p'`. This is Witt's
-extension theorem for the map `span {q, p} ≃ span {q', p'}` matching the two pairs. -/
+/-- If $`\omega_1(q, p) = 1` and $`\omega_2(q', p') = 1` in two symplectic vector spaces of the same
+finite dimension, some linear symplectomorphism sends {lean}`q` to {lean}`q'` and {lean}`p` to
+{lean}`p'`. This is Witt's extension theorem for the map
+{lean}`Submodule.span ℝ {q, p} ≃ₗ[ℝ] Submodule.span ℝ {q', p'}` matching the two pairs. -/
 theorem exists_isSymplectomorphism_apply_eq [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (hdim : finrank ℝ V = finrank ℝ W) {q p : V} {q' p' : W} (h : ω₁ q p = 1)
     (h' : ω₂ q' p' = 1) :
@@ -127,7 +134,7 @@ theorem exists_isSymplectomorphism_apply_eq [FiniteDimensional ℝ V] [FiniteDim
     fun x y ↦ LinearMap.congr_fun₂ hω x y
   exact ⟨e, he, by simpa [hb, hf] using hext (b 0), by simpa [hb, hf] using hext (b 1)⟩
 
-/-- **Linear Darboux theorem.** Two symplectic vector spaces of the same finite dimension are
+/-- *Linear Darboux theorem.* Two symplectic vector spaces of the same finite dimension are
 linearly symplectomorphic. -/
 theorem exists_isSymplectomorphism [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) (hdim : finrank ℝ V = finrank ℝ W) :
@@ -138,10 +145,10 @@ theorem exists_isSymplectomorphism [FiniteDimensional ℝ V] [FiniteDimensional 
       simp
   exact ⟨e, he⟩
 
-/-- **Lagrangian subspaces are linearly symplectomorphic.** For Lagrangian subspaces `L ⊆ V` and
-`L' ⊆ W` of symplectic vector spaces of the same finite dimension, some linear symplectomorphism
-`V ≃ W` carries `L` onto `L'`: any linear isomorphism `L ≃ L'` preserves the forms, which vanish on
-both, and so extends by Witt's theorem. -/
+/-- *Lagrangian subspaces are linearly symplectomorphic.* For Lagrangian subspaces $`L \subseteq V`
+and $`L' \subseteq W` of symplectic vector spaces of the same finite dimension, some linear
+symplectomorphism $`V \simeq W` carries {lean}`L` onto {lean}`L'`: any linear isomorphism
+$`L \simeq L'` preserves the forms, which vanish on both, and so extends by Witt's theorem. -/
 theorem exists_isSymplectomorphism_map_eq [FiniteDimensional ℝ V] [FiniteDimensional ℝ W]
     (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W) (hdim : finrank ℝ V = finrank ℝ W)
     {L : Submodule ℝ V} {L' : Submodule ℝ W} (hL : ω₁.IsLagrangian L)

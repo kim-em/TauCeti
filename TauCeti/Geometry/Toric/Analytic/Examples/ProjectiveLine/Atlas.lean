@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Examples.ProjectiveLine.Basic
 public import TauCeti.Geometry.Toric.Analytic.Examples.AffineRay
 
+set_option doc.verso true
+
 /-!
 # The two affine coordinates of the toric projective line
 
@@ -17,12 +19,12 @@ zero-cone chart the positive and negative coordinates are units and multiply to 
 the chart transition is inversion, the usual transition for the projective line.
 
 The negative-ray coordinate construction follows the positive-ray construction in
-`TauCeti.Geometry.Toric.Analytic.Examples.AffineRay`.
+{module}`TauCeti.Geometry.Toric.Analytic.Examples.AffineRay`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -143,7 +145,8 @@ private theorem negativeRayModelEquiv_coneChartAmbient
       coneChartEquiv_fst_apply (isIntegralLattice_intCast 1)
         isRegularCone_negativeRayCone.toIsToricCone negativeRayBasis_extends x default
 
-/-- The negative-ray chart is biholomorphic to `ℂ` in its negative-character coordinate. -/
+/-- The negative-ray chart is biholomorphic to $`\mathbb{C}` in its negative-character coordinate.
+-/
 noncomputable def negativeRayPointDiffeomorph (n : ℕ∞ω) :
     let _ := affinePointTopology g
     let _ := negativeRayChartedSpace g

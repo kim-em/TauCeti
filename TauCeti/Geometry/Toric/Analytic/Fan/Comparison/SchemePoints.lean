@@ -11,45 +11,50 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.TorusAction
 public import TauCeti.Geometry.Toric.Analytic.Fan.ProjectiveSpace.Compact
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Charts
 public import TauCeti.Topology.Algebra.PointTopology.Scheme.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toric complex points and the chart topology of scheme points
 
-The complex points of the toric scheme `X_Φ` of a finite fan carry two topologies glued from
-affine charts. The toric one, on `TauCeti.Toric.Fan.AlgebraicComplexPoint`, is glued from the
-monomial-embedding topologies of the charts of the cones of `Φ`. The general one,
-`TauCeti.SchemePointTopology.topology` on the morphisms `Spec ℂ ⟶ X_Φ` over `Spec ℂ`, is glued
-from the evaluation topologies of all affine open charts. This file shows that they agree.
+The complex points of the toric scheme $`X_{\Phi}` of a finite fan carry two topologies glued from
+affine charts. The toric one, on {name}`TauCeti.Toric.Fan.AlgebraicComplexPoint`, is glued from the
+monomial-embedding topologies of the charts of the cones of $`\Phi`. The general one,
+{name}`TauCeti.SchemePointTopology.topology` on the morphisms
+$`\operatorname{Spec} \mathbb{C} \longrightarrow X_{\Phi}` over $`\operatorname{Spec} \mathbb{C}`,
+is glued from the evaluation topologies of all affine open charts. This file shows that they agree.
 
-On a single chart, the monomial-embedding topology of any finite generating family of the
-semigroup is the evaluation topology `TauCeti.PointTopology.topology`
-(`TauCeti.Toric.affinePointTopology_eq_pointTopology`). Globally, the charts of the cones are
-open embeddings for the chart topology (`TauCeti.SchemePointTopology.isOpenEmbedding_chartPoint`)
-and cover all complex points, so continuity of the inverse comparison may be checked on them.
+On a single chart, the monomial-embedding topology of any finite generating family of the semigroup
+is the evaluation topology {name}`TauCeti.PointTopology.topology`
+({name}`TauCeti.Toric.affinePointTopology_eq_pointTopology`). Globally, the charts of the cones are
+open embeddings for the chart topology
+({name}`TauCeti.SchemePointTopology.isOpenEmbedding_chartPoint`) and cover all complex points, so
+continuity of the inverse comparison may be checked on them.
 
 Consequently the toric results transfer to the chart topology: for a nonempty regular fan the
 complex points are compact exactly when the fan is complete, and the complex points of the
-projective space `Proj ℂ[X_0, …, X_n]`, the projective spectrum of the symmetric algebra of
-`ℂ^{n+1}`, are compact. The latter is the input from projective geometry to the comparison of
-proper morphisms with proper maps on complex points.
+projective space $`\operatorname{Proj} \mathbb{C}[X_0, \ldots, X_n]`, the projective spectrum of the
+symmetric algebra of $`\mathbb{C}^{n+1}`, are compact. The latter is the input from projective
+geometry to the comparison of proper morphisms with proper maps on complex points.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.analyticAffineChart_str_eq_pointTopology`: the analytic affine chart of a
-  cone carries the evaluation topology.
-* `TauCeti.Toric.Fan.algebraicComplexPointHomeomorph`: the toric complex points of `X_Φ` are
-  homeomorphic, by the identity of underlying morphisms, to its points over `Spec ℂ` with the
-  chart topology.
-* `TauCeti.Toric.Fan.compactSpace_points_iff_isComplete`: for a nonempty regular fan, the points
-  are compact exactly when the fan is complete.
-* `TauCeti.Toric.compactSpace_points_projToSpec`: the complex points of `Proj ℂ[X_0, …, X_n]`
-  are compact.
+* {forward}`TauCeti.Toric.Fan.analyticAffineChart_str_eq_pointTopology`: the analytic affine chart
+  of a cone carries the evaluation topology.
+* {forward}`TauCeti.Toric.Fan.algebraicComplexPointHomeomorph`: the toric complex points of
+  $`X_{\Phi}` are homeomorphic, by the identity of underlying morphisms, to its points over
+  $`\operatorname{Spec} \mathbb{C}` with the chart topology.
+* {forward}`TauCeti.Toric.Fan.compactSpace_points_iff_isComplete`: for a nonempty regular fan, the
+  points are compact exactly when the fan is complete.
+* {forward}`TauCeti.Toric.compactSpace_points_projToSpec`: the complex points of
+  $`\operatorname{Proj} \mathbb{C}[X_0, \ldots, X_n]` are compact.
 
 ## References
 
-* A. Grothendieck, *Revêtements étales et groupe fondamental* (SGA 1), Exposé XII, §1.1.
-* J.-P. Serre, *Géométrie algébrique et géométrie analytique*, Ann. Inst. Fourier 6 (1956), §2.
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
+* A. Grothendieck, _Revêtements étales et groupe fondamental_ (SGA 1), Exposé XII, §1.1.
+* J.-P. Serre, _Géométrie algébrique et géométrie analytique_, Ann. Inst. Fourier 6 (1956), §2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
 -/
 
 public section
@@ -74,8 +79,10 @@ theorem analyticAffineChart_str_eq_pointTopology (σ : Φ.cones) :
 
 attribute [local instance] SchemePointTopology.topology
 
-/-- The toric complex points of the scheme of a finite fan are its points over `Spec ℂ`: both
-are the morphisms `Spec ℂ ⟶ X_Φ` over `Spec ℂ`. -/
+/-- The toric complex points of the scheme of a finite fan are its points over
+$`\operatorname{Spec} \mathbb{C}`: both are the morphisms
+$`\operatorname{Spec} \mathbb{C} \longrightarrow X_{\Phi}` over $`\operatorname{Spec} \mathbb{C}`.
+-/
 noncomputable def algebraicComplexPointEquiv :
     Φ.AlgebraicComplexPoint ≃ Points (R := ℂ) Φ.algebraicRealizationStructureMap where
   toFun p := ⟨p.val, by rw [← algebraicRealization_over, p.property.comp_over, specOverSpec_over]⟩
@@ -83,13 +90,15 @@ noncomputable def algebraicComplexPointEquiv :
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The comparison of complex points keeps the underlying morphism `Spec ℂ ⟶ X_Φ`. -/
+/-- The comparison of complex points keeps the underlying morphism
+$`\operatorname{Spec} \mathbb{C} \longrightarrow X_{\Phi}`. -/
 @[simp]
 theorem coe_algebraicComplexPointEquiv_apply (p : Φ.AlgebraicComplexPoint) :
     (Φ.algebraicComplexPointEquiv p).val = p.val :=
   (rfl)
 
-/-- The inverse comparison of complex points keeps the underlying morphism `Spec ℂ ⟶ X_Φ`. -/
+/-- The inverse comparison of complex points keeps the underlying morphism
+$`\operatorname{Spec} \mathbb{C} \longrightarrow X_{\Phi}`. -/
 @[simp]
 theorem coe_algebraicComplexPointEquiv_symm_apply
     (p : Points (R := ℂ) Φ.algebraicRealizationStructureMap) :
@@ -109,8 +118,8 @@ theorem algebraicComplexPointEquiv_ofAffinePoint (σ : Φ.cones)
     chartPoint_val]
 
 /-- The toric complex points of the scheme of a finite fan are homeomorphic to its points over
-`Spec ℂ` with the chart topology. The underlying map is the identity of morphisms
-`Spec ℂ ⟶ X_Φ`. -/
+$`\operatorname{Spec} \mathbb{C}` with the chart topology. The underlying map is the identity of
+morphisms $`\operatorname{Spec} \mathbb{C} \longrightarrow X_{\Phi}`. -/
 noncomputable def algebraicComplexPointHomeomorph :
     Φ.AlgebraicComplexPoint ≃ₜ Points (R := ℂ) Φ.algebraicRealizationStructureMap where
   toEquiv := Φ.algebraicComplexPointEquiv
@@ -178,9 +187,9 @@ open SchemePointTopology TauCeti.SymmetricAlgebra
 
 attribute [local instance] SchemePointTopology.topology
 
-/-- **Complex projective space is compact.** The complex points of `Proj ℂ[X_0, …, X_n]`, the
-projective spectrum of the symmetric algebra of `ℂ^{n+1}`, are compact for the chart
-topology. -/
+/-- *Complex projective space is compact.* The complex points of
+$`\operatorname{Proj} \mathbb{C}[X_0, \ldots, X_n]`, the projective spectrum of the symmetric
+algebra of $`\mathbb{C}^{n+1}`, are compact for the chart topology. -/
 instance compactSpace_points_projToSpec (n : ℕ) :
     CompactSpace (Points (R := ℂ) (projToSpec ℂ (Option (Fin n) → ℂ))) := by
   let b := Pi.basisFun ℤ (Fin n)

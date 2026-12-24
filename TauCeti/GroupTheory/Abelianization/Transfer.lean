@@ -10,51 +10,64 @@ public import Mathlib.GroupTheory.Transfer
 public import TauCeti.GroupTheory.Index.Basic
 import TauCeti.GroupTheory.Abelianization.Basic
 import TauCeti.GroupTheory.Transfer.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The group-theoretic transfer on abelianizations
 
-Let `H` be a finite-index subgroup of a group `G`. Mathlib's group-theoretic transfer
-`MonoidHom.transfer` sends `of : H →* Group.Abelianization H` to a homomorphism
-`G →* Group.Abelianization H`, which factors through the universal property of
-`Group.Abelianization G` to give the **transfer (Verlagerung)**
+Let $`H` be a finite-index subgroup of a group $`G`. Mathlib's group-theoretic transfer
+{name}`MonoidHom.transfer` sends $`\operatorname{of} : H \to H^{\mathrm{ab}}` to a homomorphism
+$`G \to H^{\mathrm{ab}}`, which factors through the universal property of
+{name}`Group.Abelianization` $`G` to give the *transfer (Verlagerung)*
 
-```text
+```leanTerm
 Group.Abelianization.transfer H : Group.Abelianization G →* Group.Abelianization H.
 ```
 
-More generally, an injective homomorphism `f : H →* G` whose range has finite index in `G`
-induces `Group.Abelianization.transferOfInjective hf : Group.Abelianization G →*
-Group.Abelianization H` by transporting along the equivalence `H ≃* f.range`. For a restriction of
-open normal layers of a profinite group, `(transferOfInjective T.galHom_injective).toAdditive` is
-`TauCeti.ClassFieldTheory.LayerRestriction.transferHom`.
+More generally, an injective homomorphism $`f : H \to G` whose range has finite index in $`G`
+induces {forward}`Group.Abelianization.transferOfInjective` $`hf`, a monoid homomorphism from
+{name}`Group.Abelianization` $`G` to {name}`Group.Abelianization` $`H`, by transporting along the
+equivalence $`H \simeq_{*} \operatorname{range}(f)`. For a restriction of open normal layers of a
+profinite group, the additive form ({name}`MonoidHom.toAdditive`) of
+{forward}`Group.Abelianization.transferOfInjective` applied to
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.GaloisMaps")}`TauCeti.ClassFieldTheory.LayerRestriction.galHom_injective`
+of $`T` is
+{name (scope := "TauCeti.NumberTheory.ClassFieldTheory.Formation.GaloisMaps")}`TauCeti.ClassFieldTheory.LayerRestriction.transferHom`.
 
 ## Main definitions
 
-* `Group.Abelianization.transfer H`: the transfer `Gᵃᵇ →* Hᵃᵇ` for a finite-index subgroup `H ≤ G`.
-* `Group.Abelianization.transferOfInjective hf`: the transfer `Gᵃᵇ →* Hᵃᵇ` along an injective
-  homomorphism `f : H →* G` with finite-index range.
+* {forward}`Group.Abelianization.transfer` $`H`: the transfer $`G^{\mathrm{ab}} \to H^{\mathrm{ab}}`
+  for a finite-index subgroup $`H \le G`.
+* {forward}`Group.Abelianization.transferOfInjective` $`hf`: the transfer
+  $`G^{\mathrm{ab}} \to H^{\mathrm{ab}}` along an injective homomorphism $`f : H \to G` with
+  finite-index range.
 
 ## Main results
 
-* `Group.Abelianization.lift_transfer_of` and `Group.Abelianization.lift_transfer`: simp normal
-  form and universal-property factorization of `MonoidHom.transfer` through `transfer H`.
-* `Group.Abelianization.transfer_of` and `Group.Abelianization.transferOfInjective_of`: evaluation
-  on the abelianization class of a group element.
-* `Group.Abelianization.transfer_eq_prod_quotient_orbitRel_zpowers_quot` and
-  `Group.Abelianization.transferOfInjective_eq_prod_quotient_orbitRel_zpowers_quot`: orbit-product
-  formulas over the `⟨g⟩`-orbits on `G ⧸ H` and `G ⧸ f.range`.
-* `Group.Abelianization.transfer_trans` and `Group.Abelianization.transferOfInjective_comp`:
-  contravariant transitivity of the transfer in towers.
-* `Group.Abelianization.map_subtype_transfer` and `Group.Abelianization.map_transferOfInjective`:
-  transfer followed by the map induced by inclusion raises every class in `Gᵃᵇ` to the
-  `[G : H]`-th power.
+* {forward}`Group.Abelianization.lift_transfer_of` and
+  {forward}`Group.Abelianization.lift_transfer`: simp normal form and universal-property
+  factorization of {name}`MonoidHom.transfer` through {forward}`Group.Abelianization.transfer` $`H`.
+* {forward}`Group.Abelianization.transfer_of` and
+  {forward}`Group.Abelianization.transferOfInjective_of`: evaluation on the abelianization class of
+  a group element.
+* {forward}`Group.Abelianization.transfer_eq_prod_quotient_orbitRel_zpowers_quot` and
+  {forward}`Group.Abelianization.transferOfInjective_eq_prod_quotient_orbitRel_zpowers_quot`:
+  orbit-product formulas over the $`\langle g\rangle`-orbits on $`G / H` and
+  $`G / \operatorname{range}(f)`.
+* {forward}`Group.Abelianization.transfer_trans` and
+  {forward}`Group.Abelianization.transferOfInjective_comp`: contravariant transitivity of the
+  transfer in towers.
+* {forward}`Group.Abelianization.map_subtype_transfer` and
+  {forward}`Group.Abelianization.map_transferOfInjective`: transfer followed by the map induced by
+  inclusion raises every class in $`G^{\mathrm{ab}}` to the $`[G : H]`-th power.
 
 ## References
 
-* K. S. Brown, *Cohomology of Groups*, Chapter III, §9.
-* J.-P. Serre, *Local Fields*, Chapter VII, §8.
-* E. Artin and J. Tate, *Class Field Theory*, Chapter XIII and Chapter XIV, §5.
+* K. S. Brown, _Cohomology of Groups_, Chapter III, §9.
+* J.-P. Serre, _Local Fields_, Chapter VII, §8.
+* E. Artin and J. Tate, _Class Field Theory_, Chapter XIII and Chapter XIV, §5.
 -/
 
 public noncomputable section
@@ -67,28 +80,32 @@ variable {G : Type*} [Group G]
 
 /-! ### Transfer to a finite-index subgroup -/
 
-/-- The **group-theoretic transfer (Verlagerung)** `Gᵃᵇ →* Hᵃᵇ` to a finite-index subgroup `H ≤ G`:
-Mathlib's `MonoidHom.transfer` applied to `of : H →* Hᵃᵇ`, descended through `of : G →* Gᵃᵇ`. -/
+/-- The *group-theoretic transfer (Verlagerung)* $`G^{\mathrm{ab}} \to H^{\mathrm{ab}}` to a
+finite-index subgroup $`H \le G`: Mathlib's {name}`MonoidHom.transfer` applied to {lean}`(of : H →* Group.Abelianization H)`,
+descended through {lean}`(of : G →* Group.Abelianization G)`.
+-/
 def transfer (H : Subgroup G) [H.FiniteIndex] :
     Group.Abelianization G →* Group.Abelianization H :=
   lift (MonoidHom.transfer (of : H →* Group.Abelianization H))
 
-/-- Use `Group.Abelianization.transfer` as the preferred `simp` normal form for `lift` of
-`MonoidHom.transfer of`. -/
+/-- Use {name}`Group.Abelianization.transfer` as the preferred {tactic}`simp` normal form for
+{name}`lift` of {lean}`MonoidHom.transfer (of : H →* Group.Abelianization H)`. -/
 @[simp]
 theorem lift_transfer_of (H : Subgroup G) [H.FiniteIndex] :
     lift (MonoidHom.transfer (of : H →* Group.Abelianization H)) = transfer H :=
   (rfl)
 
-/-- On the class of `g ∈ G`, `transfer H` is Mathlib's `MonoidHom.transfer` of `of : H →* Hᵃᵇ`. -/
+/-- On the class of $`g \in G`, {lean}`transfer H` is Mathlib's {name}`MonoidHom.transfer` of
+{lean}`(of : H →* Group.Abelianization H)`. -/
 theorem transfer_of (H : Subgroup G) [H.FiniteIndex] (g : G) :
     transfer H (of g) = MonoidHom.transfer (of : H →* Group.Abelianization H) g :=
   (rfl)
 
 open scoped IsMulCommutative in
-/-- Universal-property factorization of `MonoidHom.transfer` through
-`Group.Abelianization.transfer`: for any commutative group `A` and homomorphism `ϕ : H →* A`, the
-transfer of `ϕ` descended to `Gᵃᵇ` factors as `transfer H` followed by `lift ϕ`. -/
+/-- Universal-property factorization of {name}`MonoidHom.transfer` through
+{name}`Group.Abelianization.transfer`: for any commutative group {lean}`A` and homomorphism
+{lean}`ϕ : H →* A`, the transfer of {lean}`ϕ` descended to $`G^{\mathrm{ab}}` factors as
+{lean}`transfer H` followed by {lean}`lift ϕ`. -/
 theorem lift_transfer {A : Type*} [Group A] [IsMulCommutative A] (H : Subgroup G) [H.FiniteIndex]
     (ϕ : H →* A) :
     lift (MonoidHom.transfer ϕ) = (lift ϕ).comp (transfer H) := by
@@ -97,10 +114,10 @@ theorem lift_transfer {A : Type*} [Group A] [IsMulCommutative A] (H : Subgroup G
     ← MonoidHom.comp_apply (lift ϕ), ← MonoidHom.transfer_comp, ← lift_symm_apply,
     lift.symm_apply_apply]
 
-/-- **Orbit-product formula for the abelianized transfer.** On the class of `g ∈ G`, `transfer H`
-is the product over the `⟨g⟩`-orbits `q` in `G ⧸ H` of the classes of
-`g_q⁻¹ * g ^ m_q * g_q ∈ H`, where `g_q H = q.out` and `m_q` is the minimal period of `g` on
-`q.out`. -/
+/-- *Orbit-product formula for the abelianized transfer.* On the class of $`g \in G`,
+{lean}`transfer H` is the product over the $`\langle g\rangle`-orbits $`q` in $`G / H` of the
+classes of $`g_q^{-1} \cdot g^m_q \cdot g_q \in H`, where $`g_q H = \operatorname{out}(q)` and
+$`m_q` is the minimal period of {lean}`g` on $`\operatorname{out}(q)`. -/
 theorem transfer_eq_prod_quotient_orbitRel_zpowers_quot (H : Subgroup G) [H.FiniteIndex] (g : G)
     [Fintype (Quotient (orbitRel (zpowers g) (G ⧸ H)))] :
     transfer H (of g) =
@@ -109,8 +126,8 @@ theorem transfer_eq_prod_quotient_orbitRel_zpowers_quot (H : Subgroup G) [H.Fini
           QuotientGroup.out_conj_pow_minimalPeriod_mem H g q.out⟩ := by
   rw [transfer_of, MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot]
 
-/-- Transfer to the improper subgroup `⊤ ≤ G` is the inverse of the isomorphism `(⊤ : Subgroup G)ᵃᵇ
-≃* Gᵃᵇ`. -/
+/-- Transfer to the improper subgroup $`\top \le G` is the inverse of the isomorphism
+$`(\top)^{\mathrm{ab}} \simeq_{*} G^{\mathrm{ab}}`. -/
 @[simp]
 theorem transfer_top :
     transfer (⊤ : Subgroup G) =
@@ -120,9 +137,10 @@ theorem transfer_top :
     Group.abelianizationCongr_of, MonoidHom.transfer_top]
   exact congrArg of ((Subgroup.topEquiv : (⊤ : Subgroup G) ≃* G).symm_apply_eq.mpr (by simp)).symm
 
-/-- **Transitivity of the abelianized transfer.** For `K ≤ H ≤ G` with `K` of finite index in `G`,
-transferring from `G` to `H` and then from `H` to `K.subgroupOf H` agrees, after `K.subgroupOf H ≃*
-K`, with transferring directly from `G` to `K`. -/
+/-- *Transitivity of the abelianized transfer.* For $`K \le H \le G` with {lean}`K` of finite index
+in {lean}`G`, transferring from {lean}`G` to {lean}`H` and then from {lean}`H` to
+{lean}`K.subgroupOf H` agrees, after {lean}`K.subgroupOf H ≃* K`, with transferring directly from
+{lean}`G` to {lean}`K`. -/
 theorem transfer_trans {K H : Subgroup G} (hKH : K ≤ H) [K.FiniteIndex] :
     haveI := Subgroup.finiteIndex_of_le hKH
     (map (Subgroup.subgroupOfEquivOfLe hKH).toMonoidHom).comp
@@ -152,7 +170,8 @@ theorem transfer_trans {K H : Subgroup G} (hKH : K ≤ H) [K.FiniteIndex] :
     MonoidHom.transfer_transfer]
 
 open scoped IsMulCommutative in
-/-- In a commutative group `G`, `transfer H` sends `of g` to `of ⟨g ^ [G : H], _⟩`. -/
+/-- In a commutative group {lean}`G`, {lean}`transfer H` sends {lean}`of g` to
+the class of $`g^{[G : H]} \in H`. -/
 theorem transfer_of_eq_of_pow [IsMulCommutative G] (H : Subgroup G) [H.FiniteIndex] (g : G) :
     haveI : ∀ (k : ℕ) (g₀ : G), g₀⁻¹ * g ^ k * g₀ ∈ H → g₀⁻¹ * g ^ k * g₀ = g ^ k :=
       fun k g₀ _ ↦ by rw [inv_mul_cancel_comm]
@@ -162,8 +181,8 @@ theorem transfer_of_eq_of_pow [IsMulCommutative G] (H : Subgroup G) [H.FiniteInd
   exact MonoidHom.transfer_eq_pow (of : H →* Group.Abelianization H) g
     fun k g₀ _ ↦ by rw [inv_mul_cancel_comm]
 
-/-- For any finite-index subgroup `H ≤ G`, `transfer H` followed by `map H.subtype` raises every
-element of `Gᵃᵇ` to the `[G : H]`-th power. -/
+/-- For any finite-index subgroup $`H \le G`, {lean}`transfer H` followed by {lean}`map H.subtype`
+raises every element of $`G^{\mathrm{ab}}` to the $`[G : H]`-th power. -/
 @[simp]
 theorem map_subtype_transfer (H : Subgroup G) [H.FiniteIndex] (x : Group.Abelianization G) :
     map H.subtype (transfer H x) = x ^ H.index := by
@@ -177,30 +196,31 @@ section Injective
 
 variable {H : Type*} [Group H] {f : H →* G}
 
-/-- The **group-theoretic transfer** `Gᵃᵇ →* Hᵃᵇ` along an injective homomorphism `f : H →* G`
-whose range has finite index in `G`: Mathlib's `MonoidHom.transfer` of `f.range ≃* H →* Hᵃᵇ`,
-descended through `of : G →* Gᵃᵇ`. -/
+/-- The *group-theoretic transfer* $`G^{\mathrm{ab}} \to H^{\mathrm{ab}}` along an injective
+homomorphism {lean}`f : H →* G` whose range has finite index in {lean}`G`: Mathlib's
+{name}`MonoidHom.transfer` of the equivalence $`\operatorname{range}(f) \simeq_{*} H` composed with
+$`H \to H^{\mathrm{ab}}`, descended through {lean}`(of : G →* Group.Abelianization G)`. -/
 def transferOfInjective (hf : Function.Injective f) [f.range.FiniteIndex] :
     Group.Abelianization G →* Group.Abelianization H :=
   lift (MonoidHom.transfer (of.comp (MonoidHom.ofInjective hf).symm.toMonoidHom))
 
-/-- On the class of `g ∈ G`, `transferOfInjective hf` is `MonoidHom.transfer` of the inverse
-equivalence `f.range ≃* H` composed with `of : H →* Hᵃᵇ`. -/
+/-- On the class of $`g \in G`, {lean}`transferOfInjective hf` is {name}`MonoidHom.transfer` of the
+inverse equivalence {lean}`f.range ≃* H` composed with {lean}`(of : H →* Group.Abelianization H)`. -/
 theorem transferOfInjective_of (hf : Function.Injective f) [f.range.FiniteIndex] (g : G) :
     transferOfInjective hf (of g) =
       MonoidHom.transfer (of.comp (MonoidHom.ofInjective hf).symm.toMonoidHom) g :=
   (rfl)
 
-/-- `transferOfInjective` depends only on the homomorphism `f`, not on its presentation or proof of
-injectivity. -/
+/-- {name}`transferOfInjective` depends only on the homomorphism {lean}`f`, not on its presentation
+or proof of injectivity. -/
 theorem transferOfInjective_congr {f' : H →* G} (h : f = f') (hf : Function.Injective f)
     (hf' : Function.Injective f') [f.range.FiniteIndex] [f'.range.FiniteIndex] :
     transferOfInjective hf = transferOfInjective hf' := by
   subst h
   rfl
 
-/-- `transferOfInjective hf` factors as `transfer f.range` followed by the equivalence
-`f.rangeᵃᵇ ≃* Hᵃᵇ` inverse to `f`. -/
+/-- {lean}`transferOfInjective hf` factors as {lean}`transfer f.range` followed by the equivalence
+$`\operatorname{range}(f)^{\mathrm{ab}} \simeq_{*} H^{\mathrm{ab}}` inverse to {lean}`f`. -/
 theorem transferOfInjective_eq_comp_transfer (hf : Function.Injective f) [f.range.FiniteIndex] :
     transferOfInjective hf =
       (MonoidHom.ofInjective hf).symm.abelianizationCongr.toMonoidHom.comp (transfer f.range) := by
@@ -214,7 +234,7 @@ theorem transferOfInjective_eq_comp_transfer (hf : Function.Injective f) [f.rang
   rw [MonoidHom.comp_apply, MonoidHom.comp_apply, MonoidHom.comp_apply, transferOfInjective_of,
     transfer_of, hmap, MonoidHom.transfer_comp, MonoidHom.comp_apply]
 
-/-- Orbit-product formula for `transferOfInjective hf` on the class of `g ∈ G`. -/
+/-- Orbit-product formula for {lean}`transferOfInjective hf` on the class of $`g \in G`. -/
 theorem transferOfInjective_eq_prod_quotient_orbitRel_zpowers_quot
     (hf : Function.Injective f) [f.range.FiniteIndex] (g : G)
     [Fintype (Quotient (orbitRel (zpowers g) (G ⧸ f.range)))] :
@@ -226,7 +246,8 @@ theorem transferOfInjective_eq_prod_quotient_orbitRel_zpowers_quot
   simp only [transferOfInjective_of, MonoidHom.transfer_eq_prod_quotient_orbitRel_zpowers_quot,
     MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom]
 
-/-- For the inclusion of a finite-index subgroup `S ≤ G`, `transferOfInjective` is `transfer S`. -/
+/-- For the inclusion of a finite-index subgroup $`S \le G`, {name}`transferOfInjective` is
+{lean}`transfer S`. -/
 @[simp]
 theorem transferOfInjective_subtype (S : Subgroup G) [S.FiniteIndex] :
     transferOfInjective S.subtype_injective = transfer S := by
@@ -240,8 +261,8 @@ theorem transferOfInjective_subtype (S : Subgroup G) [S.FiniteIndex] :
       refine congrArg of (S.subtype_injective ?_)
       simp [e]) g
 
-/-- Transfer along a bijective homomorphism `f : H →* G` is the abelianization equivalence induced
-by the inverse of `f`. -/
+/-- Transfer along a bijective homomorphism {lean}`f : H →* G` is the abelianization equivalence
+induced by the inverse of {lean}`f`. -/
 theorem transferOfInjective_of_surjective (hf : Function.Injective f)
     (hsurj : Function.Surjective f) :
     haveI : f.range.FiniteIndex :=
@@ -273,7 +294,7 @@ theorem transferOfInjective_of_surjective (hf : Function.Injective f)
     MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, Group.abelianizationCongr_of,
     MulEquiv.apply_symm_apply] using hpoint
 
-/-- Transfer along the identity homomorphism is the identity on `Gᵃᵇ`. -/
+/-- Transfer along the identity homomorphism is the identity on $`G^{\mathrm{ab}}`. -/
 @[simp]
 theorem transferOfInjective_id :
     haveI : (MonoidHom.id G).range.FiniteIndex :=
@@ -290,9 +311,10 @@ theorem transferOfInjective_id :
   rw [MonoidHom.id_apply] at hid
   exact congrArg of hid
 
-/-- **Contravariant functoriality of `transferOfInjective` in towers.** For injective homomorphisms
-`f₁ : K →* H` and `f₂ : H →* G` whose composite has finite-index range in `G`, transferring along
-`f₂.comp f₁` is transferring along `f₂` and then along `f₁`. -/
+/-- *Contravariant functoriality of {name}`transferOfInjective` in towers.* For injective
+homomorphisms {lean}`f₁ : K →* H` and {lean}`f₂ : H →* G` whose composite has finite-index range in
+{lean}`G`, transferring along {lean}`f₂.comp f₁` is transferring along {lean}`f₂` and then along
+{lean}`f₁`. -/
 theorem transferOfInjective_comp {K : Type*} [Group K] {f₁ : K →* H} {f₂ : H →* G}
     (hf₁ : Function.Injective f₁) (hf₂ : Function.Injective f₂)
     [(f₂.comp f₁).range.FiniteIndex] :
@@ -333,8 +355,9 @@ theorem transferOfInjective_comp {K : Type*} [Group K] {f₁ : K →* H} {f₂ :
   refine congrArg of (hf₁ (hf₂ ?_))
   simp [← MonoidHom.comp_apply f₂ f₁, MonoidHom.ofInjective_apply]
 
-/-- For any injective homomorphism `f : H →* G` with finite-index range, `transferOfInjective hf`
-followed by `map f` raises every element of `Gᵃᵇ` to the `[G : f(H)]`-th power. -/
+/-- For any injective homomorphism {lean}`f : H →* G` with finite-index range,
+{lean}`transferOfInjective hf` followed by {lean}`map f` raises every element of $`G^{\mathrm{ab}}`
+to the $`[G : f(H)]`-th power. -/
 @[simp]
 theorem map_transferOfInjective (hf : Function.Injective f) [f.range.FiniteIndex]
     (x : Group.Abelianization G) :

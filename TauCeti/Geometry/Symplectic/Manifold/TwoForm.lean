@@ -17,84 +17,95 @@ import TauCeti.Geometry.Manifold.LocalDiffeomorph.MFDeriv
 import TauCeti.Geometry.Manifold.VectorBundle.Tangent.Basic
 import TauCeti.Geometry.Symplectic.Cayley.Basic
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.FiniteDimensional
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nondegenerate, tame, and compatible two-forms on manifolds
 
 This file supplies the fiberwise part of a symplectic structure on a smooth manifold. A smooth
 two-form is nondegenerate when its value on every tangent space is a nondegenerate alternating
-bilinear form. Such a value is therefore a `TauCeti.SymplecticForm`, so the pointwise linear theory
-can be reused without restating it.
+bilinear form. Such a value is therefore a {name}`TauCeti.SymplecticForm`, so the pointwise linear
+theory can be reused without restating it.
 
-Tameness and compatibility with a smooth almost complex structure are kept as unbundled
-predicates. They are pointwise exactly `SymplecticForm.Tames` and `SymplecticForm.Compatible`.
-In particular, tameness already forces fiberwise nondegeneracy. The constant construction shows
-that every finite-dimensional symplectic vector space, and especially the standard doubled model,
-gives a non-vacuous manifold-level example.
+Tameness and compatibility with a smooth almost complex structure are kept as unbundled predicates.
+They are pointwise exactly {name (full := TauCeti.SymplecticForm.Tames)}`SymplecticForm.Tames` and
+{name (full := TauCeti.SymplecticForm.Compatible)}`SymplecticForm.Compatible`. In particular,
+tameness already forces fiberwise nondegeneracy. The constant construction shows that every
+finite-dimensional symplectic vector space, and especially the standard doubled model, gives a
+non-vacuous manifold-level example.
 
-Closedness is the separate predicate `TauCeti.SmoothForm.IsClosed` of
-`TauCeti/Geometry/Manifold/DifferentialForm/Closed/Basic.lean`, defined through the exterior
-derivative of the coordinate expressions of the form. A **symplectic form** on a manifold is a
-smooth two-form which is both closed and fiberwise nondegenerate;
-`TauCeti.SmoothTwoForm.IsSymplectic` bundles the two conditions, and a constant symplectic form
-on a finite-dimensional vector space is the basic example.
+Closedness is the separate predicate {name}`TauCeti.SmoothForm.IsClosed` of
+{module}`TauCeti.Geometry.Manifold.DifferentialForm.Closed.Basic`, defined through the exterior
+derivative of the coordinate expressions of the form. A *symplectic form* on a manifold is a smooth
+two-form which is both closed and fiberwise nondegenerate;
+{forward}`TauCeti.SmoothTwoForm.IsSymplectic` bundles the two conditions, and a constant symplectic
+form on a finite-dimensional vector space is the basic example.
 
 ## Main declarations
 
-* `TauCeti.SmoothTwoForm.IsNondegenerate`: fiberwise nondegeneracy of a smooth two-form.
-* `TauCeti.SmoothTwoForm.IsSymplectic`: a closed, fiberwise nondegenerate smooth two-form.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt`: the symplectic form on a tangent fiber.
-* `TauCeti.SmoothTwoForm.inChartAt_extChartAt_self_nondegenerate`: nondegeneracy at a point passes
-  to the coordinate expression in the preferred chart at that point.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_transport`: transport of tangent-fiber
-  symplectic forms by the differential of a symplectomorphism.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectomorphism_mfderivToContinuousLinearEquiv`: the
-  differential of a symplectomorphism is a linear symplectomorphism of the tangent-fiber forms.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.isNondegenerate_mpullback_of_isLocalDiffeomorph`: a local
-  diffeomorphism pulls a nondegenerate form back to a nondegenerate form.
-* `IsLocalDiffeomorph.eq_zero_of_isNondegenerate_mpullback`: a two-form whose pullback along a
-  local diffeomorphism `f` is nondegenerate is nondegenerate at every point of the image of `f`.
-* `IsLocalDiffeomorph.isNondegenerate_mpullback_iff`: for a surjective
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate`: fiberwise nondegeneracy of a smooth two-form.
+* {forward}`TauCeti.SmoothTwoForm.IsSymplectic`: a closed, fiberwise nondegenerate smooth two-form.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt`: the symplectic form on a
+  tangent fiber.
+* {forward}`TauCeti.SmoothTwoForm.inChartAt_extChartAt_self_nondegenerate`: nondegeneracy at a point
+  passes to the coordinate expression in the preferred chart at that point.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.symplecticFormAt_transport`: transport of
+  tangent-fiber symplectic forms by the differential of a symplectomorphism.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isSymplectomorphism_mfderivToContinuousLinearEquiv`:
+  the differential of a symplectomorphism is a linear symplectomorphism of the tangent-fiber forms.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.isNondegenerate_mpullback_of_isLocalDiffeomorph`:
+  a local diffeomorphism pulls a nondegenerate form back to a nondegenerate form.
+* {forward}`IsLocalDiffeomorph.eq_zero_of_isNondegenerate_mpullback`: a two-form whose pullback
+  along a local diffeomorphism $`f` is nondegenerate is nondegenerate at every point of the image of
+  $`f`.
+* {forward}`IsLocalDiffeomorph.isNondegenerate_mpullback_iff`: for a surjective
   local diffeomorphism the converse holds as well.
-* `IsLocalDiffeomorph.isSymplectic_mpullback_iff`: a surjective local diffeomorphism pulls a
-  two-form back to a symplectic form exactly when the form is symplectic.
-* `TauCeti.SmoothTwoForm.isNondegenerate_iff_forall_ker_bilinFormAt_mpullback`: nondegeneracy
-  characterized by pullback kernels along a surjective smooth map with surjective derivatives.
-* `TauCeti.SmoothTwoForm.isSymplectic_iff_of_mpullback_eq`: a form on the base of such a map is
-  symplectic exactly when its pullback is closed and has kernel equal to the derivative’s kernel.
-* `TauCeti.SmoothTwoForm.Tames` and `TauCeti.SmoothTwoForm.Compatible`: the unbundled pointwise
-  relations to a smooth almost complex structure.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.tames_iff`, `invariant_iff`, and `compatible_iff`: these
+* {forward}`IsLocalDiffeomorph.isSymplectic_mpullback_iff`: a surjective local diffeomorphism pulls
+  a two-form back to a symplectic form exactly when the form is symplectic.
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_iff_forall_ker_bilinFormAt_mpullback`:
+  nondegeneracy characterized by pullback kernels along a surjective smooth map with surjective
+  derivatives.
+* {forward}`TauCeti.SmoothTwoForm.isSymplectic_iff_of_mpullback_eq`: a form on the base of such a
+  map is symplectic exactly when its pullback is closed and has kernel equal to the derivative’s
+  kernel.
+* {forward}`TauCeti.SmoothTwoForm.Tames` and {forward}`TauCeti.SmoothTwoForm.Compatible`: the
+  unbundled pointwise relations to a smooth almost complex structure.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tames_iff`,
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.invariant_iff)}`invariant_iff`, and
+  {forward (full := TauCeti.SmoothTwoForm.IsNondegenerate.compatible_iff)}`compatible_iff`: these
   relations characterized fiber by fiber through the linear theory.
-* `TauCeti.SmoothTwoForm.Tames.isUnit_one_sub_toEndomorphism_mul`: for two structures tamed by the
-  same form, `1 - J₁ J₀` is invertible on every tangent space.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.injective_mvfderiv`: a map into a vector space pulling a
-  constant symplectic form back to a nondegenerate form at a point, such as a Darboux chart, is an
-  immersion there.
-* `TauCeti.SmoothTwoForm.IsNondegenerate.tames_of_isComplexLinearMap_mvfderiv`: such a map with
-  surjective differential carries a tamed almost complex structure to one tamed by the constant
-  form; `TauCeti.SmoothTwoForm.IsNondegenerate.tames_of_mem_image` is the version for a smooth
-  partial diffeomorphism over a set of its source.
-* `TauCeti.SmoothTwoForm.isNondegenerate_const_iff`: the constant two-form of an alternating
-  continuous bilinear form `B`, in any dimension, is nondegenerate exactly when `B` separates
-  points on the left.
-* `TauCeti.SymplecticForm.constSmooth`: a symplectic form as a constant smooth two-form, which is
-  symplectic (`TauCeti.SymplecticForm.isSymplectic_constSmooth`), together with its `mvfderiv`,
-  continuous linear map and partial-diffeomorphism pullback characterizations
-  (`TauCeti.SymplecticForm.eval₂_constSmooth_mfderiv_eq`,
-  `TauCeti.SymplecticForm.eval₂_constSmooth_mfderiv_continuousLinearMap`,
-  `TauCeti.SmoothTwoForm.mpullback_constSmooth_eq_mpullback_subtype_val_iff`).
-* `TauCeti.SymplecticForm.mpullback_constSmooth_eq_smul`: a continuous linear map `L` with
-  `σ (L v) (L w) = c τ v w` pulls `σ.constSmooth` back to `c • τ.constSmooth` (a linear
-  symplectic map for `c = 1`, an anti-symplectic one for `c = -1`).
-* `TauCeti.SymplecticForm.mpullback_smul_id_constSmooth`: the dilation `v ↦ a v` pulls a constant
-  symplectic form back to `a²` times itself.
-* `TauCeti.SymplecticForm.mpullback_const_add_constSmooth`: every translation of `V` preserves a
-  constant symplectic form.
-* `TauCeti.SymplecticForm.IsSymplectomorphism.mpullback_constSmooth`: a linear symplectomorphism
-  pulls one constant symplectic form back to the other.
+* {forward}`TauCeti.SmoothTwoForm.Tames.isUnit_one_sub_toEndomorphism_mul`: for two structures tamed
+  by the same form, $`1 - J_1 J_0` is invertible on every tangent space.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.injective_mvfderiv`: a map into a vector space
+  pulling a constant symplectic form back to a nondegenerate form at a point, such as a Darboux
+  chart, is an immersion there.
+* {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tames_of_isComplexLinearMap_mvfderiv`: such a map
+  with surjective differential carries a tamed almost complex structure to one tamed by the constant
+  form; {forward}`TauCeti.SmoothTwoForm.IsNondegenerate.tames_of_mem_image` is the version for a
+  smooth partial diffeomorphism over a set of its source.
+* {forward}`TauCeti.SmoothTwoForm.isNondegenerate_const_iff`: the constant two-form of an
+  alternating continuous bilinear form $`B`, in any dimension, is nondegenerate exactly when $`B`
+  separates points on the left.
+* {forward}`TauCeti.SymplecticForm.constSmooth`: a symplectic form as a constant smooth two-form,
+  which is symplectic ({forward}`TauCeti.SymplecticForm.isSymplectic_constSmooth`), together with
+  its {name}`mvfderiv`, continuous linear map and partial-diffeomorphism pullback characterizations
+  ({forward}`TauCeti.SymplecticForm.eval₂_constSmooth_mfderiv_eq`,
+  {forward}`TauCeti.SymplecticForm.eval₂_constSmooth_mfderiv_continuousLinearMap`,
+  {forward}`TauCeti.SmoothTwoForm.mpullback_constSmooth_eq_mpullback_subtype_val_iff`).
+* {forward}`TauCeti.SymplecticForm.mpullback_constSmooth_eq_smul`: a continuous linear map $`L` with
+  $`\sigma(L(v), L(w)) = c\,\tau(v, w)` pulls {forward}`TauCeti.SymplecticForm.constSmooth` of σ
+  back to $`c` times {forward}`TauCeti.SymplecticForm.constSmooth` of τ (a linear symplectic map for
+  $`c = 1`, an anti-symplectic one for $`c = -1`).
+* {forward}`TauCeti.SymplecticForm.mpullback_smul_id_constSmooth`: the dilation $`v \mapsto a v`
+  pulls a constant symplectic form back to $`a^2` times itself.
+* {forward}`TauCeti.SymplecticForm.mpullback_const_add_constSmooth`: every translation of $`V`
+  preserves a constant symplectic form.
+* {forward}`TauCeti.SymplecticForm.IsSymplectomorphism.mpullback_constSmooth`: a linear
+  symplectomorphism pulls one constant symplectic form back to the other.
 
-The definitions follow McDuff--Salamon, *J-holomorphic Curves and Symplectic Topology*,
+The definitions follow McDuff--Salamon, _J-holomorphic Curves and Symplectic Topology_,
 Section 2.2.
 -/
 
@@ -139,8 +150,8 @@ lemma isNondegenerate_iff_separatingLeft :
     intro w
     simpa only [SmoothForm.bilinFormAt_apply] using hv w
 
-/-- Fiberwise nondegeneracy says that the null space `{v | ∀ w, form x v w = 0}` of the form is
-zero at every point. -/
+/-- Fiberwise nondegeneracy says that the null space
+$`\{v \mid \forall w,\ \operatorname{form}(x, v, w) = 0\}` of the form is zero at every point. -/
 lemma isNondegenerate_iff_forall_ker_bilinFormAt_eq_bot :
     form.IsNondegenerate ↔ ∀ x, LinearMap.ker (form.bilinFormAt x) = ⊥ := by
   simp only [isNondegenerate_iff_separatingLeft, LinearMap.ker_eq_bot', LinearMap.ext_iff,
@@ -181,7 +192,7 @@ theorem IsNondegenerate.neg (h : form.IsNondegenerate) : (-form).IsNondegenerate
   intro x v hv
   exact h x v fun w ↦ by simpa using hv w
 
-/-- A smooth two-form is **symplectic** when it is closed and fiberwise nondegenerate. This is the
+/-- A smooth two-form is *symplectic* when it is closed and fiberwise nondegenerate. This is the
 manifold-level notion of a symplectic form; a symplectic manifold is a manifold carrying one. -/
 structure IsSymplectic (form : SmoothTwoForm I M) : Prop where
   /-- A symplectic form is closed. -/
@@ -208,8 +219,8 @@ lemma IsNondegenerate.nondegenerate_bilinFormAt (h : form.IsNondegenerate) (x : 
     (form.bilinFormAt x).Nondegenerate :=
   h x
 
-/-- A two-form nondegenerate at `x` has a nondegenerate coordinate expression in the preferred
-chart at `x`, at the chart point of `x`. -/
+/-- A two-form nondegenerate at {lean}`x` has a nondegenerate coordinate expression in the preferred
+chart at {lean}`x`, at the chart point of {lean}`x`. -/
 theorem inChartAt_extChartAt_self_nondegenerate (form : SmoothTwoForm I M) {x : M}
     (hnd : (form.bilinFormAt x).Nondegenerate) :
     ∀ v, (∀ w, RoughForm.inChartAt form.val x (extChartAt I x x) ![v, w] = 0) → v = 0 :=
@@ -234,8 +245,8 @@ variable {E₂ H₂ : Type*} [NormedAddCommGroup E₂] [NormedSpace ℝ E₂] [T
   [IsManifold I₂ ∞ M₂] {σ : SmoothTwoForm I M} {σ₂ : SmoothTwoForm I₂ M₂}
   (hσ : σ.IsNondegenerate) {hσ₂ : σ₂.IsNondegenerate}
 
-/-- At every point, the differential of a diffeomorphism pulling `σ₂` back to `σ` transports the
-tangent-space symplectic form of `σ` to that of `σ₂`. -/
+/-- At every point, the differential of a diffeomorphism pulling {lean}`σ₂` back to {lean}`σ`
+transports the tangent-space symplectic form of {lean}`σ` to that of {lean}`σ₂`. -/
 theorem IsNondegenerate.symplecticFormAt_transport (ψ : M ≃ₘ⟮I, I₂⟯ M₂)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ₂ = σ) (y : M) :
     (hσ.symplecticFormAt y).transport
@@ -248,8 +259,9 @@ theorem IsNondegenerate.symplecticFormAt_transport (ψ : M ≃ₘ⟮I, I₂⟯ M
     ContinuousLinearEquiv.coe_toLinearEquiv, ← ContinuousLinearEquiv.coe_coe,
     Diffeomorph.mfderivToContinuousLinearEquiv_coe]
 
-/-- At every point, the differential of a diffeomorphism pulling `σ₂` back to `σ` is a linear
-symplectomorphism from the tangent-space symplectic form of `σ` to that of `σ₂`. -/
+/-- At every point, the differential of a diffeomorphism pulling {lean}`σ₂` back to {lean}`σ` is a
+linear symplectomorphism from the tangent-space symplectic form of {lean}`σ` to that of {lean}`σ₂`.
+-/
 theorem IsNondegenerate.isSymplectomorphism_mfderivToContinuousLinearEquiv (ψ : M ≃ₘ⟮I, I₂⟯ M₂)
     (hψ : SmoothForm.mpullback ψ ψ.contMDiff σ₂ = σ) (y : M) :
     SymplecticForm.IsSymplectomorphism (hσ.symplecticFormAt y) (hσ₂.symplecticFormAt (ψ y))
@@ -265,8 +277,9 @@ theorem IsNondegenerate.isNondegenerate_mpullback_of_isLocalDiffeomorph {f : M�
   have hinv := hf.isInvertible_mfderiv (by simp) x
   (nondegenerate_bilinFormAt_mpullback_iff _ σ ⟨hinv.injective, hinv.surjective⟩).2 (hσ (f x))
 
-/-- A two-form whose pullback along a local diffeomorphism `f` is nondegenerate is nondegenerate at
-every point `f x`: a tangent vector at `f x` pairing to zero with every vector is zero. -/
+/-- A two-form whose pullback along a local diffeomorphism {lean}`f` is nondegenerate is
+nondegenerate at every point {lean}`f x`: a tangent vector at {lean}`f x` pairing to zero with every
+vector is zero. -/
 theorem _root_.IsLocalDiffeomorph.eq_zero_of_isNondegenerate_mpullback {f : M₂ → M}
     (hf : IsLocalDiffeomorph I₂ I ∞ f)
     (h : SmoothTwoForm.IsNondegenerate (SmoothForm.mpullback f hf.contMDiff σ)) (x : M₂)
@@ -310,8 +323,9 @@ variable {E H Z E' H' Q : Type*}
   [TopologicalSpace Q] [ChartedSpace H' Q] [IsManifold J ∞ Q]
   {p : Z → Q} {σ : SmoothTwoForm I Z} {η : SmoothTwoForm J Q}
 
-/-- If the derivative of `p` at `z` is surjective, `η` is nondegenerate at `p z` exactly when the
-null space of the pullback `p^* η` at `z` is the kernel of the derivative of `p` at `z`. -/
+/-- If the derivative of {lean}`p` at {lean}`z` is surjective, {lean}`η` is nondegenerate at
+{lean}`p z` exactly when the null space of the pullback $`p^* \eta` at {lean}`z` is the kernel of
+the derivative of {lean}`p` at {lean}`z`. -/
 theorem nondegenerate_bilinFormAt_iff_ker_bilinFormAt_mpullback (hp : ContMDiff I J ∞ p) {z : Z}
     (hdp : Surjective (mfderiv I J p z)) :
     (η.bilinFormAt (p z)).Nondegenerate ↔
@@ -323,8 +337,9 @@ theorem nondegenerate_bilinFormAt_iff_ker_bilinFormAt_mpullback (hp : ContMDiff 
     exact Submodule.comap_bot _
   · exact Submodule.comap_injective_of_surjective hdp (h.trans (Submodule.comap_bot _).symm)
 
-/-- For a surjective `p` with surjective derivatives, `η` is nondegenerate exactly when, at every
-point `z`, the null space of the pullback `p^* η` is the kernel of the derivative of `p`. -/
+/-- For a surjective {lean}`p` with surjective derivatives, {lean}`η` is nondegenerate exactly when,
+at every point $`z`, the null space of the pullback $`p^* \eta` is the kernel of the derivative of
+{lean}`p`. -/
 theorem isNondegenerate_iff_forall_ker_bilinFormAt_mpullback (hp : ContMDiff I J ∞ p)
     (hsurj : Surjective p) (hdp : ∀ z, Surjective (mfderiv I J p z)) :
     η.IsNondegenerate ↔ ∀ z, LinearMap.ker ((SmoothForm.mpullback p hp η).bilinFormAt z) =
@@ -332,9 +347,9 @@ theorem isNondegenerate_iff_forall_ker_bilinFormAt_mpullback (hp : ContMDiff I J
   hsurj.forall.trans
     (forall_congr' fun z ↦ nondegenerate_bilinFormAt_iff_ker_bilinFormAt_mpullback hp (hdp z))
 
-/-- **Symplectic forms through a smooth surjection.** If `p` is a surjective smooth map with
-surjective derivatives and `p^* η = σ`, then `η` is symplectic exactly when `σ` is closed and its
-null space at every point is the kernel of the derivative of `p`. -/
+/-- *Symplectic forms through a smooth surjection.* If {lean}`p` is a surjective smooth map with
+surjective derivatives and $`p^* \eta = \sigma`, then {lean}`η` is symplectic exactly when {lean}`σ`
+is closed and its null space at every point is the kernel of the derivative of {lean}`p`. -/
 theorem isSymplectic_iff_of_mpullback_eq (hp : ContMDiff I J ∞ p) (hsurj : Surjective p)
     (hdp : ∀ z, Surjective (mfderiv I J p z)) (hη : SmoothForm.mpullback p hp η = σ) :
     η.IsSymplectic ↔
@@ -347,7 +362,7 @@ theorem isSymplectic_iff_of_mpullback_eq (hp : ContMDiff I J ∞ p) (hsurj : Sur
 end Pullback
 
 /-- A smooth two-form tames a smooth almost complex structure when
-`form_x(v, J_x v) > 0` for every nonzero tangent vector. -/
+$`\operatorname{form}_x(v, J_x v) > 0` for every nonzero tangent vector. -/
 def Tames (form : SmoothTwoForm I M) (J : SmoothAlmostComplexStructure I M) : Prop :=
   ∀ (x : M) (v : TangentSpace I x),
     v ≠ 0 → 0 < SmoothBundleForm.eval₂ form x v (J x v)
@@ -366,7 +381,7 @@ theorem Tames.eval₂_nonneg (h : form.Tames J) (x : M) (v : TangentSpace I x) :
   · exact (h x v hv).le
 
 /-- Manifold-level tameness is the pointwise linear tameness condition once nondegeneracy has
-identified each tangent-space form as a `SymplecticForm`. -/
+identified each tangent-space form as a {name}`SymplecticForm`. -/
 lemma IsNondegenerate.tames_iff (h : form.IsNondegenerate) :
     form.Tames J ↔ ∀ x, (h.symplecticFormAt x).Tames (J.almostComplexStructureAt x) := by
   constructor <;> intro htame x v hv
@@ -382,14 +397,14 @@ lemma Tames.isNondegenerate (h : form.Tames J) : form.IsNondegenerate := by
   by_contra hv0
   exact (h x v hv0).ne' (hv (J x v))
 
-/-- If `-form` tames `J`, then `form` tames `-J`. -/
+/-- If {lean}`-form` tames {lean}`J`, then {lean}`form` tames $`-J`. -/
 theorem Tames.neg (h : (-form).Tames J) : form.Tames (-J) := fun x v hv ↦ by
   rw [SmoothAlmostComplexStructure.neg_apply, SmoothBundleForm.eval₂_neg_right,
     ← SmoothBundleForm.eval₂_neg]
   exact h x v hv
 
-/-- For two smooth almost complex structures tamed by `form`, the endomorphism `1 - J₁ J₀` of every
-tangent space is invertible. -/
+/-- For two smooth almost complex structures tamed by {lean}`form`, the endomorphism $`1 - J_1 J_0`
+of every tangent space is invertible. -/
 theorem Tames.isUnit_one_sub_toEndomorphism_mul [FiniteDimensional ℝ E]
     {J₀ J₁ : SmoothAlmostComplexStructure I M} (h₀ : form.Tames J₀) (h₁ : form.Tames J₁) (x : M) :
     IsUnit (1 - J₁.toEndomorphism x * J₀.toEndomorphism x) := by
@@ -399,8 +414,8 @@ theorem Tames.isUnit_one_sub_toEndomorphism_mul [FiniteDimensional ℝ E]
   refine ContinuousLinearMap.isUnit_of_isUnit_toLinearMap_of_finiteDimensional ?_
   simpa using h
 
-/-- **Structures tamed by a common form are nowhere opposite.** If a smooth two-form tames `J₀`
-and `J₁`, then `v ↦ J₀ v + J₁ v` is injective on every tangent space. -/
+/-- *Structures tamed by a common form are nowhere opposite.* If a smooth two-form tames {lean}`J₀`
+and {lean}`J₁`, then $`v \mapsto J_0 v + J_1 v` is injective on every tangent space. -/
 lemma Tames.injective_add {J₀ J₁ : SmoothAlmostComplexStructure I M} (h₀ : form.Tames J₀)
     (h₁ : form.Tames J₁) (x : M) :
     Function.Injective fun v : TangentSpace I x ↦ J₀ x v + J₁ x v := by
@@ -427,8 +442,8 @@ lemma Invariant.apply (h : form.Invariant J) (x : M) (v w : TangentSpace I x) :
       SmoothBundleForm.eval₂ form x v w :=
   h x v w
 
-/-- For a `J`-invariant form, `form(w, J v) = form(v, J w)`: the bilinear form `form(·, J ·)` is
-symmetric. -/
+/-- For a {lean}`J`-invariant form, $`\operatorname{form}(w, J(v)) = \operatorname{form}(v, J(w))`:
+the bilinear form $`\operatorname{form}(\cdot, J \cdot)` is symmetric. -/
 theorem Invariant.eval₂_apply_comm (h : form.Invariant J) {x : M} (v w : TangentSpace I x) :
     form.eval₂ x w (J x v) = form.eval₂ x v (J x w) := by
   rw [← h.apply x w (J x v), J.apply_apply]
@@ -436,7 +451,7 @@ theorem Invariant.eval₂_apply_comm (h : form.Invariant J) {x : M} (v w : Tange
   rw [LinearMap.IsAlt.neg (SmoothForm.isAlt_bilinFormAt form x)]
 
 /-- Manifold-level invariance is the pointwise linear invariance condition once nondegeneracy has
-identified each tangent-space form as a `SymplecticForm`. -/
+identified each tangent-space form as a {name}`SymplecticForm`. -/
 lemma IsNondegenerate.invariant_iff (h : form.IsNondegenerate) :
     form.Invariant J ↔ ∀ x, (h.symplecticFormAt x).Invariant (J.almostComplexStructureAt x) := by
   simp only [SymplecticForm.invariant_iff]
@@ -480,8 +495,8 @@ section Chart
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V] {ω₀ : SymplecticForm V} {φ : M → V}
   {x : M}
 
-/-- **A symplectic chart is an immersion.** If `φ` pulls the symplectic form `ω₀` back to the
-nondegenerate form `form` at `x`, its differential at `x` is injective. -/
+/-- *A symplectic chart is an immersion.* If {lean}`φ` pulls the symplectic form {lean}`ω₀` back to
+the nondegenerate form {lean}`form` at {lean}`x`, its differential at {lean}`x` is injective. -/
 theorem IsNondegenerate.injective_mvfderiv (h : form.IsNondegenerate)
     (hform : ∀ v w : TangentSpace I x,
       form.eval₂ x v w = ω₀ (mvfderiv I φ x v) (mvfderiv I φ x w)) :
@@ -493,9 +508,10 @@ theorem IsNondegenerate.injective_mvfderiv (h : form.IsNondegenerate)
   rw [hv] at hvw
   exact hvw.trans (LinearMap.map_zero₂ _ _)
 
-/-- **Taming in a symplectic chart.** Let `φ` have surjective differential at `x` and pull the
-symplectic form `ω₀` back to the nondegenerate form `form` at `x`. If `J` is tamed by `form_x` and
-`J'` is `J` read in the chart, `dφ ∘ J = J' ∘ dφ`, then `J'` is tamed by `ω₀`. -/
+/-- *Taming in a symplectic chart.* Let {lean}`φ` have surjective differential at {lean}`x` and pull
+the symplectic form {lean}`ω₀` back to the nondegenerate form {lean}`form` at {lean}`x`. If
+{lean}`J` is tamed by $`\operatorname{form}_x` and {lean}`J'` is {lean}`J` read in the chart,
+$`d\varphi \circ J = J' \circ d\varphi`, then {lean}`J'` is tamed by {lean}`ω₀`. -/
 theorem IsNondegenerate.tames_of_isComplexLinearMap_mvfderiv (h : form.IsNondegenerate)
     (hsurj : Function.Surjective (mvfderiv I φ x))
     (hform : ∀ v w : TangentSpace I x,
@@ -510,10 +526,11 @@ theorem IsNondegenerate.tames_of_isComplexLinearMap_mvfderiv (h : form.IsNondege
   rw [← hJv, ← hform, ← IsNondegenerate.symplecticFormAt_apply]
   exact hJt v fun hv ↦ hw (by rw [hv, map_zero])
 
-/-- **Tameness in a symplectic chart.** Let a smooth partial diffeomorphism `φ` pull `ω₀` back to
-the nondegenerate form `form` at the points of a set `C ⊆ φ.source`, and let `J'` be the structures
-`J` read in the chart over `C`, `dφ_x ∘ J x = J' (φ x) ∘ dφ_x`. If `J x` is tamed by `form` for
-`x ∈ C`, then `J' y` is tamed by `ω₀` for `y ∈ φ(C)`. -/
+/-- *Tameness in a symplectic chart.* Let a smooth partial diffeomorphism {lean}`φ` pull {lean}`ω₀`
+back to the nondegenerate form {lean}`form` at the points of a set {lean}`C ⊆ φ.source`, and let
+{lean}`J'` be the structures {lean}`J` read in the chart over {lean}`C`,
+$`d\varphi_x \circ J(x) = J'(\varphi(x)) \circ d\varphi_x`. If $`J(x)` is tamed by {lean}`form` for
+$`x \in C`, then {lean}`J' y` is tamed by {lean}`ω₀` for $`y \in \varphi(C)`. -/
 theorem IsNondegenerate.tames_of_mem_image (h : form.IsNondegenerate)
     (φ : PartialDiffeomorph I 𝓘(ℝ, V) M V (⊤ : ℕ∞)) {C : Set M}
     {J : (x : M) → AlmostComplexStructure (TangentSpace I x)} {J' : V → AlmostComplexStructure V}
@@ -532,9 +549,10 @@ section Const
 
 variable {V : Type*} [NormedAddCommGroup V] [NormedSpace ℝ V]
 
-/-- The constant two-form of an alternating continuous bilinear form `B` is nondegenerate exactly
-when `B` separates points on the left: no nonzero vector is `B`-orthogonal to everything. The
-tangent spaces are identified with `V` by `NormedSpace.fromTangentSpace`. -/
+/-- The constant two-form of an alternating continuous bilinear form {lean}`B` is nondegenerate
+exactly when {lean}`B` separates points on the left: no nonzero vector is {lean}`B`-orthogonal to
+everything. The tangent spaces are identified with {lean}`V` by
+{name}`NormedSpace.fromTangentSpace`. -/
 theorem isNondegenerate_const_iff (B : V →L[ℝ] V →L[ℝ] ℝ) (hB : ∀ v, B v v = 0) :
     (const B).IsNondegenerate ↔ ∀ v, (∀ w, B v w = 0) → v = 0 := by
   rw [isNondegenerate_iff_separatingLeft]
@@ -584,8 +602,8 @@ lemma fromTangentSpace_constSmooth_apply (omegaForm : SymplecticForm V) (x : V)
     omegaForm.isAlt x v w).trans (by rfl)
 
 omit [IsManifold I ∞ M] in
-/-- Evaluating the constant smooth two-form `omegaForm.constSmooth` on `mfderiv` of a model-valued
-map agrees with evaluating `omegaForm` directly on `mvfderiv`. -/
+/-- Evaluating the constant smooth two-form {lean}`omegaForm.constSmooth` on {name}`mfderiv` of a
+model-valued map agrees with evaluating {lean}`omegaForm` directly on {name}`mvfderiv`. -/
 theorem eval₂_constSmooth_mfderiv_eq (omegaForm : SymplecticForm V) (f : M → V) (x : M)
     (v w : TangentSpace I x) :
     omegaForm.constSmooth.eval₂ (f x) (mfderiv I 𝓘(ℝ, V) f x v) (mfderiv I 𝓘(ℝ, V) f x w) =
@@ -594,8 +612,8 @@ theorem eval₂_constSmooth_mfderiv_eq (omegaForm : SymplecticForm V) (f : M →
     mvfderiv_apply_eq_fromTangentSpace_mfderiv_apply, NormedSpace.fromTangentSpace_apply,
     NormedSpace.fromTangentSpace_apply]
 
-/-- Evaluating the constant smooth two-form `omegaForm.constSmooth` on `mfderiv` of a continuous
-linear map `L` evaluates `omegaForm` on the images under `L`. -/
+/-- Evaluating the constant smooth two-form {lean}`omegaForm.constSmooth` on {name}`mfderiv` of a
+continuous linear map {lean}`L` evaluates {lean}`omegaForm` on the images under {lean}`L`. -/
 theorem eval₂_constSmooth_mfderiv_continuousLinearMap {U : Type*} [NormedAddCommGroup U]
     [NormedSpace ℝ U] (omegaForm : SymplecticForm V) (L : U →L[ℝ] V) (x : U)
     (v w : TangentSpace 𝓘(ℝ, U) x) :
@@ -626,7 +644,7 @@ lemma isNondegenerate_constSmooth_symplecticFormAt (omegaForm : SymplecticForm V
 lemma isClosed_constSmooth (omegaForm : SymplecticForm V) : omegaForm.constSmooth.IsClosed :=
   SmoothTwoForm.isClosed_const _
 
-/-- **A symplectic vector space is a symplectic manifold**: a constant smooth symplectic form is
+/-- *A symplectic vector space is a symplectic manifold*: a constant smooth symplectic form is
 symplectic. -/
 lemma isSymplectic_constSmooth (omegaForm : SymplecticForm V) :
     omegaForm.constSmooth.IsSymplectic :=
@@ -688,10 +706,11 @@ theorem IsSymplectomorphism.mpullback_constSmooth {σ₁ : SymplecticForm V} {σ
   exact he.apply _ _
 
 variable {W : Type*} [NormedAddCommGroup W] [NormedSpace ℝ W] [FiniteDimensional ℝ W] in
-/-- **Linear maps that rescale constant forms.** If a continuous linear map `L : W → V` between
-symplectic vector spaces `(W, τ)` and `(V, σ)` satisfies `σ (L v) (L w) = c τ(v, w)` for all
-`v, w`, then `L` pulls the constant form `σ` back to `c τ`. For `c = 1` these are the linear
-symplectic maps, and for `c = -1` the anti-symplectic ones, such as a reflection of the plane. -/
+/-- *Linear maps that rescale constant forms.* If a continuous linear map $`L : W \to V` between
+symplectic vector spaces $`(W, \tau)` and $`(V, \sigma)` satisfies
+$`\sigma(L(v), L(w)) = c\,\tau(v, w)` for all $`v, w`, then {lean}`L` pulls the constant form
+{lean}`σ` back to $`c \tau`. For $`c = 1` these are the linear symplectic maps, and for $`c = -1`
+the anti-symplectic ones, such as a reflection of the plane. -/
 theorem mpullback_constSmooth_eq_smul (σ : SymplecticForm V) {τ : SymplecticForm W}
     (L : W →L[ℝ] V) {c : ℝ} (h : ∀ v w, σ (L v) (L w) = c * τ v w) :
     SmoothForm.mpullback L L.contMDiff σ.constSmooth = c • τ.constSmooth := by
@@ -700,8 +719,8 @@ theorem mpullback_constSmooth_eq_smul (σ : SymplecticForm V) {τ : SymplecticFo
     SmoothForm.eval₂_smul, fromTangentSpace_constSmooth_apply]
   exact h u w
 
-/-- **Dilations are conformally symplectic.** The dilation `v ↦ a v` of a symplectic vector space
-`(V, σ)` pulls the constant form `σ` back to `a² σ`. -/
+/-- *Dilations are conformally symplectic.* The dilation $`v \mapsto a v` of a symplectic vector
+space $`(V, \sigma)` pulls the constant form {lean}`σ` back to $`a^2 \sigma`. -/
 theorem mpullback_smul_id_constSmooth (σ : SymplecticForm V) (a : ℝ) :
     SmoothForm.mpullback (a • ContinuousLinearMap.id ℝ V)
         (a • ContinuousLinearMap.id ℝ V).contMDiff σ.constSmooth = (a ^ 2) • σ.constSmooth :=
@@ -711,8 +730,8 @@ theorem mpullback_smul_id_constSmooth (σ : SymplecticForm V) (a : ℝ) :
       smul_eq_mul]
     ring
 
-/-- **Translations preserve a constant symplectic form.** For every `a : V`, the translation
-`x ↦ a + x` pulls the constant two-form `σ` back to itself, since its derivative is the
+/-- *Translations preserve a constant symplectic form.* For every $`a : V`, the translation
+$`x \mapsto a + x` pulls the constant two-form {lean}`σ` back to itself, since its derivative is the
 identity. -/
 theorem mpullback_const_add_constSmooth (σ : SymplecticForm V) (a : V) :
     SmoothForm.mpullback (fun x : V ↦ a + x) (contMDiff_const.add contMDiff_id) σ.constSmooth =
@@ -730,9 +749,10 @@ namespace SmoothTwoForm
 
 variable {F : Type*} [NormedAddCommGroup F] [NormedSpace ℝ F] [FiniteDimensional ℝ F]
 
-/-- A partial diffeomorphism `chart : M → F` pulls the constant smooth form `form₀.constSmooth`
-back to the restriction of `form` on the open submanifold `chart.source` if and only if `form`
-agrees pointwise on `chart.source` with `form₀` pulled back by `mvfderiv I chart`. -/
+/-- A partial diffeomorphism {lean}`chart : M → F` pulls the constant smooth form
+{lean}`form₀.constSmooth` back to the restriction of {lean}`form` on the open submanifold
+{lean}`chart.source` if and only if {lean}`form` agrees pointwise on {lean}`chart.source` with
+{lean}`form₀` pulled back by {lean}`mvfderiv I chart`. -/
 theorem mpullback_constSmooth_eq_mpullback_subtype_val_iff (form : SmoothTwoForm I M)
     (form₀ : SymplecticForm F) (chart : PartialDiffeomorph I 𝓘(ℝ, F) M F ∞) :
     SmoothForm.mpullback

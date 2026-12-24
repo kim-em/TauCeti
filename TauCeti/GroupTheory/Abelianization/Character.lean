@@ -8,6 +8,8 @@ module
 public import Mathlib.GroupTheory.Abelianization.Finite
 public import TauCeti.GroupTheory.FiniteAbelian.Duality
 
+set_option doc.verso true
+
 /-!
 # Extending characters through a group homomorphism
 
@@ -15,14 +17,14 @@ A character extends along any group homomorphism exactly when it kills the inver
 target's commutator subgroup, provided the target has finite abelianization and the coefficient
 monoid has enough roots of unity for that abelianization. For subgroup inclusions, this says that
 a character extends precisely when it kills the intersection with the ambient commutator
-subgroup. This follows by applying `MonoidHom.exists_comp_eq_iff_ker_le_ker`, the extension
+subgroup. This follows by applying {name}`MonoidHom.exists_comp_eq_iff_ker_le_ker`, the extension
 criterion along a homomorphism into a finite commutative group, to the composite with the
 abelianization map. It is useful for describing the kernel of character transgression for
 central extensions.
 
 ## References
 
-* G. Karpilovsky, *Projective Representations of Finite Groups* (1985), Chapter 2.
+* G. Karpilovsky, _Projective Representations of Finite Groups_ (1985), Chapter 2.
 -/
 
 public section

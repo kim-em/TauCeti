@@ -9,70 +9,77 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.Group.Submonoid.Finsupp
 public import Mathlib.Analysis.Complex.Basic
 public import Mathlib.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex points of an affine semigroup and their monomial-embedding topology
 
-The complex points of the affine scheme of a commutative additive monoid `S` are the
-`ℂ`-algebra homomorphisms `ℂ[S] →ₐ[ℂ] ℂ` out of the monoid algebra, equivalently the
-multiplicative characters `Multiplicative S →* ℂ`. Evaluating such a point on a finite family
-`g : Fin r → S` that generates `S` as an additive monoid gives a map into `ℂ^r`, and the
-topology of the complex points is the one induced by that map.
+The complex points of the affine scheme of a commutative additive monoid $`S` are the
+$`\mathbb{C}`-algebra homomorphisms
+$`\operatorname{Hom}_{\mathbb{C}\text{-alg}}(\mathbb{C}[S], \mathbb{C})` out of the monoid algebra,
+equivalently the multiplicative characters
+$`\operatorname{Hom}(\operatorname{Multiplicative}(S), \mathbb{C})` (monoid homomorphisms).
+Evaluating such a point on a finite family $`g \colon \operatorname{Fin}(r) \to S` that generates
+$`S` as an additive monoid gives a map into $`\mathbb{C}^r`, and the topology of the complex points
+is the one induced by that map.
 
-This file constructs that topology and proves the facts a chart needs before any coordinates
-are chosen: the evaluation map is injective, its range is the closed subset of `ℂ^r` cut out
-by the binomial relations of the generating family, and the induced topology does not depend
-on which finite generating family is used. Consequently the complex points form a Hausdorff,
-second countable, locally compact space, and evaluation at every monomial is continuous.
+This file constructs that topology and proves the facts a chart needs before any coordinates are
+chosen: the evaluation map is injective, its range is the closed subset of $`\mathbb{C}^r` cut out
+by the binomial relations of the generating family, and the induced topology does not depend on
+which finite generating family is used. Consequently the complex points form a Hausdorff, second
+countable, locally compact space, and evaluation at every monomial is continuous.
 
 Independence of the generating family is what makes the space, rather than one presentation of
 it, the object of study: a semigroup that arises as the dual of a cone has no preferred finite
 generating family, and later coordinate descriptions must be compared with a topology that was
 not defined using them.
 
-The construction is contravariantly functorial in the semigroup: a homomorphism `S →+ T` pulls
-the complex points of `T` back to those of `S` through the induced map of monoid algebras, and
-the pulled-back map is continuous whichever generating families topologize the two sides. These
-are the maps by which face localizations and morphisms of fans act on affine charts, and an
-isomorphism of semigroups, such as a choice of coordinates on the dual semigroup of a regular
-cone, induces a homeomorphism.
+The construction is contravariantly functorial in the semigroup: a homomorphism of additive monoids
+from $`S` to $`T` pulls the complex points of $`T` back to those of $`S` through the induced map of
+monoid algebras, and the pulled-back map is continuous whichever generating families topologize the
+two sides. These are the maps by which face localizations and morphisms of fans act on affine
+charts, and an isomorphism of semigroups, such as a choice of coordinates on the dual semigroup of a
+regular cone, induces a homeomorphism.
 
 ## Main declarations
 
-* `TauCeti.Toric.AffineSemigroupComplexPoint`: the complex points of an affine semigroup.
-* `TauCeti.Toric.AffineSemigroupComplexPoint.ext`: a complex point is determined by its values
-  on monomials.
-* `TauCeti.Toric.AddGeneratingFamily`: a finite family generating an additive monoid, which
+* {forward}`TauCeti.Toric.AffineSemigroupComplexPoint`: the complex points of an affine semigroup.
+* {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.ext`: a complex point is determined by its
+  values on monomials.
+* {forward}`TauCeti.Toric.AddGeneratingFamily`: a finite family generating an additive monoid, which
   exists exactly for a finitely generated additive monoid.
-* `TauCeti.Toric.monomialEmbedding`: evaluation of a complex point on such a family.
-* `TauCeti.Toric.range_monomialEmbedding`: the range of the monomial embedding is the locus of
-  the binomial relations of the family.
-* `TauCeti.Toric.affinePointTopology`: the topology induced by a monomial embedding.
-* `TauCeti.Toric.affinePointTopology_eq`: it does not depend on the generating family.
-* `TauCeti.Toric.continuous_iff_forall_continuous_apply_single`: a map into the complex points is
-  continuous exactly when evaluation at every monomial is.
-* `TauCeti.Toric.isClosedEmbedding_monomialEmbedding`: the monomial embedding is a closed
+* {forward}`TauCeti.Toric.monomialEmbedding`: evaluation of a complex point on such a family.
+* {forward}`TauCeti.Toric.range_monomialEmbedding`: the range of the monomial embedding is the locus
+  of the binomial relations of the family.
+* {forward}`TauCeti.Toric.affinePointTopology`: the topology induced by a monomial embedding.
+* {forward}`TauCeti.Toric.affinePointTopology_eq`: it does not depend on the generating family.
+* {forward}`TauCeti.Toric.continuous_iff_forall_continuous_apply_single`: a map into the complex
+  points is continuous exactly when evaluation at every monomial is.
+* {forward}`TauCeti.Toric.isClosedEmbedding_monomialEmbedding`: the monomial embedding is a closed
   embedding, whence the Hausdorff, second countable and locally compact conclusions.
-* `TauCeti.Toric.isCompact_setOf_forall_norm_apply_single_le_one`: the points at which every
-  monomial has absolute value at most `1` form a compact set, and
-  `TauCeti.Toric.isCompact_setOf_forall_norm_apply_single_toFun_le`: so do the points at which
-  the monomials of a generating family are bounded by any constant.
-* `TauCeti.Toric.AffineSemigroupComplexPoint.comap`: the map on complex points induced by a
-  homomorphism of additive monoids, with `TauCeti.Toric.AffineSemigroupComplexPoint.comap_id`
-  and `TauCeti.Toric.AffineSemigroupComplexPoint.comap_comp`.
-* `TauCeti.Toric.AffineSemigroupComplexPoint.continuous_comap`: it is continuous for the
+* {forward}`TauCeti.Toric.isCompact_setOf_forall_norm_apply_single_le_one`: the points at which
+  every monomial has absolute value at most $`1` form a compact set, and
+  {forward}`TauCeti.Toric.isCompact_setOf_forall_norm_apply_single_toFun_le`: so do the points at
+  which the monomials of a generating family are bounded by any constant.
+* {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.comap`: the map on complex points induced by a
+  homomorphism of additive monoids, with
+  {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.comap_id` and
+  {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.comap_comp`.
+* {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.continuous_comap`: it is continuous for the
   monomial-embedding topologies of arbitrary finite generating families.
-* `TauCeti.Toric.AffineSemigroupComplexPoint.comapHomeomorph`: an isomorphism of additive monoids
-  induces a homeomorphism of complex points.
-* `TauCeti.Toric.AffineSemigroupComplexPoint.exists_comap_inclusion_eq_iff` and
-  `TauCeti.Toric.AffineSemigroupComplexPoint.isClosed_setOf_exists_comap_inclusion_eq`: when a
-  submonoid is generated by two submonoids, the pairs of points of the two that come from a point
-  of the join are cut out by closed binomial conditions.
+* {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.comapHomeomorph`: an isomorphism of additive
+  monoids induces a homeomorphism of complex points.
+* {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.exists_comap_inclusion_eq_iff` and
+  {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.isClosed_setOf_exists_comap_inclusion_eq`:
+  when a submonoid is generated by two submonoids, the pairs of points of the two that come from a
+  point of the join are cut out by closed binomial conditions.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.1–1.3.
-* W. Fulton, *Introduction to Toric Varieties*, §1.2.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.1–1.3.
+* W. Fulton, _Introduction to Toric Varieties_, §1.2.
 -/
 
 public section
@@ -83,14 +90,14 @@ namespace TauCeti.Toric
 
 variable {S : Type*} [AddCommMonoid S] {r r' : ℕ}
 
-/-- The complex points of the affine scheme attached to a commutative additive monoid `S`: the
-`ℂ`-algebra homomorphisms out of the monoid algebra of `S`. This is the functor-of-points
-carrier; no topology is part of the data. -/
+/-- The complex points of the affine scheme attached to a commutative additive monoid {lean}`S`: the
+$`\mathbb{C}`-algebra homomorphisms out of the monoid algebra of {lean}`S`. This is the
+functor-of-points carrier; no topology is part of the data. -/
 abbrev AffineSemigroupComplexPoint (S : Type*) [AddCommMonoid S] :=
   MonoidAlgebra ℂ (Multiplicative S) →ₐ[ℂ] ℂ
 
 /-- The complex points of every affine semigroup are inhabited: the distinguished point sends
-every monomial to `1`. -/
+every monomial to $`1`. -/
 noncomputable instance : Inhabited (AffineSemigroupComplexPoint S) where
   default := MonoidAlgebra.lift ℂ ℂ (Multiplicative S) 1
 
@@ -100,13 +107,13 @@ theorem default_def :
     (default : AffineSemigroupComplexPoint S) = MonoidAlgebra.lift ℂ ℂ (Multiplicative S) 1 :=
   (rfl)
 
-/-- The distinguished complex point takes the value `1` on every monomial. -/
+/-- The distinguished complex point takes the value $`1` on every monomial. -/
 @[simp]
 theorem default_apply_single (s : S) :
     (default : AffineSemigroupComplexPoint S) (MonoidAlgebra.single (ofAdd s) 1) = 1 := by
   rw [default_def, MonoidAlgebra.lift_single, one_smul, MonoidHom.one_apply]
 
-/-- Two complex points of `S` that agree on every monomial are equal. -/
+/-- Two complex points of {lean}`S` that agree on every monomial are equal. -/
 @[ext]
 theorem AffineSemigroupComplexPoint.ext {x y : AffineSemigroupComplexPoint S}
     (h : ∀ s : S, x (MonoidAlgebra.single (ofAdd s) 1) = y (MonoidAlgebra.single (ofAdd s) 1)) :
@@ -128,9 +135,9 @@ theorem AffineSemigroupComplexPoint.apply_single_nsmul (x : AffineSemigroupCompl
     x (MonoidAlgebra.single (ofAdd (n • s)) 1) = x (MonoidAlgebra.single (ofAdd s) 1) ^ n := by
   rw [← map_pow, MonoidAlgebra.single_pow, ofAdd_nsmul, one_pow]
 
-/-- A finite family generating a commutative additive monoid. The affine complex points of `S`
+/-- A finite family generating a commutative additive monoid. The affine complex points of {lean}`S`
 are topologized through evaluation on such a family, so the chosen indexed family, and not just
-the finite generation of `S`, is part of the data. -/
+the finite generation of {lean}`S`, is part of the data. -/
 @[ext]
 structure AddGeneratingFamily (S : Type*) [AddCommMonoid S] (r : ℕ) where
   /-- The family of generators. -/
@@ -158,13 +165,13 @@ theorem AddGeneratingFamily.exists_eq_sum (g : AddGeneratingFamily S r) (s : S) 
     ∃ a : Fin r → ℕ, s = ∑ j, a j • g.toFun j :=
   AddSubmonoid.exists_of_mem_closure_range g.toFun s (g.spans ▸ AddSubmonoid.mem_top s)
 
-/-- Evaluation of the affine complex points of `S` on a finite generating family. -/
+/-- Evaluation of the affine complex points of {lean}`S` on a finite generating family. -/
 noncomputable def monomialEmbedding (g : AddGeneratingFamily S r) :
     AffineSemigroupComplexPoint S → Fin r → ℂ :=
   fun x j ↦ x (MonoidAlgebra.single (ofAdd (g.toFun j)) 1)
 
-/-- The `j`-th coordinate of the monomial embedding is evaluation at the monomial of the `j`-th
-generator. -/
+/-- The {lean}`j`-th coordinate of the monomial embedding is evaluation at the monomial of the
+{lean}`j`-th generator. -/
 @[simp]
 theorem monomialEmbedding_apply (g : AddGeneratingFamily S r)
     (x : AffineSemigroupComplexPoint S) (j : Fin r) :
@@ -188,8 +195,8 @@ theorem monomialEmbedding_injective (g : AddGeneratingFamily S r) :
     apply_single_eq_prod_monomialEmbedding g ha y, hxy]
 
 /-- The range of a monomial embedding is the locus of the binomial relations of the generating
-family: a point of `ℂ^r` extends to an affine complex point exactly when every additive relation
-between the generators is matched by the corresponding multiplicative relation. -/
+family: a point of $`\mathbb{C}^r` extends to an affine complex point exactly when every additive
+relation between the generators is matched by the corresponding multiplicative relation. -/
 theorem range_monomialEmbedding (g : AddGeneratingFamily S r) :
     Set.range (monomialEmbedding g) =
       {z : Fin r → ℂ | ∀ a b : Fin r → ℕ, ∑ j, a j • g.toFun j = ∑ j, b j • g.toFun j →
@@ -231,8 +238,8 @@ theorem isClosed_range_monomialEmbedding (g : AddGeneratingFamily S r) :
   exact isClosed_iInter fun a ↦ isClosed_iInter fun b ↦ isClosed_iInter fun _ ↦
     isClosed_eq (by fun_prop) (by fun_prop)
 
-/-- The topology on the affine complex points of `S` induced by evaluation on a finite
-generating family. It is independent of the family by `affinePointTopology_eq`. -/
+/-- The topology on the affine complex points of {lean}`S` induced by evaluation on a finite
+generating family. It is independent of the family by {forward}`affinePointTopology_eq`. -/
 @[instance_reducible]
 noncomputable def affinePointTopology (g : AddGeneratingFamily S r) :
     TopologicalSpace (AffineSemigroupComplexPoint S) :=
@@ -333,8 +340,8 @@ theorem locallyCompactSpace_affinePointTopology (g : AddGeneratingFamily S r) :
   (isClosedEmbedding_monomialEmbedding g).locallyCompactSpace
 
 /-- The complex points at which the monomials of a finite generating family have absolute value at
-most `R` form a compact set: it is the preimage of a closed polydisc under the monomial embedding,
-which is a closed embedding. -/
+most {lean}`R` form a compact set: it is the preimage of a closed polydisc under the monomial
+embedding, which is a closed embedding. -/
 theorem isCompact_setOf_forall_norm_apply_single_toFun_le (g : AddGeneratingFamily S r) (R : ℝ) :
     letI := affinePointTopology g
     IsCompact {x : AffineSemigroupComplexPoint S |
@@ -349,7 +356,7 @@ theorem isCompact_setOf_forall_norm_apply_single_toFun_le (g : AddGeneratingFami
   exact (isClosedEmbedding_monomialEmbedding g).isCompact_preimage
     (isCompact_univ_pi fun _ ↦ isCompact_closedBall 0 R)
 
-/-- The complex points at which every monomial has absolute value at most `1` form a compact set.
+/-- The complex points at which every monomial has absolute value at most $`1` form a compact set.
 For the dual semigroup of a cone, this is the part of the affine chart lying over the cone under
 the logarithm of absolute values; for a complete fan these parts of the charts cover the analytic
 realization. -/
@@ -377,9 +384,10 @@ namespace AffineSemigroupComplexPoint
 
 variable {T U : Type*} [AddCommMonoid T] [AddCommMonoid U]
 
-/-- The map on affine complex points induced by a homomorphism `f : S →+ T` of additive monoids:
-a point of `T` is pulled back to a point of `S` by precomposing it with the map `ℂ[S] → ℂ[T]` of
-monoid algebras induced by `f`. The construction is contravariant in the semigroup. -/
+/-- The map on affine complex points induced by a homomorphism {lean}`f : S →+ T` of additive
+monoids: a point of {lean}`T` is pulled back to a point of {lean}`S` by precomposing it with the map
+$`\mathbb{C}[S] \to \mathbb{C}[T]` of monoid algebras induced by {lean}`f`. The construction is
+contravariant in the semigroup. -/
 noncomputable def comap (f : S →+ T) :
     AffineSemigroupComplexPoint T → AffineSemigroupComplexPoint S :=
   fun x ↦ x.comp (MonoidAlgebra.mapDomainAlgHom ℂ ℂ (AddMonoidHom.toMultiplicative f))
@@ -476,11 +484,12 @@ namespace AffineSemigroupComplexPoint
 
 variable {M : Type*} [AddCommMonoid M] {S₁ S₂ S₃ : AddSubmonoid M}
 
-/-- Let `S₃` be a submonoid generated by two submonoids `S₁` and `S₂` that it contains. A point of
-`S₁` and a point of `S₂` are the restrictions of a common point of `S₃` exactly when they are
-compatible with every additive relation `s + t = s' + t'` between elements of `S₁` and of `S₂`.
-For the dual semigroups of two cones meeting in a common face, this describes the chart of the
-common face inside the product of the two charts by binomial equations. -/
+/-- Let {lean}`S₃` be a submonoid generated by two submonoids {lean}`S₁` and {lean}`S₂` that it
+contains. A point of {lean}`S₁` and a point of {lean}`S₂` are the restrictions of a common point of
+{lean}`S₃` exactly when they are compatible with every additive relation $`s + t = s' + t'` between
+elements of {lean}`S₁` and of {lean}`S₂`. For the dual semigroups of two cones meeting in a common
+face, this describes the chart of the common face inside the product of the two charts by binomial
+equations. -/
 theorem exists_comap_inclusion_eq_iff (h₁ : S₁ ≤ S₃) (h₂ : S₂ ≤ S₃) (h₃ : S₃ ≤ S₁ ⊔ S₂)
     (x : AffineSemigroupComplexPoint S₁) (y : AffineSemigroupComplexPoint S₂) :
     (∃ z : AffineSemigroupComplexPoint S₃,
@@ -527,9 +536,10 @@ theorem exists_comap_inclusion_eq_iff (h₁ : S₁ ≤ S₃) (h₂ : S₂ ≤ S�
     simp only [f, MonoidHom.coe_mk, OneHom.coe_mk, toAdd_ofAdd, this, hχ]
     simp [χ, ← MonoidAlgebra.one_def]
 
-/-- Let `S₃` be a submonoid generated by two submonoids `S₁` and `S₂` that it contains. The pairs
-consisting of a point of `S₁` and a point of `S₂` that are restrictions of a common point of `S₃`
-form a closed subset of the product of the two monomial-embedding topologies. -/
+/-- Let {lean}`S₃` be a submonoid generated by two submonoids {lean}`S₁` and {lean}`S₂` that it
+contains. The pairs consisting of a point of {lean}`S₁` and a point of {lean}`S₂` that are
+restrictions of a common point of {lean}`S₃` form a closed subset of the product of the two
+monomial-embedding topologies. -/
 theorem isClosed_setOf_exists_comap_inclusion_eq (h₁ : S₁ ≤ S₃) (h₂ : S₂ ≤ S₃) (h₃ : S₃ ≤ S₁ ⊔ S₂)
     (g : AddGeneratingFamily S₁ r) (h : AddGeneratingFamily S₂ r') :
     IsClosed[@instTopologicalSpaceProd _ _ (affinePointTopology g) (affinePointTopology h)]

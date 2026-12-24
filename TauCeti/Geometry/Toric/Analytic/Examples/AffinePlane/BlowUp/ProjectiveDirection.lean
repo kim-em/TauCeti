@@ -9,23 +9,26 @@ public import TauCeti.Geometry.Toric.Algebraic.Examples.AffinePlane.ProjectiveDi
 public import TauCeti.Geometry.Toric.Analytic.Examples.AffinePlane.BlowUp.Basic
 public import TauCeti.Geometry.Toric.Analytic.Examples.ProjectiveLine.OnePoint
 
+set_option doc.verso true
+
 /-!
 # Projective directions of the toric plane blow-up
 
-The toric morphism induced by `(a, b) ↦ b - a` records the projective direction of a point
-of the blow-up. On the upper chart `(u, v)` it is the positive projective-line coordinate `v`;
-on the lower chart `(s, t)` it is the negative coordinate `s`. The map is holomorphic,
+The toric morphism induced by $`(a, b) \mapsto b - a` records the projective direction of a point
+of the blow-up. On the upper chart $`(u, v)` it is the positive projective-line coordinate $`v`;
+on the lower chart $`(s, t)` it is the negative coordinate $`s`. The map is holomorphic,
 including along the exceptional fibre.
 
-Paired with blow-down, it maps onto the classical incidence locus in `ℂ² × ℙ¹`: the
-points `((x, y), [a : b])` satisfying `x * b = y * a`. We express this equation in the two
-standard affine charts of the existing toric projective line. This supplies the canonical
-map for comparing the toric blow-up with the incidence model, without asserting injectivity.
+Paired with blow-down, it maps onto the classical incidence locus in
+$`\mathbb{C}^2 \times \mathbb{P}^1`: the points $`((x, y), [a : b])` satisfying
+$`x \cdot b = y \cdot a`. We express this equation in the two standard affine charts of the existing
+toric projective line. This supplies the canonical map for comparing the toric blow-up with the
+incidence model, without asserting injectivity.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -47,7 +50,7 @@ noncomputable abbrev affinePlaneBlowUpDirectionMap : B → P :=
   affinePlaneBlowUpDirectionFanHom.analyticMap
     isRegular_affinePlaneBlowUpFan isRegular_projectiveLineFan
 
-/-- In the upper blow-up chart, the projective direction has positive coordinate `v`. -/
+/-- In the upper blow-up chart, the projective direction has positive coordinate $`v`. -/
 @[simp]
 theorem affinePlaneBlowUpDirectionMap_upperChart (z : ℂ × ℂ) :
     affinePlaneBlowUpDirectionMap (affinePlaneBlowUpUpperChart z) =
@@ -62,7 +65,7 @@ theorem affinePlaneBlowUpDirectionMap_upperChart (z : ℂ × ℂ) :
     affinePlaneBlowUpUpperPointHomeomorph_symm_apply_single]
   simp
 
-/-- In the lower blow-up chart, the projective direction has negative coordinate `s`. -/
+/-- In the lower blow-up chart, the projective direction has negative coordinate $`s`. -/
 @[simp]
 theorem affinePlaneBlowUpDirectionMap_lowerChart (z : ℂ × ℂ) :
     affinePlaneBlowUpDirectionMap (affinePlaneBlowUpLowerChart z) =
@@ -86,8 +89,9 @@ theorem contMDiff_affinePlaneBlowUpDirectionMap (n : ℕ∞ω) :
   affinePlaneBlowUpDirectionFanHom.contMDiff_analyticMap
     isRegular_affinePlaneBlowUpFan isRegular_projectiveLineFan n
 
-/-- The classical plane blow-up incidence locus `x * b = y * a` in `ℂ² × ℙ¹`, expressed
-in the standard projective coordinates `v = b / a` and `s = a / b`. -/
+/-- The classical plane blow-up incidence locus $`x \cdot b = y \cdot a` in
+$`\mathbb{C}^2 \times \mathbb{P}^1`, expressed in the standard projective coordinates $`v = b / a`
+and $`s = a / b`. -/
 def planeBlowUpIncidence : Set ((ℂ × ℂ) × P) :=
   {q | (∀ v, q.2 = projectiveLinePositiveChartMap v → q.1.2 = q.1.1 * v) ∧
     (∀ s, q.2 = projectiveLineNegativeChartMap s → q.1.1 = q.1.2 * s)}
@@ -98,7 +102,7 @@ theorem mem_planeBlowUpIncidence (q : (ℂ × ℂ) × P) :
       (∀ v, q.2 = projectiveLinePositiveChartMap v → q.1.2 = q.1.1 * v) ∧
       (∀ s, q.2 = projectiveLineNegativeChartMap s → q.1.1 = q.1.2 * s) := Iff.rfl
 
-/-- In the positive projective chart the incidence equation is `y = x * v`. -/
+/-- In the positive projective chart the incidence equation is $`y = x \cdot v`. -/
 @[simp]
 theorem mem_planeBlowUpIncidence_positiveChart (x : ℂ × ℂ) (v : ℂ) :
     (x, projectiveLinePositiveChartMap v) ∈ planeBlowUpIncidence ↔ x.2 = x.1 * v := by
@@ -114,7 +118,7 @@ theorem mem_planeBlowUpIncidence_positiveChart (x : ℂ × ℂ) (v : ℂ) :
       have hv := (projectiveLinePositiveChartMap_eq_negativeChartMap_iff v s).1 hs
       rw [h, mul_assoc, hv, mul_one]
 
-/-- In the negative projective chart the incidence equation is `x = y * s`. -/
+/-- In the negative projective chart the incidence equation is $`x = y \cdot s`. -/
 @[simp]
 theorem mem_planeBlowUpIncidence_negativeChart (x : ℂ × ℂ) (s : ℂ) :
     (x, projectiveLineNegativeChartMap s) ∈ planeBlowUpIncidence ↔ x.1 = x.2 * s := by
@@ -146,7 +150,7 @@ theorem affinePlaneBlowUpIncidenceMap_def (p : B) :
           isRegular_affinePlaneBlowUpFan isRegular_affinePlaneFan p),
         affinePlaneBlowUpDirectionMap p) := (rfl)
 
-/-- The upper chart maps to `((u, u * v), [1 : v])` in the incidence model. -/
+/-- The upper chart maps to $`((u, u \cdot v), [1 : v])` in the incidence model. -/
 @[simp]
 theorem affinePlaneBlowUpIncidenceMap_upperChart (z : ℂ × ℂ) :
     affinePlaneBlowUpIncidenceMap (affinePlaneBlowUpUpperChart z) =
@@ -155,7 +159,7 @@ theorem affinePlaneBlowUpIncidenceMap_upperChart (z : ℂ × ℂ) :
     affinePlaneDiffeomorph_analyticMap_affinePlaneBlowUpUpperChart,
     affinePlaneBlowUpDirectionMap_upperChart]
 
-/-- The lower chart maps to `((s * t, t), [s : 1])` in the incidence model. -/
+/-- The lower chart maps to $`((s \cdot t, t), [s : 1])` in the incidence model. -/
 @[simp]
 theorem affinePlaneBlowUpIncidenceMap_lowerChart (z : ℂ × ℂ) :
     affinePlaneBlowUpIncidenceMap (affinePlaneBlowUpLowerChart z) =
@@ -226,7 +230,7 @@ theorem range_affinePlaneBlowUpIncidenceMap :
       rw [affinePlaneBlowUpIncidenceMap_lowerChart]
       exact Prod.ext (Prod.ext ((mul_comm _ _).trans hx.symm) rfl) rfl
 
-/-- The classical incidence model is a closed subspace of `ℂ² × ℙ¹`. -/
+/-- The classical incidence model is a closed subspace of $`\mathbb{C}^2 \times \mathbb{P}^1`. -/
 theorem isClosed_planeBlowUpIncidence : IsClosed planeBlowUpIncidence := by
   rw [← range_affinePlaneBlowUpIncidenceMap]
   exact isProperMap_affinePlaneBlowUpIncidenceMap.isClosed_range

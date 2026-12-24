@@ -11,6 +11,8 @@ import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Finiteness
 public import Mathlib.CategoryTheory.LocallyDirected
 import Mathlib.Topology.Category.TopCat.Basic
 
+set_option doc.verso true
+
 /-!
 # The diagram of affine analytic charts of a fan
 
@@ -21,14 +23,15 @@ in a third chart,
 they come from the chart of the intersection cone. This is the overlap property needed
 to glue the analytic charts and to compare that gluing with the algebraic fan scheme.
 
-The topology on each chart is the finite-monomial-embedding topology. Its definition
-chooses a finite generating family, but `affinePointTopology_eq` shows that the resulting
-topology is independent of this choice.
+The topology on each chart is the finite-monomial-embedding topology. Its definition chooses a
+finite generating family, but
+{name (full := TauCeti.Toric.affinePointTopology_eq)}`affinePointTopology_eq` shows that the
+resulting topology is independent of this choice.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3–1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3–1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section

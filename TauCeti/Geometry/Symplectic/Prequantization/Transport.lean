@@ -13,21 +13,24 @@ import Mathlib.Analysis.Complex.RealDeriv
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.Analysis.ODE.ScalarLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parallel transport on the exact prequantum line
 
-In the global unit frame of `exactPrequantumConnection θ ℏ`, parallel transport along
-a curve is multiplication by the phase with angle `-∫ θ / ℏ`. We differentiate this
-phase and prove uniqueness of the parallel section with prescribed initial value.
-On a loop this gives its line holonomy. Changing the primitive multiplies the holonomy
-by the phase of the added form. When a loop bounds a smooth singular two-chain, its
-angle is the integral of the symplectic form over that chain divided by `ℏ`, with positive sign
-when `dθ = -ω`.
+In the global unit frame of {forward_lean (ns := TauCeti)}`exactPrequantumConnection θ ℏ`,
+parallel transport along a curve is
+multiplication by the phase with angle $`-\int \theta / \hbar`. We differentiate this phase and
+prove uniqueness of the parallel section with prescribed initial value. On a loop this gives its
+line holonomy. Changing the primitive multiplies the holonomy by the phase of the added form. When a
+loop bounds a smooth singular two-chain, its angle is the integral of the symplectic form over that
+chain divided by {forward_lean}`ℏ`, with positive sign when $`d\theta = -\omega`.
 
 We use the connection convention of the exact line in Schottenloher, *Lecture Notes on
 Geometric Quantization*, version 15.6, Example 7.3 and Remark 7.4, pp. 96–97, conjugated
-and rescaled as in `exactPrequantumConnection`.
+and rescaled as in {name}`TauCeti.exactPrequantumConnection`.
 -/
 
 public noncomputable section
@@ -44,8 +47,8 @@ section Transport
 
 variable [IsManifold I 1 M] (θ : SmoothForm I M ℝ 1) (ℏ : ℝ) {γ : ℝ → M}
 
-/-- The unitary multiplier for transport along a curve from time `a` to `b` in the global
-unit frame of the exact prequantum line. Its angle is the negative scaled line integral. -/
+/-- The unitary multiplier for transport along a curve from time {lean}`a` to {lean}`b` in the
+global unit frame of the exact prequantum line. Its angle is the negative scaled line integral. -/
 def exactPrequantumTransport (γ : ℝ → M) (a b : ℝ) : Circle :=
   Circle.exp (-(pathIntegral θ.val γ a b / ℏ))
 
@@ -74,7 +77,7 @@ theorem exactPrequantumTransport_symm (γ : ℝ → M) (a b : ℝ) :
     exactPrequantumTransport θ ℏ γ b a = (exactPrequantumTransport θ ℏ γ a b)⁻¹ := by
   simp [exactPrequantumTransport_def, pathIntegral_symm θ.val γ a b, neg_div, Circle.exp_neg]
 
-/-- Transport composes across successive intervals on a `C¹` curve. -/
+/-- Transport composes across successive intervals on a $`C^1` curve. -/
 theorem exactPrequantumTransport_mul_adjacent (hγ : ContMDiff 𝓘(ℝ) I 1 γ) (a b c : ℝ) :
     exactPrequantumTransport θ ℏ γ a b * exactPrequantumTransport θ ℏ γ b c =
       exactPrequantumTransport θ ℏ γ a c := by
@@ -93,7 +96,7 @@ theorem exactPrequantumTransport_add (β : SmoothForm I M ℝ 1) (hγ : ContMDif
   simp only [exactPrequantumTransport_def, AddMemClass.coe_add, pathIntegral_add hθ hβ, add_div,
     neg_add, Circle.exp_add]
 
-/-- At nonzero scale the holonomy is trivial exactly for periods in `2πℏℤ`. -/
+/-- At nonzero scale the holonomy is trivial exactly for periods in $`2\pi\hbar\mathbb{Z}`. -/
 theorem exactPrequantumTransport_eq_one_iff (hℏ : ℏ ≠ 0) (γ : ℝ → M) (a b : ℝ) :
     exactPrequantumTransport θ ℏ γ a b = 1 ↔
       ∃ n : ℤ, pathIntegral θ.val γ a b = n * (2 * π * ℏ) := by
@@ -107,7 +110,7 @@ private theorem hasDerivAt_transportExponent (hγ : ContMDiff 𝓘(ℝ) I 1 γ) 
   simpa only [pathIntegral_def, Matrix.vec_single_eq_const, Pi.neg_apply, Complex.ofReal_neg] using
     (((h.integral_hasStrictDerivAt a t).hasDerivAt.div_const ℏ).neg.ofReal_comp.mul_const Complex.I)
 
-/-- The moving endpoint derivative of transport, with arbitrary initial fibre value `z`.
+/-- The moving endpoint derivative of transport, with arbitrary initial fibre value {lean}`z`.
 This is the parallel section equation in the global unit frame. -/
 theorem hasDerivAt_exactPrequantumTransport_mul (hγ : ContMDiff 𝓘(ℝ) I 1 γ) (a t : ℝ) (z : ℂ) :
     HasDerivAt (fun r ↦ (exactPrequantumTransport θ ℏ γ a r : ℂ) * z)
@@ -117,7 +120,7 @@ theorem hasDerivAt_exactPrequantumTransport_mul (hγ : ContMDiff 𝓘(ℝ) I 1 �
   simp only [exactPrequantumTransport_def, Circle.coe_exp]
   exact hd.congr_deriv (by ring)
 
-/-- A differentiable section along a smooth curve is parallel at `t` exactly when its
+/-- A differentiable section along a smooth curve is parallel at {lean}`t` exactly when its
 derivative solves the scalar transport equation there. The connection is pulled back to
 the parameter line, so the section can have arbitrary dependence on time. -/
 theorem exactPrequantumConnection_mpullback_eq_zero_iff (hγ : ContMDiff 𝓘(ℝ) I ∞ γ)
@@ -145,8 +148,8 @@ theorem eq_exactPrequantumTransport_mul_of_hasDerivWithinAt (hγ : ContMDiff �
     left_mem_uIcc right_mem_uIcc
   simpa [exactPrequantumTransport_def, Circle.coe_exp, -Circle.exp_neg] using h
 
-/-- A section of the pulled-back exact line is parallel with value `z` at `a` if and only if
-it is obtained by multiplying `z` by the transport phase. -/
+/-- A section of the pulled-back exact line is parallel with value {lean}`z` at {lean}`a` if and
+only if it is obtained by multiplying {lean}`z` by the transport phase. -/
 theorem exactPrequantumConnection_parallel_iff (hγ : ContMDiff 𝓘(ℝ) I ∞ γ)
     (s : ℝ → ℂ) (a : ℝ) (z : ℂ) :
     (s a = z ∧ Differentiable ℝ s ∧
@@ -167,9 +170,9 @@ theorem exactPrequantumConnection_parallel_iff (hγ : ContMDiff 𝓘(ℝ) I ∞ 
 
 end Transport
 
-/-- **Holonomy of a bounding loop.** If the smooth singular one-simplex of the curve is
-the boundary of an integral two-chain `c` and `dθ = -σ`, the line holonomy has angle
-`∫_c σ / ℏ`. The sign uses the boundary orientation of `c`. -/
+/-- *Holonomy of a bounding loop.* If the smooth singular one-simplex of the curve is the boundary
+of an integral two-chain {lean}`c` and $`d\theta = -\sigma`, the line holonomy has angle
+$`\int_c \sigma / \hbar`. The sign uses the boundary orientation of {lean}`c`. -/
 theorem exactPrequantumTransport_of_boundary_eq_ofCurve {M : Type} [TopologicalSpace M]
     [ChartedSpace H M] [IsManifold I 2 M] (θ : SmoothForm I M ℝ 1) {σ : RoughForm I M ℝ 2}
     (hθ : mextDeriv θ.val = -σ) (ℏ : ℝ) {γ : ℝ → M} (hγ : ContMDiff 𝓘(ℝ) I ∞ γ)
@@ -184,8 +187,9 @@ theorem exactPrequantumTransport_of_boundary_eq_ofCurve {M : Type} [TopologicalS
     integrationCochain_neg, ModuleCat.hom_neg, LinearMap.neg_apply] at h
   simp [exactPrequantumTransport_def, h, neg_div]
 
-/-- A constant multiple of the angular form on `ℝ / pℤ` contributes the indicated phase on
-one circuit. For period one and coefficient `ℏ/2`, its angle is `-1/2` at nonzero scale. -/
+/-- A constant multiple of the angular form on $`\mathbb{R} / p\mathbb{Z}` contributes the indicated
+phase on one circuit. For period one and coefficient {lean}`ℏ/2`, its angle is $`-1/2` at nonzero
+scale. -/
 theorem exactPrequantumTransport_smul_timeForm (p : ℝ) [Fact (0 < p)] (c ℏ : ℝ) :
     exactPrequantumTransport (c • AddCircle.timeForm p) ℏ ((↑) : ℝ → AddCircle p) 0 p =
       Circle.exp (-(c * p / ℏ)) := by

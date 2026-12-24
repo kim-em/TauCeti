@@ -332,9 +332,10 @@ theorem verticalTorusChernNumber_def (hσ : SmoothForm.mpullback φ φ.contMDiff
   (rfl)
 
 /-- *The vertical Chern number is that of every tame structure.* On a map {lean}`u` of the torus
-into the mapping torus, the vertical Chern number is the torus clutching number of {lean}`J.Fiber` for
-every continuous complex structure {lean}`J` on $`V_Y = \ker dp` tamed by the fiber form on every
-fibre, with any complex model fibre {lean}`G'`. -/
+into the mapping torus, the vertical Chern number is the torus clutching number of the fibres
+{name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of every continuous complex
+structure {lean}`J` on $`V_Y = \ker dp` tamed by the fiber form on every fibre, with any complex
+model fibre {lean}`G'`. -/
 theorem torusClutchingNumber_eq_verticalTorusChernNumber
     (hσ : SmoothForm.mpullback φ φ.contMDiff σ = σ) (h : σ.IsNondegenerate) (G G' : Type*)
     [NormedAddCommGroup G] [NormedSpace ℂ G] [FiniteDimensional ℂ G]
@@ -392,7 +393,8 @@ theorem verticalTorusChernNumber_comp_squareSwap (hσ : SmoothForm.mpullback φ 
     (nondegenerate_restrict_bilinFormAt_fiberForm h) G u
 
 /-- *The vertical Chern number for a complex structure with $`\sigma_v(J v, v) > 0`.* On a map
-{lean}`u` of the torus into the mapping torus, the torus clutching number of {lean}`J.Fiber` is minus the
+{lean}`u` of the torus into the mapping torus, the torus clutching number of the fibres
+{name (full := TauCeti.Bundle.ContinuousComplexStructure.Fiber)}`Fiber` of {lean}`J` is minus the
 vertical Chern number for every continuous complex structure {lean}`J` on $`V_Y = \ker dp` with
 $`\sigma_v(J v, v) > 0` for every nonzero vertical vector $`v`, with any complex model fibre
 {lean}`G'`. Such a {lean}`J` is the opposite $`-I` of a complex structure {lean}`I` tamed by

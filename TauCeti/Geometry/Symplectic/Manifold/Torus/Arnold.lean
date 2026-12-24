@@ -16,11 +16,12 @@ set_option doc.verso true
 /-!
 # Fixed points of small autonomous Hamiltonians on the symplectic torus
 
-Let `T = ∀ i : ι ⊕ ι, AddCircle (p i)` be the torus of dimension $`2 |\iota|` with its standard
-symplectic form $`\omega_T` ({name}`TauCeti.torusSymplecticForm`), and let `f = TauCeti.torusCos p`
-be its cosine Morse function `x ↦ ∑ i, cos (2π xᵢ / pᵢ)`. For the two-torus this is the classical
-function with one minimum, two saddles and one maximum, the critical structure of the height
-function of the standard embedded torus. The function $`f` has $`2^{2 |\iota|}` critical points
+Let $`T = \prod_{i \in \iota \oplus \iota} \operatorname{AddCircle}(p(i))` be the torus of dimension
+$`2 |\iota|` with its standard symplectic form $`\omega_T` ({name}`TauCeti.torusSymplecticForm`),
+and let $`f` = {forward_lean (ns := TauCeti)}`TauCeti.torusCos p` be its cosine Morse function
+$`x \mapsto \sum_i \cos(2\pi x_i / p_i)`. For the two-torus this is the classical function with one
+minimum, two saddles and one maximum, the critical structure of the height function of the standard
+embedded torus. The function $`f` has $`2^{2 |\iota|}` critical points
 ({name}`TauCeti.totalCriticalCount_torusCos`), the total Betti number of $`T`, since $`f` is a
 perfect Morse function
 ({name (scope := "TauCeti.Geometry.Manifold.Morse.Perfect")}`TauCeti.isPerfectMorse_torusCos`).
@@ -77,10 +78,11 @@ namespace TauCeti
 variable {ι : Type*} [Fintype ι] (p : ι ⊕ ι → ℝ) [∀ i, Fact (0 < p i)]
 
 /-- *Small multiples of the cosine function on a symplectic torus.* On the torus
-`T = ∀ i : ι ⊕ ι, AddCircle (p i)` with its standard symplectic form, there is $`\varepsilon_0 > 0`
-such that for $`0 < \varepsilon \le \varepsilon_0` the time-one map of the autonomous Hamiltonian
-$`\varepsilon \cdot \operatorname{torusCos}(p)` has exactly $`2^{2 |\iota|}` fixed points, the total
-Betti number of $`T`, and each of them is a nondegenerate fixed point. -/
+$`T = \prod_{i \in \iota \oplus \iota} \operatorname{AddCircle}(p(i))` with its standard symplectic
+form, there is $`\varepsilon_0 > 0` such that for $`0 < \varepsilon \le \varepsilon_0` the time-one
+map of the autonomous Hamiltonian $`\varepsilon \cdot \operatorname{torusCos}(p)` has exactly
+$`2^{2 |\iota|}` fixed points, the total Betti number of $`T`, and each of them is a nondegenerate
+fixed point. -/
 theorem exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_torusCos :
     ∃ ε₀ > (0 : ℝ), ∀ ε, 0 < ε → ε ≤ ε₀ →
       (fixedPoints (timeDependentFlowOf
@@ -97,10 +99,11 @@ theorem exists_pos_forall_encard_fixedPoints_eq_and_isNondegenerateFixedPt_torus
       (isMorse_torusCos p)
 
 /-- *The degenerate Arnold bound on the two-torus is not attained by the cosine function.* On the
-standard symplectic two-torus `T² = ∀ i : ι ⊕ ι, AddCircle (p i)`, with {lean}`ι` a single index,
-for instance {name}`Unit`, the time-one map of the autonomous Hamiltonian {lean}`ε • torusCos p`
-fixes the four critical points of {lean}`torusCos p` for every {lean}`ε`, so it has more fixed
-points than the minimal number $`c(T^2) = 3` of critical points of a smooth function on $`T^2`. -/
+standard symplectic two-torus $`T^2` = {lean}`∀ i : ι ⊕ ι, AddCircle (p i)`, with {lean}`ι` a single
+index, for instance {name}`Unit`, the time-one map of the autonomous Hamiltonian
+{lean}`ε • torusCos p` fixes the four critical points of {lean}`torusCos p` for every {lean}`ε`, so
+it has more fixed points than the minimal number $`c(T^2) = 3` of critical points of a smooth
+function on $`T^2`. -/
 theorem minCriticalCount_lt_encard_fixedPoints_timeDependentFlowOf_smul_torusCos
     (hι : Fintype.card ι = 1) (ε : ℝ) :
     minCriticalCount (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)) (∀ i, AddCircle (p i)) <

@@ -10,62 +10,74 @@ public import TauCeti.Geometry.Symplectic.Manifold.TwoForm
 public import TauCeti.Geometry.Symplectic.Prequantization.Exact
 import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Trivial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Prequantum operators
 
-Let `σ` be a two-form on `M`, `ℏ` a real number and `∇` a connection on the trivial complex line
-`M × ℂ`, encoded as a Mathlib `CovariantDerivative` on the real smooth bundle with fibre `ℂ`. The
-**prequantum operator** of a real function `f` acts on sections by
+Let $`\sigma` be a two-form on $`M`, {forward_lean}`ℏ` a real number and $`\nabla` a connection on
+the trivial complex line $`M \times \mathbb{C}`, encoded as a Mathlib {name}`CovariantDerivative` on
+the real smooth bundle with fibre $`\mathbb{C}`. The *prequantum operator* of a real function $`f`
+acts on sections by
 
-`Q_f s = iℏ ∇_{X_f} s + f s`,
+$`Q_f s = i\hbar \nabla_{X_f} s + f s`,
 
-where `X_f` is the Hamiltonian vector field of `f`, normalized by `ι_{X_f} σ = df`
-(`TauCeti.SmoothTwoForm.prequantumOperator`). It has the following properties.
+where $`X_f` is the Hamiltonian vector field of $`f`, normalized by $`\iota_{X_f} \sigma = df`
+({forward}`TauCeti.SmoothTwoForm.prequantumOperator`). It has the following properties.
 
-* Constants act by their scalar value, `Q_c s = c s`, and in particular `Q_0 = 0`
-  (`TauCeti.SmoothTwoForm.prequantumOperator_const`,
-  `TauCeti.SmoothTwoForm.prequantumOperator_zero`).
-* `Q_f` is real-linear in `f` on differentiable functions and additive in `s` on differentiable
-  sections (`TauCeti.SmoothTwoForm.prequantumOperator_add_left`,
-  `TauCeti.SmoothTwoForm.prequantumOperator_const_smul_left`,
-  `TauCeti.SmoothTwoForm.prequantumOperator_add_right`); it is complex-linear in `s` when `∇`
-  commutes with complex scalars (`TauCeti.SmoothTwoForm.prequantumOperator_const_smul_right`).
-* **Leibniz rule.** For a real function `g`, `Q_f (g s) = g Q_f s - iℏ {f, g} s`
-  (`TauCeti.SmoothTwoForm.prequantumOperator_smul_right`), where `{f, g} = σ(X_f, X_g)` is the
-  Poisson bracket. Dually, `∇_v (Q_g s) = iℏ ∇_v (∇_{X_g} s) + g ∇_v s + dg(v) s` for a connection
-  commuting with complex scalars (`TauCeti.SmoothTwoForm.covariantDerivative_prequantumOperator`).
-* **Symmetry up to a derivative.** If `∇` is compatible with the real fibre metric, then
-  `⟪s, Q_f t⟫ = ⟪Q_f s, t⟫ + iℏ d⟪s, t⟫(X_f)` for the Hermitian metric `⟪z, w⟫ = conj z w`
-  (`TauCeti.SmoothTwoForm.inner_prequantumOperator_right`).
-* **The commutator.** If `σ` is symplectic, `∇` commutes with complex scalars and has curvature
-  `R(X, Y) = -(i/ℏ) σ(X, Y)` at `x`, then for `C²` functions `f`, `g` and a `C²` section `s`,
+* Constants act by their scalar value, $`Q_c s = c s`, and in particular $`Q_0 = 0`
+  ({forward}`TauCeti.SmoothTwoForm.prequantumOperator_const`,
+  {forward}`TauCeti.SmoothTwoForm.prequantumOperator_zero`).
+* $`Q_f` is real-linear in $`f` on differentiable functions and additive in $`s` on differentiable
+  sections ({forward}`TauCeti.SmoothTwoForm.prequantumOperator_add_left`,
+  {forward}`TauCeti.SmoothTwoForm.prequantumOperator_const_smul_left`,
+  {forward}`TauCeti.SmoothTwoForm.prequantumOperator_add_right`); it is complex-linear in $`s` when
+  $`\nabla` commutes with complex scalars
+  ({forward}`TauCeti.SmoothTwoForm.prequantumOperator_const_smul_right`).
+* *Leibniz rule.* For a real function $`g`, $`Q_f (g s) = g Q_f s - i\hbar \{f, g\} s`
+  ({forward}`TauCeti.SmoothTwoForm.prequantumOperator_smul_right`), where
+  $`\{f, g\} = \sigma(X_f, X_g)` is the Poisson bracket. Dually,
+  $`\nabla_v (Q_g s) = i\hbar \nabla_v (\nabla_{X_g} s) + g \nabla_v s + dg(v) s` for a connection
+  commuting with complex scalars
+  ({forward}`TauCeti.SmoothTwoForm.covariantDerivative_prequantumOperator`).
+* *Symmetry up to a derivative.* If $`\nabla` is compatible with the real fibre metric, then
+  $`\langle s, Q_f t \rangle = \langle Q_f s, t \rangle + i\hbar \, d\langle s, t \rangle(X_f)` for
+  the Hermitian metric $`\langle z, w \rangle = \operatorname{conj}(z) w`
+  ({forward}`TauCeti.SmoothTwoForm.inner_prequantumOperator_right`).
+* *The commutator.* If $`\sigma` is symplectic, $`\nabla` commutes with complex scalars and has
+  curvature $`R(X, Y) = -(i/\hbar) \sigma(X, Y)` at $`x`, then for $`C^2` functions $`f`, $`g` and a
+  $`C^2` section $`s`,
 
-  `Q_f Q_g s - Q_g Q_f s = -iℏ Q_{{f, g}} s`
+  $`Q_f Q_g s - Q_g Q_f s = -i\hbar Q_{\{f, g\}} s`
 
-  at `x` (`TauCeti.SmoothTwoForm.prequantumOperator_commutator`). The proof combines the
+  at $`x` ({forward}`TauCeti.SmoothTwoForm.prequantumOperator_commutator`). The proof combines the
   Leibniz rule with the curvature along Hamiltonian vector fields,
-  `∇_{X_f} ∇_{X_g} s - ∇_{X_g} ∇_{X_f} s + ∇_{X_{{f, g}}} s = -({f, g}/ℏ) i s`
-  (`TauCeti.SmoothTwoForm.covariantDerivative_hamiltonianVectorField_curvature`), which follows
-  from `[X_f, X_g] = -X_{{f, g}}`
-  (`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_poissonBracket`).
+  $`\nabla_{X_f} \nabla_{X_g} s - \nabla_{X_g} \nabla_{X_f} s + \nabla_{X_{\{f, g\}}} s = -(\{f, g\}/\hbar) i s`
+  ({forward}`TauCeti.SmoothTwoForm.covariantDerivative_hamiltonianVectorField_curvature`), which
+  follows from $`[X_f, X_g] = -X_{\{f, g\}}`
+  ({name}`TauCeti.SmoothTwoForm.IsNondegenerate.hamiltonianVectorField_poissonBracket`).
 
-For an exact form `σ = -dθ`, the connection `d + iθ/ℏ` (`TauCeti.exactPrequantumConnection`) has
-these properties, giving the commutator on the exact prequantum line
-(`TauCeti.SmoothTwoForm.prequantumOperator_exactPrequantumConnection_commutator`). Complex
-conjugation `s ↦ conj s` intertwines its prequantum operator with the operator
-`-iℏ ∇'_{X_f} + f` of the conjugate line, whose connection is `d - iθ/ℏ`
-(`TauCeti.SmoothTwoForm.conj_prequantumOperator_exactPrequantumConnection`), and the conjugate
-operators satisfy `[Q'_f, Q'_g] = iℏ Q'_{{f, g}}`
-(`TauCeti.SmoothTwoForm.prequantumOperator_exactPrequantumConnection_neg_commutator`).
+For an exact form $`\sigma = -d\theta`, the connection $`d + i\theta/\hbar`
+({name}`TauCeti.exactPrequantumConnection`) has these properties, giving the commutator on the exact
+prequantum line
+({forward}`TauCeti.SmoothTwoForm.prequantumOperator_exactPrequantumConnection_commutator`). Complex
+conjugation $`s \mapsto \operatorname{conj}(s)` intertwines its prequantum operator with the
+operator $`-i\hbar \nabla'_{X_f} + f` of the conjugate line, whose connection is
+$`d - i\theta/\hbar`
+({forward}`TauCeti.SmoothTwoForm.conj_prequantumOperator_exactPrequantumConnection`), and the
+conjugate operators satisfy $`[Q'_f, Q'_g] = i\hbar Q'_{\{f, g\}}`
+({forward}`TauCeti.SmoothTwoForm.prequantumOperator_exactPrequantumConnection_neg_commutator`).
 
 ## References
 
-* B. Kostant, *Quantization and unitary representations*, in Lectures in Modern Analysis and
+* B. Kostant, _Quantization and unitary representations_, in Lectures in Modern Analysis and
   Applications III, Lecture Notes in Mathematics 170, Springer, 1970, 87–208.
-* M. Schottenloher, *Lecture Notes on Geometric Quantization*, version 15.6, Theorem 7.8, p. 99,
-  and Proposition 7.10, p. 101, with the conjugate line convention and curvature scale `1/ℏ`.
-* N. M. J. Woodhouse, *Geometric Quantization*, second edition, Oxford, 1992, Section 8.3.
+* M. Schottenloher, _Lecture Notes on Geometric Quantization_, version 15.6, Theorem 7.8, p. 99, and
+  Proposition 7.10, p. 101, with the conjugate line convention and curvature scale
+  {forward_lean}`1/ℏ`.
+* N. M. J. Woodhouse, _Geometric Quantization_, second edition, Oxford, 1992, Section 8.3.
 -/
 
 public noncomputable section
@@ -82,19 +94,19 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   (σ : SmoothTwoForm I M) (cov : CovariantDerivative I ℂ (Trivial M ℂ)) (ℏ : ℝ)
   {f g : M → ℝ} {s t : M → ℂ} {x : M}
 
-/-- The **prequantum operator** `Q_f s = iℏ ∇_{X_f} s + f s` of a real function `f`, acting on
-sections `s` of the trivial complex line with connection `∇`. Here `X_f` is the Hamiltonian vector
-field of `f` for the two-form `σ`. -/
+/-- The *prequantum operator* $`Q_f s = i\hbar \nabla_{X_f} s + f s` of a real function {lean}`f`,
+acting on sections {lean}`s` of the trivial complex line with connection $`\nabla`. Here $`X_f` is
+the Hamiltonian vector field of {lean}`f` for the two-form {lean}`σ`. -/
 def prequantumOperator (f : M → ℝ) (s : M → ℂ) (x : M) : ℂ :=
   Complex.I * ℏ * cov s x (σ.hamiltonianVectorField f x) + f x * s x
 
-/-- The prequantum operator unfolds as `iℏ ∇_{X_f} s + f s`. -/
+/-- The prequantum operator unfolds as $`i\hbar \nabla_{X_f} s + f s`. -/
 theorem prequantumOperator_def (f : M → ℝ) (s : M → ℂ) (x : M) :
     σ.prequantumOperator cov ℏ f s x =
       Complex.I * ℏ * cov s x (σ.hamiltonianVectorField f x) + f x * s x :=
   (rfl)
 
-/-- A constant function acts by its scalar value: `Q_c s = c s`. -/
+/-- A constant function acts by its scalar value: $`Q_c s = c s`. -/
 @[simp]
 theorem prequantumOperator_const (c : ℝ) (s : M → ℂ) (x : M) :
     σ.prequantumOperator cov ℏ (fun _ ↦ c) s x = c * s x := by
@@ -142,8 +154,8 @@ theorem prequantumOperator_const_smul_right (hc : ∀ (c : ℂ) (t : M → ℂ),
     smul_eq_mul]
   ring
 
-/-- **The Leibniz rule for the prequantum operator**: for a real function `g`,
-`Q_f (g s) = g Q_f s - iℏ {f, g} s`. -/
+/-- *The Leibniz rule for the prequantum operator*: for a real function {lean}`g`,
+$`Q_f (g s) = g Q_f s - i\hbar \{f, g\} s`. -/
 theorem prequantumOperator_smul_right (f : M → ℝ) (hg : MDifferentiableAt I 𝓘(ℝ) g x)
     (hs : MDifferentiableAt I 𝓘(ℝ, ℂ) s x) :
     σ.prequantumOperator cov ℏ f (g • s) x =
@@ -156,10 +168,11 @@ theorem prequantumOperator_smul_right (f : M → ℝ) (hg : MDifferentiableAt I 
     poissonBracket_eq_neg_mvfderiv, Complex.real_smul, Complex.ofReal_neg]
   ring
 
-/-- **The prequantum operator is formally symmetric up to a derivative.** For a connection `∇` on
-the trivial complex line compatible with the real fibre metric, a real function `f` and sections
-`s`, `t` differentiable at `x`, `⟪s, Q_f t⟫ = ⟪Q_f s, t⟫ + iℏ d⟪s, t⟫(X_f)` at `x`, where
-`⟪z, w⟫ = conj z w`. -/
+/-- *The prequantum operator is formally symmetric up to a derivative.* For a connection $`\nabla`
+on the trivial complex line compatible with the real fibre metric, a real function {lean}`f` and
+sections {lean}`s`, {lean}`t` differentiable at {lean}`x`,
+$`\langle s, Q_f t \rangle = \langle Q_f s, t \rangle + i\hbar \, d\langle s, t \rangle(X_f)` at
+{lean}`x`, where $`\langle z, w \rangle = \operatorname{conj}(z) w`. -/
 theorem inner_prequantumOperator_right (hcov : cov.IsMetricCompatible)
     (hs : MDifferentiableAt I 𝓘(ℝ, ℂ) s x) (ht : MDifferentiableAt I 𝓘(ℝ, ℂ) t x) :
     inner ℂ (s x) (σ.prequantumOperator cov ℏ f t x) =
@@ -170,9 +183,10 @@ theorem inner_prequantumOperator_right (hcov : cov.IsMetricCompatible)
   simp only [RCLike.inner_apply', map_add, map_mul, Complex.conj_I, Complex.conj_ofReal]
   ring
 
-/-- **The covariant derivative of a prequantum operator.** If `∇` is a `C¹` connection commuting
-with complex scalars, then for a `C²` function `g` with `C¹` Hamiltonian vector field and a `C²`
-section `s`, `∇_v (Q_g s) = iℏ ∇_v (∇_{X_g} s) + g ∇_v s + dg(v) s`. -/
+/-- *The covariant derivative of a prequantum operator.* If $`\nabla` is a $`C^1` connection
+commuting with complex scalars, then for a $`C^2` function {lean}`g` with $`C^1` Hamiltonian vector
+field and a $`C^2` section {lean}`s`,
+$`\nabla_v (Q_g s) = i\hbar \nabla_v (\nabla_{X_g} s) + g \nabla_v s + dg(v) s`. -/
 theorem covariantDerivative_prequantumOperator
     [CovariantDerivative.ContMDiffCovariantDerivative cov 1]
     (hc : ∀ (c : ℂ) (t : M → ℂ), cov (c • t) = c • cov t)
@@ -202,12 +216,13 @@ theorem covariantDerivative_prequantumOperator
     ContinuousLinearMap.smulRight_apply, smul_eq_mul, Complex.real_smul]
   ring
 
-/-- **Curvature along Hamiltonian vector fields.** Let `σ` be symplectic and let `∇` have curvature
-`R(X, Y) s = -(i/ℏ) σ(X, Y) s` at `x`. Since `[X_f, X_g] = -X_{{f, g}}` for `C²` functions `f`, `g`,
+/-- *Curvature along Hamiltonian vector fields.* Let {lean}`σ` be symplectic and let $`\nabla` have
+curvature $`R(X, Y) s = -(i/\hbar) \sigma(X, Y) s` at {lean}`x`. Since $`[X_f, X_g] = -X_{\{f, g\}}`
+for $`C^2` functions {lean}`f`, {lean}`g`,
 
-`∇_{X_f} ∇_{X_g} s - ∇_{X_g} ∇_{X_f} s + ∇_{X_{{f, g}}} s = -({f, g}/ℏ) i s`
+$`\nabla_{X_f} \nabla_{X_g} s - \nabla_{X_g} \nabla_{X_f} s + \nabla_{X_{\{f, g\}}} s = -(\{f, g\}/\hbar) i s`
 
-at `x`. -/
+at {lean}`x`. -/
 theorem covariantDerivative_hamiltonianVectorField_curvature [FiniteDimensional ℝ E]
     (hσ : σ.IsSymplectic)
     (hR : ∀ X Y : Π y : M, TangentSpace I y, MDiffAt (T% X) x → MDiffAt (T% Y) x →
@@ -227,13 +242,14 @@ theorem covariantDerivative_hamiltonianVectorField_curvature [FiniteDimensional 
     map_neg, poissonBracket_def, SmoothBundleForm.eval₂_apply]
   linear_combination h
 
-/-- **The commutator of prequantum operators.** Let `σ` be symplectic and let `∇` be a `C¹`
-connection on the trivial complex line which commutes with complex scalars and has curvature
-`R(X, Y) s = -(i/ℏ) σ(X, Y) s` at `x`. For `C²` functions `f`, `g` and a `C²` section `s`,
+/-- *The commutator of prequantum operators.* Let {lean}`σ` be symplectic and let $`\nabla` be a
+$`C^1` connection on the trivial complex line which commutes with complex scalars and has curvature
+$`R(X, Y) s = -(i/\hbar) \sigma(X, Y) s` at {lean}`x`. For $`C^2` functions {lean}`f`, {lean}`g` and
+a $`C^2` section {lean}`s`,
 
-`Q_f Q_g s - Q_g Q_f s = -iℏ Q_{{f, g}} s`
+$`Q_f Q_g s - Q_g Q_f s = -i\hbar Q_{\{f, g\}} s`
 
-at `x`. -/
+at {lean}`x`. -/
 theorem prequantumOperator_commutator [FiniteDimensional ℝ E] (hσ : σ.IsSymplectic)
     [CovariantDerivative.ContMDiffCovariantDerivative cov 1]
     (hc : ∀ (c : ℂ) (t : M → ℂ), cov (c • t) = c • cov t)
@@ -268,9 +284,10 @@ theorem prequantumOperator_commutator [FiniteDimensional ℝ E] (hσ : σ.IsSymp
 
 /-! ### The exact prequantum line -/
 
-/-- **The commutator on the exact prequantum line.** If `σ` is symplectic and `σ = -dθ` at `x`,
-then for `C²` functions `f`, `g` and a `C²` section `s` the prequantum operators of the connection
-`d + iθ/ℏ` satisfy `Q_f Q_g s - Q_g Q_f s = -iℏ Q_{{f, g}} s` at `x`. -/
+/-- *The commutator on the exact prequantum line.* If {lean}`σ` is symplectic and
+$`\sigma = -d\theta` at {lean}`x`, then for $`C^2` functions {lean}`f`, {lean}`g` and a $`C^2`
+section {lean}`s` the prequantum operators of the connection $`d + i\theta/\hbar` satisfy
+$`Q_f Q_g s - Q_g Q_f s = -i\hbar Q_{\{f, g\}} s` at {lean}`x`. -/
 theorem prequantumOperator_exactPrequantumConnection_commutator [FiniteDimensional ℝ E]
     (hσ : σ.IsSymplectic) (θ : SmoothForm I M ℝ 1) (hθ : mextDeriv θ.val x = -σ.val x)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : ContMDiff I 𝓘(ℝ) 2 g) (hs : ContMDiff I 𝓘(ℝ, ℂ) 2 s) :
@@ -284,9 +301,9 @@ theorem prequantumOperator_exactPrequantumConnection_commutator [FiniteDimension
     (fun _ _ hX hY ↦ curvatureOperator_exactPrequantumConnection_of_mextDeriv_eq_neg θ σ ℏ hθ hX hY
       (hs x)) hf hg hs
 
-/-- **Complex conjugation intertwines the prequantum operators of conjugate lines.** Conjugation
-sends the operator `iℏ ∇_{X_f} + f` of the connection `d + iθ/ℏ` to the operator
-`-iℏ ∇'_{X_f} + f` of the conjugate connection `∇' = d - iθ/ℏ`. -/
+/-- *Complex conjugation intertwines the prequantum operators of conjugate lines.* Conjugation
+sends the operator $`i\hbar \nabla_{X_f} + f` of the connection $`d + i\theta/\hbar` to the operator
+$`-i\hbar \nabla'_{X_f} + f` of the conjugate connection $`\nabla' = d - i\theta/\hbar`. -/
 theorem conj_prequantumOperator_exactPrequantumConnection (θ : SmoothForm I M ℝ 1) (f : M → ℝ)
     (s : M → ℂ) (x : M) :
     starRingEnd ℂ (σ.prequantumOperator (exactPrequantumConnection θ ℏ) ℏ f s x) =
@@ -295,10 +312,11 @@ theorem conj_prequantumOperator_exactPrequantumConnection (θ : SmoothForm I M �
     Complex.conj_I, Complex.conj_ofReal, Function.comp_apply, Complex.ofReal_neg]
   ring
 
-/-- **The commutator on the conjugate exact line.** If `σ` is symplectic and `σ = -dθ` at `x`, the
-operators `Q'_f = -iℏ ∇'_{X_f} + f` of the conjugate connection `∇' = d - iθ/ℏ` satisfy
-`Q'_f Q'_g s - Q'_g Q'_f s = iℏ Q'_{{f, g}} s` at `x`, for `C²` functions `f`, `g` and a `C²`
-section `s`. -/
+/-- *The commutator on the conjugate exact line.* If {lean}`σ` is symplectic and
+$`\sigma = -d\theta` at {lean}`x`, the operators $`Q'_f = -i\hbar \nabla'_{X_f} + f` of the
+conjugate connection $`\nabla' = d - i\theta/\hbar` satisfy
+$`Q'_f Q'_g s - Q'_g Q'_f s = i\hbar Q'_{\{f, g\}} s` at {lean}`x`, for $`C^2` functions {lean}`f`,
+{lean}`g` and a $`C^2` section {lean}`s`. -/
 theorem prequantumOperator_exactPrequantumConnection_neg_commutator [FiniteDimensional ℝ E]
     (hσ : σ.IsSymplectic) (θ : SmoothForm I M ℝ 1) (hθ : mextDeriv θ.val x = -σ.val x)
     (hf : ContMDiff I 𝓘(ℝ) 2 f) (hg : ContMDiff I 𝓘(ℝ) 2 g) (hs : ContMDiff I 𝓘(ℝ, ℂ) 2 s) :

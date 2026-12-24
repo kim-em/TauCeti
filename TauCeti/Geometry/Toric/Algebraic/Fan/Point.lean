@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Regular
 
+set_option doc.verso true
+
 /-!
 # The fan of a point
 
@@ -51,13 +53,13 @@ noncomputable def Fan.toPoint (Φ : Fan i) : FanHom Φ pointFan :=
     · exact (mem_pointFan_cones ⊥).2 rfl
     · exact le_of_eq (Subsingleton.elim _ _)
 
-/-- The real-linear map of `Fan.toPoint` is zero. -/
+/-- The real-linear map of {name}`Fan.toPoint` is zero. -/
 @[simp]
 theorem Fan.toPoint_realMap (Φ : Fan i) : Φ.toPoint.realMap = 0 := by
   rw [Fan.toPoint, FanHom.ofLatticeMap_realMap]
   exact Subsingleton.elim _ _
 
-/-- The lattice map of `Fan.toPoint` is zero. -/
+/-- The lattice map of {name}`Fan.toPoint` is zero. -/
 @[simp]
 theorem Fan.toPoint_latticeMap (Φ : Fan i) : Φ.toPoint.latticeMap = 0 := by
   rw [Fan.toPoint, FanHom.ofLatticeMap_latticeMap]

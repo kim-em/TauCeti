@@ -11,47 +11,61 @@ public import TauCeti.Geometry.Toric.Algebraic.BaseChange.Factorial
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.ClassGroup
 import TauCeti.AlgebraicGeometry.EffectiveCartierDivisor.Pullback
 import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The divisor class group and Picard group of a toric scheme
 
-Let `Φ` be a nonempty finite fan in a lattice `N`, and let `X = X_{Φ,R}` be its toric scheme over
-a Noetherian domain `R`. The map `a ↦ ∑_ρ a_ρ D_ρ` sends integer ray coefficients to invariant
-Weil divisors (`TauCeti.Toric.Fan.invariantWeilDivisor`), and since the principal divisor of `χ^m`
-is `∑_ρ m(v_ρ) D_ρ` (`TauCeti.Toric.Fan.principalDivisor_functionFieldCharacter`), it descends to
-a group homomorphism `Φ.ClassGroup →+ Cl(X)` (`TauCeti.Toric.Fan.classGroupToSchemeClassGroup`).
+Let $`\Phi` be a nonempty finite fan in a lattice $`N`, and let $`X = X_{\Phi,R}` be its toric
+scheme over a Noetherian domain $`R`. The map $`a \mapsto \sum_{\rho} a_{\rho} D_{\rho}` sends
+integer ray coefficients to invariant Weil divisors
+({name}`TauCeti.Toric.Fan.invariantWeilDivisor`), and since the principal divisor of $`\chi^m` is
+$`\sum_{\rho} m(v_{\rho}) D_{\rho}`
+({name}`TauCeti.Toric.Fan.principalDivisor_functionFieldCharacter`), it descends to a group
+homomorphism from {name}`TauCeti.Toric.Fan.ClassGroup` of $`\Phi` to $`\operatorname{Cl}(X)`
+({forward}`TauCeti.Toric.Fan.classGroupToSchemeClassGroup`).
 
-When `R` is integrally closed, a rational function regular and invertible on the dense torus is a
-unit of `R` times a character, so `M → ℤ^{Σ(1)} → Cl(X)` is exact
-(`TauCeti.Toric.Fan.exact_characterDivisor_divisorClass_invariantWeilDivisor`) and the map from
-`Φ.ClassGroup` to `Cl(X)` is injective (`TauCeti.Toric.Fan.classGroupToSchemeClassGroup_injective`).
-When `R` is a Noetherian unique factorization domain (in particular any field), the coordinate ring
-`R[M]` of the dense torus is factorial, so every Weil divisor on `X` is linearly equivalent to an
-invariant divisor (`TauCeti.Toric.Fan.exists_linearlyEquivalent_invariantWeilDivisor`). This gives
-the canonical presentation
+When $`R` is integrally closed, a rational function regular and invertible on the dense torus is a
+unit of $`R` times a character, so $`M \to \mathbb{Z}^{\Sigma(1)} \to \operatorname{Cl}(X)` is exact
+({forward}`TauCeti.Toric.Fan.exact_characterDivisor_divisorClass_invariantWeilDivisor`) and the map
+from the combinatorial class group of $`\Phi` to $`\operatorname{Cl}(X)` is injective
+({forward}`TauCeti.Toric.Fan.classGroupToSchemeClassGroup_injective`). When $`R` is a Noetherian
+unique factorization domain (in particular any field), the coordinate ring $`R[M]` of the dense
+torus is factorial, so every Weil divisor on $`X` is linearly equivalent to an invariant divisor
+({forward}`TauCeti.Toric.Fan.exists_linearlyEquivalent_invariantWeilDivisor`). This gives the
+canonical presentation
 
-  `M → ℤ^{Σ(1)} → Cl(X_{Φ,R}) → 0`,
+  $`M \to \mathbb{Z}^{\Sigma(1)} \to \operatorname{Cl}(X_{\Phi,R}) \to 0`,
 
-identifying `Φ.ClassGroup ≃+ Cl(X_{Φ,R})` (`TauCeti.Toric.Fan.classGroupAddEquivSchemeClassGroup`)
-and canonically identifying the divisor class groups `Cl(X_{Φ,R}) ≃+ Cl(X_{Φ,S})` across all
-Noetherian UFD coefficient rings (`TauCeti.Toric.Fan.schemeClassGroupChangeCoeffAddEquiv`).
+identifying the combinatorial class group of $`\Phi` with $`\operatorname{Cl}(X_{\Phi,R})` as
+additive groups ({forward}`TauCeti.Toric.Fan.classGroupAddEquivSchemeClassGroup`) and canonically
+identifying the divisor class groups
+$`\operatorname{Cl}(X_{\Phi,R}) \simeq_{+} \operatorname{Cl}(X_{\Phi,S})` across all Noetherian UFD
+coefficient rings ({forward}`TauCeti.Toric.Fan.schemeClassGroupChangeCoeffAddEquiv`).
 
-When the fan `Φ` is regular, every local ring of `X_{Φ,R}` is factorial
-(`TauCeti.Toric.Fan.IsRegular.uniqueFactorizationMonoid_stalk`), so the Weil–Cartier–Picard
-equivalence identifies `Φ.ClassGroup ≃+ Pic(X_{Φ,R})`
-(`TauCeti.Toric.Fan.IsRegular.classGroupAddEquivLineBundleClass`) and `Pic(X_{Φ,R}) ≃+ Pic(X_{Φ,S})`
-(`TauCeti.Toric.Fan.IsRegular.lineBundleClassChangeCoeffAddEquiv`), agreeing with pullback along
-base change (`TauCeti.Toric.Fan.IsRegular.lineBundleClassChangeCoeffAddEquiv_eq_pullback`). If
-some regular cone spans the ambient space, `Cl(X_{Φ,R})` (and `Pic(X_{Φ,R})` when `Φ` is regular)
-is torsion-free and free abelian; if `Φ.characterDivisor` is injective, both satisfy the rank
-formula `rank + rank N = #Φ.Ray`; both apply in particular to complete regular fans. For the
-scheme of a single regular cone (in particular the split torus), both groups are trivial.
+When the fan $`\Phi` is regular, every local ring of $`X_{\Phi,R}` is factorial
+({name}`TauCeti.Toric.Fan.IsRegular.uniqueFactorizationMonoid_stalk`), so the Weil–Cartier–Picard
+equivalence identifies the combinatorial class group of $`\Phi` with
+$`\operatorname{Pic}(X_{\Phi,R})` as additive groups
+({forward}`TauCeti.Toric.Fan.IsRegular.classGroupAddEquivLineBundleClass`) and
+$`\operatorname{Pic}(X_{\Phi,R}) \simeq_{+} \operatorname{Pic}(X_{\Phi,S})`
+({forward}`TauCeti.Toric.Fan.IsRegular.lineBundleClassChangeCoeffAddEquiv`), agreeing with pullback
+along base change
+({forward}`TauCeti.Toric.Fan.IsRegular.lineBundleClassChangeCoeffAddEquiv_eq_pullback`). If some
+regular cone spans the ambient space, $`\operatorname{Cl}(X_{\Phi,R})` (and
+$`\operatorname{Pic}(X_{\Phi,R})` when $`\Phi` is regular) is torsion-free and free abelian; if the
+character divisor map of $`\Phi` is injective, both satisfy the rank formula
+$`\operatorname{rank} + \operatorname{rank} N = \#\operatorname{Ray}(\Phi)`; both apply in
+particular to complete regular fans. For the scheme of a single regular cone (in particular the
+split torus), both groups are trivial.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§3.3–3.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Theorem 4.1.3 and Proposition 4.2.5.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4
+* W. Fulton, _Introduction to Toric Varieties_, §§3.3–3.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Theorem 4.1.3 and Proposition 4.2.5.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4
   and Proposition 8.7.
 -/
 
@@ -74,8 +88,8 @@ section InvariantRepresentative
 
 variable [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R] [Nonempty Φ.cones]
 
-/-- Every Weil divisor on `X_{Φ,R}` over a Noetherian unique factorization domain differs from an
-invariant Weil divisor by a principal divisor. -/
+/-- Every Weil divisor on $`X_{\Phi,R}` over a Noetherian unique factorization domain differs from
+an invariant Weil divisor by a principal divisor. -/
 theorem exists_sub_principalDivisor_eq_invariantWeilDivisor
     (D : SchemeWeilDivisor (Φ.finiteFanScheme R)) :
     ∃ (g : Additive (Φ.finiteFanScheme R).functionFieldˣ) (a : Φ.Ray → ℤ),
@@ -113,8 +127,8 @@ theorem exists_sub_principalDivisor_eq_invariantWeilDivisor
   obtain ⟨a, ha⟩ := hmem
   exact ⟨Additive.ofMul g, a, ha.symm⟩
 
-/-- **Invariant divisor representatives.** Over a Noetherian unique factorization domain `R`, every
-Weil divisor on `X_{Φ,R}` is linearly equivalent to an invariant Weil divisor. -/
+/-- *Invariant divisor representatives.* Over a Noetherian unique factorization domain {lean}`R`,
+every Weil divisor on $`X_{\Phi,R}` is linearly equivalent to an invariant Weil divisor. -/
 theorem exists_linearlyEquivalent_invariantWeilDivisor
     (D : SchemeWeilDivisor (Φ.finiteFanScheme R)) :
     ∃ a : Φ.Ray → ℤ, (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).LinearlyEquivalent D
@@ -133,8 +147,9 @@ section ClassGroup
 
 variable [IsDomain R] [IsNoetherianRing R] [Nonempty Φ.cones]
 
-/-- The canonical homomorphism `Φ.ClassGroup →+ Cl(X_{Φ,R})` sending the combinatorial class of
-`a : Φ.Ray → ℤ` to the Weil divisor class of `∑_ρ a_ρ D_ρ`. -/
+/-- The canonical homomorphism from {lean}`Φ.ClassGroup` to $`\operatorname{Cl}(X_{\Phi,R})` sending
+the combinatorial class of $`a` in {lean}`Φ.Ray → ℤ` to the Weil divisor class of
+$`\sum_{\rho} a_{\rho} D_{\rho}`. -/
 noncomputable def classGroupToSchemeClassGroup :
     Φ.ClassGroup →+ (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).ClassGroup :=
   (ClassGroup.lift
@@ -144,8 +159,8 @@ noncomputable def classGroupToSchemeClassGroup :
       ← Φ.principalDivisor_functionFieldCharacter R u]
     exact WeilDivisor.OrderSystem.divisorClass_principalDivisor _ _).toAddMonoidHom
 
-/-- The class-group homomorphism sends the combinatorial class of `a` to the Weil divisor class of
-`Φ.invariantWeilDivisor R a`. -/
+/-- The class-group homomorphism sends the combinatorial class of {lean}`a` to the Weil divisor
+class of {lean}`Φ.invariantWeilDivisor R a`. -/
 @[simp]
 theorem classGroupToSchemeClassGroup_divisorClass (a : Φ.Ray → ℤ) :
     Φ.classGroupToSchemeClassGroup R (Φ.divisorClass a) =
@@ -154,16 +169,17 @@ theorem classGroupToSchemeClassGroup_divisorClass (a : Φ.Ray → ℤ) :
   dsimp only [classGroupToSchemeClassGroup, LinearMap.toAddMonoidHom_coe]
   exact ClassGroup.lift_divisorClass _ _ a
 
-/-- `classGroupToSchemeClassGroup` composed with `Φ.divisorClass` agrees with the scheme Weil
-divisor class of `Φ.invariantWeilDivisor`. -/
+/-- {name}`classGroupToSchemeClassGroup` composed with {lean}`Φ.divisorClass` agrees with the scheme
+Weil divisor class of {lean}`Φ.invariantWeilDivisor R`. -/
 theorem classGroupToSchemeClassGroup_comp_divisorClass :
     (Φ.classGroupToSchemeClassGroup R).comp Φ.divisorClass.toAddMonoidHom =
       (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).divisorClass.comp
         (Φ.invariantWeilDivisor R) :=
   AddMonoidHom.ext (Φ.classGroupToSchemeClassGroup_divisorClass R)
 
-/-- Over a Noetherian integrally closed domain, the presentation `M → ℤ^{Σ(1)} → Cl(X_{Φ,R})` is
-exact at `ℤ^{Σ(1)}`: an invariant Weil divisor has trivial class exactly when its coefficient
+/-- Over a Noetherian integrally closed domain, the presentation
+$`M \to \mathbb{Z}^{\Sigma(1)} \to \operatorname{Cl}(X_{\Phi,R})` is exact at
+$`\mathbb{Z}^{\Sigma(1)}`: an invariant Weil divisor has trivial class exactly when its coefficient
 vector is the divisor of a character. -/
 theorem exact_characterDivisor_divisorClass_invariantWeilDivisor [IsIntegrallyClosed R] :
     Function.Exact Φ.characterDivisor
@@ -173,8 +189,8 @@ theorem exact_characterDivisor_divisorClass_invariantWeilDivisor [IsIntegrallyCl
     Φ.invariantWeilDivisor_mem_principalSubgroup_iff R]
   rfl
 
-/-- Over a Noetherian integrally closed domain, the canonical map `Φ.ClassGroup →+ Cl(X_{Φ,R})` is
-injective. -/
+/-- Over a Noetherian integrally closed domain, the canonical map from {lean}`Φ.ClassGroup` to
+$`\operatorname{Cl}(X_{\Phi,R})` is injective. -/
 theorem classGroupToSchemeClassGroup_injective [IsIntegrallyClosed R] :
     Function.Injective (Φ.classGroupToSchemeClassGroup R) := by
   refine (injective_iff_map_eq_zero _).2 fun x hx ↦ ?_
@@ -186,8 +202,8 @@ theorem classGroupToSchemeClassGroup_injective [IsIntegrallyClosed R] :
 
 variable [UniqueFactorizationMonoid R]
 
-/-- Over a Noetherian unique factorization domain, the canonical map `Φ.ClassGroup →+ Cl(X_{Φ,R})`
-is surjective. -/
+/-- Over a Noetherian unique factorization domain, the canonical map from {lean}`Φ.ClassGroup` to
+$`\operatorname{Cl}(X_{\Phi,R})` is surjective. -/
 theorem classGroupToSchemeClassGroup_surjective :
     Function.Surjective (Φ.classGroupToSchemeClassGroup R) := by
   intro x
@@ -198,7 +214,7 @@ theorem classGroupToSchemeClassGroup_surjective :
     rw [classGroupToSchemeClassGroup_divisorClass]
     exact (WeilDivisor.OrderSystem.divisorClass_eq_iff _).2 ha.symm⟩
 
-/-- Over a Noetherian unique factorization domain, every Weil divisor class on `X_{Φ,R}` is the
+/-- Over a Noetherian unique factorization domain, every Weil divisor class on $`X_{\Phi,R}` is the
 class of an invariant Weil divisor. -/
 theorem surjective_divisorClass_invariantWeilDivisor :
     Function.Surjective
@@ -209,16 +225,16 @@ theorem surjective_divisorClass_invariantWeilDivisor :
   obtain ⟨a, rfl⟩ := divisorClass_surjective y
   exact ⟨a, (Φ.classGroupToSchemeClassGroup_divisorClass R a).symm⟩
 
-/-- **The class group presentation of a toric scheme.** Over a Noetherian unique factorization
-domain `R` (in particular any field), the combinatorial class group `Φ.ClassGroup` of the fan is
-canonically isomorphic to the Weil divisor class group `Cl(X_{Φ,R})`. -/
+/-- *The class group presentation of a toric scheme.* Over a Noetherian unique factorization domain
+{lean}`R` (in particular any field), the combinatorial class group {lean}`Φ.ClassGroup` of the fan
+is canonically isomorphic to the Weil divisor class group $`\operatorname{Cl}(X_{\Phi,R})`. -/
 noncomputable def classGroupAddEquivSchemeClassGroup :
     Φ.ClassGroup ≃+ (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).ClassGroup :=
   AddEquiv.ofBijective (Φ.classGroupToSchemeClassGroup R)
     ⟨Φ.classGroupToSchemeClassGroup_injective R, Φ.classGroupToSchemeClassGroup_surjective R⟩
 
-/-- `classGroupAddEquivSchemeClassGroup` sends the combinatorial class of `a` to the Weil divisor
-class of `Φ.invariantWeilDivisor R a`. -/
+/-- {name}`classGroupAddEquivSchemeClassGroup` sends the combinatorial class of {lean}`a` to the
+Weil divisor class of {lean}`Φ.invariantWeilDivisor R a`. -/
 @[simp]
 theorem classGroupAddEquivSchemeClassGroup_divisorClass (a : Φ.Ray → ℤ) :
     Φ.classGroupAddEquivSchemeClassGroup R (Φ.divisorClass a) =
@@ -226,8 +242,8 @@ theorem classGroupAddEquivSchemeClassGroup_divisorClass (a : Φ.Ray → ℤ) :
         (Φ.invariantWeilDivisor R a) :=
   Φ.classGroupToSchemeClassGroup_divisorClass R a
 
-/-- The underlying homomorphism of `classGroupAddEquivSchemeClassGroup` is
-`classGroupToSchemeClassGroup`. -/
+/-- The underlying homomorphism of {name}`classGroupAddEquivSchemeClassGroup` is
+{name}`classGroupToSchemeClassGroup`. -/
 theorem classGroupAddEquivSchemeClassGroup_toAddMonoidHom :
     (Φ.classGroupAddEquivSchemeClassGroup R).toAddMonoidHom =
       Φ.classGroupToSchemeClassGroup R := by
@@ -237,8 +253,8 @@ theorem classGroupAddEquivSchemeClassGroup_toAddMonoidHom :
     Φ.classGroupAddEquivSchemeClassGroup_divisorClass R a,
     Φ.classGroupToSchemeClassGroup_divisorClass R a]
 
-/-- The inverse of `classGroupAddEquivSchemeClassGroup` sends the Weil divisor class of
-`Φ.invariantWeilDivisor R a` to the combinatorial class of `a`. -/
+/-- The inverse of {name}`classGroupAddEquivSchemeClassGroup` sends the Weil divisor class of
+{lean}`Φ.invariantWeilDivisor R a` to the combinatorial class of {lean}`a`. -/
 @[simp]
 theorem classGroupAddEquivSchemeClassGroup_symm_divisorClass_invariantWeilDivisor (a : Φ.Ray → ℤ) :
     (Φ.classGroupAddEquivSchemeClassGroup R).symm
@@ -247,16 +263,17 @@ theorem classGroupAddEquivSchemeClassGroup_symm_divisorClass_invariantWeilDiviso
       Φ.divisorClass a := by
   rw [← Φ.classGroupAddEquivSchemeClassGroup_divisorClass R a, AddEquiv.symm_apply_apply]
 
-/-- Over any two Noetherian unique factorization domains `R` and `S`, the divisor class groups
-`Cl(X_{Φ,R})` and `Cl(X_{Φ,S})` are canonically isomorphic via `Φ.ClassGroup`. -/
+/-- Over any two Noetherian unique factorization domains {lean}`R` and {lean}`S`, the divisor class
+groups $`\operatorname{Cl}(X_{\Phi,R})` and $`\operatorname{Cl}(X_{\Phi,S})` are canonically
+isomorphic via {lean}`Φ.ClassGroup`. -/
 noncomputable def schemeClassGroupChangeCoeffAddEquiv (S : Type u) [CommRing S] [IsDomain S]
     [IsNoetherianRing S] [UniqueFactorizationMonoid S] :
     (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).ClassGroup ≃+
       (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme S)).ClassGroup :=
   (Φ.classGroupAddEquivSchemeClassGroup R).symm.trans (Φ.classGroupAddEquivSchemeClassGroup S)
 
-/-- Changing coefficients sends the class of `Φ.invariantWeilDivisor R a` to the class of
-`Φ.invariantWeilDivisor S a`. -/
+/-- Changing coefficients sends the class of {lean}`Φ.invariantWeilDivisor R a` to the class of
+{lean}`Φ.invariantWeilDivisor S a`. -/
 @[simp]
 theorem schemeClassGroupChangeCoeffAddEquiv_divisorClass_invariantWeilDivisor (S : Type u)
     [CommRing S] [IsDomain S] [IsNoetherianRing S] [UniqueFactorizationMonoid S] (a : Φ.Ray → ℤ) :
@@ -267,14 +284,16 @@ theorem schemeClassGroupChangeCoeffAddEquiv_divisorClass_invariantWeilDivisor (S
         (Φ.invariantWeilDivisor S a) := by
   simp [schemeClassGroupChangeCoeffAddEquiv]
 
-/-- Changing coefficients from `R` to `R` is the identity on `Cl(X_{Φ,R})`. -/
+/-- Changing coefficients from {lean}`R` to {lean}`R` is the identity on
+$`\operatorname{Cl}(X_{\Phi,R})`. -/
 @[simp]
 theorem schemeClassGroupChangeCoeffAddEquiv_self :
     Φ.schemeClassGroupChangeCoeffAddEquiv R R = AddEquiv.refl _ := by
   ext x
   simp [schemeClassGroupChangeCoeffAddEquiv]
 
-/-- The inverse of changing coefficients from `R` to `S` changes coefficients from `S` to `R`. -/
+/-- The inverse of changing coefficients from {lean}`R` to {lean}`S` changes coefficients from
+{lean}`S` to {lean}`R`. -/
 @[simp]
 theorem schemeClassGroupChangeCoeffAddEquiv_symm (S : Type u) [CommRing S] [IsDomain S]
     [IsNoetherianRing S] [UniqueFactorizationMonoid S] :
@@ -283,8 +302,8 @@ theorem schemeClassGroupChangeCoeffAddEquiv_symm (S : Type u) [CommRing S] [IsDo
   ext x
   simp [schemeClassGroupChangeCoeffAddEquiv, AddEquiv.symm_trans_apply]
 
-/-- Changing coefficients successively from `R` to `S` to `T` agrees with changing from `R` to
-`T`. -/
+/-- Changing coefficients successively from {lean}`R` to {lean}`S` to {lean}`T` agrees with changing
+from {lean}`R` to {lean}`T`. -/
 @[simp]
 theorem schemeClassGroupChangeCoeffAddEquiv_trans (S T : Type u) [CommRing S] [IsDomain S]
     [IsNoetherianRing S] [UniqueFactorizationMonoid S] [CommRing T] [IsDomain T]
@@ -295,8 +314,8 @@ theorem schemeClassGroupChangeCoeffAddEquiv_trans (S T : Type u) [CommRing S] [I
   ext x
   simp [schemeClassGroupChangeCoeffAddEquiv]
 
-/-- Applying coefficient change from `R` to `S` and then from `S` to `T` is changing from `R` to
-`T`. -/
+/-- Applying coefficient change from {lean}`R` to {lean}`S` and then from {lean}`S` to {lean}`T` is
+changing from {lean}`R` to {lean}`T`. -/
 @[simp]
 theorem schemeClassGroupChangeCoeffAddEquiv_schemeClassGroupChangeCoeffAddEquiv (S T : Type u)
     [CommRing S] [IsDomain S] [IsNoetherianRing S] [UniqueFactorizationMonoid S] [CommRing T]
@@ -314,9 +333,9 @@ section Regular
 
 variable {Φ}
 
-/-- **Picard group presentation of a regular toric scheme.** On a regular nonempty finite fan over
-a Noetherian unique factorization domain `R` (in particular any field), `Φ.ClassGroup` is
-canonically isomorphic to `Pic(X_{Φ,R})`. -/
+/-- *Picard group presentation of a regular toric scheme.* On a regular nonempty finite fan over a
+Noetherian unique factorization domain {lean}`R` (in particular any field), {lean}`Φ.ClassGroup` is
+canonically isomorphic to $`\operatorname{Pic}(X_{\Phi,R})`. -/
 noncomputable def IsRegular.classGroupAddEquivLineBundleClass (hreg : Φ.IsRegular)
     [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R] [Nonempty Φ.cones] :
     Φ.ClassGroup ≃+ Additive (LineBundleClass (Φ.finiteFanScheme R)) :=
@@ -325,8 +344,8 @@ noncomputable def IsRegular.classGroupAddEquivLineBundleClass (hreg : Φ.IsRegul
     (SchemeWeilDivisor.classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid
       (Φ.finiteFanScheme R))
 
-/-- `IsRegular.classGroupAddEquivLineBundleClass` sends the class of `a` to the line-bundle class
-of the Cartier divisor associated to `Φ.invariantWeilDivisor R a`. -/
+/-- {name}`IsRegular.classGroupAddEquivLineBundleClass` sends the class of {lean}`a` to the
+line-bundle class of the Cartier divisor associated to {lean}`Φ.invariantWeilDivisor R a`. -/
 @[simp]
 theorem IsRegular.classGroupAddEquivLineBundleClass_divisorClass (hreg : Φ.IsRegular)
     [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R] [Nonempty Φ.cones]
@@ -337,8 +356,9 @@ theorem IsRegular.classGroupAddEquivLineBundleClass_divisorClass (hreg : Φ.IsRe
         (Φ.invariantWeilDivisor R a)).toLineBundleClass := by
   simp [IsRegular.classGroupAddEquivLineBundleClass]
 
-/-- The inverse of `IsRegular.classGroupAddEquivLineBundleClass` sends the line-bundle class of the
-Cartier divisor of `Φ.invariantWeilDivisor R a` back to the combinatorial class of `a`. -/
+/-- The inverse of {name}`IsRegular.classGroupAddEquivLineBundleClass` sends the line-bundle class
+of the Cartier divisor of {lean}`Φ.invariantWeilDivisor R a` back to the combinatorial class of
+{lean}`a`. -/
 @[simp]
 theorem IsRegular.classGroupAddEquivLineBundleClass_symm_toLineBundleClass_invariantWeilDivisor
     (hreg : Φ.IsRegular) [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R]
@@ -350,8 +370,9 @@ theorem IsRegular.classGroupAddEquivLineBundleClass_symm_toLineBundleClass_invar
       Φ.divisorClass a := by
   rw [← hreg.classGroupAddEquivLineBundleClass_divisorClass R a, AddEquiv.symm_apply_apply]
 
-/-- `IsRegular.classGroupAddEquivLineBundleClass` composed with `Φ.divisorClass` factors
-`weilToLineBundleClassHom ∘ Φ.invariantWeilDivisor` through `Φ.ClassGroup`. -/
+/-- {name}`IsRegular.classGroupAddEquivLineBundleClass` composed with {lean}`Φ.divisorClass` factors
+the composite of {name}`Scheme.CartierDivisor.weilToLineBundleClassHom` with
+{lean}`Φ.invariantWeilDivisor R` through {lean}`Φ.ClassGroup`. -/
 theorem IsRegular.classGroupAddEquivLineBundleClass_comp_divisorClass (hreg : Φ.IsRegular)
     [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R] [Nonempty Φ.cones] :
     letI := hreg.uniqueFactorizationMonoid_stalk R
@@ -368,8 +389,9 @@ theorem IsRegular.classGroupAddEquivLineBundleClass_comp_divisorClass (hreg : Φ
         (Φ.invariantWeilDivisor R a))).symm
 
 open SchemeWeilDivisor in
-/-- `IsRegular.classGroupAddEquivLineBundleClass` sends the class of `Pi.single ρ 1` to the
-inverse of the line-bundle class of the ideal sheaf of `D_ρ`. -/
+/-- {name}`IsRegular.classGroupAddEquivLineBundleClass` sends the class of
+{lean}`(Pi.single ρ 1 : Φ.Ray → ℤ)` to the inverse of the line-bundle class of the ideal sheaf of
+$`D_{\rho}`. -/
 theorem IsRegular.classGroupAddEquivLineBundleClass_divisorClass_pi_single (hreg : Φ.IsRegular)
     [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R] [Nonempty Φ.cones]
     (ρ : Φ.Ray) :
@@ -384,8 +406,9 @@ theorem IsRegular.classGroupAddEquivLineBundleClass_divisorClass_pi_single (hreg
     invariantWeilDivisor_pi_single, WeilDivisor.single_eq_zsmul_ofPoint, one_zsmul,
     classGroupAddEquivLineBundleClassOfUniqueFactorizationMonoid_divisorClass_ofPoint]
 
-/-- On a regular nonempty finite fan over a Noetherian unique factorization domain, the
-presentation `M → ℤ^{Σ(1)} → Pic(X_{Φ,R})` is exact at `ℤ^{Σ(1)}`. -/
+/-- On a regular nonempty finite fan over a Noetherian unique factorization domain, the presentation
+$`M \to \mathbb{Z}^{\Sigma(1)} \to \operatorname{Pic}(X_{\Phi,R})` is exact at
+$`\mathbb{Z}^{\Sigma(1)}`. -/
 theorem IsRegular.exact_characterDivisor_weilToLineBundleClassHom_invariantWeilDivisor
     (hreg : Φ.IsRegular) [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R]
     [Nonempty Φ.cones] :
@@ -401,7 +424,7 @@ theorem IsRegular.exact_characterDivisor_weilToLineBundleClassHom_invariantWeilD
   rfl
 
 /-- On a regular nonempty finite fan over a Noetherian unique factorization domain, every
-line-bundle class on `X_{Φ,R}` comes from an invariant Weil divisor. -/
+line-bundle class on $`X_{\Phi,R}` comes from an invariant Weil divisor. -/
 theorem IsRegular.surjective_weilToLineBundleClassHom_invariantWeilDivisor
     (hreg : Φ.IsRegular) [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R]
     [Nonempty Φ.cones] :
@@ -418,9 +441,9 @@ theorem IsRegular.surjective_weilToLineBundleClassHom_invariantWeilDivisor
     rw [AddMonoidHom.comp_apply, ← hga, map_sub,
       Scheme.CartierDivisor.weilToLineBundleClassHom_principalDivisor, sub_zero]⟩
 
-/-- On a regular nonempty finite fan, the Picard groups `Pic(X_{Φ,R})` and `Pic(X_{Φ,S})` over any
-two Noetherian unique factorization domains `R` and `S` are canonically isomorphic via
-`Φ.ClassGroup`. -/
+/-- On a regular nonempty finite fan, the Picard groups $`\operatorname{Pic}(X_{\Phi,R})` and
+$`\operatorname{Pic}(X_{\Phi,S})` over any two Noetherian unique factorization domains {lean}`R` and
+{lean}`S` are canonically isomorphic via {lean}`Φ.ClassGroup`. -/
 noncomputable def IsRegular.lineBundleClassChangeCoeffAddEquiv (hreg : Φ.IsRegular) (S : Type u)
     [CommRing S] [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R]
     [IsDomain S] [IsNoetherianRing S] [UniqueFactorizationMonoid S] [Nonempty Φ.cones] :
@@ -430,7 +453,7 @@ noncomputable def IsRegular.lineBundleClassChangeCoeffAddEquiv (hreg : Φ.IsRegu
     (hreg.classGroupAddEquivLineBundleClass S)
 
 /-- Changing coefficients sends the line-bundle class of the Cartier divisor of
-`Φ.invariantWeilDivisor R a` to that of `Φ.invariantWeilDivisor S a`. -/
+{lean}`Φ.invariantWeilDivisor R a` to that of {lean}`Φ.invariantWeilDivisor S a`. -/
 @[simp]
 theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_toLineBundleClass_invariantWeilDivisor
     (hreg : Φ.IsRegular) (S : Type u) [CommRing S] [IsDomain R] [IsNoetherianRing R]
@@ -445,7 +468,8 @@ theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_toLineBundleClass_invariant
         (Φ.invariantWeilDivisor S a)).toLineBundleClass := by
   simp [IsRegular.lineBundleClassChangeCoeffAddEquiv]
 
-/-- Changing coefficients from `R` to `R` is the identity on `Pic(X_{Φ,R})`. -/
+/-- Changing coefficients from {lean}`R` to {lean}`R` is the identity on
+$`\operatorname{Pic}(X_{\Phi,R})`. -/
 @[simp]
 theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_self (hreg : Φ.IsRegular)
     [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R] [Nonempty Φ.cones] :
@@ -453,8 +477,8 @@ theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_self (hreg : Φ.IsRegular)
   ext x
   simp [IsRegular.lineBundleClassChangeCoeffAddEquiv]
 
-/-- The inverse of changing coefficients from `R` to `S` on Picard groups changes from `S` to
-`R`. -/
+/-- The inverse of changing coefficients from {lean}`R` to {lean}`S` on Picard groups changes from
+{lean}`S` to {lean}`R`. -/
 @[simp]
 theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_symm (hreg : Φ.IsRegular) (S : Type u)
     [CommRing S] [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R]
@@ -464,8 +488,8 @@ theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_symm (hreg : Φ.IsRegular) 
   ext x
   simp [IsRegular.lineBundleClassChangeCoeffAddEquiv, AddEquiv.symm_trans_apply]
 
-/-- Changing coefficients successively from `R` to `S` to `T` on Picard groups agrees with changing
-from `R` to `T`. -/
+/-- Changing coefficients successively from {lean}`R` to {lean}`S` to {lean}`T` on Picard groups
+agrees with changing from {lean}`R` to {lean}`T`. -/
 @[simp]
 theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_trans (hreg : Φ.IsRegular) (S T : Type u)
     [CommRing S] [IsDomain S] [IsNoetherianRing S] [UniqueFactorizationMonoid S]
@@ -477,8 +501,8 @@ theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_trans (hreg : Φ.IsRegular)
   ext x
   simp [IsRegular.lineBundleClassChangeCoeffAddEquiv]
 
-/-- Applying Picard coefficient change from `R` to `S` and then from `S` to `T` is changing from
-`R` to `T`. -/
+/-- Applying Picard coefficient change from {lean}`R` to {lean}`S` and then from {lean}`S` to
+{lean}`T` is changing from {lean}`R` to {lean}`T`. -/
 @[simp]
 theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_lineBundleClassChangeCoeffAddEquiv
     (hreg : Φ.IsRegular) (S T : Type u) [CommRing S] [IsDomain S] [IsNoetherianRing S]
@@ -517,9 +541,9 @@ private theorem lineBundleClassChangeCoeffAddEquiv_single_eq_pullback (hreg : Φ
     LineBundleClass.mk_toInvertibleSheaf_congr hIS' hIS
       (Φ.comap_vanishingIdeal_rayGenericPoint R S ρ)]
 
-/-- On a regular nonempty finite fan over an `R`-algebra `S` of Noetherian unique factorization
-domains, `IsRegular.lineBundleClassChangeCoeffAddEquiv` agrees with `LineBundleClass.pullback`
-along `Φ.finiteFanSchemeMap R S`. -/
+/-- On a regular nonempty finite fan over an {lean}`R`-algebra {lean}`S` of Noetherian unique
+factorization domains, {name}`IsRegular.lineBundleClassChangeCoeffAddEquiv` agrees with
+{name}`LineBundleClass.pullback` along {lean}`Φ.finiteFanSchemeMap R S`. -/
 theorem IsRegular.lineBundleClassChangeCoeffAddEquiv_eq_pullback (hreg : Φ.IsRegular)
     (S : Type u) [CommRing S] [Algebra R S] [IsDomain R] [IsNoetherianRing R]
     [UniqueFactorizationMonoid R] [IsDomain S] [IsNoetherianRing S] [UniqueFactorizationMonoid S]
@@ -549,7 +573,7 @@ section Complete
 variable [IsDomain R] [IsNoetherianRing R] [UniqueFactorizationMonoid R]
 
 /-- If a fan has a regular cone spanning the ambient space, the Weil divisor class group
-`Cl(X_{Φ,R})` over a Noetherian unique factorization domain is torsion-free. -/
+$`\operatorname{Cl}(X_{\Phi,R})` over a Noetherian unique factorization domain is torsion-free. -/
 theorem isTorsionFree_schemeClassGroup_of_isRegularCone {σ : PointedCone ℝ V}
     (hσ : σ ∈ Φ.cones) (hregσ : IsRegularCone i σ) (hspan : Submodule.span ℝ (σ : Set V) = ⊤) :
     letI : Nonempty Φ.cones := ⟨⟨σ, hσ⟩⟩
@@ -561,7 +585,8 @@ theorem isTorsionFree_schemeClassGroup_of_isRegularCone {σ : PointedCone ℝ V}
     (R := ℤ) _ (fun r m ↦ map_zsmul _ r m)
 
 /-- If a fan has a regular cone spanning the ambient space, the Weil divisor class group
-`Cl(X_{Φ,R})` over a Noetherian unique factorization domain is a free abelian group. -/
+$`\operatorname{Cl}(X_{\Phi,R})` over a Noetherian unique factorization domain is a free abelian
+group. -/
 theorem free_schemeClassGroup_of_isRegularCone {σ : PointedCone ℝ V}
     (hσ : σ ∈ Φ.cones) (hregσ : IsRegularCone i σ) (hspan : Submodule.span ℝ (σ : Set V) = ⊤) :
     letI : Nonempty Φ.cones := ⟨⟨σ, hσ⟩⟩
@@ -570,7 +595,9 @@ theorem free_schemeClassGroup_of_isRegularCone {σ : PointedCone ℝ V}
   have := free_classGroup_of_isRegularCone hσ hregσ hspan
   exact Module.Free.of_equiv (Φ.classGroupAddEquivSchemeClassGroup R).toIntLinearEquiv
 
-/-- When the character divisor map of `Φ` is injective, `rank Cl(X_{Φ,R}) + rank N = #Φ.Ray`. -/
+/-- When the character divisor map of {lean}`Φ` is injective,
+$`\operatorname{rank} \operatorname{Cl}(X_{\Phi,R}) + \operatorname{rank} N = \#\operatorname{Ray}(\Phi)`.
+-/
 theorem finrank_schemeClassGroup_add_finrank_of_injective [Nonempty Φ.cones]
     (hinj : Function.Injective Φ.characterDivisor) :
     Module.finrank ℤ (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).ClassGroup +
@@ -579,8 +606,8 @@ theorem finrank_schemeClassGroup_add_finrank_of_injective [Nonempty Φ.cones]
   rw [← (Φ.classGroupAddEquivSchemeClassGroup R).toIntLinearEquiv.finrank_eq]
   exact finrank_classGroup_add_finrank_of_injective hinj
 
-/-- On a regular fan with a cone spanning the ambient space, the Picard group `Pic(X_{Φ,R})` over
-a Noetherian unique factorization domain is torsion-free. -/
+/-- On a regular fan with a cone spanning the ambient space, the Picard group
+$`\operatorname{Pic}(X_{\Phi,R})` over a Noetherian unique factorization domain is torsion-free. -/
 theorem IsRegular.isTorsionFree_lineBundleClass_of_span_eq_top (hreg : Φ.IsRegular)
     {σ : PointedCone ℝ V} (hσ : σ ∈ Φ.cones) (hspan : Submodule.span ℝ (σ : Set V) = ⊤) :
     Module.IsTorsionFree ℤ (Additive (LineBundleClass (Φ.finiteFanScheme R))) := by
@@ -589,8 +616,9 @@ theorem IsRegular.isTorsionFree_lineBundleClass_of_span_eq_top (hreg : Φ.IsRegu
   exact (hreg.classGroupAddEquivLineBundleClass R).toIntLinearEquiv.symm.injective
     |>.moduleIsTorsionFree (R := ℤ) _ (fun r m ↦ map_zsmul _ r m)
 
-/-- On a regular fan with a cone spanning the ambient space, the Picard group `Pic(X_{Φ,R})` over
-a Noetherian unique factorization domain is a free abelian group. -/
+/-- On a regular fan with a cone spanning the ambient space, the Picard group
+$`\operatorname{Pic}(X_{\Phi,R})` over a Noetherian unique factorization domain is a free abelian
+group. -/
 theorem IsRegular.free_lineBundleClass_of_span_eq_top (hreg : Φ.IsRegular)
     {σ : PointedCone ℝ V} (hσ : σ ∈ Φ.cones) (hspan : Submodule.span ℝ (σ : Set V) = ⊤) :
     Module.Free ℤ (Additive (LineBundleClass (Φ.finiteFanScheme R))) := by
@@ -599,7 +627,8 @@ theorem IsRegular.free_lineBundleClass_of_span_eq_top (hreg : Φ.IsRegular)
   exact Module.Free.of_equiv (hreg.classGroupAddEquivLineBundleClass R).toIntLinearEquiv
 
 /-- On a regular nonempty finite fan whose character divisor map is injective,
-`rank Pic(X_{Φ,R}) + rank N = #Φ.Ray`. -/
+$`\operatorname{rank} \operatorname{Pic}(X_{\Phi,R}) + \operatorname{rank} N = \#\operatorname{Ray}(\Phi)`.
+-/
 theorem IsRegular.finrank_lineBundleClass_add_finrank_of_injective (hreg : Φ.IsRegular)
     [Nonempty Φ.cones] (hinj : Function.Injective Φ.characterDivisor) :
     Module.finrank ℤ (Additive (LineBundleClass (Φ.finiteFanScheme R))) + Module.finrank ℤ N =
@@ -608,7 +637,7 @@ theorem IsRegular.finrank_lineBundleClass_add_finrank_of_injective (hreg : Φ.Is
   exact finrank_classGroup_add_finrank_of_injective hinj
 
 /-- For a complete regular fan over a Noetherian unique factorization domain, the Weil divisor
-class group `Cl(X_{Φ,R})` is torsion-free. -/
+class group $`\operatorname{Cl}(X_{\Phi,R})` is torsion-free. -/
 theorem IsComplete.isTorsionFree_schemeClassGroup (hcomp : Φ.IsComplete)
     (hreg : Φ.IsRegular) :
     letI := hcomp.nonempty_cones
@@ -618,7 +647,7 @@ theorem IsComplete.isTorsionFree_schemeClassGroup (hcomp : Φ.IsComplete)
   exact isTorsionFree_schemeClassGroup_of_isRegularCone R hσ (isRegular_iff.1 hreg σ hσ) hspan
 
 /-- For a complete regular fan over a Noetherian unique factorization domain, the Weil divisor
-class group `Cl(X_{Φ,R})` is a free abelian group. -/
+class group $`\operatorname{Cl}(X_{\Phi,R})` is a free abelian group. -/
 theorem IsComplete.free_schemeClassGroup (hcomp : Φ.IsComplete)
     (hreg : Φ.IsRegular) :
     letI := hcomp.nonempty_cones
@@ -626,8 +655,9 @@ theorem IsComplete.free_schemeClassGroup (hcomp : Φ.IsComplete)
   obtain ⟨σ, hσ, hspan⟩ := hcomp.exists_mem_cones_span_eq_top
   exact free_schemeClassGroup_of_isRegularCone R hσ (isRegular_iff.1 hreg σ hσ) hspan
 
-/-- For a complete fan over a Noetherian unique factorization domain, `rank Cl(X_{Φ,R}) + rank N
-= #Φ.Ray`. -/
+/-- For a complete fan over a Noetherian unique factorization domain,
+$`\operatorname{rank} \operatorname{Cl}(X_{\Phi,R}) + \operatorname{rank} N = \#\operatorname{Ray}(\Phi)`.
+-/
 theorem IsComplete.finrank_schemeClassGroup_add_finrank (hcomp : Φ.IsComplete) :
     letI := hcomp.nonempty_cones
     Module.finrank ℤ (WeilDivisor.OrderSystem.ofScheme (Φ.finiteFanScheme R)).ClassGroup +
@@ -637,21 +667,22 @@ theorem IsComplete.finrank_schemeClassGroup_add_finrank (hcomp : Φ.IsComplete) 
   exact finrank_schemeClassGroup_add_finrank_of_injective R hcomp.characterDivisor_injective
 
 /-- For a complete regular fan over a Noetherian unique factorization domain, the Picard group
-`Pic(X_{Φ,R})` is torsion-free. -/
+$`\operatorname{Pic}(X_{\Phi,R})` is torsion-free. -/
 theorem IsComplete.isTorsionFree_lineBundleClass (hcomp : Φ.IsComplete) (hreg : Φ.IsRegular) :
     Module.IsTorsionFree ℤ (Additive (LineBundleClass (Φ.finiteFanScheme R))) := by
   obtain ⟨σ, hσ, hspan⟩ := hcomp.exists_mem_cones_span_eq_top
   exact hreg.isTorsionFree_lineBundleClass_of_span_eq_top R hσ hspan
 
 /-- For a complete regular fan over a Noetherian unique factorization domain, the Picard group
-`Pic(X_{Φ,R})` is a free abelian group. -/
+$`\operatorname{Pic}(X_{\Phi,R})` is a free abelian group. -/
 theorem IsComplete.free_lineBundleClass (hcomp : Φ.IsComplete) (hreg : Φ.IsRegular) :
     Module.Free ℤ (Additive (LineBundleClass (Φ.finiteFanScheme R))) := by
   obtain ⟨σ, hσ, hspan⟩ := hcomp.exists_mem_cones_span_eq_top
   exact hreg.free_lineBundleClass_of_span_eq_top R hσ hspan
 
-/-- For a complete regular fan over a Noetherian unique factorization domain, `rank Pic(X_{Φ,R}) +
-rank N = #Φ.Ray`. -/
+/-- For a complete regular fan over a Noetherian unique factorization domain,
+$`\operatorname{rank} \operatorname{Pic}(X_{\Phi,R}) + \operatorname{rank} N = \#\operatorname{Ray}(\Phi)`.
+-/
 theorem IsComplete.finrank_lineBundleClass_add_finrank (hcomp : Φ.IsComplete) (hreg : Φ.IsRegular) :
     Module.finrank ℤ (Additive (LineBundleClass (Φ.finiteFanScheme R))) + Module.finrank ℤ N =
       Nat.card Φ.Ray := by

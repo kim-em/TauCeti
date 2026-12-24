@@ -14,46 +14,50 @@ public import TauCeti.Algebra.Group.FreeAbelianCharacter
 import Mathlib.Algebra.Category.Grp.Injective
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.FieldTheory.IsAlgClosed.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral characters on the complex torus
 
-For an additive lattice `N`, its integral character lattice is `N →+ ℤ`.  The
-corresponding complex torus is represented without coordinates as the additive characters of this
-lattice with values
-in `ℂˣ`.  Evaluation is therefore the canonical pairing between an additive character and its
+For an additive lattice $`N`, its integral character lattice is the group
+$`\operatorname{Hom}(N, \mathbb{Z})` of additive homomorphisms. The corresponding complex
+torus is represented without coordinates as the additive characters of this lattice with values in
+$`\mathbb{C}^x`. Evaluation is therefore the canonical pairing between an additive character and its
 argument.
 
 This file records the multiplicative laws of that pairing, its contravariant naturality in the
-character lattice (and hence covariance in `N`), and the fact that integral characters separate
-torus points.  Given an identification of the character lattice with a free abelian group,
-`complexTorusCoordinates` connects this coordinate-free carrier to Tau Ceti's existing
-`freeAbelianCharEquiv`.
+character lattice (and hence covariance in $`N`), and the fact that integral characters separate
+torus points. Given an identification of the character lattice with a free abelian group,
+{forward}`TauCeti.Toric.complexTorusCoordinates` connects this coordinate-free carrier to Tau Ceti's
+existing {name}`TauCeti.freeAbelianCharEquiv`.
 
 ## Main declarations
 
-* `TauCeti.Toric.IntegralCharacter`: the integral character lattice of `N`.
-* `TauCeti.Toric.ComplexTorus`: its coordinate-free complex torus.
-* `TauCeti.Toric.characterEvaluation`: evaluation of a character as a homomorphism on the torus.
-* `TauCeti.Toric.complexTorusMap`: the torus map induced by an additive map of lattices.
-* `TauCeti.Toric.complexTorusMap_surjective`: a surjection of lattices induces a surjection of
-  tori.
-* `TauCeti.Toric.mem_ker_complexTorusMap_mk'_iff`: the kernel of the torus map of a quotient
-  lattice `N ⧸ H` is the subtorus trivial on the characters vanishing on `H`.
-* `TauCeti.Toric.exists_characterEvaluation_ne`: integral characters separate torus points.
-* `Module.Basis.integralCharacterRepr`: the free presentation of the character lattice dual to an
-  integral basis of `N`.
-* `TauCeti.Toric.complexTorusCoordinates`: coordinates supplied by a free presentation of the
-  character lattice.
-* `TauCeti.Toric.complexTorus_apply_eq_prod_zpow`: the Laurent-monomial formula for evaluation of
-  a character in those coordinates.
-* `Module.Basis.complexTorusCoordinates`: coordinates supplied by an integral basis of the
+* {forward}`TauCeti.Toric.IntegralCharacter`: the integral character lattice of $`N`.
+* {forward}`TauCeti.Toric.ComplexTorus`: its coordinate-free complex torus.
+* {forward}`TauCeti.Toric.characterEvaluation`: evaluation of a character as a homomorphism on the
+  torus.
+* {forward}`TauCeti.Toric.complexTorusMap`: the torus map induced by an additive map of lattices.
+* {forward}`TauCeti.Toric.complexTorusMap_surjective`: a surjection of lattices induces a surjection
+  of tori.
+* {forward}`TauCeti.Toric.mem_ker_complexTorusMap_mk'_iff`: the kernel of the torus map of a
+  quotient lattice $`N / H` is the subtorus trivial on the characters vanishing on $`H`.
+* {forward}`TauCeti.Toric.exists_characterEvaluation_ne`: integral characters separate torus points.
+* {forward}`Module.Basis.integralCharacterRepr`: the free presentation of the character lattice dual
+  to an integral basis of $`N`.
+* {forward}`TauCeti.Toric.complexTorusCoordinates`: coordinates supplied by a free presentation of
+  the character lattice.
+* {forward}`TauCeti.Toric.complexTorus_apply_eq_prod_zpow`: the Laurent-monomial formula for
+  evaluation of a character in those coordinates.
+* {forward}`Module.Basis.complexTorusCoordinates`: coordinates supplied by an integral basis of the
   lattice, through its dual basis.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.1.
-* W. Fulton, *Introduction to Toric Varieties*, §1.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.1.
 -/
 
 public section
@@ -65,21 +69,22 @@ open Multiplicative
 variable {N N' N'' : Type*}
   [AddCommGroup N] [AddCommGroup N'] [AddCommGroup N'']
 
-/-- The group of integral characters of an additive commutative group `N`. -/
+/-- The group of integral characters of an additive commutative group {lean}`N`. -/
 abbrev IntegralCharacter (N : Type*) [AddCommGroup N] :=
   N →+ ℤ
 
-/-- The group of complex unit-valued characters on `N →+ ℤ`.
+/-- The group of complex unit-valued characters on {lean}`N →+ ℤ`.
 
-For a finite free `ℤ`-module `N`, this is its coordinate-free complex torus.
-`AddChar` is the additive-domain form of the equivalent Mathlib carrier
-`Multiplicative (N →+ ℤ) →* ℂˣ`; using it makes evaluation and pullback of characters direct. -/
+For a finite free $`\mathbb{Z}`-module {lean}`N`, this is its coordinate-free complex torus.
+{name}`AddChar` is the additive-domain form of the equivalent Mathlib carrier
+{lean}`Multiplicative (N →+ ℤ) →* ℂˣ`; using it makes evaluation and pullback of characters direct.
+-/
 abbrev ComplexTorus (N : Type*) [AddCommGroup N] :=
   AddChar (IntegralCharacter N) ℂˣ
 
-/-- Evaluation of the integral character `m` as a homomorphism on complex-torus points.
+/-- Evaluation of the integral character {lean}`m` as a homomorphism on complex-torus points.
 
-The map is the homomorphism obtained by evaluating an additive character at `m`. -/
+The map is the homomorphism obtained by evaluating an additive character at {lean}`m`. -/
 def characterEvaluation (m : IntegralCharacter N) : ComplexTorus N →* ℂˣ :=
   (MonoidHom.eval (Multiplicative.ofAdd m)).comp AddChar.toMonoidHomMulEquiv.toMonoidHom
 
@@ -122,7 +127,7 @@ def complexTorusMap (f : N →+ N') : ComplexTorus N →* ComplexTorus N' where
     intro m
     rfl
 
-/-- The torus map induced by `f` evaluates by pulling the character back along `f`. -/
+/-- The torus map induced by {lean}`f` evaluates by pulling the character back along {lean}`f`. -/
 @[simp]
 theorem complexTorusMap_apply (f : N →+ N') (x : ComplexTorus N)
     (m : IntegralCharacter N') :
@@ -161,8 +166,8 @@ theorem exists_complexTorusMap_comp_complexTorusMap_eq_id [Module.Projective ℤ
   exact congrArg complexTorusMap (AddMonoidHom.ext fun n ↦ LinearMap.congr_fun hs n)
 
 /-- A surjective lattice map induces a surjective map of complex tori: the dual map on integral
-characters is injective, and characters with values in the divisible group `ℂˣ` extend along
-injective homomorphisms. -/
+characters is injective, and characters with values in the divisible group $`\mathbb{C}^x` extend
+along injective homomorphisms. -/
 theorem complexTorusMap_surjective {f : N →+ N'} (hf : Function.Surjective f) :
     Function.Surjective (complexTorusMap f) := by
   intro y
@@ -180,8 +185,8 @@ theorem complexTorusMap_surjective {f : N →+ N'} (hf : Function.Surjective f) 
   rw [complexTorusMap_apply, characterEvaluation_apply]
   simpa using congrArg Additive.toMul this
 
-/-- A torus point lies in the kernel of the torus map induced by the quotient by a sublattice `H`
-exactly when it is trivial on every integral character vanishing on `H`. -/
+/-- A torus point lies in the kernel of the torus map induced by the quotient by a sublattice
+{lean}`H` exactly when it is trivial on every integral character vanishing on {lean}`H`. -/
 theorem mem_ker_complexTorusMap_mk'_iff (H : AddSubgroup N) (x : ComplexTorus N) :
     x ∈ (complexTorusMap (QuotientAddGroup.mk' H)).ker ↔
       ∀ m : IntegralCharacter N, H ≤ m.ker → x m = 1 := by
@@ -200,8 +205,8 @@ theorem exists_characterEvaluation_ne {x y : ComplexTorus N} (h : x ≠ y) :
     ∃ m : IntegralCharacter N, characterEvaluation m x ≠ characterEvaluation m y := by
   simpa only [characterEvaluation_apply] using (DFunLike.ne_iff.mp h)
 
-/-- The free presentation of the character lattice dual to an integral basis `B` of `N`: an
-integral character corresponds to the family of its values on the basis vectors. -/
+/-- The free presentation of the character lattice dual to an integral basis {lean}`B` of {lean}`N`:
+an integral character corresponds to the family of its values on the basis vectors. -/
 noncomputable def _root_.Module.Basis.integralCharacterRepr {ι : Type*} [Finite ι]
     (B : Module.Basis ι ℤ N) : IntegralCharacter N ≃+ (ι →₀ ℤ) := by
   classical
@@ -215,8 +220,8 @@ theorem _root_.Module.Basis.integralCharacterRepr_apply {ι : Type*} [Finite ι]
   classical
   simp [Module.Basis.integralCharacterRepr]
 
-/-- A free presentation of the character lattice identifies the coordinate-free complex torus
-with a product of copies of `ℂˣ`.  The last step is Tau Ceti's `freeAbelianCharEquiv`. -/
+/-- A free presentation of the character lattice identifies the coordinate-free complex torus with a
+product of copies of $`\mathbb{C}^x`. The last step is Tau Ceti's {name}`freeAbelianCharEquiv`. -/
 noncomputable def complexTorusCoordinates {σ : Type*}
     (e : IntegralCharacter N ≃+ (σ →₀ ℤ)) : ComplexTorus N ≃* (σ → ℂˣ) :=
   AddChar.toMonoidHomMulEquiv.trans
@@ -238,8 +243,9 @@ theorem complexTorusCoordinates_symm_apply {σ : Type*} (e : IntegralCharacter N
     (complexTorusCoordinates e).symm c m = (e m).prod fun i n ↦ c i ^ n := by
   simp [complexTorusCoordinates, AddChar.toMonoidHomMulEquiv]
 
-/-- The Laurent-monomial formula: a torus point evaluates an integral character `m` to the
-product of its coordinates, in the presentation `e`, raised to the coordinates of `m`. -/
+/-- The Laurent-monomial formula: a torus point evaluates an integral character {lean}`m` to the
+product of its coordinates, in the presentation {lean}`e`, raised to the coordinates of {lean}`m`.
+-/
 theorem complexTorus_apply_eq_prod_zpow {σ : Type*} (e : IntegralCharacter N ≃+ (σ →₀ ℤ))
     (x : ComplexTorus N) (m : IntegralCharacter N) :
     x m = (e m).prod fun i n ↦ complexTorusCoordinates e x i ^ n := by
@@ -260,8 +266,8 @@ open TauCeti.Toric
 
 variable {N κ : Type*} [AddCommGroup N] [Module.Finite ℤ N]
 
-/-- The coordinates on the coordinate-free complex torus supplied by an integral basis of `N`: a
-torus point corresponds to its values on the dual basis characters, the coordinate functionals of
+/-- The coordinates on the coordinate-free complex torus supplied by an integral basis of {lean}`N`:
+a torus point corresponds to its values on the dual basis characters, the coordinate functionals of
 the basis. -/
 noncomputable def complexTorusCoordinates (b : Basis κ ℤ N) :
     ComplexTorus N ≃* (κ → ℂˣ) := by

@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Preimages of open subfans
@@ -21,16 +24,17 @@ of a torus-invariant open subset.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanHom.preimageCones`: the cones lying over a chosen face-closed collection.
-* `TauCeti.Toric.FanHom.preimageSubfan`: the corresponding subfan of the source.
-* `TauCeti.Toric.FanHom.restrictToPreimage`: the restricted morphism of subfans.
-* `TauCeti.Toric.FanHom.subfanInclusion_comp_restrictToPreimage`: the commuting square with the
-  two subfan inclusions.
+* {forward}`TauCeti.Toric.FanHom.preimageCones`: the cones lying over a chosen face-closed
+  collection.
+* {forward}`TauCeti.Toric.FanHom.preimageSubfan`: the corresponding subfan of the source.
+* {forward}`TauCeti.Toric.FanHom.restrictToPreimage`: the restricted morphism of subfans.
+* {forward}`TauCeti.Toric.FanHom.subfanInclusion_comp_restrictToPreimage`: the commuting square with
+  the two subfan inclusions.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section
@@ -48,7 +52,7 @@ variable {N N' V V' : Type u} [AddCommGroup N] [AddCommGroup N']
 def preimageCones (S : Set (PointedCone ℝ V')) : Set (PointedCone ℝ V) :=
   {sigma | ∃ h_sigma : sigma ∈ Phi.cones, f.leastCone h_sigma ∈ S}
 
-/-- A source cone belongs to `preimageCones` exactly when its least target cone belongs to the
+/-- A source cone belongs to {name}`preimageCones` exactly when its least target cone belongs to the
 chosen collection. -/
 @[simp]
 theorem mem_preimageCones_iff (S : Set (PointedCone ℝ V')) {sigma : PointedCone ℝ V}

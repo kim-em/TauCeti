@@ -8,82 +8,90 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Fan.StarSubdivision
 public import TauCeti.Geometry.Toric.Delzant.CornerChop
 public import TauCeti.Geometry.Toric.Delzant.NormalFan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The normal fan of a corner chop
 
-Let `Δ = {x | c j ≤ ⟨x, u j⟩ for every j}` be a Delzant polytope in an integral lattice
-`i : N →+ V`, and let `v` be a vertex of `Δ`, at which the facets indexed by `s` meet. Chopping the
-corner `v` off `Δ` at a small depth `ε > 0` adds the facet `∑ j ∈ s, (⟨x, u j⟩ - c j) = ε`, with
-inward normal `∑ j ∈ s, u j` (`TauCeti.Geometry.Toric.Delzant.CornerChop`). On the symplectic side
-this is the toric blowup of the fixed point over `v`; on the algebraic side the toric variety of
-the normal fan is blown up at the fixed point of the maximal cone `σ_v`, the normal cone at `v`.
-Classically the fan of that blowup is the star subdivision of the fan along `σ_v`. This file proves
-the dictionary entry: **the normal fan of the chopped polytope is the star subdivision of the
-normal fan of `Δ` along the normal cone at `v`**
-(`TauCeti.Toric.IsDelzant.normalFan_cornerChop`).
+Let $`\Delta = \{x \mid c(j) \le \langle x, u(j)\rangle \text{ for every } j\}` be a Delzant
+polytope in an integral lattice $`i`, an additive group homomorphism from $`N` to $`V`, and let $`v`
+be a vertex of $`\Delta`, at which the facets indexed by $`s` meet. Chopping the corner $`v` off
+$`\Delta` at a small depth $`\varepsilon > 0` adds the facet
+$`\sum_{j \in s} (\langle x, u(j)\rangle - c(j)) = \varepsilon`, with inward normal
+$`\sum_{j \in s} u(j)` ({module}`TauCeti.Geometry.Toric.Delzant.CornerChop`). On the symplectic side
+this is the toric blowup of the fixed point over $`v`; on the algebraic side the toric variety of
+the normal fan is blown up at the fixed point of the maximal cone $`\sigma_v`, the normal cone at
+$`v`. Classically the fan of that blowup is the star subdivision of the fan along $`\sigma_v`. This
+file proves the dictionary entry: *the normal fan of the chopped polytope is the star subdivision of
+the normal fan of $`\Delta` along the normal cone at $`v`*
+({forward}`TauCeti.Toric.IsDelzant.normalFan_cornerChop`).
 
 The normal fan of a Delzant polytope consists of the normal cones at its points, the cones spanned
-by the normals of the facets through a point (`TauCeti.Toric.IsDelzant.mem_normalFan_cones_iff`).
-The star subdivision of a regular fan `Φ` along `σ_v` keeps the cones of `Φ` not containing `σ_v`
-and replaces the cones containing it by the cones spanned by `u_σ = ∑ j ∈ s, u j` and the
-generators of `σ_v`, omitting at least one of the latter
-(`TauCeti.Toric.Fan.mem_starSubdivisionAlong_cones`). The proof matches these descriptions.
+by the normals of the facets through a point
+({name}`TauCeti.Toric.IsDelzant.mem_normalFan_cones_iff`). The star subdivision of a regular fan
+$`\Phi` along $`\sigma_v` keeps the cones of $`\Phi` not containing $`\sigma_v` and replaces the
+cones containing it by the cones spanned by $`u_\sigma = \sum_{j \in s} u(j)` and the generators of
+$`\sigma_v`, omitting at least one of the latter
+({name}`TauCeti.Toric.Fan.mem_starSubdivisionAlong_cones`). The proof matches these descriptions.
 
-* **The rays of `σ_v`.** The rays of the normal cone at `v` are indexed by the facets through `v`
-  (`TauCeti.Toric.IsDelzant.toricRayEquivActiveSet`), and the primitive generator of the ray of a
-  facet `j` is its normal `u j` (`TauCeti.Toric.IsDelzant.primitiveGenerator_normalCone`). So the
-  ray generators of the star subdivision of `σ_v` along all its rays are the normals of the chopped
-  polytope at the facets in `s` and at the new facet, and its cones are spanned by the normals
-  indexed by the sets that omit some facet in `s` and contain no old facet outside `s`.
-* **Points off the new facet.** Such a point of the chopped polytope lies on the same old facets
-  as before (`TauCeti.Toric.normalCone_cornerChop_of_none_notMem`). Its normal cone is a cone of the
-  normal fan of `Δ`, which does not contain `σ_v`: only `v` lies on all the facets through `v`
-  (`TauCeti.Toric.IsSmoothVertex.eq_of_forall_apply_eq`), and `v` was cut off.
-* **Points on the new facet.** Such a point has nonnegative coordinates `⟨x, u j⟩ - c j`,
-  `j ∈ s`, summing to `ε`. Since `ε` is small, no other old facet passes through it, and some
-  coordinate is nonzero
-  (`TauCeti.Toric.forall_mem_and_exists_notMem_of_none_mem_activeSet_cornerChop`). So its normal
-  cone is a cone of the star subdivision of `σ_v`.
-* **Every cone is attained.** Conversely, every set of facets of the chopped polytope of the two
-  shapes above is the set of facets through some point of it. Each set lies among the facets
-  through a vertex of the chopped polytope: either an old vertex other than `v`, or the new vertex
-  at depth `ε` on the edge from `v` leaving a facet `j₀ ∈ s`, which lies on the new facet and on the
-  facets in `s` other than `j₀`. By the face dictionary of a Delzant polytope
-  (`TauCeti.Toric.IsDelzant.exists_activeSet_eq`), some point of the chopped polytope lies on
+* *The rays of $`\sigma_v`.* The rays of the normal cone at $`v` are indexed by the facets through
+  $`v` ({name}`TauCeti.Toric.IsDelzant.toricRayEquivActiveSet`), and the primitive generator of the
+  ray of a facet $`j` is its normal $`u(j)`
+  ({name}`TauCeti.Toric.IsDelzant.primitiveGenerator_normalCone`). So the ray generators of the star
+  subdivision of $`\sigma_v` along all its rays are the normals of the chopped polytope at the
+  facets in $`s` and at the new facet, and its cones are spanned by the normals indexed by the sets
+  that omit some facet in $`s` and contain no old facet outside $`s`.
+* *Points off the new facet.* Such a point of the chopped polytope lies on the same old facets as
+  before ({forward}`TauCeti.Toric.normalCone_cornerChop_of_none_notMem`). Its normal cone is a cone
+  of the normal fan of $`\Delta`, which does not contain $`\sigma_v`: only $`v` lies on all the
+  facets through $`v` ({name}`TauCeti.Toric.IsSmoothVertex.eq_of_forall_apply_eq`), and $`v` was cut
+  off.
+* *Points on the new facet.* Such a point has nonnegative coordinates
+  $`\langle x, u j\rangle - c j`, $`j \in s`, summing to $`\varepsilon`. Since $`\varepsilon` is
+  small, no other old facet passes through it, and some coordinate is nonzero
+  ({name}`TauCeti.Toric.forall_mem_and_exists_notMem_of_none_mem_activeSet_cornerChop`). So its
+  normal cone is a cone of the star subdivision of $`\sigma_v`.
+* *Every cone is attained.* Conversely, every set of facets of the chopped polytope of the two
+  shapes above is the set of facets through some point of it. Each set lies among the facets through
+  a vertex of the chopped polytope: either an old vertex other than $`v`, or the new vertex at depth
+  $`\varepsilon` on the edge from $`v` leaving a facet $`j_0 \in s`, which lies on the new facet and
+  on the facets in $`s` other than $`j_0`. By the face dictionary of a Delzant polytope
+  ({name}`TauCeti.Toric.IsDelzant.exists_activeSet_eq`), some point of the chopped polytope lies on
   exactly those facets.
 
-The theorem assumes `0 < ε`, the smallness condition of
-`TauCeti.Toric.IsDelzant.isDelzant_cornerChop` (the constraints of `Δ` inactive at `v` stay
-inactive on the simplex of depth `ε` at `v`), and that the chop is Delzant; it does not need the
-irredundancy condition of that theorem. In rank at least two, every sufficiently small depth
-satisfies all of these hypotheses
-(`TauCeti.Toric.IsDelzant.eventually_normalFan_cornerChop`). For the corner `0` of the standard
-simplex of size `a`, the moment polytope of `ℂPⁿ`, every depth `0 < ε < a` meets the smallness
-condition, and the chop is Delzant for `n ≥ 2` (`TauCeti.Toric.isDelzant_simplex_cornerChop`):
-whenever the chop is Delzant, the normal fan of the moment polytope of `ℂPⁿ` blown up at a point is
-the star subdivision of the normal fan of the simplex along its cone at `0`
-(`TauCeti.Toric.normalFan_simplex_cornerChop`).
+The theorem assumes $`0 < \varepsilon`, the smallness condition of
+{name}`TauCeti.Toric.IsDelzant.isDelzant_cornerChop` (the constraints of $`\Delta` inactive at $`v`
+stay inactive on the simplex of depth $`\varepsilon` at $`v`), and that the chop is Delzant; it does
+not need the irredundancy condition of that theorem. In rank at least two, every sufficiently small
+depth satisfies all of these hypotheses
+({forward}`TauCeti.Toric.IsDelzant.eventually_normalFan_cornerChop`). For the corner $`0` of the
+standard simplex of size $`a`, the moment polytope of $`\mathbb{CP}^n`, every depth
+$`0 < \varepsilon < a` meets the smallness condition, and the chop is Delzant for $`n \ge 2`
+({name}`TauCeti.Toric.isDelzant_simplex_cornerChop`): whenever the chop is Delzant, the normal fan
+of the moment polytope of $`\mathbb{CP}^n` blown up at a point is the star subdivision of the normal
+fan of the simplex along its cone at $`0` ({forward}`TauCeti.Toric.normalFan_simplex_cornerChop`).
 
 ## Main results
 
-* `TauCeti.Toric.normalCone_cornerChop_of_none_notMem`: off the new facet, a corner chop has the
-  normal cones of the original presentation.
-* `TauCeti.Toric.IsDelzant.normalFan_cornerChop`: the normal fan of a corner chop is the star
-  subdivision of the normal fan along the normal cone at the chopped vertex.
-* `TauCeti.Toric.IsDelzant.eventually_normalFan_cornerChop`: in rank at least two, the same for
-  every sufficiently small depth.
-* `TauCeti.Toric.normalFan_simplex_cornerChop`: the normal fan of the moment polytope of `ℂPⁿ`
-  blown up at a point, when the chop is Delzant.
+* {forward}`TauCeti.Toric.normalCone_cornerChop_of_none_notMem`: off the new facet, a corner chop
+  has the normal cones of the original presentation.
+* {forward}`TauCeti.Toric.IsDelzant.normalFan_cornerChop`: the normal fan of a corner chop is the
+  star subdivision of the normal fan along the normal cone at the chopped vertex.
+* {forward}`TauCeti.Toric.IsDelzant.eventually_normalFan_cornerChop`: in rank at least two, the same
+  for every sufficiently small depth.
+* {forward}`TauCeti.Toric.normalFan_simplex_cornerChop`: the normal fan of the moment polytope of
+  $`\mathbb{CP}^n` blown up at a point, when the chop is Delzant.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Sections 1.5 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Graduate Studies in Mathematics 124,
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Graduate Studies in Mathematics 124,
   American Mathematical Society, 2011, Proposition 3.3.15 (star subdivisions are blowups) and
   Section 2.3 (normal fans of polytopes).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 28 (corner chops and symplectic blowups).
 -/
 
@@ -98,7 +106,7 @@ namespace TauCeti.Toric
 variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   {i : N →+ V} {u : ι → N} {c : ι → ℝ} {s : Finset ι} {ε : ℝ} {x v : StrongDual ℝ V}
 
-/-- **Normal cones off the new facet.** At a point off the new facet, a corner chop has the normal
+/-- *Normal cones off the new facet.* At a point off the new facet, a corner chop has the normal
 cone of the original presentation. -/
 theorem normalCone_cornerChop_of_none_notMem
     (hnone : none ∉
@@ -109,9 +117,9 @@ theorem normalCone_cornerChop_of_none_notMem
 
 /-! ### The star subdivision of the normal cone at a vertex -/
 
-/-- The ray generators of the star subdivision of the normal cone at `v` along all its rays are the
-normals of the polytope chopped at `v`: the normal `u j` of a facet `j` through `v` at its ray, and
-the new normal `∑ j ∈ s, u j` at `none`. -/
+/-- The ray generators of the star subdivision of the normal cone at {lean}`v` along all its rays
+are the normals of the polytope chopped at {lean}`v`: the normal $`u(j)` of a facet $`j` through
+{lean}`v` at its ray, and the new normal {lean}`∑ j ∈ s, u j` at {name}`none`. -/
 private theorem starSubdivisionGenerator_normalCone (hi : IsIntegralLattice i)
     (hΔ : IsDelzant i u c) (hv : v ∈ facetPolyhedron i u c)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v)
@@ -133,10 +141,10 @@ private theorem starSubdivisionGenerator_normalCone (hi : IsIntegralLattice i)
     · rw [ToricRay.mem_faceFinset]
       exact (e.symm _).val.isFaceOf.le
 
-/-- **The cones of the star subdivision of the normal cone at a vertex.** The cones of the star
-subdivision of the normal cone at `v` along all its rays are the cones spanned by the normals of the
-polytope chopped at `v` indexed by the sets of facets that contain no old facet outside `s` and omit
-some facet in `s`. -/
+/-- *The cones of the star subdivision of the normal cone at a vertex.* The cones of the star
+subdivision of the normal cone at {lean}`v` along all its rays are the cones spanned by the normals
+of the polytope chopped at {lean}`v` indexed by the sets of facets that contain no old facet outside
+{lean}`s` and omit some facet in {lean}`s`. -/
 private theorem mem_starSubdivision_normalCone_cones_iff (hi : IsIntegralLattice i)
     (hΔ : IsDelzant i u c) (hv : v ∈ facetPolyhedron i u c)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v)
@@ -179,9 +187,9 @@ private theorem mem_starSubdivision_normalCone_cones_iff (hi : IsIntegralLattice
 
 /-! ### The normal fan of a corner chop -/
 
-/-- **The new vertex on an edge.** For a facet `j₀` through the chopped smooth vertex `v`, some
-point of the chopped polytope lies on the new facet and on the facets through `v` other than `j₀`:
-the vertex of the chop on the edge of `Δ` leaving the facet `j₀`. -/
+/-- *The new vertex on an edge.* For a facet {lean}`j₀` through the chopped smooth vertex {lean}`v`,
+some point of the chopped polytope lies on the new facet and on the facets through {lean}`v` other
+than {lean}`j₀`: the vertex of the chop on the edge of $`\Delta` leaving the facet {lean}`j₀`. -/
 private theorem exists_insert_none_image_some_subset_activeSet [Finite ι]
     (hi : IsIntegralLattice i) (hv : IsSmoothVertex i u c v)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) (hε0 : 0 < ε)
@@ -198,8 +206,8 @@ private theorem exists_insert_none_image_some_subset_activeSet [Finite ι]
   · simp
   · simpa [Finset.mem_erase] using ⟨hjj₀, hj⟩
 
-/-- Every normal cone of `Δ` not containing the normal cone at the chopped vertex `v` is a normal
-cone of the chopped polytope. -/
+/-- Every normal cone of $`\Delta` not containing the normal cone at the chopped vertex {lean}`v` is
+a normal cone of the chopped polytope. -/
 private theorem exists_normalCone_cornerChop_eq_normalCone [Finite ι] (hi : IsIntegralLattice i)
     (hΔ : IsDelzant i u c) (hΔ' : IsDelzant i (cornerChopNormal u s) (cornerChopSupport c s ε))
     (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
@@ -241,9 +249,9 @@ private theorem exists_normalCone_cornerChop_eq_normalCone [Finite ι] (hi : IsI
   refine ⟨y, hy, ?_⟩
   simp only [normalCone_def, hyA, image_image, cornerChopNormal_some]
 
-/-- Every cone spanned by the normals of the chopped polytope indexed by a set `T` of its facets
-that contains no old facet outside `s` and omits some facet in `s` is a normal cone of the chopped
-polytope. -/
+/-- Every cone spanned by the normals of the chopped polytope indexed by a set {lean}`T` of its
+facets that contains no old facet outside {lean}`s` and omits some facet in {lean}`s` is a normal
+cone of the chopped polytope. -/
 private theorem exists_normalCone_cornerChop_eq_hull [Finite ι] (hi : IsIntegralLattice i)
     (hΔ' : IsDelzant i (cornerChopNormal u s) (cornerChopSupport c s ε))
     (hv : IsSmoothVertex i u c v) (hs : (s : Set ι) = activeSet (facetPairing i u) c v)
@@ -267,13 +275,15 @@ private theorem exists_normalCone_cornerChop_eq_hull [Finite ι] (hi : IsIntegra
   obtain ⟨y, hy, hyA⟩ := hΔ'.exists_activeSet_eq hi hne
   exact ⟨y, hy, by rw [normalCone_def, hyA]⟩
 
-/-- **The normal fan of a corner chop is a star subdivision.** Let `Δ` be a Delzant polytope in an
-integral lattice and `v` a vertex of `Δ`, at which the facets indexed by `s` meet. Chop the corner
-`v` off `Δ` at a depth `ε > 0` for which the constraints of `Δ` inactive at `v` stay inactive on the
-simplex `{y j ≥ 0, ∑ j, y j ≤ ε}` in the coordinates `y j = ⟨x, u j⟩ - c j` relative to `v`, and
-suppose that the chopped polytope is Delzant. Then its normal fan is the star subdivision of the
-normal fan of `Δ` along the normal cone at `v`. In toric geometry this says that the toric variety
-of the chop is the blowup of that of `Δ` at the fixed point over `v`. -/
+/-- *The normal fan of a corner chop is a star subdivision.* Let $`\Delta` be a Delzant polytope in
+an integral lattice and {lean}`v` a vertex of $`\Delta`, at which the facets indexed by {lean}`s`
+meet. Chop the corner {lean}`v` off $`\Delta` at a depth $`\varepsilon > 0` for which the
+constraints of $`\Delta` inactive at {lean}`v` stay inactive on the simplex
+$`\{y(j) \ge 0, \sum_j y(j) \le \varepsilon\}` in the coordinates
+$`y j = \langle x, u j\rangle - c j` relative to {lean}`v`, and suppose that the chopped polytope is
+Delzant. Then its normal fan is the star subdivision of the normal fan of $`\Delta` along the normal
+cone at {lean}`v`. In toric geometry this says that the toric variety of the chop is the blowup of
+that of $`\Delta` at the fixed point over {lean}`v`. -/
 theorem IsDelzant.normalFan_cornerChop [Finite ι] (hi : IsIntegralLattice i)
     (hΔ : IsDelzant i u c) (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) (hε0 : 0 < ε)
@@ -320,11 +330,11 @@ theorem IsDelzant.normalFan_cornerChop [Finite ι] (hi : IsIntegralLattice i)
         (mem_starSubdivision_normalCone_cones_iff hi hΔ hy hs _ _ _).1 hC
       exact exists_normalCone_cornerChop_eq_hull hi hΔ' hsv hs hε0 hε hTs hT
 
-/-- **The normal fan of a small corner chop is a star subdivision.** Let `Δ` be a Delzant polytope
-in an integral lattice of rank at least two and `v` a vertex of `Δ`, at which the facets indexed by
-`s` meet. For every sufficiently small depth `ε > 0`, chopping the corner `v` off `Δ` gives a
-Delzant polytope whose normal fan is the star subdivision of the normal fan of `Δ` along the normal
-cone at `v`. -/
+/-- *The normal fan of a small corner chop is a star subdivision.* Let $`\Delta` be a Delzant
+polytope in an integral lattice of rank at least two and {lean}`v` a vertex of $`\Delta`, at which
+the facets indexed by {lean}`s` meet. For every sufficiently small depth $`\varepsilon > 0`,
+chopping the corner {lean}`v` off $`\Delta` gives a Delzant polytope whose normal fan is the star
+subdivision of the normal fan of $`\Delta` along the normal cone at {lean}`v`. -/
 theorem IsDelzant.eventually_normalFan_cornerChop [Finite ι] (hi : IsIntegralLattice i)
     (hΔ : IsDelzant i u c) (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
     (hs : (s : Set ι) = activeSet (facetPairing i u) c v) (hV : 2 ≤ Module.finrank ℝ V) :
@@ -336,11 +346,12 @@ theorem IsDelzant.eventually_normalFan_cornerChop [Finite ι] (hi : IsIntegralLa
       hs).filter_mono nhdsWithin_le_nhds] with ε (hε0 : 0 < ε) hΔ' hε
   exact ⟨hΔ', hΔ.normalFan_cornerChop hi hv hs hε0 hε hΔ'⟩
 
-/-- **The normal fan of `ℂPⁿ` blown up at a point.** Let `0 < ε < a`, and chop the standard
-simplex of size `a` in `ℝⁿ` at its corner `0` at depth `ε`, giving the moment polytope of `ℂPⁿ`
-blown up at a fixed point. Whenever the chopped simplex is Delzant (for example for `n ≥ 2`,
-`TauCeti.Toric.isDelzant_simplex_cornerChop`), its normal fan is the star subdivision of the normal
-fan of the simplex along its normal cone at `0`. -/
+/-- *The normal fan of $`\mathbb{CP}^n` blown up at a point.* Let $`0 < \varepsilon < a`, and chop
+the standard simplex of size {lean}`a` in $`\mathbb{R}^n` at its corner $`0` at depth {lean}`ε`,
+giving the moment polytope of $`\mathbb{CP}^n` blown up at a fixed point. Whenever the chopped
+simplex is Delzant (for example for $`n \ge 2`, {name}`TauCeti.Toric.isDelzant_simplex_cornerChop`),
+its normal fan is the star subdivision of the normal fan of the simplex along its normal cone at
+$`0`. -/
 theorem normalFan_simplex_cornerChop {n : ℕ} [NeZero n] {a : ℝ} (hε0 : 0 < ε) (hεa : ε < a)
     (hΔ' : IsDelzant ((Int.castAddHom ℝ).compLeft (Fin n))
       (cornerChopNormal (simplexNormal (Fin n)) (Finset.univ.map .some))

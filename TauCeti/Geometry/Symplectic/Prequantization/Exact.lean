@@ -17,21 +17,24 @@ import TauCeti.Geometry.Manifold.VectorBundle.CovariantDerivative.Regularity
 import TauCeti.Geometry.Manifold.VectorBundle.Hom.Basic
 import TauCeti.Geometry.Manifold.VectorBundle.Section.Extension
 import TauCeti.Geometry.Manifold.VectorField.Regularity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact prequantum line
 
-A real one-form `θ` defines the connection `d + iθ/ℏ` on the trivial complex line.
-The connection is encoded by Mathlib's `CovariantDerivative` on the real smooth bundle with
-fibre `ℂ`. It is smooth, commutes with constant complex scalars, and preserves the standard
-Hermitian metric. Its curvature operator at `x` is multiplication by `i dθ/ℏ`, hence by `-iω/ℏ`
-when `ω = -dθ` at `x`, on fields differentiable at `x` and sections `C²` there.
-Adding a one-form whose exterior derivative vanishes at `x` preserves this curvature evaluation.
-The construction does not require nondegeneracy of the two-form.
+A real one-form $`\theta` defines the connection $`d + i\theta/\hbar` on the trivial complex line.
+The connection is encoded by Mathlib's {name}`CovariantDerivative` on the real smooth bundle with
+fibre $`\mathbb{C}`. It is smooth, commutes with constant complex scalars, and preserves the
+standard Hermitian metric. Its curvature operator at $`x` is multiplication by $`i\, d\theta/\hbar`,
+hence by $`-i\omega/\hbar` when $`\omega = -d\theta` at $`x`, on fields differentiable at $`x` and
+sections $`C^2` there. Adding a one-form whose exterior derivative vanishes at $`x` preserves this
+curvature evaluation. The construction does not require nondegeneracy of the two-form.
 
 This is the trivial-line construction in Schottenloher, *Lecture Notes on
 Geometric Quantization*, version 15.6, Example 7.3 and Remark 7.4, pp. 96–97,
-with the conjugate line convention and curvature scale `1/ℏ`.
+with the conjugate line convention and curvature scale {forward_lean}`1/ℏ`.
 -/
 
 public noncomputable section
@@ -49,9 +52,9 @@ section Basic
 
 variable [IsManifold I 1 M]
 
-/-- The connection `d + iθ/ℏ` on the trivial complex line, regarded as a real
-smooth vector bundle: the trivial connection twisted by `θ` and multiplication by `i/ℏ`.
-Prequantization uses `0 < ℏ`; the formula is defined at all real scales, with Lean's
+/-- The connection $`d + i\theta/\hbar` on the trivial complex line, regarded as a real
+smooth vector bundle: the trivial connection twisted by {lean}`θ` and multiplication by $`i/\hbar`.
+Prequantization uses {lean}`0 < ℏ`; the formula is defined at all real scales, with Lean's
 totalized inverse. -/
 def exactPrequantumConnection (θ : SmoothForm I M ℝ 1) (ℏ : ℝ) :
     CovariantDerivative I ℂ (Trivial M ℂ) :=
@@ -92,7 +95,7 @@ theorem exactPrequantumConnection_add_apply (θ β : SmoothForm I M ℝ 1) (ℏ 
   abel
 
 /-- The endomorphism-valued difference of two exact-line connections is multiplication by
-`i(θ - β)/ℏ`. -/
+$`i(\theta - \beta)/\hbar`. -/
 theorem exactPrequantumConnection_difference_apply (θ β : SmoothForm I M ℝ 1) (ℏ : ℝ)
     (x : M) (z : ℂ) (v : TangentSpace I x) :
     ((exactPrequantumConnection θ ℏ).difference (exactPrequantumConnection β ℏ)) x z v =
@@ -129,7 +132,7 @@ theorem exactPrequantumConnection_smul_apply (θ : SmoothForm I M ℝ 1) (ℏ : 
     smul_eq_mul, Complex.real_smul]
   ring
 
-/-- The exact-line connection preserves the standard Hermitian metric on `ℂ`. -/
+/-- The exact-line connection preserves the standard Hermitian metric on $`\mathbb{C}`. -/
 theorem mvfderiv_inner_eq_exactPrequantumConnection (θ : SmoothForm I M ℝ 1) (ℏ : ℝ)
     {s t : M → ℂ} {x : M}
     (hs : MDifferentiableAt I 𝓘(ℝ, ℂ) s x)
@@ -171,7 +174,7 @@ theorem exactPrequantumConnection_mpullback_apply
     SmoothForm.mpullback_apply_one, mvfderiv_comp_apply x hs (hf.mdifferentiableAt (by simp))]
   rfl
 
-/-- Complex conjugation intertwines the connections from `θ` and `-θ`. -/
+/-- Complex conjugation intertwines the connections from {lean}`θ` and $`-\theta`. -/
 theorem exactPrequantumConnection_neg_conj_apply (θ : SmoothForm I M ℝ 1) (ℏ : ℝ)
     (s : M → ℂ) (x : M) (v : TangentSpace I x) :
     exactPrequantumConnection (-θ) ℏ (starRingEnd ℂ ∘ s) x v =
@@ -189,7 +192,7 @@ section Smooth
 
 variable [IsManifold I 1 M]
 
-/-- The exact-line connection is `C^n` for every finite order and for `n = ∞`. -/
+/-- The exact-line connection is $`C^n` for every finite order and for $`n = \infty`. -/
 instance {n : ℕ∞ω} [ENat.LEInfty n] (θ : SmoothForm I M ℝ 1) (ℏ : ℝ) :
     CovariantDerivative.ContMDiffCovariantDerivative (exactPrequantumConnection θ ℏ) n := by
   refine CovariantDerivative.contMDiffCovariantDerivative_addOneForm_smulRightOneForm
@@ -203,8 +206,8 @@ section Curvature
 
 variable [CompleteSpace E] [IsManifold I 2 M]
 
-/-- Curvature of the exact-line connection at `x`, evaluated on vector fields differentiable
-at `x` and a section `C²` at `x`. -/
+/-- Curvature of the exact-line connection at {lean}`x`, evaluated on vector fields differentiable
+at {lean}`x` and a section $`C^2` at {lean}`x`. -/
 theorem curvatureOperator_exactPrequantumConnection (θ : SmoothForm I M ℝ 1) (ℏ : ℝ)
     {X Y : Π x : M, TangentSpace I x} {s : M → ℂ} {x : M}
     (hX : MDiffAt (T% X) x) (hY : MDiffAt (T% Y) x)
@@ -234,8 +237,8 @@ theorem curvatureOperator_exactPrequantumConnection (θ : SmoothForm I M ℝ 1) 
   simp [L, div_eq_inv_mul]
   ring
 
-/-- If `σ = -dθ` at `x`, the curvature operator at `x` acts by `-iσ(X, Y)/ℏ` on
-fields differentiable at `x` and sections `C²` there. -/
+/-- If $`\sigma = -d\theta` at {lean}`x`, the curvature operator at {lean}`x` acts by
+$`-i\sigma(X, Y)/\hbar` on fields differentiable at {lean}`x` and sections $`C^2` there. -/
 theorem curvatureOperator_exactPrequantumConnection_of_mextDeriv_eq_neg
     (θ : SmoothForm I M ℝ 1) (σ : SmoothForm I M ℝ 2) (ℏ : ℝ)
     {X Y : Π x : M, TangentSpace I x} {s : M → ℂ} {x : M}
@@ -247,8 +250,8 @@ theorem curvatureOperator_exactPrequantumConnection_of_mextDeriv_eq_neg
   rw [curvatureOperator_exactPrequantumConnection θ ℏ hX hY hs, hθ]
   rw [_root_.neg_apply, neg_div]
 
-/-- Adding a one-form whose exterior derivative vanishes at `x` preserves the curvature operator
-there on fields differentiable at `x` and sections `C²` there. -/
+/-- Adding a one-form whose exterior derivative vanishes at {lean}`x` preserves the curvature
+operator there on fields differentiable at {lean}`x` and sections $`C^2` there. -/
 theorem curvatureOperator_exactPrequantumConnection_add_of_mextDeriv_eq_zero
     (θ β : SmoothForm I M ℝ 1) (ℏ : ℝ)
     {X Y : Π x : M, TangentSpace I x} {s : M → ℂ} {x : M}
@@ -270,7 +273,7 @@ section CurvatureTensor
 
 variable [FiniteDimensional ℝ E] [T2Space M] [IsManifold I ∞ M]
 
-/-- The curvature tensor is multiplication by `i dθ/ℏ` on the complex fibre. -/
+/-- The curvature tensor is multiplication by $`i\, d\theta/\hbar` on the complex fibre. -/
 @[simp]
 theorem curvatureTensor_exactPrequantumConnection (θ : SmoothForm I M ℝ 1) (ℏ : ℝ)
     (x : M) (u v : TangentSpace I x) (z : ℂ) :

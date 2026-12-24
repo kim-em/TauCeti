@@ -9,6 +9,9 @@ import TauCeti.Algebra.Group.Submonoid.Finiteness
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Cone.Basic
 import Mathlib.LinearAlgebra.Dual.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gordan's lemma for dual semigroups
@@ -19,19 +22,19 @@ generating families for the coordinate rings of arbitrary affine toric cones.
 
 A finite lattice generating family for the cone identifies its dual semigroup with the preimage
 of the nonnegative integer vectors under evaluation. The character lattice is finitely generated,
-and `AddSubmonoid.FG.comap` proves finite generation of this preimage using natural slack
+and {name}`AddSubmonoid.FG.comap` proves finite generation of this preimage using natural slack
 variables and Mathlib's equalizer form of Gordan's lemma.
 
 ## Main declarations
 
-* `TauCeti.Toric.IsLatticeRational.fg_dualSemigroup`: Gordan's lemma without salience.
-* `TauCeti.Toric.IsToricCone.fg_dualSemigroup`: the dual semigroup of every toric cone is
+* {forward}`TauCeti.Toric.IsLatticeRational.fg_dualSemigroup`: Gordan's lemma without salience.
+* {forward}`TauCeti.Toric.IsToricCone.fg_dualSemigroup`: the dual semigroup of every toric cone is
   finitely generated.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.2, Proposition 1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.2, Proposition 1.2.17.
+* W. Fulton, _Introduction to Toric Varieties_, §1.2, Proposition 1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.2, Proposition 1.2.17.
 -/
 
 public section
@@ -41,7 +44,7 @@ namespace TauCeti.Toric
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} {σ : PointedCone ℝ V}
 
-/-- **Gordan's lemma.** The dual semigroup of a lattice-rational cone in an integral lattice is
+/-- *Gordan's lemma.* The dual semigroup of a lattice-rational cone in an integral lattice is
 finitely generated. Salience is not required. -/
 theorem IsLatticeRational.fg_dualSemigroup (hσ : IsLatticeRational i σ)
     (hi : IsIntegralLattice i) : AddMonoid.FG (dualSemigroup hi σ) := by

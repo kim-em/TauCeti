@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Toric.Analytic.AffinePoint.Product
 public import TauCeti.Geometry.Toric.Analytic.Cone.Manifold
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Product
 
+set_option doc.verso true
+
 /-!
 # Holomorphic products of affine toric charts
 
@@ -20,8 +22,8 @@ upgraded from a homeomorphism to a biholomorphism without choosing compatible ba
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section

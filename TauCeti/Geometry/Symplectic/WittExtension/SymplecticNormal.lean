@@ -10,61 +10,67 @@ public import TauCeti.LinearAlgebra.SesquilinearForm.SymplecticNormal
 import Mathlib.LinearAlgebra.Matrix.BilinearForm
 import Mathlib.LinearAlgebra.Projection
 import TauCeti.LinearAlgebra.SesquilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending a prescribed tangent and symplectic normal map
 
-Let `B : V → V → Q` and `B' : V' → V' → Q'` be nondegenerate alternating bilinear maps on
-finite-dimensional real vector spaces, with values in lines `Q` and `Q'`, and let `c : Q ≃ Q'` be
-an identification of the lines. Let `W ≤ V` and `W' ≤ V'` be subspaces, and write
-`W^⊥ ⧸ (W ∩ W^⊥)` for the symplectic normal space of `W` (`LinearMap.SymplecticNormal`), with its
-induced line-valued form (`LinearMap.IsRefl.symplecticNormalForm`). Given
+Let $`B : V \to V \to Q` and $`B' : V' \to V' \to Q'` be nondegenerate alternating bilinear maps on
+finite-dimensional real vector spaces, with values in lines $`Q` and $`Q'`, and let
+$`c : Q \simeq Q'` be an identification of the lines. Let $`W \le V` and $`W' \le V'` be subspaces,
+and write $`W^{\perp} / (W \cap W^{\perp})` for the symplectic normal space of $`W`
+({name}`LinearMap.SymplecticNormal`), with its induced line-valued form
+({name}`LinearMap.IsRefl.symplecticNormalForm`). Given
 
-* a linear isomorphism `L : W ≃ W'` with `B'(L x, L y) = c (B(x, y))`, and
-* a linear isomorphism `S` of symplectic normal spaces with the same property,
+* a linear isomorphism $`L : W \simeq W'` with $`B'(L(x), L(y)) = c(B(x, y))`, and
+* a linear isomorphism $`S` of symplectic normal spaces with the same property,
 
-this file constructs a linear isomorphism `A : V ≃ V'` with `B'(A x, A y) = c (B(x, y))` which
-restricts to `L` on `W` and induces `S` on symplectic normal spaces
-(`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal`): `A` maps `W^⊥` into `W'^⊥`, and
-the class of `A u` is `S [u]`. No dimension hypothesis is needed, since
-`dim V = dim (W^⊥ ⧸ (W ∩ W^⊥)) + dim (W ∩ W^⊥) + dim W`
-(`LinearMap.finrank_symplecticNormal_add_finrank_inf_add_finrank`) and `L` matches the radicals
-`W ∩ W^⊥` and `W' ∩ W'^⊥`.
+this file constructs a linear isomorphism $`A : V \simeq V'` with $`B'(A(x), A(y)) = c(B(x, y))`
+which restricts to $`L` on $`W` and induces $`S` on symplectic normal spaces
+({forward}`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal`): $`A` maps $`W^{\perp}` into
+$`W'^{\perp}`, and the class of $`A(u)` is $`S([u])`. No dimension hypothesis is needed, since
+$`\dim V = \dim(W^{\perp} / (W \cap W^{\perp})) + \dim(W \cap W^{\perp}) + \dim W`
+({name}`LinearMap.finrank_symplecticNormal_add_finrank_inf_add_finrank`) and $`L` matches the
+radicals $`W \cap W^{\perp}` and $`W' \cap W'^{\perp}`.
 
 This is Witt's extension theorem with the normal data prescribed. Witt's theorem alone
-(`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend_of_injective`) extends `L` to some
-isometry, but the map it induces on the symplectic normal spaces is not controlled. Here `L` is
-first combined with a lift of `S` to an isometric embedding of `W + W^⊥ ≅ W × (W^⊥ ⧸ (W ∩ W^⊥))`,
-which Witt's theorem then extends.
+({name}`TauCeti.SymplecticForm.exists_isSymplectomorphism_extend_of_injective`) extends $`L` to some
+isometry, but the map it induces on the symplectic normal spaces is not controlled. Here $`L` is
+first combined with a lift of $`S` to an isometric embedding of
+$`W + W^{\perp} \cong W \times (W^{\perp} / (W \cap W^{\perp}))`, which Witt's theorem then extends.
 
-For a contact structure `ξ` on a manifold `M`, the Levi form `ξ × ξ → TM ⧸ ξ` is of this kind,
-with values in the contact line `TM ⧸ ξ`, and the symplectic normal space of the tangent image of
-an isotropic map is its conformal symplectic normal space
-(`TauCeti.ConformalSymplecticNormal`). The second theorem
-(`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal_of_hyperplane`) treats this shape:
-`B` is defined on a hyperplane `H ≤ V` with values in the line `V ⧸ H`. Given an identification
-`c : V ⧸ H ≃ V' ⧸ H'` of the lines together with `L` and `S` as above, some `A : V ≃ V'` maps `H`
-onto `H'`, induces `c` on the quotient lines and restricts on `H` to a map with all the properties
-above. At a point of an isotropic submanifold, this is the linear tangent identification which
-realizes a prescribed identification of contact lines and of conformal symplectic normal spaces,
-the first-order input of the isotropic neighbourhood theorem of contact geometry.
+For a contact structure $`\xi` on a manifold $`M`, the Levi form $`\xi \times \xi \to TM / \xi` is
+of this kind, with values in the contact line $`TM / \xi`, and the symplectic normal space of the
+tangent image of an isotropic map is its conformal symplectic normal space
+({name (scope := "TauCeti.Geometry.Contact.ConformalSymplecticNormal")}`TauCeti.ConformalSymplecticNormal`).
+The second theorem
+({forward}`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal_of_hyperplane`) treats this
+shape: $`B` is defined on a hyperplane $`H \le V` with values in the line $`V / H`. Given an
+identification $`c : V / H \simeq V' / H'` of the lines together with $`L` and $`S` as above, some
+$`A : V \simeq V'` maps $`H` onto $`H'`, induces $`c` on the quotient lines and restricts on $`H` to
+a map with all the properties above. At a point of an isotropic submanifold, this is the linear
+tangent identification which realizes a prescribed identification of contact lines and of conformal
+symplectic normal spaces, the first-order input of the isotropic neighbourhood theorem of contact
+geometry.
 
 ## Main results
 
-* `LinearMap.IsAlt.exists_linearEquiv_extend_of_injective`: Witt's extension theorem for
-  line-valued forms, with the lines identified by `c`.
-* `LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal`: Witt's extension theorem with a
-  prescribed map of symplectic normal spaces, for line-valued forms.
-* `LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal_of_hyperplane`: the same for a form
-  on a hyperplane with values in the quotient line, extended to the whole space.
+* {forward}`LinearMap.IsAlt.exists_linearEquiv_extend_of_injective`: Witt's extension theorem for
+  line-valued forms, with the lines identified by $`c`.
+* {forward}`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal`: Witt's extension theorem
+  with a prescribed map of symplectic normal spaces, for line-valued forms.
+* {forward}`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal_of_hyperplane`: the same for
+  a form on a hyperplane with values in the quotient line, extended to the whole space.
 
 ## References
 
-* A. Weinstein, *Neighborhood classification of isotropic embeddings*, Journal of Differential
+* A. Weinstein, _Neighborhood classification of isotropic embeddings_, Journal of Differential
   Geometry 16 (1981), 125–128.
-* H. Geiges, *An Introduction to Contact Topology*, Cambridge Studies in Advanced Mathematics 109
+* H. Geiges, _An Introduction to Contact Topology_, Cambridge Studies in Advanced Mathematics 109
   (2008), Section 2.5 (the isotropic neighbourhood theorem and its linear algebra).
-* E. Artin, *Geometric Algebra*, Interscience, 1957, Chapter III, Theorem 3.9 (Witt's theorem).
+* E. Artin, _Geometric Algebra_, Interscience, 1957, Chapter III, Theorem 3.9 (Witt's theorem).
 -/
 
 public section
@@ -77,8 +83,8 @@ variable {V V' Q Q' : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup V'] [
   [AddCommGroup Q] [Module ℝ Q] [AddCommGroup Q'] [Module ℝ Q']
   {B : V →ₗ[ℝ] V →ₗ[ℝ] Q} {B' : V' →ₗ[ℝ] V' →ₗ[ℝ] Q'} {W : Submodule ℝ V} {W' : Submodule ℝ V'}
 
-/-- If `σ` lifts classes of the symplectic normal space to `W^⊥`, then `(w, s) ↦ w + σ s` is
-injective on `W × (W^⊥ ⧸ (W ∩ W^⊥))`. -/
+/-- If {lean}`σ` lifts classes of the symplectic normal space to $`W^{\perp}`, then
+$`(w, s) \mapsto w + \sigma s` is injective on $`W \times (W^{\perp} / (W \cap W^{\perp}))`. -/
 private theorem injective_coprod_subtype {σ : SymplecticNormal B W →ₗ[ℝ] W.orthogonalBilin B}
     (hσ : ∀ s, Submodule.Quotient.mk (σ s) = s) :
     Injective (W.subtype.coprod ((W.orthogonalBilin B).subtype ∘ₗ σ)) := by
@@ -93,8 +99,8 @@ private theorem injective_coprod_subtype {σ : SymplecticNormal B W →ₗ[ℝ] 
   subst hs
   simpa [Prod.ext_iff] using h
 
-/-- An injective identification `e` of the values with `ℝ` turns a nondegenerate alternating
-line-valued form into a symplectic form. -/
+/-- An injective identification {lean}`e` of the values with $`\mathbb{R}` turns a nondegenerate
+alternating line-valued form into a symplectic form. -/
 private def symplecticFormOfInjective [FiniteDimensional ℝ V] (hB : B.IsAlt)
     (hinj : Injective B) {e : Q →ₗ[ℝ] ℝ} (he : Injective e) : TauCeti.SymplecticForm V where
   toBilinForm := B.compr₂ e
@@ -103,11 +109,11 @@ private def symplecticFormOfInjective [FiniteDimensional ℝ V] (hB : B.IsAlt)
     ext w
     exact he (by simpa using hv w)
 
-/-- **Witt's extension theorem for line-valued forms.** Let `B` and `B'` be nondegenerate
-alternating forms on real vector spaces of the same finite dimension, with values in the lines `Q`
-and `Q'`, and let `c : Q ≃ Q'`. If injective linear maps `g : X → V` and `f : X → V'` satisfy
-`B'(f x, f y) = c (B(g x, g y))`, then some linear isomorphism `A : V ≃ V'` with
-`B'(A x, A y) = c (B(x, y))` satisfies `A ∘ g = f`. -/
+/-- *Witt's extension theorem for line-valued forms.* Let {lean}`B` and {lean}`B'` be nondegenerate
+alternating forms on real vector spaces of the same finite dimension, with values in the lines
+{lean}`Q` and {lean}`Q'`, and let $`c : Q \simeq Q'`. If injective linear maps $`g : X \to V` and
+$`f : X \to V'` satisfy $`B'(f(x), f(y)) = c(B(g(x), g(y)))`, then some linear isomorphism
+$`A : V \simeq V'` with $`B'(A(x), A(y)) = c(B(x, y))` satisfies $`A \circ g = f`. -/
 theorem IsAlt.exists_linearEquiv_extend_of_injective [FiniteDimensional ℝ V]
     [FiniteDimensional ℝ V'] (hB : B.IsAlt) (hB' : B'.IsAlt) (hinj : Injective B)
     (hinj' : Injective B') (hQ : finrank ℝ Q = 1) (c : Q ≃ₗ[ℝ] Q')
@@ -130,14 +136,15 @@ theorem IsAlt.exists_linearEquiv_extend_of_injective [FiniteDimensional ℝ V]
   have h := hA.apply x y
   rwa [hω', hω, e.injective.eq_iff, c.symm_apply_eq] at h
 
-/-- **Witt's extension theorem with a prescribed symplectic normal map.** Let `B` and `B'` be
-nondegenerate alternating forms on finite-dimensional real vector spaces, with values in the lines
-`Q` and `Q'`, and let `c : Q ≃ Q'`. Let `L : W ≃ W'` be a linear isomorphism of subspaces and `S`
-one of their symplectic normal spaces `W^⊥ ⧸ (W ∩ W^⊥) ≃ W'^⊥ ⧸ (W' ∩ W'^⊥)`, both carrying the
-forms to the forms up to `c`: `B'(L x, L y) = c (B(x, y))`, and likewise for `S` and the induced
-forms. Then some linear isomorphism `A : V ≃ V'` satisfies `B'(A x, A y) = c (B(x, y))`, restricts
-to `L` on `W`, and induces `S`: it maps each `u ∈ W^⊥` to a vector `u' ∈ W'^⊥` whose class is
-`S [u]`. -/
+/-- *Witt's extension theorem with a prescribed symplectic normal map.* Let {lean}`B` and {lean}`B'`
+be nondegenerate alternating forms on finite-dimensional real vector spaces, with values in the
+lines {lean}`Q` and {lean}`Q'`, and let $`c : Q \simeq Q'`. Let $`L : W \simeq W'` be a linear
+isomorphism of subspaces and {lean}`S` one of their symplectic normal spaces
+$`W^{\perp} / (W \cap W^{\perp}) \simeq W'^{\perp} / (W' \cap W'^{\perp})`, both carrying the forms
+to the forms up to {lean}`c`: $`B'(L(x), L(y)) = c(B(x, y))`, and likewise for {lean}`S` and the
+induced forms. Then some linear isomorphism $`A : V \simeq V'` satisfies
+$`B'(A(x), A(y)) = c(B(x, y))`, restricts to {lean}`L` on {lean}`W`, and induces {lean}`S`: it maps
+each $`u \in W^{\perp}` to a vector $`u' \in W'^{\perp}` whose class is $`S([u])`. -/
 theorem IsAlt.exists_linearEquiv_extend_symplecticNormal [FiniteDimensional ℝ V]
     [FiniteDimensional ℝ V'] (hB : B.IsAlt) (hB' : B'.IsAlt) (hinj : Injective B)
     (hinj' : Injective B') (hQ : finrank ℝ Q = 1) (c : Q ≃ₗ[ℝ] Q') (L : W ≃ₗ[ℝ] W')
@@ -200,16 +207,17 @@ theorem IsAlt.exists_linearEquiv_extend_symplecticNormal [FiniteDimensional ℝ 
       Submodule.subtype_apply, Submodule.coe_sub]
     simp [hAu]
 
-/-- **Witt's extension theorem with prescribed normal data, for a form on a hyperplane.** Let
-`H ≤ V` and `H' ≤ V'` be hyperplanes of finite-dimensional real vector spaces, carrying
-nondegenerate alternating forms `B` and `B'` with values in the lines `V ⧸ H` and `V' ⧸ H'`, as the
-Levi form of a contact structure takes values in its contact line. Let `c : V ⧸ H ≃ V' ⧸ H'`, and
-let `L : W ≃ W'` and `S : W^⊥ ⧸ (W ∩ W^⊥) ≃ W'^⊥ ⧸ (W' ∩ W'^⊥)`, for subspaces `W ≤ H` and
-`W' ≤ H'`, carry the forms to the forms up to `c`, as in
-`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal`. Then some linear isomorphism
-`A : V ≃ V'` maps `H` onto `H'` by a linear isomorphism `A₀ : H ≃ H'` and induces `c` on the
-quotient lines, and `A₀` satisfies `B'(A₀ x, A₀ y) = c (B(x, y))`, restricts to `L` on `W` and
-induces `S`. -/
+/-- *Witt's extension theorem with prescribed normal data, for a form on a hyperplane.* Let
+$`H \le V` and $`H' \le V'` be hyperplanes of finite-dimensional real vector spaces, carrying
+nondegenerate alternating forms {lean}`B` and {lean}`B'` with values in the lines $`V / H` and
+$`V' / H'`, as the Levi form of a contact structure takes values in its contact line. Let
+$`c : V / H \simeq V' / H'`, and let $`L : W \simeq W'` and
+$`S : W^{\perp} / (W \cap W^{\perp}) \simeq W'^{\perp} / (W' \cap W'^{\perp})`, for subspaces
+$`W \le H` and $`W' \le H'`, carry the forms to the forms up to {lean}`c`, as in
+{name}`LinearMap.IsAlt.exists_linearEquiv_extend_symplecticNormal`. Then some linear isomorphism
+$`A : V \simeq V'` maps {lean}`H` onto {lean}`H'` by a linear isomorphism $`A_0 : H \simeq H'` and
+induces {lean}`c` on the quotient lines, and $`A_0` satisfies $`B'(A_0 x, A_0 y) = c (B(x, y))`,
+restricts to {lean}`L` on {lean}`W` and induces {lean}`S`. -/
 theorem IsAlt.exists_linearEquiv_extend_symplecticNormal_of_hyperplane [FiniteDimensional ℝ V]
     [FiniteDimensional ℝ V'] {H : Submodule ℝ V} {H' : Submodule ℝ V'}
     {B : H →ₗ[ℝ] H →ₗ[ℝ] V ⧸ H} {B' : H' →ₗ[ℝ] H' →ₗ[ℝ] V' ⧸ H'} (hB : B.IsAlt) (hB' : B'.IsAlt)

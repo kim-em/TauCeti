@@ -8,58 +8,64 @@ module
 public import Mathlib.Analysis.Complex.Order
 public import TauCeti.GroupTheory.Amenable.Basic
 public import TauCeti.Topology.Algebra.Group.UCB.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complex means
 
-Bekka, de la Harpe and Valette define means on complex-valued functions. A *complex mean* on
-`TauCeti.ComplexUCB G` is a complex linear functional `M` which takes the value `1` at `1` and is
-positive in the sense that `0 ≤ M f` for every real function `f ≥ 0`, the order on `ℂ` being
-`ComplexOrder`. Positivity therefore only concerns real nonnegative functions.
+Bekka, de la Harpe and Valette define means on complex-valued functions. A _complex mean_ on
+{name}`TauCeti.ComplexUCB` of $`G` is a complex linear functional $`M` which takes the value $`1` at
+$`1` and is positive in the sense that $`0 \le M f` for every real function $`f \ge 0`, the order on
+$`\mathbb{C}` being ComplexOrder. Positivity therefore only concerns real nonnegative functions.
 
-Complex means are exactly the complexifications of the (real) means of `TauCeti.Mean`. A mean `m`
-complexifies to
+Complex means are exactly the complexifications of the (real) means of {name}`TauCeti.Mean`. A mean
+$`m` complexifies to
 
-```text
+```
 m.toComplexMean f = m (re f) + m (im f) * I,
 ```
 
-and a complex mean `M` restricts to the real mean `M.toMean f = re (M f)` on real functions.
-Positivity forces `M f` to be real for every real function `f`, since `f` is the difference of the
-nonnegative functions `‖f‖` and `‖f‖ - f`; with `f = ofReal (re f) + I • ofReal (im f)`, this shows
-that the two constructions are mutually inverse. They preserve left invariance, so a topological
-group is amenable exactly when it carries a left-invariant complex mean. A complex mean is bounded
-by the supremum norm, `‖M f‖ ≤ ‖f‖`, and has operator norm one.
+and a complex mean $`M` restricts to the real mean {forward}`TauCeti.ComplexMean.toMean` of $`M`,
+given by $`f \mapsto \operatorname{re}(M(f))` on real functions. Positivity forces $`M(f)` to be
+real for every real function $`f`, since $`f` is the difference of the nonnegative functions
+$`\|f\|` and $`\|f\| - f`; with
+$`f = \operatorname{ofReal}(\operatorname{re}(f)) + I \cdot \operatorname{ofReal}(\operatorname{im}(f))`,
+this shows that the two constructions are mutually inverse. They preserve left invariance, so a
+topological group is amenable exactly when it carries a left-invariant complex mean. A complex mean
+is bounded by the supremum norm, $`\|M f\| \le \|f\|`, and has operator norm one.
 
 The real means remain the primary API; this file only provides the comparison with the complex
 convention.
 
 ## Main definitions
 
-* `TauCeti.ComplexMean G`: a complex linear functional on `ComplexUCB G`, nonnegative on real
-  nonnegative functions and taking the value `1` at `1`.
-* `TauCeti.Mean.toComplexMean`: the complexification `f ↦ m (re f) + m (im f) * I` of a mean.
-* `TauCeti.ComplexMean.toMean`: the restriction `f ↦ re (M f)` of a complex mean to real
-  functions.
-* `TauCeti.Mean.complexMeanEquiv`: the bijection between means and complex means.
-* `TauCeti.ComplexMean.IsLeftInvariant`: `M (L_g f) = M f` for all `g` and `f`.
+* {forward}`TauCeti.ComplexMean` of $`G`: a complex linear functional on {name}`TauCeti.ComplexUCB`
+  of $`G`, nonnegative on real nonnegative functions and taking the value $`1` at $`1`.
+* {forward}`TauCeti.Mean.toComplexMean`: the complexification
+  $`f \mapsto m(\operatorname{re}(f)) + m(\operatorname{im}(f)) \cdot I` of a mean.
+* {forward}`TauCeti.ComplexMean.toMean`: the restriction $`f \mapsto \operatorname{re}(M(f))` of a
+  complex mean to real functions.
+* {forward}`TauCeti.Mean.complexMeanEquiv`: the bijection between means and complex means.
+* {forward}`TauCeti.ComplexMean.IsLeftInvariant`: $`M(L_g(f)) = M(f)` for all $`g` and $`f`.
 
 ## Main results
 
-* `TauCeti.ComplexMean.apply_ofReal`: a complex mean takes the real value `M.toMean f` at a real
-  function `f`.
-* `TauCeti.Mean.toMean_toComplexMean`, `TauCeti.ComplexMean.toComplexMean_toMean`: the inverse
-  laws.
-* `TauCeti.Mean.isLeftInvariant_toComplexMean_iff`,
-  `TauCeti.ComplexMean.isLeftInvariant_toMean_iff`: both constructions preserve and reflect left
-  invariance.
-* `TauCeti.amenable_iff_exists_complexMean`: a topological group is amenable exactly when it
-  carries a left-invariant complex mean.
-* `TauCeti.ComplexMean.norm_toContinuousLinearMap`: a complex mean has operator norm one.
+* {forward}`TauCeti.ComplexMean.apply_ofReal`: a complex mean takes the real value
+  $`\operatorname{toMean}(M)(f)` at a real function $`f`.
+* {forward}`TauCeti.Mean.toMean_toComplexMean`, {forward}`TauCeti.ComplexMean.toComplexMean_toMean`:
+  the inverse laws.
+* {forward}`TauCeti.Mean.isLeftInvariant_toComplexMean_iff`,
+  {forward}`TauCeti.ComplexMean.isLeftInvariant_toMean_iff`: both constructions preserve and reflect
+  left invariance.
+* {forward}`TauCeti.amenable_iff_exists_complexMean`: a topological group is amenable exactly when
+  it carries a left-invariant complex mean.
+* {forward}`TauCeti.ComplexMean.norm_toContinuousLinearMap`: a complex mean has operator norm one.
 
 ## References
 
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Appendix G.1, especially
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Appendix G.1, especially
   Definition G.1.4.
 -/
 
@@ -75,13 +81,13 @@ namespace TauCeti
 variable {G : Type*} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
 
 variable (G) in
-/-- A complex mean on `ComplexUCB G`: a complex linear functional which is nonnegative, for the
-order `ComplexOrder` on `ℂ`, at every real nonnegative function, and takes the value `1` at the
-constant function `1`. -/
+/-- A complex mean on {lean}`ComplexUCB G`: a complex linear functional which is nonnegative, for
+the order ComplexOrder on $`\mathbb{C}`, at every real nonnegative function, and takes the value
+$`1` at the constant function $`1`. -/
 structure ComplexMean extends ComplexUCB G →ₗ[ℂ] ℂ where
   /-- A complex mean is nonnegative at every real nonnegative function. -/
   map_nonneg' : ∀ f : UCB G, 0 ≤ f → 0 ≤ toFun (ComplexUCB.ofReal f)
-  /-- A complex mean takes the value `1` at the constant function `1`. -/
+  /-- A complex mean takes the value $`1` at the constant function $`1`. -/
   map_one' : toFun 1 = 1
 
 namespace ComplexMean
@@ -106,7 +112,7 @@ theorem ext {M N : ComplexMean G} (h : ∀ f, M f = N f) : M = N :=
 theorem coe_toLinearMap (M : ComplexMean G) : ⇑M.toLinearMap = ⇑M :=
   (rfl)
 
-/-- A complex mean takes the value `1` at the constant function `1`. -/
+/-- A complex mean takes the value $`1` at the constant function $`1`. -/
 @[simp]
 theorem map_one (M : ComplexMean G) : M 1 = 1 :=
   M.map_one'
@@ -127,7 +133,9 @@ theorem im_apply_ofReal (f : UCB G) : (M (ComplexUCB.ofReal f)).im = 0 := by
 
 /-! ### Restriction to real functions -/
 
-/-- The restriction `f ↦ re (M f)` of a complex mean to real functions, as a mean on `UCB G`. -/
+/-- The restriction $`f \mapsto \operatorname{re}(M(f))` of a complex mean to real functions, as a
+mean on {lean}`UCB G`.
+-/
 def toMean : Mean G :=
   Mean.mk₀ (reLm ∘ₗ M.toLinearMap.restrictScalars ℝ ∘ₗ ComplexUCB.ofReal.toLinearMap)
     (fun f hf => (nonneg_iff.1 (M.map_nonneg hf)).1)
@@ -136,19 +144,19 @@ def toMean : Mean G :=
 theorem toMean_apply (f : UCB G) : M.toMean f = (M (ComplexUCB.ofReal f)).re :=
   Mean.mk₀_apply _ _ _ f
 
-/-- A complex mean takes the real value `M.toMean f` at a real function `f`. -/
+/-- A complex mean takes the real value {lean}`M.toMean f` at a real function {lean}`f`. -/
 @[simp]
 theorem apply_ofReal (f : UCB G) : M (ComplexUCB.ofReal f) = M.toMean f :=
   Complex.ext (by simp [toMean_apply]) (by simp [im_apply_ofReal])
 
 /-- A complex mean is determined by its restriction to real functions:
-`M f = M.toMean (re f) + M.toMean (im f) * I`. -/
+{lean}`M f = M.toMean (ComplexUCB.re f) + M.toMean (ComplexUCB.im f) * I`. -/
 theorem apply_eq_toMean_re_add_toMean_im_mul_I (f : ComplexUCB G) :
     M f = M.toMean (ComplexUCB.re f) + M.toMean (ComplexUCB.im f) * I := by
   conv_lhs => rw [← ComplexUCB.ofReal_re_add_I_smul_ofReal_im f]
   rw [map_add, map_smul, apply_ofReal, apply_ofReal, smul_eq_mul, mul_comm]
 
-/-- A complex mean is bounded by the supremum norm: `‖M f‖ ≤ ‖f‖`. -/
+/-- A complex mean is bounded by the supremum norm: {lean}`‖M f‖ ≤ ‖f‖`. -/
 theorem norm_apply_le (f : ComplexUCB G) : ‖M f‖ ≤ ‖f‖ := by
   -- Rotate `f` by a unit scalar `c` so that `M (c • f) = ‖M f‖` is real and nonnegative.
   obtain ⟨c, hc, hcM⟩ := exists_norm_eq_mul_self (M f)
@@ -176,8 +184,8 @@ theorem norm_toContinuousLinearMap : ‖M.toContinuousLinearMap‖ = 1 := by
 
 /-! ### Left invariance -/
 
-/-- A complex mean `M` on `ComplexUCB G` is left invariant when `M (L_g f) = M f` for every `g`
-and `f`, where `(L_g f)(x) = f (g⁻¹ * x)`. -/
+/-- A complex mean {lean}`M` on {lean}`ComplexUCB G` is left invariant when $`M(L_g(f)) = M(f)` for
+every $`g` and $`f`, where $`(L_g(f))(x) = f(g^{-1} \cdot x)`. -/
 def IsLeftInvariant : Prop :=
   ∀ (g : G) (f : ComplexUCB G), M (ComplexUCB.leftTranslation g f) = M f
 
@@ -201,8 +209,8 @@ namespace Mean
 
 variable (m : Mean G)
 
-/-- The complexification `f ↦ m (re f) + m (im f) * I` of a mean, as a complex mean on
-`ComplexUCB G`. -/
+/-- The complexification $`f \mapsto m(\operatorname{re}(f)) + m(\operatorname{im}(f)) \cdot I` of a
+mean, as a complex mean on {lean}`ComplexUCB G`. -/
 def toComplexMean : ComplexMean G where
   toFun f := m (ComplexUCB.re f) + m (ComplexUCB.im f) * I
   map_add' f f' := by
@@ -232,8 +240,8 @@ end Mean
 theorem ComplexMean.toComplexMean_toMean (M : ComplexMean G) : M.toMean.toComplexMean = M :=
   ext fun f => by rw [Mean.toComplexMean_apply, M.apply_eq_toMean_re_add_toMean_im_mul_I]
 
-/-- Complexification is a bijection from means on `UCB G` to complex means on `ComplexUCB G`,
-with inverse the restriction to real functions. -/
+/-- Complexification is a bijection from means on {lean}`UCB G` to complex means on
+{lean}`ComplexUCB G`, with inverse the restriction to real functions. -/
 def Mean.complexMeanEquiv : Mean G ≃ ComplexMean G where
   toFun := Mean.toComplexMean
   invFun := ComplexMean.toMean
@@ -264,8 +272,8 @@ theorem Mean.isLeftInvariant_toComplexMean_iff {m : Mean G} :
     m.toComplexMean.IsLeftInvariant ↔ m.IsLeftInvariant := by
   rw [← ComplexMean.isLeftInvariant_toMean_iff, toMean_toComplexMean]
 
-/-- A topological group is amenable exactly when `ComplexUCB G` carries a left-invariant complex
-mean. -/
+/-- A topological group is amenable exactly when {lean}`ComplexUCB G` carries a left-invariant
+complex mean. -/
 theorem amenable_iff_exists_complexMean :
     Amenable G ↔ ∃ M : ComplexMean G, M.IsLeftInvariant := by
   rw [amenable_iff, ← Mean.complexMeanEquiv.exists_congr_right]

@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Face
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The fan of projective space
 
-Let `b` be an integral basis of the lattice `N`, indexed by a finite type `ι` of size `n`. The
-fan of `n`-dimensional projective space has `n + 1` ray generators: the basis vectors `b j` and
-the vector `-∑ j, b j`, which we index by `Option ι`, with `none` for the last one. Its cones are
-the cones spanned by the generators indexed by a proper subset `S` of `Option ι`.
+Let $`b` be an integral basis of the lattice $`N`, indexed by a finite type $`\iota` of size $`n`.
+The fan of $`n`-dimensional projective space has $`n + 1` ray generators: the basis vectors $`b(j)`
+and the vector $`-\sum_j b(j)`, which we index by {forward_lean}`Option ι`, with {name}`none` for
+the last one. Its cones are the cones spanned by the generators indexed by a proper subset $`S` of
+{forward_lean}`Option ι`.
 
-Any `n` of the `n + 1` generators form an integral basis, and the only linear relation among all
+Any $`n` of the $`n + 1` generators form an integral basis, and the only linear relation among all
 of them is that they sum to zero. The first fact makes every cone regular. The second makes the
 conical coefficients of a point of two such cones agree up to a common constant, which must
 vanish since each cone omits a generator. Hence two cones meet in the cone of the intersection
@@ -23,31 +27,34 @@ of their index sets, a face of both, and the cones form a fan. It is complete: s
 the coefficients of a point the least of them writes it as a conical combination omitting one
 generator.
 
-The affine chart of the maximal cone omitting the generator indexed by `k` is the standard affine
-chart of projective space on which the `k`-th homogeneous coordinate does not vanish; this is
-proved in `TauCeti.Geometry.Toric.Algebraic.Fan.ProjectiveSpace.Proj`.
+The affine chart of the maximal cone omitting the generator indexed by $`k` is the standard affine
+chart of projective space on which the $`k`-th homogeneous coordinate does not vanish; this is
+proved in {module -checked}`TauCeti.Geometry.Toric.Algebraic.Fan.ProjectiveSpace.Proj`.
 
 ## Main declarations
 
-* `TauCeti.Toric.projectiveSpaceGenerator`: the ray generators of the fan of projective space.
-* `TauCeti.Toric.projectiveSpaceCone`: the cone spanned by the generators indexed by a set.
-* `TauCeti.Toric.linearIndepOn_projectiveSpaceGenerator`: any family of generators omitting one
-  of them is linearly independent.
-* `TauCeti.Toric.projectiveSpaceCone_compl_none`: the maximal cone omitting the extra generator
-  is the positive orthant spanned by the basis.
-* `TauCeti.Toric.projectiveSpaceCone_inf`: the intersection of two cones is
+* {forward}`TauCeti.Toric.projectiveSpaceGenerator`: the ray generators of the fan of projective
+  space.
+* {forward}`TauCeti.Toric.projectiveSpaceCone`: the cone spanned by the generators indexed by a set.
+* {forward}`TauCeti.Toric.linearIndepOn_projectiveSpaceGenerator`: any family of generators omitting
+  one of them is linearly independent.
+* {forward}`TauCeti.Toric.projectiveSpaceCone_compl_none`: the maximal cone omitting the extra
+  generator is the positive orthant spanned by the basis.
+* {forward}`TauCeti.Toric.projectiveSpaceCone_inf`: the intersection of two cones is
   the cone of the intersection of their index sets.
-* `TauCeti.Toric.projectiveSpaceCone_le_iff` and `TauCeti.Toric.projectiveSpaceCone_inj`: a cone
-  omitting a generator determines its index set.
-* `TauCeti.Toric.isRegularCone_projectiveSpaceCone`: each cone omitting a generator is regular.
-* `TauCeti.Toric.Fan.projectiveSpace`: the fan of projective space.
-* `TauCeti.Toric.Fan.isRegular_projectiveSpace` and
-  `TauCeti.Toric.Fan.isComplete_projectiveSpace`: it is regular and complete.
+* {forward}`TauCeti.Toric.projectiveSpaceCone_le_iff` and
+  {forward}`TauCeti.Toric.projectiveSpaceCone_inj`: a cone omitting a generator determines its index
+  set.
+* {forward}`TauCeti.Toric.isRegularCone_projectiveSpaceCone`: each cone omitting a generator is
+  regular.
+* {forward}`TauCeti.Toric.Fan.projectiveSpace`: the fan of projective space.
+* {forward}`TauCeti.Toric.Fan.isRegular_projectiveSpace` and
+  {forward}`TauCeti.Toric.Fan.isComplete_projectiveSpace`: it is regular and complete.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -61,8 +68,9 @@ variable {N V ι : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : 
 
 /-! ### The ray generators -/
 
-/-- The ray generators of the fan of projective space attached to an integral basis `b`: the
-basis vector `b j` at `some j`, and the negative `-∑ j, b j` of their sum at `none`. -/
+/-- The ray generators of the fan of projective space attached to an integral basis {lean}`b`: the
+basis vector $`b(j)` at {forward_lean}`some j`, and the negative {lean}`-∑ j, b j` of their sum at
+{name}`none`. -/
 noncomputable def projectiveSpaceGenerator (k : Option ι) : N :=
   k.elim (-∑ j, b j) b
 
@@ -77,8 +85,9 @@ theorem projectiveSpaceGenerator_some (j : ι) : projectiveSpaceGenerator b (som
 theorem sum_projectiveSpaceGenerator : ∑ k, projectiveSpaceGenerator b k = 0 := by
   simp [Fintype.sum_option]
 
-/-- A linear combination of the real ray generators, written in the real basis given by `b`: the
-coefficient of `b j` is the difference of the coefficients at `some j` and at `none`. -/
+/-- A linear combination of the real ray generators, written in the real basis given by {lean}`b`:
+the coefficient of $`b(j)` is the difference of the coefficients at {forward_lean}`some j` and at
+{name}`none`. -/
 private theorem sum_smul_projectiveSpaceGenerator (c : Option ι → ℝ) :
     ∑ k, c k • i (projectiveSpaceGenerator b k) = ∑ j, (c (some j) - c none) • i (b j) := by
   simp only [Fintype.sum_option, projectiveSpaceGenerator_none, projectiveSpaceGenerator_some,
@@ -120,8 +129,8 @@ theorem linearIndepOn_projectiveSpaceGenerator (hli : LinearIndependent ℝ fun 
 
 /-! ### The cones -/
 
-/-- The cone of the fan of projective space spanned by the ray generators indexed by `S`. It is a
-cone of the fan when `S` omits some generator. -/
+/-- The cone of the fan of projective space spanned by the ray generators indexed by {lean}`S`. It
+is a cone of the fan when {lean}`S` omits some generator. -/
 noncomputable def projectiveSpaceCone (i : N →+ V) (S : Set (Option ι)) : PointedCone ℝ V :=
   PointedCone.hull ℝ (i '' (projectiveSpaceGenerator b '' S))
 
@@ -134,8 +143,8 @@ private theorem projectiveSpaceCone_eq_hull (S : Set (Option ι)) :
       PointedCone.hull ℝ ((fun k ↦ i (projectiveSpaceGenerator b k)) '' S) := by
   rw [projectiveSpaceCone_def, Set.image_image]
 
-/-- A point lies in the cone of the fan of projective space indexed by `S` exactly when it is a
-nonnegative combination of the ray generators with coefficients vanishing outside `S`. -/
+/-- A point lies in the cone of the fan of projective space indexed by {lean}`S` exactly when it is
+a nonnegative combination of the ray generators with coefficients vanishing outside {lean}`S`. -/
 theorem mem_projectiveSpaceCone_iff {S : Set (Option ι)} {x : V} :
     x ∈ projectiveSpaceCone b i S ↔ ∃ c : Option ι → ℝ, (∀ k ∉ S, c k = 0) ∧ (∀ k, 0 ≤ c k) ∧
       ∑ k, c k • i (projectiveSpaceGenerator b k) = x := by
@@ -188,8 +197,8 @@ theorem projectiveSpaceCone_inf (hli : LinearIndependent ℝ fun j ↦ i (b j))
   · rw [← hdc m]
     exact hdT m hm
 
-/-- The cone of the fan of projective space indexed by a set `S` omitting some generator lies in
-the cone indexed by `T` exactly when `S ⊆ T`. -/
+/-- The cone of the fan of projective space indexed by a set {lean}`S` omitting some generator lies
+in the cone indexed by {lean}`T` exactly when $`S \subseteq T`. -/
 theorem projectiveSpaceCone_le_iff (hli : LinearIndependent ℝ fun j ↦ i (b j))
     {S T : Set (Option ι)} (hS : S ≠ univ) :
     projectiveSpaceCone b i S ≤ projectiveSpaceCone b i T ↔ S ⊆ T := by
@@ -218,8 +227,8 @@ theorem projectiveSpaceCone_inj (hli : LinearIndependent ℝ fun j ↦ i (b j))
   rw [le_antisymm_iff, projectiveSpaceCone_le_iff b hli hS, projectiveSpaceCone_le_iff b hli hT,
     subset_antisymm_iff]
 
-/-- For every index `k` there is an integral basis consisting of the ray generators other than
-the one indexed by `k`. -/
+/-- For every index {lean}`k` there is an integral basis consisting of the ray generators other than
+the one indexed by {lean}`k`. -/
 private theorem exists_basis_projectiveSpaceGenerator (k : Option ι) :
     ∃ (c : Module.Basis ι ℤ N) (g : ι → Option ι),
       (∀ j, projectiveSpaceGenerator b (g j) = c j) ∧ {k}ᶜ ⊆ range g := by
@@ -271,10 +280,10 @@ theorem isRegularCone_projectiveSpaceCone (hi : IsIntegralLattice i) {S : Set (O
 
 namespace Fan
 
-/-- The fan of projective space attached to an integral basis `b` of an integral lattice: its
-cones are spanned by the families of ray generators `projectiveSpaceGenerator b` omitting at least
-one of them. For a basis indexed by a type with `n` elements it is the fan of `n`-dimensional
-complex projective space. -/
+/-- The fan of projective space attached to an integral basis {lean}`b` of an integral lattice: its
+cones are spanned by the families of ray generators {lean}`projectiveSpaceGenerator b` omitting at
+least one of them. For a basis indexed by a type with $`n` elements it is the fan of
+$`n`-dimensional complex projective space. -/
 noncomputable def projectiveSpace (hi : IsIntegralLattice i) : Fan i where
   lattice := hi
   cones := projectiveSpaceCone b i '' {S | S ≠ univ}
@@ -322,7 +331,7 @@ theorem mem_projectiveSpace_cones (hi : IsIntegralLattice i) {σ : PointedCone �
     σ ∈ (projectiveSpace b hi).cones ↔ ∃ S ≠ univ, projectiveSpaceCone b i S = σ :=
   Iff.rfl
 
-/-- The maximal cone omitting the ray `k`, whose projective chart has `X_k ≠ 0`. -/
+/-- The maximal cone omitting the ray {lean}`k`, whose projective chart has $`X_k \ne 0`. -/
 noncomputable abbrev projectiveSpaceMaximalCone (hi : IsIntegralLattice i) (k : Option ι) :
     (projectiveSpace b hi).cones :=
   ⟨projectiveSpaceCone b i {k}ᶜ,

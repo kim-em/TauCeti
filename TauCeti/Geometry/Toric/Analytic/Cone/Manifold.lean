@@ -7,20 +7,23 @@ module
 
 public import Mathlib.Geometry.Manifold.ContMDiff.NormedSpace
 public import TauCeti.Geometry.Toric.Analytic.Cone.Chart
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complex manifold of a regular affine toric cone
 
-The complex points of the affine toric scheme of a regular cone form a complex manifold.  After
+The complex points of the affine toric scheme of a regular cone form a complex manifold. After
 choosing an integral basis extending the primitive ray generators and numbering the rays, the
 ambient cone chart embeds them as the open mixed-coordinate locus
-`ℂ^k × (ℂˣ)^l ⊆ ℂ^k × ℂ^l`.  Mathlib's singleton-chart construction therefore supplies a charted
-space and a complex-manifold structure.
+$`\mathbb{C}^k \times (\mathbb{C}^x)^l \subseteq \mathbb{C}^k \times \mathbb{C}^l`. Mathlib's
+singleton-chart construction therefore supplies a charted space and a complex-manifold structure.
 
 Although this construction names coordinates, its complex structure does not depend on the
 extending basis or the generating family.  The transition between two extending bases is the mixed
 monomial biholomorphism computed in
-`TauCeti.Geometry.Toric.Analytic.Cone.Chart`; consequently the identity map between the two
+{module}`TauCeti.Geometry.Toric.Analytic.Cone.Chart`; consequently the identity map between the two
 singleton-chart structures is holomorphic in both directions.  The topology is likewise independent
 of the finite semigroup generating family used to present the affine complex points.
 
@@ -33,25 +36,26 @@ particular, pulling complex points back along a homomorphism of dual semigroups 
 
 ## Main declarations
 
-* `TauCeti.Toric.isOpenEmbedding_coneChartAmbient`: the ambient cone chart is an open embedding.
-* `TauCeti.Toric.coneChartedSpace`: the complex charted-space structure induced by one system of
-  regular cone coordinates.
-* `TauCeti.Toric.isManifold_coneChartedSpace`: this charted space is a complex manifold.
-* `TauCeti.Toric.contMDiff_coneChartAmbient_comp_iff`: a map into the complex points is
+* {forward}`TauCeti.Toric.isOpenEmbedding_coneChartAmbient`: the ambient cone chart is an open
+  embedding.
+* {forward}`TauCeti.Toric.coneChartedSpace`: the complex charted-space structure induced by one
+  system of regular cone coordinates.
+* {forward}`TauCeti.Toric.isManifold_coneChartedSpace`: this charted space is a complex manifold.
+* {forward}`TauCeti.Toric.contMDiff_coneChartAmbient_comp_iff`: a map into the complex points is
   holomorphic exactly when its ambient chart coordinates are.
-* `TauCeti.Toric.contMDiff_apply_single`: every monomial is a holomorphic function.
-* `TauCeti.Toric.contMDiffOn_iff_forall_contMDiffOn_apply_single` and
-  `TauCeti.Toric.contMDiff_iff_forall_contMDiff_apply_single`: a map into the complex points is
-  holomorphic exactly when its value on every monomial is.
-* `TauCeti.Toric.contMDiff_id_coneChartedSpace`: changing the extending basis or the generating
-  family preserves the complex structure.
-* `TauCeti.Toric.AffineSemigroupComplexPoint.contMDiff_comap`: pulling complex points back along a
-  homomorphism of dual semigroups is holomorphic.
+* {forward}`TauCeti.Toric.contMDiff_apply_single`: every monomial is a holomorphic function.
+* {forward}`TauCeti.Toric.contMDiffOn_iff_forall_contMDiffOn_apply_single` and
+  {forward}`TauCeti.Toric.contMDiff_iff_forall_contMDiff_apply_single`: a map into the complex
+  points is holomorphic exactly when its value on every monomial is.
+* {forward}`TauCeti.Toric.contMDiff_id_coneChartedSpace`: changing the extending basis or the
+  generating family preserves the complex structure.
+* {forward}`TauCeti.Toric.AffineSemigroupComplexPoint.contMDiff_comap`: pulling complex points back
+  along a homomorphism of dual semigroups is holomorphic.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section
@@ -186,7 +190,7 @@ theorem contMDiff_apply_single (g : AddGeneratingFamily (dualSemigroup hi σ) s)
 
 /-- A map into the affine complex points of a regular cone is holomorphic on a set exactly when its
 value on every monomial is.  This is the holomorphic counterpart of
-`TauCeti.Toric.continuous_iff_forall_continuous_apply_single`. -/
+{name}`TauCeti.Toric.continuous_iff_forall_continuous_apply_single`. -/
 theorem contMDiffOn_iff_forall_contMDiffOn_apply_single {E H M : Type*} [NormedAddCommGroup E]
     [NormedSpace ℂ E] [TopologicalSpace H] {I : ModelWithCorners ℂ E H} [TopologicalSpace M]
     [ChartedSpace H M] (g : AddGeneratingFamily (dualSemigroup hi σ) s)

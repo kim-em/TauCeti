@@ -14,72 +14,83 @@ import TauCeti.Analysis.Calculus.SecondDerivative
 import TauCeti.Analysis.Normed.Module.Alternating.Curry
 import TauCeti.Topology.Algebra.Module.BilinearForm
 import TauCeti.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The minimal coupling form of a symplectic connection
 
-Let `E` be a normed space carrying a two-form `ω`, let `(V, σ)` be a normed space with a constant
-skew-symmetric bilinear form, and let `d + A` be a connection on the trivial bundle `E × V → E`,
-given by its connection form `A : E → E →L[ℝ] V →L[ℝ] V`. The connection is **symplectic** at `z`
-when `A_z(v)` lies in the Lie algebra of `σ` for every `v`,
-`σ(A_z(v) u, u') = -σ(u, A_z(v) u')`. The covariant derivative of the fibre coordinate `w` along a
-tangent vector `(v, n)` of the total space is `n + A_z(v) w`, and the **minimal coupling
-primitive** is the one-form
+Let $`E` be a normed space carrying a two-form $`\omega`, let $`(V, \sigma)` be a normed space with
+a constant skew-symmetric bilinear form, and let $`d + A` be a connection on the trivial bundle
+$`E \times V \to E`, given by its connection form
+$`A \colon E \to \mathcal{L}(E, \mathcal{L}(V, V))` (continuous $`\mathbb{R}`-linear maps). The
+connection is *symplectic* at $`z` when $`A_z(v)` lies in the Lie algebra of $`\sigma` for every
+$`v`, $`\sigma(A_z(v) u, u') = -\sigma(u, A_z(v) u')`. The covariant derivative of the fibre
+coordinate $`w` along a tangent vector $`(v, n)` of the total space is $`n + A_z(v) w`, and the
+*minimal coupling primitive* is the one-form
 
-`λ_(z, w)(v, n) = σ(w, n + A_z(v) w) / 2`
+$`\lambda_{(z, w)}(v, n) = \sigma(w, n + A_z(v) w) / 2`
 
-(`TauCeti.minimalCouplingPrimitive`). The **minimal coupling form** is
+({forward}`TauCeti.minimalCouplingPrimitive`). The *minimal coupling form* is
 
-`ω_A = π^* ω + dλ`
+$`\omega_A = \pi^* \omega + d\lambda`
 
-(`TauCeti.minimalCouplingForm`). This is Sternberg's minimal coupling construction, read in one
-trivialization: the closed two-form it produces near the zero section of a symplectic vector
+({forward}`TauCeti.minimalCouplingForm`). This is Sternberg's minimal coupling construction, read in
+one trivialization: the closed two-form it produces near the zero section of a symplectic vector
 bundle with a symplectic connection, such as the symplectic normal bundle of a symplectic
-submanifold, is `ω_A` in each local trivialization. The coupling form `TauCeti.normalCouplingForm`
-of a Hermitian connection `d + i a` on a line is the case `V = ℂ`, `σ(n, n') = Im (conj n n')`,
-`A = i a`, whose primitive is `Im (conj w (n + i a(v) w)) / 2`
-(`TauCeti.normalCouplingForm_eq_minimalCouplingForm`).
+submanifold, is $`\omega_A` in each local trivialization. The coupling form
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.CouplingForm")}`TauCeti.normalCouplingForm`
+of a Hermitian connection $`d + i a` on a line is the case $`V = \mathbb{C}`,
+$`\sigma(n, n') = \operatorname{Im}(\operatorname{conj}(n, n'))`, $`A = i a`, whose primitive is
+$`\operatorname{Im}(\operatorname{conj}(w, n + i a(v) w)) / 2`
+({name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Normal.CouplingForm")}`TauCeti.normalCouplingForm_eq_minimalCouplingForm`).
 
 This file proves the following.
 
-* **Value.** For any `σ`, `dλ` is computed from the derivative of `A`
-  (`TauCeti.extDeriv_minimalCouplingPrimitive_apply_pair`). For skew-symmetric `σ` this gives
-  `ω_A((0, n), (0, n')) = σ(n, n')` on the fibres (`TauCeti.minimalCouplingForm_apply_inr_inr`)
-  and `ω_A = ω + σ` along the zero section (`TauCeti.minimalCouplingForm_apply_pair_zero`). For
-  a connection that is moreover symplectic at `z`,
-  `ω_A((v, n), (v', n')) = ω(v, v') + σ(n + A_z(v) w, n' + A_z(v') w) + σ(w, F_z(v, v') w) / 2`,
-  where `F = dA + ½[A ∧ A]` is the curvature of `d + A` (`TauCeti.connectionCurvature`)
-  (`TauCeti.minimalCouplingForm_apply_pair`,
-  `TauCeti.extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature`).
-* **Horizontal and vertical.** For a connection symplectic at `z`, the horizontal lift
-  `(v, -A_z(v) w)` of `v` is `ω_A`-orthogonal to the fibre
-  (`TauCeti.minimalCouplingForm_apply_horizontal_inr`), and on two horizontal lifts `ω_A` is
-  `ω + σ(w, F w) / 2` (`TauCeti.minimalCouplingForm_apply_horizontal`). Hence, for nondegenerate
-  `σ`, the kernel of `ω_A` at `(z, w)` consists of the horizontal lifts of the kernel of
-  `ω + σ(w, F w) / 2` at `z` (`TauCeti.forall_minimalCouplingForm_apply_eq_zero_iff`).
-* **Nondegeneracy near the zero section.** For skew-symmetric nondegenerate `σ` and any
-  connection, `ω_A` is nondegenerate at `(z, 0)` exactly when `ω` is nondegenerate at `z`
-  (`TauCeti.forall_minimalCouplingForm_apply_zero_eq_zero_iff`), and in finite dimensions it is
-  then nondegenerate on a neighbourhood of `(z, 0)`
-  (`TauCeti.eventually_eq_zero_of_forall_minimalCouplingForm_apply_eq_zero`).
-* **Closedness.** `ω_A` is closed where `ω` is (`TauCeti.extDeriv_minimalCouplingForm_eq_zero`),
-  being the sum of a pullback of `ω` and an exact form.
-* **Gauge transformations.** If `O` is a map to the invertible endomorphisms of `V` preserving
-  `σ`, the bundle map `(z, w) ↦ (z, O_z w)` pulls the minimal coupling primitive of the gauge
-  transformed connection `O·A = O A O⁻¹ - (dO) O⁻¹` (`TauCeti.gaugeAction`) back to that of `A`
-  (`TauCeti.compContinuousLinearMap_minimalCouplingPrimitive_gaugeAction`), and so it pulls the
-  minimal coupling form of `O·A` back to that of `A`
-  (`TauCeti.compContinuousLinearMap_minimalCouplingForm_gaugeAction`). The local forms of a
-  symplectic connection in two symplectic trivializations therefore correspond under the change
-  of trivialization.
+* *Value.* For any $`\sigma`, $`d\lambda` is computed from the derivative of $`A`
+  ({forward}`TauCeti.extDeriv_minimalCouplingPrimitive_apply_pair`). For skew-symmetric $`\sigma`
+  this gives $`\omega_A((0, n), (0, n')) = \sigma(n, n')` on the fibres
+  ({forward}`TauCeti.minimalCouplingForm_apply_inr_inr`) and $`\omega_A = \omega + \sigma` along the
+  zero section ({forward}`TauCeti.minimalCouplingForm_apply_pair_zero`). For a connection that is
+  moreover symplectic at $`z`,
+  $`\omega_A((v, n), (v', n')) = \omega(v, v') + \sigma(n + A_z(v) w, n' + A_z(v') w) + \sigma(w, F_z(v, v') w) / 2`,
+  where $`F = dA + \tfrac{1}{2}[A \wedge A]` is the curvature of $`d + A`
+  ({name}`TauCeti.connectionCurvature`) ({forward}`TauCeti.minimalCouplingForm_apply_pair`,
+  {forward}`TauCeti.extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature`).
+* *Horizontal and vertical.* For a connection symplectic at $`z`, the horizontal lift
+  $`(v, -A_z(v) w)` of $`v` is $`\omega_A`-orthogonal to the fibre
+  ({forward}`TauCeti.minimalCouplingForm_apply_horizontal_inr`), and on two horizontal lifts
+  $`\omega_A` is $`\omega + \sigma(w, F w) / 2`
+  ({forward}`TauCeti.minimalCouplingForm_apply_horizontal`). Hence, for nondegenerate $`\sigma`, the
+  kernel of $`\omega_A` at $`(z, w)` consists of the horizontal lifts of the kernel of
+  $`\omega + \sigma(w, F w) / 2` at $`z`
+  ({forward}`TauCeti.forall_minimalCouplingForm_apply_eq_zero_iff`).
+* *Nondegeneracy near the zero section.* For skew-symmetric nondegenerate $`\sigma` and any
+  connection, $`\omega_A` is nondegenerate at $`(z, 0)` exactly when $`\omega` is nondegenerate at
+  $`z` ({forward}`TauCeti.forall_minimalCouplingForm_apply_zero_eq_zero_iff`), and in finite
+  dimensions it is then nondegenerate on a neighbourhood of $`(z, 0)`
+  ({forward}`TauCeti.eventually_eq_zero_of_forall_minimalCouplingForm_apply_eq_zero`).
+* *Closedness.* $`\omega_A` is closed where $`\omega` is
+  ({forward}`TauCeti.extDeriv_minimalCouplingForm_eq_zero`), being the sum of a pullback of
+  $`\omega` and an exact form.
+* *Gauge transformations.* If $`O` is a map to the invertible endomorphisms of $`V` preserving
+  $`\sigma`, the bundle map $`(z, w) \mapsto (z, O_z w)` pulls the minimal coupling primitive of the
+  gauge transformed connection $`O \cdot A = O A O^{-1} - (dO) O^{-1}` ({name}`TauCeti.gaugeAction`)
+  back to that of $`A`
+  ({forward}`TauCeti.compContinuousLinearMap_minimalCouplingPrimitive_gaugeAction`), and so it pulls
+  the minimal coupling form of $`O\cdot A` back to that of $`A`
+  ({forward}`TauCeti.compContinuousLinearMap_minimalCouplingForm_gaugeAction`). The local forms of a
+  symplectic connection in two symplectic trivializations therefore correspond under the change of
+  trivialization.
 
 ## References
 
 * S. Sternberg, *Minimal coupling and the symplectic mechanics of a classical particle in the
   presence of a Yang–Mills field*, Proc. Nat. Acad. Sci. U.S.A. 74 (1977), 5253–5254.
-* A. Weinstein, *A universal phase space for particles in Yang–Mills fields*, Lett. Math. Phys. 2
+* A. Weinstein, _A universal phase space for particles in Yang–Mills fields_, Lett. Math. Phys. 2
   (1978), 417–420.
-* V. Guillemin, E. Lerman and S. Sternberg, *Symplectic fibrations and multiplicity diagrams*,
+* V. Guillemin, E. Lerman and S. Sternberg, _Symplectic fibrations and multiplicity diagrams_,
   Cambridge University Press, 1996.
 -/
 
@@ -99,23 +110,24 @@ variable {E V : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddComm
 
 /-! ### The coupling primitive -/
 
-/-- The **minimal coupling primitive** `λ_(z, w)(v, n) = σ(w, n + A_z(v) w) / 2` of the connection
-`d + A` on the trivial bundle `E × V`, a one-form on the total space. Here `n + A_z(v) w` is the
-covariant derivative of the fibre coordinate `w` along `(v, n)`. -/
+/-- The *minimal coupling primitive* $`\lambda_{(z, w)}(v, n) = \sigma(w, n + A_z(v) w) / 2` of the
+connection $`d + A` on the trivial bundle $`E \times V`, a one-form on the total space. Here
+$`n + A_z(v) w` is the covariant derivative of the fibre coordinate $`w` along $`(v, n)`. -/
 def minimalCouplingPrimitive (σ : V →L[ℝ] V →L[ℝ] ℝ) (A : E → E →L[ℝ] V →L[ℝ] V) (p : E × V) :
     (E × V) [⋀^Fin 1]→L[ℝ] ℝ :=
   ofSubsingletonLIE (0 : Fin 1) ((2⁻¹ : ℝ) • (σ p.2).comp (ContinuousLinearMap.snd ℝ E V +
     ((ContinuousLinearMap.apply ℝ V p.2).comp (A p.1)).comp (ContinuousLinearMap.fst ℝ E V)))
 
-/-- The minimal coupling primitive at `p = (z, w)` on a vector `u 0 = (v, n)` is
-`σ(w, n + A_z(v) w) / 2`. -/
+/-- The minimal coupling primitive at $`p = (z, w)` on a vector $`u(0) = (v, n)` is
+$`\sigma(w, n + A_z(v) w) / 2`. -/
 @[simp]
 theorem minimalCouplingPrimitive_apply (σ : V →L[ℝ] V →L[ℝ] ℝ) (A : E → E →L[ℝ] V →L[ℝ] V)
     (p : E × V) (u : Fin 1 → E × V) :
     minimalCouplingPrimitive σ A p u = σ p.2 ((u 0).2 + A p.1 (u 0).1 p.2) / 2 := by
   simp [minimalCouplingPrimitive, ofSubsingletonLIE, div_eq_inv_mul, mul_add]
 
-/-- The minimal coupling primitive on a vector `(v, n)` at `(z, w)` is `σ(w, n + A_z(v) w) / 2`. -/
+/-- The minimal coupling primitive on a vector $`(v, n)` at $`(z, w)` is
+$`\sigma(w, n + A_z(v) w) / 2`. -/
 theorem minimalCouplingPrimitive_apply_const (σ : V →L[ℝ] V →L[ℝ] ℝ)
     (A : E → E →L[ℝ] V →L[ℝ] V) (z : E) (w : V) (v : E) (n : V) :
     minimalCouplingPrimitive σ A (z, w) (fun _ ↦ (v, n)) = σ w (n + A z v w) / 2 :=
@@ -128,35 +140,35 @@ theorem minimalCouplingPrimitive_zero (σ : V →L[ℝ] V →L[ℝ] ℝ) (A : E 
   ext u
   simp
 
-/-- The minimal coupling primitive of a connection form that is `C^n` at `z` is `C^n` at every
-point `(z, w)` of the fibre over `z`. -/
+/-- The minimal coupling primitive of a connection form that is $`C^n` at {lean}`z` is $`C^n` at
+every point $`(z, w)` of the fibre over {lean}`z`. -/
 theorem contDiffAt_minimalCouplingPrimitive {n : WithTop ℕ∞} (hA : ContDiffAt ℝ n A z) (w : V) :
     ContDiffAt ℝ n (minimalCouplingPrimitive σ A) (z, w) := by
   have : ContDiffAt ℝ n (fun p : E × V ↦ A p.1) (z, w) := hA.comp (z, w) contDiffAt_fst
   unfold minimalCouplingPrimitive
   fun_prop
 
-/-- The minimal coupling primitive of a `C^n` connection form is `C^n`. -/
+/-- The minimal coupling primitive of a $`C^n` connection form is $`C^n`. -/
 theorem contDiff_minimalCouplingPrimitive {n : WithTop ℕ∞} (hA : ContDiff ℝ n A) :
     ContDiff ℝ n (minimalCouplingPrimitive σ A) :=
   contDiff_iff_contDiffAt.2 fun p ↦ contDiffAt_minimalCouplingPrimitive hA.contDiffAt p.2
 
-/-- The minimal coupling primitive of a connection form differentiable at `z` is differentiable at
-every point `(z, w)` of the fibre over `z`. -/
+/-- The minimal coupling primitive of a connection form differentiable at {lean}`z` is
+differentiable at every point $`(z, w)` of the fibre over {lean}`z`. -/
 theorem differentiableAt_minimalCouplingPrimitive (hA : DifferentiableAt ℝ A z) (w : V) :
     DifferentiableAt ℝ (minimalCouplingPrimitive σ A) (z, w) := by
   have : DifferentiableAt ℝ (fun p : E × V ↦ A p.1) (z, w) := hA.comp (z, w) differentiableAt_fst
   unfold minimalCouplingPrimitive
   fun_prop
 
-/-- **The differential of the minimal coupling primitive**, for an arbitrary bilinear form `σ` and
-a connection form differentiable at `z`:
+/-- *The differential of the minimal coupling primitive*, for an arbitrary bilinear form {lean}`σ`
+and a connection form differentiable at {lean}`z`:
 
-`dλ((v, n), (v', n')) = (σ(n, n' + A_z(v') w) + σ(w, A_z(v') n + (∂_v A)_z(v') w)) / 2`
-`  - (σ(n', n + A_z(v) w) + σ(w, A_z(v) n' + (∂_(v') A)_z(v) w)) / 2`.
+$`d\lambda((v, n), (v', n')) = (\sigma(n, n' + A_z(v') w) + \sigma(w, A_z(v') n + (\partial_v A)_z(v') w)) / 2`
+$`- (\sigma(n', n + A_z(v) w) + \sigma(w, A_z(v) n' + (\partial_{v'} A)_z(v) w)) / 2`.
 
-For skew-symmetric `σ` and a symplectic connection this is
-`TauCeti.extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature`. -/
+For skew-symmetric {lean}`σ` and a symplectic connection this is
+{forward}`TauCeti.extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature`. -/
 theorem extDeriv_minimalCouplingPrimitive_apply_pair (hA : DifferentiableAt ℝ A z) (v v' : E)
     (n n' : V) :
     extDeriv (minimalCouplingPrimitive σ A) (z, w) ![(v, n), (v', n')] =
@@ -182,13 +194,14 @@ theorem extDeriv_minimalCouplingPrimitive_apply_pair (hA : DifferentiableAt ℝ 
   rw [extDeriv_apply_pair_of_differentiableAt (differentiableAt_minimalCouplingPrimitive hA w),
     hfun, hfun, hder, hder]
 
-/-- **The differential of the minimal coupling primitive of a symplectic connection.** Let `σ` be
-skew-symmetric and let the connection form take values in the Lie algebra of `σ` at `z`,
-`σ(A_z(v) u, u') = -σ(u, A_z(v) u')`. Where `A` is differentiable,
+/-- *The differential of the minimal coupling primitive of a symplectic connection.* Let {lean}`σ`
+be skew-symmetric and let the connection form take values in the Lie algebra of {lean}`σ` at
+{lean}`z`, $`\sigma(A_z(v) u, u') = -\sigma(u, A_z(v) u')`. Where {lean}`A` is differentiable,
 
-`dλ((v, n), (v', n')) = σ(n + A_z(v) w, n' + A_z(v') w) + σ(w, F_z(v, v') w) / 2`,
+$`d\lambda((v, n), (v', n')) = \sigma(n + A_z(v) w, n' + A_z(v') w) + \sigma(w, F_z(v, v') w) / 2`,
 
-where `F = dA + ½[A ∧ A]` is the curvature of `d + A` (`TauCeti.connectionCurvature`). -/
+where $`F = dA + \tfrac{1}{2}[A \wedge A]` is the curvature of $`d + A`
+({name}`TauCeti.connectionCurvature`). -/
 theorem extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature
     (hσ : ∀ u u', σ u u' = -σ u' u) (hAσ : ∀ v u u', σ (A z v u) u' = -σ u (A z v u'))
     (hA : DifferentiableAt ℝ A z) (v v' : E) (n n' : V) :
@@ -204,37 +217,38 @@ theorem extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature
 
 /-! ### The minimal coupling form -/
 
-/-- The **minimal coupling form** `ω_A = π^* ω + dλ` on `E × V` of a two-form `ω` on the base and
-the connection `d + A` on the trivial bundle with fibre form `σ`, where `λ` is the minimal coupling
-primitive. -/
+/-- The *minimal coupling form* $`\omega_A = \pi^* \omega + d\lambda` on $`E \times V` of a two-form
+{lean}`ω` on the base and the connection $`d + A` on the trivial bundle with fibre form {lean}`σ`,
+where $`\lambda` is the minimal coupling primitive. -/
 def minimalCouplingForm (σ : V →L[ℝ] V →L[ℝ] ℝ) (ω : E → E [⋀^Fin 2]→L[ℝ] ℝ)
     (A : E → E →L[ℝ] V →L[ℝ] V) (p : E × V) : (E × V) [⋀^Fin 2]→L[ℝ] ℝ :=
   (ω p.1).compContinuousLinearMap (ContinuousLinearMap.fst ℝ E V) +
     extDeriv (minimalCouplingPrimitive σ A) p
 
-/-- The minimal coupling form is `π^* ω + dλ`, evaluated on vectors. -/
+/-- The minimal coupling form is $`\pi^* \omega + d\lambda`, evaluated on vectors. -/
 theorem minimalCouplingForm_apply (σ : V →L[ℝ] V →L[ℝ] ℝ) (ω : E → E [⋀^Fin 2]→L[ℝ] ℝ)
     (A : E → E →L[ℝ] V →L[ℝ] V) (p : E × V) (u : Fin 2 → E × V) :
     minimalCouplingForm σ ω A p u =
       ω p.1 (Prod.fst ∘ u) + extDeriv (minimalCouplingPrimitive σ A) p u := (rfl)
 
-/-- The minimal coupling form of a two-form that is `C^n` at `z` and a connection form that is
-`C^(n+1)` at `z` is `C^n` at every point `(z, w)` of the fibre over `z`. -/
+/-- The minimal coupling form of a two-form that is $`C^n` at {lean}`z` and a connection form that
+is $`C^{n+1}` at {lean}`z` is $`C^n` at every point $`(z, w)` of the fibre over {lean}`z`. -/
 theorem contDiffAt_minimalCouplingForm {n : WithTop ℕ∞} (hω : ContDiffAt ℝ n ω z)
     (hA : ContDiffAt ℝ (n + 1) A z) (w : V) :
     ContDiffAt ℝ n (minimalCouplingForm σ ω A) (z, w) :=
   (contDiffAt_pullback_continuousLinearMap (ContinuousLinearMap.fst ℝ E V) hω).add
     (contDiffAt_extDeriv (contDiffAt_minimalCouplingPrimitive hA w) le_rfl)
 
-/-- The minimal coupling form of a `C^n` two-form and a `C^(n+1)` connection form is `C^n`. -/
+/-- The minimal coupling form of a $`C^n` two-form and a $`C^{n+1}` connection form is $`C^n`. -/
 theorem contDiff_minimalCouplingForm {n : WithTop ℕ∞} (hω : ContDiff ℝ n ω)
     (hA : ContDiff ℝ (n + 1) A) : ContDiff ℝ n (minimalCouplingForm σ ω A) :=
   contDiff_iff_contDiffAt.2 fun p ↦
     contDiffAt_minimalCouplingForm hω.contDiffAt hA.contDiffAt p.2
 
-/-- The minimal coupling form of a two-form continuous on a set `B` of base points and a connection
-form that is `C¹` at the points of `B` is continuous on `B ×ˢ s` for every set `s` of fibre points.
-Only continuity of `ω` along `B` is needed, since `ω` enters through the pullback `π^* ω`. -/
+/-- The minimal coupling form of a two-form continuous on a set {lean}`B` of base points and a
+connection form that is $`C^1` at the points of {lean}`B` is continuous on {lean}`B ×ˢ s` for every
+set {lean}`s` of fibre points. Only continuity of {lean}`ω` along {lean}`B` is needed, since
+{lean}`ω` enters through the pullback $`\pi^* \omega`. -/
 theorem continuousOn_minimalCouplingForm {B : Set E} (hω : ContinuousOn ω B)
     (hA : ∀ z ∈ B, ContDiffAt ℝ 1 A z) (s : Set V) :
     ContinuousOn (minimalCouplingForm σ ω A) (B ×ˢ s) := by
@@ -244,8 +258,8 @@ theorem continuousOn_minimalCouplingForm {B : Set E} (hω : ContinuousOn ω B)
   · exact (contDiffAt_extDeriv (contDiffAt_minimalCouplingPrimitive (hA p.1 hp.1) p.2) (r := 0)
       (by simp)).continuousAt.continuousWithinAt
 
-/-- **The minimal coupling form on a fibre** is the fibre form:
-`ω_A((0, n), (0, n')) = σ(n, n')`, for skew-symmetric `σ`. -/
+/-- *The minimal coupling form on a fibre* is the fibre form:
+$`\omega_A((0, n), (0, n')) = \sigma(n, n')`, for skew-symmetric {lean}`σ`. -/
 theorem minimalCouplingForm_apply_inr_inr (hσ : ∀ u u', σ u u' = -σ u' u)
     (hA : DifferentiableAt ℝ A z) (n n' : V) :
     minimalCouplingForm σ ω A (z, w) ![(0, n), (0, n')] = σ n n' := by
@@ -254,8 +268,9 @@ theorem minimalCouplingForm_apply_inr_inr (hσ : ∀ u u', σ u u' = -σ u' u)
   simp only [_root_.map_zero, _root_.zero_apply, add_zero]
   linear_combination (-1 / 2 : ℝ) * hσ n' n
 
-/-- **The minimal coupling form along the zero section** is the sum of the base and fibre forms:
-`ω_A((v, n), (v', n')) = ω(v, v') + σ(n, n')` at `(z, 0)`, for skew-symmetric `σ`. -/
+/-- *The minimal coupling form along the zero section* is the sum of the base and fibre forms:
+$`\omega_A((v, n), (v', n')) = \omega(v, v') + \sigma(n, n')` at $`(z, 0)`, for skew-symmetric
+{lean}`σ`. -/
 theorem minimalCouplingForm_apply_pair_zero (hσ : ∀ u u', σ u u' = -σ u' u)
     (hA : DifferentiableAt ℝ A z) (v v' : E) (n n' : V) :
     minimalCouplingForm σ ω A (z, 0) ![(v, n), (v', n')] = ω z ![v, v'] + σ n n' := by
@@ -269,12 +284,12 @@ variable (hσ : ∀ u u', σ u u' = -σ u' u) (hAσ : ∀ v u u', σ (A z v u) u
   (hA : DifferentiableAt ℝ A z)
 include hσ hAσ hA
 
-/-- **The minimal coupling form on a pair of vectors.** For skew-symmetric `σ` and a connection
-form with values in the Lie algebra of `σ` at `z`, differentiable at `z`,
+/-- *The minimal coupling form on a pair of vectors.* For skew-symmetric {lean}`σ` and a connection
+form with values in the Lie algebra of {lean}`σ` at {lean}`z`, differentiable at {lean}`z`,
 
-`ω_A((v, n), (v', n')) = ω(v, v') + σ(n + A_z(v) w, n' + A_z(v') w) + σ(w, F_z(v, v') w) / 2`,
+$`\omega_A((v, n), (v', n')) = \omega(v, v') + \sigma(n + A_z(v) w, n' + A_z(v') w) + \sigma(w, F_z(v, v') w) / 2`,
 
-where `F` is the curvature of `d + A`. -/
+where $`F` is the curvature of $`d + A`. -/
 theorem minimalCouplingForm_apply_pair (v v' : E) (n n' : V) :
     minimalCouplingForm σ ω A (z, w) ![(v, n), (v', n')] =
       ω z ![v, v'] + σ (n + A z v w) (n' + A z v' w) +
@@ -282,28 +297,29 @@ theorem minimalCouplingForm_apply_pair (v v' : E) (n n' : V) :
   rw [minimalCouplingForm_apply, Matrix.comp_vec2,
     extDeriv_minimalCouplingPrimitive_apply_pair_eq_add_curvature hσ hAσ hA, add_assoc]
 
-/-- **Horizontal lifts are orthogonal to the fibres.** The horizontal lift `(v, -A_z(v) w)` of `v`
-at `(z, w)`, on which the covariant derivative of `w` vanishes, is `ω_A`-orthogonal to every
-vertical vector `(0, n)`. -/
+/-- *Horizontal lifts are orthogonal to the fibres.* The horizontal lift $`(v, -A_z(v) w)` of
+{lean}`v` at $`(z, w)`, on which the covariant derivative of {lean}`w` vanishes, is
+$`\omega_A`-orthogonal to every vertical vector $`(0, n)`. -/
 theorem minimalCouplingForm_apply_horizontal_inr (v : E) (n : V) :
     minimalCouplingForm σ ω A (z, w) ![(v, -(A z v w)), (0, n)] = 0 := by
   rw [minimalCouplingForm_apply_pair hσ hAσ hA]
   have h₀ : ω z ![v, 0] = 0 := (ω z).map_coord_zero 1 rfl
   simp [h₀, Ring.lie_def]
 
-/-- **The minimal coupling form on horizontal lifts** is `ω + σ(w, F w) / 2`: on the horizontal
-lifts `(v, -A_z(v) w)` and `(v', -A_z(v') w)` at `(z, w)` it takes the value
-`ω(v, v') + σ(w, F_z(v, v') w) / 2`. For a flat connection this is `ω(v, v')`. -/
+/-- *The minimal coupling form on horizontal lifts* is $`\omega + \sigma(w, F w) / 2`: on the
+horizontal lifts $`(v, -A_z(v) w)` and $`(v', -A_z(v') w)` at $`(z, w)` it takes the value
+$`\omega(v, v') + \sigma(w, F_z(v, v') w) / 2`. For a flat connection this is $`\omega(v, v')`. -/
 theorem minimalCouplingForm_apply_horizontal (v v' : E) :
     minimalCouplingForm σ ω A (z, w) ![(v, -(A z v w)), (v', -(A z v' w))] =
       ω z ![v, v'] + σ w (connectionCurvature ℝ A z v v' w) / 2 := by
   rw [minimalCouplingForm_apply_pair hσ hAσ hA]
   simp
 
-/-- **The kernel of the minimal coupling form.** Let `σ` be nondegenerate. A vector `(v, n)` at
-`(z, w)` pairs to zero with every vector under `ω_A` exactly when it is the horizontal lift of `v`,
-`n = -A_z(v) w`, and `v` pairs to zero with every vector under `ω + σ(w, F w) / 2`. So `ω_A` is
-nondegenerate at `(z, w)` exactly when `v ↦ ω(v, ·) + σ(w, F_z(v, ·) w) / 2` is injective. -/
+/-- *The kernel of the minimal coupling form.* Let {lean}`σ` be nondegenerate. A vector $`(v, n)` at
+$`(z, w)` pairs to zero with every vector under $`\omega_A` exactly when it is the horizontal lift
+of {lean}`v`, $`n = -A_z(v) w`, and {lean}`v` pairs to zero with every vector under
+$`\omega + \sigma(w, F w) / 2`. So $`\omega_A` is nondegenerate at $`(z, w)` exactly when
+$`v \mapsto \omega(v, \cdot) + \sigma(w, F_z(v, \cdot) w) / 2` is injective. -/
 theorem forall_minimalCouplingForm_apply_eq_zero_iff (hσn : ∀ u, (∀ u', σ u u' = 0) → u = 0)
     (v : E) (n : V) :
     (∀ x : E × V, minimalCouplingForm σ ω A (z, w) ![(v, n), x] = 0) ↔
@@ -326,9 +342,10 @@ theorem forall_minimalCouplingForm_apply_eq_zero_iff (hσn : ∀ u, (∀ u', σ 
 
 end Symplectic
 
-/-- **Nondegeneracy along the zero section.** For skew-symmetric and nondegenerate `σ`, the
-kernel of `ω_A` at `(z, 0)` consists of the vectors `(v, 0)` with `v` in the kernel of `ω` at `z`.
-So `ω_A` is nondegenerate along the zero section exactly where `ω` is. -/
+/-- *Nondegeneracy along the zero section.* For skew-symmetric and nondegenerate {lean}`σ`, the
+kernel of $`\omega_A` at $`(z, 0)` consists of the vectors $`(v, 0)` with {lean}`v` in the kernel of
+{lean}`ω` at {lean}`z`. So $`\omega_A` is nondegenerate along the zero section exactly where
+{lean}`ω` is. -/
 theorem forall_minimalCouplingForm_apply_zero_eq_zero_iff (hσ : ∀ u u', σ u u' = -σ u' u)
     (hσn : ∀ u, (∀ u', σ u u' = 0) → u = 0) (hA : DifferentiableAt ℝ A z) (v : E) (n : V) :
     (∀ x : E × V, minimalCouplingForm σ ω A (z, 0) ![(v, n), x] = 0) ↔
@@ -343,10 +360,10 @@ theorem forall_minimalCouplingForm_apply_zero_eq_zero_iff (hσ : ∀ u u', σ u 
   · rintro ⟨rfl, hv⟩ ⟨v', n'⟩
     simp [minimalCouplingForm_apply_pair_zero hσ hA, hv v']
 
-/-- **Nondegeneracy near the zero section.** In finite dimensions, let `σ` be skew-symmetric and
-nondegenerate, let the connection form be `C¹` at `z`, and let `ω` be continuous and nondegenerate
-at `z`. Then the minimal coupling form is nondegenerate at every point of a neighbourhood of
-`(z, 0)`. -/
+/-- *Nondegeneracy near the zero section.* In finite dimensions, let {lean}`σ` be skew-symmetric and
+nondegenerate, let the connection form be $`C^1` at {lean}`z`, and let {lean}`ω` be continuous and
+nondegenerate at {lean}`z`. Then the minimal coupling form is nondegenerate at every point of a
+neighbourhood of $`(z, 0)`. -/
 theorem eventually_eq_zero_of_forall_minimalCouplingForm_apply_eq_zero [FiniteDimensional ℝ E]
     [FiniteDimensional ℝ V] (hσ : ∀ u u', σ u u' = -σ u' u)
     (hσn : ∀ u, (∀ u', σ u u' = 0) → u = 0)
@@ -378,8 +395,9 @@ theorem eventually_eq_zero_of_forall_minimalCouplingForm_apply_eq_zero [FiniteDi
   exact (injective_iff_map_eq_zero _).1
     ((ContinuousLinearMap.nondegenerate_toBilinForm_iff_injective _).1 hp) x ((hgx p x).2 hx)
 
-/-- **The minimal coupling form is closed** where `ω` is: if `ω` is differentiable and closed at
-`z` and `A` is `C²` at `z`, then `dω_A = 0` at every point `(z, w)` of the fibre over `z`. -/
+/-- *The minimal coupling form is closed* where {lean}`ω` is: if {lean}`ω` is differentiable and
+closed at {lean}`z` and {lean}`A` is $`C^2` at {lean}`z`, then $`d\omega_A = 0` at every point
+$`(z, w)` of the fibre over {lean}`z`. -/
 theorem extDeriv_minimalCouplingForm_eq_zero (hω : DifferentiableAt ℝ ω z)
     (hdω : extDeriv ω z = 0) (hA : ContDiffAt ℝ 2 A z) :
     extDeriv (minimalCouplingForm σ ω A) (z, w) = 0 := by
@@ -402,10 +420,11 @@ section Gauge
 
 variable {O : E → V →L[ℝ] V}
 
-/-- **The gauge transformation of the minimal coupling primitive.** Let `O_z` be invertible and
-preserve `σ`, and let `O` be differentiable at `z`. The bundle map `(z, w) ↦ (z, O_z w)` pulls the
-minimal coupling primitive of the gauge transformed connection `O·A`
-(`TauCeti.gaugeAction`) back to that of `A`, at every point `(z, w)` of the fibre over `z`. -/
+/-- *The gauge transformation of the minimal coupling primitive.* Let $`O_z` be invertible and
+preserve {lean}`σ`, and let {lean}`O` be differentiable at {lean}`z`. The bundle map
+$`(z, w) \mapsto (z, O_z w)` pulls the minimal coupling primitive of the gauge transformed
+connection $`O\cdot A` ({name}`TauCeti.gaugeAction`) back to that of {lean}`A`, at every point
+$`(z, w)` of the fibre over {lean}`z`. -/
 theorem compContinuousLinearMap_minimalCouplingPrimitive_gaugeAction
     (hO : DifferentiableAt ℝ O z) (hOz : IsUnit (O z)) (hOσ : ∀ u u', σ (O z u) (O z u') = σ u u')
     (w : V) :
@@ -429,12 +448,12 @@ theorem compContinuousLinearMap_minimalCouplingPrimitive_gaugeAction
   simp only [compContinuousLinearMap_apply, minimalCouplingPrimitive_apply, Function.comp_apply, hΦ,
     hcov, hOσ]
 
-/-- **The gauge transformation of the minimal coupling form.** Let `O` be `C²` at `z`, with values
-near `z` that are invertible and preserve `σ`, and let `A` be differentiable at `z`. The bundle
-map `(z, w) ↦ (z, O_z w)` pulls the minimal coupling form of the gauge transformed connection
-`O·A` back to that of `A`, at every point `(z, w)` of the fibre over `z`. So minimal coupling forms
-of a symplectic connection read in two symplectic trivializations correspond under the change of
-trivialization. -/
+/-- *The gauge transformation of the minimal coupling form.* Let {lean}`O` be $`C^2` at {lean}`z`,
+with values near {lean}`z` that are invertible and preserve {lean}`σ`, and let {lean}`A` be
+differentiable at {lean}`z`. The bundle map $`(z, w) \mapsto (z, O_z w)` pulls the minimal coupling
+form of the gauge transformed connection $`O\cdot A` back to that of {lean}`A`, at every point
+$`(z, w)` of the fibre over {lean}`z`. So minimal coupling forms of a symplectic connection read in
+two symplectic trivializations correspond under the change of trivialization. -/
 theorem compContinuousLinearMap_minimalCouplingForm_gaugeAction [CompleteSpace V]
     (hO : ContDiffAt ℝ 2 O z) (hOu : ∀ᶠ z' in 𝓝 z, IsUnit (O z'))
     (hOσ : ∀ᶠ z' in 𝓝 z, ∀ u u', σ (O z' u) (O z' u') = σ u u') (hA : DifferentiableAt ℝ A z)

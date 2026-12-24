@@ -14,132 +14,151 @@ import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.Analysis.Fredholm.Basic
 import TauCeti.Analysis.Fredholm.LevelSet.Inclusion
 import TauCeti.LinearAlgebra.LinearIndependent.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The level set of the Delzant construction
 
-Let `i : N →+ V` be an integral lattice and let `(u, c)` be a facet presentation of a polytope
-`Δ = {y ∈ V* | c j ≤ ⟨y, u j⟩ for every j}` with `d = #ι` facets. Delzant's construction realizes
-`Δ` as the moment polytope of a symplectic reduction of `ℂ^ι`.
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice and let $`(u, c)`
+be a facet presentation of a polytope
+$`\Delta = \{y \in V^* \mid c(j) \le \langle y, u(j)\rangle \text{ for every } j\}` with
+$`d = \#\iota` facets. Delzant's construction realizes $`\Delta` as the moment polytope of a
+symplectic reduction of $`\mathbb{C}^{\iota}`.
 
-The torus `(ℝ / 2πℤ)^ι` acts on `ℂ^ι` by `z_j ↦ exp(-i θ_j) z_j`. Writing `z_j = q_j + i p_j`, this
-is the weight model of `TauCeti.weightMomentMap` with the weights `t ↦ -t_j`, so with the
-conventions `ω = Σ dq_j ∧ dp_j` and `ι_{X_H} ω = dH` the action has the moment map
+The torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acts on $`\mathbb{C}^{\iota}` by
+$`z_j \mapsto \exp(-i \theta_j) z_j`. Writing $`z_j = q_j + i p_j`, this is the weight model of
+{name}`TauCeti.weightMomentMap` with the weights $`t \mapsto -t_j`, so with the conventions
+$`\omega = \Sigma dq_j \land dp_j` and $`\iota_{X_H} \omega = dH` the action has the moment map
 
-`⟨μ(z), t⟩ = Σ_j t_j (½ |z_j|² + c_j)`
+$`\langle\mu(z), t\rangle = \Sigma_j t_j (\frac{1}{2} |z_j|^2 + c_j)`
 
-(`TauCeti.Toric.delzantMomentMap c`), normalized by the support constants `c`. The Hamiltonian
-vector field of `⟨μ, t⟩` is the generator of the rotation by the angles `-t`
-(`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`).
+({forward}`TauCeti.Toric.delzantMomentMap` $`c`), normalized by the support constants $`c`. The
+Hamiltonian vector field of $`\langle\mu, t\rangle` is the generator of the rotation by the angles
+$`-t` ({forward}`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`).
 
-The kernel torus `N_Δ` of `(ℝ / 2πℤ)^ι → V / 2π i(N)` (`TauCeti.Toric.facetTorusHom`) has Lie
-algebra `𝔫`, the kernel of `β_ℝ : ℝ^ι → V`, `t ↦ Σ_j t_j i(u_j)`. Its moment map is `μ` followed
-by restriction to `𝔫`, and its zero level is
+The kernel torus $`N_{\Delta}` of $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota} \to V / 2\pi i(N)`
+({name}`TauCeti.Toric.facetTorusHom`) has Lie algebra $`\mathfrak{n}`, the kernel of
+$`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`, $`t \mapsto \Sigma_j t_j i(u_j)`. Its moment map
+is $`\mu` followed by restriction to $`\mathfrak{n}`, and its zero level is
 
-`Z = {z | ⟨μ(z), t⟩ = 0 for every t ∈ 𝔫}`
+$`Z = \{z \mid \langle\mu(z), t\rangle = 0 \text{ for every } t \in \mathfrak{n}\}`
 
-(`TauCeti.Toric.delzantLevel i u c`, `TauCeti.Toric.mem_delzantLevel`). The symplectic toric
-manifold of `Δ` is the quotient `Z / N_Δ`. This file proves the properties of `Z` that this
-reduction needs.
+({forward}`TauCeti.Toric.delzantLevel` of $`i`, $`u`, $`c`,
+{forward}`TauCeti.Toric.mem_delzantLevel`). The symplectic toric manifold of $`\Delta` is the
+quotient $`Z / N_{\Delta}`. This file proves the properties of $`Z` that this reduction needs.
 
-* **Moment values.** A functional vanishing on `𝔫 = ker β_ℝ` factors through `β_ℝ`. So `z ∈ Z`
-  exactly when `μ(z) = β_ℝ^* y` for some `y ∈ V*`, that is `½ |z_j|² + c_j = ⟨y, u_j⟩` for all `j`
-  (`TauCeti.Toric.mem_delzantLevel_iff`). Such a `y` lies in `Δ`, the facets active at `y` are
-  the `j` with `z_j = 0` (`TauCeti.Toric.activeSet_eq_of_forall_eq`), and every `y ∈ Δ` arises
-  from a point of `Z` (`TauCeti.Toric.setOf_exists_mem_delzantLevel`).
-* **Compactness.** Since `|z_j|² = 2 (⟨y, u_j⟩ - c_j)` with `y ∈ Δ`, the level is compact when
-  `Δ` is bounded (`TauCeti.Toric.isCompact_delzantLevel`), in particular for a Delzant polytope.
-* **Freeness.** Let `z ∈ Z` with moment value `y ∈ Δ`. The facets active at `y` are those `j`
-  with `z_j = 0`. If the real normals of these facets are linearly independent, an element `t` of
-  the Lie algebra `𝔫` whose generator vanishes at `z` has `t_j = 0` wherever `z_j ≠ 0`, so
-  `Σ_j t_j i(u_j) = 0` is a linear relation among the active normals and `t = 0`: the
-  infinitesimal action of `𝔫` is free at `z` (`TauCeti.Toric.weightGenerator_neg_eq_zero_iff`).
-  Call the presentation *simple* when this holds at every point of `Δ`. A Delzant polytope is
-  simple, and so is a rational simple polytope in an integral lattice
-  (`TauCeti.Toric.IsRationalSimple.linearIndepOn_real_activeSet`). For a Delzant polytope the
-  active normals at `y` are moreover part of a lattice basis, at a vertex of `Δ`, and the same
-  argument for angles shows that `N_Δ` itself acts freely on `Z`
-  (`TauCeti.Toric.IsDelzant.weightRotation_neg_eq_self_iff`).
-* **Regularity.** In the weight model the image of the derivative of the moment map at `z` has
-  the dimension of the orbit through `z`. For a simple presentation the infinitesimal action is
-  free, so the derivative of the moment map of `N_Δ` is surjective at every point of `Z`, and `0`
-  is a regular value (`TauCeti.Toric.surjective_fderiv_delzantMomentMap_comp`).
-* **Smoothness.** Hence, when moreover the real normals span `V`, `Z` is a regular level set and
-  a smooth manifold of dimension `2d - (d - n) = d + n`, where `n = dim V`, for the
-  implicit-function atlas of `TauCeti.levelSetChartedSpace`
-  (`TauCeti.Toric.isManifold_delzantLevel`); for a Delzant polytope this is
-  `TauCeti.Toric.IsDelzant.isManifold_delzantLevel`.
-* **Labeled polytopes.** Lerman and Tolman realize a rational simple polytope with positive labels
-  `m j` on its facets by the same construction for the labeled presentation
-  `(m j • u j, m j * c j)`. Labelling changes neither the polytope nor the active facets. In an
-  integral lattice the active real labeled normals are linearly independent
-  (`TauCeti.Toric.IsRationalSimple.linearIndepOn_real_activeSet_nsmul`), and the real labeled
-  normals span `V` (`TauCeti.Toric.IsRationalSimple.surjective_linearCombination_real`,
-  `TauCeti.Toric.surjective_linearCombination_real_nsmul_iff`). So the level of a labeled
+* *Moment values.* A functional vanishing on $`\mathfrak{n} = \ker \beta_{\mathbb{R}}` factors
+  through $`\beta_{\mathbb{R}}`. So $`z \in Z` exactly when $`\mu(z) = \beta_{\mathbb{R}}^* y` for
+  some $`y \in V^*`, that is $`\frac{1}{2} |z_j|^2 + c_j = \langle y, u_j\rangle` for all $`j`
+  ({forward}`TauCeti.Toric.mem_delzantLevel_iff`). Such a $`y` lies in $`\Delta`, the facets active
+  at $`y` are the $`j` with $`z_j = 0` ({forward}`TauCeti.Toric.activeSet_eq_of_forall_eq`), and
+  every $`y \in \Delta` arises from a point of $`Z`
+  ({forward}`TauCeti.Toric.setOf_exists_mem_delzantLevel`).
+* *Compactness.* Since $`|z_j|^2 = 2 (\langle y, u_j\rangle - c_j)` with $`y \in \Delta`, the level
+  is compact when $`\Delta` is bounded ({forward}`TauCeti.Toric.isCompact_delzantLevel`), in
+  particular for a Delzant polytope.
+* *Freeness.* Let $`z \in Z` with moment value $`y \in \Delta`. The facets active at $`y` are those
+  $`j` with $`z_j = 0`. If the real normals of these facets are linearly independent, an element
+  $`t` of the Lie algebra $`\mathfrak{n}` whose generator vanishes at $`z` has $`t_j = 0` wherever
+  $`z_j \ne 0`, so $`\Sigma_j t_j i(u_j) = 0` is a linear relation among the active normals and
+  $`t = 0`: the infinitesimal action of $`\mathfrak{n}` is free at $`z`
+  ({forward}`TauCeti.Toric.weightGenerator_neg_eq_zero_iff`). Call the presentation _simple_ when
+  this holds at every point of $`\Delta`. A Delzant polytope is simple, and so is a rational simple
+  polytope in an integral lattice
+  ({name}`TauCeti.Toric.IsRationalSimple.linearIndepOn_real_activeSet`). For a Delzant polytope the
+  active normals at $`y` are moreover part of a lattice basis, at a vertex of $`\Delta`, and the
+  same argument for angles shows that $`N_{\Delta}` itself acts freely on $`Z`
+  ({forward}`TauCeti.Toric.IsDelzant.weightRotation_neg_eq_self_iff`).
+* *Regularity.* In the weight model the image of the derivative of the moment map at $`z` has the
+  dimension of the orbit through $`z`. For a simple presentation the infinitesimal action is free,
+  so the derivative of the moment map of $`N_{\Delta}` is surjective at every point of $`Z`, and
+  $`0` is a regular value ({forward}`TauCeti.Toric.surjective_fderiv_delzantMomentMap_comp`).
+* *Smoothness.* Hence, when moreover the real normals span $`V`, $`Z` is a regular level set and
+  a smooth manifold of dimension $`2d - (d - n) = d + n`, where $`n = \dim V`, for the
+  implicit-function atlas of {name}`TauCeti.levelSetChartedSpace`
+  ({forward}`TauCeti.Toric.isManifold_delzantLevel`); for a Delzant polytope this is
+  {forward}`TauCeti.Toric.IsDelzant.isManifold_delzantLevel`.
+* *Labeled polytopes.* Lerman and Tolman realize a rational simple polytope with positive labels
+  $`m(j)` on its facets by the same construction for the labeled presentation
+  $`(m(j) \cdot u(j), m(j) \cdot c(j))`. Labelling changes neither the polytope nor the active
+  facets. In an integral lattice the active real labeled normals are linearly independent
+  ({name}`TauCeti.Toric.IsRationalSimple.linearIndepOn_real_activeSet_nsmul`), and the real labeled
+  normals span $`V` ({name}`TauCeti.Toric.IsRationalSimple.surjective_linearCombination_real`,
+  {name}`TauCeti.Toric.surjective_linearCombination_real_nsmul_iff`). So the level of a labeled
   rational simple polytope is again regular
-  (`TauCeti.Toric.IsRationalSimple.surjective_fderiv_delzantMomentMap_comp_nsmul`) and, for the
-  atlas `TauCeti.Toric.delzantLevelChartedSpace`, a smooth manifold of dimension `d + n`. There
-  the kernel torus acts only locally freely: its isotropy groups are finite, and they are computed
-  in `TauCeti.Geometry.Toric.Delzant.Isotropy`.
+  ({forward}`TauCeti.Toric.IsRationalSimple.surjective_fderiv_delzantMomentMap_comp_nsmul`) and, for
+  the atlas {forward}`TauCeti.Toric.delzantLevelChartedSpace`, a smooth manifold of dimension
+  $`d + n`. There the kernel torus acts only locally freely: its isotropy groups are finite, and
+  they are computed in {module -checked}`TauCeti.Geometry.Toric.Delzant.Isotropy`.
 
 ## Main definitions
 
-* `TauCeti.Toric.delzantMomentMap c`: the moment map `Σ_j (½ |z_j|² + c_j) e_j^*` of the action of
-  `(ℝ / 2πℤ)^ι` on `ℂ^ι` by `z_j ↦ exp(-i θ_j) z_j`.
-* `TauCeti.Toric.delzantLevel i u c`: the zero level `Z` of the moment map of the kernel torus,
-  with the action `z_j ↦ exp(-i θ_j) z_j` of `(ℝ / 2πℤ)^ι` by `TauCeti.torusRotation`.
-* `TauCeti.Toric.delzantLevelCongr e`: the relabelling `z ↦ z ∘ e.symm` of coordinates, as a
-  homeomorphism between levels which correspond along `e : ι' ≃ ι`.
-* `TauCeti.Toric.delzantLevelChartedSpace`: the implicit-function atlas of the level of a simple
-  presentation whose real normals span `V`, modelled on `Fin (d + n) → ℝ`;
-  `TauCeti.Toric.IsDelzant.delzantLevelChartedSpace` is this atlas for a Delzant polytope.
+* {forward}`TauCeti.Toric.delzantMomentMap` $`c`: the moment map
+  $`\Sigma_j (\frac{1}{2} |z_j|^2 + c_j) e_j^*` of the action of
+  $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` on $`\mathbb{C}^{\iota}` by
+  $`z_j \mapsto \exp(-i \theta_j) z_j`.
+* {forward}`TauCeti.Toric.delzantLevel` of $`i`, $`u`, $`c`: the zero level $`Z` of the moment map
+  of the kernel torus, with the action $`z_j \mapsto \exp(-i \theta_j) z_j` of
+  $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` by {name}`TauCeti.torusRotation`.
+* {forward}`TauCeti.Toric.delzantLevelCongr` $`e`: the relabelling $`z \mapsto z \circ e^{-1}` of
+  coordinates, as a homeomorphism between levels which correspond along $`e : \iota' \simeq \iota`.
+* {forward}`TauCeti.Toric.delzantLevelChartedSpace`: the implicit-function atlas of the level of a
+  simple presentation whose real normals span $`V`, modelled on {forward_lean}`Fin (d + n) → ℝ`;
+  {forward}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace` is this atlas for a Delzant polytope.
 
 ## Main results
 
-* `TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`: `μ` is a moment map for the action.
-* `TauCeti.Toric.hasFDerivAt_delzantMomentMap`, `TauCeti.Toric.contDiff_delzantMomentMap`: the
-  derivative of `μ`, and its smoothness.
-* `TauCeti.Toric.mem_delzantLevel_iff`: `z ∈ Z` exactly when `μ(z) = β_ℝ^* y` for some `y ∈ V*`.
-* `TauCeti.Toric.setOf_exists_mem_delzantLevel`: these values `y` form the polytope `Δ`.
-* `TauCeti.Toric.mem_delzantLevel_iff_of_ker_eq_span_singleton`: when the relations between the
-  real normals are the multiples of a single `W`, as for a simplex, `Z` is the weighted sphere
-  `∑ j, W j |z_j|² = -2 ∑ j, W j c j`.
-* `TauCeti.Toric.isCompact_delzantLevel`: `Z` is compact when `Δ` is bounded.
-* `TauCeti.Toric.weightReindex_mem_delzantLevel_iff`, `TauCeti.Toric.delzantLevel_add`,
-  `TauCeti.Toric.delzantLevel_comp_left`: relabelling the facets relabels the coordinates of `Z`,
-  while translating `Δ` or changing the lattice compatibly does not change `Z`.
-* `TauCeti.Toric.weightGenerator_neg_eq_zero_iff`: for a simple presentation, the infinitesimal
-  action of the kernel torus is free on `Z`.
-* `TauCeti.Toric.surjective_fderiv_delzantMomentMap_comp`: for a simple presentation, `0` is a
-  regular value of the moment map of the kernel torus.
-* `TauCeti.Toric.index_fderiv_delzantMomentMap_comp`: when the real normals span `V`, the
-  derivative of the moment map of the kernel torus has index `d + n`.
-* `TauCeti.Toric.isManifold_delzantLevel`: for a simple presentation whose real normals span `V`,
-  `Z` is a smooth manifold of dimension `d + n`.
-* `TauCeti.Toric.contMDiff_coe_delzantLevel`, `TauCeti.Toric.injective_mfderiv_coe_delzantLevel`,
-  `TauCeti.Toric.range_mfderiv_coe_delzantLevel`: the inclusion of `Z` into `ℂ^ι` is a smooth
-  immersion, and its tangent image at `x` is the kernel of the derivative of the moment map of the
-  kernel torus.
-* `TauCeti.Toric.contMDiff_codRestrict_delzantLevel`: a smooth map into `ℂ^ι` with values in `Z`
-  is smooth into `Z`.
-* `TauCeti.Toric.IsDelzant.weightRotation_neg_eq_self_iff`: for a Delzant polytope, the kernel
-  torus acts freely on `Z`.
-* `TauCeti.Toric.IsDelzant.isManifold_delzantLevel`, together with
-  `TauCeti.Toric.IsDelzant.contMDiff_coe_delzantLevel`,
-  `TauCeti.Toric.IsDelzant.injective_mfderiv_coe_delzantLevel`,
-  `TauCeti.Toric.IsDelzant.range_mfderiv_coe_delzantLevel` and
-  `TauCeti.Toric.IsDelzant.contMDiff_codRestrict_delzantLevel`: the same statements for the atlas
-  of the level of a Delzant polytope.
-* `TauCeti.Toric.IsRationalSimple.surjective_fderiv_delzantMomentMap_comp_nsmul`: the level of a
-  labeled rational simple polytope is regular.
+* {forward}`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`: $`\mu` is a moment map for the
+  action.
+* {forward}`TauCeti.Toric.hasFDerivAt_delzantMomentMap`,
+  {forward}`TauCeti.Toric.contDiff_delzantMomentMap`: the derivative of $`\mu`, and its smoothness.
+* {forward}`TauCeti.Toric.mem_delzantLevel_iff`: $`z \in Z` exactly when
+  $`\mu(z) = \beta_{\mathbb{R}}^* y` for some $`y \in V^*`.
+* {forward}`TauCeti.Toric.setOf_exists_mem_delzantLevel`: these values $`y` form the polytope
+  $`\Delta`.
+* {forward}`TauCeti.Toric.mem_delzantLevel_iff_of_ker_eq_span_singleton`: when the relations between
+  the real normals are the multiples of a single $`W`, as for a simplex, $`Z` is the weighted sphere
+  $`\sum_j W(j) |z_j|^2 = -2 \sum_j W(j) c(j)`.
+* {forward}`TauCeti.Toric.isCompact_delzantLevel`: $`Z` is compact when $`\Delta` is bounded.
+* {forward}`TauCeti.Toric.weightReindex_mem_delzantLevel_iff`,
+  {forward}`TauCeti.Toric.delzantLevel_add`, {forward}`TauCeti.Toric.delzantLevel_comp_left`:
+  relabelling the facets relabels the coordinates of $`Z`, while translating $`\Delta` or changing
+  the lattice compatibly does not change $`Z`.
+* {forward}`TauCeti.Toric.weightGenerator_neg_eq_zero_iff`: for a simple presentation, the
+  infinitesimal action of the kernel torus is free on $`Z`.
+* {forward}`TauCeti.Toric.surjective_fderiv_delzantMomentMap_comp`: for a simple presentation, $`0`
+  is a regular value of the moment map of the kernel torus.
+* {forward}`TauCeti.Toric.index_fderiv_delzantMomentMap_comp`: when the real normals span $`V`, the
+  derivative of the moment map of the kernel torus has index $`d + n`.
+* {forward}`TauCeti.Toric.isManifold_delzantLevel`: for a simple presentation whose real normals
+  span $`V`, $`Z` is a smooth manifold of dimension $`d + n`.
+* {forward}`TauCeti.Toric.contMDiff_coe_delzantLevel`,
+  {forward}`TauCeti.Toric.injective_mfderiv_coe_delzantLevel`,
+  {forward}`TauCeti.Toric.range_mfderiv_coe_delzantLevel`: the inclusion of $`Z` into
+  $`\mathbb{C}^{\iota}` is a smooth immersion, and its tangent image at $`x` is the kernel of the
+  derivative of the moment map of the kernel torus.
+* {forward}`TauCeti.Toric.contMDiff_codRestrict_delzantLevel`: a smooth map into
+  $`\mathbb{C}^{\iota}` with values in $`Z` is smooth into $`Z`.
+* {forward}`TauCeti.Toric.IsDelzant.weightRotation_neg_eq_self_iff`: for a Delzant polytope, the
+  kernel torus acts freely on $`Z`.
+* {forward}`TauCeti.Toric.IsDelzant.isManifold_delzantLevel`, together with
+  {forward}`TauCeti.Toric.IsDelzant.contMDiff_coe_delzantLevel`,
+  {forward}`TauCeti.Toric.IsDelzant.injective_mfderiv_coe_delzantLevel`,
+  {forward}`TauCeti.Toric.IsDelzant.range_mfderiv_coe_delzantLevel` and
+  {forward}`TauCeti.Toric.IsDelzant.contMDiff_codRestrict_delzantLevel`: the same statements for the
+  atlas of the level of a Delzant polytope.
+* {forward}`TauCeti.Toric.IsRationalSimple.surjective_fderiv_delzantMomentMap_comp_nsmul`: the level
+  of a labeled rational simple polytope is regular.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 29.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, arXiv:dg-ga/9511008.
@@ -160,10 +179,11 @@ variable {ι N V : Type*} [Fintype ι] [AddCommGroup N] [NormedAddCommGroup V] [
 /-! ### The moment map of the facet torus -/
 
 variable (c) in
-/-- The moment map `⟨μ(z), t⟩ = Σ_j t_j (½ |z_j|² + c_j)` of the action of the torus
-`(ℝ / 2πℤ)^ι` on `ℂ^ι` by `z_j ↦ exp(-i θ_j) z_j`, normalized by the support constants `c`. In the
-real coordinates `z_j = q_j + i p_j` it is the weight-model moment map for the weights `t ↦ -t_j`
-plus the constant `Σ_j c_j e_j^*`. -/
+/-- The moment map $`\langle\mu(z), t\rangle = \Sigma_j t_j (\frac{1}{2} |z_j|^2 + c_j)` of the
+action of the torus $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` on $`\mathbb{C}^{\iota}` by
+$`z_j \mapsto \exp(-i \theta_j) z_j`, normalized by the support constants {lean}`c`. In the real
+coordinates $`z_j = q_j + i p_j` it is the weight-model moment map for the weights $`t \mapsto -t_j`
+plus the constant $`\Sigma_j c_j e_j^*`. -/
 def delzantMomentMap (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) : StrongDual ℝ (ι → ℝ) :=
   weightMomentMap (fun j ↦ -ContinuousLinearMap.proj j) x + ∑ j, c j • ContinuousLinearMap.proj j
 
@@ -176,7 +196,8 @@ theorem delzantMomentMap_apply (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ 
   exact Finset.sum_congr rfl fun j _ ↦ by ring
 
 variable (c) in
-/-- The derivative of the moment map at `x`: `d⟨μ, t⟩ = Σ_j t_j (q_j dq_j + p_j dp_j)`. -/
+/-- The derivative of the moment map at {lean}`x`:
+$`d\langle\mu, t\rangle = \Sigma_j t_j (q_j \, dq_j + p_j \, dp_j)`. -/
 theorem hasFDerivAt_delzantMomentMap (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     HasFDerivAt (delzantMomentMap c)
       (∑ j, ContinuousLinearMap.smulRight
@@ -229,8 +250,8 @@ theorem delzantMomentMap_torusRotation (θ : ι → AddCircle (2 * π))
   ext t
   simp only [delzantMomentMap_apply, torusRotation_apply_normSq]
 
-/-- **The moment map equation.** The Hamiltonian vector field of the component `⟨μ, t⟩` is the
-generator of the rotation `z_j ↦ exp(-i t_j) z_j`. -/
+/-- *The moment map equation.* The Hamiltonian vector field of the component $`\langle\mu, t\rangle`
+is the generator of the rotation $`z_j \mapsto \exp(-i t_j) z_j`. -/
 theorem hamiltonianVectorField_delzantMomentMap (t : ι → ℝ)
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
     stdSymplecticForm.hamiltonianVectorField (fun y ↦ delzantMomentMap c y t) x =
@@ -246,9 +267,10 @@ theorem hamiltonianVectorField_delzantMomentMap (t : ι → ℝ)
 /-! ### The level set -/
 
 variable (i u c) in
-/-- The zero level `Z` of the moment map `z ↦ μ(z)|_𝔫` of the kernel torus `N_Δ`, whose Lie
-algebra is `𝔫 = ker β_ℝ`, where `β_ℝ t = Σ_j t_j i(u_j)`: the points at which `⟨μ, t⟩` vanishes for
-every `t ∈ 𝔫` (`TauCeti.Toric.mem_delzantLevel`). -/
+/-- The zero level $`Z` of the moment map $`z \mapsto \mu(z)|_{\mathfrak{n}}` of the kernel torus
+$`N_{\Delta}`, whose Lie algebra is $`\mathfrak{n} = \ker \beta_{\mathbb{R}}`, where
+$`\beta_{\mathbb{R}} t = \Sigma_j t_j i(u_j)`: the points at which $`\langle\mu, t\rangle` vanishes
+for every $`t \in \mathfrak{n}` ({forward}`TauCeti.Toric.mem_delzantLevel`). -/
 def delzantLevel : Set (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :=
   {x | (delzantMomentMap c x).comp
     (LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))).subtypeL = 0}
@@ -259,9 +281,9 @@ theorem mem_delzantLevel {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι} :
   ⟨fun h t ht ↦ by simpa using DFunLike.congr_fun h ⟨t, ht⟩,
     fun h ↦ ContinuousLinearMap.ext fun t ↦ h t t.property⟩
 
-/-- **The level of a simplex is a weighted sphere.** If the relations between the real normals are
-the multiples of `W`, a point `z = q + i p` of `ℂ^ι` lies on the zero level of the moment map of the
-kernel torus exactly when `∑ j, W j |z_j|² = -2 ∑ j, W j c j`. -/
+/-- *The level of a simplex is a weighted sphere.* If the relations between the real normals are the
+multiples of {lean}`W`, a point $`z = q + i p` of $`\mathbb{C}^{\iota}` lies on the zero level of
+the moment map of the kernel torus exactly when $`\sum_j W(j) |z_j|^2 = -2 \sum_j W(j) c(j)`. -/
 theorem mem_delzantLevel_iff_of_ker_eq_span_singleton {W : ι → ℕ}
     (hW : LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j)) =
       ℝ ∙ fun j ↦ (W j : ℝ))
@@ -295,7 +317,8 @@ theorem torusRotation_mem_delzantLevel_iff (θ : ι → AddCircle (2 * π))
     torusRotation θ x ∈ delzantLevel i u c ↔ x ∈ delzantLevel i u c := by
   simp [mem_delzantLevel]
 
-/-- The action `z_j ↦ exp(-i θ_j) z_j` of the torus `(ℝ / 2πℤ)^ι` on the level `Z`. -/
+/-- The action $`z_j \mapsto \exp(-i \theta_j) z_j` of the torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` on the level $`Z`. -/
 instance : AddAction (ι → AddCircle (2 * π)) (delzantLevel i u c) where
   -- The underlying point of `θ +ᵥ x` is `torusRotation θ x` by definition, so the action laws
   -- are those of `torusRotation` evaluated at `x`.
@@ -313,7 +336,7 @@ instance : ContinuousVAdd (ι → AddCircle (2 * π)) (delzantLevel i u c) :=
   ⟨continuous_induced_rng.2 (continuous_torusRotation.comp
     (continuous_fst.prodMk (continuous_subtypeVal.comp continuous_snd)))⟩
 
-/-- A point at which `μ = β_ℝ^* y` for some `y ∈ V*` lies on the level. -/
+/-- A point at which $`\mu = \beta_{\mathbb{R}}^* y` for some $`y \in V^*` lies on the level. -/
 theorem mem_delzantLevel_of_forall_eq {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     {y : StrongDual ℝ V} (hy : ∀ j, (x.1 j ^ 2 + x.2 j ^ 2) / 2 + c j = y (i (u j))) :
     x ∈ delzantLevel i u c := by
@@ -321,8 +344,9 @@ theorem mem_delzantLevel_of_forall_eq {x : EuclideanSpace ℝ ι × EuclideanSpa
   rw [LinearMap.mem_ker, Fintype.linearCombination_apply] at ht
   simpa [hy, map_sum, map_smul, smul_eq_mul] using congrArg y ht
 
-/-- **Points of the level.** A point `x` lies on the level exactly when `μ(x) = β_ℝ^* y` for some
-`y ∈ V*`, that is `½ |z_j|² + c_j = ⟨y, u_j⟩` for every facet `j`. -/
+/-- *Points of the level.* A point {lean}`x` lies on the level exactly when
+$`\mu(x) = \beta_{\mathbb{R}}^* y` for some $`y \in V^*`, that is
+$`\frac{1}{2} |z_j|^2 + c_j = \langle y, u_j\rangle` for every facet $`j`. -/
 theorem mem_delzantLevel_iff [FiniteDimensional ℝ V]
     {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι} :
     x ∈ delzantLevel i u c ↔
@@ -344,7 +368,7 @@ theorem mem_delzantLevel_iff [FiniteDimensional ℝ V]
 
 omit [Fintype ι] in
 variable (c) in
-/-- If `μ(x) = β_ℝ^* y`, then `y` lies in the polytope `Δ`. -/
+/-- If $`\mu(x) = \beta_{\mathbb{R}}^* y`, then {lean}`y` lies in the polytope $`\Delta`. -/
 theorem mem_facetPolyhedron_of_forall_eq {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     {y : StrongDual ℝ V} (hy : ∀ j, (x.1 j ^ 2 + x.2 j ^ 2) / 2 + c j = y (i (u j))) :
     y ∈ facetPolyhedron i u c :=
@@ -353,7 +377,8 @@ theorem mem_facetPolyhedron_of_forall_eq {x : EuclideanSpace ℝ ι × Euclidean
     linarith [sq_nonneg (x.1 j), sq_nonneg (x.2 j)]
 
 omit [Fintype ι] in
-/-- If `μ(x) = β_ℝ^* y`, the facets active at `y` are those `j` with `z_j = q_j + i p_j = 0`. -/
+/-- If $`\mu(x) = \beta_{\mathbb{R}}^* y`, the facets active at {lean}`y` are those $`j` with
+$`z_j = q_j + i p_j = 0`. -/
 theorem activeSet_eq_of_forall_eq {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     {y : StrongDual ℝ V} (hy : ∀ j, (x.1 j ^ 2 + x.2 j ^ 2) / 2 + c j = y (i (u j))) :
     activeSet (facetPairing i u) c y = {j | x.1 j = 0 ∧ x.2 j = 0} := by
@@ -368,8 +393,8 @@ theorem activeSet_eq_of_forall_eq {x : EuclideanSpace ℝ ι × EuclideanSpace �
     simp [h1, h2]
 
 variable (i u c) in
-/-- **The moment image of the level.** The values `y ∈ V*` with `μ(x) = β_ℝ^* y` for some point
-`x` of the level form exactly the polytope `Δ`. -/
+/-- *The moment image of the level.* The values $`y \in V^*` with $`\mu(x) = \beta_{\mathbb{R}}^* y`
+for some point $`x` of the level form exactly the polytope $`\Delta`. -/
 theorem setOf_exists_mem_delzantLevel :
     {y : StrongDual ℝ V | ∃ x ∈ delzantLevel i u c,
       ∀ j, (x.1 j ^ 2 + x.2 j ^ 2) / 2 + c j = y (i (u j))} = facetPolyhedron i u c := by
@@ -384,7 +409,7 @@ theorem setOf_exists_mem_delzantLevel :
     ring
   exact ⟨x, mem_delzantLevel_of_forall_eq hx, hx⟩
 
-/-- **Compactness of the level.** The level set is compact when the polytope `Δ` is bounded, in
+/-- *Compactness of the level.* The level set is compact when the polytope $`\Delta` is bounded, in
 particular for a Delzant polytope. -/
 theorem isCompact_delzantLevel [FiniteDimensional ℝ V]
     (hb : Bornology.IsBounded (facetPolyhedron i u c)) : IsCompact (delzantLevel i u c) := by
@@ -417,8 +442,9 @@ theorem isCompact_delzantLevel [FiniteDimensional ℝ V]
   rw [mem_closedBall_zero_iff, Prod.norm_def]
   exact max_le (hnorm x hx _ (mem_insert _ _)) (hnorm x hx _ (mem_insert_of_mem _ rfl))
 
-/-- The derivative of the moment map `z ↦ μ(z)|_𝔫` of the kernel torus has index `d + n`, where
-`d` is the number of facets and `n = dim V`, as soon as the real normals span `V`. -/
+/-- The derivative of the moment map $`z \mapsto \mu(z)|_{\mathfrak{n}}` of the kernel torus has
+index $`d + n`, where $`d` is the number of facets and $`n = \dim V`, as soon as the real normals
+span {lean}`V`. -/
 theorem index_fderiv_delzantMomentMap_comp
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
     (x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :
@@ -440,9 +466,9 @@ section Presentation
 variable {ι' N' V' : Type*} [Fintype ι'] [AddCommGroup N'] [NormedAddCommGroup V']
   [NormedSpace ℝ V'] {i' : N' →+ V'}
 
-/-- **Relabelling the facets.** Listing the facets along a bijection `e : ι' ≃ ι` relabels the
-coordinates of the level: `z ∈ ℂ^ι'` lies on the level of `(u ∘ e, c ∘ e)` exactly when
-`z ∘ e.symm` lies on the level of `(u, c)`. -/
+/-- *Relabelling the facets.* Listing the facets along a bijection $`e : \iota' \simeq \iota`
+relabels the coordinates of the level: $`z \in \mathbb{C}^{\iota'}` lies on the level of
+$`(u \circ e, c \circ e)` exactly when $`z \circ e^{-1}` lies on the level of $`(u, c)`. -/
 theorem weightReindex_mem_delzantLevel_iff (e : ι' ≃ ι)
     {x : EuclideanSpace ℝ ι' × EuclideanSpace ℝ ι'} :
     weightReindex e x ∈ delzantLevel i u c ↔ x ∈ delzantLevel i (u ∘ e) (c ∘ e) := by
@@ -454,9 +480,9 @@ theorem weightReindex_mem_delzantLevel_iff (e : ι' ≃ ι)
     · refine Eq.congr_left (Fintype.sum_equiv e.symm _ _ fun j ↦ ?_)
       simp
 
-/-- **Translating the polytope.** Adding `⟨y, u_j⟩` to the support constants does not change the
-level, since it changes the moment map by `β_ℝ^* y`, which vanishes on the Lie algebra `ker β_ℝ`
-of the kernel torus. -/
+/-- *Translating the polytope.* Adding $`\langle y, u_j\rangle` to the support constants does not
+change the level, since it changes the moment map by $`\beta_{\mathbb{R}}^* y`, which vanishes on
+the Lie algebra $`\ker \beta_{\mathbb{R}}` of the kernel torus. -/
 theorem delzantLevel_add (y : StrongDual ℝ V) :
     delzantLevel i u (fun j ↦ c j + y (i (u j))) = delzantLevel i u c := by
   ext x
@@ -466,9 +492,9 @@ theorem delzantLevel_add (y : StrongDual ℝ V) :
   have hy : ∑ j, t j * y (i (u j)) = 0 := by simpa [map_sum, smul_eq_mul] using congrArg y ht
   simp only [delzantMomentMap_apply, ← add_assoc, mul_add, Finset.sum_add_distrib, hy, add_zero]
 
-/-- **Changing the lattice.** For a map of lattices `f` and an injective linear map `g` with
-`g ∘ i = i' ∘ f`, the mapped normals `f ∘ u` have the same level as `u`, since `β_ℝ` and its
-composite with `g` have the same kernel. -/
+/-- *Changing the lattice.* For a map of lattices {lean}`f` and an injective linear map {lean}`g`
+with $`g \circ i = i' \circ f`, the mapped normals $`f \circ u` have the same level as {lean}`u`,
+since $`\beta_{\mathbb{R}}` and its composite with {lean}`g` have the same kernel. -/
 theorem delzantLevel_comp_left {f : N → N'} {g : V →ₗ[ℝ] V'} (hg : Function.Injective g)
     (hfg : ∀ n, g (i n) = i' (f n)) :
     delzantLevel i' (fun j ↦ f (u j)) c = delzantLevel i u c := by
@@ -485,8 +511,8 @@ section Congr
 variable (e : ι' ≃ ι) {u' : ι' → N'} {c' : ι' → ℝ}
   (hZ : ∀ x, weightReindex e x ∈ delzantLevel i u c ↔ x ∈ delzantLevel i' u' c')
 
-/-- The relabelling `z ↦ z ∘ e.symm` of coordinates along `e`, as a homeomorphism between the
-levels of two presentations whose levels correspond along it. -/
+/-- The relabelling $`z \mapsto z \circ e^{-1}` of coordinates along {lean}`e`, as a homeomorphism
+between the levels of two presentations whose levels correspond along it. -/
 def delzantLevelCongr : delzantLevel i' u' c' ≃ₜ delzantLevel i u c :=
   (weightReindex e).toHomeomorph.subtype fun x ↦ (hZ x).symm
 
@@ -503,7 +529,7 @@ theorem coe_delzantLevelCongr_symm (x : delzantLevel i u c) :
   rfl
 
 /-- The relabelling of coordinates intertwines the torus actions on the levels, relabelling the
-angles along `e`. -/
+angles along {lean}`e`. -/
 @[simp]
 theorem delzantLevelCongr_vadd (θ : ι' → AddCircle (2 * π)) (x : delzantLevel i' u' c') :
     delzantLevelCongr e hZ (θ +ᵥ x) = (θ ∘ e.symm) +ᵥ delzantLevelCongr e hZ x :=
@@ -529,10 +555,11 @@ section Simple
 
 variable [FiniteDimensional ℝ V]
 
-/-- **The infinitesimal action of the kernel torus is free on the level of a simple
-presentation.** Suppose that at every point of `Δ` the real normals `i (u j)` of the active facets
-are linearly independent. For `t` in the Lie algebra `𝔫 = ker β_ℝ` of the kernel torus, the
-generator of `z_j ↦ exp(-i t_j) z_j` vanishes at a point of the level exactly when `t = 0`. -/
+/-- *The infinitesimal action of the kernel torus is free on the level of a simple presentation.*
+Suppose that at every point of $`\Delta` the real normals $`i(u(j))` of the active facets are
+linearly independent. For {lean}`t` in the Lie algebra $`\mathfrak{n} = \ker \beta_{\mathbb{R}}` of
+the kernel torus, the generator of $`z_j \mapsto \exp(-i t_j) z_j` vanishes at a point of the level
+exactly when $`t = 0`. -/
 theorem weightGenerator_neg_eq_zero_iff
     (hΔ : ∀ y ∈ facetPolyhedron i u c,
       LinearIndepOn ℝ (fun j ↦ i (u j)) (activeSet (facetPairing i u) c y))
@@ -549,10 +576,10 @@ theorem weightGenerator_neg_eq_zero_iff
   rw [activeSet_eq_of_forall_eq hy, mem_ofPred_eq, not_and_or] at hj
   simpa using h j hj
 
-/-- **Regularity of the level of a simple presentation.** If at every point of `Δ` the real
-normals `i (u j)` of the active facets are linearly independent, then at every point of the level
-the derivative of the moment map `z ↦ μ(z)|_𝔫` of the kernel torus is surjective, so `0` is a
-regular value. -/
+/-- *Regularity of the level of a simple presentation.* If at every point of $`\Delta` the real
+normals $`i(u(j))` of the active facets are linearly independent, then at every point of the level
+the derivative of the moment map $`z \mapsto \mu(z)|_{\mathfrak{n}}` of the kernel torus is
+surjective, so $`0` is a regular value. -/
 theorem surjective_fderiv_delzantMomentMap_comp
     (hΔ : ∀ y ∈ facetPolyhedron i u c,
       LinearIndepOn ℝ (fun j ↦ i (u j)) (activeSet (facetPairing i u) c y))
@@ -590,9 +617,10 @@ variable (hΔ : ∀ y ∈ facetPolyhedron i u c,
     LinearIndepOn ℝ (fun j ↦ i (u j)) (activeSet (facetPairing i u) c y))
   (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
 
-/-- The atlas of the level `Z` of a simple presentation whose real normals span `V`, by the
+/-- The atlas of the level $`Z` of a simple presentation whose real normals span {lean}`V`, by the
 implicit-function charts of the regular level set of the moment map of the kernel torus. It is
-modelled on `Fin (d + n) → ℝ`, where `d` is the number of facets and `n = dim V`. -/
+modelled on {forward_lean}`Fin (d + n) → ℝ`, where $`d` is the number of facets and $`n = \dim V`.
+-/
 @[instance_reducible]
 def delzantLevelChartedSpace :
     ChartedSpace (Fin (Fintype.card ι + finrank ℝ V) → ℝ) (delzantLevel i u c) :=
@@ -605,17 +633,17 @@ def delzantLevelChartedSpace :
     (fun _ hx ↦ surjective_fderiv_delzantMomentMap_comp hΔ hx)
     (fun _ _ ↦ index_fderiv_delzantMomentMap_comp hβ _)
 
-/-- **The level of a simple presentation is a smooth manifold** of dimension `d + n` when the real
-normals span `V`, indeed a `C^m` manifold for every `m`, including the analytic case `m = ω`, for
-the atlas `TauCeti.Toric.delzantLevelChartedSpace`. -/
+/-- *The level of a simple presentation is a smooth manifold* of dimension $`d + n` when the real
+normals span {lean}`V`, indeed a $`C^m` manifold for every {lean}`m`, including the analytic case
+$`m = \omega`, for the atlas {name}`TauCeti.Toric.delzantLevelChartedSpace`. -/
 theorem isManifold_delzantLevel (m : WithTop ℕ∞) :
     letI := delzantLevelChartedSpace hΔ hβ
     IsManifold 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ) m (delzantLevel i u c) :=
   isManifold_levelSet _ _ _ _ fun _ _ ↦
     ((contDiff_delzantMomentMap c).clm_comp contDiff_const).contDiffAt
 
-/-- The inclusion of the level `Z` into `ℂ^ι` is smooth for the atlas
-`TauCeti.Toric.delzantLevelChartedSpace`. -/
+/-- The inclusion of the level $`Z` into $`\mathbb{C}^{\iota}` is smooth for the atlas
+{name}`TauCeti.Toric.delzantLevelChartedSpace`. -/
 theorem contMDiff_coe_delzantLevel {m : WithTop ℕ∞} :
     letI := delzantLevelChartedSpace hΔ hβ
     ContMDiff 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ)
@@ -624,8 +652,8 @@ theorem contMDiff_coe_delzantLevel {m : WithTop ℕ∞} :
   contMDiff_coe_levelSet _ _ _ _ fun _ _ ↦
     ((contDiff_delzantMomentMap c).clm_comp contDiff_const).contDiffAt
 
-/-- The inclusion of the level `Z` into `ℂ^ι` is an immersion, for the atlas
-`TauCeti.Toric.delzantLevelChartedSpace`. -/
+/-- The inclusion of the level $`Z` into $`\mathbb{C}^{\iota}` is an immersion, for the atlas
+{name}`TauCeti.Toric.delzantLevelChartedSpace`. -/
 theorem injective_mfderiv_coe_delzantLevel (x : delzantLevel i u c) :
     letI := delzantLevelChartedSpace hΔ hβ
     Function.Injective (mfderiv 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ)
@@ -633,9 +661,9 @@ theorem injective_mfderiv_coe_delzantLevel (x : delzantLevel i u c) :
       ((↑) : delzantLevel i u c → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) x) :=
   injective_mfderiv_coe_levelSet _ _ _ _ x
 
-/-- **The tangent space of the level.** The differential at `x` of the inclusion of the level `Z`
-into `ℂ^ι` has range the kernel of the derivative at `x` of the moment map `z ↦ μ(z)|_𝔫` of the
-kernel torus. -/
+/-- *The tangent space of the level.* The differential at {lean}`x` of the inclusion of the level
+$`Z` into $`\mathbb{C}^{\iota}` has range the kernel of the derivative at {lean}`x` of the moment
+map $`z \mapsto \mu(z)|_{\mathfrak{n}}` of the kernel torus. -/
 theorem range_mfderiv_coe_delzantLevel (x : delzantLevel i u c) :
     letI := delzantLevelChartedSpace hΔ hβ
     LinearMap.range (mfderiv 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ)
@@ -645,8 +673,8 @@ theorem range_mfderiv_coe_delzantLevel (x : delzantLevel i u c) :
         (LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))).subtypeL) x).toLinearMap :=
   range_mfderiv_coe_levelSet _ _ _ _ x
 
-/-- **Maps into the level.** A `C^m` map into `ℂ^ι` with values in the level `Z` is a `C^m` map
-into `Z`, for the atlas `TauCeti.Toric.delzantLevelChartedSpace`. -/
+/-- *Maps into the level.* A $`C^m` map into $`\mathbb{C}^{\iota}` with values in the level $`Z` is
+a $`C^m` map into $`Z`, for the atlas {name}`TauCeti.Toric.delzantLevelChartedSpace`. -/
 theorem contMDiff_codRestrict_delzantLevel {E' H M : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H] {I : ModelWithCorners ℝ E' H} [TopologicalSpace M]
     [ChartedSpace H M] {m : WithTop ℕ∞} {g : M → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
@@ -673,8 +701,8 @@ namespace IsDelzant
 variable [FiniteDimensional ℝ V] (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
 include hΔ
 
-/-- At a point `x` of the level there is a smooth vertex `v` of `Δ` such that `z_j ≠ 0` for every
-facet `j` that is not active at `v`. -/
+/-- At a point {lean}`x` of the level there is a smooth vertex $`v` of $`\Delta` such that
+$`z_j \ne 0` for every facet $`j` that is not active at $`v`. -/
 private theorem exists_isSmoothVertex_of_mem_delzantLevel
     {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι} (hx : x ∈ delzantLevel i u c) :
     ∃ v, IsSmoothVertex i u c v ∧
@@ -688,9 +716,9 @@ private theorem exists_isSmoothVertex_of_mem_delzantLevel
   exact hj'
 
 include hi in
-/-- **The kernel torus acts freely on the level.** Let `t` be a lift of an element of the kernel
-torus `N_Δ ⊆ (ℝ / 2πℤ)^ι`. The rotation `z_j ↦ exp(-i t_j) z_j` fixes a point of the level exactly
-when the element is trivial. -/
+/-- *The kernel torus acts freely on the level.* Let {lean}`t` be a lift of an element of the kernel
+torus $`N_{\Delta} \subseteq (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`. The rotation
+$`z_j \mapsto \exp(-i t_j) z_j` fixes a point of the level exactly when the element is trivial. -/
 theorem weightRotation_neg_eq_self_iff {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     (hx : x ∈ delzantLevel i u c) {t : ι → ℝ}
     (ht : (fun j ↦ (t j : AddCircle (2 * π))) ∈ (facetTorusHom i u (2 * π)).ker) :
@@ -704,9 +732,9 @@ theorem weightRotation_neg_eq_self_iff {x : EuclideanSpace ℝ ι × EuclideanSp
   · exact fun h j _ ↦ congrFun h j
 
 include hi in
-/-- **The infinitesimal action of the kernel torus is free on the level.** For `t` in the Lie
-algebra `𝔫 = ker β_ℝ` of the kernel torus, the generator of `z_j ↦ exp(-i t_j) z_j` vanishes at
-a point of the level exactly when `t = 0`. -/
+/-- *The infinitesimal action of the kernel torus is free on the level.* For {lean}`t` in the Lie
+algebra $`\mathfrak{n} = \ker \beta_{\mathbb{R}}` of the kernel torus, the generator of
+$`z_j \mapsto \exp(-i t_j) z_j` vanishes at a point of the level exactly when $`t = 0`. -/
 theorem weightGenerator_neg_eq_zero_iff {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     (hx : x ∈ delzantLevel i u c) {t : ι → ℝ}
     (ht : t ∈ LinearMap.ker (Fintype.linearCombination ℝ fun j ↦ i (u j))) :
@@ -715,9 +743,9 @@ theorem weightGenerator_neg_eq_zero_iff {x : EuclideanSpace ℝ ι × EuclideanS
     (fun _ ↦ hΔ.isRationalSimple.linearIndepOn_real_activeSet hi) hx ht
 
 include hi in
-/-- The atlas of the level `Z` of a Delzant polytope, the atlas
-`TauCeti.Toric.delzantLevelChartedSpace` of the level of a simple presentation. It is modelled on
-`Fin (d + n) → ℝ`, where `d` is the number of facets and `n = dim V`. -/
+/-- The atlas of the level $`Z` of a Delzant polytope, the atlas
+{name}`TauCeti.Toric.delzantLevelChartedSpace` of the level of a simple presentation. It is modelled
+on {forward_lean}`Fin (d + n) → ℝ`, where $`d` is the number of facets and $`n = \dim V`. -/
 -- `expose` makes this atlas unfold, in importing modules, to the simple-presentation atlas
 -- `Toric.delzantLevelChartedSpace` of the derived hypotheses. The one-line `IsDelzant`
 -- specializations in `Quotient/Manifold.lean` and `Quotient/Symplectic.lean` (and the
@@ -731,17 +759,17 @@ def delzantLevelChartedSpace :
     (surjective_linearCombination_real hi.span_range_eq_top hΔ.surjective_linearCombination)
 
 include hi in
-/-- **The level is a smooth manifold** of dimension `d + n`, indeed a `C^m` manifold for every `m`,
-including the analytic case `m = ω`, for the atlas
-`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
+/-- *The level is a smooth manifold* of dimension $`d + n`, indeed a $`C^m` manifold for every
+{lean}`m`, including the analytic case $`m = \omega`, for the atlas
+{name}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
 theorem isManifold_delzantLevel (m : WithTop ℕ∞) :
     letI := hΔ.delzantLevelChartedSpace hi
     IsManifold 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ) m (delzantLevel i u c) :=
   Toric.isManifold_delzantLevel _ _ m
 
 include hi in
-/-- The inclusion of the level `Z` into `ℂ^ι` is smooth for the atlas
-`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
+/-- The inclusion of the level $`Z` into $`\mathbb{C}^{\iota}` is smooth for the atlas
+{name}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
 theorem contMDiff_coe_delzantLevel {m : WithTop ℕ∞} :
     letI := hΔ.delzantLevelChartedSpace hi
     ContMDiff 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ)
@@ -750,8 +778,8 @@ theorem contMDiff_coe_delzantLevel {m : WithTop ℕ∞} :
   Toric.contMDiff_coe_delzantLevel _ _
 
 include hi in
-/-- The inclusion of the level `Z` into `ℂ^ι` is an immersion, for the atlas
-`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
+/-- The inclusion of the level $`Z` into $`\mathbb{C}^{\iota}` is an immersion, for the atlas
+{name}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
 theorem injective_mfderiv_coe_delzantLevel (x : delzantLevel i u c) :
     letI := hΔ.delzantLevelChartedSpace hi
     Function.Injective (mfderiv 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ)
@@ -760,9 +788,9 @@ theorem injective_mfderiv_coe_delzantLevel (x : delzantLevel i u c) :
   Toric.injective_mfderiv_coe_delzantLevel _ _ x
 
 include hi in
-/-- **The tangent space of the level.** The differential at `x` of the inclusion of the level `Z`
-into `ℂ^ι` has range the kernel of the derivative at `x` of the moment map `z ↦ μ(z)|_𝔫` of the
-kernel torus. -/
+/-- *The tangent space of the level.* The differential at {lean}`x` of the inclusion of the level
+$`Z` into $`\mathbb{C}^{\iota}` has range the kernel of the derivative at {lean}`x` of the moment
+map $`z \mapsto \mu(z)|_{\mathfrak{n}}` of the kernel torus. -/
 theorem range_mfderiv_coe_delzantLevel (x : delzantLevel i u c) :
     letI := hΔ.delzantLevelChartedSpace hi
     LinearMap.range (mfderiv 𝓘(ℝ, Fin (Fintype.card ι + finrank ℝ V) → ℝ)
@@ -773,8 +801,8 @@ theorem range_mfderiv_coe_delzantLevel (x : delzantLevel i u c) :
   Toric.range_mfderiv_coe_delzantLevel _ _ x
 
 include hi in
-/-- **Maps into the level.** A `C^m` map into `ℂ^ι` with values in the level `Z` is a `C^m` map
-into `Z`, for the atlas `TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
+/-- *Maps into the level.* A $`C^m` map into $`\mathbb{C}^{\iota}` with values in the level $`Z` is
+a $`C^m` map into $`Z`, for the atlas {name}`TauCeti.Toric.IsDelzant.delzantLevelChartedSpace`. -/
 theorem contMDiff_codRestrict_delzantLevel {E' H M : Type*} [NormedAddCommGroup E']
     [NormedSpace ℝ E'] [TopologicalSpace H] {I : ModelWithCorners ℝ E' H} [TopologicalSpace M]
     [ChartedSpace H M] {m : WithTop ℕ∞} {g : M → EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
@@ -793,10 +821,11 @@ namespace IsRationalSimple
 
 variable [FiniteDimensional ℝ V] {m : ι → ℕ}
 
-/-- **Regularity of the level of a labeled polytope.** Let `(u, c)` be a rational simple
-presentation in an integral lattice, with positive labels `m j`. At every point of the level of the
-labeled presentation `(m j • u j, m j * c j)`, the derivative of the moment map
-`z ↦ μ(z)|_𝔫` of the labeled kernel torus is surjective, so `0` is a regular value. -/
+/-- *Regularity of the level of a labeled polytope.* Let $`(u, c)` be a rational simple presentation
+in an integral lattice, with positive labels $`m(j)`. At every point of the level of the labeled
+presentation $`(m(j) \cdot u(j), m(j) \cdot c(j))`, the derivative of the moment map
+$`z \mapsto \mu(z)|_{\mathfrak{n}}` of the labeled kernel torus is surjective, so $`0` is a regular
+value. -/
 theorem surjective_fderiv_delzantMomentMap_comp_nsmul (hΔ : IsRationalSimple i u c)
     (hi : IsIntegralLattice i) (hm : ∀ j, m j ≠ 0) {x : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι}
     (hx : x ∈ delzantLevel i (fun j ↦ m j • u j) (fun j ↦ m j * c j)) :

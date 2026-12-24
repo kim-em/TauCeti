@@ -6,50 +6,56 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Generation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular coordinates on the dual semigroup of a toric cone
 
-Let `σ` be a toric cone and let `b` be an integral basis of `N`, indexed by `ToricRay σ ⊕ ι`,
-whose vectors at the ray indices are the primitive ray generators of `σ`. Evaluating integral
-characters on `b` identifies `N →+ ℤ` with the integer-valued functions on the index set, and an
-integral character lies in the dual semigroup of `σ` exactly when it is nonnegative on every
+Let $`\sigma` be a toric cone and let $`b` be an integral basis of $`N`, indexed by
+$`\operatorname{ToricRay}(\sigma) \oplus \iota`, whose vectors at the ray indices are the primitive
+ray generators of $`\sigma`. Evaluating integral characters on $`b` identifies the additive group
+homomorphisms from $`N` to $`\mathbb{Z}` with the integer-valued functions on the index set, and an
+integral character lies in the dual semigroup of $`\sigma` exactly when it is nonnegative on every
 primitive ray generator. The dual semigroup is therefore the monoid of functions that are
 nonnegative at the ray indices and arbitrary at the complementary indices, that is, to
-`(ToricRay σ →₀ ℕ) × (ι →₀ ℤ)`.
+$`(\operatorname{ToricRay}(\sigma) \to_0 \mathbb{N}) \times (\iota \to_0 \mathbb{Z})`.
 
-This is the coordinate model `(ι →₀ ℕ) × (κ →₀ ℤ)` consumed by
-`TauCeti.Toric.regularAffinePointEquiv`, so for a regular cone it exhibits the complex points of
-the affine toric chart as `ℂ ^ k × (ℂ ^ *) ^ (n - k)`, with `k` the number of rays and `n` the
-rank of the lattice. Finite generation for all lattice-rational cones is proved in
-`TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Finiteness`.
+This is the coordinate model {forward_lean}`(ι →₀ ℕ) × (κ →₀ ℤ)` consumed by
+{name (scope := "TauCeti.Geometry.Toric.Analytic.RegularChart")}`TauCeti.Toric.regularAffinePointEquiv`,
+so for a regular cone it exhibits the complex points of the affine toric chart as
+$`\mathbb{C}^k \times (\mathbb{C}^*)^{n - k}`, with $`k` the number of rays and $`n` the rank of the
+lattice. Finite generation for all lattice-rational cones is proved in
+{module -checked}`TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Finiteness`.
 
 ## Main declarations
 
-* `TauCeti.Toric.regularDualSemigroupEquiv`: the regular-coordinate equivalence of the dual
+* {forward}`TauCeti.Toric.regularDualSemigroupEquiv`: the regular-coordinate equivalence of the dual
   semigroup attached to a basis extending the primitive ray generators, with
-  `TauCeti.Toric.coe_regularDualSemigroupEquiv_fst_apply`,
-  `TauCeti.Toric.realCharacter_apply_primitiveGenerator`,
-  `TauCeti.Toric.regularDualSemigroupEquiv_snd_apply`,
-  `TauCeti.Toric.regularDualSemigroupEquiv_symm_apply_inl` and
-  `TauCeti.Toric.regularDualSemigroupEquiv_symm_apply_inr` computing both directions.
-* `TauCeti.Toric.dualSemigroupCoord`: the coordinate functional of an extending basis, as an
-  element of the dual semigroup, with
-  `TauCeti.Toric.regularDualSemigroupEquiv_fst_dualSemigroupCoord_inl`,
-  `TauCeti.Toric.regularDualSemigroupEquiv_fst_dualSemigroupCoord_inr` and
-  `TauCeti.Toric.regularDualSemigroupEquiv_snd_dualSemigroupCoord` computing the regular
+  {forward}`TauCeti.Toric.coe_regularDualSemigroupEquiv_fst_apply`,
+  {forward}`TauCeti.Toric.realCharacter_apply_primitiveGenerator`,
+  {forward}`TauCeti.Toric.regularDualSemigroupEquiv_snd_apply`,
+  {forward}`TauCeti.Toric.regularDualSemigroupEquiv_symm_apply_inl` and
+  {forward}`TauCeti.Toric.regularDualSemigroupEquiv_symm_apply_inr` computing both directions.
+* {forward}`TauCeti.Toric.dualSemigroupCoord`: the coordinate functional of an extending basis, as
+  an element of the dual semigroup, with
+  {forward}`TauCeti.Toric.regularDualSemigroupEquiv_fst_dualSemigroupCoord_inl`,
+  {forward}`TauCeti.Toric.regularDualSemigroupEquiv_fst_dualSemigroupCoord_inr` and
+  {forward}`TauCeti.Toric.regularDualSemigroupEquiv_snd_dualSemigroupCoord` computing the regular
   coordinates, with respect to one extending basis, of the dual basis characters of another.
-* `TauCeti.Toric.IsRegularCone.nonempty_dualSemigroup_addEquiv`: the dual semigroup of a regular
-  cone with `k` rays in a lattice of rank `n` is isomorphic to `ℕ ^ k × ℤ ^ (n - k)`.
-* `TauCeti.Toric.IsRegularCone.mem_iff_forall_realCharacter_nonneg`: a regular cone is the set of
-  points at which every character of its dual semigroup is nonnegative, and
-  `TauCeti.Toric.IsRegularCone.mem_iff_forall_realCharacter_nonneg_of_closure_range_eq_top`: it
-  suffices to test a generating family.
+* {forward}`TauCeti.Toric.IsRegularCone.nonempty_dualSemigroup_addEquiv`: the dual semigroup of a
+  regular cone with $`k` rays in a lattice of rank $`n` is isomorphic to
+  $`\mathbb{N}^k \times \mathbb{Z}^{n - k}`.
+* {forward}`TauCeti.Toric.IsRegularCone.mem_iff_forall_realCharacter_nonneg`: a regular cone is the
+  set of points at which every character of its dual semigroup is nonnegative, and
+  {forward}`TauCeti.Toric.IsRegularCone.mem_iff_forall_realCharacter_nonneg_of_closure_range_eq_top`:
+  it suffices to test a generating family.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.2 and Example 1.2.21.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.2 and Example 1.2.21.
 -/
 
 public section
@@ -63,7 +69,7 @@ variable (hi : IsIntegralLattice i) (hσ : IsToricCone i σ) {b : Module.Basis (
   (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ)))
 
 /-- The regular coordinates of the dual semigroup of a toric cone, attached to an integral basis
-indexed by `ToricRay σ ⊕ ι` whose ray vectors are the primitive ray generators. A character
+indexed by {lean}`ToricRay σ ⊕ ι` whose ray vectors are the primitive ray generators. A character
 corresponds to its values on the basis: natural numbers at the ray indices, since it is
 nonnegative on the primitive ray generators, and arbitrary integers at the complementary
 indices. -/
@@ -103,7 +109,7 @@ theorem coe_regularDualSemigroupEquiv_fst_apply (m : dualSemigroup hi σ) (ρ : 
   simp [regularDualSemigroupEquiv, hm]
 
 /-- Evaluating the real character of a dual-semigroup element at a primitive ray generator gives
-the corresponding regular ray coordinate, viewed in `ℝ`. -/
+the corresponding regular ray coordinate, viewed in $`\mathbb{R}`. -/
 theorem realCharacter_apply_primitiveGenerator (m : dualSemigroup hi σ) (ρ : ToricRay σ) :
     hi.realCharacter (m : N →+ ℤ) (i (primitiveGenerator hi hσ ρ)) =
       ((regularDualSemigroupEquiv hi hσ hb m).1 ρ : ℝ) := by
@@ -137,7 +143,7 @@ theorem regularDualSemigroupEquiv_symm_apply_inr (p : (ToricRay σ →₀ ℕ) �
 /-! ### The dual basis characters -/
 
 /-- The coordinate functional of a basis extending the primitive ray generators, as an element of
-the dual semigroup of the cone: its values on the basis vectors are `0` and `1`, so it is
+the dual semigroup of the cone: its values on the basis vectors are $`0` and $`1`, so it is
 nonnegative on every primitive ray generator. These characters are the monomials whose values on a
 complex point are the regular coordinates of the affine chart of the cone, the ray indices giving
 the coordinates that may vanish. -/
@@ -154,7 +160,7 @@ theorem coe_dualSemigroupCoord (c : ToricRay σ ⊕ ι) :
       (b.coord c).toAddMonoidHom := by
   simp [dualSemigroupCoord]
 
-/-- A dual basis character takes the value `1` on its own basis vector. -/
+/-- A dual basis character takes the value $`1` on its own basis vector. -/
 theorem dualSemigroupCoord_apply_basis_self (c : ToricRay σ ⊕ ι) :
     ((dualSemigroupCoord hi hσ hb c : dualSemigroup hi σ) : N →+ ℤ) (b c) = 1 := by
   simp [Module.Basis.coord_apply]
@@ -236,8 +242,9 @@ theorem regularDualSemigroupEquiv_symm_apply_zero_single (j : ι) :
 
 namespace IsRegularCone
 
-/-- The dual semigroup of a regular cone with `k` rays in a lattice of rank `n` is isomorphic to
-`ℕ ^ k × ℤ ^ (n - k)`, the ray coordinates being indexed by the rays themselves. -/
+/-- The dual semigroup of a regular cone with $`k` rays in a lattice of rank $`n` is isomorphic to
+$`\mathbb{N}^k \times \mathbb{Z}^{n - k}`, the ray coordinates being indexed by the rays themselves.
+-/
 theorem nonempty_dualSemigroup_addEquiv (hi : IsIntegralLattice i) (hσ : IsRegularCone i σ) :
     Nonempty (dualSemigroup hi σ ≃+
       (ToricRay σ →₀ ℕ) × (Fin (Module.finrank ℤ N - Nat.card (ToricRay σ)) →₀ ℤ)) := by

@@ -9,80 +9,91 @@ public import Mathlib.Combinatorics.SimpleGraph.Connectivity.Connected
 public import TauCeti.Geometry.Toric.Delzant.Face.Basic
 import TauCeti.Analysis.Convex.Extreme
 import TauCeti.Analysis.Convex.KreinMilman
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edges of a Delzant polytope
 
-Let `Δ = {x | c j ≤ ⟨x, u j⟩ for every j}` be a Delzant polytope (`TauCeti.Toric.IsDelzant`), with
-primitive inward normals `u : ι → N` in an integral lattice `i : N →+ V`. At a vertex `v` the
-normals `u j` of the facets through `v` form a basis of `N`, and the edge vectors `ε_j`
-(`TauCeti.Toric.IsSmoothVertex.edgeBasis`) are the dual basis: `ε_j` pairs to `1` with `u j` and to
-`0` with the other normals at `v`. This file describes the edges of `Δ`, the one-dimensional faces,
-and the graph they form on the vertices.
+Let $`\Delta = \{x \mid c(j) \le \langle x, u(j) \rangle \text{ for every } j\}` be a Delzant
+polytope ({name}`TauCeti.Toric.IsDelzant`), with primitive inward normals $`u : \iota \to N` in an
+integral lattice $`i`, an additive group homomorphism from $`N` to $`V`. At a vertex $`v` the
+normals $`u(j)` of the facets through $`v` form a basis of $`N`, and the edge vectors
+$`\varepsilon_j` ({name}`TauCeti.Toric.IsSmoothVertex.edgeBasis`) are the dual basis:
+$`\varepsilon_j` pairs to $`1` with $`u(j)` and to $`0` with the other normals at $`v`. This file
+describes the edges of $`\Delta`, the one-dimensional faces, and the graph they form on the
+vertices.
 
-**The edges at a vertex.** For each facet `j` through `v`, the face cut out by the other facets
-through `v` is the segment `[v, w]` from `v` to a second vertex `w = v + t ε_j`, `t > 0`
-(`TauCeti.Toric.IsDelzant.facetFace_sdiff_singleton_eq_segment`), the *other endpoint*
-`TauCeti.Toric.IsDelzant.edgeEnd` of the edge leaving `v` along `ε_j`. Exactly one facet `j'` not
-through `v` passes through `w`, and the facets through `w` are those through `v` with `j` exchanged
-for `j'` (`TauCeti.Toric.IsDelzant.exists_activeSet_edgeEnd_eq_insert`). The endpoint is the only
-vertex other than `v` on all the facets through `v` but `j`
-(`TauCeti.Toric.IsDelzant.eq_edgeEnd_iff`), and the points of the edge lie on no facets but those
-through its two ends (`TauCeti.Toric.IsDelzant.activeSet_subset_union_of_mem_facetFace`). The proof
-maximizes `⟨·, u j⟩` over the compact face: the face lies on the ray `v + ℝ≥0 ε_j`
-(`TauCeti.Toric.IsSmoothVertex.eq_add_smul_edgeBasis_of_mem_facetFace`), it contains `v + t ε_j` for
-small `t > 0`, and a maximizing vertex lies on exactly `rank N` facets.
+*The edges at a vertex.* For each facet $`j` through $`v`, the face cut out by the other facets
+through $`v` is the segment $`[v, w]` from $`v` to a second vertex $`w = v + t \varepsilon_j`,
+$`t > 0` ({forward}`TauCeti.Toric.IsDelzant.facetFace_sdiff_singleton_eq_segment`), the _other
+endpoint_ {forward}`TauCeti.Toric.IsDelzant.edgeEnd` of the edge leaving $`v` along
+$`\varepsilon_j`. Exactly one facet $`j'` not through $`v` passes through $`w`, and the facets
+through $`w` are those through $`v` with $`j` exchanged for $`j'`
+({forward}`TauCeti.Toric.IsDelzant.exists_activeSet_edgeEnd_eq_insert`). The endpoint is the only
+vertex other than $`v` on all the facets through $`v` but $`j`
+({forward}`TauCeti.Toric.IsDelzant.eq_edgeEnd_iff`), and the points of the edge lie on no facets but
+those through its two ends
+({forward}`TauCeti.Toric.IsDelzant.activeSet_subset_union_of_mem_facetFace`). The proof maximizes
+$`\langle\cdot, u j\rangle` over the compact face: the face lies on the ray
+$`v + \mathbb{R}\ge0 \varepsilon_j`
+({forward}`TauCeti.Toric.IsSmoothVertex.eq_add_smul_edgeBasis_of_mem_facetFace`), it contains
+$`v + t \varepsilon_j` for small $`t > 0`, and a maximizing vertex lies on exactly
+$`\operatorname{rank} N` facets.
 
-**The wall relation.** The normals at the two ends of an edge are related by
+*The wall relation.* The normals at the two ends of an edge are related by
 
-`u j' = -u j + ∑ k a_k u k`,  `a_k ∈ ℤ`,
+$`u(j') = -u(j) + \sum_k a_k u(k)`,  $`a_k \in \mathbb{Z}`,
 
-the sum running over the facets `k ≠ j` through `v`
-(`TauCeti.Toric.IsDelzant.add_eq_sum_of_mem_activeSet_edgeEnd`): the coordinate of `u j'` on `u j`
-in the basis at `v` is `-1`
-(`TauCeti.Toric.IsDelzant.basis_repr_eq_neg_one_of_mem_activeSet_edgeEnd`). It is an integer,
-since the normals at `v` form a basis of `N`, and a unit, since so do the normals at `w`; it is
-negative, since moving from `v` towards `w` the constraint `j'` becomes active. This is the
-relation by which the divisor classes of the facets through `v` and through `w` are compared in
-the facet presentation of the cohomology of the toric manifold of `Δ`.
+the sum running over the facets $`k \ne j` through $`v`
+({forward}`TauCeti.Toric.IsDelzant.add_eq_sum_of_mem_activeSet_edgeEnd`): the coordinate of $`u(j')`
+on $`u(j)` in the basis at $`v` is $`-1`
+({forward}`TauCeti.Toric.IsDelzant.basis_repr_eq_neg_one_of_mem_activeSet_edgeEnd`). It is an
+integer, since the normals at $`v` form a basis of $`N`, and a unit, since so do the normals at
+$`w`; it is negative, since moving from $`v` towards $`w` the constraint $`j'` becomes active. This
+is the relation by which the divisor classes of the facets through $`v` and through $`w` are
+compared in the facet presentation of the cohomology of the toric manifold of $`\Delta`.
 
-**The edge graph.** Two vertices `v ≠ w` of a facet polyhedron are adjacent in its edge graph
-`TauCeti.Toric.edgeGraph` when the face cut out by the facets through both of them is the segment
-`[v, w]`. For a Delzant polytope the neighbours of `v` are exactly the endpoints of the edges at `v`
-(`TauCeti.Toric.IsDelzant.edgeGraph_adj_iff`), one for each facet through `v`, so every vertex has
-`rank N` neighbours (`TauCeti.Toric.IsDelzant.ncard_neighborSet_edgeGraph`). The edge graph is
-connected (`TauCeti.Toric.IsDelzant.connected_edgeGraph`): for a direction `z` on which no edge
-vector vanishes, a vertex at which every edge increases `z` is the unique minimum of `z` on `Δ`
-(`TauCeti.Toric.IsSmoothVertex.eq_or_apply_lt_apply`), and from any other vertex some edge
-descends, so that every vertex is joined to the minimum by a descending path.
+*The edge graph.* Two vertices $`v \ne w` of a facet polyhedron are adjacent in its edge graph
+{forward}`TauCeti.Toric.edgeGraph` when the face cut out by the facets through both of them is the
+segment $`[v, w]`. For a Delzant polytope the neighbours of $`v` are exactly the endpoints of the
+edges at $`v` ({forward}`TauCeti.Toric.IsDelzant.edgeGraph_adj_iff`), one for each facet through
+$`v`, so every vertex has $`\operatorname{rank} N` neighbours
+({forward}`TauCeti.Toric.IsDelzant.ncard_neighborSet_edgeGraph`). The edge graph is connected
+({forward}`TauCeti.Toric.IsDelzant.connected_edgeGraph`): for a direction $`z` on which no edge
+vector vanishes, a vertex at which every edge increases $`z` is the unique minimum of $`z` on
+$`\Delta` ({name}`TauCeti.Toric.IsSmoothVertex.eq_or_apply_lt_apply`), and from any other vertex
+some edge descends, so that every vertex is joined to the minimum by a descending path.
 
 ## Main definitions
 
-* `TauCeti.Toric.IsDelzant.edgeEnd`: the other endpoint of the edge leaving a vertex off a facet.
-* `TauCeti.Toric.edgeGraph`: the edge graph on the vertices of a facet polyhedron.
+* {forward}`TauCeti.Toric.IsDelzant.edgeEnd`: the other endpoint of the edge leaving a vertex off a
+  facet.
+* {forward}`TauCeti.Toric.edgeGraph`: the edge graph on the vertices of a facet polyhedron.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.facetFace_sdiff_singleton_eq_segment`: the edges at a vertex.
-* `TauCeti.Toric.IsDelzant.exists_activeSet_edgeEnd_eq_insert`: one facet is exchanged along an
-  edge.
-* `TauCeti.Toric.IsDelzant.eq_edgeEnd_iff`: the endpoint of an edge, characterized.
-* `TauCeti.Toric.IsDelzant.basis_repr_eq_neg_one_of_mem_activeSet_edgeEnd`,
-  `TauCeti.Toric.IsDelzant.add_eq_sum_of_mem_activeSet_edgeEnd`: the wall relation.
-* `TauCeti.Toric.IsDelzant.edgeGraph_adj_iff`,
-  `TauCeti.Toric.IsDelzant.ncard_neighborSet_edgeGraph`: the neighbours of a vertex, `rank N` of
-  them.
-* `TauCeti.Toric.IsDelzant.connected_edgeGraph`: the edge graph is connected.
+* {forward}`TauCeti.Toric.IsDelzant.facetFace_sdiff_singleton_eq_segment`: the edges at a vertex.
+* {forward}`TauCeti.Toric.IsDelzant.exists_activeSet_edgeEnd_eq_insert`: one facet is exchanged
+  along an edge.
+* {forward}`TauCeti.Toric.IsDelzant.eq_edgeEnd_iff`: the endpoint of an edge, characterized.
+* {forward}`TauCeti.Toric.IsDelzant.basis_repr_eq_neg_one_of_mem_activeSet_edgeEnd`,
+  {forward}`TauCeti.Toric.IsDelzant.add_eq_sum_of_mem_activeSet_edgeEnd`: the wall relation.
+* {forward}`TauCeti.Toric.IsDelzant.edgeGraph_adj_iff`,
+  {forward}`TauCeti.Toric.IsDelzant.ncard_neighborSet_edgeGraph`: the neighbours of a vertex,
+  $`\operatorname{rank} N` of them.
+* {forward}`TauCeti.Toric.IsDelzant.connected_edgeGraph`: the edge graph is connected.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 28.
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Sections 2.5 and 5.2 (the wall relation and the cohomology ring).
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
-* G. M. Ziegler, *Lectures on Polytopes*, Graduate Texts in Mathematics 152, Springer, 1995,
+* G. M. Ziegler, _Lectures on Polytopes_, Graduate Texts in Mathematics 152, Springer, 1995,
   Sections 2.5 and 3.5 (simple polytopes and their graphs).
 -/
 
@@ -102,9 +113,10 @@ variable {ι N V : Type*} [Finite ι] [AddCommGroup N] [NormedAddCommGroup V] [N
 
 namespace IsSmoothVertex
 
-/-- **Faces through a smooth vertex lie on its edges.** A point `y` of the face cut out by the
-facets through the smooth vertex `x` other than `j` is the point `x + (⟨y, u j⟩ - c j) ε_j` of the
-edge ray leaving `x` along `ε_j`. -/
+/-- *Faces through a smooth vertex lie on its edges.* A point {lean}`y` of the face cut out by the
+facets through the smooth vertex {lean}`x` other than {lean}`j` is the point
+$`x + (\langle y, u j\rangle - c j) \varepsilon_j` of the edge ray leaving {lean}`x` along
+$`\varepsilon_j`. -/
 theorem eq_add_smul_edgeBasis_of_mem_facetFace (hx : IsSmoothVertex i u c x)
     (hi : IsIntegralLattice i) {j : activeSet (facetPairing i u) c x}
     (hy : y ∈ facetFace i u c (activeSet (facetPairing i u) c x \ {(j : ι)})) :
@@ -123,8 +135,9 @@ theorem eq_add_smul_edgeBasis_of_mem_facetFace (hx : IsSmoothVertex i u c x)
         ⟨k.property, fun h ↦ hjk (Subtype.ext (mem_singleton_iff.1 h).symm)⟩,
       sub_self]
 
-/-- **Leaving a smooth vertex along an edge.** For all small `t > 0`, the point `x + t ε_j` lies on
-the face cut out by the facets through the smooth vertex `x` other than `j`. -/
+/-- *Leaving a smooth vertex along an edge.* For all small $`t > 0`, the point
+$`x + t \varepsilon_j` lies on the face cut out by the facets through the smooth vertex {lean}`x`
+other than {lean}`j`. -/
 theorem eventually_add_smul_edgeBasis_mem_facetFace (hx : IsSmoothVertex i u c x)
     (hi : IsIntegralLattice i) (hxP : x ∈ facetPolyhedron i u c)
     (j : activeSet (facetPairing i u) c x) :
@@ -148,8 +161,9 @@ theorem eventually_add_smul_edgeBasis_mem_facetFace (hx : IsSmoothVertex i u c x
   · rw [he ⟨k, hk.1⟩,
       ite_eq_right fun h ↦ hk.2 (mem_singleton_iff.2 (congr_arg Subtype.val h).symm), add_zero]
 
-/-- The face cut out by the facets through a smooth vertex `x` other than `j` is the segment from
-`x` to a point `w` of the face maximizing `⟨·, u j⟩` there, if `w` is not on the facet `j`. -/
+/-- The face cut out by the facets through a smooth vertex {lean}`x` other than {lean}`j` is the
+segment from {lean}`x` to a point {lean}`w` of the face maximizing $`\langle\cdot, u j\rangle`
+there, if {lean}`w` is not on the facet {lean}`j`. -/
 private theorem facetFace_eq_segment_of_isMaxOn {x w : StrongDual ℝ V}
     (hx : IsSmoothVertex i u c x) (hi : IsIntegralLattice i) (hxP : x ∈ facetPolyhedron i u c)
     {j : activeSet (facetPairing i u) c x}
@@ -183,9 +197,9 @@ variable (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
 include hΔ hi
 
 omit hi in
-/-- If a vertex `w` lies on all the facets through the vertex `v` but `j`, and not on `j`, then the
-facets through `w` are those through `v` with `j` exchanged for one facet `j'` not through `v`:
-both vertices lie on `rank N` facets. -/
+/-- If a vertex {lean}`w` lies on all the facets through the vertex {lean}`v` but {lean}`j`, and not
+on {lean}`j`, then the facets through {lean}`w` are those through {lean}`v` with {lean}`j` exchanged
+for one facet $`j'` not through {lean}`v`: both vertices lie on $`\operatorname{rank} N` facets. -/
 private theorem exists_activeSet_eq_insert_of_subset {v w : StrongDual ℝ V}
     (hv : v ∈ (facetPolyhedron i u c).extremePoints ℝ)
     (hw : w ∈ (facetPolyhedron i u c).extremePoints ℝ) {j : ι}
@@ -214,10 +228,10 @@ private theorem exists_activeSet_eq_insert_of_subset {v w : StrongDual ℝ V}
       rw [hj'] at this
       exact Or.inl this
 
-/-- **The edges at a vertex of a Delzant polytope.** Let `j` be a facet through the vertex `v`. The
-face cut out by the other facets through `v` is a segment `[v, w]` to a second vertex `w` off the
-facet `j`, and the facets through `w` are those through `v` with `j` exchanged for one facet `j'`
-not through `v`. -/
+/-- *The edges at a vertex of a Delzant polytope.* Let {lean}`j` be a facet through the vertex
+{lean}`v`. The face cut out by the other facets through {lean}`v` is a segment $`[v, w]` to a second
+vertex $`w` off the facet {lean}`j`, and the facets through $`w` are those through {lean}`v` with
+{lean}`j` exchanged for one facet $`j'` not through {lean}`v`. -/
 private theorem exists_edge (v : (facetPolyhedron i u c).extremePoints ℝ)
     (j : activeSet (facetPairing i u) c v) :
     ∃ w : (facetPolyhedron i u c).extremePoints ℝ, c j < (w : StrongDual ℝ V) (i (u j)) ∧
@@ -253,36 +267,39 @@ private theorem exists_edge (v : (facetPolyhedron i u c).extremePoints ℝ)
       (fun l hl ↦ mem_activeSet_facetPairing.2 ((mem_facetFace.1 hwF).2 l hl))
       fun h ↦ hjw.ne' (mem_activeSet_facetPairing.1 h)⟩
 
-/-- The **other endpoint** of the edge of a Delzant polytope leaving the vertex `v` off the facet
-`j` through `v`, along the edge vector `ε_j`: the second vertex of the face cut out by the other
-facets through `v` (`TauCeti.Toric.IsDelzant.facetFace_sdiff_singleton_eq_segment`). -/
+/-- The *other endpoint* of the edge of a Delzant polytope leaving the vertex {lean}`v` off the
+facet {lean}`j` through {lean}`v`, along the edge vector $`\varepsilon_j`: the second vertex of the
+face cut out by the other facets through {lean}`v`
+({forward}`TauCeti.Toric.IsDelzant.facetFace_sdiff_singleton_eq_segment`). -/
 def edgeEnd (v : (facetPolyhedron i u c).extremePoints ℝ) (j : activeSet (facetPairing i u) c v) :
     (facetPolyhedron i u c).extremePoints ℝ :=
   (hΔ.exists_edge hi v j).choose
 
 variable {v : (facetPolyhedron i u c).extremePoints ℝ} {j : activeSet (facetPairing i u) c v}
 
-/-- The endpoint of the edge leaving `v` off the facet `j` lies strictly inside the half-space of
-`j`. -/
+/-- The endpoint of the edge leaving {lean}`v` off the facet {lean}`j` lies strictly inside the
+half-space of {lean}`j`. -/
 theorem lt_apply_edgeEnd : c j < (hΔ.edgeEnd hi v j : StrongDual ℝ V) (i (u j)) :=
   (hΔ.exists_edge hi v j).choose_spec.1
 
-/-- **The edges at a vertex.** The face cut out by the facets through the vertex `v` other than `j`
-is the segment from `v` to the endpoint of the edge leaving `v` off `j`. -/
+/-- *The edges at a vertex.* The face cut out by the facets through the vertex {lean}`v` other than
+{lean}`j` is the segment from {lean}`v` to the endpoint of the edge leaving {lean}`v` off {lean}`j`.
+-/
 theorem facetFace_sdiff_singleton_eq_segment :
     facetFace i u c (activeSet (facetPairing i u) c v \ {(j : ι)}) =
       segment ℝ (v : StrongDual ℝ V) (hΔ.edgeEnd hi v j) :=
   (hΔ.exists_edge hi v j).choose_spec.2.1
 
-/-- **One facet is exchanged along an edge.** The facets through the endpoint of the edge leaving
-`v` off `j` are those through `v`, with `j` replaced by a single facet `j'` not through `v`. -/
+/-- *One facet is exchanged along an edge.* The facets through the endpoint of the edge leaving
+{lean}`v` off {lean}`j` are those through {lean}`v`, with {lean}`j` replaced by a single facet $`j'`
+not through {lean}`v`. -/
 theorem exists_activeSet_edgeEnd_eq_insert :
     ∃ j' ∉ activeSet (facetPairing i u) c v, activeSet (facetPairing i u) c (hΔ.edgeEnd hi v j) =
       insert j' (activeSet (facetPairing i u) c v \ {(j : ι)}) :=
   (hΔ.exists_edge hi v j).choose_spec.2.2
 
-/-- The facets through `v` other than `j` pass through the endpoint of the edge leaving `v` off
-`j`. -/
+/-- The facets through {lean}`v` other than {lean}`j` pass through the endpoint of the edge leaving
+{lean}`v` off {lean}`j`. -/
 theorem sdiff_singleton_subset_activeSet_edgeEnd :
     activeSet (facetPairing i u) c v \ {(j : ι)} ⊆
       activeSet (facetPairing i u) c (hΔ.edgeEnd hi v j) := by
@@ -290,7 +307,7 @@ theorem sdiff_singleton_subset_activeSet_edgeEnd :
   rw [h]
   exact subset_insert _ _
 
-/-- The endpoint of the edge leaving `v` off `j` is not on the facet `j`. -/
+/-- The endpoint of the edge leaving {lean}`v` off {lean}`j` is not on the facet {lean}`j`. -/
 theorem notMem_activeSet_edgeEnd : (j : ι) ∉ activeSet (facetPairing i u) c (hΔ.edgeEnd hi v j) :=
   fun h ↦ (hΔ.lt_apply_edgeEnd hi).ne' (mem_activeSet_facetPairing.1 h)
 
@@ -298,8 +315,8 @@ theorem notMem_activeSet_edgeEnd : (j : ι) ∉ activeSet (facetPairing i u) c (
 theorem edgeEnd_ne : hΔ.edgeEnd hi v j ≠ v := fun h ↦
   hΔ.notMem_activeSet_edgeEnd hi (by rw [h]; exact j.property)
 
-/-- The endpoint `w` of the edge leaving `v` off `j` is `v + t ε_j`, where `t = ⟨w, u j⟩ - c j > 0`
-(`TauCeti.Toric.IsDelzant.lt_apply_edgeEnd`). -/
+/-- The endpoint $`w` of the edge leaving {lean}`v` off {lean}`j` is $`v + t \varepsilon_j`, where
+$`t = \langle w, u j\rangle - c j > 0` ({name}`TauCeti.Toric.IsDelzant.lt_apply_edgeEnd`). -/
 theorem coe_edgeEnd_eq_add_smul :
     (hΔ.edgeEnd hi v j : StrongDual ℝ V) = v + ((hΔ.edgeEnd hi v j : StrongDual ℝ V) (i (u j)) -
       c j) • (hΔ.isSmoothVertex v v.property).edgeBasis hi j := by
@@ -307,9 +324,9 @@ theorem coe_edgeEnd_eq_add_smul :
   rw [hΔ.facetFace_sdiff_singleton_eq_segment hi]
   exact right_mem_segment ℝ _ _
 
-/-- **The endpoint of an edge, characterized.** A vertex `w` is the endpoint of the edge leaving the
-vertex `v` off the facet `j` exactly when `w ≠ v` and `w` lies on all the facets through `v` other
-than `j`. -/
+/-- *The endpoint of an edge, characterized.* A vertex {lean}`w` is the endpoint of the edge leaving
+the vertex {lean}`v` off the facet {lean}`j` exactly when $`w \ne v` and {lean}`w` lies on all the
+facets through {lean}`v` other than {lean}`j`. -/
 theorem eq_edgeEnd_iff {w : (facetPolyhedron i u c).extremePoints ℝ} :
     w = hΔ.edgeEnd hi v j ↔ w ≠ v ∧
       activeSet (facetPairing i u) c v \ {(j : ι)} ⊆ activeSet (facetPairing i u) c w := by
@@ -323,8 +340,8 @@ theorem eq_edgeEnd_iff {w : (facetPolyhedron i u c).extremePoints ℝ} :
     (extremePoints_subset v.property) (extremePoints_subset (hΔ.edgeEnd hi v j).property)
     hwF).resolve_left (Subtype.coe_ne_coe.2 hne)
 
-/-- **The facets meeting an edge.** A point of the edge leaving the vertex `v` off the facet `j`
-lies only on facets through one of the two ends of the edge. -/
+/-- *The facets meeting an edge.* A point of the edge leaving the vertex {lean}`v` off the facet
+{lean}`j` lies only on facets through one of the two ends of the edge. -/
 theorem activeSet_subset_union_of_mem_facetFace {x : StrongDual ℝ V}
     (hx : x ∈ facetFace i u c (activeSet (facetPairing i u) c v \ {(j : ι)})) :
     activeSet (facetPairing i u) c x ⊆
@@ -348,8 +365,9 @@ theorem edgeEnd_injective : Function.Injective (hΔ.edgeEnd hi v) := fun j k h �
   exact hΔ.sdiff_singleton_subset_activeSet_edgeEnd hi
     ⟨j.property, fun h' ↦ hjk (Subtype.ext (mem_singleton_iff.1 h'))⟩
 
-/-- The value of a linear functional `z` at the end of the edge leaving `v` along `ε_j` is below its
-value at `v` exactly when `ε_j` descends, `ε_j(z) < 0`. -/
+/-- The value of a linear functional {lean}`z` at the end of the edge leaving {lean}`v` along
+$`\varepsilon_j` is below its value at {lean}`v` exactly when $`\varepsilon_j` descends,
+$`\varepsilon_j(z) < 0`. -/
 theorem apply_edgeEnd_lt_iff {z : V} :
     (hΔ.edgeEnd hi v j : StrongDual ℝ V) z < (v : StrongDual ℝ V) z ↔
       (hΔ.isSmoothVertex v v.property).edgeBasis hi j z < 0 := by
@@ -360,9 +378,9 @@ theorem apply_edgeEnd_lt_iff {z : V} :
 
 /-! ### The wall relation -/
 
-/-- The edge vector `ε_j` at `v` is negative on the normal of the facet `j'` exchanged for `j`
-along the edge: moving from `v` towards the endpoint of the edge, the constraint `j'` becomes
-active. -/
+/-- The edge vector $`\varepsilon_j` at {lean}`v` is negative on the normal of the facet {lean}`j'`
+exchanged for {lean}`j` along the edge: moving from {lean}`v` towards the endpoint of the edge, the
+constraint {lean}`j'` becomes active. -/
 private theorem edgeBasis_apply_neg_of_mem_activeSet_edgeEnd {j' : ι}
     (hj'w : j' ∈ activeSet (facetPairing i u) c (hΔ.edgeEnd hi v j))
     (hj'v : j' ∉ activeSet (facetPairing i u) c v) :
@@ -376,9 +394,9 @@ private theorem edgeBasis_apply_neg_of_mem_activeSet_edgeEnd {j' : ι}
   rw [hΔ.coe_edgeEnd_eq_add_smul hi, add_apply, smul_apply, smul_eq_mul] at hw
   nlinarith
 
-/-- **The wall relation.** If the facet `j` through the vertex `v` is exchanged for `j'` along the
-edge leaving `v` off `j`, the coordinate of the normal `u j'` on `u j` in the basis of normals at
-`v` is `-1`. -/
+/-- *The wall relation.* If the facet {lean}`j` through the vertex {lean}`v` is exchanged for
+{lean}`j'` along the edge leaving {lean}`v` off {lean}`j`, the coordinate of the normal {lean}`u j'`
+on {lean}`u j` in the basis of normals at {lean}`v` is $`-1`. -/
 theorem basis_repr_eq_neg_one_of_mem_activeSet_edgeEnd {j' : ι}
     (hj'w : j' ∈ activeSet (facetPairing i u) c (hΔ.edgeEnd hi v j))
     (hj'v : j' ∉ activeSet (facetPairing i u) c v) :
@@ -421,8 +439,8 @@ theorem basis_repr_eq_neg_one_of_mem_activeSet_edgeEnd {j' : ι}
   · exact absurd (h ▸ hneg) (by norm_num)
   · exact h
 
-/-- **The wall relation**, with real coefficients: the edge vector `ε_j` at `v` takes the value
-`-1` on the normal of the facet `j'` exchanged for `j` along the edge. -/
+/-- *The wall relation*, with real coefficients: the edge vector $`\varepsilon_j` at {lean}`v` takes
+the value $`-1` on the normal of the facet {lean}`j'` exchanged for {lean}`j` along the edge. -/
 theorem edgeBasis_apply_eq_neg_one_of_mem_activeSet_edgeEnd {j' : ι}
     (hj'w : j' ∈ activeSet (facetPairing i u) c (hΔ.edgeEnd hi v j))
     (hj'v : j' ∉ activeSet (facetPairing i u) c v) :
@@ -431,9 +449,10 @@ theorem edgeBasis_apply_eq_neg_one_of_mem_activeSet_edgeEnd {j' : ι}
     hΔ.basis_repr_eq_neg_one_of_mem_activeSet_edgeEnd hi hj'w hj'v]
   simp
 
-/-- **The wall relation.** If the facet `j` through the vertex `v` is exchanged for `j'` along the
-edge leaving `v` off `j`, then `u j' = -u j + ∑ a_k u k`, the sum over the other facets `k` through
-`v`, with the integer coordinates `a_k` of `u j'` in the basis of normals at `v`. -/
+/-- *The wall relation.* If the facet {lean}`j` through the vertex {lean}`v` is exchanged for
+{lean}`j'` along the edge leaving {lean}`v` off {lean}`j`, then $`u(j') = -u(j) + \sum a_k u(k)`,
+the sum over the other facets $`k` through {lean}`v`, with the integer coordinates $`a_k` of
+{lean}`u j'` in the basis of normals at {lean}`v`. -/
 theorem add_eq_sum_of_mem_activeSet_edgeEnd [DecidableEq ι]
     [Fintype (activeSet (facetPairing i u) c v)] {j' : ι}
     (hj'w : j' ∈ activeSet (facetPairing i u) c (hΔ.edgeEnd hi v j))
@@ -453,7 +472,7 @@ end IsDelzant
 
 omit [Finite ι] in
 variable (i u c) in
-/-- The **edge graph** of a facet polyhedron, on its vertices: two distinct vertices are adjacent
+/-- The *edge graph* of a facet polyhedron, on its vertices: two distinct vertices are adjacent
 when the face cut out by the facets through both of them, the smallest face containing both, is the
 segment joining them. -/
 def edgeGraph : SimpleGraph ((facetPolyhedron i u c).extremePoints ℝ) where
@@ -463,7 +482,7 @@ def edgeGraph : SimpleGraph ((facetPolyhedron i u c).extremePoints ℝ) where
   loopless := ⟨fun _ h ↦ h.1 rfl⟩
 
 omit [Finite ι] in
-/-- Unfolding `TauCeti.Toric.edgeGraph`. -/
+/-- Unfolding {name}`TauCeti.Toric.edgeGraph`. -/
 @[simp]
 theorem edgeGraph_adj {v w : (facetPolyhedron i u c).extremePoints ℝ} :
     (edgeGraph i u c).Adj v w ↔ v ≠ w ∧ facetFace i u c (activeSet (facetPairing i u) c v ∩
@@ -486,8 +505,8 @@ theorem edgeGraph_adj_edgeEnd (v : (facetPolyhedron i u c).extremePoints ℝ)
   simp only [mem_inter_iff, mem_insert_iff, Set.mem_sdiff]
   exact ⟨fun ⟨hk, h⟩ ↦ h.resolve_left fun h ↦ hj'v (h ▸ hk), fun h ↦ ⟨h.1, Or.inr h⟩⟩
 
-/-- **The neighbours of a vertex.** In the edge graph of a Delzant polytope, the neighbours of a
-vertex `v` are the endpoints of the edges at `v`. -/
+/-- *The neighbours of a vertex.* In the edge graph of a Delzant polytope, the neighbours of a
+vertex {lean}`v` are the endpoints of the edges at {lean}`v`. -/
 theorem edgeGraph_adj_iff {v w : (facetPolyhedron i u c).extremePoints ℝ} :
     (edgeGraph i u c).Adj v w ↔ ∃ j, hΔ.edgeEnd hi v j = w := by
   refine ⟨fun ⟨hne, hF⟩ ↦ ?_, fun ⟨j, hj⟩ ↦ hj ▸ hΔ.edgeGraph_adj_edgeEnd hi v j⟩
@@ -512,21 +531,21 @@ theorem edgeGraph_adj_iff {v w : (facetPolyhedron i u c).extremePoints ℝ} :
     (hΔ.edgeEnd hi v ⟨j, hjv⟩).property (extremePoints_subset v.property)
     (extremePoints_subset w.property) hmem).resolve_left (Subtype.coe_ne_coe.2 (hΔ.edgeEnd_ne hi))
 
-/-- In the edge graph of a Delzant polytope, the neighbours of a vertex `v` are the endpoints of the
-edges at `v`. -/
+/-- In the edge graph of a Delzant polytope, the neighbours of a vertex {lean}`v` are the endpoints
+of the edges at {lean}`v`. -/
 theorem neighborSet_edgeGraph (v : (facetPolyhedron i u c).extremePoints ℝ) :
     (edgeGraph i u c).neighborSet v = range (hΔ.edgeEnd hi v) := by
   ext w
   exact (hΔ.edgeGraph_adj_iff hi).trans (by simp)
 
-/-- **A Delzant polytope is simple.** Every vertex has exactly `rank N` neighbours in the edge
-graph, one for each facet through it. -/
+/-- *A Delzant polytope is simple.* Every vertex has exactly $`\operatorname{rank} N` neighbours in
+the edge graph, one for each facet through it. -/
 theorem ncard_neighborSet_edgeGraph (v : (facetPolyhedron i u c).extremePoints ℝ) :
     ((edgeGraph i u c).neighborSet v).ncard = Module.finrank ℤ N := by
   rw [hΔ.neighborSet_edgeGraph hi, ncard_range_of_injective (hΔ.edgeEnd_injective hi),
     Nat.card_coe_set_eq, (hΔ.isSmoothVertex v v.property).ncard_activeSet]
 
-/-- **The edge graph of a Delzant polytope is connected.** -/
+/-- *The edge graph of a Delzant polytope is connected.* -/
 theorem connected_edgeGraph : (edgeGraph i u c).Connected := by
   classical
   have := hi.finiteDimensional

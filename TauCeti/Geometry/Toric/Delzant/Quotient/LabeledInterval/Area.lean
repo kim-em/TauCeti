@@ -9,66 +9,72 @@ public import TauCeti.Geometry.Toric.Delzant.Quotient.LabeledInterval.Basic
 public import TauCeti.Geometry.Toric.WeightedCircle.Area
 import TauCeti.MeasureTheory.Measure.Lebesgue.Basic
 import TauCeti.MeasureTheory.Measure.Lebesgue.HalfSqRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbifold area and the Duistermaat–Heckman measure of a labeled interval
 
-Let `a : ℝ` and let `m 0, m 1` be coprime positive integer labels on the endpoints of the interval
-`[0, a]`. The Delzant quotient `M` of the labeled presentation (normals `m 0, -m 1`, support
-constants `0, -m 1 a`) is the toric orbifold of Lerman and Tolman attached to the labeled
-interval: a sphere whose two poles, over the endpoints `0` and `a`, have isotropy of orders `m 0`
-and `m 1` (`TauCeti.Toric.natCard_stabilizer_ker_facetTorusHom_labeledInterval`). The complex
-coordinates of its level identify `M` with the orbit space `E / S¹` of the weighted ellipsoid
-`E : m 1 |z₀|² + m 0 |z₁|² = 2 m 0 m 1 a`
-(`TauCeti.Toric.DelzantQuotient.labeledIntervalOrbitHomeomorph`). The level carries the
-restriction of the standard symplectic form of `ℂ²` and the kernel torus acts on it as the
-weighted circle, so this identification is the one in which orbifold areas are computed.
+Let $`a : \mathbb{R}` and let $`m(0), m(1)` be coprime positive integer labels on the endpoints of
+the interval $`[0, a]`. The Delzant quotient $`M` of the labeled presentation (normals
+$`m(0), -m(1)`, support constants $`0, -m(1) a`) is the toric orbifold of Lerman and Tolman attached
+to the labeled interval: a sphere whose two poles, over the endpoints $`0` and $`a`, have isotropy
+of orders $`m(0)` and $`m(1)`
+({name}`TauCeti.Toric.natCard_stabilizer_ker_facetTorusHom_labeledInterval`). The complex
+coordinates of its level identify $`M` with the orbit space $`E / S^1` of the weighted ellipsoid
+$`E : m(1) |z_0|^2 + m(0) |z_1|^2 = 2 m(0) m(1) a`
+({name}`TauCeti.Toric.DelzantQuotient.labeledIntervalOrbitHomeomorph`). The level carries the
+restriction of the standard symplectic form of $`\mathbb{C}^2` and the kernel torus acts on it as
+the weighted circle, so this identification is the one in which orbifold areas are computed.
 
-This file transports the orbifold area measure of `E / S¹`, which weights each slice chart by the
-inverse order of its residual cyclic group (`TauCeti.Toric.weightedReducedMeasure`), to `M`
-(`TauCeti.Toric.DelzantQuotient.labeledIntervalMeasure`), and computes:
+This file transports the orbifold area measure of $`E / S^1`, which weights each slice chart by the
+inverse order of its residual cyclic group ({name}`TauCeti.Toric.weightedReducedMeasure`), to $`M`
+({forward}`TauCeti.Toric.DelzantQuotient.labeledIntervalMeasure`), and computes:
 
-* **The area.** The orbifold area of `M` is `2π a`, whatever the labels
-  (`TauCeti.Toric.DelzantQuotient.labeledIntervalMeasure_univ`): the area `2π m 0 m 1 a / (m 1 m 0)`
-  of the weighted ellipsoid quotient. This is the area of the smooth toric sphere over `[0, a]`
-  because each chart is weighted by the inverse order of its group: the slice disc over
-  `z₁ ≠ 0`, counted without weight, has area `2π m 0 a`, which depends on the labels.
-* **The Duistermaat–Heckman measure.** The reduced moment map, which sends the class of `z` to the
-  point `|z₀|² / (2 m 0)` of `[0, a]`
-  (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_labeledInterval_mk_apply_one`), pushes the
-  orbifold area measure forward to `2π` times Lebesgue measure on `[0, a]`
-  (`TauCeti.Toric.DelzantQuotient.map_reducedMomentMap_labeledIntervalMeasure`). This is the
-  Duistermaat–Heckman theorem for the toric orbifolds of labeled intervals, the weighted projective
-  lines: as for symplectic toric manifolds, the Duistermaat–Heckman measure is `(2π)ⁿ` times
-  Lebesgue measure on the moment polytope, and it does not see the labels.
+* *The area.* The orbifold area of $`M` is $`2\pi a`, whatever the labels
+  ({forward}`TauCeti.Toric.DelzantQuotient.labeledIntervalMeasure_univ`): the area
+  $`2\pi m 0 m 1 a / (m 1 m 0)` of the weighted ellipsoid quotient. This is the area of the smooth
+  toric sphere over $`[0, a]` because each chart is weighted by the inverse order of its group: the
+  slice disc over $`z_1 \ne 0`, counted without weight, has area $`2\pi m 0 a`, which depends on the
+  labels.
+* *The Duistermaat–Heckman measure.* The reduced moment map, which sends the class of $`z` to the
+  point $`|z_0|^2 / (2 m(0))` of $`[0, a]`
+  ({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_labeledInterval_mk_apply_one`), pushes the
+  orbifold area measure forward to $`2\pi` times Lebesgue measure on $`[0, a]`
+  ({forward}`TauCeti.Toric.DelzantQuotient.map_reducedMomentMap_labeledIntervalMeasure`). This is
+  the Duistermaat–Heckman theorem for the toric orbifolds of labeled intervals, the weighted
+  projective lines: as for symplectic toric manifolds, the Duistermaat–Heckman measure is
+  $`(2\pi)^n` times Lebesgue measure on the moment polytope, and it does not see the labels.
 
-**Proof.** In the slice chart over `z₁ ≠ 0` of `E / S¹` (the chart
-`TauCeti.Toric.weightedSliceChartSnd`, over the second coordinate), a point `u` of the disc
-`m 1 |u|² < 2 m 0 m 1 a` stands for the orbit of `(u, √((2 m 0 m 1 a - m 1 |u|²) / m 0))`, whose
-moment value is `|u|² / (2 m 0)`, and the orbifold area measure is Lebesgue measure on the disc
-divided by the order `m 0` of the residual group of the chart
-(`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd`). Half the squared
-modulus pushes Lebesgue measure on `ℂ` to `2π` times Lebesgue measure on `[0, ∞)`
-(`TauCeti.map_volume_complex_half_sq_norm`), so `|u|² / (2 m 0)` pushes it to `2π m 0` times
-Lebesgue measure on `[0, ∞)`, and the disc is the preimage of `[0, a)`.
+*Proof.* In the slice chart over $`z_1 \ne 0` of $`E / S^1` (the chart
+{name}`TauCeti.Toric.weightedSliceChartSnd`, over the second coordinate), a point $`u` of the disc
+$`m(1) |u|^2 < 2 m(0) m(1) a` stands for the orbit of
+$`\left(u, \sqrt{(2 m(0) m(1) a - m(1) |u|^2) / m(0)}\right)`, whose moment value is
+$`|u|^2 / (2 m(0))`, and the orbifold area measure is Lebesgue measure on the disc divided by the
+order $`m(0)` of the residual group of the chart
+({name}`TauCeti.Toric.weightedReducedMeasure_eq_smul_map_weightedSliceChartSnd`). Half the squared
+modulus pushes Lebesgue measure on $`\mathbb{C}` to $`2\pi` times Lebesgue measure on $`[0, \infty)`
+({name}`TauCeti.map_volume_complex_half_sq_norm`), so $`|u|^2 / (2 m(0))` pushes it to $`2\pi m 0`
+times Lebesgue measure on $`[0, \infty)`, and the disc is the preimage of $`[0, a)`.
 
 ## Main definitions
 
-* `TauCeti.Toric.DelzantQuotient.labeledIntervalMeasure`: the orbifold area measure of the Delzant
-  quotient of a labeled interval.
+* {forward}`TauCeti.Toric.DelzantQuotient.labeledIntervalMeasure`: the orbifold area measure of the
+  Delzant quotient of a labeled interval.
 
 ## Main results
 
-* `TauCeti.Toric.DelzantQuotient.labeledIntervalMeasure_univ`: its total mass is `2π a`.
-* `TauCeti.Toric.DelzantQuotient.map_reducedMomentMap_labeledIntervalMeasure`: its
-  Duistermaat–Heckman measure is `2π` times Lebesgue measure on `[0, a]`.
+* {forward}`TauCeti.Toric.DelzantQuotient.labeledIntervalMeasure_univ`: its total mass is $`2\pi a`.
+* {forward}`TauCeti.Toric.DelzantQuotient.map_reducedMomentMap_labeledIntervalMeasure`: its
+  Duistermaat–Heckman measure is $`2\pi` times Lebesgue measure on $`[0, a]`.
 
 ## References
 
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
   varieties*, Trans. Amer. Math. Soc. 349 (1997), 4201–4230, arXiv:dg-ga/9511008 (toric orbifolds
   of labeled polytopes, and their Duistermaat–Heckman measures).
-* A. Adem, J. Leida and Y. Ruan, *Orbifolds and Stringy Topology*, Cambridge Tracts in
+* A. Adem, J. Leida and Y. Ruan, _Orbifolds and Stringy Topology_, Cambridge Tracts in
   Mathematics 171, Cambridge University Press, 2007, Chapter 2 (integration on orbifolds, with
   each chart weighted by the inverse order of its group).
 -/
@@ -85,8 +91,8 @@ namespace TauCeti.Toric.DelzantQuotient
 variable {m : Fin 2 → ℕ} {a : ℝ} {hβ : Function.Surjective (Fintype.linearCombination ℝ
   fun j ↦ Int.castAddHom ℝ (m j • ![(1 : ℤ), -1] j))}
 
-/-- In the slice chart over `z₁ ≠ 0` of the weighted ellipsoid quotient, the moment value of the
-point `u` is `|u|² / (2 m 0)`. -/
+/-- In the slice chart over $`z_1 \ne 0` of the weighted ellipsoid quotient, the moment value of the
+point {lean}`u` is $`|u|^2 / (2 m(0))`. -/
 private theorem reducedMomentMap_symm_weightedSliceChartSnd_apply
     (hm : (m 0).Coprime (m 1)) [NeZero (m 0)] (u : weightedSliceDisc (m 1) (m 0 * m 1 * a)) :
     reducedMomentMap hβ ((labeledIntervalOrbitHomeomorph hm).symm
@@ -99,8 +105,8 @@ private theorem reducedMomentMap_symm_weightedSliceChartSnd_apply
   rw [Complex.sq_norm, Complex.normSq_apply]
   ring
 
-/-- Lebesgue measure on the slice disc `m 1 |u|² < 2 m 0 m 1 a`, divided by `m 0` and pushed
-forward by `|u|² / (2 m 0)`, is `2π` times Lebesgue measure on `[0, a)`. -/
+/-- Lebesgue measure on the slice disc $`m(1) |u|^2 < 2 m(0) m(1) a`, divided by {lean}`m 0` and
+pushed forward by $`|u|^2 / (2 m(0))`, is $`2\pi` times Lebesgue measure on $`[0, a)`. -/
 private theorem smul_map_volume_restrict_weightedSliceDisc [NeZero (m 0)] [NeZero (m 1)] :
     (m 0 : ℝ≥0∞)⁻¹ • (volume.restrict (weightedSliceDisc (m 1) (m 0 * m 1 * a) : Set ℂ)).map
         (fun u : ℂ ↦ ‖u‖ ^ 2 / 2 * (m 0 : ℝ)⁻¹) =
@@ -131,11 +137,12 @@ private theorem smul_map_volume_restrict_weightedSliceDisc [NeZero (m 0)] [NeZer
 variable [MeasurableSpace (DelzantQuotient (Int.castAddHom ℝ) (fun j ↦ m j • ![(1 : ℤ), -1] j)
     (fun j ↦ m j * ![0, -a] j))]
 
-/-- The **orbifold area measure** of the Delzant quotient of the interval `[0, a]` with coprime
-labels `m 0, m 1`, `m 1 > 0`: the weighted area measure of the weighted ellipsoid quotient
-`E / S¹`, `E : m 1 |z₀|² + m 0 |z₁|² = 2 m 0 m 1 a` (`TauCeti.Toric.weightedReducedMeasure`),
-carried to the Delzant quotient by the identification of the complex coordinates
-(`TauCeti.Toric.DelzantQuotient.labeledIntervalOrbitHomeomorph`). In each slice chart it is
+/-- The *orbifold area measure* of the Delzant quotient of the interval $`[0, a]` with coprime
+labels $`m(0), m(1)`, {lean}`m 1 > 0`: the weighted area measure of the weighted ellipsoid quotient
+$`E / S^1`, $`E : m(1) |z_0|^2 + m(0) |z_1|^2 = 2 m(0) m(1) a`
+({name}`TauCeti.Toric.weightedReducedMeasure`), carried to the Delzant quotient by the
+identification of the complex coordinates
+({name}`TauCeti.Toric.DelzantQuotient.labeledIntervalOrbitHomeomorph`). In each slice chart it is
 Lebesgue measure, the area measure of the symplectic form, divided by the order of the residual
 cyclic group of the chart; so the cone points over the endpoints keep their isotropy. -/
 def labeledIntervalMeasure (hm : (m 0).Coprime (m 1)) [NeZero (m 1)] :
@@ -183,9 +190,9 @@ theorem lintegral_labeledIntervalMeasure (hm : (m 0).Coprime (m 1)) [NeZero (m 1
   rw [labeledIntervalMeasure_def,
     lintegral_map hg (measurable_labeledIntervalOrbitHomeomorph_symm hm)]
 
-/-- **The orbifold area of a labeled interval** `[0, a]` is `2π a`, whatever the coprime positive
-labels: the weighted area `2π m 0 m 1 a / (m 1 m 0)` of the weighted ellipsoid quotient. For
-`a ≤ 0` both sides vanish. -/
+/-- *The orbifold area of a labeled interval* $`[0, a]` is $`2\pi a`, whatever the coprime positive
+labels: the weighted area $`2\pi m 0 m 1 a / (m 1 m 0)` of the weighted ellipsoid quotient. For
+$`a \le 0` both sides vanish. -/
 theorem labeledIntervalMeasure_univ (hm : (m 0).Coprime (m 1)) [NeZero (m 0)] [NeZero (m 1)] :
     labeledIntervalMeasure (a := a) hm univ = ENNReal.ofReal (2 * π * a) := by
   have h₀ : (m 0 : ℝ) ≠ 0 := Nat.cast_ne_zero.2 (NeZero.ne _)
@@ -200,11 +207,11 @@ instance isFiniteMeasure_labeledIntervalMeasure (hm : (m 0).Coprime (m 1)) [NeZe
     [NeZero (m 1)] : IsFiniteMeasure (labeledIntervalMeasure (a := a) hm) :=
   ⟨by rw [labeledIntervalMeasure_univ]; exact ENNReal.ofReal_lt_top⟩
 
-/-- **The Duistermaat–Heckman measure of a labeled interval.** For coprime positive labels, the
-reduced moment map of the Delzant quotient of the labeled interval `[0, a]`, read as the point
-`|z₀|² / (2 m 0)` of `[0, a]`, pushes the orbifold area measure forward to `2π` times Lebesgue
-measure on `[0, a]`. As for the smooth toric sphere, the density is the period `2π` of the circle,
-whatever the labels. -/
+/-- *The Duistermaat–Heckman measure of a labeled interval.* For coprime positive labels, the
+reduced moment map of the Delzant quotient of the labeled interval $`[0, a]`, read as the point
+$`|z_0|^2 / (2 m(0))` of $`[0, a]`, pushes the orbifold area measure forward to $`2\pi` times
+Lebesgue measure on $`[0, a]`. As for the smooth toric sphere, the density is the period $`2\pi` of
+the circle, whatever the labels. -/
 theorem map_reducedMomentMap_labeledIntervalMeasure (hm : (m 0).Coprime (m 1)) [NeZero (m 0)]
     [NeZero (m 1)] :
     (labeledIntervalMeasure (a := a) hm).map (fun x ↦ reducedMomentMap hβ x 1) =

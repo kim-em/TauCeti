@@ -8,6 +8,9 @@ module
 public import Mathlib.AlgebraicGeometry.Morphisms.OpenImmersion
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Preimage
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Scheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The open subscheme associated to a subfan
@@ -17,31 +20,32 @@ subscheme of the fan's toric scheme. On each cone chart, the inclusion is the us
 inclusion. This supplies the algebraic open-subfan restriction used by toric chart gluing and
 comparison with complex points.
 
-A toric map restricts to open subfans. For a morphism of finite fans and a face-closed subfan
-of the target, the toric scheme of the preimage subfan is the inverse image of the open subscheme
-of the target subfan, and the restricted toric map is its base change: the square formed by the
-two toric maps and the two open-subfan inclusions is a pullback of schemes. The proof is
-chartwise. If a point of the chart of a source cone `σ` lands in the chart of a target cone `τ`,
-then its image lies in the chart of the face `υ ⊓ τ` of the least target cone `υ` of `σ`. That
-face is cut out of `υ` by a character, and the pullback of this character cuts out a face of `σ`
-whose chart contains the point and whose least target cone is a face of `τ`. No regularity
-assumption is needed.
+A toric map restricts to open subfans. For a morphism of finite fans and a face-closed subfan of the
+target, the toric scheme of the preimage subfan is the inverse image of the open subscheme of the
+target subfan, and the restricted toric map is its base change: the square formed by the two toric
+maps and the two open-subfan inclusions is a pullback of schemes. The proof is chartwise. If a point
+of the chart of a source cone $`\sigma` lands in the chart of a target cone $`\tau`, then its image
+lies in the chart of the face $`\upsilon \sqcap \tau` of the least target cone $`\upsilon` of
+$`\sigma`. That face is cut out of $`\upsilon` by a character, and the pullback of this character
+cuts out a face of $`\sigma` whose chart contains the point and whose least target cone is a face of
+$`\tau`. No regularity assumption is needed.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.isOpenImmersion_subfanInclusion_algebraicMap`: the toric scheme of a subfan
-  is an open subscheme, with image `TauCeti.Toric.Fan.range_subfanInclusion_algebraicMap`.
-* `TauCeti.Toric.FanHom.preimageSubfanAlgebraicMap_comp_algebraicMap`: restriction to a preimage
-  subfan commutes with the ambient toric map.
-* `TauCeti.Toric.FanHom.range_preimageSubfanAlgebraicMap`: the open subscheme of the preimage
-  subfan is the inverse image of the open subscheme of the target subfan.
-* `TauCeti.Toric.FanHom.isPullback_preimageSubfan_algebraicMap`: the restriction square is a
-  pullback of schemes.
+* {forward}`TauCeti.Toric.Fan.isOpenImmersion_subfanInclusion_algebraicMap`: the toric scheme of a
+  subfan is an open subscheme, with image
+  {forward}`TauCeti.Toric.Fan.range_subfanInclusion_algebraicMap`.
+* {forward}`TauCeti.Toric.FanHom.preimageSubfanAlgebraicMap_comp_algebraicMap`: restriction to a
+  preimage subfan commutes with the ambient toric map.
+* {forward}`TauCeti.Toric.FanHom.range_preimageSubfanAlgebraicMap`: the open subscheme of the
+  preimage subfan is the inverse image of the open subscheme of the target subfan.
+* {forward}`TauCeti.Toric.FanHom.isPullback_preimageSubfan_algebraicMap`: the restriction square is
+  a pullback of schemes.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -170,9 +174,9 @@ theorem preimageSubfanAlgebraicMap_comp_algebraicMap :
         (Ψ.subfanInclusion S hS hface).algebraicMap := by
   rw [← algebraicMap_comp, ← algebraicMap_comp, subfanInclusion_comp_restrictToPreimage]
 
-/-- If the algebraic toric map sends a point of the chart of `σ` into the chart of a target cone
-`τ`, then that point lies in the chart of a face of `σ` whose least target cone is a face of
-`τ`. -/
+/-- If the algebraic toric map sends a point of the chart of {lean}`σ` into the chart of a target
+cone {lean}`τ`, then that point lies in the chart of a face of {lean}`σ` whose least target cone is
+a face of {lean}`τ`. -/
 private theorem exists_affineToricChartι_eq_of_algebraicMap_mem (σ : Φ.cones)
     (y : Φ.affineToricChart σ) (τ : Ψ.cones)
     (hy : f.algebraicMap (Φ.affineToricChartι σ y) ∈ Set.range (Ψ.affineToricChartι τ)) :

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Product.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rays of a product fan
@@ -15,21 +18,21 @@ A ray of the product of two fans is the product of a ray of one factor with the 
 other. Both factors must be nonempty for this to be a bijection: if one of them is empty, so is
 their product, while the other may still have rays.
 
-This is the fan-level form of `TauCeti.Toric.ToricRay.prodSplit`, and indexes the boundary
+This is the fan-level form of {name}`TauCeti.Toric.ToricRay.prodSplit`, and indexes the boundary
 components of a product of toric varieties by the boundary components of the two factors.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.prodRayEquiv`: the rays of a product of nonempty fans are the rays of the
-  two factors.
-* `TauCeti.Toric.Fan.toCone_prodRayEquiv_symm_inl` and
-  `TauCeti.Toric.Fan.toCone_prodRayEquiv_symm_inr`: the cones of the corresponding product
+* {forward}`TauCeti.Toric.Fan.prodRayEquiv`: the rays of a product of nonempty fans are the rays of
+  the two factors.
+* {forward}`TauCeti.Toric.Fan.toCone_prodRayEquiv_symm_inl` and
+  {forward}`TauCeti.Toric.Fan.toCone_prodRayEquiv_symm_inr`: the cones of the corresponding product
   rays.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 4.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 4.1.
 -/
 
 public section

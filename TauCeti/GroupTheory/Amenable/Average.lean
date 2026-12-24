@@ -12,12 +12,14 @@ public import TauCeti.GroupTheory.Amenable.WeakStar
 public import TauCeti.MeasureTheory.Group.Foelner.AddContent
 import TauCeti.Algebra.Order.BigOperators.Group.Finset
 
+set_option doc.verso true
+
 /-!
 # Averages over finite sets and amenability from Følner sets
 
 For a finite nonempty subset `F` of a topological group `G`, averaging over `F`,
 
-```text
+```
 m_F f = 𝔼 x ∈ F, f x = |F|⁻¹ ∑_{x ∈ F} f x,
 ```
 
@@ -25,7 +27,7 @@ is a mean on `TauCeti.UCB G` (`TauCeti.Mean.average`). Left translation moves th
 averaged over: `m_F (L_g f) = m_{g⁻¹F} f`. Since `g⁻¹F` and `F` have the same cardinality, the
 two sums differ only on `g⁻¹F △ F`, which gives the estimate
 
-```text
+```
 |m_F (L_g f) - m_F f| ≤ ‖f‖ · |g⁻¹F △ F| / |F|.
 ```
 
@@ -37,10 +39,10 @@ topology and the Følner sets is needed.
 
 On a discrete group, a mean is determined by its finitely additive probability on all subsets.
 Along an ultrafilter `u`, the averages over a counting-measure Følner family `F` of finite nonempty
-sets converge weak-* to the mean `TauCeti.Mean.ofIsFoelner` whose probability is the density-limit
+sets converge weak-\* to the mean `TauCeti.Mean.ofIsFoelner` whose probability is the density-limit
 content `s ↦ lim_u |s ∩ F i| / |F i|` (`IsFoelner.addContent`). That content is left invariant, so
 this limit is a left-invariant mean, described explicitly by limits of densities rather than as an
-unspecified weak-* cluster point.
+unspecified weak-\* cluster point.
 
 ## Main definitions
 
@@ -62,12 +64,12 @@ unspecified weak-* cluster point.
   Følner sets is amenable for every group topology.
 * `TauCeti.Mean.isLeftInvariant_ofIsFoelner`: the density-limit mean is left invariant.
 * `TauCeti.Mean.tendsto_average_ofIsFoelner`: along an ultrafilter, the averages over a Følner
-  family converge weak-* to its density-limit mean.
+  family converge weak-\* to its density-limit mean.
 
 ## References
 
-* A. Garrido, *An introduction to amenable groups*, Theorem 3.6.
-* B. Bekka, P. de la Harpe, A. Valette, *Kazhdan's Property (T)*, Theorem G.5.1.
+* A. Garrido, _An introduction to amenable groups_, Theorem 3.6.
+* B. Bekka, P. de la Harpe, A. Valette, _Kazhdan's Property (T)_, Theorem G.5.1.
 -/
 
 public section
@@ -85,14 +87,14 @@ namespace Mean
 
 variable {F : Finset G} (hF : F.Nonempty)
 
-/-- Averaging a left translate `L_g f` over `F` is averaging `f` over `g⁻¹F`. -/
+/-- Averaging a left translate $`L_g f` over {lean}`F` is averaging {lean}`f` over $`g^{-1}F`. -/
 theorem average_leftTranslation [DecidableEq G] (g : G) (f : UCB G) :
     average F hF (UCB.leftTranslation g f) = average (g⁻¹ • F) (hF.smul_finset) f := by
   simp only [average_apply, UCB.leftTranslation_apply, smul_finset_def, smul_eq_mul,
     expect_image (mul_right_injective g⁻¹).injOn]
 
-/-- The averages of a left translate `L_g f` and of `f` over `F` differ by at most
-`‖f‖ · |g⁻¹F △ F| / |F|`. -/
+/-- The averages of a left translate $`L_g f` and of {lean}`f` over {lean}`F` differ by at most
+$`\|f\| \cdot |g^{-1}F \mathbin{\triangle} F| / |F|`. -/
 theorem abs_average_leftTranslation_sub_le [DecidableEq G] (g : G) (f : UCB G) :
     |average F hF (UCB.leftTranslation g f) - average F hF f| ≤
       ‖f‖ * #((g⁻¹ • F) ∆ F) / #F := by
@@ -108,7 +110,7 @@ theorem abs_average_leftTranslation_sub_le [DecidableEq G] (g : G) (f : UCB G) :
 
 end Mean
 
-/-! ### Limits of averages along an ultrafilter -/
+/-! # Limits of averages along an ultrafilter -/
 
 section Discrete
 
@@ -118,7 +120,8 @@ variable [DiscreteTopology G] [MeasurableSpace G] [DiscreteMeasurableSpace G] {�
 namespace Mean
 
 /-- The mean on a discrete group whose finitely additive probability is the density-limit content
-`s ↦ lim_u |s ∩ F i| / |F i|` of a counting-measure Følner family `F` along an ultrafilter `u`. -/
+$`s \mapsto \lim_u |s \cap F i| / |F i|` of a counting-measure Følner family {lean}`F` along an
+ultrafilter {lean}`u`. -/
 def ofIsFoelner {F : ι → Set G} (hF : IsFoelner G MeasureTheory.Measure.count u F) : Mean G :=
   (contentEquiv G).symm ⟨hF.addContent, hF.addContent_univ⟩
 
@@ -133,7 +136,8 @@ theorem isLeftInvariant_ofIsFoelner {F : ι → Set G}
   rw [isLeftInvariant_iff_toContent_smul, toContent_ofIsFoelner]
   exact hF.addContent_smul
 
-/-- The average over `F` of the characteristic function of `s` is the density of `s` in `F`. -/
+/-- The average over {lean}`F` of the characteristic function of {lean}`s` is the density of
+{lean}`s` in {lean}`F`. -/
 private theorem average_indicator {F : Finset G} (hF : F.Nonempty) (s : Set G) :
     average F hF ((UCB.discreteAlgEquiv G).symm
       (BoundedContinuousFunction.indicator s (isClopen_discrete s))) =
@@ -146,8 +150,8 @@ private theorem average_indicator {F : Finset G} (hF : F.Nonempty) (s : Set G) :
     MeasureTheory.Measure.count_apply_finset, ENNReal.toReal_div]
   simp [UCB.coe_discreteAlgEquiv_symm, Set.indicator_apply, sum_boole]
 
-/-- **Averages over Følner sets converge to the density-limit mean.** Along an ultrafilter `u`, the
-averages over a counting-measure Følner family of finite nonempty sets converge weak-* to the mean
+/-- *Averages over Følner sets converge to the density-limit mean.* Along an ultrafilter `u`, the
+averages over a counting-measure Følner family of finite nonempty sets converge weak-\* to the mean
 whose finitely additive probability is the density-limit content of the family along `u`. -/
 theorem tendsto_average_ofIsFoelner {F : ι → Finset G} (hne : ∀ i, (F i).Nonempty)
     (hF : IsFoelner G MeasureTheory.Measure.count u fun i => (F i : Set G)) :
@@ -172,9 +176,9 @@ end Mean
 
 end Discrete
 
-/-- A topological group is amenable when it has eventually nonempty finite sets `F i` with
-`|g F i △ F i| / |F i| → 0` for every `g`, along a nontrivial filter. The averages over `F i` are
-then approximately left-invariant means. -/
+/-- A topological group is amenable when it has eventually nonempty finite sets $`F(i)` with
+$`|g F(i) \mathbin{\triangle} F(i)| / |F(i)| \to 0` for every $`g`, along a nontrivial filter. The
+averages over $`F(i)` are then approximately left-invariant means. -/
 theorem Amenable.of_tendsto_card_smul_symmDiff_div_card [DecidableEq G] {ι : Type*}
     {l : Filter ι} [l.NeBot] {F : ι → Finset G} (hne : ∀ᶠ i in l, (F i).Nonempty)
     (h : ∀ g : G, Tendsto (fun i => (#((g • F i) ∆ F i) : ℝ) / #(F i)) l (𝓝 0)) :
@@ -235,8 +239,9 @@ theorem AddAmenable.of_isAddFoelner [MeasurableSpace A] {ι : Type*}
 
 attribute [to_additive existing AddAmenable.of_isAddFoelner] Amenable.of_isFoelner
 
-/-- An additive topological group is amenable when it has eventually nonempty finite sets `F i`
-with `|(a +ᵥ F i) △ F i| / |F i| → 0` for every `a`, along a nontrivial filter. -/
+/-- An additive topological group is amenable when it has eventually nonempty finite sets $`F(i)`
+with $`|(a +_{v} F(i)) \mathbin{\triangle} F(i)| / |F(i)| \to 0` for every $`a`, along a nontrivial
+filter. -/
 theorem AddAmenable.of_tendsto_card_vadd_symmDiff_div_card [DecidableEq A] {ι : Type*}
     {l : Filter ι} [l.NeBot] {F : ι → Finset A} (hne : ∀ᶠ i in l, (F i).Nonempty)
     (h : ∀ a : A, Tendsto (fun i => (#((a +ᵥ F i) ∆ F i) : ℝ) / #(F i)) l (𝓝 0)) :

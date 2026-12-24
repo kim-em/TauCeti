@@ -14,63 +14,73 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.Ray
 import TauCeti.AlgebraicGeometry.IdealSheaf.Affine
 import TauCeti.AlgebraicGeometry.IdealSheaf.Locality
 import TauCeti.AlgebraicGeometry.IdealSheaf.VanishingIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant prime divisors of toric schemes
 
-Let `Φ` be a finite fan and `R` a Noetherian domain, for instance a field. Each ray `ρ` of `Φ`
-gives a prime divisor `D_ρ` of the toric scheme `X_{Φ,R}`: the closure of the codimension-one
-torus orbit of `ρ`. Its generic point lies in the affine chart `Spec R[P_ρ]` of the cone of the
-ray, where it is the ray ideal, spanned by the monomials `χ ^ m` with `m(v_ρ) > 0` for the
-primitive generator `v_ρ`; this ideal is principal, prime and of height one
-(`TauCeti.Toric.rayChartPoint`), so its image in `X_{Φ,R}` is a codimension-one point.
+Let $`\Phi` be a finite fan and $`R` a Noetherian domain, for instance a field. Each ray $`\rho` of
+$`\Phi` gives a prime divisor $`D_{\rho}` of the toric scheme $`X_{\Phi,R}`: the closure of the
+codimension-one torus orbit of $`\rho`. Its generic point lies in the affine chart
+$`\operatorname{Spec} R[P_{\rho}]` of the cone of the ray, where it is the ray ideal, spanned by the
+monomials $`\chi^m` with $`m(v_{\rho}) > 0` for the primitive generator $`v_{\rho}`; this ideal is
+principal, prime and of height one ({name}`TauCeti.Toric.rayChartPoint`), so its image in
+$`X_{\Phi,R}` is a codimension-one point.
 
-The generic point of `D_ρ` lies in the affine chart of a cone `σ` of `Φ` exactly when `ρ` is a ray
-of `σ`, and there it is the ray ideal of `ρ` in `R[P_σ]`. In particular it lies outside the dense
-torus, and distinct rays give distinct generic points. Conversely, every codimension-one point
-outside the dense torus is the generic point of some `D_ρ`: in the chart of a cone, a prime
-containing a monomial contains the ideal of a ray of that cone. So the `D_ρ` are exactly the prime
-divisors of `X_{Φ,R}` contained in the complement of the torus.
+The generic point of $`D_{\rho}` lies in the affine chart of a cone $`\sigma` of $`\Phi` exactly
+when $`\rho` is a ray of $`\sigma`, and there it is the ray ideal of $`\rho` in $`R[P_{\sigma}]`. In
+particular it lies outside the dense torus, and distinct rays give distinct generic points.
+Conversely, every codimension-one point outside the dense torus is the generic point of some
+$`D_{\rho}`: in the chart of a cone, a prime containing a monomial contains the ideal of a ray of
+that cone. So the $`D_{\rho}` are exactly the prime divisors of $`X_{\Phi,R}` contained in the
+complement of the torus.
 
-Hence the map sending integer ray coefficients `a` to the Weil divisor `∑_ρ a_ρ D_ρ` is an
-injective homomorphism from `ℤ ^ Σ(1)` to the group of Weil divisors of `X_{Φ,R}`: the coefficient
-of `∑_ρ a_ρ D_ρ` at `D_ρ` is `a_ρ`, and its coefficient at every other codimension-one point is
-zero. Its image consists of the Weil divisors with no component meeting the dense torus. No
-regularity of the cones is needed. The coefficients are kept with their multiplicities;
-`2 D_ρ` and `D_ρ` are different Weil divisors.
+Hence the map sending integer ray coefficients $`a` to the Weil divisor
+$`\sum_{\rho} a_{\rho} D_{\rho}` is an injective homomorphism from $`\mathbb{Z}^{\Sigma}(1)` to the
+group of Weil divisors of $`X_{\Phi,R}`: the coefficient of $`\sum_{\rho} a_{\rho} D_{\rho}` at
+$`D_{\rho}` is $`a_{\rho}`, and its coefficient at every other codimension-one point is zero. Its
+image consists of the Weil divisors with no component meeting the dense torus. No regularity of the
+cones is needed. The coefficients are kept with their multiplicities; $`2 D_{\rho}` and $`D_{\rho}`
+are different Weil divisors.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.rayGenericPoint`: the generic point of the invariant prime divisor `D_ρ`, as
-  a codimension-one point of `X_{Φ,R}`.
-* `TauCeti.Toric.Fan.coe_rayGenericPoint_eq_affineChartι`: in the chart of a cone containing `ρ`,
-  it is the ray ideal, and `TauCeti.Toric.Fan.coe_rayGenericPoint_eq_rayChartPoint` specializes
-  this to the chart of `ρ`.
-* `TauCeti.Toric.Fan.comap_affineChartι_vanishingIdeal_rayGenericPoint_of_le`,
-  `TauCeti.Toric.Fan.comap_affineChartι_vanishingIdeal_rayGenericPoint_of_not_le`, and
-  `TauCeti.Toric.Fan.comap_vanishingIdeal_rayGenericPoint`: chart restriction and base-change
-  pullback of the vanishing ideal sheaf of `D_ρ`.
-* `TauCeti.Toric.Fan.rayGenericPoint_mem_range_affineChartι_iff`: it lies in the chart of `σ`
-  exactly when `ρ` is a ray of `σ`.
-* `TauCeti.Toric.Fan.rayGenericPoint_injective`: distinct rays give distinct prime divisors.
-* `TauCeti.Toric.Fan.range_rayGenericPoint`: the generic points of the `D_ρ` are exactly the
-  codimension-one points outside the dense torus.
-* `TauCeti.Toric.Fan.invariantWeilDivisor`: the homomorphism `a ↦ ∑_ρ a_ρ D_ρ` from integer ray
-  coefficients to Weil divisors, with `TauCeti.Toric.Fan.invariantWeilDivisor_apply_rayGenericPoint`
-  and `TauCeti.Toric.Fan.invariantWeilDivisor_injective`.
-* `TauCeti.Toric.Fan.mem_range_invariantWeilDivisor_iff`: a Weil divisor is an integer combination
-  of the `D_ρ` exactly when its coefficients vanish at the codimension-one points of the dense
-  torus.
+* {forward}`TauCeti.Toric.Fan.rayGenericPoint`: the generic point of the invariant prime divisor
+  $`D_{\rho}`, as a codimension-one point of $`X_{\Phi,R}`.
+* {forward}`TauCeti.Toric.Fan.coe_rayGenericPoint_eq_affineChartι`: in the chart of a cone
+  containing $`\rho`, it is the ray ideal, and
+  {forward}`TauCeti.Toric.Fan.coe_rayGenericPoint_eq_rayChartPoint` specializes this to the chart of
+  $`\rho`.
+* {forward}`TauCeti.Toric.Fan.comap_affineChartι_vanishingIdeal_rayGenericPoint_of_le`,
+  {forward}`TauCeti.Toric.Fan.comap_affineChartι_vanishingIdeal_rayGenericPoint_of_not_le`, and
+  {forward}`TauCeti.Toric.Fan.comap_vanishingIdeal_rayGenericPoint`: chart restriction and
+  base-change pullback of the vanishing ideal sheaf of $`D_{\rho}`.
+* {forward}`TauCeti.Toric.Fan.rayGenericPoint_mem_range_affineChartι_iff`: it lies in the chart of
+  $`\sigma` exactly when $`\rho` is a ray of $`\sigma`.
+* {forward}`TauCeti.Toric.Fan.rayGenericPoint_injective`: distinct rays give distinct prime
+  divisors.
+* {forward}`TauCeti.Toric.Fan.range_rayGenericPoint`: the generic points of the $`D_{\rho}` are
+  exactly the codimension-one points outside the dense torus.
+* {forward}`TauCeti.Toric.Fan.invariantWeilDivisor`: the homomorphism
+  $`a \mapsto \sum_{\rho} a_{\rho} D_{\rho}` from integer ray coefficients to Weil divisors, with
+  {forward}`TauCeti.Toric.Fan.invariantWeilDivisor_apply_rayGenericPoint` and
+  {forward}`TauCeti.Toric.Fan.invariantWeilDivisor_injective`.
+* {forward}`TauCeti.Toric.Fan.mem_range_invariantWeilDivisor_iff`: a Weil divisor is an integer
+  combination of the $`D_{\rho}` exactly when its coefficients vanish at the codimension-one points
+  of the dense torus.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §4.1.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4.
+* W. Fulton, _Introduction to Toric Varieties_, §3.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §4.1.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §8, Definition/Proposition 8.4.
 
-The construction follows `QPainleve/Geometry/Toric/Fan/Boundary/Ray/GenericPoint.lean` in the
-QPainleve project (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), where it is carried
-out for regular fans; here the cones may be singular.
+The construction follows
+[QPainleve/Geometry/Toric/Fan/Boundary/Ray/GenericPoint.lean](https://github.com/q-painleve-lean/QPainleve/blob/main/QPainleve/Geometry/Toric/Fan/Boundary/Ray/GenericPoint.lean)
+in the QPainleve project (https://github.com/q-painleve-lean/QPainleve, Apache-2.0), where it is
+carried out for regular fans; here the cones may be singular.
 -/
 
 public section
@@ -113,16 +123,16 @@ section GenericPoint
 
 variable [IsDomain R] [IsNoetherianRing R]
 
-/-- The generic point of the invariant prime divisor `D_ρ` of a ray `ρ` of a finite fan, over a
-Noetherian domain: the image in the toric scheme of the ray ideal of the chart of the ray, as a
-codimension-one point. -/
+/-- The generic point of the invariant prime divisor $`D_{\rho}` of a ray {lean}`ρ` of a finite fan,
+over a Noetherian domain: the image in the toric scheme of the ray ideal of the chart of the ray, as
+a codimension-one point. -/
 noncomputable def rayGenericPoint (ρ : Φ.Ray) : CodimensionOnePoint (Φ.finiteFanScheme R) :=
   CodimensionOnePoint.mapOfIsOpenImmersion (Φ.affineChartι R ρ.toCone)
     (rayChartPoint Φ.lattice (Φ.isToricCone ρ.toCone.property) R
       (Ray.toPointedCone_toToricRay Φ ρ ρ.toCone le_rfl))
 
-/-- In the affine chart of a cone `σ` containing the ray `ρ`, the generic point of the invariant
-prime divisor `D_ρ` is the ray ideal of `ρ` in `R[P_σ]`. -/
+/-- In the affine chart of a cone {lean}`σ` containing the ray {lean}`ρ`, the generic point of the
+invariant prime divisor $`D_{\rho}` is the ray ideal of {lean}`ρ` in $`R[P_{\sigma}]`. -/
 theorem coe_rayGenericPoint_eq_affineChartι (ρ : Φ.Ray) (σ : Φ.cones) (h : ρ.toCone ≤ σ) :
     (Φ.rayGenericPoint R ρ : Φ.finiteFanScheme R) = Φ.affineChartι R σ
       ⟨rayChartIdeal Φ.lattice (Φ.isToricCone σ.property) R (ρ.toToricRay Φ σ h),
@@ -142,8 +152,8 @@ theorem coe_rayGenericPoint_eq_affineChartι (ρ : Φ.Ray) (σ : Φ.cones) (h : 
   exact ToricRay.toPointedCone_injective ((ToricRay.toPointedCone_faceEmbedding hface _).trans
     ((Ray.toPointedCone_toToricRay Φ ρ _ _).trans (Ray.toPointedCone_toToricRay Φ ρ σ h).symm))
 
-/-- In the affine chart of the ray `ρ` itself, the generic point of the invariant prime divisor
-`D_ρ` is `rayChartPoint`. -/
+/-- In the affine chart of the ray {lean}`ρ` itself, the generic point of the invariant prime
+divisor $`D_{\rho}` is {name}`rayChartPoint`. -/
 theorem coe_rayGenericPoint_eq_rayChartPoint (ρ : Φ.Ray) :
     (Φ.rayGenericPoint R ρ : Φ.finiteFanScheme R) =
       Φ.affineChartι R ρ.toCone
@@ -151,8 +161,8 @@ theorem coe_rayGenericPoint_eq_rayChartPoint (ρ : Φ.Ray) :
           (Ray.toPointedCone_toToricRay Φ ρ ρ.toCone le_rfl)).val :=
   CodimensionOnePoint.coe_mapOfIsOpenImmersion _ _
 
-/-- The generic point of the invariant prime divisor `D_ρ` lies in the affine chart of a cone `σ`
-exactly when `ρ` is a ray of `σ`. -/
+/-- The generic point of the invariant prime divisor $`D_{\rho}` lies in the affine chart of a cone
+{lean}`σ` exactly when {lean}`ρ` is a ray of {lean}`σ`. -/
 theorem rayGenericPoint_mem_range_affineChartι_iff (ρ : Φ.Ray) (σ : Φ.cones) :
     (Φ.rayGenericPoint R ρ : Φ.finiteFanScheme R) ∈ Set.range (Φ.affineChartι R σ) ↔
       ρ.toCone ≤ σ := by
@@ -253,8 +263,9 @@ theorem range_rayGenericPoint (h₀ : (⊥ : PointedCone ℝ V) ∈ Φ.cones) :
   rintro ⟨ρ, rfl⟩
   exact Φ.rayGenericPoint_notMem_range_affineChartι_bot R ρ h₀
 
-/-- Restricting the vanishing ideal sheaf of the boundary divisor `D_ρ` to the affine chart of
-a cone `σ` containing `ρ` gives the ideal sheaf of the ray ideal of `ρ` in `R[P_σ]`. -/
+/-- Restricting the vanishing ideal sheaf of the boundary divisor $`D_{\rho}` to the affine chart of
+a cone {lean}`σ` containing {lean}`ρ` gives the ideal sheaf of the ray ideal of {lean}`ρ` in
+$`R[P_{\sigma}]`. -/
 theorem comap_affineChartι_vanishingIdeal_rayGenericPoint_of_le (ρ : Φ.Ray) (σ : Φ.cones)
     (hρσ : ρ.toCone ≤ σ) :
     (Scheme.IdealSheafData.vanishingIdeal
@@ -270,8 +281,8 @@ theorem comap_affineChartι_vanishingIdeal_rayGenericPoint_of_le (ρ : Φ.Ray) (
   rw [hpt, Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_apply,
     Scheme.IdealSheafData.vanishingIdeal_closure_singleton_eq_ofIdealTop p]
 
-/-- Restricting the vanishing ideal sheaf of the boundary divisor `D_ρ` to the affine chart of
-a cone `σ` not containing `ρ` gives the unit ideal sheaf. -/
+/-- Restricting the vanishing ideal sheaf of the boundary divisor $`D_{\rho}` to the affine chart of
+a cone {lean}`σ` not containing {lean}`ρ` gives the unit ideal sheaf. -/
 theorem comap_affineChartι_vanishingIdeal_rayGenericPoint_of_not_le (ρ : Φ.Ray) (σ : Φ.cones)
     (hρσ : ¬ ρ.toCone ≤ σ) :
     (Scheme.IdealSheafData.vanishingIdeal
@@ -283,8 +294,8 @@ theorem comap_affineChartι_vanishingIdeal_rayGenericPoint_of_not_le (ρ : Φ.Ra
   exact Scheme.IdealSheafData.comap_vanishingIdeal_closure_singleton_eq_top_of_notMem_range
     (Φ.affineChartι R σ) hnot
 
-/-- Pulling back the vanishing ideal sheaf of the boundary divisor `D_ρ` along coefficient change
-`R → S` gives the vanishing ideal sheaf of `D_ρ` over `S`. -/
+/-- Pulling back the vanishing ideal sheaf of the boundary divisor $`D_{\rho}` along coefficient
+change $`R \to S` gives the vanishing ideal sheaf of $`D_{\rho}` over {lean}`S`. -/
 theorem comap_vanishingIdeal_rayGenericPoint (S : Type u) [CommRing S] [Algebra R S]
     [IsDomain S] [IsNoetherianRing S] (ρ : Φ.Ray) :
     (Scheme.IdealSheafData.vanishingIdeal
@@ -315,9 +326,9 @@ section WeilDivisor
 
 variable (Φ) [IsDomain R] [IsNoetherianRing R]
 
-/-- The invariant Weil divisor `∑_ρ a_ρ D_ρ` of integer ray coefficients `a` on a finite fan, over
-a Noetherian domain: the Weil divisor with coefficient `a_ρ` at the generic point of the
-invariant prime divisor `D_ρ` of each ray `ρ`. -/
+/-- The invariant Weil divisor $`\sum_{\rho} a_{\rho} D_{\rho}` of integer ray coefficients $`a` on
+a finite fan, over a Noetherian domain: the Weil divisor with coefficient $`a_{\rho}` at the generic
+point of the invariant prime divisor $`D_{\rho}` of each ray $`\rho`. -/
 noncomputable def invariantWeilDivisor :
     (Φ.Ray → ℤ) →+ SchemeWeilDivisor (Φ.finiteFanScheme R) :=
   (Finsupp.mapDomain.addMonoidHom (Φ.rayGenericPoint R)).comp
@@ -325,8 +336,8 @@ noncomputable def invariantWeilDivisor :
 
 variable {Φ}
 
-/-- The coefficient of an invariant Weil divisor at the generic point of `D_ρ` is the coefficient
-of the ray `ρ`. -/
+/-- The coefficient of an invariant Weil divisor at the generic point of $`D_{\rho}` is the
+coefficient of the ray {lean}`ρ`. -/
 @[simp]
 theorem invariantWeilDivisor_apply_rayGenericPoint (a : Φ.Ray → ℤ) (ρ : Φ.Ray) :
     Φ.invariantWeilDivisor R a (Φ.rayGenericPoint R ρ) = a ρ := by
@@ -339,8 +350,8 @@ theorem invariantWeilDivisor_apply_of_notMem_range (a : Φ.Ray → ℤ)
     Φ.invariantWeilDivisor R a x = 0 := by
   simpa [invariantWeilDivisor] using Finsupp.mapDomain_of_notMem_range _ _ hx
 
-/-- The ray coefficient function `Pi.single ρ n` maps to the Weil divisor `n D_ρ`.
-For `n = 1`, this is the prime divisor `D_ρ`. -/
+/-- The ray coefficient function {lean}`(Pi.single ρ n : Φ.Ray → ℤ)` maps to the Weil divisor
+$`n D_{\rho}`. For $`n = 1`, this is the prime divisor $`D_{\rho}`. -/
 @[simp]
 theorem invariantWeilDivisor_pi_single (ρ : Φ.Ray) (n : ℤ) :
     Φ.invariantWeilDivisor R (Pi.single ρ n) = Finsupp.single (Φ.rayGenericPoint R ρ) n := by

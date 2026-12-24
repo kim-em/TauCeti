@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Cone.FaceLocalization
 
+set_option doc.verso true
+
 /-!
 # Holomorphic transitions between regular affine toric charts
 
@@ -22,8 +24,8 @@ referring to those choices.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3–1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3–1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -51,8 +53,8 @@ variable (hi : IsIntegralLattice i) (hσ : IsRegularCone i σ) (hτ : IsRegularC
   (gυ : AddGeneratingFamily (dualSemigroup hi υ) rυ)
   (n : ℕ∞ω)
 
-/-- The holomorphic transition between two regular affine charts through a common face. Its
-source is the image of the common-face chart in `σ`, and its target is that image in `τ`. -/
+/-- The holomorphic transition between two regular affine charts through a common face. Its source
+is the image of the common-face chart in {lean}`σ`, and its target is that image in {lean}`τ`. -/
 noncomputable def faceOverlapPartialDiffeomorph :
     let _ := affinePointTopology gσ
     let _ := affinePointTopology gτ

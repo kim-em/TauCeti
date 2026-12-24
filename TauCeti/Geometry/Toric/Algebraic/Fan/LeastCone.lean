@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Convex.Cone.Face.Exposed
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Basic
 
+set_option doc.verso true
+
 /-!
 # Characters on the least target cone
 
@@ -20,8 +22,8 @@ toric maps without choosing coordinates.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section
@@ -32,8 +34,8 @@ variable {N N' V V' : Type*} [AddCommGroup N] [AddCommGroup N']
   [AddCommGroup V] [AddCommGroup V'] [Module ℝ V] [Module ℝ V']
   {i : N →+ V} {i' : N' →+ V'} {Φ : Fan i} {Ψ : Fan i'}
 
-/-- A character nonnegative on the least target cone of `σ` vanishes on that cone exactly when
-its pullback vanishes on `σ`. Neither fan needs to be regular. -/
+/-- A character nonnegative on the least target cone of {lean}`σ` vanishes on that cone exactly when
+its pullback vanishes on {lean}`σ`. Neither fan needs to be regular. -/
 theorem realCharacter_eq_zero_on_leastCone_iff (f : FanHom Φ Ψ) {σ : PointedCone ℝ V}
     (hσ : σ ∈ Φ.cones) {m : N' →+ ℤ}
     (hm : m ∈ dualSemigroup Ψ.lattice (f.leastCone hσ)) :

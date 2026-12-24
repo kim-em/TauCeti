@@ -9,63 +9,72 @@ public import TauCeti.Geometry.Toric.Delzant.FacetRing.Duality
 public import TauCeti.Geometry.Toric.Delzant.Quotient.CohomologyRing
 import TauCeti.Geometry.Toric.Delzant.Quotient.FacetRing
 import TauCeti.Algebra.Module.Equiv.IntLinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The facet ring map is an isomorphism once the point class generates the top cohomology
 
-Let `i : N →+ V` be an integral lattice of rank `n` and `(u, c)` the facet presentation of a
-Delzant polytope `Δ`, with symplectic toric manifold `M_Δ` (`TauCeti.Toric.DelzantQuotient i u c`).
-The facet classes define a homomorphism of graded rings
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice of rank $`n` and
+$`(u, c)` the facet presentation of a Delzant polytope $`\Delta`, with symplectic toric manifold
+$`M_{\Delta}` ({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u` and $`c`). The facet classes
+define a homomorphism of graded rings
 
-`φ : ℤ[D_j | j ∈ ι] ⧸ (I_SR + J) → ⨁ k, H^{2k}(M_Δ; ℤ)`
+$`\varphi : \mathbb{Z}[D_j \mid j \in \iota] / (I_{SR} + J) \to \bigoplus_k H^{2k}(M_{\Delta}; \mathbb{Z})`
 
-(`TauCeti.Toric.IsDelzant.facetRingAlgHom`), and the theorem of Danilov and Jurkiewicz says that it
-is an isomorphism. This file reduces that theorem to a single statement in the top degree: `φ` is
-bijective exactly when the image `φ(pt)` of the point class generates `H^{2n}(M_Δ; ℤ)`
-(`TauCeti.Toric.IsDelzant.bijective_facetRingAlgHom_iff`). The proof combines two inputs.
+({name}`TauCeti.Toric.IsDelzant.facetRingAlgHom`), and the theorem of Danilov and Jurkiewicz says
+that it is an isomorphism. This file reduces that theorem to a single statement in the top degree:
+$`\varphi` is bijective exactly when the image $`\varphi(pt)` of the point class generates
+$`H^{2n}(M_{\Delta}; \mathbb{Z})`
+({forward}`TauCeti.Toric.IsDelzant.bijective_facetRingAlgHom_iff`). The proof combines two inputs.
 
-* **Algebraic Poincaré duality.** The facet ring is a Poincaré duality algebra: the product of the
-  degree-`m` and the degree-`(n - m)` parts, read in the top degree `ℤ ∙ pt`, is a perfect pairing
-  (`TauCeti.Toric.IsDelzant.isPerfPair_facetRingPairing`).
-* **The additive structure of the cohomology.** A generic component of the moment map is a perfect
-  Morse function, so `H^{2m}(M_Δ; ℤ)` is free and finitely generated
-  (`TauCeti.Toric.IsDelzant.free_singularCohomology_delzantQuotient`,
-  `TauCeti.Toric.IsDelzant.finite_singularCohomology_delzantQuotient`), of the same rank as
-  the degree-`m` part of the facet ring
-  (`TauCeti.Toric.IsDelzant.finrank_singularCohomology_eq_finrank_facetRingHomogeneousSubmodule`).
+* *Algebraic Poincaré duality.* The facet ring is a Poincaré duality algebra: the product of the
+  degree-$`m` and the degree-$`(n - m)` parts, read in the top degree $`\mathbb{Z} \cdot pt`, is a
+  perfect pairing ({name}`TauCeti.Toric.IsDelzant.isPerfPair_facetRingPairing`).
+* *The additive structure of the cohomology.* A generic component of the moment map is a perfect
+  Morse function, so $`H^{2m}(M_{\Delta}; \mathbb{Z})` is free and finitely generated
+  ({name}`TauCeti.Toric.IsDelzant.free_singularCohomology_delzantQuotient`,
+  {name}`TauCeti.Toric.IsDelzant.finite_singularCohomology_delzantQuotient`), of the same rank as
+  the degree-$`m` part of the facet ring
+  ({name}`TauCeti.Toric.IsDelzant.finrank_singularCohomology_eq_finrank_facetRingHomogeneousSubmodule`).
 
-The map `φ` sends the degree-`m` part of the facet ring to `H^{2m}(M_Δ; ℤ)`
-(`TauCeti.Toric.IsDelzant.facetRingAlgHom_apply_coe`), through the linear map
-`TauCeti.Toric.IsDelzant.facetRingCohomologyMap`, so `φ` is injective, or surjective, exactly when
-every such component is. If `φ(pt) ≠ 0`, a nonzero class `a` of degree `m` has a partner `b` of
-degree `n - m` with `a b = r • pt` and `r ≠ 0`, and `φ(a) φ(b) = r • φ(pt) ≠ 0` because
-`H^{2n}(M_Δ; ℤ)` has no torsion: so `φ` is injective exactly when `φ(pt) ≠ 0`
-(`TauCeti.Toric.IsDelzant.injective_facetRingAlgHom_iff`). If `φ(pt)` generates
-`H^{2n}(M_Δ; ℤ) ≅ ℤ`, the cup product pairing `h ↦ (b ↦ h ⌣ φ(b))` from `H^{2m}(M_Δ; ℤ)` to the
-dual of the degree-`(n - m)` part of the facet ring restricts along `φ` to the perfect pairing of
+The map $`\varphi` sends the degree-$`m` part of the facet ring to $`H^{2m}(M_{\Delta}; \mathbb{Z})`
+({name}`TauCeti.Toric.IsDelzant.facetRingAlgHom_apply_coe`), through the linear map
+{name}`TauCeti.Toric.IsDelzant.facetRingCohomologyMap`, so $`\varphi` is injective, or surjective,
+exactly when every such component is. If $`\varphi(pt) \ne 0`, a nonzero class $`a` of degree $`m`
+has a partner $`b` of degree $`n - m` with $`a b = r \cdot pt` and $`r \ne 0`, and
+$`\varphi(a) \varphi(b) = r \cdot \varphi(pt) \ne 0` because $`H^{2n}(M_{\Delta}; \mathbb{Z})` has
+no torsion: so $`\varphi` is injective exactly when $`\varphi(pt) \ne 0`
+({forward}`TauCeti.Toric.IsDelzant.injective_facetRingAlgHom_iff`). If $`\varphi(pt)` generates
+$`H^{2n}(M_{\Delta}; \mathbb{Z}) \cong \mathbb{Z}`, the cup product pairing
+$`h \mapsto (b \mapsto h \smile \varphi(b))` from $`H^{2m}(M_{\Delta}; \mathbb{Z})` to the dual of
+the degree-$`(n - m)` part of the facet ring restricts along $`\varphi` to the perfect pairing of
 the facet ring, so it is surjective; a surjection between finitely generated free abelian groups of
-the same rank is injective, so the pairing is bijective and so is the component of `φ`
-(`TauCeti.Toric.IsDelzant.surjective_facetRingAlgHom_iff`). Conversely, the top-degree part of the
-facet ring is spanned by `pt`, so surjectivity of `φ` forces `φ(pt)` to generate.
+the same rank is injective, so the pairing is bijective and so is the component of $`\varphi`
+({forward}`TauCeti.Toric.IsDelzant.surjective_facetRingAlgHom_iff`). Conversely, the top-degree part
+of the facet ring is spanned by $`pt`, so surjectivity of $`\varphi` forces $`\varphi(pt)` to
+generate.
 
-What remains of the theorem of Danilov and Jurkiewicz is that `φ(pt)` generates
-`H^{2n}(M_Δ; ℤ)`, that is, that it evaluates to `±1` on the fundamental class of `M_Δ`.
+What remains of the theorem of Danilov and Jurkiewicz is that $`\varphi(pt)` generates
+$`H^{2n}(M_{\Delta}; \mathbb{Z})`, that is, that it evaluates to $`\pm1` on the fundamental class of
+$`M_{\Delta}`.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.injective_facetRingAlgHom_iff`: `φ` is injective if and only if
-  `φ(pt) ≠ 0`.
-* `TauCeti.Toric.IsDelzant.surjective_facetRingAlgHom_iff`,
-  `TauCeti.Toric.IsDelzant.bijective_facetRingAlgHom_iff`: `φ` is surjective, equivalently
-  bijective, if and only if `φ(pt)` generates `H^{2n}(M_Δ; ℤ)`.
+* {forward}`TauCeti.Toric.IsDelzant.injective_facetRingAlgHom_iff`: $`\varphi` is injective if and
+  only if $`\varphi(pt) \ne 0`.
+* {forward}`TauCeti.Toric.IsDelzant.surjective_facetRingAlgHom_iff`,
+  {forward}`TauCeti.Toric.IsDelzant.bijective_facetRingAlgHom_iff`: $`\varphi` is surjective,
+  equivalently bijective, if and only if $`\varphi(pt)` generates $`H^{2n}(M_{\Delta}; \mathbb{Z})`.
 
 ## References
 
-* V. I. Danilov, *The geometry of toric varieties*, Russian Math. Surveys 33 (1978), 97–154, § 10
+* V. I. Danilov, _The geometry of toric varieties_, Russian Math. Surveys 33 (1978), 97–154, § 10
   (the cohomology of toric varieties).
-* J. Jurkiewicz, *Chow ring of projective nonsingular torus embedding*, Colloq. Math. 43 (1980),
+* J. Jurkiewicz, _Chow ring of projective nonsingular torus embedding_, Colloq. Math. 43 (1980),
   261–270.
-* W. Fulton, *Introduction to Toric Varieties*, Annals of Mathematics Studies 131, Princeton
+* W. Fulton, _Introduction to Toric Varieties_, Annals of Mathematics Studies 131, Princeton
   University Press, 1993, Section 5.2 (the cohomology ring of a smooth projective toric variety).
 -/
 
@@ -95,9 +104,9 @@ section Components
 
 include hΔ hi
 
-/-- **The facet ring map is the sum of its components.** Read through the identification of the
+/-- *The facet ring map is the sum of its components.* Read through the identification of the
 direct sum of the graded parts of the facet ring with the facet ring, the facet ring map is the
-direct sum of the maps `TauCeti.Toric.IsDelzant.facetRingCohomologyMap`. -/
+direct sum of the maps {name}`TauCeti.Toric.IsDelzant.facetRingCohomologyMap`. -/
 private theorem facetRingAlgHom_comp_coeAddMonoidHom :
     ⇑(hΔ.facetRingAlgHom hi) ∘ DirectSum.coeAddMonoidHom (facetRingHomogeneousSubmodule i u c ℤ) =
       DirectSum.lmap (hΔ.facetRingCohomologyMap hi) := by
@@ -148,9 +157,10 @@ private theorem facetRingAlgHom_pointClass_eq_of_cohomologyMap :
         ⟨hΔ.pointClass ℤ hi, hΔ.pointClass_mem_facetRingHomogeneousSubmodule ℤ hi⟩) :=
   hΔ.facetRingAlgHom_apply_coe hi ⟨_, hΔ.pointClass_mem_facetRingHomogeneousSubmodule ℤ hi⟩
 
-/-- **Products of complementary classes go to multiples of the image of the point class.** For
-`m + m' = n`, the facet ring map sends the product of classes `a` and `b` of degrees `m` and `m'`
-to `⟨a, b⟩ • φ(pt)`, where `⟨a, b⟩` is the Poincaré pairing of the facet ring. -/
+/-- *Products of complementary classes go to multiples of the image of the point class.* For
+$`m + m' = n`, the facet ring map sends the product of classes {lean}`a` and {lean}`b` of degrees
+{lean}`m` and {lean}`m'` to $`\langle a, b\rangle \cdot \varphi(pt)`, where $`\langle a, b\rangle`
+is the Poincaré pairing of the facet ring. -/
 private theorem facetRingAlgHom_mul {m m' : ℕ} (hmm : m + m' = finrank ℤ N)
     (a : facetRingHomogeneousSubmodule i u c ℤ m) (b : facetRingHomogeneousSubmodule i u c ℤ m') :
     hΔ.facetRingAlgHom hi a * hΔ.facetRingAlgHom hi b = DirectSum.of _ (finrank ℤ N)
@@ -160,9 +170,10 @@ private theorem facetRingAlgHom_mul {m m' : ℕ} (hmm : m + m' = finrank ℤ N)
   rw [← map_mul, ← facetRingPairing_smul_pointClass, map_zsmul,
     facetRingAlgHom_pointClass_eq_of_cohomologyMap, map_zsmul]
 
-/-- **The facet ring map is injective in each degree once `φ(pt) ≠ 0`.** A nonzero class `a` of
-degree `m` pairs with some class `b` of degree `n - m` to `r ≠ 0`, so `φ(a) φ(b) = r • φ(pt) ≠ 0`,
-since `H^{2n}(M_Δ; ℤ)` has no torsion. -/
+/-- *The facet ring map is injective in each degree once $`\varphi(pt) \ne 0`.* A nonzero class $`a`
+of degree {lean}`m` pairs with some class $`b` of degree $`n - m` to $`r \ne 0`, so
+$`\varphi(a) \varphi(b) = r \cdot \varphi(pt) \ne 0`, since $`H^{2n}(M_{\Delta}; \mathbb{Z})` has no
+torsion. -/
 private theorem injective_facetRingCohomologyMap
     (hg : hΔ.facetRingCohomologyMap hi (finrank ℤ N)
       ⟨hΔ.pointClass ℤ hi, hΔ.pointClass_mem_facetRingHomogeneousSubmodule ℤ hi⟩ ≠ 0) (m : ℕ) :
@@ -185,8 +196,8 @@ private theorem injective_facetRingCohomologyMap
       infer_instance
     exact fun a b _ ↦ Subsingleton.elim a b
 
-/-- If the image of the point class generates `H^{2n}(M_Δ; ℤ)`, it is nonzero, since that group
-has rank one. -/
+/-- If the image of the point class generates $`H^{2n}(M_{\Delta}; \mathbb{Z})`, it is nonzero,
+since that group has rank one. -/
 private theorem ne_zero_of_span_eq_top
     (hg : ℤ ∙ hΔ.facetRingCohomologyMap hi (finrank ℤ N)
       ⟨hΔ.pointClass ℤ hi, hΔ.pointClass_mem_facetRingHomogeneousSubmodule ℤ hi⟩ = ⊤) :
@@ -202,10 +213,12 @@ private theorem ne_zero_of_span_eq_top
   rw [finrank_zero_of_subsingleton, hΔ.finrank_facetRingHomogeneousSubmodule_finrank ℤ hi] at h
   exact zero_ne_one h
 
-/-- **The cup product pairing restricts to the Poincaré pairing.** If `φ(pt)` generates
-`H^{2n}(M_Δ; ℤ)`, then for `m + m' = n` the pairing `(h, b) ↦ h ⌣ φ(b)` of `H^{2m}(M_Δ; ℤ)` with
-the degree-`m'` part of the facet ring, read in the coordinate `φ(pt) ↦ 1` of `H^{2n}(M_Δ; ℤ)`, is a
-bilinear map whose restriction along `φ` is the Poincaré pairing of the facet ring. -/
+/-- *The cup product pairing restricts to the Poincaré pairing.* If $`\varphi(pt)` generates
+$`H^{2n}(M_{\Delta}; \mathbb{Z})`, then for $`m + m' = n` the pairing
+$`(h, b) \mapsto h \smile \varphi(b)` of $`H^{2m}(M_{\Delta}; \mathbb{Z})` with the
+degree-{lean}`m'` part of the facet ring, read in the coordinate $`\varphi(pt) \mapsto 1` of
+$`H^{2n}(M_{\Delta}; \mathbb{Z})`, is a bilinear map whose restriction along $`\varphi` is the
+Poincaré pairing of the facet ring. -/
 private theorem exists_comp_facetRingCohomologyMap_eq_facetRingPairing
     (hg : ℤ ∙ hΔ.facetRingCohomologyMap hi (finrank ℤ N)
       ⟨hΔ.pointClass ℤ hi, hΔ.pointClass_mem_facetRingHomogeneousSubmodule ℤ hi⟩ = ⊤)
@@ -248,12 +261,12 @@ private theorem exists_comp_facetRingCohomologyMap_eq_facetRingPairing
   -- The pairing gives an integer multiple; read it in the module structure of the summand.
   exact (int_smul_eq_zsmul _ _ _).symm
 
-/-- **The facet ring map is surjective in each degree once `φ(pt)` generates.** Below the top
-degree, the cup product pairing `ψ` of
-`TauCeti.Toric.IsDelzant.exists_comp_facetRingCohomologyMap_eq_facetRingPairing` restricts along
-`φ` to the perfect pairing of the facet ring, so it is surjective onto the dual of the
-complementary degree. It is then injective, as a surjection between finitely generated free
-abelian groups of the same rank, so the component of `φ` is surjective too. -/
+/-- *The facet ring map is surjective in each degree once $`\varphi(pt)` generates.* Below the top
+degree, the cup product pairing $`\psi` of
+{name}`TauCeti.Toric.IsDelzant.exists_comp_facetRingCohomologyMap_eq_facetRingPairing` restricts
+along $`\varphi` to the perfect pairing of the facet ring, so it is surjective onto the dual of the
+complementary degree. It is then injective, as a surjection between finitely generated free abelian
+groups of the same rank, so the component of $`\varphi` is surjective too. -/
 private theorem surjective_facetRingCohomologyMap
     (hg : ℤ ∙ hΔ.facetRingCohomologyMap hi (finrank ℤ N)
       ⟨hΔ.pointClass ℤ hi, hΔ.pointClass_mem_facetRingHomogeneousSubmodule ℤ hi⟩ = ⊤) (m : ℕ) :
@@ -295,9 +308,9 @@ section Criterion
 
 include hΔ hi
 
-/-- **The facet ring map is injective exactly when the point class survives.** The homomorphism
-`φ` from the facet ring to the even integral cohomology ring of `M_Δ` is injective if and only if
-`φ(pt) ≠ 0`. -/
+/-- *The facet ring map is injective exactly when the point class survives.* The homomorphism
+$`\varphi` from the facet ring to the even integral cohomology ring of $`M_{\Delta}` is injective if
+and only if $`\varphi(pt) \ne 0`. -/
 theorem injective_facetRingAlgHom_iff :
     Function.Injective (hΔ.facetRingAlgHom hi) ↔
       hΔ.facetRingAlgHom hi (hΔ.pointClass ℤ hi) ≠ 0 := by
@@ -306,9 +319,10 @@ theorem injective_facetRingAlgHom_iff :
   refine hΔ.injective_facetRingCohomologyMap hi fun hg ↦ h ?_
   rw [facetRingAlgHom_pointClass_eq_of_cohomologyMap, hg, map_zero]
 
-/-- **The facet ring map is surjective exactly when the point class generates.** The homomorphism
-`φ` from the facet ring to the even integral cohomology ring of `M_Δ` is surjective if and only if
-`φ(pt)` generates `H^{2n}(M_Δ; ℤ)`, where `n` is the rank of the lattice. -/
+/-- *The facet ring map is surjective exactly when the point class generates.* The homomorphism
+$`\varphi` from the facet ring to the even integral cohomology ring of $`M_{\Delta}` is surjective
+if and only if $`\varphi(pt)` generates $`H^{2n}(M_{\Delta}; \mathbb{Z})`, where $`n` is the rank of
+the lattice. -/
 theorem surjective_facetRingAlgHom_iff :
     Function.Surjective (hΔ.facetRingAlgHom hi) ↔
       ℤ ∙ hΔ.facetRingCohomologyMap hi (finrank ℤ N)
@@ -325,11 +339,12 @@ theorem surjective_facetRingAlgHom_iff :
   rw [hr', map_zsmul]
   exact zsmul_mem (Submodule.mem_span_singleton_self _) z
 
-/-- **The facet ring map is an isomorphism exactly when the point class generates.** The
-homomorphism `φ` from the facet ring of a Delzant polytope to the even integral cohomology ring of
-its symplectic toric manifold `M_Δ` is bijective if and only if `φ(pt)` generates
-`H^{2n}(M_Δ; ℤ)`, where `n` is the rank of the lattice. This reduces the theorem of Danilov and
-Jurkiewicz to the evaluation of `φ(pt)` on the fundamental class of `M_Δ`. -/
+/-- *The facet ring map is an isomorphism exactly when the point class generates.* The homomorphism
+$`\varphi` from the facet ring of a Delzant polytope to the even integral cohomology ring of its
+symplectic toric manifold $`M_{\Delta}` is bijective if and only if $`\varphi(pt)` generates
+$`H^{2n}(M_{\Delta}; \mathbb{Z})`, where $`n` is the rank of the lattice. This reduces the theorem
+of Danilov and Jurkiewicz to the evaluation of $`\varphi(pt)` on the fundamental class of
+$`M_{\Delta}`. -/
 theorem bijective_facetRingAlgHom_iff :
     Function.Bijective (hΔ.facetRingAlgHom hi) ↔
       ℤ ∙ hΔ.facetRingCohomologyMap hi (finrank ℤ N)

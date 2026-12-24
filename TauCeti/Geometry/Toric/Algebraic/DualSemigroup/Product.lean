@@ -8,6 +8,8 @@ module
 public import TauCeti.Algebra.Group.Prod
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Dual semigroups of product cones
 
@@ -19,8 +21,8 @@ supplies the character identification for products of affine toric schemes.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.2.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.2.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section

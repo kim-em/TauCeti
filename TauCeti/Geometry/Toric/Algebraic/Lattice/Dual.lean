@@ -8,24 +8,31 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 import Mathlib.Algebra.Module.LinearMap.DivisionRing
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral dual lattice
 
-The real extensions of integral characters form an actual integral lattice in the real dual
-space: `TauCeti.Toric.IsIntegralLattice.realCharacter` is the lattice map of the dual. Evaluation
-at a lattice vector `i n` is then the real extension, for the dual lattice, of integral evaluation
-at `n`, and every integral character of the integral characters is such an evaluation
-(`TauCeti.Toric.IsIntegralLattice.exists_eval_eq`). This is the double-dual compatibility used to
-pass between a cone and its dual cone in lattice terms.
+The real extensions of integral characters form an actual integral lattice in the real dual space:
+{name}`TauCeti.Toric.IsIntegralLattice.realCharacter` is the lattice map of the dual. Evaluation at
+a lattice vector $`i(n)` is then the real extension, for the dual lattice, of integral evaluation at
+$`n`, and every integral character of the integral characters is such an evaluation
+({forward}`TauCeti.Toric.IsIntegralLattice.exists_eval_eq`). This is the double-dual compatibility
+used to pass between a cone and its dual cone in lattice terms.
 
 ## Attribution
 
-Adapted from `Mei/Geometry/Toric/Algebraic/DualLattice.lean` in Mei at commit
-`3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`, keeping only the algebraic dual. Original copyright
-and author credit are retained.
+Adapted from [Mei/Geometry/Toric/Algebraic/DualLattice.lean][DualLattice] in Mei at commit
+[3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8], keeping only the algebraic dual. Original
+copyright and author credit are retained.
 
-Source: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Toric/Algebraic/DualLattice.lean
+Source:
+https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Toric/Algebraic/DualLattice.lean
+
+[DualLattice]: https://github.com/yuma-mizuno-lean/Mei/blob/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca/Mei/Geometry/Toric/Algebraic/DualLattice.lean
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -59,7 +66,8 @@ theorem eq_of_isPrimitive_of_sign_realCharacter_eq (h : IsIntegralLattice i)
   ext v
   exact Module.Dual.apply_eq_mul_apply_of_nonneg _ _ hx hnonneg v
 
-/-- Under the dual lattice, integral evaluation at `n` extends to real evaluation at `i n`. -/
+/-- Under the dual lattice, integral evaluation at {lean}`n` extends to real evaluation at
+{lean}`i n`. -/
 @[simp]
 theorem dual_realCharacter_eval (h : IsIntegralLattice i) (n : N) :
     h.dual.realCharacter (AddMonoidHom.eval n) = Module.Dual.eval ℝ V (i n) := by
@@ -68,8 +76,8 @@ theorem dual_realCharacter_eval (h : IsIntegralLattice i) (n : N) :
   intro m
   simp
 
-/-- Every integral character of the integral characters of `N` is integral evaluation at a lattice
-vector: a free finitely generated abelian group is reflexive. -/
+/-- Every integral character of the integral characters of {lean}`N` is integral evaluation at a
+lattice vector: a free finitely generated abelian group is reflexive. -/
 theorem exists_eval_eq (h : IsIntegralLattice i) (φ : (N →+ ℤ) →+ ℤ) :
     ∃ n : N, AddMonoidHom.eval n = φ := by
   let _ := h.free

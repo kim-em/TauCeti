@@ -8,38 +8,44 @@ module
 public import TauCeti.Algebra.Group.Hom.Integral
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Separation
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Generation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral homomorphisms from a free monoid into a dual semigroup
 
-Let `σ` be a toric cone for an integral lattice `N`, and let `P` be its dual semigroup, the
-monoid of integral characters nonnegative on `σ`; up to isomorphism, every fine, saturated, sharp
-monoid arises this way. A homomorphism `θ : ℕ^(ι) → P` from a free commutative monoid is
-determined by the characters `tⱼ = θ eⱼ`. This file proves the cone criterion for integrality of
-`θ` (in Kato's sense, `AddMonoidHom.IsIntegral`): `θ` is integral exactly when the primitive
-generator of every ray of `σ` is positive on at most one of the `tⱼ`.
+Let $`\sigma` be a toric cone for an integral lattice $`N`, and let $`P` be its dual semigroup, the
+monoid of integral characters nonnegative on $`\sigma`; up to isomorphism, every fine, saturated,
+sharp monoid arises this way. A homomorphism $`\theta : \mathbb{N}^{\iota} \to P` from a free
+commutative monoid is determined by the characters $`t_j = \theta e_j`. This file proves the cone
+criterion for integrality of $`\theta` (in Kato's sense, {name}`AddMonoidHom.IsIntegral`): $`\theta`
+is integral exactly when the primitive generator of every ray of $`\sigma` is positive on at most
+one of the $`t_j`.
 
 This is the stalkwise form of integrality of a toroidal morphism over a regular base, whose
-characteristic monoids are free. For instance `t = x * y` (`ℕ → ℕ²`, `1 ↦ (1, 1)`) satisfies the
-criterion, whereas the blow-up chart `(x, y) ↦ (x, x * v)` does not: the ray dual to
-`x` is positive on both coordinates.
+characteristic monoids are free. For instance $`t = x \cdot y` ($`\mathbb{N} \to \mathbb{N}^2`,
+$`1 \mapsto (1, 1)`) satisfies the criterion, whereas the blow-up chart
+$`(x, y) \mapsto (x, x \cdot v)` does not: the ray dual to $`x` is positive on both coordinates.
 
-An integral `θ` none of whose `tⱼ` is a unit of `P` is injective. In particular, if `σ` spans the
-ambient space (so `P` is sharp) and no `tⱼ` vanishes, an integral `θ` is injective.
+An integral $`\theta` none of whose $`t_j` is a unit of $`P` is injective. In particular, if
+$`\sigma` spans the ambient space (so $`P` is sharp) and no $`t_j` vanishes, an integral $`\theta`
+is injective.
 
 ## Main declarations
 
-* `TauCeti.Toric.isIntegral_iff_forall_toricRay_subsingleton`: the cone criterion for integrality.
-* `TauCeti.Toric.injective_of_isIntegral`: integral homomorphisms whose coordinate characters are
-  not units are injective.
-* `TauCeti.Toric.injective_of_isIntegral_of_span_eq_top`: integral homomorphisms with nonzero
-  coordinate characters into the dual semigroup of a spanning cone are injective.
+* {forward}`TauCeti.Toric.isIntegral_iff_forall_toricRay_subsingleton`: the cone criterion for
+  integrality.
+* {forward}`TauCeti.Toric.injective_of_isIntegral`: integral homomorphisms whose coordinate
+  characters are not units are injective.
+* {forward}`TauCeti.Toric.injective_of_isIntegral_of_span_eq_top`: integral homomorphisms with
+  nonzero coordinate characters into the dual semigroup of a spanning cone are injective.
 
 ## References
 
-* D. Abramovich and K. Karu, *Weak semistable reduction in characteristic 0*, Invent. Math. 139
+* D. Abramovich and K. Karu, _Weak semistable reduction in characteristic 0_, Invent. Math. 139
   (2000), Lemma 4.1 and Remark 4.2.
-* K. Kato, *Logarithmic structures of Fontaine–Illusie*, Proposition 4.1.
+* K. Kato, _Logarithmic structures of Fontaine–Illusie_, Proposition 4.1.
 -/
 
 public section
@@ -51,8 +57,8 @@ open Finsupp
 variable {N V ι : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} {σ : PointedCone ℝ V} {hi : IsIntegralLattice i}
 
-/-- The value of `θ a` at a lattice vector is the corresponding combination of the values of the
-coordinate characters `θ eₖ`. -/
+/-- The value of {lean}`θ a` at a lattice vector is the corresponding combination of the values of
+the coordinate characters $`\theta e_k`. -/
 private theorem coe_apply_eq_sum (θ : (ι →₀ ℕ) →+ dualSemigroup hi σ) (a : ι →₀ ℕ) (v : N) :
     (θ a : N →+ ℤ) v = a.sum fun k n ↦ (n : ℤ) * (θ (single k 1) : N →+ ℤ) v := by
   let g : (ι →₀ ℕ) →+ ℤ := (AddMonoidHom.eval v).comp ((dualSemigroup hi σ).subtype.comp θ)
@@ -62,21 +68,21 @@ private theorem coe_apply_eq_sum (θ : (ι →₀ ℕ) →+ dualSemigroup hi σ)
   beta_reduce
   rw [← smul_single_one, map_nsmul, hg, nsmul_eq_mul]
 
-/-- If every coordinate character other than `θ eⱼ` vanishes at `v`, then `θ a` takes the value
-`a j * (θ eⱼ) v` there. -/
+/-- If every coordinate character other than $`\theta e_j` vanishes at {lean}`v`, then {lean}`θ a`
+takes the value $`a(j) \cdot (\theta(e_j))(v)` there. -/
 private theorem coe_apply_eq_mul {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ} {v : N} {j : ι}
     (h : ∀ k, k ≠ j → (θ (single k 1) : N →+ ℤ) v = 0) (a : ι →₀ ℕ) :
     (θ a : N →+ ℤ) v = a j * (θ (single j 1) : N →+ ℤ) v := by
   rw [coe_apply_eq_sum, Finsupp.sum_eq_single j (fun k _ hk ↦ by simp [h k hk]) (by simp)]
 
-/-- If every coordinate character vanishes at `v`, so does every `θ a`. -/
+/-- If every coordinate character vanishes at {lean}`v`, so does every {lean}`θ a`. -/
 private theorem coe_apply_eq_zero {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ} {v : N}
     (h : ∀ k, (θ (single k 1) : N →+ ℤ) v = 0) (a : ι →₀ ℕ) : (θ a : N →+ ℤ) v = 0 := by
   rw [coe_apply_eq_sum]
   exact Finset.sum_eq_zero fun k _ ↦ by simp [h k]
 
-/-- If every coordinate character is nonnegative at `v`, then `θ a` is at least
-`a j * (θ eⱼ) v` there. -/
+/-- If every coordinate character is nonnegative at {lean}`v`, then {lean}`θ a` is at least
+$`a(j) \cdot (\theta(e_j))(v)` there. -/
 private theorem mul_le_coe_apply {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ} {v : N}
     (h : ∀ k, 0 ≤ (θ (single k 1) : N →+ ℤ) v) (a : ι →₀ ℕ) (j : ι) :
     a j * (θ (single j 1) : N →+ ℤ) v ≤ (θ a : N →+ ℤ) v := by
@@ -90,8 +96,8 @@ private theorem mul_le_coe_apply {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ}
 
 variable (hσ : IsToricCone i σ)
 
-/-- If at most one coordinate character is positive at the primitive generator of `ρ` and `θ eⱼ`
-is, then every other coordinate character vanishes there. -/
+/-- If at most one coordinate character is positive at the primitive generator of {lean}`ρ` and
+$`\theta e_j` is, then every other coordinate character vanishes there. -/
 private theorem apply_primitiveGenerator_eq_zero_of_subsingleton
     {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ} {ρ : ToricRay σ} {j k : ι}
     (h : {j | 0 < (θ (single j 1) : N →+ ℤ) (primitiveGenerator hi hσ ρ)}.Subsingleton)
@@ -100,9 +106,9 @@ private theorem apply_primitiveGenerator_eq_zero_of_subsingleton
   le_antisymm (not_lt.1 fun hk' ↦ hk (h hk' hj)) (apply_primitiveGenerator_nonneg hi hσ ρ _)
 
 include hσ in
-/-- The sufficiency half of the cone criterion. Given `θ a₁ + b₁ = θ a₂ + b₂`, put
-`c = a₁ ⊓ a₂`; then `b = b₁ - θ (a₂ - c)` lies in the dual semigroup, because at each primitive
-ray generator at most one coordinate character is positive. -/
+/-- The sufficiency half of the cone criterion. Given {lean}`θ a₁ + b₁ = θ a₂ + b₂`, put
+$`c = a_1 \sqcap a_2`; then $`b = b_1 - \theta (a_2 - c)` lies in the dual semigroup, because at
+each primitive ray generator at most one coordinate character is positive. -/
 private theorem isIntegral_of_forall_subsingleton (θ : (ι →₀ ℕ) →+ dualSemigroup hi σ)
     (h : ∀ ρ : ToricRay σ,
       {j | 0 < (θ (single j 1) : N →+ ℤ) (primitiveGenerator hi hσ ρ)}.Subsingleton) :
@@ -150,10 +156,12 @@ private theorem isIntegral_of_forall_subsingleton (θ : (ι →₀ ℕ) →+ dua
     omega
 
 include hσ in
-/-- The necessity half of the cone criterion. If the primitive generator `v` of a ray `ρ` has
-`α = (θ eⱼ) v > 0` and `β = (θ eₖ) v > 0` with `j ≠ k`, pick `m` in the dual semigroup cutting out
-`ρ` and a large multiple `f = K • m`; then `θ (β eⱼ) + f = θ (α eₖ) + (β tⱼ - α tₖ + f)`, and
-integrality would write `f = θ a₃ + b` with `a₃ k ≥ α`, so that `0 = f v ≥ α * β > 0`. -/
+/-- The necessity half of the cone criterion. If the primitive generator $`v` of a ray {lean}`ρ` has
+$`\alpha = (\theta e_j) v > 0` and $`\beta = (\theta e_k) v > 0` with $`j \ne k`, pick $`m` in the
+dual semigroup cutting out {lean}`ρ` and a large multiple $`f = K \cdot m`; then
+$`\theta(\beta e_j) + f = \theta(\alpha e_k) + (\beta t_j - \alpha t_k + f)`, and integrality would
+write $`f = \theta a_3 + b` with $`a_3 k \ge \alpha`, so that
+$`0 = f(v) \ge \alpha \cdot \beta > 0`. -/
 private theorem subsingleton_of_isIntegral {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ}
     (hθ : θ.IsIntegral) (ρ : ToricRay σ) :
     {j | 0 < (θ (single j 1) : N →+ ℤ) (primitiveGenerator hi hσ ρ)}.Subsingleton := by
@@ -208,19 +216,21 @@ private theorem subsingleton_of_isIntegral {θ : (ι →₀ ℕ) →+ dualSemigr
     (by omega : (θ (single j 1) : N →+ ℤ) v ≤ a₃ k)]
 
 include hσ in
-/-- **The cone criterion for integrality.** A homomorphism `θ` from the free commutative monoid
-on `ι` into the dual semigroup of a toric cone `σ` is integral exactly when, for every ray of `σ`,
-at most one coordinate character `θ eⱼ` is positive at the primitive generator of the ray. -/
+/-- *The cone criterion for integrality.* A homomorphism {lean}`θ` from the free commutative monoid
+on {lean}`ι` into the dual semigroup of a toric cone {lean}`σ` is integral exactly when, for every
+ray of {lean}`σ`, at most one coordinate character $`\theta e_j` is positive at the primitive
+generator of the ray. -/
 theorem isIntegral_iff_forall_toricRay_subsingleton (θ : (ι →₀ ℕ) →+ dualSemigroup hi σ) :
     θ.IsIntegral ↔ ∀ ρ : ToricRay σ,
       {j | 0 < (θ (single j 1) : N →+ ℤ) (primitiveGenerator hi hσ ρ)}.Subsingleton :=
   ⟨subsingleton_of_isIntegral hσ, isIntegral_of_forall_subsingleton hσ θ⟩
 
 include hσ in
-/-- An integral homomorphism `θ` from the free commutative monoid on `ι` into the dual semigroup
-of a toric cone is injective as soon as no coordinate character `θ eⱼ` is a unit: each `θ eⱼ` is
-then positive at some primitive ray generator `v`, where every other coordinate character
-vanishes, so `(θ a) v = a j * (θ eⱼ) v` recovers `a j`. -/
+/-- An integral homomorphism {lean}`θ` from the free commutative monoid on {lean}`ι` into the dual
+semigroup of a toric cone is injective as soon as no coordinate character $`\theta e_j` is a unit:
+each $`\theta e_j` is then positive at some primitive ray generator $`v`, where every other
+coordinate character vanishes, so $`(\theta(a))(v) = a(j) \cdot (\theta(e_j))(v)` recovers $`a(j)`.
+-/
 theorem injective_of_isIntegral {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ} (hθ : θ.IsIntegral)
     (h0 : ∀ j, ¬ IsAddUnit (θ (single j 1))) : Function.Injective θ := by
   intro a a' haa'
@@ -241,9 +251,10 @@ theorem injective_of_isIntegral {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ} 
   exact_mod_cast mul_right_cancel₀ hρ.ne' h
 
 include hσ in
-/-- An integral homomorphism `θ` from the free commutative monoid on `ι` into the dual semigroup
-of a toric cone spanning the ambient space is injective as soon as no coordinate character `θ eⱼ`
-is zero: the dual semigroup is then sharp, so a nonzero `θ eⱼ` is not a unit. -/
+/-- An integral homomorphism {lean}`θ` from the free commutative monoid on {lean}`ι` into the dual
+semigroup of a toric cone spanning the ambient space is injective as soon as no coordinate character
+$`\theta e_j` is zero: the dual semigroup is then sharp, so a nonzero $`\theta e_j` is not a unit.
+-/
 theorem injective_of_isIntegral_of_span_eq_top {θ : (ι →₀ ℕ) →+ dualSemigroup hi σ}
     (hθ : θ.IsIntegral) (hspan : Submodule.span ℝ (σ : Set V) = ⊤)
     (h0 : ∀ j, θ (single j 1) ≠ 0) : Function.Injective θ :=

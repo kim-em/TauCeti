@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard affine ray cone and its fan
@@ -16,14 +19,14 @@ factor of the affine-plane fan.
 
 ## Main declarations
 
-* `TauCeti.Toric.affineRayCone`: the positive standard ray.
-* `TauCeti.Toric.isRegularCone_affineRayCone`: regularity for the standard integer lattice.
-* `TauCeti.Toric.affineRayFan`: the finite fan of faces of the positive ray.
+* {forward}`TauCeti.Toric.affineRayCone`: the positive standard ray.
+* {forward}`TauCeti.Toric.isRegularCone_affineRayCone`: regularity for the standard integer lattice.
+* {forward}`TauCeti.Toric.affineRayFan`: the finite fan of faces of the positive ray.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.2.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.2.
+* W. Fulton, _Introduction to Toric Varieties_, §1.2.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.2.
 -/
 
 public section
@@ -48,7 +51,7 @@ theorem affineRayCone_def : affineRayCone = PointedCone.hull ℝ {1} := (rfl)
     ext j
     simp [Subsingleton.elim j 0]
 
-/-- The sole standard basis vector of `Fin 1 → ℤ` is the constant one vector. -/
+/-- The sole standard basis vector of {lean}`Fin 1 → ℤ` is the constant one vector. -/
 theorem basisFun_finOne_eq_one (j : Fin 1) : Pi.basisFun ℤ (Fin 1) j = 1 := by
   ext k
   simp [Pi.basisFun_apply, Subsingleton.elim k j]

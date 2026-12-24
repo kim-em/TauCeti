@@ -8,48 +8,52 @@ module
 public import Mathlib.GroupTheory.Index
 public import Mathlib.Topology.Compactness.Compact
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arithmetic cone systems
 
-The boundary charts of a toroidal compactification of a locally symmetric variety are toric
-charts, but the cone decomposition they come from is not a finite fan. At a cusp one has a
-lattice `i : N →+ V`, an open positivity cone `C ⊆ V`, its rational closure `C*` with
-`C ⊆ C*`, and an arithmetic group `Γ` acting linearly on `V`. The relevant decompositions are
-possibly infinite collections of toric cones inside `C*`, stable under `Γ`, with only finitely
-many cones modulo `Γ`, and locally finite on the open cone `C`. These are Pink's admissible
-partial cone decompositions at one cusp, Ash–Mumford–Rapoport–Tai's admissible polyhedral
-decompositions, and Dimitrov's fans at a Hilbert cusp.
+The boundary charts of a toroidal compactification of a locally symmetric variety are toric charts,
+but the cone decomposition they come from is not a finite fan. At a cusp one has a lattice
+$`i \colon N \to V`, an open positivity cone $`C \subseteq V`, its rational closure $`C^*` with
+$`C \subseteq C^*`, and an arithmetic group $`\Gamma` acting linearly on $`V`. The relevant
+decompositions are possibly infinite collections of toric cones inside $`C^*`, stable under
+$`\Gamma`, with only finitely many cones modulo $`\Gamma`, and locally finite on the open cone $`C`.
+These are Pink's admissible partial cone decompositions at one cusp, Ash–Mumford–Rapoport–Tai's
+admissible polyhedral decompositions, and Dimitrov's fans at a Hilbert cusp.
 
-The arithmetic group enters through its image `Γ` in the linear automorphisms of `V`: it acts on
-cones through its effective quotient. The arithmetic group of the boundary datum preserves the
-lattice and the cone `C*`; none of the statements here needs this, so it is not a field.
+The arithmetic group enters through its image $`\Gamma` in the linear automorphisms of $`V`: it acts
+on cones through its effective quotient. The arithmetic group of the boundary datum preserves the
+lattice and the cone $`C^*`; none of the statements here needs this, so it is not a field.
 
 Two finiteness conditions replace the finiteness of a fan. Finitely many orbits does not mean
 finitely many cones: for a Hilbert cusp of degree greater than one, the unit group has infinite
-orbits. Local finiteness is required on compact subsets of `C` only, never at the origin. Every
-cone contains `0`, so a system that is locally finite near `0` is finite
-(`TauCeti.Toric.ArithmeticFan.finite_cones_of_zero_mem`).
+orbits. Local finiteness is required on compact subsets of $`C` only, never at the origin. Every
+cone contains $`0`, so a system that is locally finite near $`0` is finite
+({forward}`TauCeti.Toric.ArithmeticFan.finite_cones_of_zero_mem`).
 
 ## Main declarations
 
-* `TauCeti.Toric.ArithmeticFan`: a `Γ`-stable, locally finite system of toric cones in `C*`
-  with finitely many `Γ`-orbits, any two of which meet in a common face.
-* `TauCeti.Toric.ArithmeticFan.support` and `TauCeti.Toric.ArithmeticFan.IsComplete`: the union
-  of the cones, and the condition that it is all of `C*` (not of the ambient space).
-* `TauCeti.Toric.ArithmeticFan.image_support`: the support is `Γ`-invariant.
-* `TauCeti.Toric.ArithmeticFan.toFiniteFan`: a system with finitely many cones is a finite `Fan`
-  with the same cones, and `TauCeti.Toric.Fan.toArithmeticFan` is the converse construction for a
-  `Γ`-stable finite fan.
-* `TauCeti.Toric.ArithmeticFan.restrict`: the same cones as a system for a subgroup of finite
-  index, the change to a smaller level.
-* `TauCeti.Toric.ArithmeticFan.bot`: the system consisting of the zero cone alone, which is
-  complete exactly when `C* = {0}`; conversely, when `C* = {0}` every complete system is this one
-  (`TauCeti.Toric.ArithmeticFan.IsComplete.cones_eq_singleton_bot`).
+* {forward}`TauCeti.Toric.ArithmeticFan`: a $`\Gamma`-stable, locally finite system of toric cones
+  in $`C^*` with finitely many $`\Gamma`-orbits, any two of which meet in a common face.
+* {forward}`TauCeti.Toric.ArithmeticFan.support` and
+  {forward}`TauCeti.Toric.ArithmeticFan.IsComplete`: the union of the cones, and the condition that
+  it is all of $`C^*` (not of the ambient space).
+* {forward}`TauCeti.Toric.ArithmeticFan.image_support`: the support is $`\Gamma`-invariant.
+* {forward}`TauCeti.Toric.ArithmeticFan.toFiniteFan`: a system with finitely many cones is a finite
+  {name}`TauCeti.Toric.Fan` with the same cones, and {forward}`TauCeti.Toric.Fan.toArithmeticFan` is
+  the converse construction for a $`\Gamma`-stable finite fan.
+* {forward}`TauCeti.Toric.ArithmeticFan.restrict`: the same cones as a system for a subgroup of
+  finite index, the change to a smaller level.
+* {forward}`TauCeti.Toric.ArithmeticFan.bot`: the system consisting of the zero cone alone, which is
+  complete exactly when $`C^* = \{0\}`; conversely, when $`C^* = \{0\}` every complete system is
+  this one ({forward}`TauCeti.Toric.ArithmeticFan.IsComplete.cones_eq_singleton_bot`).
 
 ## References
 
-* R. Pink, *Arithmetical compactification of mixed Shimura varieties*, Bonner Math. Schriften
+* R. Pink, _Arithmetical compactification of mixed Shimura varieties_, Bonner Math. Schriften
   209 (1990), §§6.4–6.6.
 * A. Ash, D. Mumford, M. Rapoport and Y.-S. Tai, *Smooth compactifications of locally symmetric
   varieties*, Chapter II.
@@ -64,13 +68,14 @@ namespace TauCeti.Toric
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] [TopologicalSpace V]
   {i : N →+ V}
 
-/-- An *arithmetic cone system* (Pink's admissible partial cone decomposition at one cusp) for
-the lattice `i : N →+ V`, the group `Γ` of linear automorphisms of `V`, the open positivity cone
-`C` and its rational closure `Cstar`. It is a possibly infinite set of toric cones contained in
-`Cstar`, closed under passing to faces, any two of which meet in a face of each, stable under
-`Γ`, with finitely many `Γ`-orbits, and locally finite on compact subsets of `C`. The topology
-on `V` is a Hausdorff topological vector space topology; since `V` is finite-dimensional by
-`IsIntegralLattice`, it is the Euclidean topology. -/
+/-- An _arithmetic cone system_ (Pink's admissible partial cone decomposition at one cusp) for the
+lattice {lean}`i : N →+ V`, the group {lean}`Γ` of linear automorphisms of {lean}`V`, the open
+positivity cone {lean}`C` and its rational closure {lean}`Cstar`. It is a possibly infinite set of
+toric cones contained in {lean}`Cstar`, closed under passing to faces, any two of which meet in a
+face of each, stable under {lean}`Γ`, with finitely many {lean}`Γ`-orbits, and locally finite on
+compact subsets of {lean}`C`. The topology on {lean}`V` is a Hausdorff topological vector space
+topology; since {lean}`V` is finite-dimensional by {name}`IsIntegralLattice`, it is the Euclidean
+topology. -/
 structure ArithmeticFan [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Space V] (i : N →+ V)
     (Γ : Subgroup (V ≃ₗ[ℝ] V)) (C Cstar : Set V) where
   /-- The ambient map of integral vectors is an integral lattice. -/
@@ -86,9 +91,9 @@ structure ArithmeticFan [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Spac
   /-- The intersection of two cones of the system is a face of the first one; exchanging the
   cones gives the same statement for the second one. -/
   inf_isFaceOf_left : ∀ ⦃σ τ⦄, σ ∈ cones → τ ∈ cones → (σ ⊓ τ).IsFaceOf σ
-  /-- The group `Γ` permutes the cones of the system. -/
+  /-- The group {lean}`Γ` permutes the cones of the system. -/
   map_mem : ∀ ⦃g⦄, g ∈ Γ → ∀ ⦃σ⦄, σ ∈ cones → σ.map (g : V →ₗ[ℝ] V) ∈ cones
-  /-- The system has finitely many `Γ`-orbits of cones. -/
+  /-- The system has finitely many {lean}`Γ`-orbits of cones. -/
   exists_finite_orbit_representatives : ∃ S : Set (PointedCone ℝ V), S.Finite ∧
     ∀ σ ∈ cones, ∃ τ ∈ S, ∃ g ∈ Γ, τ.map (g : V →ₗ[ℝ] V) = σ
   /-- Only finitely many cones of the system meet a compact subset of the positivity cone. -/
@@ -124,7 +129,7 @@ theorem inf_mem (hσ : σ ∈ Φ.cones) (hτ : τ ∈ Φ.cones) : σ ⊓ τ ∈ 
 theorem bot_mem (hσ : σ ∈ Φ.cones) : (⊥ : PointedCone ℝ V) ∈ Φ.cones :=
   Φ.mem_of_isFaceOf hσ (Φ.isToricCone hσ).salient.bot_isFaceOf
 
-/-- A cone belongs to the system exactly when one of its `Γ`-translates does. -/
+/-- A cone belongs to the system exactly when one of its {lean}`Γ`-translates does. -/
 @[simp]
 theorem map_mem_iff {g : V ≃ₗ[ℝ] V} (hg : g ∈ Γ) :
     σ.map (g : V →ₗ[ℝ] V) ∈ Φ.cones ↔ σ ∈ Φ.cones := by
@@ -147,7 +152,7 @@ theorem finite_cones_of_zero_mem (h0 : (0 : V) ∈ C) : Φ.cones.Finite :=
 
 /-! ### Support and completeness -/
 
-/-- The *support* of an arithmetic cone system is the union of its cones. -/
+/-- The _support_ of an arithmetic cone system is the union of its cones. -/
 def support : Set V := ⋃ σ ∈ Φ.cones, (σ : Set V)
 
 /-- A point lies in the support exactly when some cone of the system contains it. -/
@@ -166,7 +171,7 @@ theorem support_subset : Φ.support ⊆ Cstar := by
   obtain ⟨σ, hσ, hxσ⟩ := Φ.mem_support.1 hx
   exact Φ.coe_subset hσ hxσ
 
-/-- The support of an arithmetic cone system is invariant under the group `Γ`. -/
+/-- The support of an arithmetic cone system is invariant under the group {lean}`Γ`. -/
 @[simp]
 theorem image_support {g : V ≃ₗ[ℝ] V} (hg : g ∈ Γ) : g '' Φ.support = Φ.support := by
   ext x
@@ -178,15 +183,15 @@ theorem image_support {g : V ≃ₗ[ℝ] V} (hg : g ∈ Γ) : g '' Φ.support = 
     refine ⟨g⁻¹ x, ⟨σ.map ((g⁻¹ : V ≃ₗ[ℝ] V) : V →ₗ[ℝ] V), Φ.map_mem (inv_mem hg) hσ,
       PointedCone.mem_map.2 ⟨x, hxσ, rfl⟩⟩, by simp⟩
 
-/-- An arithmetic cone system is *complete* when its support is the whole rational closure
-`Cstar` of the positivity cone. This is not completeness in the ambient space. -/
+/-- An arithmetic cone system is _complete_ when its support is the whole rational closure
+{lean}`Cstar` of the positivity cone. This is not completeness in the ambient space. -/
 def IsComplete : Prop := Φ.support = Cstar
 
-/-- Completeness is equality of the support with `Cstar`. -/
+/-- Completeness is equality of the support with {lean}`Cstar`. -/
 theorem isComplete_def : Φ.IsComplete ↔ Φ.support = Cstar :=
   Iff.rfl
 
-/-- Completeness, spelled pointwise: every point of `Cstar` lies in a cone of the system. -/
+/-- Completeness, spelled pointwise: every point of {lean}`Cstar` lies in a cone of the system. -/
 @[simp]
 theorem isComplete_iff : Φ.IsComplete ↔ ∀ x ∈ Cstar, ∃ σ ∈ Φ.cones, x ∈ σ := by
   refine ⟨fun h x hx ↦ Φ.mem_support.1 (by rwa [Φ.isComplete_def.1 h]), fun h ↦ ?_⟩
@@ -276,7 +281,7 @@ namespace Fan
 
 variable {Γ : Subgroup (V ≃ₗ[ℝ] V)} {C Cstar : Set V} (Φ : Fan i)
 
-/-- A finite fan whose cones are permuted by `Γ` and whose support lies in `Cstar` is an
+/-- A finite fan whose cones are permuted by {lean}`Γ` and whose support lies in {lean}`Cstar` is an
 arithmetic cone system with the same cones. -/
 def toArithmeticFan
     (hΓ : ∀ ⦃g⦄, g ∈ Γ → ∀ ⦃σ⦄, σ ∈ Φ.cones → σ.map (g : V →ₗ[ℝ] V) ∈ Φ.cones)
@@ -311,15 +316,15 @@ theorem support_toArithmeticFan :
 omit [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Space V] in
 /-- Every group element fixing each cone of a fan permutes its cones. In particular the trivial
 group, and any group acting trivially on the cones, satisfies the hypothesis of
-`TauCeti.Toric.Fan.toArithmeticFan`. -/
+{name}`TauCeti.Toric.Fan.toArithmeticFan`. -/
 theorem map_mem_of_forall_map_eq (h : ∀ ⦃g⦄, g ∈ Γ → ∀ ⦃σ⦄, σ ∈ Φ.cones →
     σ.map (g : V →ₗ[ℝ] V) = σ) ⦃g : V ≃ₗ[ℝ] V⦄ (hg : g ∈ Γ) ⦃σ : PointedCone ℝ V⦄
     (hσ : σ ∈ Φ.cones) : σ.map (g : V →ₗ[ℝ] V) ∈ Φ.cones :=
   (h hg hσ).symm ▸ hσ
 
 omit [TopologicalSpace V] [IsTopologicalAddGroup V] [ContinuousSMul ℝ V] [T2Space V] in
-/-- Every element of the trivial group maps each cone of a fan to a cone of the fan, so every
-finite fan satisfies the hypothesis of `TauCeti.Toric.Fan.toArithmeticFan` for `Γ = ⊥`. -/
+/-- Every element of the trivial group maps each cone of a fan to a cone of the fan, so every finite
+fan satisfies the hypothesis of {name}`TauCeti.Toric.Fan.toArithmeticFan` for $`\Gamma = \bot`. -/
 theorem map_mem_of_mem_bot ⦃g : V ≃ₗ[ℝ] V⦄ (hg : g ∈ (⊥ : Subgroup (V ≃ₗ[ℝ] V)))
     ⦃σ : PointedCone ℝ V⦄ (hσ : σ ∈ Φ.cones) : σ.map (g : V →ₗ[ℝ] V) ∈ Φ.cones :=
   Φ.map_mem_of_forall_map_eq (fun g hg σ _ ↦ by simp [Subgroup.mem_bot.1 hg]) hg hσ
@@ -346,8 +351,9 @@ theorem toFiniteFan_toArithmeticFan (h : Φ.cones.Finite) (hΓ hC) :
 
 /-! ### Change of level -/
 
-/-- Each `Γ`-orbit of cones splits into finitely many orbits of a subgroup `Γ'` of finite index:
-translate each `Γ`-orbit representative by a fixed set of representatives of `Γ ⧸ Γ'`. -/
+/-- Each {lean}`Γ`-orbit of cones splits into finitely many orbits of a subgroup {lean}`Γ'` of
+finite index: translate each {lean}`Γ`-orbit representative by a fixed set of representatives of
+$`\Gamma / \Gamma'`. -/
 private theorem exists_finite_orbit_representatives_of_isFiniteRelIndex
     (Γ' : Subgroup (V ≃ₗ[ℝ] V)) [Γ'.IsFiniteRelIndex Γ] :
     ∃ S : Set (PointedCone ℝ V), S.Finite ∧
@@ -369,8 +375,8 @@ private theorem exists_finite_orbit_representatives_of_isFiniteRelIndex
     Set.mem_biUnion hτ ⟨_, rfl⟩, (h : Γ), Subgroup.mem_subgroupOf.1 h.property, ?_⟩
   rw [← PointedCone.map_linearEquiv_mul, ← Subgroup.coe_mul, ← hgh]
 
-/-- An arithmetic cone system for `Γ` is one for every subgroup `Γ'` of finite index in `Γ`, with
-the same cones: each `Γ`-orbit splits into finitely many `Γ'`-orbits. -/
+/-- An arithmetic cone system for {lean}`Γ` is one for every subgroup {lean}`Γ'` of finite index in
+{lean}`Γ`, with the same cones: each {lean}`Γ`-orbit splits into finitely many {lean}`Γ'`-orbits. -/
 def restrict (Γ' : Subgroup (V ≃ₗ[ℝ] V)) (hle : Γ' ≤ Γ) [Γ'.IsFiniteRelIndex Γ] :
     ArithmeticFan i Γ' C Cstar where
   lattice := Φ.lattice

@@ -14,64 +14,77 @@ public import TauCeti.Geometry.Symplectic.Prod.Basic
 public import TauCeti.Geometry.Toric.WeightedCircle.Basic
 import TauCeti.Analysis.Complex.Circle.Basic
 import TauCeti.Analysis.SpecialFunctions.Complex.Arg
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Slice charts of the weighted ellipsoid quotient
 
-Let `a, b` be positive integers and `ε > 0`. The circle acts on `ℂ²` by the weighted rotations
-`u • (z₁, z₂) = (u ^ a z₁, u ^ b z₂)` (`TauCeti.Toric.weightedRotation`), and preserves the
-ellipsoid `E : a |z₁|² + b |z₂|² = 2 ε` (`TauCeti.Toric.weightedEllipsoid`), the level of the
-moment map `(a |z₁|² + b |z₂|²) / 2`. For coprime weights the orbit space `E / S¹` is a sphere with
-two orbifold points (`TauCeti.Toric.weightedOrbitHomeomorph`). This file gives `E / S¹` two explicit
-slice charts, over `z₁ ≠ 0` and over `z₂ ≠ 0`, retaining the finite stabilizers of the axes.
+Let $`a, b` be positive integers and $`\varepsilon > 0`. The circle acts on $`\mathbb{C}^2` by the
+weighted rotations $`u \cdot (z_1, z_2) = (u^a z_1, u^b z_2)`
+({name}`TauCeti.Toric.weightedRotation`), and preserves the ellipsoid
+$`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon` ({name}`TauCeti.Toric.weightedEllipsoid`), the level of
+the moment map $`(a |z_1|^2 + b |z_2|^2) / 2`. For coprime weights the orbit space $`E / S^1` is a
+sphere with two orbifold points ({name}`TauCeti.Toric.weightedOrbitHomeomorph`). This file gives
+$`E / S^1` two explicit slice charts, over $`z_1 \ne 0` and over $`z_2 \ne 0`, retaining the finite
+stabilizers of the axes.
 
-* **Slices.** Over `z₁ ≠ 0` the slice is `w ↦ (√((2 ε - b |w|²) / a), w)` on the disc
-  `b |w|² < 2 ε` (`TauCeti.Toric.weightedSliceFst`); over `z₂ ≠ 0` it is
-  `u ↦ (u, √((2 ε - a |u|²) / b))` on the disc `a |u|² < 2 ε` (`TauCeti.Toric.weightedSliceSnd`).
-  Every orbit meets the first slice by rotating `z₁` onto the nonnegative real axis
-  (`TauCeti.Toric.exists_weightedRotation_eq_weightedSliceFst`).
-* **Residual groups.** Two points of the first slice lie in one orbit exactly when they differ by
-  the residual action of `ℤ / a`, `w ↦ exp(-2π i b k / a) w`
-  (`TauCeti.Toric.exists_weightedRotation_weightedSliceFst_eq_iff`); for the second slice the
-  residual group is `ℤ / b`, acting by `u ↦ exp(-2π i a k / b) u`. For coprime weights these
-  actions are free away from the centre of the disc, in particular effective
-  (`ZMod.toCircle_pow_mul_eq_self_iff`, applied to `-k`). In general each has a kernel of order
-  `gcd(a, b)` (`ZMod.natCard_toCircle_pow_eq_one`), the generic isotropy of the circle action.
-* **Change of slices.** On the overlap `w ≠ 0`, the slice point over `w` is rotated onto the second
-  slice at `exp(-i a arg(w) / b) √((2 ε - b |w|²) / a)` (`TauCeti.Toric.weightedSliceTransition`),
-  and the second slice meets that orbit exactly in the `ℤ / b`-orbit of this point
-  (`TauCeti.Toric.exists_weightedRotation_weightedSliceFst_eq_weightedSliceSnd_iff`). So the change
-  of slices is defined up to the residual group of the target. Replacing `arg(w)` by the argument
-  `arg(w / w₀) + arg(w₀)` of `w` gives the branch near a nonzero `w₀`
-  (`TauCeti.Toric.weightedSliceTransitionBranch`), which is again a change of slices
-  (`weightedRotation_weightedSliceFst_eq_weightedSliceSnd_weightedSliceTransitionBranch`) and
-  differs from `weightedSliceTransition` by the residual group
-  (`TauCeti.Toric.exists_weightedSliceTransitionBranch_eq`).
-* **Charts of the orbit space.** The maps sending a point of either disc to the orbit of its slice
-  point (`TauCeti.Toric.weightedSliceChartFst`, `TauCeti.Toric.weightedSliceChartSnd`) are
-  continuous and open, have as images the open sets of orbits with `z₁ ≠ 0`, respectively
-  `z₂ ≠ 0`, and have as fibres the orbits of the residual groups. Together these say that each
-  induces a homeomorphism from the quotient of its disc by the residual group onto an open subset
-  of `E / S¹`.
-* **The symplectic form.** The first coordinate of the first slice is real, so the slice pulls the
-  standard symplectic form `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` back to the area form `d(Re w) ∧ d(Im w)`
-  of the disc (`TauCeti.Toric.stdComplexSymplecticForm_prod_fderiv_weightedSliceFst`), and
-  likewise for the second slice. A reduced form on `E / S¹` pulls back along the orbit projection
-  to the restriction of the symplectic form to `E`, so this is what such a form is in each chart.
-* **Smoothness.** The slices are smooth on their open discs (`TauCeti.Toric.weightedSliceDisc`,
-  `TauCeti.Toric.contDiffOn_weightedSliceFst`, `TauCeti.Toric.contDiffOn_weightedSliceSnd`), where
-  the square root of `(2 ε - b |w|²) / a` is positive.
-* **Weight one.** When the weight `a` is `1`, the residual group `ℤ / a` is trivial and the slice
-  chart over `z₁ ≠ 0` is injective (`TauCeti.Toric.weightedSliceChartFst_one_injective`): there the
-  orbit space is an ordinary disc rather than a cone. Likewise for `b = 1` and the slice over
-  `z₂ ≠ 0` (`TauCeti.Toric.weightedSliceChartSnd_one_injective`).
+* *Slices.* Over $`z_1 \ne 0` the slice is
+  $`w \mapsto \left(\sqrt{(2 \varepsilon - b |w|^2) / a}, w\right)` on the disc
+  $`b |w|^2 < 2 \varepsilon` ({forward}`TauCeti.Toric.weightedSliceFst`); over $`z_2 \ne 0` it is
+  $`u \mapsto \left(u, \sqrt{(2 \varepsilon - a |u|^2) / b}\right)` on the disc
+  $`a |u|^2 < 2 \varepsilon` ({forward}`TauCeti.Toric.weightedSliceSnd`). Every orbit meets the
+  first slice by rotating $`z_1` onto the nonnegative real axis
+  ({forward}`TauCeti.Toric.exists_weightedRotation_eq_weightedSliceFst`).
+* *Residual groups.* Two points of the first slice lie in one orbit exactly when they differ by the
+  residual action of $`\mathbb{Z} / a`, $`w \mapsto \exp(-2\pi i b k / a) w`
+  ({forward}`TauCeti.Toric.exists_weightedRotation_weightedSliceFst_eq_iff`); for the second slice
+  the residual group is $`\mathbb{Z} / b`, acting by $`u \mapsto \exp(-2\pi i a k / b) u`. For
+  coprime weights these actions are free away from the centre of the disc, in particular effective
+  ({name}`ZMod.toCircle_pow_mul_eq_self_iff`, applied to $`-k`). In general each has a kernel of
+  order $`\gcd(a, b)` ({name}`ZMod.natCard_toCircle_pow_eq_one`), the generic isotropy of the circle
+  action.
+* *Change of slices.* On the overlap $`w \ne 0`, the slice point over $`w` is rotated onto the
+  second slice at $`\exp(-i a \arg(w) / b) \sqrt{(2 \varepsilon - b |w|^2) / a}`
+  ({forward}`TauCeti.Toric.weightedSliceTransition`), and the second slice meets that orbit exactly
+  in the $`\mathbb{Z} / b`-orbit of this point
+  ({forward}`TauCeti.Toric.exists_weightedRotation_weightedSliceFst_eq_weightedSliceSnd_iff`). So
+  the change of slices is defined up to the residual group of the target. Replacing $`\arg(w)` by
+  the argument $`\arg(w / w_0) + \arg(w_0)` of $`w` gives the branch near a nonzero $`w_0`
+  ({forward}`TauCeti.Toric.weightedSliceTransitionBranch`), which is again a change of slices
+  ({forward (full := TauCeti.Toric.weightedRotation_weightedSliceFst_eq_weightedSliceSnd_weightedSliceTransitionBranch)}`weightedRotation_weightedSliceFst_eq_weightedSliceSnd_weightedSliceTransitionBranch`)
+  and differs from
+  {forward (full := TauCeti.Toric.weightedSliceTransition)}`weightedSliceTransition` by the residual
+  group ({forward}`TauCeti.Toric.exists_weightedSliceTransitionBranch_eq`).
+* *Charts of the orbit space.* The maps sending a point of either disc to the orbit of its slice
+  point ({forward}`TauCeti.Toric.weightedSliceChartFst`,
+  {forward}`TauCeti.Toric.weightedSliceChartSnd`) are continuous and open, have as images the open
+  sets of orbits with $`z_1 \ne 0`, respectively $`z_2 \ne 0`, and have as fibres the orbits of the
+  residual groups. Together these say that each induces a homeomorphism from the quotient of its
+  disc by the residual group onto an open subset of $`E / S^1`.
+* *The symplectic form.* The first coordinate of the first slice is real, so the slice pulls the
+  standard symplectic form $`dx_1 \land dy_1 + dx_2 \land dy_2` back to the area form
+  $`d(\operatorname{Re} w) \land d(\operatorname{Im} w)` of the disc
+  ({forward}`TauCeti.Toric.stdComplexSymplecticForm_prod_fderiv_weightedSliceFst`), and likewise for
+  the second slice. A reduced form on $`E / S^1` pulls back along the orbit projection to the
+  restriction of the symplectic form to $`E`, so this is what such a form is in each chart.
+* *Smoothness.* The slices are smooth on their open discs
+  ({forward}`TauCeti.Toric.weightedSliceDisc`, {forward}`TauCeti.Toric.contDiffOn_weightedSliceFst`,
+  {forward}`TauCeti.Toric.contDiffOn_weightedSliceSnd`), where the square root of
+  $`(2 \varepsilon - b |w|^2) / a` is positive.
+* *Weight one.* When the weight $`a` is $`1`, the residual group $`\mathbb{Z} / a` is trivial and
+  the slice chart over $`z_1 \ne 0` is injective
+  ({forward}`TauCeti.Toric.weightedSliceChartFst_one_injective`): there the orbit space is an
+  ordinary disc rather than a cone. Likewise for $`b = 1` and the slice over $`z_2 \ne 0`
+  ({forward}`TauCeti.Toric.weightedSliceChartSnd_one_injective`).
 
 ## References
 
 * E. Lerman and S. Tolman, *Hamiltonian torus actions on symplectic orbifolds and toric
-  varieties*, Trans. Amer. Math. Soc. **349** (1997), 4201–4230, Section 1 (weighted projective
+  varieties*, Trans. Amer. Math. Soc. *349* (1997), 4201–4230, Section 1 (weighted projective
   spaces as symplectic orbifold quotients).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 23 (reduction by circle actions with finite stabilizers).
 -/
 
@@ -89,18 +102,21 @@ variable {a b : ℕ} {ε : ℝ}
 /-! ### The slices -/
 
 variable (a b ε) in
-/-- The **slice over `z₁ ≠ 0`** of the weighted ellipsoid `a |z₁|² + b |z₂|² = 2 ε`: the map
-`w ↦ (√((2 ε - b |w|²) / a), w)`, whose first coordinate is real and nonnegative. On the disc
-`b |w|² < 2 ε` it meets every circle orbit through a point with `z₁ ≠ 0`, and two of its points lie
-in the same orbit exactly when they differ by the residual action of the `a`-th roots of unity. -/
+/-- The *slice over $`z_1 \ne 0`* of the weighted ellipsoid
+$`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`: the map
+$`w \mapsto \left(\sqrt{(2 \varepsilon - b |w|^2) / a}, w\right)`, whose first coordinate is real
+and nonnegative. On the disc $`b |w|^2 < 2 \varepsilon` it meets every circle orbit through a point
+with $`z_1 \ne 0`, and two of its points lie in the same orbit exactly when they differ by the
+residual action of the {lean}`a`-th roots of unity. -/
 def weightedSliceFst (w : ℂ) : ℂ × ℂ :=
   (((√((2 * ε - b * ‖w‖ ^ 2) / a) : ℝ) : ℂ), w)
 
 variable (a b ε) in
-/-- The **slice over `z₂ ≠ 0`** of the weighted ellipsoid `a |z₁|² + b |z₂|² = 2 ε`: the map
-`u ↦ (u, √((2 ε - a |u|²) / b))`, whose second coordinate is real and nonnegative. It is the slice
-over `z₁ ≠ 0` for the exchanged weights, read through the exchange of coordinates
-(`TauCeti.Toric.weightedSliceSnd_eq_swap`). -/
+/-- The *slice over $`z_2 \ne 0`* of the weighted ellipsoid
+$`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`: the map
+$`u \mapsto \left(u, \sqrt{(2 \varepsilon - a |u|^2) / b}\right)`, whose second coordinate is real
+and nonnegative. It is the slice over $`z_1 \ne 0` for the exchanged weights, read through the
+exchange of coordinates ({forward}`TauCeti.Toric.weightedSliceSnd_eq_swap`). -/
 def weightedSliceSnd (u : ℂ) : ℂ × ℂ :=
   (u, ((√((2 * ε - a * ‖u‖ ^ 2) / b) : ℝ) : ℂ))
 
@@ -122,15 +138,16 @@ theorem weightedSliceSnd_snd (u : ℂ) :
     (weightedSliceSnd a b ε u).2 = ((√((2 * ε - a * ‖u‖ ^ 2) / b) : ℝ) : ℂ) :=
   (rfl)
 
-/-- The slice over `z₂ ≠ 0` is the slice over `z₁ ≠ 0` for the exchanged weights, with its
+/-- The slice over $`z_2 \ne 0` is the slice over $`z_1 \ne 0` for the exchanged weights, with its
 coordinates exchanged. -/
 theorem weightedSliceSnd_eq_swap (u : ℂ) :
     weightedSliceSnd a b ε u = (weightedSliceFst b a ε u).swap :=
   (rfl)
 
-/-- **A common factor of the weights and the level does not change the slice over `z₁ ≠ 0`.**
-For `k ≠ 0`, the slices of the ellipsoids `k a |z₁|² + k b |z₂|² = 2 k ε` and
-`a |z₁|² + b |z₂|² = 2 ε`, which are the same subset of `ℂ²`, are the same map. -/
+/-- *A common factor of the weights and the level does not change the slice over $`z_1 \ne 0`.* For
+$`k \ne 0`, the slices of the ellipsoids $`k a |z_1|^2 + k b |z_2|^2 = 2 k \varepsilon` and
+$`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`, which are the same subset of $`\mathbb{C}^2`, are the same
+map. -/
 theorem weightedSliceFst_mul_mul_mul {k : ℕ} (hk : k ≠ 0) :
     weightedSliceFst (k * a) (k * b) (k * ε) = weightedSliceFst a b ε := by
   have hk' : (k : ℝ) ≠ 0 := Nat.cast_ne_zero.2 hk
@@ -139,18 +156,18 @@ theorem weightedSliceFst_mul_mul_mul {k : ℕ} (hk : k ≠ 0) :
   rw [show 2 * (k * ε) - k * b * ‖w‖ ^ 2 = k * (2 * ε - b * ‖w‖ ^ 2) by ring,
     mul_div_mul_left _ _ hk']
 
-/-- **A common factor of the weights and the level does not change the slice over `z₂ ≠ 0`.** -/
+/-- *A common factor of the weights and the level does not change the slice over $`z_2 \ne 0`.* -/
 theorem weightedSliceSnd_mul_mul_mul {k : ℕ} (hk : k ≠ 0) :
     weightedSliceSnd (k * a) (k * b) (k * ε) = weightedSliceSnd a b ε :=
   funext fun u ↦ by rw [weightedSliceSnd_eq_swap, weightedSliceFst_mul_mul_mul hk,
     weightedSliceSnd_eq_swap]
 
-/-- The first coordinate of the slice has norm `√((2 ε - b |w|²) / a)`. -/
+/-- The first coordinate of the slice has norm $`\sqrt{(2 \varepsilon - b |w|^2) / a}`. -/
 theorem norm_weightedSliceFst_fst (w : ℂ) :
     ‖(weightedSliceFst a b ε w).1‖ = √((2 * ε - b * ‖w‖ ^ 2) / a) := by
   rw [weightedSliceFst_fst, Complex.norm_real, Real.norm_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- The slice over `z₁ ≠ 0` lies on the ellipsoid where `b |w|² ≤ 2 ε`. -/
+/-- The slice over $`z_1 \ne 0` lies on the ellipsoid where $`b |w|^2 \le 2 \varepsilon`. -/
 theorem weightedSliceFst_mem_weightedEllipsoid (ha : 0 < a) {w : ℂ} (hw : b * ‖w‖ ^ 2 ≤ 2 * ε) :
     weightedSliceFst a b ε w ∈ weightedEllipsoid a b ε := by
   have ha' : (0 : ℝ) < a := by exact_mod_cast ha
@@ -159,13 +176,13 @@ theorem weightedSliceFst_mem_weightedEllipsoid (ha : 0 < a) {w : ℂ} (hw : b * 
   field_simp
   ring
 
-/-- The slice over `z₂ ≠ 0` lies on the ellipsoid where `a |u|² ≤ 2 ε`. -/
+/-- The slice over $`z_2 \ne 0` lies on the ellipsoid where $`a |u|^2 \le 2 \varepsilon`. -/
 theorem weightedSliceSnd_mem_weightedEllipsoid (hb : 0 < b) {u : ℂ} (hu : a * ‖u‖ ^ 2 ≤ 2 * ε) :
     weightedSliceSnd a b ε u ∈ weightedEllipsoid a b ε := by
   rw [weightedSliceSnd_eq_swap, ← swap_mem_weightedEllipsoid, Prod.swap_swap]
   exact weightedSliceFst_mem_weightedEllipsoid hb hu
 
-/-- On the open disc `b |w|² < 2 ε` the first coordinate of the slice is positive. -/
+/-- On the open disc $`b |w|^2 < 2 \varepsilon` the first coordinate of the slice is positive. -/
 theorem weightedSliceFst_fst_ne_zero (ha : 0 < a) {w : ℂ} (hw : b * ‖w‖ ^ 2 < 2 * ε) :
     (weightedSliceFst a b ε w).1 ≠ 0 := by
   have ha' : (0 : ℝ) < a := by exact_mod_cast ha
@@ -174,17 +191,19 @@ theorem weightedSliceFst_fst_ne_zero (ha : 0 < a) {w : ℂ} (hw : b * ‖w‖ ^ 
 
 /-! ### The residual actions -/
 
-/-- **The residual action on the slice over `z₁ ≠ 0`.** An `a`-th root of unity `u` fixes the
-first coordinate of the slice, so it maps the slice to itself, acting by `w ↦ u ^ b w`. -/
+/-- *The residual action on the slice over $`z_1 \ne 0`.* An {lean}`a`-th root of unity {lean}`u`
+fixes the first coordinate of the slice, so it maps the slice to itself, acting by
+$`w \mapsto u^b w`. -/
 theorem weightedRotation_weightedSliceFst {u : Circle} (hu : u ^ a = 1) (w : ℂ) :
     weightedRotation a b u (weightedSliceFst a b ε w) =
       weightedSliceFst a b ε ((u : ℂ) ^ b * w) := by
   have hu' : (u : ℂ) ^ a = 1 := by rw [← Circle.coe_pow, hu, Circle.coe_one]
   ext <;> simp [hu', norm_pow]
 
-/-- **Two points of the slice over `z₁ ≠ 0` in the same orbit.** On the open disc
-`b |w|² < 2 ε`, the circle element `u` maps the slice point over `w` to the slice point over `w'`
-exactly when `u` is an `a`-th root of unity and `w' = u ^ b w`. -/
+/-- *Two points of the slice over $`z_1 \ne 0` in the same orbit.* On the open disc
+$`b |w|^2 < 2 \varepsilon`, the circle element {lean}`u` maps the slice point over {lean}`w` to the
+slice point over {lean}`w'` exactly when {lean}`u` is an {lean}`a`-th root of unity and
+$`w' = u^b w`. -/
 theorem weightedRotation_weightedSliceFst_eq_iff (ha : 0 < a) {w : ℂ} (hw : b * ‖w‖ ^ 2 < 2 * ε)
     {u : Circle} {w' : ℂ} :
     weightedRotation a b u (weightedSliceFst a b ε w) = weightedSliceFst a b ε w' ↔
@@ -203,8 +222,8 @@ theorem weightedRotation_weightedSliceFst_eq_iff (ha : 0 < a) {w : ℂ} (hw : b 
   rw [← Circle.coe_eq_one, Circle.coe_pow]
   exact (mul_eq_right₀ hne).1 h₁
 
-/-- **The residual action on the slice over `z₂ ≠ 0`.** A `b`-th root of unity `u` maps the slice
-to itself, acting by `w ↦ u ^ a w`. -/
+/-- *The residual action on the slice over $`z_2 \ne 0`.* A {lean}`b`-th root of unity {lean}`u`
+maps the slice to itself, acting by $`w \mapsto u^a w`. -/
 theorem weightedRotation_weightedSliceSnd {u : Circle} (hu : u ^ b = 1) (w : ℂ) :
     weightedRotation a b u (weightedSliceSnd a b ε w) =
       weightedSliceSnd a b ε ((u : ℂ) ^ a * w) := by
@@ -212,9 +231,10 @@ theorem weightedRotation_weightedSliceSnd {u : Circle} (hu : u ^ b = 1) (w : ℂ
     (weightedRotation a b u _), swap_weightedRotation, Prod.swap_swap,
     weightedRotation_weightedSliceFst hu]
 
-/-- **Two points of the slice over `z₂ ≠ 0` in the same orbit.** On the open disc
-`a |w|² < 2 ε`, the circle element `u` maps the slice point over `w` to the slice point over `w'`
-exactly when `u` is a `b`-th root of unity and `w' = u ^ a w`. -/
+/-- *Two points of the slice over $`z_2 \ne 0` in the same orbit.* On the open disc
+$`a |w|^2 < 2 \varepsilon`, the circle element {lean}`u` maps the slice point over {lean}`w` to the
+slice point over {lean}`w'` exactly when {lean}`u` is a {lean}`b`-th root of unity and
+$`w' = u^a w`. -/
 theorem weightedRotation_weightedSliceSnd_eq_iff (hb : 0 < b) {w : ℂ} (hw : a * ‖w‖ ^ 2 < 2 * ε)
     {u : Circle} {w' : ℂ} :
     weightedRotation a b u (weightedSliceSnd a b ε w) = weightedSliceSnd a b ε w' ↔
@@ -223,8 +243,8 @@ theorem weightedRotation_weightedSliceSnd_eq_iff (hb : 0 < b) {w : ℂ} (hw : a 
     weightedSliceSnd_eq_swap, ← Prod.swap_inj, swap_weightedRotation, Prod.swap_swap,
     Prod.swap_swap]
 
-/-- On the ellipsoid, for `a > 0`, a point has nonzero first coordinate exactly when its second
-coordinate lies in the open disc `b |z₂|² < 2 ε` of the slice over `z₁ ≠ 0`. -/
+/-- On the ellipsoid, for $`a > 0`, a point has nonzero first coordinate exactly when its second
+coordinate lies in the open disc $`b |z_2|^2 < 2 \varepsilon` of the slice over $`z_1 \ne 0`. -/
 theorem fst_ne_zero_iff_of_mem_weightedEllipsoid (ha : 0 < a) {z : ℂ × ℂ}
     (hz : z ∈ weightedEllipsoid a b ε) : z.1 ≠ 0 ↔ b * ‖z.2‖ ^ 2 < 2 * ε := by
   have ha' : (0 : ℝ) < a := by exact_mod_cast ha
@@ -239,10 +259,11 @@ theorem fst_ne_zero_iff_of_mem_weightedEllipsoid (ha : 0 < a) {z : ℂ × ℂ}
     rw [this] at hz
     linarith
 
-/-- **Every orbit meets the slice over `z₁ ≠ 0`.** For a point `z` of the ellipsoid, the circle
-element `u = exp(-i arg(z₁) / a)` rotates `z₁` onto the nonnegative real axis, so it maps `z` to the
-slice point over `u ^ b z₂`, whose norm is that of `z₂`. This lies in the open disc `b |w|² < 2 ε`
-exactly when `z₁ ≠ 0` (`TauCeti.Toric.fst_ne_zero_iff_of_mem_weightedEllipsoid`). -/
+/-- *Every orbit meets the slice over $`z_1 \ne 0`.* For a point {lean}`z` of the ellipsoid, the
+circle element $`u = \exp(-i \arg(z_1) / a)` rotates $`z_1` onto the nonnegative real axis, so it
+maps {lean}`z` to the slice point over $`u^b z_2`, whose norm is that of $`z_2`. This lies in the
+open disc $`b |w|^2 < 2 \varepsilon` exactly when $`z_1 \ne 0`
+({name}`TauCeti.Toric.fst_ne_zero_iff_of_mem_weightedEllipsoid`). -/
 theorem exists_weightedRotation_eq_weightedSliceFst (ha : 0 < a) {z : ℂ × ℂ}
     (hz : z ∈ weightedEllipsoid a b ε) :
     ∃ u : Circle, weightedRotation a b u z = weightedSliceFst a b ε ((u : ℂ) ^ b * z.2) := by
@@ -261,8 +282,8 @@ theorem exists_weightedRotation_eq_weightedSliceFst (ha : 0 < a) {z : ℂ × ℂ
   rw [weightedRotation_fst, weightedSliceFst_fst, hs, Real.sqrt_sq (norm_nonneg _),
     ← Circle.coe_pow, hua, Circle.exp_neg_arg_mul_self]
 
-/-- **Every orbit meets the slice over `z₂ ≠ 0`**, at the slice point over `u ^ a z₁` for
-`u = exp(-i arg(z₂) / b)`. -/
+/-- *Every orbit meets the slice over $`z_2 \ne 0`*, at the slice point over $`u^a z_1` for
+$`u = \exp(-i \arg(z_2) / b)`. -/
 theorem exists_weightedRotation_eq_weightedSliceSnd (hb : 0 < b) {z : ℂ × ℂ}
     (hz : z ∈ weightedEllipsoid a b ε) :
     ∃ u : Circle, weightedRotation a b u z = weightedSliceSnd a b ε ((u : ℂ) ^ a * z.1) := by
@@ -274,9 +295,9 @@ theorem exists_weightedRotation_eq_weightedSliceSnd (hb : 0 < b) {z : ℂ × ℂ
 
 /-! ### The residual cyclic groups -/
 
-/-- **The slice over `z₁ ≠ 0` meets each orbit in an orbit of `ℤ / a`.** On the open disc
-`b |w|² < 2 ε`, the slice points over `w` and `w'` lie in the same circle orbit exactly when
-`w' = exp(-2π i b k / a) w` for some `k ∈ ℤ / a`. -/
+/-- *The slice over $`z_1 \ne 0` meets each orbit in an orbit of $`\mathbb{Z} / a`.* On the open
+disc $`b |w|^2 < 2 \varepsilon`, the slice points over {lean}`w` and {lean}`w'` lie in the same
+circle orbit exactly when $`w' = \exp(-2\pi i b k / a) w` for some $`k \in \mathbb{Z} / a`. -/
 theorem exists_weightedRotation_weightedSliceFst_eq_iff [NeZero a] {w : ℂ}
     (hw : b * ‖w‖ ^ 2 < 2 * ε) {w' : ℂ} :
     (∃ u : Circle,
@@ -290,9 +311,9 @@ theorem exists_weightedRotation_weightedSliceFst_eq_iff [NeZero a] {w : ℂ}
   · rintro ⟨k, rfl⟩
     exact ⟨ZMod.toCircle (-k), ZMod.toCircle_pow_eq_one (-k), by rw [Circle.coe_pow]⟩
 
-/-- **The slice over `z₂ ≠ 0` meets each orbit in an orbit of `ℤ / b`.** On the open disc
-`a |u|² < 2 ε`, the slice points over `u` and `u'` lie in the same circle orbit exactly when
-`u' = exp(-2π i a k / b) u` for some `k ∈ ℤ / b`. -/
+/-- *The slice over $`z_2 \ne 0` meets each orbit in an orbit of $`\mathbb{Z} / b`.* On the open
+disc $`a |u|^2 < 2 \varepsilon`, the slice points over {lean}`u` and {lean}`u'` lie in the same
+circle orbit exactly when $`u' = \exp(-2\pi i a k / b) u` for some $`k \in \mathbb{Z} / b`. -/
 theorem exists_weightedRotation_weightedSliceSnd_eq_iff [NeZero b] {u : ℂ}
     (hu : a * ‖u‖ ^ 2 < 2 * ε) {u' : ℂ} :
     (∃ v : Circle,
@@ -306,11 +327,11 @@ theorem exists_weightedRotation_weightedSliceSnd_eq_iff [NeZero b] {u : ℂ}
 /-! ### The change of slices -/
 
 variable (a b ε) in
-/-- The **change from the slice over `z₁ ≠ 0` to the slice over `z₂ ≠ 0`**,
-`w ↦ exp(-i a arg(w) / b) √((2 ε - b |w|²) / a)`. It is defined using the principal argument, so it
-is a choice: the change of slices is well defined only up to the residual group `ℤ / b` of the
-slice over `z₂ ≠ 0`
-(`TauCeti.Toric.exists_weightedRotation_weightedSliceFst_eq_weightedSliceSnd_iff`). -/
+/-- The *change from the slice over $`z_1 \ne 0` to the slice over $`z_2 \ne 0`*,
+$`w \mapsto \exp(-i a \arg(w) / b) \sqrt{(2 \varepsilon - b |w|^2) / a}`. It is defined using the
+principal argument, so it is a choice: the change of slices is well defined only up to the residual
+group $`\mathbb{Z} / b` of the slice over $`z_2 \ne 0`
+({forward}`TauCeti.Toric.exists_weightedRotation_weightedSliceFst_eq_weightedSliceSnd_iff`). -/
 def weightedSliceTransition (w : ℂ) : ℂ :=
   (Circle.exp (-(a * Complex.arg w / b)) : ℂ) * ((√((2 * ε - b * ‖w‖ ^ 2) / a) : ℝ) : ℂ)
 
@@ -321,23 +342,24 @@ theorem weightedSliceTransition_apply (w : ℂ) :
   (rfl)
 
 variable (a b ε) in
-/-- The **branch near `w₀` of the change of slices**,
-`w ↦ exp(-i a (arg(w / w₀) + arg(w₀)) / b) √((2 ε - b |w|²) / a)`. It replaces `arg(w)` by
-`arg(w / w₀) + arg(w₀)`, an argument of `w` which is smooth near a nonzero `w₀`
-(`TauCeti.Toric.contDiffAt_weightedSliceTransitionBranch`), where the principal argument jumps
-across the negative real axis. -/
+/-- The *branch near {lean}`w₀` of the change of slices*,
+$`w \mapsto \exp(-i a (\arg(w / w_0) + \arg(w_0)) / b) \sqrt{(2 \varepsilon - b |w|^2) / a}`. It
+replaces $`\arg(w)` by $`\arg(w / w_0) + \arg(w_0)`, an argument of {lean}`w` which is smooth near a
+nonzero {lean}`w₀`
+({name (scope := "TauCeti.Geometry.Toric.WeightedCircle.Transition")}`TauCeti.Toric.contDiffAt_weightedSliceTransitionBranch`),
+where the principal argument jumps across the negative real axis. -/
 def weightedSliceTransitionBranch (w₀ w : ℂ) : ℂ :=
   (Circle.exp (-(a * (Complex.arg (w / w₀) + Complex.arg w₀) / b)) : ℂ) *
     ((√((2 * ε - b * ‖w‖ ^ 2) / a) : ℝ) : ℂ)
 
-/-- The defining formula of the branch near `w₀` of the change of slices. -/
+/-- The defining formula of the branch near {lean}`w₀` of the change of slices. -/
 theorem weightedSliceTransitionBranch_apply (w₀ w : ℂ) :
     weightedSliceTransitionBranch a b ε w₀ w =
       (Circle.exp (-(a * (Complex.arg (w / w₀) + Complex.arg w₀) / b)) : ℂ) *
         ((√((2 * ε - b * ‖w‖ ^ 2) / a) : ℝ) : ℂ) :=
   (rfl)
 
-/-- The branch at `1` is the change of slices `TauCeti.Toric.weightedSliceTransition`. -/
+/-- The branch at $`1` is the change of slices {name}`TauCeti.Toric.weightedSliceTransition`. -/
 @[simp]
 theorem weightedSliceTransitionBranch_one :
     weightedSliceTransitionBranch a b ε 1 = weightedSliceTransition a b ε := by
@@ -354,22 +376,23 @@ theorem weightedSliceTransitionBranch_self (w₀ : ℂ) :
   · rw [div_zero, Complex.arg_zero, add_zero]
   · rw [div_self hw₀, Complex.arg_one, zero_add]
 
-/-- The branches of the change of slices have the norm `√((2 ε - b |w|²) / a)` of the first
-coordinate of the slice point over `w`. -/
+/-- The branches of the change of slices have the norm $`\sqrt{(2 \varepsilon - b |w|^2) / a}` of
+the first coordinate of the slice point over {lean}`w`. -/
 theorem norm_weightedSliceTransitionBranch (w₀ w : ℂ) :
     ‖weightedSliceTransitionBranch a b ε w₀ w‖ = √((2 * ε - b * ‖w‖ ^ 2) / a) := by
   rw [weightedSliceTransitionBranch_apply, norm_mul, Circle.norm_coe, one_mul, Complex.norm_real,
     Real.norm_of_nonneg (Real.sqrt_nonneg _)]
 
-/-- The change of slices has the norm `√((2 ε - b |w|²) / a)` of the first coordinate of the slice
-point over `w`. -/
+/-- The change of slices has the norm $`\sqrt{(2 \varepsilon - b |w|^2) / a}` of the first
+coordinate of the slice point over {lean}`w`. -/
 theorem norm_weightedSliceTransition (w : ℂ) :
     ‖weightedSliceTransition a b ε w‖ = √((2 * ε - b * ‖w‖ ^ 2) / a) := by
   rw [← weightedSliceTransitionBranch_one, norm_weightedSliceTransitionBranch]
 
-/-- **Every branch is a change of slices.** For `w` in the closed disc `b |w|² ≤ 2 ε`, the circle
-element `exp(-i (arg(w / w₀) + arg(w₀)) / b)` rotates the slice point over `w` onto the slice over
-`z₂ ≠ 0`, at the point over the value at `w` of the branch near `w₀` of the change of slices. -/
+/-- *Every branch is a change of slices.* For {lean}`w` in the closed disc
+$`b |w|^2 \le 2 \varepsilon`, the circle element $`\exp(-i (\arg(w / w_0) + \arg(w_0)) / b)` rotates
+the slice point over {lean}`w` onto the slice over $`z_2 \ne 0`, at the point over the value at
+{lean}`w` of the branch near {lean}`w₀` of the change of slices. -/
 theorem weightedRotation_weightedSliceFst_eq_weightedSliceSnd_weightedSliceTransitionBranch
     (ha : 0 < a) (hb : 0 < b) {w₀ w : ℂ} (hw₀ : w₀ ≠ 0) (hwε : b * ‖w‖ ^ 2 ≤ 2 * ε) :
     weightedRotation a b (Circle.exp (-((Complex.arg (w / w₀) + Complex.arg w₀) / b)))
@@ -396,9 +419,9 @@ theorem weightedRotation_weightedSliceFst_eq_weightedSliceSnd_weightedSliceTrans
       Circle.exp_eq_exp.2 ⟨-m, by rw [hm]; field_simp; push_cast; ring⟩
     rw [hv, Circle.exp_neg_arg_mul_self]
 
-/-- **The change of slices.** For `w` in the closed disc `b |w|² ≤ 2 ε`, the circle element
-`exp(-i arg(w) / b)` rotates the slice point over `w` onto the slice over `z₂ ≠ 0`, at the point
-over `weightedSliceTransition a b ε w`. -/
+/-- *The change of slices.* For {lean}`w` in the closed disc $`b |w|^2 \le 2 \varepsilon`, the
+circle element $`\exp(-i \arg(w) / b)` rotates the slice point over {lean}`w` onto the slice over
+$`z_2 \ne 0`, at the point over {lean}`weightedSliceTransition a b ε w`. -/
 theorem weightedRotation_weightedSliceFst_eq_weightedSliceSnd (ha : 0 < a) (hb : 0 < b) {w : ℂ}
     (hw : b * ‖w‖ ^ 2 ≤ 2 * ε) :
     weightedRotation a b (Circle.exp (-(Complex.arg w / b))) (weightedSliceFst a b ε w) =
@@ -407,9 +430,9 @@ theorem weightedRotation_weightedSliceFst_eq_weightedSliceSnd (ha : 0 < a) (hb :
     weightedRotation_weightedSliceFst_eq_weightedSliceSnd_weightedSliceTransitionBranch ha hb
       one_ne_zero hw
 
-/-- The branches of the change of slices differ from it by the residual group `ℤ / b`: off the
-origin, the value of the branch near `w₀` is `exp(-2π i a k / b)` times that of the change of slices
-for some `k ∈ ℤ / b`. -/
+/-- The branches of the change of slices differ from it by the residual group $`\mathbb{Z} / b`: off
+the origin, the value of the branch near {lean}`w₀` is $`\exp(-2\pi i a k / b)` times that of the
+change of slices for some $`k \in \mathbb{Z} / b`. -/
 theorem exists_weightedSliceTransitionBranch_eq [NeZero b] {w₀ w : ℂ} (hw₀ : w₀ ≠ 0)
     (hw : w ≠ 0) :
     ∃ k : ZMod b, weightedSliceTransitionBranch a b ε w₀ w =
@@ -427,10 +450,11 @@ theorem exists_weightedSliceTransitionBranch_eq [NeZero b] {w₀ w : ℂ} (hw₀
   rw [hm']
   ring
 
-/-- **The change of slices retains the residual group `ℤ / b`.** For a nonzero `w` in the closed
-disc `b |w|² ≤ 2 ε`, the slice point over `w` and the slice point over `u` of the slice over
-`z₂ ≠ 0` lie in the same circle orbit exactly when `u = exp(-2π i a k / b) τ(w)` for some
-`k ∈ ℤ / b`, where `τ = weightedSliceTransition a b ε`. -/
+/-- *The change of slices retains the residual group $`\mathbb{Z} / b`.* For a nonzero {lean}`w` in
+the closed disc $`b |w|^2 \le 2 \varepsilon`, the slice point over {lean}`w` and the slice point
+over {lean}`u` of the slice over $`z_2 \ne 0` lie in the same circle orbit exactly when
+$`u = \exp(-2\pi i a k / b) \tau(w)` for some $`k \in \mathbb{Z} / b`, where
+{forward_lean}`τ = weightedSliceTransition a b ε`. -/
 theorem exists_weightedRotation_weightedSliceFst_eq_weightedSliceSnd_iff (ha : 0 < a)
     [NeZero b] {w : ℂ} (hw₀ : w ≠ 0) (hw : b * ‖w‖ ^ 2 ≤ 2 * ε) {u : ℂ} :
     (∃ v : Circle,
@@ -455,13 +479,13 @@ theorem exists_weightedRotation_weightedSliceFst_eq_weightedSliceSnd_iff (ha : 0
 
 /-! ### The symplectic form in the slices -/
 
-/-- The standard area form of `ℂ` vanishes on real vectors. -/
+/-- The standard area form of $`\mathbb{C}` vanishes on real vectors. -/
 private theorem stdComplexSymplecticForm_ofReal (x y : ℝ) :
     stdComplexSymplecticForm (x : ℂ) (y : ℂ) = 0 := by
   simp
 
-/-- The square root `w ↦ √((2 ε - d |w|²) / c)` is smooth on the open disc `d |w|² < 2 ε`, where
-its argument is positive. -/
+/-- The square root $`w \mapsto \sqrt{(2 \varepsilon - d |w|^2) / c}` is smooth on the open disc
+$`d |w|^2 < 2 \varepsilon`, where its argument is positive. -/
 private theorem contDiffAt_sqrt_weightedSlice {c d : ℕ} (hc : 0 < c) {w : ℂ}
     (hw : d * ‖w‖ ^ 2 < 2 * ε) :
     ContDiffAt ℝ ∞ (fun w : ℂ ↦ √((2 * ε - d * ‖w‖ ^ 2) / c)) w := by
@@ -469,12 +493,13 @@ private theorem contDiffAt_sqrt_weightedSlice {c d : ℕ} (hc : 0 < c) {w : ℂ}
   refine ContDiffAt.sqrt ?_ (div_pos (by linarith) hc').ne'
   exact ((contDiff_const.sub (contDiff_const.mul (contDiff_norm_sq ℝ))).div_const _).contDiffAt
 
-/-- **The slice over `z₁ ≠ 0` pulls the symplectic form back to the area form.** On the open disc
-`b |w|² < 2 ε`, the standard symplectic form `dx₁ ∧ dy₁ + dx₂ ∧ dy₂` of `ℂ²` evaluates on the
-images of `v, v'` under the derivative of the slice as the area form `d(Re w) ∧ d(Im w)` on `v, v'`:
-the first coordinate of the slice is real, so it contributes nothing. A reduced form on the orbit
-space pulls back along the orbit projection to the restriction of the symplectic form to the
-ellipsoid, so this computes such a form in the slice chart. -/
+/-- *The slice over $`z_1 \ne 0` pulls the symplectic form back to the area form.* On the open disc
+$`b |w|^2 < 2 \varepsilon`, the standard symplectic form $`dx_1 \land dy_1 + dx_2 \land dy_2` of
+$`\mathbb{C}^2` evaluates on the images of $`v, v'` under the derivative of the slice as the area
+form $`d(\operatorname{Re} w) \land d(\operatorname{Im} w)` on $`v, v'`: the first coordinate of the
+slice is real, so it contributes nothing. A reduced form on the orbit space pulls back along the
+orbit projection to the restriction of the symplectic form to the ellipsoid, so this computes such a
+form in the slice chart. -/
 theorem stdComplexSymplecticForm_prod_fderiv_weightedSliceFst (ha : 0 < a) {w : ℂ}
     (hw : b * ‖w‖ ^ 2 < 2 * ε) (v v' : ℂ) :
     stdComplexSymplecticForm.prod stdComplexSymplecticForm
@@ -490,8 +515,9 @@ theorem stdComplexSymplecticForm_prod_fderiv_weightedSliceFst (ha : 0 < a) {w : 
     ContinuousLinearMap.coe_comp, Function.comp_apply, Complex.ofRealCLM_apply,
     ContinuousLinearMap.coe_id', id_eq, stdComplexSymplecticForm_ofReal, zero_add]
 
-/-- **The slice over `z₂ ≠ 0` pulls the symplectic form back to the area form** `d(Re u) ∧ d(Im u)`
-on the open disc `a |u|² < 2 ε`. -/
+/-- *The slice over $`z_2 \ne 0` pulls the symplectic form back to the area form*
+$`d(\operatorname{Re} u) \land d(\operatorname{Im} u)` on the open disc $`a |u|^2 < 2 \varepsilon`.
+-/
 theorem stdComplexSymplecticForm_prod_fderiv_weightedSliceSnd (hb : 0 < b) {u : ℂ}
     (hu : a * ‖u‖ ^ 2 < 2 * ε) (v v' : ℂ) :
     stdComplexSymplecticForm.prod stdComplexSymplecticForm
@@ -509,9 +535,11 @@ theorem stdComplexSymplecticForm_prod_fderiv_weightedSliceSnd (hb : 0 < b) {u : 
 /-! ### Smoothness of the slices -/
 
 variable (b ε) in
-/-- The open disc `b |w|² < 2 ε` of `ℂ`, the domain of the slice over `z₁ ≠ 0` of the ellipsoid
-`a |z₁|² + b |z₂|² = 2 ε`, as an open submanifold of `ℂ`. The disc `a |u|² < 2 ε`, the domain of
-the slice over `z₂ ≠ 0`, is `weightedSliceDisc a ε`. -/
+/-- The open disc $`b |w|^2 < 2 \varepsilon` of $`\mathbb{C}`, the domain of the slice over
+$`z_1 \ne 0` of the ellipsoid $`a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`, as an open submanifold of
+$`\mathbb{C}`. The disc $`a |u|^2 < 2 \varepsilon`, the domain of the slice over $`z_2 \ne 0`, is
+{forward_lean}`weightedSliceDisc a ε`.
+-/
 def weightedSliceDisc : TopologicalSpace.Opens ℂ :=
   ⟨{w | b * ‖w‖ ^ 2 < 2 * ε}, isOpen_lt (continuous_const.mul (continuous_norm.pow 2))
     continuous_const⟩
@@ -520,8 +548,8 @@ def weightedSliceDisc : TopologicalSpace.Opens ℂ :=
 theorem mem_weightedSliceDisc {w : ℂ} : w ∈ weightedSliceDisc b ε ↔ b * ‖w‖ ^ 2 < 2 * ε :=
   Iff.rfl
 
-/-- A common factor `k ≠ 0` of the weight and the level does not change the slice disc: the disc
-`k b |w|² < 2 k ε` is the disc `b |w|² < 2 ε`. -/
+/-- A common factor $`k \ne 0` of the weight and the level does not change the slice disc: the disc
+$`k b |w|^2 < 2 k \varepsilon` is the disc $`b |w|^2 < 2 \varepsilon`. -/
 theorem weightedSliceDisc_mul_mul {k : ℕ} (hk : k ≠ 0) :
     weightedSliceDisc (k * b) (k * ε) = weightedSliceDisc b ε := by
   have hk' : (0 : ℝ) < k := Nat.cast_pos.2 (Nat.pos_of_ne_zero hk)
@@ -529,7 +557,7 @@ theorem weightedSliceDisc_mul_mul {k : ℕ} (hk : k ≠ 0) :
   simp only [SetLike.mem_coe, mem_weightedSliceDisc, Nat.cast_mul, mul_assoc,
     mul_left_comm (2 : ℝ), mul_lt_mul_iff_right₀ hk']
 
-/-- The slice over `z₁ ≠ 0` is smooth on the open disc `b |w|² < 2 ε`. -/
+/-- The slice over $`z_1 \ne 0` is smooth on the open disc $`b |w|^2 < 2 \varepsilon`. -/
 theorem contDiffOn_weightedSliceFst (ha : 0 < a) :
     ContDiffOn ℝ ∞ (weightedSliceFst a b ε) (weightedSliceDisc b ε) := fun _ hw ↦ by
   -- By definition, the slice is the pair of the real square root, as a complex number, and `id`.
@@ -538,7 +566,7 @@ theorem contDiffOn_weightedSliceFst (ha : 0 < a) :
   exact ((Complex.ofRealCLM.contDiff.contDiffAt.comp _ (contDiffAt_sqrt_weightedSlice ha hw)).prodMk
     contDiffAt_id).contDiffWithinAt
 
-/-- The slice over `z₂ ≠ 0` is smooth on the open disc `a |u|² < 2 ε`. -/
+/-- The slice over $`z_2 \ne 0` is smooth on the open disc $`a |u|^2 < 2 \varepsilon`. -/
 theorem contDiffOn_weightedSliceSnd (hb : 0 < b) :
     ContDiffOn ℝ ∞ (weightedSliceSnd a b ε) (weightedSliceDisc a ε) := fun _ hu ↦ by
   -- By definition, the slice is the pair of `id` and the real square root, as a complex number.
@@ -549,32 +577,34 @@ theorem contDiffOn_weightedSliceSnd (hb : 0 < b) :
 
 /-! ### The slice charts of the orbit space -/
 
-/-- The slice over `z₁ ≠ 0` is continuous. -/
+/-- The slice over $`z_1 \ne 0` is continuous. -/
 theorem continuous_weightedSliceFst : Continuous (weightedSliceFst a b ε) := by
   unfold weightedSliceFst
   fun_prop
 
-/-- The slice over `z₁ ≠ 0` depends continuously on the level `ε` and the point `w` together. -/
+/-- The slice over $`z_1 \ne 0` depends continuously on the level $`\varepsilon` and the point $`w`
+together. -/
 theorem continuous_uncurry_weightedSliceFst :
     Continuous (Function.uncurry (weightedSliceFst a b)) := by
   simp only [Function.uncurry_def]
   unfold weightedSliceFst
   fun_prop
 
-/-- The slice over `z₂ ≠ 0` is continuous. -/
+/-- The slice over $`z_2 \ne 0` is continuous. -/
 theorem continuous_weightedSliceSnd : Continuous (weightedSliceSnd a b ε) := by
   unfold weightedSliceSnd
   fun_prop
 
 variable (a b ε) in
-/-- The **slice chart over `z₁ ≠ 0`** of the orbit space `E / S¹` of the weighted ellipsoid
-`E : a |z₁|² + b |z₂|² = 2 ε`: a point `w` of the open disc `b |w|² < 2 ε` goes to the orbit of the
-slice point `(√((2 ε - b |w|²) / a), w)`. It is continuous and open
-(`TauCeti.Toric.isOpenMap_weightedSliceChartFst`), its image is the open set of orbits with
-`z₁ ≠ 0` (`TauCeti.Toric.range_weightedSliceChartFst`), and its fibres are the orbits of the
-residual group `ℤ / a` acting by `w ↦ exp(-2π i b k / a) w`
-(`TauCeti.Toric.weightedSliceChartFst_eq_iff`). So it induces a homeomorphism from the quotient of
-the disc by `ℤ / a` onto that open set. -/
+/-- The *slice chart over $`z_1 \ne 0`* of the orbit space $`E / S^1` of the weighted ellipsoid
+$`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`: a point {lean}`w` of the open disc
+$`b |w|^2 < 2 \varepsilon` goes to the orbit of the slice point
+$`\left(\sqrt{(2 \varepsilon - b |w|^2) / a}, w\right)`. It is continuous and open
+({forward}`TauCeti.Toric.isOpenMap_weightedSliceChartFst`), its image is the open set of orbits with
+$`z_1 \ne 0` ({forward}`TauCeti.Toric.range_weightedSliceChartFst`), and its fibres are the orbits
+of the residual group $`\mathbb{Z} / a` acting by $`w \mapsto \exp(-2\pi i b k / a) w`
+({forward}`TauCeti.Toric.weightedSliceChartFst_eq_iff`). So it induces a homeomorphism from the
+quotient of the disc by $`\mathbb{Z} / a` onto that open set. -/
 def weightedSliceChartFst [NeZero a] (w : weightedSliceDisc b ε) :
     MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) :=
   Quotient.mk _
@@ -582,13 +612,14 @@ def weightedSliceChartFst [NeZero a] (w : weightedSliceDisc b ε) :
       (mem_weightedSliceDisc.1 w.property).le⟩
 
 variable (a b ε) in
-/-- The **slice chart over `z₂ ≠ 0`** of the orbit space `E / S¹` of the weighted ellipsoid
-`E : a |z₁|² + b |z₂|² = 2 ε`: a point `u` of the open disc `a |u|² < 2 ε` goes to the orbit of the
-slice point `(u, √((2 ε - a |u|²) / b))`. It is continuous and open
-(`TauCeti.Toric.isOpenMap_weightedSliceChartSnd`), its image is the open set of orbits with
-`z₂ ≠ 0` (`TauCeti.Toric.range_weightedSliceChartSnd`), and its fibres are the orbits of the
-residual group `ℤ / b` acting by `u ↦ exp(-2π i a k / b) u`
-(`TauCeti.Toric.weightedSliceChartSnd_eq_iff`). -/
+/-- The *slice chart over $`z_2 \ne 0`* of the orbit space $`E / S^1` of the weighted ellipsoid
+$`E : a |z_1|^2 + b |z_2|^2 = 2 \varepsilon`: a point {lean}`u` of the open disc
+$`a |u|^2 < 2 \varepsilon` goes to the orbit of the slice point
+$`\left(u, \sqrt{(2 \varepsilon - a |u|^2) / b}\right)`. It is continuous and open
+({forward}`TauCeti.Toric.isOpenMap_weightedSliceChartSnd`), its image is the open set of orbits with
+$`z_2 \ne 0` ({forward}`TauCeti.Toric.range_weightedSliceChartSnd`), and its fibres are the orbits
+of the residual group $`\mathbb{Z} / b` acting by $`u \mapsto \exp(-2\pi i a k / b) u`
+({forward}`TauCeti.Toric.weightedSliceChartSnd_eq_iff`). -/
 def weightedSliceChartSnd [NeZero b] (u : weightedSliceDisc a ε) :
     MulAction.orbitRel.Quotient Circle (weightedEllipsoid a b ε) :=
   Quotient.mk _
@@ -615,8 +646,8 @@ theorem continuous_weightedSliceChartSnd [NeZero b] : Continuous (weightedSliceC
   continuous_quotient_mk'.comp
     ((continuous_weightedSliceSnd.comp continuous_subtypeVal).subtype_mk _)
 
-/-- Two points of the disc have the same image under the slice chart over `z₁ ≠ 0` exactly when the
-circle maps the slice point over the first to the slice point over the second. -/
+/-- Two points of the disc have the same image under the slice chart over $`z_1 \ne 0` exactly when
+the circle maps the slice point over the first to the slice point over the second. -/
 theorem weightedSliceChartFst_eq_iff_exists [NeZero a]
     {w w' : weightedSliceDisc b ε} :
     weightedSliceChartFst a b ε w = weightedSliceChartFst a b ε w' ↔
@@ -626,16 +657,18 @@ theorem weightedSliceChartFst_eq_iff_exists [NeZero a]
     MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
   simp only [← Subtype.coe_inj, coe_smul_weightedEllipsoid]
 
-/-- **The fibres of the slice chart over `z₁ ≠ 0` are the orbits of `ℤ / a`**: two points `w, w'`
-of the disc go to the same orbit exactly when `w' = exp(-2π i b k / a) w` for some `k ∈ ℤ / a`. -/
+/-- *The fibres of the slice chart over $`z_1 \ne 0` are the orbits of $`\mathbb{Z} / a`*: two
+points $`w, w'` of the disc go to the same orbit exactly when $`w' = \exp(-2\pi i b k / a) w` for
+some $`k \in \mathbb{Z} / a`. -/
 theorem weightedSliceChartFst_eq_iff [NeZero a] {w w' : weightedSliceDisc b ε} :
     weightedSliceChartFst a b ε w = weightedSliceChartFst a b ε w' ↔
       ∃ k : ZMod a, (w' : ℂ) = ((ZMod.toCircle (-k) ^ b : Circle) : ℂ) * w := by
   rw [weightedSliceChartFst_eq_iff_exists, exists_weightedRotation_weightedSliceFst_eq_iff
       (mem_weightedSliceDisc.1 w.property)]
 
-/-- **The fibres of the slice chart over `z₂ ≠ 0` are the orbits of `ℤ / b`**: two points `u, u'`
-of the disc go to the same orbit exactly when `u' = exp(-2π i a k / b) u` for some `k ∈ ℤ / b`. -/
+/-- *The fibres of the slice chart over $`z_2 \ne 0` are the orbits of $`\mathbb{Z} / b`*: two
+points $`u, u'` of the disc go to the same orbit exactly when $`u' = \exp(-2\pi i a k / b) u` for
+some $`k \in \mathbb{Z} / b`. -/
 theorem weightedSliceChartSnd_eq_iff [NeZero b] {u u' : weightedSliceDisc a ε} :
     weightedSliceChartSnd a b ε u = weightedSliceChartSnd a b ε u' ↔
       ∃ k : ZMod b, (u' : ℂ) = ((ZMod.toCircle (-k) ^ a : Circle) : ℂ) * u := by
@@ -644,8 +677,9 @@ theorem weightedSliceChartSnd_eq_iff [NeZero b] {u u' : weightedSliceDisc a ε} 
     weightedSliceChartSnd_apply, Quotient.eq, MulAction.orbitRel_apply, MulAction.mem_orbit_iff]
   simp only [← Subtype.coe_inj, coe_smul_weightedEllipsoid]
 
-/-- For `a = 1` the residual group `ℤ / a` of the slice over `z₁ ≠ 0` is trivial, so the slice
-chart over `z₁ ≠ 0` is injective: the orbit space is an ordinary disc there, not a cone. -/
+/-- For $`a = 1` the residual group $`\mathbb{Z} / a` of the slice over $`z_1 \ne 0` is trivial, so
+the slice chart over $`z_1 \ne 0` is injective: the orbit space is an ordinary disc there, not a
+cone. -/
 theorem weightedSliceChartFst_one_injective :
     Function.Injective (weightedSliceChartFst 1 b ε) := by
   intro w w' h
@@ -653,8 +687,8 @@ theorem weightedSliceChartFst_one_injective :
   rw [Subsingleton.elim k 0] at hk
   exact Subtype.ext (by simpa using hk.symm)
 
-/-- For `b = 1` the residual group `ℤ / b` of the slice over `z₂ ≠ 0` is trivial, so the slice
-chart over `z₂ ≠ 0` is injective. -/
+/-- For $`b = 1` the residual group $`\mathbb{Z} / b` of the slice over $`z_2 \ne 0` is trivial, so
+the slice chart over $`z_2 \ne 0` is injective. -/
 theorem weightedSliceChartSnd_one_injective :
     Function.Injective (weightedSliceChartSnd a 1 ε) := by
   intro u u' h
@@ -662,7 +696,8 @@ theorem weightedSliceChartSnd_one_injective :
   rw [Subsingleton.elim k 0] at hk
   exact Subtype.ext (by simpa using hk.symm)
 
-/-- **The image of the slice chart over `z₁ ≠ 0`** is the set of orbits of points with `z₁ ≠ 0`. -/
+/-- *The image of the slice chart over $`z_1 \ne 0`* is the set of orbits of points with
+$`z_1 \ne 0`. -/
 theorem range_weightedSliceChartFst [NeZero a] :
     range (weightedSliceChartFst a b ε) =
       Quotient.mk _ '' {z : weightedEllipsoid a b ε | (z : ℂ × ℂ).1 ≠ 0} := by
@@ -681,7 +716,8 @@ theorem range_weightedSliceChartFst [NeZero a] :
       MulAction.mem_orbit_iff]
     exact ⟨u, Subtype.ext (by rw [coe_smul_weightedEllipsoid, hu])⟩
 
-/-- **The image of the slice chart over `z₂ ≠ 0`** is the set of orbits of points with `z₂ ≠ 0`. -/
+/-- *The image of the slice chart over $`z_2 \ne 0`* is the set of orbits of points with
+$`z_2 \ne 0`. -/
 theorem range_weightedSliceChartSnd [NeZero b] :
     range (weightedSliceChartSnd a b ε) =
       Quotient.mk _ '' {z : weightedEllipsoid a b ε | (z : ℂ × ℂ).2 ≠ 0} := by
@@ -702,10 +738,10 @@ theorem range_weightedSliceChartSnd [NeZero b] :
       MulAction.mem_orbit_iff]
     exact ⟨v, Subtype.ext (by rw [coe_smul_weightedEllipsoid, hv])⟩
 
-/-- **The saturation of an open set under the residual group is open.** For an open set `U` of the
-disc `b |w|² < 2 ε`, the points of the disc with the same image under the slice chart over
-`z₁ ≠ 0` as a point of `U` form an open set: it is the union of the images of `U` under the
-residual action of the `a`-th roots of unity. -/
+/-- *The saturation of an open set under the residual group is open.* For an open set {lean}`U` of
+the disc $`b |w|^2 < 2 \varepsilon`, the points of the disc with the same image under the slice
+chart over $`z_1 \ne 0` as a point of {lean}`U` form an open set: it is the union of the images of
+{lean}`U` under the residual action of the {lean}`a`-th roots of unity. -/
 theorem isOpen_preimage_image_weightedSliceChartFst [NeZero a]
     {U : Set (weightedSliceDisc b ε)} (hU : IsOpen U) :
     IsOpen (weightedSliceChartFst a b ε ⁻¹' (weightedSliceChartFst a b ε '' U)) := by
@@ -733,7 +769,7 @@ theorem isOpen_preimage_image_weightedSliceChartFst [NeZero a]
   exact isOpen_iUnion fun ζ ↦ isOpen_iUnion fun _ ↦ hU.preimage <|
     (continuous_const.mul continuous_subtypeVal).subtype_mk _
 
-/-- **The slice chart over `z₁ ≠ 0` is an open map**, for any positive weights (coprimality is not
+/-- *The slice chart over $`z_1 \ne 0` is an open map*, for any positive weights (coprimality is not
 needed). -/
 theorem isOpenMap_weightedSliceChartFst [NeZero a] : IsOpenMap (weightedSliceChartFst a b ε) := by
   -- Fix `w₀` in an open set `U` of the disc and a radius `ρ > |w₀|` with `b ρ² < 2 ε`. The points
@@ -805,27 +841,27 @@ theorem isOpenMap_weightedSliceChartFst [NeZero a] : IsOpenMap (weightedSliceCha
       refine hcT ⟨w₀, hw₀U, Quotient.sound (MulAction.mem_orbit_iff.2 ⟨u⁻¹ * v, ?_⟩)⟩
       rw [mul_smul, hc, ← hu, inv_smul_smul]
 
-/-- **The slice chart over `z₁ ≠ 0` has open image**, the set of orbits with `z₁ ≠ 0`. -/
+/-- *The slice chart over $`z_1 \ne 0` has open image*, the set of orbits with $`z_1 \ne 0`. -/
 theorem isOpen_range_weightedSliceChartFst [NeZero a] :
     IsOpen (range (weightedSliceChartFst a b ε)) :=
   isOpenMap_weightedSliceChartFst.isOpen_range
 
-/-- The slice chart over `z₂ ≠ 0` is, by definition, the slice chart over `z₁ ≠ 0` for the exchanged
-weights followed by the exchange of coordinates. -/
+/-- The slice chart over $`z_2 \ne 0` is, by definition, the slice chart over $`z_1 \ne 0` for the
+exchanged weights followed by the exchange of coordinates. -/
 theorem weightedSliceChartSnd_eq_swapOrbitHomeomorph [NeZero b]
     (u : weightedSliceDisc a ε) :
     weightedSliceChartSnd a b ε u = swapOrbitHomeomorph a b ε (weightedSliceChartFst b a ε u) :=
   by rw [weightedSliceChartSnd_apply, weightedSliceChartFst_apply, swapOrbitHomeomorph_mk]; rfl
 
-/-- **The slice chart over `z₂ ≠ 0` is an open map.** It is the slice chart over `z₁ ≠ 0` for the
-exchanged weights, followed by the homeomorphism of orbit spaces exchanging the coordinates. -/
+/-- *The slice chart over $`z_2 \ne 0` is an open map.* It is the slice chart over $`z_1 \ne 0` for
+the exchanged weights, followed by the homeomorphism of orbit spaces exchanging the coordinates. -/
 theorem isOpenMap_weightedSliceChartSnd [NeZero b] : IsOpenMap (weightedSliceChartSnd a b ε) := by
   have h : weightedSliceChartSnd a b ε = swapOrbitHomeomorph a b ε ∘ weightedSliceChartFst b a ε :=
     funext weightedSliceChartSnd_eq_swapOrbitHomeomorph
   rw [h]
   exact (swapOrbitHomeomorph a b ε).isOpenMap.comp isOpenMap_weightedSliceChartFst
 
-/-- **The slice chart over `z₂ ≠ 0` has open image**, the set of orbits with `z₂ ≠ 0`. -/
+/-- *The slice chart over $`z_2 \ne 0` has open image*, the set of orbits with $`z_2 \ne 0`. -/
 theorem isOpen_range_weightedSliceChartSnd [NeZero b] :
     IsOpen (range (weightedSliceChartSnd a b ε)) :=
   isOpenMap_weightedSliceChartSnd.isOpen_range

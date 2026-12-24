@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Product.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Ray
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subdivisions of finite toric fans
 
-A fan `Φ` subdivides a fan `Ψ` when they have the same support and every cone of `Φ` is
-contained in a cone of `Ψ`. Every cone of `Ψ` is then covered by the cones of `Φ` which it
-contains. This derived conewise form is needed to control affine cone charts and to apply support
+A fan $`\Phi` subdivides a fan $`\Psi` when they have the same support and every cone of $`\Phi` is
+contained in a cone of $`\Psi`. Every cone of $`\Psi` is then covered by the cones of $`\Phi` which
+it contains. This derived conewise form is needed to control affine cone charts and to apply support
 criteria for toric maps.
 
 A subdivision has the same support as the original fan and induces a fan morphism whose lattice
@@ -22,27 +25,27 @@ subdivisions are subdivisions.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.IsSubdivision`: the conewise subdivision relation on finite fans.
-* `TauCeti.Toric.Fan.IsSubdivision.support_eq`: a subdivision and the original fan have the same
-  support.
-* `TauCeti.Toric.Fan.IsSubdivision.toFanHom`: the fan morphism induced by a subdivision.
-  `TauCeti.Toric.Fan.IsSubdivision.le_leastCone` and
-  `TauCeti.Toric.Fan.IsSubdivision.leastCone_eq_self`: a subdividing cone lies in its least original
-  cone, with equality when it is itself an original cone.
-* `TauCeti.Toric.Fan.IsSubdivision.refl` and `TauCeti.Toric.Fan.IsSubdivision.trans`: subdivision
-  is a preorder relation.
-* `TauCeti.Toric.Fan.IsSubdivision.ray_mem_cones`,
-  `TauCeti.Toric.Fan.IsSubdivision.rayEmbedding`,
-  `TauCeti.Toric.Fan.IsSubdivision.rayEmbedding_refl`,
-  `TauCeti.Toric.Fan.IsSubdivision.rayEmbedding_trans`, and
-  `TauCeti.Toric.Fan.IsSubdivision.card_ray_le`: every ray of the original fan belongs to a
+* {forward}`TauCeti.Toric.Fan.IsSubdivision`: the conewise subdivision relation on finite fans.
+* {forward}`TauCeti.Toric.Fan.IsSubdivision.support_eq`: a subdivision and the original fan have the
+  same support.
+* {forward}`TauCeti.Toric.Fan.IsSubdivision.toFanHom`: the fan morphism induced by a subdivision.
+  {forward}`TauCeti.Toric.Fan.IsSubdivision.le_leastCone` and
+  {forward}`TauCeti.Toric.Fan.IsSubdivision.leastCone_eq_self`: a subdividing cone lies in its least
+  original cone, with equality when it is itself an original cone.
+* {forward}`TauCeti.Toric.Fan.IsSubdivision.refl` and
+  {forward}`TauCeti.Toric.Fan.IsSubdivision.trans`: subdivision is a preorder relation.
+* {forward}`TauCeti.Toric.Fan.IsSubdivision.ray_mem_cones`,
+  {forward}`TauCeti.Toric.Fan.IsSubdivision.rayEmbedding`,
+  {forward}`TauCeti.Toric.Fan.IsSubdivision.rayEmbedding_refl`,
+  {forward}`TauCeti.Toric.Fan.IsSubdivision.rayEmbedding_trans`, and
+  {forward}`TauCeti.Toric.Fan.IsSubdivision.card_ray_le`: every ray of the original fan belongs to a
   subdividing fan, giving a canonical embedding of rays compatible with identity and composition.
-* `TauCeti.Toric.Fan.IsSubdivision.prod`: products preserve subdivisions.
+* {forward}`TauCeti.Toric.Fan.IsSubdivision.prod`: products preserve subdivisions.
 
 ## References
 
 The definition is the standard one in §1.4 of W. Fulton, *Introduction to Toric
-Varieties*, and §3.3 of D. Cox, J. Little and H. Schenck, *Toric Varieties*.
+Varieties*, and §3.3 of D. Cox, J. Little and H. Schenck, _Toric Varieties_.
 -/
 
 public section
@@ -53,8 +56,8 @@ variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N �
 
 namespace Fan
 
-/-- A fan `Φ` is a *subdivision* of a fan `Ψ` if both fans have the same support and every
-cone of `Φ` lies in a cone of `Ψ`. -/
+/-- A fan {lean}`Φ` is a _subdivision_ of a fan {lean}`Ψ` if both fans have the same support and
+every cone of {lean}`Φ` lies in a cone of {lean}`Ψ`. -/
 structure IsSubdivision (Φ Ψ : Fan i) : Prop where
   /-- Every cone of the subdividing fan lies in a cone of the original fan. -/
   exists_cone_le : ∀ ⦃σ⦄, σ ∈ Φ.cones → ∃ τ ∈ Ψ.cones, σ ≤ τ
@@ -151,8 +154,9 @@ theorem toFanHom_refl (Φ : Fan i) : (IsSubdivision.refl Φ).toFanHom = FanHom.i
 
 /-- The fan morphism of a composite subdivision is the composite of the induced morphisms.
 
-This is not a `simp` lemma: the intermediate fan `Ψ` occurs only in the hypotheses, so the
-left-hand side never determines it. Use `toFanHom_latticeMap` to simplify the underlying maps. -/
+This is not a {tactic}`simp` lemma: the intermediate fan {lean}`Ψ` occurs only in the hypotheses, so
+the left-hand side never determines it. Use {name}`toFanHom_latticeMap` to simplify the underlying
+maps. -/
 theorem toFanHom_trans (hΦΨ : Φ.IsSubdivision Ψ) (hΨΩ : Ψ.IsSubdivision Ω) :
     (hΦΨ.trans hΨΩ).toFanHom = hΨΩ.toFanHom.comp hΦΨ.toFanHom :=
   FanHom.ext (by simp)
@@ -195,8 +199,9 @@ theorem rayEmbedding_refl (Φ : Fan i) :
 
 /-- The ray embedding of a composite subdivision is the composite of the ray embeddings.
 
-This is not a `simp` lemma: the intermediate fan `Ψ` occurs only in the hypotheses, so the
-left-hand side never determines it. Use `toCone_rayEmbedding` to simplify the underlying cones. -/
+This is not a {tactic}`simp` lemma: the intermediate fan {lean}`Ψ` occurs only in the hypotheses, so
+the left-hand side never determines it. Use {name}`toCone_rayEmbedding` to simplify the underlying
+cones. -/
 theorem rayEmbedding_trans (hΦΨ : Φ.IsSubdivision Ψ) (hΨΩ : Ψ.IsSubdivision Ω) :
     (hΦΨ.trans hΨΩ).rayEmbedding = hΨΩ.rayEmbedding.trans hΦΨ.rayEmbedding := by
   ext ρ

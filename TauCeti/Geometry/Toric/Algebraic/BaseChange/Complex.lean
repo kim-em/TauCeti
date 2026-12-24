@@ -8,29 +8,34 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.BaseChange.Fan
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Over
 public import TauCeti.Geometry.Toric.Algebraic.IntegralModel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Toric schemes over `ℂ` and the complex realization of a fan
+# Toric schemes over $`\mathbb{C}` and the complex realization of a fan
 
-Over the complex numbers, the toric scheme `X_{Φ,ℂ}` of a finite fan, glued from the charts
-`Spec ℂ[P_σ]` in additive exponent notation, is the algebraic realization
-`TauCeti.Toric.Fan.algebraicRealization` of the fan, glued from the charts of
-`TauCeti.Toric.affineToricScheme` in multiplicative exponent notation. The chart comparisons
-`TauCeti.Toric.affineToricSchemeIsoAddMonoidAlgebraSpec` change exponent notation by Mathlib's
-`AddMonoidAlgebra.toMultiplicativeAlgEquiv`; they commute with the face maps, so they glue to an
-isomorphism of toric schemes over `Spec ℂ`. Thus the coefficient-general construction specializes
-to the existing complex one rather than producing a second complex toric scheme.
+Over the complex numbers, the toric scheme $`X_{\Phi,\mathbb{C}}` of a finite fan, glued from the
+charts $`\operatorname{Spec} \mathbb{C}[P_{\sigma}]` in additive exponent notation, is the algebraic
+realization {name}`TauCeti.Toric.Fan.algebraicRealization` of the fan, glued from the charts of
+{name}`TauCeti.Toric.affineToricScheme` in multiplicative exponent notation. The chart comparisons
+{name}`TauCeti.Toric.affineToricSchemeIsoAddMonoidAlgebraSpec` change exponent notation by Mathlib's
+{name}`AddMonoidAlgebra.toMultiplicativeAlgEquiv`; they commute with the face maps, so they glue to
+an isomorphism of toric schemes over $`\operatorname{Spec} \mathbb{C}`. Thus the coefficient-general
+construction specializes to the existing complex one rather than producing a second complex toric
+scheme.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.affineChartDiagramComplexIso`: the isomorphism of chart diagrams.
-* `TauCeti.Toric.Fan.finiteFanSchemeComplexIso`: `X_{Φ,ℂ}` is the algebraic realization of `Φ`.
-* `TauCeti.Toric.Fan.finiteFanSchemeComplexIso_hom_comp_algebraicRealizationStructureMap`: the
-  isomorphism lies over `Spec ℂ`.
+* {forward}`TauCeti.Toric.Fan.affineChartDiagramComplexIso`: the isomorphism of chart diagrams.
+* {forward}`TauCeti.Toric.Fan.finiteFanSchemeComplexIso`: $`X_{\Phi,\mathbb{C}}` is the algebraic
+  realization of $`\Phi`.
+* {forward}`TauCeti.Toric.Fan.finiteFanSchemeComplexIso_hom_comp_algebraicRealizationStructureMap`:
+  the isomorphism lies over $`\operatorname{Spec} \mathbb{C}`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2–1.4.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2–1.4.
 -/
 
 public section
@@ -96,7 +101,7 @@ theorem affineChartDiagramComplexIso_inv_app (σ : Φ.cones) :
       (affineToricSchemeIsoAddMonoidAlgebraSpec Φ.lattice σ).inv.left :=
   (rfl)
 
-/-- The toric scheme of a finite fan over `ℂ` is its algebraic realization. -/
+/-- The toric scheme of a finite fan over $`\mathbb{C}` is its algebraic realization. -/
 noncomputable def finiteFanSchemeComplexIso : Φ.finiteFanScheme ℂ ≅ Φ.algebraicRealization :=
   (Φ.isColimitAffineChartCocone ℂ).coconePointsIsoOfNatIso Φ.isColimitAffineToricCocone
     Φ.affineChartDiagramComplexIso.symm
@@ -124,7 +129,7 @@ theorem affineToricChartι_finiteFanSchemeComplexIso_inv (σ : Φ.cones) :
   rw [affineToricCocone_ι_app] at h
   exact h
 
-/-- The comparison of toric schemes lies over `Spec ℂ`. -/
+/-- The comparison of toric schemes lies over $`\operatorname{Spec} \mathbb{C}`. -/
 @[reassoc (attr := simp)]
 theorem finiteFanSchemeComplexIso_hom_comp_algebraicRealizationStructureMap :
     Φ.finiteFanSchemeComplexIso.hom ≫ Φ.algebraicRealizationStructureMap =

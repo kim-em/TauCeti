@@ -11,24 +11,27 @@ public import TauCeti.Geometry.Toric.Analytic.Character.Basic
 public import TauCeti.Geometry.Toric.Analytic.Cone.Manifold
 public import Mathlib.Geometry.Manifold.LocalDiffeomorph
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Face localizations of affine complex points
 
-A face `τ` of a cone `σ` has the larger dual semigroup, so a complex point of the affine chart of
-`τ` restricts to a complex point of the affine chart of `σ`. This restriction
-`TauCeti.Toric.faceAffinePointMap` is the map on complex points induced by the algebraic face
-restriction `TauCeti.Toric.faceAffineCoordinateRingMap`; it is functorial in face inclusions and
-equivariant for the coordinate-free complex torus.
+A face $`\tau` of a cone $`\sigma` has the larger dual semigroup, so a complex point of the affine
+chart of $`\tau` restricts to a complex point of the affine chart of $`\sigma`. This restriction
+{forward}`TauCeti.Toric.faceAffinePointMap` is the map on complex points induced by the algebraic
+face restriction {name}`TauCeti.Toric.faceAffineCoordinateRingMap`; it is functorial in face
+inclusions and equivariant for the coordinate-free complex torus.
 
-When `σ` is finitely generated and `τ = σ ⊓ ker m` is cut out by a character `m` of the dual
-semigroup of `σ`, the coordinate ring of `τ` is the localization of that of `σ` away from the
-monomial of `m`. On complex points this becomes the analytic statement that the face map is an
-open embedding onto the locus where the monomial of `m` does not vanish: a point of `τ` is
-recovered from its restriction because every character nonnegative on `τ` becomes nonnegative on
-`σ` after adding a multiple of `m`, and the monomial of `m` is invertible on `τ`. The topologies
-are the monomial-embedding topologies of arbitrary finite generating families, so the statement
-involves no choice of coordinates.
+When $`\sigma` is finitely generated and $`\tau = \sigma \sqcap \ker m` is cut out by a character
+$`m` of the dual semigroup of $`\sigma`, the coordinate ring of $`\tau` is the localization of that
+of $`\sigma` away from the monomial of $`m`. On complex points this becomes the analytic statement
+that the face map is an open embedding onto the locus where the monomial of $`m` does not vanish: a
+point of $`\tau` is recovered from its restriction because every character nonnegative on $`\tau`
+becomes nonnegative on $`\sigma` after adding a multiple of $`m`, and the monomial of $`m` is
+invertible on $`\tau`. The topologies are the monomial-embedding topologies of arbitrary finite
+generating families, so the statement involves no choice of coordinates.
 
 Every face of a lattice-rational cone is cut out in this way. Its face-map image is therefore
 described intrinsically, as the locus where every monomial of a character vanishing on the face
@@ -37,47 +40,48 @@ These open embeddings and their overlaps are the topological input for gluing th
 of a fan.
 
 The same recovery formula makes the face map holomorphic in both directions. Give the charts of
-`σ` and of `τ` the complex structures of extending bases. Every monomial of `σ` pulls back to a
-monomial of `τ`, so the face map is holomorphic. Conversely, every monomial of `τ` is a quotient
-of two monomials of `σ` whose denominator does not vanish on the image. Hence a map into the chart
-of `τ` is holomorphic exactly when its composite with the face map is. For a regular cone the face
-map is therefore a holomorphic local diffeomorphism, and with the open embedding property it
-identifies the chart of the face biholomorphically with an open subset of the chart of `σ`.
+$`\sigma` and of $`\tau` the complex structures of extending bases. Every monomial of $`\sigma`
+pulls back to a monomial of $`\tau`, so the face map is holomorphic. Conversely, every monomial of
+$`\tau` is a quotient of two monomials of $`\sigma` whose denominator does not vanish on the image.
+Hence a map into the chart of $`\tau` is holomorphic exactly when its composite with the face map
+is. For a regular cone the face map is therefore a holomorphic local diffeomorphism, and with the
+open embedding property it identifies the chart of the face biholomorphically with an open subset of
+the chart of $`\sigma`.
 
 ## Main declarations
 
-* `TauCeti.Toric.faceAffinePointMap`: restriction of complex points along a face inclusion, with
-  `TauCeti.Toric.faceAffinePointMap_eq_comp` identifying it with the complex points of the
-  algebraic face restriction, and `TauCeti.Toric.faceAffinePointMap_id`,
-  `TauCeti.Toric.faceAffinePointMap_comp` and `TauCeti.Toric.faceAffinePointMap_smul` its
-  functoriality and torus equivariance.
-* `TauCeti.Toric.continuous_faceAffinePointMap`: the face map is continuous.
-* `TauCeti.Toric.faceAffinePointMap_apply_single_ne_zero`: a restricted point does not vanish on
-  the monomial of a character vanishing on the face.
-* `TauCeti.Toric.injective_faceAffinePointMap_of_inf_ker_eq`,
-  `TauCeti.Toric.range_faceAffinePointMap_of_inf_ker_eq` and
-  `TauCeti.Toric.isOpenEmbedding_faceAffinePointMap_of_inf_ker_eq`: for a face cut out by a
-  character `m` of a finitely generated cone, the face map is an open embedding onto the locus
-  where the monomial of `m` does not vanish.
-* `TauCeti.Toric.IsLatticeRational.range_faceAffinePointMap`,
-  `TauCeti.Toric.IsLatticeRational.isOpenEmbedding_faceAffinePointMap` and
-  `TauCeti.Toric.IsLatticeRational.range_faceAffinePointMap_inf`: the same for every face of a
-  lattice-rational cone, with an intrinsic description of the image and its behaviour on
+* {forward}`TauCeti.Toric.faceAffinePointMap`: restriction of complex points along a face inclusion,
+  with {forward}`TauCeti.Toric.faceAffinePointMap_eq_comp` identifying it with the complex points of
+  the algebraic face restriction, and {forward}`TauCeti.Toric.faceAffinePointMap_id`,
+  {forward}`TauCeti.Toric.faceAffinePointMap_comp` and
+  {forward}`TauCeti.Toric.faceAffinePointMap_smul` its functoriality and torus equivariance.
+* {forward}`TauCeti.Toric.continuous_faceAffinePointMap`: the face map is continuous.
+* {forward}`TauCeti.Toric.faceAffinePointMap_apply_single_ne_zero`: a restricted point does not
+  vanish on the monomial of a character vanishing on the face.
+* {forward}`TauCeti.Toric.injective_faceAffinePointMap_of_inf_ker_eq`,
+  {forward}`TauCeti.Toric.range_faceAffinePointMap_of_inf_ker_eq` and
+  {forward}`TauCeti.Toric.isOpenEmbedding_faceAffinePointMap_of_inf_ker_eq`: for a face cut out by a
+  character $`m` of a finitely generated cone, the face map is an open embedding onto the locus
+  where the monomial of $`m` does not vanish.
+* {forward}`TauCeti.Toric.IsLatticeRational.range_faceAffinePointMap`,
+  {forward}`TauCeti.Toric.IsLatticeRational.isOpenEmbedding_faceAffinePointMap` and
+  {forward}`TauCeti.Toric.IsLatticeRational.range_faceAffinePointMap_inf`: the same for every face
+  of a lattice-rational cone, with an intrinsic description of the image and its behaviour on
   intersections of faces.
-* `TauCeti.Toric.contMDiff_faceAffinePointMap`: the face map is holomorphic for the complex
+* {forward}`TauCeti.Toric.contMDiff_faceAffinePointMap`: the face map is holomorphic for the complex
   structures of regular cone coordinates.
-* `TauCeti.Toric.contMDiffOn_faceAffinePointMap_comp_iff_of_inf_ker_eq` and
-  `TauCeti.Toric.IsRegularCone.contMDiffOn_faceAffinePointMap_comp_iff`: a map into the chart of
-  the face is holomorphic exactly when its composite with the face map is.
-* `TauCeti.Toric.IsRegularCone.faceAffinePointPartialDiffeomorph`: the biholomorphism from a
-  face chart onto the open range of its localization map.
-* `TauCeti.Toric.IsRegularCone.isLocalDiffeomorph_faceAffinePointMap`: for a face of a regular
-  cone, the face map is a holomorphic local diffeomorphism.
+* {forward}`TauCeti.Toric.contMDiffOn_faceAffinePointMap_comp_iff_of_inf_ker_eq` and
+  {forward}`TauCeti.Toric.IsRegularCone.contMDiffOn_faceAffinePointMap_comp_iff`: a map into the
+  chart of the face is holomorphic exactly when its composite with the face map is.
+* {forward}`TauCeti.Toric.IsRegularCone.faceAffinePointPartialDiffeomorph`: the biholomorphism from
+  a face chart onto the open range of its localization map.
+* {forward}`TauCeti.Toric.IsRegularCone.isLocalDiffeomorph_faceAffinePointMap`: for a face of a
+  regular cone, the face map is a holomorphic local diffeomorphism.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
 -/
 
 public section
@@ -94,9 +98,9 @@ variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N �
 
 /-! ### The face map on complex points -/
 
-/-- The map on complex points induced by a face inclusion `τ ≼ σ`: the dual semigroup of `σ` is
-contained in that of `τ`, so a complex point of the affine chart of `τ` restricts to a complex
-point of the affine chart of `σ`. -/
+/-- The map on complex points induced by a face inclusion {lean}`τ.IsFaceOf σ`: the dual semigroup
+of {lean}`σ` is contained in that of {lean}`τ`, so a complex point of the affine chart of {lean}`τ`
+restricts to a complex point of the affine chart of {lean}`σ`. -/
 noncomputable def faceAffinePointMap (hi : IsIntegralLattice i) (hτσ : τ.IsFaceOf σ) :
     AffineSemigroupComplexPoint (dualSemigroup hi τ) →
       AffineSemigroupComplexPoint (dualSemigroup hi σ) :=
@@ -162,8 +166,8 @@ theorem continuous_faceAffinePointMap (hi : IsIntegralLattice i) (hτσ : τ.IsF
 /-! ### Nonvanishing and recovery from the restriction -/
 
 /-- A restricted point does not vanish on the monomial of a character of the dual semigroup of
-`σ` that vanishes on the face `τ`: the negative of such a character is nonnegative on `τ`, so its
-monomial is invertible on the chart of `τ`. -/
+{lean}`σ` that vanishes on the face {lean}`τ`: the negative of such a character is nonnegative on
+{lean}`τ`, so its monomial is invertible on the chart of {lean}`τ`. -/
 theorem faceAffinePointMap_apply_single_ne_zero (hi : IsIntegralLattice i) (hτσ : τ.IsFaceOf σ)
     (x : AffineSemigroupComplexPoint (dualSemigroup hi τ)) {m : dualSemigroup hi σ}
     (hm : ∀ v ∈ τ, hi.realCharacter m v = 0) :
@@ -176,10 +180,10 @@ theorem faceAffinePointMap_apply_single_ne_zero (hi : IsIntegralLattice i) (hτ�
   rw [faceAffinePointMap_apply_single, ← apply_single_add, h0, ofAdd_zero,
     ← MonoidAlgebra.one_def, map_one]
 
-/-- A point of the chart of the face `τ` is recovered from its restriction: if `u + n • m` lies in
-the dual semigroup of `σ` for a character `m` vanishing on `τ`, the value on the monomial of `u` is
-the value of the restriction on the monomial of `u + n • m` divided by its `n`-th power on the
-monomial of `m`. -/
+/-- A point of the chart of the face {lean}`τ` is recovered from its restriction: if
+$`u + n \cdot m` lies in the dual semigroup of {lean}`σ` for a character {lean}`m` vanishing on
+{lean}`τ`, the value on the monomial of {lean}`u` is the value of the restriction on the monomial of
+$`u + n \cdot m` divided by its {lean}`n`-th power on the monomial of {lean}`m`. -/
 private theorem apply_single_eq_div (hi : IsIntegralLattice i) (hτσ : τ.IsFaceOf σ)
     (x : AffineSemigroupComplexPoint (dualSemigroup hi τ)) {m : dualSemigroup hi σ}
     (hm : ∀ v ∈ τ, hi.realCharacter m v = 0) (u : dualSemigroup hi τ) {n : ℕ}
@@ -198,16 +202,17 @@ section InfKer
 
 variable (hi : IsIntegralLattice i)
 
-/-- A character `m` of the dual semigroup of `σ` vanishes on the face `σ ⊓ ker m` it cuts out. -/
+/-- A character {lean}`m` of the dual semigroup of {lean}`σ` vanishes on the face
+$`\sigma \sqcap \ker m` it cuts out. -/
 private theorem realCharacter_eq_zero_of_inf_ker_eq {m : dualSemigroup hi σ}
     (hm : σ ⊓ PointedCone.ofSubmodule (LinearMap.ker (hi.realCharacter m)) = τ) :
     ∀ v ∈ τ, hi.realCharacter m v = 0 := by
   subst hm
   exact fun _ hv ↦ hv.2
 
-/-- For a face `τ` cut out by a character `m` of the dual semigroup of a finitely generated cone
-`σ`, a complex point of the chart of `τ` is determined by its restriction to the chart of
-`σ`. -/
+/-- For a face {lean}`τ` cut out by a character {lean}`m` of the dual semigroup of a finitely
+generated cone {lean}`σ`, a complex point of the chart of {lean}`τ` is determined by its restriction
+to the chart of {lean}`σ`. -/
 theorem injective_faceAffinePointMap_of_inf_ker_eq (hσ : σ.FG) (hτσ : τ.IsFaceOf σ)
     (m : dualSemigroup hi σ)
     (hm : σ ⊓ PointedCone.ofSubmodule (LinearMap.ker (hi.realCharacter m)) = τ) :
@@ -219,9 +224,9 @@ theorem injective_faceAffinePointMap_of_inf_ker_eq (hσ : σ.FG) (hτσ : τ.IsF
       (by rw [hm]; exact u.property)
   rw [apply_single_eq_div hi hτσ x hm₀ u hn, apply_single_eq_div hi hτσ y hm₀ u hn, hxy]
 
-/-- For a face `τ` cut out by a character `m` of the dual semigroup of a finitely generated cone
-`σ`, the image of the chart of `τ` in the chart of `σ` is the locus where the monomial of `m`
-does not vanish. -/
+/-- For a face {lean}`τ` cut out by a character {lean}`m` of the dual semigroup of a finitely
+generated cone {lean}`σ`, the image of the chart of {lean}`τ` in the chart of {lean}`σ` is the locus
+where the monomial of {lean}`m` does not vanish. -/
 theorem range_faceAffinePointMap_of_inf_ker_eq (hσ : σ.FG) (hτσ : τ.IsFaceOf σ)
     (m : dualSemigroup hi σ)
     (hm : σ ⊓ PointedCone.ofSubmodule (LinearMap.ker (hi.realCharacter m)) = τ) :
@@ -254,9 +259,9 @@ theorem range_faceAffinePointMap_of_inf_ker_eq (hσ : σ.FG) (hτσ : τ.IsFaceO
       exact Subtype.ext (coe_dualSemigroupMap_id hi _ s)
     rw [faceAffinePointMap_apply_single, AlgHom.coe_mk, ← hy, hφ]
 
-/-- For a face `τ` cut out by a character `m` of the dual semigroup of a finitely generated cone
-`σ`, the face map is an open embedding of the chart of `τ` into the chart of `σ`, for the
-monomial-embedding topologies of arbitrary finite generating families. -/
+/-- For a face {lean}`τ` cut out by a character {lean}`m` of the dual semigroup of a finitely
+generated cone {lean}`σ`, the face map is an open embedding of the chart of {lean}`τ` into the chart
+of {lean}`σ`, for the monomial-embedding topologies of arbitrary finite generating families. -/
 theorem isOpenEmbedding_faceAffinePointMap_of_inf_ker_eq (hσ : σ.FG) (hτσ : τ.IsFaceOf σ)
     (m : dualSemigroup hi σ)
     (hm : σ ⊓ PointedCone.ofSubmodule (LinearMap.ker (hi.realCharacter m)) = τ)
@@ -291,9 +296,9 @@ theorem isOpenEmbedding_faceAffinePointMap_of_inf_ker_eq (hσ : σ.FG) (hτσ : 
 
 end InfKer
 
-/-- For a face `τ` of a finitely generated cone `σ` cut out by a character, the image of the
-chart of `τ` in the chart of `σ` is intrinsically the locus where every monomial of a character
-vanishing on `τ` is nonzero. -/
+/-- For a face {lean}`τ` of a finitely generated cone {lean}`σ` cut out by a character, the image of
+the chart of {lean}`τ` in the chart of {lean}`σ` is intrinsically the locus where every monomial of
+a character vanishing on {lean}`τ` is nonzero. -/
 theorem range_faceAffinePointMap_of_exists_inf_ker_eq (hi : IsIntegralLattice i) (hσ : σ.FG)
     (hτσ : τ.IsFaceOf σ)
     (hτ : ∃ m : dualSemigroup hi σ,
@@ -339,9 +344,9 @@ namespace IsLatticeRational
 
 variable (hi : IsIntegralLattice i)
 
-/-- For a face `τ` of a lattice-rational cone `σ`, the image of its chart in the chart of `σ` is
-the locus where the monomial of every character of the dual semigroup of `σ` vanishing on `τ` is
-nonzero. -/
+/-- For a face {lean}`τ` of a lattice-rational cone {lean}`σ`, the image of its chart in the chart
+of {lean}`σ` is the locus where the monomial of every character of the dual semigroup of {lean}`σ`
+vanishing on {lean}`τ` is nonzero. -/
 theorem range_faceAffinePointMap (hσ : IsLatticeRational i σ) (hτσ : τ.IsFaceOf σ) :
     Set.range (faceAffinePointMap hi hτσ) =
       {x | ∀ m : dualSemigroup hi σ, (∀ v ∈ τ, hi.realCharacter m v = 0) →
@@ -349,9 +354,9 @@ theorem range_faceAffinePointMap (hσ : IsLatticeRational i σ) (hτσ : τ.IsFa
   obtain ⟨m, hm, hmτ⟩ := hσ.exists_mem_dualSemigroup_inf_ker_eq hi hτσ
   exact range_faceAffinePointMap_of_exists_inf_ker_eq hi hσ.fg hτσ ⟨⟨m, hm⟩, hmτ⟩
 
-/-- For a face `τ` of a lattice-rational cone `σ`, the face map is an open embedding of the chart
-of `τ` into the chart of `σ`, for the monomial-embedding topologies of arbitrary finite generating
-families. -/
+/-- For a face {lean}`τ` of a lattice-rational cone {lean}`σ`, the face map is an open embedding of
+the chart of {lean}`τ` into the chart of {lean}`σ`, for the monomial-embedding topologies of
+arbitrary finite generating families. -/
 theorem isOpenEmbedding_faceAffinePointMap (hσ : IsLatticeRational i σ) (hτσ : τ.IsFaceOf σ)
     (g : AddGeneratingFamily (dualSemigroup hi σ) r)
     (h : AddGeneratingFamily (dualSemigroup hi τ) r') :
@@ -360,8 +365,9 @@ theorem isOpenEmbedding_faceAffinePointMap (hσ : IsLatticeRational i σ) (hτσ
   obtain ⟨m, hm, hmτ⟩ := hσ.exists_mem_dualSemigroup_inf_ker_eq hi hτσ
   exact isOpenEmbedding_faceAffinePointMap_of_inf_ker_eq hi hσ.fg hτσ ⟨m, hm⟩ hmτ g h
 
-/-- For two faces `τ` and `υ` of a lattice-rational cone `σ`, the image of the chart of `τ ⊓ υ`
-in the chart of `σ` is the intersection of the images of the charts of `τ` and of `υ`. -/
+/-- For two faces {lean}`τ` and {lean}`υ` of a lattice-rational cone {lean}`σ`, the image of the
+chart of $`\tau \sqcap \upsilon` in the chart of {lean}`σ` is the intersection of the images of the
+charts of {lean}`τ` and of {lean}`υ`. -/
 theorem range_faceAffinePointMap_inf (hσ : IsLatticeRational i σ) (hτσ : τ.IsFaceOf σ)
     (hυσ : υ.IsFaceOf σ) :
     Set.range (faceAffinePointMap hi (hτσ.inf_left hυσ)) =
@@ -396,9 +402,9 @@ theorem contMDiff_faceAffinePointMap (hτσ : τ.IsFaceOf σ) (hσ : IsToricCone
   exact AffineSemigroupComplexPoint.contMDiff_comap hi (hσ.of_isFaceOf hτσ) hB' κ' hi hσ hB κ h g
     _ n
 
-/-- For a face `τ` cut out by a character `m` of the dual semigroup of `σ`, a map into the chart of
-`τ` is holomorphic on a set exactly when its composite with the face map into the chart of `σ`
-is. -/
+/-- For a face {lean}`τ` cut out by a character {lean}`m` of the dual semigroup of {lean}`σ`, a map
+into the chart of {lean}`τ` is holomorphic on a set exactly when its composite with the face map
+into the chart of {lean}`σ` is. -/
 theorem contMDiffOn_faceAffinePointMap_comp_iff_of_inf_ker_eq (hτσ : τ.IsFaceOf σ)
     (hσ : IsToricCone i σ) (hB : ∀ ρ, IsPrimitiveGenerator i ρ (B (Sum.inl ρ)))
     (κ : ToricRay σ ≃ Fin k) (g : AddGeneratingFamily (dualSemigroup hi σ) r)
@@ -435,8 +441,8 @@ theorem contMDiffOn_faceAffinePointMap_comp_iff_of_inf_ker_eq (hτσ : τ.IsFace
 
 namespace IsRegularCone
 
-/-- For a face `τ` of a regular cone `σ`, a map into the chart of `τ` is holomorphic on a set
-exactly when its composite with the face map into the chart of `σ` is. -/
+/-- For a face {lean}`τ` of a regular cone {lean}`σ`, a map into the chart of {lean}`τ` is
+holomorphic on a set exactly when its composite with the face map into the chart of {lean}`σ` is. -/
 theorem contMDiffOn_faceAffinePointMap_comp_iff (hσ : IsRegularCone i σ) (hτσ : τ.IsFaceOf σ)
     (hB : ∀ ρ, IsPrimitiveGenerator i ρ (B (Sum.inl ρ))) (κ : ToricRay σ ≃ Fin k)
     (g : AddGeneratingFamily (dualSemigroup hi σ) r)
@@ -455,8 +461,8 @@ theorem contMDiffOn_faceAffinePointMap_comp_iff (hσ : IsRegularCone i σ) (hτ�
   exact contMDiffOn_faceAffinePointMap_comp_iff_of_inf_ker_eq hi hτσ hσ.toIsToricCone hB κ g
     hB' κ' h ⟨m, hm⟩ hmτ
 
-/-- The face localization as a biholomorphism from the affine chart of `τ` onto its open image
-in the affine chart of `σ`. -/
+/-- The face localization as a biholomorphism from the affine chart of {lean}`τ` onto its open image
+in the affine chart of {lean}`σ`. -/
 noncomputable def faceAffinePointPartialDiffeomorph (hσ : IsRegularCone i σ)
     (hτσ : τ.IsFaceOf σ)
     (hB : ∀ ρ, IsPrimitiveGenerator i ρ (B (Sum.inl ρ))) (κ : ToricRay σ ≃ Fin k)

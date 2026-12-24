@@ -11,15 +11,19 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.Naturality
 public import TauCeti.Geometry.Toric.Analytic.Fan.Comparison.TorusAction
 public import TauCeti.Geometry.Toric.Analytic.Fan.Product.Manifold
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products and the algebraic–analytic toric comparison
 
-The scheme of a product fan is the fibre product of the factor schemes over `Spec ℂ`, with the
-toric maps of the two fan projections as its projections. Hence a complex point of the
-product-fan scheme, a morphism from `Spec ℂ` over `Spec ℂ`, is the same as a pair of complex
-points of the factor schemes. This holds for all finite fans and is natural for products of fan
-morphisms. Under it, the character function of a character of the product lattice is the product
+The scheme of a product fan is the fibre product of the factor schemes over
+$`\operatorname{Spec} \mathbb{C}`, with the toric maps of the two fan projections as its
+projections. Hence a complex point of the product-fan scheme, a morphism from
+$`\operatorname{Spec} \mathbb{C}` over $`\operatorname{Spec} \mathbb{C}`, is the same as a pair of
+complex points of the factor schemes. This holds for all finite fans and is natural for products of
+fan morphisms. Under it, the character function of a character of the product lattice is the product
 of the character functions of its restrictions to the two lattice factors.
 
 For regular fans, the algebraic–analytic comparison carries this identification to the
@@ -30,23 +34,23 @@ analytic realizations.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.algebraicComplexPointProdEquiv`: complex points of the product-fan scheme
-  are pairs of complex points of the factor schemes.
-* `TauCeti.Toric.Fan.algebraicComplexPointProdEquiv_naturality`: compatibility with products of
-  fan morphisms.
-* `TauCeti.Toric.Fan.AlgebraicComplexPoint.character_prod`: the character function of a
+* {forward}`TauCeti.Toric.Fan.algebraicComplexPointProdEquiv`: complex points of the product-fan
+  scheme are pairs of complex points of the factor schemes.
+* {forward}`TauCeti.Toric.Fan.algebraicComplexPointProdEquiv_naturality`: compatibility with
+  products of fan morphisms.
+* {forward}`TauCeti.Toric.Fan.AlgebraicComplexPoint.character_prod`: the character function of a
   character of the product lattice is the product of the character functions of its two
   restrictions.
-* `TauCeti.Toric.Fan.analyticProdHomeomorph_algebraicAnalyticEquiv`: the algebraic–analytic
+* {forward}`TauCeti.Toric.Fan.analyticProdHomeomorph_algebraicAnalyticEquiv`: the algebraic–analytic
   comparison commutes with the product identifications.
-* `TauCeti.Toric.Fan.algebraicComplexPointProdHomeomorph` and
-  `TauCeti.Toric.Fan.algebraicComplexPointProdDiffeomorph`: for regular fans, the product
+* {forward}`TauCeti.Toric.Fan.algebraicComplexPointProdHomeomorph` and
+  {forward}`TauCeti.Toric.Fan.algebraicComplexPointProdDiffeomorph`: for regular fans, the product
   identification of complex points is a homeomorphism and a biholomorphism.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1 and 3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1 and 3.3.
 -/
 
 public section
@@ -60,9 +64,10 @@ variable {N N' V V' : Type} [AddCommGroup N] [AddCommGroup N'] [AddCommGroup V]
   [AddCommGroup V'] [Module ℝ V] [Module ℝ V'] {i : N →+ V} {i' : N' →+ V'}
   (Φ : Fan i) (Ψ : Fan i')
 
-/-- The complex points of the scheme of a product fan are the pairs of complex points of the
-factor schemes: a point is sent to its images under the toric maps of the two fan projections.
-This is the universal property of the scheme of `Φ.prod Ψ` as a fibre product over `Spec ℂ`. -/
+/-- The complex points of the scheme of a product fan are the pairs of complex points of the factor
+schemes: a point is sent to its images under the toric maps of the two fan projections. This is the
+universal property of the scheme of {lean}`Φ.prod Ψ` as a fibre product over
+$`\operatorname{Spec} \mathbb{C}`. -/
 noncomputable def algebraicComplexPointProdEquiv :
     (Φ.prod Ψ).AlgebraicComplexPoint ≃ Φ.AlgebraicComplexPoint × Ψ.AlgebraicComplexPoint :=
   (Φ.isPullback_fst_snd_algebraicMap Ψ).homIsOverEquiv (Spec (.of ℂ))
@@ -164,8 +169,8 @@ theorem character_prod (p : (Φ.prod Ψ).AlgebraicComplexPoint) :
   exact (AddMonoidHom.coprod_unique m).symm
 
 /-- The character function of a character of the product lattice, at the complex point with
-coordinates `q`, is the product of the character functions of its two restrictions at the two
-coordinates of `q`. -/
+coordinates {lean}`q`, is the product of the character functions of its two restrictions at the two
+coordinates of {lean}`q`. -/
 theorem character_algebraicComplexPointProdEquiv_symm
     (q : Φ.AlgebraicComplexPoint × Ψ.AlgebraicComplexPoint) :
     character (Φ.prod Ψ) m (Φ.mem_dualSemigroup_prod_of_comp_inl_of_comp_inr Ψ h₁ h₂)

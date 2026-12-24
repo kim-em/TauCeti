@@ -14,57 +14,66 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Restr
 public import TauCeti.Geometry.Toric.Delzant.Quotient.Hamiltonian
 public import TauCeti.Geometry.Toric.Delzant.Stabilizer
 import Mathlib.LinearAlgebra.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residual torus of a Delzant quotient
 
-Let `i : N →+ V` be an integral lattice and `(u, c)` the facet presentation of a Delzant polytope
-`Δ`, with Delzant quotient `M_Δ = Z / N_Δ` (`TauCeti.Toric.DelzantQuotient i u c`), symplectic form
-`ω_Δ` (`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`) and reduced moment map
-`μ_Δ : M_Δ → V*` (`TauCeti.Toric.DelzantQuotient.reducedMomentMap`). The torus `(ℝ / 2πℤ)^ι` acts
-on `M_Δ` through the surjective homomorphism
+Let $`i`, an additive group homomorphism from $`N` to $`V`, be an integral lattice and $`(u, c)` the
+facet presentation of a Delzant polytope $`\Delta`, with Delzant quotient
+$`M_{\Delta} = Z / N_{\Delta}` ({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u` and $`c`),
+symplectic form $`\omega_{\Delta}` ({name}`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`)
+and reduced moment map $`\mu_{\Delta} : M_{\Delta} \to V^*`
+({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap`). The torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acts on $`M_{\Delta}` through the surjective homomorphism
 
-`π : (ℝ / 2πℤ)^ι → T = V / 2π i(N)`, `[t] ↦ [Σ_j t_j i(u_j)]`
+$`\pi : (\mathbb{R} / 2\pi\mathbb{Z})^{\iota} \to T = V / 2\pi i(N)`,
+$`[t] \mapsto [\Sigma_j t_j i(u_j)]`
 
-(`TauCeti.Toric.facetTorusHom`), whose kernel is the kernel torus `N_Δ`. This file makes the
-*residual torus* `T` itself act on `M_Δ`, and shows that `M_Δ` is a Hamiltonian `T`-manifold with
-moment map `μ_Δ`. Unlike `(ℝ / 2πℤ)^ι`, the torus `T` acts effectively and has dimension
-`dim V`, half the dimension of `M_Δ` (`TauCeti.Toric.IsDelzant.finrank_delzantQuotientModelSpace`),
-and its period lattice is the given lattice `i(N)`. These are the hypotheses under which the
-general theory of symplectic toric manifolds applies to `M_Δ`.
+({name}`TauCeti.Toric.facetTorusHom`), whose kernel is the kernel torus $`N_{\Delta}`. This file
+makes the _residual torus_ $`T` itself act on $`M_{\Delta}`, and shows that $`M_{\Delta}` is a
+Hamiltonian $`T`-manifold with moment map $`\mu_{\Delta}`. Unlike
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`, the torus $`T` acts effectively and has dimension
+$`\dim V`, half the dimension of $`M_{\Delta}`
+({name}`TauCeti.Toric.IsDelzant.finrank_delzantQuotientModelSpace`), and its period lattice is the
+given lattice $`i(N)`. These are the hypotheses under which the general theory of symplectic toric
+manifolds applies to $`M_{\Delta}`.
 
-* **The torus.** The lattice `2π i(N)` is discrete
-  (`TauCeti.Toric.IsIntegralLattice.discreteTopology_range_smul`), so `T` is a Lie group
-  modelled on `V`, with Lie algebra `V` and exponential the projection `V → T`
-  (`AddSubgroup.mulInvariantExp_quotient`).
-  So `exp (2π ξ) = 1` exactly when `ξ ∈ i(N)`
-  (`TauCeti.Toric.IsIntegralLattice.mulInvariantExp_smul_eq_one_iff`): the period lattice of `T`
-  is `i(N)`, normalized as in the moment polytope theorem
-  (`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`).
-* **The action.** The class `π(θ)` acts as `θ` does
-  (`TauCeti.Toric.DelzantQuotient.residualTorusAddAction`,
-  `TauCeti.Toric.DelzantQuotient.facetTorusHom_vadd`). The action is effective
-  (`TauCeti.Toric.IsDelzant.faithfulVAdd_residualTorus`) and smooth
-  (`TauCeti.Toric.IsDelzant.contMDiffVAdd_residualTorus`): `[v] ∈ T` acts as the angles `[r v]`
-  for a linear right inverse `r` of `β_ℝ : ℝ^ι → V`, `t ↦ Σ_j t_j i(u_j)`.
-* **The moment map.** The derivative of `π` is `β_ℝ` at every point
-  (`TauCeti.Toric.hasMFDerivAt_facetTorusHom`), and `β_ℝ^* μ_Δ` is the moment map of the action of
-  `(ℝ / 2πℤ)^ι` (`TauCeti.Toric.IsDelzant.hamiltonianTorusData_delzantQuotientSymplecticForm`). So
-  `μ_Δ` itself is an invariant moment map of the action of `T` by symplectomorphisms
-  (`TauCeti.Toric.IsDelzant.hamiltonianTorusData_residualTorus`); its image is `Δ`
-  (`TauCeti.Toric.DelzantQuotient.range_reducedMomentMap`).
-* **Stabilizers.** The stabilizer of `q ∈ M_Δ` in `T` is the face subtorus of the facets active at
-  `μ_Δ(q)`, the image in `T` of the span of their normals
-  (`TauCeti.Toric.DelzantQuotient.stabilizer_eq_faceSubtorus`). So, for nonzero normals, `T` acts
-  freely exactly over the points of `Δ` on no facet
-  (`TauCeti.Toric.DelzantQuotient.stabilizer_eq_bot_iff`), and it fixes exactly the points over
-  the vertices of `Δ` (`TauCeti.Toric.DelzantQuotient.stabilizer_eq_top_iff`).
+* *The torus.* The lattice $`2\pi i(N)` is discrete
+  ({name}`TauCeti.Toric.IsIntegralLattice.discreteTopology_range_smul`), so $`T` is a Lie group
+  modelled on $`V`, with Lie algebra $`V` and exponential the projection $`V \to T`
+  ({name}`AddSubgroup.mulInvariantExp_quotient`). So $`\exp(2\pi \xi) = 1` exactly when
+  $`\xi \in i(N)` ({forward}`TauCeti.Toric.IsIntegralLattice.mulInvariantExp_smul_eq_one_iff`): the
+  period lattice of $`T` is $`i(N)`, normalized as in the moment polytope theorem
+  ({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Delzant")}`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`).
+* *The action.* The class $`\pi(\theta)` acts as $`\theta` does
+  ({forward}`TauCeti.Toric.DelzantQuotient.residualTorusAddAction`,
+  {forward}`TauCeti.Toric.DelzantQuotient.facetTorusHom_vadd`). The action is effective
+  ({forward}`TauCeti.Toric.IsDelzant.faithfulVAdd_residualTorus`) and smooth
+  ({forward}`TauCeti.Toric.IsDelzant.contMDiffVAdd_residualTorus`): $`[v] \in T` acts as the angles
+  $`[r(v)]` for a linear right inverse $`r` of $`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`,
+  $`t \mapsto \Sigma_j t_j i(u_j)`.
+* *The moment map.* The derivative of $`\pi` is $`\beta_{\mathbb{R}}` at every point
+  ({forward}`TauCeti.Toric.hasMFDerivAt_facetTorusHom`), and $`\beta_{\mathbb{R}}^* \mu_{\Delta}` is
+  the moment map of the action of $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}`
+  ({name}`TauCeti.Toric.IsDelzant.hamiltonianTorusData_delzantQuotientSymplecticForm`). So
+  $`\mu_{\Delta}` itself is an invariant moment map of the action of $`T` by symplectomorphisms
+  ({forward}`TauCeti.Toric.IsDelzant.hamiltonianTorusData_residualTorus`); its image is $`\Delta`
+  ({name}`TauCeti.Toric.DelzantQuotient.range_reducedMomentMap`).
+* *Stabilizers.* The stabilizer of $`q \in M_{\Delta}` in $`T` is the face subtorus of the facets
+  active at $`\mu_{\Delta}(q)`, the image in $`T` of the span of their normals
+  ({forward}`TauCeti.Toric.DelzantQuotient.stabilizer_eq_faceSubtorus`). So, for nonzero normals,
+  $`T` acts freely exactly over the points of $`\Delta` on no facet
+  ({forward}`TauCeti.Toric.DelzantQuotient.stabilizer_eq_bot_iff`), and it fixes exactly the points
+  over the vertices of $`\Delta` ({forward}`TauCeti.Toric.DelzantQuotient.stabilizer_eq_top_iff`).
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 29.
 -/
 
@@ -86,11 +95,12 @@ variable {ι N V : Type*} [Fintype ι] [AddCommGroup N] [NormedAddCommGroup V] [
 
 /-! ### The period lattice -/
 
-/-- **The period lattice of the torus `V / p i(N)` is `i(N)`.** For `p ≠ 0`, the Lie group
-`V / p i(N)` has Lie algebra `V` and exponential the projection
-(`AddSubgroup.mulInvariantExp_quotient`), so `exp (p ξ) = 1` exactly when `ξ ∈ i(N)`. For `p = 2π`
-this is the normalization of the period lattice in the moment polytope theorem
-(`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`). -/
+/-- *The period lattice of the torus $`V / p\, i(N)` is $`i(N)`.* For $`p \ne 0`, the Lie group
+$`V / p\, i(N)` has Lie algebra {lean}`V` and exponential the projection
+({name}`AddSubgroup.mulInvariantExp_quotient`), so $`\exp(p(\xi)) = 1` exactly when $`\xi \in i(N)`.
+For $`p = 2\pi` this is the normalization of the period lattice in the moment polytope theorem
+({name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.MomentMap.Delzant")}`TauCeti.SmoothTwoForm.IsMomentMap.existsUnique_isDelzant_facetPolyhedron_eq_convexHull_range`).
+-/
 theorem IsIntegralLattice.mulInvariantExp_smul_eq_one_iff [FiniteDimensional ℝ V]
     (hi : IsIntegralLattice i) {p : ℝ} (hp : p ≠ 0) (ξ : V) :
     haveI := hi.discreteTopology_range_smul p
@@ -105,8 +115,9 @@ theorem IsIntegralLattice.mulInvariantExp_smul_eq_one_iff [FiniteDimensional ℝ
 
 section Derivative
 
-/-- On the real covers, the torus homomorphism `(ℝ / pℤ)^ι → V / p i(N)` is the projection of the
-linear map `β_ℝ : ℝ^ι → V`. -/
+/-- On the real covers, the torus homomorphism
+$`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` is the projection of the linear map
+$`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`. -/
 private theorem facetTorusHom_comp_coe_pi (p : ℝ) :
     facetTorusHom i u p ∘ (fun t : ι → ℝ ↦ fun j ↦ (t j : AddCircle p)) =
       (QuotientAddGroup.mk : V → V ⧸ (p • i).range) ∘
@@ -115,8 +126,8 @@ private theorem facetTorusHom_comp_coe_pi (p : ℝ) :
 
 variable {p : ℝ} [Fact (0 < p)]
 
-/-- **The torus homomorphism is smooth.** For a discrete rescaled lattice `p i(N)`, the
-homomorphism `(ℝ / pℤ)^ι → V / p i(N)` is smooth. -/
+/-- *The torus homomorphism is smooth.* For a discrete rescaled lattice $`p\, i(N)`, the
+homomorphism $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` is smooth. -/
 theorem contMDiff_facetTorusHom [DiscreteTopology (p • i).range] :
     ContMDiff (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) 𝓘(ℝ, V) ∞ (facetTorusHom i u p) := by
   -- On the real covers the homomorphism is the projection of the linear map `β_ℝ`, and the
@@ -127,9 +138,10 @@ theorem contMDiff_facetTorusHom [DiscreteTopology (p • i).range] :
   exact (AddSubgroup.isLocalDiffeomorph_quotientMk (I := 𝓘(ℝ, V)) (n := ∞)
     (p • i).range).contMDiff.comp (LinearMap.toContinuousLinearMap _).contMDiff
 
-/-- **The derivative of the torus homomorphism.** For a discrete rescaled lattice `p i(N)`, the
-homomorphism `(ℝ / pℤ)^ι → V / p i(N)` has derivative `β_ℝ : ℝ^ι → V`, `t ↦ Σ_j t_j i(u_j)`, at
-every point. -/
+/-- *The derivative of the torus homomorphism.* For a discrete rescaled lattice $`p\, i(N)`, the
+homomorphism $`(\mathbb{R} / p\mathbb{Z})^{\iota} \to V / p\, i(N)` has derivative
+$`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`, $`t \mapsto \Sigma_j t_j i(u_j)`, at every point.
+-/
 theorem hasMFDerivAt_facetTorusHom [DiscreteTopology (p • i).range] (θ : ι → AddCircle p) :
     HasMFDerivAt (ModelWithCorners.pi fun _ : ι ↦ 𝓘(ℝ)) 𝓘(ℝ, V) (facetTorusHom i u p) θ
       (LinearMap.toContinuousLinearMap (Fintype.linearCombination ℝ fun j ↦ i (u j))) := by
@@ -158,16 +170,16 @@ namespace DelzantQuotient
 
 variable (hπ : Function.Surjective (facetTorusHom i u (2 * π)))
 
-/-- **The residual torus `V / 2π i(N)` acts on the Delzant quotient.** When the homomorphism
-`(ℝ / 2πℤ)^ι → V / 2π i(N)` is surjective, as for a Delzant polytope, it identifies the quotient of
-`(ℝ / 2πℤ)^ι` by the kernel torus with `V / 2π i(N)`, and the action of the former on `M_Δ`
-becomes an action of the latter. -/
+/-- *The residual torus $`V / 2\pi i(N)` acts on the Delzant quotient.* When the homomorphism
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota} \to V / 2\pi i(N)` is surjective, as for a Delzant polytope,
+it identifies the quotient of $`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` by the kernel torus with
+$`V / 2\pi i(N)`, and the action of the former on $`M_{\Delta}` becomes an action of the latter. -/
 @[instance_reducible]
 def residualTorusAddAction : AddAction (V ⧸ ((2 * π) • i).range) (DelzantQuotient i u c) :=
   AddAction.compHom _ (QuotientAddGroup.quotientKerEquivOfSurjective _ hπ).symm.toAddMonoidHom
 
-/-- The image `π(θ)` of an angle `θ ∈ (ℝ / 2πℤ)^ι` in the residual torus acts on the Delzant
-quotient as `θ` does. -/
+/-- The image $`\pi(\theta)` of an angle $`\theta \in (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` in the
+residual torus acts on the Delzant quotient as {lean}`θ` does. -/
 theorem facetTorusHom_vadd (θ : ι → AddCircle (2 * π)) (q : DelzantQuotient i u c) :
     letI := residualTorusAddAction (c := c) hπ
     facetTorusHom i u (2 * π) θ +ᵥ q = θ +ᵥ q := by
@@ -181,9 +193,9 @@ theorem facetTorusHom_vadd (θ : ι → AddCircle (2 * π)) (q : DelzantQuotient
 
 variable [FiniteDimensional ℝ V]
 
-/-- **Stabilizers of the residual torus are face subtori.** An element of `V / 2π i(N)` fixes a
-point `q` of the Delzant quotient exactly when it lies in the face subtorus of the facets active at
-`μ_Δ(q)`, the image of the real span of their normals. -/
+/-- *Stabilizers of the residual torus are face subtori.* An element of $`V / 2\pi i(N)` fixes a
+point {lean}`q` of the Delzant quotient exactly when it lies in the face subtorus of the facets
+active at $`\mu_{\Delta}(q)`, the image of the real span of their normals. -/
 theorem vadd_eq_self_iff_mem_faceSubtorus
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
     {t : V ⧸ ((2 * π) • i).range} {q : DelzantQuotient i u c} :
@@ -206,7 +218,7 @@ theorem vadd_eq_self_iff_mem_faceSubtorus
   · rintro ⟨s, hs, h⟩
     exact ⟨_, hs, by rw [torusRotation_coe, h]⟩
 
-/-- **The stabilizer of a point of the Delzant quotient** under the residual torus is the face
+/-- *The stabilizer of a point of the Delzant quotient* under the residual torus is the face
 subtorus of the facets active at its image under the reduced moment map. -/
 theorem stabilizer_eq_faceSubtorus
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
@@ -216,9 +228,9 @@ theorem stabilizer_eq_faceSubtorus
       faceSubtorus i u (2 * π) (activeSet (facetPairing i u) c (reducedMomentMap hβ q)) :=
   AddSubgroup.ext fun _ ↦ vadd_eq_self_iff_mem_faceSubtorus hπ hβ
 
-/-- **The residual torus acts freely exactly over the points of `Δ` on no facet.** For an integral
-lattice and nonzero normals, the stabilizer of `q` in `V / 2π i(N)` is trivial exactly when no
-facet is active at `μ_Δ(q)`. -/
+/-- *The residual torus acts freely exactly over the points of $`\Delta` on no facet.* For an
+integral lattice and nonzero normals, the stabilizer of {lean}`q` in $`V / 2\pi i(N)` is trivial
+exactly when no facet is active at $`\mu_{\Delta}(q)`. -/
 theorem stabilizer_eq_bot_iff (hi : IsIntegralLattice i) (hu₀ : ∀ j, u j ≠ 0)
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
     (q : DelzantQuotient i u c) :
@@ -230,8 +242,9 @@ theorem stabilizer_eq_bot_iff (hi : IsIntegralLattice i) (hu₀ : ∀ j, u j ≠
   rw [stabilizer_eq_faceSubtorus hπ hβ, faceSubtorus_eq_bot_iff, eq_empty_iff_forall_notMem]
   exact forall₂_congr fun j _ ↦ by simpa using hu₀ j ∘ (map_eq_zero_iff i hi.injective).1
 
-/-- **The residual torus fixes exactly the points over the vertices of `Δ`.** For an integral
-lattice, the whole of `V / 2π i(N)` fixes `q` exactly when `μ_Δ(q)` is a vertex of `Δ`. -/
+/-- *The residual torus fixes exactly the points over the vertices of $`\Delta`.* For an integral
+lattice, the whole of $`V / 2\pi i(N)` fixes {lean}`q` exactly when $`\mu_{\Delta}(q)` is a vertex
+of $`\Delta`. -/
 theorem stabilizer_eq_top_iff (hi : IsIntegralLattice i)
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j)))
     (q : DelzantQuotient i u c) :
@@ -251,8 +264,8 @@ namespace IsDelzant
 variable [FiniteDimensional ℝ V] (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
 include hΔ hi
 
-/-- **The residual torus acts effectively on the Delzant quotient.** An element of `V / 2π i(N)`
-fixing every point of `M_Δ` is zero. -/
+/-- *The residual torus acts effectively on the Delzant quotient.* An element of $`V / 2\pi i(N)`
+fixing every point of $`M_{\Delta}` is zero. -/
 theorem faithfulVAdd_residualTorus :
     letI := DelzantQuotient.residualTorusAddAction (c := c) (hΔ.surjective_facetTorusHom hi (2 * π))
     FaithfulVAdd (V ⧸ ((2 * π) • i).range) (DelzantQuotient i u c) := by
@@ -271,8 +284,9 @@ theorem faithfulVAdd_residualTorus :
   simpa only [QuotientAddGroup.kerLift_mk] using
     congrArg (QuotientAddGroup.kerLift _) (eq_of_vadd_eq_vadd h')
 
-/-- **The residual torus acts smoothly on the Delzant quotient**, for the Lie group structure of
-`V / 2π i(N)` modelled on `V` and the atlas `TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`.
+/-- *The residual torus acts smoothly on the Delzant quotient*, for the Lie group structure of
+$`V / 2\pi i(N)` modelled on {lean}`V` and the atlas
+{name}`TauCeti.Toric.IsDelzant.delzantQuotientChartedSpace`.
 -/
 theorem contMDiffVAdd_residualTorus :
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -312,9 +326,10 @@ theorem contMDiffVAdd_residualTorus :
   exact contMDiff_vadd.comp ((((AddCircle.contMDiff_coe_pi (fun _ : ι ↦ 2 * π) ∞).comp
     (LinearMap.toContinuousLinearMap r).contMDiff)).prodMap contMDiff_id)
 
-/-- **The Delzant quotient is a Hamiltonian manifold for its residual torus.** The torus
-`T = V / 2π i(N)`, whose Lie algebra is `V`, acts smoothly on `(M_Δ, ω_Δ)` by symplectomorphisms,
-with invariant moment map the reduced moment map `μ_Δ : M_Δ → V*` itself. -/
+/-- *The Delzant quotient is a Hamiltonian manifold for its residual torus.* The torus
+$`T = V / 2\pi i(N)`, whose Lie algebra is {lean}`V`, acts smoothly on
+$`(M_{\Delta}, \omega_{\Delta})` by symplectomorphisms, with invariant moment map the reduced moment
+map $`\mu_{\Delta} : M_{\Delta} \to V^*` itself. -/
 theorem hamiltonianTorusData_residualTorus
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j))) :
     letI := hΔ.delzantQuotientChartedSpace hi

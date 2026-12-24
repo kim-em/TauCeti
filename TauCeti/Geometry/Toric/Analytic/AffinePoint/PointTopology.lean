@@ -7,24 +7,29 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.AffinePoint.Basic
 public import TauCeti.Topology.Algebra.PointTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The monomial-embedding topology is the evaluation topology
 
-The complex points `ℂ[S] →ₐ[ℂ] ℂ` of an affine semigroup `S` carry two topologies: the
-monomial-embedding topology `TauCeti.Toric.affinePointTopology`, induced by evaluation on a
-finite generating family of `S`, and the evaluation topology `TauCeti.PointTopology.topology`,
-in which every evaluation `x ↦ x a` is continuous. This file shows that they agree: every
-element of the semigroup algebra is a finite combination of monomials.
+The complex points $`\mathbb{C}[S] \to \mathbb{C}` (the $`\mathbb{C}`-algebra homomorphisms from
+$`\mathbb{C}[S]` to $`\mathbb{C}`) of an affine semigroup $`S` carry two topologies: the
+monomial-embedding topology {name}`TauCeti.Toric.affinePointTopology`, induced by evaluation on a
+finite generating family of $`S`, and the evaluation topology
+{name}`TauCeti.PointTopology.topology`, in which every evaluation $`x \mapsto x a` is continuous.
+This file shows that they agree: every element of the semigroup algebra is a finite combination of
+monomials.
 
 ## Main declarations
 
-* `TauCeti.Toric.affinePointTopology_eq_pointTopology`: on the complex points of an affine
+* {forward}`TauCeti.Toric.affinePointTopology_eq_pointTopology`: on the complex points of an affine
   semigroup, the monomial-embedding topology is the evaluation topology.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
 -/
 
 public section
@@ -35,9 +40,9 @@ namespace TauCeti.Toric
 
 variable {S : Type*} [AddCommMonoid S] {r : ℕ}
 
-/-- On the complex points of an affine semigroup, the topology induced by evaluation on a
-finite generating family is the evaluation topology of `TauCeti.PointTopology`, in which every
-evaluation `x ↦ x a` is continuous. -/
+/-- On the complex points of an affine semigroup, the topology induced by evaluation on a finite
+generating family is the evaluation topology of {name}`TauCeti.PointTopology.topology`, in which
+every evaluation $`x \mapsto x a` is continuous. -/
 theorem affinePointTopology_eq_pointTopology (g : AddGeneratingFamily S r) :
     affinePointTopology g = PointTopology.topology := by
   refine le_antisymm ?_ ?_

@@ -15,59 +15,68 @@ import TauCeti.Geometry.Symplectic.Complex.JointEigenvector
 import TauCeti.Geometry.Symplectic.Complex.Module.Hom
 import TauCeti.LinearAlgebra.Eigenspace.JointEigenvector.Basic
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weight decompositions of symplectic representations of compact abelian groups
 
-Let `π` be a continuous linear action of a compact commutative group `G` on a finite-dimensional
-real space `E` preserving a symplectic form `ω`. This file proves that `π` splits into rotations of
-complex lines: there are a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` of `(E, ω)` and continuous
-characters `χ₁, …, χₙ : G → S¹` such that, writing `χₖ(g) = a + b i`,
+Let $`\pi` be a continuous linear action of a compact commutative group $`G` on a finite-dimensional
+real space $`E` preserving a symplectic form $`\omega`. This file proves that $`\pi` splits into
+rotations of complex lines: there are a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` of
+$`(E, \omega)` and continuous characters $`\chi_1, \ldots, \chi_n : G \to S^1` such that, writing
+$`\chi_k(g) = a + b i`,
 
-`π g qₖ = a qₖ + b pₖ`,  `π g pₖ = -b qₖ + a pₖ`
+$`\pi g q_k = a q_k + b p_k`,  $`\pi g p_k = -b q_k + a p_k`
 
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`). In the complex coordinates
-`zₖ = qₖ + i pₖ` dual to this basis, `ω = Σ dqₖ ∧ dpₖ` and `g` acts by `zₖ ↦ χₖ(g) zₖ`. This is
-the weight decomposition of the isotropy representation of a compact torus at a fixed point of a
-symplectic action, the linear input of the local model `TauCeti.weightRotation` near such a point.
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`). In the complex
+coordinates $`z_k = q_k + i p_k` dual to this basis, $`\omega = \Sigma dq_k \land dp_k` and $`g`
+acts by $`z_k \mapsto \chi_k(g) z_k`. This is the weight decomposition of the isotropy
+representation of a compact torus at a fixed point of a symplectic action, the linear input of the
+local model
+{name (scope := "TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.Basic")}`TauCeti.weightRotation`
+near such a point.
 
 The underlying algebraic statement is available separately
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_pairwise_commute`). Its
-hypotheses are a complex structure `J` compatible with `ω` and an arbitrary pairwise commuting
-family `f` of `J`-complex-linear maps preserving `ω`, with no group, topology or norm. It yields a
-Darboux basis with `pₖ = J qₖ` in which each `fᵢ` rotates every line `span(qₖ, J qₖ)` by a
-complex number of modulus one. The same splitting works for any commuting family of
-`J`-complex-linear maps preserving the symplectic complements of their joint complex eigenlines
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_forall_mapsTo`), in particular
-for commuting `J`-complex-linear elements of the symplectic Lie algebra `sp(V, ω)`
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`), which then act
-on each line by an arbitrary complex number. For a compact abelian group,
-`TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap` supplies `J`, and continuity
-of `π` makes the rotation numbers continuous characters of `G`.
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_pairwise_commute`). Its
+hypotheses are a complex structure $`J` compatible with $`\omega` and an arbitrary pairwise
+commuting family $`f` of $`J`-complex-linear maps preserving $`\omega`, with no group, topology or
+norm. It yields a Darboux basis with $`p_k = J q_k` in which each $`f_i` rotates every line
+$`\operatorname{span}(q_k, J(q_k))` by a complex number of modulus one. The same splitting works for
+any commuting family of $`J`-complex-linear maps preserving the symplectic complements of their
+joint complex eigenlines
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_forall_mapsTo`), in
+particular for commuting $`J`-complex-linear elements of the symplectic Lie algebra $`sp(V, \omega)`
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`), which then
+act on each line by an arbitrary complex number. For a compact abelian group,
+{name}`TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap` supplies $`J`, and
+continuity of $`\pi` makes the rotation numbers continuous characters of $`G`.
 
-No inner product on `E` is assumed and the characters need not be distinct: a character may occur
+No inner product on $`E` is assumed and the characters need not be distinct: a character may occur
 several times, and a trivial character marks a fixed direction.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_pairwise_commute`: a
+* {forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_pairwise_commute`: a
   commuting family of complex-linear symplectic maps is simultaneously diagonal, by unit complex
-  numbers, in a Darboux basis adapted to `J`.
-* `TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`: a commuting
-  family of complex-linear elements of `sp(V, ω)` is simultaneously diagonal, by complex numbers,
-  in a Darboux basis adapted to `J`.
-* `TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`: the weight decomposition of a
-  symplectic representation of a compact commutative group.
-* `TauCeti.SymplecticForm.IsDarbouxBasis.finrank_add_card_le`: an isotropic subspace fixed by the
-  representation has dimension at most `½ dim V` minus the number of nontrivial weights.
+  numbers, in a Darboux basis adapted to $`J`.
+* {forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`: a
+  commuting family of complex-linear elements of $`sp(V, \omega)` is simultaneously diagonal, by
+  complex numbers, in a Darboux basis adapted to $`J`.
+* {forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`: the weight decomposition
+  of a symplectic representation of a compact commutative group.
+* {forward}`TauCeti.SymplecticForm.IsDarbouxBasis.finrank_add_card_le`: an isotropic subspace fixed
+  by the representation has dimension at most $`\tfrac{1}{2} \dim V` minus the number of nontrivial
+  weights.
 
 ## References
 
-* V. Guillemin and S. Sternberg, *Convexity properties of the moment mapping*, Invent. Math. 67
+* V. Guillemin and S. Sternberg, _Convexity properties of the moment mapping_, Invent. Math. 67
   (1982), 491–513, Section 2 (weights of the isotropy representation at a fixed point).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 27.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Graduate Texts in
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Graduate Texts in
   Mathematics 98, Springer, 1985, Chapter II (complex representations of compact abelian
   groups split into characters).
 -/
@@ -89,7 +98,7 @@ variable {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 /-! ### The splitting induction -/
 
 /-- A joint eigenvector of a commuting family of complex-linear maps, normalized by
-`ω(q, J q) = 1`. -/
+$`\omega(q, J q) = 1`. -/
 private theorem exists_jointEigenvector_apply_eq_one [FiniteDimensional ℝ V] [Nontrivial V]
     (hJ : ω.Compatible J) {ι : Type*} (f : ι → V →ₗ[ℝ] V)
     (hcomm : Pairwise fun i j ↦ Commute (f i) (f j)) (hfJ : ∀ i, IsComplexLinearMap J J (f i)) :
@@ -101,8 +110,8 @@ private theorem exists_jointEigenvector_apply_eq_one [FiniteDimensional ℝ V] [
     rw [← mul_assoc, ← sq, inv_pow, Real.sq_sqrt hr.le, inv_mul_cancel₀ hr.ne']
   · simp only [map_smul, hcv i, smul_add, smul_comm (Real.sqrt (ω v (J v)))⁻¹]
 
-/-- A complex-linear symplectic map rotating the line `span(q, J q)` preserves its symplectic
-complement: it maps the line onto itself. -/
+/-- A complex-linear symplectic map rotating the line $`\operatorname{span}(q, J(q))` preserves its
+symplectic complement: it maps the line onto itself. -/
 private theorem mapsTo_orthogonal_span_pair {f : V →ₗ[ℝ] V} (hf : ∀ x y, ω (f x) (f y) = ω x y)
     (hfJ : IsComplexLinearMap J J f) {q : V} (hq : ω q (J q) = 1) {a b : ℝ}
     (h : f q = a • q + b • J q) :
@@ -128,8 +137,8 @@ private theorem mapsTo_orthogonal_span_pair {f : V →ₗ[ℝ] V} (hf : ∀ x y,
   rw [e₁, e₂]
   simp [hx.1, hx.2]
 
-/-- For a `J`-invariant form, the symplectic complement of a complex line `span(q, J q)` is
-`J`-invariant. -/
+/-- For a {lean}`J`-invariant form, the symplectic complement of a complex line
+$`\operatorname{span}(q, J(q))` is {lean}`J`-invariant. -/
 private theorem mapsTo_orthogonal_span_pair_apply (hJ : ω.Invariant J) (q : V) :
     ∀ x ∈ ω.orthogonal (Submodule.span ℝ {q, J q}),
       J x ∈ ω.orthogonal (Submodule.span ℝ {q, J q}) := by
@@ -142,8 +151,8 @@ private theorem mapsTo_orthogonal_span_pair_apply (hJ : ω.Invariant J) (q : V) 
   rw [← hinv q (J x), J.apply_apply]
   simp [hx.2]
 
-/-- The complex line `span(q, J q)` of a nonzero vector, with its basis `(q, J q)` indexed by
-`Fin 1 × Fin 2`. -/
+/-- The complex line $`\operatorname{span}(q, J(q))` of a nonzero vector, with its basis
+{lean}`(q, J q)` indexed by {lean}`Fin 1 × Fin 2`. -/
 private noncomputable def lineBasis (J : AlmostComplexStructure V) {q : V} (hq : q ≠ 0) :
     Basis (Fin 1 × Fin 2) ℝ (Submodule.span ℝ ({q, J q} : Set V)) :=
   (Basis.span ((J.linearIndependent_pair hq).comp Prod.snd fun _ _ h ↦
@@ -154,8 +163,8 @@ private theorem coe_lineBasis_apply (J : AlmostComplexStructure V) {q : V} (hq :
     (k : Fin 1 × Fin 2) : (lineBasis J hq k : V) = ![q, J q] k.2 := by
   simp [lineBasis, Basis.span_apply]
 
-/-- The symplectic complement of a complex line `span(q, J q)` of a nonzero vector has smaller
-dimension than the ambient space. -/
+/-- The symplectic complement of a complex line $`\operatorname{span}(q, J(q))` of a nonzero vector
+has smaller dimension than the ambient space. -/
 private theorem finrank_orthogonal_span_pair_lt [FiniteDimensional ℝ V] {q : V} (hq : q ≠ 0) :
     finrank ℝ (ω.orthogonal (Submodule.span ℝ {q, J q})) < finrank ℝ V := by
   rw [ω.finrank_orthogonal]
@@ -165,8 +174,8 @@ private theorem finrank_orthogonal_span_pair_lt [FiniteDimensional ℝ V] {q : V
       ⟨⟨q, Submodule.subset_span (by simp)⟩, by simpa using hq⟩
   omega
 
-/-- The basis `(q, J q)` of a complex line with `ω(q, J q) = 1` is a Darboux basis of the
-restriction of `ω` to the line, whenever the line has a symplectic complement. -/
+/-- The basis {lean}`(q, J q)` of a complex line with $`\omega(q, J q) = 1` is a Darboux basis of
+the restriction of {lean}`ω` to the line, whenever the line has a symplectic complement. -/
 private theorem isDarbouxBasis_restrict_lineBasis {q : V} (hq : q ≠ 0) (hqJq : ω q (J q) = 1)
     (hcompl : IsCompl (Submodule.span ℝ {q, J q}) (ω.orthogonal (Submodule.span ℝ {q, J q}))) :
     (ω.restrict (Submodule.span ℝ {q, J q})
@@ -179,9 +188,10 @@ private theorem isDarbouxBasis_restrict_lineBasis {q : V} (hq : q ≠ 0) (hqJq :
     simp [coe_lineBasis_apply, hqJq]
 
 /-- The invariance hypothesis of
-`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_forall_mapsTo` passes to a
-subspace `W` invariant under `J` and the family: the symplectic complement in `W` of a complex line
-of `W` is the intersection of `W` with its symplectic complement in `V`. -/
+{forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_forall_mapsTo` passes to a
+subspace {lean}`W` invariant under {lean}`J` and the family: the symplectic complement in {lean}`W`
+of a complex line of {lean}`W` is the intersection of {lean}`W` with its symplectic complement in
+{lean}`V`. -/
 private theorem forall_mapsTo_orthogonal_restrict {ι : Type*} {f : ι → V →ₗ[ℝ] V}
     {W : Submodule ℝ V} (hW : (ω.toBilinForm.restrict W).Nondegenerate) (hWJ : ∀ x ∈ W, J x ∈ W)
     (hWf : ∀ i, ∀ x ∈ W, f i x ∈ W)
@@ -210,8 +220,8 @@ private theorem forall_mapsTo_orthogonal_restrict {ι : Type*} {f : ι → V →
     forall_eq_or_imp, forall_eq] using h
 
 /-- The induction on the dimension behind
-`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_forall_mapsTo`: split off the
-complex line of a joint eigenvector and recurse on its symplectic complement. -/
+{forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_forall_mapsTo`: split off
+the complex line of a joint eigenvector and recurse on its symplectic complement. -/
 private theorem exists_isDarbouxBasis_aux {ι : Type*} (n : ℕ) :
     ∀ {U : Type u} [AddCommGroup U] [Module ℝ U] [FiniteDimensional ℝ U]
       (ω : SymplecticForm U) (J : AlmostComplexStructure U) (f : ι → U →ₗ[ℝ] U),
@@ -284,18 +294,19 @@ private theorem exists_isDarbouxBasis_aux {ι : Type*} (n : ℕ) :
 
 /-! ### Simultaneous diagonalization -/
 
-/-- **Simultaneous normal form of commuting complex-linear maps.** Let `J` be a complex structure
-compatible with a symplectic form `ω` on a finite-dimensional space, and let `f` be a pairwise
-commuting family of `J`-complex-linear maps. Suppose that each `f i` preserves the symplectic
-complement of every complex line `span(q, J q)`, normalized by `ω(q, J q) = 1`, on which all the
-`f j` act by complex numbers. Then there is a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` with
-`pₖ = J qₖ` in which every `f i` acts on every line `span(qₖ, pₖ)` by a complex number
-`c i k = a + b i`: `f i qₖ = a qₖ + b pₖ` and `f i pₖ = -b qₖ + a pₖ`.
+/-- *Simultaneous normal form of commuting complex-linear maps.* Let {lean}`J` be a complex
+structure compatible with a symplectic form {lean}`ω` on a finite-dimensional space, and let
+{lean}`f` be a pairwise commuting family of {lean}`J`-complex-linear maps. Suppose that each $`f(i)`
+preserves the symplectic complement of every complex line $`\operatorname{span}(q, J(q))`,
+normalized by $`\omega(q, J q) = 1`, on which all the $`f(j)` act by complex numbers. Then there is
+a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` with $`p_k = J q_k` in which every $`f(i)` acts on
+every line $`\operatorname{span}(q_k, p_k)` by a complex number $`c(i, k) = a + b i`:
+$`f i q_k = a q_k + b p_k` and $`f i p_k = -b q_k + a p_k`.
 
-The invariance hypothesis holds for maps preserving `ω`
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_pairwise_commute`) and for
-elements of `sp(V, ω)`
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`). -/
+The invariance hypothesis holds for maps preserving {lean}`ω`
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_pairwise_commute`) and
+for elements of $`sp(V, \omega)`
+({forward}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint`). -/
 theorem exists_isDarbouxBasis_forall_apply_eq_of_forall_mapsTo [FiniteDimensional ℝ V]
     (hJ : ω.Compatible J) {ι : Type*} (f : ι → V →ₗ[ℝ] V)
     (hcomm : Pairwise fun i j ↦ Commute (f i) (f j)) (hfJ : ∀ i, IsComplexLinearMap J J (f i))
@@ -311,12 +322,12 @@ theorem exists_isDarbouxBasis_forall_apply_eq_of_forall_mapsTo [FiniteDimensiona
   refine ⟨n, b, c, hb, hbJ, fun i k ↦ ⟨hc i k, ?_⟩⟩
   rw [hbJ k, (hfJ i).apply_apply_eq_of_apply_eq (by rw [hc i k, hbJ]), neg_smul]
 
-/-- **Simultaneous diagonalization of commuting complex-linear symplectic maps.** Let `J` be a
-complex structure compatible with a symplectic form `ω` on a finite-dimensional space, and let
-`f` be a pairwise commuting family of `J`-complex-linear maps preserving `ω`. Then there is a
-Darboux basis `(q₁, p₁, …, qₙ, pₙ)` with `pₖ = J qₖ` in which every `f i` rotates every line
-`span(qₖ, pₖ)` by a unit complex number `c i k = a + b i`:
-`f i qₖ = a qₖ + b pₖ` and `f i pₖ = -b qₖ + a pₖ`. -/
+/-- *Simultaneous diagonalization of commuting complex-linear symplectic maps.* Let {lean}`J` be a
+complex structure compatible with a symplectic form {lean}`ω` on a finite-dimensional space, and let
+{lean}`f` be a pairwise commuting family of {lean}`J`-complex-linear maps preserving {lean}`ω`. Then
+there is a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` with $`p_k = J q_k` in which every $`f(i)`
+rotates every line $`\operatorname{span}(q_k, p_k)` by a unit complex number $`c(i, k) = a + b i`:
+$`f i q_k = a q_k + b p_k` and $`f i p_k = -b q_k + a p_k`. -/
 theorem exists_isDarbouxBasis_forall_apply_eq_of_pairwise_commute [FiniteDimensional ℝ V]
     (hJ : ω.Compatible J) {ι : Type*} (f : ι → V →ₗ[ℝ] V)
     (hcomm : Pairwise fun i j ↦ Commute (f i) (f j)) (hf : ∀ i x y, ω (f i x) (f i y) = ω x y)
@@ -338,8 +349,8 @@ theorem exists_isDarbouxBasis_forall_apply_eq_of_pairwise_commute [FiniteDimensi
   let χ (i : ι) (k : Fin n) : Circle := ⟨c i k, mem_sphere_zero_iff_norm.2 (hnorm i k)⟩
   exact ⟨n, b, χ, hb, hbJ, hc⟩
 
-/-- An element `A` of `sp(V, ω)` preserves the symplectic complement of any line on which it acts
-by a complex number. -/
+/-- An element {lean}`A` of $`sp(V, \omega)` preserves the symplectic complement of any line on
+which it acts by a complex number. -/
 private theorem mapsTo_orthogonal_span_pair_of_skewAdjoint {A : V →ₗ[ℝ] V}
     (hA : A ∈ skewAdjointLieSubalgebra ω.toBilinForm) (hAJ : IsComplexLinearMap J J A) {q : V}
     {a b : ℝ}
@@ -358,12 +369,12 @@ private theorem mapsTo_orthogonal_span_pair_of_skewAdjoint {A : V →ₗ[ℝ] V}
   exact fun _ ↦ ((LinearMap.mem_skewAdjointSubmodule A).1 hA).apply_mem_orthogonal
     (N := Submodule.span ℝ {q, J q}) fun _ hv ↦ hspan hv
 
-/-- **Simultaneous diagonalization in `sp(V, ω) ∩ gl(V, J)`.** Let `J` be a complex structure
-compatible with a symplectic form `ω` on a finite-dimensional space, and let `f` be a pairwise
-commuting family of `J`-complex-linear elements of the symplectic Lie algebra `sp(V, ω)`. Then
-there is a Darboux basis `(q₁, p₁, …, qₙ, pₙ)` with `pₖ = J qₖ` in which every `f i` acts on
-every line `span(qₖ, pₖ)` by a complex number `c i k = a + b i`:
-`f i qₖ = a qₖ + b pₖ` and `f i pₖ = -b qₖ + a pₖ`. -/
+/-- *Simultaneous diagonalization in $`sp(V, \omega) \cap gl(V, J)`.* Let {lean}`J` be a complex
+structure compatible with a symplectic form {lean}`ω` on a finite-dimensional space, and let
+{lean}`f` be a pairwise commuting family of {lean}`J`-complex-linear elements of the symplectic Lie
+algebra $`sp(V, \omega)`. Then there is a Darboux basis $`(q_1, p_1, \ldots, q_n, p_n)` with
+$`p_k = J q_k` in which every $`f(i)` acts on every line $`\operatorname{span}(q_k, p_k)` by a
+complex number $`c(i, k) = a + b i`: $`f i q_k = a q_k + b p_k` and $`f i p_k = -b q_k + a p_k`. -/
 theorem exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint [FiniteDimensional ℝ V]
     (hJ : ω.Compatible J) {ι : Type*} (f : ι → V →ₗ[ℝ] V)
     (hcomm : Pairwise fun i j ↦ Commute (f i) (f j))
@@ -377,11 +388,12 @@ theorem exists_isDarbouxBasis_forall_apply_eq_of_skewAdjoint [FiniteDimensional 
     obtain ⟨a, b, h⟩ := heig i
     exact mapsTo_orthogonal_span_pair_of_skewAdjoint (hf i) (hfJ i) h
 
-/-- **Weight decomposition of a symplectic representation of a compact abelian group.** A
-continuous linear action `π` of a compact commutative group `G` on a finite-dimensional real space
-preserving a symplectic form `ω` is a sum of rotations of complex lines: there are a Darboux basis
-`(q₁, p₁, …, qₙ, pₙ)` of `ω` and continuous characters `χₖ : G →ₜ* Circle` with
-`π g qₖ = a qₖ + b pₖ` and `π g pₖ = -b qₖ + a pₖ`, where `χₖ g = a + b i`. -/
+/-- *Weight decomposition of a symplectic representation of a compact abelian group.* A continuous
+linear action {lean}`π` of a compact commutative group {lean}`G` on a finite-dimensional real space
+preserving a symplectic form {lean}`ω` is a sum of rotations of complex lines: there are a Darboux
+basis $`(q_1, p_1, \ldots, q_n, p_n)` of {lean}`ω` and continuous characters $`\chi_k` from
+{lean}`G` to {name}`Circle` with $`\pi g q_k = a q_k + b p_k` and $`\pi g p_k = -b q_k + a p_k`,
+where $`\chi_k g = a + b i`. -/
 theorem exists_isDarbouxBasis_forall_apply_eq {E G : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [CommGroup G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] (ω : SymplecticForm E)
@@ -439,7 +451,7 @@ theorem exists_isDarbouxBasis_forall_apply_eq {E G : Type*} [NormedAddCommGroup 
 
 /-! ### Nontrivial weights and fixed isotropic subspaces -/
 
-/-- A rotation by a complex number `z ≠ 1` fixes only `0`. -/
+/-- A rotation by a complex number $`z \ne 1` fixes only $`0`. -/
 private theorem eq_zero_of_rotation_eq {z : ℂ} (hz : z ≠ 1) {x y : ℝ}
     (hx : z.re * x - z.im * y = x) (hy : z.im * x + z.re * y = y) : x = 0 ∧ y = 0 := by
   have hpos : (z.re - 1) ^ 2 + z.im ^ 2 ≠ 0 := by
@@ -455,8 +467,8 @@ private theorem eq_zero_of_rotation_eq {z : ℂ} (hz : z ≠ 1) {x y : ℝ}
 
 variable {n : ℕ} {b : Basis (Fin n × Fin 2) ℝ V}
 
-/-- If a linear map rotates every plane `span(qⱼ, pⱼ)` of a basis by `zⱼ`, it rotates the
-coordinates of every vector in that plane by `zⱼ`. -/
+/-- If a linear map rotates every plane $`\operatorname{span}(q_j, p_j)` of a basis by $`z_j`, it
+rotates the coordinates of every vector in that plane by $`z_j`. -/
 private theorem repr_apply_of_rotation (f : V →ₗ[ℝ] V) (z : Fin n → ℂ)
     (hf : ∀ k, f (b (k, 0)) = (z k).re • b (k, 0) + (z k).im • b (k, 1) ∧
       f (b (k, 1)) = -(z k).im • b (k, 0) + (z k).re • b (k, 1)) (v : V) (k : Fin n) :
@@ -472,14 +484,15 @@ private theorem repr_apply_of_rotation (f : V →ₗ[ℝ] V) (z : Fin n → ℂ)
         simp [(hf j).1, (hf j).2, *]
   exact ⟨by simpa using LinearMap.congr_fun h₀ v, by simpa using LinearMap.congr_fun h₁ v⟩
 
-/-- **Fixed isotropic subspaces bound the number of nontrivial weights.** Let a
-family `f` of linear maps rotate every plane `span(qⱼ, pⱼ)` of a Darboux basis of `(V, ω)` by
-`zⱼ`, as in the weight decomposition
-(`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`), and let `W` be an isotropic
-subspace fixed by every `f h`. If `s` is a set of indices `j` with `zⱼ(h) ≠ 1` for some `h`, then
-`dim W + |s| ≤ ½ dim V`. For the isotropy representation of a torus at a point of a symplectic
-toric manifold, with `W` the orbit tangent space, this bounds the number of nontrivial weights by
-the dimension of the isotropy algebra. -/
+/-- *Fixed isotropic subspaces bound the number of nontrivial weights.* Let a family {lean}`f` of
+linear maps rotate every plane $`\operatorname{span}(q_j, p_j)` of a Darboux basis of $`(V, \omega)`
+by $`z_j`, as in the weight decomposition
+({name}`TauCeti.SymplecticForm.exists_isDarbouxBasis_forall_apply_eq`), and let {lean}`W` be an
+isotropic subspace fixed by every $`f(h)`. If {lean}`s` is a set of indices $`j` with
+$`z_j(h) \ne 1` for some $`h`, then $`\dim W + |s| \le \tfrac{1}{2} \dim V`. For the isotropy
+representation of a torus at a point of a symplectic toric manifold, with {lean}`W` the orbit
+tangent space, this bounds the number of nontrivial weights by the dimension of the isotropy
+algebra. -/
 theorem IsDarbouxBasis.finrank_add_card_le [FiniteDimensional ℝ V] (hb : ω.IsDarbouxBasis b)
     {ι : Type*} (f : ι → V →ₗ[ℝ] V) (z : Fin n → ι → ℂ)
     (hf : ∀ h k, f h (b (k, 0)) = (z k h).re • b (k, 0) + (z k h).im • b (k, 1) ∧

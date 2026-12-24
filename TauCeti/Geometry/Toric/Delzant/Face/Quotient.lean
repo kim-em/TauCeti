@@ -11,75 +11,85 @@ public import TauCeti.LinearAlgebra.LinearIndependent.Quotient
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.Topology.Algebra.Module.FiniteDimension
 import TauCeti.Topology.Algebra.Module.ContinuousLinearMap.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faces of Delzant polytopes are Delzant polytopes
 
-Let `Δ = {x ∈ V* | c j ≤ ⟨x, u j⟩ for every j}` be a Delzant polytope (`TauCeti.Toric.IsDelzant`)
-for an integral lattice `i : N →+ V`, and let `F_s` be a nonempty face, cut out by a set `s` of
-facets (`TauCeti.Toric.facetFace`). In a symplectic toric manifold with moment polytope `Δ`, the
-points over the relative interior of `F_s` have isotropy the subtorus `T_s` whose Lie algebra is
-spanned by the normals `u j`, `j ∈ s`, and the preimage of `F_s` carries an action of the quotient
-torus `T / T_s`. This file proves the polytope side of that picture: `F_s` is itself a Delzant
-polytope, for the quotient lattice `N ⧸ span_ℤ {u j | j ∈ s}` of `T / T_s`.
+Let $`\Delta = \{x \in V^* \mid c(j) \le \langle x, u(j)\rangle \text{ for every } j\}` be a Delzant
+polytope ({name}`TauCeti.Toric.IsDelzant`) for an integral lattice $`i` (an additive map from $`N`
+to $`V`), and let $`F_s` be a nonempty face, cut out by a set $`s` of facets
+({name}`TauCeti.Toric.facetFace`). In a symplectic toric manifold with moment polytope $`\Delta`,
+the points over the relative interior of $`F_s` have isotropy the subtorus $`T_s` whose Lie algebra
+is spanned by the normals $`u(j)`, $`j \in s`, and the preimage of $`F_s` carries an action of the
+quotient torus $`T / T_s`. This file proves the polytope side of that picture: $`F_s` is itself a
+Delzant polytope, for the quotient lattice
+$`N / \operatorname{span}_{\mathbb{Z}}\{u(j) \mid j \in s\}` of $`T / T_s`.
 
-**The facets meeting a face.** Consider the facets `m ∉ s` meeting `F_s`, those for which
-`F_(s ∪ {m})` is nonempty (`TauCeti.Toric.faceFacets`). Within the affine subspace
-`⟨x, u j⟩ = c j`, `j ∈ s`, the other inequalities are redundant: `F_s` is cut out there by the
-inequalities of these facets alone (`TauCeti.Toric.facetFace_eq_setOf_faceFacets`), an instance of
-`TauCeti.polyhedron_inter_setOf_subset_activeSet_eq_of_nonempty` for any finite facet presentation.
-For a general presentation such a facet may meet `F_s` only in a lower-dimensional face; for a
-Delzant polytope the faces `F_(s ∪ {m})` are exactly the facets of `F_s`, as the quotient
-presentation below shows.
+*The facets meeting a face.* Consider the facets $`m \notin s` meeting $`F_s`, those for which
+$`F_{s \cup \{m\}}` is nonempty ({forward}`TauCeti.Toric.faceFacets`). Within the affine subspace
+$`\langle x, u j\rangle = c j`, $`j \in s`, the other inequalities are redundant: $`F_s` is cut out
+there by the inequalities of these facets alone
+({forward}`TauCeti.Toric.facetFace_eq_setOf_faceFacets`), an instance of
+{name}`TauCeti.polyhedron_inter_setOf_subset_activeSet_eq_of_nonempty` for any finite facet
+presentation. For a general presentation such a facet may meet $`F_s` only in a lower-dimensional
+face; for a Delzant polytope the faces $`F_{s \cup \{m\}}` are exactly the facets of $`F_s`, as the
+quotient presentation below shows.
 
-**The quotient presentation.** Let `f : N →+ N'` be onto with kernel `span_ℤ {u j | j ∈ s}`, and
-`g : V →L[ℝ] V'` onto with kernel inside `span_ℝ {i (u j) | j ∈ s}`, compatible with lattice maps,
-`g ∘ i = i' ∘ f`. For instance `f` and `g` are the quotient maps by these spans. Dually,
-`y ↦ y ∘ g` identifies `V'*` with the covectors of `V` vanishing on the normals in `s`, the
-direction of `F_s`. Choose a base point `x₀` with `⟨x₀, u j⟩ = c j` for `j ∈ s`, such as a point
-of `F_s`. Then
+*The quotient presentation.* Let $`f` (an additive map from $`N` to $`N'`) be onto with kernel
+$`\operatorname{span}_{\mathbb{Z}}\{u(j) \mid j \in s\}`, and $`g` (a continuous
+$`\mathbb{R}`-linear map from $`V` to $`V'`) onto with kernel inside
+$`\operatorname{span}_{\mathbb{R}}\{i(u(j)) \mid j \in s\}`, compatible with lattice maps,
+$`g \circ i = i' \circ f`. For instance $`f` and $`g` are the quotient maps by these spans. Dually,
+$`y \mapsto y \circ g` identifies $`V'^*` with the covectors of $`V` vanishing on the normals in
+$`s`, the direction of $`F_s`. Choose a base point $`x_0` with $`\langle x_0, u j\rangle = c j` for
+$`j \in s`, such as a point of $`F_s`. Then
 
-`F_s = x₀ + {y ∘ g | c m - ⟨x₀, u m⟩ ≤ ⟨y, f (u m)⟩ for every m ∈ faceFacets}`
+$`F_s = x_0 + \{y \circ g \mid c(m) - \langle x_0, u(m)\rangle \le \langle y, f(u(m))\rangle \text{ for every } m \in \operatorname{faceFacets}\}`
 
-(`TauCeti.Toric.facetFace_eq_image_facetPolyhedron`), and this presentation, with normals
-`f (u m)` and support constants `c m - ⟨x₀, u m⟩`, is Delzant
-(`TauCeti.Toric.IsDelzant.isDelzant_face`), for the lattice map `i'`, which is again an integral
-lattice (`TauCeti.Toric.IsDelzant.isIntegralLattice_face`). At a vertex `v` of `F_s`, a
-vertex of `Δ`, the normals `u j` of the facets through `v` form a basis of `N` containing the
-normals in `s`, so the images of the others form a basis of `N'`
-(`LinearIndepOn.comp_sdiff_of_ker_le_span`, `Submodule.span_image_comp_sdiff_eq_top`); these are
-the normals of the facets of `F_s` through `v`. Each facet `m ∉ s` meeting `F_s` has a point lying
-on exactly the facets `s ∪ {m}` of `Δ` (`TauCeti.Toric.IsDelzant.exists_activeSet_eq`), where `m`
-is the only active facet of the quotient presentation.
+({forward}`TauCeti.Toric.facetFace_eq_image_facetPolyhedron`), and this presentation, with normals
+$`f(u(m))` and support constants $`c m - \langle x_0, u m\rangle`, is Delzant
+({forward}`TauCeti.Toric.IsDelzant.isDelzant_face`), for the lattice map $`i'`, which is again an
+integral lattice ({forward}`TauCeti.Toric.IsDelzant.isIntegralLattice_face`). At a vertex $`v` of
+$`F_s`, a vertex of $`\Delta`, the normals $`u(j)` of the facets through $`v` form a basis of $`N`
+containing the normals in $`s`, so the images of the others form a basis of $`N'`
+({name}`LinearIndepOn.comp_sdiff_of_ker_le_span`, {name}`Submodule.span_image_comp_sdiff_eq_top`);
+these are the normals of the facets of $`F_s` through $`v`. Each facet $`m \notin s` meeting $`F_s`
+has a point lying on exactly the facets $`s \cup \{m\}` of $`\Delta`
+({name}`TauCeti.Toric.IsDelzant.exists_activeSet_eq`), where $`m` is the only active facet of the
+quotient presentation.
 
 ## Main definitions
 
-* `TauCeti.Toric.faceFacets i u c s`: the facets outside `s` meeting the face `F_s`.
+* {forward}`TauCeti.Toric.faceFacets` applied to $`i`, $`u`, $`c` and $`s`: the facets outside $`s`
+  meeting the face $`F_s`.
 
 ## Main results
 
-* `TauCeti.Toric.facetFace_eq_setOf_faceFacets`: within the affine subspace cut out by the facets
-  in `s`, a nonempty face is cut out by the facets meeting it.
-* `TauCeti.Toric.facetFace_eq_image_facetPolyhedron`: the face is the translate of the polyhedron
-  of the quotient presentation.
-* `TauCeti.Toric.preimage_facetFace_eq_facetPolyhedron`: that polyhedron is the set of covectors
-  `y` with `x₀ + y ∘ g` on the face; this needs no condition on the kernel of `g`.
-* `TauCeti.Toric.range_eq_facetPolyhedron_of_add_comp_eq`: a map `ν` with `x₀ + ν ∘ g` onto the
-  face, for surjective `g`, maps onto that polyhedron.
-* `TauCeti.Toric.image_val_preimage_activeSet`: at a point of the face, the facets meeting the face
-  through it are the facets of `Δ` through it outside `s`.
-* `TauCeti.Toric.IsDelzant.isDelzant_face`: a nonempty face of a Delzant polytope is a Delzant
-  polytope for the quotient lattice.
-* `TauCeti.Toric.IsDelzant.isIntegralLattice_face`: the quotient lattice map is an
+* {forward}`TauCeti.Toric.facetFace_eq_setOf_faceFacets`: within the affine subspace cut out by the
+  facets in $`s`, a nonempty face is cut out by the facets meeting it.
+* {forward}`TauCeti.Toric.facetFace_eq_image_facetPolyhedron`: the face is the translate of the
+  polyhedron of the quotient presentation.
+* {forward}`TauCeti.Toric.preimage_facetFace_eq_facetPolyhedron`: that polyhedron is the set of
+  covectors $`y` with $`x_0 + y \circ g` on the face; this needs no condition on the kernel of $`g`.
+* {forward}`TauCeti.Toric.range_eq_facetPolyhedron_of_add_comp_eq`: a map $`\nu` with
+  $`x_0 + \nu \circ g` onto the face, for surjective $`g`, maps onto that polyhedron.
+* {forward}`TauCeti.Toric.image_val_preimage_activeSet`: at a point of the face, the facets meeting
+  the face through it are the facets of $`\Delta` through it outside $`s`.
+* {forward}`TauCeti.Toric.IsDelzant.isDelzant_face`: a nonempty face of a Delzant polytope is a
+  Delzant polytope for the quotient lattice.
+* {forward}`TauCeti.Toric.IsDelzant.isIntegralLattice_face`: the quotient lattice map is an
   integral lattice.
 
 ## References
 
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 28.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 1.
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
 -/
 
@@ -95,10 +105,10 @@ variable {ι N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace �
 /-! ### The facets meeting a face -/
 
 variable (i u c) in
-/-- The facets outside `s` meeting the face `F_s` cut out by a set `s` of facets: the facets
-`m ∉ s` for which `F_(s ∪ {m})` is nonempty. For a simple presentation, such as a Delzant
-polytope, these index the facets of `F_s`; in general such a facet may meet `F_s` only in a
-lower-dimensional face. -/
+/-- The facets outside {lean}`s` meeting the face $`F_s` cut out by a set {lean}`s` of facets: the
+facets $`m \notin s` for which $`F_{s \cup \{m\}}` is nonempty. For a simple presentation, such as a
+Delzant polytope, these index the facets of $`F_s`; in general such a facet may meet $`F_s` only in
+a lower-dimensional face. -/
 def faceFacets (s : Set ι) : Set ι :=
   {m | m ∉ s ∧ (facetFace i u c (insert m s)).Nonempty}
 
@@ -107,20 +117,20 @@ theorem mem_faceFacets {m : ι} :
     m ∈ faceFacets i u c s ↔ m ∉ s ∧ (facetFace i u c (insert m s)).Nonempty :=
   Iff.rfl
 
-/-- A facet outside `s` through a point of the face `F_s` meets `F_s`. -/
+/-- A facet outside {lean}`s` through a point of the face $`F_s` meets $`F_s`. -/
 theorem mem_faceFacets_of_mem_activeSet (hx : x ∈ facetFace i u c s) {m : ι}
     (hm : m ∈ activeSet (facetPairing i u) c x) (hms : m ∉ s) : m ∈ faceFacets i u c s :=
   ⟨hms, x, mem_facetFace.2 ⟨(mem_facetFace.1 hx).1,
     forall_mem_insert.2 ⟨mem_activeSet_facetPairing.1 hm, (mem_facetFace.1 hx).2⟩⟩⟩
 
-/-- The facets meeting `F_s` in `faceFacets i u c s` are not in `s`. -/
+/-- The facets meeting $`F_s` in {lean}`faceFacets i u c s` are not in {lean}`s`. -/
 theorem notMem_of_mem_faceFacets {m : ι} (hm : m ∈ faceFacets i u c s) : m ∉ s :=
   hm.1
 
-/-- **Faces are cut out by the facets meeting them.** Within the affine subspace of the facets in
-`s`, a nonempty face `F_s` of a finite facet presentation is cut out by the inequalities of the
-facets `faceFacets i u c s` outside `s` meeting it; the inequalities of the other facets are
-redundant there. -/
+/-- *Faces are cut out by the facets meeting them.* Within the affine subspace of the facets in
+{lean}`s`, a nonempty face $`F_s` of a finite facet presentation is cut out by the inequalities of
+the facets {lean}`faceFacets i u c s` outside {lean}`s` meeting it; the inequalities of the other
+facets are redundant there. -/
 theorem facetFace_eq_setOf_faceFacets [Finite ι] (hs : (facetFace i u c s).Nonempty) :
     facetFace i u c s =
       {x | (∀ j ∈ s, x (i (u j)) = c j) ∧ ∀ m ∈ faceFacets i u c s, c m ≤ x (i (u m))} := by
@@ -135,22 +145,25 @@ section LatticeMap
 variable {N' V' : Type*} [AddCommGroup N'] [NormedAddCommGroup V'] [NormedSpace ℝ V']
   {i' : N' →+ V'} {f : N →+ N'} {g : V →L[ℝ] V'}
 
-/-- An additive map with kernel `span_ℤ (u '' s)` has this kernel as a `ℤ`-linear map. -/
+/-- An additive map with kernel $`\operatorname{span}_{\mathbb{Z}}(u(s))` has this kernel as a
+$`\mathbb{Z}`-linear map. -/
 private theorem ker_toIntLinearMap_eq_span
     (hf : f.ker = (Submodule.span ℤ (u '' s)).toAddSubgroup) :
     LinearMap.ker f.toIntLinearMap = Submodule.span ℤ (u '' s) := by
   rw [AddMonoidHom.coe_toIntLinearMap_ker, hf, Submodule.toAddSubgroup_toIntSubmodule]
 
-/-- An additive map with kernel `span_ℤ (u '' s)` kills the normals in `s`. -/
+/-- An additive map with kernel $`\operatorname{span}_{\mathbb{Z}}(u(s))` kills the normals in
+{lean}`s`. -/
 private theorem map_eq_zero_of_ker_eq_span
     (hf : f.ker = (Submodule.span ℤ (u '' s)).toAddSubgroup) : ∀ j ∈ s, f (u j) = 0 :=
   fun _ hj ↦ LinearMap.mem_ker.1
     ((ker_toIntLinearMap_eq_span hf).ge (Submodule.subset_span (mem_image_of_mem u hj)))
 
-/-- **The face polyhedron of the quotient presentation.** Let `f : N →+ N'` kill the normals in
-`s`, and let `g : V →L[ℝ] V'` satisfy `g ∘ i = i' ∘ f`. For a nonempty face `F_s` and a point `x₀`
-on the facets in `s`, the covectors `y` of `V'` with `x₀ + y ∘ g ∈ F_s` form the polyhedron with
-normals `f (u m)` and support constants `c m - ⟨x₀, u m⟩`, for the facets `m ∉ s` meeting `F_s`. -/
+/-- *The face polyhedron of the quotient presentation.* Let {lean}`f : N →+ N'` kill the normals in
+{lean}`s`, and let {lean}`g : V →L[ℝ] V'` satisfy $`g \circ i = i' \circ f`. For a nonempty face
+$`F_s` and a point {lean}`x₀` on the facets in {lean}`s`, the covectors $`y` of {lean}`V'` with
+$`x_0 + y \circ g \in F_s` form the polyhedron with normals $`f(u(m))` and support constants
+$`c m - \langle x_0, u m\rangle`, for the facets $`m \notin s` meeting $`F_s`. -/
 theorem preimage_facetFace_eq_facetPolyhedron [Finite ι] (hfg : ∀ n, g (i n) = i' (f n))
     (hf : ∀ j ∈ s, f (u j) = 0) (hs : (facetFace i u c s).Nonempty)
     (hx₀ : ∀ j ∈ s, x₀ (i (u j)) = c j) :
@@ -163,11 +176,12 @@ theorem preimage_facetFace_eq_facetPolyhedron [Finite ι] (hfg : ∀ n, g (i n) 
   refine ⟨fun h m hm ↦ by linarith [h.2 m hm], fun h ↦ ⟨fun j hj ↦ by simp [hf j hj, hx₀ j hj],
     fun m hm ↦ by linarith [h m hm]⟩⟩
 
-/-- **Maps onto a face, read in the quotient presentation.** Let `f : N →+ N'` kill the normals
-in `s`, let `g : V →L[ℝ] V'` be surjective with `g ∘ i = i' ∘ f`, and let `x₀` lie on the facets
-in `s` of a nonempty face `F_s`. If two maps `μ : Z → V*` and `ν : Z → V'*` satisfy
-`μ z = x₀ + ν z ∘ g` and `μ` has image `F_s`, then `ν` has image the polyhedron with normals
-`f (u m)` and support constants `c m - ⟨x₀, u m⟩`, for the facets `m ∉ s` meeting `F_s`. -/
+/-- *Maps onto a face, read in the quotient presentation.* Let {lean}`f : N →+ N'` kill the normals
+in {lean}`s`, let {lean}`g : V →L[ℝ] V'` be surjective with $`g \circ i = i' \circ f`, and let
+{lean}`x₀` lie on the facets in {lean}`s` of a nonempty face $`F_s`. If two maps $`\mu : Z \to V^*`
+and $`\nu : Z \to V'^*` satisfy $`\mu z = x_0 + \nu z \circ g` and {lean}`μ` has image $`F_s`, then
+{lean}`ν` has image the polyhedron with normals $`f(u(m))` and support constants
+$`c m - \langle x_0, u m\rangle`, for the facets $`m \notin s` meeting $`F_s`. -/
 theorem range_eq_facetPolyhedron_of_add_comp_eq [Finite ι] {Z : Type*} {μ : Z → StrongDual ℝ V}
     {ν : Z → StrongDual ℝ V'} (hg : Function.Surjective g) (hfg : ∀ n, g (i n) = i' (f n))
     (hf : ∀ j ∈ s, f (u j) = 0) (hs : (facetFace i u c s).Nonempty)
@@ -184,12 +198,12 @@ theorem range_eq_facetPolyhedron_of_add_comp_eq [Finite ι] {Z : Type*} {μ : Z 
     obtain ⟨v, rfl⟩ := hg w
     exact DFunLike.congr_fun (add_left_cancel ((hνμ z).trans hz)) v
 
-/-- **A face as a polyhedron of the quotient.** Let `f : N →+ N'` kill the normals in `s`, and
-let `g : V →L[ℝ] V'` map to a finite-dimensional space, with kernel inside the span of the
-normals `i (u j)`, `j ∈ s`, and `g ∘ i = i' ∘ f`. For a nonempty face `F_s` and a point `x₀` on
-the facets in `s`, the face is the translate by `x₀` of the image under `y ↦ y ∘ g` of the
-polyhedron with normals `f (u m)` and support constants `c m - ⟨x₀, u m⟩`, for the facets `m ∉ s`
-meeting `F_s`. -/
+/-- *A face as a polyhedron of the quotient.* Let {lean}`f : N →+ N'` kill the normals in {lean}`s`,
+and let {lean}`g : V →L[ℝ] V'` map to a finite-dimensional space, with kernel inside the span of the
+normals $`i(u(j))`, $`j \in s`, and $`g \circ i = i' \circ f`. For a nonempty face $`F_s` and a
+point {lean}`x₀` on the facets in {lean}`s`, the face is the translate by {lean}`x₀` of the image
+under $`y \mapsto y \circ g` of the polyhedron with normals $`f(u(m))` and support constants
+$`c m - \langle x_0, u m\rangle`, for the facets $`m \notin s` meeting $`F_s`. -/
 theorem facetFace_eq_image_facetPolyhedron [Finite ι] [FiniteDimensional ℝ V']
     (hfg : ∀ n, g (i n) = i' (f n)) (hf : ∀ j ∈ s, f (u j) = 0)
     (hg : LinearMap.ker g.toLinearMap ≤ Submodule.span ℝ ((fun j ↦ i (u j)) '' s))
@@ -215,8 +229,8 @@ theorem facetFace_eq_image_facetPolyhedron [Finite ι] [FiniteDimensional ℝ V'
   · ext v
     simp [hyg]
 
-/-- The facets of the quotient presentation active at `y` are the facets outside `s` meeting `F_s`
-that are active at `x₀ + y ∘ g` for the presentation of `Δ`. -/
+/-- The facets of the quotient presentation active at {lean}`y` are the facets outside {lean}`s`
+meeting $`F_s` that are active at $`x_0 + y \circ g` for the presentation of $`\Delta`. -/
 theorem activeSet_facetPairing_face (hfg : ∀ n, g (i n) = i' (f n)) (y : StrongDual ℝ V') :
     activeSet (facetPairing i' fun m : faceFacets i u c s ↦ f (u m))
         (fun m ↦ c m - x₀ (i (u m))) y =
@@ -228,8 +242,8 @@ theorem activeSet_facetPairing_face (hfg : ∀ n, g (i n) = i' (f n)) (y : Stron
 
 end LatticeMap
 
-/-- At a point `x` of `F_s`, the facets meeting `F_s` that pass through `x`, read as facets of `Δ`,
-are the facets of `Δ` through `x` outside `s`. -/
+/-- At a point {lean}`x` of $`F_s`, the facets meeting $`F_s` that pass through {lean}`x`, read as
+facets of $`\Delta`, are the facets of $`\Delta` through {lean}`x` outside {lean}`s`. -/
 theorem image_val_preimage_activeSet (hx : x ∈ facetFace i u c s) :
     Subtype.val '' (Subtype.val ⁻¹' activeSet (facetPairing i u) c x : Set (faceFacets i u c s)) =
       activeSet (facetPairing i u) c x \ s := by
@@ -244,8 +258,8 @@ namespace IsDelzant
 variable {N' V' : Type*} [AddCommGroup N'] [NormedAddCommGroup V'] [NormedSpace ℝ V']
   {i' : N' →+ V'} {f : N →+ N'} {g : V →L[ℝ] V'}
 
-/-- The polyhedron of the quotient presentation of a nonempty face of a Delzant polytope is
-bounded: it is the preimage of the compact face under the closed embedding `y ↦ x₀ + y ∘ g`. -/
+/-- The polyhedron of the quotient presentation of a nonempty face of a Delzant polytope is bounded:
+it is the preimage of the compact face under the closed embedding $`y \mapsto x_0 + y \circ g`. -/
 private theorem isBounded_face [Finite ι] [FiniteDimensional ℝ V] [FiniteDimensional ℝ V']
     (hΔ : IsDelzant i u c)
     (hfg : ∀ n, g (i n) = i' (f n)) (hf : ∀ j ∈ s, f (u j) = 0)
@@ -263,9 +277,10 @@ private theorem isBounded_face [Finite ι] [FiniteDimensional ℝ V] [FiniteDime
   rw [← preimage_facetFace_eq_facetPolyhedron hfg hf hs hx₀]
   exact (hemb.isCompact_preimage hF).isBounded
 
-/-- **Vertices of the quotient presentation.** A vertex `y` of the quotient presentation of a
-nonempty face `F_s` of a Delzant polytope gives the vertex `x₀ + y ∘ g` of `Δ`, and the normals of
-the facets of `F_s` through it map to a basis of `N'`: `y` is a smooth vertex. -/
+/-- *Vertices of the quotient presentation.* A vertex {lean}`y` of the quotient presentation of a
+nonempty face $`F_s` of a Delzant polytope gives the vertex $`x_0 + y \circ g` of $`\Delta`, and the
+normals of the facets of $`F_s` through it map to a basis of {lean}`N'`: {lean}`y` is a smooth
+vertex. -/
 private theorem isSmoothVertex_face [Finite ι] [FiniteDimensional ℝ V'] (hΔ : IsDelzant i u c)
     (hi : IsIntegralLattice i)
     (hfg : ∀ n, g (i n) = i' (f n)) (hf : f.ker = (Submodule.span ℤ (u '' s)).toAddSubgroup)
@@ -311,12 +326,13 @@ private theorem isSmoothVertex_face [Finite ι] [FiniteDimensional ℝ V'] (hΔ 
   · rw [← image_image (fun j ↦ f (u j)) Subtype.val, hT]
     exact Submodule.span_image_comp_sdiff_eq_top (φ := f.toIntLinearMap) hsp hfs hf₀
 
-/-- **The faces of a Delzant polytope are Delzant.** Let `F_s` be a nonempty face of a Delzant
-polytope for an integral lattice `i : N →+ V`. Let `f : N →+ N'` be onto with kernel the span of
-the normals `u j`, `j ∈ s`, and `g : V →L[ℝ] V'` onto with kernel inside the real span of the
-normals in `s`, with `g ∘ i = i' ∘ f`; for instance the quotient maps by these spans. For a point
-`x₀` on the facets in `s`, the presentation of `F_s - x₀` indexed by the facets `m` of `F_s`,
-with normals `f (u m)` and support constants `c m - ⟨x₀, u m⟩`, is Delzant for `i'`. -/
+/-- *The faces of a Delzant polytope are Delzant.* Let $`F_s` be a nonempty face of a Delzant
+polytope for an integral lattice {lean}`i : N →+ V`. Let {lean}`f : N →+ N'` be onto with kernel the
+span of the normals $`u(j)`, $`j \in s`, and {lean}`g : V →L[ℝ] V'` onto with kernel inside the real
+span of the normals in {lean}`s`, with $`g \circ i = i' \circ f`; for instance the quotient maps by
+these spans. For a point {lean}`x₀` on the facets in {lean}`s`, the presentation of $`F_s - x_0`
+indexed by the facets $`m` of $`F_s`, with normals $`f(u(m))` and support constants
+$`c m - \langle x_0, u m\rangle`, is Delzant for {lean}`i'`. -/
 theorem isDelzant_face [Finite ι] (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i)
     (hfg : ∀ n, g (i n) = i' (f n)) (hf : f.ker = (Submodule.span ℤ (u '' s)).toAddSubgroup)
     (hfs : Function.Surjective f)
@@ -342,12 +358,12 @@ theorem isDelzant_face [Finite ι] (hΔ : IsDelzant i u c) (hi : IsIntegralLatti
     or_iff_left_iff_imp]
   exact fun h ↦ absurd h (notMem_of_mem_faceFacets m'.property)
 
-/-- **The quotient of an integral lattice by the normals of a face.** For a nonempty face `F_s`
-of a Delzant polytope for an integral lattice `i : N →+ V`, let `f : N →+ N'` be onto with kernel
-the span of the normals `u j`, `j ∈ s`, and `g : V →L[ℝ] V'` onto with kernel inside the real
-span of the normals in `s`, with `g ∘ i = i' ∘ f`. Then `i'` is an integral lattice: at a vertex
-of `F_s`, the images of the normals of the facets through it but not in `s` form a basis of `N'`
-whose image is a basis of `V'`. -/
+/-- *The quotient of an integral lattice by the normals of a face.* For a nonempty face $`F_s` of a
+Delzant polytope for an integral lattice {lean}`i : N →+ V`, let {lean}`f : N →+ N'` be onto with
+kernel the span of the normals $`u(j)`, $`j \in s`, and {lean}`g : V →L[ℝ] V'` onto with kernel
+inside the real span of the normals in {lean}`s`, with $`g \circ i = i' \circ f`. Then {lean}`i'` is
+an integral lattice: at a vertex of $`F_s`, the images of the normals of the facets through it but
+not in {lean}`s` form a basis of {lean}`N'` whose image is a basis of {lean}`V'`. -/
 theorem isIntegralLattice_face [Finite ι] (hΔ : IsDelzant i u c)
     (hi : IsIntegralLattice i) (hfg : ∀ n, g (i n) = i' (f n))
     (hf : f.ker = (Submodule.span ℤ (u '' s)).toAddSubgroup) (hfs : Function.Surjective f)

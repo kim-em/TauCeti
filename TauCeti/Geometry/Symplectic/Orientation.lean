@@ -19,102 +19,113 @@ import TauCeti.Geometry.Symplectic.Lagrangian.Basic
 import TauCeti.LinearAlgebra.Basis.Fin
 import TauCeti.LinearAlgebra.Basis.Triangular
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic orientation
 
-Let `ω` be a symplectic form on a finite-dimensional real vector space `V`. Any two Darboux bases
-(`TauCeti.SymplecticForm.IsDarbouxBasis`, in `TauCeti.Geometry.Symplectic.Darboux.Basis`) have
-relative determinant `1` (`TauCeti.SymplecticForm.IsDarbouxBasis.det_eq_one`).
+Let $`\omega` be a symplectic form on a finite-dimensional real vector space $`V`. Any two Darboux
+bases ({name}`TauCeti.SymplecticForm.IsDarbouxBasis`, in
+{module}`TauCeti.Geometry.Symplectic.Darboux.Basis`) have relative determinant $`1`
+({name}`TauCeti.SymplecticForm.IsDarbouxBasis.det_eq_one`).
 
-All Darboux bases, listed in the interleaved order `(q₁, p₁, q₂, p₂, …, qₙ, pₙ)` (the reindexing
-by `finProdFinEquiv`), therefore induce one orientation of `V`: the **symplectic orientation**
-`TauCeti.SymplecticForm.orientation` (`TauCeti.SymplecticForm.IsDarbouxBasis.orientation_reindex`).
-Classically it is described as the orientation in which the top form `ωⁿ`, which takes the
-value `n!` on `(q₁, p₁, …, qₙ, pₙ)`, is positive; this file characterizes it through Darboux
-bases only and does not use exterior powers of `ω`.
+All Darboux bases, listed in the interleaved order $`(q_1, p_1, q_2, p_2, \ldots, q_n, p_n)` (the
+reindexing by {name}`finProdFinEquiv`), therefore induce one orientation of $`V`: the *symplectic
+orientation* {forward}`TauCeti.SymplecticForm.orientation`
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.orientation_reindex`). Classically it is described
+as the orientation in which the top form $`\omega^n`, which takes the value $`n!` on
+$`(q_1, p_1, \ldots, q_n, p_n)`, is positive; this file characterizes it through Darboux bases only
+and does not use exterior powers of $`\omega`.
 
-The symplectic orientation is natural: a linear symplectomorphism carries the symplectic
-orientation of its source to that of its target
-(`TauCeti.SymplecticForm.IsSymplectomorphism.map_orientation`). Rescaling `ω` by `c ≠ 0` changes
-it by the sign of `cⁿ` (`TauCeti.SymplecticForm.orientation_rescale`), so positive rescaling
-preserves it, while `-ω` has the opposite orientation exactly when `n` is odd. The symplectic
-orientation of a direct sum `ω₁ ⊕ ω₂` is the product of the symplectic orientations of the
-summands (`TauCeti.SymplecticForm.orientation_prod`). On the plane `ℝ × ℝ`, the standard
-symplectic form `ds ∧ dt` induces the orientation of the standard basis `(∂_s, ∂_t)`
-(`TauCeti.SymplecticForm.orientation_stdSymplecticForm_real`).
+The symplectic orientation is natural: a linear symplectomorphism carries the symplectic orientation
+of its source to that of its target
+({forward}`TauCeti.SymplecticForm.IsSymplectomorphism.map_orientation`). Rescaling $`\omega` by
+$`c \ne 0` changes it by the sign of $`c^n` ({forward}`TauCeti.SymplecticForm.orientation_rescale`),
+so positive rescaling preserves it, while $`-\omega` has the opposite orientation exactly when $`n`
+is odd. The symplectic orientation of a direct sum $`\omega_1 \oplus \omega_2` is the product of the
+symplectic orientations of the summands ({forward}`TauCeti.SymplecticForm.orientation_prod`). On the
+plane $`\mathbb{R} \times \mathbb{R}`, the standard symplectic form $`ds \land dt` induces the
+orientation of the standard basis $`(\partial_s, \partial_t)`
+({forward}`TauCeti.SymplecticForm.orientation_stdSymplecticForm_real`).
 
-The symplectic orientation is also determined by any almost complex structure `J` that `ω` tames,
-`ω(v, J v) > 0` for `v ≠ 0`: every `J`-adapted basis `(v₁, J v₁, …, vₙ, J vₙ)` is positive
-(`TauCeti.SymplecticForm.Tames.orientation_reindex`). The proof is the symplectic Gram–Schmidt
-process: the span of the first `i` adapted pairs is `J`-invariant, hence symplectic, and projecting
-the next pair onto its symplectic complement yields a Darboux basis whose matrix in the adapted
-basis is triangular with positive diagonal. Hence two symplectic forms taming a common `J` have the
-same orientation (`TauCeti.SymplecticForm.Tames.orientation_eq`). Since every almost complex
-structure is tamed by some symplectic form (`TauCeti.AlmostComplexStructure.exists_tames`), this
-defines the complex orientation of `(V, J)` (`TauCeti.AlmostComplexStructure.orientation`).
-Taming a fixed `J` is an open condition on `ω`, so this is the input for the local constancy of the
-tangent symplectic orientations of a symplectic manifold.
+The symplectic orientation is also determined by any almost complex structure $`J` that $`\omega`
+tames, $`\omega(v, J v) > 0` for $`v \ne 0`: every $`J`-adapted basis
+$`(v_1, J v_1, \ldots, v_n, J v_n)` is positive
+({forward}`TauCeti.SymplecticForm.Tames.orientation_reindex`). The proof is the symplectic
+Gram–Schmidt process: the span of the first $`i` adapted pairs is $`J`-invariant, hence symplectic,
+and projecting the next pair onto its symplectic complement yields a Darboux basis whose matrix in
+the adapted basis is triangular with positive diagonal. Hence two symplectic forms taming a common
+$`J` have the same orientation ({forward}`TauCeti.SymplecticForm.Tames.orientation_eq`). Since every
+almost complex structure is tamed by some symplectic form
+({name}`TauCeti.AlmostComplexStructure.exists_tames`), this defines the complex orientation of
+$`(V, J)` ({forward}`TauCeti.AlmostComplexStructure.orientation`). Taming a fixed $`J` is an open
+condition on $`\omega`, so this is the input for the local constancy of the tangent symplectic
+orientations of a symplectic manifold.
 
-The complex orientation of a direct sum `J₁ ⊕ J₂` is the product of the complex orientations
-(`TauCeti.AlmostComplexStructure.orientation_prod`). More generally, let `i : W → V` and
-`q : V → Q` be complex linear with `ker q ≤ range i`, and let `l` be a section of `q` that is
-only real linear. Then the splitting `(w, ν) ↦ i w + l ν` of `V` carries the product of the
-complex orientations of `W` and `Q` to that of `V`
-(`TauCeti.AlmostComplexStructure.map_prod_orientation_of_ker_le_range`): it differs from a
-complex-linear splitting by a shear of `W × Q`. This compares the orientation of an ambient
+The complex orientation of a direct sum $`J_1 \oplus J_2` is the product of the complex orientations
+({forward}`TauCeti.AlmostComplexStructure.orientation_prod`). More generally, let $`i : W \to V` and
+$`q : V \to Q` be complex linear with $`\ker q \le \operatorname{range} i`, and let $`l` be a
+section of $`q` that is only real linear. Then the splitting $`(w, \nu) \mapsto i w + l \nu` of $`V`
+carries the product of the complex orientations of $`W` and $`Q` to that of $`V`
+({forward}`TauCeti.AlmostComplexStructure.map_prod_orientation_of_ker_le_range`): it differs from a
+complex-linear splitting by a shear of $`W \times Q`. This compares the orientation of an ambient
 tangent space with those of an almost complex submanifold and of its normal space.
 
 This is the linear model for the orientation of a symplectic manifold, read on each tangent
 space, and the product law computes the orientation of a product such as
-`(ℝ², ds ∧ dt) × (V, ω)`.
+$`(\mathbb{R}^2, ds \land dt) \times (V, \omega)`.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.orientation ω hk`: the symplectic orientation of `V`, indexed by
-  `Fin k` where `finrank ℝ V = k`.
-* `TauCeti.AlmostComplexStructure.orientation J hk`: the complex orientation of `(V, J)`, in which
-  the `J`-adapted bases are positive.
+* {forward}`TauCeti.SymplecticForm.orientation` applied to ω and hk: the symplectic orientation of
+  $`V`, indexed by {forward_lean}`Fin k` where $`\operatorname{finrank}(\mathbb{R}, V) = k`.
+* {forward}`TauCeti.AlmostComplexStructure.orientation` applied to J and hk: the complex orientation
+  of $`(V, J)`, in which the $`J`-adapted bases are positive.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.orientation_rescale_of_neg_of_even`,
-  `TauCeti.SymplecticForm.orientation_rescale_of_neg_of_odd`: rescaling by `c < 0` keeps the
-  symplectic orientation when half the dimension is even and reverses it when it is odd.
-* `TauCeti.SymplecticForm.orientation_prod`: the symplectic orientation of a direct sum is the
-  product of the symplectic orientations.
-* `TauCeti.SymplecticForm.orientation_stdSymplecticForm_real`: the standard symplectic form on
-  `ℝ × ℝ` induces the orientation of the standard basis.
-* `TauCeti.SymplecticForm.orientation_transport_prodAssoc_stdSymplecticForm_prod`: the symplectic
-  orientation of `ds ∧ dt + ω` on `ℝ × (ℝ × V)` is `∂_s`, then `∂_t`, then that of `ω`.
-* `TauCeti.SymplecticForm.Tames.orientation_reindex`: if `ω` tames `J`, every `J`-adapted basis is
-  positive for the symplectic orientation.
-* `TauCeti.SymplecticForm.Tames.orientation_eq`: symplectic forms taming a common almost complex
-  structure have the same symplectic orientation.
-* `TauCeti.AlmostComplexStructure.orientation_eq_of_tames`: the complex orientation of `J` is the
-  symplectic orientation of any form taming `J`.
-* `TauCeti.AlmostComplexStructure.orientation_eq_basis_orientation`,
-  `TauCeti.AlmostComplexStructure.orientation_eq_basis_orientation_four`: a basis
-  `(v₁, J v₁, …, vₙ, J vₙ)` indexed by `Fin (2 * n)` induces the complex orientation of `J`.
-* `TauCeti.AlmostComplexStructure.map_orientation`: complex linear equivalences carry complex
-  orientations to complex orientations.
-* `TauCeti.AlmostComplexStructure.orientation_ofComplexModule`: on a complex vector space, the
-  complex orientation of multiplication by `i` is the canonical orientation
-  `TauCeti.complexOrientation`.
-* `TauCeti.AlmostComplexStructure.orientation_prod`: the complex orientation of a direct sum
-  `J₁ ⊕ J₂` is the product of the complex orientations.
-* `TauCeti.AlmostComplexStructure.map_prod_orientation_of_ker_le_range`: along an exact sequence
-  `W → V → Q` of complex-linear maps, every splitting `W × Q ≃ V` given by a real-linear section
-  of `V → Q` carries the product of the complex orientations of `W` and `Q` to the complex
-  orientation of `V`.
-* `Module.Basis.orientation_eq_finTwoProd_of_apply_one_eq`: on the plane `ℝ × ℝ`, every complex
-  frame `(e, (-e₂, e₁))` is positive for the orientation of the standard basis.
+* {forward}`TauCeti.SymplecticForm.orientation_rescale_of_neg_of_even`,
+  {forward}`TauCeti.SymplecticForm.orientation_rescale_of_neg_of_odd`: rescaling by $`c < 0` keeps
+  the symplectic orientation when half the dimension is even and reverses it when it is odd.
+* {forward}`TauCeti.SymplecticForm.orientation_prod`: the symplectic orientation of a direct sum is
+  the product of the symplectic orientations.
+* {forward}`TauCeti.SymplecticForm.orientation_stdSymplecticForm_real`: the standard symplectic form
+  on $`\mathbb{R} \times \mathbb{R}` induces the orientation of the standard basis.
+* {forward}`TauCeti.SymplecticForm.orientation_transport_prodAssoc_stdSymplecticForm_prod`: the
+  symplectic orientation of $`ds \land dt + \omega` on $`\mathbb{R} \times (\mathbb{R} \times V)` is
+  $`\partial_s`, then $`\partial_t`, then that of $`\omega`.
+* {forward}`TauCeti.SymplecticForm.Tames.orientation_reindex`: if $`\omega` tames $`J`, every
+  $`J`-adapted basis is positive for the symplectic orientation.
+* {forward}`TauCeti.SymplecticForm.Tames.orientation_eq`: symplectic forms taming a common almost
+  complex structure have the same symplectic orientation.
+* {forward}`TauCeti.AlmostComplexStructure.orientation_eq_of_tames`: the complex orientation of $`J`
+  is the symplectic orientation of any form taming $`J`.
+* {forward}`TauCeti.AlmostComplexStructure.orientation_eq_basis_orientation`,
+  {forward}`TauCeti.AlmostComplexStructure.orientation_eq_basis_orientation_four`: a basis
+  $`(v_1, J v_1, \ldots, v_n, J v_n)` indexed by {forward_lean}`Fin (2 * n)` induces the complex
+  orientation of $`J`.
+* {forward}`TauCeti.AlmostComplexStructure.map_orientation`: complex linear equivalences carry
+  complex orientations to complex orientations.
+* {forward}`TauCeti.AlmostComplexStructure.orientation_ofComplexModule`: on a complex vector space,
+  the complex orientation of multiplication by $`i` is the canonical orientation
+  {name}`TauCeti.complexOrientation`.
+* {forward}`TauCeti.AlmostComplexStructure.orientation_prod`: the complex orientation of a direct
+  sum $`J_1 \oplus J_2` is the product of the complex orientations.
+* {forward}`TauCeti.AlmostComplexStructure.map_prod_orientation_of_ker_le_range`: along an exact
+  sequence $`W \to V \to Q` of complex-linear maps, every splitting $`W \times Q \simeq V` given by
+  a real-linear section of $`V \to Q` carries the product of the complex orientations of $`W` and
+  $`Q` to the complex orientation of $`V`.
+* {forward}`Module.Basis.orientation_eq_finTwoProd_of_apply_one_eq`: on the plane
+  $`\mathbb{R} \times \mathbb{R}`, every complex frame $`(e, (-e_2, e_1))` is positive for the
+  orientation of the standard basis.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, 3rd ed., Oxford, 2017,
-  Section 2.1 (the symplectic volume form `ωⁿ`).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, 3rd ed., Oxford, 2017,
+  Section 2.1 (the symplectic volume form $`\omega^n`).
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 1.1 and Homework 1.
 -/
 
@@ -131,23 +142,24 @@ variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [AddCommGroup W] [Module 
 
 /-! ### The symplectic orientation -/
 
-/-- A symplectic vector space has even dimension `k`, so `k / 2 * 2 = k`. -/
+/-- A symplectic vector space has even dimension {lean}`k`, so $`k / 2 \cdot 2 = k`. -/
 private theorem div_two_mul_two [FiniteDimensional ℝ V] (ω : SymplecticForm V) {k : ℕ}
     (hk : finrank ℝ V = k) : k / 2 * 2 = k :=
   Nat.div_two_mul_two_of_even (hk ▸ ω.isAlt.even_finrank ω.nondegenerate)
 
 variable [FiniteDimensional ℝ V] {k : ℕ}
 
-/-- The **symplectic orientation** of a finite-dimensional symplectic vector space `(V, ω)` with
-`finrank ℝ V = k`: the orientation of the Darboux bases `(q₁, p₁, …, qₙ, pₙ)`, listed in this
-interleaved order (`TauCeti.SymplecticForm.IsDarbouxBasis.orientation_reindex`). -/
+/-- The *symplectic orientation* of a finite-dimensional symplectic vector space $`(V, \omega)` with
+{lean}`finrank ℝ V = k`: the orientation of the Darboux bases $`(q_1, p_1, \ldots, q_n, p_n)`,
+listed in this interleaved order
+({forward}`TauCeti.SymplecticForm.IsDarbouxBasis.orientation_reindex`). -/
 noncomputable def orientation (ω : SymplecticForm V) (hk : finrank ℝ V = k) :
     Orientation ℝ V (Fin k) :=
   ((ω.exists_isDarbouxBasis_of_finrank_eq (hk.trans (ω.div_two_mul_two hk).symm)).choose.reindex
     (finProdFinEquiv.trans (finCongr (ω.div_two_mul_two hk)))).orientation
 
-/-- **Every Darboux basis is positively oriented** for the symplectic orientation: the basis
-`(q₁, p₁, …, qₙ, pₙ)`, listed in this interleaved order, induces `ω.orientation`. -/
+/-- *Every Darboux basis is positively oriented* for the symplectic orientation: the basis
+$`(q_1, p_1, \ldots, q_n, p_n)`, listed in this interleaved order, induces {lean}`ω.orientation`. -/
 theorem IsDarbouxBasis.orientation_reindex (hb : ω.IsDarbouxBasis b) (hk : finrank ℝ V = k)
     (h : n * 2 = k) :
     (b.reindex (finProdFinEquiv.trans (finCongr h))).orientation = ω.orientation hk := by
@@ -157,8 +169,9 @@ theorem IsDarbouxBasis.orientation_reindex (hb : ω.IsDarbouxBasis b) (hk : finr
   rw [orientation, Basis.orientation_reindex, Basis.orientation_reindex,
     (Basis.orientation_eq_iff_det_pos _ _).2 (by rw [hb.det_eq_one hb₀]; exact one_pos)]
 
-/-- The symplectic orientation is natural: a linear symplectomorphism `e : (V, ω₁) → (W, ω₂)`
-carries the symplectic orientation of `ω₁` to that of `ω₂`. -/
+/-- The symplectic orientation is natural: a linear symplectomorphism
+$`e : (V, \omega_1) \to (W, \omega_2)` carries the symplectic orientation of {lean}`ω₁` to that of
+{lean}`ω₂`. -/
 theorem IsSymplectomorphism.map_orientation [FiniteDimensional ℝ W] {ω₁ : SymplecticForm V}
     {ω₂ : SymplecticForm W} {e : V ≃ₗ[ℝ] W} (he : IsSymplectomorphism ω₁ ω₂ e)
     (hk : finrank ℝ V = k) :
@@ -171,9 +184,9 @@ theorem IsSymplectomorphism.map_orientation [FiniteDimensional ℝ W] {ω₁ : S
   exact congrArg Basis.orientation <| Basis.eq_of_apply_eq fun x ↦ by
     simp only [Basis.map_apply, Basis.reindex_apply]
 
-/-- **Rescaling the symplectic orientation.** For `c ≠ 0` and `finrank ℝ V = k`, the symplectic
-orientation of `c • ω` is that of `ω` acted on by the unit `c ^ (k / 2)`, that is, by the sign of
-`c ^ (k / 2)`. -/
+/-- *Rescaling the symplectic orientation.* For $`c \ne 0` and {lean}`finrank ℝ V = k`, the
+symplectic orientation of $`c \cdot \omega` is that of {lean}`ω` acted on by the unit $`c^{k / 2}`,
+that is, by the sign of $`c^{k / 2}`. -/
 theorem orientation_rescale (ω : SymplecticForm V) {c : ℝ} (hc : c ≠ 0) (hk : finrank ℝ V = k) :
     (ω.rescale c hc).orientation hk = Units.mk0 c hc ^ (k / 2) • ω.orientation hk := by
   have h := ω.div_two_mul_two hk
@@ -202,7 +215,7 @@ theorem orientation_rescale_of_pos (ω : SymplecticForm V) {c : ℝ} (hc : 0 < c
   rw [orientation_rescale, Module.Ray.units_smul_of_pos]
   simpa using pow_pos hc _
 
-/-- Negative rescaling preserves the symplectic orientation when half the dimension, `k / 2`, is
+/-- Negative rescaling preserves the symplectic orientation when half the dimension, $`k / 2`, is
 even. -/
 theorem orientation_rescale_of_neg_of_even (ω : SymplecticForm V) {c : ℝ} (hc : c < 0)
     (he : Even (k / 2)) (hk : finrank ℝ V = k) :
@@ -210,7 +223,7 @@ theorem orientation_rescale_of_neg_of_even (ω : SymplecticForm V) {c : ℝ} (hc
   rw [orientation_rescale, Module.Ray.units_smul_of_pos]
   simpa using he.pow_pos hc.ne
 
-/-- Negative rescaling reverses the symplectic orientation when half the dimension, `k / 2`, is
+/-- Negative rescaling reverses the symplectic orientation when half the dimension, $`k / 2`, is
 odd. -/
 theorem orientation_rescale_of_neg_of_odd (ω : SymplecticForm V) {c : ℝ} (hc : c < 0)
     (ho : Odd (k / 2)) (hk : finrank ℝ V = k) :
@@ -218,8 +231,8 @@ theorem orientation_rescale_of_neg_of_odd (ω : SymplecticForm V) {c : ℝ} (hc 
   rw [orientation_rescale, Module.Ray.units_smul_of_neg]
   simpa using ho.pow_neg hc
 
-/-- **The symplectic orientation of a direct sum** `ω₁ ⊕ ω₂` is the product of the symplectic
-orientations of `ω₁` and `ω₂`. -/
+/-- *The symplectic orientation of a direct sum* $`\omega_1 \oplus \omega_2` is the product of the
+symplectic orientations of {lean}`ω₁` and {lean}`ω₂`. -/
 theorem orientation_prod [FiniteDimensional ℝ W] (ω₁ : SymplecticForm V) (ω₂ : SymplecticForm W)
     {m k : ℕ} (hm : finrank ℝ V = m) (hk : finrank ℝ W = k) (hmk : finrank ℝ (V × W) = m + k) :
     (ω₁.prod ω₂).orientation hmk =
@@ -237,8 +250,8 @@ theorem orientation_prod [FiniteDimensional ℝ W] (ω₁ : SymplecticForm V) (�
   rw [Basis.coe_reindex_prod_finProdFinEquiv b c h₁ h₂ h rfl, Basis.coe_prod_reindex_finSumFinEquiv]
   simp only [Fin.cast_eq_self]
 
-/-- The symplectic orientations of `ω` indexed by `Fin k` and by `Fin k'`, for `k = k'`, correspond
-under the identification `finCongr` of the index types. -/
+/-- The symplectic orientations of {lean}`ω` indexed by {lean}`Fin k` and by {lean}`Fin k'`, for
+$`k = k'`, correspond under the identification {name}`finCongr` of the index types. -/
 @[simp]
 theorem reindex_orientation (ω : SymplecticForm V) {k' : ℕ} (hk : finrank ℝ V = k) (h : k = k') :
     Orientation.reindex ℝ V (finCongr h) (ω.orientation hk) = ω.orientation (hk.trans h) := by
@@ -246,8 +259,8 @@ theorem reindex_orientation (ω : SymplecticForm V) {k' : ℕ} (hk : finrank ℝ
   simp
 
 /-- The symplectic orientation of the standard symplectic form
-`ω₀((s₁, t₁), (s₂, t₂)) = s₁ t₂ - t₁ s₂` on the plane `ℝ × ℝ` is the orientation of the standard
-basis `((1, 0), (0, 1))`. -/
+$`\omega_0((s_1, t_1), (s_2, t_2)) = s_1 t_2 - t_1 s_2` on the plane $`\mathbb{R} \times \mathbb{R}`
+is the orientation of the standard basis $`((1, 0), (0, 1))`. -/
 @[simp]
 theorem orientation_stdSymplecticForm_real (hk : finrank ℝ (ℝ × ℝ) = 2) :
     (stdSymplecticForm (V := ℝ)).orientation hk = (Basis.finTwoProd ℝ).orientation := by
@@ -263,10 +276,11 @@ theorem orientation_stdSymplecticForm_real (hk : finrank ℝ (ℝ × ℝ) = 2) :
     Basis.coe_reindex, Function.comp_apply, Basis.finTwoProd_zero, Basis.finTwoProd_one, h₀, h₁]
   exacts [stdDarbouxBasisReal_zero 0, stdDarbouxBasisReal_one 0]
 
-/-- The symplectic orientation of `ds ∧ dt + ω` on `ℝ × (ℝ × V)`, the direct sum of the standard
-symplectic form of the plane `ℝ²_(s,t)` with `ω`, reassociated, is the product of the standard
-orientation of `ℝ` (the `s`-direction), the standard orientation of `ℝ` (the `t`-direction) and the
-symplectic orientation of `ω`. -/
+/-- The symplectic orientation of $`ds \land dt + \omega` on
+$`\mathbb{R} \times (\mathbb{R} \times V)`, the direct sum of the standard symplectic form of the
+plane $`\mathbb{R}^2_{s,t}` with {lean}`ω`, reassociated, is the product of the standard orientation
+of $`\mathbb{R}` (the $`s`-direction), the standard orientation of $`\mathbb{R}` (the
+$`t`-direction) and the symplectic orientation of {lean}`ω`. -/
 theorem orientation_transport_prodAssoc_stdSymplecticForm_prod (ω : SymplecticForm V) {m : ℕ}
     (hm : finrank ℝ V = m) (hk : finrank ℝ (ℝ × (ℝ × V)) = 1 + (1 + m)) :
     (((stdSymplecticForm (V := ℝ)).prod ω).transport
@@ -291,9 +305,10 @@ theorem orientation_transport_prodAssoc_stdSymplecticForm_prod (ω : SymplecticF
 
 variable {J : AlmostComplexStructure V}
 
-/-- One step of the symplectic Gram–Schmidt process for a tamed almost complex structure. If `S`
-is `J`-invariant and `v ∉ S`, there is a pair `(x, y)` in the symplectic complement of `S` with
-`ω x y = 1`, `x ≡ v` and `y ≡ c • J v` modulo `S` for some `c > 0`. -/
+/-- One step of the symplectic Gram–Schmidt process for a tamed almost complex structure. If
+{lean}`S` is {lean}`J`-invariant and $`v \notin S`, there is a pair $`(x, y)` in the symplectic
+complement of {lean}`S` with $`\omega x y = 1`, $`x \equiv v` and $`y \equiv c \cdot J v` modulo
+{lean}`S` for some $`c > 0`. -/
 private theorem Tames.exists_pair (hJ : ω.Tames J) {S : Submodule ℝ V}
     (hS : S ∈ Module.End.invtSubmodule J.toLinearMap) {v : V} (hv : v ∉ S) :
     ∃ x y : V, x ∈ ω.orthogonal S ∧ y ∈ ω.orthogonal S ∧ ω x y = 1 ∧ x - v ∈ S ∧
@@ -330,9 +345,9 @@ private theorem Tames.exists_pair (hJ : ω.Tames J) {S : Submodule ℝ V}
     rw [this]
     exact sub_mem (neg_mem hzx) ((Module.End.mem_invtSubmodule _).1 hS hxv)
 
-/-- **A tamed almost complex structure determines the symplectic orientation.** If `ω` tames `J`,
-then every `J`-adapted basis `(v₁, J v₁, …, vₙ, J vₙ)`, listed in this interleaved order, is
-positive for the symplectic orientation of `ω`. -/
+/-- *A tamed almost complex structure determines the symplectic orientation.* If {lean}`ω` tames
+{lean}`J`, then every {lean}`J`-adapted basis $`(v_1, J v_1, \ldots, v_n, J v_n)`, listed in this
+interleaved order, is positive for the symplectic orientation of {lean}`ω`. -/
 theorem Tames.orientation_reindex (hJ : ω.Tames J) (hb : ∀ i, b (i, 1) = J (b (i, 0)))
     (hk : finrank ℝ V = k) (h : n * 2 = k) :
     (b.reindex (finProdFinEquiv.trans (finCongr h))).orientation = ω.orientation hk := by
@@ -391,8 +406,8 @@ theorem Tames.orientation_reindex (hJ : ω.Tames J) (hb : ∀ i, b (i, 1) = J (b
   rw [← hD.orientation_reindex hk h, Basis.orientation_reindex, Basis.orientation_reindex,
     (b.orientation_eq_iff_det_pos D).2 (by rwa [hDd])]
 
-/-- **Symplectic forms taming a common almost complex structure have the same symplectic
-orientation.** -/
+/-- *Symplectic forms taming a common almost complex structure have the same symplectic
+orientation.* -/
 theorem Tames.orientation_eq (hJ : ω.Tames J) {ω' : SymplecticForm V} (hJ' : ω'.Tames J)
     (hk : finrank ℝ V = k) : ω.orientation hk = ω'.orientation hk := by
   obtain ⟨n, b, hb⟩ := J.exists_basis_apply_one_eq
@@ -406,31 +421,33 @@ namespace AlmostComplexStructure
 variable {V W : Type*} [AddCommGroup V] [Module ℝ V] [FiniteDimensional ℝ V]
   [AddCommGroup W] [Module ℝ W] [FiniteDimensional ℝ W] {k : ℕ}
 
-/-- The **complex orientation** of a finite-dimensional real vector space `V` with an almost
-complex structure `J`, where `finrank ℝ V = k`: the orientation in which the `J`-adapted bases
-`(v₁, J v₁, …, vₙ, J vₙ)` are positive (`TauCeti.AlmostComplexStructure.orientation_reindex`). It
-is the symplectic orientation of any symplectic form taming `J`
-(`TauCeti.AlmostComplexStructure.orientation_eq_of_tames`). -/
+/-- The *complex orientation* of a finite-dimensional real vector space {lean}`V` with an almost
+complex structure {lean}`J`, where {lean}`finrank ℝ V = k`: the orientation in which the
+{lean}`J`-adapted bases $`(v_1, J v_1, \ldots, v_n, J v_n)` are positive
+({forward}`TauCeti.AlmostComplexStructure.orientation_reindex`). It is the symplectic orientation of
+any symplectic form taming {lean}`J`
+({forward}`TauCeti.AlmostComplexStructure.orientation_eq_of_tames`). -/
 noncomputable def orientation (J : AlmostComplexStructure V) (hk : finrank ℝ V = k) :
     Orientation ℝ V (Fin k) :=
   J.exists_tames.choose.orientation hk
 
-/-- The complex orientation of `J` is the symplectic orientation of every form taming `J`. -/
+/-- The complex orientation of {lean}`J` is the symplectic orientation of every form taming
+{lean}`J`. -/
 theorem orientation_eq_of_tames {J : AlmostComplexStructure V} {ω : SymplecticForm V}
     (hJ : ω.Tames J) (hk : finrank ℝ V = k) : J.orientation hk = ω.orientation hk :=
   J.exists_tames.choose_spec.orientation_eq hJ hk
 
-/-- **`J`-adapted bases are positive for the complex orientation.** Every `J`-adapted basis
-`(v₁, J v₁, …, vₙ, J vₙ)`, listed in this interleaved order, is positive. -/
+/-- *{lean}`J`-adapted bases are positive for the complex orientation.* Every {lean}`J`-adapted
+basis $`(v_1, J v_1, \ldots, v_n, J v_n)`, listed in this interleaved order, is positive. -/
 theorem orientation_reindex (J : AlmostComplexStructure V) {n : ℕ}
     {b : Basis (Fin n × Fin 2) ℝ V} (hb : ∀ i, b (i, 1) = J (b (i, 0))) (hk : finrank ℝ V = k)
     (h : n * 2 = k) :
     (b.reindex (finProdFinEquiv.trans (finCongr h))).orientation = J.orientation hk := by
   rw [J.exists_tames.choose_spec.orientation_reindex hb hk h, orientation]
 
-/-- **Interleaved adapted bases are positive for the complex orientation.** A basis `b` indexed by
-`Fin (2 * n)` with `b (2i + 1) = J (b (2i))` for every `i`, that is
-`(v₁, J v₁, …, vₙ, J vₙ)`, induces the complex orientation of `J`. -/
+/-- *Interleaved adapted bases are positive for the complex orientation.* A basis {lean}`b` indexed
+by {lean}`Fin (2 * n)` with $`b(2i + 1) = J(b(2i))` for every $`i`, that is
+$`(v_1, J v_1, \ldots, v_n, J v_n)`, induces the complex orientation of {lean}`J`. -/
 theorem orientation_eq_basis_orientation (J : AlmostComplexStructure V) {n : ℕ}
     {b : Basis (Fin (2 * n)) ℝ V}
     (hb : ∀ i : Fin n, b ⟨2 * i.val + 1, by omega⟩ = J (b ⟨2 * i.val, by omega⟩))
@@ -449,16 +466,16 @@ theorem orientation_eq_basis_orientation (J : AlmostComplexStructure V) {n : ℕ
   exact Basis.eq_of_apply_eq fun i ↦ by
     simp only [Basis.reindex_apply, Equiv.symm_symm, Equiv.apply_symm_apply]
 
-/-- **Adapted bases of a four-dimensional space are positive.** A basis `(v₀, J v₀, v₂, J v₂)` of
-a four-dimensional space induces the complex orientation of `J`. -/
+/-- *Adapted bases of a four-dimensional space are positive.* A basis $`(v_0, J v_0, v_2, J v_2)` of
+a four-dimensional space induces the complex orientation of {lean}`J`. -/
 theorem orientation_eq_basis_orientation_four (J : AlmostComplexStructure V)
     {b : Basis (Fin 4) ℝ V} (h₀ : J (b 0) = b 1) (h₂ : J (b 2) = b 3) (hk : finrank ℝ V = 4) :
     J.orientation hk = b.orientation :=
   J.orientation_eq_basis_orientation (n := 2) (fun i ↦ by fin_cases i <;> simp [h₀, h₂]) hk
 
-/-- **The complex orientation is natural.** A real linear equivalence `e : V ≃ₗ[ℝ] W` that is
-complex linear from `J` to `J'` (`e ∘ J = J' ∘ e`) carries the complex orientation of `J` to that
-of `J'`. -/
+/-- *The complex orientation is natural.* A real linear equivalence {lean}`e : V ≃ₗ[ℝ] W` that is
+complex linear from {lean}`J` to {lean}`J'` ($`e \circ J = J' \circ e`) carries the complex
+orientation of {lean}`J` to that of {lean}`J'`. -/
 theorem map_orientation {J : AlmostComplexStructure V} {J' : AlmostComplexStructure W}
     {e : V ≃ₗ[ℝ] W} (he : IsComplexLinearMap J J' e.toLinearMap) (hk : finrank ℝ V = k) :
     Orientation.map (Fin k) e (J.orientation hk) =
@@ -471,10 +488,10 @@ theorem map_orientation {J : AlmostComplexStructure V} {J' : AlmostComplexStruct
     (SymplecticForm.isSymplectomorphism_iff_transport_eq.2 rfl).map_orientation hk,
     J'.orientation_eq_of_tames (hJ' ▸ hω.transport e)]
 
-/-- **The complex orientation of a complex vector space.** On a complex vector space `E`, the
-complex orientation of multiplication by `i` is the canonical orientation
-`TauCeti.complexOrientation E`, in which the real bases `(b₀, i b₀, b₁, i b₁, …)` underlying the
-complex bases `b` are positive. -/
+/-- *The complex orientation of a complex vector space.* On a complex vector space {lean}`E`, the
+complex orientation of multiplication by $`i` is the canonical orientation
+{lean}`TauCeti.complexOrientation E`, in which the real bases $`(b_0, i b_0, b_1, i b_1, \ldots)`
+underlying the complex bases $`b` are positive. -/
 theorem orientation_ofComplexModule (E : Type*) [AddCommGroup E] [Module ℂ E] [Module ℝ E]
     [IsScalarTower ℝ ℂ E] [FiniteDimensional ℂ E] (hk : finrank ℝ E = k) :
     haveI := FiniteDimensional.trans ℝ ℂ E
@@ -499,9 +516,9 @@ theorem orientation_ofComplexModule (E : Type*) [AddCommGroup E] [Module ℂ E] 
   exact Basis.eq_of_apply_eq fun i ↦ by
     simp only [b, he, Basis.reindex_apply, Equiv.symm_trans_apply]
 
-/-- **The complex orientation of a direct sum** `J₁ ⊕ J₂` (`TauCeti.AlmostComplexStructure.prod`)
-is the product of the complex orientations of `J₁` and `J₂`, the directions of `V` before those
-of `W`. -/
+/-- *The complex orientation of a direct sum* $`J_1 \oplus J_2`
+({name}`TauCeti.AlmostComplexStructure.prod`) is the product of the complex orientations of
+{lean}`J₁` and {lean}`J₂`, the directions of {lean}`V` before those of {lean}`W`. -/
 theorem orientation_prod (J₁ : AlmostComplexStructure V) (J₂ : AlmostComplexStructure W)
     {m n : ℕ} (hm : finrank ℝ V = m) (hn : finrank ℝ W = n) (hmn : finrank ℝ (V × W) = m + n) :
     (J₁.prod J₂).orientation hmn = (J₁.orientation hm).prod (J₂.orientation hn) hm hn := by
@@ -517,9 +534,11 @@ variable {Q : Type*} [AddCommGroup Q] [Module ℝ Q] [FiniteDimensional ℝ Q]
   {i : W →ₗ[ℝ] V} {l : Q →ₗ[ℝ] V}
 
 omit [FiniteDimensional ℝ V] [FiniteDimensional ℝ W] [FiniteDimensional ℝ Q] in
-/-- A splitting `(w, ν) ↦ i w + l ν` with `i` complex linear and `J (l ν) - l (K ν)` in the
-range of `i` becomes complex linear for `j ⊕ K` after a shear `(w, ν) ↦ (w + s ν, ν)`: take
-`s ν = j (d ν) / 2`, where `i (d ν) = J (l ν) - l (K ν)`. -/
+/-- A splitting $`(w, \nu) \mapsto i w + l \nu` with {lean}`i` complex linear and
+$`J(l(\nu)) - l(K(\nu))` in the range of {lean}`i` becomes complex linear for $`j \oplus K` after a
+shear $`(w, \nu) \mapsto (w + s \nu, \nu)`: take $`s(\nu) = j(d(\nu)) / 2`, where
+$`i(d(\nu)) = J(l(\nu)) - l(K(\nu))`.
+-/
 private theorem exists_isComplexLinearMap_shear_trans (T : (W × Q) ≃ₗ[ℝ] V)
     (hT : ∀ p, T p = i p.1 + l p.2) (hi : IsComplexLinearMap j J i)
     (hl : ∀ ν, J (l ν) - l (K ν) ∈ LinearMap.range i) :
@@ -548,18 +567,19 @@ private theorem exists_isComplexLinearMap_shear_trans (T : (W × Q) ≃ₗ[ℝ] 
     map_neg, apply_apply, hij]
   module
 
-/-- **The complex orientation splits along an exact sequence.** Let `i : W → V` and
-`q : V → Q` be complex linear for almost complex structures `j`, `J` and `K`, with
-`ker q ≤ range i`, and let `l` be a real-linear section of `q`, `q (l ν) = ν`. If
-`(w, ν) ↦ i w + l ν` is a linear equivalence `T : W × Q ≃ V`, then `T` carries the product of the
-complex orientations of `j` and `K` to the complex orientation of `J`.
+/-- *The complex orientation splits along an exact sequence.* Let $`i : W \to V` and $`q : V \to Q`
+be complex linear for almost complex structures {lean}`j`, {lean}`J` and {lean}`K`, with
+$`\ker q \le \operatorname{range} i`, and let {lean}`l` be a real-linear section of {lean}`q`,
+{lean}`∀ ν, q (l ν) = ν`. If $`(w, \nu) \mapsto i w + l \nu` is a linear equivalence
+$`T : W \times Q \simeq V`, then {lean}`T` carries the product of the complex orientations of
+{lean}`j` and {lean}`K` to the complex orientation of {lean}`J`.
 
-The section `l` need not be complex linear: `J (l ν) - l (K ν)` lies in `ker q`, hence in the
-range of `i`, so `T` differs from a complex-linear equivalence by a shear of `W × Q`, which
-preserves orientations. For an embedded pseudoholomorphic curve, with `i` the differential and `q`
-the projection to the normal space, this says that the complex orientation of the ambient tangent
-space is the orientation of the curve followed by the complex orientation of the normal space,
-for every choice of complement of the tangent space. -/
+The section {lean}`l` need not be complex linear: $`J(l(\nu)) - l(K(\nu))` lies in $`\ker q`, hence
+in the range of {lean}`i`, so {lean}`T` differs from a complex-linear equivalence by a shear of
+$`W \times Q`, which preserves orientations. For an embedded pseudoholomorphic curve, with {lean}`i`
+the differential and {lean}`q` the projection to the normal space, this says that the complex
+orientation of the ambient tangent space is the orientation of the curve followed by the complex
+orientation of the normal space, for every choice of complement of the tangent space. -/
 theorem map_prod_orientation_of_ker_le_range {q : V →ₗ[ℝ] Q} (T : (W × Q) ≃ₗ[ℝ] V)
     (hT : ∀ p, T p = i p.1 + l p.2) (hi : IsComplexLinearMap j J i)
     (hq : IsComplexLinearMap J K q) (hqi : LinearMap.ker q ≤ LinearMap.range i)
@@ -583,11 +603,12 @@ end AlmostComplexStructure
 
 end TauCeti
 
-/-- **Complex frames of the plane are positive.** A basis `(e, (-e₂, e₁))` of `ℝ × ℝ`, whose second
-vector is the image of the first under the standard complex structure `(a, b) ↦ (-b, a)`, has the
-orientation of the standard basis `((1, 0), (0, 1))`: the standard symplectic form `ds ∧ dt` tames
-this structure (`TauCeti.SymplecticForm.Tames.orientation_reindex`) and induces that orientation
-(`TauCeti.SymplecticForm.orientation_stdSymplecticForm_real`). -/
+/-- *Complex frames of the plane are positive.* A basis $`(e, (-e_2, e_1))` of
+$`\mathbb{R} \times \mathbb{R}`, whose second vector is the image of the first under the standard
+complex structure $`(a, b) \mapsto (-b, a)`, has the orientation of the standard basis
+$`((1, 0), (0, 1))`: the standard symplectic form $`ds \land dt` tames this structure
+({name}`TauCeti.SymplecticForm.Tames.orientation_reindex`) and induces that orientation
+({name}`TauCeti.SymplecticForm.orientation_stdSymplecticForm_real`). -/
 theorem Module.Basis.orientation_eq_finTwoProd_of_apply_one_eq (b : Basis (Fin 2) ℝ (ℝ × ℝ))
     (hb : b 1 = (-(b 0).2, (b 0).1)) :
     b.orientation = (Basis.finTwoProd ℝ).orientation := by

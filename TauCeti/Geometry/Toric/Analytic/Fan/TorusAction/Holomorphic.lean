@@ -9,32 +9,37 @@ public import TauCeti.Geometry.Toric.Analytic.Cone.TorusAction.Holomorphic
 public import TauCeti.Geometry.Toric.Analytic.Fan.DenseTorus
 public import TauCeti.Geometry.Toric.Analytic.Fan.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.TorusAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus action on a fan realization is holomorphic
 
 The coordinate-free complex torus acts on the analytic realization of a regular fan by translating
 points of the affine charts. This file proves that the action map
-`ComplexTorus N × X_Φ → X_Φ` is holomorphic, for the complex structure of the realization and the
-complex structure of the torus given by any free presentation of its character lattice.
+$`\operatorname{ComplexTorus}(N) \times X_\Phi \to X_\Phi` is holomorphic, for the complex structure
+of the realization and the complex structure of the torus given by any free presentation of its
+character lattice.
 
-Holomorphy is local. Near a point of the image of the affine chart of a cone `σ`, the action is the
-affine torus action on that chart, conjugated by the inclusion of the chart, which is a
-biholomorphism onto its open image. The affine action is holomorphic for the complex structure of
-an integral basis extending the primitive ray generators of `σ`. Consequently the canonical
+Holomorphy is local. Near a point of the image of the affine chart of a cone $`\sigma`, the action
+is the affine torus action on that chart, conjugated by the inclusion of the chart, which is a
+biholomorphism onto its open image. The affine action is holomorphic for the complex structure of an
+integral basis extending the primitive ray generators of $`\sigma`. Consequently the canonical
 inclusion of the complex torus into the realization of a nonempty regular fan, the orbit map of the
 distinguished point of the zero cone, is holomorphic.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.contMDiffSMul_complexTorus_analyticRealization`: the complex torus acts
-  holomorphically on the analytic realization of a regular fan.
-* `TauCeti.Toric.Fan.contMDiff_analyticTorusι`: the canonical torus inclusion is holomorphic.
+* {forward}`TauCeti.Toric.Fan.contMDiffSMul_complexTorus_analyticRealization`: the complex torus
+  acts holomorphically on the analytic realization of a regular fan.
+* {forward}`TauCeti.Toric.Fan.contMDiff_analyticTorusι`: the canonical torus inclusion is
+  holomorphic.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§3.1–3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§3.1–3.2.
 -/
 
 public section
@@ -53,7 +58,7 @@ variable (hΦ0 : Nonempty Φ.cones) (e : IntegralCharacter N ≃+ (ι →₀ ℤ
 
 /-- The coordinate-free complex torus acts holomorphically on the analytic realization of a
 regular fan. The torus carries the complex structure of a free presentation of its character
-lattice, and the realization its complex manifold structure modelled on `ℂ ^ n`. -/
+lattice, and the realization its complex manifold structure modelled on $`\mathbb{C}^n`. -/
 theorem contMDiffSMul_complexTorus_analyticRealization (n : ℕ∞ω) :
     let _ := complexTorusChartedSpace e
     letI := Φ.analyticChartedSpace hΦ

@@ -8,40 +8,46 @@ module
 public import TauCeti.Geometry.Symplectic.Manifold.LiouvilleMeasure
 public import TauCeti.Geometry.Symplectic.Prequantization.Operator
 import TauCeti.Geometry.Symplectic.Manifold.LiouvilleMeasure.Divergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Formal symmetry of prequantum operators
 
-Let `σ` be a two-form on `M`, `ℏ` a real number and `∇` a connection on the trivial complex line
-`M × ℂ` which is compatible with the standard real fibre metric. Such a connection commutes with
-multiplication by `i` and satisfies `d⟪s, t⟫ = ⟪∇s, t⟫ + ⟪s, ∇t⟫` for the Hermitian metric
-`⟪z, w⟫ = conj z w` (`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_complex`). For a real
-function `f`, the prequantum operator `Q_f s = iℏ ∇_{X_f} s + f s`
-(`TauCeti.SmoothTwoForm.prequantumOperator`) then satisfies the pointwise identity
+Let $`\sigma` be a two-form on $`M`, {forward_lean}`ℏ` a real number and $`\nabla` a connection on
+the trivial complex line $`M \times \mathbb{C}` which is compatible with the standard real fibre
+metric. Such a connection commutes with multiplication by $`i` and satisfies
+$`d\langle s, t \rangle = \langle \nabla s, t \rangle + \langle s, \nabla t \rangle` for the
+Hermitian metric $`\langle z, w \rangle = \overline{z} w`
+({name}`CovariantDerivative.IsMetricCompatible.mvfderiv_inner_complex`). For a real function $`f`,
+the prequantum operator $`Q_f s = i\hbar \nabla_{X_f} s + f s`
+({name}`TauCeti.SmoothTwoForm.prequantumOperator`) then satisfies the pointwise identity
 
-`⟪s, Q_f t⟫ = ⟪Q_f s, t⟫ + iℏ d⟪s, t⟫(X_f)`
+$`\langle s, Q_f t \rangle = \langle Q_f s, t \rangle + i\hbar \, d\langle s, t \rangle(X_f)`
 
-(`TauCeti.SmoothTwoForm.inner_prequantumOperator_right`). If `σ` is symplectic and `M` is a
-Hausdorff Lindelöf manifold without boundary, Hamiltonian vector fields are divergence-free for the
-Liouville measure `μ = |σⁿ / n!|`
-(`TauCeti.SmoothTwoForm.IsSymplectic.integral_mvfderiv_hamiltonianVectorField_eq_zero`), so the
-last term integrates to zero whenever `⟪s, t⟫` is compactly supported. This is the formal
-symmetry identity of `Q_f` for the Liouville measure of a boundaryless `M`:
+({name}`TauCeti.SmoothTwoForm.inner_prequantumOperator_right`). If $`\sigma` is symplectic and $`M`
+is a Hausdorff Lindelöf manifold without boundary, Hamiltonian vector fields are divergence-free for
+the Liouville measure $`\mu = |\sigma^n / n!|`
+({name}`TauCeti.SmoothTwoForm.IsSymplectic.integral_mvfderiv_hamiltonianVectorField_eq_zero`), so
+the last term integrates to zero whenever $`\langle s, t \rangle` is compactly supported. This is
+the formal symmetry identity of $`Q_f` for the Liouville measure of a boundaryless $`M`:
 
-`∫ ⟪Q_f s, t⟫ dμ = ∫ ⟪s, Q_f t⟫ dμ`
+$`\int \langle Q_f s, t \rangle \, d\mu = \int \langle s, Q_f t \rangle \, d\mu`
 
-for a smooth real function `f` and `C¹` sections `s`, `t` with `⟪s, t⟫` compactly supported
-(`TauCeti.SmoothTwoForm.IsSymplectic.integral_inner_prequantumOperator_left`). The
-boundarylessness is essential: on a manifold with boundary, `d⟪s, t⟫(X_f)` may integrate to a
-nonzero boundary flux even when `⟪s, t⟫` is compactly supported. No completeness of `X_f` and no
-integrability of the integrands is assumed: when one side is not integrable, neither is the other,
-and both Bochner integrals vanish.
+for a smooth real function $`f` and $`C^1` sections $`s`, $`t` with $`\langle s, t \rangle`
+compactly supported
+({forward}`TauCeti.SmoothTwoForm.IsSymplectic.integral_inner_prequantumOperator_left`). The
+boundarylessness is essential: on a manifold with boundary, $`d\langle s, t \rangle(X_f)` may
+integrate to a nonzero boundary flux even when $`\langle s, t \rangle` is compactly supported. No
+completeness of $`X_f` and no integrability of the integrands is assumed: when one side is not
+integrable, neither is the other, and both Bochner integrals vanish.
 
 ## References
 
-* B. Kostant, *Quantization and unitary representations*, in Lectures in Modern Analysis and
+* B. Kostant, _Quantization and unitary representations_, in Lectures in Modern Analysis and
   Applications III, Lecture Notes in Mathematics 170, Springer, 1970, 87–208.
-* N. M. J. Woodhouse, *Geometric Quantization*, second edition, Oxford, 1992, Section 8.3.
+* N. M. J. Woodhouse, _Geometric Quantization_, second edition, Oxford, 1992, Section 8.3.
 -/
 
 public noncomputable section
@@ -58,11 +64,11 @@ variable {E H M : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Topological
   [FiniteDimensional ℝ E] [I.Boundaryless] [T2Space M] [MeasurableSpace M] [BorelSpace M]
   [LindelofSpace M] {n : ℕ} [Fact (Module.finrank ℝ E = 2 * n)]
 
-/-- **Formal symmetry of prequantum operators.** Let `σ` be a symplectic form with Liouville
-measure `μ` on a Hausdorff Lindelöf manifold without boundary, `∇` a connection on the trivial
-complex line compatible with the real fibre metric and `f` a smooth real function. For `C¹`
-sections `s`, `t` whose Hermitian product `⟪s, t⟫` is compactly supported,
-`∫ ⟪Q_f s, t⟫ dμ = ∫ ⟪s, Q_f t⟫ dμ`. -/
+/-- *Formal symmetry of prequantum operators.* Let {lean}`σ` be a symplectic form with Liouville
+measure $`\mu` on a Hausdorff Lindelöf manifold without boundary, $`\nabla` a connection on the
+trivial complex line compatible with the real fibre metric and {lean}`f` a smooth real function. For
+$`C^1` sections {lean}`s`, {lean}`t` whose Hermitian product $`\langle s, t \rangle` is compactly
+supported, $`\int \langle Q_f s, t \rangle \, d\mu = \int \langle s, Q_f t \rangle \, d\mu`. -/
 theorem IsSymplectic.integral_inner_prequantumOperator_left (hσ : σ.IsSymplectic)
     (hcov : cov.IsMetricCompatible) (hf : ContMDiff I 𝓘(ℝ) ∞ f) (hs : ContMDiff I 𝓘(ℝ, ℂ) 1 s)
     (ht : ContMDiff I 𝓘(ℝ, ℂ) 1 t) (hst : HasCompactSupport fun x ↦ inner ℂ (s x) (t x)) :

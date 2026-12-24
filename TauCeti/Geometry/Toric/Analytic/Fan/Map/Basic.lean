@@ -6,45 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Analytic.Fan.Subfan.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toric maps of analytic realizations
 
-A morphism of fans `f : FanHom Φ Ψ` carries every cone `σ` of `Φ` into a cone `υ` of `Ψ`.
-Precomposition of characters with the lattice map of `f` sends the dual semigroup of `υ` to the
-dual semigroup of `σ`, and pulling complex points back along this map of semigroups gives a
-continuous map from the affine analytic chart of `σ` to the affine analytic chart of `υ`. Viewed in
-the analytic realization of `Ψ`, these chart maps do not depend on the target cone `υ`, and they
-commute with the face maps of the source fan. They therefore glue to a continuous map
-`FanHom.analyticMap` between the analytic realizations of two regular fans, the analytic
-counterpart of the morphism of toric schemes `TauCeti.Toric.FanHom.algebraicMap`.
+A morphism of fans $`f`, an element of {name (full := TauCeti.Toric.FanHom)}`FanHom` $`\Phi`
+$`\Psi`, carries every cone $`\sigma` of $`\Phi` into a cone $`\upsilon` of $`\Psi`. Precomposition
+of characters with the lattice map of $`f` sends the dual semigroup of $`\upsilon` to the dual
+semigroup of $`\sigma`, and pulling complex points back along this map of semigroups gives a
+continuous map from the affine analytic chart of $`\sigma` to the affine analytic chart of
+$`\upsilon`. Viewed in the analytic realization of $`\Psi`, these chart maps do not depend on the
+target cone $`\upsilon`, and they commute with the face maps of the source fan. They therefore glue
+to a continuous map {forward (full := TauCeti.Toric.FanHom.analyticMap)}`FanHom.analyticMap` between
+the analytic realizations of two regular fans, the analytic counterpart of the morphism of toric
+schemes
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.Scheme")}`TauCeti.Toric.FanHom.algebraicMap`.
 
-On the chart of a cone `σ` the glued map is the chart map into the chart of the least target cone
-`TauCeti.Toric.FanHom.leastCone`, or equivalently into the chart of any target cone containing the
-image of `σ`. The construction is functorial: the identity morphism of a fan induces the identity,
-and a composite of fan morphisms induces the composite map. The inclusion of an open subfan
-induces the open-subfan map `TauCeti.Toric.Fan.subfanAnalyticMap`, so the open-subfan maps inherit
-this functoriality: on all the cones of a fan the open-subfan map is the identity, and for nested
-open subfans the open-subfan maps compose.
+On the chart of a cone $`\sigma` the glued map is the chart map into the chart of the least target
+cone {name}`TauCeti.Toric.FanHom.leastCone`, or equivalently into the chart of any target cone
+containing the image of $`\sigma`. The construction is functorial: the identity morphism of a fan
+induces the identity, and a composite of fan morphisms induces the composite map. The inclusion of
+an open subfan induces the open-subfan map {name}`TauCeti.Toric.Fan.subfanAnalyticMap`, so the
+open-subfan maps inherit this functoriality: on all the cones of a fan the open-subfan map is the
+identity, and for nested open subfans the open-subfan maps compose.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanHom.analyticChartMap`: the map of affine analytic charts induced by a fan
-  morphism and a target cone containing the image of the source cone.
-* `TauCeti.Toric.FanHom.analyticMap`: the continuous map of analytic realizations induced by a
-  morphism of regular fans.
-* `TauCeti.Toric.FanHom.analyticMap_analyticAffineChartι`: its chart formula.
-* `TauCeti.Toric.FanHom.analyticMap_id` and `TauCeti.Toric.FanHom.analyticMap_comp`: its
-  functoriality.
-* `TauCeti.Toric.FanHom.analyticMap_subfanInclusion`: the inclusion of an open subfan induces the
-  open-subfan map.
-* `TauCeti.Toric.Fan.subfanAnalyticMap_self` and `TauCeti.Toric.Fan.subfanAnalyticMap_comp`: the
-  functoriality of the open-subfan maps for nested open subfans.
+* {forward}`TauCeti.Toric.FanHom.analyticChartMap`: the map of affine analytic charts induced by a
+  fan morphism and a target cone containing the image of the source cone.
+* {forward}`TauCeti.Toric.FanHom.analyticMap`: the continuous map of analytic realizations induced
+  by a morphism of regular fans.
+* {forward}`TauCeti.Toric.FanHom.analyticMap_analyticAffineChartι`: its chart formula.
+* {forward}`TauCeti.Toric.FanHom.analyticMap_id` and
+  {forward}`TauCeti.Toric.FanHom.analyticMap_comp`: its functoriality.
+* {forward}`TauCeti.Toric.FanHom.analyticMap_subfanInclusion`: the inclusion of an open subfan
+  induces the open-subfan map.
+* {forward}`TauCeti.Toric.Fan.subfanAnalyticMap_self` and
+  {forward}`TauCeti.Toric.Fan.subfanAnalyticMap_comp`: the functoriality of the open-subfan maps for
+  nested open subfans.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section
@@ -62,9 +69,9 @@ variable {N N' N'' V V' V'' : Type u} [AddCommGroup N] [AddCommGroup N'] [AddCom
 
 /-! ### Chart maps -/
 
-/-- The map from the affine analytic chart of a cone `σ` of `Φ` to the affine analytic chart of a
-cone `υ` of `Ψ` into which the fan morphism carries `σ`: complex points are pulled back along the
-map of dual semigroups induced by the fan morphism. -/
+/-- The map from the affine analytic chart of a cone {lean}`σ` of {lean}`Φ` to the affine analytic
+chart of a cone {lean}`υ` of {lean}`Ψ` into which the fan morphism carries {lean}`σ`: complex points
+are pulled back along the map of dual semigroups induced by the fan morphism. -/
 noncomputable def analyticChartMap {σ : Φ.cones} {υ : Ψ.cones}
     (h : Set.MapsTo f.realMap (σ.val : Set V) (υ.val : Set V')) :
     (Φ.analyticAffineChartDiagram).obj σ ⟶ (Ψ.analyticAffineChartDiagram).obj υ :=
@@ -174,8 +181,8 @@ noncomputable def analyticMap : Φ.analyticRealization hΦ ⟶ Ψ.analyticRealiz
     rw [GlueData.diagram_fst, GlueData.diagram_snd]
     exact f.analyticAffineChartι_analyticChartMap_eq_of_eq hΦ hΨ _ _ (hglue σ τ x))
 
-/-- On the chart of a cone `σ`, the glued map is the chart map into the chart of any target cone
-`υ` into which the fan morphism carries `σ`. -/
+/-- On the chart of a cone {lean}`σ`, the glued map is the chart map into the chart of any target
+cone {lean}`υ` into which the fan morphism carries {lean}`σ`. -/
 @[reassoc]
 theorem analyticAffineChartι_comp_analyticMap {σ : Φ.cones} {υ : Ψ.cones}
     (h : Set.MapsTo f.realMap (σ.val : Set V) (υ.val : Set V')) :
@@ -185,8 +192,8 @@ theorem analyticAffineChartι_comp_analyticMap {σ : Φ.cones} {υ : Ψ.cones}
   exact (Limits.Multicoequalizer.π_desc _ _ _ _ _).trans
     (f.analyticChartMap_comp_analyticAffineChartι hΨ _ h)
 
-/-- On a point of the chart of a cone `σ`, the glued map is the chart map into the chart of any
-target cone `υ` into which the fan morphism carries `σ`. -/
+/-- On a point of the chart of a cone {lean}`σ`, the glued map is the chart map into the chart of
+any target cone {lean}`υ` into which the fan morphism carries {lean}`σ`. -/
 theorem analyticMap_analyticAffineChartι_of_mapsTo {σ : Φ.cones} {υ : Ψ.cones}
     (h : Set.MapsTo f.realMap (σ.val : Set V) (υ.val : Set V'))
     (x : (Φ.analyticAffineChartDiagram).obj σ) :
@@ -194,9 +201,10 @@ theorem analyticMap_analyticAffineChartι_of_mapsTo {σ : Φ.cones} {υ : Ψ.con
       Ψ.analyticAffineChartι hΨ υ (f.analyticChartMap h x) :=
   ConcreteCategory.congr_hom (f.analyticAffineChartι_comp_analyticMap hΦ hΨ h) x
 
-/-- On a point of the chart of a cone `σ`, the glued map is the chart map into the chart of the
-least target cone `TauCeti.Toric.FanHom.leastCone`. This is the analytic counterpart of
-`TauCeti.Toric.FanHom.affineToricChartι_comp_algebraicMap`. -/
+/-- On a point of the chart of a cone {lean}`σ`, the glued map is the chart map into the chart of
+the least target cone {name}`TauCeti.Toric.FanHom.leastCone`. This is the analytic counterpart of
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.Fan.Scheme")}`TauCeti.Toric.FanHom.affineToricChartι_comp_algebraicMap`.
+-/
 @[simp]
 theorem analyticMap_analyticAffineChartι (σ : Φ.cones)
     (x : (Φ.analyticAffineChartDiagram).obj σ) :
@@ -290,9 +298,10 @@ theorem subfanAnalyticMap_self :
   rw [← FanHom.analyticMap_subfanInclusion, subfanInclusion_self]
   exact FanHom.analyticMap_id hΦ
 
-/-- The open-subfan maps are functorial for nested open subfans: mapping the realization of a
-subfan `T` of the subfan `Φ.subfan S hS hface` into the realization of `Φ.subfan S hS hface`, and
-then into the realization of `Φ`, is the open-subfan map of `T` as a subfan of `Φ`. -/
+/-- The open-subfan maps are functorial for nested open subfans: mapping the realization of a subfan
+{lean}`T` of the subfan {lean}`Φ.subfan S hS hface` into the realization of
+{lean}`Φ.subfan S hS hface`, and then into the realization of {lean}`Φ`, is the open-subfan map of
+{lean}`T` as a subfan of {lean}`Φ`. -/
 @[reassoc]
 theorem subfanAnalyticMap_comp (T : Set (PointedCone ℝ V))
     (hT : T ⊆ (Φ.subfan S hS hface).cones) (hfaceT : ∀ ⦃σ τ⦄, σ ∈ T → τ.IsFaceOf σ → τ ∈ T) :

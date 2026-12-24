@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Fan.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.DenseTorus
 
+set_option doc.verso true
+
 /-!
 # Analytic realizations of affine fans
 
@@ -21,8 +23,8 @@ torus inclusion.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section

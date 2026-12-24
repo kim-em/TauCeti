@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Cone.Manifold
 public import Mathlib.Analysis.Analytic.Order
 
+set_option doc.verso true
+
 /-!
 # Transverse slices and character orders in regular toric charts
 
@@ -17,13 +19,14 @@ nonzero, a character vanishes to the order given by its pairing with the primiti
 generator. In particular, the dual basis character defining that boundary component has a
 simple zero, even when the slice passes through an intersection of boundary components.
 
-The construction uses `coneChartEquiv` and its monomial evaluation formula. The order formula
-is the local analytic version of the coefficient of a character in its toric principal divisor.
+The construction uses {name}`TauCeti.Toric.coneChartEquiv` and its monomial evaluation formula. The
+order formula is the local analytic version of the coefficient of a character in its toric principal
+divisor.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.3.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Proposition 4.1.2.
+* W. Fulton, _Introduction to Toric Varieties_, §3.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Proposition 4.1.2.
 -/
 
 public section
@@ -39,8 +42,9 @@ variable {N V ι : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {b : Module.Basis (ToricRay σ ⊕ ι) ℤ N}
   (hb : ∀ ρ, IsPrimitiveGenerator i ρ (b (Sum.inl ρ)))
 
-/-- The complex line obtained by varying the coordinate of `ρ`, keeping the other regular
-coordinates of `x` fixed. At parameter zero it meets the coordinate hyperplane of `ρ`. -/
+/-- The complex line obtained by varying the coordinate of {lean}`ρ`, keeping the other regular
+coordinates of {lean}`x` fixed. At parameter zero it meets the coordinate hyperplane of {lean}`ρ`.
+-/
 noncomputable def coneChartRaySlice
     (x : AffineSemigroupComplexPoint (dualSemigroup hi σ)) (ρ : ToricRay σ) (t : ℂ) :
     AffineSemigroupComplexPoint (dualSemigroup hi σ) := by

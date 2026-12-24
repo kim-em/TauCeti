@@ -8,43 +8,49 @@ module
 public import Mathlib.Analysis.Normed.Ring.Units
 public import Mathlib.Topology.Algebra.Group.Units
 public import TauCeti.Geometry.Toric.Analytic.Character.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of the coordinate-free complex torus
 
-For an additive commutative group `N`, the complex torus `ComplexTorus N` is the group of
-`ℂˣ`-valued additive characters of `N →+ ℤ`.  This file equips it with the topology of pointwise
-convergence: the coarsest topology for which the evaluation of every integral character is
-continuous.  Any free presentation `e : (N →+ ℤ) ≃+ (ι →₀ ℤ)` identifies the torus with
-`(ℂˣ)^ι` as a topological group, for an arbitrary index type `ι`.  Its ambient coordinates in
-`ℂ^ι` are continuous and have range the locus where every coordinate is nonzero.  When `ι` is
-finite, these ambient coordinates form an open embedding.
+For an additive commutative group $`N`, the complex torus $`\operatorname{ComplexTorus}(N)` is the
+group of $`\mathbb{C}^x`-valued additive characters of $`\operatorname{Hom}(N, \mathbb{Z})`. This
+file equips it with the topology of pointwise convergence: the coarsest topology for which the
+evaluation of every integral character is continuous. Any free presentation
+{forward_lean}`fun (N ι : Type) [AddCommGroup N] (e : (N →+ ℤ) ≃+ (ι →₀ ℤ)) => e` identifies the
+torus with $`(\mathbb{C}^x)^{\iota}` as a topological group, for an arbitrary index type $`\iota`.
+Its ambient coordinates in $`\mathbb{C}^{\iota}` are continuous and have range the locus where every
+coordinate is nonzero. When $`\iota` is finite, these ambient coordinates form an open embedding.
 
-The torus is a Hausdorff topological group for every `N`, and every additive homomorphism of
-such groups induces a continuous homomorphism of tori.  When `N` is a finitely generated free
-`ℤ`-module, the torus is also second countable and locally compact.
+The torus is a Hausdorff topological group for every $`N`, and every additive homomorphism of
+such groups induces a continuous homomorphism of tori.  When $`N` is a finitely generated free
+$`\mathbb{Z}`-module, the torus is also second countable and locally compact.
 
-Character evaluations are continuous by the topology of pointwise convergence.  For a chosen
-presentation, the Laurent-monomial formula expresses each evaluation of the inverse coordinate
-map as a finite product of powers, proving `continuous_complexTorusCoordinates_symm`.
+Character evaluations are continuous by the topology of pointwise convergence. For a chosen
+presentation, the Laurent-monomial formula expresses each evaluation of the inverse coordinate map
+as a finite product of powers, proving
+{forward (full := TauCeti.Toric.continuous_complexTorusCoordinates_symm)}`continuous_complexTorusCoordinates_symm`.
 
 ## Main declarations
 
-* `TauCeti.Toric.complexTorusTopology`: the topology of pointwise convergence.
-* `TauCeti.Toric.continuous_complexTorus_iff`: a map into the torus is continuous exactly when
-  each character evaluation of it is.
-* `TauCeti.Toric.complexTorusCoordinatesContinuousMulEquiv`: a free presentation of the character
-  lattice identifies the torus with `(ℂˣ)^ι` as a topological group.
-* `TauCeti.Toric.complexTorusAmbient` and `TauCeti.Toric.continuous_complexTorusAmbient`:
-  continuous ambient coordinates in `ℂ^ι`, with range the locus where every coordinate is nonzero.
-* `TauCeti.Toric.isOpenEmbedding_complexTorusAmbient`: for finite `ι`, the ambient coordinates
-  embed the torus openly into `ℂ^ι`.
-* `TauCeti.Toric.continuous_complexTorusMap`: lattice maps induce continuous torus maps.
+* {forward}`TauCeti.Toric.complexTorusTopology`: the topology of pointwise convergence.
+* {forward}`TauCeti.Toric.continuous_complexTorus_iff`: a map into the torus is continuous exactly
+  when each character evaluation of it is.
+* {forward}`TauCeti.Toric.complexTorusCoordinatesContinuousMulEquiv`: a free presentation of the
+  character lattice identifies the torus with $`(\mathbb{C}^x)^{\iota}` as a topological group.
+* {forward}`TauCeti.Toric.complexTorusAmbient` and
+  {forward}`TauCeti.Toric.continuous_complexTorusAmbient`: continuous ambient coordinates in
+  $`\mathbb{C}^{\iota}`, with range the locus where every coordinate is nonzero.
+* {forward}`TauCeti.Toric.isOpenEmbedding_complexTorusAmbient`: for finite $`\iota`, the ambient
+  coordinates embed the torus openly into $`\mathbb{C}^{\iota}`.
+* {forward}`TauCeti.Toric.continuous_complexTorusMap`: lattice maps induce continuous torus maps.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §1.1.
-* W. Fulton, *Introduction to Toric Varieties*, §1.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §1.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.1.
 -/
 
 public section
@@ -130,7 +136,7 @@ theorem continuous_complexTorusCoordinates_symm :
   exact continuous_finsetProd _ fun i _ ↦ (continuous_apply i).zpow _
 
 /-- A free presentation of the character lattice identifies the coordinate-free complex torus
-with a product of copies of `ℂˣ` as a topological group. -/
+with a product of copies of $`\mathbb{C}^x` as a topological group. -/
 noncomputable def complexTorusCoordinatesContinuousMulEquiv : ComplexTorus N ≃ₜ* (ι → ℂˣ) where
   toMulEquiv := complexTorusCoordinates e
   continuous_toFun := continuous_complexTorusCoordinates e
@@ -146,8 +152,9 @@ theorem coe_complexTorusCoordinatesContinuousMulEquiv_symm :
     ⇑(complexTorusCoordinatesContinuousMulEquiv e).symm = (complexTorusCoordinates e).symm :=
   (rfl)
 
-/-- The ambient coordinates of the torus supplied by a free presentation `e`: the coordinates of
-`e`, read as complex numbers.  For finite `ι`, they embed the torus openly into `ℂ^ι`. -/
+/-- The ambient coordinates of the torus supplied by a free presentation {lean}`e`: the coordinates
+of {lean}`e`, read as complex numbers. For finite {lean}`ι`, they embed the torus openly into
+$`\mathbb{C}^{\iota}`. -/
 noncomputable def complexTorusAmbient (x : ComplexTorus N) : ι → ℂ :=
   fun i ↦ (complexTorusCoordinates e x i : ℂ)
 
@@ -189,7 +196,8 @@ theorem complexTorusAmbient_inv (x : ComplexTorus N) :
   ext i
   simp [complexTorusAmbient, AddChar.map_neg_eq_inv, Units.val_inv_eq_inv_val]
 
-/-- For finite `ι`, the ambient coordinates are an open embedding of the torus into `ℂ^ι`. -/
+/-- For finite {lean}`ι`, the ambient coordinates are an open embedding of the torus into
+$`\mathbb{C}^{\iota}`. -/
 theorem isOpenEmbedding_complexTorusAmbient [Finite ι] :
     IsOpenEmbedding (complexTorusAmbient e) :=
   (IsOpenEmbedding.piMap fun _ : ι ↦ Units.isOpenEmbedding_val).comp
@@ -207,14 +215,14 @@ theorem range_complexTorusAmbient :
     ext i
     simp only [complexTorusAmbient, MulEquiv.apply_symm_apply, Units.val_mk0]
 
-/-- The complex torus is second countable: an integral basis of `N` embeds it openly into a
+/-- The complex torus is second countable: an integral basis of {lean}`N` embeds it openly into a
 finite-dimensional complex space. -/
 instance [Module.Free ℤ N] [Module.Finite ℤ N] : SecondCountableTopology (ComplexTorus N) := by
   classical
   exact (isOpenEmbedding_complexTorusAmbient
     (Module.Free.chooseBasis ℤ N).integralCharacterRepr).isEmbedding.secondCountableTopology
 
-/-- The complex torus is locally compact: an integral basis of `N` embeds it openly into a
+/-- The complex torus is locally compact: an integral basis of {lean}`N` embeds it openly into a
 finite-dimensional complex space. -/
 instance [Module.Free ℤ N] [Module.Finite ℤ N] : LocallyCompactSpace (ComplexTorus N) := by
   classical

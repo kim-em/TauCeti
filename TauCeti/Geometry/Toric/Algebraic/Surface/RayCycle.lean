@@ -15,60 +15,78 @@ import TauCeti.Data.ZMod.Torsor
 import TauCeti.LinearAlgebra.Alternating.Basic
 import TauCeti.LinearAlgebra.Alternating.TopDegree
 import TauCeti.LinearAlgebra.BilinearMap.Multilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ray cycles and divisor intersection theory on smooth complete toric surfaces
 
-A smooth complete split toric surface `Y` has a fan whose primitive ray generators `u_j` in a
-rank-two lattice `N` are arranged cyclically in counterclockwise order for a chosen orientation
-`ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ`, so that `ω(u_j, u_{j+1}) = 1` for consecutive rays. The rays carry no
-distinguished first element, so a *ray cycle* is indexed by a torsor `ι` under `ZMod n`: the
-successor of `j : ι` is `(1 : ZMod n) +ᵥ j` and its predecessor is `(-1 : ZMod n) +ᵥ j`. Abstractly,
-`TauCeti.Toric.RayCycle` enforces only this local unit-determinant condition, so a ray cycle may
-repeat vectors or wind multiple times; the geometric interpretation in terms of boundary divisors
-applies to cycles arising from smooth complete toric fans. The index set may be `ZMod n` itself
-(`addGroupIsAddTorsor`), or the set of rays of a fan, so that
-divisors are functions on the boundary components themselves. The class group of a ray cycle is
-the class group `TauCeti.Toric.ClassGroup u.ray` of its rays. For a ray cycle indexed by the rays
-of a fan `Φ` whose rays are the primitive generators, `hu : ∀ ρ, u ρ = ρ.primitiveGenerator`, this
-is the class group of the fan through
-`TauCeti.Toric.ClassGroup.congr (Equiv.refl _) (fun ρ ↦ (hu ρ).symm)`, which is the identity on
-divisors; when `u.ray` is the primitive generator map itself, the two class groups
-are the same type. This file develops the intersection theory of a ray cycle:
+A smooth complete split toric surface $`Y` has a fan whose primitive ray generators $`u_j` in a
+rank-two lattice $`N` are arranged cyclically in counterclockwise order for a chosen orientation
+$`\omega`, an alternating $`\mathbb{Z}`-bilinear form on $`N` with values in $`\mathbb{Z}`, so that
+$`\omega(u_j, u_{j+1}) = 1` for consecutive rays. The rays carry no distinguished first element, so
+a _ray cycle_ is indexed by a torsor $`\iota` under {forward_lean}`ZMod n`: the successor of
+$`j : \iota` is $`(1 : \operatorname{ZMod}(n)) +_v j` and its predecessor is
+$`(-1 : \operatorname{ZMod}(n)) +_v j`. Abstractly, {forward}`TauCeti.Toric.RayCycle` enforces only
+this local unit-determinant condition, so a ray cycle may repeat vectors or wind multiple times; the
+geometric interpretation in terms of boundary divisors applies to cycles arising from smooth
+complete toric fans. The index set may be {forward_lean}`ZMod n` itself
+({name}`AddGroup.instAddTorsor`), or the set of rays of a fan, so that divisors are functions on the
+boundary components themselves. The
+class group of a ray cycle is the class group $`\operatorname{ClassGroup}(\operatorname{ray}(u))`
+({name}`TauCeti.Toric.ClassGroup`) of its rays. For a ray cycle indexed by the rays of a fan $`\Phi`
+whose rays are the primitive generators,
+$`\mathrm{hu} : \forall \rho,\ u(\rho) = \operatorname{primitiveGenerator}(\rho)`, this is the class
+group of the fan through the congruence {name}`TauCeti.Toric.ClassGroup.congr` applied to
+{name}`Equiv.refl` and the symmetric forms of $`\mathrm{hu}(\rho)`, which is the identity on
+divisors; when the ray map {forward}`TauCeti.Toric.RayCycle.ray` of $`u` is the primitive generator
+map itself, the two class groups are the same type. This file develops the intersection theory of a
+ray cycle:
 
-* the wall relations `u_{j-1} + u_{j+1} = c_j u_j` with `c_j = ω(u_{j-1}, u_{j+1})`;
-* on the class group `TauCeti.Toric.ClassGroup u.ray` of the rays, the intersection-degree map
-  `classDegree`, the symmetric intersection form `classIntersectionForm`, the anticanonical class,
-  and the integral lattice `classGroupLattice` with its carrier equivalence
-  `classGroupLatticeCarrierEquiv`;
-* the exact degree sequence `0 → ClassGroup u.ray → ℤ^ι → N → 0`, whose last map
-  `s ↦ ∑_j s_j u_j` is `Fintype.linearCombination ℤ u.ray`;
-* the area identity: cutting the cycle at any `i₀ : ι` gives the linear order
-  `p ↦ p +ᵥ i₀` (`p : Fin n`), and
-  `ω.counterclockwiseAreaSum i₀ (fun j ↦ (H · D_j) • u_j) = H · H`
-  (`counterclockwiseAreaSum_classDegree`), while in clockwise order
-  `ω.clockwiseAreaSum i₀ (fun j ↦ (H · D_j) • u_j) = -H · H` (`clockwiseAreaSum_classDegree`).
+* the wall relations $`u_{j-1} + u_{j+1} = c_j u_j` with $`c_j = \omega(u_{j-1}, u_{j+1})`;
+* on the class group $`\operatorname{ClassGroup}(\operatorname{ray}(u))`
+  ({name}`TauCeti.Toric.ClassGroup`) of the rays, the intersection-degree map
+  {forward (full := TauCeti.Toric.RayCycle.classDegree)}`classDegree`, the symmetric intersection
+  form {forward (full := TauCeti.Toric.RayCycle.classIntersectionForm)}`classIntersectionForm`, the
+  anticanonical class, and the integral lattice
+  {forward (full := TauCeti.Toric.RayCycle.classGroupLattice)}`classGroupLattice` with its carrier
+  equivalence
+  {forward (full := TauCeti.Toric.RayCycle.classGroupLatticeCarrierEquiv)}`classGroupLatticeCarrierEquiv`;
+* the exact degree sequence
+  $`0 \to \operatorname{ClassGroup}(\operatorname{ray}(u)) \to \mathbb{Z}^{\iota} \to N \to 0`,
+  whose last map $`s \mapsto \sum_j s_j u_j` is {name}`Fintype.linearCombination` over
+  $`\mathbb{Z}` applied to the rays;
+* the area identity: cutting the cycle at any $`i_0 : \iota` gives the linear order
+  $`p \mapsto p +_v i_0` ({forward_lean}`(p : Fin n)`), and
+  $`\operatorname{counterclockwiseAreaSum}_{\omega}(i_0, j \mapsto (H \cdot D_j)\, u_j) = H \cdot H`
+  ({forward (full := TauCeti.Toric.RayCycle.counterclockwiseAreaSum_classDegree)}`counterclockwiseAreaSum_classDegree`),
+  while in clockwise order
+  $`\operatorname{clockwiseAreaSum}_{\omega}(i_0, j \mapsto (H \cdot D_j)\, u_j) = -H \cdot H`
+  ({forward (full := TauCeti.Toric.RayCycle.clockwiseAreaSum_classDegree)}`clockwiseAreaSum_classDegree`).
 
 ## Main declarations
 
-* `TauCeti.Toric.RayCycle`: a ray cycle indexed by a `ZMod n`-torsor.
-* `TauCeti.Toric.RayCycle.add_ray_eq_wallCoeff_smul`: the wall relation.
-* `TauCeti.Toric.RayCycle.classDegree`, `TauCeti.Toric.RayCycle.classIntersectionForm`,
-  `TauCeti.Toric.RayCycle.anticanonicalClass`, `TauCeti.Toric.RayCycle.classGroupLattice`.
-* `TauCeti.Toric.RayCycle.exact_classDegree_linearCombination`,
-  `TauCeti.Toric.RayCycle.linearCombination_surjective` and
-  `TauCeti.Toric.RayCycle.classDegree_injective`: the exact degree sequence.
-* `TauCeti.Toric.RayCycle.finrank_classGroup_add_two`: the class group has rank `n - 2`.
-* `TauCeti.Toric.RayCycle.counterclockwiseAreaSum_classDegree` and
-  `TauCeti.Toric.RayCycle.clockwiseAreaSum_classDegree`: the area identity.
+* {forward}`TauCeti.Toric.RayCycle`: a ray cycle indexed by a {forward_lean}`ZMod n`-torsor.
+* {forward}`TauCeti.Toric.RayCycle.add_ray_eq_wallCoeff_smul`: the wall relation.
+* {forward}`TauCeti.Toric.RayCycle.classDegree`,
+  {forward}`TauCeti.Toric.RayCycle.classIntersectionForm`,
+  {forward}`TauCeti.Toric.RayCycle.anticanonicalClass`,
+  {forward}`TauCeti.Toric.RayCycle.classGroupLattice`.
+* {forward}`TauCeti.Toric.RayCycle.exact_classDegree_linearCombination`,
+  {forward}`TauCeti.Toric.RayCycle.linearCombination_surjective` and
+  {forward}`TauCeti.Toric.RayCycle.classDegree_injective`: the exact degree sequence.
+* {forward}`TauCeti.Toric.RayCycle.finrank_classGroup_add_two`: the class group has rank $`n - 2`.
+* {forward}`TauCeti.Toric.RayCycle.counterclockwiseAreaSum_classDegree` and
+  {forward}`TauCeti.Toric.RayCycle.clockwiseAreaSum_classDegree`: the area identity.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.5.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §10.4.
-* M. Gross, P. Hacking and S. Keel, *Moduli of surfaces with an anti-canonical cycle*,
+* W. Fulton, _Introduction to Toric Varieties_, §2.5.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §10.4.
+* M. Gross, P. Hacking and S. Keel, _Moduli of surfaces with an anti-canonical cycle_,
   Compositio Math. 151 (2015), §1–2.
-* Y. Mizuno, *q-Painlevé equations on cluster Poisson varieties via toric geometry*,
+* Y. Mizuno, _q-Painlevé equations on cluster Poisson varieties via toric geometry_,
   Selecta Math. (N.S.) 30 (2024), Proposition 3.8.
 -/
 
@@ -79,18 +97,19 @@ open scoped TensorProduct
 
 namespace TauCeti.Toric
 
-/-- A cyclic sequence of vectors `u_j` in a lattice `N`, indexed by a torsor `ι` under `ZMod n`,
-for an alternating integer 2-form `ω`, such that `ω(u_j, u_{j+1}) = 1` for every `j`, where
-`j + 1` is `(1 : ZMod n) +ᵥ j`. Because only this local unit-determinant condition is imposed, a ray
-cycle may repeat vectors or wind multiple times rather than arising from a smooth complete fan. -/
+/-- A cyclic sequence of vectors $`u_j` in a lattice {lean}`N`, indexed by a torsor {lean}`ι` under
+{lean}`ZMod n`, for an alternating integer 2-form {lean}`ω`, such that $`\omega(u_j, u_{j+1}) = 1`
+for every $`j`, where $`j + 1` is $`(1 : \operatorname{ZMod}(n)) +_v j`. Because only this local
+unit-determinant condition is imposed, a ray cycle may repeat vectors or wind multiple times rather
+than arising from a smooth complete fan. -/
 @[ext]
 structure RayCycle {N : Type*} [AddCommGroup N] (ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ) (n : ℕ) [NeZero n]
     (ι : Type*) [AddTorsor (ZMod n) ι] where
-  /-- The cyclically indexed family of ray vectors `u_j`. In cycles arising from a smooth complete
+  /-- The cyclically indexed family of ray vectors $`u_j`. In cycles arising from a smooth complete
   toric fan, these are the primitive ray generators in counterclockwise cyclic order, though in
-  general a `RayCycle` may repeat vectors or wind multiple times. -/
+  general a {name}`RayCycle` may repeat vectors or wind multiple times. -/
   ray : ι → N
-  /-- Consecutive rays have unit determinant `ω(u_j, u_{j+1}) = 1`. -/
+  /-- Consecutive rays have unit determinant $`\omega(u_j, u_{j+1}) = 1`. -/
   det_succ : ∀ j : ι, ω ![ray j, ray ((1 : ZMod n) +ᵥ j)] = 1
 
 attribute [simp] RayCycle.det_succ
@@ -121,7 +140,7 @@ theorem three_le (u : RayCycle ω n ι) : 3 ≤ n := by
     norm_num at h10
   omega
 
-/-- Consecutive rays with predecessor index satisfy `ω(u_{j-1}, u_j) = 1`. -/
+/-- Consecutive rays with predecessor index satisfy $`\omega(u_{j-1}, u_j) = 1`. -/
 @[simp]
 theorem det_pred (u : RayCycle ω n ι) (j : ι) : ω ![u ((-1 : ZMod n) +ᵥ j), u j] = 1 := by
   simpa only [vadd_neg_vadd] using u.det_succ ((-1 : ZMod n) +ᵥ j)
@@ -134,17 +153,17 @@ theorem ray_ne_zero (u : RayCycle ω n ι) (j : ι) : u j ≠ 0 := by
   rw [hj, ω.map_coord_zero (0 : Fin 2) rfl] at h
   norm_num at h
 
-/-- The successor `j + 1` of an index is distinct from `j`. -/
+/-- The successor $`j + 1` of an index is distinct from {lean}`j`. -/
 theorem succ_ne_self (u : RayCycle ω n ι) (j : ι) : (1 : ZMod n) +ᵥ j ≠ j := by
   have : Fact (1 < n) := ⟨by have := u.three_le; omega⟩
   intro h
   exact one_ne_zero ((vadd_right_cancel_iff j).1 (h.trans (zero_vadd (ZMod n) j).symm))
 
-/-- The predecessor `j - 1` of an index is distinct from `j`. -/
+/-- The predecessor $`j - 1` of an index is distinct from {lean}`j`. -/
 theorem pred_ne_self (u : RayCycle ω n ι) (j : ι) : (-1 : ZMod n) +ᵥ j ≠ j := fun h ↦
   u.succ_ne_self ((-1 : ZMod n) +ᵥ j) (by rw [vadd_neg_vadd, h])
 
-/-- The two neighbours `j + 1` and `j - 1` of an index are distinct. -/
+/-- The two neighbours $`j + 1` and $`j - 1` of an index are distinct. -/
 theorem succ_ne_pred (u : RayCycle ω n ι) (j : ι) :
     (1 : ZMod n) +ᵥ j ≠ (-1 : ZMod n) +ᵥ j := by
   rw [Ne, vadd_right_cancel_iff]
@@ -154,16 +173,16 @@ theorem succ_ne_pred (u : RayCycle ω n ι) (j : ι) :
   have := u.three_le
   omega
 
-/-- The wall coefficient `c_j = ω(u_{j-1}, u_{j+1})`. For a ray cycle arising from a smooth
-complete toric fan, this matches `-D_j²` on the corresponding toric surface. -/
+/-- The wall coefficient $`c_j = \omega(u_{j-1}, u_{j+1})`. For a ray cycle arising from a smooth
+complete toric fan, this matches $`-D_j^2` on the corresponding toric surface. -/
 def wallCoeff (u : RayCycle ω n ι) (j : ι) : ℤ :=
   ω ![u ((-1 : ZMod n) +ᵥ j), u ((1 : ZMod n) +ᵥ j)]
 
-/-- Unfolding rule for `wallCoeff`. -/
+/-- Unfolding rule for {name}`wallCoeff`. -/
 theorem wallCoeff_def (u : RayCycle ω n ι) (j : ι) :
     u.wallCoeff j = ω ![u ((-1 : ZMod n) +ᵥ j), u ((1 : ZMod n) +ᵥ j)] := (rfl)
 
-/-- A coefficient `c` with `u_{j-1} + u_{j+1} = c u_j` is the wall coefficient `c_j`. -/
+/-- A coefficient {lean}`c` with $`u_{j-1} + u_{j+1} = c u_j` is the wall coefficient $`c_j`. -/
 theorem wallCoeff_unique (u : RayCycle ω n ι) (j : ι) {c : ℤ}
     (hc : u ((-1 : ZMod n) +ᵥ j) + u ((1 : ZMod n) +ᵥ j) = c • u j) : c = u.wallCoeff j := by
   have h := congrArg (fun x ↦ ω ![u ((-1 : ZMod n) +ᵥ j), x]) hc
@@ -178,8 +197,8 @@ section RankTwo
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι] [Module.Free ℤ N]
 
-/-- In a rank-two lattice, every vector expands in the basis `(u_j, u_{j+1})` with coefficients
-`ω(z, u_{j+1})` and `ω(u_j, z)`. -/
+/-- In a rank-two lattice, every vector expands in the basis $`(u_j, u_{j+1})` with coefficients
+$`\omega(z, u_{j+1})` and $`\omega(u_j, z)`. -/
 theorem eq_det_smul_add_det_smul (u : RayCycle ω n ι) (hN : Module.finrank ℤ N = 2)
     (j : ι) (z : N) :
     z = ω ![z, u ((1 : ZMod n) +ᵥ j)] • u j + ω ![u j, z] • u ((1 : ZMod n) +ᵥ j) := by
@@ -188,7 +207,7 @@ theorem eq_det_smul_add_det_smul (u : RayCycle ω n ι) (hN : Module.finrank ℤ
   rw [u.det_succ j, one_smul] at h
   exact h.symm
 
-/-- The wall relation `u_{j-1} + u_{j+1} = c_j u_j` between consecutive ray generators. -/
+/-- The wall relation $`u_{j-1} + u_{j+1} = c_j u_j` between consecutive ray generators. -/
 theorem add_ray_eq_wallCoeff_smul (u : RayCycle ω n ι) (hN : Module.finrank ℤ N = 2) (j : ι) :
     u ((-1 : ZMod n) +ᵥ j) + u ((1 : ZMod n) +ᵥ j) = u.wallCoeff j • u j := by
   have h := u.eq_det_smul_add_det_smul hN ((-1 : ZMod n) +ᵥ j) (u ((1 : ZMod n) +ᵥ j))
@@ -204,20 +223,21 @@ section Divisors
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι]
 
-/-- The class `[D_j]` of the `j`-th boundary component. -/
+/-- The class $`[D_j]` of the {lean}`j`-th boundary component. -/
 noncomputable def rayDivisorClass (u : RayCycle ω n ι) (j : ι) : ClassGroup u.ray :=
   divisorClass u.ray (Finsupp.single j 1)
 
-/-- Representative rule for the boundary divisor class `[D_j]`. -/
+/-- Representative rule for the boundary divisor class $`[D_j]`. -/
 theorem rayDivisorClass_def (u : RayCycle ω n ι) (j : ι) :
     u.rayDivisorClass j = divisorClass u.ray (Finsupp.single j 1) := (rfl)
 
-/-- Representative rule for `[D_j]` in terms of `Pi.single` when `ι` has decidable equality. -/
+/-- Representative rule for $`[D_j]` in terms of {name}`Pi.single` when {lean}`ι` has decidable
+equality. -/
 theorem rayDivisorClass_eq_divisorClass_single (u : RayCycle ω n ι) [DecidableEq ι] (j : ι) :
     u.rayDivisorClass j = divisorClass u.ray (Pi.single j 1) := by
   rw [rayDivisorClass_def, Finsupp.coe_single]
 
-/-- The anticanonical class `-K = ∑_j [D_j]`, represented by the all-ones divisor. -/
+/-- The anticanonical class $`-K = \sum_j [D_j]`, represented by the all-ones divisor. -/
 def anticanonicalClass (u : RayCycle ω n ι) : ClassGroup u.ray :=
   divisorClass u.ray 1
 
@@ -225,7 +245,7 @@ def anticanonicalClass (u : RayCycle ω n ι) : ClassGroup u.ray :=
 theorem anticanonicalClass_def (u : RayCycle ω n ι) :
     u.anticanonicalClass = divisorClass u.ray 1 := (rfl)
 
-/-- The anticanonical class is the sum of the boundary divisor classes `-K = ∑_j [D_j]`. -/
+/-- The anticanonical class is the sum of the boundary divisor classes $`-K = \sum_j [D_j]`. -/
 theorem anticanonicalClass_eq_sum_rayDivisorClass (u : RayCycle ω n ι) [Fintype ι] :
     u.anticanonicalClass = ∑ j : ι, u.rayDivisorClass j := by
   classical
@@ -233,20 +253,20 @@ theorem anticanonicalClass_eq_sum_rayDivisorClass (u : RayCycle ω n ι) [Fintyp
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   rw [rayDivisorClass_eq_divisorClass_single, Pi.one_apply]
 
-/-- The intersection-degree vector `(H · D_j)_j` of an invariant divisor `a : ι → ℤ`, given at
-`j` by `a_{j-1} + a_{j+1} - c_j a_j`. -/
+/-- The intersection-degree vector $`(H \cdot D_j)_j` of an invariant divisor
+$`a : \iota \to \mathbb{Z}`, given at $`j` by $`a_{j-1} + a_{j+1} - c_j a_j`. -/
 def divisorDegree (u : RayCycle ω n ι) : (ι → ℤ) →ₗ[ℤ] (ι → ℤ) where
   toFun a j := a ((-1 : ZMod n) +ᵥ j) + a ((1 : ZMod n) +ᵥ j) - u.wallCoeff j * a j
   map_add' _ _ := by ext j; simp only [Pi.add_apply]; ring
   map_smul' _ _ := by ext j; simp only [Pi.smul_apply, smul_eq_mul, RingHom.id_apply]; ring
 
-/-- Evaluation rule for `divisorDegree`. -/
+/-- Evaluation rule for {name}`divisorDegree`. -/
 @[simp]
 theorem divisorDegree_apply (u : RayCycle ω n ι) (a : ι → ℤ) (j : ι) :
     u.divisorDegree a j =
       a ((-1 : ZMod n) +ᵥ j) + a ((1 : ZMod n) +ᵥ j) - u.wallCoeff j * a j := (rfl)
 
-/-- The intersection form on invariant divisors `a, b : ι → ℤ`. -/
+/-- The intersection form on invariant divisors $`a, b : \iota \to \mathbb{Z}`. -/
 def divisorIntersectionForm (u : RayCycle ω n ι) [Fintype ι] :
     LinearMap.BilinForm ℤ (ι → ℤ) :=
   LinearMap.mk₂ ℤ (fun a b ↦ ∑ j : ι, a j * u.divisorDegree b j)
@@ -256,7 +276,7 @@ def divisorIntersectionForm (u : RayCycle ω n ι) [Fintype ι] :
     (fun _ _ _ ↦ by simp only [map_smul, Pi.smul_apply, smul_eq_mul, mul_left_comm,
       ← Finset.mul_sum])
 
-/-- Evaluation rule for `divisorIntersectionForm`. -/
+/-- Evaluation rule for {name}`divisorIntersectionForm`. -/
 theorem divisorIntersectionForm_apply (u : RayCycle ω n ι) [Fintype ι] (a b : ι → ℤ) :
     u.divisorIntersectionForm a b = ∑ j : ι, a j * u.divisorDegree b j := (rfl)
 
@@ -276,14 +296,14 @@ theorem isSymm_divisorIntersectionForm (u : RayCycle ω n ι) [Fintype ι] :
     Finset.sum_congr rfl fun j _ ↦ by ring
   linarith
 
-/-- Pairing with the boundary component `D_j` reads off the `j`-th intersection degree. -/
+/-- Pairing with the boundary component $`D_j` reads off the {lean}`j`-th intersection degree. -/
 theorem divisorIntersectionForm_single_right (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     (a : ι → ℤ) (j : ι) :
     u.divisorIntersectionForm a (Pi.single j 1) = u.divisorDegree a j := by
   rw [u.isSymm_divisorIntersectionForm.eq, divisorIntersectionForm_apply]
   simp [Pi.single_apply]
 
-/-- The self-intersection of a boundary component is `D_j² = -c_j`. -/
+/-- The self-intersection of a boundary component is $`D_j^2 = -c_j`. -/
 @[simp]
 theorem divisorIntersectionForm_single_self (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     (j : ι) :
@@ -292,7 +312,7 @@ theorem divisorIntersectionForm_single_self (u : RayCycle ω n ι) [Fintype ι] 
     Pi.single_eq_of_ne (u.pred_ne_self j), Pi.single_eq_of_ne (u.succ_ne_self j)]
   ring
 
-/-- Adjacent boundary components meet once: `D_j · D_{j+1} = 1`. -/
+/-- Adjacent boundary components meet once: $`D_j \cdot D_{j+1} = 1`. -/
 @[simp]
 theorem divisorIntersectionForm_single_succ (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     (j : ι) :
@@ -303,7 +323,7 @@ theorem divisorIntersectionForm_single_succ (u : RayCycle ω n ι) [Fintype ι] 
     Pi.single_eq_of_ne hne, Pi.single_eq_of_ne (u.succ_ne_self j)]
   ring
 
-/-- Adjacent boundary components meet once: `D_j · D_{j-1} = 1`. -/
+/-- Adjacent boundary components meet once: $`D_j \cdot D_{j-1} = 1`. -/
 @[simp]
 theorem divisorIntersectionForm_single_pred (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     (j : ι) :
@@ -332,7 +352,7 @@ theorem divisorDegree_characterDivisor (u : RayCycle ω n ι) [Module.Free ℤ N
   rw [map_add, map_zsmul, smul_eq_mul] at h
   linarith
 
-/-- The intersection-degree map `H ↦ (H · D_j)_j` on `ClassGroup u.ray`. -/
+/-- The intersection-degree map $`H \mapsto (H \cdot D_j)_j` on {lean}`ClassGroup u.ray`. -/
 def classDegree (u : RayCycle ω n ι) [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) :
     ClassGroup u.ray →ₗ[ℤ] (ι → ℤ) :=
   ClassGroup.lift u.divisorDegree (u.divisorDegree_characterDivisor hN)
@@ -344,14 +364,14 @@ theorem classDegree_divisorClass (u : RayCycle ω n ι) [Module.Free ℤ N]
     u.classDegree hN (divisorClass u.ray a) = u.divisorDegree a :=
   ClassGroup.lift_divisorClass _ _ a
 
-/-- The intersection degrees of the boundary class `[D_j]`. -/
+/-- The intersection degrees of the boundary class $`[D_j]`. -/
 @[simp]
 theorem classDegree_rayDivisorClass (u : RayCycle ω n ι) [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (j : ι) :
     u.classDegree hN (u.rayDivisorClass j) = u.divisorDegree (Finsupp.single j 1) :=
   u.classDegree_divisorClass hN _
 
-/-- The intersection degrees of the anticanonical class are `-K · D_j = 2 - c_j`. -/
+/-- The intersection degrees of the anticanonical class are $`-K \cdot D_j = 2 - c_j`. -/
 @[simp]
 theorem classDegree_anticanonicalClass (u : RayCycle ω n ι) [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (j : ι) :
@@ -360,7 +380,7 @@ theorem classDegree_anticanonicalClass (u : RayCycle ω n ι) [Module.Free ℤ N
   simp only [Pi.one_apply, mul_one]
   ring
 
-/-- The intersection form on `ClassGroup u.ray`. -/
+/-- The intersection form on {lean}`ClassGroup u.ray`. -/
 def classIntersectionForm (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) : LinearMap.BilinForm ℤ (ClassGroup u.ray) :=
   LinearMap.IsRefl.liftQ₂ u.divisorIntersectionForm (LinearMap.range (characterDivisor u.ray))
@@ -388,8 +408,8 @@ theorem isSymm_classIntersectionForm (u : RayCycle ω n ι) [Fintype ι] [Module
   obtain ⟨b, rfl⟩ := divisorClass_surjective H₂
   simpa only [classIntersectionForm_divisorClass] using u.isSymm_divisorIntersectionForm.eq a b
 
-/-- The intersection form of two boundary classes `[D_i]` and `[D_j]` is the divisor
-intersection form of `Pi.single i 1` and `Pi.single j 1`. -/
+/-- The intersection form of two boundary classes $`[D_i]` and $`[D_j]` is the divisor
+intersection form of {lean}`(Pi.single i 1 : ι → ℤ)` and {lean}`(Pi.single j 1 : ι → ℤ)`. -/
 theorem classIntersectionForm_rayDivisorClass (u : RayCycle ω n ι) [Fintype ι] [DecidableEq ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (i j : ι) :
     u.classIntersectionForm hN (u.rayDivisorClass i) (u.rayDivisorClass j) =
@@ -397,7 +417,8 @@ theorem classIntersectionForm_rayDivisorClass (u : RayCycle ω n ι) [Fintype ι
   rw [rayDivisorClass_eq_divisorClass_single, rayDivisorClass_eq_divisorClass_single,
     classIntersectionForm_divisorClass]
 
-/-- Pairing a class with the boundary class `[D_j]` reads off its `j`-th intersection degree. -/
+/-- Pairing a class with the boundary class $`[D_j]` reads off its {lean}`j`-th intersection degree.
+-/
 theorem classIntersectionForm_rayDivisorClass_right (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (H : ClassGroup u.ray) (j : ι) :
     u.classIntersectionForm hN H (u.rayDivisorClass j) = u.classDegree hN H j := by
@@ -406,15 +427,16 @@ theorem classIntersectionForm_rayDivisorClass_right (u : RayCycle ω n ι) [Fint
   rw [rayDivisorClass_eq_divisorClass_single, classIntersectionForm_divisorClass,
     divisorIntersectionForm_single_right, classDegree_divisorClass]
 
-/-- Pairing the class of a divisor `a` with any class `H` sums the coefficients of `a` against
-the intersection degrees of `H`: `[a] · H = ∑_j a_j (H · D_j)`. -/
+/-- Pairing the class of a divisor {lean}`a` with any class {lean}`H` sums the coefficients of
+{lean}`a` against the intersection degrees of {lean}`H`: $`[a] \cdot H = \sum_j a_j (H \cdot D_j)`.
+-/
 theorem classIntersectionForm_divisorClass_left (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (a : ι → ℤ) (H : ClassGroup u.ray) :
     u.classIntersectionForm hN (divisorClass u.ray a) H = ∑ j : ι, a j * u.classDegree hN H j := by
   obtain ⟨b, rfl⟩ := divisorClass_surjective H
   rw [classIntersectionForm_divisorClass, divisorIntersectionForm_apply, classDegree_divisorClass]
 
-/-- The self-intersection of a boundary class is `[D_j]² = -c_j`. -/
+/-- The self-intersection of a boundary class is $`[D_j]^2 = -c_j`. -/
 @[simp]
 theorem classIntersectionForm_rayDivisorClass_self (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : ι) :
@@ -422,7 +444,7 @@ theorem classIntersectionForm_rayDivisorClass_self (u : RayCycle ω n ι) [Finty
   classical
   rw [classIntersectionForm_rayDivisorClass, divisorIntersectionForm_single_self]
 
-/-- Adjacent boundary classes meet once: `[D_j] · [D_{j+1}] = 1`. -/
+/-- Adjacent boundary classes meet once: $`[D_j] \cdot [D_{j+1}] = 1`. -/
 @[simp]
 theorem classIntersectionForm_rayDivisorClass_succ (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : ι) :
@@ -431,7 +453,7 @@ theorem classIntersectionForm_rayDivisorClass_succ (u : RayCycle ω n ι) [Finty
   classical
   rw [classIntersectionForm_rayDivisorClass, divisorIntersectionForm_single_succ]
 
-/-- Adjacent boundary classes meet once: `[D_j] · [D_{j-1}] = 1`. -/
+/-- Adjacent boundary classes meet once: $`[D_j] \cdot [D_{j-1}] = 1`. -/
 @[simp]
 theorem classIntersectionForm_rayDivisorClass_pred (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (j : ι) :
@@ -449,7 +471,7 @@ theorem classIntersectionForm_rayDivisorClass_eq_zero_of_ne_of_ne_succ_of_ne_pre
   rw [classIntersectionForm_rayDivisorClass,
     u.divisorIntersectionForm_single_eq_zero_of_ne_of_ne_succ_of_ne_pred h0 h1 h2]
 
-/-- The self-intersection of the anticanonical class is `K² = ∑_j (2 - c_j)`. -/
+/-- The self-intersection of the anticanonical class is $`K^2 = \sum_j (2 - c_j)`. -/
 theorem classIntersectionForm_anticanonicalClass_self (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) :
     u.classIntersectionForm hN u.anticanonicalClass u.anticanonicalClass =
@@ -466,8 +488,8 @@ section ExactSequence
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι]
 
-/-- The vector `z_j = a_{j+1} u_j - a_j u_{j+1}` used to invert `divisorDegree` on the kernel of
-`s ↦ ∑_j s_j u_j` and to prove the area identity. -/
+/-- The vector $`z_j = a_{j+1} u_j - a_j u_{j+1}` used to invert {name}`divisorDegree` on the kernel
+of $`s \mapsto \sum_j s_j u_j` and to prove the area identity. -/
 private def cyclePotential (u : RayCycle ω n ι) (a : ι → ℤ) (j : ι) : N :=
   a ((1 : ZMod n) +ᵥ j) • u j - a j • u ((1 : ZMod n) +ᵥ j)
 
@@ -493,8 +515,8 @@ private theorem det_cyclePotential_pred (u : RayCycle ω n ι) (a : ι → ℤ) 
     smul_eq_mul, ω.map_vecCons_self, u.det_pred]
   ring
 
-/-- Partial sums of `(u.divisorDegree a)_j u_j` along the cut at `i₀` telescope to
-`cyclePotential`. -/
+/-- Partial sums of $`d_j u_j`, where $`d` is {lean}`u.divisorDegree a`, along the cut at {lean}`i₀`
+telescope to {name}`cyclePotential`. -/
 private theorem sum_range_divisorDegree_smul (u : RayCycle ω n ι) [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (a : ι → ℤ) (i₀ : ι) (m : ℕ) :
     (∑ p ∈ Finset.range m,
@@ -511,7 +533,7 @@ private theorem sum_range_divisorDegree_smul (u : RayCycle ω n ι) [Module.Free
   simpa only [Nat.cast_zero, zero_vadd] using
     Finset.sum_range_sub (fun k ↦ cyclePotential u a ((-1 : ZMod n) +ᵥ ((k : ZMod n) +ᵥ i₀))) m
 
-/-- On a rank-two lattice, the map `s ↦ ∑_j s_j u_j` is surjective. -/
+/-- On a rank-two lattice, the map $`s \mapsto \sum_j s_j u_j` is surjective. -/
 theorem linearCombination_surjective (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) : Function.Surjective (Fintype.linearCombination ℤ u.ray) := by
   classical
@@ -522,7 +544,7 @@ theorem linearCombination_surjective (u : RayCycle ω n ι) [Fintype ι] [Module
   rw [map_add, Fintype.linearCombination_apply_single, Fintype.linearCombination_apply_single]
   exact (u.eq_det_smul_add_det_smul hN i₀ y).symm
 
-/-- Every divisor class satisfies `∑_j (H · D_j) u_j = 0`. -/
+/-- Every divisor class satisfies $`\sum_j (H \cdot D_j) u_j = 0`. -/
 @[simp]
 theorem linearCombination_classDegree (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (H : ClassGroup u.ray) :
@@ -533,7 +555,8 @@ theorem linearCombination_classDegree (u : RayCycle ω n ι) [Fintype ι] [Modul
     TauCeti.sum_eq_sum_range_zmod_vadd _ i₀,
     sum_range_divisorDegree_smul u hN a i₀ n, ZMod.natCast_self, zero_vadd, sub_self]
 
-/-- The composite `ClassGroup → ℤ^ι → N` of the degree sequence is zero. -/
+/-- The composite $`\operatorname{ClassGroup} \to \mathbb{Z}^{\iota} \to N` of the degree sequence
+is zero. -/
 theorem linearCombination_comp_classDegree (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) :
     (Fintype.linearCombination ℤ u.ray).comp (u.classDegree hN) = 0 :=
@@ -557,7 +580,7 @@ theorem classDegree_injective (u : RayCycle ω n ι) [Module.Free ℤ N]
     TauCeti.eq_of_forall_vadd_one_eq hstep i₀ ((-1 : ZMod n) +ᵥ j)
   simp [← hj, det_cyclePotential_pred]
 
-/-- The image of `classDegree` is the kernel of `s ↦ ∑_j s_j u_j`. -/
+/-- The image of {name}`classDegree` is the kernel of $`s \mapsto \sum_j s_j u_j`. -/
 theorem range_classDegree_eq_ker_linearCombination (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) :
     LinearMap.range (u.classDegree hN) = LinearMap.ker (Fintype.linearCombination ℤ u.ray) := by
@@ -583,13 +606,14 @@ theorem range_classDegree_eq_ker_linearCombination (u : RayCycle ω n ι) [Finty
   have hsmul : (u.divisorDegree a j - s j) • u j = 0 := by rw [sub_smul, hdiff, sub_self]
   exact sub_eq_zero.1 ((smul_eq_zero.1 hsmul).resolve_right (u.ray_ne_zero j))
 
-/-- The degree sequence `0 → ClassGroup → ℤ^ι → N → 0` is exact at `ℤ^ι`. -/
+/-- The degree sequence $`0 \to \operatorname{ClassGroup} \to \mathbb{Z}^{\iota} \to N \to 0` is
+exact at $`\mathbb{Z}^{\iota}`. -/
 theorem exact_classDegree_linearCombination (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) :
     Function.Exact (u.classDegree hN) (Fintype.linearCombination ℤ u.ray) :=
   LinearMap.exact_iff.2 (u.range_classDegree_eq_ker_linearCombination hN).symm
 
-/-- The isomorphism of the class group with the kernel of `s ↦ ∑_j s_j u_j` given by the
+/-- The isomorphism of the class group with the kernel of $`s \mapsto \sum_j s_j u_j` given by the
 intersection degrees. -/
 noncomputable def classDegreeEquivKerLinearCombination (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) :
@@ -597,7 +621,7 @@ noncomputable def classDegreeEquivKerLinearCombination (u : RayCycle ω n ι) [F
   (LinearEquiv.ofInjective (u.classDegree hN) (u.classDegree_injective hN)).trans
     (LinearEquiv.ofEq _ _ (u.range_classDegree_eq_ker_linearCombination hN))
 
-/-- The isomorphism `classDegreeEquivKerLinearCombination` sends a class to its intersection
+/-- The isomorphism {name}`classDegreeEquivKerLinearCombination` sends a class to its intersection
 degrees. -/
 @[simp]
 theorem coe_classDegreeEquivKerLinearCombination_apply (u : RayCycle ω n ι) [Fintype ι]
@@ -606,7 +630,7 @@ theorem coe_classDegreeEquivKerLinearCombination_apply (u : RayCycle ω n ι) [F
   rw [classDegreeEquivKerLinearCombination, LinearEquiv.trans_apply, LinearEquiv.coe_ofEq_apply,
     LinearEquiv.ofInjective_apply]
 
-/-- The inverse of `classDegreeEquivKerLinearCombination` produces the class with prescribed
+/-- The inverse of {name}`classDegreeEquivKerLinearCombination` produces the class with prescribed
 intersection degrees. -/
 @[simp]
 theorem classDegree_classDegreeEquivKerLinearCombination_symm (u : RayCycle ω n ι) [Fintype ι]
@@ -620,12 +644,12 @@ theorem isTorsionFree_classGroup (u : RayCycle ω n ι) [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) : Module.IsTorsionFree ℤ (ClassGroup u.ray) :=
   (u.classDegree_injective hN).moduleIsTorsionFree _ (map_smul _)
 
-/-- The class group of a ray cycle is a finitely generated `ℤ`-module. -/
+/-- The class group of a ray cycle is a finitely generated $`\mathbb{Z}`-module. -/
 instance finite_classGroup (u : RayCycle ω n ι) : Module.Finite ℤ (ClassGroup u.ray) := by
   have := TauCeti.finite_zmod_torsor ι (n := n)
   infer_instance
 
-/-- The class group of a ray cycle is a free `ℤ`-module. -/
+/-- The class group of a ray cycle is a free $`\mathbb{Z}`-module. -/
 theorem free_classGroup (u : RayCycle ω n ι) [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) : Module.Free ℤ (ClassGroup u.ray) :=
   have := u.isTorsionFree_classGroup hN
@@ -644,8 +668,8 @@ theorem characterDivisor_injective (u : RayCycle ω n ι) [Module.Free ℤ N]
   conv_lhs => rw [u.eq_det_smul_add_det_smul hN i₀ z]
   simp [h0, h1]
 
-/-- The class group of a ray cycle has rank `n - 2`, stated as
-`finrank ℤ (ClassGroup u.ray) + 2 = n`. -/
+/-- The class group of a ray cycle has rank $`n - 2`, stated as
+{lean}`finrank ℤ (ClassGroup u.ray) + 2 = n`. -/
 theorem finrank_classGroup_add_two (u : RayCycle ω n ι) [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) : Module.finrank ℤ (ClassGroup u.ray) + 2 = n := by
   obtain ⟨i₀⟩ := (inferInstance : Nonempty ι)
@@ -654,14 +678,14 @@ theorem finrank_classGroup_add_two (u : RayCycle ω n ι) [Module.Free ℤ N]
   have h := Toric.finrank_classGroup_add_finrank_of_injective (u.characterDivisor_injective hN)
   rwa [hN, ← Nat.card_congr (Equiv.vaddConst i₀), Nat.card_zmod] at h
 
-/-- The intersection lattice on `ℚ ⊗[ℤ] ClassGroup u.ray` induced by
-`u.classIntersectionForm`. -/
+/-- The intersection lattice on {lean}`ℚ ⊗[ℤ] ClassGroup u.ray` induced by
+{lean}`u.classIntersectionForm`. -/
 noncomputable def classGroupLattice (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) : IntegralLattice (ℚ ⊗[ℤ] ClassGroup u.ray) :=
   let _ := u.free_classGroup hN
   IntegralLattice.ofIntegralForm (u.classIntersectionForm hN) (u.isSymm_classIntersectionForm hN)
 
-/-- The form of `classGroupLattice` is the rationalization of the intersection form. -/
+/-- The form of {name}`classGroupLattice` is the rationalization of the intersection form. -/
 @[simp]
 theorem classGroupLattice_form (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) :
@@ -669,7 +693,8 @@ theorem classGroupLattice_form (u : RayCycle ω n ι) [Fintype ι] [Module.Free 
   let _ := u.free_classGroup hN
   exact IntegralLattice.ofIntegralForm_form _ _
 
-/-- The carrier of `classGroupLattice` consists exactly of the unit pure tensors `1 ⊗ₜ H`. -/
+/-- The carrier of {name}`classGroupLattice` consists exactly of the unit pure tensors
+$`1 \otimes H`. -/
 @[simp]
 theorem mem_classGroupLattice_carrier_iff (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (x : ℚ ⊗[ℤ] ClassGroup u.ray) :
@@ -677,14 +702,16 @@ theorem mem_classGroupLattice_carrier_iff (u : RayCycle ω n ι) [Fintype ι] [M
   let _ := u.free_classGroup hN
   exact IntegralLattice.mem_ofIntegralForm_carrier_iff _ _ x
 
-/-- The canonical identification of `ClassGroup u.ray` with the carrier of `classGroupLattice`. -/
+/-- The canonical identification of {lean}`ClassGroup u.ray` with the carrier of
+{name}`classGroupLattice`. -/
 noncomputable def classGroupLatticeCarrierEquiv (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) :
     ClassGroup u.ray ≃ₗ[ℤ] u.classGroupLattice hN :=
   let _ := u.free_classGroup hN
   IntegralLattice.ofIntegralForm.carrierEquiv _ _
 
-/-- The carrier equivalence sends a divisor class `H` to the unit pure tensor `1 ⊗ₜ H`. -/
+/-- The carrier equivalence sends a divisor class {lean}`H` to the unit pure tensor $`1 \otimes H`.
+-/
 @[simp]
 theorem coe_classGroupLatticeCarrierEquiv_apply (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (H : ClassGroup u.ray) :
@@ -701,8 +728,8 @@ theorem classGroupLatticeCarrierEquiv_symm_tmul (u : RayCycle ω n ι) [Fintype 
   let _ := u.free_classGroup hN
   exact IntegralLattice.ofIntegralForm.carrierEquiv_symm_tmul _ _ H h
 
-/-- Under the carrier equivalence, the integral form of `classGroupLattice` is
-`classIntersectionForm`. -/
+/-- Under the carrier equivalence, the integral form of {name}`classGroupLattice` is
+{name}`classIntersectionForm`. -/
 @[simp]
 theorem integralForm_classGroupLatticeCarrierEquiv (u : RayCycle ω n ι) [Fintype ι]
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (H₁ H₂ : ClassGroup u.ray) :
@@ -719,8 +746,8 @@ section AreaIdentity
 variable {N : Type*} [AddCommGroup N] {ω : N [⋀^Fin 2]→ₗ[ℤ] ℤ} {n : ℕ} [NeZero n] {ι : Type*}
   [AddTorsor (ZMod n) ι]
 
-/-- Partial sums of `(u.divisorDegree a)_j u_j` over an initial segment of the order obtained by
-cutting at `i₀`. -/
+/-- Partial sums of $`d_j u_j`, where $`d` is {lean}`u.divisorDegree a`, over an initial segment of
+the order obtained by cutting at {lean}`i₀`. -/
 private theorem sum_Iio_divisorDegree_smul (u : RayCycle ω n ι) [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (a : ι → ℤ) (i₀ : ι) (q : Fin n) :
     (∑ p ∈ Finset.Iio q,
@@ -737,7 +764,8 @@ private theorem sum_Iio_divisorDegree_smul (u : RayCycle ω n ι) [Module.Free �
   rw [hmap, Fin.map_valEmbedding_Iio, Nat.Iio_eq_range]
   exact sum_range_divisorDegree_smul u hN a i₀ q.val
 
-/-- The inner sum of `counterclockwiseAreaSum_classDegree`, evaluated through `cyclePotential`. -/
+/-- The inner sum of {forward}`counterclockwiseAreaSum_classDegree`, evaluated through
+{name}`cyclePotential`. -/
 private theorem counterclockwiseAreaSum_inner_divisorDegree (u : RayCycle ω n ι)
     [Module.Free ℤ N] (hN : Module.finrank ℤ N = 2) (a : ι → ℤ) (i₀ : ι) (q : Fin n) :
     (∑ p ∈ Finset.Iio q,
@@ -750,9 +778,9 @@ private theorem counterclockwiseAreaSum_inner_divisorDegree (u : RayCycle ω n �
   simp only [ω.map_vecCons_smul_right, ω.map_vecCons_sub_left, u.det_cyclePotential_pred,
     smul_eq_mul]
 
-/-- **Area identity** (counterclockwise order): for any class `H` and any cut `i₀`, the area sum
-of the intersection degrees `s_j = H · D_j` along the order obtained by cutting at `i₀` is
-`∑_{p < q} s_p s_q ω(u_p, u_q) = H · H`. -/
+/-- *Area identity* (counterclockwise order): for any class {lean}`H` and any cut {lean}`i₀`, the
+area sum of the intersection degrees $`s_j = H \cdot D_j` along the order obtained by cutting at
+{lean}`i₀` is $`\sum_{p < q} s_p s_q \omega(u_p, u_q) = H \cdot H`. -/
 theorem counterclockwiseAreaSum_classDegree (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (i₀ : ι) (H : ClassGroup u.ray) :
     ω.counterclockwiseAreaSum i₀ (fun j ↦ u.classDegree hN H j • u j) =
@@ -784,8 +812,8 @@ theorem counterclockwiseAreaSum_classDegree (u : RayCycle ω n ι) [Fintype ι] 
       rw [hray, sub_zero, classIntersectionForm_divisorClass, divisorIntersectionForm_apply,
         TauCeti.sum_eq_sum_range_zmod_vadd _ i₀, Finset.sum_range]
 
-/-- **Area identity** (clockwise order): listing the boundary components in clockwise order
-reverses the sign of the area sum to `-H · H`. -/
+/-- *Area identity* (clockwise order): listing the boundary components in clockwise order
+reverses the sign of the area sum to $`-H \cdot H`. -/
 theorem clockwiseAreaSum_classDegree (u : RayCycle ω n ι) [Fintype ι] [Module.Free ℤ N]
     (hN : Module.finrank ℤ N = 2) (i₀ : ι) (H : ClassGroup u.ray) :
     ω.clockwiseAreaSum i₀ (fun j ↦ u.classDegree hN H j • u j) =

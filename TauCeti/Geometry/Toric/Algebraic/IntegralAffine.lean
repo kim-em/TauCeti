@@ -10,30 +10,40 @@ public import Mathlib.Analysis.Normed.Affine.AddTorsorBases
 public import Mathlib.Analysis.Normed.Module.Connected
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import Mathlib.Topology.LocallyConstant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral affine equivalences
 
-An integral affine equivalence is a real affine equivalence together with an
-isomorphism of the integral lattices compatible with its linear part. Its
-translation is arbitrary. The self-equivalences of a fixed lattice form a group acting on the
-ambient space. Every isomorphism of integral lattices extends to a linear integral affine
-equivalence (`IntegralAffineEquiv.ofLatticeEquiv`), so the homomorphism
-`IntegralAffineEquiv.latticeEquivHom` from the self-equivalences to the automorphisms of the
-lattice is surjective; its kernel is the group of translations
-(`IntegralAffineEquiv.ker_latticeEquivHom`). Equivalences agreeing on a nonempty open set are
-equal. Consequently a map
-that is locally a global integral affine equivalence on a connected open set agrees there with
-a unique one. Both directions pull
-rational functionals back to rational functionals. In normed spaces the integral lattice supplies
-finite dimensionality and hence continuity without further assumptions. These equivalences
+An integral affine equivalence is a real affine equivalence together with an isomorphism of the
+integral lattices compatible with its linear part. Its translation is arbitrary. The
+self-equivalences of a fixed lattice form a group acting on the ambient space. Every isomorphism of
+integral lattices extends to a linear integral affine equivalence
+({forward (full := TauCeti.Toric.IntegralAffineEquiv.ofLatticeEquiv)}`IntegralAffineEquiv.ofLatticeEquiv`),
+so the homomorphism
+{forward (full := TauCeti.Toric.IntegralAffineEquiv.latticeEquivHom)}`IntegralAffineEquiv.latticeEquivHom`
+from the self-equivalences to the automorphisms of the lattice is surjective; its kernel is the
+group of translations
+({forward (full := TauCeti.Toric.IntegralAffineEquiv.ker_latticeEquivHom)}`IntegralAffineEquiv.ker_latticeEquivHom`).
+Equivalences agreeing on a nonempty open set are equal. Consequently a map that is locally a global
+integral affine equivalence on a connected open set agrees there with a unique one. Both directions
+pull rational functionals back to rational functionals. In normed spaces the integral lattice
+supplies finite dimensionality and hence continuity without further assumptions. These equivalences
 transport affine inequalities by composition with their inverses.
 
-Adapted from `Mei/Geometry/Toric/Algebraic/IntegralAffine.lean` in
-[yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei),
-commit `61509bfe75ce943898bc99cfa509fb40bb78c614` (Apache 2.0). The group and action
-structure on self-equivalences, `eq_of_eqOn_open` and the `existsUnique_extension*` theorems
-were adapted from the same file at commit `3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca`.
+Adapted from
+[Mei/Geometry/Toric/Algebraic/IntegralAffine.lean](https://github.com/yuma-mizuno-lean/Mei/blob/61509bfe75ce943898bc99cfa509fb40bb78c614/Mei/Geometry/Toric/Algebraic/IntegralAffine.lean)
+in [yuma-mizuno-lean/Mei](https://github.com/yuma-mizuno-lean/Mei), commit
+[61509bfe75ce943898bc99cfa509fb40bb78c614][Mei-61509bf] (Apache 2.0). The group and action structure
+on self-equivalences,
+{forward (full := TauCeti.Toric.IntegralAffineEquiv.eq_of_eqOn_open)}`eq_of_eqOn_open` and the
+{forward}`TauCeti.Toric.IntegralAffineEquiv.existsUnique_extension` theorems were adapted from the
+same file at commit [3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca][Mei-3d2e9c8].
+
+[Mei-61509bf]: https://github.com/yuma-mizuno-lean/Mei/tree/61509bfe75ce943898bc99cfa509fb40bb78c614
+[Mei-3d2e9c8]: https://github.com/yuma-mizuno-lean/Mei/tree/3d2e9c869ee44c41ae9c7b5c6e2042898430d0ca
 -/
 
 public section
@@ -188,8 +198,8 @@ theorem trans_assoc {N''' V''' : Type*} [AddCommGroup N'''] [AddCommGroup V''']
     (e.trans f).trans g = e.trans (f.trans g) := by
   ext; rfl
 
-/-- Integral affine self-equivalences form a group under composition, with `e * f` the
-equivalence applying `f` first. -/
+/-- Integral affine self-equivalences form a group under composition, with $`e \cdot f` the
+equivalence applying $`f` first. -/
 instance : Group (IntegralAffineEquiv h h) where
   mul e f := f.trans e
   one := refl h
@@ -199,7 +209,7 @@ instance : Group (IntegralAffineEquiv h h) where
   mul_one := refl_trans
   inv_mul_cancel := self_trans_symm
 
-/-- The product `e * f` applies `f` first. -/
+/-- The product $`e \cdot f` applies {lean}`f` first. -/
 theorem mul_def (e f : IntegralAffineEquiv h h) : e * f = f.trans e := (rfl)
 
 /-- The identity of the group is the identity equivalence. -/
@@ -264,14 +274,14 @@ theorem isRationalLinearMap (e : IntegralAffineEquiv h h') :
   .of_integral_compatible h h' e.latticeEquiv.toAddMonoidHom
     e.toAffineEquiv.linear.toLinearMap e.map_lattice
 
-/-! ### Lattice automorphisms and translations -/
+/-! ## Lattice automorphisms and translations -/
 
 section LatticeAutomorphisms
 
 variable (h h') in
 /-- The linear integral affine equivalence induced by an isomorphism of integral lattices: its
-real-linear part is the scalar extension `IsIntegralLattice.extend` of the lattice isomorphism,
-and it fixes the origin. -/
+real-linear part is the scalar extension {name}`IsIntegralLattice.extend` of the lattice
+isomorphism, and it fixes the origin. -/
 noncomputable def ofLatticeEquiv (T : N ≃+ N') : IntegralAffineEquiv h h' where
   toAffineEquiv := LinearEquiv.toAffineEquiv <|
     .ofLinearMap (h.extend i' T.toAddMonoidHom) (h'.extend i T.symm.toAddMonoidHom)
@@ -320,7 +330,7 @@ def constVAdd (v : V) : IntegralAffineEquiv h h where
 /-- A translation adds its vector. -/
 theorem constVAdd_apply (v x : V) : constVAdd h v x = v + x := (rfl)
 
-/-- The affine equivalence underlying a translation is Mathlib's `AffineEquiv.constVAdd`. -/
+/-- The affine equivalence underlying a translation is Mathlib's {name}`AffineEquiv.constVAdd`. -/
 @[simp]
 theorem constVAdd_toAffineEquiv (v : V) :
     (constVAdd h v).toAffineEquiv = AffineEquiv.constVAdd ℝ V v := (rfl)
@@ -348,7 +358,7 @@ theorem constVAddHom_injective : Function.Injective (constVAddHom h) := fun v w 
 
 variable (h) in
 /-- The lattice automorphism underlying an integral affine self-equivalence, as a homomorphism to
-the group of `ℤ`-linear automorphisms of the integral lattice. -/
+the group of $`\mathbb{Z}`-linear automorphisms of the integral lattice. -/
 def latticeEquivHom : IntegralAffineEquiv h h →* (N ≃ₗ[ℤ] N) where
   toFun e := e.latticeEquiv.toIntLinearEquiv
   map_one' := by simp [LinearEquiv.one_eq_refl]
@@ -360,7 +370,7 @@ theorem latticeEquivHom_apply (e : IntegralAffineEquiv h h) :
     latticeEquivHom h e = e.latticeEquiv.toIntLinearEquiv := (rfl)
 
 /-- Every automorphism of the integral lattice underlies an integral affine self-equivalence,
-for instance the linear one `ofLatticeEquiv`. -/
+for instance the linear one {name}`ofLatticeEquiv`. -/
 theorem latticeEquivHom_surjective : Function.Surjective (latticeEquivHom h) := fun T =>
   ⟨ofLatticeEquiv h h T.toAddEquiv, T.toAddEquiv_toIntLinearEquiv⟩
 

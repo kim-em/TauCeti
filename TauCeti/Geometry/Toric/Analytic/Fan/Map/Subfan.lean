@@ -9,6 +9,9 @@ public import TauCeti.Geometry.Toric.Algebraic.Fan.Preimage
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Orbit
 public import TauCeti.Geometry.Toric.Analytic.Fan.Subfan.Orbit
 public import TauCeti.Topology.Category.TopCat.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricting analytic toric maps to open subfans
@@ -24,17 +27,17 @@ and its empty preimage.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanHom.preimageSubfanAnalyticMap_comp_analyticMap`: restriction commutes with
-  the ambient analytic toric map.
-* `TauCeti.Toric.FanHom.range_preimageSubfanAnalyticMap`: the source open subset is the preimage
-  of the target open subset.
-* `TauCeti.Toric.FanHom.isPullback_preimageSubfan_analyticMap`: the restriction square is a
-  pullback in `TopCat`.
+* {forward}`TauCeti.Toric.FanHom.preimageSubfanAnalyticMap_comp_analyticMap`: restriction commutes
+  with the ambient analytic toric map.
+* {forward}`TauCeti.Toric.FanHom.range_preimageSubfanAnalyticMap`: the source open subset is the
+  preimage of the target open subset.
+* {forward}`TauCeti.Toric.FanHom.isPullback_preimageSubfan_analyticMap`: the restriction square is a
+  pullback in {name}`TopCat`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.3.
+* W. Fulton, _Introduction to Toric Varieties_, §2.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.3.
 -/
 
 public section

@@ -10,45 +10,51 @@ public import TauCeti.Geometry.Manifold.DifferentialForm.Integration.RiemannSphe
 public import TauCeti.Geometry.Symplectic.Manifold.PrestableMap.MinimalArea
 public import TauCeti.Geometry.Symplectic.Manifold.Torus.SphericalArea
 public import TauCeti.Geometry.Symplectic.Nonsqueezing.Embedding
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class `[S² × pt]` has minimal area in `S²(a) × T`
+# The class $`[S^2 \times pt]` has minimal area in $`S^2(a) \times T`
 
 Gromov's proof of the nonsqueezing theorem counts pseudoholomorphic spheres in the class
-`A = [S² × pt]` of the product `S²(a) × T` of the Riemann sphere `OnePoint ℂ`, with `a` times its
-Fubini–Study form `ω_FS`, and a torus `T = ∀ i : ι ⊕ ι, AddCircle (p i)` with its standard
-symplectic form `ω_T`, for an arbitrary almost complex structure `J` tamed by the product form
-`σ = pr₁^*(a • ω_FS) + pr₂^*ω_T`. The compactness of the moduli space of these spheres rests on
-the fact that `A` has minimal area among the classes of nonconstant `J`-spheres.
+$`A = [S^2 \times pt]` of the product $`S^2(a) \times T` of the Riemann sphere {lean}`OnePoint ℂ`,
+with $`a` times its Fubini–Study form $`\omega_{FS}`, and a torus
+$`T = \prod_{i \in \iota \oplus \iota} \operatorname{AddCircle}(p(i))` with its standard symplectic
+form $`\omega_T`, for an arbitrary almost complex structure $`J` tamed by the product form
+$`\sigma = \operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^*\omega_T`. The
+compactness of the moduli space of these spheres rests on the fact that $`A` has minimal area among
+the classes of nonconstant $`J`-spheres.
 
-This file proves that minimality for every `σ`-tame `J`: a nonconstant smooth `J`-holomorphic
-sphere has area at least `a`
-(`TauCeti.le_sphereIntegral_smul_fubiniStudyForm_prod_torusSymplecticForm`). Indeed its area is
-positive, since `σ` tames `J` (`TauCeti.SmoothTwoForm.Tames.sphereIntegral_eq_zero_iff`), and
-every positive spherical area of `S²(a) × T` is at least `a`, the area of the first factor
-(`TauCeti.integralTopForm_le_integralTopForm_mpullback_prod_torusSymplecticForm`).
+This file proves that minimality for every $`\sigma`-tame $`J`: a nonconstant smooth
+$`J`-holomorphic sphere has area at least $`a`
+({forward}`TauCeti.le_sphereIntegral_smul_fubiniStudyForm_prod_torusSymplecticForm`). Indeed its
+area is positive, since $`\sigma` tames $`J`
+({name}`TauCeti.SmoothTwoForm.Tames.sphereIntegral_eq_zero_iff`), and every positive spherical area
+of $`S^2(a) \times T` is at least $`a`, the area of the first factor
+({name}`TauCeti.integralTopForm_le_integralTopForm_mpullback_prod_torusSymplecticForm`).
 
-So the results of `TauCeti.Geometry.Symplectic.Manifold.PrestableMap.MinimalArea` apply to
-`S²(a) × T` with the bound `a`. For instance a genus-zero map, pseudoholomorphic on every component,
-whose class is the class of a sphere of area `a`, such as a horizontal sphere `z ↦ (z, t)` of the
-class `A`, has exactly one nonconstant component
-(`TauCeti.existsUnique_not_forall_eq_of_sphereIntegral_prod_torusSymplecticForm_eq`). This alone
-does not exclude constant components or nodes; if moreover the curve carries at most one mark, its
-Serre graph is a tree and every constant component carries at least three special points, then the
-curve is a single sphere (`TauCeti.subsingleton_of_normalizationClass_eq_of_lt`).
+So the results of {module}`TauCeti.Geometry.Symplectic.Manifold.PrestableMap.MinimalArea` apply to
+$`S^2(a) \times T` with the bound $`a`. For instance a genus-zero map, pseudoholomorphic on every
+component, whose class is the class of a sphere of area $`a`, such as a horizontal sphere
+$`z \mapsto (z, t)` of the class $`A`, has exactly one nonconstant component
+({forward}`TauCeti.existsUnique_not_forall_eq_of_sphereIntegral_prod_torusSymplecticForm_eq`). This
+alone does not exclude constant components or nodes; if moreover the curve carries at most one mark,
+its Serre graph is a tree and every constant component carries at least three special points, then
+the curve is a single sphere ({name}`TauCeti.subsingleton_of_normalizationClass_eq_of_lt`).
 
 ## Main results
 
-* `TauCeti.le_sphereIntegral_smul_fubiniStudyForm_prod_torusSymplecticForm`: for a tame `J`, a
-  nonconstant `J`-sphere in `S²(a) × T` has area at least `a`.
-* `TauCeti.existsUnique_not_forall_eq_of_sphereIntegral_prod_torusSymplecticForm_eq`: a
-  genus-zero `J`-holomorphic map in a class of area `a` has exactly one nonconstant component.
+* {forward}`TauCeti.le_sphereIntegral_smul_fubiniStudyForm_prod_torusSymplecticForm`: for a tame
+  $`J`, a nonconstant $`J`-sphere in $`S^2(a) \times T` has area at least $`a`.
+* {forward}`TauCeti.existsUnique_not_forall_eq_of_sphereIntegral_prod_torusSymplecticForm_eq`: a
+  genus-zero $`J`-holomorphic map in a class of area $`a` has exactly one nonconstant component.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Inventiones Mathematicae 82
-  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through `S² × T^(2n-2)`).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Inventiones Mathematicae 82
+  (1985), 307–347, §0.3.A (the nonsqueezing theorem, proved through $`S^2 \times T^{2n-2}`).
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
   Colloquium Publications 52, 2012, Section 9.3 (the proof of the nonsqueezing theorem).
 -/
 
@@ -65,10 +71,12 @@ variable {ι : Type} [Fintype ι] {p : ι ⊕ ι → ℝ} [∀ i, Fact (0 < p i)
   {J : SmoothAlmostComplexStructure (𝓘(ℝ, ℂ).prod (ModelWithCorners.pi fun _ : ι ⊕ ι ↦ 𝓘(ℝ)))
     (OnePoint ℂ × ∀ i, AddCircle (p i))}
 
-/-- **The class `[S² × pt]` has minimal area in `S²(a) × T`.** Let `J` be an almost complex
-structure on `S²(a) × T` tamed by the product form `σ = pr₁^*(a • ω_FS) + pr₂^*ω_T`. A smooth
-`J`-holomorphic sphere `w : OnePoint ℂ → S²(a) × T` which is not constant has area at least `a`:
-the integral of `σ` over its class `w_*[S²] ∈ π₂` is at least `a`. -/
+/-- *The class $`[S^2 \times pt]` has minimal area in $`S^2(a) \times T`.* Let {lean}`J` be an
+almost complex structure on $`S^2(a) \times T` tamed by the product form
+$`\sigma = \operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^*\omega_T`. A smooth
+{lean}`J`-holomorphic sphere $`w \colon \operatorname{OnePoint}(\mathbb{C}) \to S^2(a) \times T`
+which is not constant has area at least {lean}`a`: the integral of $`\sigma` over its class
+$`w_*[S^2] \in \pi_2` is at least {lean}`a`. -/
 theorem le_sphereIntegral_smul_fubiniStudyForm_prod_torusSymplecticForm
     (hJ : ((a • OnePoint.fubiniStudyForm).prod (torusSymplecticForm p)).Tames J)
     {w : OnePoint ℂ → OnePoint ℂ × ∀ i, AddCircle (p i)}
@@ -92,12 +100,14 @@ theorem le_sphereIntegral_smul_fubiniStudyForm_prod_torusSymplecticForm
   rwa [SmoothForm.smul_toRoughForm, integralTopForm_smul, OnePoint.integralTopForm_fubiniStudyForm,
     mul_one] at h
 
-/-- **A genus-zero `J`-holomorphic map in a class of area `a` of `S²(a) × T` has exactly one
-nonconstant component.** Let `a > 0`, let `J` be an almost complex structure on `S²(a) × T` tamed
-by `pr₁^*(a • ω_FS) + pr₂^*ω_T`, and let `u` be a map from the normalization of a nodal curve whose
-components are Riemann spheres, through biholomorphisms `e i`, smooth and `J`-holomorphic on every
-component. If the class of `u` is the class `v_*[S²]` of a sphere `v` of area `a`, such as a
-horizontal sphere of the class `[S² × pt]`, then exactly one component of `u` is not constant. -/
+/-- *A genus-zero {lean}`J`-holomorphic map in a class of area {lean}`a` of $`S^2(a) \times T` has
+exactly one nonconstant component.* Let $`a > 0`, let {lean}`J` be an almost complex structure on
+$`S^2(a) \times T` tamed by
+$`\operatorname{pr}_1^*(a \cdot \omega_{FS}) + \operatorname{pr}_2^*\omega_T`, and let {lean}`u` be
+a map from the normalization of a nodal curve whose components are Riemann spheres, through
+biholomorphisms $`e(i)`, smooth and {lean}`J`-holomorphic on every component. If the class of
+{lean}`u` is the class $`v_*[S^2]` of a sphere {lean}`v` of area {lean}`a`, such as a horizontal
+sphere of the class $`[S^2 \times pt]`, then exactly one component of {lean}`u` is not constant. -/
 theorem existsUnique_not_forall_eq_of_sphereIntegral_prod_torusSymplecticForm_eq
     (ha : 0 < a) (hJ : ((a • OnePoint.fubiniStudyForm).prod (torusSymplecticForm p)).Tames J)
     {κ : Type} [Finite κ] {C : κ → Type} [∀ i, TopologicalSpace (C i)] [∀ i, T2Space (C i)]

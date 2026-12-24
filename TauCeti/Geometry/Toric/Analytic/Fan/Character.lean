@@ -9,6 +9,8 @@ public import TauCeti.Geometry.Toric.Analytic.Fan.Manifold
 public import TauCeti.Geometry.Toric.Analytic.Fan.DenseTorus
 public import TauCeti.Geometry.Toric.Analytic.Fan.Map.Basic
 
+set_option doc.verso true
+
 /-!
 # Holomorphic characters on a toric fan realization
 
@@ -22,8 +24,8 @@ map of integral lattices.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3 and 3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3 and 3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
 -/
 
 public section

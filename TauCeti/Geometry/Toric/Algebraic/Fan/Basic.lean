@@ -10,11 +10,14 @@ public import Mathlib.Order.Preorder.Finite
 public import TauCeti.Geometry.Convex.Cone.Face.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Cone.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite fans of toric cones and their morphisms
 
-A *fan* is the combinatorial datum from which a toric variety is glued: a finite family of toric
+A _fan_ is the combinatorial datum from which a toric variety is glued: a finite family of toric
 cones in one real vector space, closed under passing to faces, and such that the intersection of
 any two members is a face of each of them. This file defines fans and their morphisms, computes
 the elementary consequences of the axioms, and proves the functoriality of the support.
@@ -26,63 +29,66 @@ every affine chart of a fan contains the dense torus.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan`: a finite fan of toric cones for a lattice map `i : N →+ V`.
-* `TauCeti.Toric.Fan.inf_mem` and `TauCeti.Toric.Fan.bot_mem`: the intersection of two cones of a
-  fan is again one, and the zero cone belongs to every nonempty fan.
-* `TauCeti.Toric.Fan.support` and `TauCeti.Toric.Fan.IsComplete`: the union of the cones of a fan,
-  and the condition that it fills the ambient real vector space. A complete fan has a cone spanning
-  the ambient space, `TauCeti.Toric.Fan.IsComplete.exists_mem_cones_span_eq_top`.
-* `TauCeti.Toric.Fan.ofCone`: the faces of a single toric cone form a fan, whose support is that
-  cone. This is the fan of an affine toric variety.
-* `TauCeti.Toric.Fan.ofCones`: the faces of finitely many toric cones, any two of which meet in a
-  face of each, form a fan, whose support is the union of those cones.
-* `TauCeti.Toric.Fan.subfan`: a subset of the cones of a fan which is closed under faces is a fan,
-  and `TauCeti.Toric.Fan.ofCone_eq_subfan` identifies the subfan of the faces of a cone of a fan
-  with the fan of that cone. A subfan of a subfan is a subfan of the ambient fan,
-  `TauCeti.Toric.Fan.subfan_subfan`. The cones not containing a given cone form a subfan,
-  `TauCeti.Toric.Fan.setOf_not_le_closedUnderFaces`.
-* `TauCeti.Toric.FanHom`: a morphism of fans, namely a map of the integral vectors, a compatible
-  real-linear map, and the condition that every source cone lands in some target cone.
-* `TauCeti.Toric.FanHom.realMap_eq`: the real-linear part of a fan morphism is determined by its
-  integral part, so `TauCeti.Toric.FanHom.ext` needs only the latter.
-* `TauCeti.Toric.FanHom.id`, `TauCeti.Toric.FanHom.comp` and the identity, unit and associativity
-  laws they satisfy.
-* `TauCeti.Toric.Fan.subfanInclusion`: the inclusion of a subfan, with
-  `TauCeti.Toric.Fan.subfanInclusion_self` and
-  `TauCeti.Toric.Fan.subfanInclusion_comp_subfanInclusion` making these inclusions functorial for
-  nested subfans.
-* `TauCeti.Toric.FanHom.mapsTo_support`: a fan morphism maps the support of its source into the
-  support of its target.
-* `TauCeti.Toric.FanHom.exists_isLeast_cone`: the target cones containing the image of a given
-  source cone have a least element, so a fan morphism has a well-defined cone-by-cone description.
-  `TauCeti.Toric.FanHom.leastCone` names that least target cone, and
-  `TauCeti.Toric.FanHom.leastCone_mono` records its monotonicity, while
-  `TauCeti.Toric.FanHom.leastCone_isFaceOf` transports face inclusions to the least cones.
+* {forward}`TauCeti.Toric.Fan`: a finite fan of toric cones for a lattice map $`i`, an additive
+  group homomorphism from $`N` to $`V`.
+* {forward}`TauCeti.Toric.Fan.inf_mem` and {forward}`TauCeti.Toric.Fan.bot_mem`: the intersection of
+  two cones of a fan is again one, and the zero cone belongs to every nonempty fan.
+* {forward}`TauCeti.Toric.Fan.support` and {forward}`TauCeti.Toric.Fan.IsComplete`: the union of the
+  cones of a fan, and the condition that it fills the ambient real vector space. A complete fan has
+  a cone spanning the ambient space,
+  {forward}`TauCeti.Toric.Fan.IsComplete.exists_mem_cones_span_eq_top`.
+* {forward}`TauCeti.Toric.Fan.ofCone`: the faces of a single toric cone form a fan, whose support is
+  that cone. This is the fan of an affine toric variety.
+* {forward}`TauCeti.Toric.Fan.ofCones`: the faces of finitely many toric cones, any two of which
+  meet in a face of each, form a fan, whose support is the union of those cones.
+* {forward}`TauCeti.Toric.Fan.subfan`: a subset of the cones of a fan which is closed under faces is
+  a fan, and {forward}`TauCeti.Toric.Fan.ofCone_eq_subfan` identifies the subfan of the faces of a
+  cone of a fan with the fan of that cone. A subfan of a subfan is a subfan of the ambient fan,
+  {forward}`TauCeti.Toric.Fan.subfan_subfan`. The cones not containing a given cone form a subfan,
+  {forward}`TauCeti.Toric.Fan.setOf_not_le_closedUnderFaces`.
+* {forward}`TauCeti.Toric.FanHom`: a morphism of fans, namely a map of the integral vectors, a
+  compatible real-linear map, and the condition that every source cone lands in some target cone.
+* {forward}`TauCeti.Toric.FanHom.realMap_eq`: the real-linear part of a fan morphism is determined
+  by its integral part, so {forward}`TauCeti.Toric.FanHom.ext` needs only the latter.
+* {forward}`TauCeti.Toric.FanHom.id`, {forward}`TauCeti.Toric.FanHom.comp` and the identity, unit
+  and associativity laws they satisfy.
+* {forward}`TauCeti.Toric.Fan.subfanInclusion`: the inclusion of a subfan, with
+  {forward}`TauCeti.Toric.Fan.subfanInclusion_self` and
+  {forward}`TauCeti.Toric.Fan.subfanInclusion_comp_subfanInclusion` making these inclusions
+  functorial for nested subfans.
+* {forward}`TauCeti.Toric.FanHom.mapsTo_support`: a fan morphism maps the support of its source into
+  the support of its target.
+* {forward}`TauCeti.Toric.FanHom.exists_isLeast_cone`: the target cones containing the image of a
+  given source cone have a least element, so a fan morphism has a well-defined cone-by-cone
+  description. {forward}`TauCeti.Toric.FanHom.leastCone` names that least target cone, and
+  {forward}`TauCeti.Toric.FanHom.leastCone_mono` records its monotonicity, while
+  {forward}`TauCeti.Toric.FanHom.leastCone_isFaceOf` transports face inclusions to the least cones.
 
 ## Implementation notes
 
-Closure under faces is stated with Mathlib's `PointedCone.IsFaceOf` rather than with its bundled
-face lattice `PointedCone.Face`; the two are interchangeable, and the unbundled form avoids a
-coercion at every use site.
+Closure under faces is stated with Mathlib's {name}`PointedCone.IsFaceOf` rather than with its
+bundled face lattice {name}`PointedCone.Face`; the two are interchangeable, and the unbundled form
+avoids a coercion at every use site.
 
-Only the left half `(σ ⊓ τ).IsFaceOf σ` of the intersection axiom is a field: its right half is
-the same statement with the two cones exchanged, and `TauCeti.Toric.Fan.inf_isFaceOf_right`
-derives it.
+Only the left half of the intersection axiom, that $`\sigma \sqcap \tau` is a face of $`\sigma`, is
+a field: its right half is the same statement with the two cones exchanged, and
+{forward}`TauCeti.Toric.Fan.inf_isFaceOf_right` derives it.
 
-The body of `TauCeti.Toric.Fan.subfan` is exposed, so that a subfan of a subfan is by definition
-the subfan of the ambient fan on the same cones (`TauCeti.Toric.Fan.subfan_subfan`), and the
-subfan of a fan on all of its cones is the fan itself (`TauCeti.Toric.Fan.subfan_self`). The
-functoriality of subfan inclusions and of the maps they induce is stated across these definitional
-equalities of fans.
+The body of {forward}`TauCeti.Toric.Fan.subfan` is exposed, so that a subfan of a subfan is by
+definition the subfan of the ambient fan on the same cones
+({forward}`TauCeti.Toric.Fan.subfan_subfan`), and the subfan of a fan on all of its cones is the fan
+itself ({forward}`TauCeti.Toric.Fan.subfan_self`). The functoriality of subfan inclusions and of the
+maps they induce is stated across these definitional equalities of fans.
 
-A `Fan` carries the proof that its ambient lattice map is an integral lattice. This makes the
-real-linear extension of a map of integral vectors exist and be unique, so the real-linear part of
-a fan morphism is determined by its integral part rather than being an independent choice.
+A {forward (full := TauCeti.Toric.Fan)}`Fan` carries the proof that its ambient lattice map is an
+integral lattice. This makes the real-linear extension of a map of integral vectors exist and be
+unique, so the real-linear part of a fan morphism is determined by its integral part rather than
+being an independent choice.
 
 ## References
 
-The mathematics is §1.4 of W. Fulton, *Introduction to Toric Varieties*, and §3.1 of D. Cox,
-J. Little and H. Schenck, *Toric Varieties*.
+The mathematics is §1.4 of W. Fulton, _Introduction to Toric Varieties_, and §3.1 of D. Cox,
+J. Little and H. Schenck, _Toric Varieties_.
 -/
 
 public section
@@ -93,8 +99,8 @@ variable {N N' V V' : Type*} [AddCommGroup N] [AddCommGroup N'] [AddCommGroup V]
   [AddCommGroup V'] [Module ℝ V] [Module ℝ V'] {i : N →+ V} {i' : N' →+ V'}
   {σ τ : PointedCone ℝ V}
 
-/-- A *finite fan* for the lattice map `i : N →+ V` is a finite family of toric cones in `V`,
-closed under passing to faces, whose pairwise intersections are faces of both members. -/
+/-- A _finite fan_ for the lattice map {lean}`i : N →+ V` is a finite family of toric cones in
+{lean}`V`, closed under passing to faces, whose pairwise intersections are faces of both members. -/
 structure Fan (i : N →+ V) where
   /-- The ambient map of integral vectors is an integral lattice. -/
   lattice : IsIntegralLattice i
@@ -144,8 +150,8 @@ instance : SemilatticeInf Φ.cones :=
 /-- A fan has finitely many cones. -/
 instance : Finite Φ.cones := Φ.finite_cones.to_subtype
 
-/-- An inclusion of cones of a fan is a face inclusion: if `τ ≤ σ`, then `τ = τ ⊓ σ` is a face
-of `σ`. -/
+/-- An inclusion of cones of a fan is a face inclusion: if $`\tau \le \sigma`, then
+$`\tau = \tau \sqcap \sigma` is a face of {lean}`σ`. -/
 theorem isFaceOf_of_le (hσ : σ ∈ Φ.cones) (hτ : τ ∈ Φ.cones) (h : τ ≤ σ) : τ.IsFaceOf σ :=
   inf_eq_left.2 h ▸ Φ.inf_isFaceOf_right hτ hσ
 
@@ -156,7 +162,7 @@ theorem bot_mem (hσ : σ ∈ Φ.cones) : (⊥ : PointedCone ℝ V) ∈ Φ.cones
 
 /-! ### Support and completeness -/
 
-/-- The *support* of a fan is the union of its cones. -/
+/-- The _support_ of a fan is the union of its cones. -/
 def support : Set V := ⋃ σ ∈ Φ.cones, (σ : Set V)
 
 /-- A point lies in the support of a fan exactly when some cone of the fan contains it. -/
@@ -171,7 +177,7 @@ theorem subset_support (hσ : σ ∈ Φ.cones) : (σ : Set V) ⊆ Φ.support :=
 theorem zero_mem_support (hσ : σ ∈ Φ.cones) : (0 : V) ∈ Φ.support :=
   Φ.mem_support.2 ⟨σ, hσ, zero_mem σ⟩
 
-/-- A fan is *complete* when its cones cover the ambient real vector space. -/
+/-- A fan is _complete_ when its cones cover the ambient real vector space. -/
 def IsComplete : Prop := Φ.support = Set.univ
 
 /-- Completeness, spelled pointwise. -/
@@ -367,13 +373,13 @@ end Fan
 
 /-! ### Morphisms of fans -/
 
-/-- A *morphism of fans* is a map of the integral vectors together with the compatible real-linear
+/-- A _morphism of fans_ is a map of the integral vectors together with the compatible real-linear
 map, subject to the condition that every cone of the source lands inside some cone of the
 target. -/
 structure FanHom (Φ : Fan i) (Ψ : Fan i') where
   /-- The underlying map of integral vectors. -/
   latticeMap : N →+ N'
-  /-- The real-linear map extending `latticeMap`. -/
+  /-- The real-linear map extending {name (full := TauCeti.Toric.FanHom.latticeMap)}`latticeMap`. -/
   realMap : V →ₗ[ℝ] V'
   /-- The two maps agree on integral vectors. -/
   map_lattice : ∀ n, realMap (i n) = i' (latticeMap n)
@@ -513,7 +519,7 @@ theorem exists_isLeast_cone (f : FanHom Φ Ψ) (hσ : σ ∈ Φ.cones) :
 noncomputable def leastCone (f : FanHom Φ Ψ) (hσ : σ ∈ Φ.cones) : PointedCone ℝ V' :=
   (f.exists_isLeast_cone hσ).choose
 
-/-- `FanHom.leastCone` is the least target cone containing the image of the source cone. -/
+/-- {name}`FanHom.leastCone` is the least target cone containing the image of the source cone. -/
 theorem isLeast_leastCone (f : FanHom Φ Ψ) (hσ : σ ∈ Φ.cones) :
     IsLeast {υ ∈ Ψ.cones | σ.map f.realMap ≤ υ} (f.leastCone hσ) :=
   (f.exists_isLeast_cone hσ).choose_spec

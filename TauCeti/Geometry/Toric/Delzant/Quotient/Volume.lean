@@ -9,63 +9,73 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.WeightModel.DuistermaatHec
 public import TauCeti.Geometry.Symplectic.Manifold.LiouvilleMeasure
 public import TauCeti.Geometry.Toric.Delzant.Quotient.Darboux
 public import TauCeti.Geometry.Toric.Delzant.Volume
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Duistermaat–Heckman measure and the volume of the Delzant quotient
 
-Let `i : N →+ V` be an integral lattice, `(u, c)` the facet presentation of a Delzant polytope
-`Δ ⊆ V*` of dimension `n = dim V`, and `(M_Δ, ω_Δ)` its Delzant quotient
-(`TauCeti.Toric.DelzantQuotient i u c`, `TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`), a
-compact symplectic manifold of dimension `2n` with moment map `μ_Δ : M_Δ → V*`
-(`TauCeti.Toric.DelzantQuotient.reducedMomentMap`). This file computes its Duistermaat–Heckman
-measure, the pushforward by `μ_Δ` of the Liouville measure `|ω_Δⁿ / n!|`
-(`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure`):
+Let $`i : N \to_{+} V` be an integral lattice, $`(u, c)` the facet presentation of a Delzant
+polytope $`\Delta \subseteq V^*` of dimension $`n = \dim V`, and $`(M_{\Delta}, \omega_{\Delta})`
+its Delzant quotient ({name}`TauCeti.Toric.DelzantQuotient` of $`i`, $`u`, $`c`,
+{name}`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`), a compact symplectic manifold of
+dimension $`2n` with moment map $`\mu_{\Delta} : M_{\Delta} \to V^*`
+({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap`). This file computes its Duistermaat–Heckman
+measure, the pushforward by $`\mu_{\Delta}` of the Liouville measure $`|\omega_{\Delta}^n / n!|`
+({name}`TauCeti.SmoothTwoForm.duistermaatHeckmanMeasure`):
 
-`(μ_Δ)_* |ω_Δⁿ / n!| = (2π)ⁿ vol|_Δ`
+$`(\mu_{\Delta})_* |\omega_{\Delta}^n / n!| = (2\pi)^n \operatorname{vol}|_{\Delta}`
 
-(`TauCeti.Toric.IsDelzant.duistermaatHeckmanMeasure_delzantQuotientSymplecticForm`), where `vol` is
-the lattice-normalized Lebesgue measure on `V*`, for which the weight lattice has covolume one
-(`TauCeti.Toric.IsIntegralLattice.dualMeasure`). Taking total masses, the symplectic volume of
-`M_Δ` is `(2π)ⁿ vol(Δ)`
-(`TauCeti.Toric.IsDelzant.liouvilleMeasure_univ_delzantQuotientSymplecticForm`).
+({forward}`TauCeti.Toric.IsDelzant.duistermaatHeckmanMeasure_delzantQuotientSymplecticForm`), where
+$`\operatorname{vol}` is the lattice-normalized Lebesgue measure on $`V^*`, for which the weight
+lattice has covolume one ({name}`TauCeti.Toric.IsIntegralLattice.dualMeasure`). Taking total masses,
+the symplectic volume of $`M_{\Delta}` is $`(2\pi)^n \operatorname{vol}(\Delta)`
+({forward}`TauCeti.Toric.IsDelzant.liouvilleMeasure_univ_delzantQuotientSymplecticForm`).
 
-The proof is local over `Δ`. At a vertex `v` with set `A` of active facets, the vertex chart
-(`TauCeti.Toric.IsDelzant.vertexDarbouxChart`) identifies the points of `M_Δ` whose moment values
-lie in the open set `O_v = {y | c j < ⟨y, u j⟩ for every j ∉ A}` with an open subset `W` of `ℂ^A`.
-It pulls `ω_Δ` back to the standard form, so it carries the Liouville measure there to Lebesgue
-measure on `W` (`OpenPartialHomeomorph.map_symm_volume_restrict_target`). In the chart the moment
-map is the weight model translated to `v`, `w ↦ v + Σ_k ½ |w_k|² ε_k` for the edge basis `ε`
-dual to the active normals, which pushes Lebesgue measure to `(2π)ⁿ` times the Haar measure of `ε`
-on the cone `v + Σ_k ℝ_(≥0) ε_k` (`Module.Basis.map_volume_weightMomentMap_neg`). That Haar
-measure is the lattice-normalized one, since the active normals form a lattice basis, and on `O_v`
-the cone agrees with `Δ`. The sets `O_v` cover `Δ`, as the facets active at a point of `Δ` are
-active at some vertex, and both measures vanish off `Δ`.
+The proof is local over $`\Delta`. At a vertex $`v` with set $`A` of active facets, the vertex chart
+({name}`TauCeti.Toric.IsDelzant.vertexDarbouxChart`) identifies the points of $`M_{\Delta}` whose
+moment values lie in the open set
+$`O_v = \{y \mid c_j < \langle y, u_j \rangle \text{ for every } j \notin A\}` with an open subset
+$`W` of $`\mathbb{C}^A`. It pulls $`\omega_{\Delta}` back to the standard form, so it carries the
+Liouville measure there to Lebesgue measure on $`W`
+({name}`OpenPartialHomeomorph.map_symm_volume_restrict_target`). In the chart the moment map is the
+weight model translated to $`v`, $`w \mapsto v + \sum_k \frac{1}{2} |w_k|^2 \varepsilon_k` for the
+edge basis $`\varepsilon` dual to the active normals, which pushes Lebesgue measure to $`(2\pi)^n`
+times the Haar measure of $`\varepsilon` on the cone $`v + \Sigma_k \mathbb{R}_{\ge0} \varepsilon_k`
+({name}`Module.Basis.map_volume_weightMomentMap_neg`). That Haar measure is the lattice-normalized
+one, since the active normals form a lattice basis, and on $`O_v` the cone agrees with $`\Delta`.
+The sets $`O_v` cover $`\Delta`, as the facets active at a point of $`\Delta` are active at some
+vertex, and both measures vanish off $`\Delta`.
 
-For the standard examples this gives the symplectic volumes `(2π)ⁿ aⁿ / n!` of `ℂPⁿ`, from the
-simplex of size `a`, `2π a` of the two-sphere, from the interval `[0, a]`, and
-`(2π)² (a b - k b² / 2)` of the Hirzebruch surfaces, in particular `(2π)² a b` of `S² × S²`, and
-`(2π)ⁿ (aⁿ - εⁿ) / n!` of `ℂPⁿ` blown up at a point, from the simplex of size `a` with a corner
-chopped at depth `0 < ε < a`.
+For the standard examples this gives the symplectic volumes $`(2\pi)^n a^n / n!` of
+$`\mathbb{CP}^n`, from the simplex of size $`a`, $`2\pi a` of the two-sphere, from the interval
+$`[0, a]`, and $`(2\pi)^2 (a b - k b^2 / 2)` of the Hirzebruch surfaces, in particular
+$`(2\pi)^2 a b` of $`S^2 \times S^2`, and $`(2\pi)^n (a^n - \varepsilon^n) / n!` of $`\mathbb{CP}^n`
+blown up at a point, from the simplex of size $`a` with a corner chopped at depth
+$`0 < \varepsilon < a`.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.duistermaatHeckmanMeasure_delzantQuotientSymplecticForm`: the
-  Duistermaat–Heckman measure of `M_Δ` is `(2π)ⁿ` times the lattice-normalized measure on `Δ`.
-* `TauCeti.Toric.IsDelzant.liouvilleMeasure_univ_delzantQuotientSymplecticForm`: the symplectic
-  volume of `M_Δ` is `(2π)ⁿ vol(Δ)`.
-* `TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_simplex`,
-  `TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_interval`,
-  `TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_hirzebruch`,
-  `TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_simplex_cornerChop`: the
-  volumes of `ℂPⁿ`, of the two-sphere, of the Hirzebruch surfaces and of `ℂPⁿ` blown up at a point.
+* {forward}`TauCeti.Toric.IsDelzant.duistermaatHeckmanMeasure_delzantQuotientSymplecticForm`: the
+  Duistermaat–Heckman measure of $`M_{\Delta}` is $`(2\pi)^n` times the lattice-normalized measure
+  on $`\Delta`.
+* {forward}`TauCeti.Toric.IsDelzant.liouvilleMeasure_univ_delzantQuotientSymplecticForm`: the
+  symplectic volume of $`M_{\Delta}` is $`(2\pi)^n \operatorname{vol}(\Delta)`.
+* {forward}`TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_simplex`,
+  {forward}`TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_interval`,
+  {forward}`TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_hirzebruch`,
+  {forward}`TauCeti.Toric.liouvilleMeasure_univ_delzantQuotientSymplecticForm_simplex_cornerChop`:
+  the volumes of $`\mathbb{CP}^n`, of the two-sphere, of the Hirzebruch surfaces and of
+  $`\mathbb{CP}^n` blown up at a point.
 
 ## References
 
 * J. J. Duistermaat and G. J. Heckman, *On the variation in the cohomology of the symplectic form
   of the reduced phase space*, Invent. Math. 69 (1982), 259–268.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 29 and 30.
-* V. Guillemin, *Moment Maps and Combinatorial Invariants of Hamiltonian `T^n`-spaces*,
+* V. Guillemin, _Moment Maps and Combinatorial Invariants of Hamiltonian $`T^n`-spaces_,
   Birkhäuser, 1994, Chapter 2.
 -/
 
@@ -81,8 +91,9 @@ namespace TauCeti.Toric
 variable {ι N V : Type*} [Fintype ι] [AddCommGroup N] [NormedAddCommGroup V] [NormedSpace ℝ V]
   [FiniteDimensional ℝ V] {i : N →+ V} {u : ι → N} {c : ι → ℝ} {v : StrongDual ℝ V}
 
-/-- The open star of a point `v`: the covectors satisfying strictly every facet inequality not
-active at `v`. Around a vertex of `Δ` it is the set of moment values covered by the vertex chart. -/
+/-- The open star of a point {lean}`v`: the covectors satisfying strictly every facet inequality not
+active at {lean}`v`. Around a vertex of $`\Delta` it is the set of moment values covered by the
+vertex chart. -/
 private def vertexStar (i : N →+ V) (u : ι → N) (c : ι → ℝ) (v : StrongDual ℝ V) :
     Set (StrongDual ℝ V) :=
   {y | ∀ j ∉ activeSet (facetPairing i u) c v, c j < y (i (u j))}
@@ -101,9 +112,10 @@ variable (hΔ : IsDelzant i u c) (hi : IsIntegralLattice i) (hv : IsSmoothVertex
   (hvP : v ∈ facetPolyhedron i u c) [Fintype (activeSet (facetPairing i u) c v)]
 
 omit [Fintype ι] [FiniteDimensional ℝ V] [Fintype (activeSet (facetPairing i u) c v)] in
-/-- **The cone of a smooth vertex agrees with `Δ` near the vertex.** Translated to the vertex `v`,
-the lattice-normalized measure on the cone `{y | 0 ≤ ⟨y, u_k⟩ for every active facet k}` agrees
-with the lattice-normalized measure on `Δ` over the open star of `v`. -/
+/-- *The cone of a smooth vertex agrees with $`\Delta` near the vertex.* Translated to the vertex
+{lean}`v`, the lattice-normalized measure on the cone
+$`\{y \mid 0 \le \langle y, u_k \rangle \text{ for every active facet } k\}` agrees with the
+lattice-normalized measure on $`\Delta` over the open star of {lean}`v`. -/
 private theorem map_add_dualMeasure_restrict_cone [Finite ι]
     [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)] :
     ((hi.dualMeasure.restrict {y | ∀ k, 0 ≤ (hv.edgeBasis hi).repr y k}).map (v + ·)).restrict
@@ -128,9 +140,9 @@ private theorem map_add_dualMeasure_restrict_cone [Finite ι]
   · exact (hy j hj).le
 
 omit [Fintype ι] [FiniteDimensional ℝ V] in
-/-- **The weight model at a smooth vertex.** The weight model with the negated edge basis as
-weights, translated to the vertex `v`, pushes Lebesgue measure on `ℂ^A` to `(2π)^|A|` times the
-translate to `v` of the lattice-normalized measure on the cone of the edge basis. -/
+/-- *The weight model at a smooth vertex.* The weight model with the negated edge basis as weights,
+translated to the vertex {lean}`v`, pushes Lebesgue measure on $`\mathbb{C}^A` to $`(2\pi)^{|A|}`
+times the translate to {lean}`v` of the lattice-normalized measure on the cone of the edge basis. -/
 private theorem map_volume_add_weightMomentMap [Finite ι]
     [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)] :
     (volume : Measure (EuclideanSpace ℝ (activeSet (facetPairing i u) c v) ×
@@ -147,10 +159,10 @@ private theorem map_volume_add_weightMomentMap [Finite ι]
     Measure.map_smul _ (measurable_const_add v).aemeasurable]
 
 include hv hvP in
-/-- **The Duistermaat–Heckman measure near a vertex.** On the open star of a smooth vertex `v`,
-the pushforward of the Liouville measure of `ω_Δ` by the moment map is `(2π)^n` times the
-lattice-normalized measure of `Δ`: in the vertex chart the moment map is the weight model translated
-to `v`. -/
+/-- *The Duistermaat–Heckman measure near a vertex.* On the open star of a smooth vertex {lean}`v`,
+the pushforward of the Liouville measure of $`\omega_{\Delta}` by the moment map is $`(2\pi)^n`
+times the lattice-normalized measure of $`\Delta`: in the vertex chart the moment map is the weight
+model translated to {lean}`v`. -/
 private theorem map_liouvilleMeasure_restrict_vertexStar
     [MeasurableSpace (DelzantQuotient i u c)] [BorelSpace (DelzantQuotient i u c)]
     [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)]
@@ -211,10 +223,11 @@ private theorem map_liouvilleMeasure_restrict_vertexStar
         rw [map_volume_add_weightMomentMap hi hv, Measure.restrict_smul, Measure.restrict_smul,
           map_add_dualMeasure_restrict_cone hi hv]
 
-/-- **The Duistermaat–Heckman measure of a symplectic toric manifold.** Let `Δ` be a Delzant
-polytope in `V*`, of dimension `n`, and `(M_Δ, ω_Δ)` its Delzant quotient, of dimension `2n`. The
-pushforward by the moment map `μ_Δ` of the Liouville measure `|ω_Δⁿ / n!|` is `(2π)ⁿ` times the
-lattice-normalized Lebesgue measure on `Δ`, for which the weight lattice has covolume one. -/
+/-- *The Duistermaat–Heckman measure of a symplectic toric manifold.* Let $`\Delta` be a Delzant
+polytope in $`V^*`, of dimension {lean}`n`, and $`(M_{\Delta}, \omega_{\Delta})` its Delzant
+quotient, of dimension $`2n`. The pushforward by the moment map $`\mu_{\Delta}` of the Liouville
+measure $`|\omega_{\Delta}^n / n!|` is $`(2\pi)^n` times the lattice-normalized Lebesgue measure on
+$`\Delta`, for which the weight lattice has covolume one. -/
 theorem duistermaatHeckmanMeasure_delzantQuotientSymplecticForm
     [MeasurableSpace (DelzantQuotient i u c)] [BorelSpace (DelzantQuotient i u c)]
     [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)]
@@ -261,9 +274,10 @@ theorem duistermaatHeckmanMeasure_delzantQuotientSymplecticForm
     refine hΔ.map_liouvilleMeasure_restrict_vertexStar hi hsv hv.1 ?_ hβ
     rw [← Nat.card_eq_fintype_card, Nat.card_coe_set_eq, hsv.ncard_activeSet, hi.finrank_eq, hn]
 
-/-- **The symplectic volume of a symplectic toric manifold.** The Delzant quotient `(M_Δ, ω_Δ)` of a
-Delzant polytope `Δ ⊆ V*` of dimension `n` has Liouville volume `(2π)ⁿ vol(Δ)`, where `vol` is the
-lattice-normalized Lebesgue measure, for which the weight lattice has covolume one. -/
+/-- *The symplectic volume of a symplectic toric manifold.* The Delzant quotient
+$`(M_{\Delta}, \omega_{\Delta})` of a Delzant polytope $`\Delta \subseteq V^*` of dimension
+{lean}`n` has Liouville volume $`(2\pi)^n \operatorname{vol}(\Delta)`, where $`\operatorname{vol}`
+is the lattice-normalized Lebesgue measure, for which the weight lattice has covolume one. -/
 theorem liouvilleMeasure_univ_delzantQuotientSymplecticForm
     [MeasurableSpace (DelzantQuotient i u c)] [BorelSpace (DelzantQuotient i u c)]
     [MeasurableSpace (StrongDual ℝ V)] [BorelSpace (StrongDual ℝ V)]
@@ -286,9 +300,9 @@ end IsDelzant
 
 /-! ### Examples -/
 
-/-- **The Delzant quotient of a standard simplex has dimension `2n`.** The model space of the
-Delzant quotient of the standard simplex in `ℝⁿ`, which is `ℂPⁿ`, has dimension `2n`. It depends
-only on the normals of the simplex, not on its size. -/
+/-- *The Delzant quotient of a standard simplex has dimension $`2n`.* The model space of the Delzant
+quotient of the standard simplex in $`\mathbb{R}^n`, which is $`\mathbb{CP}^n`, has dimension $`2n`.
+It depends only on the normals of the simplex, not on its size. -/
 theorem finrank_delzantQuotientModelSpace_simplex (n : ℕ) [NeZero n] :
     finrank ℝ (ProperSMul.QuotientModelSpace
       (kernelTorusLieAlgebra ((Int.castAddHom ℝ).compLeft (Fin n)) (simplexNormal (Fin n)))
@@ -296,9 +310,10 @@ theorem finrank_delzantQuotientModelSpace_simplex (n : ℕ) [NeZero n] :
   rw [(isDelzant_simplex (κ := Fin n) (a := 1) one_pos).finrank_delzantQuotientModelSpace
     (isIntegralLattice_intCast n), Module.finrank_fin_fun]
 
-/-- **The symplectic volume of `ℂPⁿ`.** The Delzant quotient of the standard simplex of size
-`a > 0` in `ℝⁿ`, which is `ℂPⁿ` (`TauCeti.Toric.DelzantQuotient.simplexHomeomorph`), has symplectic
-volume `(2π)ⁿ aⁿ / n!`. -/
+/-- *The symplectic volume of $`\mathbb{CP}^n`.* The Delzant quotient of the standard simplex of
+size $`a > 0` in $`\mathbb{R}^n`, which is $`\mathbb{CP}^n`
+({name (scope := "TauCeti.Geometry.Toric.Delzant.Quotient.Simplex.Basic")}`TauCeti.Toric.DelzantQuotient.simplexHomeomorph`),
+has symplectic volume $`(2\pi)^n a^n / n!`. -/
 theorem liouvilleMeasure_univ_delzantQuotientSymplecticForm_simplex (n : ℕ) [NeZero n] {a : ℝ}
     (ha : 0 < a)
     [MeasurableSpace (DelzantQuotient ((Int.castAddHom ℝ).compLeft (Fin n))
@@ -318,8 +333,8 @@ theorem liouvilleMeasure_univ_delzantQuotientSymplecticForm_simplex (n : ℕ) [N
   rw [(isDelzant_simplex ha).liouvilleMeasure_univ_delzantQuotientSymplecticForm,
     dualMeasure_facetPolyhedron_simplex n ha.le]
 
-/-- **The symplectic area of the two-sphere.** The Delzant quotient of the interval `[0, a]`,
-`a > 0`, the moment polytope of the two-sphere, has symplectic area `2π a`. -/
+/-- *The symplectic area of the two-sphere.* The Delzant quotient of the interval $`[0, a]`,
+$`a > 0`, the moment polytope of the two-sphere, has symplectic area $`2\pi a`. -/
 theorem liouvilleMeasure_univ_delzantQuotientSymplecticForm_interval {a : ℝ} (ha : 0 < a)
     [MeasurableSpace (DelzantQuotient (Int.castAddHom ℝ) ![1, -1] ![0, -a])]
     [BorelSpace (DelzantQuotient (Int.castAddHom ℝ) ![1, -1] ![0, -a])] :
@@ -337,10 +352,11 @@ theorem liouvilleMeasure_univ_delzantQuotientSymplecticForm_interval {a : ℝ} (
   rw [(isDelzant_interval ha).liouvilleMeasure_univ_delzantQuotientSymplecticForm,
     dualMeasure_facetPolyhedron_interval, pow_one, ← ENNReal.ofReal_mul two_pi_pos.le]
 
-/-- **The symplectic volume of a Hirzebruch surface.** The Delzant quotient of the Hirzebruch
-trapezoid `{0 ≤ x(e₁), 0 ≤ x(e₂) ≤ b, x(e₁) + k x(e₂) ≤ a}`, for `0 < b` and `k b < a`, has
-symplectic volume `(2π)² (a b - k b² / 2)`. For `k = 0` the trapezoid is the rectangle
-`[0, a] × [0, b]`, the moment polytope of `S² × S²`, and the volume is `(2π)² a b`. -/
+/-- *The symplectic volume of a Hirzebruch surface.* The Delzant quotient of the Hirzebruch
+trapezoid $`\{0 \le x(e_1),\ 0 \le x(e_2) \le b,\ x(e_1) + k\, x(e_2) \le a\}`, for $`0 < b` and
+{lean}`k * b < a`, has symplectic volume $`(2\pi)^2 (a b - k b^2 / 2)`. For $`k = 0` the trapezoid
+is the rectangle $`[0, a] \times [0, b]`, the moment polytope of $`S^2 \times S^2`, and the volume
+is $`(2\pi)^2 a b`. -/
 theorem liouvilleMeasure_univ_delzantQuotientSymplecticForm_hirzebruch {k : ℤ} {a b : ℝ}
     (hb : 0 < b) (ha : 0 < a) (hab : k * b < a)
     [MeasurableSpace (DelzantQuotient ((Int.castAddHom ℝ).compLeft (Fin 2)) (hirzebruchNormal k)
@@ -363,10 +379,11 @@ theorem liouvilleMeasure_univ_delzantQuotientSymplecticForm_hirzebruch {k : ℤ}
   rw [(isDelzant_hirzebruch hb ha hab).liouvilleMeasure_univ_delzantQuotientSymplecticForm,
     dualMeasure_facetPolyhedron_hirzebruch ha.le hab.le]
 
-/-- **The symplectic volume of `ℂPⁿ` blown up at a point.** For `n ≥ 2` and `0 < ε < a`, the
-Delzant quotient of the standard simplex of size `a` in `ℝⁿ` with the corner `0` chopped at depth
-`ε` has symplectic volume `(2π)ⁿ (aⁿ - εⁿ) / n!`: the blowup removes the volume `(2π)ⁿ εⁿ / n!` of
-a ball from `ℂPⁿ`. -/
+/-- *The symplectic volume of $`\mathbb{CP}^n` blown up at a point.* For $`n \ge 2` and
+$`0 < \varepsilon < a`, the Delzant quotient of the standard simplex of size {lean}`a` in
+$`\mathbb{R}^n` with the corner $`0` chopped at depth {lean}`ε` has symplectic volume
+$`(2\pi)^n (a^n - \varepsilon^n) / n!`: the blowup removes the volume $`(2\pi)^n \varepsilon^n / n!`
+of a ball from $`\mathbb{CP}^n`. -/
 theorem liouvilleMeasure_univ_delzantQuotientSymplecticForm_simplex_cornerChop {n : ℕ}
     (hn : 2 ≤ n) {a ε : ℝ} (hε : 0 < ε) (hεa : ε < a)
     [MeasurableSpace (DelzantQuotient ((Int.castAddHom ℝ).compLeft (Fin n))

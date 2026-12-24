@@ -9,40 +9,45 @@ public import TauCeti.Geometry.Symplectic.Manifold.AlmostComplex.Pushforward
 public import TauCeti.Geometry.Symplectic.Nonsqueezing.Monotonicity
 import TauCeti.Geometry.Manifold.Complex.AlmostComplexStructure
 import TauCeti.Geometry.Symplectic.Complex.ImInner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending the standard structure from an embedded ball
 
-Let `φ` be a partial diffeomorphism from a finite-dimensional complex inner product space `E`,
-such as `ℂⁿ`, into a Hausdorff σ-compact manifold `M` with a nondegenerate two-form `σ`, and
-suppose that `φ` pulls `σ` back to the standard symplectic form `Im ⟪·, ·⟫_ℂ` on an open set
-`W`. For every compact `K ⊆ W` this file constructs a smooth almost complex structure `J` on `M`,
-compatible with `σ`, for which `φ` is pseudoholomorphic from multiplication by `i` at the points
-of `K`: `dφ (i v) = J (dφ v)` (`PartialDiffeomorph.exists_compatible_mfderiv_I_smul`). It is the
-standard structure of `E` pushed forward along `φ` and extended by the relative construction of
-compatible structures.
+Let $`\varphi` be a partial diffeomorphism from a finite-dimensional complex inner product space
+$`E`, such as $`\mathbb{C}^n`, into a Hausdorff σ-compact manifold $`M` with a nondegenerate
+two-form $`\sigma`, and suppose that $`\varphi` pulls $`\sigma` back to the standard symplectic form
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` on an open set $`W`. For every
+compact $`K \subseteq W` this file constructs a smooth almost complex structure $`J` on $`M`,
+compatible with $`\sigma`, for which $`\varphi` is pseudoholomorphic from multiplication by $`i` at
+the points of $`K`: $`d\varphi(i v) = J(d\varphi(v))`
+({forward}`PartialDiffeomorph.exists_compatible_mfderiv_I_smul`). It is the standard structure of
+$`E` pushed forward along $`\varphi` and extended by the relative construction of compatible
+structures.
 
-In Gromov's proof of the nonsqueezing theorem, `φ` is a symplectic embedding of a ball `B(c, r)`
-into `S²(a) × T²ⁿ⁻²`, and the structure is extended from the closed ball of each radius `r' < r`.
-By the monotonicity of holomorphic curves in the standard ball
-(`TauCeti.pi_mul_sq_le_integralTopForm_mpullback`), every nonconstant pseudoholomorphic sphere
-through the centre `φ c` then has symplectic area at least `π r'²`
-(`PartialDiffeomorph.exists_compatible_forall_pi_mul_sq_le_integralTopForm_mpullback`).
+In Gromov's proof of the nonsqueezing theorem, $`\varphi` is a symplectic embedding of a ball
+$`B(c, r)` into $`S^2(a) \times T^{2n-2}`, and the structure is extended from the closed ball of
+each radius $`r' < r`. By the monotonicity of holomorphic curves in the standard ball
+({name}`TauCeti.pi_mul_sq_le_integralTopForm_mpullback`), every nonconstant pseudoholomorphic sphere
+through the centre $`\varphi c` then has symplectic area at least $`\pi r'^2`
+({forward}`PartialDiffeomorph.exists_compatible_forall_pi_mul_sq_le_integralTopForm_mpullback`).
 
 ## Main results
 
-* `PartialDiffeomorph.exists_compatible_mfderiv_I_smul`: a `σ`-compatible structure extending the
-  pushed-forward standard structure from a compact set.
-* `PartialDiffeomorph.exists_compatible_forall_pi_mul_sq_le_integralTopForm_mpullback`: for that
-  structure, extended from the closed ball of radius `r'` about `c`, nonconstant pseudoholomorphic
-  spheres through `φ c` have area at least `π r'²`.
+* {forward}`PartialDiffeomorph.exists_compatible_mfderiv_I_smul`: a $`\sigma`-compatible structure
+  extending the pushed-forward standard structure from a compact set.
+* {forward}`PartialDiffeomorph.exists_compatible_forall_pi_mul_sq_le_integralTopForm_mpullback`: for
+  that structure, extended from the closed ball of radius $`r'` about $`c`, nonconstant
+  pseudoholomorphic spheres through $`\varphi c` have area at least $`\pi r'^2`.
 
 ## References
 
-* M. Gromov, *Pseudo holomorphic curves in symplectic manifolds*, Invent. Math. **82** (1985),
+* M. Gromov, _Pseudo holomorphic curves in symplectic manifolds_, Invent. Math. *82* (1985),
   307–347, §0.3.A (the nonsqueezing theorem).
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Section 9.3 (the almost complex structure extending the
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Section 9.3 (the almost complex structure extending the
   pushed-forward standard structure on an embedded ball).
 -/
 
@@ -62,11 +67,12 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℂ E] [FiniteDim
   [TopologicalSpace H] {I : ModelWithCorners ℝ F H} [TopologicalSpace M] [ChartedSpace H M]
   [IsManifold I ∞ M] [T2Space M] [SigmaCompactSpace M] {σ : SmoothTwoForm I M}
 
-/-- **Extending the pushed-forward standard structure.** Let `φ` be a partial diffeomorphism from
-a finite-dimensional complex inner product space `E` into a Hausdorff σ-compact manifold with a
-nondegenerate two-form `σ`, pulling `σ` back to `Im ⟪·, ·⟫_ℂ` on an open subset `W` of its
-source. For every compact `K ⊆ W` there is a smooth `σ`-compatible almost complex structure `J`
-with `dφ_x (i v) = J (dφ_x v)` at every point `x` of `K`. -/
+/-- *Extending the pushed-forward standard structure.* Let {lean}`φ` be a partial diffeomorphism
+from a finite-dimensional complex inner product space {lean}`E` into a Hausdorff σ-compact manifold
+with a nondegenerate two-form {lean}`σ`, pulling {lean}`σ` back to
+$`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` on an open subset {lean}`W` of its
+source. For every compact $`K \subseteq W` there is a smooth {lean}`σ`-compatible almost complex
+structure $`J` with $`d\varphi_x(i v) = J(d\varphi_x(v))` at every point $`x` of {lean}`K`. -/
 theorem exists_compatible_mfderiv_I_smul (φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞)
     (hσ : σ.IsNondegenerate) {W : Set E} (hW : IsOpen W) (hWs : W ⊆ φ.source)
     (hφ : ∀ x ∈ W, ∀ v w : E,
@@ -88,12 +94,13 @@ theorem exists_compatible_mfderiv_I_smul (φ : PartialDiffeomorph 𝓘(ℝ, E) I
   refine ⟨J, hJ, fun x hx v ↦ ?_⟩
   rw [← hK' x hx v, SmoothAlmostComplexStructure.ofComplexManifold_apply]
 
-/-- **Area of spheres through the centre of an embedded ball.** Let `φ` be a partial
+/-- *Area of spheres through the centre of an embedded ball.* Let {lean}`φ` be a partial
 diffeomorphism from a finite-dimensional complex inner product space into a Hausdorff σ-compact
-manifold with a nondegenerate two-form `σ`, defined on the ball `B(c, r)` and pulling `σ` back to
-`Im ⟪·, ·⟫_ℂ` there, and let `0 ≤ r' < r`. There is a smooth `σ`-compatible almost complex
-structure `J` for which every nonconstant smooth `J`-holomorphic sphere through `φ c` has
-symplectic area at least `π r'²`. -/
+manifold with a nondegenerate two-form {lean}`σ`, defined on the ball $`B(c, r)` and pulling
+{lean}`σ` back to $`\operatorname{Im} \langle \cdot, \cdot \rangle_{\mathbb{C}}` there, and let
+$`0 \le r' < r`. There is a smooth {lean}`σ`-compatible almost complex structure $`J` for which
+every nonconstant smooth $`J`-holomorphic sphere through {lean}`φ c` has symplectic area at least
+$`\pi r'^2`. -/
 theorem exists_compatible_forall_pi_mul_sq_le_integralTopForm_mpullback
     (φ : PartialDiffeomorph 𝓘(ℝ, E) I E M ∞) (hσ : σ.IsNondegenerate) {c : E} {r r' : ℝ}
     (hball : ball c r ⊆ φ.source)

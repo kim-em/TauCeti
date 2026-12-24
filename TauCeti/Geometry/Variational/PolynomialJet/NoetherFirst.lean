@@ -10,79 +10,99 @@ public import TauCeti.Geometry.Variational.PolynomialJet.Bicomplex
 public import TauCeti.Geometry.Variational.PolynomialJet.Euler
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
 import TauCeti.Data.Finsupp.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noether's first theorem for polynomial jets
 
-A characteristic `Q = (Qᵃ)ₐ` is a *divergence symmetry* of a Lagrangian `L` when its prolonged
-evolutionary derivation changes `L` by a total divergence, `pr Q (L) = ∑ᵢ Dᵢ Kⁱ`. The first
-variation formula `pr Q (L) = ∑ₐ Qᵃ E_a(L) + ∑ᵢ Dᵢ Θⁱ` then shows that the *Noether current*
-`Θ - K` satisfies
+A characteristic $`Q = (Q^a)_a` is a _divergence symmetry_ of a Lagrangian $`L` when its prolonged
+evolutionary derivation changes $`L` by a total divergence,
+$`\operatorname{pr} Q (L) = \sum_i D_i K^i`. The first variation formula
+$`\operatorname{pr} Q (L) = \sum_a Q^a E_a(L) + \sum_i D_i \Theta^i` then shows that the _Noether
+current_ $`\Theta - K` satisfies
 
-`∑ᵢ Dᵢ (Θ - K)ⁱ = -∑ₐ Qᵃ E_a(L)`,
+$`\sum_i D_i (\Theta - K)^i = -\sum_a Q^a E_a(L)`,
 
 so it is conserved on solutions of the Euler–Lagrange equations. Conversely, whenever
-`∑ₐ Qᵃ E_a(L)` is a total divergence, `Q` is a divergence symmetry.
+$`\sum_a Q^a E_a(L)` is a total divergence, $`Q` is a divergence symmetry.
 
-The current is not unique. Replacing `L` by `L + ∑ᵢ Dᵢ Bⁱ` shifts both `Θ` and `K` by
-`pr Q (B)`, leaving `Θ - K` unchanged. A superpotential `U`, alternating in its two base indices,
-has the *superpotential current* `Jⁱ = ∑ⱼ Dⱼ Uʲⁱ` (`PolynomialJet.superpotentialCurrent`), whose
-total divergence vanishes, so adding it to a Noether current gives another current with the same
-divergence. This is the improvement law.
+The current is not unique. Replacing $`L` by $`L + \sum_i D_i B^i` shifts both $`\Theta` and $`K` by
+$`\operatorname{pr}(Q, B)`, leaving $`\Theta - K` unchanged. A superpotential $`U`, alternating in
+its two base indices, has the _superpotential current_ $`J^i = \sum_j D_j U^{ji}`
+({forward (full := TauCeti.PolynomialJet.superpotentialCurrent)}`PolynomialJet.superpotentialCurrent`),
+whose total divergence vanishes, so adding it to a Noether current gives another current with the
+same divergence. This is the improvement law.
 
-On the `n + 1` base coordinates indexed by `Fin (n + 1)` a current `J` is the horizontal `n`-form
-`∑_μ (-1)^μ Jᵘ dx⁰ ∧ ⋯ ∧ dx^μ-hat ∧ ⋯ ∧ dxⁿ` (`PolynomialJet.currentForm`), the factor `dx^μ`
-omitted, whose horizontal differential is `(∑ᵢ Dᵢ Jⁱ) dx⁰ ∧ ⋯ ∧ dxⁿ`.
+On the $`n + 1` base coordinates indexed by {forward_lean}`Fin (n + 1)` a current $`J` is the
+horizontal $`n`-form
+$`\sum_{\mu} (-1)^{\mu} J^{\mu} \, dx^0 \wedge \cdots \wedge \widehat{dx^{\mu}} \wedge \cdots \wedge dx^n`
+({forward (full := TauCeti.PolynomialJet.currentForm)}`PolynomialJet.currentForm`), the factor
+$`dx^{\mu}` omitted, whose horizontal differential is
+$`\left(\sum_i D_i J^i\right) dx^0 \wedge \cdots \wedge dx^n`.
 
 Symmetries that move the base coordinates are handled through their characteristic. A generalized
-vector field `v = ∑_μ ξ^μ ∂/∂x^μ + ∑ₐ φᵃ ∂/∂uᵃ` has the evolutionary characteristic
+vector field
+$`v = \sum_{\mu} \xi^{\mu} \partial/\partial x^{\mu} + \sum_a \varphi^a \partial/\partial u^a` has
+the evolutionary characteristic
 
-`Qᵃ = φᵃ - ∑_μ ξ^μ uᵃ_μ`
+$`Q^a = \varphi^a - \sum_{\mu} \xi^{\mu} u^a_{\mu}`
 
-(`PolynomialJet.characteristic`) and the prolongation `pr v = pr Q + ∑_μ ξ^μ D_μ`
-(`PolynomialJet.prolongation`). This prolongation is characterized as the only derivation that
-agrees with `v` on the base and field coordinates and satisfies the prolongation commutation law
-`[pr v, Dᵢ] = -∑_μ Dᵢ(ξ^μ) D_μ`. If `pr v (L) + L ∑_μ D_μ ξ^μ = ∑ᵢ Dᵢ Bⁱ`, the characteristic is
-a divergence symmetry with `K = B - L ξ`. A translation `ξ = e_j`, `φ = 0` has prolongation the
-explicit partial derivative `∂/∂xʲ`, so a Lagrangian not depending explicitly on `xʲ` gives the
-conservation law of canonical energy–momentum, `∑ᵢ Dᵢ (Θ + L eⱼ)ⁱ = ∑ₐ uᵃ_j E_a(L)`.
+({forward (full := TauCeti.PolynomialJet.characteristic)}`PolynomialJet.characteristic`) and the
+prolongation $`pr v = pr Q + \sum_{\mu} \xi^{\mu} D_{\mu}`
+({forward (full := TauCeti.PolynomialJet.prolongation)}`PolynomialJet.prolongation`). This
+prolongation is characterized as the only derivation that agrees with $`v` on the base and field
+coordinates and satisfies the prolongation commutation law
+$`[pr v, D_i] = -\sum_{\mu} D_i(\xi^{\mu}) D_{\mu}`. If
+$`\operatorname{pr} v (L) + L \sum_{\mu} D_{\mu} \xi^{\mu} = \sum_i D_i B^i`, the characteristic is
+a divergence symmetry with $`K = B - L \xi`. A translation $`\xi = e_j`, $`\varphi = 0` has
+prolongation the explicit partial derivative $`\partial/\partial x^j`, so a Lagrangian not depending
+explicitly on $`x^j` gives the conservation law of canonical energy–momentum,
+$`\sum_i D_i (\Theta + L e_j)^i = \sum_a u^a_j E_a(L)`.
 
 ## Main results
 
-* `PolynomialJet.totalDivergence_sub_eq_neg_finsum_mul_euler`,
-  `PolynomialJet.exists_totalDivergence_sub_eq_neg_finsum_mul_euler`: **Noether's first theorem**.
-* `PolynomialJet.evolutionaryDeriv_mem_range_totalDivergence_iff`: `Q` is a divergence symmetry
-  exactly when `∑ₐ Qᵃ E_a(L)` is a total divergence.
-* `PolynomialJet.evolutionaryDeriv_add_totalDivergence_eq`: the boundary term and the symmetry
-  potential of `L + ∑ᵢ Dᵢ Bⁱ`.
-* `PolynomialJet.totalDivergence_superpotentialCurrent`: superpotential currents are
-  divergence-free.
-* `PolynomialJet.horizontalDiff_currentForm`, `PolynomialJet.horizontalDiff_currentForm_sub`: the
-  horizontal differential of the form of a current, and Noether's first theorem in this form.
-* `PolynomialJet.eq_prolongation`, `PolynomialJet.lie_prolongation_totalDeriv`: the prolongation
-  of a generalized vector field and its characterization.
-* `PolynomialJet.exists_totalDivergence_sub_add_smul_eq_neg_finsum_mul_euler`: Noether's first
-  theorem for variational symmetries moving the base coordinates.
-* `PolynomialJet.exists_totalDivergence_add_single_eq_finsum_mul_euler`: conservation of canonical
-  energy–momentum for a Lagrangian not depending explicitly on `xʲ`.
+* {forward (full := TauCeti.PolynomialJet.totalDivergence_sub_eq_neg_finsum_mul_euler)}`PolynomialJet.totalDivergence_sub_eq_neg_finsum_mul_euler`,
+  {forward (full := TauCeti.PolynomialJet.exists_totalDivergence_sub_eq_neg_finsum_mul_euler)}`PolynomialJet.exists_totalDivergence_sub_eq_neg_finsum_mul_euler`:
+  *Noether's first theorem*.
+* {forward (full := TauCeti.PolynomialJet.evolutionaryDeriv_mem_range_totalDivergence_iff)}`PolynomialJet.evolutionaryDeriv_mem_range_totalDivergence_iff`:
+  $`Q` is a divergence symmetry exactly when $`\sum_a Q^a E_a(L)` is a total divergence.
+* {forward (full := TauCeti.PolynomialJet.evolutionaryDeriv_add_totalDivergence_eq)}`PolynomialJet.evolutionaryDeriv_add_totalDivergence_eq`:
+  the boundary term and the symmetry potential of $`L + \sum_i D_i B^i`.
+* {forward (full := TauCeti.PolynomialJet.totalDivergence_superpotentialCurrent)}`PolynomialJet.totalDivergence_superpotentialCurrent`:
+  superpotential currents are divergence-free.
+* {forward (full := TauCeti.PolynomialJet.horizontalDiff_currentForm)}`PolynomialJet.horizontalDiff_currentForm`,
+  {forward (full := TauCeti.PolynomialJet.horizontalDiff_currentForm_sub)}`PolynomialJet.horizontalDiff_currentForm_sub`:
+  the horizontal differential of the form of a current, and Noether's first theorem in this form.
+* {forward (full := TauCeti.PolynomialJet.eq_prolongation)}`PolynomialJet.eq_prolongation`,
+  {forward (full := TauCeti.PolynomialJet.lie_prolongation_totalDeriv)}`PolynomialJet.lie_prolongation_totalDeriv`:
+  the prolongation of a generalized vector field and its characterization.
+* {forward (full := TauCeti.PolynomialJet.exists_totalDivergence_sub_add_smul_eq_neg_finsum_mul_euler)}`PolynomialJet.exists_totalDivergence_sub_add_smul_eq_neg_finsum_mul_euler`:
+  Noether's first theorem for variational symmetries moving the base coordinates.
+* {forward (full := TauCeti.PolynomialJet.exists_totalDivergence_add_single_eq_finsum_mul_euler)}`PolynomialJet.exists_totalDivergence_add_single_eq_finsum_mul_euler`:
+  conservation of canonical energy–momentum for a Lagrangian not depending explicitly on $`x^j`.
 
-For example, in one base direction the Lagrangian `L = u₁²/2` has `E(L) = -u₂`, and the constant
-characteristic `Q = 1` has `pr Q (L) = 0`, so `K = 0`. A boundary term is `Θ = u₁`, and the current
-`u₁` has derivative `u₂ = -Q E(L)`. For `L + D(u²/2) = u₁²/2 + u u₁` the boundary term becomes
-`u₁ + u` and `K = u`, and the current is still `u₁`.
+For example, in one base direction the Lagrangian $`L = u_1^2/2` has $`E(L) = -u_2`, and the
+constant characteristic $`Q = 1` has $`\operatorname{pr}(Q, L) = 0`, so $`K = 0`. A boundary term is
+$`\Theta = u_1`, and the current $`u_1` has derivative $`u_2 = -Q E(L)`. For
+$`L + D(u^2/2) = u_1^2/2 + u u_1` the boundary term becomes $`u_1 + u` and $`K = u`, and the current
+is still $`u_1`.
 
 These are identities of polynomial jet expressions over an arbitrary commutative ring with a finite
 set of base directions: no smooth jet bundle, integral, support or boundary flux is involved.
 
 ## References
 
-* E. Noether, *Invariante Variationsprobleme*, Nachr. Ges. Wiss. Göttingen (1918), 235–257,
+* E. Noether, _Invariante Variationsprobleme_, Nachr. Ges. Wiss. Göttingen (1918), 235–257,
   Theorem I.
-* P. J. Olver, *Applications of Lie Groups to Differential Equations*, 2nd ed. (1993), §4.4
+* P. J. Olver, _Applications of Lie Groups to Differential Equations_, 2nd ed. (1993), §4.4
   (Noether's theorem and divergence symmetries) and §§5.1–5.3 (generalized vector fields, the
-  prolongation `pr v = pr v_Q + ∑ ξⁱ Dᵢ`, and Noether's theorem for generalized symmetries).
-* I. M. Anderson, *The Variational Bicomplex* (1989), §5A, Corollary 5.3, for the current `Θ - K`.
-* G. Barnich, F. Brandt, M. Henneaux, *Local BRST cohomology in gauge theories*, Phys. Rep. 338
+  prolongation $`\operatorname{pr} v = \operatorname{pr} v_Q + \sum \xi^i D_i`, and Noether's
+  theorem for generalized symmetries).
+* I. M. Anderson, _The Variational Bicomplex_ (1989), §5A, Corollary 5.3, for the current
+  $`\Theta - K`.
+* G. Barnich, F. Brandt, M. Henneaux, _Local BRST cohomology in gauge theories_, Phys. Rep. 338
   (2000), arXiv:hep-th/0002245, §6.6, for currents and their improvements.
 -/
 
@@ -100,9 +120,9 @@ variable {R ι α : Type*} [CommRing R] [Fintype ι]
 
 /-! ### Noether's first theorem -/
 
-/-- **Noether's first theorem**. If `Θ` is a boundary term of the first variation of `L` along
-`Q` and `pr Q (L) = ∑ᵢ Dᵢ Kⁱ`, then the Noether current `Θ - K` has total divergence
-`-∑ₐ Qᵃ E_a(L)`. -/
+/-- *Noether's first theorem*. If {lean}`Θ` is a boundary term of the first variation of {lean}`L`
+along {lean}`Q` and $`\operatorname{pr} Q (L) = \sum_i D_i K^i`, then the Noether current
+$`\Theta - K` has total divergence $`-\sum_a Q^a E_a(L)`. -/
 theorem totalDivergence_sub_eq_neg_finsum_mul_euler {Q : α → PolynomialJet R ι α}
     {L : PolynomialJet R ι α} {Θ K : ι →₀ PolynomialJet R ι α}
     (hΘ : evolutionaryDeriv Q L = ∑ᶠ a, Q a * euler a L + totalDivergence R ι α Θ)
@@ -111,10 +131,10 @@ theorem totalDivergence_sub_eq_neg_finsum_mul_euler {Q : α → PolynomialJet R 
   rw [map_sub, ← hK, hΘ]
   abel
 
-/-- **Noether's first theorem**. A divergence symmetry `Q` of `L`, with
-`pr Q (L) = ∑ᵢ Dᵢ Kⁱ`, has a boundary term `Θ` of the first variation, and the Noether current
-`Θ - K` has total divergence `-∑ₐ Qᵃ E_a(L)`: it is conserved on solutions of the Euler–Lagrange
-equations. -/
+/-- *Noether's first theorem*. A divergence symmetry {lean}`Q` of {lean}`L`, with
+$`\operatorname{pr} Q (L) = \sum_i D_i K^i`, has a boundary term $`\Theta` of the first variation,
+and the Noether current $`\Theta - K` has total divergence $`-\sum_a Q^a E_a(L)`: it is conserved on
+solutions of the Euler–Lagrange equations. -/
 theorem exists_totalDivergence_sub_eq_neg_finsum_mul_euler {Q : α → PolynomialJet R ι α}
     {L : PolynomialJet R ι α} {K : ι →₀ PolynomialJet R ι α}
     (hK : evolutionaryDeriv Q L = totalDivergence R ι α K) :
@@ -124,9 +144,9 @@ theorem exists_totalDivergence_sub_eq_neg_finsum_mul_euler {Q : α → Polynomia
   obtain ⟨Θ, hΘ⟩ := exists_evolutionaryDeriv_eq_finsum_mul_euler_add_totalDivergence Q L
   exact ⟨Θ, hΘ, totalDivergence_sub_eq_neg_finsum_mul_euler hΘ hK⟩
 
-/-- **Noether's correspondence**. A characteristic `Q` is a divergence symmetry of `L` exactly
-when `∑ₐ Qᵃ E_a(L)` is a total divergence, that is, when `Q` is the characteristic of a
-conservation law of the Euler–Lagrange equations. -/
+/-- *Noether's correspondence*. A characteristic {lean}`Q` is a divergence symmetry of {lean}`L`
+exactly when $`\sum_a Q^a E_a(L)` is a total divergence, that is, when {lean}`Q` is the
+characteristic of a conservation law of the Euler–Lagrange equations. -/
 theorem evolutionaryDeriv_mem_range_totalDivergence_iff (Q : α → PolynomialJet R ι α)
     (L : PolynomialJet R ι α) :
     evolutionaryDeriv Q L ∈ LinearMap.range (totalDivergence R ι α) ↔
@@ -135,10 +155,11 @@ theorem evolutionaryDeriv_mem_range_totalDivergence_iff (Q : α → PolynomialJe
   rw [hΘ]
   exact Submodule.add_mem_iff_left _ (LinearMap.mem_range_self _ Θ)
 
-/-- **Adding a total divergence to the Lagrangian**. If `Θ` is a boundary term of the first
-variation of `L` along `Q` and `pr Q (L) = ∑ᵢ Dᵢ Kⁱ`, then for `L + ∑ᵢ Dᵢ Bⁱ` the boundary term is
-`Θ + pr Q (B)` and the symmetry potential is `K + pr Q (B)`. The Noether current
-`(Θ + pr Q (B)) - (K + pr Q (B)) = Θ - K` is unchanged. -/
+/-- *Adding a total divergence to the Lagrangian*. If {lean}`Θ` is a boundary term of the first
+variation of {lean}`L` along {lean}`Q` and $`\operatorname{pr} Q (L) = \sum_i D_i K^i`, then for
+$`L + \sum_i D_i B^i` the boundary term is $`\Theta + pr Q (B)` and the symmetry potential is
+$`K + \operatorname{pr}(Q, B)`. The Noether current
+$`(\Theta + pr Q (B)) - (K + pr Q (B)) = \Theta - K` is unchanged. -/
 theorem evolutionaryDeriv_add_totalDivergence_eq {Q : α → PolynomialJet R ι α}
     {L : PolynomialJet R ι α} {Θ K : ι →₀ PolynomialJet R ι α}
     (hΘ : evolutionaryDeriv Q L = ∑ᶠ a, Q a * euler a L + totalDivergence R ι α Θ)
@@ -153,8 +174,9 @@ theorem evolutionaryDeriv_add_totalDivergence_eq {Q : α → PolynomialJet R ι 
 
 /-! ### Superpotential currents -/
 
-/-- The current `Jⁱ = ∑ⱼ Dⱼ Uʲⁱ` of a superpotential `U`. When `U` is alternating its total
-divergence vanishes (`PolynomialJet.totalDivergence_superpotentialCurrent`). -/
+/-- The current $`J^i = \sum_j D_j U^{ji}` of a superpotential {lean}`U`. When {lean}`U` is
+alternating its total divergence vanishes
+({forward}`PolynomialJet.totalDivergence_superpotentialCurrent`). -/
 def superpotentialCurrent (U : ι → ι → PolynomialJet R ι α) : ι →₀ PolynomialJet R ι α :=
   Finsupp.equivFunOnFinite.symm fun i ↦ ∑ j, totalDeriv j (U j i)
 
@@ -163,8 +185,8 @@ theorem superpotentialCurrent_apply (U : ι → ι → PolynomialJet R ι α) (i
     superpotentialCurrent U i = ∑ j, totalDeriv j (U j i) :=
   (rfl)
 
-/-- **Superpotential currents are divergence-free**: for an alternating superpotential `U`,
-`∑ᵢ Dᵢ ∑ⱼ Dⱼ Uʲⁱ = 0`. -/
+/-- *Superpotential currents are divergence-free*: for an alternating superpotential {lean}`U`,
+$`\sum_i D_i \sum_j D_j U^{ji} = 0`. -/
 theorem totalDivergence_superpotentialCurrent {U : ι → ι → PolynomialJet R ι α}
     (hU : ∀ i j, U i j + U j i = 0) (hdiag : ∀ i, U i i = 0) :
     totalDivergence R ι α (superpotentialCurrent U) = 0 := by
@@ -172,7 +194,7 @@ theorem totalDivergence_superpotentialCurrent {U : ι → ι → PolynomialJet R
   refine Finset.sum_sum_eq_zero_of_diag _ (fun i _ ↦ by simp [hdiag]) fun i _ j _ _ ↦ ?_
   rw [totalDeriv_comm i j, ← map_add, ← map_add, hU, map_zero, map_zero]
 
-/-- **The improvement law**: adding a superpotential current to a current does not change its
+/-- *The improvement law*: adding a superpotential current to a current does not change its
 total divergence. -/
 theorem totalDivergence_add_superpotentialCurrent (J : ι →₀ PolynomialJet R ι α)
     {U : ι → ι → PolynomialJet R ι α} (hU : ∀ i j, U i j + U j i = 0)
@@ -186,10 +208,12 @@ section CurrentForm
 
 variable {n : ℕ}
 
-/-- The horizontal `n`-form `∑_μ (-1)^μ Jᵘ dx⁰ ∧ ⋯ ∧ dx^μ-hat ∧ ⋯ ∧ dxⁿ` of a current `J` on the
-`n + 1` base coordinates indexed by `Fin (n + 1)`, the factor `dx^μ` being omitted. With base
-indices counted from `1` the sign is `(-1)^(μ - 1)`. Its horizontal differential is
-`(∑ᵢ Dᵢ Jⁱ) dx⁰ ∧ ⋯ ∧ dxⁿ` (`PolynomialJet.horizontalDiff_currentForm`). -/
+/-- The horizontal {lean}`n`-form
+$`\sum_{\mu} (-1)^{\mu} J^{\mu} \, dx^0 \wedge \cdots \wedge \widehat{dx^{\mu}} \wedge \cdots \wedge dx^n`
+of a current {lean}`J` on the $`n + 1` base coordinates indexed by {lean}`Fin (n + 1)`, the factor
+$`dx^{\mu}` being omitted. With base indices counted from $`1` the sign is $`(-1)^{\mu - 1}`. Its
+horizontal differential is $`\left(\sum_i D_i J^i\right) dx^0 \wedge \cdots \wedge dx^n`
+({forward}`PolynomialJet.horizontalDiff_currentForm`). -/
 def currentForm (J : Fin (n + 1) →₀ PolynomialJet R (Fin (n + 1)) α) :
     Forms R (Fin (n + 1)) α :=
   ∑ μ : Fin (n + 1), ((-1 : R) ^ (μ : ℕ) • J μ) • ExteriorAlgebra.ιMulti _ n
@@ -201,7 +225,9 @@ theorem currentForm_def (J : Fin (n + 1) →₀ PolynomialJet R (Fin (n + 1)) α
   (rfl)
 
 /-- The horizontal differential of the form of a current is its total divergence times the
-horizontal volume form: `d_H (∑_μ (-1)^μ Jᵘ dx^μ-hat) = (∑ᵢ Dᵢ Jⁱ) dx⁰ ∧ ⋯ ∧ dxⁿ`. -/
+horizontal volume form:
+$`d_H\left(\sum_{\mu} (-1)^{\mu} J^{\mu} \widehat{dx^{\mu}}\right) = \left(\sum_i D_i J^i\right) dx^0 \wedge \cdots \wedge dx^n`.
+-/
 theorem horizontalDiff_currentForm (J : Fin (n + 1) →₀ PolynomialJet R (Fin (n + 1)) α) :
     horizontalDiff R (Fin (n + 1)) α (currentForm J) =
       totalDivergence R (Fin (n + 1)) α J • horizontalVolume R α (n + 1) := by
@@ -213,9 +239,10 @@ theorem horizontalDiff_currentForm (J : Fin (n + 1) →₀ PolynomialJet R (Fin 
   rw [Derivation.map_smul, smul_assoc, smul_comm (totalDeriv i (J i)), smul_smul]
   simp [← mul_pow]
 
-/-- **Noether's first theorem for current forms**. If `Θ` is a boundary term of the first
-variation of `L` along `Q` and `pr Q (L) = ∑ᵢ Dᵢ Kⁱ`, the horizontal differential of the
-`n`-form of the Noether current `Θ - K` is `-(∑ₐ Qᵃ E_a(L)) dx⁰ ∧ ⋯ ∧ dxⁿ`. -/
+/-- *Noether's first theorem for current forms*. If {lean}`Θ` is a boundary term of the first
+variation of {lean}`L` along {lean}`Q` and $`\operatorname{pr} Q (L) = \sum_i D_i K^i`, the
+horizontal differential of the {lean}`n`-form of the Noether current $`\Theta - K` is
+$`-\left(\sum_a Q^a E_a(L)\right) dx^0 \wedge \cdots \wedge dx^n`. -/
 theorem horizontalDiff_currentForm_sub {Q : α → PolynomialJet R (Fin (n + 1)) α}
     {L : PolynomialJet R (Fin (n + 1)) α} {Θ K : Fin (n + 1) →₀ PolynomialJet R (Fin (n + 1)) α}
     (hΘ : evolutionaryDeriv Q L = ∑ᶠ a, Q a * euler a L + totalDivergence R (Fin (n + 1)) α Θ)
@@ -228,8 +255,9 @@ end CurrentForm
 
 /-! ### Prolongation of generalized vector fields -/
 
-/-- The evolutionary characteristic `Qᵃ = φᵃ - ∑_μ ξ^μ uᵃ_μ` of the generalized vector field
-`v = ∑_μ ξ^μ ∂/∂x^μ + ∑ₐ φᵃ ∂/∂uᵃ`. -/
+/-- The evolutionary characteristic $`Q^a = \varphi^a - \sum_{\mu} \xi^{\mu} u^a_{\mu}` of the
+generalized vector field
+$`v = \sum_{\mu} \xi^{\mu} \partial/\partial x^{\mu} + \sum_a \varphi^a \partial/\partial u^a`. -/
 def characteristic (ξ : ι →₀ PolynomialJet R ι α) (φ : α → PolynomialJet R ι α) (a : α) :
     PolynomialJet R ι α :=
   φ a - ∑ μ, ξ μ * X (Sum.inr (a, Finsupp.single μ 1))
@@ -246,7 +274,7 @@ theorem characteristic_zero_left (φ : α → PolynomialJet R ι α) :
   ext1 a
   simp [characteristic_apply]
 
-/-- The translation `∂/∂xʲ` has characteristic `Qᵃ = -uᵃ_j`. -/
+/-- The translation $`\partial/\partial x^j` has characteristic $`Q^a = -u^a_j`. -/
 @[simp]
 theorem characteristic_single_one_zero (j : ι) (a : α) :
     characteristic (Finsupp.single j 1) (0 : α → PolynomialJet R ι α) a =
@@ -254,10 +282,11 @@ theorem characteristic_single_one_zero (j : ι) (a : α) :
   classical
   simp [characteristic_apply, Finsupp.single_apply]
 
-/-- The prolongation `pr v = pr Q + ∑_μ ξ^μ D_μ` of the generalized vector field
-`v = ∑_μ ξ^μ ∂/∂x^μ + ∑ₐ φᵃ ∂/∂uᵃ`, where `Q` is its characteristic. It is the unique derivation
-extending `v` on the base and field coordinates with `[pr v, Dᵢ] = -∑_μ Dᵢ(ξ^μ) D_μ`
-(`PolynomialJet.eq_prolongation`). -/
+/-- The prolongation $`pr v = pr Q + \sum_{\mu} \xi^{\mu} D_{\mu}` of the generalized vector field
+$`v = \sum_{\mu} \xi^{\mu} \partial/\partial x^{\mu} + \sum_a \varphi^a \partial/\partial u^a`,
+where $`Q` is its characteristic. It is the unique derivation extending $`v` on the base and field
+coordinates with $`[pr v, D_i] = -\sum_{\mu} D_i(\xi^{\mu}) D_{\mu}`
+({forward}`PolynomialJet.eq_prolongation`). -/
 def prolongation (ξ : ι →₀ PolynomialJet R ι α) (φ : α → PolynomialJet R ι α) :
     Derivation R (PolynomialJet R ι α) (PolynomialJet R ι α) :=
   evolutionaryDeriv (characteristic ξ φ) + ∑ μ, ξ μ • totalDeriv μ
@@ -282,7 +311,8 @@ theorem prolongation_X_base (ξ : ι →₀ PolynomialJet R ι α) (φ : α → 
   classical
   simp [prolongation_apply, totalDeriv_X_base]
 
-/-- The prolongation acts on the field coordinate `uᵃ_I` by `D_I Qᵃ + ∑_μ ξ^μ uᵃ_(I+e_μ)`. -/
+/-- The prolongation acts on the field coordinate $`u^a_I` by
+$`D_I Q^a + \sum_{\mu} \xi^{\mu} u^a_{I+e_{\mu}}`. -/
 theorem prolongation_X_field (ξ : ι →₀ PolynomialJet R ι α) (φ : α → PolynomialJet R ι α)
     (a : α) (I : ι →₀ ℕ) :
     prolongation ξ φ (X (Sum.inr (a, I))) =
@@ -297,7 +327,7 @@ theorem prolongation_X_field_zero (ξ : ι →₀ PolynomialJet R ι α) (φ : �
     (a : α) : prolongation ξ φ (X (Sum.inr (a, 0))) = φ a := by
   simp [prolongation_X_field, characteristic_apply]
 
-/-- **The prolongation commutation law**: `[pr v, Dᵢ] = -∑_μ Dᵢ(ξ^μ) D_μ`. -/
+/-- *The prolongation commutation law*: $`[pr v, D_i] = -\sum_{\mu} D_i(\xi^{\mu}) D_{\mu}`. -/
 theorem lie_prolongation_totalDeriv (ξ : ι →₀ PolynomialJet R ι α)
     (φ : α → PolynomialJet R ι α) (i : ι) :
     ⁅prolongation ξ φ, totalDeriv i⁆ = -∑ μ, totalDeriv i (ξ μ) •
@@ -309,9 +339,10 @@ theorem lie_prolongation_totalDeriv (ξ : ι →₀ PolynomialJet R ι α)
     mul_comm (totalDeriv _ p)]
   abel
 
-/-- **Characterization of the prolongation**. A derivation that acts on the base coordinates by
-`ξ`, on the undifferentiated field coordinates by `φ`, and satisfies the prolongation commutation
-law `[V, Dᵢ] = -∑_μ Dᵢ(ξ^μ) D_μ` is the prolongation of `v = ∑_μ ξ^μ ∂/∂x^μ + ∑ₐ φᵃ ∂/∂uᵃ`. -/
+/-- *Characterization of the prolongation*. A derivation that acts on the base coordinates by
+{lean}`ξ`, on the undifferentiated field coordinates by {lean}`φ`, and satisfies the prolongation
+commutation law $`[V, D_i] = -\sum_{\mu} D_i(\xi^{\mu}) D_{\mu}` is the prolongation of
+$`v = \sum_{\mu} \xi^{\mu} \partial/\partial x^{\mu} + \sum_a \varphi^a \partial/\partial u^a`. -/
 theorem eq_prolongation (ξ : ι →₀ PolynomialJet R ι α) (φ : α → PolynomialJet R ι α)
     (V : Derivation R (PolynomialJet R ι α) (PolynomialJet R ι α))
     (hx : ∀ j, V (X (Sum.inl j)) = ξ j) (hu : ∀ a, V (X (Sum.inr (a, 0))) = φ a)
@@ -335,7 +366,8 @@ theorem eq_prolongation (ξ : ι →₀ PolynomialJet R ι α) (φ : α → Poly
     | add_single_one i I ih =>
       rw [← totalDeriv_X_field, hW, ih, map_zero]
 
-/-- The prolongation of the translation `∂/∂xʲ` is the explicit partial derivative `∂/∂xʲ`. -/
+/-- The prolongation of the translation $`\partial/\partial x^j` is the explicit partial derivative
+$`\partial/\partial x^j`. -/
 @[simp]
 theorem prolongation_single_one_zero (j : ι) :
     prolongation (Finsupp.single j 1) (0 : α → PolynomialJet R ι α) = pderiv (Sum.inl j) := by
@@ -347,9 +379,10 @@ theorem prolongation_single_one_zero (j : ι) :
 
 /-! ### Noether's first theorem for symmetries moving the base coordinates -/
 
-/-- A generalized vector field `v` with `pr v (L) + L ∑_μ D_μ ξ^μ = ∑ᵢ Dᵢ Bⁱ` is a variational
-symmetry of `L` (up to divergence). Then its characteristic `Q` is a divergence symmetry:
-`pr Q (L) = ∑ᵢ Dᵢ (B - L ξ)ⁱ`. -/
+/-- A generalized vector field $`v` with
+$`\operatorname{pr} v (L) + L \sum_{\mu} D_{\mu} \xi^{\mu} = \sum_i D_i B^i` is a variational
+symmetry of {lean}`L` (up to divergence). Then its characteristic $`Q` is a divergence symmetry:
+$`\operatorname{pr} Q (L) = \sum_i D_i (B - L \xi)^i`. -/
 theorem evolutionaryDeriv_characteristic_eq_totalDivergence {ξ : ι →₀ PolynomialJet R ι α}
     {φ : α → PolynomialJet R ι α} {L : PolynomialJet R ι α} {B : ι →₀ PolynomialJet R ι α}
     (h : prolongation ξ φ L + L * totalDivergence R ι α ξ = totalDivergence R ι α B) :
@@ -359,11 +392,13 @@ theorem evolutionaryDeriv_characteristic_eq_totalDivergence {ξ : ι →₀ Poly
     Finset.mul_sum, Finset.sum_add_distrib]
   ring
 
-/-- **Noether's first theorem for variational symmetries moving the base coordinates**. If
-`pr v (L) + L ∑_μ D_μ ξ^μ = ∑ᵢ Dᵢ Bⁱ` for the generalized vector field
-`v = ∑_μ ξ^μ ∂/∂x^μ + ∑ₐ φᵃ ∂/∂uᵃ` with characteristic `Q`, then there is a boundary term `Θ` of
-the first variation of `L` along `Q` such that the current `Θ - B + L ξ` has total divergence
-`-∑ₐ Qᵃ E_a(L)`. -/
+/-- *Noether's first theorem for variational symmetries moving the base coordinates*. If
+$`\operatorname{pr} v (L) + L \sum_{\mu} D_{\mu} \xi^{\mu} = \sum_i D_i B^i` for the generalized
+vector field
+$`v = \sum_{\mu} \xi^{\mu} \partial/\partial x^{\mu} + \sum_a \varphi^a \partial/\partial u^a` with
+characteristic $`Q`, then there is a boundary term $`\Theta` of the first variation of {lean}`L`
+along $`Q` such that the current $`\Theta - B + L \xi` has total divergence $`-\sum_a Q^a E_a(L)`.
+-/
 theorem exists_totalDivergence_sub_add_smul_eq_neg_finsum_mul_euler
     {ξ : ι →₀ PolynomialJet R ι α} {φ : α → PolynomialJet R ι α} {L : PolynomialJet R ι α}
     {B : ι →₀ PolynomialJet R ι α}
@@ -378,10 +413,10 @@ theorem exists_totalDivergence_sub_add_smul_eq_neg_finsum_mul_euler
       (evolutionaryDeriv_characteristic_eq_totalDivergence h)
   exact ⟨Θ, hΘ, by rwa [sub_sub_eq_add_sub, add_sub_right_comm] at hcur⟩
 
-/-- **Conservation of canonical energy–momentum**. If `L` does not depend explicitly on the base
-coordinate `xʲ`, then the translation characteristic `Qᵃ = -uᵃ_j` has a boundary term `Θ` of the
-first variation of `L`, and the canonical current `Θ + L eⱼ` has total divergence
-`∑ₐ uᵃ_j E_a(L)`. -/
+/-- *Conservation of canonical energy–momentum*. If {lean}`L` does not depend explicitly on the base
+coordinate $`x^j`, then the translation characteristic $`Q^a = -u^a_j` has a boundary term $`\Theta`
+of the first variation of {lean}`L`, and the canonical current $`\Theta + L e_j` has total
+divergence $`\sum_a u^a_j E_a(L)`. -/
 theorem exists_totalDivergence_add_single_eq_finsum_mul_euler (j : ι)
     {L : PolynomialJet R ι α} (hL : pderiv (Sum.inl j) L = 0) :
     ∃ Θ : ι →₀ PolynomialJet R ι α,

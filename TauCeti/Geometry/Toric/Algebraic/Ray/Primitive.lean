@@ -9,6 +9,9 @@ public import TauCeti.Algebra.Module.Primitive.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Cone.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive generators of toric rays
@@ -22,24 +25,24 @@ vectors which enter the definition of a regular cone and, later, its affine mono
 
 ## Main declarations
 
-* `TauCeti.Toric.IsPrimitiveGenerator`: a primitive lattice vector on a ray.
-* `TauCeti.Toric.IsToricCone.existsUnique_primitiveGenerator`: every ray of a toric cone in an
-  integral lattice has a unique primitive generator.
-* `TauCeti.Toric.primitiveGenerator`: the resulting canonical lattice vector, with membership,
-  nonvanishing, and primitivity lemmas.
-* `TauCeti.Toric.IsPrimitiveGenerator.unique`: two primitive generators of the same salient ray in
-  an integral lattice are equal.
-* `TauCeti.Toric.isPrimitiveGenerator_faceEmbedding` and
-  `TauCeti.Toric.primitiveGenerator_faceEmbedding`: being a primitive generator of a ray, and the
-  canonical primitive generator, do not depend on which cone the ray is viewed as a face of.
-* `TauCeti.Toric.IsPrimitiveGenerator.prodInl` and
-  `TauCeti.Toric.IsPrimitiveGenerator.prodInr`: primitive generators remain primitive generators
-  under the two inclusions into a product cone.
+* {forward}`TauCeti.Toric.IsPrimitiveGenerator`: a primitive lattice vector on a ray.
+* {forward}`TauCeti.Toric.IsToricCone.existsUnique_primitiveGenerator`: every ray of a toric cone in
+  an integral lattice has a unique primitive generator.
+* {forward}`TauCeti.Toric.primitiveGenerator`: the resulting canonical lattice vector, with
+  membership, nonvanishing, and primitivity lemmas.
+* {forward}`TauCeti.Toric.IsPrimitiveGenerator.unique`: two primitive generators of the same salient
+  ray in an integral lattice are equal.
+* {forward}`TauCeti.Toric.isPrimitiveGenerator_faceEmbedding` and
+  {forward}`TauCeti.Toric.primitiveGenerator_faceEmbedding`: being a primitive generator of a ray,
+  and the canonical primitive generator, do not depend on which cone the ray is viewed as a face of.
+* {forward}`TauCeti.Toric.IsPrimitiveGenerator.prodInl` and
+  {forward}`TauCeti.Toric.IsPrimitiveGenerator.prodInr`: primitive generators remain primitive
+  generators under the two inclusions into a product cone.
 
 ## References
 
-The construction is from §1.2 of W. Fulton, *Introduction to Toric Varieties*, and §1.2 of
-D. Cox, J. Little and H. Schenck, *Toric Varieties*.
+The construction is from §1.2 of W. Fulton, _Introduction to Toric Varieties_, and §1.2 of
+D. Cox, J. Little and H. Schenck, _Toric Varieties_.
 -/
 
 public section
@@ -176,7 +179,8 @@ theorem IsPrimitiveGenerator.eq_primitiveGenerator {v : N} (hv : IsPrimitiveGene
     v = primitiveGenerator hi hσ ρ :=
   ((hσ.face ρ.val).existsUnique_primitiveGenerator hi).choose_spec.2 v hv
 
-/-- The canonical generator of a ray spanned by a primitive lattice vector `v` is `v`. -/
+/-- The canonical generator of a ray spanned by a primitive lattice vector {lean}`v` is {lean}`v`.
+-/
 @[simp]
 theorem primitiveGenerator_rayConeRay (hi : IsIntegralLattice i) {v : N}
     (hσ : IsToricCone i (rayCone i v)) {hiv : i v ≠ 0} (hv : IsPrimitive v) :
@@ -193,8 +197,8 @@ theorem isPrimitiveGenerator_iff_eq_primitiveGenerator {v : N} (hi : IsIntegralL
   ⟨fun hv ↦ hv.eq_primitiveGenerator hi hσ,
     fun hv ↦ hv ▸ isPrimitiveGenerator_primitiveGenerator hi hσ ρ⟩
 
-/-- The canonical primitive generator of a ray of a face `τ` of a toric cone `σ` is its canonical
-primitive generator as a ray of `σ`. -/
+/-- The canonical primitive generator of a ray of a face {lean}`τ` of a toric cone {lean}`σ` is its
+canonical primitive generator as a ray of {lean}`σ`. -/
 @[simp]
 theorem primitiveGenerator_faceEmbedding (hi : IsIntegralLattice i) (hσ : IsToricCone i σ)
     {τ : PointedCone ℝ V} (hτ : τ.IsFaceOf σ) (ρ : ToricRay τ) :

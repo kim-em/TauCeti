@@ -14,83 +14,92 @@ public import TauCeti.Geometry.Symplectic.SymplecticTransport
 public import TauCeti.RepresentationTheory.Compact.UnitaryModel
 
 import TauCeti.Geometry.Symplectic.ExistsCompatible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polar normalization and invariant compatible complex structures
 
-Let `ω` be a symplectic form on a finite-dimensional real inner product space `V`. The inner
-product represents `ω` by the skew-adjoint operator `A = ω.innerOperator`, with
-`⟪A u, v⟫ = ω u v`. Its polar decomposition `A = J |A|` has a positive invertible modulus
-`|A| = √(-A²)` commuting with `A`, and its polar factor `J` is an orthogonal complex structure:
-`J² = -1`. This **polar normalization** `ω.polarComplexStructure` is compatible with `ω`, and its
-compatible metric is `ω(u, J v) = ⟪|A| u, v⟫`. When the inner product already is the metric
-`ω(·, J ·)` of a compatible `J`, polar normalization returns that `J`.
+Let $`\omega` be a symplectic form on a finite-dimensional real inner product space $`V`. The inner
+product represents $`\omega` by the skew-adjoint operator $`A` =
+{forward}`TauCeti.SymplecticForm.innerOperator` of $`\omega`, with
+$`\langle A u, v\rangle = \omega(u, v)`. Its polar decomposition $`A = J |A|` has a positive
+invertible modulus $`|A| = \sqrt{-A^2}` commuting with $`A`, and its polar factor $`J` is an
+orthogonal complex structure: $`J^2 = -1`. This *polar normalization*
+$`\operatorname{polarComplexStructure}(\omega)` is compatible with $`\omega`, and its compatible
+metric is $`\omega(u, J v) = \langle |A| u, v\rangle`. When the inner product already is the metric
+$`\omega(\cdot, J \cdot)` of a compatible $`J`, polar normalization returns that $`J`.
 
-Unlike the hyperbolic-pair construction of `TauCeti.SymplecticForm.exists_compatible`, polar
+Unlike the hyperbolic-pair construction of {name}`TauCeti.SymplecticForm.exists_compatible`, polar
 normalization involves no choices: it is natural for linear isometries. A linear isometric
-equivalence `e : V ≃ₗᵢ[ℝ] W` with `e^* ω₂ = ω₁` intertwines the two polar complex structures.
-This is what makes it the right tool for symmetric situations: averaging an arbitrary
-compatible `J` over a group does not preserve `J² = -1`, but averaging the inner product does
+equivalence $`e` from $`V` to $`W` with $`e^* \omega_2 = \omega_1` intertwines the two polar complex
+structures. This is what makes it the right tool for symmetric situations: averaging an arbitrary
+compatible $`J` over a group does not preserve $`J^2 = -1`, but averaging the inner product does
 preserve positivity, and the polar normalization of an invariant inner product is invariant.
 
 Combined with Weyl's unitarian trick, this gives the main result: for a continuous linear action
-`π` of a compact group `G` preserving a symplectic form `ω` on a finite-dimensional real normed
-space `E`, with no inner product given, there is a compatible complex structure `J` for which
-every `π g` is complex linear. The compatible metric `ω(·, J ·)` is then `G`-invariant too, by
-`TauCeti.SymplecticForm.associatedBilinForm_apply_apply_of_isComplexLinearMap`. So `π` becomes a
-unitary representation on the complex vector space `(E, J)`; this is the linear input for the
-weight decomposition of the isotropy representation of a compact torus at a fixed point.
+$`\pi` of a compact group $`G` preserving a symplectic form $`\omega` on a finite-dimensional real
+normed space $`E`, with no inner product given, there is a compatible complex structure $`J` for
+which every $`\pi g` is complex linear. The compatible metric $`\omega(\cdot, J \cdot)` is then
+$`G`-invariant too, by
+{name}`TauCeti.SymplecticForm.associatedBilinForm_apply_apply_of_isComplexLinearMap`. So $`\pi`
+becomes a unitary representation on the complex vector space $`(E, J)`; this is the linear input for
+the weight decomposition of the isotropy representation of a compact torus at a fixed point.
 
 Polar normalization can also be computed with the continuous functional calculus: if a bounded
-operator `A` represents `ω`, then `J = A (√(-A²))⁻¹`. Read through an arbitrary linear isomorphism
-`K : V ≃L W`, in which the inner product of `V` becomes a positive metric `g` on `W`, it becomes an
-expression in `g` and the form built from the metric change transport `(g♯)^(-1/2)`, the square
-root and inversion. Each of these depends smoothly on its argument, which is how polar
-normalizations of smooth families of forms and metrics on a manifold are shown to be smooth.
+operator $`A` represents $`\omega`, then $`J = A (\sqrt{-A^2})^{-1}`. Read through an arbitrary
+linear isomorphism $`K : V \simeq L W`, in which the inner product of $`V` becomes a positive metric
+$`g` on $`W`, it becomes an expression in $`g` and the form built from the metric change transport
+$`(g^\sharp)^{-1/2}`, the square root and inversion. Each of these depends smoothly on its argument,
+which is how polar normalizations of smooth families of forms and metrics on a manifold are shown to
+be smooth.
 
 ## Main definitions
 
-* `TauCeti.SymplecticForm.innerOperator ω`: the operator `A` with `⟪A u, v⟫ = ω u v`.
-* `TauCeti.SymplecticForm.polarComplexStructure ω`: the polar factor of `A`, an almost complex
-  structure compatible with `ω`.
+* {forward}`TauCeti.SymplecticForm.innerOperator` ω: the operator $`A` with
+  $`\langle A u, v\rangle = \omega(u, v)`.
+* {forward}`TauCeti.SymplecticForm.polarComplexStructure` ω: the polar factor of $`A`, an almost
+  complex structure compatible with $`\omega`.
 
 ## Main results
 
-* `TauCeti.SymplecticForm.compatible_polarComplexStructure`: the polar normalization is
-  compatible with `ω`.
-* `TauCeti.SymplecticForm.apply_polarComplexStructure`: its compatible metric is `⟪|A| ·, ·⟫`.
-* `TauCeti.SymplecticForm.polarComplexStructure_eq_of_apply_eq_inner`: polar normalization fixes
-  a compatible structure whose metric is the inner product.
-* `TauCeti.SymplecticForm.polarComplexStructure_apply_eq_neg`: if the operator of `ω` acts on
-  `z` and `x` by `z ↦ -c x` and `x ↦ c z` with `c > 0`, the polar normalization sends `z` to
-  `-x`.
-* `TauCeti.SymplecticForm.innerOperator_transport`,
-  `TauCeti.SymplecticForm.polarComplexStructure_transport`,
-  `TauCeti.SymplecticForm.IsSymplectomorphism.polarComplexStructure_apply`: naturality under
-  linear isometric equivalences.
-* `TauCeti.SymplecticForm.isComplexLinearMap_polarComplexStructure_of_inner`: a linear map
-  preserving the inner product and `ω` commutes with the polar normalization of `ω`.
-* `TauCeti.SymplecticForm.toContinuousLinearMap_polarComplexStructure`: polar normalization is
-  `A (√(-A²))⁻¹` for a bounded operator `A` representing `ω`.
-* `TauCeti.SymplecticForm.conjContinuousAlgEquiv_toContinuousLinearMap_polarComplexStructure`:
+* {forward}`TauCeti.SymplecticForm.compatible_polarComplexStructure`: the polar normalization is
+  compatible with $`\omega`.
+* {forward}`TauCeti.SymplecticForm.apply_polarComplexStructure`: its compatible metric is
+  $`\langle |A| \cdot, \cdot\rangle`.
+* {forward}`TauCeti.SymplecticForm.polarComplexStructure_eq_of_apply_eq_inner`: polar normalization
+  fixes a compatible structure whose metric is the inner product.
+* {forward}`TauCeti.SymplecticForm.polarComplexStructure_apply_eq_neg`: if the operator of $`\omega`
+  acts on $`z` and $`x` by $`z \mapsto -c x` and $`x \mapsto c z` with $`c > 0`, the polar
+  normalization sends $`z` to $`-x`.
+* {forward}`TauCeti.SymplecticForm.innerOperator_transport`,
+  {forward}`TauCeti.SymplecticForm.polarComplexStructure_transport`,
+  {forward}`TauCeti.SymplecticForm.IsSymplectomorphism.polarComplexStructure_apply`: naturality
+  under linear isometric equivalences.
+* {forward}`TauCeti.SymplecticForm.isComplexLinearMap_polarComplexStructure_of_inner`: a linear map
+  preserving the inner product and $`\omega` commutes with the polar normalization of $`\omega`.
+* {forward}`TauCeti.SymplecticForm.toContinuousLinearMap_polarComplexStructure`: polar normalization
+  is $`A (\sqrt{-A^2})^{-1}` for a bounded operator $`A` representing $`\omega`.
+* {forward}`TauCeti.SymplecticForm.conjContinuousAlgEquiv_toContinuousLinearMap_polarComplexStructure`:
   polar normalization read through a linear isomorphism, in terms of the metric change transport.
-* `TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap`: a symplectic continuous
-  representation of a compact group preserves some compatible complex structure.
-* `TauCeti.AlmostComplexStructure.exists_continuousLinearEquiv_euclideanSpace_conj`: every complex
-  structure on a finite-dimensional real normed space is, in suitable linear coordinates on a
-  Euclidean space, an orthogonal complex structure.
-* `TauCeti.AlmostComplexStructure.exists_eventually_half_mul_norm_sq_le_symplecticForm`: in these
-  coordinates, the operators of a continuous family near a complex structure are tamed by the
-  constant form `⟪J_c ·, ·⟫` of that orthogonal complex structure.
+* {forward}`TauCeti.SymplecticForm.exists_compatible_forall_isComplexLinearMap`: a symplectic
+  continuous representation of a compact group preserves some compatible complex structure.
+* {forward}`TauCeti.AlmostComplexStructure.exists_continuousLinearEquiv_euclideanSpace_conj`: every
+  complex structure on a finite-dimensional real normed space is, in suitable linear coordinates on
+  a Euclidean space, an orthogonal complex structure.
+* {forward}`TauCeti.AlmostComplexStructure.exists_eventually_half_mul_norm_sq_le_symplecticForm`: in
+  these coordinates, the operators of a continuous family near a complex structure are tamed by the
+  constant form $`\langle J_c \cdot, \cdot\rangle` of that orthogonal complex structure.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   University Press, 2017, Section 2.5 (compatible complex structures from a metric by polar
   decomposition, and their naturality).
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Lecture 12 (compatible linear structures by polar decomposition).
-* D. Bump, *Lie Groups*, second edition, Graduate Texts in Mathematics 225, Springer, 2013,
+* D. Bump, _Lie Groups_, second edition, Graduate Texts in Mathematics 225, Springer, 2013,
   Chapter 2 (invariant inner products for compact groups).
 -/
 
@@ -106,26 +115,28 @@ variable {V W : Type*}
 
 /-! ### The operator of a symplectic form -/
 
-/-- The operator `A` representing a symplectic form through the inner product:
-`⟪A u, v⟫ = ω u v` (`TauCeti.SymplecticForm.inner_innerOperator_apply`). It is skew-adjoint
-and injective. -/
+/-- The operator $`A` representing a symplectic form through the inner product:
+$`\langle A u, v\rangle = \omega(u, v)`
+({forward}`TauCeti.SymplecticForm.inner_innerOperator_apply`). It is skew-adjoint and injective. -/
 noncomputable def innerOperator (ω : SymplecticForm V) : V →ₗ[ℝ] V :=
   ω.toBilinForm.symmCompOfNondegenerate (innerₗ V) nondegenerate_inner
 
-/-- The defining property of the operator of `ω`: `⟪A u, v⟫ = ω u v`. -/
+/-- The defining property of the operator of {lean}`ω`: $`\langle A u, v\rangle = \omega(u, v)`. -/
 @[simp]
 theorem inner_innerOperator_apply (ω : SymplecticForm V) (u v : V) :
     ⟪ω.innerOperator u, v⟫ = ω u v := by
   rw [← innerₗ_apply_apply]
   exact ω.toBilinForm.symmCompOfNondegenerate_left_apply nondegenerate_inner v u
 
-/-- The operator of `ω` is the only operator `A` with `⟪A u, v⟫ = ω u v`. -/
+/-- The operator of {lean}`ω` is the only operator {lean}`A` with
+$`\langle A u, v\rangle = \omega(u, v)`. -/
 theorem eq_innerOperator_iff (ω : SymplecticForm V) {A : V →ₗ[ℝ] V} :
     A = ω.innerOperator ↔ ∀ u v, ⟪A u, v⟫ = ω u v := by
   refine ⟨fun h u v ↦ by rw [h, inner_innerOperator_apply], fun h ↦ ?_⟩
   exact LinearMap.ext fun u ↦ ext_inner_right ℝ fun v ↦ by rw [h, inner_innerOperator_apply]
 
-/-- The operator of `ω` on the right of the inner product: `⟪u, A v⟫ = -ω u v`. -/
+/-- The operator of {lean}`ω` on the right of the inner product:
+$`\langle u, A v\rangle = -\omega(u, v)`. -/
 @[simp]
 theorem inner_apply_innerOperator (ω : SymplecticForm V) (u v : V) :
     ⟪u, ω.innerOperator v⟫ = -ω u v := by
@@ -147,41 +158,41 @@ theorem innerOperator_injective (ω : SymplecticForm V) : Function.Injective ω.
 
 /-! ### Polar normalization
 
-Write `A` for the operator of `ω`, `P = |A|` for its modulus and `U` for its polar factor, so
-that `U P = A`. Since `A` is skew-adjoint and injective, `P² = A† A = -A²` is invertible, `U`
-commutes with `P` and with `A`, and `U² = -1`
-(`LinearMap.polarFactor_mul_self_of_adjoint_eq_neg`). -/
+Write $`A` for the operator of $`\omega`, $`P = |A|` for its modulus and $`U` for its polar factor,
+so that $`U P = A`. Since $`A` is skew-adjoint and injective, $`P^2 = A^\dagger A = -A^2` is
+invertible, $`U` commutes with $`P` and with $`A`, and $`U^2 = -1`
+({name}`LinearMap.polarFactor_mul_self_of_adjoint_eq_neg`). -/
 
-/-- The **polar normalization** of a symplectic form: the polar factor `J` of its operator `A`,
-so that `A = J |A|`. It is an almost complex structure compatible with `ω`
-(`TauCeti.SymplecticForm.compatible_polarComplexStructure`) and orthogonal for the inner
-product. It depends on the inner product of `V`, naturally under linear isometries
-(`TauCeti.SymplecticForm.polarComplexStructure_transport`). -/
+/-- The *polar normalization* of a symplectic form: the polar factor $`J` of its operator $`A`,
+so that $`A = J |A|`. It is an almost complex structure compatible with {lean}`ω`
+({forward}`TauCeti.SymplecticForm.compatible_polarComplexStructure`) and orthogonal for the inner
+product. It depends on the inner product of {lean}`V`, naturally under linear isometries
+({forward}`TauCeti.SymplecticForm.polarComplexStructure_transport`). -/
 noncomputable def polarComplexStructure (ω : SymplecticForm V) : AlmostComplexStructure V where
   toLinearMap := ω.innerOperator.polarFactor
   square_neg := by
     rw [← Module.End.mul_eq_comp, LinearMap.polarFactor_mul_self_of_adjoint_eq_neg
       ω.innerOperator_injective ω.adjoint_innerOperator, Module.End.one_eq_id]
 
-/-- The polar normalization of `ω` is the polar factor of the operator of `ω`. -/
+/-- The polar normalization of {lean}`ω` is the polar factor of the operator of {lean}`ω`. -/
 theorem polarComplexStructure_toLinearMap (ω : SymplecticForm V) :
     ω.polarComplexStructure.toLinearMap = ω.innerOperator.polarFactor :=
   (rfl)
 
-/-- The polar decomposition `A = J |A|` of the operator of `ω`. -/
+/-- The polar decomposition $`A = J |A|` of the operator of {lean}`ω`. -/
 @[simp]
 theorem polarComplexStructure_apply_operatorAbs (ω : SymplecticForm V) (v : V) :
     ω.polarComplexStructure (ω.innerOperator.operatorAbs v) = ω.innerOperator v :=
   LinearMap.congr_fun ω.innerOperator.polarFactor_comp_operatorAbs v
 
-/-- The polar normalization of `ω` commutes with the operator of `ω`. -/
+/-- The polar normalization of {lean}`ω` commutes with the operator of {lean}`ω`. -/
 theorem polarComplexStructure_apply_innerOperator (ω : SymplecticForm V) (v : V) :
     ω.polarComplexStructure (ω.innerOperator v) = ω.innerOperator (ω.polarComplexStructure v) :=
   LinearMap.congr_fun
     (LinearMap.commute_polarFactor_of_commute
       (LinearMap.commute_operatorAbs_of_adjoint_eq_neg ω.adjoint_innerOperator)).eq v
 
-/-- The polar normalization is orthogonal: `⟪J u, J v⟫ = ⟪u, v⟫`. -/
+/-- The polar normalization is orthogonal: $`\langle J u, J v\rangle = \langle u, v\rangle`. -/
 @[simp]
 theorem inner_polarComplexStructure_apply_apply (ω : SymplecticForm V) (u v : V) :
     ⟪ω.polarComplexStructure u, ω.polarComplexStructure v⟫ = ⟪u, v⟫ := by
@@ -189,15 +200,15 @@ theorem inner_polarComplexStructure_apply_apply (ω : SymplecticForm V) (u v : V
     ← LinearMap.coe_polarIsometry _ ω.innerOperator_injective]
   exact (ω.innerOperator.polarIsometry ω.innerOperator_injective).inner_map_map u v
 
-/-- The compatible metric of the polar normalization is the modulus of the operator of `ω`:
-`ω(u, J v) = ⟪|A| u, v⟫`. -/
+/-- The compatible metric of the polar normalization is the modulus of the operator of {lean}`ω`:
+$`\omega(u, J v) = \langle |A| u, v\rangle`. -/
 theorem apply_polarComplexStructure (ω : SymplecticForm V) (u v : V) :
     ω u (ω.polarComplexStructure v) = ⟪ω.innerOperator.operatorAbs u, v⟫ := by
   rw [← inner_innerOperator_apply, ← polarComplexStructure_apply_operatorAbs,
     inner_polarComplexStructure_apply_apply]
 
-/-- **Polar normalization is compatible.** The polar factor of the operator of `ω` is an almost
-complex structure compatible with `ω`. -/
+/-- *Polar normalization is compatible.* The polar factor of the operator of {lean}`ω` is an almost
+complex structure compatible with {lean}`ω`. -/
 theorem compatible_polarComplexStructure (ω : SymplecticForm V) :
     ω.Compatible ω.polarComplexStructure := by
   refine Compatible.of_tames ((ω.invariant_iff _).mpr fun u v ↦ ?_) fun v hv ↦ ?_
@@ -212,9 +223,9 @@ theorem compatible_polarComplexStructure (ω : SymplecticForm V) :
     rw [apply_polarComplexStructure, ← RCLike.re_to_real (x := ⟪_, _⟫), ← hP.norm_sqrt_apply_sq]
     positivity
 
-/-- **Polar normalization fixes metric structures.** If the inner product of `V` is the
-compatible metric `ω(·, J ·)` of an almost complex structure `J`, then the polar normalization
-of `ω` is `J`. -/
+/-- *Polar normalization fixes metric structures.* If the inner product of {lean}`V` is the
+compatible metric $`\omega(\cdot, J \cdot)` of an almost complex structure {lean}`J`, then the polar
+normalization of {lean}`ω` is {lean}`J`. -/
 theorem polarComplexStructure_eq_of_apply_eq_inner (ω : SymplecticForm V)
     {J : AlmostComplexStructure V} (h : ∀ u v, ω u (J v) = ⟪u, v⟫) :
     ω.polarComplexStructure = J := by
@@ -232,10 +243,11 @@ theorem polarComplexStructure_eq_of_apply_eq_inner (ω : SymplecticForm V)
         rw [hP, mul_one]
     _ = ω.innerOperator := ω.innerOperator.polarFactor_comp_operatorAbs
 
-/-- **Polar normalization on an invariant plane.** Suppose that, for some `c > 0`, the operator
-`A` of `ω` sends `z` to `-c x` and `x` to `c z`, that is `ω(z, w) = -c ⟪x, w⟫` and
-`ω(x, w) = c ⟪z, w⟫` for all `w`. Then the polar normalization of `ω` sends `z` to `-x`: the
-modulus `|A| = √(-A²)` acts on `z` as multiplication by `c`. -/
+/-- *Polar normalization on an invariant plane.* Suppose that, for some $`c > 0`, the operator $`A`
+of {lean}`ω` sends {lean}`z` to $`-c x` and {lean}`x` to $`c z`, that is
+$`\omega(z, w) = -c \langle x, w\rangle` and $`\omega(x, w) = c \langle z, w\rangle` for all $`w`.
+Then the polar normalization of {lean}`ω` sends {lean}`z` to $`-x`: the modulus $`|A| = \sqrt{-A^2}`
+acts on {lean}`z` as multiplication by {lean}`c`. -/
 theorem polarComplexStructure_apply_eq_neg (ω : SymplecticForm V) {z x : V} {c : ℝ} (hc : 0 < c)
     (hz : ∀ w, ω z w = -(c * ⟪x, w⟫)) (hx : ∀ w, ω x w = c * ⟪z, w⟫) :
     ω.polarComplexStructure z = -x := by
@@ -257,9 +269,9 @@ theorem polarComplexStructure_apply_eq_neg (ω : SymplecticForm V) {z x : V} {c 
   rw [hTz, map_smul, hAz] at hJ
   exact smul_right_injective V hc.ne' (hJ.trans (smul_neg c x).symm)
 
-/-- Under the hypotheses of `TauCeti.SymplecticForm.polarComplexStructure_apply_eq_neg`, the
-polar normalization `J` of `ω` satisfies `⟪z, J v⟫ = ⟪x, v⟫` for every `v`, since `J` is
-orthogonal, `J² = -1` and `J z = -x`. -/
+/-- Under the hypotheses of {name}`TauCeti.SymplecticForm.polarComplexStructure_apply_eq_neg`, the
+polar normalization $`J` of {lean}`ω` satisfies $`\langle z, J v\rangle = \langle x, v\rangle` for
+every {lean}`v`, since $`J` is orthogonal, $`J^2 = -1` and $`J z = -x`. -/
 theorem inner_polarComplexStructure_apply_eq (ω : SymplecticForm V) {z x : V} {c : ℝ} (hc : 0 < c)
     (hz : ∀ w, ω z w = -(c * ⟪x, w⟫)) (hx : ∀ w, ω x w = c * ⟪z, w⟫) (v : V) :
     ⟪z, ω.polarComplexStructure v⟫ = ⟪x, v⟫ := by
@@ -268,10 +280,11 @@ theorem inner_polarComplexStructure_apply_eq (ω : SymplecticForm V) {z x : V} {
 
 /-! ### Polar normalization through the continuous functional calculus
 
-A bounded operator `A` with `⟪A u, v⟫ = ω u v` is the operator of `ω` read as a continuous linear
-map. It is invertible and skew-adjoint, so `-A²` is strictly positive, and the polar
-normalization is `A (√(-A²))⁻¹`, with the square root of the continuous functional calculus.
-In this form polar normalization is a composite of operations that depend smoothly on `A`. -/
+A bounded operator $`A` with $`\langle A u, v\rangle = \omega(u, v)` is the operator of $`\omega`
+read as a continuous linear map. It is invertible and skew-adjoint, so $`-A^2` is strictly positive,
+and the polar normalization is $`A (\sqrt{-A^2})^{-1}`, with the square root of the continuous
+functional calculus. In this form polar normalization is a composite of operations that depend
+smoothly on $`A`. -/
 
 /-- A bounded operator representing a symplectic form through the inner product is invertible. -/
 theorem isUnit_of_forall_inner_apply_eq (ω : SymplecticForm V) {A : V →L[ℝ] V}
@@ -287,8 +300,8 @@ theorem adjoint_eq_neg_of_forall_inner_apply_eq (ω : SymplecticForm V) {A : V �
   refine ((ContinuousLinearMap.eq_adjoint_iff _ _).2 fun u v ↦ ?_).symm
   rw [neg_apply, inner_neg_left, hA, real_inner_comm, hA, ω.neg_eq]
 
-/-- For a bounded operator `A` representing a symplectic form through the inner product,
-`-A² = A† A` is strictly positive. -/
+/-- For a bounded operator {lean}`A` representing a symplectic form through the inner product,
+$`-A^2 = A^\dagger A` is strictly positive. -/
 theorem isStrictlyPositive_neg_mul_self (ω : SymplecticForm V) {A : V →L[ℝ] V}
     (hA : ∀ u v, ⟪A u, v⟫ = ω u v) : IsStrictlyPositive (-(A * A)) := by
   have hu := ω.isUnit_of_forall_inner_apply_eq hA
@@ -297,9 +310,9 @@ theorem isStrictlyPositive_neg_mul_self (ω : SymplecticForm V) {A : V →L[ℝ]
     ← ω.adjoint_eq_neg_of_forall_inner_apply_eq hA]
   exact A.isPositive_adjoint_comp_self
 
-/-- **Polar normalization by the functional calculus.** If the bounded operator `A` represents
-`ω` through the inner product, `⟪A u, v⟫ = ω u v`, then the polar normalization of `ω` is
-`A (√(-A²))⁻¹`. -/
+/-- *Polar normalization by the functional calculus.* If the bounded operator {lean}`A` represents
+{lean}`ω` through the inner product, $`\langle A u, v\rangle = \omega(u, v)`, then the polar
+normalization of {lean}`ω` is $`A (\sqrt{-A^2})^{-1}`. -/
 theorem toContinuousLinearMap_polarComplexStructure (ω : SymplecticForm V) {A : V →L[ℝ] V}
     (hA : ∀ u v, ⟪A u, v⟫ = ω u v) :
     LinearMap.toContinuousLinearMap ω.polarComplexStructure.toLinearMap =
@@ -322,8 +335,8 @@ theorem toContinuousLinearMap_polarComplexStructure (ω : SymplecticForm V) {A :
 
 /-! ### Naturality -/
 
-/-- The operator of a symplectic form transported along a linear isometric equivalence `e` is
-the conjugate by `e` of the operator of the form. -/
+/-- The operator of a symplectic form transported along a linear isometric equivalence {lean}`e` is
+the conjugate by {lean}`e` of the operator of the form. -/
 theorem innerOperator_transport (ω : SymplecticForm V) (e : V ≃ₗᵢ[ℝ] W) :
     (ω.transport e.toLinearEquiv).innerOperator = e.toLinearEquiv.conj ω.innerOperator := by
   refine (((ω.transport e.toLinearEquiv).eq_innerOperator_iff).mpr fun w w' ↦ ?_).symm
@@ -331,7 +344,7 @@ theorem innerOperator_transport (ω : SymplecticForm V) (e : V ≃ₗᵢ[ℝ] W)
     LinearIsometryEquiv.coe_symm_toLinearEquiv, LinearIsometryEquiv.inner_map_eq_flip,
     inner_innerOperator_apply, ω.transport_apply, LinearIsometryEquiv.coe_symm_toLinearEquiv]
 
-/-- **Naturality of polar normalization.** Transporting a symplectic form along a linear
+/-- *Naturality of polar normalization.* Transporting a symplectic form along a linear
 isometric equivalence transports its polar normalization. -/
 theorem polarComplexStructure_transport (ω : SymplecticForm V) (e : V ≃ₗᵢ[ℝ] W) :
     (ω.transport e.toLinearEquiv).polarComplexStructure =
@@ -340,8 +353,8 @@ theorem polarComplexStructure_transport (ω : SymplecticForm V) (e : V ≃ₗᵢ
   rw [polarComplexStructure_toLinearMap, innerOperator_transport, LinearMap.polarFactor_conj,
     AlmostComplexStructure.transport_toLinearMap, polarComplexStructure_toLinearMap]
 
-/-- **Naturality of polar normalization**, pointwise: a linear isometric equivalence which is
-a symplectomorphism intertwines the polar normalizations, `J₂ (e v) = e (J₁ v)`. -/
+/-- *Naturality of polar normalization*, pointwise: a linear isometric equivalence which is
+a symplectomorphism intertwines the polar normalizations, $`J_2(e(v)) = e(J_1(v))`. -/
 theorem IsSymplectomorphism.polarComplexStructure_apply {ω₁ : SymplecticForm V}
     {ω₂ : SymplecticForm W} {e : V ≃ₗᵢ[ℝ] W} (h : IsSymplectomorphism ω₁ ω₂ e.toLinearEquiv)
     (v : V) : ω₂.polarComplexStructure (e v) = e (ω₁.polarComplexStructure v) := by
@@ -350,7 +363,7 @@ theorem IsSymplectomorphism.polarComplexStructure_apply {ω₁ : SymplecticForm 
   simp
 
 /-- On a finite-dimensional real inner product space, a linear map preserving the inner product
-and a symplectic form `ω` commutes with the polar normalization of `ω`. -/
+and a symplectic form {lean}`ω` commutes with the polar normalization of {lean}`ω`. -/
 theorem isComplexLinearMap_polarComplexStructure_of_inner (ω : SymplecticForm V) {f : V →ₗ[ℝ] V}
     (hf : ∀ u v, inner ℝ (f u) (f v) = inner ℝ u v) (hω : ∀ u v, ω (f u) (f v) = ω u v) :
     IsComplexLinearMap ω.polarComplexStructure ω.polarComplexStructure f := by
@@ -363,10 +376,10 @@ theorem isComplexLinearMap_polarComplexStructure_of_inner (ω : SymplecticForm V
 
 /-! ### Polar normalization in coordinates
 
-Read through a linear isomorphism `K : V ≃L W`, the inner product of `V` becomes a positive
-metric `g` on `W` and the symplectic form becomes a bilinear form `s`. The polar normalization
-of `ω` is then an explicit expression in `g` and `s`, built from the metric change transport
-`(g♯)^(-1/2)`, the continuous functional calculus and inversion. This is the form in which
+Read through a linear isomorphism $`K : V \simeq L W`, the inner product of $`V` becomes a positive
+metric $`g` on $`W` and the symplectic form becomes a bilinear form $`s`. The polar normalization
+of $`\omega` is then an explicit expression in $`g` and $`s`, built from the metric change transport
+$`(g^\sharp)^{-1/2}`, the continuous functional calculus and inversion. This is the form in which
 polar normalization of a family of forms and metrics, read in local coordinates, is seen to be
 smooth. -/
 
@@ -376,9 +389,10 @@ open InnerProductSpace
 
 local postfix:1024 "♯" => continuousLinearMapOfBilin (𝕜 := ℝ)
 
-/-- For a positive metric `g` on `W` with metric change transport `R = (g♯)^(-1/2)`, the
-operator `A = R s♯ R` represents, through the inner product, the form `ω` read in a
-`g`-orthonormal frame. In particular `-A²` is strictly positive. -/
+/-- For a positive metric {lean}`g` on {lean}`W` with metric change transport
+$`R = (g^\sharp)^{-1/2}`, the operator $`A = R s^\sharp R` represents, through the inner product,
+the form {lean}`ω` read in a {lean}`g`-orthonormal frame. In particular $`-A^2` is strictly
+positive. -/
 theorem isStrictlyPositive_neg_mul_self_metricChangeTransport (ω : SymplecticForm W)
     {g s : W →L[ℝ] W →L[ℝ] ℝ} (hg : IsStrictlyPositive g♯) (hs : ∀ c d, s c d = ω c d) :
     IsStrictlyPositive (-(g.metricChangeTransport * s♯ * g.metricChangeTransport *
@@ -396,11 +410,12 @@ theorem isStrictlyPositive_neg_mul_self_metricChangeTransport (ω : SymplecticFo
   simp only [ContinuousLinearEquiv.coe_toLinearEquiv,
     ContinuousLinearEquiv.coe_ofContinuousLinearMap, Φ, R]
 
-/-- **Polar normalization in coordinates.** Let `K : V ≃L W` be any linear isomorphism, and read
-the inner product and the symplectic form of `V` through `K` as the bilinear forms `g` and `s`
-on `W`. With the metric change transport `R = (g♯)^(-1/2)` and `A = R s♯ R`, the polar
-normalization of `ω`, read through `K`, is `R A (√(-A²))⁻¹ R⁻¹`, where `R⁻¹ = √(g♯)`. Every
-operation on the right depends smoothly on `g` and `s`. -/
+/-- *Polar normalization in coordinates.* Let $`K : V \simeq L W` be any linear isomorphism, and
+read the inner product and the symplectic form of {lean}`V` through {lean}`K` as the bilinear forms
+{lean}`g` and {lean}`s` on {lean}`W`. With the metric change transport $`R = (g^\sharp)^{-1/2}` and
+$`A = R s^\sharp R`, the polar normalization of {lean}`ω`, read through {lean}`K`, is
+$`R A (\sqrt{-A^2})^{-1} R^{-1}`, where $`R^{-1} = \sqrt{g^\sharp}`. Every operation on the right
+depends smoothly on {lean}`g` and {lean}`s`. -/
 theorem conjContinuousAlgEquiv_toContinuousLinearMap_polarComplexStructure
     (ω : SymplecticForm V) (K : V ≃L[ℝ] W) {g s : W →L[ℝ] W →L[ℝ] ℝ}
     (hg : ∀ c d, g c d = ⟪K.symm c, K.symm d⟫) (hs : ∀ c d, s c d = ω (K.symm c) (K.symm d)) :
@@ -453,9 +468,9 @@ end Coordinates
 
 /-! ### Invariant compatible structures for compact groups -/
 
-/-- **Invariant compatible complex structures.** A continuous linear representation `π` of a
-compact group on a finite-dimensional real normed space preserving a symplectic form `ω`
-preserves some compatible almost complex structure: every `π g` is complex linear for it. -/
+/-- *Invariant compatible complex structures.* A continuous linear representation {lean}`π` of a
+compact group on a finite-dimensional real normed space preserving a symplectic form {lean}`ω`
+preserves some compatible almost complex structure: every $`\pi g` is complex linear for it. -/
 theorem exists_compatible_forall_isComplexLinearMap {E G : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [FiniteDimensional ℝ E] [Group G] [TopologicalSpace G]
     [IsTopologicalGroup G] [CompactSpace G] (ω : SymplecticForm E) (π : ContRepresentation ℝ G E)
@@ -499,10 +514,11 @@ namespace TauCeti.AlmostComplexStructure
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [FiniteDimensional ℝ E]
 
-/-- **Orthogonal coordinates for a complex structure.** In suitable linear coordinates
-`L : E ≃L[ℝ] W` on a Euclidean space `W`, a complex structure `A` on a finite-dimensional real
-normed space `E` becomes an orthogonal complex structure `J_c`: `⟪J_c v, J_c w⟫ = ⟪v, w⟫` and
-`L (A v) = J_c (L v)`. -/
+/-- *Orthogonal coordinates for a complex structure.* In suitable linear coordinates $`L`, a
+continuous $`\mathbb{R}`-linear equivalence from $`E` to $`W`, on a Euclidean space $`W`, a complex
+structure {lean}`A` on a finite-dimensional real normed space {lean}`E` becomes an orthogonal
+complex structure $`J_c`: $`\langle J_c v, J_c w\rangle = \langle v, w\rangle` and
+$`L(A(v)) = J_c(L(v))`. -/
 theorem exists_continuousLinearEquiv_euclideanSpace_conj (A : AlmostComplexStructure E) :
     ∃ (Jc : AlmostComplexStructure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))
       (_ : ∀ v w, ⟪Jc v, Jc w⟫ = ⟪v, w⟫)
@@ -526,12 +542,13 @@ theorem exists_continuousLinearEquiv_euclideanSpace_conj (A : AlmostComplexStruc
     LinearEquiv.trans_apply]
 
 open Filter Topology in
-/-- **Orthogonal coordinates in which nearby operators are tamed.** Let `f` be a family of
-operators on a finite-dimensional real normed space `E`, continuous at `x₀`, with `f x₀` a complex
-structure. In suitable linear coordinates `T : E ≃L[ℝ] W` on a Euclidean space `W`, `f x₀` is an
-orthogonal complex structure `J_c`, and for `x` near `x₀` the operator `f x`, read in the
-coordinates `T`, is within `1 / 2` of its value at `x₀` and tamed with constant `1 / 2` by the
-constant form `⟪J_c ·, ·⟫`. -/
+/-- *Orthogonal coordinates in which nearby operators are tamed.* Let {lean}`f` be a family of
+operators on a finite-dimensional real normed space {lean}`E`, continuous at {lean}`x₀`, with
+{lean}`f x₀` a complex structure. In suitable linear coordinates $`T`, a continuous
+$`\mathbb{R}`-linear equivalence from $`E` to $`W`, on a Euclidean space $`W`, {lean}`f x₀` is an
+orthogonal complex structure $`J_c`, and for $`x` near {lean}`x₀` the operator $`f(x)`, read in the
+coordinates $`T`, is within $`1 / 2` of its value at {lean}`x₀` and tamed with constant $`1 / 2` by
+the constant form $`\langle J_c \cdot, \cdot\rangle`. -/
 theorem exists_eventually_half_mul_norm_sq_le_symplecticForm {X : Type*} [TopologicalSpace X]
     {f : X → E →L[ℝ] E} {x₀ : X} (hf : ContinuousAt f x₀) (hf₀ : ∀ v, f x₀ (f x₀ v) = -v) :
     ∃ (Jc : AlmostComplexStructure (EuclideanSpace ℝ (Fin (Module.finrank ℝ E))))

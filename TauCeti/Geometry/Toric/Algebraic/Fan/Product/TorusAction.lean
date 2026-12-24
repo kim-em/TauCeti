@@ -9,40 +9,48 @@ public import TauCeti.CategoryTheory.Limits.Shapes.Pullback.Map
 public import TauCeti.Geometry.Toric.Algebraic.Fan.DenseTorus
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Product.Isomorphism
 public import TauCeti.Geometry.Toric.Algebraic.Fan.TorusAction.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dense torus and the torus action of a product fan scheme
 
-The scheme `X_{Φ × Ψ}` of a product fan is the fibre product `X_Φ ×_{Spec ℂ} X_Ψ`, through the
-toric maps of the two fan projections (`TauCeti.Toric.Fan.isPullback_fst_snd_algebraicMap`), and
-the dense torus `T_{N × N'}` of the product lattice is the fibre product `T_N ×_{Spec ℂ} T_{N'}`
-of the dense tori of the factors, through the torus morphisms of the two lattice projections
-(`TauCeti.Toric.isPullback_affineToricSchemeMap_fst_snd_bot`). This file shows that the toric
-structure of `X_{Φ × Ψ}` is the product of the toric structures of `X_Φ` and `X_Ψ`:
+The scheme $`X_{\Phi \times \Psi}` of a product fan is the fibre product
+$`X_{\Phi} \times_{\operatorname{Spec} \mathbb{C}} X_{\Psi}`, through the toric maps of the two fan
+projections ({name}`TauCeti.Toric.Fan.isPullback_fst_snd_algebraicMap`), and the dense torus
+$`T_{N \times N'}` of the product lattice is the fibre product
+$`T_N \times_{\operatorname{Spec} \mathbb{C}} T_{N'}` of the dense tori of the factors, through the
+torus morphisms of the two lattice projections
+({name}`TauCeti.Toric.isPullback_affineToricSchemeMap_fst_snd_bot`). This file shows that the toric
+structure of $`X_{\Phi \times \Psi}` is the product of the toric structures of $`X_{\Phi}` and
+$`X_{\Psi}`:
 
-* for nonempty fans, the dense-torus inclusion of `X_{Φ × Ψ}` is the product of the dense-torus
-  inclusions of the factors;
-* the domain `T_{N × N'} ×_{Spec ℂ} X_{Φ × Ψ}` of the torus action is the fibre product of the
-  action domains `T_N ×_{Spec ℂ} X_Φ` and `T_{N'} ×_{Spec ℂ} X_Ψ`, through the maps of action
-  domains induced by the fan projections, and under these identifications the action of
-  `T_{N × N'}` on `X_{Φ × Ψ}` is the product of the actions of `T_N` on `X_Φ` and of `T_{N'}` on
-  `X_Ψ`.
+* for nonempty fans, the dense-torus inclusion of $`X_{\Phi \times \Psi}` is the product of the
+  dense-torus inclusions of the factors;
+* the domain $`T_{N \times N'} \times_{\operatorname{Spec} \mathbb{C}} X_{\Phi \times \Psi}` of the
+  torus action is the fibre product of the action domains
+  $`T_N \times_{\operatorname{Spec} \mathbb{C}} X_{\Phi}` and
+  $`T_{N'} \times_{\operatorname{Spec} \mathbb{C}} X_{\Psi}`, through the maps of action domains
+  induced by the fan projections, and under these identifications the action of $`T_{N \times N'}`
+  on $`X_{\Phi \times \Psi}` is the product of the actions of $`T_N` on $`X_{\Phi}` and of $`T_{N'}`
+  on $`X_{\Psi}`.
 
 No regularity assumption on the fans is needed.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.denseTorusι_prod_comp_algebraicProdComparison`: the dense torus of a
+* {forward}`TauCeti.Toric.Fan.denseTorusι_prod_comp_algebraicProdComparison`: the dense torus of a
   product fan scheme is the product of the dense tori of the factors.
-* `TauCeti.Toric.Fan.isPullback_algebraicActionMap_fst_snd`: the action domain of a product fan
-  scheme is the fibre product of the action domains of the factors.
-* `TauCeti.Toric.Fan.algebraicRealizationAction_prod_comp_algebraicProdComparison`: the torus
-  action on a product fan scheme is the product of the torus actions on the factors.
+* {forward}`TauCeti.Toric.Fan.isPullback_algebraicActionMap_fst_snd`: the action domain of a product
+  fan scheme is the fibre product of the action domains of the factors.
+* {forward}`TauCeti.Toric.Fan.algebraicRealizationAction_prod_comp_algebraicProdComparison`: the
+  torus action on a product fan scheme is the product of the torus actions on the factors.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.3--1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.3 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.3--1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.3 and 3.1.
 -/
 
 public section
@@ -61,7 +69,7 @@ variable {N N' : Type} {V V' : Type v} [AddCommGroup N] [AddCommGroup N']
 
 /-- The dense-torus inclusion of a product of nonempty fans is the product of the dense-torus
 inclusions of the factors, through the identifications of the dense torus of the product lattice
-and of the product fan scheme with fibre products over `Spec ℂ`. -/
+and of the product fan scheme with fibre products over $`\operatorname{Spec} \mathbb{C}`. -/
 @[reassoc]
 theorem denseTorusι_prod_comp_algebraicProdComparison (hΦ₀ : Nonempty Φ.cones)
     (hΨ₀ : Nonempty Ψ.cones) :
@@ -86,9 +94,9 @@ theorem denseTorusι_prod_comp_algebraicProdComparison (hΦ₀ : Nonempty Φ.con
 
 /-! ### The torus action -/
 
-/-- The domain of the torus action on a product fan scheme is the fibre product over `Spec ℂ` of
-the domains of the torus actions on the factors, through the maps of action domains induced by
-the two fan projections. -/
+/-- The domain of the torus action on a product fan scheme is the fibre product over
+$`\operatorname{Spec} \mathbb{C}` of the domains of the torus actions on the factors, through the
+maps of action domains induced by the two fan projections. -/
 theorem isPullback_algebraicActionMap_fst_snd :
     IsPullback (FanHom.fst Φ Ψ).algebraicActionMap (FanHom.snd Φ Ψ).algebraicActionMap
       (pullback.snd
@@ -110,8 +118,9 @@ theorem isPullback_algebraicActionMap_fst_snd :
   convert h using 1 <;> apply pullback.hom_ext <;> simp
 
 /-- The torus action on a product fan scheme is the product of the torus actions on the factors:
-under the identifications of its domain and of its target with fibre products over `Spec ℂ`, it
-is the fibre product of the actions of the two factor tori on the two factor schemes. -/
+under the identifications of its domain and of its target with fibre products over
+$`\operatorname{Spec} \mathbb{C}`, it is the fibre product of the actions of the two factor tori on
+the two factor schemes. -/
 @[reassoc]
 theorem algebraicRealizationAction_prod_comp_algebraicProdComparison :
     (Φ.prod Ψ).algebraicRealizationAction ≫ Φ.algebraicProdComparison Ψ =

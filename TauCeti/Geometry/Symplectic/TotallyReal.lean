@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Geometry.Symplectic.AlmostComplex
 public import TauCeti.LinearAlgebra.TotallyReal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally real factors of the standard product almost complex structure
 
-The general doubled-module lemmas in `TauCeti.LinearAlgebra.TotallyReal.Basic` are phrased for the
-Mathlib map `LinearEquiv.skewSwap`, which sends `(x, y)` to `(-y, x)`. The symplectic layer has
-its own bundled version of the same map, `TauCeti.AlmostComplexStructure.product`. This file
-bridges the two so the geometric standard structure reuses the algebraic results rather than
-restating them.
+The general doubled-module lemmas in {module}`TauCeti.LinearAlgebra.TotallyReal.Basic` are phrased
+for the Mathlib map {name}`LinearEquiv.skewSwap`, which sends $`(x, y)` to $`(-y, x)`. The
+symplectic layer has its own bundled version of the same map,
+{name}`TauCeti.AlmostComplexStructure.product`. This file bridges the two so the geometric standard
+structure reuses the algebraic results rather than restating them.
 
 ## Main declarations
 
-* `TauCeti.AlmostComplexStructure.product_toLinearMap_eq_skewSwap`: the standard product almost
-  complex structure is the `skewSwap` doubled-module complex structure.
-* `TauCeti.Submodule.isMaximalTotallyReal_prod_top_bot_product` and
-  `TauCeti.Submodule.isMaximalTotallyReal_prod_bot_top_product`: the two coordinate factors of
-  `V × V` are maximal totally real for the standard product almost complex structure.
+* {forward}`TauCeti.AlmostComplexStructure.product_toLinearMap_eq_skewSwap`: the standard product
+  almost complex structure is the {name (full := LinearEquiv.skewSwap)}`skewSwap` doubled-module
+  complex structure.
+* {forward}`TauCeti.Submodule.isMaximalTotallyReal_prod_top_bot_product` and
+  {forward}`TauCeti.Submodule.isMaximalTotallyReal_prod_bot_top_product`: the two coordinate factors
+  of $`V \times V` are maximal totally real for the standard product almost complex structure.
 -/
 
 public section
@@ -34,8 +38,9 @@ variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 
 namespace AlmostComplexStructure
 
-/-- The standard product almost complex structure on `V × V` is the `skewSwap` doubled-module
-complex structure: both send `(x, y)` to `(-y, x)`. -/
+/-- The standard product almost complex structure on $`V \times V` is the
+{name (full := LinearEquiv.skewSwap)}`skewSwap` doubled-module complex structure: both send
+$`(x, y)` to $`(-y, x)`. -/
 theorem product_toLinearMap_eq_skewSwap :
     (product V).toLinearMap = (LinearEquiv.skewSwap ℝ V V).toLinearMap := by
   ext x <;> simp
@@ -44,16 +49,16 @@ end AlmostComplexStructure
 
 namespace Submodule
 
-/-- The first factor in `V × V` is maximal totally real for the standard product almost complex
-structure. -/
+/-- The first factor in $`V \times V` is maximal totally real for the standard product almost
+complex structure. -/
 theorem isMaximalTotallyReal_prod_top_bot_product :
     IsMaximalTotallyReal (AlmostComplexStructure.product V).toLinearMap
       ((⊤ : Submodule ℝ V).prod (⊥ : Submodule ℝ V)) := by
   rw [AlmostComplexStructure.product_toLinearMap_eq_skewSwap]
   exact isMaximalTotallyReal_prod_top_bot_skewSwap
 
-/-- The second factor in `V × V` is maximal totally real for the standard product almost complex
-structure. -/
+/-- The second factor in $`V \times V` is maximal totally real for the standard product almost
+complex structure. -/
 theorem isMaximalTotallyReal_prod_bot_top_product :
     IsMaximalTotallyReal (AlmostComplexStructure.product V).toLinearMap
       ((⊥ : Submodule ℝ V).prod (⊤ : Submodule ℝ V)) := by

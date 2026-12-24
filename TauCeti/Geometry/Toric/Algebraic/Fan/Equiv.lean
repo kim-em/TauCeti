@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Geometry.Toric.Algebraic.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Equivalences of finite toric fans
@@ -21,16 +24,17 @@ realization.
 
 ## Main declarations
 
-* `TauCeti.Toric.FanEquiv`: an equivalence of finite fans.
-* `TauCeti.Toric.FanEquiv.coneEquiv`: the induced order isomorphism of their cone index types.
-* `TauCeti.Toric.FanEquiv.toFanHom`: the underlying morphism of fans.
-* `TauCeti.Toric.FanEquiv.isRegular_iff`: regularity is invariant under fan equivalence.
-* `TauCeti.Toric.FanEquiv.isComplete_iff`: completeness is invariant under fan equivalence.
+* {forward}`TauCeti.Toric.FanEquiv`: an equivalence of finite fans.
+* {forward}`TauCeti.Toric.FanEquiv.coneEquiv`: the induced order isomorphism of their cone index
+  types.
+* {forward}`TauCeti.Toric.FanEquiv.toFanHom`: the underlying morphism of fans.
+* {forward}`TauCeti.Toric.FanEquiv.isRegular_iff`: regularity is invariant under fan equivalence.
+* {forward}`TauCeti.Toric.FanEquiv.isComplete_iff`: completeness is invariant under fan equivalence.
 
 ## References
 
-The definition follows §1.4 of W. Fulton, *Introduction to Toric Varieties*, and §3.3 of D. Cox,
-J. Little and H. Schenck, *Toric Varieties*.
+The definition follows §1.4 of W. Fulton, _Introduction to Toric Varieties_, and §3.3 of D. Cox,
+J. Little and H. Schenck, _Toric Varieties_.
 -/
 
 public section
@@ -190,7 +194,7 @@ private theorem coneMap_coe (e : FanEquiv Φ Ψ) (σ : Φ.cones) :
   (rfl)
 
 /-- A fan equivalence induces an order isomorphism between the cones of its source and target.
-In particular it preserves inclusions and intersections of cones (`OrderIso.map_inf`). -/
+In particular it preserves inclusions and intersections of cones ({name}`OrderIso.map_inf`). -/
 def coneEquiv (e : FanEquiv Φ Ψ) : Φ.cones ≃o Ψ.cones :=
   Equiv.toOrderIso
     { toFun := e.coneMap

@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Geometry.Manifold.Diffeomorph.Basic
 public import TauCeti.Geometry.Toric.Analytic.Examples.ProjectiveLine.Atlas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Biholomorphic affine charts of the toric projective line
 
-The positive and negative character coordinates give biholomorphisms from `ℂ` onto the two
+The positive and negative character coordinates give biholomorphisms from $`\mathbb{C}` onto the two
 maximal cone opens of the analytic realization of the projective-line fan. They cover the
 realization, and their transition is inversion on the overlap. These charts allow comparison
 with the usual affine and inverted charts of the Riemann sphere in the complex category, not
 just topologically.
 
-The constructions compose `affineRayPointDiffeomorph` and `negativeRayPointDiffeomorph` with
-`Fan.analyticAffineChartPartialDiffeomorph`, through the standard ray-chart inclusions. Thus
-they use the existing regular-cone complex structures and the glued fan atlas, rather than
-defining a new atlas on the realization.
+The constructions compose {forward_lean (ns := TauCeti.Toric)}`affineRayPointDiffeomorph` and
+{forward_lean (ns := TauCeti.Toric)}`negativeRayPointDiffeomorph` with
+{name (full := TauCeti.Toric.Fan.analyticAffineChartPartialDiffeomorph)}`Fan.analyticAffineChartPartialDiffeomorph`,
+through the standard ray-chart inclusions. Thus they use the existing regular-cone complex
+structures and the glued fan atlas, rather than defining a new atlas on the realization.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §1.4.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §1.4.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -42,7 +46,8 @@ local notation "gp" => Sigma.snd
 local notation "gn" => Sigma.snd
   (projectiveLineFan.analyticChartGenerators projectiveLineNegativeCone)
 
-/-- The positive character parametrizes the positive cone open biholomorphically by `ℂ`. -/
+/-- The positive character parametrizes the positive cone open biholomorphically by $`\mathbb{C}`.
+-/
 noncomputable def projectiveLinePositivePartialDiffeomorph (n : ℕ∞ω) :
     let _ := projectiveLineFan.analyticChartedSpace isRegular_projectiveLineFan
     PartialDiffeomorph 𝓘(ℂ, ℂ) I ℂ P n :=
@@ -53,7 +58,8 @@ noncomputable def projectiveLinePositivePartialDiffeomorph (n : ℕ∞ω) :
     (projectiveLineFan.affineRayChartPartialDiffeomorph gp isRegular_projectiveLineFan
       affineRayCone_mem_projectiveLineFan n)
 
-/-- The negative character parametrizes the negative cone open biholomorphically by `ℂ`. -/
+/-- The negative character parametrizes the negative cone open biholomorphically by $`\mathbb{C}`.
+-/
 noncomputable def projectiveLineNegativePartialDiffeomorph (n : ℕ∞ω) :
     let _ := projectiveLineFan.analyticChartedSpace isRegular_projectiveLineFan
     PartialDiffeomorph 𝓘(ℂ, ℂ) I ℂ P n :=

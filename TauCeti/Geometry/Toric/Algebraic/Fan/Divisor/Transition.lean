@@ -10,6 +10,8 @@ import TauCeti.Algebra.MonoidAlgebra.Units
 public import TauCeti.Geometry.Toric.Algebraic.BaseChange.AffineChart
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Divisor.Sections
 
+set_option doc.verso true
+
 /-!
 # Cartier transition units for toric divisors
 
@@ -20,8 +22,8 @@ on triple overlaps.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, Proposition 4.2.6 and Theorem 4.2.8.
-* W. Fulton, *Introduction to Toric Varieties*, §3.3.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, Proposition 4.2.6 and Theorem 4.2.8.
+* W. Fulton, _Introduction to Toric Varieties_, §3.3.
 -/
 
 public section
@@ -36,8 +38,8 @@ section TransitionUnits
 variable {R S : Type*} [CommSemiring R] [CommSemiring S] {N V : Type*} [AddCommGroup N]
   [AddCommGroup V] [Module ℝ V] {i : N →+ V} {Φ : Fan i}
 
-/-- The overlap transition unit `χ^{m - n}` in `R[(σ ⊓ τ)ᵛ]ˣ` relating a Cartier frame `m` on `σ`
-to a Cartier frame `n` on `τ`. -/
+/-- The overlap transition unit $`\chi^{m - n}` in $`R[(\sigma \sqcap \tau)^v]^x` relating a Cartier
+frame {lean}`m` on {lean}`σ` to a Cartier frame {lean}`n` on {lean}`τ`. -/
 noncomputable def cartierTransitionUnit (R : Type*) [CommSemiring R] {σ τ : Φ.cones} {a : Φ.Ray → ℤ}
     {m n : N →+ ℤ} (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ)
     (hn : ∀ ρ : Φ.Ray, ρ.toCone ≤ τ → n ρ.primitiveGenerator = -a ρ) :
@@ -47,7 +49,7 @@ noncomputable def cartierTransitionUnit (R : Type*) [CommSemiring R] {σ τ : Φ
       ⟨n - m, inf_comm τ σ ▸ sub_mem_dualSemigroup_inf hn hm⟩ (by ext x; simp)
   AddMonoidAlgebra.unitsSingle (1, Multiplicative.ofAdd u)
 
-/-- The underlying monomial of `cartierTransitionUnit`. -/
+/-- The underlying monomial of {name}`cartierTransitionUnit`. -/
 @[simp]
 theorem val_cartierTransitionUnit {σ τ : Φ.cones} {a : Φ.Ray → ℤ} {m n : N →+ ℤ}
     (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ)
@@ -56,7 +58,7 @@ theorem val_cartierTransitionUnit {σ τ : Φ.cones} {a : Φ.Ray → ℤ} {m n :
       single ⟨m - n, sub_mem_dualSemigroup_inf hm hn⟩ 1 := by
   simp [cartierTransitionUnit]
 
-/-- The underlying monomial of the inverse of `cartierTransitionUnit`. -/
+/-- The underlying monomial of the inverse of {name}`cartierTransitionUnit`. -/
 @[simp]
 theorem val_inv_cartierTransitionUnit {σ τ : Φ.cones} {a : Φ.Ray → ℤ} {m n : N →+ ℤ}
     (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ)
@@ -79,7 +81,8 @@ theorem cartierTransitionUnit_self {σ τ : Φ.cones} {a : Φ.Ray → ℤ} {m : 
   simp only [Units.val_one, val_cartierTransitionUnit]
   rw [h0, ← AddMonoidAlgebra.one_def]
 
-/-- Change of coefficient rings carries `cartierTransitionUnit R` to `cartierTransitionUnit S`. -/
+/-- Change of coefficient rings carries {lean}`cartierTransitionUnit R hm hn` to
+{lean}`cartierTransitionUnit S hm hn`. -/
 @[simp]
 theorem unitsMap_mapRingHom_cartierTransitionUnit (φ : R →+* S) {σ τ : Φ.cones} {a : Φ.Ray → ℤ}
     {m n : N →+ ℤ} (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ)
@@ -97,8 +100,9 @@ section OverlapAlgebra
 variable (R : Type*) [CommSemiring R] {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   {i : N →+ V} {Φ : Fan i}
 
-/-- **Triple-overlap cocycle identity**: on any cone `δ` contained in the pairwise overlaps of
-`σ`, `τ`, `υ`, the transition units satisfy `g_{στ} * g_{τυ} = g_{συ}`. -/
+/-- *Triple-overlap cocycle identity*: on any cone {lean}`δ` contained in the pairwise overlaps of
+{lean}`σ`, {lean}`τ`, {lean}`υ`, the transition units satisfy
+$`g_{\sigma\tau} \cdot g_{\tau\upsilon} = g_{\sigma\upsilon}`. -/
 theorem cartierTransitionUnit_cocycle {σ τ υ δ : Φ.cones} {a : Φ.Ray → ℤ} {m n k : N →+ ℤ}
     (hm : ∀ ρ : Φ.Ray, ρ.toCone ≤ σ → m ρ.primitiveGenerator = -a ρ)
     (hn : ∀ ρ : Φ.Ray, ρ.toCone ≤ τ → n ρ.primitiveGenerator = -a ρ)
@@ -120,8 +124,8 @@ theorem cartierTransitionUnit_cocycle {σ τ υ δ : Φ.cones} {a : Φ.Ray → �
   apply AddMonoidAlgebra.mapDomain_injective Subtype.val_injective
   simp [AlgHom.toMonoidHom']
 
-/-- On an overlap cone `δ ≤ σ ⊓ τ`, passing between restricted Cartier frames multiplies by the
-transition unit `χ^{m - n}`. -/
+/-- On an overlap cone $`\delta \le \sigma \sqcap \tau`, passing between restricted Cartier frames
+multiplies by the transition unit $`\chi^{m - n}`. -/
 theorem
   coneDivisorSectionsCartierEquiv_symm_coneDivisorSectionsRestrict_coneDivisorSectionsCartierEquiv
     {σ τ δ : Φ.cones}

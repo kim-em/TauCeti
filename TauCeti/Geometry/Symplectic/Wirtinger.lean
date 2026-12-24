@@ -7,50 +7,58 @@ module
 
 public import Mathlib.Analysis.Real.Sqrt
 public import TauCeti.Geometry.Symplectic.CompatibleMetric
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wirtinger inequality for a compatible triple
 
-Let `ω` be a symplectic form compatible with an almost complex structure `J`, and let
-`g(v, w) = ω(v, J w)` be the associated metric. The `g`-area of the parallelogram spanned by two
-vectors is the norm of their wedge product,
-`|v ∧ w|_g = √(g(v, v) g(w, w) - g(v, w)²)`.
+Let $`\omega` be a symplectic form compatible with an almost complex structure $`J`, and let
+$`g(v, w) = \omega(v, J w)` be the associated metric. The $`g`-area of the parallelogram spanned by
+two vectors is the norm of their wedge product,
+$`|v \land w|_g = \sqrt{g(v, v) g(w, w) - g(v, w)^2}`.
 
-The degree-two **Wirtinger inequality** says that `ω` calibrates `g`:
-`ω(v, w) ≤ |v ∧ w|_g`, with equality for linearly independent `v` and `w` exactly when
-`w = a v + b J v` with `b > 0`, that is, when the oriented plane `(v, w)` is a `J`-complex line
-carrying its complex orientation. The proof is a Cauchy--Schwarz argument: `ω(v, w) = g(J v, w)`,
-the vector `J v` is `g`-orthogonal to `v` and has the same length, and the component `w⊥` of `w`
-orthogonal to the plane spanned by `v` and `J v` contributes nothing to `ω(v, w)` but increases
-`|v ∧ w|_g²` by `g(v, v) g(w⊥, w⊥)`. In fact `g(v, w)² + ω(v, w)² ≤ g(v, v) g(w, w)`.
+The degree-two *Wirtinger inequality* says that $`\omega` calibrates $`g`:
+$`\omega(v, w) \le |v \land w|_g`, with equality for linearly independent $`v` and $`w` exactly when
+$`w = a v + b J v` with $`b > 0`, that is, when the oriented plane $`(v, w)` is a $`J`-complex line
+carrying its complex orientation. The proof is a Cauchy--Schwarz argument:
+$`\omega(v, w) = g(J v, w)`, the vector $`J v` is $`g`-orthogonal to $`v` and has the same length,
+and the component $`w\bot` of $`w` orthogonal to the plane spanned by $`v` and $`J v` contributes
+nothing to $`\omega(v, w)` but increases $`|v \land w|_g^2` by $`g(v, v) g(w\bot, w\bot)`. In fact
+$`g(v, w)^2 + \omega(v, w)^2 \le g(v, v) g(w, w)`.
 
 The arithmetic-geometric mean inequality gives the second link of the chain
-`ω(v, w) ≤ |v ∧ w|_g ≤ (g(v, v) + g(w, w)) / 2`; the second inequality is an equality exactly
-when the pair `(v, w)` is conformal (`g(v, v) = g(w, w)` and `g(v, w) = 0`), and the two together
-are equalities exactly when `w = J v`. Applied to the partial derivatives of a map from a surface,
-this is the pointwise chain `energy density ≥ area density ≥ symplectic area density` of
-`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Area`, where the equality case of the whole
-chain is `TauCeti.SymplecticForm.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm_iff`.
+$`\omega(v, w) \le |v \land w|_g \le (g(v, v) + g(w, w)) / 2`; the second inequality is an equality
+exactly when the pair $`(v, w)` is conformal ($`g(v, v) = g(w, w)` and $`g(v, w) = 0`), and the two
+together are equalities exactly when $`w = J v`. Applied to the partial derivatives of a map from a
+surface, this is the pointwise chain
+$`\text{energy density} \ge \text{area density} \ge \text{symplectic area density}` of
+{module -checked}`TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Area`, where the equality case of
+the whole chain is
+{name (scope := "TauCeti.Geometry.Symplectic.JHolomorphic.Energy.Basic")}`TauCeti.SymplecticForm.stdComplexLineEnergyDensity_eq_two_mul_symplecticForm_iff`.
 
-Everything is pointwise linear algebra: no integrability of `J` or closedness of `ω` is involved.
+Everything is pointwise linear algebra: no integrability of $`J` or closedness of $`\omega` is
+involved.
 
 ## Main declarations
 
-* `TauCeti.SymplecticForm.wedgeNorm`: the `g`-norm `|v ∧ w|_g` of a wedge of two vectors.
-* `TauCeti.SymplecticForm.Compatible.sq_associatedBilinForm_add_sq_le`:
-  `g(v, w)² + ω(v, w)² ≤ g(v, v) g(w, w)`.
-* `TauCeti.SymplecticForm.Compatible.apply_le_wedgeNorm`: the Wirtinger inequality
-  `ω(v, w) ≤ |v ∧ w|_g`.
-* `TauCeti.SymplecticForm.Compatible.apply_eq_wedgeNorm_iff_of_linearIndependent`: its equality
-  case `w = a v + b J v` with `b > 0`.
-* `TauCeti.SymplecticForm.Compatible.two_mul_wedgeNorm_le`:
-  `2 |v ∧ w|_g ≤ g(v, v) + g(w, w)`, with equality case
-  `TauCeti.SymplecticForm.Compatible.two_mul_wedgeNorm_eq_iff` for conformal pairs.
+* {forward}`TauCeti.SymplecticForm.wedgeNorm`: the $`g`-norm $`|v \land w|_g` of a wedge of two
+  vectors.
+* {forward}`TauCeti.SymplecticForm.Compatible.sq_associatedBilinForm_add_sq_le`:
+  $`g(v, w)^2 + \omega(v, w)^2 \le g(v, v) g(w, w)`.
+* {forward}`TauCeti.SymplecticForm.Compatible.apply_le_wedgeNorm`: the Wirtinger inequality
+  $`\omega(v, w) \le |v \land w|_g`.
+* {forward}`TauCeti.SymplecticForm.Compatible.apply_eq_wedgeNorm_iff_of_linearIndependent`: its
+  equality case $`w = a v + b J v` with $`b > 0`.
+* {forward}`TauCeti.SymplecticForm.Compatible.two_mul_wedgeNorm_le`:
+  $`2 |v \land w|_g \le g(v, v) + g(w, w)`, with equality case
+  {forward}`TauCeti.SymplecticForm.Compatible.two_mul_wedgeNorm_eq_iff` for conformal pairs.
 
 ## References
 
-* D. McDuff and D. Salamon, *J-holomorphic Curves and Symplectic Topology*, 2nd ed., AMS
-  Colloquium Publications **52**, 2012, Lemma 2.2.1.
+* D. McDuff and D. Salamon, _J-holomorphic Curves and Symplectic Topology_, 2nd ed., AMS
+  Colloquium Publications *52*, 2012, Lemma 2.2.1.
 -/
 
 public section
@@ -62,9 +70,10 @@ namespace SymplecticForm
 variable {V : Type*} [AddCommGroup V] [Module ℝ V]
 variable {ω : SymplecticForm V} {J : AlmostComplexStructure V}
 
-/-- The norm `|v ∧ w|_g` of the wedge of two vectors for the associated metric
-`g = ω(·, J ·)`: the square root of the Gram determinant `g(v, v) g(w, w) - g(v, w)²`. For a
-compatible pair this is the `g`-area of the parallelogram spanned by `v` and `w`. -/
+/-- The norm $`|v \land w|_g` of the wedge of two vectors for the associated metric
+$`g = \omega(\cdot, J \cdot)`: the square root of the Gram determinant
+$`g(v, v) g(w, w) - g(v, w)^2`. For a compatible pair this is the $`g`-area of the parallelogram
+spanned by {lean}`v` and {lean}`w`. -/
 noncomputable def wedgeNorm (ω : SymplecticForm V) (J : AlmostComplexStructure V) (v w : V) : ℝ :=
   √(ω.associatedBilinForm J v v * ω.associatedBilinForm J w w -
     ω.associatedBilinForm J v w ^ 2)
@@ -99,15 +108,16 @@ lemma wedgeNorm_zero_right (ω : SymplecticForm V) (J : AlmostComplexStructure V
     ω.wedgeNorm J v 0 = 0 := by
   simp [wedgeNorm_def]
 
-/-- The wedge norm is symmetric for a `J`-invariant form, whose associated metric is
+/-- The wedge norm is symmetric for a {lean}`J`-invariant form, whose associated metric is
 symmetric. -/
 lemma Invariant.wedgeNorm_comm (hinv : ω.Invariant J) (v w : V) :
     ω.wedgeNorm J v w = ω.wedgeNorm J w v := by
   rw [wedgeNorm_def, wedgeNorm_def, mul_comm, hinv.associatedBilinForm_isSymm.eq v w]
 
-/-- The key identity behind the Wirtinger inequality: with `c = g(v, v)`, the vector
-`r = c w - g(v, w) v - ω(v, w) J v` is `w` with its component along the plane spanned by `v` and
-`J v` removed (and rescaled by `c`), and `g(r, r) = c (c g(w, w) - g(v, w)² - ω(v, w)²)`. -/
+/-- The key identity behind the Wirtinger inequality: with $`c = g(v, v)`, the vector
+$`r = c w - g(v, w) v - \omega(v, w) J v` is {lean}`w` with its component along the plane spanned by
+{lean}`v` and {lean}`J v` removed (and rescaled by $`c`), and
+$`g(r, r) = c (c g(w, w) - g(v, w)^2 - \omega(v, w)^2)`. -/
 private lemma Invariant.associatedBilinForm_remainder (hinv : ω.Invariant J) (v w : V) :
     ω.associatedBilinForm J
         (ω.associatedBilinForm J v v • w - ω.associatedBilinForm J v w • v - ω v w • J v)
@@ -128,9 +138,9 @@ private lemma Invariant.associatedBilinForm_remainder (hinv : ω.Invariant J) (v
     hwv, hJvw, hwJv, hvJv, hJvv, hJvJv]
   ring
 
-/-- **Cauchy--Schwarz along a complex line.** For a compatible pair, the squares of the
-components `g(v, w)` and `ω(v, w) = g(J v, w)` of `w` along the orthogonal pair `v`, `J v` add up
-to at most `g(v, v) g(w, w)`. -/
+/-- *Cauchy--Schwarz along a complex line.* For a compatible pair, the squares of the components
+$`g(v, w)` and $`\omega(v, w) = g(J v, w)` of {lean}`w` along the orthogonal pair {lean}`v`,
+{lean}`J v` add up to at most $`g(v, v) g(w, w)`. -/
 theorem Compatible.sq_associatedBilinForm_add_sq_le (h : ω.Compatible J) (v w : V) :
     ω.associatedBilinForm J v w ^ 2 + ω v w ^ 2 ≤
       ω.associatedBilinForm J v v * ω.associatedBilinForm J w w := by
@@ -144,7 +154,7 @@ theorem Compatible.sq_associatedBilinForm_add_sq_le (h : ω.Compatible J) (v w :
     nlinarith [(mul_nonneg_iff_of_pos_left hv).mp hr]
 
 /-- For a compatible pair, the square of the wedge norm is the Gram determinant
-`g(v, v) g(w, w) - g(v, w)²`. -/
+$`g(v, v) g(w, w) - g(v, w)^2`. -/
 lemma Compatible.sq_wedgeNorm (h : ω.Compatible J) (v w : V) :
     ω.wedgeNorm J v w ^ 2 =
       ω.associatedBilinForm J v v * ω.associatedBilinForm J w w -
@@ -161,8 +171,8 @@ theorem Compatible.wedgeNorm_pos_iff (h : ω.Compatible J) (v w : V) :
     (fun _ hx => h.associated_pos hx)
     (LinearMap.BilinForm.isSymm_iff.mp h.associatedBilinForm_isSymm) v w
 
-/-- The wedge of `v` with `J v` has norm `g(v, v)`: the pair `(v, J v)` is `g`-orthogonal and its
-two vectors have the same length. -/
+/-- The wedge of {lean}`v` with {lean}`J v` has norm $`g(v, v)`: the pair {lean}`(v, J v)` is
+$`g`-orthogonal and its two vectors have the same length. -/
 lemma Tames.wedgeNorm_apply_self (h : ω.Tames J) (v : V) :
     ω.wedgeNorm J v (J v) = ω.associatedBilinForm J v v := by
   have hvJv : ω.associatedBilinForm J v (J v) = 0 := by simp
@@ -170,22 +180,22 @@ lemma Tames.wedgeNorm_apply_self (h : ω.Tames J) (v : V) :
     sub_zero,
     Real.sqrt_sq (associatedBilinForm_self_nonneg ((ω.tames_iff_associated_pos J).mp h) v)]
 
-/-- For a compatible pair, `|ω(v, w)|` is at most the wedge norm `|v ∧ w|_g`. -/
+/-- For a compatible pair, $`|\omega(v, w)|` is at most the wedge norm $`|v \land w|_g`. -/
 theorem Compatible.abs_apply_le_wedgeNorm (h : ω.Compatible J) (v w : V) :
     |ω v w| ≤ ω.wedgeNorm J v w := by
   rw [wedgeNorm_def, ← Real.sqrt_sq_eq_abs]
   apply Real.sqrt_le_sqrt
   linarith [h.sq_associatedBilinForm_add_sq_le v w]
 
-/-- **The Wirtinger inequality.** A symplectic form compatible with `J` calibrates the associated
-metric: `ω(v, w) ≤ |v ∧ w|_g`. -/
+/-- *The Wirtinger inequality.* A symplectic form compatible with {lean}`J` calibrates the
+associated metric: $`\omega(v, w) \le |v \land w|_g`. -/
 theorem Compatible.apply_le_wedgeNorm (h : ω.Compatible J) (v w : V) :
     ω v w ≤ ω.wedgeNorm J v w :=
   (le_abs_self _).trans (h.abs_apply_le_wedgeNorm v w)
 
-/-- The equality case of the Wirtinger inequality for a nonzero first vector: `ω(v, w)` equals
-`|v ∧ w|_g` exactly when `w` lies in the closed half of the complex line through `v` on the side
-of `J v`, that is, `w = a v + b J v` with `b ≥ 0`. -/
+/-- The equality case of the Wirtinger inequality for a nonzero first vector: $`\omega(v, w)` equals
+$`|v \land w|_g` exactly when {lean}`w` lies in the closed half of the complex line through
+{lean}`v` on the side of {lean}`J v`, that is, $`w = a v + b J v` with $`b \ge 0`. -/
 theorem Compatible.apply_eq_wedgeNorm_iff (h : ω.Compatible J) {v : V} (hv : v ≠ 0) (w : V) :
     ω v w = ω.wedgeNorm J v w ↔ ∃ a b : ℝ, 0 ≤ b ∧ w = a • v + b • J v := by
   have hc : 0 < ω.associatedBilinForm J v v := h.associated_pos hv
@@ -216,9 +226,9 @@ theorem Compatible.apply_eq_wedgeNorm_iff (h : ω.Compatible J) {v : V} (hv : v 
       hvJv, hJvv, hJvJv]
     ring
 
-/-- **The equality case of the Wirtinger inequality.** For linearly independent `v` and `w`,
-`ω(v, w) = |v ∧ w|_g` exactly when `w = a v + b J v` with `b > 0`: the oriented plane `(v, w)` is a
-`J`-complex line with its complex orientation. -/
+/-- *The equality case of the Wirtinger inequality.* For linearly independent {lean}`v` and
+{lean}`w`, $`\omega(v, w) = |v \land w|_g` exactly when $`w = a v + b J v` with $`b > 0`: the
+oriented plane $`(v, w)` is a {lean}`J`-complex line with its complex orientation. -/
 theorem Compatible.apply_eq_wedgeNorm_iff_of_linearIndependent (h : ω.Compatible J) {v w : V}
     (hvw : LinearIndependent ℝ ![v, w]) :
     ω v w = ω.wedgeNorm J v w ↔ ∃ a b : ℝ, 0 < b ∧ w = a • v + b • J v := by
@@ -231,7 +241,7 @@ theorem Compatible.apply_eq_wedgeNorm_iff_of_linearIndependent (h : ω.Compatibl
   have := hvw a (-1) (by simp [hw])
   norm_num at this
 
-/-- The arithmetic-geometric mean identity behind `2 |v ∧ w|_g ≤ g(v, v) + g(w, w)`. -/
+/-- The arithmetic-geometric mean identity behind $`2 |v \land w|_g \le g(v, v) + g(w, w)`. -/
 private lemma Compatible.sq_add_sub_four_mul_sq_wedgeNorm (h : ω.Compatible J) (v w : V) :
     (ω.associatedBilinForm J v v + ω.associatedBilinForm J w w) ^ 2 - 4 * ω.wedgeNorm J v w ^ 2 =
       (ω.associatedBilinForm J v v - ω.associatedBilinForm J w w) ^ 2 +
@@ -239,8 +249,8 @@ private lemma Compatible.sq_add_sub_four_mul_sq_wedgeNorm (h : ω.Compatible J) 
   rw [h.sq_wedgeNorm]
   ring
 
-/-- **Area is at most energy.** For a compatible pair,
-`2 |v ∧ w|_g ≤ g(v, v) + g(w, w)`. -/
+/-- *Area is at most energy.* For a compatible pair,
+$`2 |v \land w|_g \le g(v, v) + g(w, w)`. -/
 theorem Compatible.two_mul_wedgeNorm_le (h : ω.Compatible J) (v w : V) :
     2 * ω.wedgeNorm J v w ≤ ω.associatedBilinForm J v v + ω.associatedBilinForm J w w := by
   have hid := h.sq_add_sub_four_mul_sq_wedgeNorm v w
@@ -250,8 +260,8 @@ theorem Compatible.two_mul_wedgeNorm_le (h : ω.Compatible J) (v w : V) :
   nlinarith [hx, sq_nonneg (ω.associatedBilinForm J v v - ω.associatedBilinForm J w w),
     sq_nonneg (ω.associatedBilinForm J v w)]
 
-/-- The equality case of `2 |v ∧ w|_g ≤ g(v, v) + g(w, w)`: it holds exactly for conformal pairs,
-those with `g(v, v) = g(w, w)` and `g(v, w) = 0`. -/
+/-- The equality case of $`2 |v \land w|_g \le g(v, v) + g(w, w)`: it holds exactly for conformal
+pairs, those with $`g(v, v) = g(w, w)` and $`g(v, w) = 0`. -/
 theorem Compatible.two_mul_wedgeNorm_eq_iff (h : ω.Compatible J) (v w : V) :
     2 * ω.wedgeNorm J v w = ω.associatedBilinForm J v v + ω.associatedBilinForm J w w ↔
       ω.associatedBilinForm J v v = ω.associatedBilinForm J w w ∧

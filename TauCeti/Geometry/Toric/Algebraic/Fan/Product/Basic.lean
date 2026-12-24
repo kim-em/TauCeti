@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Product
 public import TauCeti.Geometry.Toric.Algebraic.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of finite toric fans
 
-The cones `σ × τ`, for `σ` and `τ` ranging through two fans, form a fan in the product
-lattice. Faces of a product cone split uniquely as products of faces of its factors, which gives
-the face-closure axiom. Intersections and supports are computed componentwise.
+The cones $`\sigma \times \tau`, for $`\sigma` and $`\tau` ranging through two fans, form a fan in
+the product lattice. Faces of a product cone split uniquely as products of faces of its factors,
+which gives the face-closure axiom. Intersections and supports are computed componentwise.
 
 Products preserve completeness and regularity. They also act on fan morphisms by taking the
 componentwise maps, compatibly with identities and composition. These facts supply the
@@ -21,25 +24,26 @@ combinatorial product operation used by products of toric realizations.
 
 ## Main declarations
 
-* `TauCeti.Toric.Fan.prod`: the product of two finite toric fans.
-* `TauCeti.Toric.Fan.prodCone`: the cone of a product fan indexed by a pair of cones.
-* `TauCeti.Toric.Fan.support_prod`: the support of a product is the product of the supports.
-* `TauCeti.Toric.Fan.isComplete_prod_iff`: a product fan is complete exactly when both factors
-  are complete.
-* `TauCeti.Toric.Fan.IsRegular.prod`: products preserve regularity.
-* `TauCeti.Toric.Fan.mem_dualSemigroup_prod_of_comp_inl_of_comp_inr`: a character of the product
-  lattice is nonnegative on a product fan when both of its restrictions are nonnegative.
-* `TauCeti.Toric.FanHom.fst`, `TauCeti.Toric.FanHom.snd`, and `TauCeti.Toric.FanHom.prod`: the
-  projections and common-source pairing for product fans.
-* `TauCeti.Toric.FanHom.prodMap`: the componentwise product of two fan morphisms.
+* {forward}`TauCeti.Toric.Fan.prod`: the product of two finite toric fans.
+* {forward}`TauCeti.Toric.Fan.prodCone`: the cone of a product fan indexed by a pair of cones.
+* {forward}`TauCeti.Toric.Fan.support_prod`: the support of a product is the product of the
+  supports.
+* {forward}`TauCeti.Toric.Fan.isComplete_prod_iff`: a product fan is complete exactly when both
+  factors are complete.
+* {forward}`TauCeti.Toric.Fan.IsRegular.prod`: products preserve regularity.
+* {forward}`TauCeti.Toric.Fan.mem_dualSemigroup_prod_of_comp_inl_of_comp_inr`: a character of the
+  product lattice is nonnegative on a product fan when both of its restrictions are nonnegative.
+* {forward}`TauCeti.Toric.FanHom.fst`, {forward}`TauCeti.Toric.FanHom.snd`, and
+  {forward}`TauCeti.Toric.FanHom.prod`: the projections and common-source pairing for product fans.
+* {forward}`TauCeti.Toric.FanHom.prodMap`: the componentwise product of two fan morphisms.
 
 ## References
 
-The construction is described in §1.4 of W. Fulton, *Introduction to Toric Varieties*, and
-§3.1 of D. Cox, J. Little and H. Schenck, *Toric Varieties*.
+The construction is described in §1.4 of W. Fulton, _Introduction to Toric Varieties_, and
+§3.1 of D. Cox, J. Little and H. Schenck, _Toric Varieties_.
 
-The face-splitting argument uses `PointedCone.Face.fst_prod_snd` from
-`Mathlib.Geometry.Convex.Cone.Face.Lattice`.
+The face-splitting argument uses {name}`PointedCone.Face.fst_prod_snd` from
+{module}`Mathlib.Geometry.Convex.Cone.Face.Lattice`.
 -/
 
 public section

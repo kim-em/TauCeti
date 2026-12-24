@@ -7,23 +7,27 @@ module
 
 public import TauCeti.AlgebraicGeometry.MonoidAlgebra.BaseChange
 public import TauCeti.Geometry.Toric.Algebraic.AffineScheme
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral models and additive coordinates of affine toric schemes
 
-For a cone's native dual semigroup `S`, the affine toric scheme is canonically the
-spectrum of `AddMonoidAlgebra ℂ S`. Thus it is the complex base change of the integral
-semigroup model `Spec (AddMonoidAlgebra ℤ S)`. The comparison preserves the existing
-`affineCoordinateRing` and `affineToricScheme` carriers, using Mathlib's
-`AddMonoidAlgebra.toMultiplicativeAlgEquiv` to change the additive notation for exponents.
+For a cone's native dual semigroup $`S`, the affine toric scheme is canonically the spectrum of
+{forward_lean}`AddMonoidAlgebra ℂ S`. Thus it is the complex base change of the integral semigroup
+model {name}`AlgebraicGeometry.Spec` of {forward_lean}`AddMonoidAlgebra ℤ S`. The comparison
+preserves the existing {name}`TauCeti.Toric.affineCoordinateRing` and
+{name}`TauCeti.Toric.affineToricScheme` carriers, using Mathlib's
+{name}`AddMonoidAlgebra.toMultiplicativeAlgEquiv` to change the additive notation for exponents.
 
-Both comparisons are isomorphisms over `Spec ℂ`. The equation for the integral
-projection identifies its coefficient map on the native coordinate ring.
+Both comparisons are isomorphisms over $`\operatorname{Spec} \mathbb{C}`. The equation for the
+integral projection identifies its coefficient map on the native coordinate ring.
 
 ## References
 
-W. Fulton, *Introduction to Toric Varieties*, §1.2; D. Cox, J. Little and H. Schenck,
-*Toric Varieties*, §§1.1–1.3.
+W. Fulton, _Introduction to Toric Varieties_, §1.2; D. Cox, J. Little and H. Schenck,
+_Toric Varieties_, §§1.1–1.3.
 -/
 
 public section
@@ -36,7 +40,8 @@ namespace TauCeti.Toric
 variable {V N : Type} [AddCommGroup V] [Module ℝ V] [AddCommGroup N]
   {i : N →+ V}
 
-/-- The native affine toric scheme, in additive semigroup coordinates, over `Spec ℂ`. -/
+/-- The native affine toric scheme, in additive semigroup coordinates, over
+$`\operatorname{Spec} \mathbb{C}`. -/
 noncomputable def affineToricSchemeIsoAddMonoidAlgebraSpec
     (hi : IsIntegralLattice i) (σ : PointedCone ℝ V) :
     Over.mk (Spec.algebraMap ℂ (affineCoordinateRing hi σ)) ≅
@@ -49,7 +54,8 @@ noncomputable def affineToricSchemeIsoAddMonoidAlgebraSpec
   apply CommRingCat.hom_ext
   exact RingHom.ext fun r ↦ e.commutes r
 
-/-- The additive-coordinate comparison applies `Spec` to the native exponent-conversion map. -/
+/-- The additive-coordinate comparison applies {name}`Spec` to the native exponent-conversion map.
+-/
 theorem affineToricSchemeIsoAddMonoidAlgebraSpec_hom_left
     (hi : IsIntegralLattice i) (σ : PointedCone ℝ V) :
     (affineToricSchemeIsoAddMonoidAlgebraSpec hi σ).hom.left =
@@ -58,7 +64,7 @@ theorem affineToricSchemeIsoAddMonoidAlgebraSpec_hom_left
           (dualSemigroup hi σ)).toRingHom) :=
   (rfl)
 
-/-- The inverse additive-coordinate comparison applies `Spec` to the inverse exponent map. -/
+/-- The inverse additive-coordinate comparison applies {name}`Spec` to the inverse exponent map. -/
 theorem affineToricSchemeIsoAddMonoidAlgebraSpec_inv_left
     (hi : IsIntegralLattice i) (σ : PointedCone ℝ V) :
     (affineToricSchemeIsoAddMonoidAlgebraSpec hi σ).inv.left =
@@ -68,7 +74,7 @@ theorem affineToricSchemeIsoAddMonoidAlgebraSpec_inv_left
   (rfl)
 
 /-- The complex base change of the integral dual-semigroup model is the native affine
-toric scheme, with its original coordinate ring, over `Spec ℂ`. -/
+toric scheme, with its original coordinate ring, over $`\operatorname{Spec} \mathbb{C}`. -/
 noncomputable def affineToricIntegralModelBaseChangeIso
     (hi : IsIntegralLattice i) (σ : PointedCone ℝ V) :
     Over.mk (pullback.snd

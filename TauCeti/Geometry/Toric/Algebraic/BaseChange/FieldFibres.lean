@@ -10,6 +10,8 @@ public import TauCeti.Geometry.Toric.Algebraic.BaseChange.Fan
 public import TauCeti.Geometry.Toric.Algebraic.Normal
 import TauCeti.AlgebraicGeometry.Morphisms.Dominant
 
+set_option doc.verso true
+
 /-!
 # Field fibres of toric schemes
 
@@ -24,7 +26,7 @@ even for singular cones.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §§1.4 and 2.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.4 and 2.1.
 -/
 
 public section

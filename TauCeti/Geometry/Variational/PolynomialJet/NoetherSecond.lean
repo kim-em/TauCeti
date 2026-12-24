@@ -9,65 +9,73 @@ public import TauCeti.Geometry.Variational.PolynomialJet.Euler
 public import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous.Derivation
 import TauCeti.Geometry.Variational.PolynomialJet.FieldDegree
 import TauCeti.RingTheory.MvPolynomial.WeightedHomogeneous
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Noether's second theorem for polynomial jets
 
-A gauge symmetry is a field variation depending linearly on an arbitrary parameter. Its
-generator is a family `G = (Gᵃ)ₐ` of jet expressions in the *joint jets*
-`PolynomialJet R ι (α ⊕ β)`: the field components `uᵃ` are labelled by `Sum.inl a` and the
-parameter components `εᵇ` by `Sum.inr b`. Each `Gᵃ = ∑_(b,J) gᵃ_(b,J)(x, j u) εᵇ_J` is linear and
-homogeneous in the parameter jets, that is, weighted homogeneous of degree `1` for the
-*parameter weight* (`PolynomialJet.parameterWeight`), which gives each parameter coordinate `εᵇ_J`
-weight `1` and every other coordinate weight `0`. The variation of a Lagrangian `L` of the fields
-alone is `pr Q (L)` for the characteristic `Q = (G, 0)`, which varies the fields by `G` and keeps
-the parameter fixed.
+A gauge symmetry is a field variation depending linearly on an arbitrary parameter. Its generator is
+a family $`G = (G^a)_a` of jet expressions in the _joint jets_
+$`\operatorname{PolynomialJet}(R, \iota, \alpha \oplus \beta)`: the field components $`u^a` are
+labelled by {forward_lean}`Sum.inl a` and the parameter components $`\varepsilon^b` by
+{forward_lean}`Sum.inr b`. Each $`G^a = \sum_{b,J} g^a_{b,J}(x, j u) \varepsilon^b_J` is linear and
+homogeneous in the parameter jets, that is, weighted homogeneous of degree $`1` for the _parameter
+weight_ ({forward (full := TauCeti.PolynomialJet.parameterWeight)}`PolynomialJet.parameterWeight`),
+which gives each parameter coordinate $`\varepsilon^b_J` weight $`1` and every other coordinate
+weight $`0`. The variation of a Lagrangian $`L` of the fields alone is $`\operatorname{pr}(Q, L)`
+for the characteristic $`Q = (G, 0)`, which varies the fields by $`G` and keeps the parameter fixed.
 
-The formal transpose of the generator (`PolynomialJet.generatorTranspose`) sends a family
-`F = (F_a)ₐ` to
+The formal transpose of the generator
+({forward (full := TauCeti.PolynomialJet.generatorTranspose)}`PolynomialJet.generatorTranspose`)
+sends a family $`F = (F_a)_a` to
 
-`Gᵗ(F)_b = ∑ₐ ∑_J (-D)_J (gᵃ_(b,J) F_a)`,
+$`G^t(F)_b = \sum_a \sum_J (-D)_J (g^a_{b,J} F_a)`,
 
-the transpose `ℓ_(Gᵃ)ᵗ` of the linearization of `Gᵃ`, taken in the parameter directions. When `F`
-does not involve the parameter, `Gᵗ(F)` is the unique parameter-free family with
-`∑ₐ F_a Gᵃ ≡ ∑_b εᵇ Gᵗ(F)_b` modulo total divergences (`PolynomialJet.eq_generatorTranspose_iff`).
+the transpose $`\mathcal{l}_{G^a}^t` of the linearization of $`G^a`, taken in the parameter
+directions. When $`F` does not involve the parameter, $`G^t(F)` is the unique parameter-free family
+with $`\sum_a F_a G^a \equiv \sum_b \varepsilon^b G^t(F)_b` modulo total divergences
+({forward (full := TauCeti.PolynomialJet.eq_generatorTranspose_iff)}`PolynomialJet.eq_generatorTranspose_iff`).
 Uniqueness replaces the fundamental lemma of the calculus of variations: the Euler operator in the
-parameter direction `b` recovers the coefficient of `εᵇ` and annihilates total divergences.
+parameter direction $`b` recovers the coefficient of $`\varepsilon^b` and annihilates total
+divergences.
 
 ## Main results
 
-* `PolynomialJet.exists_evolutionaryDeriv_eq_sum_mul_generatorTranspose_add_totalDivergence`: the
-  joint-jet identity
+* {forward (full := TauCeti.PolynomialJet.exists_evolutionaryDeriv_eq_sum_mul_generatorTranspose_add_totalDivergence)}`PolynomialJet.exists_evolutionaryDeriv_eq_sum_mul_generatorTranspose_add_totalDivergence`:
+  the joint-jet identity
 
-  `pr Q (L) = ∑_b εᵇ Gᵗ(E(L))_b + ∑ᵢ Dᵢ Bⁱ`,
+  $`\operatorname{pr}(Q, L) = \sum_b \varepsilon^b G^t(E(L))_b + \sum_i D_i B^i`,
 
-  for a single current `B` that is linear and homogeneous in the parameter jets, where
-  `E(L) = (E_a(L))ₐ` is the family of Euler expressions of `L`.
-* `PolynomialJet.forall_generatorTranspose_euler_eq_zero_iff_exists_eq_totalDivergence`:
-  **Noether's second theorem**. The Noether identity `Gᵗ(E(L)) = 0` holds exactly when the gauge
-  variation `pr Q (L)` is the total divergence of one current linear and homogeneous in the
-  parameter jets. This is equivalent to `pr Q (L)` being the total divergence of any joint jet
-  expression
-  (`PolynomialJet.forall_generatorTranspose_euler_eq_zero_iff_mem_range_totalDivergence`).
-* `PolynomialJet.evolutionaryDeriv_eq_sum_mul_generatorTranspose`: with no base directions there
-  are no currents, and `pr Q (L) = ∑_b εᵇ Gᵗ(E(L))_b`.
+  for a single current $`B` that is linear and homogeneous in the parameter jets, where
+  $`E(L) = (E_a(L))_a` is the family of Euler expressions of $`L`.
+* {forward (full := TauCeti.PolynomialJet.forall_generatorTranspose_euler_eq_zero_iff_exists_eq_totalDivergence)}`PolynomialJet.forall_generatorTranspose_euler_eq_zero_iff_exists_eq_totalDivergence`:
+  *Noether's second theorem*. The Noether identity $`G^t(E(L)) = 0` holds exactly when the gauge
+  variation $`\operatorname{pr}(Q, L)` is the total divergence of one current linear and homogeneous
+  in the parameter jets. This is equivalent to $`\operatorname{pr}(Q, L)` being the total divergence
+  of any joint jet expression
+  ({forward (full := TauCeti.PolynomialJet.forall_generatorTranspose_euler_eq_zero_iff_mem_range_totalDivergence)}`PolynomialJet.forall_generatorTranspose_euler_eq_zero_iff_mem_range_totalDivergence`).
+* {forward (full := TauCeti.PolynomialJet.evolutionaryDeriv_eq_sum_mul_generatorTranspose)}`PolynomialJet.evolutionaryDeriv_eq_sum_mul_generatorTranspose`:
+  with no base directions there are no currents, and $`pr Q (L) = \sum_b \varepsilon^b G^t(E(L))_b`.
 
-For example, in one base direction the Lagrangian `L = u₁²/2` has `E(L) = -u₂`, and the generator
-`G = ε₁` has `Gᵗ(F) = -D F`, so `Gᵗ(E(L)) = u₃`. The variation `pr Q (L) = u₁ ε₂` equals
-`u₃ ε + D(u₁ ε₁ - u₂ ε)`, and since `u₃ ≠ 0` it is not a total divergence.
+For example, in one base direction the Lagrangian $`L = u_1^2/2` has $`E(L) = -u_2`, and the
+generator $`G = \varepsilon_1` has $`G^t(F) = -D F`, so $`G^t(E(L)) = u_3`. The variation
+$`pr Q (L) = u_1 \varepsilon_2` equals $`u_3 \varepsilon + D(u_1 \varepsilon_1 - u_2 \varepsilon)`,
+and since $`u_3 \ne 0` it is not a total divergence.
 
 The field and parameter components are finite in number, as for the fibres of finite-rank field
 and parameter bundles. These are identities of polynomial jet expressions over an arbitrary
 commutative ring: no smooth sections, integrals, supports or fundamental lemma are involved, and
-the transpose is taken with respect to the coordinate density `dⁿx`.
+the transpose is taken with respect to the coordinate density $`d^nx`.
 
 ## References
 
-* E. Noether, *Invariante Variationsprobleme*, Nachr. Ges. Wiss. Göttingen (1918), 235–257,
+* E. Noether, _Invariante Variationsprobleme_, Nachr. Ges. Wiss. Göttingen (1918), 235–257,
   Theorem II.
-* P. J. Olver, *Applications of Lie Groups to Differential Equations*, 2nd ed. (1993), §5.3,
+* P. J. Olver, _Applications of Lie Groups to Differential Equations_, 2nd ed. (1993), §5.3,
   Noether's second theorem.
-* G. Barnich, F. Brandt, M. Henneaux, *Local BRST cohomology in gauge theories*, Phys. Rep. 338
+* G. Barnich, F. Brandt, M. Henneaux, _Local BRST cohomology in gauge theories_, Phys. Rep. 338
   (2000), arXiv:hep-th/0002245, §6.6, equation (6.27), for the enlarged parameter-jet formulation.
 -/
 
@@ -86,9 +94,11 @@ variable {R ι α β : Type*}
 /-! ### The parameter weight -/
 
 variable (ι α β) in
-/-- The parameter weight on the variables of the joint jets `PolynomialJet R ι (α ⊕ β)`: the
-parameter coordinates `εᵇ_J`, labelled by `Sum.inr b`, have weight `1`, while the base coordinates
-and the field coordinates `uᵃ_I`, labelled by `Sum.inl a`, have weight `0`. -/
+/-- The parameter weight on the variables of the joint jets
+$`\operatorname{PolynomialJet}(R, \iota, \alpha \oplus \beta)`: the parameter coordinates
+$`\varepsilon^b_J`, labelled by {forward_lean}`Sum.inr b`, have weight $`1`, while the base
+coordinates and the field coordinates $`u^a_I`, labelled by {forward_lean}`Sum.inl a`, have weight
+$`0`. -/
 def parameterWeight : ι ⊕ ((α ⊕ β) × (ι →₀ ℕ)) → ℕ :=
   Sum.elim 0 fun cJ ↦ Sum.elim 0 1 cJ.1
 
@@ -106,8 +116,10 @@ theorem parameterWeight_inr_inr (b : β) (J : ι →₀ ℕ) :
     parameterWeight ι α β (Sum.inr (Sum.inr b, J)) = 1 :=
   (rfl)
 
-/-- The parameter weight is the weight `Sum.elim 0 fun cJ ↦ c cJ.1` for the field-label weight
-`c = Sum.elim 0 1`, which is `0` on the field labels and `1` on the parameter labels. -/
+/-- The parameter weight is the weight
+{lean}`fun (c : α ⊕ β → ℕ) ↦ (Sum.elim 0 fun cJ ↦ c cJ.1 : ι ⊕ ((α ⊕ β) × (ι →₀ ℕ)) → ℕ)` for the
+field-label weight $`c` given by {lean}`(Sum.elim 0 1 : α ⊕ β → ℕ)`, which is $`0` on the field
+labels and $`1` on the parameter labels. -/
 theorem parameterWeight_eq_sumElim :
     parameterWeight ι α β = Sum.elim (0 : ι → ℕ) fun cJ ↦ (Sum.elim 0 1 : α ⊕ β → ℕ) cJ.1 :=
   (rfl)
@@ -116,7 +128,7 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- An expression has parameter degree `0` exactly when no parameter coordinate occurs in it. -/
+/-- An expression has parameter degree $`0` exactly when no parameter coordinate occurs in it. -/
 theorem isWeightedHomogeneous_parameterWeight_zero_iff {p : PolynomialJet R ι (α ⊕ β)} :
     p.IsWeightedHomogeneous (parameterWeight ι α β) 0 ↔
       ∀ b J, Sum.inr (Sum.inr b, J) ∉ p.vars := by
@@ -167,9 +179,9 @@ theorem isWeightedHomogeneous_parameterWeight_iteratedTotalDeriv (I : ι →₀ 
   rw [parameterWeight_eq_sumElim] at hp ⊢
   exact isWeightedHomogeneous_sumElim_iteratedTotalDeriv (Sum.elim 0 1) I hp
 
-/-- In a parameter direction `b`, the transpose `ℓ_gᵗ(F)_b` of the linearization of an expression
-`g` of parameter degree `m + 1`, applied to an expression `F` of parameter degree `k`, has
-parameter degree `m + k`. -/
+/-- In a parameter direction {lean}`b`, the transpose $`\mathcal{l}_g^t(F)_b` of the linearization
+of an expression {lean}`g` of parameter degree $`m + 1`, applied to an expression {lean}`F` of
+parameter degree {lean}`k`, has parameter degree $`m + k`. -/
 theorem isWeightedHomogeneous_parameterWeight_linearizationTranspose_inr (b : β)
     {g F : PolynomialJet R ι (α ⊕ β)} {m k : ℕ}
     (hg : g.IsWeightedHomogeneous (parameterWeight ι α β) (m + 1))
@@ -180,16 +192,17 @@ theorem isWeightedHomogeneous_parameterWeight_linearizationTranspose_inr (b : β
   exact isWeightedHomogeneous_sumElim_linearizationTranspose (Sum.elim 0 1)
     (by rwa [Sum.elim_inr, Pi.one_apply]) hF
 
-/-- **Euler's homogeneity identity for the parameter degree.** The prolonged evolutionary
-derivation of the parameter scaling characteristic `(0, ε)`, which is `∑_(b,J) εᵇ_J ∂/∂εᵇ_J`,
-multiplies an expression of parameter degree `m` by `m`. -/
+/-- *Euler's homogeneity identity for the parameter degree.* The prolonged evolutionary derivation
+of the parameter scaling characteristic $`(0, \varepsilon)`, which is
+$`\sum_{b,J} \varepsilon^b_J \partial/\partial\varepsilon^b_J`, multiplies an expression of
+parameter degree {lean}`m` by {lean}`m`. -/
 theorem evolutionaryDeriv_sumElim_zero_X_eq_nsmul {p : PolynomialJet R ι (α ⊕ β)} {m : ℕ}
     (hp : p.IsWeightedHomogeneous (parameterWeight ι α β) m) :
     evolutionaryDeriv (Sum.elim 0 fun b ↦ X (Sum.inr (Sum.inr b, 0))) p = m • p :=
   hp.derivation_eq_nsmul _ fun (v : ι ⊕ ((α ⊕ β) × (ι →₀ ℕ))) ↦ by
     rcases v with j | ⟨a | b, I⟩ <;> simp
 
-/-- An expression of parameter degree `0` does not involve the parameter, so the transpose of its
+/-- An expression of parameter degree $`0` does not involve the parameter, so the transpose of its
 linearization vanishes in every parameter direction. -/
 theorem linearizationTranspose_inr_eq_zero_of_isWeightedHomogeneous_parameterWeight_zero
     {p : PolynomialJet R ι (α ⊕ β)} (hp : p.IsWeightedHomogeneous (parameterWeight ι α β) 0)
@@ -209,8 +222,8 @@ private theorem isWeightedHomogeneous_sum_X_inr_mul [Fintype β]
   simpa using (isWeightedHomogeneous_X R (parameterWeight ι α β) (Sum.inr (Sum.inr b, 0))).mul
     (hH b)
 
-/-- The Euler operator in the parameter direction `b` extracts the coefficient of `εᵇ` from a
-combination `∑_c εᶜ H_c` with parameter-free coefficients. -/
+/-- The Euler operator in the parameter direction {lean}`b` extracts the coefficient of
+$`\varepsilon^b` from a combination $`\sum_c \varepsilon^c H_c` with parameter-free coefficients. -/
 theorem euler_inr_sum_X_inr_mul [Fintype β] {H : β → PolynomialJet R ι (α ⊕ β)}
     (hH : ∀ b, (H b).IsWeightedHomogeneous (parameterWeight ι α β) 0) (b : β) :
     euler (Sum.inr b) (∑ c, X (Sum.inr (Sum.inr c, 0)) * H c) = H b := by
@@ -219,8 +232,8 @@ theorem euler_inr_sum_X_inr_mul [Fintype β] {H : β → PolynomialJet R ι (α 
     linearizationTranspose_inr_eq_zero_of_isWeightedHomogeneous_parameterWeight_zero (hH _)]
 
 omit [Fintype ι] in
-/-- **Uniqueness of parameter coefficients.** If `∑_b εᵇ H_b` is a total divergence and the
-coefficients `H_b` do not involve the parameter, then every `H_b` vanishes. -/
+/-- *Uniqueness of parameter coefficients.* If $`\sum_b \varepsilon^b H_b` is a total divergence and
+the coefficients $`H_b` do not involve the parameter, then every $`H_b` vanishes. -/
 theorem eq_zero_of_sum_X_inr_mul_mem_range_totalDivergence [Finite ι] [Fintype β]
     {H : β → PolynomialJet R ι (α ⊕ β)}
     (hH : ∀ b, (H b).IsWeightedHomogeneous (parameterWeight ι α β) 0)
@@ -239,7 +252,7 @@ private theorem isWeightedHomogeneous_parameterWeight_euler_inl {L : PolynomialJ
   exact isWeightedHomogeneous_sumElim_euler (Sum.elim 0 1) (Sum.inl a)
     (by rwa [Sum.elim_inl, Pi.zero_apply, add_zero])
 
-/-- The prolonged evolutionary derivation along `(G, 0)`, for a generator `G` linear and
+/-- The prolonged evolutionary derivation along $`(G, 0)`, for a generator {lean}`G` linear and
 homogeneous in the parameter jets, raises the parameter degree by one. -/
 theorem isWeightedHomogeneous_parameterWeight_evolutionaryDeriv_sumElim_zero
     {G : α → PolynomialJet R ι (α ⊕ β)}
@@ -258,10 +271,11 @@ theorem isWeightedHomogeneous_parameterWeight_evolutionaryDeriv_sumElim_zero
 
 variable [Fintype α]
 
-/-- The formal transpose of a gauge generator `G = (Gᵃ)ₐ` on the joint jets, sending a family
-`F = (F_a)ₐ` to `Gᵗ(F)_b = ∑ₐ ℓ_(Gᵃ)ᵗ(F_a)_b`, where `ℓ_(Gᵃ)ᵗ` is the transpose of the linearization
-of `Gᵃ` and `b` labels a parameter direction. For `Gᵃ = ∑_(b,J) gᵃ_(b,J) εᵇ_J` it is
-`Gᵗ(F)_b = ∑ₐ ∑_J (-D)_J (gᵃ_(b,J) F_a)`. -/
+/-- The formal transpose of a gauge generator $`G = (G^a)_a` on the joint jets, sending a family
+$`F = (F_a)_a` to $`G^t(F)_b = \sum_a \ell_{G^a}^t(F_a)_b`, where $`\mathcal{l}_{G^a}^t` is the
+transpose of the linearization of $`G^a` and {lean}`b` labels a parameter direction. For
+$`G^a = \sum_{b,J} g^a_{b,J} \varepsilon^b_J` it is
+$`G^t(F)_b = \sum_a \sum_J (-D)_J (g^a_{b,J} F_a)`. -/
 def generatorTranspose (G F : α → PolynomialJet R ι (α ⊕ β)) (b : β) :
     PolynomialJet R ι (α ⊕ β) :=
   ∑ a, linearizationTranspose (G a) (Sum.inr b) (F a)
@@ -283,9 +297,9 @@ theorem isWeightedHomogeneous_generatorTranspose {G F : α → PolynomialJet R �
     (by rw [zero_add]; exact hG a) (hF a)
   rwa [zero_add, ← mem_weightedHomogeneousSubmodule] at h
 
-/-- **Green's identity for a gauge generator.** For a generator `G` linear and homogeneous in the
-parameter jets and any family `F`, there is a current `B` with
-`∑ₐ F_a Gᵃ = ∑_b εᵇ Gᵗ(F)_b + ∑ᵢ Dᵢ Bⁱ`. -/
+/-- *Green's identity for a gauge generator.* For a generator {lean}`G` linear and homogeneous in
+the parameter jets and any family {lean}`F`, there is a current $`B` with
+$`\sum_a F_a G^a = \sum_b \varepsilon^b G^t(F)_b + \sum_i D_i B^i`. -/
 theorem exists_sum_mul_eq_sum_mul_generatorTranspose_add_totalDivergence [Fintype β]
     {G : α → PolynomialJet R ι (α ⊕ β)}
     (hG : ∀ a, (G a).IsWeightedHomogeneous (parameterWeight ι α β) 1)
@@ -304,9 +318,9 @@ theorem exists_sum_mul_eq_sum_mul_generatorTranspose_add_totalDivergence [Fintyp
   simp only [hΘ, Finset.sum_add_distrib, map_sum, generatorTranspose_apply, Finset.mul_sum]
   rw [Finset.sum_comm]
 
-/-- **Characterization of the generator transpose.** For a parameter-free family `F`, the
-transpose `Gᵗ(F)` is the unique parameter-free family `H` with `∑ₐ F_a Gᵃ ≡ ∑_b εᵇ H_b` modulo
-total divergences. -/
+/-- *Characterization of the generator transpose.* For a parameter-free family {lean}`F`, the
+transpose $`G^t(F)` is the unique parameter-free family {lean}`H` with
+$`\sum_a F_a G^a \equiv \sum_b \varepsilon^b H_b` modulo total divergences. -/
 theorem eq_generatorTranspose_iff [Fintype β] {G F : α → PolynomialJet R ι (α ⊕ β)}
     (hG : ∀ a, (G a).IsWeightedHomogeneous (parameterWeight ι α β) 1)
     (hF : ∀ a, (F a).IsWeightedHomogeneous (parameterWeight ι α β) 0)
@@ -330,9 +344,10 @@ theorem eq_generatorTranspose_iff [Fintype β] {G F : α → PolynomialJet R ι 
 
 /-! ### Noether's second theorem -/
 
-/-- **The joint-jet first variation along a gauge generator, modulo total divergences.** For a
-generator `G` linear and homogeneous in the parameter jets and any joint jet expression `L`, the
-variation of `L` along `(G, 0)` agrees with `∑_b εᵇ Gᵗ(E(L))_b` up to a total divergence. -/
+/-- *The joint-jet first variation along a gauge generator, modulo total divergences.* For a
+generator {lean}`G` linear and homogeneous in the parameter jets and any joint jet expression
+{lean}`L`, the variation of {lean}`L` along $`(G, 0)` agrees with
+$`\sum_b \varepsilon^b G^t(E(L))_b` up to a total divergence. -/
 theorem evolutionaryDeriv_sub_sum_mul_generatorTranspose_mem_range_totalDivergence [Fintype β]
     {G : α → PolynomialJet R ι (α ⊕ β)}
     (hG : ∀ a, (G a).IsWeightedHomogeneous (parameterWeight ι α β) 1)
@@ -352,12 +367,12 @@ theorem evolutionaryDeriv_sub_sum_mul_generatorTranspose_mem_range_totalDivergen
   rw [map_add, h₁, Finset.sum_congr rfl fun a _ ↦ mul_comm (G a) _, h₂]
   abel
 
-/-- **The joint-jet first variation along a gauge generator.** Let `G` be linear and homogeneous
-in the parameter jets and let `L` be a Lagrangian of the fields alone. Then the variation of `L`
-along the characteristic `(G, 0)` is
-`pr Q (L) = ∑_b εᵇ Gᵗ(E(L))_b + ∑ᵢ Dᵢ Bⁱ`
-for one current `B` that is linear and homogeneous in the parameter jets, where `E(L)` is the
-family of Euler expressions `E_a(L)` of the field components. -/
+/-- *The joint-jet first variation along a gauge generator.* Let {lean}`G` be linear and homogeneous
+in the parameter jets and let {lean}`L` be a Lagrangian of the fields alone. Then the variation of
+{lean}`L` along the characteristic $`(G, 0)` is
+$`\operatorname{pr}(Q, L) = \sum_b \varepsilon^b G^t(E(L))_b + \sum_i D_i B^i` for one current $`B`
+that is linear and homogeneous in the parameter jets, where $`E(L)` is the family of Euler
+expressions $`E_a(L)` of the field components. -/
 theorem exists_evolutionaryDeriv_eq_sum_mul_generatorTranspose_add_totalDivergence [Fintype β]
     {G : α → PolynomialJet R ι (α ⊕ β)}
     (hG : ∀ a, (G a).IsWeightedHomogeneous (parameterWeight ι α β) 1)
@@ -379,10 +394,10 @@ theorem exists_evolutionaryDeriv_eq_sum_mul_generatorTranspose_add_totalDivergen
       (evolutionaryDeriv_sub_sum_mul_generatorTranspose_mem_range_totalDivergence hG L)
   exact ⟨B, hB, by rw [← hBeq, add_sub_cancel]⟩
 
-/-- **Noether's second theorem**, with an arbitrary current. Let `G` be linear and homogeneous in
-the parameter jets and let `L` be a Lagrangian of the fields alone. Then the Noether identity
-`Gᵗ(E(L)) = 0` holds exactly when the variation of `L` along `(G, 0)` is a total divergence of
-joint jet expressions. -/
+/-- *Noether's second theorem*, with an arbitrary current. Let {lean}`G` be linear and homogeneous
+in the parameter jets and let {lean}`L` be a Lagrangian of the fields alone. Then the Noether
+identity $`G^t(E(L)) = 0` holds exactly when the variation of {lean}`L` along $`(G, 0)` is a total
+divergence of joint jet expressions. -/
 theorem forall_generatorTranspose_euler_eq_zero_iff_mem_range_totalDivergence [Finite β]
     {G : α → PolynomialJet R ι (α ⊕ β)}
     (hG : ∀ a, (G a).IsWeightedHomogeneous (parameterWeight ι α β) 1)
@@ -402,10 +417,10 @@ theorem forall_generatorTranspose_euler_eq_zero_iff_mem_range_totalDivergence [F
       ⟨Θ - B, by rw [map_sub, hΘ, hB, add_sub_cancel_right]⟩
     exact congr_fun h
 
-/-- **Noether's second theorem.** Let `G` be linear and homogeneous in the parameter jets and let
-`L` be a Lagrangian of the fields alone. Then the Noether identity `Gᵗ(E(L)) = 0` holds exactly
-when the variation of `L` along `(G, 0)` is the total divergence `∑ᵢ Dᵢ Bⁱ` of one current `B`
-that is linear and homogeneous in the parameter jets. -/
+/-- *Noether's second theorem.* Let {lean}`G` be linear and homogeneous in the parameter jets and
+let {lean}`L` be a Lagrangian of the fields alone. Then the Noether identity $`G^t(E(L)) = 0` holds
+exactly when the variation of {lean}`L` along $`(G, 0)` is the total divergence $`\sum_i D_i B^i` of
+one current $`B` that is linear and homogeneous in the parameter jets. -/
 theorem forall_generatorTranspose_euler_eq_zero_iff_exists_eq_totalDivergence [Finite β]
     {G : α → PolynomialJet R ι (α ⊕ β)}
     (hG : ∀ a, (G a).IsWeightedHomogeneous (parameterWeight ι α β) 1)
@@ -424,9 +439,9 @@ theorem forall_generatorTranspose_euler_eq_zero_iff_exists_eq_totalDivergence [F
     exact (forall_generatorTranspose_euler_eq_zero_iff_mem_range_totalDivergence hG hL).2
       ⟨B, hB.symm⟩
 
-/-- **Noether's second theorem without base directions.** With no base directions there are no
-currents, and the variation of any joint jet expression `L` along `(G, 0)` is
-`pr Q (L) = ∑_b εᵇ Gᵗ(E(L))_b`. -/
+/-- *Noether's second theorem without base directions.* With no base directions there are no
+currents, and the variation of any joint jet expression {lean}`L` along $`(G, 0)` is
+$`pr Q (L) = \sum_b \varepsilon^b G^t(E(L))_b`. -/
 theorem evolutionaryDeriv_eq_sum_mul_generatorTranspose [IsEmpty ι] [Fintype β]
     {G : α → PolynomialJet R ι (α ⊕ β)}
     (hG : ∀ a, (G a).IsWeightedHomogeneous (parameterWeight ι α β) 1)

@@ -8,17 +8,19 @@ module
 public import TauCeti.Geometry.Toric.Analytic.Fan.Orbit.Basic
 public import TauCeti.Geometry.Toric.Analytic.Fan.Subfan.Basic
 
+set_option doc.verso true
+
 /-!
 # Orbits in open subfans
 
 The invariant open subset associated to a face-closed subfan contains exactly the torus orbits
 indexed by cones of that subfan. This characterizes the image of the open-subfan embedding in
 terms of the orbit--cone correspondence. In particular, the complement of the orbit closure of a
-cone `σ` is the invariant open subset of the subfan of cones not containing `σ`.
+cone $`\sigma` is the invariant open subset of the subfan of cones not containing $`\sigma`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.1 and §2.4.
+* W. Fulton, _Introduction to Toric Varieties_, §2.1 and §2.4.
 -/
 
 public section
@@ -34,8 +36,8 @@ variable {N V : Type u} [AddCommGroup N] [AddCommGroup V] [Module ℝ V]
   (S : Set (PointedCone ℝ V)) (hS : S ⊆ Phi.cones)
   (hface : ∀ ⦃sigma tau⦄, sigma ∈ S → tau.IsFaceOf sigma → tau ∈ S)
 
-/-- A point in the orbit of `sigma` lies in the invariant open subset associated to a subfan
-exactly when `sigma` is a cone of that subfan. -/
+/-- A point in the orbit of {lean}`sigma` lies in the invariant open subset associated to a subfan
+exactly when {lean}`sigma` is a cone of that subfan. -/
 theorem mem_range_subfanAnalyticMap_iff {sigma : Phi.cones}
     {x : Phi.analyticRealization hPhi} (hx : x ∈ Phi.analyticConeOrbit hPhi sigma) :
     x ∈ range (Phi.subfanAnalyticMap hPhi S hS hface) ↔ sigma.val ∈ S := by
@@ -50,8 +52,8 @@ theorem mem_range_subfanAnalyticMap_iff {sigma : Phi.cones}
       ⟨sigma.val, by simpa only [subfan_cones] using h_sigma⟩
     exact ⟨sigma', (Phi.mem_range_analyticAffineChartι_iff hPhi hx).2 le_rfl⟩
 
-/-- The invariant open subset associated to the subfan of cones not containing a cone `sigma` is
-the complement of the orbit closure of `sigma`. -/
+/-- The invariant open subset associated to the subfan of cones not containing a cone {lean}`sigma`
+is the complement of the orbit closure of {lean}`sigma`. -/
 theorem range_subfanAnalyticMap_setOf_not_le (sigma : Phi.cones) :
     range (Phi.subfanAnalyticMap hPhi _ (Phi.setOf_not_le_subset_cones sigma.val)
         (Phi.setOf_not_le_closedUnderFaces sigma.val)) =

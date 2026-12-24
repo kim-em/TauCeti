@@ -11,23 +11,27 @@ public import Mathlib.Topology.Algebra.Group.ZPow
 public import TauCeti.Algebra.Group.FreeAbelianCharacter
 public import TauCeti.Algebra.Group.FreeCommMonoidCharacter
 public import TauCeti.Geometry.Toric.Analytic.AffinePoint.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixed coordinates on the complex points of a split affine semigroup
 
-An affine semigroup that splits as a product `(ι →₀ ℕ) × (κ →₀ ℤ)` of a free commutative monoid
-and a free abelian group has a completely explicit space of complex points: a `ℂ`-algebra
-homomorphism out of its monoid algebra is the same data as a family of complex numbers indexed by
-`ι` together with a family of units of `ℂ` indexed by `κ`. The exponents of the free monoid factor
-are nonnegative, so the corresponding coordinates are unconstrained, while the free abelian factor
-contains the inverse of each of its generators and therefore forces the remaining coordinates to
-be invertible.
+An affine semigroup that splits as a product {forward_lean}`(ι →₀ ℕ) × (κ →₀ ℤ)` of a free
+commutative monoid and a free abelian group has a completely explicit space of complex points: a
+$`\mathbb{C}`-algebra homomorphism out of its monoid algebra is the same data as a family of complex
+numbers indexed by $`\iota` together with a family of units of $`\mathbb{C}` indexed by $`\kappa`.
+The exponents of the free monoid factor are nonnegative, so the corresponding coordinates are
+unconstrained, while the free abelian factor contains the inverse of each of its generators and
+therefore forces the remaining coordinates to be invertible.
 
-This is the mixed chart `ℂ ^ k × (ℂ ^ *) ^ l` of toric geometry. The dual semigroup of a smooth
-`k`-dimensional cone in a lattice of rank `k + l` splits in exactly this way, with `ι` indexing
-the rays of the cone and `κ` the remaining vectors of an integral basis extending their primitive
-generators. The coordinates indexed by `ι` may vanish: the boundary is the union of their
-coordinate hyperplanes, while the coordinates indexed by `κ` remain units.
+This is the mixed chart $`\mathbb{C}^k \times (\mathbb{C}^*)^l` of toric geometry. The dual
+semigroup of a smooth $`k`-dimensional cone in a lattice of rank $`k + l` splits in exactly this
+way, with $`\iota` indexing the rays of the cone and $`\kappa` the remaining vectors of an integral
+basis extending their primitive generators. The coordinates indexed by $`\iota` may vanish: the
+boundary is the union of their coordinate hyperplanes, while the coordinates indexed by $`\kappa`
+remain units.
 
 The identification is assembled from the universal properties of the two free factors, so it is a
 bijection of the functor-of-points carrier and mentions no generating family. The main result is
@@ -40,21 +44,21 @@ arbitrary monomial is the expected mixed monomial in the coordinates.
 
 ## Main declarations
 
-* `TauCeti.Toric.regularAffinePointEquiv`: the mixed coordinates of the complex points of a split
-  affine semigroup, with `TauCeti.Toric.regularAffinePointEquiv_fst_apply`,
-  `TauCeti.Toric.val_regularAffinePointEquiv_snd_apply` and
-  `TauCeti.Toric.regularAffinePointEquiv_symm_apply_single` computing the two directions, and
-  `TauCeti.Toric.apply_single_ne_zero_iff_regularAffinePointEquiv_fst_ne_zero` characterizing
-  monomial nonvanishing.
-* `TauCeti.Toric.continuous_regularAffinePointEquiv` and
-  `TauCeti.Toric.continuous_regularAffinePointEquiv_symm`: both directions are continuous for the
-  monomial-embedding topology of any finite generating family.
-* `TauCeti.Toric.regularAffinePointHomeomorph`: the resulting homeomorphism.
+* {forward}`TauCeti.Toric.regularAffinePointEquiv`: the mixed coordinates of the complex points of a
+  split affine semigroup, with {forward}`TauCeti.Toric.regularAffinePointEquiv_fst_apply`,
+  {forward}`TauCeti.Toric.val_regularAffinePointEquiv_snd_apply` and
+  {forward}`TauCeti.Toric.regularAffinePointEquiv_symm_apply_single` computing the two directions,
+  and {forward}`TauCeti.Toric.apply_single_ne_zero_iff_regularAffinePointEquiv_fst_ne_zero`
+  characterizing monomial nonvanishing.
+* {forward}`TauCeti.Toric.continuous_regularAffinePointEquiv` and
+  {forward}`TauCeti.Toric.continuous_regularAffinePointEquiv_symm`: both directions are continuous
+  for the monomial-embedding topology of any finite generating family.
+* {forward}`TauCeti.Toric.regularAffinePointHomeomorph`: the resulting homeomorphism.
 
 ## References
 
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §§1.2 and 3.1.
-* W. Fulton, *Introduction to Toric Varieties*, §§1.2 and 2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §§1.2 and 3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §§1.2 and 2.1.
 -/
 
 public section
@@ -65,10 +69,10 @@ namespace TauCeti.Toric
 
 variable {S : Type*} [AddCommMonoid S] {ι κ : Type*} {r : ℕ}
 
-/-- The mixed coordinates of the complex points of an affine semigroup `S` split as
-`(ι →₀ ℕ) × (κ →₀ ℤ)`: a complex point is the same data as a family of complex numbers indexed by
-`ι`, the values on the generators of the free commutative monoid factor, and a family of units
-indexed by `κ`, the values on the generators of the free abelian factor. -/
+/-- The mixed coordinates of the complex points of an affine semigroup {lean}`S` split as
+{lean}`(ι →₀ ℕ) × (κ →₀ ℤ)`: a complex point is the same data as a family of complex numbers indexed
+by {lean}`ι`, the values on the generators of the free commutative monoid factor, and a family of
+units indexed by {lean}`κ`, the values on the generators of the free abelian factor. -/
 noncomputable def regularAffinePointEquiv (e : S ≃+ ((ι →₀ ℕ) × (κ →₀ ℤ))) :
     AffineSemigroupComplexPoint S ≃ (ι → ℂ) × (κ → ℂˣ) :=
   (AffineSemigroupComplexPoint.prodEquiv e).trans <|
@@ -78,9 +82,9 @@ noncomputable def regularAffinePointEquiv (e : S ≃+ ((ι →₀ ℕ) × (κ �
       ((MonoidAlgebra.lift ℂ ℂ (Multiplicative (κ →₀ ℤ))).symm.trans
         (MonoidHom.toHomUnitsMulEquiv.trans freeAbelianCharEquiv).toEquiv)
 
-/-- The complex point attached to a family of mixed coordinates takes, on the monomial of `s : S`,
-the mixed monomial value prescribed by the exponents of `s`: a product of natural powers of the
-unconstrained coordinates times a product of integral powers of the invertible ones. -/
+/-- The complex point attached to a family of mixed coordinates takes, on the monomial of $`s : S`,
+the mixed monomial value prescribed by the exponents of {lean}`s`: a product of natural powers of
+the unconstrained coordinates times a product of integral powers of the invertible ones. -/
 @[simp]
 theorem regularAffinePointEquiv_symm_apply_single (e : S ≃+ ((ι →₀ ℕ) × (κ →₀ ℤ)))
     (z : (ι → ℂ) × (κ → ℂˣ)) (s : S) :
@@ -106,8 +110,8 @@ theorem apply_single_ne_zero_iff_regularAffinePointEquiv_fst_ne_zero
   · intro hz
     exact ⟨fun i hi ↦ pow_ne_zero _ (hz i hi), Units.ne_zero _⟩
 
-/-- The coordinate of a complex point indexed by `i : ι` is its value on the monomial of the
-`i`-th generator of the free commutative monoid factor. -/
+/-- The coordinate of a complex point indexed by $`i : \iota` is its value on the monomial of the
+{lean}`i`-th generator of the free commutative monoid factor. -/
 @[simp]
 theorem regularAffinePointEquiv_fst_apply (e : S ≃+ ((ι →₀ ℕ) × (κ →₀ ℤ)))
     (x : AffineSemigroupComplexPoint S) (i : ι) :
@@ -118,8 +122,8 @@ theorem regularAffinePointEquiv_fst_apply (e : S ≃+ ((ι →₀ ℕ) × (κ �
   rw [Equiv.symm_apply_apply] at h
   simpa using h.symm
 
-/-- The coordinate of a complex point indexed by `j : κ` is, as a complex number, its value on the
-monomial of the `j`-th generator of the free abelian factor. -/
+/-- The coordinate of a complex point indexed by $`j : \kappa` is, as a complex number, its value on
+the monomial of the {lean}`j`-th generator of the free abelian factor. -/
 @[simp]
 theorem val_regularAffinePointEquiv_snd_apply (e : S ≃+ ((ι →₀ ℕ) × (κ →₀ ℤ)))
     (x : AffineSemigroupComplexPoint S) (j : κ) :
@@ -130,8 +134,8 @@ theorem val_regularAffinePointEquiv_snd_apply (e : S ≃+ ((ι →₀ ℕ) × (�
   rw [Equiv.symm_apply_apply] at h
   simpa using h.symm
 
-/-- The inverse of the coordinate indexed by `j : κ` is the value of the point on the monomial of
-the opposite generator; this is what makes that coordinate a unit. -/
+/-- The inverse of the coordinate indexed by $`j : \kappa` is the value of the point on the monomial
+of the opposite generator; this is what makes that coordinate a unit. -/
 theorem inv_val_regularAffinePointEquiv_snd_apply (e : S ≃+ ((ι →₀ ℕ) × (κ →₀ ℤ)))
     (x : AffineSemigroupComplexPoint S) (j : κ) :
     (((regularAffinePointEquiv e x).2 j)⁻¹ : ℂ) =
@@ -162,7 +166,7 @@ theorem continuous_regularAffinePointEquiv (g : AddGeneratingFamily S r)
 
 /-- Building a complex point from mixed coordinates is continuous for the monomial-embedding
 topology of any finite generating family: the monomial-embedding topology is the coarsest one
-making evaluation at every monomial continuous, and evaluation at the monomial of `s` is a mixed
+making evaluation at every monomial continuous, and evaluation at the monomial of $`s` is a mixed
 monomial in the coordinates. -/
 theorem continuous_regularAffinePointEquiv_symm (g : AddGeneratingFamily S r)
     (e : S ≃+ ((ι →₀ ℕ) × (κ →₀ ℤ))) :
@@ -175,9 +179,9 @@ theorem continuous_regularAffinePointEquiv_symm (g : AddGeneratingFamily S r)
     (Units.continuous_val.comp
       (continuous_finsetProd _ fun j _ => ((continuous_apply j).comp continuous_snd).zpow _))
 
-/-- A splitting of an affine semigroup as `(ι →₀ ℕ) × (κ →₀ ℤ)` identifies its complex points,
+/-- A splitting of an affine semigroup as {lean}`(ι →₀ ℕ) × (κ →₀ ℤ)` identifies its complex points,
 with the monomial-embedding topology of any finite generating family, with the mixed chart
-`(ι → ℂ) × (κ → ℂˣ)`. -/
+$`(\iota \to \mathbb{C}) \times (\kappa \to \mathbb{C}^x)`. -/
 noncomputable def regularAffinePointHomeomorph (g : AddGeneratingFamily S r)
     (e : S ≃+ ((ι →₀ ℕ) × (κ →₀ ℤ))) :
     @Homeomorph (AffineSemigroupComplexPoint S) ((ι → ℂ) × (κ → ℂˣ))

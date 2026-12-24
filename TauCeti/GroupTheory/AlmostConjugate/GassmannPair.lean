@@ -7,40 +7,43 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.Quaternion
 public import TauCeti.GroupTheory.AlmostConjugate.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A Gassmann pair in `S₁₆`
+# A Gassmann pair in $`S_{16}`
 
-The groups `C₄ × C₄ = Multiplicative (ZMod 4) × Multiplicative (ZMod 4)` and
-`Q₈ × C₂ = QuaternionGroup 2 × Multiplicative (ZMod 2)` both have one element of order `1`, three
-of order `2` and twelve of order `4`. Their regular actions have the full cycle types `1^16`,
-`2^8` and `4^4`, with multiplicities `1`, `3` and `12`. (Mathlib's `Equiv.Perm.cycleType` omits
-the fixed points, so it records these as the empty multiset, `2^8` and `4^4`.) The first group is
-commutative and the second is not, so by
-`Equiv.almostConjugate_range_permutationRepresentation` and
-`Equiv.not_exists_map_conj_range_permutationRepresentation_eq` their regular images are two
-non-conjugate almost-conjugate subgroups of `Equiv.Perm (Fin 16)`.
+The groups $`C_4 \times C_4` = {lean}`Multiplicative (ZMod 4) × Multiplicative (ZMod 4)` and
+$`Q_8 \times C_2` = {lean}`QuaternionGroup 2 × Multiplicative (ZMod 2)` both have one element of
+order $`1`, three of order $`2` and twelve of order $`4`. Their regular actions have the full cycle
+types $`1^{16}`, $`2^8` and $`4^4`, with multiplicities $`1`, $`3` and $`12`. (Mathlib's
+{name}`Equiv.Perm.cycleType` omits the fixed points, so it records these as the empty multiset,
+$`2^8` and $`4^4`.) The first group is commutative and the second is not, so by
+{name}`Equiv.almostConjugate_range_permutationRepresentation` and
+{name}`Equiv.not_exists_map_conj_range_permutationRepresentation_eq` their regular images are two
+non-conjugate almost-conjugate subgroups of {lean}`Equiv.Perm (Fin 16)`.
 
 ## Main statements
 
-* `TauCeti.natCard_orderOf_zmod_four_prod_eq_quaternionGroup_prod`: `C₄ × C₄` and `Q₈ × C₂` have
-  the same number of elements of each order.
-* `TauCeti.exists_S16_gassmann_pair`: `Equiv.Perm (Fin 16)` has two almost-conjugate subgroups of
-  order `16` that are not conjugate.
+* {forward}`TauCeti.natCard_orderOf_zmod_four_prod_eq_quaternionGroup_prod`: $`C_4 \times C_4` and
+  $`Q_8 \times C_2` have the same number of elements of each order.
+* {forward}`TauCeti.exists_S16_gassmann_pair`: {lean}`Equiv.Perm (Fin 16)` has two almost-conjugate
+  subgroups of order $`16` that are not conjugate.
 
 ## References
 
-* F. Gassmann, *Bemerkungen zur vorstehenden Arbeit von Hurwitz*, Math. Z. **25** (1926), 665–675.
-* R. Perlis, *On the equation `ζ_K(s) = ζ_K'(s)`*, J. Number Theory **9** (1977), 342–360.
+* F. Gassmann, _Bemerkungen zur vorstehenden Arbeit von Hurwitz_, Math. Z. *25* (1926), 665–675.
+* R. Perlis, _On the equation $`\zeta_K(s) = \zeta_K'(s)`_, J. Number Theory *9* (1977), 342–360.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **`C₄ × C₄` and `Q₈ × C₂` have the same order statistics**: for every `n`, they have equally
-many elements of order `n`. Both have one element of order `1`, three of order `2` and twelve of
-order `4`. -/
+/-- *$`C_4 \times C_4` and $`Q_8 \times C_2` have the same order statistics*: for every {lean}`n`,
+they have equally many elements of order {lean}`n`. Both have one element of order $`1`, three of
+order $`2` and twelve of order $`4`. -/
 theorem natCard_orderOf_zmod_four_prod_eq_quaternionGroup_prod (n : ℕ) :
     Nat.card {a : Multiplicative (ZMod 4) × Multiplicative (ZMod 4) // orderOf a = n} =
       Nat.card {b : QuaternionGroup 2 × Multiplicative (ZMod 2) // orderOf b = n} := by
@@ -60,9 +63,9 @@ theorem natCard_orderOf_zmod_four_prod_eq_quaternionGroup_prod (n : ℕ) :
   congr 1
   decide
 
-/-- **A Gassmann pair in `S₁₆`.** The symmetric group on sixteen letters has two subgroups of order
-`16` that are almost conjugate but not conjugate: the regular representations of `C₄ × C₄` and of
-`Q₈ × C₂`. -/
+/-- *A Gassmann pair in $`S_{16}`.* The symmetric group on sixteen letters has two subgroups of
+order $`16` that are almost conjugate but not conjugate: the regular representations of
+$`C_4 \times C_4` and of $`Q_8 \times C_2`. -/
 theorem exists_S16_gassmann_pair :
     ∃ H K : Subgroup (Equiv.Perm (Fin 16)), Nat.card H = 16 ∧ Nat.card K = 16 ∧
       H.AlmostConjugate K ∧ ¬ ∃ σ : Equiv.Perm (Fin 16), H.map (MulAut.conj σ) = K := by

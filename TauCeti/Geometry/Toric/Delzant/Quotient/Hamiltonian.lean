@@ -9,61 +9,72 @@ public import TauCeti.Geometry.Symplectic.Hamiltonian.EquivariantMomentMap.Torus
 public import TauCeti.Geometry.Symplectic.Hamiltonian.Reduction
 public import TauCeti.Geometry.Toric.Delzant.Quotient.Symplectic
 import TauCeti.Geometry.Symplectic.Hamiltonian.Manifold.Naturality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Delzant quotient is a Hamiltonian torus manifold
 
-Let `i : N →+ V` be an integral lattice and `(u, c)` the facet presentation of a Delzant polytope
-`Δ`, with Delzant quotient `M_Δ = Z / N_Δ` (`TauCeti.Toric.DelzantQuotient i u c`), its smooth
-structure, its symplectic form `ω_Δ` (`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`) and
-its reduced moment map `μ_Δ : M_Δ → V*` (`TauCeti.Toric.DelzantQuotient.reducedMomentMap`). The
-torus `T = (ℝ / 2πℤ)^ι` acts on `M_Δ` through the residual torus `T / N_Δ`. This file shows that
-this action is a Hamiltonian torus action with moment map `β_ℝ^* μ_Δ`, where
-`β_ℝ : ℝ^ι → V`, `t ↦ Σ_j t_j i(u_j)`, is the derivative of `T → V / 2π i(N)`
-(`TauCeti.Toric.IsDelzant.hamiltonianTorusData_delzantQuotientSymplecticForm`):
+Let $`i : N \to V` (an additive group homomorphism) be an integral lattice and $`(u, c)` the facet
+presentation of a Delzant polytope $`\Delta`, with Delzant quotient $`M_{\Delta} = Z / N_{\Delta}`
+({name}`TauCeti.Toric.DelzantQuotient` applied to $`i`, $`u`, $`c`), its smooth structure, its
+symplectic form $`\omega_{\Delta}` ({name}`TauCeti.Toric.IsDelzant.delzantQuotientSymplecticForm`)
+and its reduced moment map $`\mu_{\Delta} : M_{\Delta} \to V^*`
+({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap`). The torus
+$`T = (\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acts on $`M_{\Delta}` through the residual torus
+$`T / N_{\Delta}`. This file shows that this action is a Hamiltonian torus action with moment map
+$`\beta_{\mathbb{R}}^* \mu_{\Delta}`, where $`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`,
+$`t \mapsto \Sigma_j t_j i(u_j)`, is the derivative of $`T \to V / 2\pi i(N)`
+({forward}`TauCeti.Toric.IsDelzant.hamiltonianTorusData_delzantQuotientSymplecticForm`):
 
-* **Smoothness.** The torus acts smoothly on the level `Z`, by restricting the rotations
-  `z_j ↦ exp(-i θ_j) z_j` of `ℂ^ι` (`TauCeti.Toric.IsDelzant.contMDiffVAdd_delzantLevel`), and
-  hence on `M_Δ` (`TauCeti.Toric.IsDelzant.contMDiffVAdd_delzantQuotient`), since the projection
-  `π : Z → M_Δ` is a surjective submersion intertwining the two actions.
-* **Symplectomorphisms.** Every `θ ∈ T` preserves `ω_Δ`
-  (`TauCeti.Toric.IsDelzant.mpullback_vadd_delzantQuotientSymplecticForm`). The rotation by `θ`
-  preserves the standard form `ω` of `ℂ^ι`, hence its restriction `i^* ω` to `Z`
-  (`TauCeti.Toric.IsDelzant.mpullback_vadd_mpullback_coe_delzantLevel`), and `ω_Δ` is the unique
-  form pulling back to `i^* ω` along `π`.
-* **The moment map.** Write `ξ_M` for the fundamental vector field of `ξ ∈ ℝ^ι`, the Lie algebra
-  of `T`. It is the image under `dπ` of the generator of the rotations on `Z`, which `ℂ^ι` sees as
-  the Hamiltonian vector field of `⟨μ, ξ⟩`, for the moment map
-  `⟨μ(z), ξ⟩ = Σ_j ξ_j (½ |z_j|² + c_j)` of the torus on `ℂ^ι`
-  (`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`). Since `π^* ω_Δ = i^* ω` and
-  `μ(z) = β_ℝ^* μ_Δ [z]` on `Z`
-  (`TauCeti.Toric.DelzantQuotient.delzantMomentMap_eq_comp_reducedMomentMap`), this gives
-  `ω_Δ(ξ_M, dπ w) = d⟨μ_Δ, β_ℝ ξ⟩(dπ w)` for every tangent vector `w` of `Z`
-  (`TauCeti.SmoothTwoForm.eval₂_mfderiv_eq_mvfderiv_of_mpullback_eq`), and these `dπ w`
-  exhaust the tangent spaces of `M_Δ`
-  (`TauCeti.Toric.IsDelzant.isMomentMap_delzantQuotientSymplecticForm`).
-* **Invariance.** `μ_Δ` is invariant under the torus, which acts through the residual torus
-  (`TauCeti.Toric.DelzantQuotient.reducedMomentMap_vadd'`).
+* *Smoothness.* The torus acts smoothly on the level $`Z`, by restricting the rotations
+  $`z_j \mapsto \exp(-i \theta_j) z_j` of $`\mathbb{C}^{\iota}`
+  ({name}`TauCeti.Toric.IsDelzant.contMDiffVAdd_delzantLevel`), and hence on $`M_{\Delta}`
+  ({name}`TauCeti.Toric.IsDelzant.contMDiffVAdd_delzantQuotient`), since the projection
+  $`\pi : Z \to M_{\Delta}` is a surjective submersion intertwining the two actions.
+* *Symplectomorphisms.* Every $`\theta \in T` preserves $`\omega_{\Delta}`
+  ({forward}`TauCeti.Toric.IsDelzant.mpullback_vadd_delzantQuotientSymplecticForm`). The rotation by
+  $`\theta` preserves the standard form $`\omega` of $`\mathbb{C}^{\iota}`, hence its restriction
+  $`i^* \omega` to $`Z` ({name}`TauCeti.Toric.IsDelzant.mpullback_vadd_mpullback_coe_delzantLevel`),
+  and $`\omega_{\Delta}` is the unique form pulling back to $`i^* \omega` along $`\pi`.
+* *The moment map.* Write $`\xi_M` for the fundamental vector field of
+  $`\xi \in \mathbb{R}^{\iota}`, the Lie algebra of $`T`. It is the image under $`d\pi` of the
+  generator of the rotations on $`Z`, which $`\mathbb{C}^{\iota}` sees as the Hamiltonian vector
+  field of $`\langle\mu, \xi\rangle`, for the moment map
+  $`\langle\mu(z), \xi\rangle = \Sigma_j \xi_j (\tfrac{1}{2} |z_j|^2 + c_j)` of the torus on
+  $`\mathbb{C}^{\iota}` ({name}`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`). Since
+  $`\pi^* \omega_{\Delta} = i^* \omega` and $`\mu(z) = \beta_{\mathbb{R}}^* \mu_{\Delta} [z]` on
+  $`Z` ({name}`TauCeti.Toric.DelzantQuotient.delzantMomentMap_eq_comp_reducedMomentMap`), this gives
+  $`\omega_{\Delta}(\xi_M, d\pi(w)) = d\langle\mu_{\Delta}, \beta_{\mathbb{R}} \xi\rangle(d\pi(w))`
+  for every tangent vector $`w` of $`Z`
+  ({name}`TauCeti.SmoothTwoForm.eval₂_mfderiv_eq_mvfderiv_of_mpullback_eq`), and these $`d\pi(w)`
+  exhaust the tangent spaces of $`M_{\Delta}`
+  ({forward}`TauCeti.Toric.IsDelzant.isMomentMap_delzantQuotientSymplecticForm`).
+* *Invariance.* $`\mu_{\Delta}` is invariant under the torus, which acts through the residual torus
+  ({name}`TauCeti.Toric.DelzantQuotient.reducedMomentMap_vadd'`).
 
-The torus `T` is taken in its multiplicative copy, the convention of Lie group actions. Its action
-on `M_Δ` factors through the residual torus `T / N_Δ`, which for a Delzant polytope is the torus
-`V / 2π i(N)` and acts effectively (`TauCeti.Toric.IsDelzant.faithfulVAdd_delzantQuotient`); the
-image of `μ_Δ` is `Δ` (`TauCeti.Toric.DelzantQuotient.range_reducedMomentMap`).
+The torus $`T` is taken in its multiplicative copy, the convention of Lie group actions. Its action
+on $`M_{\Delta}` factors through the residual torus $`T / N_{\Delta}`, which for a Delzant polytope
+is the torus $`V / 2\pi i(N)` and acts effectively
+({name}`TauCeti.Toric.IsDelzant.faithfulVAdd_delzantQuotient`); the image of $`\mu_{\Delta}` is
+$`\Delta` ({name}`TauCeti.Toric.DelzantQuotient.range_reducedMomentMap`).
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.mpullback_vadd_delzantQuotientSymplecticForm`: the torus preserves
-  `ω_Δ`.
-* `TauCeti.Toric.IsDelzant.isMomentMap_delzantQuotientSymplecticForm`: `β_ℝ^* μ_Δ` is a moment
-  map of its fundamental vector fields.
-* `TauCeti.Toric.IsDelzant.hamiltonianTorusData_delzantQuotientSymplecticForm`: the action of `T`
-  on `(M_Δ, ω_Δ)` is a Hamiltonian torus action with moment map `β_ℝ^* μ_Δ`.
+* {forward}`TauCeti.Toric.IsDelzant.mpullback_vadd_delzantQuotientSymplecticForm`: the torus
+  preserves $`\omega_{\Delta}`.
+* {forward}`TauCeti.Toric.IsDelzant.isMomentMap_delzantQuotientSymplecticForm`:
+  $`\beta_{\mathbb{R}}^* \mu_{\Delta}` is a moment map of its fundamental vector fields.
+* {forward}`TauCeti.Toric.IsDelzant.hamiltonianTorusData_delzantQuotientSymplecticForm`: the action
+  of $`T` on $`(M_{\Delta}, \omega_{\Delta})` is a Hamiltonian torus action with moment map
+  $`\beta_{\mathbb{R}}^* \mu_{\Delta}`.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Sections 23 and 29.
 -/
 
@@ -90,10 +101,11 @@ include hΔ hi
 
 /-! ### The torus acts by symplectomorphisms -/
 
-/-- **The torus acts on the Delzant quotient by symplectomorphisms**: every element of the torus
-preserves the symplectic form `ω_Δ` of the Delzant quotient. Since `ω_Δ` is the unique form
-pulling back along the projection `π : Z → M_Δ` to the restriction `i^* ω` of the standard form,
-this follows from the invariance of `i^* ω`, as `π` intertwines the actions. -/
+/-- *The torus acts on the Delzant quotient by symplectomorphisms*: every element of the torus
+preserves the symplectic form $`\omega_{\Delta}` of the Delzant quotient. Since $`\omega_{\Delta}`
+is the unique form pulling back along the projection $`\pi : Z \to M_{\Delta}` to the restriction
+$`i^* \omega` of the standard form, this follows from the invariance of $`i^* \omega`, as $`\pi`
+intertwines the actions. -/
 theorem mpullback_vadd_delzantQuotientSymplecticForm (θ : ι → AddCircle (2 * π)) :
     letI := hΔ.delzantQuotientChartedSpace hi
     haveI := hΔ.isManifold_delzantQuotient hi
@@ -118,13 +130,14 @@ theorem mpullback_vadd_delzantQuotientSymplecticForm (θ : ι → AddCircle (2 *
 
 /-! ### The moment map
 
-The Lie algebra of the torus is its tangent space `ℝ^ι` at the identity, so its elements are read
-as angle velocities `ξ : ι → ℝ`. -/
+The Lie algebra of the torus is its tangent space $`\mathbb{R}^{\iota}` at the identity, so its
+elements are read as angle velocities $`\xi : \iota \to \mathbb{R}`. -/
 
-/-- **The fundamental vector fields on the level are rotation generators.** For the torus acting on
-the level, the inclusion into `ℂ^ι` sends the fundamental vector field `ξ_Z(z)` of `ξ ∈ ℝ^ι` to the
-generator `weightGenerator (-ξ) z` of the rotations, which is the Hamiltonian vector field of
-`⟨μ, ξ⟩` (`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`). -/
+/-- *The fundamental vector fields on the level are rotation generators.* For the torus acting on
+the level, the inclusion into $`\mathbb{C}^{\iota}` sends the fundamental vector field $`\xi_Z(z)`
+of $`\xi \in \mathbb{R}^{\iota}` to the generator {lean}`weightGenerator (-ξ) z` of the rotations,
+which is the Hamiltonian vector field of $`\langle\mu, \xi\rangle`
+({name}`TauCeti.Toric.hamiltonianVectorField_delzantMomentMap`). -/
 theorem mvfderiv_coe_fundamentalVectorField_delzantLevel (z : delzantLevel i u c) (ξ : ι → ℝ) :
     letI := hΔ.delzantLevelChartedSpace hi
     haveI := hΔ.contMDiffVAdd_delzantLevel hi
@@ -169,8 +182,9 @@ theorem mvfderiv_coe_fundamentalVectorField_delzantLevel (z : delzantLevel i u c
     mfderiv_comp_apply_of_eq 1 hrot htoAdd toAdd_one ξ, hdtoAdd, mfderiv_torusRotation_zero]
   exact NormedSpace.fromTangentSpace_apply _ _
 
-/-- **The fundamental vector fields on the Delzant quotient** are the images under the projection
-`π : Z → M_Δ` of those on the level: `ξ_M([z]) = dπ (ξ_Z(z))`, since `π` is equivariant. -/
+/-- *The fundamental vector fields on the Delzant quotient* are the images under the projection
+$`\pi : Z \to M_{\Delta}` of those on the level: $`\xi_M([z]) = d\pi(\xi_Z(z))`, since $`\pi` is
+equivariant. -/
 theorem fundamentalVectorField_delzantQuotientMk (z : delzantLevel i u c) (ξ : ι → ℝ) :
     letI := hΔ.delzantLevelChartedSpace hi
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -193,7 +207,9 @@ theorem fundamentalVectorField_delzantQuotientMk (z : delzantLevel i u c) (ξ : 
     (fun g ↦ ?_) ξ).symm
   rw [← toAdd_vadd, ← toAdd_vadd, DelzantQuotient.vadd_mk]
 
-/-- The moment map equation `ω_Δ(ξ_M, ·) = d⟨μ_Δ, β_ℝ ξ⟩` on the Delzant quotient. -/
+/-- The moment map equation
+$`\omega_{\Delta}(\xi_M, \cdot) = d\langle\mu_{\Delta}, \beta_{\mathbb{R}} \xi\rangle` on the
+Delzant quotient. -/
 private theorem eval₂_delzantQuotientSymplecticForm_fundamentalVectorField
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j))) (ξ : ι → ℝ)
     (q : DelzantQuotient i u c) :
@@ -244,10 +260,12 @@ private theorem eval₂_delzantQuotientSymplecticForm_fundamentalVectorField
         (NormedSpace.fromTangentSpace_symm_apply _ _)).trans
           (hΔ.mvfderiv_coe_fundamentalVectorField_delzantLevel hi z ξ)) w
 
-/-- **The moment map of the torus action on the Delzant quotient.** For the action of the torus
-`(ℝ / 2πℤ)^ι` on `(M_Δ, ω_Δ)`, the reduced moment map composed with `β_ℝ : ℝ^ι → V`,
-`ξ ↦ ⟨μ_Δ, β_ℝ ξ⟩`, is a moment map of the fundamental vector fields:
-`ω_Δ(ξ_M, ·) = d⟨μ_Δ, β_ℝ ξ⟩`. -/
+/-- *The moment map of the torus action on the Delzant quotient.* For the action of the torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` on $`(M_{\Delta}, \omega_{\Delta})`, the reduced moment map
+composed with $`\beta_{\mathbb{R}} : \mathbb{R}^{\iota} \to V`,
+$`\xi \mapsto \langle\mu_{\Delta}, \beta_{\mathbb{R}} \xi\rangle`, is a moment map of the
+fundamental vector fields:
+$`\omega_{\Delta}(\xi_M, \cdot) = d\langle\mu_{\Delta}, \beta_{\mathbb{R}} \xi\rangle`. -/
 theorem isMomentMap_delzantQuotientSymplecticForm
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j))) :
     letI := hΔ.delzantQuotientChartedSpace hi
@@ -268,9 +286,11 @@ theorem isMomentMap_delzantQuotientSymplecticForm
   rw [InfinitesimalAction.fundamental_apply]
   exact hΔ.eval₂_delzantQuotientSymplecticForm_fundamentalVectorField hi hβ ξ q v
 
-/-- **The Delzant quotient is a Hamiltonian torus manifold.** The torus `(ℝ / 2πℤ)^ι` acts smoothly
-on the Delzant quotient `(M_Δ, ω_Δ)` by symplectomorphisms, and `ξ ↦ ⟨μ_Δ, β_ℝ ξ⟩` is an invariant
-moment map of the action. The action factors through the residual torus. -/
+/-- *The Delzant quotient is a Hamiltonian torus manifold.* The torus
+$`(\mathbb{R} / 2\pi\mathbb{Z})^{\iota}` acts smoothly on the Delzant quotient
+$`(M_{\Delta}, \omega_{\Delta})` by symplectomorphisms, and
+$`\xi \mapsto \langle\mu_{\Delta}, \beta_{\mathbb{R}} \xi\rangle` is an invariant moment map of the
+action. The action factors through the residual torus. -/
 theorem hamiltonianTorusData_delzantQuotientSymplecticForm
     (hβ : Function.Surjective (Fintype.linearCombination ℝ fun j ↦ i (u j))) :
     letI := hΔ.delzantQuotientChartedSpace hi

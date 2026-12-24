@@ -8,81 +8,89 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.Fan.Basic
 public import TauCeti.Geometry.Toric.Algebraic.Ray.Equiv
 import TauCeti.Data.Fin.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular toric cones and regular fans
 
-A toric cone is *regular*, or smooth, when its primitive ray generators can be completed to a
-single integral basis of the lattice. This is the combinatorial condition under which the affine
-chart of the cone is a mixed chart `ℂ ^ k × (ℂ ^ *) ^ (n - k)` rather than a singular affine toric
-variety, so it is the hypothesis carried by the downstream mixed-chart and complex-manifold
-constructions.
+A toric cone is _regular_, or smooth, when its primitive ray generators can be completed to a single
+integral basis of the lattice. This is the combinatorial condition under which the affine chart of
+the cone is a mixed chart $`\mathbb{C}^k \times (\mathbb{C}^*)^{n - k}` rather than a singular
+affine toric variety, so it is the hypothesis carried by the downstream mixed-chart and
+complex-manifold constructions.
 
-Regularity is defined here as the conjunction of `TauCeti.Toric.IsToricCone` with the existence of
-an *extending basis*: an integral basis `b` of the lattice together with an injection `r` of the
-rays of the cone into the basis indices such that `b (r ρ)` is the primitive generator of the ray
-`ρ`. The toric-cone hypothesis separately enforces lattice rationality, salience, and finite
-generation; the basis condition alone would be vacuous whenever the cone's `ToricRay` type is
-empty.
+Regularity is defined here as the conjunction of {name}`TauCeti.Toric.IsToricCone` with the
+existence of an _extending basis_: an integral basis $`b` of the lattice together with an injection
+$`r` of the rays of the cone into the basis indices such that $`b(r(\rho))` is the primitive
+generator of the ray $`\rho`. The toric-cone hypothesis separately enforces lattice rationality,
+salience, and finite generation; the basis condition alone would be vacuous whenever the cone's
+{name}`TauCeti.Toric.ToricRay` type is empty.
 
-Two extending bases of the same cone cannot differ at the ray indices, because a ray of a toric
-cone in an integral lattice has only one primitive generator. This pins the block form of the
-transition matrix between two extending bases: every ray column is a standard column supported at
-the matching ray row, so splitting the index set of each basis into its rays and a common
-complement, compatibly with the two ray indexings, the matrix is `[[1, B], [0, D]]` with `D`
-unimodular. The affine analytic charts use exactly this shape: by
-`TauCeti.Toric.mixedMonomialMap_ofTorusBlock_coneChartAmbient`, changing the extending basis keeps
-the boundary coordinates, twists them by `B`, and acts on the torus coordinates by `D`.
+Two extending bases of the same cone cannot differ at the ray indices, because a ray of a toric cone
+in an integral lattice has only one primitive generator. This pins the block form of the transition
+matrix between two extending bases: every ray column is a standard column supported at the matching
+ray row, so splitting the index set of each basis into its rays and a common complement, compatibly
+with the two ray indexings, the matrix is $`[[1, B], [0, D]]` with $`D` unimodular. The affine
+analytic charts use exactly this shape: by
+{name (scope := "TauCeti.Geometry.Toric.Analytic.Cone.Chart")}`TauCeti.Toric.mixedMonomialMap_ofTorusBlock_coneChartAmbient`,
+changing the extending basis keeps the boundary coordinates, twists them by $`B`, and acts on the
+torus coordinates by $`D`.
 
 ## Main declarations
 
-* `TauCeti.Toric.IsExtendingBasis`: an integral basis whose vectors at the ray indices are the
-  primitive ray generators.
-* `TauCeti.Toric.IsRegularCone`: a toric cone admitting an extending basis.
-* `TauCeti.Toric.isRegularCone_bot`: the zero cone, whose affine chart is the dense torus, is
-  regular.
-* `TauCeti.Toric.isRegularCone_hull_singleton` and `TauCeti.Toric.isRegularCone_rayCone`: the
-  cone spanned by a primitive lattice vector, whose affine chart is the mixed chart
-  `ℂ × (ℂ ^ *) ^ (n - 1)` with a single boundary coordinate, is regular.
-* `TauCeti.Toric.IsRegularCone.of_isFaceOf` and `TauCeti.Toric.IsRegularCone.face`: a face of a
-  regular cone is regular. Since the pairwise intersections of the cones of a fan are faces, this
-  also makes the overlaps of the affine charts of a regular fan regular.
-* `TauCeti.Toric.IsRegularCone.prod`: a product of regular cones is regular for the product lattice
-  map.
-* `TauCeti.Toric.IsRegularCone.card_toricRay_le_finrank`: a regular cone has at most as many rays
-  as the rank of the lattice, which is the count that gives the dimensions of its mixed chart.
-* `TauCeti.Toric.IsRegularCone.exists_basis_sum`: an extending basis indexed by the rays followed
-  by a finite complementary type, as required by regular affine coordinates.
-* `TauCeti.Toric.IsExtendingBasis.basis_apply_eq`,
-  `TauCeti.Toric.IsExtendingBasis.repr_basis_apply` and
-  `TauCeti.Toric.IsExtendingBasis.toMatrix_apply`: the salient ray columns of the transition matrix
-  relating two extending bases.
-* `TauCeti.Toric.isUnit_det_toMatrix_submatrix_inr`: for two bases indexed by a splitting of the
-  index set into the rays of the cone and a common complement, both extending the primitive ray
-  generators, the complementary block of the transition matrix is unimodular.
-* `TauCeti.Toric.IsExtendingBasis.isUnit_det_toMatrix_compl` and
-  `TauCeti.Toric.IsExtendingBasis.exists_isUnit_det_toMatrix_compl`: the complementary block of
-  that transition matrix is unimodular, for compatible splittings of the two index sets into the
-  rays and a common complement, and such a splitting exists.
-* `TauCeti.Toric.Fan.IsRegular`: a fan all of whose cones are regular, together with the
+* {forward}`TauCeti.Toric.IsExtendingBasis`: an integral basis whose vectors at the ray indices are
+  the primitive ray generators.
+* {forward}`TauCeti.Toric.IsRegularCone`: a toric cone admitting an extending basis.
+* {forward}`TauCeti.Toric.isRegularCone_bot`: the zero cone, whose affine chart is the dense torus,
+  is regular.
+* {forward}`TauCeti.Toric.isRegularCone_hull_singleton` and
+  {forward}`TauCeti.Toric.isRegularCone_rayCone`: the cone spanned by a primitive lattice vector,
+  whose affine chart is the mixed chart $`\mathbb{C} \times (\mathbb{C}^*)^{n - 1}` with a single
+  boundary coordinate, is regular.
+* {forward}`TauCeti.Toric.IsRegularCone.of_isFaceOf` and
+  {forward}`TauCeti.Toric.IsRegularCone.face`: a face of a regular cone is regular. Since the
+  pairwise intersections of the cones of a fan are faces, this also makes the overlaps of the affine
+  charts of a regular fan regular.
+* {forward}`TauCeti.Toric.IsRegularCone.prod`: a product of regular cones is regular for the product
+  lattice map.
+* {forward}`TauCeti.Toric.IsRegularCone.card_toricRay_le_finrank`: a regular cone has at most as
+  many rays as the rank of the lattice, which is the count that gives the dimensions of its mixed
+  chart.
+* {forward}`TauCeti.Toric.IsRegularCone.exists_basis_sum`: an extending basis indexed by the rays
+  followed by a finite complementary type, as required by regular affine coordinates.
+* {forward}`TauCeti.Toric.IsExtendingBasis.basis_apply_eq`,
+  {forward}`TauCeti.Toric.IsExtendingBasis.repr_basis_apply` and
+  {forward}`TauCeti.Toric.IsExtendingBasis.toMatrix_apply`: the salient ray columns of the
+  transition matrix relating two extending bases.
+* {forward}`TauCeti.Toric.isUnit_det_toMatrix_submatrix_inr`: for two bases indexed by a splitting
+  of the index set into the rays of the cone and a common complement, both extending the primitive
+  ray generators, the complementary block of the transition matrix is unimodular.
+* {forward}`TauCeti.Toric.IsExtendingBasis.isUnit_det_toMatrix_compl` and
+  {forward}`TauCeti.Toric.IsExtendingBasis.exists_isUnit_det_toMatrix_compl`: the complementary
+  block of that transition matrix is unimodular, for compatible splittings of the two index sets
+  into the rays and a common complement, and such a splitting exists.
+* {forward}`TauCeti.Toric.Fan.IsRegular`: a fan all of whose cones are regular, together with the
   regularity of the fan of a regular cone and of subfans.
 
 ## Implementation notes
 
-`TauCeti.Toric.IsRegularCone` extends `TauCeti.Toric.IsToricCone`, so lattice rationality,
-salience and finite generation of a regular cone are reached by dot notation through the parent
-structure rather than by forwarding lemmas.
+{forward}`TauCeti.Toric.IsRegularCone` extends {name}`TauCeti.Toric.IsToricCone`, so lattice
+rationality, salience and finite generation of a regular cone are reached by dot notation through
+the parent structure rather than by forwarding lemmas.
 
-The index type of an extending basis is `Fin n` for an unconstrained `n` rather than
-`Fin (Module.finrank ℤ N)`. The two are interchangeable, since `Module.finrank_eq_card_basis`
-identifies `n` with the rank and `TauCeti.Toric.IsRegularCone.exists_basis_finrank` produces the
-second form on demand, but the unconstrained index avoids transporting a basis along an equality
-of natural numbers every time one is built.
+The index type of an extending basis is {forward_lean}`Fin n` for an unconstrained $`n` rather than
+$`\operatorname{Fin}(\operatorname{finrank}_{\mathbb{Z}}(N))`. The two are interchangeable, since
+{name}`Module.finrank_eq_card_basis` identifies $`n` with the rank and
+{forward}`TauCeti.Toric.IsRegularCone.exists_basis_finrank` produces the second form on demand, but
+the unconstrained index avoids transporting a basis along an equality of natural numbers every time
+one is built.
 
 ## References
 
-The mathematics is §1.2 and Proposition 1.2.16 of W. Fulton, *Introduction to Toric Varieties*,
-and §§1.2 and 1.3 of D. Cox, J. Little and H. Schenck, *Toric Varieties*, where a regular cone is
+The mathematics is §1.2 and Proposition 1.2.16 of W. Fulton, _Introduction to Toric Varieties_,
+and §§1.2 and 1.3 of D. Cox, J. Little and H. Schenck, _Toric Varieties_, where a regular cone is
 called smooth.
 -/
 
@@ -96,9 +104,9 @@ variable {N N' V V' : Type*} [AddCommGroup N] [AddCommGroup N'] [AddCommGroup V]
 
 /-! ### Extending bases -/
 
-/-- An integral basis `b` of `N` *extends the primitive ray generators* of a cone `σ` along an
-injection `r` of the rays of `σ` into the basis indices when the basis vector `b (r ρ)` is the
-primitive generator of the ray `ρ`. -/
+/-- An integral basis {lean}`b` of {lean}`N` _extends the primitive ray generators_ of a cone
+{lean}`σ` along an injection {lean}`r` of the rays of {lean}`σ` into the basis indices when the
+basis vector $`b(r(\rho))` is the primitive generator of the ray $`\rho`. -/
 structure IsExtendingBasis (i : N →+ V) {σ : PointedCone ℝ V} {n : ℕ}
     (b : Module.Basis (Fin n) ℤ N) (r : ToricRay σ ↪ Fin n) : Prop where
   /-- The basis vector indexed by a ray is the primitive generator of that ray. -/
@@ -106,10 +114,10 @@ structure IsExtendingBasis (i : N →+ V) {σ : PointedCone ℝ V} {n : ℕ}
 
 /-! ### Regular cones -/
 
-/-- A toric cone is *regular*, or smooth, when some integral basis of the lattice extends its
+/-- A toric cone is _regular_, or smooth, when some integral basis of the lattice extends its
 primitive ray generators. The toric-cone hypothesis is part of the definition: it enforces
 lattice rationality, salience, and finite generation, while the basis condition alone would be
-vacuous for any cone whose `ToricRay` type is empty. -/
+vacuous for any cone whose {name}`ToricRay` type is empty. -/
 structure IsRegularCone (i : N →+ V) (σ : PointedCone ℝ V) : Prop extends IsToricCone i σ where
   /-- Some integral basis extends the primitive ray generators of the cone. -/
   exists_basis : ∃ (n : ℕ) (b : Module.Basis (Fin n) ℤ N) (r : ToricRay σ ↪ Fin n),
@@ -127,8 +135,8 @@ theorem exists_basis_finrank (h : IsRegularCone i σ) :
 
 /-- A regular cone has at most as many rays as the rank of the lattice: an extending basis indexes
 its rays injectively. This ray count is what fixes the two dimensions of the mixed chart
-`ℂ ^ k × (ℂ ^ *) ^ (n - k)`; reading it as the dimension of the cone needs the simpliciality of a
-regular cone, which is not proved here. -/
+$`\mathbb{C}^k \times (\mathbb{C}^*)^{n - k}`; reading it as the dimension of the cone needs the
+simpliciality of a regular cone, which is not proved here. -/
 theorem card_toricRay_le_finrank (h : IsRegularCone i σ) :
     Nat.card (ToricRay σ) ≤ Module.finrank ℤ N := by
   obtain ⟨b, r, -⟩ := h.exists_basis_finrank
@@ -190,8 +198,9 @@ theorem isRegularCone_bot (hi : IsIntegralLattice i) :
 
 /-- The cone spanned by a primitive lattice vector is regular: a primitive vector belongs to an
 integral basis, and the cone it spans is its own only ray. Having a single ray, this cone has
-exactly one boundary coordinate: its affine chart is `ℂ × (ℂ ^ *) ^ (n - 1)` for `n` the rank of
-the lattice, into which the chart of the zero face is the inclusion of the dense torus. -/
+exactly one boundary coordinate: its affine chart is $`\mathbb{C} \times (\mathbb{C}^*)^{n - 1}` for
+$`n` the rank of the lattice, into which the chart of the zero face is the inclusion of the dense
+torus. -/
 @[simp]
 theorem isRegularCone_hull_singleton (hi : IsIntegralLattice i) {v : N} (hv : IsPrimitive v) :
     IsRegularCone i (PointedCone.hull ℝ {i v}) := by
@@ -288,7 +297,7 @@ theorem IsRegularCone.prod {τ' : PointedCone ℝ V'} (hσ : IsRegularCone i σ)
 /-- The complementary block of the transition matrix between two bases indexed by a splitting of
 the index set into the rays of a cone and a common complement, both carrying the primitive
 generator of a ray at the index of that ray, is unimodular: the matrix has the block form
-`[[1, B], [0, D]]`, because a salient ray in an integral lattice has only one primitive generator.
+$`[[1, B], [0, D]]`, because a salient ray in an integral lattice has only one primitive generator.
 This is the unimodularity hypothesis used by the analytic change of chart. -/
 theorem isUnit_det_toMatrix_submatrix_inr {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hi : IsIntegralLattice i) (hσ : (σ : ConvexCone ℝ V).Salient)
@@ -328,10 +337,11 @@ namespace IsExtendingBasis
 variable {n n' : ℕ} {b : Module.Basis (Fin n) ℤ N} {b' : Module.Basis (Fin n') ℤ N}
   {r : ToricRay σ ↪ Fin n} {r' : ToricRay σ ↪ Fin n'}
 
-/-- An extending basis, reindexed along a splitting of its index set into the rays of the cone and
-a complement compatibly with the ray indexing, carries the primitive generator of a ray at the
-index of that ray. This is the hypothesis shape consumed by
-`TauCeti.Toric.regularDualSemigroupEquiv`. -/
+/-- An extending basis, reindexed along a splitting of its index set into the rays of the cone and a
+complement compatibly with the ray indexing, carries the primitive generator of a ray at the index
+of that ray. This is the hypothesis shape consumed by
+{name (scope := "TauCeti.Geometry.Toric.Algebraic.DualSemigroup.Regular")}`TauCeti.Toric.regularDualSemigroupEquiv`.
+-/
 theorem isPrimitiveGenerator_reindex {ι : Type*} (hb : IsExtendingBasis i b r)
     (e : ToricRay σ ⊕ ι ≃ Fin n) (he : ∀ ρ, e (Sum.inl ρ) = r ρ) (ρ : ToricRay σ) :
     IsPrimitiveGenerator i ρ (b.reindex e.symm (Sum.inl ρ)) := by
@@ -340,7 +350,7 @@ theorem isPrimitiveGenerator_reindex {ι : Type*} (hb : IsExtendingBasis i b r)
 /-- Two integral bases extending the primitive ray generators of a cone carry the same vector at
 the indices of a given salient ray: both are primitive generators of that ray, and a salient ray in
 an integral lattice has only one. Only the ray itself has to be salient; for a ray of a salient
-ambient cone this follows from `ConvexCone.Salient.anti` along the face inclusion. -/
+ambient cone this follows from {name}`ConvexCone.Salient.anti` along the face inclusion. -/
 theorem basis_apply_eq (hi : IsIntegralLattice i) (hb : IsExtendingBasis i b r)
     (hb' : IsExtendingBasis i b' r') (ρ : ToricRay σ)
     (hρ : (ρ.toPointedCone : ConvexCone ℝ V).Salient) :
@@ -356,11 +366,11 @@ theorem repr_basis_apply (hi : IsIntegralLattice i) (hb : IsExtendingBasis i b r
   rw [hb.basis_apply_eq hi hb' ρ hρ, Module.Basis.repr_self]
 
 /-- The entries of a ray column of the transition matrix between two extending bases: the column of
-the index that `b` assigns to a ray carries a single `1`, in the row that `b'` assigns to that same
-ray, and zeroes elsewhere. Splitting both index sets into ray and nonray indices, this is the
-`[[P, B], [0, C]]` shape of the matrix, with `P` the comparison of the two ray indexings. When both
-splittings are indexed by the rays themselves, `P` is the identity and `C` is unimodular, by
-`TauCeti.Toric.IsExtendingBasis.isUnit_det_toMatrix_compl`. -/
+the index that {lean}`b` assigns to a ray carries a single $`1`, in the row that {lean}`b'` assigns
+to that same ray, and zeroes elsewhere. Splitting both index sets into ray and nonray indices, this
+is the $`[[P, B], [0, C]]` shape of the matrix, with $`P` the comparison of the two ray indexings.
+When both splittings are indexed by the rays themselves, $`P` is the identity and $`C` is
+unimodular, by {forward}`TauCeti.Toric.IsExtendingBasis.isUnit_det_toMatrix_compl`. -/
 theorem toMatrix_apply (hi : IsIntegralLattice i) (hb : IsExtendingBasis i b r)
     (hb' : IsExtendingBasis i b' r') (ρ : ToricRay σ)
     (hρ : (ρ.toPointedCone : ConvexCone ℝ V).Salient)
@@ -375,10 +385,10 @@ theorem toMatrix_apply_eq_zero (hi : IsIntegralLattice i) (hb : IsExtendingBasis
     {j : Fin n'} (hj : j ≠ r' ρ) : b'.toMatrix b j (r ρ) = 0 := by
   simp [hb.toMatrix_apply hi hb' ρ hρ, hj]
 
-/-- The complementary block of the transition matrix between two extending bases is unimodular.
-For compatible splittings of both index sets into the rays of the cone and a common complement
-`ι`, the transition matrix has the block form `[[1, B], [0, D]]`, with `D` unimodular. This is
-the unimodularity hypothesis used by the analytic change of chart. -/
+/-- The complementary block of the transition matrix between two extending bases is unimodular. For
+compatible splittings of both index sets into the rays of the cone and a common complement
+{lean}`ι`, the transition matrix has the block form $`[[1, B], [0, D]]`, with $`D` unimodular. This
+is the unimodularity hypothesis used by the analytic change of chart. -/
 theorem isUnit_det_toMatrix_compl {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hi : IsIntegralLattice i) (hσ : (σ : ConvexCone ℝ V).Salient)
     (hb : IsExtendingBasis i b r) (hb' : IsExtendingBasis i b' r')
@@ -395,9 +405,9 @@ theorem isUnit_det_toMatrix_compl {ι : Type*} [Fintype ι] [DecidableEq ι]
     (hb'.isPrimitiveGenerator_reindex e' he')
 
 /-- Two extending bases of the same cone admit compatible splittings of their index sets into the
-rays of the cone and a common complement `Fin l`, in which the transition matrix has the block form
-`[[1, B], [0, D]]` with `D` unimodular. The two index sets have the same size, both being the rank
-of the lattice, so the same `l` serves for both. -/
+rays of the cone and a common complement {forward_lean}`Fin l`, in which the transition matrix has
+the block form $`[[1, B], [0, D]]` with $`D` unimodular. The two index sets have the same size, both
+being the rank of the lattice, so the same $`l` serves for both. -/
 theorem exists_isUnit_det_toMatrix_compl (hi : IsIntegralLattice i)
     (hσ : (σ : ConvexCone ℝ V).Salient)
     (hb : IsExtendingBasis i b r) (hb' : IsExtendingBasis i b' r') :
@@ -440,7 +450,7 @@ end IsRegularCone
 
 namespace Fan
 
-/-- A fan is *regular*, or smooth, when every one of its cones is regular. This is the hypothesis
+/-- A fan is _regular_, or smooth, when every one of its cones is regular. This is the hypothesis
 under which the analytic realization of the fan is a complex manifold. -/
 def IsRegular (Φ : Fan i) : Prop := ∀ ⦃σ⦄, σ ∈ Φ.cones → IsRegularCone i σ
 

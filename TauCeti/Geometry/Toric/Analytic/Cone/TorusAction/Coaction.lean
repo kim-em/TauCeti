@@ -8,6 +8,8 @@ module
 public import TauCeti.Geometry.Toric.Algebraic.TorusAction.Scheme
 public import TauCeti.Geometry.Toric.Analytic.Character.Action
 
+set_option doc.verso true
+
 /-!
 # The affine toric coaction on complex points
 
@@ -18,8 +20,8 @@ coaction and the analytic action use the same characters, without choosing a lat
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §2.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.1.
+* W. Fulton, _Introduction to Toric Varieties_, §2.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.1.
 -/
 
 public section
@@ -32,9 +34,10 @@ namespace TauCeti.Toric
 
 variable {N V : Type*} [AddCommGroup N] [AddCommGroup V] [Module ℝ V] {i : N →+ V}
 
-/-- Evaluating the affine toric coaction against the torus point `t` and the chart point `x`
-gives the existing action `t • x` on complex points. The torus point is realized in the
-zero-cone chart as `t • default`. -/
+/-- Evaluating the affine toric coaction against the torus point {lean}`t` and the chart point
+{lean}`x` gives the existing action $`t \cdot x` on complex points. The torus point is realized in
+the zero-cone chart as
+{lean}`(t • (default : AffineSemigroupComplexPoint (dualSemigroup hi (⊥ : PointedCone ℝ V))))`. -/
 @[simp]
 theorem affineCoordinateRingCoaction_eval (hi : IsIntegralLattice i)
     (σ : PointedCone ℝ V) (t : ComplexTorus N)
@@ -49,7 +52,8 @@ theorem affineCoordinateRingCoaction_eval (hi : IsIntegralLattice i)
     default_apply_single, mul_one]
 
 /-- On complex points, the affine scheme action is the character action. The two points of the
-action domain are paired by the fibre-product universal property over `Spec ℂ`.
+action domain are paired by the fibre-product universal property over
+$`\operatorname{Spec} \mathbb{C}`.
 
 The comparison is intended for explicit rewrites: applying it again to the translated torus point
 in the pairing would produce an infinite expansion. -/

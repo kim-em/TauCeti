@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Geometry.Toric.Analytic.Cone.Orbit.Basic
 
+set_option doc.verso true
+
 /-!
 # Dimension of an affine toric orbit
 
@@ -15,12 +17,13 @@ face. Thus the complex dimension of its affine orbit is the rank of the lattice 
 the number of those rays. The count is independent of the basis extending the primitive
 ray generators and of the monomial generators used to topologize the affine chart.
 
-The orbit model and its complex manifold structure are constructed in `Orbit.Basic`.
+The orbit model and its complex manifold structure are constructed in
+{module}`TauCeti.Geometry.Toric.Analytic.Cone.Orbit.Basic`.
 
 ## References
 
-* W. Fulton, *Introduction to Toric Varieties*, §3.1.
-* D. Cox, J. Little and H. Schenck, *Toric Varieties*, §3.2.
+* W. Fulton, _Introduction to Toric Varieties_, §3.1.
+* D. Cox, J. Little and H. Schenck, _Toric Varieties_, §3.2.
 -/
 
 public section

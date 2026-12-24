@@ -10,49 +10,59 @@ public import TauCeti.Geometry.Variational.PolynomialJet.FieldEvaluation
 import Mathlib.Algebra.MvPolynomial.Monad
 import TauCeti.Algebra.MvPolynomial.PDeriv
 import TauCeti.Data.Finsupp.Multiset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Differential substitutions and the Euler chain rule
 
-A *differential substitution* expresses new field components `vᵇ` as jet expressions
-`vᵇ = ψ_b(x, j u)` in old ones. On polynomial jets it is the algebra map
-`PolynomialJet.substitution ψ`, which fixes the base coordinates and sends `vᵇ_K` to the total
-derivative `D_K ψ_b`. It is evaluation along the field `ψ` (`TauCeti.PolynomialJet.fieldEval`) in
-the algebra of polynomial jets itself, so it commutes with total derivatives. Conversely, every
-algebra map that fixes the base coordinates and commutes with total derivatives is a differential
-substitution (`PolynomialJet.eq_substitution`), and differential substitutions compose
-(`PolynomialJet.substitution_comp`).
+A _differential substitution_ expresses new field components $`v^b` as jet expressions
+$`v^b = \psi_b(x, j u)` in old ones. On polynomial jets it is the algebra map
+{forward_lean (ns := TauCeti)}`PolynomialJet.substitution ψ`, which fixes the base coordinates and
+sends $`v^b_K` to the total derivative $`D_K \psi_b`. It is evaluation along the field $`\psi`
+({name}`TauCeti.PolynomialJet.fieldEval`) in the algebra of polynomial jets itself, so it commutes
+with total derivatives. Conversely, every algebra map that fixes the base coordinates and commutes
+with total derivatives is a differential substitution
+({forward (full := TauCeti.PolynomialJet.eq_substitution)}`PolynomialJet.eq_substitution`), and
+differential substitutions compose
+({forward (full := TauCeti.PolynomialJet.substitution_comp)}`PolynomialJet.substitution_comp`).
 
-The Euler chain rule is stated with the formal transpose `ℓ_gᵗ` of the linearization of a jet
-expression (`PolynomialJet.linearizationTranspose`, in `PolynomialJet.Euler`), which sends `F` to
-`ℓ_gᵗ(F)_a = ∑_J (-D)_J ((∂g/∂uᵃ_J) F)`.
+The Euler chain rule is stated with the formal transpose $`\mathcal{l}_g^t` of the linearization of
+a jet expression
+({name (full := TauCeti.PolynomialJet.linearizationTranspose)}`PolynomialJet.linearizationTranspose`,
+in {module}`TauCeti.Geometry.Variational.PolynomialJet.Euler`), which sends $`F` to
+$`\mathcal{l}_g^t(F)_a = \sum_J (-D)_J ((\partial g/\partial u^a_J) F)`.
 
 ## Main results
 
-* `PolynomialJet.eq_substitution`: the algebra maps of polynomial jets which fix the base
-  coordinates and commute with total derivatives are exactly the differential substitutions.
-* `PolynomialJet.euler_substitution`: **the Euler chain rule** for a differential substitution,
+* {forward (full := TauCeti.PolynomialJet.eq_substitution)}`PolynomialJet.eq_substitution`: the
+  algebra maps of polynomial jets which fix the base coordinates and commute with total derivatives
+  are exactly the differential substitutions.
+* {forward (full := TauCeti.PolynomialJet.euler_substitution)}`PolynomialJet.euler_substitution`:
+  *the Euler chain rule* for a differential substitution,
 
-  `E_a(L ∘ ψ) = ∑_b ℓ_(ψ_b)ᵗ(E_b(L) ∘ ψ)_a`.
+  $`E_a(L \circ \psi) = \sum_b \mathcal{l}_{\psi_b}^t(E_b(L) \circ \psi)_a`.
 
   The Euler expression of the substituted Lagrangian is the transpose of the linearization of the
-  substitution, applied to the substituted Euler expression of `L`.
-* `PolynomialJet.euler_substitution_mem_stage`: for a Lagrangian of jet order `r` and a
-  substitution of jet order `s`, this Euler expression has jet order at most `2 r + 2 s`.
+  substitution, applied to the substituted Euler expression of $`L`.
+* {forward (full := TauCeti.PolynomialJet.euler_substitution_mem_stage)}`PolynomialJet.euler_substitution_mem_stage`:
+  for a Lagrangian of jet order $`r` and a substitution of jet order $`s`, this Euler expression has
+  jet order at most $`2 r + 2 s`.
 
-For instance, for one field and the substitution `v = u + D₁ u`, the linearization is `1 + D₁`
-and its transpose is `1 - D₁`, so `E_u(L ∘ ψ) = (1 - D₁)(E_v(L) ∘ ψ)`. A pointwise substitution
-`v = u²` has the order-zero transpose `2u`.
+For instance, for one field and the substitution $`v = u + D_1 u`, the linearization is $`1 + D_1`
+and its transpose is $`1 - D_1`, so $`E_u(L \circ \psi) = (1 - D_1)(E_v(L) \circ \psi)`. A pointwise
+substitution $`v = u^2` has the order-zero transpose $`2u`.
 
 These are identities of polynomial jet expressions over an arbitrary commutative ring: no smooth
 sections, integrals or fundamental lemma are involved, and the transpose is taken with respect to
-the coordinate density `dⁿx`.
+the coordinate density $`d^nx`.
 
 ## References
 
-* P. J. Olver, *Applications of Lie Groups to Differential Equations*, 2nd ed. (1993), Chapter 5,
+* P. J. Olver, _Applications of Lie Groups to Differential Equations_, 2nd ed. (1993), Chapter 5,
   for Fréchet derivatives of differential functions and their adjoints.
-* I. M. Anderson, *The Variational Bicomplex* (1989), Chapter 2, §B.
+* I. M. Anderson, _The Variational Bicomplex_ (1989), Chapter 2, §B.
 * G. Barnich, R. Fulp, T. Lada, J. Stasheff, *The sh Lie structure of Poisson brackets in field
   theory*, arXiv:hep-th/9702176v1, §3.2, equations (25)–(26), for the transpose of a differential
   operator by integration by parts.
@@ -74,9 +84,10 @@ variable {R ι α β γ : Type*} [CommRing R] [Fintype ι]
 
 section Substitution
 
-/-- The differential substitution `vᵇ ↦ ψ_b`: the algebra map of polynomial jets which fixes the
-base coordinates and sends the field coordinate `vᵇ_K` to the total derivative `D_K ψ_b`. It is
-evaluation along the field `ψ` in the algebra of polynomial jets with its total derivatives. -/
+/-- The differential substitution $`v^b \mapsto \psi_b`: the algebra map of polynomial jets which
+fixes the base coordinates and sends the field coordinate $`v^b_K` to the total derivative
+$`D_K \psi_b`. It is evaluation along the field {lean}`ψ` in the algebra of polynomial jets with its
+total derivatives. -/
 def substitution (ψ : β → PolynomialJet R ι α) :
     PolynomialJet R ι β →ₐ[R] PolynomialJet R ι α :=
   fieldEval (fun i ↦ totalDeriv i) commute_totalDeriv (fun j ↦ X (Sum.inl j)) ψ
@@ -114,7 +125,7 @@ theorem iteratedTotalDeriv_substitution (ψ : β → PolynomialJet R ι α) (K :
     rw [iteratedTotalDeriv_add_single_one, iteratedTotalDeriv_add_single_one, ih,
       totalDeriv_substitution]
 
-/-- **Characterization of differential substitutions**: an algebra map of polynomial jets which
+/-- *Characterization of differential substitutions*: an algebra map of polynomial jets which
 fixes the base coordinates and commutes with every total derivative is the differential
 substitution of its values on the undifferentiated field coordinates. -/
 theorem eq_substitution (Φ : PolynomialJet R ι β →ₐ[R] PolynomialJet R ι α)
@@ -136,8 +147,8 @@ theorem substitution_X :
     substitution (fun a ↦ X (Sum.inr (a, 0))) = AlgHom.id R (PolynomialJet R ι α) :=
   (eq_substitution (AlgHom.id R _) (fun _ ↦ rfl) fun _ _ ↦ rfl).symm
 
-/-- Differential substitutions compose: substituting `ψ` and then `χ` is substituting the
-expressions `ψ_b` after `χ`. -/
+/-- Differential substitutions compose: substituting {lean}`ψ` and then {lean}`χ` is substituting
+the expressions $`\psi_b` after {lean}`χ`. -/
 theorem substitution_comp (χ : α → PolynomialJet R ι γ) (ψ : β → PolynomialJet R ι α) :
     (substitution χ).comp (substitution ψ) = substitution fun b ↦ substitution χ (ψ b) := by
   rw [eq_substitution ((substitution χ).comp (substitution ψ)) (by simp)
@@ -150,8 +161,8 @@ theorem substitution_substitution (χ : α → PolynomialJet R ι γ) (ψ : β �
     substitution χ (substitution ψ p) = substitution (fun b ↦ substitution χ (ψ b)) p := by
   rw [← substitution_comp, AlgHom.comp_apply]
 
-/-- Substituting expressions of jet order at most `s` into an expression of jet order at most `r`
-gives an expression of jet order at most `r + s`. -/
+/-- Substituting expressions of jet order at most {lean}`s` into an expression of jet order at most
+{lean}`r` gives an expression of jet order at most $`r + s`. -/
 theorem substitution_mem_stage {ψ : β → PolynomialJet R ι α} {s : ℕ}
     (hψ : ∀ b, ψ b ∈ stage R ι α s) {r : ℕ} {p : PolynomialJet R ι β}
     (hp : p ∈ stage R ι β r) : substitution ψ p ∈ stage R ι α (r + s) := by
@@ -171,11 +182,11 @@ end Substitution
 
 /-! ### The Euler chain rule -/
 
-/-- **The Euler chain rule** for a differential substitution `vᵇ = ψ_b(x, j u)`: the Euler
-expression of the substituted Lagrangian is the transpose of the linearization of `ψ` applied to
-the substituted Euler expression,
+/-- *The Euler chain rule* for a differential substitution $`v^b = \psi_b(x, j u)`: the Euler
+expression of the substituted Lagrangian is the transpose of the linearization of {lean}`ψ` applied
+to the substituted Euler expression,
 
-`E_a(L ∘ ψ) = ∑_b ℓ_(ψ_b)ᵗ(E_b(L) ∘ ψ)_a`. -/
+$`E_a(L \circ \psi) = \sum_b \mathcal{l}_{\psi_b}^t(E_b(L) \circ \psi)_a`. -/
 theorem euler_substitution (ψ : β → PolynomialJet R ι α) (L : PolynomialJet R ι β) (a : α) :
     euler a (substitution ψ L) =
       ∑ᶠ b, linearizationTranspose (ψ b) a (substitution ψ (euler b L)) := by
@@ -217,8 +228,8 @@ theorem euler_substitution (ψ : β → PolynomialJet R ι α) (L : PolynomialJe
   · by_contra h
     exact hbK (by simp [pderiv_eq_zero_of_notMem_vars (by simpa using h)])
 
-/-- The Euler expression of a Lagrangian of jet order at most `r`, after a differential
-substitution of jet order at most `s`, has jet order at most `2 r + 2 s`. -/
+/-- The Euler expression of a Lagrangian of jet order at most {lean}`r`, after a differential
+substitution of jet order at most {lean}`s`, has jet order at most $`2 r + 2 s`. -/
 theorem euler_substitution_mem_stage {ψ : β → PolynomialJet R ι α} {s : ℕ}
     (hψ : ∀ b, ψ b ∈ stage R ι α s) {r : ℕ} {L : PolynomialJet R ι β}
     (hL : L ∈ stage R ι β r) (a : α) :

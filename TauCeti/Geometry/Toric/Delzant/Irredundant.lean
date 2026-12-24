@@ -10,40 +10,44 @@ public import TauCeti.Geometry.Toric.Algebraic.Lattice.Basic
 public import TauCeti.Geometry.Toric.Delzant.Basic
 
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A Delzant polytope determines its presentation
 
-Let `i : N →+ V` be an integral lattice. A Delzant presentation `(u, c)` lists the inward facet
-normals `u j ∈ N` and the support constants `c j` of a Delzant polytope
-`Δ = {x ∈ V* | c j ≤ ⟨x, u j⟩ for every j}` (`TauCeti.Toric.IsDelzant`). This file proves that
-the polytope recovers the presentation: two Delzant presentations, indexed by finite types,
-describe the same polytope exactly when one is a relabelling of the other
-(`TauCeti.Toric.IsDelzant.facetPolyhedron_eq_iff`). So the facets of a Delzant polytope, their
-primitive inward normals and their support constants are well defined, independently of how the
-polytope was presented. This is what makes the Delzant construction and the moment-polytope
-invariant of a symplectic toric manifold depend only on the polytope.
+Let an additive group homomorphism $`i : N \to V` (a map preserving addition) be an integral
+lattice. A Delzant presentation $`(u, c)` lists the inward facet normals $`u j \in N` and the
+support constants $`c j` of a Delzant polytope
+$`\Delta = \{x \in V^* \mid c j \le \langle x, u j \rangle \text{ for every } j\}`
+({name}`TauCeti.Toric.IsDelzant`). This file proves that the polytope recovers the presentation: two
+Delzant presentations, indexed by finite types, describe the same polytope exactly when one is a
+relabelling of the other ({forward}`TauCeti.Toric.IsDelzant.facetPolyhedron_eq_iff`). So the facets
+of a Delzant polytope, their primitive inward normals and their support constants are well defined,
+independently of how the polytope was presented. This is what makes the Delzant construction and the
+moment-polytope invariant of a symplectic toric manifold depend only on the polytope.
 
 The proof combines two facts. An irredundant presentation of a polyhedron by nonzero functionals
 is unique up to relabelling and positive rescaling of the constraints
-(`TauCeti.polyhedron_eq_iff_exists_equiv`); the constraints of a Delzant presentation are
+({name}`TauCeti.polyhedron_eq_iff_exists_equiv`); the constraints of a Delzant presentation are
 irredundant by definition and nonzero because their normals are primitive. A positive rescaling
 of one primitive lattice vector into another is the identity
-(`TauCeti.Toric.IsIntegralLattice.eq_of_isPrimitive_of_eq_smul`), so the rescaling factors are
-all `1`.
+({name}`TauCeti.Toric.IsIntegralLattice.eq_of_isPrimitive_of_eq_smul`), so the rescaling factors are
+all $`1`.
 
 ## Main results
 
-* `TauCeti.Toric.IsDelzant.facetPolyhedron_eq_iff`: two finite Delzant presentations in an
+* {forward}`TauCeti.Toric.IsDelzant.facetPolyhedron_eq_iff`: two finite Delzant presentations in an
   integral lattice describe the same polytope exactly when they agree up to relabelling.
-* `TauCeti.Toric.eq_of_isDelzant_of_facetPolyhedron_eq`: two finite sets of pairs (inward
+* {forward}`TauCeti.Toric.eq_of_isDelzant_of_facetPolyhedron_eq`: two finite sets of pairs (inward
   normal, support constant) whose Delzant presentations cut out the same polytope are equal.
 
 ## References
 
-* T. Delzant, *Hamiltoniens périodiques et images convexes de l'application moment*,
+* T. Delzant, _Hamiltoniens périodiques et images convexes de l'application moment_,
   Bull. Soc. Math. France 116 (1988), 315–339.
-* A. Cannas da Silva, *Lectures on Symplectic Geometry*, Lecture Notes in Mathematics 1764,
+* A. Cannas da Silva, _Lectures on Symplectic Geometry_, Lecture Notes in Mathematics 1764,
   Springer, 2001, Section 28.
 -/
 
@@ -56,7 +60,7 @@ variable {ι ι' N V : Type*} [AddCommGroup N] [NormedAddCommGroup V] [NormedSpa
 
 namespace IsDelzant
 
-/-- **A Delzant polytope determines its presentation.** Two Delzant presentations in an integral
+/-- *A Delzant polytope determines its presentation.* Two Delzant presentations in an integral
 lattice, indexed by finite types, describe the same polytope exactly when they agree up to
 relabelling the facets: same inward normals and same support constants. -/
 theorem facetPolyhedron_eq_iff [Finite ι] [Finite ι'] (hi : IsIntegralLattice i)
@@ -90,7 +94,7 @@ theorem facetPolyhedron_eq_iff [Finite ι] [Finite ι'] (hi : IsIntegralLattice 
 
 end IsDelzant
 
-/-- **A Delzant polytope determines its facet set.** Two finite sets of pairs (inward normal,
+/-- *A Delzant polytope determines its facet set.* Two finite sets of pairs (inward normal,
 support constant) whose Delzant presentations cut out the same polytope are equal. -/
 theorem eq_of_isDelzant_of_facetPolyhedron_eq (hi : IsIntegralLattice i) {F F' : Set (N × ℝ)}
     (hF : F.Finite) (hF' : F'.Finite)

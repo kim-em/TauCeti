@@ -11,22 +11,25 @@ public import TauCeti.Geometry.Toric.Algebraic.Surface.RayCycle
 import Mathlib.Tactic.FinCases
 import TauCeti.Data.ZMod.FinEquiv
 import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ray cycles of Hirzebruch surfaces
 
-This file constructs the ray cycle `TauCeti.Toric.RayCycle.hirzebruch k` of the Hirzebruch
-surface `F_k`, with primitive ray generators `u_0 = (1, 0)`, `u_1 = (0, 1)`, `u_2 = (-1, -k)`,
-`u_3 = (0, -1)` indexed by `ZMod 4`, and checks its wall coefficients and intersection numbers
-for `F_0 = ℙ¹ × ℙ¹`.
+This file constructs the ray cycle {forward_lean}`TauCeti.Toric.RayCycle.hirzebruch k` of the
+Hirzebruch surface $`F_k`, with primitive ray generators $`u_0 = (1, 0)`, $`u_1 = (0, 1)`,
+$`u_2 = (-1, -k)`, $`u_3 = (0, -1)` indexed by {lean}`ZMod 4`, and checks its wall coefficients and
+intersection numbers for $`F_0 = \mathbb{P}^1 \times \mathbb{P}^1`.
 -/
 
 public section
 
 namespace TauCeti.Toric.RayCycle
 
-/-- The ray cycle of the Hirzebruch surface `F_k`, with primitive rays
-`u_0 = (1, 0)`, `u_1 = (0, 1)`, `u_2 = (-1, -k)`, `u_3 = (0, -1)`, indexed by `ZMod 4`. -/
+/-- The ray cycle of the Hirzebruch surface $`F_k`, with primitive rays
+$`u_0 = (1, 0)`, $`u_1 = (0, 1)`, $`u_2 = (-1, -k)`, $`u_3 = (0, -1)`, indexed by {lean}`ZMod 4`. -/
 def hirzebruch (k : ℤ) :
     RayCycle (Matrix.detRowAlternating : (Fin 2 → ℤ) [⋀^Fin 2]→ₗ[ℤ] ℤ) 4 (ZMod 4) where
   ray j :=
@@ -36,27 +39,27 @@ def hirzebruch (k : ℤ) :
     obtain ⟨j, rfl⟩ := (ZMod.finEquiv 4).surjective j
     fin_cases j <;> simp +decide
 
-/-- The `0`-th primitive ray of `F_k` is `(1, 0)`. -/
+/-- The $`0`-th primitive ray of $`F_k` is $`(1, 0)`. -/
 @[simp]
 theorem hirzebruch_ray_zero (k : ℤ) : hirzebruch k 0 = ![1, 0] := by
   simp +decide [hirzebruch]
 
-/-- The `1`-st primitive ray of `F_k` is `(0, 1)`. -/
+/-- The $`1`-st primitive ray of $`F_k` is $`(0, 1)`. -/
 @[simp]
 theorem hirzebruch_ray_one (k : ℤ) : hirzebruch k 1 = ![0, 1] := by
   simp +decide [hirzebruch]
 
-/-- The `2`-nd primitive ray of `F_k` is `(-1, -k)`. -/
+/-- The $`2`-nd primitive ray of $`F_k` is $`(-1, -k)`. -/
 @[simp]
 theorem hirzebruch_ray_two (k : ℤ) : hirzebruch k 2 = ![-1, -k] := by
   simp +decide [hirzebruch]
 
-/-- The `3`-rd primitive ray of `F_k` is `(0, -1)`. -/
+/-- The $`3`-rd primitive ray of $`F_k` is $`(0, -1)`. -/
 @[simp]
 theorem hirzebruch_ray_three (k : ℤ) : hirzebruch k 3 = ![0, -1] := by
   simp +decide [hirzebruch]
 
-/-- The wall coefficients of `F_k` are `(0, -k, 0, k)`. -/
+/-- The wall coefficients of $`F_k` are $`(0, -k, 0, k)`. -/
 @[simp]
 theorem hirzebruch_wallCoeff (k : ℤ) (j : ZMod 4) :
     (hirzebruch k).wallCoeff j =
@@ -65,7 +68,8 @@ theorem hirzebruch_wallCoeff (k : ℤ) (j : ZMod 4) :
   obtain ⟨j, rfl⟩ := (ZMod.finEquiv 4).surjective j
   fin_cases j <;> simp +decide [hirzebruch]
 
-/-- On `F_0 = ℙ¹ × ℙ¹`, the class `H = a D_0 + b D_1` has intersection degrees `(b, a, b, a)`. -/
+/-- On $`F_0 = \mathbb{P}^1 \times \mathbb{P}^1`, the class $`H = a D_0 + b D_1` has intersection
+degrees $`(b, a, b, a)`. -/
 theorem hirzebruch_zero_classDegree (a b : ℤ) (j : ZMod 4) :
     (hirzebruch 0).classDegree (Module.finrank_fin_fun ℤ)
         (a • (hirzebruch 0).rayDivisorClass 0 + b • (hirzebruch 0).rayDivisorClass 1) j =
@@ -75,7 +79,8 @@ theorem hirzebruch_zero_classDegree (a b : ℤ) (j : ZMod 4) :
   obtain ⟨j, rfl⟩ := (ZMod.finEquiv 4).surjective j
   fin_cases j <;> simp +decide
 
-/-- On `F_0 = ℙ¹ × ℙ¹`, the class `H = a D_0 + b D_1` has self-intersection `H · H = 2 a b`. -/
+/-- On $`F_0 = \mathbb{P}^1 \times \mathbb{P}^1`, the class $`H = a D_0 + b D_1` has
+self-intersection $`H \cdot H = 2 a b`. -/
 theorem hirzebruch_zero_classIntersectionForm_self (a b : ℤ) :
     (hirzebruch 0).classIntersectionForm (Module.finrank_fin_fun ℤ)
         (a • (hirzebruch 0).rayDivisorClass 0 + b • (hirzebruch 0).rayDivisorClass 1)

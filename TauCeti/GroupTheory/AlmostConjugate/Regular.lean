@@ -8,37 +8,40 @@ module
 public import TauCeti.GroupTheory.AlmostConjugate
 public import TauCeti.Algebra.GroupAction.PermutationRepresentation
 import TauCeti.GroupTheory.GroupAction.Orbit.CycleType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-conjugate regular representations
 
-Let `G` be a finite group of order `m`, with its left-regular action on itself. An element of
-order `d` acts on `G` with `m / d` cycles, all of length `d`
-(`MulAction.fullCycleType_toPerm_eq_replicate`). Reading the regular representation inside the
-symmetric group of an `m`-element set `α` through a numbering `e : G ≃ α`
-(`Equiv.permutationRepresentation e`), the cycle type of the image of `g` therefore depends
-only on `orderOf g`. Since two permutations are conjugate exactly when they have the same cycle
-type, two groups of order `m` with the same number of elements of each order have
-almost-conjugate regular images in `Equiv.Perm α`. If one of the groups is commutative and the
-other is not, the images are not conjugate, because conjugate subgroups are isomorphic
-(`Equiv.not_exists_map_conj_range_permutationRepresentation_eq`, in
-`TauCeti.Algebra.GroupAction.PermutationRepresentation`).
+Let $`G` be a finite group of order $`m`, with its left-regular action on itself. An element of
+order $`d` acts on $`G` with $`m / d` cycles, all of length $`d`
+({name}`MulAction.fullCycleType_toPerm_eq_replicate`). Reading the regular representation inside the
+symmetric group of an $`m`-element set $`\alpha` through a numbering $`e : G \simeq \alpha`
+({name}`Equiv.permutationRepresentation` applied to $`e`), the cycle type of the image of $`g`
+therefore depends only on $`\operatorname{orderOf}(g)`. Since two permutations are conjugate exactly
+when they have the same cycle type, two groups of order $`m` with the same number of elements of
+each order have almost-conjugate regular images in {forward_lean}`Equiv.Perm α`. If one of the
+groups is commutative and the other is not, the images are not conjugate, because conjugate
+subgroups are isomorphic ({name}`Equiv.not_exists_map_conj_range_permutationRepresentation_eq`, in
+{module}`TauCeti.Algebra.GroupAction.PermutationRepresentation`).
 
-The concrete Gassmann pair in `S₁₆` built from these results is in
-`TauCeti.GroupTheory.AlmostConjugate.GassmannPair`.
+The concrete Gassmann pair in $`S_{16}` built from these results is in
+{module -checked}`TauCeti.GroupTheory.AlmostConjugate.GassmannPair`.
 
 ## Main statements
 
-* `Equiv.natCard_cycleType_eq_and_mem_range_permutationRepresentation`: the number of
+* {forward}`Equiv.natCard_cycleType_eq_and_mem_range_permutationRepresentation`: the number of
   permutations of a given cycle type in a regular image, as a count of group elements by their
   order.
-* `Equiv.almostConjugate_range_permutationRepresentation`: groups with the same number of
+* {forward}`Equiv.almostConjugate_range_permutationRepresentation`: groups with the same number of
   elements of each order have almost-conjugate regular images.
 
 ## References
 
-* F. Gassmann, *Bemerkungen zur vorstehenden Arbeit von Hurwitz*, Math. Z. **25** (1926), 665–675.
-* R. Perlis, *On the equation `ζ_K(s) = ζ_K'(s)`*, J. Number Theory **9** (1977), 342–360.
+* F. Gassmann, _Bemerkungen zur vorstehenden Arbeit von Hurwitz_, Math. Z. *25* (1926), 665–675.
+* R. Perlis, _On the equation $`\zeta_K(s) = \zeta_K'(s)`_, J. Number Theory *9* (1977), 342–360.
 -/
 
 public section
@@ -49,10 +52,12 @@ namespace Equiv
 
 variable {G Γ α : Type*} [Group G] [Group Γ]
 
-/-- **Cycle types in a regular representation.** The regular representation of `G`, read in
-`Equiv.Perm α` through `e : G ≃ α`, contains as many permutations of cycle type `m` as `G` has
-elements `g` for which `Nat.card α / orderOf g` copies of `orderOf g`, with the parts equal to `1`
-(the fixed points) discarded, form the multiset `m`. -/
+/-- *Cycle types in a regular representation.* The regular representation of {lean}`G`, read in
+{lean}`Equiv.Perm α` through $`e : G \simeq \alpha`, contains as many permutations of cycle type
+{lean}`m` as {lean}`G` has elements $`g` for which
+$`\operatorname{Nat.card}(\alpha) / \operatorname{orderOf}(g)` copies of
+$`\operatorname{orderOf}(g)`, with the parts equal to $`1` (the fixed points) discarded, form the
+multiset {lean}`m`. -/
 theorem natCard_cycleType_eq_and_mem_range_permutationRepresentation [Fintype α] [DecidableEq α]
     (e : G ≃ α) (m : Multiset ℕ) :
     Nat.card {σ : Equiv.Perm α //
@@ -71,9 +76,9 @@ theorem natCard_cycleType_eq_and_mem_range_permutationRepresentation [Fintype α
       (·.cycleType = m)).trans <|
       Equiv.subtypeEquivRight fun _ ↦ and_comm
 
-/-- **Regular representations of groups with the same order statistics are almost conjugate.** If
-two groups have the same number of elements of each order, their regular representations, read in
-the symmetric group of a finite set through numberings `e` and `f`, are almost conjugate. -/
+/-- *Regular representations of groups with the same order statistics are almost conjugate.* If two
+groups have the same number of elements of each order, their regular representations, read in the
+symmetric group of a finite set through numberings {lean}`e` and {lean}`f`, are almost conjugate. -/
 theorem almostConjugate_range_permutationRepresentation [Finite α] (e : G ≃ α) (f : Γ ≃ α)
     (h : ∀ n : ℕ, Nat.card {g : G // orderOf g = n} = Nat.card {γ : Γ // orderOf γ = n}) :
     (permutationRepresentation (G := G) e).range.AlmostConjugate
