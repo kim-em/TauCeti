@@ -6,39 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.Presentation.Coxeter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A transcribed presentation of the Baby Monster
 
-This file records the `Y₄₃₃` presentation of the Baby Monster as a `TauCeti.GroupPresentation`,
-together with the diagram it expands, the exact source, the generator convention, the
-transcription notes, and decidable checks on the transcribed data.
+This file records the $`Y_{433}` presentation of the Baby Monster as a
+{name}`TauCeti.GroupPresentation`, together with the diagram it expands, the exact source, the
+generator convention, the transcription notes, and decidable checks on the transcribed data.
 
-The eleven involutory generators are the nodes of a `Y`-shaped Coxeter diagram: a chain of eight
+The eleven involutory generators are the nodes of a $`Y`-shaped Coxeter diagram: a chain of eight
 nodes with a further arm of three nodes attached to its fifth node,
 
-```text
+```
 t₁ -- t₂ -- t₃ -- t₄ -- t₅ -- t₆ -- t₇ -- t₈
                         |
                         t₉ -- t₁₀ -- t₁₁
 ```
 
-so that the branch node `t₅` carries three arms, of lengths four, three and three; this is what the
-name `Y₄₃₃` records. The Coxeter relations contribute `11` square relators and one relator
-`(tᵢ tⱼ) ^ m` for each of the `55` unordered pairs of distinct nodes, with `m = 3` on the ten edges
-and `m = 2` off them. Adjoining the spider relation
+so that the branch node $`t_5` carries three arms, of lengths four, three and three; this is what
+the name $`Y_{433}` records. The Coxeter relations contribute $`11` square relators and one relator
+$`(t_i t_j)^m` for each of the $`55` unordered pairs of distinct nodes, with $`m = 3` on the ten
+edges and $`m = 2` off them. Adjoining the spider relation
 
-```text
-(t₅ t₄ t₃ t₅ t₆ t₇ t₅ t₉ t₁₀) ^ 10 = 1
+$$`(t_5 t_4 t_3 t_5 t_6 t_7 t_5 t_9 t_{10})^{10} = 1`
+
+presents $`2 \times 2\cdot B`, and adjoining the two further relations
+
 ```
-
-presents `2 × 2·B`, and adjoining the two further relations
-
-```text
 (t₅ t₄ t₃ t₆ t₇ t₈ t₉) ^ 9 = 1,      (t₅ t₄ t₃ t₆ t₉ t₁₀ t₁₁) ^ 9 = 1
 ```
 
-presents the Baby Monster itself. The `69` relators are therefore `66 + 1 + 2`.
+presents the Baby Monster itself. The $`69` relators are therefore $`66 + 1 + 2`.
 
 The source presents the abstract group rather than recognizing generators inside a group
 constructed elsewhere. The presentation was conjectured in the ATLAS of Finite Groups and proved by
@@ -52,76 +53,84 @@ particular order, or that it is isomorphic to any other construction of the Baby
 ## Source-to-Lean read-through
 
 The transcription was compared with Breuer--Magaard--Wilson, Section 3.1, in arXiv:1902.07758v2.
-The source numbers eleven involutions `t₁` through `t₁₁` and lists the exponent-three pairs
+The source numbers eleven involutions $`t_1` through $`t_{11}` and lists the exponent-three pairs
 
-```text
+```
 (1,2), (2,3), (3,4), (4,5), (5,6), (6,7), (7,8), (5,9), (9,10), (10,11).
 ```
 
-After the source's one-based numbering is shifted to `Fin 11`, these are exactly the ten
-undirected pairs in `edges_eq`. The source assigns exponent two to every other pair `i < j`, which
-is exactly the complement selected by `coxeterMatrix_apply`; the diagonal entries supply the
-eleven square relations. Thus the Coxeter list contains the source's `11 + 10 + 45 = 66`
-relations, with none dropped or duplicated.
+After the source's one-based numbering is shifted to {lean}`Fin 11`, these are exactly the ten
+undirected pairs in {forward (full := TauCeti.Sporadic.BabyMonster.edges_eq)}`edges_eq`. The source
+assigns exponent two to every other pair $`i < j`, which is exactly the complement selected by
+{forward (full := TauCeti.Sporadic.BabyMonster.coxeterMatrix_apply)}`coxeterMatrix_apply`; the
+diagonal entries supply the eleven square relations. Thus the Coxeter list contains the source's
+$`11 + 10 + 45 = 66` relations, with none dropped or duplicated.
 
 The source next displays the spider word
 
-```text
-(t₅ t₄ t₃ t₅ t₆ t₇ t₅ t₉ t₁₀)^10
-```
+$$`(t_5 t_4 t_3 t_5 t_6 t_7 t_5 t_9 t_{10})^{10}`
 
 and the two words
 
-```text
+```
 (t₅ t₄ t₃ t₆ t₇ t₈ t₉)^9,  (t₅ t₄ t₃ t₆ t₉ t₁₀ t₁₁)^9.
 ```
 
-Their letters, order, and exponents agree exactly with `spiderRelator_def`,
-`extraRelatorOne_def`, and `extraRelatorTwo_def`. The source states that the Coxeter relations plus
-the spider relation present `2 × 2·B`, and that adjoining the last two relations presents `B`.
-`adjoinedRelators_def` lists precisely those three words in that order, and `relatorList_def`
-appends them to the Coxeter relators, giving the checked total `66 + 3 = 69`.
+Their letters, order, and exponents agree exactly with
+{forward (full := TauCeti.Sporadic.BabyMonster.spiderRelator_def)}`spiderRelator_def`,
+{forward (full := TauCeti.Sporadic.BabyMonster.extraRelatorOne_def)}`extraRelatorOne_def`, and
+{forward (full := TauCeti.Sporadic.BabyMonster.extraRelatorTwo_def)}`extraRelatorTwo_def`. The
+source states that the Coxeter relations plus the spider relation present $`2 \times 2\cdot B`, and
+that adjoining the last two relations presents $`B`.
+{forward (full := TauCeti.Sporadic.BabyMonster.adjoinedRelators_def)}`adjoinedRelators_def` lists
+precisely those three words in that order, and
+{forward (full := TauCeti.Sporadic.BabyMonster.relatorList_def)}`relatorList_def` appends them to
+the Coxeter relators, giving the checked total $`66 + 3 = 69`.
 
 ## Main definitions
 
-* `TauCeti.Sporadic.BabyMonster.arms` and `TauCeti.Sporadic.BabyMonster.edges`: the three arms of
-  the `Y₄₃₃` diagram and the edges they contribute.
-* `TauCeti.Sporadic.BabyMonster.coxeterMatrix`: the Coxeter matrix of the numbered diagram.
-* `TauCeti.Sporadic.BabyMonster.spiderRelator`: the spider relation of the source.
-* `TauCeti.Sporadic.BabyMonster.extraRelatorOne` and
-  `TauCeti.Sporadic.BabyMonster.extraRelatorTwo`: the two further relations the source adjoins to
-  pass from `2 × 2·B` to `B`.
-* `TauCeti.Sporadic.BabyMonster.presentation`: the transcribed row.
+* {forward}`TauCeti.Sporadic.BabyMonster.arms` and {forward}`TauCeti.Sporadic.BabyMonster.edges`:
+  the three arms of the $`Y_{433}` diagram and the edges they contribute.
+* {forward}`TauCeti.Sporadic.BabyMonster.coxeterMatrix`: the Coxeter matrix of the numbered diagram.
+* {forward}`TauCeti.Sporadic.BabyMonster.spiderRelator`: the spider relation of the source.
+* {forward}`TauCeti.Sporadic.BabyMonster.extraRelatorOne` and
+  {forward}`TauCeti.Sporadic.BabyMonster.extraRelatorTwo`: the two further relations the source
+  adjoins to pass from $`2 \times 2\cdot B` to $`B`.
+* {forward}`TauCeti.Sporadic.BabyMonster.presentation`: the transcribed row.
 
 ## Main results
 
-* `TauCeti.Sporadic.BabyMonster.map_length_neighbors`: the degree sequence of the transcribed
-  diagram, a check consistent with the published `Y`-shape; `edges_eq` and `map_length_arms` pin
-  the shape itself.
-* `TauCeti.Sporadic.BabyMonster.length_relatorList` and
-  `TauCeti.Sporadic.BabyMonster.matchesMetadata_presentation`: the transcription count checks.
-* `TauCeti.Sporadic.BabyMonster.presentation_totalLength`: the compiled relator words contain `478`
-  letters, of which `262` come from the Coxeter relators, by
-  `TauCeti.Sporadic.BabyMonster.sum_map_length_coxeterRelators`, and the rest from the three
-  adjoined relators. The source records no presentation length, so this is transcribed data stated
-  for comparison with the source rather than a check against a published figure.
-* `TauCeti.Sporadic.BabyMonster.presentation_relatorsCyclicallyReduced`: every compiled word is
-  cyclically reduced, which is what makes that letter count comparable with a published
+* {forward}`TauCeti.Sporadic.BabyMonster.map_length_neighbors`: the degree sequence of the
+  transcribed diagram, a check consistent with the published $`Y`-shape;
+  {forward (full := TauCeti.Sporadic.BabyMonster.edges_eq)}`edges_eq` and
+  {forward (full := TauCeti.Sporadic.BabyMonster.map_length_arms)}`map_length_arms` pin the shape
+  itself.
+* {forward}`TauCeti.Sporadic.BabyMonster.length_relatorList` and
+  {forward}`TauCeti.Sporadic.BabyMonster.matchesMetadata_presentation`: the transcription count
+  checks.
+* {forward}`TauCeti.Sporadic.BabyMonster.presentation_totalLength`: the compiled relator words
+  contain $`478` letters, of which $`262` come from the Coxeter relators, by
+  {forward}`TauCeti.Sporadic.BabyMonster.sum_map_length_coxeterRelators`, and the rest from the
+  three adjoined relators. The source records no presentation length, so this is transcribed data
+  stated for comparison with the source rather than a check against a published figure.
+* {forward}`TauCeti.Sporadic.BabyMonster.presentation_relatorsCyclicallyReduced`: every compiled
+  word is cyclically reduced, which is what makes that letter count comparable with a published
   presentation length at all.
-* `TauCeti.Sporadic.BabyMonster.mulEquivPresentedGroupCoxeterAppend`: the row presents the Coxeter
-  group of the diagram cut down by the three adjoined relations, which is the shape of the source's
-  statement.
+* {forward}`TauCeti.Sporadic.BabyMonster.mulEquivPresentedGroupCoxeterAppend`: the row presents the
+  Coxeter group of the diagram cut down by the three adjoined relations, which is the shape of the
+  source's statement.
 
 ## References
 
-* T. Breuer, K. Magaard, and R. A. Wilson, *Verification of the ordinary character table of the
-  Baby Monster*, Journal of Algebra **561** (2020), 111--130,
-  <https://doi.org/10.1016/j.jalgebra.2019.06.047>, also <https://arxiv.org/abs/1902.07758>.
-  Section 3.1 states the `Y₄₃₃` presentation used here.
-* A. A. Ivanov, *Presenting the Baby Monster*, Journal of Algebra **163** (1994), 88--108,
-  <https://doi.org/10.1006/jabr.1994.1005>, which proves that the diagram with the spider relation
-  presents `2 × 2·B`. This is the work Breuer--Magaard--Wilson cite for the proof.
-* R. L. Griess, Jr., *The Schur multipliers of the known finite simple groups, III*, in Proceedings
+* T. Breuer, K. Magaard, and R. A. Wilson, *Verification of the ordinary character table of the Baby
+  Monster*, Journal of Algebra *561* (2020), 111--130,
+  {url}`https://doi.org/10.1016/j.jalgebra.2019.06.047`, also
+  {url}`https://arxiv.org/abs/1902.07758`. Section 3.1 states the $`Y_{433}` presentation used here.
+* A. A. Ivanov, _Presenting the Baby Monster_, Journal of Algebra *163* (1994), 88--108,
+  {url}`https://doi.org/10.1006/jabr.1994.1005`, which proves that the diagram with the spider
+  relation presents $`2 \times 2\cdot B`. This is the work Breuer--Magaard--Wilson cite for the
+  proof.
+* R. L. Griess, Jr., _The Schur multipliers of the known finite simple groups, III_, in Proceedings
   of the Rutgers Group Theory Year, 1983--1984, Cambridge University Press, 1985, 69--80, which is
   the work Breuer--Magaard--Wilson cite for the Schur multiplier of the Monster.
 * J. H. Conway, R. T. Curtis, S. P. Norton, R. A. Parker, and R. A. Wilson, *Atlas of Finite
@@ -132,25 +141,25 @@ public section
 
 namespace TauCeti.Sporadic.BabyMonster
 
-/-! ### The numbered `Y₄₃₃` diagram
+/-! ### The numbered $`Y_{433}` diagram
 
-The source numbers its involutions `t₁` to `t₁₁`; the relator index `Fin 11` follows that
-numbering with the customary offset, so `tᵢ` is index `i - 1`. -/
+The source numbers its involutions $`t_1` to $`t_{11}`; the relator index {lean}`Fin 11` follows
+that numbering with the customary offset, so $`t_i` is index $`i - 1`. -/
 
-/-- The branch node of the diagram, the source's `t₅`. -/
+/-- The branch node of the diagram, the source's $`t_5`. -/
 def branchNode : Fin 11 := 4
 
-/-- The branch node is index four, corresponding to the source's `t₅`. -/
+/-- The branch node is index four, corresponding to the source's $`t_5`. -/
 theorem branchNode_def : branchNode = 4 := (rfl)
 
-/-- The three arms of the diagram, each listed outwards from the branch node: `t₄ t₃ t₂ t₁`, then
-`t₆ t₇ t₈`, then `t₉ t₁₀ t₁₁`. -/
+/-- The three arms of the diagram, each listed outwards from the branch node: $`t_4 t_3 t_2 t_1`,
+then $`t_6 t_7 t_8`, then $`t_9 t_{10} t_{11}`. -/
 def arms : List (List (Fin 11)) := [[3, 2, 1, 0], [5, 6, 7], [8, 9, 10]]
 
 /-- The three arms, spelled out in the numbered alphabet. -/
 theorem arms_def : arms = [[3, 2, 1, 0], [5, 6, 7], [8, 9, 10]] := (rfl)
 
-/-- **The three arms have lengths four, three and three**, which is what the name `Y₄₃₃`
+/-- *The three arms have lengths four, three and three*, which is what the name $`Y_{433}`
 records. -/
 theorem map_length_arms : arms.map List.length = [4, 3, 3] := by decide
 
@@ -158,7 +167,7 @@ theorem map_length_arms : arms.map List.length = [4, 3, 3] := by decide
 theorem nodup_branchNode_cons_flatten_arms : (branchNode :: arms.flatten).Nodup := by decide
 
 /-- The branch node and the arms use every node, so with
-`TauCeti.Sporadic.BabyMonster.nodup_branchNode_cons_flatten_arms` each generator of the
+{name}`TauCeti.Sporadic.BabyMonster.nodup_branchNode_cons_flatten_arms` each generator of the
 presentation occupies exactly one position of the diagram. -/
 theorem mem_branchNode_cons_flatten_arms (i : Fin 11) : i ∈ branchNode :: arms.flatten := by
   revert i; decide
@@ -170,8 +179,8 @@ def edges : List (Fin 11 × Fin 11) := arms.flatMap fun arm => (branchNode :: ar
 
 /-- The ten edges of the numbered diagram, written out.
 
-Read with the offset `tᵢ ↦ i - 1`, these are the source's ten adjacent pairs
-`(1,2), (2,3), (3,4), (4,5), (5,6), (6,7), (7,8), (5,9), (9,10), (10,11)`. The first arm's four
+Read with the offset $`t_i \mapsto i - 1`, these are the source's ten adjacent pairs
+$`(1,2), (2,3), (3,4), (4,5), (5,6), (6,7), (7,8), (5,9), (9,10), (10,11)`. The first arm's four
 edges appear in reverse order and reverse orientation because that arm is listed outwards from the
 branch node. -/
 @[simp]
@@ -182,8 +191,8 @@ theorem edges_eq :
 /-- The diagram has ten edges. -/
 theorem length_edges : edges.length = 10 := by decide
 
-/-- The Coxeter matrix of the numbered `Y₄₃₃` diagram, the simply laced matrix of its edge list: a
-node with itself has entry one, an edge has entry three, and every other pair of nodes has entry
+/-- The Coxeter matrix of the numbered $`Y_{433}` diagram, the simply laced matrix of its edge list:
+a node with itself has entry one, an edge has entry three, and every other pair of nodes has entry
 two. -/
 def coxeterMatrix : CoxeterMatrix (Fin 11) := coxeterMatrixOfEdges edges
 
@@ -199,7 +208,7 @@ from. -/
 def neighbors (i : Fin 11) : List (Fin 11) :=
   (List.finRange 11).filter fun j => coxeterMatrix i j = 3
 
-/-- Membership in `neighbors i` is characterized by the corresponding Coxeter-matrix entry. -/
+/-- Membership in {lean}`neighbors i` is characterized by the corresponding Coxeter-matrix entry. -/
 @[simp]
 theorem mem_neighbors_iff (i j : Fin 11) : j ∈ neighbors i ↔ coxeterMatrix i j = 3 := by
   simp [neighbors]
@@ -207,12 +216,12 @@ theorem mem_neighbors_iff (i j : Fin 11) : j ∈ neighbors i ↔ coxeterMatrix i
 /-- The branch node is joined to the first node of each of the three arms. -/
 theorem neighbors_branchNode : neighbors branchNode = [3, 5, 8] := by decide
 
-/-- **The degree sequence of the transcribed diagram.** Node `t₅`, that is index `4`, has three
-neighbors; the three arm ends `t₁`, `t₈` and `t₁₁`, that is indices `0`, `7` and `10`, have one
-each; and the remaining seven nodes have two each. Thus the matrix that the relators are built from
-has a degree sequence consistent with the `Y`-shape. The shape itself is pinned by `edges_eq`
-together with `map_length_arms` and `nodup_branchNode_cons_flatten_arms`, from which the edges are
-built. -/
+/-- *The degree sequence of the transcribed diagram.* Node $`t_5`, that is index $`4`, has three
+neighbors; the three arm ends $`t_1`, $`t_8` and $`t_{11}`, that is indices $`0`, $`7` and $`10`,
+have one each; and the remaining seven nodes have two each. Thus the matrix that the relators are
+built from has a degree sequence consistent with the $`Y`-shape. The shape itself is pinned by
+{name}`edges_eq` together with {name}`map_length_arms` and
+{name}`nodup_branchNode_cons_flatten_arms`, from which the edges are built. -/
 theorem map_length_neighbors :
     (List.finRange 11).map (fun i => (neighbors i).length) =
       [1, 2, 2, 2, 3, 2, 2, 1, 2, 2, 1] := by
@@ -233,8 +242,8 @@ private abbrev t9 : Relator (Fin 11) := .gen 8
 private abbrev t10 : Relator (Fin 11) := .gen 9
 private abbrev t11 : Relator (Fin 11) := .gen 10
 
-/-- The spider relator `(t₅ t₄ t₃ t₅ t₆ t₇ t₅ t₉ t₁₀) ^ 10` of the source. Adjoining it to the
-Coxeter relations of the diagram gives a presentation of `2 × 2·B`. -/
+/-- The spider relator $`(t_5 t_4 t_3 t_5 t_6 t_7 t_5 t_9 t_{10})^{10}` of the source. Adjoining it
+to the Coxeter relations of the diagram gives a presentation of $`2 \times 2\cdot B`. -/
 def spiderRelator : Relator (Fin 11) :=
   .pow (t5 ⬝ t4 ⬝ t3 ⬝ t5 ⬝ t6 ⬝ t7 ⬝ t5 ⬝ t9 ⬝ t10) 10
 
@@ -244,8 +253,8 @@ theorem spiderRelator_def :
       .pow (.gen 4 ⬝ .gen 3 ⬝ .gen 2 ⬝ .gen 4 ⬝ .gen 5 ⬝ .gen 6 ⬝ .gen 4 ⬝ .gen 8 ⬝ .gen 9) 10 := by
   rw [spiderRelator]
 
-/-- The first of the two relators `(t₅ t₄ t₃ t₆ t₇ t₈ t₉) ^ 9` that the source adjoins to the
-spider relation to pass from `2 × 2·B` to `B`. -/
+/-- The first of the two relators $`(t_5 t_4 t_3 t_6 t_7 t_8 t_9)^9` that the source adjoins to the
+spider relation to pass from $`2 \times 2\cdot B` to $`B`. -/
 def extraRelatorOne : Relator (Fin 11) := .pow (t5 ⬝ t4 ⬝ t3 ⬝ t6 ⬝ t7 ⬝ t8 ⬝ t9) 9
 
 /-- The first adjoined relator spelled out in the numbered alphabet. -/
@@ -254,8 +263,8 @@ theorem extraRelatorOne_def :
       .pow (.gen 4 ⬝ .gen 3 ⬝ .gen 2 ⬝ .gen 5 ⬝ .gen 6 ⬝ .gen 7 ⬝ .gen 8) 9 := by
   rw [extraRelatorOne]
 
-/-- The second of the two relators `(t₅ t₄ t₃ t₆ t₉ t₁₀ t₁₁) ^ 9` that the source adjoins to the
-spider relation to pass from `2 × 2·B` to `B`. -/
+/-- The second of the two relators $`(t_5 t_4 t_3 t_6 t_9 t_{10} t_{11})^9` that the source adjoins
+to the spider relation to pass from $`2 \times 2\cdot B` to $`B`. -/
 def extraRelatorTwo : Relator (Fin 11) := .pow (t5 ⬝ t4 ⬝ t3 ⬝ t6 ⬝ t9 ⬝ t10 ⬝ t11) 9
 
 /-- The second adjoined relator spelled out in the numbered alphabet. -/
@@ -274,7 +283,7 @@ def adjoinedRelators : List (Relator (Fin 11)) :=
 theorem adjoinedRelators_def :
     adjoinedRelators = [spiderRelator, extraRelatorOne, extraRelatorTwo] := (rfl)
 
-/-- The sixty-nine relators of the presentation: the Coxeter relations of the `Y₄₃₃` diagram
+/-- The sixty-nine relators of the presentation: the Coxeter relations of the $`Y_{433}` diagram
 followed by the spider relator and the two further relators. -/
 def relatorList : List (Relator (Fin 11)) := coxeterRelators coxeterMatrix ++ adjoinedRelators
 
@@ -285,14 +294,15 @@ theorem relatorList_def :
 
 /-! ### The transcribed row and its checks -/
 
-/-- The `Y₄₃₃` finite presentation of the Baby Monster `B` on eleven involutions.
+/-- The $`Y_{433}` finite presentation of the Baby Monster $`B` on eleven involutions.
 
-Ivanov proves that the diagram with the spider relation presents `2 × 2·B`; the source adjoins two
-further relations to present `B`. No structural property of the resulting `PresentedGroup` is
-asserted here: this definition records only the cited generators and the complete relator data.
+Ivanov proves that the diagram with the spider relation presents $`2 \times 2\cdot B`; the source
+adjoins two further relations to present $`B`. No structural property of the resulting
+{name}`PresentedGroup` is asserted here: this definition records only the cited generators and the
+complete relator data.
 
-Generator order (starting at index zero): `t1`, `t2`, `t3`, `t4`, `t5`, `t6`, `t7`, `t8`, `t9`,
-`t10`, `t11`.
+Generator order (starting at index zero): $`t_1`, $`t_2`, {name}`t3`, {name}`t4`, {name}`t5`,
+{name}`t6`, {name}`t7`, {name}`t8`, {name}`t9`, {name}`t10`, {name}`t11`.
 
 Source: T. Breuer, K. Magaard, and R. A. Wilson, Verification of the ordinary character table of
 the Baby Monster, Journal of Algebra 561 (2020), 111-130; A. A. Ivanov, Presenting the Baby
@@ -305,13 +315,13 @@ subject to the Monster having no proper double cover, which is Griess's computat
 multiplier of the Monster (The Schur multipliers of the known finite simple groups, III,
 Proceedings of the Rutgers Group Theory Year 1983-1984, Cambridge University Press, 1985, 69-80).
 
-Generator convention: Indices 0 through 10 are the source's involutions t1 through t11, so `t_i`
+Generator convention: Indices 0 through 10 are the source's involutions t1 through t11, so $`t_i`
 is index i-1. The Coxeter diagram is the chain t1-t2-t3-t4-t5-t6-t7-t8 together with the arm
 t5-t9-t10-t11, so t5 is the branch node and the three arms have lengths 4, 3 and 3. Products are
 read left to right.
 
 Transcription notes: The Coxeter matrix expands the diagram into 66 relators: eleven squares
-`t_i^2`, one relator `(t_i` `t_j)^3` for each of the ten edges, and one relator `(t_i` `t_j)^2`
+$`t_i^2`, one relator $`(t_i` $`t_j)^3` for each of the ten edges, and one relator $`(t_i` $`t_j)^2`
 for each of the remaining 45 unordered pairs of distinct nodes. Appended to them are the source's
 spider relation, which presents 2 x 2.B, and then its two further relations, which present B. The
 source displays its relations by family rather than as a numbered list and records no total
@@ -331,21 +341,21 @@ theorem presentation_generatorCount : presentation.generatorCount = 11 := by
 theorem presentation_expectedRelatorCount : presentation.expectedRelatorCount = 69 := by
   rw [presentation]
 
-/-- The relators of the row are `TauCeti.Sporadic.BabyMonster.relatorList`: the Coxeter relations
-of the diagram followed by the three adjoined relators (`relatorList_def`).
+/-- The relators of the row are {name}`TauCeti.Sporadic.BabyMonster.relatorList`: the Coxeter
+relations of the diagram followed by the three adjoined relators ({name}`relatorList_def`).
 
-The cast transports the list along `presentation_generatorCount`. This is not `@[simp]` because
-`simp` cannot see through that cast; rewrite with it instead. -/
+The cast transports the list along {name}`presentation_generatorCount`. This is not {attr}`@[simp]`
+because {tactic}`simp` cannot see through that cast; rewrite with it instead. -/
 theorem presentation_transcribed : presentation.transcribed = cast (by simp) relatorList := by
   rfl
 
-/-- **The transcribed presentation has sixty-nine relators**, the `(11 + 1).choose 2 = 66` Coxeter
-relators of a diagram on eleven nodes together with the three adjoined relators. -/
+/-- *The transcribed presentation has sixty-nine relators*, the {lean}`(11 + 1).choose 2 = 66`
+Coxeter relators of a diagram on eleven nodes together with the three adjoined relators. -/
 theorem length_relatorList : relatorList.length = 69 := by
   rw [relatorList_def, List.length_append, length_coxeterRelators, adjoinedRelators_def]
   decide
 
-/-- **The recorded relator count agrees with the transcribed data.** -/
+/-- *The recorded relator count agrees with the transcribed data.* -/
 theorem matchesMetadata_presentation : presentation.matchesMetadata := by
   rw [GroupPresentation.matchesMetadata_iff, presentation_transcribed,
     presentation_expectedRelatorCount]
@@ -353,26 +363,26 @@ theorem matchesMetadata_presentation : presentation.matchesMetadata := by
 
 /-! ### Letter counts -/
 
-/-- The spider relator compiles to `10 · 9 = 90` letters. -/
+/-- The spider relator compiles to $`10 \cdot 9 = 90` letters. -/
 @[simp]
 theorem length_spiderRelator : spiderRelator.length = 90 := by
   simp [spiderRelator_def]
 
-/-- The first adjoined relator compiles to `9 · 7 = 63` letters. -/
+/-- The first adjoined relator compiles to $`9 \cdot 7 = 63` letters. -/
 @[simp]
 theorem length_extraRelatorOne : extraRelatorOne.length = 63 := by
   simp [extraRelatorOne_def]
 
-/-- The second adjoined relator compiles to `9 · 7 = 63` letters. -/
+/-- The second adjoined relator compiles to $`9 \cdot 7 = 63` letters. -/
 @[simp]
 theorem length_extraRelatorTwo : extraRelatorTwo.length = 63 := by
   simp [extraRelatorTwo_def]
 
-/-- **The Coxeter relators of the `Y₄₃₃` diagram contain `262` letters.** A relator `(tᵢ tⱼ) ^ m`
-contributes `2m`, so the eleven involution relators contribute `2` each, the ten edges `6` each,
-and the forty-five remaining pairs of distinct nodes `4` each: `22 + 60 + 180`. Reading the count
-off the Coxeter matrix rather than off the expanded relators is what ties it to the transcribed
-edge list. -/
+/-- *The Coxeter relators of the $`Y_{433}` diagram contain $`262` letters.* A relator
+$`(t_i t_j)^m` contributes $`2m`, so the eleven involution relators contribute $`2` each, the ten
+edges $`6` each, and the forty-five remaining pairs of distinct nodes $`4` each: $`22 + 60 + 180`.
+Reading the count off the Coxeter matrix rather than off the expanded relators is what ties it to
+the transcribed edge list. -/
 @[simp]
 theorem sum_map_length_coxeterRelators :
     ((coxeterRelators coxeterMatrix).map fun r => r.length).sum = 262 := by
@@ -382,8 +392,8 @@ theorem sum_map_length_coxeterRelators :
   rw [edges_eq]
   decide
 
-/-- **The compiled relator words of the row contain `478` letters in total**, the `262` letters of
-the Coxeter relators together with the `90 + 63 + 63` letters of the three adjoined relators.
+/-- *The compiled relator words of the row contain $`478` letters in total*, the $`262` letters of
+the Coxeter relators together with the $`90 + 63 + 63` letters of the three adjoined relators.
 
 The source displays its relations by family and records no presentation length, so this figure
 states the transcribed data for a reviewer to compare with the source rather than checking it
@@ -400,7 +410,7 @@ theorem presentation_totalLength : presentation.totalLength = 478 := by
   rw [GroupPresentation.totalLength_def, GroupPresentation.relators_def, presentation]
   exact key
 
-/-- **Every expression in the `Y₄₃₃` relator list compiles to a cyclically reduced word.** The
+/-- *Every expression in the $`Y_{433}` relator list compiles to a cyclically reduced word.* The
 Coxeter relators are cyclically reduced for any Coxeter matrix, and each adjoined relator is a
 power whose base is a product of generators with no inverse, so no letter of it can cancel against
 its neighbour or against the last letter of the word. -/
@@ -416,10 +426,10 @@ theorem isCyclicallyReduced_toWord_of_mem_relatorList (r : Relator (Fin 11))
       exact Relator.isCyclicallyReduced_toWord_pow
         (by simp [FreeGroup.IsCyclicallyReduced, FreeGroup.IsReduced]) _
 
-/-- **Every compiled relator word of the row is cyclically reduced**, which is what makes the
-letter count of `TauCeti.Sporadic.BabyMonster.presentation_totalLength` comparable with the usual
-presentation-length convention, under which a relator is measured after free and cyclic
-reduction. -/
+/-- *Every compiled relator word of the row is cyclically reduced*, which is what makes the letter
+count of {name}`TauCeti.Sporadic.BabyMonster.presentation_totalLength` comparable with the usual
+presentation-length convention, under which a relator is measured after free and cyclic reduction.
+-/
 theorem presentation_relatorsCyclicallyReduced : presentation.relatorsCyclicallyReduced := by
   unfold presentation
   rw [GroupPresentation.relatorsCyclicallyReduced_iff, GroupPresentation.relators_def]
@@ -427,12 +437,12 @@ theorem presentation_relatorsCyclicallyReduced : presentation.relatorsCyclically
   obtain ⟨r, hr, rfl⟩ := List.mem_map.mp hw
   exact isCyclicallyReduced_toWord_of_mem_relatorList r hr
 
-/-- **The row presents the Coxeter group of the `Y₄₃₃` diagram cut down by the three adjoined
-relations**, which is the shape in which the source states the presentation: the Coxeter relations
+/-- *The row presents the Coxeter group of the $`Y_{433}` diagram cut down by the three adjoined
+relations*, which is the shape in which the source states the presentation: the Coxeter relations
 of the diagram, the spider relation, and the two further relations.
 
 This is an identification of the presented group with a quotient built from Mathlib's
-`CoxeterMatrix.relationsSet`; it asserts nothing about the order or the structure of either
+{name}`CoxeterMatrix.relationsSet`; it asserts nothing about the order or the structure of either
 side. -/
 protected def mulEquivPresentedGroupCoxeterAppend :
     presentation.Group ≃*

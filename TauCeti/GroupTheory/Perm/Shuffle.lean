@@ -7,57 +7,64 @@ module
 
 public import Mathlib.Data.Fintype.Sort
 public import TauCeti.GroupTheory.Perm.KoszulSign
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The shuffle permutation of a set of positions and its Koszul sign
 
-Let `s` be a set of positions in `Fin n`. Its **shuffle permutation** `s.shufflePerm` lists the
-positions of `s` in increasing order, followed by the positions of its complement `sᶜ` in
-increasing order: `s.shufflePerm k` is the `k`-th element of `s` for `k < #s`, and the
-`(k - #s)`-th element of `sᶜ` otherwise (`Finset.shufflePerm_apply_of_lt`,
-`Finset.shufflePerm_apply_of_le`). So it sends exactly the first `#s` positions into `s`, and it is
-increasing on each of the two blocks (`Finset.shufflePerm_apply_mem_iff`,
-`Finset.shufflePerm_lt_shufflePerm_iff`).
+Let $`s` be a set of positions in {forward_lean}`Fin n`. Its *shuffle permutation*
+{forward}`Finset.shufflePerm` of $`s` lists the positions of $`s` in increasing order, followed by
+the positions of its complement $`s^c` in increasing order: $`\operatorname{shufflePerm}_s(k)` is
+the $`k`-th element of $`s` for $`k < \# s`, and the $`(k - \# s)`-th element of $`s^c` otherwise
+({forward}`Finset.shufflePerm_apply_of_lt`, {forward}`Finset.shufflePerm_apply_of_le`). So it sends
+exactly the first $`\# s` positions into $`s`, and it is increasing on each of the two blocks
+({forward}`Finset.shufflePerm_apply_mem_iff`, {forward}`Finset.shufflePerm_lt_shufflePerm_iff`).
 
-Given degrees `d : Fin n → ι` of `n` graded letters, the Koszul sign `s.shufflePerm.koszulSign d`
-(`Equiv.Perm.koszulSign`) is the sign of moving the letters at the positions of `s` in front of the
-others, each block keeping its relative order. In a supercommutative algebra it is the sign by
-which a product `x₀ ⋯ x_(n-1)` of homogeneous elements differs from the product of the factors
-at the positions of `s` followed by the factors at the positions of `sᶜ`; see
-`TauCeti.list_prod_ofFn_comp_orderEmbOfFin_mul_of_mul_eq_uzpow_smul_mul`. This is the sign `ε(S)`
-of a splitting `S₁ ⊔ S₂ = {1, …, n}` of the insertions of a Gromov–Witten class, which enters the
-splitting axiom of a cohomological field theory (Kontsevich–Manin, 2.2.6).
+Given degrees {forward_lean}`(d : Fin n → ι)` of $`n` graded letters, the Koszul sign
+$`\operatorname{koszulSign}(\operatorname{shufflePerm}_s, d)` ({name}`Equiv.Perm.koszulSign`) is the
+sign of moving the letters at the positions of $`s` in front of the others, each block keeping its
+relative order. In a supercommutative algebra it is the sign by which a product
+$`x_0 \cdots x_{n-1}` of homogeneous elements differs from the product of the factors at the
+positions of $`s` followed by the factors at the positions of $`s^c`; see
+{name (scope := "TauCeti.RingTheory.GradedAlgebra.Supercommutativity.Permutation")}`TauCeti.list_prod_ofFn_comp_orderEmbOfFin_mul_of_mul_eq_uzpow_smul_mul`.
+This is the sign $`\varepsilon(S)` of a splitting $`S_1 \sqcup S_2 = \{1, \ldots, n\}` of the
+insertions of a Gromov–Witten class, which enters the splitting axiom of a cohomological field
+theory (Kontsevich–Manin, 2.2.6).
 
-* **The product formula.** Only the pairs of a letter `a ∈ s` and a letter `b ∈ sᶜ` with `b < a`
-  are exchanged, so `s.shufflePerm.koszulSign d = ∏ a ∈ s, ∏ b ∈ sᶜ with b < a,
-  (-1) ^ (d a * d b)` (`Finset.koszulSign_shufflePerm`). This is the case of an arbitrary shuffle
-  of two ordered blocks (`Equiv.Perm.koszulSign_shuffle`), the graded counterpart of
-  `TauCeti.sign_shuffle`.
-* **Exchanging the blocks.** Moving `sᶜ` in front instead differs by the signs of all the pairs
-  of a letter of `s` and a letter of `sᶜ`:
-  `sᶜ.shufflePerm.koszulSign d * s.shufflePerm.koszulSign d = ∏ a ∈ s, ∏ b ∈ sᶜ,
-  (-1) ^ (d a * d b)` (`Finset.koszulSign_compl_shufflePerm_mul_koszulSign_shufflePerm`).
+* *The product formula.* Only the pairs of a letter $`a \in s` and a letter $`b \in s^c` with
+  $`b < a` are exchanged, so
+  {forward_lean}`s.shufflePerm.koszulSign d = ∏ a ∈ s, ∏ b ∈ sᶜ with b < a, (-1) ^ (d a * d b)`
+  ({forward}`Finset.koszulSign_shufflePerm`). This is the case of an arbitrary shuffle of two
+  ordered blocks ({forward}`Equiv.Perm.koszulSign_shuffle`), the graded counterpart of
+  {name}`TauCeti.sign_shuffle`.
+* *Exchanging the blocks.* Moving $`s^c` in front instead differs by the signs of all the pairs of a
+  letter of $`s` and a letter of $`s^c`:
+  {forward_lean}`sᶜ.shufflePerm.koszulSign d * s.shufflePerm.koszulSign d = ∏ a ∈ s, ∏ b ∈ sᶜ, (-1) ^ (d a * d b)`
+  ({forward}`Finset.koszulSign_compl_shufflePerm_mul_koszulSign_shufflePerm`).
 
 For instance, with three letters of which the first two are odd, moving the second letter in
-front of the others costs `-1`, the sign of exchanging the two odd letters
-(`Finset.koszulSign_shufflePerm_singleton_one`).
+front of the others costs $`-1`, the sign of exchanging the two odd letters
+({forward}`Finset.koszulSign_shufflePerm_singleton_one`).
 
 ## Main definitions
 
-* `Finset.shufflePerm s`: the permutation listing `s` and then `sᶜ`, both in increasing order.
+* {forward_lean}`Finset.shufflePerm s`: the permutation listing $`s` and then $`s^c`, both in
+  increasing order.
 
 ## Main results
 
-* `Equiv.Perm.koszulSign_shuffle`: the Koszul sign of a shuffle of two ordered blocks.
-* `Finset.koszulSign_shufflePerm`: the Koszul sign of the shuffle permutation of `s` as a product
-  over the pairs `b < a` with `a ∈ s` and `b ∈ sᶜ`.
-* `Finset.koszulSign_compl_shufflePerm_mul_koszulSign_shufflePerm`: the shuffle permutations of
-  `s` and of `sᶜ` differ by the sign of exchanging the two blocks.
+* {forward}`Equiv.Perm.koszulSign_shuffle`: the Koszul sign of a shuffle of two ordered blocks.
+* {forward}`Finset.koszulSign_shufflePerm`: the Koszul sign of the shuffle permutation of $`s` as a
+  product over the pairs $`b < a` with $`a \in s` and $`b \in s^c`.
+* {forward}`Finset.koszulSign_compl_shufflePerm_mul_koszulSign_shufflePerm`: the shuffle
+  permutations of $`s` and of $`s^c` differ by the sign of exchanging the two blocks.
 
 ## References
 
 * M. Kontsevich and Yu. Manin, *Gromov–Witten classes, quantum cohomology, and enumerative
-  geometry*, Comm. Math. Phys. **164** (1994), 525–562, 2.2.6, for the sign `ε(S)` in the
+  geometry*, Comm. Math. Phys. *164* (1994), 525–562, 2.2.6, for the sign $`\varepsilon(S)` in the
   splitting axiom.
 -/
 
@@ -69,11 +76,12 @@ namespace Equiv.Perm
 
 variable {ι : Type*} [CommSemiring ι] [Module ι (Additive ℤˣ)]
 
-/-- **The Koszul sign of a shuffle.** Let `e : Fin k ⊕ Fin m ≃ Fin n` be increasing on each
-summand, and view it as the permutation of `Fin n` listing first the images of `Fin k`, then those
-of `Fin m`. Its Koszul sign for the degrees `d` is the product of the signs
-`(-1) ^ (d (e (inl a)) * d (e (inr b)))` over the pairs with `e (inr b) < e (inl a)`, the only
-pairs of letters it exchanges (`TauCeti.prod_univ_inversions_shuffle`). -/
+/-- *The Koszul sign of a shuffle.* Let {lean}`e : Fin k ⊕ Fin m ≃ Fin n` be increasing on each
+summand, and view it as the permutation of {lean}`Fin n` listing first the images of {lean}`Fin k`,
+then those of {lean}`Fin m`. Its Koszul sign for the degrees {lean}`d` is the product of the signs
+$`(-1)^{d(e(\operatorname{inl}(a))) \cdot d(e(\operatorname{inr}(b)))}` over the pairs with
+$`e(\operatorname{inr}(b)) < e(\operatorname{inl}(a))`, the only pairs of letters it exchanges
+({name}`TauCeti.prod_univ_inversions_shuffle`). -/
 theorem koszulSign_shuffle {k m n : ℕ} (h : k + m = n) (e : Fin k ⊕ Fin m ≃ Fin n)
     (hl : StrictMono (e ∘ Sum.inl)) (hr : StrictMono (e ∘ Sum.inr)) (d : Fin n → ι) :
     koszulSign ((finSumFinEquiv.trans (finCongr h)).symm.trans e) d =
@@ -88,52 +96,56 @@ namespace Finset
 
 variable {n : ℕ}
 
-/-- The **shuffle permutation** of a set `s` of positions in `Fin n`: listing the positions in the
-order `s.shufflePerm 0, s.shufflePerm 1, …` enumerates `s` in increasing order and then its
-complement `sᶜ` in increasing order. -/
+/-- The *shuffle permutation* of a set {lean}`s` of positions in {lean}`Fin n`: listing the
+positions in the order $`\operatorname{shufflePerm}_s(0), \operatorname{shufflePerm}_s(1), \ldots`
+enumerates {lean}`s` in increasing order and then its complement $`s^c` in increasing order. -/
 def shufflePerm (s : Finset (Fin n)) : Equiv.Perm (Fin n) :=
   (finSumFinEquiv.trans (finCongr (s.card_add_card_compl.trans (Fintype.card_fin n)))).symm.trans
     (finSumEquivOfFinset rfl rfl)
 
 variable (s : Finset (Fin n)) {k l : Fin n}
 
-/-- The position `i < #s` of the shuffle permutation of `s` is the `i`-th element of `s`. -/
+/-- The position {lean}`i < #s` of the shuffle permutation of {lean}`s` is the {lean}`i`-th element
+of {lean}`s`. -/
 @[simp]
 theorem shufflePerm_cast_castAdd (i : Fin #s) :
     s.shufflePerm (Fin.cast (s.card_add_card_compl.trans (Fintype.card_fin n))
       (Fin.castAdd #sᶜ i)) = s.orderEmbOfFin rfl i := by
   simp [shufflePerm]
 
-/-- The position `#s + i` of the shuffle permutation of `s` is the `i`-th element of `sᶜ`. -/
+/-- The position {lean}`#s + i` of the shuffle permutation of {lean}`s` is the {lean}`i`-th element
+of $`s^c`. -/
 @[simp]
 theorem shufflePerm_cast_natAdd (i : Fin #sᶜ) :
     s.shufflePerm (Fin.cast (s.card_add_card_compl.trans (Fintype.card_fin n))
       (Fin.natAdd #s i)) = sᶜ.orderEmbOfFin rfl i := by
   simp [shufflePerm]
 
-/-- The inverse of the shuffle permutation of `s` sends the `i`-th element of `s` to the
-position `i < #s`. -/
+/-- The inverse of the shuffle permutation of {lean}`s` sends the {lean}`i`-th element of {lean}`s`
+to the position {lean}`i < #s`. -/
 @[simp]
 theorem shufflePerm_symm_orderEmbOfFin (i : Fin #s) :
     s.shufflePerm.symm (s.orderEmbOfFin rfl i) =
       Fin.cast (s.card_add_card_compl.trans (Fintype.card_fin n)) (Fin.castAdd #sᶜ i) := by
   rw [Equiv.symm_apply_eq, shufflePerm_cast_castAdd]
 
-/-- The inverse of the shuffle permutation of `s` sends the `i`-th element of `sᶜ` to the
-position `#s + i`. -/
+/-- The inverse of the shuffle permutation of {lean}`s` sends the {lean}`i`-th element of $`s^c` to
+the position {lean}`#s + i`. -/
 @[simp]
 theorem shufflePerm_symm_orderEmbOfFin_compl (i : Fin #sᶜ) :
     s.shufflePerm.symm (sᶜ.orderEmbOfFin rfl i) =
       Fin.cast (s.card_add_card_compl.trans (Fintype.card_fin n)) (Fin.natAdd #s i) := by
   rw [Equiv.symm_apply_eq, shufflePerm_cast_natAdd]
 
-/-- The first `#s` positions of the shuffle permutation enumerate `s` in increasing order. -/
+/-- The first {lean}`#s` positions of the shuffle permutation enumerate {lean}`s` in increasing
+order. -/
 theorem shufflePerm_apply_of_lt (hk : (k : ℕ) < #s) :
     s.shufflePerm k = s.orderEmbOfFin rfl ⟨k, hk⟩ := by
   rw [← s.shufflePerm_cast_castAdd ⟨k, hk⟩]
   exact congrArg _ (Fin.ext (by simp))
 
-/-- The last `#sᶜ` positions of the shuffle permutation enumerate `sᶜ` in increasing order. -/
+/-- The last {lean}`#sᶜ` positions of the shuffle permutation enumerate $`s^c` in increasing order.
+-/
 theorem shufflePerm_apply_of_le (hk : #s ≤ (k : ℕ)) :
     s.shufflePerm k =
       sᶜ.orderEmbOfFin rfl ⟨k - #s, by rw [card_compl, Fintype.card_fin]; omega⟩ := by
@@ -143,7 +155,8 @@ theorem shufflePerm_apply_of_le (hk : #s ≤ (k : ℕ)) :
   simp
   omega
 
-/-- The shuffle permutation of `s` sends exactly the first `#s` positions into `s`. -/
+/-- The shuffle permutation of {lean}`s` sends exactly the first {lean}`#s` positions into
+{lean}`s`. -/
 @[simp]
 theorem shufflePerm_apply_mem_iff : s.shufflePerm k ∈ s ↔ (k : ℕ) < #s := by
   refine ⟨fun h ↦ not_le.mp fun hk ↦ ?_, fun hk ↦ ?_⟩
@@ -152,7 +165,7 @@ theorem shufflePerm_apply_mem_iff : s.shufflePerm k ∈ s ↔ (k : ℕ) < #s := 
   · rw [shufflePerm_apply_of_lt s hk]
     exact orderEmbOfFin_mem ..
 
-/-- The shuffle permutation of `s` is increasing on the first `#s` positions and on the
+/-- The shuffle permutation of {lean}`s` is increasing on the first {lean}`#s` positions and on the
 remaining ones. -/
 theorem shufflePerm_lt_shufflePerm_iff (hkl : (k : ℕ) < #s ↔ (l : ℕ) < #s) :
     s.shufflePerm k < s.shufflePerm l ↔ k < l := by
@@ -168,9 +181,9 @@ theorem shufflePerm_lt_shufflePerm_iff (hkl : (k : ℕ) < #s ↔ (l : ℕ) < #s)
 
 variable {ι : Type*} [CommSemiring ι] [Module ι (Additive ℤˣ)]
 
-/-- **The Koszul sign of a shuffle permutation.** Moving the letters at the positions of `s` in
-front of the others, each block keeping its relative order, exchanges exactly the pairs of a
-letter `a ∈ s` and a letter `b ∈ sᶜ` with `b < a`, at the cost `(-1) ^ (d a * d b)` each. -/
+/-- *The Koszul sign of a shuffle permutation.* Moving the letters at the positions of {lean}`s` in
+front of the others, each block keeping its relative order, exchanges exactly the pairs of a letter
+$`a \in s` and a letter $`b \in s^c` with $`b < a`, at the cost $`(-1)^{d(a) \cdot d(b)}` each. -/
 theorem koszulSign_shufflePerm (d : Fin n → ι) :
     s.shufflePerm.koszulSign d = ∏ a ∈ s, ∏ b ∈ sᶜ with b < a, (-1 : ℤˣ) ^ (d a * d b) := by
   rw [shufflePerm, Equiv.Perm.koszulSign_shuffle _ _ (by simpa [Function.comp_def] using
@@ -188,9 +201,9 @@ theorem koszulSign_shufflePerm (d : Fin n → ι) :
   -- The two sides differ only in the decidability instances of the comparisons.
   rfl
 
-/-- **Exchanging the two blocks.** The Koszul signs of moving `sᶜ` and of moving `s` to the front
-differ by the signs `(-1) ^ (d a * d b)` of all the pairs of a letter `a ∈ s` and a letter
-`b ∈ sᶜ`. -/
+/-- *Exchanging the two blocks.* The Koszul signs of moving $`s^c` and of moving {lean}`s` to the
+front differ by the signs $`(-1)^{d(a) \cdot d(b)}` of all the pairs of a letter $`a \in s` and a
+letter $`b \in s^c`. -/
 theorem koszulSign_compl_shufflePerm_mul_koszulSign_shufflePerm (d : Fin n → ι) :
     sᶜ.shufflePerm.koszulSign d * s.shufflePerm.koszulSign d =
       ∏ a ∈ s, ∏ b ∈ sᶜ, (-1 : ℤˣ) ^ (d a * d b) := by
@@ -206,7 +219,7 @@ theorem koszulSign_compl_shufflePerm_mul_koszulSign_shufflePerm (d : Fin n → �
   · simp [h, h.not_gt]
 
 /-- With three letters of which the first two are odd, moving the second letter in front of the
-others costs `-1`, whatever the degree of the third letter: the only exchange is that of the two
+others costs $`-1`, whatever the degree of the third letter: the only exchange is that of the two
 odd letters. -/
 theorem koszulSign_shufflePerm_singleton_one {d : Fin 3 → ι} (h₀ : (-1 : ℤˣ) ^ d 0 = -1)
     (h₁ : (-1 : ℤˣ) ^ d 1 = -1) : ({1} : Finset (Fin 3)).shufflePerm.koszulSign d = -1 := by

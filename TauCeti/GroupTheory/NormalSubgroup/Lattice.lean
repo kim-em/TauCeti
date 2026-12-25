@@ -12,53 +12,62 @@ public import Mathlib.GroupTheory.Subgroup.Simple
 public import Mathlib.Order.Atoms.Finite
 public import Mathlib.Order.CompleteSublattice
 public import TauCeti.Algebra.Group.Subgroup.ModularLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lattice of normal subgroups
 
-The normal subgroups of a group `G` are closed under arbitrary joins and meets in `Subgroup G`, so
-they form a complete sublattice `TauCeti.normalSubgroups G`; its underlying type is
-`TauCeti.NormalSubgroup G`. Unlike `Subgroup G`, which is not modular in general, this lattice
-satisfies Dedekind's modular law, because the join of two normal subgroups is their product set.
-This is what makes Mathlib's Jordan–Hölder theory of `CompositionSeries` apply to series of normal
-subgroups of `G`, that is, to chief series.
+The normal subgroups of a group $`G` are closed under arbitrary joins and meets in
+$`\operatorname{Subgroup}(G)`, so they form a complete sublattice {forward}`TauCeti.normalSubgroups`
+of $`G`; its underlying type is {forward}`TauCeti.NormalSubgroup` of $`G`. Unlike
+$`\operatorname{Subgroup}(G)`, which is not modular in general, this lattice satisfies Dedekind's
+modular law, because the join of two normal subgroups is their product set. This is what makes
+Mathlib's Jordan–Hölder theory of composition series ({module -checked}`Mathlib.Order.JordanHolder`)
+apply to series of normal subgroups of $`G`, that is, to chief series.
 
-The coercion `NormalSubgroup G → Subgroup G` is the complete lattice embedding
-`(TauCeti.normalSubgroups G).subtype`, so it preserves `⊔`, `⊓`, `⊥` and `⊤`. The atoms of
-`NormalSubgroup G` are the minimal normal subgroups of `G` and its coatoms are the normal
-subgroups with simple quotient.
+The coercion $`\operatorname{NormalSubgroup}(G) \to \operatorname{Subgroup}(G)` is the complete
+lattice embedding {name}`CompleteSublattice.subtype` of {forward}`TauCeti.normalSubgroups` applied
+to $`G`, so it preserves $`\sqcup`, $`\sqcap`, $`\bot` and $`\top`. The atoms of
+$`\operatorname{NormalSubgroup}(G)` are the minimal normal subgroups of $`G` and its coatoms are the
+normal subgroups with simple quotient.
 
 ## Main definitions
 
-* `TauCeti.normalSubgroups G`: the complete sublattice of normal subgroups of `G`.
-* `TauCeti.NormalSubgroup G`: the complete lattice of normal subgroups of `G`.
-* `Subgroup.IsMinimalNormal`: a nontrivial normal subgroup containing no normal subgroup of the
-  ambient group other than `⊥` and itself.
+* {forward}`TauCeti.normalSubgroups` of $`G`: the complete sublattice of normal subgroups of $`G`.
+* {forward_lean}`TauCeti.NormalSubgroup G`: the complete lattice of normal subgroups of $`G`.
+* {forward}`Subgroup.IsMinimalNormal`: a nontrivial normal subgroup containing no normal subgroup of
+  the ambient group other than $`\bot` and itself.
 
 ## Main results
 
-* `Subgroup.isMinimalNormal_top_iff`: the whole group is minimal normal exactly when it is simple.
-* `Subgroup.isMinimalNormal_of_isSimpleGroup`: a normal subgroup that is a simple group is minimal
-  normal.
-* `Subgroup.exists_isMinimalNormal_le`: a nontrivial finite normal subgroup contains a minimal
-  normal subgroup.
-* `Subgroup.IsMinimalNormal.map_mulEquiv`: minimal normality is transported by isomorphisms.
-* `Subgroup.IsMinimalNormal.disjoint_of_ne`, `Subgroup.IsMinimalNormal.commute_of_ne`: two distinct
-  minimal normal subgroups intersect trivially and commute elementwise.
-* `Subgroup.IsMinimalNormal.le_or_le_centralizer`: a normal subgroup contains a given minimal
-  normal subgroup or centralizes it.
-* `Subgroup.IsMinimalNormal.le_centralizer_of_ne`: two distinct minimal normal subgroups centralize
-  each other.
-* `Subgroup.IsMinimalNormal.le_of_centralizer_le`, `Subgroup.IsMinimalNormal.eq_of_centralizer_le`:
-  a minimal normal subgroup containing its centralizer lies in every nontrivial normal subgroup,
-  and is the only minimal normal subgroup.
-* `TauCeti.NormalSubgroup.instIsModularLattice`: the normal subgroups form a modular lattice.
-* `TauCeti.NormalSubgroup.isAtom_iff_isMinimalNormal`: the atoms of `NormalSubgroup G` are the
-  minimal normal subgroups.
-* `TauCeti.NormalSubgroup.isMinimalNormal_map_mk'_of_covBy`: if `M ⋖ N` among normal subgroups,
-  the image of `N` in `G ⧸ M` is a minimal normal subgroup.
-* `TauCeti.NormalSubgroup.isCoatom_iff_isSimpleGroup`: the coatoms of `NormalSubgroup G` are the
-  normal subgroups with simple quotient.
+* {forward}`Subgroup.isMinimalNormal_top_iff`: the whole group is minimal normal exactly when it is
+  simple.
+* {forward}`Subgroup.isMinimalNormal_of_isSimpleGroup`: a normal subgroup that is a simple group is
+  minimal normal.
+* {forward}`Subgroup.exists_isMinimalNormal_le`: a nontrivial finite normal subgroup contains a
+  minimal normal subgroup.
+* {forward}`Subgroup.IsMinimalNormal.map_mulEquiv`: minimal normality is transported by
+  isomorphisms.
+* {forward}`Subgroup.IsMinimalNormal.disjoint_of_ne`,
+  {forward}`Subgroup.IsMinimalNormal.commute_of_ne`: two distinct minimal normal subgroups intersect
+  trivially and commute elementwise.
+* {forward}`Subgroup.IsMinimalNormal.le_or_le_centralizer`: a normal subgroup contains a given
+  minimal normal subgroup or centralizes it.
+* {forward}`Subgroup.IsMinimalNormal.le_centralizer_of_ne`: two distinct minimal normal subgroups
+  centralize each other.
+* {forward}`Subgroup.IsMinimalNormal.le_of_centralizer_le`,
+  {forward}`Subgroup.IsMinimalNormal.eq_of_centralizer_le`: a minimal normal subgroup containing its
+  centralizer lies in every nontrivial normal subgroup, and is the only minimal normal subgroup.
+* {forward}`TauCeti.NormalSubgroup.instIsModularLattice`: the normal subgroups form a modular
+  lattice.
+* {forward}`TauCeti.NormalSubgroup.isAtom_iff_isMinimalNormal`: the atoms of
+  $`\operatorname{NormalSubgroup}(G)` are the minimal normal subgroups.
+* {forward}`TauCeti.NormalSubgroup.isMinimalNormal_map_mk'_of_covBy`: if $`M \lessdot N` among
+  normal subgroups, the image of $`N` in $`G / M` is a minimal normal subgroup.
+* {forward}`TauCeti.NormalSubgroup.isCoatom_iff_isSimpleGroup`: the coatoms of
+  $`\operatorname{NormalSubgroup}(G)` are the normal subgroups with simple quotient.
 -/
 
 public section
@@ -67,8 +76,8 @@ open Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- A **minimal normal subgroup** of `G`: a nontrivial normal subgroup of `G` containing no normal
-subgroup of `G` other than `⊥` and itself. -/
+/-- A *minimal normal subgroup* of {lean}`G`: a nontrivial normal subgroup of {lean}`G` containing
+no normal subgroup of {lean}`G` other than $`\bot` and itself. -/
 def Subgroup.IsMinimalNormal (N : Subgroup G) : Prop :=
   N.Normal ∧ N ≠ ⊥ ∧ ∀ M ≤ N, M.Normal → M = ⊥ ∨ M = N
 
@@ -86,7 +95,8 @@ theorem normal (hN : N.IsMinimalNormal) : N.Normal :=
 theorem ne_bot (hN : N.IsMinimalNormal) : N ≠ ⊥ :=
   (isMinimalNormal_iff.1 hN).2.1
 
-/-- A normal subgroup of `G` contained in a minimal normal subgroup `N` is `⊥` or `N`. -/
+/-- A normal subgroup of {lean}`G` contained in a minimal normal subgroup {lean}`N` is $`\bot` or
+{lean}`N`. -/
 theorem eq_bot_or_eq (hN : N.IsMinimalNormal) (hM : M.Normal) (hMN : M ≤ N) : M = ⊥ ∨ M = N :=
   (isMinimalNormal_iff.1 hN).2.2 M hMN hM
 
@@ -105,7 +115,8 @@ theorem map_mulEquiv {G' : Type*} [Group G'] (hN : N.IsMinimalNormal) (e : G ≃
   · exact Or.inl (by rw [← hback, h, Subgroup.map_bot])
   · exact Or.inr (by rw [← hback, h])
 
-/-- A minimal normal subgroup `N` either lies in a normal subgroup `M` or meets it trivially. -/
+/-- A minimal normal subgroup {lean}`N` either lies in a normal subgroup {lean}`M` or meets it
+trivially. -/
 theorem le_or_disjoint (hN : N.IsMinimalNormal) (hM : M.Normal) : N ≤ M ∨ Disjoint N M := by
   have := hN.normal
   rcases hN.eq_bot_or_eq (normal_inf_normal N M) inf_le_left with h | h
@@ -123,7 +134,8 @@ theorem commute_of_ne (hN : N.IsMinimalNormal) (hM : M.IsMinimalNormal) (hne : N
     (hx : x ∈ N) (hy : y ∈ M) : Commute x y :=
   commute_of_normal_of_disjoint N M hN.normal hM.normal (hN.disjoint_of_ne hM hne) x y hx hy
 
-/-- A minimal normal subgroup `N` lies in every normal subgroup `M` that does not centralize it. -/
+/-- A minimal normal subgroup {lean}`N` lies in every normal subgroup {lean}`M` that does not
+centralize it. -/
 theorem le_or_le_centralizer {M : Subgroup G} (hN : N.IsMinimalNormal) (hM : M.Normal) :
     N ≤ M ∨ M ≤ centralizer (N : Set G) :=
   (hN.le_or_disjoint hM).imp_right fun hd _ hm ↦ mem_centralizer_iff.mpr fun _ hn ↦
@@ -134,14 +146,14 @@ theorem le_centralizer_of_ne {M : Subgroup G} (hN : N.IsMinimalNormal) (hM : M.I
     (hne : N ≠ M) : M ≤ centralizer (N : Set G) :=
   fun _ hm ↦ mem_centralizer_iff.mpr fun _ hn ↦ (hN.commute_of_ne hM hne hn hm).eq
 
-/-- A minimal normal subgroup `N` that contains its centralizer lies in every nontrivial normal
-subgroup. -/
+/-- A minimal normal subgroup {lean}`N` that contains its centralizer lies in every nontrivial
+normal subgroup. -/
 theorem le_of_centralizer_le {M : Subgroup G} (hN : N.IsMinimalNormal)
     (hC : centralizer (N : Set G) ≤ N) (hM : M.Normal) (hM' : M ≠ ⊥) : N ≤ M :=
   (hN.le_or_le_centralizer hM).elim id fun h ↦
     ((hN.eq_bot_or_eq hM (h.trans hC)).resolve_left hM').ge
 
-/-- A minimal normal subgroup `N` that contains its centralizer is the only minimal normal
+/-- A minimal normal subgroup {lean}`N` that contains its centralizer is the only minimal normal
 subgroup. -/
 theorem eq_of_centralizer_le {M : Subgroup G} (hN : N.IsMinimalNormal)
     (hC : centralizer (N : Set G) ≤ N) (hM : M.IsMinimalNormal) : M = N :=
@@ -169,8 +181,8 @@ theorem Subgroup.isMinimalNormal_of_isSimpleGroup (N : Subgroup G) [N.Normal] [I
 namespace TauCeti
 
 variable (G) in
-/-- The normal subgroups of `G`, as a complete sublattice of `Subgroup G`: arbitrary joins and
-meets of normal subgroups are normal. -/
+/-- The normal subgroups of {lean}`G`, as a complete sublattice of {lean}`Subgroup G`: arbitrary
+joins and meets of normal subgroups are normal. -/
 def normalSubgroups : CompleteSublattice (Subgroup G) :=
   CompleteSublattice.mk' {N | N.Normal} (fun s hs ↦ sSup_normal s hs) fun s hs ↦ by
     rw [sInf_eq_iInf']
@@ -181,13 +193,13 @@ theorem mem_normalSubgroups {N : Subgroup G} : N ∈ normalSubgroups G ↔ N.Nor
   Iff.rfl
 
 variable (G) in
-/-- The complete lattice of normal subgroups of `G`, ordered by inclusion. -/
+/-- The complete lattice of normal subgroups of {lean}`G`, ordered by inclusion. -/
 abbrev NormalSubgroup : Type _ :=
   normalSubgroups G
 
 namespace NormalSubgroup
 
-/-- The underlying subgroup of a member of `NormalSubgroup G` is normal. -/
+/-- The underlying subgroup of a member of {lean}`NormalSubgroup G` is normal. -/
 instance (N : NormalSubgroup G) : (N : Subgroup G).Normal :=
   N.property
 
@@ -206,8 +218,8 @@ theorem coe_finset_sup {ι : Type*} (s : Finset ι) (f : ι → NormalSubgroup G
     ((s.sup f : NormalSubgroup G) : Subgroup G) = s.sup fun i ↦ (f i : Subgroup G) :=
   map_finset_sup (normalSubgroups G).subtype s f
 
-/-- **Dedekind's modular law** for normal subgroups: for normal `A ≤ C` and normal `B`,
-`(A ⊔ B) ⊓ C = A ⊔ (B ⊓ C)`. -/
+/-- *Dedekind's modular law* for normal subgroups: for normal $`A \le C` and normal $`B`,
+$`(A \sqcup B) \sqcap C = A \sqcup (B \sqcap C)`. -/
 instance instIsModularLattice : IsModularLattice (NormalSubgroup G) where
   sup_inf_le_assoc_of_le {_} B {_} h :=
     Subtype.coe_le_coe.mp (sup_inf_assoc_of_le_of_normal (B : Subgroup G) h).le
@@ -223,9 +235,9 @@ theorem isAtom_iff_isMinimalNormal {N : NormalSubgroup G} :
   · exact Or.inr congr(Subtype.val $e)
   · exact Or.inl congr(Subtype.val $(h.2 M' lt))
 
-/-- If `M ⋖ N` in the lattice of normal subgroups, the image of `N` in `G ⧸ M` is a minimal normal
-subgroup: normal subgroups of `G ⧸ M` below it pull back to normal subgroups of `G` between `M` and
-`N`. -/
+/-- If {lean}`M ⋖ N` in the lattice of normal subgroups, the image of {lean}`N` in $`G / M` is a
+minimal normal subgroup: normal subgroups of $`G / M` below it pull back to normal subgroups of
+{lean}`G` between {lean}`M` and {lean}`N`. -/
 theorem isMinimalNormal_map_mk'_of_covBy {M N : NormalSubgroup G} (h : M ⋖ N) :
     ((N : Subgroup G).map (QuotientGroup.mk' (M : Subgroup G))).IsMinimalNormal := by
   set π := QuotientGroup.mk' (M : Subgroup G)
@@ -274,7 +286,7 @@ end NormalSubgroup
 end TauCeti
 
 open TauCeti in
-/-- A nontrivial finite normal subgroup `M`, for instance any nontrivial normal subgroup of a
+/-- A nontrivial finite normal subgroup {lean}`M`, for instance any nontrivial normal subgroup of a
 finite group, contains a minimal normal subgroup. -/
 theorem Subgroup.exists_isMinimalNormal_le {M : Subgroup G} [M.Normal] [Finite M] (hM : M ≠ ⊥) :
     ∃ N : Subgroup G, N.IsMinimalNormal ∧ N ≤ M := by

@@ -11,6 +11,9 @@ public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.SetTheory.Cardinal.NatCard
 import TauCeti.GroupTheory.GroupAction.Centralizer
 import TauCeti.GroupTheory.GroupAction.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of a group of permutations
@@ -21,28 +24,29 @@ commutation then makes the permutation fix that letter too. So the centralizer o
 group of permutations, acting on the letters by evaluation, acts freely, and its order divides the
 number of letters.
 
-For a group `G` acting on `Ω`, the centralizer in `Equiv.Perm Ω` of the image
-`Set.range (MulAction.toPermHom G Ω)` of `G` consists of the equivariant permutations of `Ω`, so
-its action commutes with that of `G`, and the image of a second group acting on `Ω` lies in it
-exactly when the two actions commute.
+For a group $`G` acting on $`\Omega`, the centralizer in {forward_lean}`Equiv.Perm Ω` of the image
+{forward_lean}`Set.range (MulAction.toPermHom G Ω)` of $`G` consists of the equivariant
+permutations of $`\Omega`, so its action commutes with that of $`G`, and the image of a second
+group acting on $`\Omega` lies in it exactly when the two actions commute.
 
 ## Main results
 
-* `Subgroup.eq_one_of_mem_centralizer_of_apply_eq`: a permutation commuting with a transitive group
-  of permutations and fixing a letter is the identity.
-* `Subgroup.card_centralizer_dvd`: the `Nat.card` of that centralizer divides the `Nat.card` of
-  the letters.
-* `MulAction.mem_centralizer_range_toPermHom_iff`: a permutation centralizes the image of
+* {forward}`Subgroup.eq_one_of_mem_centralizer_of_apply_eq`: a permutation commuting with a
+  transitive group of permutations and fixing a letter is the identity.
+* {forward}`Subgroup.card_centralizer_dvd`: the {name}`Nat.card` of that centralizer divides the
+  {name}`Nat.card` of the letters.
+* {forward}`MulAction.mem_centralizer_range_toPermHom_iff`: a permutation centralizes the image of
   an action exactly when it is equivariant.
-* `MulAction.range_toPermHom_le_centralizer_range_toPermHom_iff`: the image of a second
+* {forward}`MulAction.range_toPermHom_le_centralizer_range_toPermHom_iff`: the image of a second
   group lies in the centralizer exactly when the two actions commute.
-* `MulAction.smulCommClass_centralizer_range_toPermHom_right`,
-  `MulAction.smulCommClass_centralizer_range_toPermHom_left`: the actions of a group and
+* {forward}`MulAction.smulCommClass_centralizer_range_toPermHom_right`,
+  {forward}`MulAction.smulCommClass_centralizer_range_toPermHom_left`: the actions of a group and
   of the centralizer of its image in the permutations commute.
-* `Equiv.Perm.center_eq_bot`: the permutations of at least three letters have trivial centre.
+* {forward}`Equiv.Perm.center_eq_bot`: the permutations of at least three letters have trivial
+  centre.
 
-The counting step is `MulAction.natCard_dvd_natCard_of_isCancelSMul`: every orbit of a free action
-is a copy of the acting group, so the order of the centralizer divides the number of letters.
+The counting step is {name}`MulAction.natCard_dvd_natCard_of_isCancelSMul`: every orbit of a free
+action is a copy of the acting group, so the order of the centralizer divides the number of letters.
 -/
 
 public section
@@ -61,8 +65,8 @@ theorem eq_one_of_mem_centralizer_of_apply_eq
   have := hG
   congrArg Subtype.val (isCancelSMul_iff_eq_one_of_smul_eq.mp inferInstance ⟨τ, hτ⟩ i hi)
 
-/-- **The order of the centralizer of a transitive group of permutations divides the number of
-letters**, the centralizer acting freely on them. Since `Nat.card` is `0` on an infinite type,
+/-- *The order of the centralizer of a transitive group of permutations divides the number of
+letters*, the centralizer acting freely on them. Since {name}`Nat.card` is $`0` on an infinite type,
 this bounds the order of the centralizer only on a finite set of letters. -/
 theorem card_centralizer_dvd
     {G : Subgroup (Equiv.Perm α)} (hG : MulAction.IsPretransitive G α) :
@@ -95,8 +99,8 @@ instance smulCommClass_centralizer_range_toPermHom_left :
     SMulCommClass (Subgroup.centralizer (Set.range (toPermHom G Ω))) G Ω :=
   .symm G (Subgroup.centralizer (Set.range (toPermHom G Ω))) Ω
 
-/-- The image of a group `N` in the permutations centralizes the image of `G` exactly when the
-actions of `G` and `N` commute. -/
+/-- The image of a group {lean}`N` in the permutations centralizes the image of {lean}`G` exactly
+when the actions of {lean}`G` and {lean}`N` commute. -/
 theorem range_toPermHom_le_centralizer_range_toPermHom_iff {N : Type*} [Group N] [MulAction N Ω] :
     (toPermHom N Ω).range ≤ Subgroup.centralizer (Set.range (toPermHom G Ω)) ↔
       SMulCommClass G N Ω := by
@@ -109,8 +113,8 @@ end MulAction
 
 namespace Equiv.Perm
 
-/-- **The permutations of at least three letters have trivial centre.** A permutation `g` moving
-a letter `a` does not commute with the transposition of `g a` and a third letter. -/
+/-- *The permutations of at least three letters have trivial centre.* A permutation $`g` moving
+a letter $`a` does not commute with the transposition of $`g(a)` and a third letter. -/
 theorem center_eq_bot {α : Type*} (hα : 3 ≤ Cardinal.mk α) : Subgroup.center (Perm α) = ⊥ := by
   classical
   refine (Subgroup.eq_bot_iff_forall _).2 fun g hg ↦

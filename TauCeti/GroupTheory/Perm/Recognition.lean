@@ -11,6 +11,9 @@ public import Mathlib.GroupTheory.Perm.Cycle.Type
 public import Mathlib.GroupTheory.SpecificGroups.Alternating.Simple
 public import TauCeti.GroupTheory.GroupAction.Transitive
 import Mathlib.GroupTheory.GroupAction.Jordan
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing cycles and transpositions in a permutation group
@@ -27,32 +30,32 @@ second result produces. In the Galois-theoretic application the cycle pattern of
 to the second result is the degree pattern of a factorization of a polynomial modulo a prime, read
 through the Frobenius element.
 
-A subgroup of `Sₙ`, `n ≥ 5`, of index less than `n` contains `Aₙ`. This recognizes the large
+A subgroup of $`S_n`, $`n \ge 5`, of index less than $`n` contains $`A_n`. This recognizes the large
 subgroups in the low-degree classification, where the order of a subgroup bounds its index.
 
 ## Main results
 
-* `TauCeti.card_dvd_natCard_and_natCard_dvd_factorial_of_isPretransitive`: the order of a
-  transitive permutation group of degree `n` is a multiple of `n` and a divisor of `n !`.
-* `TauCeti.exists_isCycle_mem_of_isPretransitive_of_prime_card`: a transitive permutation group
-  of prime degree contains a full cycle.
-* `TauCeti.subgroup_eq_top_of_isPretransitive_of_prime_card_of_isSwap_mem`: a transitive
+* {forward}`TauCeti.card_dvd_natCard_and_natCard_dvd_factorial_of_isPretransitive`: the order of a
+  transitive permutation group of degree $`n` is a multiple of $`n` and a divisor of $`n!`.
+* {forward}`TauCeti.exists_isCycle_mem_of_isPretransitive_of_prime_card`: a transitive permutation
+  group of prime degree contains a full cycle.
+* {forward}`TauCeti.subgroup_eq_top_of_isPretransitive_of_prime_card_of_isSwap_mem`: a transitive
   permutation group of prime degree that contains a transposition is the full symmetric group.
-* `TauCeti.alternatingGroup_le_of_isPretransitive_of_orderOf_eq_three`: a transitive subgroup of
-  `S₅` containing an element of order `3` contains `A₅`.
-* `TauCeti.subgroup_eq_top_of_isPretransitive_of_orderOf_eq_six`: a transitive subgroup of `S₅`
-  containing an element of order `6` is the full symmetric group.
-* `TauCeti.alternatingGroup_le_of_index_lt`: a subgroup of `Sₙ`, `n ≥ 5`, of index less than
-  `n` contains `Aₙ`.
-* `TauCeti.eq_alternatingGroup_or_eq_top_of_isPretransitive_of_card_le_three`: a transitive
-  subgroup of `Sₙ`, `n ≤ 3`, is `Aₙ` or `Sₙ`.
-* `Equiv.Perm.cycleType_eq_two_three_of_orderOf_eq_six`: an order-six permutation on five points
-  has cycle type `(2, 3)`.
-* `Equiv.Perm.isThreeCycle_of_orderOf_eq_three`: an order-three permutation on five points is a
-  three-cycle.
-* `Equiv.Perm.isSwap_pow_prod_erase_two_cycleType_and_odd`: if a permutation has exactly one
-  2-cycle and all its other cycles have odd length, an explicit odd power is a transposition.
-* `Equiv.Perm.exists_odd_isSwap_pow`: the corresponding existential form.
+* {forward}`TauCeti.alternatingGroup_le_of_isPretransitive_of_orderOf_eq_three`: a transitive
+  subgroup of $`S_5` containing an element of order $`3` contains $`A_5`.
+* {forward}`TauCeti.subgroup_eq_top_of_isPretransitive_of_orderOf_eq_six`: a transitive subgroup of
+  $`S_5` containing an element of order $`6` is the full symmetric group.
+* {forward}`TauCeti.alternatingGroup_le_of_index_lt`: a subgroup of $`S_n`, $`n \ge 5`, of index
+  less than $`n` contains $`A_n`.
+* {forward}`TauCeti.eq_alternatingGroup_or_eq_top_of_isPretransitive_of_card_le_three`: a transitive
+  subgroup of $`S_n`, $`n \le 3`, is $`A_n` or $`S_n`.
+* {forward}`Equiv.Perm.cycleType_eq_two_three_of_orderOf_eq_six`: an order-six permutation on five
+  points has cycle type $`(2, 3)`.
+* {forward}`Equiv.Perm.isThreeCycle_of_orderOf_eq_three`: an order-three permutation on five points
+  is a three-cycle.
+* {forward}`Equiv.Perm.isSwap_pow_prod_erase_two_cycleType_and_odd`: if a permutation has exactly
+  one 2-cycle and all its other cycles have odd length, an explicit odd power is a transposition.
+* {forward}`Equiv.Perm.exists_odd_isSwap_pow`: the corresponding existential form.
 -/
 
 public section
@@ -64,9 +67,9 @@ open MulAction
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 omit [DecidableEq α] in
-/-- The order of a transitive permutation group on a nonempty finite set `α` is a multiple of the
-degree `Fintype.card α`, by `TauCeti.natCard_dvd_natCard_of_isPretransitive`, and a divisor of
-`(Fintype.card α)!`, by Lagrange's theorem. -/
+/-- The order of a transitive permutation group on a nonempty finite set {lean}`α` is a multiple of
+the degree {lean}`Fintype.card α`, by {name}`TauCeti.natCard_dvd_natCard_of_isPretransitive`, and a
+divisor of {lean}`(Fintype.card α).factorial`, by Lagrange's theorem. -/
 theorem card_dvd_natCard_and_natCard_dvd_factorial_of_isPretransitive
     (G : Subgroup (Equiv.Perm α)) [IsPretransitive G α] [Nonempty α] :
     Fintype.card α ∣ Nat.card G ∧ Nat.card G ∣ (Fintype.card α).factorial := by
@@ -77,8 +80,8 @@ theorem card_dvd_natCard_and_natCard_dvd_factorial_of_isPretransitive
 /-- A transitive permutation group of prime degree contains a full cycle.
 
 The returned permutation has order and support cardinality equal to the degree, so its support
-is all of `α`. This is intended as a prime-degree recognition input for the low-degree
-classification and for the prime-degree branch of the `Sₙ` realization argument.
+is all of {lean}`α`. This is intended as a prime-degree recognition input for the low-degree
+classification and for the prime-degree branch of the $`S_n` realization argument.
 -/
 theorem exists_isCycle_mem_of_isPretransitive_of_prime_card
     {G : Subgroup (Equiv.Perm α)} (hG : IsPretransitive G α)
@@ -117,7 +120,7 @@ theorem subgroup_eq_top_of_isPretransitive_of_prime_card_of_isSwap_mem
   exact Equiv.Perm.subgroup_eq_top_of_isPreprimitive_of_isSwap_mem
     (IsPreprimitive.of_prime_card hp) g hgSwap hg
 
-/-- A subgroup of the symmetric group on `n ≥ 5` points whose index is less than `n` contains
+/-- A subgroup of the symmetric group on $`n \ge 5` points whose index is less than $`n` contains
 the alternating group. -/
 theorem alternatingGroup_le_of_index_lt (hα : 5 ≤ Nat.card α)
     {H : Subgroup (Equiv.Perm α)} (hH : H.index < Nat.card α) : alternatingGroup α ≤ H := by
@@ -204,7 +207,7 @@ theorem _root_.Equiv.Perm.exists_odd_isSwap_pow {σ : Equiv.Perm α}
   have h := σ.isSwap_pow_prod_erase_two_cycleType_and_odd htwo hodd
   exact ⟨(σ.cycleType.erase 2).prod, h.2, h.1⟩
 
-/-- A permutation of order `6` on five points has cycle type `(2, 3)`: it is the product of a
+/-- A permutation of order $`6` on five points has cycle type $`(2, 3)`: it is the product of a
 transposition and a three-cycle. -/
 theorem _root_.Equiv.Perm.cycleType_eq_two_three_of_orderOf_eq_six {σ : Equiv.Perm α}
     (hcard : Fintype.card α = 5) (hσ : orderOf σ = 6) : σ.cycleType = {2, 3} := by
@@ -231,7 +234,7 @@ theorem _root_.Equiv.Perm.cycleType_eq_two_three_of_orderOf_eq_six {σ : Equiv.P
   simp only [Multiset.insert_eq_cons, Multiset.card_cons, Multiset.card_singleton]
   omega
 
-/-- A permutation of order `3` on five points is a three-cycle. -/
+/-- A permutation of order $`3` on five points is a three-cycle. -/
 theorem _root_.Equiv.Perm.isThreeCycle_of_orderOf_eq_three {σ : Equiv.Perm α}
     (hcard : Fintype.card α = 5) (hσ : orderOf σ = 3) : Equiv.Perm.IsThreeCycle σ := by
   obtain ⟨n, hn⟩ := Equiv.Perm.cycleType_prime_order (hσ ▸ Nat.prime_three)
@@ -241,9 +244,9 @@ theorem _root_.Equiv.Perm.isThreeCycle_of_orderOf_eq_three {σ : Equiv.Perm α}
     omega
   simp [Equiv.Perm.IsThreeCycle, hn, hσ, hn0]
 
-/-- **A transitive subgroup of `S₅` containing an element of order `3` contains the alternating
-group.** On five points an element of order `3` is a three-cycle, so a primitive criterion
-applies: a primitive subgroup of `Sₙ`, `n ≥ 3`, containing a three-cycle contains `Aₙ`. -/
+/-- *A transitive subgroup of $`S_5` containing an element of order $`3` contains the alternating
+group.* On five points an element of order $`3` is a three-cycle, so a primitive criterion
+applies: a primitive subgroup of $`S_n`, $`n \ge 3`, containing a three-cycle contains $`A_n`. -/
 theorem alternatingGroup_le_of_isPretransitive_of_orderOf_eq_three
     (hcard : Fintype.card α = 5) {G : Subgroup (Equiv.Perm α)} (hG : IsPretransitive G α)
     {σ : Equiv.Perm α} (hσ : orderOf σ = 3) (hg : σ ∈ G) : alternatingGroup α ≤ G := by
@@ -254,8 +257,8 @@ theorem alternatingGroup_le_of_isPretransitive_of_orderOf_eq_three
   rw [Nat.card_eq_fintype_card, hcard]
   exact Nat.prime_five
 
-/-- **A transitive subgroup of `S₅` containing an element of order `6` is the full symmetric
-group.** On five points an element of order `6` is the product of a transposition and a
+/-- *A transitive subgroup of $`S_5` containing an element of order $`6` is the full symmetric
+group.* On five points an element of order $`6` is the product of a transposition and a
 three-cycle, so some odd power of it is a transposition and the transposition criterion
 applies. -/
 theorem subgroup_eq_top_of_isPretransitive_of_orderOf_eq_six

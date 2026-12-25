@@ -10,21 +10,23 @@ public import TauCeti.AlgebraicTopology.SimplicialComplex.OrderComplex
 public import TauCeti.AlgebraicTopology.SimplicialComplex.Pure
 import Mathlib.Tactic.FinCases
 
+set_option doc.verso true
+
 /-!
-# The four-tetrahedron Bruhat-chain complex for `S₃`
+# The four-tetrahedron Bruhat-chain complex for $`S_3`
 
 The order complex of Bruhat order on the six actual permutations of three letters has four
-maximal tetrahedra: `{1, s, st, sts}`, `{1, s, ts, sts}`, `{1, t, st, sts}`, and
-`{1, t, ts, sts}`. This file constructs that complex, characterizes all its faces, and
+maximal tetrahedra: $`\{1, s, st, sts\}`, $`\{1, s, ts, sts\}`, $`\{1, t, st, sts\}`, and
+$`\{1, t, ts, sts\}`. This file constructs that complex, characterizes all its faces, and
 identifies its maximal faces and their intersections. Changing either middle vertex glues two
-tetrahedra along a triangle; changing both leaves the common edge `{1, sts}`.
+tetrahedra along a triangle; changing both leaves the common edge $`\{1, sts\}`.
 
 This is a complex of possible chains of path directions. Its simplex points allow arbitrary
 nonnegative real barycentric coordinates; they are not the finite set of LS paths of a fixed
 shape, whose rational breaks must also satisfy the chain integrality conditions.
 
-References: Björner–Brenti, *Combinatorics of Coxeter Groups*, §2.2; Littelmann,
-*Paths and root operators in representation theory*, Ann. of Math. 142 (1995), §4.
+References: Björner–Brenti, _Combinatorics of Coxeter Groups_, §2.2; Littelmann,
+_Paths and root operators in representation theory_, Ann. of Math. 142 (1995), §4.
 -/
 
 public section
@@ -38,8 +40,8 @@ noncomputable def symmetricThreeBruhatComplex : AbstractSimplicialComplex (Equiv
   letI := (permCoxeterSystem 3).bruhatPartialOrder
   AbstractSimplicialComplex.orderComplex (Equiv.Perm (Fin 3))
 
-/-- A finite set of permutations on three letters is a face of `symmetricThreeBruhatComplex` if and
-only if it is nonempty and pairwise comparable in Bruhat order. -/
+/-- A finite set of permutations on three letters is a face of {name}`symmetricThreeBruhatComplex`
+if and only if it is nonempty and pairwise comparable in Bruhat order. -/
 theorem mem_symmetricThreeBruhatComplex_iff_bruhatLE {σ : Finset (Equiv.Perm (Fin 3))} :
     σ ∈ symmetricThreeBruhatComplex ↔
       σ.Nonempty ∧ ∀ u ∈ σ, ∀ v ∈ σ,
@@ -74,7 +76,7 @@ theorem mem_symmetricThreeBruhatComplex_iff {σ : Finset (Equiv.Perm (Fin 3))} :
     · exact Or.inl (Or.inl (h hu hv he))
     · exact Or.inr (Or.inr hlt)
 
-/-- A maximal chain chooses one of `s, t` and one of `st, ts`, together with both endpoints. -/
+/-- A maximal chain chooses one of $`s, t` and one of $`st, ts`, together with both endpoints. -/
 def symmetricThreeBruhatTetrahedron (a b : Fin 2) : Finset (Equiv.Perm (Fin 3)) :=
   {symmetricThreeVertex 0, symmetricThreeVertex (![1, 2] a),
     symmetricThreeVertex (![3, 4] b), symmetricThreeVertex 5}

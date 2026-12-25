@@ -6,39 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.OrderOfElement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Powers equal to `-1` and the order of an element
+# Powers equal to $`-1` and the order of an element
 
-If `-1 ≠ 1` in a monoid with distributive negation, no power of an element of odd order is `-1`,
-as recorded by `TauCeti.pow_ne_neg_one_of_odd_orderOf`. The monoid homomorphism version
-`MonoidHom.map_pow_mul_ne_neg_one_of_odd_orderOf` applies this to the orbit of a label that
-maps to `1`.
+If $`-1 \ne 1` in a monoid with distributive negation, no power of an element of odd order is $`-1`,
+as recorded by {forward}`TauCeti.pow_ne_neg_one_of_odd_orderOf`. The monoid homomorphism version
+{forward}`MonoidHom.map_pow_mul_ne_neg_one_of_odd_orderOf` applies this to the orbit of a label that
+maps to $`1`.
 
-Let `u` be an element of order `2 * m`, with `m ≠ 0`, in a ring without zero divisors. Then
-`u ^ m` squares to `1` and is not `1`, so it is `-1`, the only other square root of `1`. Since
-the powers of `u` repeat with period `2 * m`, the exponents `k` with `u ^ k = -1` are exactly the
-odd multiples of `m`: those with `m ∣ k` and `¬ 2 * m ∣ k`.
+Let $`u` be an element of order $`2 \cdot m`, with $`m \ne 0`, in a ring without zero divisors. Then
+$`u^m` squares to $`1` and is not $`1`, so it is $`-1`, the only other square root of $`1`. Since
+the powers of $`u` repeat with period $`2 \cdot m`, the exponents $`k` with $`u^k = -1` are exactly
+the odd multiples of $`m`: those with $`m \mid k` and $`\neg 2 \cdot m \mid k`.
 
-The hypothesis that there are no zero divisors is needed: in `ZMod 8` the residue `3` has order
-`2` but is not `-1`. In characteristic two no element has even order, since `-1 = 1`.
+The hypothesis that there are no zero divisors is needed: in {lean}`ZMod 8` the residue $`3` has
+order $`2` but is not $`-1`. In characteristic two no element has even order, since $`-1 = 1`.
 
-Applied to residues modulo a prime, this decides which `q ^ k + 1` the prime divides from the
-multiplicative order of `q`.
+Applied to residues modulo a prime, this decides which $`q^k + 1` the prime divides from the
+multiplicative order of $`q`.
 
 ## Main results
 
-* `TauCeti.pow_eq_neg_one_of_orderOf_eq_two_mul`: if `orderOf u = 2 * m` and `m ≠ 0`, then
-  `u ^ m = -1`.
-* `TauCeti.pow_eq_neg_one_iff_of_orderOf_eq_two_mul`: if `orderOf u = 2 * m` and `m ≠ 0`, then
-  `u ^ k = -1` if and only if `m ∣ k` and `¬ 2 * m ∣ k`.
+* {forward}`TauCeti.pow_eq_neg_one_of_orderOf_eq_two_mul`: if
+  $`\operatorname{orderOf}(u) = 2 \cdot m` and $`m \ne 0`, then $`u^m = -1`.
+* {forward}`TauCeti.pow_eq_neg_one_iff_of_orderOf_eq_two_mul`: if
+  $`\operatorname{orderOf}(u) = 2 \cdot m` and $`m \ne 0`, then $`u^k = -1` if and only if
+  $`m \mid k` and $`\neg 2 \cdot m \mid k`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- If `-1 ≠ 1`, no power of an element of odd order is `-1`. -/
+/-- If $`-1 \ne 1`, no power of an element of odd order is $`-1`. -/
 theorem pow_ne_neg_one_of_odd_orderOf {M : Type*} [Monoid M] [HasDistribNeg M] {a : M}
     (h : (-1 : M) ≠ 1) (ha : Odd (orderOf a)) (i : ℕ) : a ^ i ≠ -1 := by
   intro he
@@ -49,15 +53,15 @@ theorem pow_ne_neg_one_of_odd_orderOf {M : Type*} [Monoid M] [HasDistribNeg M] {
 
 variable {R : Type*} [Ring R] [NoZeroDivisors R] {u : R} {m : ℕ}
 
-/-- In a ring without zero divisors, an element of order `2 * m` with `m ≠ 0` has `m`-th power
-`-1`. -/
+/-- In a ring without zero divisors, an element of order $`2 \cdot m` with $`m \ne 0` has
+{lean}`m`-th power $`-1`. -/
 theorem pow_eq_neg_one_of_orderOf_eq_two_mul (hu : orderOf u = 2 * m) (hm : m ≠ 0) :
     u ^ m = -1 := by
   have hsq : u ^ m * u ^ m = 1 := by rw [← pow_add, ← two_mul, ← hu, pow_orderOf_eq_one]
   exact (mul_self_eq_one_iff.1 hsq).resolve_left (pow_ne_one_of_lt_orderOf hm (by omega))
 
-/-- In a ring without zero divisors, if `u` has order `2 * m` with `m ≠ 0`, then `u ^ k = -1`
-exactly for the odd multiples `k` of `m`. -/
+/-- In a ring without zero divisors, if {lean}`u` has order $`2 \cdot m` with $`m \ne 0`, then
+$`u^k = -1` exactly for the odd multiples {lean}`k` of {lean}`m`. -/
 theorem pow_eq_neg_one_iff_of_orderOf_eq_two_mul (hu : orderOf u = 2 * m) (hm : m ≠ 0) (k : ℕ) :
     u ^ k = -1 ↔ m ∣ k ∧ ¬ 2 * m ∣ k := by
   have hm' := pow_eq_neg_one_of_orderOf_eq_two_mul hu hm
@@ -76,8 +80,8 @@ theorem pow_eq_neg_one_iff_of_orderOf_eq_two_mul (hu : orderOf u = 2 * m) (hm : 
 
 end TauCeti
 
-/-- If `-1 ≠ 1` and the image of `g` under `f` has odd order, the orbit under powers of `g`
-of a label of class `1` misses class `-1`. -/
+/-- If $`-1 \ne 1` and the image of {lean}`g` under {lean}`f` has odd order, the orbit under powers
+of {lean}`g` of a label of class $`1` misses class $`-1`. -/
 theorem MonoidHom.map_pow_mul_ne_neg_one_of_odd_orderOf {A M : Type*}
     [Monoid A] [Monoid M] [HasDistribNeg M] (f : A →* M) {g τ : A}
     (hneg : (-1 : M) ≠ 1) (hg : Odd (orderOf (f g))) (hτ : f τ = 1) (i : ℕ) :

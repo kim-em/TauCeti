@@ -7,21 +7,23 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Janko.One.Orbits
 
+set_option doc.verso true
+
 /-!
 # The order of the first Janko permutation model
 
-The exact ATLAS model `TauCeti.Sporadic.J1` has order `175560`. Its stabilizer chain
-along `0, 1, 2` has basic-orbit lengths `266, 110, 6` and trivial final stabilizer.
-The order concerns this permutation model, not the abstract presented group.
-The surjection `exists_surjective_J1` also gives the corresponding lower bound on
-the order of the presented group when it is finite.
+The exact ATLAS model {name}`TauCeti.Sporadic.J1` has order $`175560`. Its stabilizer chain along
+$`0, 1, 2` has basic-orbit lengths $`266, 110, 6` and trivial final stabilizer. The order concerns
+this permutation model, not the abstract presented group. The surjection
+{name (full := TauCeti.Sporadic.exists_surjective_J1)}`exists_surjective_J1` also gives the
+corresponding lower bound on the order of the presented group when it is finite.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `J1G1-p266B0`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/J1G1-p266B0>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation J1G1-p266B0,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/J1G1-p266B0`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -29,13 +31,13 @@ public section
 
 namespace TauCeti.Sporadic
 
-/-- The ATLAS first Janko permutation model has order `175560 = 266 * 110 * 6`. -/
+/-- The ATLAS first Janko permutation model has order $`175560 = 266 \cdot 110 \cdot 6`. -/
 theorem card_J1 : Nat.card J1 = 175560 := by
   rw [J1.card_eq_29260_mul_card_stabilizerChain, J1.card_stabilizerChain_two]
 
-/-- The presented first Janko group, when finite, has at least `175560` elements.
+/-- The presented first Janko group, when finite, has at least $`175560` elements.
 A surjection alone does not prove finiteness, so the nonzero-cardinality hypothesis
-is essential with the convention `Nat.card = 0` for infinite types. -/
+is essential with the convention {lean}`Nat.card = 0` for infinite types. -/
 theorem le_natCard_group_J1 (h : 0 < Nat.card SporadicName.J1.Group) :
     175560 ≤ Nat.card SporadicName.J1.Group := by
   have := Nat.finite_of_card_ne_zero h.ne'

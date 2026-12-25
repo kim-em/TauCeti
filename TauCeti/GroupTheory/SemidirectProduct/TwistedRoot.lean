@@ -15,78 +15,116 @@ import Mathlib.Dynamics.FixedPoints.Basic
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.Tactic.Group
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted roots in a coset of a semidirect product
 
-Let a group `Q` act on a group `N` through `φ : Q →* MulAut N`, and let `σ : Q`. The elements of
-`N ⋊[φ] Q` over `σ` are the products `inl a * inr σ`, and the power of `inl a * inr σ` with
-exponent the order `d` of `σ` is `inl` of the twisted norm `a * φ σ a * ⋯ * (φ σ)^(d - 1) a`
-(`TauCeti.inl_mul_inr_pow`). Conjugation by `inl x`, `x : N`, carries `inl a * inr σ` to
-`inl (x * a * (φ σ x)⁻¹) * inr σ` (`TauCeti.inl_mul_inl_mul_inr_mul_inv`), so functions on the
-coset of `σ` invariant under conjugation by `N` are the functions of `a : N` invariant under the
-twisted conjugation `a ↦ x * a * (φ σ x)⁻¹`.
+Let a group $`Q` act on a group $`N` through a monoid homomorphism $`\varphi` from $`Q` to
+$`\operatorname{MulAut}(N)`, and let $`\sigma : Q`. The elements of $`N \rtimes[\varphi] Q` over
+$`\sigma` are the products $`\operatorname{inl}(a) \cdot \operatorname{inr}(\sigma)`, and the power
+of $`\operatorname{inl}(a) \cdot \operatorname{inr}(\sigma)` with exponent the order $`d` of
+$`\sigma` is {forward_lean (ns := MonoidHom.IsTwistedRoot)}`inl` of the twisted norm
+$`a \cdot \varphi(\sigma)(a) \cdots (\varphi(\sigma))^{d - 1}(a)` ({name}`TauCeti.inl_mul_inr_pow`).
+Conjugation by {forward_lean (ns := MonoidHom.IsTwistedRoot)}`inl x`, $`x : N`, carries
+$`\operatorname{inl}(a) \cdot \operatorname{inr}(\sigma)` to
+$`\operatorname{inl}(x \cdot a \cdot \varphi(\sigma)(x)^{-1}) \cdot \operatorname{inr}(\sigma)`
+({name}`TauCeti.inl_mul_inl_mul_inr_mul_inv`), so functions on the coset of $`\sigma` invariant
+under conjugation by $`N` are the functions of $`a : N` invariant under the twisted conjugation
+$`a \mapsto x \cdot a \cdot \varphi(\sigma)(x)^{-1}`.
 
-Write `N^σ` for the subgroup of points of `N` fixed by `φ σ`. A *twisted root function* for `σ`
-(`MonoidHom.IsTwistedRoot`) is a map `ρ : N^σ → N`, equivariant under conjugation by elements of
-`N` carrying one fixed point to another, whose twisted norm is the identity. Then
-`r γ = inl (ρ γ) * inr σ` is, for every `γ : N^σ`, an element over `σ` whose `d`-th power is
-`inl γ`, and these roots are compatible with conjugation. This file shows that, for finite `N`,
-they parametrize the coset of `σ` up to conjugation by `N`, more precisely that every `g` over `σ`
-with `g ^ d = inl γ` is conjugate by `N` to `r γ`, and that they compute sums over the coset of
-functions invariant under conjugation by `N`. A function `Ψ` on `N ⋊[φ] Q` *descends* over the
-coset of `σ` to a function `X` on `N^σ` (`MonoidHom.DescendsOnCoset`) if `Ψ g = X γ` whenever `g`
-lies over `σ` and `g ^ d = inl γ`; for `Ψ` invariant under conjugation by `N` this says
-`X γ = Ψ (r γ)`.
+Write $`N^{\sigma}` for the subgroup of points of $`N` fixed by $`\varphi \sigma`. A _twisted root
+function_ for $`\sigma` ({forward}`MonoidHom.IsTwistedRoot`) is a map $`\rho : N^{\sigma} \to N`,
+equivariant under conjugation by elements of $`N` carrying one fixed point to another, whose twisted
+norm is the identity. Then
+$`r(\gamma) = \operatorname{inl}(\rho(\gamma)) \cdot \operatorname{inr}(\sigma)` is, for every
+$`\gamma : N^{\sigma}`, an element over $`\sigma` whose $`d`-th power is
+{forward_lean (ns := MonoidHom.IsTwistedRoot)}`inl γ`, and these roots are compatible with
+conjugation. This file shows that, for finite $`N`, they parametrize the coset of $`\sigma` up to
+conjugation by $`N`, more precisely that every $`g` over $`\sigma` with
+$`g^{d} = \operatorname{inl}(\gamma)` is conjugate by $`N` to $`r \gamma`, and that they compute
+sums over the coset of functions invariant under conjugation by $`N`. A function $`\Psi` on
+$`N \rtimes[\varphi] Q` _descends_ over the coset of $`\sigma` to a function $`X` on $`N^{\sigma}`
+({forward}`MonoidHom.DescendsOnCoset`) if $`\Psi g = X \gamma` whenever $`g` lies over $`\sigma` and
+$`g^{d} = \operatorname{inl}(\gamma)`; for $`\Psi` invariant under conjugation by $`N` this says
+$`X(\gamma) = \Psi(r(\gamma))`.
 
-In Shintani descent `N = GL_n(k')` and `Q = Gal(k'/k)` for finite fields `k ⊆ k'`; the points
-fixed by `σ` form `GL_n(k₀)`, `k₀` the fixed field of `σ`. A twisted root function exists there
-(`TauCeti.exists_isTwistedRoot_glMapMulAut`), and the results below are the properties of the
-roots `r γ` and the isometry between functions on the coset of `σ` in `GL_n(k') ⋊ Gal(k'/k)`
-invariant under conjugation by `GL_n(k')` and class functions on `GL_n(k₀)`.
+In Shintani descent $`N = \operatorname{GL}_n(k')` and $`Q = \operatorname{Gal}(k'/k)` for finite
+fields $`k \subseteq k'`; the points fixed by $`\sigma` form $`\operatorname{GL}_n(k_0)`, $`k_0` the
+fixed field of $`\sigma`. A twisted root function exists there
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.TwistedRoot")}`TauCeti.exists_isTwistedRoot_glMapMulAut`),
+and the results below are the properties of the roots $`r \gamma` and the isometry between functions
+on the coset of $`\sigma` in $`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)` invariant
+under conjugation by $`\operatorname{GL}_n(k')` and class functions on $`\operatorname{GL}_n(k_0)`.
 
 ## Main results
 
-* `MonoidHom.IsTwistedRoot.inl_mul_inr_pow_orderOf`: `r γ ^ orderOf σ = inl γ` for every
-  `γ : N^σ`.
-* `MonoidHom.IsTwistedRoot.inl_mul_mul_inv`: if a fixed point `v` conjugates `γ` to `δ`, then
-  conjugation by `inl v` carries `r γ` to `r δ`.
-* `MonoidHom.IsTwistedRoot.map_eq_self_and_mul_mul_inv_eq`: if `inl x` conjugates `r δ` to
-  `r γ`, then `x` is fixed by `φ σ` and conjugates `δ` to `γ`.
-* `MonoidHom.IsTwistedRoot.exists_mul_mul_inv_eq_of_mem`: for finite `N` and a subgroup `B` of
-  `N` stable under `φ σ` that contains `ρ γ` for its fixed points `γ`, every `a ∈ B` is
-  `x * ρ γ * (φ σ x)⁻¹` with `x ∈ B` and `γ ∈ B`.
-* `MonoidHom.IsTwistedRoot.exists_inl_mul_mul_inv_eq`: for finite `N`, every element over `σ` is
-  conjugate by an element of `N` to some `r γ`.
-* `MonoidHom.IsTwistedRoot.restrict`: a twisted root function restricts to a subgroup `H ≤ N`
-  carrying an action compatible with `φ σ` whenever `ρ` preserves `H`.
-* `MonoidHom.IsTwistedRoot.exists_inl_mul_mul_inv_eq_of_pow_orderOf`: for finite `N`, every element
-  over `σ` whose `orderOf σ`-th power is `inl γ` is conjugate by an element of `N` to `r γ`.
-* `MonoidHom.IsTwistedRoot.apply_eq_apply_of_pow_orderOf`: for finite `N`, any
-  `N`-conjugation-invariant
-  function on `N ⋊[φ] Q` descends on the coset of `σ` to `γ ↦ f (r γ)`.
-* `MonoidHom.IsTwistedRoot.descendsOnCoset_iff`: for finite `N`, a function invariant under
-  conjugation by `N` descends to `X` exactly when `X γ` is its value at `r γ`.
-* `MonoidHom.IsTwistedRoot.card_smul_sum_eq`: for finite `N` and a function `f` on `N` invariant
-  under `a ↦ x * a * (φ σ x)⁻¹`, `#N^σ • ∑ a, f a = #N • ∑ γ : N^σ, f (ρ γ)`.
-* `MonoidHom.IsTwistedRoot.inv_card_mul_sum_star_mul_eq`: the isometry: for finite `N` and
-  functions `Ψ, Ψ'` on the coset of `σ`, invariant under conjugation by `N`, that descend to
-  functions `X, X'` on `N^σ`, the normalized pairing `#N⁻¹ * ∑ a, star (Ψ a) * Ψ' a` over the
-  coset equals the normalized pairing `#N^σ⁻¹ * ∑ γ, star (X γ) * X' γ` over `N^σ`.
+* {forward}`MonoidHom.IsTwistedRoot.inl_mul_inr_pow_orderOf`:
+  $`r(\gamma)^{\operatorname{orderOf}(\sigma)} = \operatorname{inl}(\gamma)` for every
+  $`\gamma : N^{\sigma}`.
+* {forward}`MonoidHom.IsTwistedRoot.inl_mul_mul_inv`: if a fixed point $`v` conjugates $`\gamma` to
+  $`\delta`, then conjugation by {forward_lean (ns := MonoidHom.IsTwistedRoot)}`inl v` carries
+  $`r \gamma` to $`r \delta`.
+* {forward}`MonoidHom.IsTwistedRoot.map_eq_self_and_mul_mul_inv_eq`: if
+  {forward_lean (ns := MonoidHom.IsTwistedRoot)}`inl x` conjugates $`r \delta` to $`r \gamma`, then
+  $`x` is fixed by $`\varphi \sigma` and conjugates $`\delta` to $`\gamma`.
+* {forward}`MonoidHom.IsTwistedRoot.exists_mul_mul_inv_eq_of_mem`: for finite $`N` and a subgroup
+  $`B` of $`N` stable under $`\varphi \sigma` that contains $`\rho \gamma` for its fixed points
+  $`\gamma`, every $`a \in B` is $`x \cdot \rho(\gamma) \cdot \varphi(\sigma)(x)^{-1}` with
+  $`x \in B` and $`\gamma \in B`.
+* {forward}`MonoidHom.IsTwistedRoot.exists_inl_mul_mul_inv_eq`: for finite $`N`, every element over
+  $`\sigma` is conjugate by an element of $`N` to some $`r \gamma`.
+* {forward}`MonoidHom.IsTwistedRoot.restrict`: a twisted root function restricts to a subgroup
+  $`H \le N` carrying an action compatible with $`\varphi \sigma` whenever $`\rho` preserves $`H`.
+* {forward}`MonoidHom.IsTwistedRoot.exists_inl_mul_mul_inv_eq_of_pow_orderOf`: for finite $`N`,
+  every element over $`\sigma` whose $`\operatorname{orderOf}(\sigma)`-th power is
+  {forward_lean (ns := MonoidHom.IsTwistedRoot)}`inl γ` is conjugate by an element of $`N` to
+  $`r \gamma`.
+* {forward}`MonoidHom.IsTwistedRoot.apply_eq_apply_of_pow_orderOf`: for finite $`N`, any
+  $`N`-conjugation-invariant function on $`N \rtimes[\varphi] Q` descends on the coset of $`\sigma`
+  to $`\gamma \mapsto f(r(\gamma))`.
+* {forward}`MonoidHom.IsTwistedRoot.descendsOnCoset_iff`: for finite $`N`, a function invariant
+  under conjugation by $`N` descends to $`X` exactly when $`X \gamma` is its value at $`r \gamma`.
+* {forward}`MonoidHom.IsTwistedRoot.card_smul_sum_eq`: for finite $`N` and a function $`f` on $`N`
+  invariant under $`a \mapsto x \cdot a \cdot \varphi(\sigma)(x)^{-1}`,
+  $`\#N^{\sigma} \bullet \sum_{a} f(a) = \#N \bullet \sum_{\gamma : N^{\sigma}} f(\rho(\gamma))`.
+* {forward}`MonoidHom.IsTwistedRoot.inv_card_mul_sum_star_mul_eq`: the isometry: for finite $`N` and
+  functions $`\Psi, \Psi'` on the coset of $`\sigma`, invariant under conjugation by $`N`, that
+  descend to functions $`X, X'` on $`N^{\sigma}`, the normalized pairing
+  $`(\#N)^{-1} \cdot \sum_{a} \operatorname{star}(\Psi(a)) \cdot \Psi'(a)` over the coset equals the
+  normalized pairing
+  $`(\#N^{\sigma})^{-1} \cdot \sum_{\gamma} \operatorname{star}(X(\gamma)) \cdot X'(\gamma)` over
+  $`N^{\sigma}`.
 
 ## Provenance
 
-Adapted from `src/Lib/LocalGL/Shintani/CosetRootChoice.lean` of
-https://github.com/lsernau/grh-lean (commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC): `New.IsRootChoice`,
-`New.IsRootChoice.exists_conj_eq_of_map_eq`, `New.IsRootChoice.index_mul_finMean_eq_classInner`,
-`New.IsRootChoice.restrict_subgroup`, and `New.IsRootChoice.descendsOnCoset_comp`; the descent
-predicate follows `New.DescendsOnCoset` there and in `src/Lib/LocalGL/Shintani/CosetDescent.lean`.
+Adapted from [src/Lib/LocalGL/Shintani/CosetRootChoice.lean][CosetRootChoice] of
+https://github.com/lsernau/grh-lean (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC): [New.IsRootChoice][CosetRootChoice-73],
+[New.IsRootChoice.exists\_conj\_eq\_of\_map\_eq][CosetRootChoice-391],
+[New.IsRootChoice.index\_mul\_finMean\_eq\_classInner][CosetRootChoice-400],
+[New.IsRootChoice.restrict\_subgroup][CosetRootChoice-421], and
+[New.IsRootChoice.descendsOnCoset\_comp][CosetRootChoice-434]; the descent predicate follows
+[New.DescendsOnCoset][CosetDescent-57] there and in
+[src/Lib/LocalGL/Shintani/CosetDescent.lean][CosetDescent].
 
 ## References
 
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
   J. Math. Soc. Japan 28 (1976), 396–414.
+
+[CosetRootChoice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetRootChoice.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[CosetDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetDescent.lean
+[CosetRootChoice-73]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetRootChoice.lean#L73
+[CosetRootChoice-391]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetRootChoice.lean#L391
+[CosetRootChoice-400]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetRootChoice.lean#L400
+[CosetRootChoice-421]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetRootChoice.lean#L421
+[CosetRootChoice-434]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetRootChoice.lean#L434
+[CosetDescent-57]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetDescent.lean#L57
 -/
 
 public section
@@ -97,32 +135,37 @@ namespace MonoidHom
 
 variable {N Q : Type*} [Group N] [Group Q]
 
-/-- A **twisted root function** for `σ : Q` acting on `N` through `φ` is a map `ρ` from the
-subgroup `N^σ` of points fixed by `φ σ` to `N` such that
+/-- A *twisted root function* for $`\sigma : Q` acting on {lean}`N` through {lean}`φ` is a map
+{lean}`ρ` from the subgroup $`N^{\sigma}` of points fixed by {lean}`φ σ` to {lean}`N` such that
 
-* if `x : N` conjugates `γ : N^σ` to `δ : N^σ`, then it conjugates `ρ γ` to `ρ δ`;
-* for every `γ : N^σ` the twisted norm `ρ γ * φ σ (ρ γ) * ⋯ * (φ σ)^(d - 1) (ρ γ)`,
-  `d = orderOf σ`, is `γ`. -/
+* if $`x : N` conjugates $`\gamma : N^{\sigma}` to $`\delta : N^{\sigma}`, then it conjugates
+  $`\rho \gamma` to $`\rho \delta`;
+* for every $`\gamma : N^{\sigma}` the twisted norm
+  $`\rho(\gamma) \cdot \varphi(\sigma)(\rho(\gamma)) \cdots (\varphi(\sigma))^{d - 1}(\rho(\gamma))`,
+  $`d = \operatorname{orderOf}(\sigma)`, is $`\gamma`. -/
 structure IsTwistedRoot (φ : Q →* MulAut N) (σ : Q)
     (ρ : TauCeti.fixedSubgroup (φ σ).toMonoidHom → N) : Prop where
-  /-- If `x` conjugates the fixed point `γ` to the fixed point `δ`, it conjugates `ρ γ` to
-  `ρ δ`. -/
+  /-- If {lean}`x` conjugates the fixed point {lean}`γ` to the fixed point {lean}`δ`, it conjugates
+  {lean}`ρ γ` to {lean}`ρ δ`. -/
   conj_eq {x : N} {γ δ : TauCeti.fixedSubgroup (φ σ).toMonoidHom}
     (h : x * γ * x⁻¹ = δ) : ρ δ = x * ρ γ * x⁻¹
-  /-- For a fixed point `γ`, the twisted norm of `ρ γ` over the order of `σ` is `γ`. -/
+  /-- For a fixed point {lean}`γ`, the twisted norm of {lean}`ρ γ` over the order of {lean}`σ` is
+  {lean}`γ`. -/
   twistedNorm_eq (γ : TauCeti.fixedSubgroup (φ σ).toMonoidHom) :
     (φ σ).toMonoidHom.twistedNorm (orderOf σ) (ρ γ) = γ
 
-/-- A function `Ψ` on `N ⋊[φ] Q` **descends** over the coset of `σ` to a function `X` on the
-subgroup `N^σ` of points fixed by `φ σ` if `Ψ g = X γ` for every `g` over `σ` and every `γ : N^σ`
-with `g ^ orderOf σ = inl γ`. -/
+/-- A function {lean}`Ψ` on $`N \rtimes[\varphi] Q` *descends* over the coset of {lean}`σ` to a
+function {lean}`X` on the subgroup $`N^{\sigma}` of points fixed by {lean}`φ σ` if
+$`\Psi g = X \gamma` for every $`g` over {lean}`σ` and every $`\gamma : N^{\sigma}` with
+$`g^{\operatorname{orderOf}(\sigma)} = \operatorname{inl}(\gamma)`. -/
 def DescendsOnCoset {α : Type*} (φ : Q →* MulAut N) (σ : Q) (Ψ : N ⋊[φ] Q → α)
     (X : TauCeti.fixedSubgroup (φ σ).toMonoidHom → α) : Prop :=
   ∀ (g : N ⋊[φ] Q) (γ : TauCeti.fixedSubgroup (φ σ).toMonoidHom), g.right = σ →
     g ^ orderOf σ = SemidirectProduct.inl (γ : N) → Ψ g = X γ
 
-/-- Unfolding `MonoidHom.DescendsOnCoset`: `Ψ` descends to `X` over the coset of `σ` if and only if
-`Ψ g = X γ` for every `g` over `σ` and every `γ : N^σ` with `g ^ orderOf σ = inl γ`. -/
+/-- Unfolding {name}`MonoidHom.DescendsOnCoset`: {lean}`Ψ` descends to {lean}`X` over the coset of
+{lean}`σ` if and only if $`\Psi g = X \gamma` for every $`g` over {lean}`σ` and every
+$`\gamma : N^{\sigma}` with $`g^{\operatorname{orderOf}(\sigma)} = \operatorname{inl}(\gamma)`. -/
 theorem descendsOnCoset_iff_forall {α : Type*} {φ : Q →* MulAut N} {σ : Q}
     {Ψ : N ⋊[φ] Q → α} {X : TauCeti.fixedSubgroup (φ σ).toMonoidHom → α} :
     φ.DescendsOnCoset σ Ψ X ↔ ∀ (g : N ⋊[φ] Q) (γ : TauCeti.fixedSubgroup (φ σ).toMonoidHom),
@@ -133,15 +176,17 @@ namespace IsTwistedRoot
 
 variable {φ : Q →* MulAut N} {σ : Q} {ρ : TauCeti.fixedSubgroup (φ σ).toMonoidHom → N}
 
-/-- For a fixed point `γ`, the root `inl (ρ γ) * inr σ` is an `orderOf σ`-th root of `inl γ`. -/
+/-- For a fixed point {lean}`γ`, the root
+$`\operatorname{inl}(\rho(\gamma)) \cdot \operatorname{inr}(\sigma)` is an {lean}`orderOf σ`-th root
+of {forward_lean}`inl γ`. -/
 theorem inl_mul_inr_pow_orderOf (h : φ.IsTwistedRoot σ ρ)
     (γ : TauCeti.fixedSubgroup (φ σ).toMonoidHom) :
     (SemidirectProduct.inl (ρ γ) * SemidirectProduct.inr σ : N ⋊[φ] Q) ^ orderOf σ =
       SemidirectProduct.inl (γ : N) := by
   rw [TauCeti.inl_mul_inr_pow, h.twistedNorm_eq, pow_orderOf_eq_one, map_one, mul_one]
 
-/-- If a point `v` fixed by `φ σ` conjugates the fixed point `γ` to `δ`, then conjugation by
-`inl v` carries the root of `γ` to the root of `δ`. -/
+/-- If a point {lean}`v` fixed by {lean}`φ σ` conjugates the fixed point {lean}`γ` to {lean}`δ`,
+then conjugation by {forward_lean}`inl v` carries the root of {lean}`γ` to the root of {lean}`δ`. -/
 theorem inl_mul_mul_inv (h : φ.IsTwistedRoot σ ρ) {v : N}
     {γ δ : TauCeti.fixedSubgroup (φ σ).toMonoidHom} (hv : φ σ v = v) (hγδ : v * γ * v⁻¹ = δ) :
     SemidirectProduct.inl v * (SemidirectProduct.inl (ρ γ) * SemidirectProduct.inr σ) *
@@ -149,8 +194,9 @@ theorem inl_mul_mul_inv (h : φ.IsTwistedRoot σ ρ) {v : N}
       (SemidirectProduct.inl (ρ δ) * SemidirectProduct.inr σ : N ⋊[φ] Q) := by
   rw [TauCeti.inl_mul_inl_mul_inr_mul_inv, hv, h.conj_eq hγδ]
 
-/-- If conjugation by `inl x` carries the root of `δ` to the root of `γ`, for fixed points `γ, δ`,
-then `x` is fixed by `φ σ` and `x * δ * x⁻¹ = γ`. -/
+/-- If conjugation by {forward_lean}`inl x` carries the root of {lean}`δ` to the root of {lean}`γ`,
+for fixed points $`\gamma, \delta`, then {lean}`x` is fixed by {lean}`φ σ` and
+$`x \cdot \delta \cdot x^{-1} = \gamma`. -/
 theorem map_eq_self_and_mul_mul_inv_eq (h : φ.IsTwistedRoot σ ρ) {x : N}
     {γ δ : TauCeti.fixedSubgroup (φ σ).toMonoidHom}
     (hx : SemidirectProduct.inl x * (SemidirectProduct.inl (ρ δ) * SemidirectProduct.inr σ) *
@@ -171,9 +217,9 @@ theorem map_eq_self_and_mul_mul_inv_eq (h : φ.IsTwistedRoot σ ρ) {x : N}
   rw [TauCeti.inl_mul_inl_mul_inr_mul_inv, h.conj_eq hconj] at hx
   exact inv_injective (mul_left_cancel (SemidirectProduct.inl_injective (mul_right_cancel hx)))
 
-/-- If `x` and `x₀` twist the roots of the fixed points `γ` and `γ₀` to the same element,
-`x * ρ γ * (φ σ x)⁻¹ = x₀ * ρ γ₀ * (φ σ x₀)⁻¹`, then `x⁻¹ * x₀` is fixed by `φ σ` and conjugates
-`γ₀` to `γ`. -/
+/-- If {lean}`x` and {lean}`x₀` twist the roots of the fixed points {lean}`γ` and {lean}`γ₀` to the
+same element, {lean}`x * ρ γ * (φ σ x)⁻¹ = x₀ * ρ γ₀ * (φ σ x₀)⁻¹`, then $`x^{-1} \cdot x_0` is
+fixed by {lean}`φ σ` and conjugates {lean}`γ₀` to {lean}`γ`. -/
 private theorem inv_mul_of_twist_eq (h : φ.IsTwistedRoot σ ρ) {x x₀ : N}
     {γ γ₀ : TauCeti.fixedSubgroup (φ σ).toMonoidHom}
     (hP : x * ρ γ * (φ σ x)⁻¹ = x₀ * ρ γ₀ * (φ σ x₀)⁻¹) :
@@ -190,9 +236,11 @@ section Finite
 
 variable [Fintype N] [Fintype (TauCeti.fixedSubgroup (φ σ).toMonoidHom)]
 
-/-- For a subgroup `B` of `N`, the fibres of `(x, γ) ↦ x * ρ γ * (φ σ x)⁻¹` on the pairs with
-`x ∈ B` and `γ ∈ B` have `#(B ∩ N^σ)` elements: the fibre through `(x₀, γ₀)` consists of the
-`(x₀ * v⁻¹, v * γ₀ * v⁻¹)` with `v ∈ B ∩ N^σ`. -/
+/-- For a subgroup {lean}`B` of {lean}`N`, the fibres of
+$`(x, \gamma) \mapsto x \cdot \rho(\gamma) \cdot \varphi(\sigma)(x)^{-1}` on the pairs with
+$`x \in B` and $`\gamma \in B` have $`\#(B \cap N^{\sigma})` elements: the fibre through
+$`(x_0, \gamma_0)` consists of the $`(x_0 \cdot v^{-1}, v \cdot \gamma_0 \cdot v^{-1})` with
+$`v \in B \cap N^{\sigma}`. -/
 private theorem card_filter_twist_eq [DecidableEq N] (h : φ.IsTwistedRoot σ ρ) (B : Subgroup N)
     [DecidablePred (· ∈ B)] {x₀ : N} {γ₀ : TauCeti.fixedSubgroup (φ σ).toMonoidHom}
     (hx₀ : x₀ ∈ B) (hγ₀ : (γ₀ : N) ∈ B) :
@@ -223,9 +271,10 @@ private theorem card_filter_twist_eq [DecidableEq N] (h : φ.IsTwistedRoot σ ρ
     rw [Subgroup.coe_mul, Subgroup.coe_mul, Subgroup.coe_inv]
     exact (h.inv_mul_of_twist_eq (mem_filter.mp ht).2).2
 
-/-- For a subgroup `B` of `N` stable under `φ σ` and containing `ρ γ` for every fixed point
-`γ ∈ B`, the elements `x * ρ γ * (φ σ x)⁻¹` with `x ∈ B` and `γ ∈ B` fill `B`: their number of
-fibres is `#B * #(B ∩ N^σ) / #(B ∩ N^σ)`. -/
+/-- For a subgroup {lean}`B` of {lean}`N` stable under {lean}`φ σ` and containing $`\rho \gamma` for
+every fixed point $`\gamma \in B`, the elements
+$`x \cdot \rho(\gamma) \cdot \varphi(\sigma)(x)^{-1}` with $`x \in B` and $`\gamma \in B` fill
+{lean}`B`: their number of fibres is $`\#B \cdot \#(B \cap N^{\sigma}) / \#(B \cap N^{\sigma})`. -/
 private theorem image_twist_eq [DecidableEq N] (h : φ.IsTwistedRoot σ ρ) (B : Subgroup N)
     [DecidablePred (· ∈ B)] (hB : ∀ b ∈ B, φ σ b ∈ B)
     (hρ : ∀ γ : TauCeti.fixedSubgroup (φ σ).toMonoidHom, (γ : N) ∈ B → ρ γ ∈ B) :
@@ -252,10 +301,11 @@ private theorem image_twist_eq [DecidableEq N] (h : φ.IsTwistedRoot σ ρ) (B :
     card_pos.mpr ⟨1, mem_filter.mpr ⟨mem_univ _, B.one_mem⟩⟩
   exact eq_of_subset_of_card_le hsub (Nat.eq_of_mul_eq_mul_right hpos hcard).le
 
-/-- **Sums over the coset of `σ`.** For finite `N` and a function `f` on `N`, invariant under the
-twisted conjugation `a ↦ x * a * (φ σ x)⁻¹` (equivalently, `inl a * inr σ ↦ f a` is a function
-on the coset of `σ` invariant under conjugation by `inl x`, `x : N`),
-`#N^σ • ∑ a, f a = #N • ∑ γ : N^σ, f (ρ γ)`. -/
+/-- *Sums over the coset of {lean}`σ`.* For finite {lean}`N` and a function {lean}`f` on {lean}`N`,
+invariant under the twisted conjugation $`a \mapsto x \cdot a \cdot \varphi(\sigma)(x)^{-1}`
+(equivalently, $`\operatorname{inl}(a) \cdot \operatorname{inr}(\sigma) \mapsto f(a)` is a function
+on the coset of {lean}`σ` invariant under conjugation by {forward_lean}`inl x`, $`x : N`),
+$`\#N^{\sigma} \bullet \sum_{a} f(a) = \#N \bullet \sum_{\gamma : N^{\sigma}} f(\rho(\gamma))`. -/
 theorem card_smul_sum_eq (h : φ.IsTwistedRoot σ ρ) {M : Type*} [AddCommMonoid M] (f : N → M)
     (hf : ∀ x a : N, f (x * a * (φ σ x)⁻¹) = f a) :
     Fintype.card (TauCeti.fixedSubgroup (φ σ).toMonoidHom) • ∑ a, f a =
@@ -280,11 +330,14 @@ theorem card_smul_sum_eq (h : φ.IsTwistedRoot σ ρ) {M : Type*} [AddCommMonoid
         rw [Fintype.sum_prod_type, ← card_univ, ← sum_const]
         exact sum_congr rfl fun x _ ↦ sum_congr rfl fun γ _ ↦ hf x (ρ γ)
 
-/-- **Shintani's isometry.** Let `N` be finite with `#N ≠ 0` in `K`, and let `Ψ, Ψ'` be functions
-on the coset of `σ`, given as functions of `a ↦ inl a * inr σ` and invariant under conjugation by
-`N`, that descend to functions `X, X'` on `N^σ`: whenever `(inl a * inr σ) ^ orderOf σ = inl γ`,
-`Ψ a = X γ` and `Ψ' a = X' γ`. Then the normalized pairing of `Ψ` and `Ψ'` over the coset equals
-the normalized pairing of `X` and `X'` over `N^σ`. -/
+/-- *Shintani's isometry.* Let {lean}`N` be finite with {forward_lean}`#N ≠ 0` in {lean}`K`, and let
+$`\Psi, \Psi'` be functions on the coset of {lean}`σ`, given as functions of
+$`a \mapsto \operatorname{inl}(a) \cdot \operatorname{inr}(\sigma)` and invariant under conjugation
+by {lean}`N`, that descend to functions $`X, X'` on $`N^{\sigma}`: whenever
+$`(\operatorname{inl}(a) \cdot \operatorname{inr}(\sigma))^{\operatorname{orderOf}(\sigma)} = \operatorname{inl}(\gamma)`,
+$`\Psi a = X \gamma` and $`\Psi' a = X' \gamma`. Then the normalized pairing of {lean}`Ψ` and
+{lean}`Ψ'` over the coset equals the normalized pairing of {lean}`X` and {lean}`X'` over
+$`N^{\sigma}`. -/
 theorem inv_card_mul_sum_star_mul_eq (h : φ.IsTwistedRoot σ ρ) {K : Type*} [DivisionSemiring K]
     [Star K] (hN : (Fintype.card N : K) ≠ 0) (Ψ Ψ' : N → K)
     (X X' : TauCeti.fixedSubgroup (φ σ).toMonoidHom → K)
@@ -321,9 +374,10 @@ theorem inv_card_mul_sum_star_mul_eq (h : φ.IsTwistedRoot σ ρ) {K : Type*} [D
 
 end Finite
 
-/-- **Twisted conjugacy in a subgroup.** Let `N` be finite and let `B` be a subgroup of `N`,
-stable under `φ σ`, that contains `ρ γ` for every fixed point `γ ∈ B`. Then every `a ∈ B` is
-`x * ρ γ * (φ σ x)⁻¹` for some `x ∈ B` and some fixed point `γ ∈ B`. -/
+/-- *Twisted conjugacy in a subgroup.* Let {lean}`N` be finite and let {lean}`B` be a subgroup of
+{lean}`N`, stable under {lean}`φ σ`, that contains $`\rho \gamma` for every fixed point
+$`\gamma \in B`. Then every $`a \in B` is $`x \cdot \rho(\gamma) \cdot \varphi(\sigma)(x)^{-1}` for
+some $`x \in B` and some fixed point $`\gamma \in B`. -/
 theorem exists_mul_mul_inv_eq_of_mem [Finite N] (h : φ.IsTwistedRoot σ ρ) {B : Subgroup N}
     (hB : ∀ b ∈ B, φ σ b ∈ B)
     (hρ : ∀ γ : TauCeti.fixedSubgroup (φ σ).toMonoidHom, (γ : N) ∈ B → ρ γ ∈ B) {a : N}
@@ -339,9 +393,10 @@ theorem exists_mul_mul_inv_eq_of_mem [Finite N] (h : φ.IsTwistedRoot σ ρ) {B 
   simp only [mem_product, mem_filter, mem_univ, true_and] at ht
   exact ⟨x, ht.1, γ, ht.2, hxγ⟩
 
-/-- For finite `N`, **every element over `σ` is conjugate by an element of `N` to a root**: if
-`g.right = σ`, then `inl x * (inl (ρ γ) * inr σ) * (inl x)⁻¹ = g` for some `x : N` and some
-`γ : N^σ`. -/
+/-- For finite {lean}`N`, *every element over {lean}`σ` is conjugate by an element of {lean}`N` to a
+root*: if {lean}`g.right = σ`, then
+$`\operatorname{inl}(x) \cdot (\operatorname{inl}(\rho(\gamma)) \cdot \operatorname{inr}(\sigma)) \cdot \operatorname{inl}(x)^{-1} = g`
+for some $`x : N` and some $`\gamma : N^{\sigma}`. -/
 theorem exists_inl_mul_mul_inv_eq [Finite N] (h : φ.IsTwistedRoot σ ρ) (g : N ⋊[φ] Q)
     (hg : g.right = σ) :
     ∃ (x : N) (γ : TauCeti.fixedSubgroup (φ σ).toMonoidHom),
@@ -351,9 +406,9 @@ theorem exists_inl_mul_mul_inv_eq [Finite N] (h : φ.IsTwistedRoot σ ρ) (g : N
     (fun _ _ ↦ Subgroup.mem_top _) (fun _ _ ↦ Subgroup.mem_top _) (Subgroup.mem_top g.left)
   exact ⟨x, γ, TauCeti.inl_mul_inl_mul_inr_mul_inv_eq_of_eq hg hxγ⟩
 
-/-- A twisted root function restricts to a subgroup `H ≤ N` with an action `ψ : Q' →* MulAut H`
-compatible with `φ σ` at an element `σ' : Q'` of the same order, whenever `ρ` maps `H ∩ N^σ` into
-`H`. -/
+/-- A twisted root function restricts to a subgroup $`H \le N` with an action
+{lean}`ψ : Q' →* MulAut H` compatible with {lean}`φ σ` at an element $`\sigma' : Q'` of the same
+order, whenever {lean}`ρ` maps $`H \cap N^{\sigma}` into {lean}`H`. -/
 theorem restrict (h : φ.IsTwistedRoot σ ρ) {Q' : Type*} [Group Q'] {H : Subgroup N}
     {ψ : Q' →* MulAut H} {σ' : Q'} (hord : orderOf σ' = orderOf σ)
     (hact : ∀ x : H, (ψ σ' x : N) = φ σ x)
@@ -371,9 +426,9 @@ theorem restrict (h : φ.IsTwistedRoot σ ρ) {Q' : Type*} [Group Q'] {H : Subgr
     exact (H.subtype.map_twistedNorm (τ := (ψ σ').toMonoidHom) (τ' := (φ σ).toMonoidHom)
       (fun x ↦ hact x) _ _).trans (h.twistedNorm_eq _)
 
-/-- For finite `H`, an element over `σ` with left component in `H` is conjugate, by an
-element of `H`, to a chosen root of a fixed point in `H`, provided `H` is stable under the
-powers of `σ` and `ρ` preserves `H`. -/
+/-- For finite {lean}`H`, an element over {lean}`σ` with left component in {lean}`H` is conjugate,
+by an element of {lean}`H`, to a chosen root of a fixed point in {lean}`H`, provided {lean}`H` is
+stable under the powers of {lean}`σ` and {lean}`ρ` preserves {lean}`H`. -/
 theorem exists_inl_mul_mul_inv_eq_of_mem (h : φ.IsTwistedRoot σ ρ)
     {H : Subgroup N} [Finite H]
     (hH : ∀ (q : Subgroup.zpowers σ) {x : N}, x ∈ H → φ q x ∈ H)
@@ -399,8 +454,9 @@ theorem exists_inl_mul_mul_inv_eq_of_mem (h : φ.IsTwistedRoot σ ρ)
   simp only [hact] at hL
   rw [hL, ← hg, inl_left_mul_inr_right]
 
-/-- For finite `N`, every element `g` over `σ` whose `orderOf σ`-th power is `inl γ` is conjugate
-by an element of `N` to the chosen root `inl (ρ γ) * inr σ`. -/
+/-- For finite {lean}`N`, every element {lean}`g` over {lean}`σ` whose {lean}`orderOf σ`-th power is
+{forward_lean}`inl γ` is conjugate by an element of {lean}`N` to the chosen root
+$`\operatorname{inl}(\rho(\gamma)) \cdot \operatorname{inr}(\sigma)`. -/
 theorem exists_inl_mul_mul_inv_eq_of_pow_orderOf [Finite N] (h : φ.IsTwistedRoot σ ρ)
     (g : N ⋊[φ] Q) (γ : TauCeti.fixedSubgroup (φ σ).toMonoidHom) (hg : g.right = σ)
     (hpow : g ^ orderOf σ = SemidirectProduct.inl (γ : N)) :
@@ -439,8 +495,9 @@ theorem exists_inl_mul_mul_inv_eq_of_pow_orderOf [Finite N] (h : φ.IsTwistedRoo
   rw [hδ_eq] at hx_eq
   exact ⟨x, hx_eq⟩
 
-/-- For finite `N`, any `N`-conjugation-invariant function on `N ⋊[φ] Q` descends on the coset of
-`σ` to `γ ↦ f (inl (ρ γ) * inr σ)`. -/
+/-- For finite {lean}`N`, any {lean}`N`-conjugation-invariant function on $`N \rtimes[\varphi] Q`
+descends on the coset of {lean}`σ` to
+$`\gamma \mapsto f(\operatorname{inl}(\rho(\gamma)) \cdot \operatorname{inr}(\sigma))`. -/
 theorem apply_eq_apply_of_pow_orderOf [Finite N] (h : φ.IsTwistedRoot σ ρ) {α : Type*}
     {f : N ⋊[φ] Q → α} (hf : ∀ (x : N) (g : N ⋊[φ] Q),
       f (SemidirectProduct.inl x * g * (SemidirectProduct.inl x)⁻¹) = f g)
@@ -450,9 +507,11 @@ theorem apply_eq_apply_of_pow_orderOf [Finite N] (h : φ.IsTwistedRoot σ ρ) {�
   obtain ⟨x, rfl⟩ := h.exists_inl_mul_mul_inv_eq_of_pow_orderOf g γ hg hpow
   exact hf x _
 
-/-- **Descent through the roots.** For finite `N`, a function `Ψ` on `N ⋊[φ] Q` invariant under
-conjugation by the elements `inl x`, `x : N`, descends over the coset of `σ` to `X` if and only if
-`X γ` is the value of `Ψ` at the root `inl (ρ γ) * inr σ` of `γ` for every `γ : N^σ`. -/
+/-- *Descent through the roots.* For finite {lean}`N`, a function {lean}`Ψ` on
+$`N \rtimes[\varphi] Q` invariant under conjugation by the elements {forward_lean}`inl x`, $`x : N`,
+descends over the coset of {lean}`σ` to {lean}`X` if and only if $`X \gamma` is the value of
+{lean}`Ψ` at the root $`\operatorname{inl}(\rho(\gamma)) \cdot \operatorname{inr}(\sigma)` of
+$`\gamma` for every $`\gamma : N^{\sigma}`. -/
 theorem descendsOnCoset_iff [Finite N] (h : φ.IsTwistedRoot σ ρ) {α : Type*}
     {Ψ : N ⋊[φ] Q → α}
     (hΨ : ∀ (x : N) (g : N ⋊[φ] Q),
@@ -471,10 +530,13 @@ namespace SemidirectProduct
 
 open TauCeti
 
-/-- **Coset-descent pairing identity on a semidirect product.** If `Ψ, Ψ'` on `N ⋊[φ] Q` are
-invariant under conjugation by `N`, and on every non-identity coset `σ ≠ 1` the fixed subgroup of
-`φ σ` equals `H`, a twisted root exists, and `Ψ, Ψ'` descend (`MonoidHom.DescendsOnCoset`) to
-`X, X'` on `H`, then `|Q| · ⟨Ψ, Ψ'⟩_{N ⋊ Q} = ⟨Ψ|_N, Ψ'|_N⟩_N + (|Q| - 1) · ⟨X, X'⟩_H`. -/
+/-- *Coset-descent pairing identity on a semidirect product.* If $`\Psi, \Psi'` on
+$`N \rtimes[\varphi] Q` are invariant under conjugation by {lean}`N`, and on every non-identity
+coset $`\sigma \ne 1` the fixed subgroup of $`\varphi \sigma` equals {lean}`H`, a twisted root
+exists, and $`\Psi, \Psi'` descend ({name}`MonoidHom.DescendsOnCoset`) to $`X, X'` on {lean}`H`,
+then
+$`|Q| \cdot \langle\Psi, \Psi'\rangle_{N \rtimes Q} = \langle\Psi|_N, \Psi'|_N\rangle_N + (|Q| - 1) \cdot \langle X, X'\rangle_H`.
+-/
 theorem card_mul_inv_card_mul_sum_star_mul_eq_add_sub_one_mul {N Q K : Type*} [Group N] [Group Q]
     [Fintype N] [Fintype Q] [DivisionRing K] [Star K] {φ : Q →* MulAut N} [Fintype (N ⋊[φ] Q)]
     (hN : (Fintype.card N : K) ≠ 0) (hQ : (Fintype.card Q : K) ≠ 0)

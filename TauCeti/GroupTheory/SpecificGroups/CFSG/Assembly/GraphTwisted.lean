@@ -14,66 +14,71 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeD.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeE6.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeE7.Frobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The candidate groups of the ordinary and graph-twisted Lie-type families
 
 Thirteen of the seventeen Lie-type constructors take an ordinary Steinberg endomorphism, the field
-Frobenius composed with a graph automorphism, and `TauCeti.GraphTwistedIndex` is exactly the subtype
-of those thirteen. Each of them already has its own carrier, numbered simple root subgroups,
+Frobenius composed with a graph automorphism, and {name}`TauCeti.GraphTwistedIndex` is exactly the
+subtype of those thirteen. Each of them already has its own carrier, numbered simple root subgroups,
 Steinberg endomorphism and candidate group, built family by family on the carrier assigned to it:
 
+```table
 | Constructors | Family API |
 | --- | --- |
-| `A`, `twistedA` | `TauCeti.TypeALieIndex`, on the special linear carrier |
-| `B` | `TauCeti.TypeBLieIndex`, on the full-weight type-`B` spin carrier |
-| `C` | `TauCeti.TypeCLieIndex`, on the standard symplectic carrier |
-| `D` | `TauCeti.TypeDLieIndex`, on the full-weight type-`D` spin carrier |
-| `twistedD` | `TauCeti.TypeTwistedDLieIndex`, on the same spin carrier |
-| `trialityD4` | `TauCeti.TypeTrialityD4LieIndex`, on the tripled `D₄` carrier |
-| `E6` | `TauCeti.TypeE6LieIndex`, on the `27`-dimensional minuscule carrier |
-| `twistedE6` | `TauCeti.TypeTwistedE6LieIndex`, on the doubled minuscule carrier |
-| `E7` | `TauCeti.TypeE7LieIndex`, on the `56`-dimensional minuscule carrier |
-| `E8`, `F4`, `G2` | `TauCeti.UnimodularExceptionalIndex`, on the Geck carrier |
+| $`A`, {name (full := TauCeti.LieTypeIndex.twistedA)}`twistedA` | {name}`TauCeti.TypeALieIndex`, on the special linear carrier |
+| $`B` | {name}`TauCeti.TypeBLieIndex`, on the full-weight type-$`B` spin carrier |
+| $`C` | {name}`TauCeti.TypeCLieIndex`, on the standard symplectic carrier |
+| $`D` | {name}`TauCeti.TypeDLieIndex`, on the full-weight type-$`D` spin carrier |
+| {name (full := TauCeti.LieTypeIndex.twistedD)}`twistedD` | {name}`TauCeti.TypeTwistedDLieIndex`, on the same spin carrier |
+| {name (full := TauCeti.LieTypeIndex.trialityD4)}`trialityD4` | {name}`TauCeti.TypeTrialityD4LieIndex`, on the tripled $`D_4` carrier |
+| $`E_6` | {name}`TauCeti.TypeE6LieIndex`, on the $`27`-dimensional minuscule carrier |
+| {name (full := TauCeti.LieTypeIndex.twistedE6)}`twistedE6` | {name}`TauCeti.TypeTwistedE6LieIndex`, on the doubled minuscule carrier |
+| $`E_7` | {name}`TauCeti.TypeE7LieIndex`, on the $`56`-dimensional minuscule carrier |
+| $`E_8`, $`F_4`, $`G_2` | {name}`TauCeti.UnimodularExceptionalIndex`, on the Geck carrier |
+```
 
-This file joins them into one construction on `TauCeti.GraphTwistedIndex`, by cases on the
-constructor: the ambient group `TauCeti.GraphTwistedIndex.AmbientGroup`, its numbered simple root
-subgroups, its `q`-power Frobenius, the Steinberg endomorphism, its fixed points, and the candidate
-group `TauCeti.GraphTwistedIndex.Group`, the derived subgroup of the fixed points modulo its centre.
-Each branch is the family construction, with no new carrier or map; the branch equations
-`TauCeti.GraphTwistedIndex.steinberg_A` and its twelve siblings, and likewise for the simple root
-subgroups and the Frobenius, say which one. The four Suzuki--Ree and Tits constructors are not
-indices of the subtype, and their branches are closed by that hypothesis rather than by a chosen
-value.
+This file joins them into one construction on {name}`TauCeti.GraphTwistedIndex`, by cases on the
+constructor: the ambient group {forward}`TauCeti.GraphTwistedIndex.AmbientGroup`, its numbered
+simple root subgroups, its $`q`-power Frobenius, the Steinberg endomorphism, its fixed points, and
+the candidate group {forward}`TauCeti.GraphTwistedIndex.Group`, the derived subgroup of the fixed
+points modulo its centre. Each branch is the family construction, with no new carrier or map; the
+branch equations {forward}`TauCeti.GraphTwistedIndex.steinberg_A` and its twelve siblings, and
+likewise for the simple root subgroups and the Frobenius, say which one. The four Suzuki--Ree and
+Tits constructors are not indices of the subtype, and their branches are closed by that hypothesis
+rather than by a chosen value.
 
-Beside the `q`-power Frobenius the assembly carries the prime-field Frobenius
-`TauCeti.GraphTwistedIndex.primeFrobenius`, the `p`-power map for `p` the defining characteristic,
-of which the `q`-power map is the `e`-th power, for `e` the field exponent the index records. The
-two agree on an index of prime field order.
+Beside the $`q`-power Frobenius the assembly carries the prime-field Frobenius
+{forward}`TauCeti.GraphTwistedIndex.primeFrobenius`, the $`p`-power map for $`p` the defining
+characteristic, of which the $`q`-power map is the $`e`-th power, for $`e` the field exponent the
+index records. The two agree on an index of prime field order.
 
-The two factors of the Steinberg endomorphism are assembled separately as well: its Frobenius
-factor is `TauCeti.GraphTwistedIndex.frobenius` and its graph factor is
-`TauCeti.GraphTwistedIndex.graphAut`, the automorphism of the ambient group realizing the diagram
-permutation the index carries, the identity on the nine untwisted families. They recompose by
-`TauCeti.GraphTwistedIndex.steinberg_eq_graphAut_comp_frobenius`, in either order since they
-commute.
+The two factors of the Steinberg endomorphism are assembled separately as well: its Frobenius factor
+is {forward}`TauCeti.GraphTwistedIndex.frobenius` and its graph factor is
+{forward}`TauCeti.GraphTwistedIndex.graphAut`, the automorphism of the ambient group realizing the
+diagram permutation the index carries, the identity on the nine untwisted families. They recompose
+by {forward}`TauCeti.GraphTwistedIndex.steinberg_eq_graphAut_comp_frobenius`, in either order since
+they commute.
 
 What the assembly buys is a single statement of the pinned equations for all thirteen families,
-`TauCeti.GraphTwistedIndex.frobenius_simpleRootSubgroup` and
-`TauCeti.GraphTwistedIndex.steinberg_simpleRootSubgroup`:
+{forward}`TauCeti.GraphTwistedIndex.frobenius_simpleRootSubgroup` and
+{forward}`TauCeti.GraphTwistedIndex.steinberg_simpleRootSubgroup`:
 
-```text
+```
 Frob_q (x_i(u)) = x_i(u ^ q),        F (x_i(u)) = x_{σ i}(u ^ q),
 ```
 
-where `σ` is `TauCeti.GraphTwistedIndex.diagramPerm`, the identity on the nine untwisted families,
-and `q` is the field order the index records. On those nine families the Steinberg endomorphism is
-the Frobenius itself, `TauCeti.GraphTwistedIndex.steinberg_eq_frobenius`: the `A`, `B`, `C` and
-`D` family APIs name their Frobenius separately and the assembly takes it, while the `E₆`, `E₇`,
-`E₈`, `F₄` and `G₂` family APIs name only the Steinberg endomorphism, which is the Frobenius, and
-the assembly takes that. On the four graph-twisted families the Steinberg endomorphism is the graph
-automorphism composed with the Frobenius, and the Frobenius is the right-hand factor of that
-composite.
+where $`\sigma` is {name}`TauCeti.GraphTwistedIndex.diagramPerm`, the identity on the nine untwisted
+families, and $`q` is the field order the index records. On those nine families the Steinberg
+endomorphism is the Frobenius itself, {forward}`TauCeti.GraphTwistedIndex.steinberg_eq_frobenius`:
+the $`A`, $`B`, $`C` and $`D` family APIs name their Frobenius separately and the assembly takes it,
+while the $`E_6`, $`E_7`, $`E_8`, $`F_4` and $`G_2` family APIs name only the Steinberg
+endomorphism, which is the Frobenius, and the assembly takes that. On the four graph-twisted
+families the Steinberg endomorphism is the graph automorphism composed with the Frobenius, and the
+Frobenius is the right-hand factor of that composite.
 
 Every carrier used here is an explicit one, and none is identified with the pinned simply connected
 group scheme of its diagram; the constructions transfer to that pinned group only along such an
@@ -82,57 +87,63 @@ or simple.
 
 ## Main definitions
 
-* `TauCeti.GraphTwistedIndex.AmbientGroup`: the ambient group of an ordinary or graph-twisted
-  index, with its group structure `TauCeti.GraphTwistedIndex.instGroupAmbientGroup`.
-* `TauCeti.GraphTwistedIndex.simpleRootSubgroup`: its Bourbaki-numbered positive simple root
-  subgroups.
-* `TauCeti.GraphTwistedIndex.frobenius`: its `q`-power Frobenius endomorphism.
-* `TauCeti.GraphTwistedIndex.primeFrobenius`: its prime-field Frobenius endomorphism, the `p`-power
-  map for `p` the defining characteristic, of which the `q`-power map is the `e`-th power.
-* `TauCeti.GraphTwistedIndex.graphAut`: its graph automorphism, the other factor.
-* `TauCeti.GraphTwistedIndex.steinberg`: its Steinberg endomorphism.
-* `TauCeti.GraphTwistedIndex.FixedPoints` and `TauCeti.GraphTwistedIndex.Group`: the fixed points of
-  the Steinberg endomorphism and the candidate group.
+* {forward}`TauCeti.GraphTwistedIndex.AmbientGroup`: the ambient group of an ordinary or
+  graph-twisted index, with its group structure
+  {forward}`TauCeti.GraphTwistedIndex.instGroupAmbientGroup`.
+* {forward}`TauCeti.GraphTwistedIndex.simpleRootSubgroup`: its Bourbaki-numbered positive simple
+  root subgroups.
+* {forward}`TauCeti.GraphTwistedIndex.frobenius`: its $`q`-power Frobenius endomorphism.
+* {forward}`TauCeti.GraphTwistedIndex.primeFrobenius`: its prime-field Frobenius endomorphism, the
+  $`p`-power map for $`p` the defining characteristic, of which the $`q`-power map is the $`e`-th
+  power.
+* {forward}`TauCeti.GraphTwistedIndex.graphAut`: its graph automorphism, the other factor.
+* {forward}`TauCeti.GraphTwistedIndex.steinberg`: its Steinberg endomorphism.
+* {forward}`TauCeti.GraphTwistedIndex.FixedPoints` and {forward}`TauCeti.GraphTwistedIndex.Group`:
+  the fixed points of the Steinberg endomorphism and the candidate group.
 
 ## Main results
 
-* `TauCeti.GraphTwistedIndex.frobenius_simpleRootSubgroup`,
-  `TauCeti.GraphTwistedIndex.primeFrobenius_simpleRootSubgroup` and
-  `TauCeti.GraphTwistedIndex.steinberg_simpleRootSubgroup`: the pinned equations of the two
+* {forward}`TauCeti.GraphTwistedIndex.frobenius_simpleRootSubgroup`,
+  {forward}`TauCeti.GraphTwistedIndex.primeFrobenius_simpleRootSubgroup` and
+  {forward}`TauCeti.GraphTwistedIndex.steinberg_simpleRootSubgroup`: the pinned equations of the two
   Frobenius maps and of the Steinberg endomorphism on every simple root subgroup, uniformly in the
   thirteen families.
-* `TauCeti.GraphTwistedIndex.frobenius_eq_primeFrobenius_pow`: the `q`-power Frobenius is the
-  `e`-th power of the prime-field one, for `e` the field exponent the index records.
-* `TauCeti.GraphTwistedIndex.graphAut_simpleRootSubgroup`,
-  `TauCeti.GraphTwistedIndex.graphAut_pow_twistOrder` and
-  `TauCeti.GraphTwistedIndex.graphAut_comp_frobenius`: the graph automorphism sends `x_i(u)` to
-  `x_{σ i}(u)`, is annihilated by the twist order of the index, and commutes with the Frobenius.
-* `TauCeti.GraphTwistedIndex.steinberg_eq_graphAut_comp_frobenius` and
-  `TauCeti.GraphTwistedIndex.steinberg_eq_frobenius_comp_graphAut`: the Steinberg endomorphism is
-  the composite of the two factors, in either order.
-* `TauCeti.GraphTwistedIndex.iterate_steinberg_twistOrder`: the `t`-th iterate of the Steinberg
-  endomorphism is the `t`-th iterate of the Frobenius, for `t` the twist order of the index.
-* `TauCeti.GraphTwistedIndex.steinberg_eq_frobenius` and
-  `TauCeti.GraphTwistedIndex.graphAut_eq_one_of_twistOrder_eq_one`: on an untwisted index the
-  Steinberg endomorphism is the Frobenius and the graph factor is trivial.
-* `TauCeti.GraphTwistedIndex.steinberg_A`, ..., `TauCeti.GraphTwistedIndex.steinberg_trialityD4`,
-  `TauCeti.GraphTwistedIndex.frobenius_A`, ..., `TauCeti.GraphTwistedIndex.frobenius_trialityD4`,
-  `TauCeti.GraphTwistedIndex.simpleRootSubgroup_A`, ...,
-  `TauCeti.GraphTwistedIndex.simpleRootSubgroup_trialityD4` and
-  `TauCeti.GraphTwistedIndex.graphAut_A`, ..., `TauCeti.GraphTwistedIndex.graphAut_trialityD4`: on
-  each constructor the Steinberg endomorphism, the Frobenius, the simple root subgroups and the
-  graph automorphism are those of the family, the last being the identity where the family API
-  names none.
+* {forward}`TauCeti.GraphTwistedIndex.frobenius_eq_primeFrobenius_pow`: the $`q`-power Frobenius is
+  the $`e`-th power of the prime-field one, for $`e` the field exponent the index records.
+* {forward}`TauCeti.GraphTwistedIndex.graphAut_simpleRootSubgroup`,
+  {forward}`TauCeti.GraphTwistedIndex.graphAut_pow_twistOrder` and
+  {forward}`TauCeti.GraphTwistedIndex.graphAut_comp_frobenius`: the graph automorphism sends
+  $`x_i(u)` to $`x_{\sigma i}(u)`, is annihilated by the twist order of the index, and commutes with
+  the Frobenius.
+* {forward}`TauCeti.GraphTwistedIndex.steinberg_eq_graphAut_comp_frobenius` and
+  {forward}`TauCeti.GraphTwistedIndex.steinberg_eq_frobenius_comp_graphAut`: the Steinberg
+  endomorphism is the composite of the two factors, in either order.
+* {forward}`TauCeti.GraphTwistedIndex.iterate_steinberg_twistOrder`: the $`t`-th iterate of the
+  Steinberg endomorphism is the $`t`-th iterate of the Frobenius, for $`t` the twist order of the
+  index.
+* {forward}`TauCeti.GraphTwistedIndex.steinberg_eq_frobenius` and
+  {forward}`TauCeti.GraphTwistedIndex.graphAut_eq_one_of_twistOrder_eq_one`: on an untwisted index
+  the Steinberg endomorphism is the Frobenius and the graph factor is trivial.
+* {forward}`TauCeti.GraphTwistedIndex.steinberg_A`, ...,
+  {forward}`TauCeti.GraphTwistedIndex.steinberg_trialityD4`,
+  {forward}`TauCeti.GraphTwistedIndex.frobenius_A`, ...,
+  {forward}`TauCeti.GraphTwistedIndex.frobenius_trialityD4`,
+  {forward}`TauCeti.GraphTwistedIndex.simpleRootSubgroup_A`, ...,
+  {forward}`TauCeti.GraphTwistedIndex.simpleRootSubgroup_trialityD4` and
+  {forward}`TauCeti.GraphTwistedIndex.graphAut_A`, ...,
+  {forward}`TauCeti.GraphTwistedIndex.graphAut_trialityD4`: on each constructor the Steinberg
+  endomorphism, the Frobenius, the simple root subgroups and the graph automorphism are those of the
+  family, the last being the identity where the family API names none.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §§1.15 and
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §§1.15 and
   1.17, for the ordinary and graph-twisted Steinberg endomorphisms.
-* R. Steinberg, *Lectures on Chevalley Groups*, §3, for the graph automorphism attached to a
+* R. Steinberg, _Lectures on Chevalley Groups_, §3, for the graph automorphism attached to a
   symmetry of the Dynkin diagram.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* The case split on the subtype follows `TauCeti.GraphTwistedIndex.diagramPerm` in
-  `TauCeti.GroupTheory.SpecificGroups.CFSG.GraphTwisted`.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* The case split on the subtype follows {name}`TauCeti.GraphTwistedIndex.diagramPerm` in
+  {module}`TauCeti.GroupTheory.SpecificGroups.CFSG.GraphTwisted`.
 -/
 
 public section
@@ -145,11 +156,11 @@ open LieTypeIndex (usesHalfFrobenius_iff)
 
 noncomputable section
 
-/-- **The ambient group of an ordinary or graph-twisted index**: the group of
-algebraic-closure-valued points of the explicit carrier assigned to its family. It is generally
-infinite, and it is not identified with the points of the pinned simply connected group scheme of
-the diagram. The two families on a type-`D` diagram other than `³D₄(q)` share the spin carrier of
-`TauCeti.TypeDDiagramLieIndex`, while `³D₄(q)` runs on the tripled carrier that carries
+/-- *The ambient group of an ordinary or graph-twisted index*: the group of algebraic-closure-valued
+points of the explicit carrier assigned to its family. It is generally infinite, and it is not
+identified with the points of the pinned simply connected group scheme of the diagram. The two
+families on a type-$`D` diagram other than $`{}^3D_4(q)` share the spin carrier of
+{name}`TauCeti.TypeDDiagramLieIndex`, while $`{}^3D_4(q)` runs on the tripled carrier that carries
 triality. -/
 -- The body is exposed so that on each constructor the ambient group reduces to the family carrier:
 -- the branch equations below compare maps between the two, and a consumer transferring a family
@@ -194,9 +205,9 @@ instance instGroupAmbientGroup : (d : GraphTwistedIndex) → Group d.AmbientGrou
   | ⟨⟨.suzuki _, _⟩, hh⟩ | ⟨⟨.reeG2 _, _⟩, hh⟩ | ⟨⟨.reeF4 _, _⟩, hh⟩ | ⟨⟨.tits, _⟩, hh⟩ =>
       absurd ((usesHalfFrobenius_iff _).mpr trivial) hh
 
-/-- **The positive simple root subgroup at the Bourbaki-numbered node `i`**, as a homomorphism
+/-- *The positive simple root subgroup at the Bourbaki-numbered node $`i`*, as a homomorphism
 from the additive group of the algebraic closure. On each constructor it is the simple root
-subgroup of the family's carrier, by `simpleRootSubgroup_A` and its siblings. -/
+subgroup of the family's carrier, by {forward}`simpleRootSubgroup_A` and its siblings. -/
 def simpleRootSubgroup :
     (d : GraphTwistedIndex) → Fin d.val.rank → Multiplicative d.val.Closure →* d.AmbientGroup
   | ⟨⟨.A _ _, hv⟩, _⟩ | ⟨⟨.twistedA _ _, hv⟩, _⟩ =>
@@ -214,15 +225,16 @@ def simpleRootSubgroup :
   | ⟨⟨.suzuki _, _⟩, hh⟩ | ⟨⟨.reeG2 _, _⟩, hh⟩ | ⟨⟨.reeF4 _, _⟩, hh⟩ | ⟨⟨.tits, _⟩, hh⟩ =>
       absurd ((usesHalfFrobenius_iff _).mpr trivial) hh
 
-/-- **The `q`-power Frobenius endomorphism of an ordinary or graph-twisted index**, for `q` the
+/-- *The $`q`-power Frobenius endomorphism of an ordinary or graph-twisted index*, for $`q` the
 field order the index records. On each constructor it is the Frobenius of the family, by
-`frobenius_A` and its siblings: the family's own `frobenius` where the family API names one
-(`A`, `twistedA`, `B`, `C`, `D`, `twistedD`, `twistedE6`, `trialityD4`), and the family's
-Steinberg endomorphism on `E6`, `E7`, `E8`, `F4` and `G2`, where that endomorphism is the
-Frobenius itself. On the nine untwisted families it agrees with `steinberg`, by
-`steinberg_eq_frobenius`; on the four graph-twisted ones it is the Frobenius factor of the
-family's Steinberg composite. Its action on the simple root subgroups is
-`frobenius_simpleRootSubgroup`. -/
+{forward}`frobenius_A` and its siblings: the family's own {name}`frobenius` where the family API
+names one ($`A`, {name}`TauCeti.LieTypeIndex.twistedA`, $`B`, $`C`, $`D`,
+{name}`TauCeti.LieTypeIndex.twistedD`, {name}`TauCeti.LieTypeIndex.twistedE6`,
+{name}`TauCeti.LieTypeIndex.trialityD4`), and the family's Steinberg endomorphism on $`E_6`, $`E_7`,
+$`E_8`, $`F_4` and $`G_2`, where that endomorphism is the Frobenius itself. On the nine untwisted
+families it agrees with {forward}`steinberg`, by {forward}`steinberg_eq_frobenius`; on the four
+graph-twisted ones it is the Frobenius factor of the family's Steinberg composite. Its action on the
+simple root subgroups is {forward}`frobenius_simpleRootSubgroup`. -/
 def frobenius : (d : GraphTwistedIndex) → d.AmbientGroup →* d.AmbientGroup
   | ⟨⟨.A _ _, hv⟩, _⟩ | ⟨⟨.twistedA _ _, hv⟩, _⟩ => TypeALieIndex.frobenius ⟨⟨_, hv⟩, by simp⟩
   | ⟨⟨.B _ _, hv⟩, _⟩ => TypeBLieIndex.frobenius ⟨⟨_, hv⟩, trivial⟩
@@ -238,12 +250,12 @@ def frobenius : (d : GraphTwistedIndex) → d.AmbientGroup →* d.AmbientGroup
   | ⟨⟨.suzuki _, _⟩, hh⟩ | ⟨⟨.reeG2 _, _⟩, hh⟩ | ⟨⟨.reeF4 _, _⟩, hh⟩ | ⟨⟨.tits, _⟩, hh⟩ =>
       absurd ((usesHalfFrobenius_iff _).mpr trivial) hh
 
-/-- **The prime-field Frobenius endomorphism of an ordinary or graph-twisted index**, the `p`-power
-map for `p` the defining characteristic. On each constructor it is the prime-field Frobenius of the
-family, by `primeFrobenius_A` and its siblings. The `q`-power Frobenius is its `e`-th power, for
-`e` the field exponent the index records, by `frobenius_eq_primeFrobenius_pow`, so the two agree
-on an index of prime field order. Its action on the simple root subgroups is
-`primeFrobenius_simpleRootSubgroup`. -/
+/-- *The prime-field Frobenius endomorphism of an ordinary or graph-twisted index*, the $`p`-power
+map for $`p` the defining characteristic. On each constructor it is the prime-field Frobenius of the
+family, by {forward}`primeFrobenius_A` and its siblings. The $`q`-power Frobenius is its $`e`-th
+power, for $`e` the field exponent the index records, by {forward}`frobenius_eq_primeFrobenius_pow`,
+so the two agree on an index of prime field order. Its action on the simple root subgroups is
+{forward}`primeFrobenius_simpleRootSubgroup`. -/
 def primeFrobenius : (d : GraphTwistedIndex) → d.AmbientGroup →* d.AmbientGroup
   | ⟨⟨.A _ _, hv⟩, _⟩ | ⟨⟨.twistedA _ _, hv⟩, _⟩ =>
       TypeALieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩
@@ -260,11 +272,11 @@ def primeFrobenius : (d : GraphTwistedIndex) → d.AmbientGroup →* d.AmbientGr
   | ⟨⟨.suzuki _, _⟩, hh⟩ | ⟨⟨.reeG2 _, _⟩, hh⟩ | ⟨⟨.reeF4 _, _⟩, hh⟩ | ⟨⟨.tits, _⟩, hh⟩ =>
       absurd ((usesHalfFrobenius_iff _).mpr trivial) hh
 
-/-- **The Steinberg endomorphism of an ordinary or graph-twisted index**: the `q`-power Frobenius
-on the nine untwisted families, and the graph automorphism of the family composed with it on
-`²Aₙ(q)`, `²Dₙ(q)`, `²E₆(q)` and `³D₄(q)`. On each constructor it is the Steinberg endomorphism of
-the family, by `steinberg_A` and its siblings; its action on the simple root subgroups is
-`steinberg_simpleRootSubgroup`. -/
+/-- *The Steinberg endomorphism of an ordinary or graph-twisted index*: the $`q`-power Frobenius on
+the nine untwisted families, and the graph automorphism of the family composed with it on
+$`{}^2A_n(q)`, $`{}^2D_n(q)`, $`{}^2E_6(q)` and $`{}^3D_4(q)`. On each constructor it is the
+Steinberg endomorphism of the family, by {forward}`steinberg_A` and its siblings; its action on the
+simple root subgroups is {forward}`steinberg_simpleRootSubgroup`. -/
 def steinberg : (d : GraphTwistedIndex) → d.AmbientGroup →* d.AmbientGroup
   | ⟨⟨.A _ _, hv⟩, _⟩ | ⟨⟨.twistedA _ _, hv⟩, _⟩ => TypeALieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩
   | ⟨⟨.B _ _, hv⟩, _⟩ => TypeBLieIndex.steinberg ⟨⟨_, hv⟩, trivial⟩
@@ -289,321 +301,321 @@ section Branches
 
 variable {n : ℕ} {q : PrimePower}
 
-/-- On `Aₙ(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`A_n(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_A (hv : (LieTypeIndex.A n q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `Aₙ(q)` the simple root subgroups are those of the family. -/
+/-- On $`A_n(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_A (hv : (LieTypeIndex.A n q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `Aₙ(q)` the Frobenius is that of the family. -/
+/-- On $`A_n(q)` the Frobenius is that of the family. -/
 theorem frobenius_A (hv : (LieTypeIndex.A n q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.frobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Aₙ(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`{}^2A_n(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_twistedA (hv : (LieTypeIndex.twistedA n q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Aₙ(q)` the simple root subgroups are those of the family. -/
+/-- On $`{}^2A_n(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_twistedA (hv : (LieTypeIndex.twistedA n q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Aₙ(q)` the Frobenius is that of the family. -/
+/-- On $`{}^2A_n(q)` the Frobenius is that of the family. -/
 theorem frobenius_twistedA (hv : (LieTypeIndex.twistedA n q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.frobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `Bₙ(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`B_n(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_B (hv : (LieTypeIndex.B n q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeBLieIndex.steinberg ⟨⟨_, hv⟩, trivial⟩ :=
   (rfl)
 
-/-- On `Bₙ(q)` the simple root subgroups are those of the family. -/
+/-- On $`B_n(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_B (hv : (LieTypeIndex.B n q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeBLieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, trivial⟩ :=
   (rfl)
 
-/-- On `Bₙ(q)` the Frobenius is that of the family. -/
+/-- On $`B_n(q)` the Frobenius is that of the family. -/
 theorem frobenius_B (hv : (LieTypeIndex.B n q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeBLieIndex.frobenius ⟨⟨_, hv⟩, trivial⟩ :=
   (rfl)
 
-/-- On `Cₙ(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`C_n(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_C (hv : (LieTypeIndex.C n q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeCLieIndex.steinberg ⟨⟨_, hv⟩, trivial⟩ :=
   (rfl)
 
-/-- On `Cₙ(q)` the simple root subgroups are those of the family. -/
+/-- On $`C_n(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_C (hv : (LieTypeIndex.C n q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeCLieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, trivial⟩ :=
   (rfl)
 
-/-- On `Cₙ(q)` the Frobenius is that of the family. -/
+/-- On $`C_n(q)` the Frobenius is that of the family. -/
 theorem frobenius_C (hv : (LieTypeIndex.C n q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeCLieIndex.frobenius ⟨⟨_, hv⟩, trivial⟩ :=
   (rfl)
 
-/-- On `Dₙ(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`D_n(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_D (hv : (LieTypeIndex.D n q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeDLieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `Dₙ(q)` the simple root subgroups are those of the family. -/
+/-- On $`D_n(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_D (hv : (LieTypeIndex.D n q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeDDiagramLieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `Dₙ(q)` the Frobenius is that of the family. -/
+/-- On $`D_n(q)` the Frobenius is that of the family. -/
 theorem frobenius_D (hv : (LieTypeIndex.D n q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeDDiagramLieIndex.frobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Dₙ(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`{}^2D_n(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_twistedD (hv : (LieTypeIndex.twistedD n q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTwistedDLieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Dₙ(q)` the simple root subgroups are those of the family. -/
+/-- On $`{}^2D_n(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_twistedD (hv : (LieTypeIndex.twistedD n q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeDDiagramLieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Dₙ(q)` the Frobenius is that of the family. -/
+/-- On $`{}^2D_n(q)` the Frobenius is that of the family. -/
 theorem frobenius_twistedD (hv : (LieTypeIndex.twistedD n q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeDDiagramLieIndex.frobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₆(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`E_6(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_E6 (hv : (LieTypeIndex.E6 q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeE6LieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₆(q)` the simple root subgroups are those of the family. -/
+/-- On $`E_6(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_E6 (hv : (LieTypeIndex.E6 q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeE6LieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₆(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
+/-- On $`E_6(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
 untwisted. -/
 theorem frobenius_E6 (hv : (LieTypeIndex.E6 q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeE6LieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₇(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`E_7(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_E7 (hv : (LieTypeIndex.E7 q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeE7LieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₇(q)` the simple root subgroups are those of the family. -/
+/-- On $`E_7(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_E7 (hv : (LieTypeIndex.E7 q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeE7LieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₇(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
+/-- On $`E_7(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
 untwisted. -/
 theorem frobenius_E7 (hv : (LieTypeIndex.E7 q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeE7LieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₈(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`E_8(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_E8 (hv : (LieTypeIndex.E8 q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.steinberg ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₈(q)` the simple root subgroups are those of the family. -/
+/-- On $`E_8(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_E8 (hv : (LieTypeIndex.E8 q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.simpleRootSubgroup ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₈(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
+/-- On $`E_8(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
 untwisted. -/
 theorem frobenius_E8 (hv : (LieTypeIndex.E8 q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.steinberg ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `F₄(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`F_4(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_F4 (hv : (LieTypeIndex.F4 q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.steinberg ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `F₄(q)` the simple root subgroups are those of the family. -/
+/-- On $`F_4(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_F4 (hv : (LieTypeIndex.F4 q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.simpleRootSubgroup ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `F₄(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
+/-- On $`F_4(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
 untwisted. -/
 theorem frobenius_F4 (hv : (LieTypeIndex.F4 q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.steinberg ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `G₂(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`G_2(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_G2 (hv : (LieTypeIndex.G2 q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.steinberg ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `G₂(q)` the simple root subgroups are those of the family. -/
+/-- On $`G_2(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_G2 (hv : (LieTypeIndex.G2 q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.simpleRootSubgroup ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `G₂(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
+/-- On $`G_2(q)` the Frobenius is the Steinberg endomorphism of the family, that family being
 untwisted. -/
 theorem frobenius_G2 (hv : (LieTypeIndex.G2 q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.steinberg ⟨⟨⟨_, hv⟩, by simp⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²E₆(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`{}^2E_6(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_twistedE6 (hv : (LieTypeIndex.twistedE6 q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTwistedE6LieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²E₆(q)` the simple root subgroups are those of the family. -/
+/-- On $`{}^2E_6(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_twistedE6 (hv : (LieTypeIndex.twistedE6 q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTwistedE6LieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²E₆(q)` the Frobenius is that of the family. -/
+/-- On $`{}^2E_6(q)` the Frobenius is that of the family. -/
 theorem frobenius_twistedE6 (hv : (LieTypeIndex.twistedE6 q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTwistedE6LieIndex.frobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `³D₄(q)` the Steinberg endomorphism is that of the family. -/
+/-- On $`{}^3D_4(q)` the Steinberg endomorphism is that of the family. -/
 theorem steinberg_trialityD4 (hv : (LieTypeIndex.trialityD4 q).Valid) :
     steinberg ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTrialityD4LieIndex.steinberg ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `³D₄(q)` the simple root subgroups are those of the family. -/
+/-- On $`{}^3D_4(q)` the simple root subgroups are those of the family. -/
 theorem simpleRootSubgroup_trialityD4 (hv : (LieTypeIndex.trialityD4 q).Valid) :
     simpleRootSubgroup ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTrialityD4LieIndex.simpleRootSubgroup ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `³D₄(q)` the Frobenius is that of the family. -/
+/-- On $`{}^3D_4(q)` the Frobenius is that of the family. -/
 theorem frobenius_trialityD4 (hv : (LieTypeIndex.trialityD4 q).Valid) :
     frobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTrialityD4LieIndex.frobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `Aₙ(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`A_n(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_A (hv : (LieTypeIndex.A n q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Aₙ(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`{}^2A_n(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_twistedA (hv : (LieTypeIndex.twistedA n q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `Bₙ(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`B_n(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_B (hv : (LieTypeIndex.B n q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeBLieIndex.primeFrobenius ⟨⟨_, hv⟩, trivial⟩ :=
   (rfl)
 
-/-- On `Cₙ(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`C_n(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_C (hv : (LieTypeIndex.C n q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeCLieIndex.primeFrobenius ⟨⟨_, hv⟩, trivial⟩ :=
   (rfl)
 
-/-- On `Dₙ(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`D_n(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_D (hv : (LieTypeIndex.D n q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeDDiagramLieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Dₙ(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`{}^2D_n(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_twistedD (hv : (LieTypeIndex.twistedD n q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeDDiagramLieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₆(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`E_6(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_E6 (hv : (LieTypeIndex.E6 q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeE6LieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₇(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`E_7(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_E7 (hv : (LieTypeIndex.E7 q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeE7LieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₈(q)` the prime-field Frobenius is that of the Geck carrier family. -/
+/-- On $`E_8(q)` the prime-field Frobenius is that of the Geck carrier family. -/
 theorem primeFrobenius_E8 (hv : (LieTypeIndex.E8 q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.primeFrobenius
         ⟨⟨⟨_, hv⟩, by simp⟩, by simp [usesHalfFrobenius_iff]⟩ :=
   (rfl)
 
-/-- On `F₄(q)` the prime-field Frobenius is that of the Geck carrier family. -/
+/-- On $`F_4(q)` the prime-field Frobenius is that of the Geck carrier family. -/
 theorem primeFrobenius_F4 (hv : (LieTypeIndex.F4 q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.primeFrobenius
         ⟨⟨⟨_, hv⟩, by simp⟩, by simp [usesHalfFrobenius_iff]⟩ :=
   (rfl)
 
-/-- On `G₂(q)` the prime-field Frobenius is that of the Geck carrier family. -/
+/-- On $`G_2(q)` the prime-field Frobenius is that of the Geck carrier family. -/
 theorem primeFrobenius_G2 (hv : (LieTypeIndex.G2 q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       UnimodularExceptionalIndex.primeFrobenius
         ⟨⟨⟨_, hv⟩, by simp⟩, by simp [usesHalfFrobenius_iff]⟩ :=
   (rfl)
 
-/-- On `²E₆(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`{}^2E_6(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_twistedE6 (hv : (LieTypeIndex.twistedE6 q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTwistedE6LieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `³D₄(q)` the prime-field Frobenius is that of the family. -/
+/-- On $`{}^3D_4(q)` the prime-field Frobenius is that of the family. -/
 theorem primeFrobenius_trialityD4 (hv : (LieTypeIndex.trialityD4 q).Valid) :
     primeFrobenius ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTrialityD4LieIndex.primeFrobenius ⟨⟨_, hv⟩, by simp⟩ :=
@@ -613,9 +625,9 @@ end Branches
 
 /-! ### The pinned equations -/
 
-/-- **The Frobenius has the pinned action on every simple root subgroup.** It sends `x_i(u)` to
-`x_i(u ^ q)`, where `q` is the field order the index records. This is the defining equation of the
-`q`-power Frobenius, now stated once for all thirteen families. -/
+/-- *The Frobenius has the pinned action on every simple root subgroup.* It sends $`x_i(u)` to
+$`x_i(u^q)`, where $`q` is the field order the index records. This is the defining equation of the
+$`q`-power Frobenius, now stated once for all thirteen families. -/
 @[simp]
 theorem frobenius_simpleRootSubgroup (d : GraphTwistedIndex) (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -655,8 +667,8 @@ theorem frobenius_simpleRootSubgroup (d : GraphTwistedIndex) (i : Fin d.val.rank
     exact TypeTrialityD4LieIndex.frobenius_simpleRootSubgroup ⟨⟨_, hv⟩, _⟩ i u
   all_goals exact absurd ((usesHalfFrobenius_iff _).mpr trivial) h
 
-/-- **The prime-field Frobenius has the pinned action on every simple root subgroup.** It sends
-`x_i(u)` to `x_i(u ^ p)`, where `p` is the defining characteristic. This is the defining equation
+/-- *The prime-field Frobenius has the pinned action on every simple root subgroup.* It sends
+$`x_i(u)` to $`x_i(u^p)`, where $`p` is the defining characteristic. This is the defining equation
 of the prime-field Frobenius, stated once for all thirteen families. -/
 @[simp]
 theorem primeFrobenius_simpleRootSubgroup (d : GraphTwistedIndex) (i : Fin d.val.rank)
@@ -703,7 +715,7 @@ theorem primeFrobenius_simpleRootSubgroup (d : GraphTwistedIndex) (i : Fin d.val
 -- The `show` reads the prime-field Frobenius in the endomorphism monoid of the ambient group,
 -- there being no power operation on `MonoidHom` itself; this is the form the families state their
 -- carriers' iteration law in.
-/-- **The `q`-power Frobenius is the `e`-th power of the prime-field Frobenius**, for `e` the field
+/-- *The $`q`-power Frobenius is the $`e`-th power of the prime-field Frobenius*, for $`e` the field
 exponent the index records, stated once for all thirteen families. On an index of prime field
 order the exponent is one and the two maps agree. -/
 theorem frobenius_eq_primeFrobenius_pow (d : GraphTwistedIndex) :
@@ -740,10 +752,11 @@ theorem frobenius_eq_primeFrobenius_pow (d : GraphTwistedIndex) :
     exact TypeTrialityD4LieIndex.frobenius_eq_primeFrobenius_pow _
   all_goals exact absurd ((usesHalfFrobenius_iff _).mpr trivial) h
 
-/-- **The Steinberg endomorphism has the pinned action on every simple root subgroup.** It sends
-`x_i(u)` to `x_{σ i}(u ^ q)`, where `σ` is the diagram permutation of the index, the identity on
-the nine untwisted families, and `q` is its recorded field order. This is the defining equation of
-an ordinary or graph-twisted Steinberg endomorphism, now stated once for all thirteen families. -/
+/-- *The Steinberg endomorphism has the pinned action on every simple root subgroup.* It sends
+$`x_i(u)` to $`x_{\sigma i}(u^q)`, where $`\sigma` is the diagram permutation of the index, the
+identity on the nine untwisted families, and $`q` is its recorded field order. This is the defining
+equation of an ordinary or graph-twisted Steinberg endomorphism, now stated once for all thirteen
+families. -/
 @[simp]
 theorem steinberg_simpleRootSubgroup (d : GraphTwistedIndex) (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -785,12 +798,13 @@ theorem steinberg_simpleRootSubgroup (d : GraphTwistedIndex) (i : Fin d.val.rank
     exact TypeTrialityD4LieIndex.steinberg_simpleRootSubgroup ⟨⟨_, hv⟩, _⟩ i u
   all_goals exact absurd ((usesHalfFrobenius_iff _).mpr trivial) h
 
-/-- **On an untwisted index the Steinberg endomorphism is the Frobenius.** The hypothesis
-`d.twistOrder = 1` picks out the nine untwisted families, on which the diagram permutation is
+/-- *On an untwisted index the Steinberg endomorphism is the Frobenius.* The hypothesis
+{lean}`d.twistOrder = 1` picks out the nine untwisted families, on which the diagram permutation is
 trivial; on the four graph-twisted families the two maps differ by the graph automorphism, the
-family relations `TauCeti.TypeALieIndex.steinberg_eq_graphAut_comp_frobenius`,
-`TauCeti.TypeTwistedDLieIndex.steinberg_def`, `TauCeti.TypeTwistedE6LieIndex.steinberg_def` and
-`TauCeti.TypeTrialityD4LieIndex.steinberg_def`. -/
+family relations {name}`TauCeti.TypeALieIndex.steinberg_eq_graphAut_comp_frobenius`,
+{name}`TauCeti.TypeTwistedDLieIndex.steinberg_def`,
+{name}`TauCeti.TypeTwistedE6LieIndex.steinberg_def` and
+{name}`TauCeti.TypeTrialityD4LieIndex.steinberg_def`. -/
 theorem steinberg_eq_frobenius (d : GraphTwistedIndex) (hd : d.twistOrder = 1) :
     d.steinberg = d.frobenius := by
   -- On `E6`, `E7`, `E8`, `F4` and `G2` the two branches are the same family map; on `A`, `B`, `C`
@@ -817,18 +831,18 @@ theorem steinberg_eq_frobenius (d : GraphTwistedIndex) (hd : d.twistOrder = 1) :
 
 /-! ### The graph automorphism factor
 
-The Steinberg endomorphism assembled above factors as `γ ∘ Frob_q`, and its Frobenius factor is
-`frobenius`. This section assembles the remaining factor, the automorphism `γ` of the ambient
-group realizing the diagram permutation the index carries, together with the three equations
-that make it that factor rather than an unrelated automorphism. -/
+The Steinberg endomorphism assembled above factors as $`\gamma \circ \operatorname{Frob}_q`, and its
+Frobenius factor is {forward}`frobenius`. This section assembles the remaining factor, the
+automorphism $`\gamma` of the ambient group realizing the diagram permutation the index carries,
+together with the three equations that make it that factor rather than an unrelated automorphism. -/
 
-/-- **The graph automorphism of an ordinary or graph-twisted index**: the automorphism of the
-ambient group realizing the diagram permutation `TauCeti.GraphTwistedIndex.diagramPerm` the index
+/-- *The graph automorphism of an ordinary or graph-twisted index*: the automorphism of the ambient
+group realizing the diagram permutation {name}`TauCeti.GraphTwistedIndex.diagramPerm` the index
 carries. On the four graph-twisted constructors it is the graph automorphism of the family, by
-`graphAut_twistedA` and its siblings; on the nine untwisted constructors, whose diagram
-permutation is trivial, it is the identity automorphism. Its action on the simple root subgroups
-is `graphAut_simpleRootSubgroup`, and it is the left-hand factor of the Steinberg endomorphism, by
-`steinberg_eq_graphAut_comp_frobenius`. -/
+{forward}`graphAut_twistedA` and its siblings; on the nine untwisted constructors, whose diagram
+permutation is trivial, it is the identity automorphism. Its action on the simple root subgroups is
+{forward}`graphAut_simpleRootSubgroup`, and it is the left-hand factor of the Steinberg
+endomorphism, by {forward}`steinberg_eq_graphAut_comp_frobenius`. -/
 def graphAut : (d : GraphTwistedIndex) → MulAut d.AmbientGroup
   | ⟨⟨.A _ _, hv⟩, _⟩ | ⟨⟨.twistedA _ _, hv⟩, _⟩ => TypeALieIndex.graphAut ⟨⟨_, hv⟩, by simp⟩
   | ⟨⟨.B _ _, _⟩, _⟩ => 1
@@ -852,83 +866,84 @@ section GraphAutBranches
 
 variable {n : ℕ} {q : PrimePower}
 
-/-- On `Aₙ(q)` the graph automorphism is that of the type-`A` family, which is trivial there. -/
+/-- On $`A_n(q)` the graph automorphism is that of the type-$`A` family, which is trivial there. -/
 theorem graphAut_A (hv : (LieTypeIndex.A n q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.graphAut ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `²Aₙ(q)` the graph automorphism is that of the type-`A` family, signed reverse inverse
+/-- On $`{}^2A_n(q)` the graph automorphism is that of the type-$`A` family, signed reverse inverse
 transpose. -/
 theorem graphAut_twistedA (hv : (LieTypeIndex.twistedA n q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeALieIndex.graphAut ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `Bₙ(q)` the graph automorphism is the identity, the `Bₙ` diagram having no automorphism:
+/-- On $`B_n(q)` the graph automorphism is the identity, the $`B_n` diagram having no automorphism:
 its two root lengths are not exchanged by any permutation of the nodes preserving the Cartan
 matrix. -/
 theorem graphAut_B (hv : (LieTypeIndex.B n q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 :=
   (rfl)
 
-/-- On `Cₙ(q)` the graph automorphism is the identity, the `Cₙ` diagram having no
+/-- On $`C_n(q)` the graph automorphism is the identity, the $`C_n` diagram having no
 automorphism. -/
 theorem graphAut_C (hv : (LieTypeIndex.C n q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 :=
   (rfl)
 
-/-- On `Dₙ(q)` the graph automorphism is the identity: the fork exchange of the `Dₙ` diagram is
-the twist of `²Dₙ(q)`, and the untwisted family does not use it. -/
+/-- On $`D_n(q)` the graph automorphism is the identity: the fork exchange of the $`D_n` diagram is
+the twist of $`{}^2D_n(q)`, and the untwisted family does not use it. -/
 theorem graphAut_D (hv : (LieTypeIndex.D n q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 :=
   (rfl)
 
-/-- On `²Dₙ(q)` the graph automorphism is that of the family, the fork exchange of the spin
+/-- On $`{}^2D_n(q)` the graph automorphism is that of the family, the fork exchange of the spin
 carrier. -/
 theorem graphAut_twistedD (hv : (LieTypeIndex.twistedD n q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTwistedDLieIndex.graphAut ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `E₆(q)` the graph automorphism is the identity: the `E₆` diagram symmetry is the twist of
-`²E₆(q)`, and the untwisted family does not use it. -/
+/-- On $`E_6(q)` the graph automorphism is the identity: the $`E_6` diagram symmetry is the twist of
+$`{}^2E_6(q)`, and the untwisted family does not use it. -/
 theorem graphAut_E6 (hv : (LieTypeIndex.E6 q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 :=
   (rfl)
 
-/-- On `E₇(q)` the graph automorphism is the identity, the `E₇` diagram having no
+/-- On $`E_7(q)` the graph automorphism is the identity, the $`E_7` diagram having no
 automorphism. -/
 theorem graphAut_E7 (hv : (LieTypeIndex.E7 q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 :=
   (rfl)
 
-/-- On `E₈(q)` the graph automorphism is the identity, the `E₈` diagram having no
+/-- On $`E_8(q)` the graph automorphism is the identity, the $`E_8` diagram having no
 automorphism. -/
 theorem graphAut_E8 (hv : (LieTypeIndex.E8 q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 :=
   (rfl)
 
-/-- On `F₄(q)` the graph automorphism is the identity: the length-exchanging symmetry of the `F₄`
-diagram is not a diagram automorphism, and this family is untwisted. -/
+/-- On $`F_4(q)` the graph automorphism is the identity: the length-exchanging symmetry of the
+$`F_4` diagram is not a diagram automorphism, and this family is untwisted. -/
 theorem graphAut_F4 (hv : (LieTypeIndex.F4 q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 :=
   (rfl)
 
-/-- On `G₂(q)` the graph automorphism is the identity: the length-exchanging symmetry of the `G₂`
-diagram is not a diagram automorphism, and this family is untwisted. -/
+/-- On $`G_2(q)` the graph automorphism is the identity: the length-exchanging symmetry of the
+$`G_2` diagram is not a diagram automorphism, and this family is untwisted. -/
 theorem graphAut_G2 (hv : (LieTypeIndex.G2 q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 :=
   (rfl)
 
-/-- On `²E₆(q)` the graph automorphism is that of the family, the exchange of the two minuscule
+/-- On $`{}^2E_6(q)` the graph automorphism is that of the family, the exchange of the two minuscule
 summands of the doubled carrier. -/
 theorem graphAut_twistedE6 (hv : (LieTypeIndex.twistedE6 q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTwistedE6LieIndex.graphAut ⟨⟨_, hv⟩, by simp⟩ :=
   (rfl)
 
-/-- On `³D₄(q)` the graph automorphism is that of the family, triality on the tripled carrier. -/
+/-- On $`{}^3D_4(q)` the graph automorphism is that of the family, triality on the tripled carrier.
+-/
 theorem graphAut_trialityD4 (hv : (LieTypeIndex.trialityD4 q).Valid) :
     graphAut ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       TypeTrialityD4LieIndex.graphAut ⟨⟨_, hv⟩, by simp⟩ :=
@@ -938,9 +953,9 @@ end GraphAutBranches
 
 /-! ### The pinned equations of the graph automorphism -/
 
-/-- **On an untwisted index the graph automorphism is the identity.** The hypothesis
-`d.twistOrder = 1` picks out the nine untwisted families, whose diagram permutation is trivial and
-whose Steinberg endomorphism is the Frobenius outright; on the four graph-twisted families the
+/-- *On an untwisted index the graph automorphism is the identity.* The hypothesis
+{lean}`d.twistOrder = 1` picks out the nine untwisted families, whose diagram permutation is trivial
+and whose Steinberg endomorphism is the Frobenius outright; on the four graph-twisted families the
 twist order is two or three. -/
 theorem graphAut_eq_one_of_twistOrder_eq_one (d : GraphTwistedIndex) (hd : d.twistOrder = 1) :
     d.graphAut = 1 := by
@@ -964,10 +979,10 @@ theorem graphAut_eq_one_of_twistOrder_eq_one (d : GraphTwistedIndex) (hd : d.twi
   · exact absurd hd (by rw [twistOrder_trialityD4]; decide)
   all_goals exact absurd ((usesHalfFrobenius_iff _).mpr trivial) h
 
-/-- **The graph automorphism has the pinned action on every simple root subgroup.** It sends
-`x_i(u)` to `x_{σ i}(u)`, where `σ` is the diagram permutation of the index, the identity on the
-nine untwisted families. The parameter is carried across unchanged, with neither a field power nor
-a sign; on a general root the equation would acquire a sign forced by the Chevalley structure
+/-- *The graph automorphism has the pinned action on every simple root subgroup.* It sends $`x_i(u)`
+to $`x_{\sigma i}(u)`, where $`\sigma` is the diagram permutation of the index, the identity on the
+nine untwisted families. The parameter is carried across unchanged, with neither a field power nor a
+sign; on a general root the equation would acquire a sign forced by the Chevalley structure
 constants. -/
 @[simp]
 theorem graphAut_simpleRootSubgroup (d : GraphTwistedIndex) (i : Fin d.val.rank)
@@ -999,10 +1014,11 @@ theorem graphAut_simpleRootSubgroup (d : GraphTwistedIndex) (i : Fin d.val.rank)
     exact TypeTrialityD4LieIndex.graphAut_simpleRootSubgroup ⟨⟨_, hv⟩, _⟩ i u
   all_goals exact absurd ((usesHalfFrobenius_iff _).mpr trivial) h
 
-/-- **The twist order of the index annihilates its graph automorphism**, so `γ = 1` on the nine
-untwisted families, `γ ^ 2 = 1` on `²Aₙ(q)`, `²Dₙ(q)` and `²E₆(q)`, and `γ ^ 3 = 1` on `³D₄(q)`.
-This matches `TauCeti.GraphTwistedIndex.diagramPerm_pow_twistOrder` on the diagram permutation
-that `γ` realizes. -/
+/-- *The twist order of the index annihilates its graph automorphism*, so $`\gamma = 1` on the nine
+untwisted families, $`\gamma^2 = 1` on $`{}^2A_n(q)`, $`{}^2D_n(q)` and $`{}^2E_6(q)`, and
+$`\gamma^3 = 1` on $`{}^3D_4(q)`. This matches
+{name}`TauCeti.GraphTwistedIndex.diagramPerm_pow_twistOrder` on the diagram permutation that
+$`\gamma` realizes. -/
 theorem graphAut_pow_twistOrder (d : GraphTwistedIndex) : d.graphAut ^ d.twistOrder = 1 := by
   -- An untwisted index has a trivial graph automorphism; on the four graph-twisted constructors
   -- the branch equation reduces the claim to the family's own order relation.
@@ -1031,10 +1047,11 @@ theorem graphAut_pow_twistOrder (d : GraphTwistedIndex) : d.graphAut ^ d.twistOr
     exact TypeTrialityD4LieIndex.graphAut_pow_twistOrder _
   all_goals exact absurd ((usesHalfFrobenius_iff _).mpr trivial) h
 
-/-- **The graph automorphism commutes with the Frobenius, as an identity of endomorphisms**:
-`γ ∘ Frob_q = Frob_q ∘ γ`. This is what makes the order of composition immaterial in
-`steinberg_eq_graphAut_comp_frobenius`, and on the graph-twisted families it is the relation that
-lets a power of the Steinberg endomorphism be computed factor by factor. -/
+/-- *The graph automorphism commutes with the Frobenius, as an identity of endomorphisms*:
+$`\gamma \circ \operatorname{Frob}_q = \operatorname{Frob}_q \circ \gamma`. This is what makes the
+order of composition immaterial in {forward}`steinberg_eq_graphAut_comp_frobenius`, and on the
+graph-twisted families it is the relation that lets a power of the Steinberg endomorphism be
+computed factor by factor. -/
 theorem graphAut_comp_frobenius (d : GraphTwistedIndex) :
     d.graphAut.toMonoidHom.comp d.frobenius = d.frobenius.comp d.graphAut.toMonoidHom := by
   -- An untwisted index has a trivial graph automorphism, so both composites are the Frobenius;
@@ -1068,10 +1085,10 @@ theorem graphAut_comp_frobenius (d : GraphTwistedIndex) :
     exact TypeTrialityD4LieIndex.graphAut_comp_frobenius _
   all_goals exact absurd ((usesHalfFrobenius_iff _).mpr trivial) h
 
-/-- **The Steinberg endomorphism is the graph automorphism composed with the Frobenius**,
+/-- *The Steinberg endomorphism is the graph automorphism composed with the Frobenius*,
 uniformly in the thirteen ordinary and graph-twisted families. On the nine untwisted ones the
 graph factor is trivial and the composite is the Frobenius itself, which is
-`TauCeti.GraphTwistedIndex.steinberg_eq_frobenius`. -/
+{name}`TauCeti.GraphTwistedIndex.steinberg_eq_frobenius`. -/
 theorem steinberg_eq_graphAut_comp_frobenius (d : GraphTwistedIndex) :
     d.steinberg = d.graphAut.toMonoidHom.comp d.frobenius := by
   -- On an untwisted index both sides are the Frobenius; on the four graph-twisted constructors
@@ -1109,11 +1126,11 @@ theorem steinberg_eq_frobenius_comp_graphAut (d : GraphTwistedIndex) :
     d.steinberg = d.frobenius.comp d.graphAut.toMonoidHom := by
   rw [steinberg_eq_graphAut_comp_frobenius, graphAut_comp_frobenius]
 
-/-- **The twist-order iterate of the Steinberg endomorphism is that iterate of the Frobenius**:
-`F ^ t = Frob_q ^ t`, for `t` the twist order of the index. The graph automorphism commutes with
-the Frobenius and its `t`-th power is trivial, so it drops out of the iterate. On the nine untwisted
-families `t = 1`, and on the four graph-twisted ones this iterate raises every matrix entry to the
-power `q ^ t`. -/
+/-- *The twist-order iterate of the Steinberg endomorphism is that iterate of the Frobenius*:
+$`F^t = \operatorname{Frob}_q^t`, for $`t` the twist order of the index. The graph automorphism
+commutes with the Frobenius and its $`t`-th power is trivial, so it drops out of the iterate. On the
+nine untwisted families $`t = 1`, and on the four graph-twisted ones this iterate raises every
+matrix entry to the power $`q^t`. -/
 theorem iterate_steinberg_twistOrder (d : GraphTwistedIndex) :
     (⇑d.steinberg)^[d.twistOrder] = (⇑d.frobenius)^[d.twistOrder] := by
   have hcomm : Function.Commute ⇑d.graphAut ⇑d.frobenius := fun g =>
@@ -1129,12 +1146,12 @@ theorem iterate_steinberg_twistOrder (d : GraphTwistedIndex) :
 /-- The fixed subgroup of the Steinberg endomorphism of an ordinary or graph-twisted index. -/
 abbrev FixedPoints (d : GraphTwistedIndex) : Type := ↥(fixedSubgroup d.steinberg)
 
-/-- **The finite-simple-group candidate attached to an ordinary or graph-twisted index**: the
-derived subgroup of the fixed points of its Steinberg endomorphism, modulo the centre of that
-derived subgroup. On each constructor it is the candidate group of the family, the Steinberg
-endomorphisms agreeing by `steinberg_A` and its siblings. No finiteness or simplicity assertion is
-part of this definition, nor any identification of the carrier with the pinned simply connected
-group scheme of the diagram. -/
+/-- *The finite-simple-group candidate attached to an ordinary or graph-twisted index*: the derived
+subgroup of the fixed points of its Steinberg endomorphism, modulo the centre of that derived
+subgroup. On each constructor it is the candidate group of the family, the Steinberg endomorphisms
+agreeing by {name}`steinberg_A` and its siblings. No finiteness or simplicity assertion is part of
+this definition, nor any identification of the carrier with the pinned simply connected group scheme
+of the diagram. -/
 abbrev Group (d : GraphTwistedIndex) : Type := FixedPointCandidate d.steinberg
 
 /-- The candidate carries a group structure; the quotient construction supplies it. -/

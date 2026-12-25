@@ -7,11 +7,13 @@ module
 
 public import Mathlib.GroupTheory.OrderOfElement
 
+set_option doc.verso true
+
 /-!
 # Modular relations between exponents of signed powers
 
-If two powers of a finite-order element are signed powers of `x` times a common base point,
-eliminating the signs and `x` gives a congruence among the three exponents. This applies even
+If two powers of a finite-order element are signed powers of $`x` times a common base point,
+eliminating the signs and $`x` gives a congruence among the three exponents. This applies even
 when some of the points coincide.
 -/
 

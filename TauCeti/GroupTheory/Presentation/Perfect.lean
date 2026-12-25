@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.Presentation.GroupPresentation
 public import TauCeti.GroupTheory.IsPerfect
 public import TauCeti.GroupTheory.Presentation.ExponentSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectness of two-generator presentations
@@ -23,11 +26,12 @@ commutative group then kills each generator.
 
 ## Main results
 
-* `TauCeti.GroupPresentation.isPerfect_of_coprime`: the coprime power-relation criterion.
-* `TauCeti.GroupPresentation.eq_one_of_expSum`: a homomorphism to a commutative group is trivial
-  when combinations of the relators' exponent sums give every unit vector.
-* `TauCeti.GroupPresentation.isPerfect_of_expSum` and `isPerfect_of_expSum_two`: the resulting
-  perfectness criterion, and its form for two generators.
+* {forward}`TauCeti.GroupPresentation.isPerfect_of_coprime`: the coprime power-relation criterion.
+* {forward}`TauCeti.GroupPresentation.eq_one_of_expSum`: a homomorphism to a commutative group is
+  trivial when combinations of the relators' exponent sums give every unit vector.
+* {forward}`TauCeti.GroupPresentation.isPerfect_of_expSum` and
+  {forward (full := TauCeti.GroupPresentation.isPerfect_of_expSum_two)}`isPerfect_of_expSum_two`:
+  the resulting perfectness criterion, and its form for two generators.
 -/
 
 public section
@@ -64,8 +68,8 @@ theorem isPerfect_of_coprime (P : GroupPresentation) (hP : P.generatorCount = 2)
   · exact hbc
 
 /-- Every homomorphism from a presented group to a commutative group is trivial when, for each
-generator `i`, a list of integer coefficients combines the transcribed relators position by
-position into total exponent `1` at `i` and `0` at every other generator. Coefficients beyond
+generator $`i`, a list of integer coefficients combines the transcribed relators position by
+position into total exponent $`1` at $`i` and $`0` at every other generator. Coefficients beyond
 the end of the relator list are ignored. -/
 theorem eq_one_of_expSum (P : GroupPresentation)
     (h : ∀ i, ∃ cs : List ℤ, ∀ j,
@@ -103,8 +107,8 @@ theorem eq_one_of_expSum (P : GroupPresentation)
     at key
   simpa [g] using key
 
-/-- A presentation defines a perfect group when, for each generator `i`, a list of integer
-coefficients combines the transcribed relators into total exponent `1` at `i` and `0` at every
+/-- A presentation defines a perfect group when, for each generator $`i`, a list of integer
+coefficients combines the transcribed relators into total exponent $`1` at $`i` and $`0` at every
 other generator. -/
 theorem isPerfect_of_expSum (P : GroupPresentation)
     (h : ∀ i, ∃ cs : List ℤ, ∀ j,
@@ -114,8 +118,8 @@ theorem isPerfect_of_expSum (P : GroupPresentation)
   rw [← Group.Abelianization.ker_of, P.eq_one_of_expSum h Group.Abelianization.of]
   exact MonoidHom.ker_one
 
-/-- The two-generator form of `isPerfect_of_expSum`: the coefficient lists `cs₀` and `cs₁`
-combine the transcribed relators into exponent sums `(1, 0)` and `(0, 1)`. -/
+/-- The two-generator form of {name}`isPerfect_of_expSum`: the coefficient lists {lean}`cs₀` and
+{lean}`cs₁` combine the transcribed relators into exponent sums $`(1, 0)` and $`(0, 1)`. -/
 theorem isPerfect_of_expSum_two (P : GroupPresentation) (hP : P.generatorCount = 2)
     (cs₀ cs₁ : List ℤ)
     (h₀₀ : (List.zipWith (fun c r => c * r.expSum ⟨0, by omega⟩) cs₀ P.transcribed).sum = 1)

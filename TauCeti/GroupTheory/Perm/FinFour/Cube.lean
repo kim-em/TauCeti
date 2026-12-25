@@ -16,69 +16,80 @@ import Mathlib.GroupTheory.Perm.Closure
 import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
 import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.InformationTheory.Coding.Equivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symmetric group on four letters as the rotation group of the cube
 
-The rotations of the cube `[-1, 1]³` are the determinant-one signed permutation matrices: the
-matrices in `SL(3, ℤ)` whose `j`-th column is `±e_{σ j}` for a permutation `σ` of the coordinates.
-Their entries are integers, and they act on `ℝ³` through `ℤ ⊆ ℝ`. This file constructs that group,
-its actions on the eight vertices `X = {-1, 1}³` and on the twelve edges of the cube, and the
-classical isomorphism with `S₄ = Equiv.Perm (Fin 4)` given by the permutation of the four body
-diagonals.
+The rotations of the cube $`[-1, 1]^3` are the determinant-one signed permutation matrices: the
+matrices in $`\operatorname{SL}(3, \mathbb{Z})` whose $`j`-th column is $`\pm e_{\sigma j}` for a
+permutation $`\sigma` of the coordinates. Their entries are integers, and they act on
+$`\mathbb{R}^3` through $`\mathbb{Z} \subseteq \mathbb{R}`. This file constructs that group, its
+actions on the eight vertices $`X = \{-1, 1\}^3` and on the twelve edges of the cube, and the
+classical isomorphism with {forward_lean}`S₄ = Equiv.Perm (Fin 4)` given by the permutation of the
+four body diagonals.
 
-A vertex is a function `Fin 3 → ℤˣ`, a rotation `A` sends it to `A v`, and an edge is an unordered
-pair of vertices differing in exactly one coordinate. The four body diagonals are the lines through
-`±(1, 1, 1)`, `±(1, -1, -1)`, `±(-1, 1, -1)` and `±(-1, -1, 1)`, labelled `0, 1, 2, 3` in that
-order. A rotation commutes with `v ↦ -v`, so it permutes the diagonals; a rotation fixing every
-diagonal is the identity (this uses the determinant: `-1` fixes every diagonal), and the
-permutations induced by a face quarter-turn and an edge half-turn generate `S₄`.
+A vertex is a function {lean}`Fin 3 → ℤˣ`, a rotation $`A` sends it to $`A v`, and an edge is an
+unordered pair of vertices differing in exactly one coordinate. The four body diagonals are the
+lines through $`\pm(1, 1, 1)`, $`\pm(1, -1, -1)`, $`\pm(-1, 1, -1)` and $`\pm(-1, -1, 1)`, labelled
+$`0, 1, 2, 3` in that order. A rotation commutes with $`v \mapsto -v`, so it permutes the diagonals;
+a rotation fixing every diagonal is the identity (this uses the determinant: $`-1` fixes every
+diagonal), and the permutations induced by a face quarter-turn and an edge half-turn generate
+$`S_4`.
 
-The four named rotations below represent the four nontrivial conjugacy classes of `S₄`: a half-turn
-about the axis through two opposite edge midpoints induces a transposition, a half-turn about the
-axis through two opposite face centres a double transposition, a third-turn about a body diagonal a
-`3`-cycle, and a quarter-turn about a face axis a `4`-cycle.
+The four named rotations below represent the four nontrivial conjugacy classes of $`S_4`: a
+half-turn about the axis through two opposite edge midpoints induces a transposition, a half-turn
+about the axis through two opposite face centres a double transposition, a third-turn about a body
+diagonal a $`3`-cycle, and a quarter-turn about a face axis a $`4`-cycle.
 
 ## Main definitions
 
-* `TauCeti.cubeRotationGroup`: the determinant-one signed permutation matrices, a subgroup of
-  `SL(3, ℤ)`, acting on the vertices `Fin 3 → ℤˣ`.
-* `TauCeti.cubeEdgeSet`: the twelve edges, as unordered pairs of vertices at Hamming distance one,
-  with the induced action of `TauCeti.cubeRotationGroup` and the antipodal map.
-* `TauCeti.cubeBodyDiagonal`, `TauCeti.cubeBodyDiagonalIndex`: the labelled diagonals and the label
-  of the diagonal through a vertex.
-* `TauCeti.cubeBodyDiagonalHom`: the permutation of the body diagonals induced by a rotation.
-* `TauCeti.cubeEdgeOrientation`: the orientation `det(v, w, d) · ⟨v - w, d⟩` of an edge relative to
-  a body diagonal.
-* `TauCeti.cubeRotationEquiv`: the isomorphism of the rotation group with `S₄`.
-* `TauCeti.cubeEdgeHalfTurn`, `TauCeti.cubeFaceHalfTurn`, `TauCeti.cubeDiagonalThirdTurn`,
-  `TauCeti.cubeFaceQuarterTurn`: the four rotations above.
+* {forward}`TauCeti.cubeRotationGroup`: the determinant-one signed permutation matrices, a subgroup
+  of $`\operatorname{SL}(3, \mathbb{Z})`, acting on the vertices {lean}`Fin 3 → ℤˣ`.
+* {forward}`TauCeti.cubeEdgeSet`: the twelve edges, as unordered pairs of vertices at Hamming
+  distance one, with the induced action of {forward}`TauCeti.cubeRotationGroup` and the antipodal
+  map.
+* {forward}`TauCeti.cubeBodyDiagonal`, {forward}`TauCeti.cubeBodyDiagonalIndex`: the labelled
+  diagonals and the label of the diagonal through a vertex.
+* {forward}`TauCeti.cubeBodyDiagonalHom`: the permutation of the body diagonals induced by a
+  rotation.
+* {forward}`TauCeti.cubeEdgeOrientation`: the orientation
+  $`\det(v, w, d) \cdot \langle v - w, d\rangle` of an edge relative to a body diagonal.
+* {forward}`TauCeti.cubeRotationEquiv`: the isomorphism of the rotation group with $`S_4`.
+* {forward}`TauCeti.cubeEdgeHalfTurn`, {forward}`TauCeti.cubeFaceHalfTurn`,
+  {forward}`TauCeti.cubeDiagonalThirdTurn`, {forward}`TauCeti.cubeFaceQuarterTurn`: the four
+  rotations above.
 
 ## Main results
 
-* `TauCeti.cubeBodyDiagonalHom_injective`, `TauCeti.cubeBodyDiagonalHom_surjective`: the induced
-  permutation of the diagonals is an isomorphism.
-* The instance `MulAction.IsPretransitive cubeRotationGroup cubeEdgeSet`: the rotations act
-  transitively on the edges.
-* `TauCeti.cubeEdgeOrientation_smul`, `TauCeti.cubeEdgeOrientation_neg`: the orientation is
-  invariant under the rotations and changes sign on the antipodal edge.
-* `TauCeti.cubeBodyDiagonalHom_cubeEdgeHalfTurn` and its three companions: the permutations of the
-  diagonals induced by the four named rotations.
-* `TauCeti.prod_cubeRotationGroup_smul`: a rotation multiplies the product of the coordinates of
-  each vertex by the sign of the permutation of the diagonals it induces, so the rotations inducing
-  odd permutations are those exchanging the two tetrahedra inscribed in the cube.
-* `TauCeti.exists_eq_mk_cubeBodyDiagonal_neg`, `TauCeti.mk_cubeBodyDiagonal_neg_inj`: every edge
-  joins the endpoint of one body diagonal on the first inscribed tetrahedron to the antipodal
-  endpoint of another, and these two diagonals are determined by the edge.
-* `TauCeti.natCard_fixed_cubeVertex_cubeEdgeHalfTurn`,
-  `TauCeti.natCard_fixed_cubeEdgeSet_cubeEdgeHalfTurn` and their companions: the numbers of
-  vertices and edges fixed by the four named rotations, `0, 0, 2, 0` and `2, 0, 0, 0`.
+* {forward}`TauCeti.cubeBodyDiagonalHom_injective`,
+  {forward}`TauCeti.cubeBodyDiagonalHom_surjective`: the induced permutation of the diagonals is an
+  isomorphism.
+* The instance
+  {forward_lean (ns := TauCeti)}`MulAction.IsPretransitive cubeRotationGroup cubeEdgeSet`: the
+  rotations act transitively on the edges.
+* {forward}`TauCeti.cubeEdgeOrientation_smul`, {forward}`TauCeti.cubeEdgeOrientation_neg`: the
+  orientation is invariant under the rotations and changes sign on the antipodal edge.
+* {forward}`TauCeti.cubeBodyDiagonalHom_cubeEdgeHalfTurn` and its three companions: the permutations
+  of the diagonals induced by the four named rotations.
+* {forward}`TauCeti.prod_cubeRotationGroup_smul`: a rotation multiplies the product of the
+  coordinates of each vertex by the sign of the permutation of the diagonals it induces, so the
+  rotations inducing odd permutations are those exchanging the two tetrahedra inscribed in the cube.
+* {forward}`TauCeti.exists_eq_mk_cubeBodyDiagonal_neg`,
+  {forward}`TauCeti.mk_cubeBodyDiagonal_neg_inj`: every edge joins the endpoint of one body diagonal
+  on the first inscribed tetrahedron to the antipodal endpoint of another, and these two diagonals
+  are determined by the edge.
+* {forward}`TauCeti.natCard_fixed_cubeVertex_cubeEdgeHalfTurn`,
+  {forward}`TauCeti.natCard_fixed_cubeEdgeSet_cubeEdgeHalfTurn` and their companions: the numbers of
+  vertices and edges fixed by the four named rotations, $`0, 0, 2, 0` and $`2, 0, 0, 0`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Springer GTM 129 (1991),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Springer GTM 129 (1991),
   §2.3.
-* G. James and M. Liebeck, *Representations and Characters of Groups*, Chapter 18.
+* G. James and M. Liebeck, _Representations and Characters of Groups_, Chapter 18.
 -/
 
 public section
@@ -89,14 +100,16 @@ open Equiv Matrix
 
 /-! ### The rotation group -/
 
-/-- **The rotation group of the cube** `[-1, 1]³`: the matrices of `SL(3, ℤ)` acting on `ℤ³` as
-monomial transformations, that is, the determinant-one signed permutation matrices, whose `j`-th
-column is `ε j • e_{σ j}` for a permutation `σ` of the coordinates and signs `ε : Fin 3 → ℤˣ`. -/
+/-- *The rotation group of the cube* $`[-1, 1]^3`: the matrices of
+$`\operatorname{SL}(3, \mathbb{Z})` acting on $`\mathbb{Z}^3` as monomial transformations, that is,
+the determinant-one signed permutation matrices, whose $`j`-th column is
+$`\varepsilon j \cdot e_{\sigma j}` for a permutation $`\sigma` of the coordinates and signs
+$`\varepsilon` of type {lean}`Fin 3 → ℤˣ`. -/
 def cubeRotationGroup : Subgroup (SpecialLinearGroup (Fin 3) ℤ) :=
   (monomialGroup ℤ (Fin 3)).comap SpecialLinearGroup.toLin'
 
-/-- A matrix of `SL(3, ℤ)` is a rotation of the cube exactly when it is a signed permutation
-matrix. -/
+/-- A matrix of $`\operatorname{SL}(3, \mathbb{Z})` is a rotation of the cube exactly when it is a
+signed permutation matrix. -/
 theorem mem_cubeRotationGroup_iff {A : SpecialLinearGroup (Fin 3) ℤ} :
     A ∈ cubeRotationGroup ↔ ∃ σ : Perm (Fin 3), ∃ ε : Fin 3 → ℤˣ,
       ∀ i j, A i j = if σ j = i then (ε j : ℤ) else 0 := by
@@ -109,13 +122,13 @@ theorem mem_cubeRotationGroup_iff {A : SpecialLinearGroup (Fin 3) ℤ} :
   simp only [cubeRotationGroup, Subgroup.mem_comap, mem_monomialGroup, key]
   exact exists_comm
 
-/-- A rotation of the cube acts on `ℤ³` as a monomial transformation. -/
+/-- A rotation of the cube acts on $`\mathbb{Z}^3` as a monomial transformation. -/
 theorem exists_monomialEquiv_eq_of_mem_cubeRotationGroup {A : SpecialLinearGroup (Fin 3) ℤ}
     (hA : A ∈ cubeRotationGroup) :
     ∃ (ε : Fin 3 → ℤˣ) (σ : Perm (Fin 3)), monomialEquiv ε σ = SpecialLinearGroup.toLin' A :=
   mem_monomialGroup.mp (Subgroup.mem_comap.mp hA)
 
-/-- A rotation of the cube sends a vertex to a vertex: the coordinates of `A v` are signs. -/
+/-- A rotation of the cube sends a vertex to a vertex: the coordinates of $`A v` are signs. -/
 theorem mulVec_mul_self_of_mem_cubeRotationGroup {A : SpecialLinearGroup (Fin 3) ℤ}
     (hA : A ∈ cubeRotationGroup) (v : Fin 3 → ℤˣ) (i : Fin 3) :
     (A *ᵥ fun j ↦ (v j : ℤ)) i * (A *ᵥ fun j ↦ (v j : ℤ)) i = 1 := by
@@ -123,7 +136,7 @@ theorem mulVec_mul_self_of_mem_cubeRotationGroup {A : SpecialLinearGroup (Fin 3)
   rw [← SpecialLinearGroup.toLin'_apply, ← h, monomialEquiv_apply,
     ← Units.val_mul, ← Units.val_mul, Int.units_mul_self, Units.val_one]
 
-/-- A rotation of the cube is an orthogonal matrix: `Aᵀ A = 1`. -/
+/-- A rotation of the cube is an orthogonal matrix: $`A^T A = 1`. -/
 theorem transpose_mul_self_of_mem_cubeRotationGroup {A : SpecialLinearGroup (Fin 3) ℤ}
     (hA : A ∈ cubeRotationGroup) : (A : Matrix (Fin 3) (Fin 3) ℤ)ᵀ * A = 1 := by
   obtain ⟨σ, ε, h⟩ := mem_cubeRotationGroup_iff.mp hA
@@ -135,8 +148,8 @@ theorem transpose_mul_self_of_mem_cubeRotationGroup {A : SpecialLinearGroup (Fin
     rw [← Units.val_mul, Int.units_mul_self, Units.val_one]
   · rfl
 
-/-- The rotation group of the cube acts on the vertices `{-1, 1}³ = Fin 3 → ℤˣ` by matrix
-multiplication. -/
+/-- The rotation group of the cube acts on the vertices $`\{-1, 1\}^3`, that is {lean}`Fin 3 → ℤˣ`
+by matrix multiplication. -/
 instance : SMul cubeRotationGroup (Fin 3 → ℤˣ) where
   smul A v i :=
     ⟨((A.val : Matrix (Fin 3) (Fin 3) ℤ) *ᵥ fun j ↦ (v j : ℤ)) i,
@@ -144,14 +157,15 @@ instance : SMul cubeRotationGroup (Fin 3 → ℤˣ) where
       mulVec_mul_self_of_mem_cubeRotationGroup A.property v i,
       mulVec_mul_self_of_mem_cubeRotationGroup A.property v i⟩
 
-/-- The coordinates of `A • v` are those of the matrix product `A v`. -/
+/-- The coordinates of $`A \cdot v` are those of the matrix product $`A v`. -/
 @[simp]
 theorem coe_cubeRotationGroup_smul_apply (A : cubeRotationGroup) (v : Fin 3 → ℤˣ) (i : Fin 3) :
     ((A • v) i : ℤ) = ((A.val : Matrix (Fin 3) (Fin 3) ℤ) *ᵥ fun j ↦ (v j : ℤ)) i :=
   (rfl)
 
-/-- A rotation acting on `ℤ³` as the monomial transformation with signs `ε` and coordinate
-permutation `σ` moves coordinate `σ⁻¹ i` of a vertex to coordinate `i`, with sign `ε (σ⁻¹ i)`. -/
+/-- A rotation acting on $`\mathbb{Z}^3` as the monomial transformation with signs {lean}`ε` and
+coordinate permutation {lean}`σ` moves coordinate {lean}`σ⁻¹ i` of a vertex to coordinate {lean}`i`,
+with sign {lean}`ε (σ⁻¹ i)`. -/
 theorem cubeRotationGroup_smul_apply_of_monomialEquiv {A : cubeRotationGroup}
     {ε : Fin 3 → ℤˣ} {σ : Perm (Fin 3)} (h : monomialEquiv ε σ = SpecialLinearGroup.toLin' A.val)
     (v : Fin 3 → ℤˣ) (i : Fin 3) : (A • v) i = ε (σ.symm i) * v (σ.symm i) :=
@@ -189,18 +203,18 @@ theorem hammingDist_cubeRotationGroup_smul (A : cubeRotationGroup) (v w : Fin 3 
 
 /-! ### The edges -/
 
-/-- **The twelve edges of the cube**: the unordered pairs of vertices differing in exactly one
+/-- *The twelve edges of the cube*: the unordered pairs of vertices differing in exactly one
 coordinate. -/
 def cubeEdgeSet : Set (Sym2 (Fin 3 → ℤˣ)) :=
   Sym2.fromRel (r := fun v w : Fin 3 → ℤˣ ↦ hammingDist v w = 1)
     ⟨fun v w h ↦ (hammingDist_comm w v).trans h⟩
 
-/-- `s(v, w)` is an edge exactly when `v` and `w` differ in exactly one coordinate. -/
+/-- $`s(v, w)` is an edge exactly when {lean}`v` and {lean}`w` differ in exactly one coordinate. -/
 @[simp]
 theorem mk_mem_cubeEdgeSet {v w : Fin 3 → ℤˣ} : s(v, w) ∈ cubeEdgeSet ↔ hammingDist v w = 1 :=
   Sym2.fromRel_prop
 
-/-- Membership in `TauCeti.cubeEdgeSet` is decidable, which lets the edge counts below be
+/-- Membership in {name}`TauCeti.cubeEdgeSet` is decidable, which lets the edge counts below be
 computed. -/
 private instance : DecidablePred (· ∈ cubeEdgeSet) := by
   unfold cubeEdgeSet
@@ -244,17 +258,17 @@ theorem map_neg_mem_cubeEdgeSet {e : Sym2 (Fin 3 → ℤˣ)} (he : e ∈ cubeEdg
     exact (hammingDist_comp (fun _ ↦ Neg.neg) (fun _ ↦ neg_injective)).trans
       (mk_mem_cubeEdgeSet.mp he)
 
-/-- The antipodal map `{v, w} ↦ {-v, -w}` on the edges of the cube. -/
+/-- The antipodal map $`\{v, w\} \mapsto \{-v, -w\}` on the edges of the cube. -/
 instance : Neg cubeEdgeSet where
   neg e := ⟨e.val.map Neg.neg, map_neg_mem_cubeEdgeSet e.property⟩
 
-/-- The antipodal edge of `e` has the antipodal endpoints. -/
+/-- The antipodal edge of {lean}`e` has the antipodal endpoints. -/
 @[simp]
 theorem coe_neg_cubeEdgeSet (e : cubeEdgeSet) :
     ((-e : cubeEdgeSet) : Sym2 (Fin 3 → ℤˣ)) = (e : Sym2 (Fin 3 → ℤˣ)).map Neg.neg :=
   (rfl)
 
-/-- The antipodal edge of `{v, w}` is `{-v, -w}`. -/
+/-- The antipodal edge of $`\{v, w\}` is $`\{-v, -w\}`. -/
 theorem neg_mk_cubeEdgeSet {v w : Fin 3 → ℤˣ} (h : s(v, w) ∈ cubeEdgeSet) :
     -(⟨s(v, w), h⟩ : cubeEdgeSet) =
       ⟨s(-v, -w), by simpa only [Sym2.map_mk] using map_neg_mem_cubeEdgeSet h⟩ :=
@@ -277,8 +291,8 @@ theorem cubeRotationGroup_smul_neg_cubeEdgeSet (A : cubeRotationGroup) (e : cube
 
 /-! ### The body diagonals -/
 
-/-- **The four body diagonals of the cube**, each recorded by its endpoint whose coordinates have
-product `1`: `(1, 1, 1)`, `(1, -1, -1)`, `(-1, 1, -1)` and `(-1, -1, 1)`. -/
+/-- *The four body diagonals of the cube*, each recorded by its endpoint whose coordinates have
+product $`1`: $`(1, 1, 1)`, $`(1, -1, -1)`, $`(-1, 1, -1)` and $`(-1, -1, 1)`. -/
 def cubeBodyDiagonal : Fin 4 → Fin 3 → ℤˣ :=
   ![![1, 1, 1], ![1, -1, -1], ![-1, 1, -1], ![-1, -1, 1]]
 
@@ -291,7 +305,8 @@ theorem cubeBodyDiagonal_def :
 def cubeBodyDiagonalIndex (v : Fin 3 → ℤˣ) : Fin 4 :=
   if v 1 = v 2 then (if v 0 = v 2 then 0 else 1) else (if v 0 = v 2 then 2 else 3)
 
-/-- The vertex `v` lies on the body diagonal `k` exactly when `v = ±cubeBodyDiagonal k`. -/
+/-- The vertex {lean}`v` lies on the body diagonal {lean}`k` exactly when
+$`v = \pm\operatorname{cubeBodyDiagonal}(k)`. -/
 theorem cubeBodyDiagonalIndex_eq_iff {v : Fin 3 → ℤˣ} {k : Fin 4} :
     cubeBodyDiagonalIndex v = k ↔ v = cubeBodyDiagonal k ∨ v = -cubeBodyDiagonal k := by
   revert v k
@@ -304,13 +319,13 @@ theorem cubeBodyDiagonalIndex_neg (v : Fin 3 → ℤˣ) :
   revert v
   decide
 
-/-- The endpoint `cubeBodyDiagonal k` lies on the body diagonal `k`. -/
+/-- The endpoint {lean}`cubeBodyDiagonal k` lies on the body diagonal {lean}`k`. -/
 @[simp]
 theorem cubeBodyDiagonalIndex_cubeBodyDiagonal (k : Fin 4) :
     cubeBodyDiagonalIndex (cubeBodyDiagonal k) = k :=
   cubeBodyDiagonalIndex_eq_iff.mpr (Or.inl rfl)
 
-/-- The diagonal through `A • v` depends only on the diagonal through `v`. -/
+/-- The diagonal through $`A \cdot v` depends only on the diagonal through {lean}`v`. -/
 theorem cubeBodyDiagonalIndex_smul (A : cubeRotationGroup) (v : Fin 3 → ℤˣ) :
     cubeBodyDiagonalIndex (A • v) =
       cubeBodyDiagonalIndex (A • cubeBodyDiagonal (cubeBodyDiagonalIndex v)) := by
@@ -318,7 +333,7 @@ theorem cubeBodyDiagonalIndex_smul (A : cubeRotationGroup) (v : Fin 3 → ℤˣ)
   · conv_lhs => rw [h]
   · conv_lhs => rw [h, cubeRotationGroup_smul_neg, cubeBodyDiagonalIndex_neg]
 
-/-- **The permutation of the body diagonals induced by a rotation of the cube.** -/
+/-- *The permutation of the body diagonals induced by a rotation of the cube.* -/
 def cubeBodyDiagonalHom : cubeRotationGroup →* Perm (Fin 4) where
   toFun A :=
     { toFun k := cubeBodyDiagonalIndex (A • cubeBodyDiagonal k)
@@ -334,20 +349,21 @@ def cubeBodyDiagonalHom : cubeRotationGroup →* Perm (Fin 4) where
     simp only [Equiv.coe_fn_mk, Perm.coe_mul, Function.comp_apply, mul_smul]
     exact cubeBodyDiagonalIndex_smul A _
 
-/-- A rotation sends the body diagonal `k` to the diagonal `cubeBodyDiagonalHom A k`. -/
+/-- A rotation sends the body diagonal {lean}`k` to the diagonal {lean}`cubeBodyDiagonalHom A k`. -/
 theorem cubeBodyDiagonalHom_apply (A : cubeRotationGroup) (k : Fin 4) :
     cubeBodyDiagonalHom A k = cubeBodyDiagonalIndex (A • cubeBodyDiagonal k) :=
   (rfl)
 
-/-- A rotation sends the body diagonal through `v` to the body diagonal through `A • v`. -/
+/-- A rotation sends the body diagonal through {lean}`v` to the body diagonal through $`A \cdot v`.
+-/
 @[simp]
 theorem cubeBodyDiagonalHom_apply_cubeBodyDiagonalIndex (A : cubeRotationGroup)
     (v : Fin 3 → ℤˣ) :
     cubeBodyDiagonalHom A (cubeBodyDiagonalIndex v) = cubeBodyDiagonalIndex (A • v) :=
   (cubeBodyDiagonalIndex_smul A v).symm
 
-/-- **A rotation fixing every body diagonal is the identity.** The determinant condition is
-needed: the antipodal map `-1` fixes every diagonal. -/
+/-- *A rotation fixing every body diagonal is the identity.* The determinant condition is
+needed: the antipodal map $`-1` fixes every diagonal. -/
 theorem cubeBodyDiagonalHom_injective : Function.Injective cubeBodyDiagonalHom := by
   refine (injective_iff_map_eq_one _).mpr fun A hA ↦ ?_
   obtain ⟨ε, σ, h⟩ := exists_monomialEquiv_eq_of_mem_cubeRotationGroup A.property
@@ -375,8 +391,8 @@ theorem cubeBodyDiagonalHom_injective : Function.Injective cubeBodyDiagonalHom :
 
 /-! ### The orientation of an edge relative to a body diagonal -/
 
-/-- The integer `det(a, b, c) · ⟨a - b, c⟩`, whose value on an edge `{a, b}` and a diagonal
-endpoint `c` is the orientation of the edge. -/
+/-- The integer $`\det(a, b, c) \cdot \langle a - b, c\rangle`, whose value on an edge $`\{a, b\}`
+and a diagonal endpoint {lean}`c` is the orientation of the edge. -/
 private def orientedWeight (a b c : Fin 3 → ℤ) : ℤ :=
   (Matrix.of ![a, b, c]).det * ((a - b) ⬝ᵥ c)
 
@@ -405,29 +421,31 @@ private theorem orientedWeight_mulVec {A : SpecialLinearGroup (Fin 3) ℤ}
     mul_one, ← mulVec_sub, dotProduct_mulVec, ← mulVec_transpose, mulVec_mulVec,
     transpose_mul_self_of_mem_cubeRotationGroup hA, one_mulVec]
 
-/-- **The orientation of an edge relative to a body diagonal.** For an edge `{v, w}` of the cube
-and the body diagonal `j`, with endpoint `d = TauCeti.cubeBodyDiagonal j`, it is the integer
-`det(v, w, d) · ⟨v - w, d⟩`. Both factors change sign when `v` and `w` are exchanged, so the
-product depends only on the edge; it is `0` when `j` is the diagonal through `v` or through `w`,
-and `±8` with opposite signs for the other two diagonals. Rotations preserve it
-(`TauCeti.cubeEdgeOrientation_smul`), and the antipodal edge has the opposite orientation
-(`TauCeti.cubeEdgeOrientation_neg`). -/
+/-- *The orientation of an edge relative to a body diagonal.* For an edge $`\{v, w\}` of the cube
+and the body diagonal {lean}`j`, with endpoint {forward_lean}`d = TauCeti.cubeBodyDiagonal j`, it is
+the integer $`\det(v, w, d) \cdot \langle v - w, d\rangle`. Both factors change sign when $`v` and
+$`w` are exchanged, so the product depends only on the edge; it is $`0` when {lean}`j` is the
+diagonal through $`v` or through $`w`, and $`\pm8` with opposite signs for the other two diagonals.
+Rotations preserve it ({forward}`TauCeti.cubeEdgeOrientation_smul`), and the antipodal edge has the
+opposite orientation ({forward}`TauCeti.cubeEdgeOrientation_neg`). -/
 def cubeEdgeOrientation (e : cubeEdgeSet) (j : Fin 4) : ℤ :=
   Sym2.lift (α := Fin 3 → ℤˣ) (β := ℤ)
     ⟨fun v w ↦ orientedWeight (fun i ↦ (v i : ℤ)) (fun i ↦ (w i : ℤ))
       (fun i ↦ (cubeBodyDiagonal j i : ℤ)), fun v w ↦ orientedWeight_comm (fun i ↦ (w i : ℤ))
       (fun i ↦ (v i : ℤ)) (fun i ↦ (cubeBodyDiagonal j i : ℤ))⟩ (e : Sym2 (Fin 3 → ℤˣ))
 
-/-- The orientation of the edge `{v, w}` relative to the diagonal `j` is
-`det(v, w, d) · ⟨v - w, d⟩` for `d = TauCeti.cubeBodyDiagonal j`. -/
+/-- The orientation of the edge $`\{v, w\}` relative to the diagonal {lean}`j` is
+$`\det(v, w, d) \cdot \langle v - w, d\rangle` for {forward_lean}`d = TauCeti.cubeBodyDiagonal j`.
+-/
 theorem cubeEdgeOrientation_mk {v w : Fin 3 → ℤˣ} (h : s(v, w) ∈ cubeEdgeSet) (j : Fin 4) :
     cubeEdgeOrientation ⟨s(v, w), h⟩ j =
       (Matrix.of ![fun i ↦ (v i : ℤ), fun i ↦ (w i : ℤ), fun i ↦ (cubeBodyDiagonal j i : ℤ)]).det *
         (((fun i ↦ (v i : ℤ)) - fun i ↦ (w i : ℤ)) ⬝ᵥ fun i ↦ (cubeBodyDiagonal j i : ℤ)) :=
   (rfl)
 
-/-- **The orientation is invariant under the rotations**: a rotation `A` carries an edge and a
-diagonal `j` to an edge and the diagonal `A j` with the same orientation. -/
+/-- *The orientation is invariant under the rotations*: a rotation {lean}`A` carries an edge and a
+diagonal {lean}`j` to an edge and the diagonal {lean}`cubeBodyDiagonalHom A j` with the same
+orientation. -/
 @[simp]
 theorem cubeEdgeOrientation_smul (A : cubeRotationGroup) (e : cubeEdgeSet) (j : Fin 4) :
     cubeEdgeOrientation (A • e) (cubeBodyDiagonalHom A j) = cubeEdgeOrientation e j := by
@@ -450,7 +468,7 @@ theorem cubeEdgeOrientation_smul (A : cubeRotationGroup) (e : cubeEdgeSet) (j : 
       Sym2.lift_mk]
     rw [hd, hvec, hvec, hvec, orientedWeight_mulVec A.property]
 
-/-- **The antipodal edge has the opposite orientation.** -/
+/-- *The antipodal edge has the opposite orientation.* -/
 @[simp]
 theorem cubeEdgeOrientation_neg (e : cubeEdgeSet) (j : Fin 4) :
     cubeEdgeOrientation (-e) j = -cubeEdgeOrientation e j := by
@@ -464,59 +482,59 @@ theorem cubeEdgeOrientation_neg (e : cubeEdgeSet) (j : Fin 4) :
 /-! ### Four rotations -/
 
 -- `Matrix.SpecialLinearGroup.mk` comes from mathlib4 #45242.
-/-- **The half-turn about the axis through the midpoints of two opposite edges**, the edges with
-midpoints `±(0, 1, 1)`: `(x, y, z) ↦ (-x, z, y)`. -/
+/-- *The half-turn about the axis through the midpoints of two opposite edges*, the edges with
+midpoints $`\pm(0, 1, 1)`: $`(x, y, z) \mapsto (-x, z, y)`. -/
 def cubeEdgeHalfTurn : cubeRotationGroup :=
   ⟨.mk !![-1, 0, 0; 0, 0, 1; 0, 1, 0] (by simp [Matrix.det_fin_three]),
     mem_cubeRotationGroup_iff.mpr
       ⟨swap 1 2, ![-1, 1, 1], fun i j ↦ by fin_cases i <;> fin_cases j <;> rfl⟩⟩
 
-/-- **The half-turn about the axis through two opposite face centres**, the first coordinate axis:
-`(x, y, z) ↦ (x, -y, -z)`. -/
+/-- *The half-turn about the axis through two opposite face centres*, the first coordinate axis:
+$`(x, y, z) \mapsto (x, -y, -z)`. -/
 def cubeFaceHalfTurn : cubeRotationGroup :=
   ⟨.mk !![1, 0, 0; 0, -1, 0; 0, 0, -1] (by simp [Matrix.det_fin_three]),
     mem_cubeRotationGroup_iff.mpr
       ⟨1, ![1, -1, -1], fun i j ↦ by fin_cases i <;> fin_cases j <;> rfl⟩⟩
 
-/-- **The third-turn about a body diagonal**, the diagonal through `(-1, -1, 1)`:
-`(x, y, z) ↦ (y, -z, -x)`. -/
+/-- *The third-turn about a body diagonal*, the diagonal through $`(-1, -1, 1)`:
+$`(x, y, z) \mapsto (y, -z, -x)`. -/
 def cubeDiagonalThirdTurn : cubeRotationGroup :=
   ⟨.mk !![0, 1, 0; 0, 0, -1; -1, 0, 0] (by simp [Matrix.det_fin_three]),
     mem_cubeRotationGroup_iff.mpr
       ⟨[0, 2, 1].formPerm, ![-1, 1, -1], fun i j ↦ by fin_cases i <;> fin_cases j <;> rfl⟩⟩
 
-/-- **The quarter-turn about the axis through two opposite face centres**, the second coordinate
-axis: `(x, y, z) ↦ (-z, y, x)`. -/
+/-- *The quarter-turn about the axis through two opposite face centres*, the second coordinate
+axis: $`(x, y, z) \mapsto (-z, y, x)`. -/
 def cubeFaceQuarterTurn : cubeRotationGroup :=
   ⟨.mk !![0, 0, -1; 0, 1, 0; 1, 0, 0] (by simp [Matrix.det_fin_three]),
     mem_cubeRotationGroup_iff.mpr
       ⟨swap 0 2, ![1, 1, -1], fun i j ↦ by fin_cases i <;> fin_cases j <;> rfl⟩⟩
 
-/-- The edge half-turn exchanges the diagonals `0` and `1` and fixes the other two. -/
+/-- The edge half-turn exchanges the diagonals $`0` and $`1` and fixes the other two. -/
 @[simp]
 theorem cubeBodyDiagonalHom_cubeEdgeHalfTurn : cubeBodyDiagonalHom cubeEdgeHalfTurn = swap 0 1 := by
   decide
 
-/-- The face half-turn exchanges the diagonals `0 ↔ 1` and `2 ↔ 3`. -/
+/-- The face half-turn exchanges the diagonals $`0 \leftrightarrow 1` and $`2 \leftrightarrow 3`. -/
 @[simp]
 theorem cubeBodyDiagonalHom_cubeFaceHalfTurn :
     cubeBodyDiagonalHom cubeFaceHalfTurn = swap 0 1 * swap 2 3 := by
   decide
 
-/-- The diagonal third-turn cycles the diagonals `0 → 1 → 2 → 0` and fixes its axis `3`. -/
+/-- The diagonal third-turn cycles the diagonals $`0 \to 1 \to 2 \to 0` and fixes its axis $`3`. -/
 @[simp]
 theorem cubeBodyDiagonalHom_cubeDiagonalThirdTurn :
     cubeBodyDiagonalHom cubeDiagonalThirdTurn = [0, 1, 2].formPerm := by
   decide
 
-/-- The face quarter-turn cycles the diagonals `0 → 1 → 2 → 3 → 0`. -/
+/-- The face quarter-turn cycles the diagonals $`0 \to 1 \to 2 \to 3 \to 0`. -/
 @[simp]
 theorem cubeBodyDiagonalHom_cubeFaceQuarterTurn :
     cubeBodyDiagonalHom cubeFaceQuarterTurn = [0, 1, 2, 3].formPerm := by
   decide
 
-/-- **Every permutation of the body diagonals comes from a rotation**: the `4`-cycle of the face
-quarter-turn and the transposition of the edge half-turn generate `S₄`. -/
+/-- *Every permutation of the body diagonals comes from a rotation*: the $`4`-cycle of the face
+quarter-turn and the transposition of the edge half-turn generate $`S_4`. -/
 theorem cubeBodyDiagonalHom_surjective : Function.Surjective cubeBodyDiagonalHom := by
   have hnodup : ([0, 1, 2, 3] : List (Fin 4)).Nodup := by decide
   have hcycle : ([0, 1, 2, 3] : List (Fin 4)).formPerm.IsCycle :=
@@ -530,52 +548,52 @@ theorem cubeBodyDiagonalHom_surjective : Function.Surjective cubeBodyDiagonalHom
   · exact ⟨cubeFaceQuarterTurn, cubeBodyDiagonalHom_cubeFaceQuarterTurn⟩
   · exact ⟨cubeEdgeHalfTurn, by rw [cubeBodyDiagonalHom_cubeEdgeHalfTurn]; decide⟩
 
-/-- **The rotation group of the cube is `S₄`**, through its permutation of the four body
+/-- *The rotation group of the cube is $`S_4`*, through its permutation of the four body
 diagonals. -/
 noncomputable def cubeRotationEquiv : cubeRotationGroup ≃* Perm (Fin 4) :=
   MulEquiv.ofBijective cubeBodyDiagonalHom
     ⟨cubeBodyDiagonalHom_injective, cubeBodyDiagonalHom_surjective⟩
 
-/-- The isomorphism with `S₄` is the permutation of the body diagonals. -/
+/-- The isomorphism with $`S_4` is the permutation of the body diagonals. -/
 @[simp]
 theorem cubeRotationEquiv_apply (A : cubeRotationGroup) :
     cubeRotationEquiv A = cubeBodyDiagonalHom A :=
   (rfl)
 
-/-- The rotation inducing the transposition `(01)` of the diagonals is the edge half-turn. -/
+/-- The rotation inducing the transposition $`(01)` of the diagonals is the edge half-turn. -/
 @[simp]
 theorem cubeRotationEquiv_symm_swap_zero_one :
     cubeRotationEquiv.symm (swap 0 1) = cubeEdgeHalfTurn :=
   cubeRotationEquiv.symm_apply_eq.mpr cubeBodyDiagonalHom_cubeEdgeHalfTurn.symm
 
-/-- The rotation inducing `(01)(23)` is the face half-turn. -/
+/-- The rotation inducing $`(01)(23)` is the face half-turn. -/
 @[simp]
 theorem cubeRotationEquiv_symm_swap_zero_one_mul_swap_two_three :
     cubeRotationEquiv.symm (swap 0 1 * swap 2 3) = cubeFaceHalfTurn :=
   cubeRotationEquiv.symm_apply_eq.mpr cubeBodyDiagonalHom_cubeFaceHalfTurn.symm
 
-/-- The rotation inducing `(012)` is the diagonal third-turn. -/
+/-- The rotation inducing $`(012)` is the diagonal third-turn. -/
 theorem cubeRotationEquiv_symm_formPerm_zero_one_two :
     cubeRotationEquiv.symm [0, 1, 2].formPerm = cubeDiagonalThirdTurn :=
   cubeRotationEquiv.symm_apply_eq.mpr cubeBodyDiagonalHom_cubeDiagonalThirdTurn.symm
 
-/-- The rotation inducing `(0123)` is the face quarter-turn. -/
+/-- The rotation inducing $`(0123)` is the face quarter-turn. -/
 theorem cubeRotationEquiv_symm_formPerm_zero_one_two_three :
     cubeRotationEquiv.symm [0, 1, 2, 3].formPerm = cubeFaceQuarterTurn :=
   cubeRotationEquiv.symm_apply_eq.mpr cubeBodyDiagonalHom_cubeFaceQuarterTurn.symm
 
 /-! ### The two inscribed tetrahedra -/
 
-/-- The endpoints `TauCeti.cubeBodyDiagonal k` are the vertices whose coordinates have product
-`1`; they span one of the two tetrahedra inscribed in the cube, and the antipodal vertices, with
-coordinate product `-1`, span the other. -/
+/-- The endpoints {lean}`TauCeti.cubeBodyDiagonal k` are the vertices whose coordinates have product
+$`1`; they span one of the two tetrahedra inscribed in the cube, and the antipodal vertices, with
+coordinate product $`-1`, span the other. -/
 @[simp]
 theorem prod_cubeBodyDiagonal (k : Fin 4) : ∏ i, cubeBodyDiagonal k i = 1 := by
   revert k
   decide
 
-/-- **A rotation preserves the two inscribed tetrahedra exactly when it induces an even
-permutation of the body diagonals**: it multiplies the product of the coordinates of every vertex
+/-- *A rotation preserves the two inscribed tetrahedra exactly when it induces an even
+permutation of the body diagonals*: it multiplies the product of the coordinates of every vertex
 by the sign of that permutation. -/
 @[simp]
 theorem prod_cubeRotationGroup_smul (A : cubeRotationGroup) (v : Fin 3 → ℤˣ) :
@@ -607,24 +625,26 @@ theorem prod_cubeRotationGroup_smul (A : cubeRotationGroup) (v : Fin 3 → ℤˣ
   simp only [χ, MonoidHom.comp_apply, MulEquiv.coe_toMonoidHom, MulEquiv.symm_apply_apply,
     MonoidHom.coe_mk, OneHom.coe_mk]
 
-/-- **An edge joins the two inscribed tetrahedra**: for distinct diagonals `i` and `j`, the
-endpoint `TauCeti.cubeBodyDiagonal i` and the antipode of `TauCeti.cubeBodyDiagonal j` are
-adjacent. -/
+/-- *An edge joins the two inscribed tetrahedra*: for distinct diagonals {lean}`i` and {lean}`j`,
+the endpoint {lean}`TauCeti.cubeBodyDiagonal i` and the antipode of
+{lean}`TauCeti.cubeBodyDiagonal j` are adjacent. -/
 theorem mk_cubeBodyDiagonal_neg_mem_cubeEdgeSet {i j : Fin 4} (h : i ≠ j) :
     s(cubeBodyDiagonal i, -cubeBodyDiagonal j) ∈ cubeEdgeSet := by
   rw [mk_mem_cubeEdgeSet]
   revert i j
   decide
 
-/-- The edge `{cubeBodyDiagonal i, -cubeBodyDiagonal j}` determines `i` and `j`. -/
+/-- The edge {lean}`s(cubeBodyDiagonal i, -cubeBodyDiagonal j)` determines {lean}`i` and {lean}`j`.
+-/
 theorem mk_cubeBodyDiagonal_neg_inj {i j i' j' : Fin 4} :
     s(cubeBodyDiagonal i, -cubeBodyDiagonal j) = s(cubeBodyDiagonal i', -cubeBodyDiagonal j') ↔
       i = i' ∧ j = j' := by
   revert i j i' j'
   decide
 
-/-- **Every edge joins the two inscribed tetrahedra**: it is `{cubeBodyDiagonal i,
--cubeBodyDiagonal j}` for distinct diagonals `i` and `j`. -/
+/-- *Every edge joins the two inscribed tetrahedra*: it is
+{forward_lean}`s(TauCeti.cubeBodyDiagonal i, -TauCeti.cubeBodyDiagonal j)` for distinct diagonals
+$`i` and $`j`. -/
 theorem exists_eq_mk_cubeBodyDiagonal_neg (e : cubeEdgeSet) :
     ∃ i j, i ≠ j ∧ (e : Sym2 (Fin 3 → ℤˣ)) = s(cubeBodyDiagonal i, -cubeBodyDiagonal j) := by
   obtain ⟨e, he⟩ := e
@@ -636,7 +656,7 @@ theorem exists_eq_mk_cubeBodyDiagonal_neg (e : cubeEdgeSet) :
 
 /-! ### Fixed vertices and edges -/
 
-/-- The cube has `12` edges. -/
+/-- The cube has $`12` edges. -/
 theorem natCard_cubeEdgeSet : Nat.card cubeEdgeSet = 12 := by
   rw [Nat.card_eq_fintype_card]
   decide
@@ -691,8 +711,8 @@ theorem natCard_fixed_cubeEdgeSet_cubeFaceQuarterTurn :
 
 /-! ### Transitivity on the edges -/
 
-/-- **The rotations act transitively on the twelve edges of the cube.** Each edge is the image of
-the edge joining `(1, 1, 1)` and `(-1, 1, 1)` under a word of length at most three in the four
+/-- *The rotations act transitively on the twelve edges of the cube.* Each edge is the image of
+the edge joining $`(1, 1, 1)` and $`(-1, 1, 1)` under a word of length at most three in the four
 named rotations. -/
 instance : MulAction.IsPretransitive cubeRotationGroup cubeEdgeSet := by
   refine (MulAction.isPretransitive_iff_base

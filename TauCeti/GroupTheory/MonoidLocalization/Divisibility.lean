@@ -20,10 +20,13 @@ In a commutative decomposition monoid, both relatively prime elements
 No zero element or cancellation hypothesis is needed.
 
 Localizing a commutative semiring $`R` also localizes the multiplicative monoid of its polynomial
-ring $`R[X]` (Mathlib's `Polynomial.isLocalization`), so whenever $`R[X]` is a decomposition monoid
-(for instance, when $`R` is a GCD domain), these results transfer relative primality and
-squarefreeness of polynomials from $`R[X]` to $`S[X]` for every localization $`S` of $`R`, such as
-the fraction field (`IsRelPrime.map_localization_map`, `Squarefree.map_localization_map`).
+ring $`R[X]` (Mathlib's
+{name (scope := "Mathlib.RingTheory.Localization.Algebra")}`Polynomial.isLocalization`), so whenever
+$`R[X]` is a decomposition monoid (for instance, when $`R` is a GCD domain), these results transfer
+relative primality and squarefreeness of polynomials from $`R[X]` to $`S[X]` for every localization
+$`S` of $`R`, such as the fraction field
+({name (scope := "TauCeti.RingTheory.Polynomial.Localization")}`IsRelPrime.map_localization_map`,
+{name (scope := "TauCeti.RingTheory.Polynomial.Localization")}`Squarefree.map_localization_map`).
 
 ## Implementation notes
 

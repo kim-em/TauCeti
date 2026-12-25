@@ -8,14 +8,19 @@ module
 public import TauCeti.GroupTheory.Perm.SylowFour
 public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Dihedral
 public import TauCeti.Algebra.Group.Subgroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The two-by-two wreath product is dihedral of order eight
 
-The faithful imprimitive action of `C₂ ≀ S₂` on four points has the label of the `4T3` reference
-subgroup, which `TransitiveGroupLabel/Dihedral.lean` identifies with `DihedralGroup 4`
-(`referenceSubgroupFourTwoMulEquivDihedralGroup`). Conjugating the action onto `4T3` therefore
-gives an isomorphism from the wreath product to `DihedralGroup 4`.
+The faithful imprimitive action of $`C_2 \wr S_2` on four points has the label of the $`4T_3`
+reference subgroup, which {module}`TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Dihedral`
+identifies with {lean}`DihedralGroup 4`
+({forward_lean (ns := TauCeti)}`referenceSubgroupFourTwoMulEquivDihedralGroup`). Conjugating the
+action onto $`4T_3` therefore gives an isomorphism from the wreath product to
+{lean}`DihedralGroup 4`.
 -/
 
 public section
@@ -24,11 +29,11 @@ open Equiv
 
 namespace TauCeti
 
-/-- A conjugator from the wreath product's four-point permutation image to `4T3`. -/
+/-- A conjugator from the wreath product's four-point permutation image to $`4T_3`. -/
 noncomputable def wreathTwoFourConjugator : Perm (Fin 4) :=
   Classical.choose ((transitiveGroupLabel_iff _ _).mp transitiveGroupLabel_wreathTwoToPermFour)
 
-/-- The chosen conjugator carries the wreath product's permutation image onto `4T3`. -/
+/-- The chosen conjugator carries the wreath product's permutation image onto $`4T_3`. -/
 theorem wreathTwoToPermFour_range_map_conj_eq_referenceSubgroup :
     Subgroup.map (MulAut.conj wreathTwoFourConjugator).toMonoidHom
       wreathTwoToPermFour.range = referenceSubgroup 4 ⟨2, by simp⟩ :=
@@ -36,7 +41,7 @@ theorem wreathTwoToPermFour_range_map_conj_eq_referenceSubgroup :
     ((transitiveGroupLabel_iff _ _).mp transitiveGroupLabel_wreathTwoToPermFour)
 
 /-- The two-by-two cyclic wreath product is dihedral of order eight. The isomorphism uses a
-conjugation of its faithful four-point action onto the `4T3` reference subgroup. -/
+conjugation of its faithful four-point action onto the $`4T_3` reference subgroup. -/
 noncomputable def wreathTwoMulEquivDihedralGroupFour :
     WreathProduct (Multiplicative (ZMod 2)) (Fin 2) ≃* DihedralGroup 4 := by
   let e₁ : WreathProduct (Multiplicative (ZMod 2)) (Fin 2) ≃*
@@ -48,8 +53,8 @@ noncomputable def wreathTwoMulEquivDihedralGroupFour :
   exact (e₁.trans e₂).trans referenceSubgroupFourTwoMulEquivDihedralGroup
 
 /-- The wreath-product isomorphism transports the four-point action by the chosen conjugator:
-reading the image of `w` back in the `4T3` reference subgroup gives the conjugated action of
-`w`. -/
+reading the image of {lean}`w` back in the $`4T_3` reference subgroup gives the conjugated action of
+{lean}`w`. -/
 @[simp]
 theorem coe_referenceSubgroupFourTwoMulEquivDihedralGroup_symm_apply_wreath
     (w : WreathProduct (Multiplicative (ZMod 2)) (Fin 2)) :

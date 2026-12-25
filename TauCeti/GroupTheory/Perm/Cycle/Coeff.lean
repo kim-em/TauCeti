@@ -7,29 +7,34 @@ module
 
 public import TauCeti.GroupTheory.Perm.Cycle.Enumeration
 public import TauCeti.GroupTheory.Perm.SumCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle coefficients and monodromy of a weighted permutation
 
-Let `π` be a permutation of `α` and `s : α → M` weights in a commutative monoid. Along the cycle
-`x, π x, π² x, …` of a point `x`, the cycle coefficients are the prefix products
-`c_r = s x * s (π x) * ⋯ * s (π ^ (r - 1) x)` (`Equiv.Perm.cycleCoeff`), and the monodromy of `x`
-is `c_l` for the length `l` of its cycle (`Equiv.Perm.monodromy`), the product of `s` over the cycle
-(`Equiv.Perm.monodromy_eq_prod`). If a linear map sends each vector `v i` of a family to
-`s i • v (π i)`, its `r`-th iterate sends `v x` to `c_r • v (π ^ r x)`
-(`Module.End.pow_apply_of_apply_eq_smul`).
+Let $`\pi` be a permutation of $`\alpha` and $`s : \alpha \to M` weights in a commutative monoid.
+Along the cycle $`x, \pi x, \pi^2 x, \ldots` of a point $`x`, the cycle coefficients are the prefix
+products $`c_r = s(x) \cdot s(\pi(x)) \cdots s(\pi^{r-1}(x))` ({forward}`Equiv.Perm.cycleCoeff`),
+and the monodromy of $`x` is $`c_l` for the length $`l` of its cycle
+({forward}`Equiv.Perm.monodromy`), the product of $`s` over the cycle
+({forward}`Equiv.Perm.monodromy_eq_prod`). If a linear map sends each vector $`v(i)` of a family to
+$`s(i) \bullet v(\pi(i))`, its $`r`-th iterate sends $`v(x)` to $`c_r \bullet v(\pi^r(x))`
+({name (scope := "TauCeti.LinearAlgebra.WeightedCycle.Family.SignedPerm")}`Module.End.pow_apply_of_apply_eq_smul`).
 
 ## Main definitions
 
-* `Equiv.Perm.cycleCoeff`: the cycle coefficients of a point.
-* `Equiv.Perm.monodromy`: the monodromy of a point.
+* {forward}`Equiv.Perm.cycleCoeff`: the cycle coefficients of a point.
+* {forward}`Equiv.Perm.monodromy`: the monodromy of a point.
 
 ## Main results
 
-* `Equiv.Perm.monodromy_eq_prod`: the monodromy is the product of the weights over the cycle.
-* `Equiv.Perm.map_cycleCoeff`: monoid homomorphisms commute with the cycle coefficients.
-* `Equiv.Perm.cycleCoeff_sumCongr_inl`, `Equiv.Perm.cycleCoeff_sumCongr_inr`: the cycle
-  coefficients of a sum permutation.
+* {forward}`Equiv.Perm.monodromy_eq_prod`: the monodromy is the product of the weights over the
+  cycle.
+* {forward}`Equiv.Perm.map_cycleCoeff`: monoid homomorphisms commute with the cycle coefficients.
+* {forward}`Equiv.Perm.cycleCoeff_sumCongr_inl`, {forward}`Equiv.Perm.cycleCoeff_sumCongr_inr`: the
+  cycle coefficients of a sum permutation.
 -/
 
 public section
@@ -42,8 +47,9 @@ variable {α M : Type*} [CommMonoid M] (π : Perm α) (s : α → M)
 
 /-! ### Cycle coefficients and monodromy -/
 
-/-- The cycle coefficient `c_r = s x * s (π x) * ⋯ * s (π ^ (r - 1) x)` of a point `x`: the
-product of the weights `s` over the first `r` points of the cycle of `x` under `π`. -/
+/-- The cycle coefficient $`c_r = s(x) \cdot s(\pi(x)) \cdots s(\pi^{r-1}(x))` of a point {lean}`x`:
+the product of the weights {lean}`s` over the first {lean}`r` points of the cycle of {lean}`x` under
+{lean}`π`. -/
 def cycleCoeff (x : α) (r : ℕ) : M :=
   ∏ k ∈ Finset.range r, s ((π ^ k) x)
 
@@ -63,9 +69,9 @@ theorem cycleCoeff_succ (x : α) (r : ℕ) :
 theorem cycleCoeff_one (x : α) (r : ℕ) : π.cycleCoeff (1 : α → M) x r = 1 := by
   simp [cycleCoeff_def]
 
-/-- The monodromy of a point `x`: its cycle coefficient at the length
-`Function.minimalPeriod π x` of its cycle, which is the product of the weights over the cycle
-(`Equiv.Perm.monodromy_eq_prod`). -/
+/-- The monodromy of a point {lean}`x`: its cycle coefficient at the length
+{lean}`Function.minimalPeriod π x` of its cycle, which is the product of the weights over the cycle
+({forward}`Equiv.Perm.monodromy_eq_prod`). -/
 noncomputable def monodromy (x : α) : M :=
   π.cycleCoeff s x (minimalPeriod π x)
 

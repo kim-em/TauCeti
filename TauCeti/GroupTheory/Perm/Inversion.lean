@@ -14,61 +14,66 @@ public import TauCeti.GroupTheory.Perm.Fin
 
 import TauCeti.Data.Fin.Basic
 import Mathlib.Algebra.BigOperators.GroupWithZero.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signs of permutations, inversions, and signed-sum reindexing
 
-An *inversion* of `σ : Equiv.Perm (Fin n)` is a pair of indices `i < j` with `σ j < σ i`. The
-sign of `σ` is `(-1)` raised to the number of inversions. Mathlib exposes the sign as the product
-`Equiv.Perm.sign_eq_prod_prod_Ioi`; this file turns that product into the cardinality of the
-finite set of inversions, which is the form met by combinatorial permutation counts. It also
-counts the inversions created by inserting a value at the first position and records the sign of a
-shuffle of two ordered blocks, and that of a permutation reordering any number of consecutive
-blocks. Finally, it uses the sign of a block swap to reindex signed sums over permutations when
-rotating index blocks.
+An _inversion_ of {forward_lean}`σ : Equiv.Perm (Fin n)` is a pair of indices $`i < j` with
+$`\sigma j < \sigma i`. The sign of $`\sigma` is $`(-1)` raised to the number of inversions. Mathlib
+exposes the sign as the product {name}`Equiv.Perm.sign_eq_prod_prod_Ioi`; this file turns that
+product into the cardinality of the finite set of inversions, which is the form met by combinatorial
+permutation counts. It also counts the inversions created by inserting a value at the first position
+and records the sign of a shuffle of two ordered blocks, and that of a permutation reordering any
+number of consecutive blocks. Finally, it uses the sign of a block swap to reindex signed sums over
+permutations when rotating index blocks.
 
 ## Main results
 
-* `Equiv.Perm.inversions_univ_consFin_comp_succ`: deleting the first position of
-  `Equiv.Perm.consFin j π` leaves the inversions of `π`.
-* `Equiv.Perm.prod_univ_inversions_consFin`: a product over the inversions of
-  `Equiv.Perm.consFin j π`, weighted by the permuted values, splits into the factors at the values
-  `i < j` and the product over the inversions of `π`.
-* `Equiv.Perm.card_inversion_decomposeFin'Symm`: inserting `i` at the first position adds `i`
-  inversions.
-* `Equiv.Perm.inversions_univ_swap_castSucc_succ`: the only inversion of an adjacent
+* {forward}`Equiv.Perm.inversions_univ_consFin_comp_succ`: deleting the first position of
+  {forward_lean}`Equiv.Perm.consFin j π` leaves the inversions of $`\pi`.
+* {forward}`Equiv.Perm.prod_univ_inversions_consFin`: a product over the inversions of
+  {forward_lean}`Equiv.Perm.consFin j π`, weighted by the permuted values, splits into the factors
+  at the values $`i < j` and the product over the inversions of $`\pi`.
+* {forward}`Equiv.Perm.card_inversion_decomposeFin'Symm`: inserting $`i` at the first position adds
+  $`i` inversions.
+* {forward}`Equiv.Perm.inversions_univ_swap_castSucc_succ`: the only inversion of an adjacent
   transposition is the exchanged pair.
-* `TauCeti.sign_eq_neg_one_pow_card_inversion`: the sign of a permutation `σ` of `Fin n` is
-  `(-1)` to the number of its inversions `Finset.univ.inversions σ`.
-* `Fin.sign_revPerm`: reversing `Fin n` has sign `(-1) ^ n.choose 2`.
-* `TauCeti.prod_univ_inversions_shuffle`: the only inversions of a shuffle of two ordered blocks
-  are the pairs of a value of the first block and a smaller value of the second.
-* `TauCeti.sign_shuffle`: the sign of a shuffle permutation is a power of `-1`.
-* `TauCeti.sign_finSumFinInterleaveEquiv`: the perfect shuffle of `Fin (n + n)`, which interleaves
-  its two halves, has sign `(-1) ^ n.choose 2`.
-* `TauCeti.card_inversion_finAddFlip_trans_finCongr`: the block swap of `Fin (m + n)` has `m * n`
-  inversions.
-* `TauCeti.sign_finAddFlip_trans_finCongr`: the block swap of `Fin (m + n)`, which exchanges the
-  first `m` indices with the last `n`, has sign `(-1) ^ (m * n)`.
-* `TauCeti.sign_finSumFinSumFinComm_trans_finCongr`: exchanging the middle two blocks of
-  `Fin ((a + b) + (c + d))` along `TauCeti.finSumFinSumFinComm` has sign `(-1) ^ (b * c)`.
-* `Equiv.Perm.blockPerm` and `Equiv.Perm.sign_blockPerm`: the permutation of consecutive blocks of
-  sizes `d i` that lists them in the order of a permutation `σ`, and its sign
-  `(-1) ^ ∑ d (σ i) * d (σ j)` over the pairs `i < j` inverted by `σ`; it is even when all the
-  sizes are even (`Equiv.Perm.sign_blockPerm_of_even`).
-* `TauCeti.sum_sign_smul_permCongr_mul`: reindexing a signed sum over permutations along an
+* {forward}`TauCeti.sign_eq_neg_one_pow_card_inversion`: the sign of a permutation $`\sigma` of
+  {forward_lean}`Fin n` is $`(-1)` to the number of its inversions
+  {forward_lean}`Finset.univ.inversions (σ : Equiv.Perm (Fin n))`.
+* {forward}`Fin.sign_revPerm`: reversing {forward_lean}`Fin n` has sign $`(-1)^{\binom{n}{2}}`.
+* {forward}`TauCeti.prod_univ_inversions_shuffle`: the only inversions of a shuffle of two ordered
+  blocks are the pairs of a value of the first block and a smaller value of the second.
+* {forward}`TauCeti.sign_shuffle`: the sign of a shuffle permutation is a power of $`-1`.
+* {forward}`TauCeti.sign_finSumFinInterleaveEquiv`: the perfect shuffle of
+  {forward_lean}`Fin (n + n)`, which interleaves its two halves, has sign $`(-1)^{\binom{n}{2}}`.
+* {forward}`TauCeti.card_inversion_finAddFlip_trans_finCongr`: the block swap of
+  {forward_lean}`Fin (m + n)` has $`m \cdot n` inversions.
+* {forward}`TauCeti.sign_finAddFlip_trans_finCongr`: the block swap of {forward_lean}`Fin (m + n)`,
+  which exchanges the first $`m` indices with the last $`n`, has sign $`(-1)^{m \cdot n}`.
+* {forward}`TauCeti.sign_finSumFinSumFinComm_trans_finCongr`: exchanging the middle two blocks of
+  {forward_lean}`Fin ((a + b) + (c + d))` along {name}`TauCeti.finSumFinSumFinComm` has sign
+  $`(-1)^{b \cdot c}`.
+* {forward}`Equiv.Perm.blockPerm` and {forward}`Equiv.Perm.sign_blockPerm`: the permutation of
+  consecutive blocks of sizes $`d(i)` that lists them in the order of a permutation $`\sigma`, and
+  its sign $`(-1)^{\sum d(\sigma(i)) \cdot d(\sigma(j))}` over the pairs $`i < j` inverted by
+  $`\sigma`; it is even when all the sizes are even ({forward}`Equiv.Perm.sign_blockPerm_of_even`).
+* {forward}`TauCeti.sum_sign_smul_permCongr_mul`: reindexing a signed sum over permutations along an
   equivalence followed by right multiplication.
-* `TauCeti.sum_sign_smul_rotate_blocks`: reindexing a signed sum over permutations along a
-  block swap moves the last block of `k` indices in front of the other `l + m` at the cost of
-  the sign `(-1) ^ (k * (l + m))`; graded identities for iterated wedge products reorder their
+* {forward}`TauCeti.sum_sign_smul_rotate_blocks`: reindexing a signed sum over permutations along a
+  block swap moves the last block of $`k` indices in front of the other $`l + m` at the cost of
+  the sign $`(-1)^{k \cdot (l + m)}`; graded identities for iterated wedge products reorder their
   factors this way.
 
 The sign of the block swap was first proved on the earlier Tau Ceti split branch at commit
-`05c2722248` and is adapted here to current `main`.
+05c2722248 and is adapted here to current main.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Sections 1.3 and 1.5.
 -/
 
@@ -78,19 +83,21 @@ namespace Equiv.Perm
 
 open _root_.Finset
 
-/-- Deleting the first position of `consFin j π` leaves the inversions of `π`: the remaining
-entries `j.succAbove (π k)` are listed in the order of `π`. -/
+/-- Deleting the first position of {lean}`consFin j π` leaves the inversions of {lean}`π`: the
+remaining entries {lean}`j.succAbove ∘ π` are listed in the order of {lean}`π`. -/
 @[simp]
 theorem inversions_univ_consFin_comp_succ {n : ℕ} (j : Fin (n + 1)) (π : Perm (Fin n)) :
     univ.inversions (consFin j π ∘ Fin.succ) = univ.inversions π := by
   simp [inversions_univ, Function.comp_def, Fin.succAbove_lt_succAbove_iff]
 
-/-- Listing `j` first and the remaining values in the order of `π` splits a product over the
-inversions of `consFin j π`, with weights on the permuted values, into the factors `w j i` for the
-values `i < j` that `j` precedes and the product over the inversions of `π`. -/
-@[to_additive /-- Listing `j` first and the remaining values in the order of `π` splits a sum over
-the inversions of `consFin j π`, with weights on the permuted values, into the terms `w j i` for the
-values `i < j` that `j` precedes and the sum over the inversions of `π`. -/]
+/-- Listing {lean}`j` first and the remaining values in the order of {lean}`π` splits a product over
+the inversions of {lean}`consFin j π`, with weights on the permuted values, into the factors
+$`w(j, i)` for the values $`i < j` that {lean}`j` precedes and the product over the inversions of
+{lean}`π`. -/
+@[to_additive /-- Listing {lean}`j` first and the remaining values in the order of {lean}`π` splits
+a sum over the inversions of {lean}`consFin j π`, with weights on the permuted values, into the
+terms $`w(j, i)` for the values $`i < j` that {lean}`j` precedes and the sum over the inversions of
+{lean}`π`. -/]
 theorem prod_univ_inversions_consFin {M : Type*} [CommMonoid M] {n : ℕ} (j : Fin (n + 1))
     (π : Perm (Fin n)) (w : Fin (n + 1) → Fin (n + 1) → M) :
     ∏ p ∈ univ.inversions (consFin j π), w (consFin j π p.1) (consFin j π p.2) =
@@ -110,7 +117,7 @@ theorem prod_univ_inversions_consFin {M : Type*} [CommMonoid M] {n : ℕ} (j : F
   rintro h rfl
   simp at h
 
-/-- Inserting `i` at the first position creates exactly `i` additional inversions. -/
+/-- Inserting {lean}`i` at the first position creates exactly {lean}`i` additional inversions. -/
 @[simp]
 theorem card_inversion_decomposeFin'Symm {n : ℕ} (σ : Perm (Fin (n + 1)))
     (i : Fin (n + 2)) :
@@ -122,7 +129,7 @@ theorem card_inversion_decomposeFin'Symm {n : ℕ} (σ : Perm (Fin (n + 1)))
   simp only [← card_eq_sum_ones, Fin.card_Iio, consFin_eq_decomposeFin'Symm, inversions_univ] at h
   exact h
 
-/-- The only inversion of the adjacent transposition of `i.castSucc` and `i.succ` is the
+/-- The only inversion of the adjacent transposition of {lean}`i.castSucc` and {lean}`i.succ` is the
 exchanged pair. -/
 @[simp]
 theorem inversions_univ_swap_castSucc_succ {n : ℕ} (i : Fin n) :
@@ -142,8 +149,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The sign of a permutation of `Fin n` is `(-1)` raised to the number of its inversions
-`Finset.univ.inversions σ`, the pairs of columns `i < j` whose values are in the opposite order. -/
+/-- The sign of a permutation of {lean}`Fin n` is $`(-1)` raised to the number of its inversions
+{lean}`Finset.univ.inversions σ`, the pairs of columns $`i < j` whose values are in the opposite
+order. -/
 theorem sign_eq_neg_one_pow_card_inversion (σ : Equiv.Perm (Fin n)) :
     Equiv.Perm.sign σ = (-1 : ℤˣ) ^ (Finset.univ.inversions σ).card := by
   classical
@@ -174,17 +182,17 @@ theorem sign_eq_neg_one_pow_card_inversion (σ : Equiv.Perm (Fin n)) :
   simp only [Finset.prod_const_one, Finset.prod_const, one_mul]
   rw [hinv]
 
-/-- Reversing the order of `Fin n` has sign `(-1) ^ n.choose 2`: every pair of indices is an
-inversion. -/
+/-- Reversing the order of {lean}`Fin n` has sign {lean}`(-1) ^ n.choose 2`: every pair of indices
+is an inversion. -/
 @[simp]
 theorem _root_.Fin.sign_revPerm (n : ℕ) :
     Equiv.Perm.sign (Fin.revPerm : Equiv.Perm (Fin n)) = (-1) ^ n.choose 2 := by
   rw [sign_eq_neg_one_pow_card_inversion]
   exact congrArg _ (Finset.card_univ_inversions_rev n)
 
-/-- The block swap of `Fin (m + n)`, exchanging the first `m` indices with the last `n` while
-preserving the order within each block, has exactly `m * n` inversions: the pairs taken from
-different blocks. -/
+/-- The block swap of {lean}`Fin (m + n)`, exchanging the first {lean}`m` indices with the last
+{lean}`n` while preserving the order within each block, has exactly $`m \cdot n` inversions: the
+pairs taken from different blocks. -/
 theorem card_inversion_finAddFlip_trans_finCongr (m n : ℕ) :
     (Finset.univ.filter fun p : Fin (m + n) × Fin (m + n) =>
       p.1 < p.2 ∧
@@ -222,17 +230,17 @@ theorem card_inversion_finAddFlip_trans_finCongr (m n : ℕ) :
       rw [hfilter, Finset.card_map, Finset.card_univ, Fintype.card_prod,
         Fintype.card_fin, Fintype.card_fin]
 
-/-- The block swap of `Fin (m + n)`, exchanging the first `m` indices with the last `n` while
-preserving the order within each block, has sign `(-1) ^ (m * n)`: its inversions are exactly the
-`m * n` pairs taken from different blocks. -/
+/-- The block swap of {lean}`Fin (m + n)`, exchanging the first {lean}`m` indices with the last
+{lean}`n` while preserving the order within each block, has sign $`(-1)^{m \cdot n}`: its inversions
+are exactly the $`m \cdot n` pairs taken from different blocks. -/
 theorem sign_finAddFlip_trans_finCongr (m n : ℕ) :
     Equiv.Perm.sign (finAddFlip.trans (finCongr (add_comm n m))) = (-1) ^ (m * n) := by
   rw [sign_eq_neg_one_pow_card_inversion, Finset.inversions_univ,
     card_inversion_finAddFlip_trans_finCongr]
 
-/-- Exchanging the middle two blocks of `Fin ((a + b) + (c + d))` along
-`finSumFinSumFinComm` has sign `(-1) ^ (b * c)`: it conjugates the block swap of the middle
-`b + c` indices. -/
+/-- Exchanging the middle two blocks of {lean}`Fin ((a + b) + (c + d))` along
+{name}`finSumFinSumFinComm` has sign $`(-1)^{b \cdot c}`: it conjugates the block swap of the middle
+$`b + c` indices. -/
 theorem sign_finSumFinSumFinComm_trans_finCongr (a b c d : ℕ) :
     Equiv.Perm.sign
         ((finSumFinSumFinComm a b c d).trans (finCongr (add_add_add_comm a c b d))) =
@@ -274,16 +282,18 @@ open _root_.Finset
 
 variable {k : ℕ}
 
-/-- **The inversions of a shuffle.**  Let `e : Fin k ⊕ Fin m ≃ Fin n` be increasing on each
-summand, and view it as the permutation of `Fin n` listing first the images of `Fin k`, then those
-of `Fin m`.  A product over its inversions, with weights `w` on the permuted values, is the
-product of the weights `w (e (inl a)) (e (inr b))` over the pairs with `e (inr b) < e (inl a)`:
-these are the only pairs of values that the shuffle exchanges. -/
-@[to_additive /-- **The inversions of a shuffle.**  Let `e : Fin k ⊕ Fin m ≃ Fin n` be increasing
-on each summand, and view it as the permutation of `Fin n` listing first the images of `Fin k`,
-then those of `Fin m`.  A sum over its inversions, with weights `w` on the permuted values, is the
-sum of the weights `w (e (inl a)) (e (inr b))` over the pairs with `e (inr b) < e (inl a)`: these
-are the only pairs of values that the shuffle exchanges. -/]
+/-- *The inversions of a shuffle.* Let {lean}`e : Fin k ⊕ Fin m ≃ Fin n` be increasing on each
+summand, and view it as the permutation of {lean}`Fin n` listing first the images of {lean}`Fin k`,
+then those of {lean}`Fin m`. A product over its inversions, with weights {lean}`w` on the permuted
+values, is the product of the weights $`w(e(\operatorname{inl}(a)), e(\operatorname{inr}(b)))` over
+the pairs with $`e(\operatorname{inr}(b)) < e(\operatorname{inl}(a))`: these are the only pairs of
+values that the shuffle exchanges. -/
+@[to_additive /-- *The inversions of a shuffle.* Let {lean}`e : Fin k ⊕ Fin m ≃ Fin n` be increasing
+on each summand, and view it as the permutation of {lean}`Fin n` listing first the images of
+{lean}`Fin k`, then those of {lean}`Fin m`. A sum over its inversions, with weights {lean}`w` on the
+permuted values, is the sum of the weights $`w(e(\operatorname{inl}(a)), e(\operatorname{inr}(b)))`
+over the pairs with $`e(\operatorname{inr}(b)) < e(\operatorname{inl}(a))`: these are the only pairs
+of values that the shuffle exchanges. -/]
 theorem prod_univ_inversions_shuffle {M : Type*} [CommMonoid M] {m : ℕ} (h : k + m = n)
     (e : Fin k ⊕ Fin m ≃ Fin n) (hl : StrictMono (e ∘ Sum.inl)) (hr : StrictMono (e ∘ Sum.inr))
     (w : Fin n → Fin n → M) :
@@ -306,15 +316,17 @@ theorem prod_univ_inversions_shuffle {M : Type*} [CommMonoid M] {m : ℕ} (h : k
   simp_rw [← E.prod_comp (fun _ ↦ ite _ _ _)]
   simp [Fintype.prod_sum_type, E, hl', hr', h₁, h₂, (h₂ _ _).not_gt, h₃]
 
-/-- The sign of a shuffle permutation.  Let `e : Fin k ⊕ Fin m ≃ Fin n` be increasing on each
-summand, so that the images of `Sum.inl` form a `k`-element set `I` and the images of `Sum.inr`
-form its complement.  Then the sign of the shuffle, viewed as a permutation of `Fin n`, is
-`(-1)` raised to the sum of the elements of `I` plus the sum of the positions in the first
-summand.
+/-- The sign of a shuffle permutation. Let {lean}`e : Fin k ⊕ Fin m ≃ Fin n` be increasing on each
+summand, so that the images of {name}`Sum.inl` form a {lean}`k`-element set $`I` and the images of
+{name}`Sum.inr` form its complement. Then the sign of the shuffle, viewed as a permutation of
+{lean}`Fin n`, is $`(-1)` raised to the sum of the elements of $`I` plus the sum of the positions in
+the first summand.
 
-Mathlib records the same sign for the `k`-subset `I` as `Set.powersetCard.sign I`, and
-`Set.powersetCard.sign_eq_permOfDisjoint_sign` identifies that with the shuffle sign below; the
-present form is the one met by determinants reindexed along `finSumEquivOfFinset`. -/
+Mathlib records the same sign for the {lean}`k`-subset $`I` as
+{name (scope := "Mathlib.Order.Hom.PowersetCard")}`Set.powersetCard.sign` of $`I`, and
+{name (scope := "Mathlib.Order.Hom.PowersetCard")}`Set.powersetCard.sign_eq_permOfDisjoint_sign`
+identifies that with the shuffle sign below; the present form is the one met by determinants
+reindexed along {name (scope := "Mathlib.Data.Fintype.Sort")}`finSumEquivOfFinset`. -/
 theorem sign_shuffle {m : ℕ} (h : k + m = n) (e : Fin k ⊕ Fin m ≃ Fin n)
     (hl : StrictMono (e ∘ Sum.inl)) (hr : StrictMono (e ∘ Sum.inr)) :
     Equiv.Perm.sign ((finSumFinEquiv.trans (finCongr h)).symm.trans e) =
@@ -334,9 +346,9 @@ theorem sign_shuffle {m : ℕ} (h : k + m = n) (e : Fin k ⊕ Fin m ≃ Fin n)
 
 end
 
-/-- The perfect shuffle of `Fin (n + n)`, sending the `i`-th index of the first half to position
-`2 i` and the `i`-th index of the second half to position `2 i + 1`, has sign
-`(-1) ^ n.choose 2`. -/
+/-- The perfect shuffle of {lean}`Fin (n + n)`, sending the $`i`-th index of the first half to
+position $`2i` and the $`i`-th index of the second half to position $`2i + 1`, has sign
+{lean}`(-1) ^ n.choose 2`. -/
 theorem sign_finSumFinInterleaveEquiv (n : ℕ) :
     Equiv.Perm.sign (finSumFinEquiv.symm.trans
         ((finSumFinInterleaveEquiv n).trans (finCongr (Nat.two_mul n)))) =
@@ -360,8 +372,8 @@ theorem sign_finSumFinInterleaveEquiv (n : ℕ) :
   -- `(-1) ^ (2 s + s) = ((-1) ^ 3) ^ s = (-1) ^ s`.
   rw [← add_one_mul, pow_mul, Odd.neg_one_pow (by decide)]
 
-/-- Reindexing a signed sum over permutations by `τ ↦ c.permCongr τ * B` contributes the sign of
-`B`. -/
+/-- Reindexing a signed sum over permutations by {lean}`fun τ => c.permCongr τ * B` contributes the
+sign of {lean}`B`. -/
 theorem sum_sign_smul_permCongr_mul {a b : ℕ} {M : Type*} [AddCommGroup M]
     (c : Fin a ≃ Fin b) (B : Equiv.Perm (Fin b)) (f : Equiv.Perm (Fin b) → M) :
     ∑ τ : Equiv.Perm (Fin a), Equiv.Perm.sign τ • f (c.permCongr τ * B) =
@@ -376,10 +388,10 @@ theorem sum_sign_smul_permCongr_mul {a b : ℕ} {M : Type*} [AddCommGroup M]
 
 open Equiv in
 /-- Rotating three blocks of indices in a signed sum over permutations: a summand reading its three
-arguments off the blocks of sizes `l`, `m` and `k` of `Fin (l + m + k)`, in the order last, first,
-second, sums to `(-1) ^ (k * (l + m))` times the same summand reading them off the blocks of sizes
-`k`, `l` and `m` of `Fin (k + l + m)` in order. This is the reindexing along the block swap moving
-the last `k` indices to the front. -/
+arguments off the blocks of sizes {lean}`l`, {lean}`m` and {lean}`k` of {lean}`Fin (l + m + k)`, in
+the order last, first, second, sums to $`(-1)^{k \cdot (l + m)}` times the same summand reading them
+off the blocks of sizes {lean}`k`, {lean}`l` and {lean}`m` of {lean}`Fin (k + l + m)` in order. This
+is the reindexing along the block swap moving the last {lean}`k` indices to the front. -/
 theorem sum_sign_smul_rotate_blocks {γ M : Type*} [AddCommGroup M] {k l m : ℕ}
     (g : (Fin k → γ) → (Fin l → γ) → (Fin m → γ) → M) (v : Fin (k + l + m) → γ) :
     ∑ τ : Perm (Fin (l + m + k)), Perm.sign τ •
@@ -439,25 +451,25 @@ open _root_.Finset TauCeti
 
 variable {k : ℕ}
 
-/-- The permutation of `Fin (∑ i, d i)` comparing two listings of consecutive blocks of sizes
-`d i`. Block `i` of the listing in the order `σ 0, σ 1, …`, which has size `d (σ i)`, is sent to
-block `σ i` of the listing in the order `0, 1, …`, preserving the order within each block
-(`Equiv.Perm.blockPerm_apply`). -/
+/-- The permutation of {lean}`Fin (∑ i, d i)` comparing two listings of consecutive blocks of sizes
+$`d(i)`. Block $`i` of the listing in the order $`\sigma 0, \sigma 1, \ldots`, which has size
+$`d(\sigma(i))`, is sent to block $`\sigma i` of the listing in the order $`0, 1, \ldots`,
+preserving the order within each block ({forward}`Equiv.Perm.blockPerm_apply`). -/
 def blockPerm (σ : Equiv.Perm (Fin k)) (d : Fin k → ℕ) : Equiv.Perm (Fin (∑ i, d i)) :=
   (finCongr (Equiv.sum_comp σ d).symm).trans
     (finSigmaFinEquiv.symm.trans ((Equiv.sigmaCongrLeft σ).trans finSigmaFinEquiv))
 
-/-- `blockPerm σ d` sends entry `a` of block `i` of the listing in the order of `σ` to entry `a` of
-block `σ i` of the listing in the natural order. -/
+/-- {lean}`blockPerm σ d` sends entry {lean}`a` of block {lean}`i` of the listing in the order of
+{lean}`σ` to entry {lean}`a` of block {lean}`σ i` of the listing in the natural order. -/
 @[simp]
 theorem blockPerm_apply (σ : Equiv.Perm (Fin k)) (d : Fin k → ℕ) (i : Fin k) (a : Fin (d (σ i))) :
     blockPerm σ d (Fin.cast (Equiv.sum_comp σ d) (finSigmaFinEquiv ⟨i, a⟩)) =
       finSigmaFinEquiv ⟨σ i, a⟩ := by
   simp [blockPerm]
 
-/-- The sign of a permutation of consecutive blocks. Each pair of blocks whose order `σ`
-reverses contributes the sign `(-1) ^ (d (σ i) * d (σ j))`: the inversions of `blockPerm σ d`
-are exactly the pairs of entries taken from such a pair of blocks. -/
+/-- The sign of a permutation of consecutive blocks. Each pair of blocks whose order {lean}`σ`
+reverses contributes the sign $`(-1)^{d(\sigma(i)) \cdot d(\sigma(j))}`: the inversions of
+{lean}`blockPerm σ d` are exactly the pairs of entries taken from such a pair of blocks. -/
 theorem sign_blockPerm (σ : Equiv.Perm (Fin k)) (d : Fin k → ℕ) :
     Equiv.Perm.sign (blockPerm σ d) =
       (-1) ^ ∑ p ∈ univ.inversions σ, d (σ p.1) * d (σ p.2) := by

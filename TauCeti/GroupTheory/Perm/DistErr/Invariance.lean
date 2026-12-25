@@ -8,31 +8,42 @@ module
 public import Mathlib.Data.Fin.Embedding
 public import Mathlib.GroupTheory.Perm.ViaEmbedding
 public import TauCeti.GroupTheory.Perm.DistErr.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariances of the distance with errors
 
 This file develops the algebraic invariances of Chapman and Lubotzky's cross-degree distance
-`Equiv.Perm.distErr` under inversion, equal-degree left and right multiplication, and cross-degree
-initial-segment extension via `Fin.castLEEmb`.
+{name}`Equiv.Perm.distErr` under inversion, equal-degree left and right multiplication, and
+cross-degree initial-segment extension via {name}`Fin.castLEEmb`.
 
 Main results:
 
-* `Equiv.Perm.agreeCount_inv_inv`, `Equiv.Perm.distErr_inv_inv`, and
-  `Equiv.Perm.distErr_inv_one`: inverting both permutations (or inverting one permutation against
-  `1`) preserves the number of agreements and the distance with errors across arbitrary degrees.
-  Consequently, `Equiv.Perm.distErr_inv_mul_inv` shows that reversing an edge inverts both the
-  permutation label and the gauge quotient `g * h⁻¹` without changing the edge cost.
-* `Equiv.Perm.distErr_mul_left`, `Equiv.Perm.distErr_mul_right`, and
-  `Equiv.Perm.mul_distErr_mul_inv_eq_movedNorm`: in equal degree, `distErr` is bi-invariant and
-  `(n : ℝ) * distErr σ (g * h⁻¹) = movedNorm (Fin n) (g⁻¹ * σ * h)`.
-* `Equiv.Perm.distErr_mul_viaEmbedding_left`, `Equiv.Perm.distErr_mul_viaEmbedding_right`,
-  `Equiv.Perm.distErr_viaEmbedding_mul_left`, `Equiv.Perm.distErr_viaEmbedding_mul_right`,
-  `Equiv.Perm.distErr_viaEmbedding_right`, `Equiv.Perm.distErr_self_viaEmbedding_right`, and
-  `Equiv.Perm.distErr_inv_mul_mul_mul_inv`: when `n ≤ m`, multiplying in degree `n` and
-  simultaneously acting in degree `m` via `Fin.castLEEmb` preserves `agreeCount` and `distErr`,
-  and extending one argument via `Fin.castLEEmb` preserves `agreeCount` and evaluates `distErr` as
-  `1 - n / m + movedNorm (Fin n) (σ⁻¹ * τ) / m`.
+* {forward}`Equiv.Perm.agreeCount_inv_inv`, {forward}`Equiv.Perm.distErr_inv_inv`, and
+  {forward}`Equiv.Perm.distErr_inv_one`: inverting both permutations (or inverting one permutation
+  against $`1`) preserves the number of agreements and the distance with errors across arbitrary
+  degrees. Consequently, {forward}`Equiv.Perm.distErr_inv_mul_inv` shows that reversing an edge
+  inverts both the permutation label and the gauge quotient $`g \cdot h^{-1}` without changing the
+  edge cost.
+* {forward}`Equiv.Perm.distErr_mul_left`, {forward}`Equiv.Perm.distErr_mul_right`, and
+  {forward}`Equiv.Perm.mul_distErr_mul_inv_eq_movedNorm`: in equal degree,
+  {forward_lean (ns := Equiv.Perm)}`distErr` is bi-invariant and
+  {forward_lean (ns := Equiv.Perm)}`∀ (σ g h : Equiv.Perm (Fin n)), (n : ℝ) * distErr σ (g * h⁻¹) = movedNorm (Fin n) (g⁻¹ * σ * h)`.
+* {forward}`Equiv.Perm.distErr_mul_viaEmbedding_left`,
+  {forward}`Equiv.Perm.distErr_mul_viaEmbedding_right`,
+  {forward}`Equiv.Perm.distErr_viaEmbedding_mul_left`,
+  {forward}`Equiv.Perm.distErr_viaEmbedding_mul_right`,
+  {forward}`Equiv.Perm.distErr_viaEmbedding_right`,
+  {forward}`Equiv.Perm.distErr_self_viaEmbedding_right`, and
+  {forward}`Equiv.Perm.distErr_inv_mul_mul_mul_inv`: when $`n \le m`, multiplying in degree $`n` and
+  simultaneously acting in degree $`m` via {name}`Fin.castLEEmb` preserves
+  {forward_lean (ns := Equiv.Perm)}`agreeCount` and {forward_lean (ns := Equiv.Perm)}`distErr`, and
+  extending one argument via {name}`Fin.castLEEmb` preserves
+  {forward_lean (ns := Equiv.Perm)}`agreeCount` and evaluates
+  {forward_lean (ns := Equiv.Perm)}`distErr` as
+  {forward_lean (ns := Equiv.Perm)}`1 - n / m + movedNorm (Fin n) (σ⁻¹ * τ) / m`.
 
 ## References
 
@@ -76,40 +87,40 @@ private theorem agreeCount_inv_inv_le (σ : Perm (Fin n)) (τ : Perm (Fin m)) :
       (hf hlt₁).symm.trans ((congrArg Fin.val h).trans (hf hlt₂))
     exact Fin.castLE_injective h₁ (σ⁻¹.injective (Fin.ext hval))
 
-/-- Inverting both permutations preserves the number of agreements, even when `n ≠ m`. -/
+/-- Inverting both permutations preserves the number of agreements, even when $`n \ne m`. -/
 @[simp]
 theorem agreeCount_inv_inv (σ : Perm (Fin n)) (τ : Perm (Fin m)) :
     agreeCount σ⁻¹ τ⁻¹ = agreeCount σ τ :=
   le_antisymm (agreeCount_inv_inv_le σ τ) (by simpa using agreeCount_inv_inv_le σ⁻¹ τ⁻¹)
 
-/-- Inverting both permutations preserves the distance with errors, even when `n ≠ m`. -/
+/-- Inverting both permutations preserves the distance with errors, even when $`n \ne m`. -/
 @[simp]
 theorem distErr_inv_inv (σ : Perm (Fin n)) (τ : Perm (Fin m)) :
     distErr σ⁻¹ τ⁻¹ = distErr σ τ := by
   simp [distErr_def]
 
-/-- Inverting the left permutation preserves the number of agreements with `1`, across arbitrary
+/-- Inverting the left permutation preserves the number of agreements with $`1`, across arbitrary
 degrees. -/
 @[simp]
 theorem agreeCount_inv_one (σ : Perm (Fin n)) :
     agreeCount σ⁻¹ (1 : Perm (Fin m)) = agreeCount σ (1 : Perm (Fin m)) := by
   simpa using agreeCount_inv_inv σ (1 : Perm (Fin m))
 
-/-- Inverting the right permutation preserves the number of agreements with `1`, across arbitrary
+/-- Inverting the right permutation preserves the number of agreements with $`1`, across arbitrary
 degrees. -/
 @[simp]
 theorem agreeCount_one_inv (τ : Perm (Fin m)) :
     agreeCount (1 : Perm (Fin n)) τ⁻¹ = agreeCount (1 : Perm (Fin n)) τ := by
   simpa using agreeCount_inv_inv (1 : Perm (Fin n)) τ
 
-/-- Inverting the left permutation preserves the distance with errors from `1`, across arbitrary
+/-- Inverting the left permutation preserves the distance with errors from $`1`, across arbitrary
 degrees. -/
 @[simp]
 theorem distErr_inv_one (σ : Perm (Fin n)) :
     distErr σ⁻¹ (1 : Perm (Fin m)) = distErr σ (1 : Perm (Fin m)) := by
   simp [distErr_def]
 
-/-- Inverting the right permutation preserves the distance with errors from `1`, across arbitrary
+/-- Inverting the right permutation preserves the distance with errors from $`1`, across arbitrary
 degrees. -/
 @[simp]
 theorem distErr_one_inv (τ : Perm (Fin m)) :
@@ -155,15 +166,15 @@ theorem distErr_mul_right (σ τ ρ : Perm (Fin n)) :
     distErr (σ * ρ) (τ * ρ) = distErr σ τ := by
   simp [distErr_def]
 
-/-- In equal nonzero degree, the distance with errors between `σ` and `g * h⁻¹` is the normalized
-moved-point norm of the gauge-transformed element `g⁻¹ * σ * h`. -/
+/-- In equal nonzero degree, the distance with errors between {lean}`σ` and $`g \cdot h^{-1}` is the
+normalized moved-point norm of the gauge-transformed element $`g^{-1} \cdot \sigma \cdot h`. -/
 theorem distErr_mul_inv_eq_movedNorm_div [NeZero n] (σ g h : Perm (Fin n)) :
     distErr σ (g * h⁻¹) = movedNorm (Fin n) (g⁻¹ * σ * h) / n := by
   rw [← distErr_mul_left g⁻¹ σ (g * h⁻¹), ← distErr_mul_right _ _ h]
   simpa [mul_assoc] using distErr_one_right (g⁻¹ * σ * h)
 
 /-- Rescaling the equal-degree distance with errors by the degree recovers the moved-point norm of
-`g⁻¹ * σ * h` for every `n : ℕ`, including `n = 0`. -/
+$`g^{-1} \cdot \sigma \cdot h` for every $`n : \mathbb{N}`, including $`n = 0`. -/
 theorem mul_distErr_mul_inv_eq_movedNorm (σ g h : Perm (Fin n)) :
     (n : ℝ) * distErr σ (g * h⁻¹) = movedNorm (Fin n) (g⁻¹ * σ * h) := by
   rw [← distErr_mul_left g⁻¹ σ (g * h⁻¹), ← distErr_mul_right _ _ h]
@@ -171,8 +182,9 @@ theorem mul_distErr_mul_inv_eq_movedNorm (σ g h : Perm (Fin n)) :
 
 /-! ### Cross-degree invariance under initial-segment embeddings -/
 
-/-- When `n ≤ m`, left-multiplying `σ : Perm (Fin n)` by `ρ` and `τ : Perm (Fin m)` by the
-initial-segment extension `ρ.viaEmbedding (Fin.castLEEmb hnm)` preserves the agreement count. -/
+/-- When $`n \le m`, left-multiplying {lean}`σ : Perm (Fin n)` by {lean}`ρ` and
+{lean}`τ : Perm (Fin m)` by the initial-segment extension {lean}`ρ.viaEmbedding (Fin.castLEEmb hnm)`
+preserves the agreement count. -/
 @[simp]
 theorem agreeCount_mul_viaEmbedding_left (ρ σ : Perm (Fin n)) (τ : Perm (Fin m)) (hnm : n ≤ m) :
     agreeCount (ρ * σ) (ρ.viaEmbedding (Fin.castLEEmb hnm) * τ) = agreeCount σ τ := by
@@ -196,8 +208,9 @@ theorem agreeCount_mul_viaEmbedding_left (ρ σ : Perm (Fin n)) (τ : Perm (Fin 
     rw [hy_eq]
     exact ⟨fun h => absurd (h ▸ (ρ x).isLt) hy, fun h => absurd (h ▸ x.isLt) hy⟩
 
-/-- When `n ≤ m`, right-multiplying `σ : Perm (Fin n)` by `ρ` and `τ : Perm (Fin m)` by
-`ρ.viaEmbedding (Fin.castLEEmb hnm)` preserves the agreement count. -/
+/-- When $`n \le m`, right-multiplying {lean}`σ : Perm (Fin n)` by {lean}`ρ` and
+{lean}`τ : Perm (Fin m)` by {lean}`ρ.viaEmbedding (Fin.castLEEmb hnm)` preserves the agreement
+count. -/
 @[simp]
 theorem agreeCount_mul_viaEmbedding_right (σ ρ : Perm (Fin n)) (τ : Perm (Fin m)) (hnm : n ≤ m) :
     agreeCount (σ * ρ) (τ * ρ.viaEmbedding (Fin.castLEEmb hnm)) = agreeCount σ τ := by
@@ -206,24 +219,26 @@ theorem agreeCount_mul_viaEmbedding_right (σ ρ : Perm (Fin n)) (τ : Perm (Fin
   rw [← agreeCount_inv_inv (σ * ρ) (τ * ρ.viaEmbedding (Fin.castLEEmb hnm)),
     mul_inv_rev, mul_inv_rev, hinv, agreeCount_mul_viaEmbedding_left _ _ _ hnm, agreeCount_inv_inv]
 
-/-- When `n ≤ m`, left-multiplying `τ : Perm (Fin m)` by `ρ.viaEmbedding (Fin.castLEEmb hnm)` and
-`σ : Perm (Fin n)` by `ρ` preserves the agreement count. -/
+/-- When $`n \le m`, left-multiplying {lean}`τ : Perm (Fin m)` by
+{lean}`ρ.viaEmbedding (Fin.castLEEmb hnm)` and {lean}`σ : Perm (Fin n)` by {lean}`ρ` preserves the
+agreement count. -/
 @[simp]
 theorem agreeCount_viaEmbedding_mul_left (ρ σ : Perm (Fin n)) (τ : Perm (Fin m)) (hnm : n ≤ m) :
     agreeCount (ρ.viaEmbedding (Fin.castLEEmb hnm) * τ) (ρ * σ) = agreeCount τ σ :=
   (agreeCount_comm _ _).trans
     ((agreeCount_mul_viaEmbedding_left ρ σ τ hnm).trans (agreeCount_comm σ τ))
 
-/-- When `n ≤ m`, right-multiplying `τ : Perm (Fin m)` by `ρ.viaEmbedding (Fin.castLEEmb hnm)` and
-`σ : Perm (Fin n)` by `ρ` preserves the agreement count. -/
+/-- When $`n \le m`, right-multiplying {lean}`τ : Perm (Fin m)` by
+{lean}`ρ.viaEmbedding (Fin.castLEEmb hnm)` and {lean}`σ : Perm (Fin n)` by {lean}`ρ` preserves the
+agreement count. -/
 @[simp]
 theorem agreeCount_viaEmbedding_mul_right (σ ρ : Perm (Fin n)) (τ : Perm (Fin m)) (hnm : n ≤ m) :
     agreeCount (τ * ρ.viaEmbedding (Fin.castLEEmb hnm)) (σ * ρ) = agreeCount τ σ :=
   (agreeCount_comm _ _).trans
     ((agreeCount_mul_viaEmbedding_right σ ρ τ hnm).trans (agreeCount_comm σ τ))
 
-/-- Extending the right permutation from degree `n` to degree `m ≥ n` along `Fin.castLEEmb`
-preserves the agreement count with any permutation of degree `n`. -/
+/-- Extending the right permutation from degree {lean}`n` to degree $`m \ge n` along
+{name}`Fin.castLEEmb` preserves the agreement count with any permutation of degree {lean}`n`. -/
 @[simp]
 theorem agreeCount_viaEmbedding_right (σ τ : Perm (Fin n)) (hnm : n ≤ m) :
     agreeCount σ (τ.viaEmbedding (Fin.castLEEmb hnm)) = agreeCount σ τ := by
@@ -233,44 +248,45 @@ theorem agreeCount_viaEmbedding_right (σ τ : Perm (Fin n)) (hnm : n ≤ m) :
   rw [h1, agreeCount_one_right_of_le _ hnm, ← agreeCount_one_right_of_le _ le_rfl]
   simpa using (agreeCount_mul_left τ (τ⁻¹ * σ) 1).symm
 
-/-- Extending the left permutation from degree `n` to degree `m ≥ n` along `Fin.castLEEmb`
-preserves the agreement count with any permutation of degree `n`. -/
+/-- Extending the left permutation from degree {lean}`n` to degree $`m \ge n` along
+{name}`Fin.castLEEmb` preserves the agreement count with any permutation of degree {lean}`n`. -/
 @[simp]
 theorem agreeCount_viaEmbedding_left (σ τ : Perm (Fin n)) (hnm : n ≤ m) :
     agreeCount (σ.viaEmbedding (Fin.castLEEmb hnm)) τ = agreeCount σ τ :=
   (agreeCount_comm _ τ).trans
     ((agreeCount_viaEmbedding_right τ σ hnm).trans (agreeCount_comm τ σ))
 
-/-- When `n ≤ m`, left-multiplying in degree `n` and simultaneously via `Fin.castLEEmb hnm` in
-degree `m` preserves the distance with errors. -/
+/-- When $`n \le m`, left-multiplying in degree {lean}`n` and simultaneously via
+{lean}`Fin.castLEEmb hnm` in degree {lean}`m` preserves the distance with errors. -/
 @[simp]
 theorem distErr_mul_viaEmbedding_left (ρ σ : Perm (Fin n)) (τ : Perm (Fin m)) (hnm : n ≤ m) :
     distErr (ρ * σ) (ρ.viaEmbedding (Fin.castLEEmb hnm) * τ) = distErr σ τ := by
   simp [distErr_def, agreeCount_mul_viaEmbedding_left _ _ _ hnm]
 
-/-- When `n ≤ m`, right-multiplying in degree `n` and simultaneously via `Fin.castLEEmb hnm` in
-degree `m` preserves the distance with errors. -/
+/-- When $`n \le m`, right-multiplying in degree {lean}`n` and simultaneously via
+{lean}`Fin.castLEEmb hnm` in degree {lean}`m` preserves the distance with errors. -/
 @[simp]
 theorem distErr_mul_viaEmbedding_right (σ ρ : Perm (Fin n)) (τ : Perm (Fin m)) (hnm : n ≤ m) :
     distErr (σ * ρ) (τ * ρ.viaEmbedding (Fin.castLEEmb hnm)) = distErr σ τ := by
   simp [distErr_def, agreeCount_mul_viaEmbedding_right _ _ _ hnm]
 
-/-- When `n ≤ m`, left-multiplying via `Fin.castLEEmb hnm` in degree `m` and simultaneously in
-degree `n` preserves the distance with errors. -/
+/-- When $`n \le m`, left-multiplying via {lean}`Fin.castLEEmb hnm` in degree {lean}`m` and
+simultaneously in degree {lean}`n` preserves the distance with errors. -/
 @[simp]
 theorem distErr_viaEmbedding_mul_left (ρ σ : Perm (Fin n)) (τ : Perm (Fin m)) (hnm : n ≤ m) :
     distErr (ρ.viaEmbedding (Fin.castLEEmb hnm) * τ) (ρ * σ) = distErr τ σ := by
   simp [distErr_def, agreeCount_viaEmbedding_mul_left _ _ _ hnm]
 
-/-- When `n ≤ m`, right-multiplying via `Fin.castLEEmb hnm` in degree `m` and simultaneously in
-degree `n` preserves the distance with errors. -/
+/-- When $`n \le m`, right-multiplying via {lean}`Fin.castLEEmb hnm` in degree {lean}`m` and
+simultaneously in degree {lean}`n` preserves the distance with errors. -/
 @[simp]
 theorem distErr_viaEmbedding_mul_right (σ ρ : Perm (Fin n)) (τ : Perm (Fin m)) (hnm : n ≤ m) :
     distErr (τ * ρ.viaEmbedding (Fin.castLEEmb hnm)) (σ * ρ) = distErr τ σ := by
   simp [distErr_def, agreeCount_viaEmbedding_mul_right _ _ _ hnm]
 
-/-- Extending `τ : Perm (Fin n)` to degree `m ≥ n` along `Fin.castLEEmb` gives distance with
-errors `1 - n / m + movedNorm (Fin n) (σ⁻¹ * τ) / m` from `σ : Perm (Fin n)`. -/
+/-- Extending {lean}`τ : Perm (Fin n)` to degree $`m \ge n` along {name}`Fin.castLEEmb` gives
+distance with errors {lean}`1 - n / m + movedNorm (Fin n) (σ⁻¹ * τ) / m` from
+{lean}`σ : Perm (Fin n)`. -/
 theorem distErr_viaEmbedding_right (σ τ : Perm (Fin n)) (hnm : n ≤ m) :
     distErr σ (τ.viaEmbedding (Fin.castLEEmb hnm)) =
       1 - (n : ℝ) / m + movedNorm (Fin n) (σ⁻¹ * τ) / m := by
@@ -279,8 +295,9 @@ theorem distErr_viaEmbedding_right (σ τ : Perm (Fin n)) (hnm : n ≤ m) :
     simpa using distErr_mul_viaEmbedding_left τ (τ⁻¹ * σ) 1 hnm
   rw [h1, ← distErr_inv_one (τ⁻¹ * σ), mul_inv_rev, inv_inv, distErr_one_right_of_le _ hnm]
 
-/-- Extending `σ : Perm (Fin n)` to degree `m ≥ n` along `Fin.castLEEmb` gives distance with
-errors `1 - n / m + movedNorm (Fin n) (σ⁻¹ * τ) / m` from `τ : Perm (Fin n)`. -/
+/-- Extending {lean}`σ : Perm (Fin n)` to degree $`m \ge n` along {name}`Fin.castLEEmb` gives
+distance with errors {lean}`1 - n / m + movedNorm (Fin n) (σ⁻¹ * τ) / m` from
+{lean}`τ : Perm (Fin n)`. -/
 theorem distErr_viaEmbedding_left (σ τ : Perm (Fin n)) (hnm : n ≤ m) :
     distErr (σ.viaEmbedding (Fin.castLEEmb hnm)) τ =
       1 - (n : ℝ) / m + movedNorm (Fin n) (σ⁻¹ * τ) / m := by
@@ -289,23 +306,23 @@ theorem distErr_viaEmbedding_left (σ τ : Perm (Fin n)) (hnm : n ≤ m) :
     simpa using distErr_viaEmbedding_mul_left σ (σ⁻¹ * τ) 1 hnm
   rw [h1, distErr_one_left_of_ge _ hnm]
 
-/-- A permutation of degree `n` has distance with errors `1 - n / m` from its initial-segment
-extension to degree `m ≥ n`. -/
+/-- A permutation of degree {lean}`n` has distance with errors $`1 - n / m` from its initial-segment
+extension to degree $`m \ge n`. -/
 @[simp]
 theorem distErr_self_viaEmbedding_right (ρ : Perm (Fin n)) (hnm : n ≤ m) :
     distErr ρ (ρ.viaEmbedding (Fin.castLEEmb hnm)) = 1 - (n : ℝ) / m := by
   simp [distErr_viaEmbedding_right ρ ρ hnm]
 
-/-- The initial-segment extension of `ρ : Perm (Fin n)` to degree `m ≥ n` has distance with errors
-`1 - n / m` from `ρ`. -/
+/-- The initial-segment extension of {lean}`ρ : Perm (Fin n)` to degree $`m \ge n` has distance with
+errors $`1 - n / m` from {lean}`ρ`. -/
 @[simp]
 theorem distErr_self_viaEmbedding_left (ρ : Perm (Fin n)) (hnm : n ≤ m) :
     distErr (ρ.viaEmbedding (Fin.castLEEmb hnm)) ρ = 1 - (n : ℝ) / m := by
   simp [distErr_viaEmbedding_left ρ ρ hnm]
 
-/-- When `n ≤ m`, transforming `σ : Perm (Fin n)` by two-sided multiplication `γ₁⁻¹ * σ * γ₂` can be
-absorbed into a degree-`m` quotient `g * h⁻¹` by left-multiplying `g` and `h` via
-`Fin.castLEEmb hnm`. -/
+/-- When $`n \le m`, transforming {lean}`σ : Perm (Fin n)` by two-sided multiplication
+$`\gamma_1^{-1} \cdot \sigma \cdot \gamma_2` can be absorbed into a degree-{lean}`m` quotient
+$`g \cdot h^{-1}` by left-multiplying {lean}`g` and {lean}`h` via {lean}`Fin.castLEEmb hnm`. -/
 theorem distErr_inv_mul_mul_mul_inv (σ γ₁ γ₂ : Perm (Fin n)) (g h : Perm (Fin m)) (hnm : n ≤ m) :
     distErr (γ₁⁻¹ * σ * γ₂) (g * h⁻¹) =
       distErr σ ((γ₁.viaEmbedding (Fin.castLEEmb hnm) * g) *

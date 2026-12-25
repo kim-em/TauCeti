@@ -8,26 +8,30 @@ module
 public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.ResiduallyFinite
 import TauCeti.GroupTheory.Finiteness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finitely generated residually finite groups are Hopfian
 
-Malcev's theorem: a surjective endomorphism `f` of a finitely generated residually finite group
-`G` is injective. Indeed, for a finite quotient `π : G →* Q`, precomposition with `f` is an
-injective self-map of the set `G →* Q`, which is finite because a finitely generated group has
-only finitely many homomorphisms to a finite one (`IsMulFG.finite_monoidHom`). It is therefore a
-bijection, so `π` factors through `f` and kills its kernel. Residual finiteness then forces the
-kernel to be trivial. Free groups of finite rank are therefore Hopfian, which is how one
-recognizes that a surjection between free groups of the same finite rank is an isomorphism.
+Malcev's theorem: a surjective endomorphism $`f` of a finitely generated residually finite group
+$`G` is injective. Indeed, for a finite quotient $`\pi`, a group homomorphism from $`G` onto $`Q`,
+precomposition with $`f` is an injective self-map of the set $`\operatorname{Hom}(G, Q)` of group
+homomorphisms from $`G` to $`Q`, which is finite because a finitely generated group has only
+finitely many homomorphisms to a finite one ({name}`IsMulFG.finite_monoidHom`). It is therefore a
+bijection, so $`\pi` factors through $`f` and kills its kernel. Residual finiteness then forces the
+kernel to be trivial. Free groups of finite rank are therefore Hopfian, which is how one recognizes
+that a surjection between free groups of the same finite rank is an isomorphism.
 
 ## Main result
 
-* `Group.ResiduallyFinite.injective_of_surjective`: a surjective endomorphism of a finitely
+* {forward}`Group.ResiduallyFinite.injective_of_surjective`: a surjective endomorphism of a finitely
   generated residually finite group is injective.
 
 ## References
 
-* A. I. Malcev, *On isomorphic matrix representations of infinite groups*, Mat. Sb. 8 (50)
+* A. I. Malcev, _On isomorphic matrix representations of infinite groups_, Mat. Sb. 8 (50)
   (1940), 405–422.
 -/
 
@@ -37,7 +41,7 @@ namespace Group.ResiduallyFinite
 
 variable {G : Type*} [Group G] [Group.FG G] [Group.ResiduallyFinite G]
 
-/-- **Malcev's theorem.** A surjective endomorphism of a finitely generated residually finite
+/-- *Malcev's theorem.* A surjective endomorphism of a finitely generated residually finite
 group is injective: such a group is Hopfian. -/
 theorem injective_of_surjective {f : G →* G} (hf : Function.Surjective f) :
     Function.Injective f := by

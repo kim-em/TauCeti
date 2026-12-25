@@ -8,89 +8,102 @@ module
 public import Mathlib.GroupTheory.SpecificGroups.Alternating.KleinFour
 public import TauCeti.GroupTheory.FiniteAbelian.Duality
 public import TauCeti.GroupTheory.GroupAction.ConjAct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An odd permutation inverts every linear character of the alternating group
 
-Let `α` be a finite type and let `χ` be a homomorphism from `alternatingGroup α` to a commutative
-monoid. Conjugation by an *even* permutation cannot move `χ`, the target being commutative. This
-file proves that conjugation by an **odd** permutation inverts it, once the target has inverses:
+Let $`\alpha` be a finite type and let $`\chi` be a homomorphism from
+$`\operatorname{alternatingGroup}(\alpha)` to a commutative monoid. Conjugation by an _even_
+permutation cannot move $`\chi`, the target being commutative. This file proves that conjugation by
+an *odd* permutation inverts it, once the target has inverses:
 
-`χ (s x s⁻¹) = (χ x)⁻¹` for every `s ∉ alternatingGroup α` and every `x`.
+$`\chi (s x s^{-1}) = (\chi x)^{-1}` for every $`s \notin \operatorname{alternatingGroup}(\alpha)`
+and every $`x`.
 
-The consequence the file exists for is that a **nontrivial** linear character `χ` satisfies
-`χ ∘ conj s ≠ χ` for every odd `s`: otherwise `χ` would be fixed by conjugation by `s` and the same
-lemma would make it trivial. So the odd permutations move `χ`, and `{χ, χ⁻¹}` is a single orbit of
-two characters under the conjugation action of `Equiv.Perm α`. That is exactly the hypothesis of the
-Mackey irreducibility criterion for an induced linear character, applied to `A₄ ◁ S₄` in
-`TauCeti.RepresentationTheory.Induction.Clifford.Alternating.Basic`.
+The consequence the file exists for is that a *nontrivial* linear character $`\chi` satisfies
+$`\chi \circ \operatorname{conj}(s) \ne \chi` for every odd $`s`: otherwise $`\chi` would be fixed
+by conjugation by $`s` and the same lemma would make it trivial. So the odd permutations move
+$`\chi`, and $`\{\chi, \chi^{-1}\}` is a single orbit of two characters under the conjugation action
+of {forward_lean}`Equiv.Perm α`. That is exactly the hypothesis of the Mackey irreducibility
+criterion for an induced linear character, applied to $`A_4 \triangleleft S_4` in
+{module -checked}`TauCeti.RepresentationTheory.Induction.Clifford.Alternating.Basic`.
 
-For that application to be about something, `alternatingGroup α` must *have* a nontrivial linear
-character, and for `Nat.card α = 4` this file lists the characters exactly. Mathlib's
-`alternatingGroup.kleinFour_eq_commutator` identifies the commutator subgroup of `A₄` with the
-Klein four subgroup, of order `4` inside a group of order `12`, so the abelianization `A₄ / V₄` has
-order `3`. Two consequences are drawn, and they need different hypotheses.
+For that application to be about something, $`\operatorname{alternatingGroup}(\alpha)` must _have_ a
+nontrivial linear character, and for {forward_lean}`Nat.card α = 4` this file lists the characters
+exactly. Mathlib's {name}`alternatingGroup.kleinFour_eq_commutator` identifies the commutator
+subgroup of $`A_4` with the Klein four subgroup, of order $`4` inside a group of order $`12`, so the
+abelianization $`A_4 / V_4` has order $`3`. Two consequences are drawn, and they need different
+hypotheses.
 
-Unconditionally on the coefficients, every linear character of `A₄` is cube-root-of-unity valued:
-it factors through `A₄ / V₄`, in which every element cubes to `1`. Under the hypothesis that the
+Unconditionally on the coefficients, every linear character of $`A_4` is cube-root-of-unity valued:
+it factors through $`A_4 / V_4`, in which every element cubes to $`1`. Under the hypothesis that the
 coefficients have enough roots of unity for that quotient, the character group of a finite group is
-the dual of its abelianization (`TauCeti.card_monoidHom_eq_card_abelianization`), so `A₄` has
-exactly **three** linear characters. Three is prime, so any nontrivial one generates: the characters
-are `1`, `χ` and `χ⁻¹`. Combined with the inversion lemma above this closes the orbit picture at
-`A₄ ◁ S₄` -- the two nontrivial characters are `χ` and `χ⁻¹`, and an odd permutation carries one to
-the other, so they form a *single* orbit of the conjugation action of `Equiv.Perm α`, not merely a
-pair of distinct characters inside one.
+the dual of its abelianization ({name}`TauCeti.card_monoidHom_eq_card_abelianization`), so $`A_4`
+has exactly *three* linear characters. Three is prime, so any nontrivial one generates: the
+characters are $`1`, $`\chi` and $`\chi^{-1}`. Combined with the inversion lemma above this closes
+the orbit picture at $`A_4 \triangleleft S_4` -- the two nontrivial characters are $`\chi` and
+$`\chi^{-1}`, and an odd permutation carries one to the other, so they form a _single_ orbit of the
+conjugation action of {forward_lean}`Equiv.Perm α`, not merely a pair of distinct characters inside
+one.
 
 The roots-of-unity hypothesis on the last three statements is not merely a device to rule out too
-*few* characters: the character group can also be too *large*. Over `M = ℂ × ℂ` the characters of
-`A₄` are the pairs of cube roots of unity, nine of them, and a nontrivial one such as `(ω, 1)` has
-neither `(1, ω)` nor its inverse among its powers, so the classification genuinely fails there.
-`HasEnoughRootsOfUnity M (Monoid.exponent (Group.Abelianization (alternatingGroup α)))` rules that
-out by asking for a primitive cube root of unity in `M` and for the cube roots of unity in `M` to
-form a cyclic group. It is a sufficient condition, not one shown here to be necessary.
+_few_ characters: the character group can also be too _large_. Over
+$`M = \mathbb{C} \times \mathbb{C}` the characters of $`A_4` are the pairs of cube roots of unity,
+nine of them, and a nontrivial one such as $`(\omega, 1)` has neither $`(1, \omega)` nor its inverse
+among its powers, so the classification genuinely fails there.
+The hypothesis {forward_lean}`HasEnoughRootsOfUnity M n`, where
+{forward_lean}`n = Monoid.exponent (Group.Abelianization (alternatingGroup α))`, rules that out by
+asking for a primitive cube root of unity in $`M` and for the cube roots of unity in $`M` to form
+a cyclic group. It is a sufficient condition, not one shown here to be necessary.
 
-For `4 < Nat.card α` the alternating group is perfect instead, and the statements above are then all
-vacuously about the trivial character.
+For {forward_lean}`4 < Nat.card α` the alternating group is perfect instead, and the statements
+above are then all vacuously about the trivial character.
 
 ## Main statements
 
-* `MonoidHom.eq_one_of_map_conjNormal_eq_alternatingGroup`: **a linear character of the alternating
-  group fixed by conjugation by an odd permutation is trivial.**
-* `MonoidHom.alternatingGroup_le_ker`: **every homomorphism from `Equiv.Perm α` to a commutative
-  monoid kills the alternating group**.
-* `MonoidHom.map_conjNormal_alternatingGroup_eq_inv`: **an odd permutation inverts every linear
-  character of the alternating group**, with `MonoidHom.comp_conjNormal_alternatingGroup_eq_inv`
-  its form as an equality of homomorphisms.
-* `MonoidHom.exists_map_conjNormal_alternatingGroup_ne`: an odd permutation moves every nontrivial
-  linear character -- the hypothesis of the Mackey irreducibility criterion.
-* `MonoidHom.comp_conjNormal_alternatingGroup_ne`: the same as an inequality of homomorphisms, so
-  that a nontrivial linear character and its conjugate by an odd permutation are two distinct
-  members of one orbit.
-* `TauCeti.card_abelianization_alternatingGroup`: **the abelianization of `A₄` has order three.**
-* `MonoidHom.alternatingGroup_apply_pow_three` and
-  `MonoidHom.alternatingGroup_pow_three`: **the linear characters of an alternating group
-  are cube-root-of-unity valued**, over arbitrary commutative coefficients.
-* `TauCeti.card_monoidHom_alternatingGroup`: **`A₄` has exactly three linear characters**, with
-  `TauCeti.exists_monoidHom_alternatingGroup_ne_one` the corollary that one of them is nontrivial.
-* `TauCeti.monoidHom_alternatingGroup_eq_one_or_eq_or_eq_inv`: **the linear characters of an
-  alternating group are `1`, `χ` and `χ⁻¹`** for any nontrivial `χ`.
-* `TauCeti.exists_comp_conjNormal_alternatingGroup_eq`: **the nontrivial linear characters of an
-  alternating group form a single orbit** of the conjugation action of `Equiv.Perm α`; for `A₄`
-  these are the two characters `χ` and `χ⁻¹`.
+* {forward}`MonoidHom.eq_one_of_map_conjNormal_eq_alternatingGroup`: *a linear character of the
+  alternating group fixed by conjugation by an odd permutation is trivial.*
+* {forward}`MonoidHom.alternatingGroup_le_ker`: *every homomorphism from
+  {forward_lean}`Equiv.Perm α` to a commutative monoid kills the alternating group*.
+* {forward}`MonoidHom.map_conjNormal_alternatingGroup_eq_inv`: *an odd permutation inverts every
+  linear character of the alternating group*, with
+  {forward}`MonoidHom.comp_conjNormal_alternatingGroup_eq_inv` its form as an equality of
+  homomorphisms.
+* {forward}`MonoidHom.exists_map_conjNormal_alternatingGroup_ne`: an odd permutation moves every
+  nontrivial linear character -- the hypothesis of the Mackey irreducibility criterion.
+* {forward}`MonoidHom.comp_conjNormal_alternatingGroup_ne`: the same as an inequality of
+  homomorphisms, so that a nontrivial linear character and its conjugate by an odd permutation are
+  two distinct members of one orbit.
+* {forward}`TauCeti.card_abelianization_alternatingGroup`: *the abelianization of $`A_4` has order
+  three.*
+* {forward}`MonoidHom.alternatingGroup_apply_pow_three` and
+  {forward}`MonoidHom.alternatingGroup_pow_three`: *the linear characters of an alternating group
+  are cube-root-of-unity valued*, over arbitrary commutative coefficients.
+* {forward}`TauCeti.card_monoidHom_alternatingGroup`: *$`A_4` has exactly three linear characters*,
+  with {forward}`TauCeti.exists_monoidHom_alternatingGroup_ne_one` the corollary that one of them is
+  nontrivial.
+* {forward}`TauCeti.monoidHom_alternatingGroup_eq_one_or_eq_or_eq_inv`: *the linear characters of an
+  alternating group are $`1`, $`\chi` and $`\chi^{-1}`* for any nontrivial $`\chi`.
+* {forward}`TauCeti.exists_comp_conjNormal_alternatingGroup_eq`: *the nontrivial linear characters
+  of an alternating group form a single orbit* of the conjugation action of
+  {forward_lean}`Equiv.Perm α`; for $`A_4` these are the two characters $`\chi` and $`\chi^{-1}`.
 
 ## Implementation notes
 
-The inversion lemma is proved uniformly in `α`. The product of `χ` with its conjugate by `s` is
-fixed by conjugation by `s`, because `s * s` is even; and a character fixed by conjugation by *one*
-odd permutation is fixed by conjugation by *every* permutation, since the odd permutations form a
-single coset of the even ones. Such a character kills every three-cycle `c`, because `c` is
-conjugate in `Equiv.Perm α` to its own inverse, so the value at `c` squares to `1` while also
-cubing to `1`. Three-cycles generate the alternating group, so the character is trivial, which is
-the claim.
+The inversion lemma is proved uniformly in $`\alpha`. The product of $`\chi` with its conjugate by
+$`s` is fixed by conjugation by $`s`, because $`s \cdot s` is even; and a character fixed by
+conjugation by _one_ odd permutation is fixed by conjugation by _every_ permutation, since the odd
+permutations form a single coset of the even ones. Such a character kills every three-cycle $`c`,
+because $`c` is conjugate in {forward_lean}`Equiv.Perm α` to its own inverse, so the value at $`c`
+squares to $`1` while also cubing to $`1`. Three-cycles generate the alternating group, so the
+character is trivial, which is the claim.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Chapter 5.
+* J.-P. Serre, _Linear Representations of Finite Groups_, Chapter 5.
 -/
 
 public section
@@ -122,9 +135,9 @@ private theorem map_conjNormal_alternatingGroup_of_fixed {s : Perm α}
         rw [← MulAut.mul_apply, ← map_mul, inv_mul_cancel_right]
     _ = χ x := (map_conjNormal_val χ ⟨g * s⁻¹, hgs⟩ _).trans (h x)
 
-/-- **A linear character of the alternating group fixed by conjugation by an odd permutation is
-trivial.** Equivalently, the conjugation action of `Equiv.Perm α` on the linear characters of
-`alternatingGroup α` has only the trivial character as a fixed point. -/
+/-- *A linear character of the alternating group fixed by conjugation by an odd permutation is
+trivial.* Equivalently, the conjugation action of {lean}`Equiv.Perm α` on the linear characters of
+{lean}`alternatingGroup α` has only the trivial character as a fixed point. -/
 theorem eq_one_of_map_conjNormal_eq_alternatingGroup {s : Perm α} (hs : s ∉ alternatingGroup α)
     (h : ∀ x : alternatingGroup α, χ (MulAut.conjNormal s x) = χ x) : χ = 1 := by
   have hall := map_conjNormal_alternatingGroup_of_fixed χ hs h
@@ -145,8 +158,8 @@ theorem eq_one_of_map_conjNormal_eq_alternatingGroup {s : Perm α} (hs : s ∉ a
     rw [← map_pow, ← hc.orderOf, Subgroup.orderOf_coe, pow_orderOf_eq_one, map_one]
   simpa using pow_gcd_eq_one.mpr ⟨hsq, hcube⟩
 
-/-- **Every homomorphism from a permutation group to a commutative monoid kills the alternating
-group.** -/
+/-- *Every homomorphism from a permutation group to a commutative monoid kills the alternating
+group.* -/
 theorem alternatingGroup_le_ker (χ : Perm α →* M) : alternatingGroup α ≤ χ.ker := by
   intro x hx
   rw [MonoidHom.mem_ker]
@@ -165,7 +178,7 @@ end Fixed
 
 section Inversion
 
-/-- **An odd permutation inverts every linear character of the alternating group.** -/
+/-- *An odd permutation inverts every linear character of the alternating group.* -/
 @[simp]
 theorem map_conjNormal_alternatingGroup_eq_inv {M : Type*} [DivisionCommMonoid M]
     (χ : alternatingGroup α →* M) {s : Perm α} (hs : s ∉ alternatingGroup α)
@@ -182,7 +195,7 @@ theorem map_conjNormal_alternatingGroup_eq_inv {M : Type*} [DivisionCommMonoid M
 
 variable {M : Type*} [CommGroup M] (χ : alternatingGroup α →* M)
 
-/-- **An odd permutation inverts every linear character of the alternating group**, as an equality
+/-- *An odd permutation inverts every linear character of the alternating group*, as an equality
 of homomorphisms. -/
 @[simp]
 theorem comp_conjNormal_alternatingGroup_eq_inv {s : Perm α} (hs : s ∉ alternatingGroup α) :
@@ -195,16 +208,16 @@ section Nontrivial
 
 variable {M : Type*} [CommMonoid M] (χ : alternatingGroup α →* M)
 
-/-- **An odd permutation moves every nontrivial linear character of the alternating group.** This
+/-- *An odd permutation moves every nontrivial linear character of the alternating group.* This
 is the hypothesis of the Mackey irreducibility criterion for an induced linear character, checked
-at `A₄ ◁ S₄`. -/
+at $`A_4 \triangleleft S_4`. -/
 theorem exists_map_conjNormal_alternatingGroup_ne (hχ : χ ≠ 1) {s : Perm α}
     (hs : s ∉ alternatingGroup α) : ∃ x : alternatingGroup α, χ (MulAut.conjNormal s x) ≠ χ x :=
   not_forall.mp fun hcon => hχ (eq_one_of_map_conjNormal_eq_alternatingGroup χ hs hcon)
 
-/-- **A nontrivial linear character of the alternating group and its conjugate by an odd
-permutation are distinct**, so the two of them make up a single orbit of the conjugation action of
-`Equiv.Perm α` on the characters. -/
+/-- *A nontrivial linear character of the alternating group and its conjugate by an odd
+permutation are distinct*, so the two of them make up a single orbit of the conjugation action of
+{lean}`Equiv.Perm α` on the characters. -/
 theorem comp_conjNormal_alternatingGroup_ne (hχ : χ ≠ 1) {s : Perm α}
     (hs : s ∉ alternatingGroup α) :
     χ.comp (MulAut.conjNormal s : MulAut (alternatingGroup α)) ≠ χ := fun hcon =>
@@ -216,8 +229,8 @@ section CubeRoots
 
 variable {M : Type*} [CommMonoid M]
 
-/-- **A linear character of an alternating group is a cube root of unity in the character
-monoid**, over arbitrary commutative coefficients: the three-cycles generate the alternating group
+/-- *A linear character of an alternating group is a cube root of unity in the character
+monoid*, over arbitrary commutative coefficients: the three-cycles generate the alternating group
 and have order three. -/
 @[simp]
 theorem alternatingGroup_pow_three (χ : alternatingGroup α →* M) : χ ^ 3 = 1 :=
@@ -226,8 +239,8 @@ theorem alternatingGroup_pow_three (χ : alternatingGroup α →* M) : χ ^ 3 = 
       rw [MonoidHom.pow_apply, MonoidHom.one_apply, ← map_pow, ← hc.orderOf,
         Subgroup.orderOf_coe, pow_orderOf_eq_one, map_one]
 
-/-- **The linear characters of an alternating group are cube-root-of-unity valued**, the pointwise
-form of `MonoidHom.alternatingGroup_pow_three`. -/
+/-- *The linear characters of an alternating group are cube-root-of-unity valued*, the pointwise
+form of {name}`MonoidHom.alternatingGroup_pow_three`. -/
 @[simp]
 theorem alternatingGroup_apply_pow_three (χ : alternatingGroup α →* M)
     (x : alternatingGroup α) : χ x ^ 3 = 1 := by
@@ -241,7 +254,7 @@ namespace TauCeti
 
 section CharacterGroup
 
-/-- **The abelianization of `A₄` has order three.** -/
+/-- *The abelianization of $`A_4` has order three.* -/
 theorem card_abelianization_alternatingGroup (hα : Nat.card α = 4) :
     Nat.card (Group.Abelianization (alternatingGroup α)) = 3 := by
   have hcomm : Nat.card (commutator (alternatingGroup α)) = 4 := by
@@ -259,14 +272,14 @@ section EnoughRoots
 variable (M : Type*) [CommMonoid M]
   [HasEnoughRootsOfUnity M (Monoid.exponent (Group.Abelianization (alternatingGroup α)))]
 
-/-- **The linear characters of `A₄` form a group of order three**, when `M` has enough roots of
-unity for the exponent of the abelianization `A₄ / V₄`. -/
+/-- *The linear characters of $`A_4` form a group of order three*, when {lean}`M` has enough roots
+of unity for the exponent of the abelianization $`A_4 / V_4`. -/
 theorem card_monoidHom_alternatingGroup (hα : Nat.card α = 4) :
     Nat.card (alternatingGroup α →* Mˣ) = 3 := by
   rw [card_monoidHom_eq_card_abelianization, card_abelianization_alternatingGroup hα]
 
-/-- **`A₄` has a nontrivial linear character** valued in any commutative monoid with enough roots
-of unity for the exponent of the abelianization `A₄ / V₄`, such as an algebraically closed field of
+/-- *$`A_4` has a nontrivial linear character* valued in any commutative monoid with enough roots of
+unity for the exponent of the abelianization $`A_4 / V_4`, such as an algebraically closed field of
 characteristic zero. -/
 theorem exists_monoidHom_alternatingGroup_ne_one (hα : Nat.card α = 4) :
     ∃ χ : alternatingGroup α →* Mˣ, χ ≠ 1 := by
@@ -277,12 +290,13 @@ theorem exists_monoidHom_alternatingGroup_ne_one (hα : Nat.card α = 4) :
 
 variable {M}
 
-/-- **Once a nontrivial linear character `χ` of an alternating group is fixed, the linear characters
-are `1`, `χ` and `χ⁻¹`**: for `A₄` there are exactly three of them. The nontrivial `χ` is
-supplied by `hχ`; the enough-roots hypothesis on `M` is what excludes extra characters for `A₄`:
-over `M = ℂ × ℂ` the group `A₄` has nine linear characters and the conclusion fails. Producing a
-nontrivial character in the first place, as in `exists_monoidHom_alternatingGroup_ne_one`, is where
-the roots are needed to have any characters at all. -/
+/-- *Once a nontrivial linear character {lean}`χ` of an alternating group is fixed, the linear
+characters are $`1`, {lean}`χ` and $`\chi^{-1}`*: for $`A_4` there are exactly three of them. The
+nontrivial {lean}`χ` is supplied by {lean}`hχ`; the enough-roots hypothesis on {lean}`M` is what
+excludes extra characters for $`A_4`: over $`M = \mathbb{C} \times \mathbb{C}` the group $`A_4` has
+nine linear characters and the conclusion fails. Producing a nontrivial character in the first
+place, as in {name}`exists_monoidHom_alternatingGroup_ne_one`, is where the roots are needed to have
+any characters at all. -/
 theorem monoidHom_alternatingGroup_eq_one_or_eq_or_eq_inv
     {χ : alternatingGroup α →* Mˣ} (hχ : χ ≠ 1) (ψ : alternatingGroup α →* Mˣ) :
     ψ = 1 ∨ ψ = χ ∨ ψ = χ⁻¹ := by
@@ -322,9 +336,9 @@ theorem monoidHom_alternatingGroup_eq_one_or_eq_or_eq_inv
   have : n % 3 < 3 := n.mod_lt three_pos
   interval_cases n % 3 <;> simp [hsq]
 
-/-- **The nontrivial linear characters of an alternating group make up a single orbit** of the
-conjugation action of `Equiv.Perm α`: for `A₄` they are the two characters `χ` and `χ⁻¹`, which
-make up a single `S₄`-orbit. -/
+/-- *The nontrivial linear characters of an alternating group make up a single orbit* of the
+conjugation action of {lean}`Equiv.Perm α`: for $`A_4` they are the two characters {lean}`χ` and
+$`\chi^{-1}`, which make up a single $`S_4`-orbit. -/
 theorem exists_comp_conjNormal_alternatingGroup_eq
     {χ ψ : alternatingGroup α →* Mˣ} (hχ : χ ≠ 1) (hψ : ψ ≠ 1) :
     ∃ s : Perm α, χ.comp (MulAut.conjNormal s : MulAut (alternatingGroup α)) = ψ := by

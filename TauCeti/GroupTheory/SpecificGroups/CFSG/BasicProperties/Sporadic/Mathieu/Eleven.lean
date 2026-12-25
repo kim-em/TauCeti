@@ -8,46 +8,51 @@ module
 public import TauCeti.GroupTheory.Coset.Enumeration
 public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Eleven
 import TauCeti.Algebra.Group.Subgroup.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Recognition and simplicity of the presented group of `M₁₁`
+# Recognition and simplicity of the presented group of $`M_{11}`
 
-The classification list carries the Mathieu group `M₁₁` as the group `SporadicName.M11.Group`
-defined by the transcribed presentation
+The classification list carries the Mathieu group $`M_{11}` as the group
+{forward_lean (ns := TauCeti.Sporadic.M11)}`SporadicName.M11.Group` defined by the transcribed
+presentation
 
-```text
+```
 ⟨a, b | b a⁻³ b a⁻¹ b³,  b a b⁻¹ a⁻¹ b⁻¹ a⁻¹ b a b⁻¹ a⟩
 ```
 
-of Campbell, Havas, Ramsay and Robertson (`TauCeti.Sporadic.m11Presentation`). A finite list of
-relators does not by itself make a group finite. This file proves that this one is, of order at
-most `7920 = |M₁₁|`, by coset enumeration over the cyclic subgroup `⟨b⟩`.
+of Campbell, Havas, Ramsay and Robertson ({name}`TauCeti.Sporadic.m11Presentation`). A finite list
+of relators does not by itself make a group finite. This file proves that this one is, of order at
+most $`7920 = |M_{11}|`, by coset enumeration over the cyclic subgroup $`\langle b\rangle`.
 
-The certificate is replayed by `TauCeti.CosetEnumeration.run` inside the kernel. It defines
-`1454` points, `2204` steps in all, and the enumeration closes with `720` surviving points; scanning
-the relators also shows `b ^ 11 = 1`. Hence `[G : ⟨b⟩] ≤ 720` and `|⟨b⟩| ≤ 11`, so `|G| ≤ 7920`.
-The bound is derived from the two relators alone. Comparing it with the order of the canonical
-permutation model upgrades `TauCeti.Sporadic.M11.presentationHom` to an explicit multiplicative
-equivalence with that model, and proves that the presented group has exactly `7920` elements.
-Since the model is simple (`TauCeti.Sporadic.isSimpleGroup_M11`), so is the presented group.
+The certificate is replayed by {name}`TauCeti.CosetEnumeration.run` inside the kernel. It defines
+$`1454` points, $`2204` steps in all, and the enumeration closes with $`720` surviving points;
+scanning the relators also shows $`b^{11} = 1`. Hence $`[G : \langle b\rangle] \le 720` and
+$`|\langle b\rangle| \le 11`, so $`|G| \le 7920`. The bound is derived from the two relators alone.
+Comparing it with the order of the canonical permutation model upgrades
+{name}`TauCeti.Sporadic.M11.presentationHom` to an explicit multiplicative equivalence with that
+model, and proves that the presented group has exactly $`7920` elements. Since the model is simple
+({name}`TauCeti.Sporadic.isSimpleGroup_M11`), so is the presented group.
 
 The certificate was produced outside Lean by a Felsch-style enumeration with preferred
-definitions, which tracks the power of `b` attached to every edge, and was then pruned to the
+definitions, which tracks the power of $`b` attached to every edge, and was then pruned to the
 steps that change the table; only its replay is trusted.
 
 ## Main results
 
-* `TauCeti.SporadicName.finite_group_M11`: the presented group of `M₁₁` is finite.
-* `TauCeti.SporadicName.natCard_group_M11_le`: it has at most `7920` elements.
-* `TauCeti.Sporadic.M11.presentationEquiv`: recognition by the canonical presentation map.
-* `TauCeti.SporadicName.natCard_group_M11`: the presented group has `7920` elements.
-* `TauCeti.SporadicName.isSimpleGroup_group_M11`: the presented group is simple.
+* {forward}`TauCeti.SporadicName.finite_group_M11`: the presented group of $`M_{11}` is finite.
+* {forward}`TauCeti.SporadicName.natCard_group_M11_le`: it has at most $`7920` elements.
+* {forward}`TauCeti.Sporadic.M11.presentationEquiv`: recognition by the canonical presentation map.
+* {forward}`TauCeti.SporadicName.natCard_group_M11`: the presented group has $`7920` elements.
+* {forward}`TauCeti.SporadicName.isSimpleGroup_group_M11`: the presented group is simple.
 
 ## References
 
 * C. M. Campbell, G. Havas, C. Ramsay and E. F. Robertson, *Nice efficient presentations for all
-  small simple groups and their covers*, LMS J. Comput. Math. **7** (2004), 266–283, Section 5.8.
-* G. Havas, *Coset enumeration strategies*, Proc. ISSAC '91, 191–199.
+  small simple groups and their covers*, LMS J. Comput. Math. *7* (2004), 266–283, Section 5.8.
+* G. Havas, _Coset enumeration strategies_, Proc. ISSAC '91, 191–199.
 -/
 
 public section
@@ -56,8 +61,8 @@ namespace TauCeti.SporadicName
 
 open CosetEnumeration
 
-/-- The parent codes of the certificate: the entry `c` for the point `p + 1` defines it as
-`g_t * w_j` with `t = c % 4` and `j = c / 4`. -/
+/-- The parent codes of the certificate: the entry $`c` for the point $`p + 1` defines it as
+$`g_t \cdot w_j` with {forward_lean}`t = c % 4` and $`j = c / 4`. -/
 private def parentCodes : List ℕ :=
   [0, 1, 4, 12, 6, 7, 9, 11, 14, 15, 16, 18, 20, 21, 22, 24, 25, 27, 29, 75, 30, 31, 32, 33, 41,
     35, 36, 37, 38, 40, 123, 43, 44, 46, 136, 47, 48, 49, 52, 54, 55, 57, 58, 59, 98, 60, 61, 62,
@@ -146,7 +151,7 @@ private def parentCodes : List ℕ :=
     2773, 2771, 3736, 3904, 2624, 2039]
 
 /-- The step codes of the certificate, in the encoding of
-`TauCeti.CosetEnumeration.State.step`. -/
+{name}`TauCeti.CosetEnumeration.State.step`. -/
 private def stepCodes : List ℕ :=
   [1, 0, 0, 0, 0, 82, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 382, 0, 0, 0, 0, 0, 488, 0,
     0, 0, 0, 0, 0, 598, 0, 0, 0, 0, 682, 0, 0, 0, 0, 0, 0, 797, 0, 0, 0, 0, 869, 0, 0, 0, 0, 939,
@@ -249,8 +254,8 @@ private def stepCodes : List ℕ :=
     27478, 27480, 27489, 0, 27495, 27496, 27505, 0, 27523, 27525, 27524, 0, 27534, 27543, 0, 27554,
     27556, 27565, 0, 27573, 27575, 0, 27593, 27594, 27603, 0, 27609, 27614]
 
-/-- The replay of the certificate closes with `720` points and the exponent `11` for the subgroup
-generator `b`, whose signed letter is `2`. -/
+/-- The replay of the certificate closes with $`720` points and the exponent $`11` for the subgroup
+generator $`b`, whose signed letter is $`2`. -/
 private theorem run_M11 :
     run M11.presentation.generatorCount
       (M11.presentation.relatorLetters.map (List.map signedLetter)) [2] parentCodes stepCodes =
@@ -259,11 +264,11 @@ private theorem run_M11 :
     Sporadic.m11Presentation_relatorLetters]
   decide +kernel
 
-/-- **The presented group of `M₁₁` is finite.** -/
+/-- *The presented group of $`M_{11}` is finite.* -/
 instance finite_group_M11 : Finite M11.Group :=
   GroupPresentation.finite_of_run _ run_M11 (by decide)
 
-/-- **The presented group of `M₁₁` has at most `7920` elements.** -/
+/-- *The presented group of $`M_{11}` has at most $`7920` elements.* -/
 theorem natCard_group_M11_le : Nat.card M11.Group ≤ 7920 :=
   GroupPresentation.natCard_le_of_run _ run_M11 (by decide)
 
@@ -271,8 +276,8 @@ end TauCeti.SporadicName
 
 namespace TauCeti.Sporadic.M11
 
-/-- The transcribed presentation of `M₁₁` is isomorphic to the canonical permutation model,
-via the homomorphism sending its generators to `presentationImage`. -/
+/-- The transcribed presentation of $`M_{11}` is isomorphic to the canonical permutation model,
+via the homomorphism sending its generators to {name}`presentationImage`. -/
 noncomputable def presentationEquiv : SporadicName.M11.Group ≃* Sporadic.M11 :=
   presentationHom.mulEquivOfRangeEq range_presentationHom
     (by simpa only [card_M11] using SporadicName.natCard_group_M11_le)
@@ -288,11 +293,11 @@ end TauCeti.Sporadic.M11
 
 namespace TauCeti.SporadicName
 
-/-- The group defined by the transcribed presentation of `M₁₁` has exactly `7920` elements. -/
+/-- The group defined by the transcribed presentation of $`M_{11}` has exactly $`7920` elements. -/
 theorem natCard_group_M11 : Nat.card M11.Group = 7920 :=
   (Nat.card_congr Sporadic.M11.presentationEquiv.toEquiv).trans Sporadic.card_M11
 
-/-- **The presented group of `M₁₁` is simple.** -/
+/-- *The presented group of $`M_{11}` is simple.* -/
 instance isSimpleGroup_group_M11 : IsSimpleGroup M11.Group :=
   Sporadic.M11.presentationEquiv.isSimpleGroup
 

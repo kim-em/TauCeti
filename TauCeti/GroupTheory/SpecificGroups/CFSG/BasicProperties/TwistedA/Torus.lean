@@ -8,24 +8,28 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.TwistedA.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.RankOne.Basic
 
+set_option doc.verso true
+
 /-!
-# A torus and fixed Weyl representative in the Steinberg fixed points of `²A₂(q)`
+# A torus and fixed Weyl representative in the Steinberg fixed points of $`{}^2A_2(q)`
 
-The finite special unitary model `TauCeti.UnitaryRankOne.Group` with signed reversal Gram
+The finite special unitary model {name}`TauCeti.UnitaryRankOne.Group` with signed reversal Gram
 matrix is identified with the actual Steinberg fixed points by
-`TauCeti.TypeALieIndex.specialIsometryEquivFixedPoints`. Transport the injective diagonal-torus
-parametrization by `𝔽_{q²}ˣ` and the signed reversal Weyl representative along this identification.
-Writing `σ` for the `q`-power Frobenius involution of `𝔽_{q²}`, the representative has square one,
-normalizes the torus by `t ↦ σ(t)⁻¹`, and lies outside it, including in characteristic two.
+{name}`TauCeti.TypeALieIndex.specialIsometryEquivFixedPoints`. Transport the injective
+diagonal-torus parametrization by $`\mathbb{F}_{q^2}^x` and the signed reversal Weyl representative
+along this identification. Writing $`\sigma` for the $`q`-power Frobenius involution of
+$`\mathbb{F}_{q^2}`, the representative has square one, normalizes the torus by
+$`t \mapsto \sigma(t)^{-1}`, and lies outside it, including in characteristic two.
 
-The coefficient formula records the actual matrix over the algebraic closure, not merely
-an abstract isomorphic copy. The API is in `TauCeti.TypeALieIndex.RankTwo` to distinguish it
-from the general-rank comparison. No generation, Bruhat decomposition or simplicity is asserted.
+The coefficient formula records the actual matrix over the algebraic closure, not merely an abstract
+isomorphic copy. The API is in the namespace of
+{forward}`TauCeti.TypeALieIndex.RankTwo.unitaryTorusHom` to distinguish it from the general-rank
+comparison. No generation, Bruhat decomposition or simplicity is asserted.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), Chapter 13.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), Chapter 13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
 -/
 
 public section
@@ -46,7 +50,7 @@ local notation "σ" => iterateFrobenius K (ValidLieTypeIndex.characteristic (Sub
 local notation "hσ" => @ValidLieTypeIndex.involutive_iterateFrobenius_galoisField
   (Subtype.val d)
 
-/-- The diagonal torus parametrization in the exact Steinberg fixed points of `²A₂(q)`. -/
+/-- The diagonal torus parametrization in the exact Steinberg fixed points of $`{}^2A_2(q)`. -/
 def unitaryTorusHom : Kˣ →* (d).FixedPoints :=
   (specialIsometryEquivFixedPoints 2 q hv).toMonoidHom.comp
     (UnitaryRankOne.torusHom K σ hσ)

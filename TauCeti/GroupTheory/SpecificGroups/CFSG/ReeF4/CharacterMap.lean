@@ -8,22 +8,25 @@ module
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeF4.Basic
 
+set_option doc.verso true
+
 /-!
 # Character pullback of the represented Ree F₄ Steinberg map
 
 The weight torus of the prime-field short-root carrier is reindexed by the validated index's
 Bourbaki nodes. On this torus the represented half-Frobenius has the character map of the native
 special root-datum isogeny. Its recorded odd power has exactly the weight map of
-`SuzukiReeIndex.datumSteinberg`, with no new permutation or exponent table.
+{name (full := TauCeti.SuzukiReeIndex.datumSteinberg)}`SuzukiReeIndex.datumSteinberg`, with no new
+permutation or exponent table.
 
-This compares the independently defined carrier and lattice maps; it does not identify the
-carrier with a canonical simply connected group scheme. The carrier calculation is supplied by
-`F4ShortRoot.PrimeField.isCharacterMap_specialIsogeny_pow`.
+This compares the independently defined carrier and lattice maps; it does not identify the carrier
+with a canonical simply connected group scheme. The carrier calculation is supplied by
+{name (full := TauCeti.F4ShortRoot.PrimeField.isCharacterMap_specialIsogeny_pow)}`F4ShortRoot.PrimeField.isCharacterMap_specialIsogeny_pow`.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 28.
-* A.-C. Radu, *On the cohomology of the Ree groups and kernels of exceptional isogenies*,
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 28.
+* A.-C. Radu, _On the cohomology of the Ree groups and kernels of exceptional isogenies_,
   arXiv:2108.06291v2, §2.2, for the odd-power convention.
 -/
 

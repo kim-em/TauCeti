@@ -19,6 +19,9 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeF4.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Tits.CharacterMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Character pullback of the represented Lie-type Steinberg maps
@@ -29,22 +32,26 @@ endomorphism has character pullback equal to the weight map of the independently
 root-datum Steinberg isogeny. This supplies a uniform model-side torus equation for comparisons
 with other pinned realizations.
 
-`ValidLieTypeIndex.weightTorus` selects the existing family torus, not a torus defined by
-transport from a canonical carrier. In the Suzuki branch it uses `SpStd.b2WeightTorusPoints`,
+{forward (full := TauCeti.ValidLieTypeIndex.weightTorus)}`ValidLieTypeIndex.weightTorus` selects the
+existing family torus, not a torus defined by transport from a canonical carrier. In the Suzuki
+branch it uses {name (full := TauCeti.SpStd.b2WeightTorusPoints)}`SpStd.b2WeightTorusPoints`,
 including the B₂-to-C₂ node swap. The graph-twisted branches retain inverse diagram action on
-characters, and the exceptional branches retain the native odd-power exponents. No assertion
-about canonical-carrier comparisons, point generation, finiteness or simplicity is made here.
+characters, and the exceptional branches retain the native odd-power exponents. No assertion about
+canonical-carrier comparisons, point generation, finiteness or simplicity is made here.
 
-The dispatch follows `ValidLieTypeIndex.AmbientGroup` and `ValidLieTypeIndex.steinberg`.
-The proofs consume the family character-map comparisons in the imported `CharacterMap`
-modules; in the untwisted Geck branches they use `steinberg_geckWeightTorus`.
+The dispatch follows
+{name (full := TauCeti.ValidLieTypeIndex.AmbientGroup)}`ValidLieTypeIndex.AmbientGroup` and
+{name (full := TauCeti.ValidLieTypeIndex.steinberg)}`ValidLieTypeIndex.steinberg`. The proofs
+consume the family character-map comparisons in the imported CharacterMap modules; in the untwisted
+Geck branches they use
+{name (full := TauCeti.UnimodularExceptionalIndex.steinberg_geckWeightTorus)}`steinberg_geckWeightTorus`.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Mem. Amer. Math. Soc. **80**
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Mem. Amer. Math. Soc. *80*
   (1968), §11.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* A.-C. Radu, *On the cohomology of the Ree groups and kernels of exceptional isogenies*,
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* A.-C. Radu, _On the cohomology of the Ree groups and kernels of exceptional isogenies_,
   arXiv:2108.06291v2, §2.2, for the exceptional odd-power construction.
 -/
 

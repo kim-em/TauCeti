@@ -9,61 +9,69 @@ public import TauCeti.GroupTheory.SpecificGroups.Sporadic.Mathieu.Twelve.Simple
 import TauCeti.Algebra.Group.Subgroup.Finite
 import TauCeti.GroupTheory.Coset.SubgroupEnumeration
 import TauCeti.GroupTheory.Presentation.PowerConjugate.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Recognition and simplicity of the presented group of `M₁₂`
+# Recognition and simplicity of the presented group of $`M_{12}`
 
-The classification list carries the Mathieu group `M₁₂` as the group `SporadicName.M12.Group`
-defined by the transcribed presentation
+The classification list carries the Mathieu group $`M_{12}` as the group
+{forward_lean (ns := TauCeti.Sporadic.M12)}`SporadicName.M12.Group` defined by the transcribed
+presentation
 
-```text
+```
 ⟨a, b | (b⁻¹ a)³,  a⁵ b⁶,  a b² a b⁻¹ a² b a² b²⟩
 ```
 
-of Campbell, Havas, Ramsay and Robertson (`TauCeti.Sporadic.m12Presentation`). A finite list of
-relators does not by itself make a group finite. This file proves that this one is, of order at
-most `95040 = |M₁₂|`, using unlabeled coset enumeration (`TauCeti.SubgroupEnumeration`) and
-power-conjugate order bounds (`TauCeti.card_closure_le_of_power_conjugate`).
+of Campbell, Havas, Ramsay and Robertson ({name}`TauCeti.Sporadic.m12Presentation`). A finite list
+of relators does not by itself make a group finite. This file proves that this one is, of order at
+most $`95040 = |M_{12}|`, using unlabeled coset enumeration
+({module}`TauCeti.GroupTheory.Coset.SubgroupEnumeration`) and power-conjugate order bounds
+({name}`TauCeti.card_closure_le_of_power_conjugate`).
 
-Let `h = a b a` and `k = b² a b⁻²`, which generate a subgroup `H = ⟨k, h⟩` of order at most `55`
-and index at most `1728`. The proof replays four compact certificates in the kernel:
+Let $`h = a b a` and $`k = b^2 a b^{-2}`, which generate a subgroup $`H = \langle k, h\rangle` of
+order at most $`55` and index at most $`1728`. The proof replays four compact certificates in the
+kernel:
 
-1. From the three defining relators alone (`413` points, `535` steps), `a⁵ = 1`, and hence
-   `b⁶ = 1` from `a⁵ b⁶ = 1`.
-2. Adjoining `a⁵` and `b⁶` (`234` points, `312` steps), `(a b)⁶ = 1` and `(a² b)¹¹ = 1`. Since
-   `k` is conjugate to `a` (`k = b² a b⁻²`), `a⁵ = 1` gives `k⁵ = 1`, while `(a² b)¹¹ = 1` gives
-   `h¹¹ = 1` by conjugation (`h = a⁻¹ (a² b) a`); `(a b)⁶` is used as an extra relator for
-   stage 3.
-3. Adjoining `(a b)⁶` and `(a² b)¹¹` (`93` points, `118` steps), `k h k⁻¹ h² = 1`, i.e.,
-   `k h k⁻¹ = h⁻² ∈ ⟨h⟩`. Power-conjugate normal forms then show that `H` is finite with
-   `Nat.card H ≤ 55`.
-4. Over the three defining relators and subgroup words `[h, k]`, unlabeled coset enumeration
-   (`1774` points, `3505` steps) closes with `1728` surviving points, proving `H.FiniteIndex`
-   and `H.index ≤ 1728`.
+1. From the three defining relators alone ($`413` points, $`535` steps), $`a^5 = 1`, and hence
+   $`b^6 = 1` from $`a^5 b^6 = 1`.
+2. Adjoining $`a^5` and $`b^6` ($`234` points, $`312` steps), $`(a b)^6 = 1` and
+   $`(a^2 b)^{11} = 1`. Since $`k` is conjugate to $`a` ($`k = b^2 a b^{-2}`), $`a^5 = 1` gives
+   $`k^5 = 1`, while $`(a^2 b)^{11} = 1` gives $`h^{11} = 1` by conjugation
+   ($`h = a^{-1} (a^2 b) a`); $`(a b)^6` is used as an extra relator for stage 3.
+3. Adjoining $`(a b)^6` and $`(a^2 b)^{11}` ($`93` points, $`118` steps), $`k h k^{-1} h^2 = 1`,
+   i.e., $`k h k^{-1} = h^{-2} \in \langle h\rangle`. Power-conjugate normal forms then show that
+   $`H` is finite with {forward_lean}`Nat.card H ≤ 55`.
+4. Over the three defining relators and subgroup words $`[h, k]`, unlabeled coset enumeration
+   ($`1774` points, $`3505` steps) closes with $`1728` surviving points, proving
+   {name}`Subgroup.FiniteIndex` for $`H` and {name}`Subgroup.index` of $`H` at most $`1728`.
 
-Hence `M12.Group` is finite of order at most `1728 * 55 = 95040`. Comparing with the canonical
-permutation model (`TauCeti.Sporadic.card_M12`) upgrades `TauCeti.Sporadic.M12.presentationHom`
-to an explicit multiplicative equivalence, establishing `Nat.card M12.Group = 95040` and
-transporting simplicity from `TauCeti.Sporadic.isSimpleGroup_M12`.
+Hence {forward_lean (ns := TauCeti.SporadicName)}`M12.Group` is finite of order at most
+$`1728 \cdot 55 = 95040`. Comparing with the canonical permutation model
+({name}`TauCeti.Sporadic.card_M12`) upgrades {name}`TauCeti.Sporadic.M12.presentationHom` to an
+explicit multiplicative equivalence, establishing
+{forward_lean (ns := TauCeti.SporadicName)}`Nat.card M12.Group = 95040` and transporting simplicity
+from {name}`TauCeti.Sporadic.isSimpleGroup_M12`.
 
 The certificates were produced outside Lean by a Felsch-style enumeration with backward-cone
 pruning; only their kernel replays are trusted.
 
 ## Main results
 
-* `TauCeti.SporadicName.finite_group_M12`: the presented group of `M₁₂` is finite.
-* `TauCeti.SporadicName.natCard_group_M12_le`: it has at most `95040` elements.
-* `TauCeti.Sporadic.M12.presentationEquiv`: recognition by the canonical presentation map.
-* `TauCeti.SporadicName.natCard_group_M12`: the presented group has `95040` elements.
-* `TauCeti.SporadicName.isSimpleGroup_group_M12`: the presented group is simple.
+* {forward}`TauCeti.SporadicName.finite_group_M12`: the presented group of $`M_{12}` is finite.
+* {forward}`TauCeti.SporadicName.natCard_group_M12_le`: it has at most $`95040` elements.
+* {forward}`TauCeti.Sporadic.M12.presentationEquiv`: recognition by the canonical presentation map.
+* {forward}`TauCeti.SporadicName.natCard_group_M12`: the presented group has $`95040` elements.
+* {forward}`TauCeti.SporadicName.isSimpleGroup_group_M12`: the presented group is simple.
 
 ## References
 
 * C. M. Campbell, G. Havas, C. Ramsay and E. F. Robertson, *Nice efficient presentations for all
-  small simple groups and their covers*, LMS J. Comput. Math. **7** (2004), 266–283, Section 5.17.
-* D. F. Holt, B. Eick and E. A. O'Brien, *Handbook of Computational Group Theory*, Chapman &
+  small simple groups and their covers*, LMS J. Comput. Math. *7* (2004), 266–283, Section 5.17.
+* D. F. Holt, B. Eick and E. A. O'Brien, _Handbook of Computational Group Theory_, Chapman &
   Hall/CRC (2005), Chapters 5 and 8.
-* G. Havas, *Coset enumeration strategies*, Proc. ISSAC '91, 191–199.
+* G. Havas, _Coset enumeration strategies_, Proc. ISSAC '91, 191–199.
 -/
 
 public section
@@ -85,7 +93,7 @@ private def wordH : List ℕ := [0, 2, 0]
 private def wordK : List ℕ := [2, 2, 0, 3, 3]
 private def wordConj : List ℕ := wordK ++ wordH ++ wordK.reverse.map invLetter ++ wordH ++ wordH
 
-/-! ### Stage 1: `a⁵ = 1` and `b⁶ = 1` -/
+/-! ### Stage 1: $`a^5 = 1` and $`b^6 = 1` -/
 
 private def stage1Parents : List ℕ :=
   [0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 16, 17, 19, 20, 23, 24, 25, 26, 28, 29, 31, 33, 34,
@@ -135,7 +143,7 @@ private def stage1Steps : List ℕ :=
     0, 11181, 0, 0, 0, 11469, 11472, 0, 0, 0, 0, 11404, 0, 11614, 0, 0, 0, 0, 0, 0, 11676, 11771,
     0, 0, 11476, 10010, 0, 11623, 11883, 11225, 0, 11512, 0, 11736, 0, 11651, 11516, 11509, 11073]
 
-/-! ### Stage 2: `(a b)⁶ = 1` and `(a² b)¹¹ = 1` -/
+/-! ### Stage 2: $`(a b)^6 = 1` and $`(a^2 b)^{11} = 1` -/
 
 private def stage2Parents : List ℕ :=
   [0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 12, 13, 14, 17, 19, 22, 23, 24, 25, 26, 28, 31, 34, 38, 40, 43,
@@ -166,7 +174,7 @@ private def stage2Steps : List ℕ :=
     8889, 0, 8321, 0, 8366, 8345, 0, 8502, 0, 9060, 8599, 0, 8646, 9104, 0, 0, 0, 0, 9221, 0, 9283,
     9295, 0, 9323, 9330]
 
-/-! ### Stage 3: `k h k⁻¹ h² = 1` -/
+/-! ### Stage 3: $`k h k^{-1} h^2 = 1` -/
 
 private def stage3Parents : List ℕ :=
   [0, 1, 2, 3, 4, 6, 7, 9, 10, 11, 13, 14, 19, 26, 28, 31, 36, 37, 38, 40, 41, 43, 47, 48, 49, 50,
@@ -182,7 +190,7 @@ private def stage3Steps : List ℕ :=
     0, 0, 0, 6236, 0, 0, 0, 6486, 0, 6560, 6588, 0, 5887, 0, 6746, 0, 0, 0, 7013, 0, 0, 0, 6903, 0,
     0, 0, 0, 0, 7141, 7415, 0, 7766, 0, 7833, 7863]
 
-/-! ### Stage 4: index bound `[M₁₂ : ⟨k, h⟩] ≤ 1728` -/
+/-! ### Stage 4: index bound $`[M_{12} : \langle k, h\rangle] \le 1728` -/
 
 private def stage4Parents₁ : List ℕ :=
   [0, 1, 2, 3, 4, 6, 7, 9, 10, 12, 13, 28, 14, 16, 59, 17, 19, 20, 22, 23, 80, 29, 50, 31, 33, 35,
@@ -533,7 +541,7 @@ private theorem run_stage4 :
   rw [generatorCount_m12, m12Rels_eq]
   decide +kernel
 
-/-! ### Upper bound on `M12.Group` -/
+/-! ### Upper bound on {lean}`M12.Group` -/
 
 private abbrev m12Of : Fin M12.presentation.generatorCount → M12.Group :=
   PresentedGroup.of
@@ -665,14 +673,14 @@ private theorem wordValue_subgens :
   · rw [wordValue_wordK]
     exact Subgroup.subset_closure ⟨0, rfl⟩
 
-/-- **The presented group of `M₁₂` is finite.** -/
+/-- *The presented group of $`M_{12}` is finite.* -/
 instance finite_group_M12 : Finite M12.Group :=
   haveI : Finite frobSubgroup := frobSubgroup_finite_and_card.1
   haveI : frobSubgroup.FiniteIndex :=
     M12.presentation.finiteIndex_of_subgroupEnumeration_run wordValue_subgens run_stage4
   (Subgroup.finite_iff_finite_and_finiteIndex frobSubgroup).mpr ⟨inferInstance, inferInstance⟩
 
-/-- **The presented group of `M₁₂` has at most `95040` elements.** -/
+/-- *The presented group of $`M_{12}` has at most $`95040` elements.* -/
 theorem natCard_group_M12_le : Nat.card M12.Group ≤ 95040 := by
   rw [← frobSubgroup.index_mul_card]
   exact (Nat.mul_le_mul
@@ -683,8 +691,8 @@ end TauCeti.SporadicName
 
 namespace TauCeti.Sporadic.M12
 
-/-- The transcribed presentation of `M₁₂` is isomorphic to the canonical permutation model,
-via the homomorphism sending its generators to `presentationImage`. -/
+/-- The transcribed presentation of $`M_{12}` is isomorphic to the canonical permutation model,
+via the homomorphism sending its generators to {name}`presentationImage`. -/
 noncomputable def presentationEquiv : SporadicName.M12.Group ≃* Sporadic.M12 :=
   presentationHom.mulEquivOfRangeEq range_presentationHom
     (by simpa only [card_M12] using SporadicName.natCard_group_M12_le)
@@ -700,11 +708,11 @@ end TauCeti.Sporadic.M12
 
 namespace TauCeti.SporadicName
 
-/-- The group defined by the transcribed presentation of `M₁₂` has exactly `95040` elements. -/
+/-- The group defined by the transcribed presentation of $`M_{12}` has exactly $`95040` elements. -/
 theorem natCard_group_M12 : Nat.card M12.Group = 95040 :=
   (Nat.card_congr Sporadic.M12.presentationEquiv.toEquiv).trans Sporadic.card_M12
 
-/-- **The presented group of `M₁₂` is simple.** -/
+/-- *The presented group of $`M_{12}` is simple.* -/
 instance isSimpleGroup_group_M12 : IsSimpleGroup M12.Group :=
   Sporadic.M12.presentationEquiv.isSimpleGroup
 

@@ -10,22 +10,26 @@ public import Mathlib.InformationTheory.Hamming
 public import TauCeti.Analysis.Normed.Group.ConjInvariant
 import TauCeti.Algebra.Group.Basic
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The moved-point norm on finite permutation groups
 
-`Equiv.Perm.movedNorm` packages the cardinality of a permutation's support as a `GroupNorm`.
-It is invariant under conjugation, and its associated distance is the Hamming distance between
-permutations. Counting rather than normalizing by the degree makes the norm meaningful even
-on an empty type; normalization cancels in same-degree coboundary expansion ratios.
+{forward}`Equiv.Perm.movedNorm` packages the cardinality of a permutation's support as a
+{name}`GroupNorm`. It is invariant under conjugation, and its associated distance is the Hamming
+distance between permutations. Counting rather than normalizing by the degree makes the norm
+meaningful even on an empty type; normalization cancels in same-degree coboundary expansion ratios.
 
 The construction uses Mathlib's support inequalities and conjugation formula. Nonidentity
-permutations move at least two points, with equality precisely for transpositions. On `{1, τ}`
-indicators of a transposition `τ`, triple products and `{1, τ}`-valued gauge conjugations evaluate
-`movedNorm` to `{0, 2}` according to `Xor` parity (`Equiv.Perm.movedNorm_mul_triple_ite_isSwap`,
-`Equiv.Perm.movedNorm_mul_triple_ite_inv_isSwap`, and
-`Equiv.Perm.movedNorm_inv_mul_ite_mul_of_eq_one_or`). These facts also supply the norm estimate for
-the parity retraction.
+permutations move at least two points, with equality precisely for transpositions. On $`\{1, \tau\}`
+indicators of a transposition $`\tau`, triple products and $`\{1, \tau\}`-valued gauge conjugations
+evaluate {forward_lean (ns := Equiv.Perm)}`movedNorm` to $`\{0, 2\}` according to {name}`Xor` parity
+({forward}`Equiv.Perm.movedNorm_mul_triple_ite_isSwap`,
+{forward}`Equiv.Perm.movedNorm_mul_triple_ite_inv_isSwap`, and
+{forward}`Equiv.Perm.movedNorm_inv_mul_ite_mul_of_eq_one_or`). These facts also supply the norm
+estimate for the parity retraction.
 -/
 
 public section
@@ -89,8 +93,8 @@ theorem two_le_movedNorm_of_sign_eq_neg_one {σ : Perm α} (hσ : sign σ = -1) 
   rintro rfl
   simp at hσ
 
-/-- Multiplying three `{1, τ}` indicators of a transposition `τ` gives moved-point norm `2` when an
-odd number of the three conditions hold, and `0` otherwise. -/
+/-- Multiplying three $`\{1, \tau\}` indicators of a transposition {lean}`τ` gives moved-point norm
+$`2` when an odd number of the three conditions hold, and $`0` otherwise. -/
 theorem movedNorm_mul_triple_ite_isSwap {τ : Perm α} (hτ : τ.IsSwap) (p q r : Prop) [Decidable p]
     [Decidable q] [Decidable r] :
     movedNorm α ((if p then τ else 1) * (if q then τ else 1) * (if r then τ else 1)) =
@@ -98,16 +102,18 @@ theorem movedNorm_mul_triple_ite_isSwap {τ : Perm α} (hτ : τ.IsSwap) (p q r 
   rw [TauCeti.ite_mul_ite_mul_ite_of_mul_self hτ.mul_self_eq_one]
   split_ifs <;> simp [hτ.movedNorm]
 
-/-- Variant of `Equiv.Perm.movedNorm_mul_triple_ite_isSwap` with the third indicator inverted,
-matching the `α u v * α v w * (α u w)⁻¹` triangle-holonomy convention. -/
+/-- Variant of {name}`Equiv.Perm.movedNorm_mul_triple_ite_isSwap` with the third indicator inverted,
+matching the $`\alpha(u, v) \cdot \alpha(v, w) \cdot \alpha(u, w)^{-1}` triangle-holonomy
+convention. -/
 theorem movedNorm_mul_triple_ite_inv_isSwap {τ : Perm α} (hτ : τ.IsSwap) (p q r : Prop)
     [Decidable p] [Decidable q] [Decidable r] :
     movedNorm α ((if p then τ else 1) * (if q then τ else 1) * (if r then τ else 1)⁻¹) =
       if Xor p (Xor q r) then 2 else 0 := by
   rw [TauCeti.ite_inv_of_mul_self hτ.mul_self_eq_one, movedNorm_mul_triple_ite_isSwap hτ]
 
-/-- For `{1, τ}`-valued endpoints `b₁` and `b₂`, gauge-conjugating a `{1, τ}` indicator gives
-moved-point norm `2` when `p` differs from `Xor (b₁ ≠ 1) (b₂ ≠ 1)`, and `0` otherwise. -/
+/-- For $`\{1, \tau\}`-valued endpoints {lean}`b₁` and {lean}`b₂`, gauge-conjugating a
+$`\{1, \tau\}` indicator gives moved-point norm $`2` when {lean}`p` differs from
+{lean}`Xor (b₁ ≠ 1) (b₂ ≠ 1)`, and $`0` otherwise. -/
 theorem movedNorm_inv_mul_ite_mul_of_eq_one_or {τ : Perm α} (hτ : τ.IsSwap) {b₁ b₂ : Perm α}
     (hb₁ : b₁ = 1 ∨ b₁ = τ) (hb₂ : b₂ = 1 ∨ b₂ = τ) (p : Prop) [Decidable p] :
     movedNorm α (b₁⁻¹ * (if p then τ else 1) * b₂) =

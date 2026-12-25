@@ -12,53 +12,63 @@ import TauCeti.GroupTheory.Perm.PermCongr
 import TauCeti.Order.Extension.Linear
 import TauCeti.Order.Monotone.FiberCard
 import TauCeti.Order.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix of a permutation between two families of level sets
 
-Let `f : X → ι` and `g : X → κ` be two labellings of a finite type. A permutation `w` of `X` has a
-matrix of natural numbers `TauCeti.levelMatrix f g w`, whose entry at `(i, j)` is the number of
-points `x` of the level set `f = i` that `w` sends into the level set `g = j`. Its row sums are the
-sizes of the level sets of `f` and its column sums are the sizes of the level sets of `g`.
+Let $`f : X \to \iota` and $`g : X \to \kappa` be two labellings of a finite type. A permutation
+$`w` of $`X` has a matrix of natural numbers {name}`TauCeti.levelMatrix` $`f`, $`g`, $`w`, whose
+entry at $`(i, j)` is the number of points $`x` of the level set $`f = i` that $`w` sends into the
+level set $`g = j`. Its row sums are the sizes of the level sets of $`f` and its column sums are the
+sizes of the level sets of $`g`.
 
-When `X` is linearly ordered and the labellings are monotone, so that their level sets are
+When $`X` is linearly ordered and the labellings are monotone, so that their level sets are
 consecutive blocks, every matrix of natural numbers with these row and column sums is the matrix of
-exactly one permutation `w` that is increasing on the level sets of `f` and whose inverse is
-increasing on the level sets of `g` (`TauCeti.levelMatrixEquiv`).
+exactly one permutation $`w` that is increasing on the level sets of $`f` and whose inverse is
+increasing on the level sets of $`g` ({forward}`TauCeti.levelMatrixEquiv`).
 
-To recover `w` from its matrix `A` when the labels are linearly ordered, list the pairs `(i, j)`,
-each `A i j` times, in lexicographic order. The second coordinates form a word `c`, and `w` is its
-standardization `Tuple.standardize c`, once `X` is identified with `Fin n`. For partially ordered
-labels, `c` is standardized after an injective monotone map of the column labels into a linear
-order, for instance a linear extension (`TauCeti.coe_levelMatrixEquiv_symm_apply`). This is the
-classical passage from a matrix of natural numbers to a permutation, described in §7.11 of Stanley's
-*Enumerative Combinatorics*, Volume 2.
+To recover $`w` from its matrix $`A` when the labels are linearly ordered, list the pairs $`(i, j)`,
+each $`A(i, j)` times, in lexicographic order. The second coordinates form a word $`c`, and $`w` is
+its standardization {name}`Tuple.standardize` of $`c`, once $`X` is identified with
+{forward_lean}`Fin n`. For partially ordered labels, $`c` is standardized after an injective
+monotone map of the column labels into a linear order, for instance a linear extension
+({forward}`TauCeti.coe_levelMatrixEquiv_symm_apply`). This is the classical passage from a matrix of
+natural numbers to a permutation, described in §7.11 of Stanley's _Enumerative Combinatorics_,
+Volume 2.
 
 ## Main definitions
 
-* `TauCeti.levelMatrix f g w`: the matrix with entries `#{x | f x = i ∧ g (w x) = j}`.
-* `TauCeti.levelMatrixEquiv`: the permutations increasing on the level sets of `f` with inverse
-  increasing on the level sets of `g` are the matrices of natural numbers with row sums the sizes
-  of the level sets of `f` and column sums the sizes of the level sets of `g`.
+* {name}`TauCeti.levelMatrix` $`f`, $`g`, $`w`: the matrix with entries
+  $`\#\{x \mid f(x) = i \land g(w(x)) = j\}`.
+* {forward}`TauCeti.levelMatrixEquiv`: the permutations increasing on the level sets of $`f` with
+  inverse increasing on the level sets of $`g` are the matrices of natural numbers with row sums the
+  sizes of the level sets of $`f` and column sums the sizes of the level sets of $`g`.
 
 ## Main results
 
-* `TauCeti.sum_levelMatrix_right`, `TauCeti.sum_levelMatrix_left`: the row and column sums.
-* `TauCeti.levelMatrix_inv`: the transpose of `levelMatrix f g w` is `levelMatrix g f w⁻¹`, the
-  matrix of `w⁻¹` with the two labellings exchanged.
-* `TauCeti.levelMatrix_permCongr`: relabelling the points.
-* `TauCeti.eq_of_levelMatrix_eq`: such a permutation is determined by its matrix, for label types
-  that need not be finite.
-* `TauCeti.coe_levelMatrixEquiv_symm_apply`: the permutation with a given matrix is the
-  standardization of the second coordinates of a monotone listing of the pairs `(i, j)` with
-  multiplicities `A i j`, after an injective monotone map of the column labels into a linear order.
-* `TauCeti.natCard_perm_and_inv_strictMonoOn_levels_eq_card`: the number of these permutations.
+* {forward}`TauCeti.sum_levelMatrix_right`, {forward}`TauCeti.sum_levelMatrix_left`: the row and
+  column sums.
+* {forward}`TauCeti.levelMatrix_inv`: the transpose of $`\operatorname{levelMatrix}(f, g, w)` is
+  $`\operatorname{levelMatrix}(g, f, w^{-1})`, the matrix of $`w^{-1}` with the two labellings
+  exchanged.
+* {forward}`TauCeti.levelMatrix_permCongr`: relabelling the points.
+* {forward}`TauCeti.eq_of_levelMatrix_eq`: such a permutation is determined by its matrix, for label
+  types that need not be finite.
+* {forward}`TauCeti.coe_levelMatrixEquiv_symm_apply`: the permutation with a given matrix is the
+  standardization of the second coordinates of a monotone listing of the pairs $`(i, j)` with
+  multiplicities $`A(i, j)`, after an injective monotone map of the column labels into a linear
+  order.
+* {forward}`TauCeti.natCard_perm_and_inv_strictMonoOn_levels_eq_card`: the number of these
+  permutations.
 
 ## References
 
-* R. P. Stanley, *Enumerative Combinatorics*, Volume 2, §7.11: the permutation attached to a matrix
+* R. P. Stanley, _Enumerative Combinatorics_, Volume 2, §7.11: the permutation attached to a matrix
   of natural numbers by standardizing its two-line array.
-* R. P. Stanley, *Generalized riffle shuffles and quasisymmetric functions*, Annals of
+* R. P. Stanley, _Generalized riffle shuffles and quasisymmetric functions_, Annals of
   Combinatorics 5 (2001), 479–491: the standardization of a word.
 -/
 
@@ -72,8 +82,9 @@ section Matrix
 
 variable {X ι κ : Type*} [Fintype X] [DecidableEq ι] [DecidableEq κ]
 
-/-- The **matrix of a permutation** `w` between the level sets of `f` and those of `g`: the entry
-at `(i, j)` is the number of points `x` with `f x = i` and `g (w x) = j`. -/
+/-- The *matrix of a permutation* {lean}`w` between the level sets of {lean}`f` and those of
+{lean}`g`: the entry at $`(i, j)` is the number of points $`x` with $`f(x) = i` and $`g(w(x)) = j`.
+-/
 def levelMatrix (f : X → ι) (g : X → κ) (w : Equiv.Perm X) : Matrix ι κ ℕ :=
   .of fun i j => #{x | f x = i ∧ g (w x) = j}
 
@@ -81,8 +92,8 @@ theorem levelMatrix_apply (f : X → ι) (g : X → κ) (w : Equiv.Perm X) (i : 
     levelMatrix f g w i j = #{x | f x = i ∧ g (w x) = j} :=
   (rfl)
 
-/-- **Inverting the permutation exchanges the two labellings and transposes the matrix**: the
-transpose of `levelMatrix f g w` is `levelMatrix g f w⁻¹`. -/
+/-- *Inverting the permutation exchanges the two labellings and transposes the matrix*: the
+transpose of {lean}`levelMatrix f g w` is {lean}`levelMatrix g f w⁻¹`. -/
 @[simp]
 theorem levelMatrix_inv (f : X → ι) (g : X → κ) (w : Equiv.Perm X) :
     levelMatrix g f w⁻¹ = (levelMatrix f g w).transpose := by
@@ -90,20 +101,21 @@ theorem levelMatrix_inv (f : X → ι) (g : X → κ) (w : Equiv.Perm X) :
   rw [Matrix.transpose_apply, levelMatrix_apply, levelMatrix_apply]
   exact card_equiv w⁻¹ fun y => by simp [and_comm]
 
-/-- **The row sums of the matrix of a permutation** are the sizes of the level sets of `f`. -/
+/-- *The row sums of the matrix of a permutation* are the sizes of the level sets of {lean}`f`. -/
 @[simp]
 theorem sum_levelMatrix_right [Fintype κ] (f : X → ι) (g : X → κ) (w : Equiv.Perm X) (i : ι) :
     ∑ j, levelMatrix f g w i j = #{x | f x = i} := by
   simp only [levelMatrix_apply, ← filter_filter]
   exact (card_eq_sum_card_fiberwise fun x _ => mem_coe.2 (mem_univ (g (w x)))).symm
 
-/-- **The column sums of the matrix of a permutation** are the sizes of the level sets of `g`. -/
+/-- *The column sums of the matrix of a permutation* are the sizes of the level sets of {lean}`g`.
+-/
 @[simp]
 theorem sum_levelMatrix_left [Fintype ι] (f : X → ι) (g : X → κ) (w : Equiv.Perm X) (j : κ) :
     ∑ i, levelMatrix f g w i j = #{x | g x = j} := by
   simpa only [levelMatrix_inv, Matrix.transpose_apply] using sum_levelMatrix_right g f w⁻¹ j
 
-/-- Relabelling the points by `e : Y ≃ X` does not change the matrix of a permutation. -/
+/-- Relabelling the points by $`e : Y \simeq X` does not change the matrix of a permutation. -/
 theorem levelMatrix_permCongr {Y : Type*} [Fintype Y] (e : Y ≃ X) (f : X → ι) (g : X → κ)
     (w : Equiv.Perm Y) : levelMatrix f g (e.permCongr w) = levelMatrix (f ∘ e) (g ∘ e) w := by
   ext i j
@@ -123,9 +135,9 @@ section Unique
 variable [Fintype X] [PartialOrder ι] [DecidableEq ι] [PartialOrder κ] [DecidableEq κ]
   {f : X → ι} {g : X → κ}
 
-/-- If `w` is increasing on the level sets of a monotone `f`, then the word of the pairs
-`(f x, g (w x))`, for a monotone `g`, is the only monotone word in the lexicographic order in which
-each pair `(i, j)` occurs as often as the matrix of `w` says. -/
+/-- If {lean}`w` is increasing on the level sets of a monotone {lean}`f`, then the word of the pairs
+$`(f(x), g(w(x)))`, for a monotone {lean}`g`, is the only monotone word in the lexicographic order
+in which each pair $`(i, j)` occurs as often as the matrix of {lean}`w` says. -/
 private theorem eq_toLex_mk_of_card_eq_levelMatrix (hf : Monotone f) (hg : Monotone g)
     {w : Equiv.Perm X} (hw : ∀ ⦃a b⦄, a < b → f a = f b → w a < w b) {p : X → ι ×ₗ κ}
     (hp : Monotone p) (hcard : ∀ i j, #{x | p x = toLex (i, j)} = levelMatrix f g w i j) :
@@ -135,9 +147,9 @@ private theorem eq_toLex_mk_of_card_eq_levelMatrix (hf : Monotone f) (hg : Monot
   obtain ⟨⟨i, j⟩, rfl⟩ := toLex.surjective q
   simp only [hcard, levelMatrix_apply, toLex_inj, Prod.mk.injEq]
 
-/-- **A permutation is determined by its matrix** if it is increasing on the level sets of a
-monotone `f` and its inverse is increasing on the level sets of a monotone `g`. The label types need
-not be finite; when they are, `TauCeti.levelMatrixEquiv` says which matrices occur. -/
+/-- *A permutation is determined by its matrix* if it is increasing on the level sets of a monotone
+{lean}`f` and its inverse is increasing on the level sets of a monotone {lean}`g`. The label types
+need not be finite; when they are, {forward}`TauCeti.levelMatrixEquiv` says which matrices occur. -/
 theorem eq_of_levelMatrix_eq (hf : Monotone f) (hg : Monotone g) {w w' : Equiv.Perm X}
     (hw : ∀ ⦃a b⦄, a < b → f a = f b → w a < w b)
     (hwi : ∀ ⦃a b⦄, a < b → g a = g b → w⁻¹ a < w⁻¹ b)
@@ -153,10 +165,11 @@ theorem eq_of_levelMatrix_eq (hf : Monotone f) (hg : Monotone g) {w w' : Equiv.P
 
 end Unique
 
-/-- Every matrix of natural numbers whose row sums are the sizes of the level sets of a monotone `f`
-and whose column sums are the sizes of the level sets of a monotone `g` is the matrix of a
-permutation that is increasing on the level sets of `f` and whose inverse is increasing on the level
-sets of `g`: the case of words of length `n` with linearly ordered letters. -/
+/-- Every matrix of natural numbers whose row sums are the sizes of the level sets of a monotone
+{lean}`f` and whose column sums are the sizes of the level sets of a monotone {lean}`g` is the
+matrix of a permutation that is increasing on the level sets of {lean}`f` and whose inverse is
+increasing on the level sets of {lean}`g`: the case of words of length {lean}`n` with linearly
+ordered letters. -/
 private theorem exists_levelMatrix_eq_of_fin {n : ℕ} [Fintype ι] [LinearOrder ι] [Fintype κ]
     [LinearOrder κ] {f : Fin n → ι} {g : Fin n → κ} (hf : Monotone f) (hg : Monotone g)
     {A : Matrix ι κ ℕ} (hA : A.HasMarginals (fun i => #{x | f x = i}) fun j => #{x | g x = j}) :
@@ -200,10 +213,10 @@ private theorem exists_levelMatrix_eq_of_fin {n : ℕ} [Fintype ι] [LinearOrder
 variable [Fintype X] [Fintype ι] [PartialOrder ι] [DecidableEq ι] [Fintype κ] [PartialOrder κ]
   [DecidableEq κ] {f : X → ι} {g : X → κ}
 
-/-- Every matrix of natural numbers whose row sums are the sizes of the level sets of a monotone `f`
-and whose column sums are the sizes of the level sets of a monotone `g` is the matrix of a
-permutation that is increasing on the level sets of `f` and whose inverse is increasing on the level
-sets of `g`. -/
+/-- Every matrix of natural numbers whose row sums are the sizes of the level sets of a monotone
+{lean}`f` and whose column sums are the sizes of the level sets of a monotone {lean}`g` is the
+matrix of a permutation that is increasing on the level sets of {lean}`f` and whose inverse is
+increasing on the level sets of {lean}`g`. -/
 private theorem exists_levelMatrix_eq (hf : Monotone f) (hg : Monotone g) {A : Matrix ι κ ℕ}
     (hA : A.HasMarginals (fun i => #{x | f x = i}) fun j => #{x | g x = j}) :
     ∃ w : Equiv.Perm X, (∀ ⦃a b⦄, a < b → f a = f b → w a < w b) ∧
@@ -230,14 +243,14 @@ private theorem exists_levelMatrix_eq (hf : Monotone f) (hg : Monotone g) {A : M
   ext i j
   simpa [levelMatrix_apply] using congrFun₂ hwA (a i) (b j)
 
-/-- **Permutations increasing on blocks are matrices of natural numbers.** For monotone labellings
-`f` and `g` of a finite linear order `X`, sending `w` to its matrix `TauCeti.levelMatrix f g w` is a
-bijection from the permutations that are increasing on the level sets of `f`, with inverse
-increasing on the level sets of `g`, onto the matrices of natural numbers whose row sums are the
-sizes of the level sets of `f` and whose column sums are the sizes of the level sets of `g`. The
-inverse standardizes the word of second coordinates of a monotone listing of the pairs of labels,
-after an injective monotone map of the column labels into a linear order
-(`TauCeti.coe_levelMatrixEquiv_symm_apply`). -/
+/-- *Permutations increasing on blocks are matrices of natural numbers.* For monotone labellings
+{lean}`f` and {lean}`g` of a finite linear order {lean}`X`, sending $`w` to its matrix
+{name}`TauCeti.levelMatrix` $`f`, $`g`, $`w` is a bijection from the permutations that are
+increasing on the level sets of {lean}`f`, with inverse increasing on the level sets of {lean}`g`,
+onto the matrices of natural numbers whose row sums are the sizes of the level sets of {lean}`f` and
+whose column sums are the sizes of the level sets of {lean}`g`. The inverse standardizes the word of
+second coordinates of a monotone listing of the pairs of labels, after an injective monotone map of
+the column labels into a linear order ({forward}`TauCeti.coe_levelMatrixEquiv_symm_apply`). -/
 noncomputable def levelMatrixEquiv (hf : Monotone f) (hg : Monotone g) :
     {w : Equiv.Perm X // (∀ ⦃a b⦄, a < b → f a = f b → w a < w b) ∧
         ∀ ⦃a b⦄, a < b → g a = g b → w⁻¹ a < w⁻¹ b} ≃
@@ -257,21 +270,21 @@ theorem coe_levelMatrixEquiv_apply (hf : Monotone f) (hg : Monotone g)
     (levelMatrixEquiv hf hg w : Matrix ι κ ℕ) = levelMatrix f g w :=
   (rfl)
 
-/-- The permutation corresponding to a matrix `A` has matrix `A`. -/
+/-- The permutation corresponding to a matrix {lean}`A` has matrix {lean}`A`. -/
 @[simp]
 theorem levelMatrix_levelMatrixEquiv_symm (hf : Monotone f) (hg : Monotone g)
     (A : {A : Matrix ι κ ℕ // A.HasMarginals (fun i => #{x | f x = i}) fun j => #{x | g x = j}}) :
     levelMatrix f g ((levelMatrixEquiv hf hg).symm A) = A := by
   rw [← coe_levelMatrixEquiv_apply hf hg, Equiv.apply_symm_apply]
 
-/-- **The permutation with a given matrix is the standardization of a word.** Let `p` be a monotone
-word, for the lexicographic order, in which each pair `(i, j)` occurs `A i j` times. There is
-exactly one: if `w` is the permutation with matrix `A`, it is the word of the pairs
-`(f x, g (w x))`. Identify `X` with `Fin n` by its increasing enumeration `e`, and let `b` be an
-injective monotone map of the column labels into a linear order. The permutation with matrix `A` is
-the standardization of the word of the images under `b` of the second coordinates of `p`. When the
-column labels are linearly ordered, `b` can be the identity; in general, it can be
-`toLinearExtension`. -/
+/-- *The permutation with a given matrix is the standardization of a word.* Let {lean}`p` be a
+monotone word, for the lexicographic order, in which each pair $`(i, j)` occurs $`A(i, j)` times.
+There is exactly one: if $`w` is the permutation with matrix {lean}`A`, it is the word of the pairs
+$`(f(x), g(w(x)))`. Identify {lean}`X` with {lean}`Fin n` by its increasing enumeration {lean}`e`,
+and let {lean}`b` be an injective monotone map of the column labels into a linear order. The
+permutation with matrix {lean}`A` is the standardization of the word of the images under {lean}`b`
+of the second coordinates of {lean}`p`. When the column labels are linearly ordered, {lean}`b` can
+be the identity; in general, it can be {name}`toLinearExtension`. -/
 theorem coe_levelMatrixEquiv_symm_apply (hf : Monotone f) (hg : Monotone g) {n : ℕ}
     (e : Fin n ≃o X) {L : Type*} [LinearOrder L] {b : κ → L} (hb : Monotone b)
     (hbi : Function.Injective b)
@@ -293,11 +306,11 @@ theorem coe_levelMatrixEquiv_symm_apply (hf : Monotone f) (hg : Monotone g) {n :
   rw [Equiv.symm_apply_apply, hword, (Tuple.standardize_comp_eq_self_iff
     (hb.comp (hg.comp e.monotone))).2 fun _ _ hlt heq => hinv hlt (hbi heq)]
 
-/-- **The number of permutations increasing on blocks**: for monotone labellings `f` and `g` of a
-finite linear order `X`, the permutations that are increasing on the level sets of `f`, with inverse
-increasing on the level sets of `g`, are as many as the matrices of natural numbers whose `i`-th row
-sums to the size of the level set `f = i` and whose `j`-th column sums to the size of the level set
-`g = j`. -/
+/-- *The number of permutations increasing on blocks*: for monotone labellings {lean}`f` and
+{lean}`g` of a finite linear order {lean}`X`, the permutations that are increasing on the level sets
+of {lean}`f`, with inverse increasing on the level sets of {lean}`g`, are as many as the matrices of
+natural numbers whose $`i`-th row sums to the size of the level set $`f = i` and whose $`j`-th
+column sums to the size of the level set $`g = j`. -/
 theorem natCard_perm_and_inv_strictMonoOn_levels_eq_card (hf : Monotone f) (hg : Monotone g) :
     Nat.card {w : Equiv.Perm X // (∀ ⦃a b⦄, a < b → f a = f b → w a < w b) ∧
         ∀ ⦃a b⦄, a < b → g a = g b → w⁻¹ a < w⁻¹ b} =

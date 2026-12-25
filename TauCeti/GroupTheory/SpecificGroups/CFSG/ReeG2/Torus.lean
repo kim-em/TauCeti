@@ -7,22 +7,24 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Basic
 
+set_option doc.verso true
+
 /-!
 # The split torus in the Ree G₂ fixed-point group
 
-For `q = 3^(2m+1)`, the Steinberg map sends weight-torus parameters `(x,y)` to
-`(y^(3^m), x^(3^(m+1)))`. Its fixed points in the ambient weight torus are therefore
-exactly `(t, t^(3^(m+1)))` with `t` a nonzero element of the fixed field.
+For $`q = 3^{2m+1}`, the Steinberg map sends weight-torus parameters $`(x,y)` to
+$`(y^{3^m}, x^{3^{m+1}})`. Its fixed points in the ambient weight torus are therefore
+exactly $`(t, t^{3^{m+1}})` with $`t` a nonzero element of the fixed field.
 
 We embed the units of that field into the actual Steinberg fixed-point group. The embedding
-exhausts its intersection with the ambient weight torus, and its image has order `q - 1`.
+exhausts its intersection with the ambient weight torus, and its image has order $`q - 1`.
 This gives the torus factor for constructing the Borel subgroup and the rank-one Bruhat
 cells of the Ree group. No comparison with a different group realization is used.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), §12.4.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), §12.4.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
 -/
 
 public section
@@ -60,7 +62,7 @@ theorem halfFrobenius_weightTorus (s : Fin d.val.rank → d.val.Closureˣ) :
   simp only [Function.comp_apply, Equiv.apply_symm_apply]
 
 /-- The Ree Steinberg map exchanges the two weight-torus coordinates, with exponents
-`3^m` and `3^(m+1)` for the parameter `q = 3^(2m+1)`. -/
+$`3^m` and $`3^{m+1}` for the parameter $`q = 3^{2m+1}`. -/
 @[simp]
 theorem steinberg_weightTorus (s : Fin d.val.rank → d.val.Closureˣ) :
     d.steinberg (d.weightTorus s) = d.weightTorus
@@ -96,7 +98,7 @@ private theorem parameter_exponents :
   omega
 
 /-- An ambient weight-torus point is fixed precisely when its first parameter is
-`q`-rational and its second is the `3^(m+1)`-st power of the first. -/
+$`q`-rational and its second is the $`3^{m+1}`-st power of the first. -/
 theorem weightTorus_mem_fixedSubgroup_steinberg_iff (s : Fin d.val.rank → d.val.Closureˣ) :
     d.weightTorus s ∈ fixedSubgroup d.steinberg ↔
       s ((finCongr d.rank_eq_two).symm 0) ^ d.val.fieldOrder =
@@ -140,7 +142,7 @@ private theorem torusParameters_apply (t : d.val.fixedFieldˣ) :
   fin_cases j <;> rfl
 
 /-- The torus of the Ree fixed-point group, parametrized faithfully by the nonzero elements
-of its fixed field. Its ambient fundamental-weight coordinates are `(t, t^(3^(m+1)))`. -/
+of its fixed field. Its ambient fundamental-weight coordinates are $`(t, t^{3^{m+1}})`. -/
 def fixedTorus : d.val.fixedFieldˣ →* d.FixedPoints :=
   (d.weightTorus.comp d.torusParameters).codRestrict
     (fixedSubgroup d.steinberg) fun t ↦ by
@@ -160,9 +162,9 @@ theorem coe_fixedTorus (t : d.val.fixedFieldˣ) :
           (3 ^ (d.toSuzukiReeIndex.halfExponent + 1))] ∘ finCongr d.rank_eq_two) := by
   exact congrArg d.weightTorus (d.torusParameters_apply t)
 
-/-- **The matrix of a torus element of the Ree fixed-point group** is diagonal, with entries
-`t, t^(s-1), t^(2-s), 1, t^(s-2), t^(1-s), t⁻¹`, where `s = 3^(m+1)` for the parameter
-`q = 3^(2m+1)`. -/
+/-- *The matrix of a torus element of the Ree fixed-point group* is diagonal, with entries
+$`t, t^{s-1}, t^{2-s}, 1, t^{s-2}, t^{1-s}, t^{-1}`, where $`s = 3^{m+1}` for the parameter
+$`q = 3^{2m+1}`. -/
 theorem coe_fixedTorus_eq_diagonal (t : d.val.fixedFieldˣ) :
     (((d.fixedTorus t : d.AmbientGroup) : Matrix.GeneralLinearGroup (Fin 7) d.val.Closure) :
       Matrix (Fin 7) (Fin 7) d.val.Closure) =
@@ -219,7 +221,7 @@ theorem mem_range_fixedTorus_iff (g : d.FixedPoints) :
     · exact Units.ext rfl
     · exact Units.ext (congrArg Units.val hsecond).symm
 
-/-- The torus in the Ree fixed-point group has order `q - 1`. -/
+/-- The torus in the Ree fixed-point group has order $`q - 1`. -/
 theorem natCard_range_fixedTorus : Nat.card d.fixedTorus.range = d.val.fieldOrder - 1 := by
   rw [← Nat.card_congr (MonoidHom.ofInjective d.fixedTorus_injective).toEquiv,
     Nat.card_units, d.val.card_fixedField]

@@ -6,24 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.OrderOfElement.NegOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weights on marked fibers
 
-For a value `p`, the conjugate fiber of `w` is `{v | conj (w v) = p}`.
-If `-1 ≠ 1` and the image of `g` has odd order,
-`MonoidHom.map_pow_mul_ne_neg_one_of_odd_orderOf` excludes class `-1` from the
-`g`-orbit of a class-`1` label. If every label in `B` has class `-1` and each marked
-fiber and its conjugate fiber lie in such an orbit, `MonoidHom.notMem_of_induced_mem_marked`
-shows that both fibers avoid `B`. Under the same hypotheses, if the partner `g` is a unit and
-`w (g * v) = conj (w v)` for all labels `v`, `MonoidHom.sum_marked_weights_eq_sum_conjugate`
-uses `Finset.sum_equiv` to equate the weighted sums over the two families of fibers.
+For a value $`p`, the conjugate fiber of $`w` is $`\{v \mid \operatorname{conj}(w(v)) = p\}`. If
+$`-1 \ne 1` and the image of $`g` has odd order,
+{name}`MonoidHom.map_pow_mul_ne_neg_one_of_odd_orderOf` excludes class $`-1` from the $`g`-orbit of
+a class-$`1` label. If every label in $`B` has class $`-1` and each marked fiber and its conjugate
+fiber lie in such an orbit, {forward}`MonoidHom.notMem_of_induced_mem_marked` shows that both fibers
+avoid $`B`. Under the same hypotheses, if the partner $`g` is a unit and
+$`w(g \cdot v) = \operatorname{conj}(w(v))` for all labels $`v`,
+{forward}`MonoidHom.sum_marked_weights_eq_sum_conjugate` uses {name}`Finset.sum_equiv` to equate the
+weighted sums over the two families of fibers.
 
-The fiber statements follow `New.Data.IsMarked.notMem_bPlaces` and
-`New.Data.IsMarked.sum_placesInducing_eq_sum_placesInducingConj` in
-`grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean` of
-<https://github.com/lsernau/grh-lean> (commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0).
+The fiber statements follow the source's lemma on marked places avoiding the bad set and
+[New.Data.IsMarked.sum_placesInducing_eq_sum_placesInducingConj][MarkedPrimes-401] in
+[grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean][MarkedPrimes] of
+{url}`https://github.com/lsernau/grh-lean` (commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0).
+
+[MarkedPrimes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[MarkedPrimes-401]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Divisibility/MarkedPrimes.lean#L401
 -/
 
 public section
@@ -41,10 +49,10 @@ variable [Monoid A] (f : A →* M) {g : A}
 
 include hneg hg
 
-/-- Suppose `-1 ≠ 1`, the image of `g` has odd order, and every label in `B` has class `-1`.
-If each marked value has a class-`1` representative whose `g`-orbit contains that fiber and
-its conjugate fiber at that value, then a label with either `w σ` or `conj (w σ)` marked
-lies outside `B`. -/
+/-- Suppose $`-1 \ne 1`, the image of {lean}`g` has odd order, and every label in {lean}`B` has
+class $`-1`. If each marked value has a class-$`1` representative whose {lean}`g`-orbit contains
+that fiber and its conjugate fiber at that value, then a label with either {lean}`w σ` or
+{lean}`conj (w σ)` marked lies outside {lean}`B`. -/
 theorem notMem_of_induced_mem_marked
     {ι : Type*} {w : A → ι} {conj : ι → ι}
     {B : Finset A} {Λ : Finset ι} {σ : A}
@@ -70,11 +78,11 @@ variable [Monoid A] (f : A →* M) {g : Aˣ}
 
 include hneg hg
 
-/-- Assume the class and orbit hypotheses of `MonoidHom.notMem_of_induced_mem_marked` and
-`w (g * v) = conj (w v)` for every label `v`, where the partner `g` is a unit. The sum of
-the weighted value over marked fibers equals the sum of the weighted conjugate value over
-the conjugate fibers at those same marked values. On both families of fibers, the
-`B`-dependent weight is `lo`. -/
+/-- Assume the class and orbit hypotheses of {name}`MonoidHom.notMem_of_induced_mem_marked` and
+$`w(g \cdot v) = \operatorname{conj}(w(v))` for every label $`v`, where the partner {lean}`g` is a
+unit. The sum of the weighted value over marked fibers equals the sum of the weighted conjugate
+value over the conjugate fibers at those same marked values. On both families of fibers, the
+{lean}`B`-dependent weight is {lean}`lo`. -/
 theorem sum_marked_weights_eq_sum_conjugate
     [Fintype A] [DecidableEq A] {ι α N : Type*} [DecidableEq ι] [AddCommMonoid N]
     {w : A → ι} {conj : ι → ι} {B : Finset A} {Λ : Finset ι}

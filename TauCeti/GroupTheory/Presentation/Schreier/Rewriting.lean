@@ -7,37 +7,43 @@ module
 
 public import TauCeti.GroupTheory.Presentation.Relator
 public import Mathlib.GroupTheory.GroupAction.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed Schreier word rewriting
 
-`TauCeti.Schreier.trace` reads a signed word from left to right in a family of permutations.
-`TauCeti.Schreier.rewrite` records the traversed positive edges, using the inverse of the edge
-ending at the current state for a negative letter. Thus it works for arbitrary generators,
-not only involutions, and for arbitrary state sets.
+{forward}`TauCeti.Schreier.trace` reads a signed word from left to right in a family of
+permutations. {forward}`TauCeti.Schreier.rewrite` records the traversed positive edges, using the
+inverse of the edge ending at the current state for a negative letter. Thus it works for arbitrary
+generators, not only involutions, and for arbitrary state sets.
 
-Given representatives `r q` and generator images `f a`, an edge denotes
-`r q * f a * (r (σ a q))⁻¹`. The telescoping identity `lift_rewrite` reconstructs the original
-word with its initial and final representatives. Concatenation and inversion agree with this
-rewriting at the level of signed lists, before passing to free groups.
+Given representatives $`r(q)` and generator images $`f(a)`, an edge denotes
+$`r(q) \cdot f(a) \cdot (r(\sigma(a, q)))^{-1}`. The telescoping identity
+{forward (full := TauCeti.Schreier.lift_rewrite)}`lift_rewrite` reconstructs the original word with
+its initial and final representatives. Concatenation and inversion agree with this rewriting at the
+level of signed lists, before passing to free groups.
 
-`TauCeti.Schreier.pathPerm` acts on a state and an accumulated edge value; `lift_pathPerm`
-identifies its word action with the trace and evaluated rewrite. This gives a permutation
-realization of the rewriting calculus for proving completeness of subgroup presentations.
+{forward}`TauCeti.Schreier.pathPerm` acts on a state and an accumulated edge value;
+{forward (full := TauCeti.Schreier.lift_pathPerm)}`lift_pathPerm` identifies its word action with
+the trace and evaluated rewrite. This gives a permutation realization of the rewriting calculus for
+proving completeness of subgroup presentations.
 
 For a group action, use the permutations given by the inverses of the generators. If
-`(r q)⁻¹ • b = q`, these edges lie in the stabilizer of `b`. The theorem
-`coe_lift_stabilizerGenerator_rewrite` then gives an explicit word in stabilizer generators
-for every input word fixing `b`, provided `r b = 1`. This supplies the word dictionary needed
-for subgroup rewriting; it does not assert that the edge generators form a free basis or
-that any proposed subgroup presentation is complete.
+$`(r q)^{-1} \cdot b = q`, these edges lie in the stabilizer of $`b`. The theorem
+{forward (full := TauCeti.Schreier.coe_lift_stabilizerGenerator_rewrite)}`coe_lift_stabilizerGenerator_rewrite`
+then gives an explicit word in stabilizer generators for every input word fixing $`b`, provided
+$`r(b) = 1`. This supplies the word dictionary needed for subgroup rewriting; it does not assert
+that the edge generators form a free basis or that any proposed subgroup presentation is complete.
 
 ## References
 
-* D. L. Johnson, *Presentations of Groups*, second edition, Chapter 9
+* D. L. Johnson, _Presentations of Groups_, second edition, Chapter 9
   (Reidemeister--Schreier rewriting).
-* Mathlib's `Subgroup.closure_mul_image_eq` proves the set-generation version of Schreier's
-  lemma; here the output is an explicit signed word with its reconstruction identity.
+* Mathlib's {name (scope := "Mathlib.GroupTheory.Schreier")}`Subgroup.closure_mul_image_eq` proves
+  the set-generation version of Schreier's lemma; here the output is an explicit signed word with
+  its reconstruction identity.
 -/
 
 public section
@@ -241,7 +247,7 @@ theorem generator_actionPerm_mem_stabilizer (f : α → G) (b : Q) (r : Q → G)
   exact (inv_smul_eq_iff.mp (hr e.1)).symm
 
 /-- Schreier edge generators, as elements of the actual stabilizer of the base point.
-Representatives satisfy `(r q)⁻¹ • b = q`; no faithfulness or finiteness is required. -/
+Representatives satisfy $`(r q)^{-1} \cdot b = q`; no faithfulness or finiteness is required. -/
 def stabilizerGenerator (f : α → G) (b : Q) (r : Q → G)
     (hr : ∀ q, (r q)⁻¹ • b = q) (e : Q × α) : MulAction.stabilizer G b :=
   ⟨generator (actionPerm f) f r e, generator_actionPerm_mem_stabilizer f b r hr e⟩

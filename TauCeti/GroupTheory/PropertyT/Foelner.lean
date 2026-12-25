@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.PropertyT.Basic
 public import TauCeti.RepresentationTheory.Continuous.LeftRegular.Foelner
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Følner sets obstruct relative property (T) for infinite subgroups
@@ -16,14 +19,14 @@ vectors, whereas its restriction to any infinite subgroup has no nonzero invaria
 infinite subgroup has relative property (T), and in particular an infinite group with Følner sets
 does not have property (T), with Hilbert spaces quantified in the universe of the group.
 
-The reference is Bekka–de la Harpe–Valette, *Kazhdan's Property (T)*, Appendix G.5.
+The reference is Bekka–de la Harpe–Valette, _Kazhdan's Property (T)_, Appendix G.5.
 
 ## Main results
 
-* `Subgroup.not_relativePropertyT_of_hasFoelnerSets`: in a group with Følner sets, no infinite
-  subgroup has relative property (T) in the group's universe.
-* `Subgroup.not_relativePropertyT_top_of_hasFoelnerSets`: an infinite group with Følner sets does
-  not have property (T) in its universe.
+* {forward}`Subgroup.not_relativePropertyT_of_hasFoelnerSets`: in a group with Følner sets, no
+  infinite subgroup has relative property (T) in the group's universe.
+* {forward}`Subgroup.not_relativePropertyT_top_of_hasFoelnerSets`: an infinite group with Følner
+  sets does not have property (T) in its universe.
 -/
 
 public section

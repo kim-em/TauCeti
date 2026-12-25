@@ -11,6 +11,8 @@ public import Mathlib.Algebra.CharP.Two
 import Mathlib.Data.Finset.SymmDiff
 import Mathlib.Algebra.BigOperators.Ring.Finset
 
+set_option doc.verso true
+
 /-!
 # Cancellation over invariant subsets
 
@@ -20,7 +22,7 @@ and zero otherwise. In the latter case, toggling an orbit disjoint from the dist
 point pairs the subsets. Fixed points of the permutation count as singleton orbits.
 
 This cancellation isolates single-cycle terms in complementary principal-minor expansions,
-as in J. W. Moon, *Topics on Tournaments* (1968), proof of Theorem 14, pp. 28–31.
+as in J. W. Moon, _Topics on Tournaments_ (1968), proof of Theorem 14, pp. 28–31.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable {V R : Type*} [Fintype V] [DecidableEq V] [Semiring R] [CharP R 2]
 open Classical in
 /-- In characteristic two, the number of invariant subsets containing a distinguished point
 is one for a transitive permutation and zero for every other permutation.
-The identity on a singleton is transitive in the sense of `IsCycleOn`. -/
+The identity on a singleton is transitive in the sense of {name}`IsCycleOn`. -/
 theorem natCast_card_filter_mem_and_invariant_eq_ite_isCycleOn_univ (σ : Perm V) (v : V) :
     (#{s : Finset V | v ∈ s ∧ ∀ x, σ x ∈ s ↔ x ∈ s} : R) =
       if σ.IsCycleOn _root_.Set.univ then 1 else 0 := by

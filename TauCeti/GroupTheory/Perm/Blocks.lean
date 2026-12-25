@@ -10,6 +10,9 @@ public import Mathlib.GroupTheory.GroupAction.Primitive
 public import Mathlib.GroupTheory.GroupAction.SubMulAction.OfStabilizer
 import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.Algebra.Group.Subgroup.Cover
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive actions from blocks and chains of blocks
@@ -23,41 +26,44 @@ A maximal proper block gives a maximal subgroup of the original group, and hence
 action of the original group on the translates of the block. These are different actions: the
 first resolves the action inside one block, while the second passes to the induced block system.
 
-Both are ends of one statement. Covering relations among blocks containing `a` are exactly the
-covering relations among their stabilizers, so the maximal chains of blocks `{a} = B₀ ⋖ ⋯ ⋖ Bₖ = X`
-correspond to the maximal chains of subgroups from the stabilizer of `a` to `G` (as flags, this is
-`Flag.map (MulAction.block_stabilizerOrderIso G a)`). At a step `Bᵢ ⋖ Bᵢ₊₁` the stabilizer of
-`Bᵢ₊₁` acts primitively on the translates of `Bᵢ` contained in `Bᵢ₊₁`, and the cardinality of
-`X` is the product of the degrees of these primitive actions. This is the chain of imprimitivity
-along which a transitive group is built from primitive pieces.
+Both are ends of one statement. Covering relations among blocks containing $`a` are exactly the
+covering relations among their stabilizers, so the maximal chains of blocks
+$`\{a\} = B_0 \lessdot \cdots \lessdot B_k = X` correspond to the maximal chains of subgroups from
+the stabilizer of $`a` to $`G` (as flags, this is {name}`Flag.map` along
+{name}`MulAction.block_stabilizerOrderIso` for $`G` and $`a`). At a step $`B_i \lessdot B_{i+1}` the
+stabilizer of $`B_{i+1}` acts primitively on the translates of $`B_i` contained in $`B_{i+1}`, and
+the cardinality of $`X` is the product of the degrees of these primitive actions. This is the chain
+of imprimitivity along which a transitive group is built from primitive pieces.
 
 ## Main results
 
-* `TauCeti.blockMemOrderIsoCongr`: an equivariant equivalence transports the lattice of blocks
-  containing a point, without requiring transitivity.
-* `TauCeti.blockMem_stabilizer_injective_iff_isPretransitive`: the block–stabilizer map is
+* {forward}`TauCeti.blockMemOrderIsoCongr`: an equivariant equivalence transports the lattice of
+  blocks containing a point, without requiring transitivity.
+* {forward}`TauCeti.blockMem_stabilizer_injective_iff_isPretransitive`: the block–stabilizer map is
   injective exactly for transitive actions, so the correspondence needs transitivity.
-* `MulAction.IsBlock.isAtom_iff_stabilizer_covBy`: atomicity of a block is equivalent to its
-  stabilizer covering the point stabilizer.
-* `MulAction.IsBlock.isPreprimitive_stabilizer_of_isAtom`: the stabilizer of an atomic block acts
-  primitively on that block.
-* `MulAction.IsBlock.isCoatom_iff_isCoatom_stabilizer`: a block is coatomic exactly when its
-  stabilizer is a maximal subgroup.
-* `MulAction.IsBlock.isPreprimitive_orbit_of_isCoatom`: the action on the translates of a
+* {forward}`MulAction.IsBlock.isAtom_iff_stabilizer_covBy`: atomicity of a block is equivalent to
+  its stabilizer covering the point stabilizer.
+* {forward}`MulAction.IsBlock.isPreprimitive_stabilizer_of_isAtom`: the stabilizer of an atomic
+  block acts primitively on that block.
+* {forward}`MulAction.IsBlock.isCoatom_iff_isCoatom_stabilizer`: a block is coatomic exactly when
+  its stabilizer is a maximal subgroup.
+* {forward}`MulAction.IsBlock.isPreprimitive_orbit_of_isCoatom`: the action on the translates of a
   coatomic block is primitive.
-* `MulAction.BlockMem.covBy_iff_stabilizer_covBy`: a block covers another exactly when its
+* {forward}`MulAction.BlockMem.covBy_iff_stabilizer_covBy`: a block covers another exactly when its
   stabilizer covers the other's.
-* `MulAction.IsBlock.mem_orbit_stabilizer_iff`: the translates of `B` by the stabilizer of a block
-  `C ⊇ B` are the translates of `B` contained in `C`.
-* `MulAction.BlockMem.isPreprimitive_stabilizer_orbit_of_covBy`: for blocks `B₁ ⋖ B₂`, the
-  stabilizer of `B₂` acts primitively on the translates of `B₁` that it contains.
-* `MulAction.BlockMem.natCard_eq_prod_ncard_orbit_stabilizer`: along a chain of blocks from `{a}`
-  to `X`, the cardinality of `X` is the product of the numbers of translates at each step.
+* {forward}`MulAction.IsBlock.mem_orbit_stabilizer_iff`: the translates of $`B` by the stabilizer of
+  a block $`C \supseteq B` are the translates of $`B` contained in $`C`.
+* {forward}`MulAction.BlockMem.isPreprimitive_stabilizer_orbit_of_covBy`: for blocks
+  $`B_1 \lessdot B_2`, the stabilizer of $`B_2` acts primitively on the translates of $`B_1` that it
+  contains.
+* {forward}`MulAction.BlockMem.natCard_eq_prod_ncard_orbit_stabilizer`: along a chain of blocks from
+  $`\{a\}` to $`X`, the cardinality of $`X` is the product of the numbers of translates at each
+  step.
 
 ## References
 
-* H. Wielandt, *Finite Permutation Groups*, Theorem 7.5.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Theorem 1.5A.
+* H. Wielandt, _Finite Permutation Groups_, Theorem 7.5.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Theorem 1.5A.
 -/
 
 public section
@@ -106,10 +112,10 @@ section Injective
 
 variable (G : Type*) {X : Type*} [Group G] [MulAction G X]
 
-/-- Sending a block containing `a` to its setwise stabilizer is injective exactly when the action
-is transitive. Without transitivity the orbit of `a` and the whole space are distinct blocks
-containing `a`, and both are stabilized by every element; for instance, the trivial group acting
-on a two-point set. -/
+/-- Sending a block containing {lean}`a` to its setwise stabilizer is injective exactly when the
+action is transitive. Without transitivity the orbit of {lean}`a` and the whole space are distinct
+blocks containing {lean}`a`, and both are stabilized by every element; for instance, the trivial
+group acting on a two-point set. -/
 theorem blockMem_stabilizer_injective_iff_isPretransitive (a : X) :
     Function.Injective (fun B : BlockMem G a ↦ stabilizer G (B : Set X)) ↔
       IsPretransitive G X := by
@@ -136,8 +142,8 @@ theorem _root_.MulAction.IsBlock.existsUnique_mem_orbit (hB : IsBlock G B) (hBne
   obtain ⟨C, ⟨hC, hxC⟩, huniq⟩ := (hB.isBlockSystem hBne).1.2 x
   exact ⟨⟨C, hC⟩, hxC, fun D hxD ↦ Subtype.ext (huniq D ⟨D.property, hxD⟩)⟩
 
-/-- A block `B` containing `a` is an atom in the block lattice exactly when its setwise stabilizer
-covers the point stabilizer of `a`. -/
+/-- A block {lean}`B` containing {lean}`a` is an atom in the block lattice exactly when its setwise
+stabilizer covers the point stabilizer of {lean}`a`. -/
 theorem _root_.MulAction.IsBlock.isAtom_iff_stabilizer_covBy
     (hB : IsBlock G B) (ha : a ∈ B) :
     IsAtom (⟨B, ha, hB⟩ : BlockMem G a) ↔
@@ -145,12 +151,12 @@ theorem _root_.MulAction.IsBlock.isAtom_iff_stabilizer_covBy
   rw [covBy_iff_atom_Ici (hB.stabilizer_le ha)]
   exact (OrderIso.isAtom_iff (block_stabilizerOrderIso G a) ⟨B, ha, hB⟩).symm
 
-/-- If `B` is a minimal non-singleton block containing `a`, then the setwise stabilizer of `B`
-acts primitively on `B`.
+/-- If {lean}`B` is a minimal non-singleton block containing {lean}`a`, then the setwise stabilizer
+of {lean}`B` acts primitively on {lean}`B`.
 
-Minimality is expressed by saying that `B` is an atom of `MulAction.BlockMem G a`. The bottom
-element of this order is the singleton `{a}`, so atomicity also supplies the nontriviality of the
-type `B` required by the point-stabilizer criterion for primitivity. -/
+Minimality is expressed by saying that {lean}`B` is an atom of {lean}`MulAction.BlockMem G a`. The
+bottom element of this order is the singleton $`\{a\}`, so atomicity also supplies the nontriviality
+of the type {lean}`B` required by the point-stabilizer criterion for primitivity. -/
 theorem _root_.MulAction.IsBlock.isPreprimitive_stabilizer_of_isAtom
     (hB : IsBlock G B) (ha : a ∈ B)
     (hmin : IsAtom (⟨B, ha, hB⟩ : BlockMem G a)) :
@@ -181,8 +187,8 @@ theorem _root_.MulAction.IsBlock.isPreprimitive_stabilizer_of_isAtom
   rw [mem_stabilizer_iff, Subgroup.mem_subgroupOf, mem_stabilizer_iff]
   exact ⟨fun h => congrArg Subtype.val h, fun h => Subtype.ext h⟩
 
-/-- A block `B` containing `a` is a coatom in the block lattice exactly when its setwise
-stabilizer is a maximal subgroup of `G`. -/
+/-- A block {lean}`B` containing {lean}`a` is a coatom in the block lattice exactly when its setwise
+stabilizer is a maximal subgroup of {lean}`G`. -/
 theorem _root_.MulAction.IsBlock.isCoatom_iff_isCoatom_stabilizer
     (hB : IsBlock G B) (ha : a ∈ B) :
     IsCoatom (⟨B, ha, hB⟩ : BlockMem G a) ↔
@@ -197,11 +203,11 @@ theorem _root_.MulAction.IsBlock.isCoatom_iff_isCoatom_stabilizer
     apply (OrderIso.isCoatom_iff (block_stabilizerOrderIso G a) _).mp
     exact hmax.Ici (hB.stabilizer_le ha)
 
-/-- If `B` is a maximal proper block containing `a`, then `G` acts primitively on the block
-system formed by the translates of `B`.
+/-- If {lean}`B` is a maximal proper block containing {lean}`a`, then {lean}`G` acts primitively on
+the block system formed by the translates of {lean}`B`.
 
-The carrier of this action is the orbit of `B` for the pointwise action of `G` on `Set X`; its
-elements are exactly the sets `g • B`. -/
+The carrier of this action is the orbit of {lean}`B` for the pointwise action of {lean}`G` on
+{lean}`Set X`; its elements are exactly the sets $`g \cdot B`. -/
 theorem _root_.MulAction.IsBlock.isPreprimitive_orbit_of_isCoatom
     (hB : IsBlock G B) (ha : a ∈ B)
     (hmax : IsCoatom (⟨B, ha, hB⟩ : BlockMem G a)) :
@@ -227,13 +233,13 @@ theorem _root_.MulAction.IsBlock.isPreprimitive_orbit_of_isCoatom
 
 /-! ### Chains of blocks
 
-Between the two extremal cases sits the general step. If `B ⋖ C` in the lattice of blocks
-containing `a`, the setwise stabilizer of `C` permutes the translates of `B` contained in `C`, and
-this action is primitive. Iterating along a chain `{a} = B 0 ⋖ B 1 ⋖ ⋯ ⋖ B k = X` of blocks
-resolves the action into a tower of primitive actions, and the degree of the action is the product
-of their degrees. -/
+Between the two extremal cases sits the general step. If $`B \lessdot C` in the lattice of blocks
+containing $`a`, the setwise stabilizer of $`C` permutes the translates of $`B` contained in $`C`,
+and this action is primitive. Iterating along a chain
+$`\{a\} = B(0) \lessdot B(1) \lessdot \cdots \lessdot B(k) = X` of blocks resolves the action into a
+tower of primitive actions, and the degree of the action is the product of their degrees. -/
 
-/-- A block covers another in the lattice of blocks containing `a` exactly when the setwise
+/-- A block covers another in the lattice of blocks containing {lean}`a` exactly when the setwise
 stabilizer of the first covers that of the second in the subgroup lattice. -/
 theorem _root_.MulAction.BlockMem.covBy_iff_stabilizer_covBy {B₁ B₂ : BlockMem G a} :
     B₁ ⋖ B₂ ↔ stabilizer G (B₁ : Set X) ⋖ stabilizer G (B₂ : Set X) := by
@@ -246,8 +252,8 @@ theorem _root_.MulAction.BlockMem.covBy_iff_stabilizer_covBy {B₁ B₂ : BlockM
       Set.ordConnected_Ici)).symm
 
 omit [IsPretransitive G X] in
-/-- Let `B` be a subset of a block `C`. A set is a translate of `B` by the setwise stabilizer of
-`C` exactly when it is a translate of `B` contained in `C`. -/
+/-- Let {lean}`B` be a subset of a block {lean}`C`. A set is a translate of {lean}`B` by the setwise
+stabilizer of {lean}`C` exactly when it is a translate of {lean}`B` contained in {lean}`C`. -/
 theorem _root_.MulAction.IsBlock.mem_orbit_stabilizer_iff {C D : Set X} (hC : IsBlock G C)
     (hBC : B ⊆ C) :
     D ∈ orbit (stabilizer G C) B ↔ D ∈ orbit G B ∧ D ⊆ C := by
@@ -264,8 +270,9 @@ theorem _root_.MulAction.IsBlock.mem_orbit_stabilizer_iff {C D : Set X} (hC : Is
       hC.smul_eq_of_mem (hBC hb) (hgC (Set.smul_mem_smul_set hb))
     exact ⟨⟨g, hg⟩, rfl⟩
 
-/-- If `B₁ ≤ B₂` are blocks containing `a`, then `B₂` is the disjoint union of the translates of
-`B₁` by its setwise stabilizer, so its cardinality is that of `B₁` times their number. -/
+/-- If $`B_1 \le B_2` are blocks containing {lean}`a`, then {lean}`B₂` is the disjoint union of the
+translates of {lean}`B₁` by its setwise stabilizer, so its cardinality is that of {lean}`B₁` times
+their number. -/
 theorem _root_.MulAction.BlockMem.ncard_mul_ncard_orbit_stabilizer_eq {B₁ B₂ : BlockMem G a}
     (h : B₁ ≤ B₂) :
     (B₁ : Set X).ncard * (orbit (stabilizer G (B₂ : Set X)) (B₁ : Set X)).ncard =
@@ -281,15 +288,15 @@ theorem _root_.MulAction.BlockMem.ncard_mul_ncard_orbit_stabilizer_eq {B₁ B₂
   rw [hB₁.ncard_block_eq_relIndex ha₁, hB₂.ncard_block_eq_relIndex ha₂, ← index_stabilizer,
     ← key, ← Subgroup.relIndex, Subgroup.relIndex_mul_relIndex _ _ _ (hB₁.stabilizer_le ha₁) hle]
 
-/-- **The step of a chain of imprimitivity.** If `B₁ ⋖ B₂` in the lattice of blocks containing
-`a`, then the setwise stabilizer of `B₂` acts primitively on the translates of `B₁` by its elements,
-which are the translates of `B₁` contained in `B₂`
-(`MulAction.IsBlock.mem_orbit_stabilizer_iff`).
+/-- *The step of a chain of imprimitivity.* If {lean}`B₁ ⋖ B₂` in the lattice of blocks containing
+{lean}`a`, then the setwise stabilizer of {lean}`B₂` acts primitively on the translates of
+{lean}`B₁` by its elements, which are the translates of {lean}`B₁` contained in {lean}`B₂`
+({name}`MulAction.IsBlock.mem_orbit_stabilizer_iff`).
 
-For `B₁ = {a}` this is the primitive action of the stabilizer of an atomic block on that block,
-`MulAction.IsBlock.isPreprimitive_stabilizer_of_isAtom`, read on singletons; for `B₂ = Set.univ`
-it is the primitive action on the block system of a coatomic block,
-`MulAction.IsBlock.isPreprimitive_orbit_of_isCoatom`. -/
+For $`B_1 = \{a\}` this is the primitive action of the stabilizer of an atomic block on that block,
+{name}`MulAction.IsBlock.isPreprimitive_stabilizer_of_isAtom`, read on singletons; for
+{forward_lean}`B₂ = Set.univ` it is the primitive action on the block system of a coatomic block,
+{name}`MulAction.IsBlock.isPreprimitive_orbit_of_isCoatom`. -/
 theorem _root_.MulAction.BlockMem.isPreprimitive_stabilizer_orbit_of_covBy
     {B₁ B₂ : BlockMem G a} (h : B₁ ⋖ B₂) :
     IsPreprimitive (stabilizer G (B₂ : Set X))
@@ -308,9 +315,9 @@ theorem _root_.MulAction.BlockMem.isPreprimitive_stabilizer_orbit_of_covBy
   rw [mem_stabilizer_iff, Subgroup.mem_subgroupOf, mem_stabilizer_iff]
   exact ⟨fun h ↦ congrArg Subtype.val h, fun h ↦ Subtype.ext h⟩
 
-/-- Along a chain `B 0 ≤ B 1 ≤ ⋯ ≤ B k` of blocks containing `a`, the cardinality of the last
-block is that of the first times the number of translates of `B i` by the stabilizer of `B (i + 1)`,
-taken over all steps. -/
+/-- Along a chain $`B 0 \le B 1 \le \cdots \le B k` of blocks containing {lean}`a`, the cardinality
+of the last block is that of the first times the number of translates of $`B(i)` by the stabilizer
+of $`B(i + 1)`, taken over all steps. -/
 theorem _root_.MulAction.BlockMem.ncard_last_eq_mul_prod_ncard_orbit_stabilizer {k : ℕ}
     (B : Fin (k + 1) → BlockMem G a) (hB : Monotone B) :
     (B (Fin.last k) : Set X).ncard = (B 0 : Set X).ncard *
@@ -325,11 +332,11 @@ theorem _root_.MulAction.BlockMem.ncard_last_eq_mul_prod_ncard_orbit_stabilizer 
     rw [← this, Fin.succ_last]
     exact (BlockMem.ncard_mul_ncard_orbit_stabilizer_eq (hB (Fin.last k).castSucc_le_succ)).symm
 
-/-- **The degree along a chain of imprimitivity.** For a chain
-`{a} = B 0 ≤ B 1 ≤ ⋯ ≤ B k = X` of blocks containing `a`, the cardinality of `X` is the product
-over the steps of the number of translates of `B i` by the stabilizer of `B (i + 1)`. When every
-step is a cover these are the degrees of the primitive actions of
-`MulAction.BlockMem.isPreprimitive_stabilizer_orbit_of_covBy`. -/
+/-- *The degree along a chain of imprimitivity.* For a chain
+$`\{a\} = B(0) \le B(1) \le \cdots \le B(k) = X` of blocks containing {lean}`a`, the cardinality of
+{lean}`X` is the product over the steps of the number of translates of $`B(i)` by the stabilizer of
+$`B(i + 1)`. When every step is a cover these are the degrees of the primitive actions of
+{name}`MulAction.BlockMem.isPreprimitive_stabilizer_orbit_of_covBy`. -/
 theorem _root_.MulAction.BlockMem.natCard_eq_prod_ncard_orbit_stabilizer {k : ℕ}
     (B : Fin (k + 1) → BlockMem G a) (hB : Monotone B) (h0 : B 0 = ⊥)
     (hk : B (Fin.last k) = ⊤) :

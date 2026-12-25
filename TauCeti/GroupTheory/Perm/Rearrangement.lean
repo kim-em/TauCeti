@@ -10,48 +10,55 @@ public import Mathlib.GroupTheory.Perm.Fin
 public import TauCeti.Data.Finset.Inversions
 public import TauCeti.GroupTheory.Perm.Basic
 public import TauCeti.RingTheory.Polynomial.GaussianBinomial.Multinomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The inversion generating function of the rearrangements of a word
 
-Let `s : Fin n → β` be a word in a linear order `β` in which the letter `a` occurs `m_a` times, and
-count the inversions `N(θ) = #{(i, j) | i < j, θ j < θ i}` of each rearrangement `θ = s ∘ σ`. This
-file computes the generating function of these inversion numbers over the symmetric group:
+Let {forward_lean}`(s : Fin n → β)` be a word in a linear order $`\beta` in which the letter $`a`
+occurs $`m_a` times, and count the inversions
+$`N(\theta) = \#\{(i, j) \mid i < j,\ \theta(j) < \theta(i)\}` of each rearrangement
+$`\theta = s \circ \sigma`. This file computes the generating function of these inversion numbers
+over the symmetric group:
 
-`∑_{σ ∈ Sₙ} t^N(s ∘ σ) = (∏_a m_a!) ∏_a [M_a m_a]_t`,
+$`\sum_{\sigma \in S_n} t^N(s \circ \sigma) = (\prod_a m_a!) \prod_a [M_a m_a]_t`,
 
-where `M_a = #{i | s i ≤ a}` and `[M m]_t` is the Gaussian binomial
-(`TauCeti.sum_pow_card_inversions_comp`). Each rearrangement `θ` arises from exactly `∏_a m_a!`
-permutations, so the inversion numbers of the distinct rearrangements have generating function the
-Gaussian multinomial coefficient `[n; m_a]_t = [n]_t! / ∏_a [m_a]_t!`, a theorem of MacMahon. For
-a word with distinct letters this is the length generating function `[n]_t!` of the symmetric group
-(`TauCeti.sum_pow_permCoxeterSystem_length`); for a word in two letters it is a single Gaussian
-binomial.
+where $`M_a = \#\{i \mid s(i) \le a\}` and $`[M m]_t` is the Gaussian binomial
+({forward}`TauCeti.sum_pow_card_inversions_comp`). Each rearrangement $`\theta` arises from exactly
+$`\prod_a m_a!` permutations, so the inversion numbers of the distinct rearrangements have
+generating function the Gaussian multinomial coefficient $`[n; m_a]_t = [n]_t! / \prod_a [m_a]_t!`,
+a theorem of MacMahon. For a word with distinct letters this is the length generating function
+$`[n]_t!` of the symmetric group
+({name (scope := "TauCeti.GroupTheory.Perm.Poincare")}`TauCeti.sum_pow_permCoxeterSystem_length`);
+for a word in two letters it is a single Gaussian binomial.
 
 The proof first establishes the division-free form
-`(∑_σ t^N(s ∘ σ)) ∏_a [m_a]_t! = (∏_a m_a!) [n]_t!`
-(`TauCeti.sum_pow_card_inversions_comp_mul_prod_qFactorial`), valid over every commutative
-semiring. Split a permutation by the letter `s p` it puts in the first position
-(`Equiv.Perm.decomposeFin`). That letter forms an inversion with each of the `#{i | s i < s p}`
-smaller letters, wherever they stand, and the remaining positions carry a rearrangement of the
-word with one letter `s p` removed. Grouping the first letters by value, the identity follows by
-induction from the splitting `∑_a t^#{i | s i < a} [m_a]_t = [n]_t` of the q-integer along the
-multiplicities (`TauCeti.sum_pow_sum_lt_mul_sum_range_pow`). The Gaussian binomial form then
-follows from `∏_a [M_a m_a]_t [m_a]_t! = [n]_t!`
-(`TauCeti.prod_gaussianBinomial_mul_qFactorial`), cancelling the q-factorials in `ℕ[t]`.
+$`(\sum_{\sigma} t^N(s \circ \sigma)) \prod_a [m_a]_t! = (\prod_a m_a!) [n]_t!`
+({forward}`TauCeti.sum_pow_card_inversions_comp_mul_prod_qFactorial`), valid over every commutative
+semiring. Split a permutation by the letter $`s(p)` it puts in the first position
+({name}`Equiv.Perm.decomposeFin`). That letter forms an inversion with each of the
+$`\#\{i \mid s(i) < s(p)\}` smaller letters, wherever they stand, and the remaining positions carry
+a rearrangement of the word with one letter $`s(p)` removed. Grouping the first letters by value,
+the identity follows by induction from the splitting
+$`\sum_a t^{\#\{i \mid s(i) < a\}} [m_a]_t = [n]_t` of the q-integer along the multiplicities
+({name}`TauCeti.sum_pow_sum_lt_mul_sum_range_pow`). The Gaussian binomial form then follows from
+$`\prod_a [M_a m_a]_t [m_a]_t! = [n]_t!` ({name}`TauCeti.prod_gaussianBinomial_mul_qFactorial`),
+cancelling the q-factorials in $`\mathbb{N}[t]`.
 
 ## Main results
 
-* `TauCeti.sum_pow_card_inversions_comp_mul_prod_qFactorial`: the inversion generating function
-  of the rearrangements, times `∏_a [m_a]_t!`, is `(∏_a m_a!) [n]_t!`.
-* `TauCeti.sum_pow_card_inversions_comp`: the inversion generating function of the
-  rearrangements is `(∏_a m_a!) ∏_a [M_a m_a]_t`.
+* {forward}`TauCeti.sum_pow_card_inversions_comp_mul_prod_qFactorial`: the inversion generating
+  function of the rearrangements, times $`\prod_a [m_a]_t!`, is $`(\prod_a m_a!) [n]_t!`.
+* {forward}`TauCeti.sum_pow_card_inversions_comp`: the inversion generating function of the
+  rearrangements is $`(\prod_a m_a!) \prod_a [M_a m_a]_t`.
 
 ## References
 
-* P. A. MacMahon, *Combinatory Analysis*, vol. I, Cambridge University Press, 1915, Section III,
+* P. A. MacMahon, _Combinatory Analysis_, vol. I, Cambridge University Press, 1915, Section III,
   Chapter III.
-* R. P. Stanley, *Enumerative Combinatorics*, vol. 1, second edition, Cambridge Studies in
+* R. P. Stanley, _Enumerative Combinatorics_, vol. 1, second edition, Cambridge Studies in
   Advanced Mathematics 49, Cambridge University Press, 2012, Proposition 1.7.1.
 -/
 
@@ -63,13 +70,13 @@ namespace TauCeti
 
 variable {R β : Type*} [CommSemiring R] [LinearOrder β] {n : ℕ}
 
-/-- The word left on the positions `1, …, n` after moving the letter at `p` to the front. It is the
-word `s` with one occurrence of the letter `s p` removed. -/
+/-- The word left on the positions $`1, \ldots, n` after moving the letter at {lean}`p` to the
+front. It is the word {lean}`s` with one occurrence of the letter {lean}`s p` removed. -/
 private abbrev removeAt (s : Fin (n + 1) → β) (p : Fin (n + 1)) : Fin n → β :=
   s ∘ swap 0 p ∘ Fin.succ
 
 omit [LinearOrder β] in
-/-- Removing the letter at `p` lowers the multiplicity of `s p` by one, and no other. -/
+/-- Removing the letter at {lean}`p` lowers the multiplicity of {lean}`s p` by one, and no other. -/
 private theorem card_filter_removeAt_add (s : Fin (n + 1) → β) (p : Fin (n + 1)) (Q : β → Prop)
     [DecidablePred Q] :
     #{i | Q (removeAt s p i)} + (if Q (s p) then 1 else 0) = #{i | Q (s i)} := by
@@ -78,8 +85,8 @@ private theorem card_filter_removeAt_add (s : Fin (n + 1) → β) (p : Fin (n + 
   rw [← h, Fin.card_filter_univ_succ', swap_apply_left, add_comm]
   simp [removeAt]
 
-/-- Moving the letter at `p` to the front and permuting the other letters by `e` adds the
-`#{i | s i < s p}` inversions of that letter to the inversions of the rearrangement of the
+/-- Moving the letter at {lean}`p` to the front and permuting the other letters by {lean}`e` adds
+the {lean}`#{i | s i < s p}` inversions of that letter to the inversions of the rearrangement of the
 remaining word. -/
 private theorem card_inversions_comp_decomposeFin_symm (s : Fin (n + 1) → β) (p : Fin (n + 1))
     (e : Perm (Fin n)) :
@@ -104,8 +111,8 @@ private theorem card_inversions_comp_decomposeFin_symm (s : Fin (n + 1) → β) 
         simpa using card_filter_comp_perm (fun x ↦ decide (removeAt s p x < s p)) e true
     _ = #{i | s i < s p} := h
 
-/-- Removing the letter at `p` divides the product of the q-factorials of the multiplicities by
-the q-integer `[m_(s p)]_t`. -/
+/-- Removing the letter at {lean}`p` divides the product of the q-factorials of the multiplicities
+by the q-integer $`[m_{s p}]_t`. -/
 private theorem prod_qFactorial_card_filter_eq_mul (t : R) (s : Fin (n + 1) → β) (p : Fin (n + 1))
     {T : Finset β} (hp : s p ∈ T) :
     ∏ a ∈ T, qFactorial t #{i | s i = a} =
@@ -121,15 +128,15 @@ private theorem prod_qFactorial_card_filter_eq_mul (t : R) (s : Fin (n + 1) → 
     #{i | removeAt s p i = a}) hp, herase, hmp, qFactorial_succ]
   ring
 
-/-- The factorials of the multiplicities of the word with the letter at `p` removed. -/
+/-- The factorials of the multiplicities of the word with the letter at {lean}`p` removed. -/
 private theorem prod_factorial_card_filter_removeAt (s : Fin (n + 1) → β) (p : Fin (n + 1))
     (T : Finset β) :
     ∏ b ∈ T, (#{i | removeAt s p i = b}).factorial =
       ∏ b ∈ T, (#{i | s i = b} - if s p = b then 1 else 0).factorial :=
   prod_congr rfl fun b _ ↦ by rw [← card_filter_removeAt_add s p (· = b), Nat.add_sub_cancel]
 
-/-- Removing one occurrence of a letter `v` of the word divides the product of the factorials of
-the multiplicities by `m_v`. -/
+/-- Removing one occurrence of a letter {lean}`v` of the word divides the product of the factorials
+of the multiplicities by $`m_v`. -/
 private theorem card_mul_prod_factorial_sub (s : Fin n → β) {T : Finset β} (hT : ∀ i, s i ∈ T)
     {v : β} (hv : v ∈ univ.image s) :
     #{i | s i = v} * ∏ b ∈ T, (#{i | s i = b} - if v = b then 1 else 0).factorial =
@@ -141,7 +148,7 @@ private theorem card_mul_prod_factorial_sub (s : Fin n → β) {T : Finset β} (
   · simp [Nat.mul_factorial_pred hpos]
   · exact prod_congr rfl fun b hb ↦ by simp [(ne_of_mem_erase hb).symm]
 
-/-- The division-free inversion identity, with the q-factorials taken over any finite set `T`
+/-- The division-free inversion identity, with the q-factorials taken over any finite set {lean}`T`
 containing the letters of the word. -/
 private theorem sum_pow_card_inversions_comp_mul_prod_qFactorial_of_subset (t : R) :
     ∀ (n : ℕ) (s : Fin n → β) (T : Finset β), (∀ i, s i ∈ T) →
@@ -179,10 +186,11 @@ private theorem sum_pow_card_inversions_comp_mul_prod_qFactorial_of_subset (t : 
             true_and, filter_true, card_univ, Fintype.card_fin] at hA
           rw [hA, qFactorial_succ]
 
-/-- **The inversions of the rearrangements of a word, division-free.** For a word `s : Fin n → β`
-in which the letter `a` occurs `m_a` times, the inversion numbers `N(θ)` of its rearrangements
-`θ = s ∘ σ` satisfy `(∑_{σ ∈ Sₙ} t^N(s ∘ σ)) ∏_a [m_a]_t! = (∏_a m_a!) [n]_t!` over every
-commutative semiring, where `[m]_t!` is the q-factorial. -/
+/-- *The inversions of the rearrangements of a word, division-free.* For a word
+{lean}`s : Fin n → β` in which the letter $`a` occurs $`m_a` times, the inversion numbers
+$`N(\theta)` of its rearrangements $`\theta = s \circ \sigma` satisfy
+$`(\sum_{\sigma \in S_n} t^N(s \circ \sigma)) \prod_a [m_a]_t! = (\prod_a m_a!) [n]_t!` over every
+commutative semiring, where $`[m]_t!` is the q-factorial. -/
 theorem sum_pow_card_inversions_comp_mul_prod_qFactorial (t : R) (s : Fin n → β) :
     (∑ σ : Perm (Fin n), t ^ #(univ.inversions (s ∘ σ))) *
         ∏ a ∈ univ.image s, qFactorial t #{i | s i = a} =
@@ -190,12 +198,14 @@ theorem sum_pow_card_inversions_comp_mul_prod_qFactorial (t : R) (s : Fin n → 
   sum_pow_card_inversions_comp_mul_prod_qFactorial_of_subset t n s _ fun i ↦
     mem_image_of_mem s (mem_univ i)
 
-/-- **MacMahon's theorem on the inversions of the rearrangements of a word.** For a word
-`s : Fin n → β` in which the letter `a` occurs `m_a` times, with `M_a = #{i | s i ≤ a}` letters at
-most `a`, the inversion numbers `N(θ)` of its rearrangements `θ = s ∘ σ` have generating function
-`∑_{σ ∈ Sₙ} t^N(s ∘ σ) = (∏_a m_a!) ∏_a [M_a m_a]_t`, a product of Gaussian binomials. Since each
-rearrangement comes from `∏_a m_a!` permutations, the distinct rearrangements have the Gaussian
-multinomial coefficient `[n; m_a]_t` as their inversion generating function. -/
+/-- *MacMahon's theorem on the inversions of the rearrangements of a word.* For a word
+{lean}`s : Fin n → β` in which the letter $`a` occurs $`m_a` times, with
+$`M_a = \#\{i \mid s(i) \le a\}` letters at most $`a`, the inversion numbers $`N(\theta)` of its
+rearrangements $`\theta = s \circ \sigma` have generating function
+$`\sum_{\sigma \in S_n} t^N(s \circ \sigma) = (\prod_a m_a!) \prod_a [M_a m_a]_t`, a product of
+Gaussian binomials. Since each rearrangement comes from $`\prod_a m_a!` permutations, the distinct
+rearrangements have the Gaussian multinomial coefficient $`[n; m_a]_t` as their inversion generating
+function. -/
 theorem sum_pow_card_inversions_comp (t : R) (s : Fin n → β) :
     ∑ σ : Perm (Fin n), t ^ #(univ.inversions (s ∘ σ)) =
       (∏ a ∈ univ.image s, (#{i | s i = a}).factorial) •

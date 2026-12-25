@@ -12,6 +12,8 @@ public import Mathlib.Data.Set.Operations
 import Mathlib.Algebra.GCDMonoid.Finset
 import Mathlib.GroupTheory.OrderOfElement
 
+set_option doc.verso true
+
 /-!
 # Injectivity of powers on a powered finite family
 

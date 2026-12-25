@@ -10,37 +10,41 @@ import TauCeti.Data.Nat.Factorial.Prime
 import TauCeti.GroupTheory.Commutator.Basic
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.GroupTheory.Sylow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jordan's theorem for a cycle of prime length
 
-A primitive permutation group of degree `n` that contains a cycle of prime length `p`, with
-`p + 3 ≤ n`, contains the alternating group. This is Jordan's theorem of 1873, the analogue for
+A primitive permutation group of degree $`n` that contains a cycle of prime length $`p`, with
+$`p + 3 \le n`, contains the alternating group. This is Jordan's theorem of 1873, the analogue for
 cycles of arbitrary prime length of Mathlib's
-`Equiv.Perm.subgroup_eq_top_of_isPreprimitive_of_isSwap_mem` and
-`Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem`, which need no bound on
-the degree. The bound `p + 3 ≤ n` cannot be weakened to `p ≤ n` or `p + 1 ≤ n`: the affine group
-`AGL(1, 5)` is primitive of degree `5` and contains a `5`-cycle, and `AGL(1, 8)` is primitive of
-degree `8` and contains a `7`-cycle. Neither contains the alternating group. These two witnesses
-are proved in `TauCeti.GroupTheory.Perm.Jordan.Counterexamples`.
+{name}`Equiv.Perm.subgroup_eq_top_of_isPreprimitive_of_isSwap_mem` and
+{name}`Equiv.Perm.alternatingGroup_le_of_isPreprimitive_of_isThreeCycle_mem`, which need no bound on
+the degree. The bound $`p + 3 \le n` cannot be weakened to $`p \le n` or $`p + 1 \le n`: the affine
+group $`\operatorname{AGL}(1, 5)` is primitive of degree $`5` and contains a $`5`-cycle, and
+$`\operatorname{AGL}(1, 8)` is primitive of degree $`8` and contains a $`7`-cycle. Neither contains
+the alternating group. These two witnesses are proved in
+{module -checked}`TauCeti.GroupTheory.Perm.Jordan.Counterexamples`.
 
 ## Main results
 
-* `TauCeti.isMultiplyPreprimitive_of_isCycle_mem`: a primitive group containing a cycle of prime
-  length whose complement of the support has `k` points is `(k + 1)`-fold primitive.
-* `TauCeti.exists_eqOn_compl_support_mul_mul_inv_mem_zpowers`: the Frattini step for an element
-  preserving the support of a cycle of prime length.
-* `TauCeti.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem`: Jordan's theorem, a primitive
-  permutation group of degree at least `p + 3` containing a `p`-cycle for a prime `p` contains the
-  alternating group.
+* {forward}`TauCeti.isMultiplyPreprimitive_of_isCycle_mem`: a primitive group containing a cycle of
+  prime length whose complement of the support has $`k` points is $`(k + 1)`-fold primitive.
+* {forward}`TauCeti.exists_eqOn_compl_support_mul_mul_inv_mem_zpowers`: the Frattini step for an
+  element preserving the support of a cycle of prime length.
+* {forward}`TauCeti.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem`: Jordan's theorem, a
+  primitive permutation group of degree at least $`p + 3` containing a $`p`-cycle for a prime $`p`
+  contains the alternating group.
 
 ## References
 
-* H. Wielandt, *Finite Permutation Groups*, Theorem 13.9, with the Sylow argument of
+* H. Wielandt, _Finite Permutation Groups_, Theorem 13.9, with the Sylow argument of
   Theorem 9.4.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Theorem 3.3E.
-* Mathlib's `Mathlib/GroupTheory/GroupAction/Jordan.lean`, by Antoine Chambert-Loir, for the
-  related transposition and `3`-cycle results.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Theorem 3.3E.
+* Mathlib's {module}`Mathlib.GroupTheory.GroupAction.Jordan`, by Antoine Chambert-Loir, for the
+  related transposition and $`3`-cycle results.
 -/
 
 public section
@@ -52,9 +56,9 @@ open scoped commutatorElement
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {G : Subgroup (Perm α)}
 
-/-- **Jordan's multiple primitivity for a cycle of prime length.** A primitive permutation group
-containing a cycle `g` of prime length is `(k + 1)`-fold primitive, where `k` is the number of
-fixed points of `g`. -/
+/-- *Jordan's multiple primitivity for a cycle of prime length.* A primitive permutation group
+containing a cycle {lean}`g` of prime length is $`(k + 1)`-fold primitive, where $`k` is the number
+of fixed points of {lean}`g`. -/
 theorem isMultiplyPreprimitive_of_isCycle_mem (hG : IsPreprimitive G α) {g : Perm α}
     (hgc : g.IsCycle) (hgp : (#g.supportFinset).Prime) (hg : g ∈ G) :
     IsMultiplyPreprimitive G α (#g.supportFinsetᶜ + 1) := by
@@ -76,9 +80,10 @@ theorem isMultiplyPreprimitive_of_isCycle_mem (hG : IsPreprimitive G α) {g : Pe
     ext x
     simp [SubMulAction.mem_ofFixingSubgroup_iff]
 
-/-- The Frattini step: if `x ∈ G` preserves the support of a cycle `g ∈ G` of prime length, then
-`x` can be corrected by an element of `G` supported on the support of `g` so that it normalizes
-`⟨g⟩`. The subgroup of `G` supported on the support of `g` has `⟨g⟩` as a Sylow subgroup. -/
+/-- The Frattini step: if $`x \in G` preserves the support of a cycle $`g \in G` of prime length,
+then {lean}`x` can be corrected by an element of {lean}`G` supported on the support of {lean}`g` so
+that it normalizes $`\langle g\rangle`. The subgroup of {lean}`G` supported on the support of
+{lean}`g` has $`\langle g\rangle` as a Sylow subgroup. -/
 theorem exists_eqOn_compl_support_mul_mul_inv_mem_zpowers {g x : Perm α}
     (hgc : g.IsCycle) (hgp : (#g.supportFinset).Prime) (hg : g ∈ G) (hx : x ∈ G)
     (hxs : ∀ z, x z ∈ g.supportFinset ↔ z ∈ g.supportFinset) :
@@ -122,9 +127,9 @@ theorem exists_eqOn_compl_support_mul_mul_inv_mem_zpowers {g x : Perm α}
     simpa only [Subgroup.coe_zpow, Subgroup.coe_mul, Subgroup.coe_inv, mul_inv_rev, mul_assoc] using
       congrArg Subtype.val hk
 
-/-- If `G` is `k`-fold transitive, where `k` is the number of fixed points of a cycle `g ∈ G` of
-prime length, then every transposition of two fixed points of `g` is induced on the fixed points
-of `g` by an element of `G` normalizing `⟨g⟩`. -/
+/-- If {lean}`G` is $`k`-fold transitive, where $`k` is the number of fixed points of a cycle
+$`g \in G` of prime length, then every transposition of two fixed points of {lean}`g` is induced on
+the fixed points of {lean}`g` by an element of {lean}`G` normalizing $`\langle g\rangle`. -/
 private theorem exists_eqOn_swap_mul_mul_inv_mem_zpowers {g : Perm α} (hgc : g.IsCycle)
     (hgp : (#g.supportFinset).Prime) (hg : g ∈ G)
     (hG : IsMultiplyPretransitive G α #g.supportFinsetᶜ)
@@ -154,9 +159,9 @@ private theorem exists_eqOn_swap_mul_mul_inv_mem_zpowers {g : Perm α} (hgc : g.
       x.property hxs
   exact ⟨n, hnG, fun z hz ↦ (hn z hz).trans (hxΔ z hz), hng⟩
 
-/-- **Jordan's theorem for a cycle of prime length** (Wielandt, Theorem 13.9). A primitive
-permutation group of degree at least `p + 3` that contains a cycle of prime length `p` contains
-the alternating group. -/
+/-- *Jordan's theorem for a cycle of prime length* (Wielandt, Theorem 13.9). A primitive permutation
+group of degree at least $`p + 3` that contains a cycle of prime length {lean}`p` contains the
+alternating group. -/
 theorem alternatingGroup_le_of_isPreprimitive_of_isCycle_mem (hG : IsPreprimitive G α) {p : ℕ}
     (hp : p.Prime) (hp' : p + 3 ≤ Nat.card α) {g : Perm α} (hgc : g.IsCycle)
     (hgp : #g.supportFinset = p) (hg : g ∈ G) : alternatingGroup α ≤ G := by

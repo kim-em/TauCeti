@@ -6,65 +6,71 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Thompson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The generators of the presented group of `Th`, and its first relators as words
+# The generators of the presented group of $`\mathrm{Th}`, and its first relators as words
 
-The transcribed presentation `TauCeti.Sporadic.Thompson.presentation` of the Thompson group has
-eight generators `a, b, c, d, e, s, t, u` and thirty-nine relators, displayed by its source in six
-groups. This file names the generators by an index in `Fin 8`, records that every transcribed
-relator holds at them, and lists the fourteen relators of the first group as words in these
-indices, the form in which a ranked coset enumeration (`TauCeti.RankedCosetEnumeration`) over a
-subset of the generators takes them.
+The transcribed presentation {name}`TauCeti.Sporadic.Thompson.presentation` of the Thompson group
+has eight generators $`a, b, c, d, e, s, t, u` and thirty-nine relators, displayed by its source in
+six groups. This file names the generators by an index in {lean}`Fin 8`, records that every
+transcribed relator holds at them, and lists the fourteen relators of the first group as words in
+these indices, the form in which a ranked coset enumeration
+({name (scope := "TauCeti.GroupTheory.Coset.RankedEnumeration")}`TauCeti.RankedCosetEnumeration`)
+over a subset of the generators takes them.
 
-The first group involves the generators `a, b, c, d, e` only, and all five are involutions. Its
-relator `a = (cd)⁴`, transcribed as `a ((cd)⁴)⁻¹`, is therefore listed as the word `a (dc)⁴`,
-without inverse letters, and coset enumerations over these five generators need no letters for
-inverses.
+The first group involves the generators $`a, b, c, d, e` only, and all five are involutions. Its
+relator $`a = (cd)^4`, transcribed as $`a ((cd)^4)^{-1}`, is therefore listed as the word
+$`a (dc)^4`, without inverse letters, and coset enumerations over these five generators need no
+letters for inverses.
 
 ## Main definitions
 
-* `TauCeti.Sporadic.Thompson.gen`: the generator of index `i : Fin 8` of the presented group.
-* `TauCeti.Sporadic.Thompson.relatorsOneWords`: the fourteen relators of the first group as words
-  in the generators.
+* {forward}`TauCeti.Sporadic.Thompson.gen`: the generator of index $`i` in {lean}`Fin 8` of the
+  presented group.
+* {forward}`TauCeti.Sporadic.Thompson.relatorsOneWords`: the fourteen relators of the first group as
+  words in the generators.
 
 ## Main results
 
-* `TauCeti.Sporadic.Thompson.closure_range_gen`: the generators generate the presented group.
-* `TauCeti.Sporadic.Thompson.eval_gen_eq_one`: each of the thirty-nine relators evaluates to one
-  at the generators.
-* `TauCeti.Sporadic.Thompson.prod_map_gen_eq_one`: each relator word of the first group has
+* {forward}`TauCeti.Sporadic.Thompson.closure_range_gen`: the generators generate the presented
+  group.
+* {forward}`TauCeti.Sporadic.Thompson.eval_gen_eq_one`: each of the thirty-nine relators evaluates
+  to one at the generators.
+* {forward}`TauCeti.Sporadic.Thompson.prod_map_gen_eq_one`: each relator word of the first group has
   product one.
 
 ## References
 
 * G. Havas, L. H. Soicher and R. A. Wilson, *A presentation for the Thompson sporadic simple
-  group*, in *Groups and Computation III* (Columbus, OH, 1999), de Gruyter, Berlin, 2001, 193--200,
-  Theorem 3.1, for the presentation transcribed in `TauCeti.Sporadic.Thompson.presentation`.
+  group*, in _Groups and Computation III_ (Columbus, OH, 1999), de Gruyter, Berlin, 2001, 193--200,
+  Theorem 3.1, for the presentation transcribed in {name}`TauCeti.Sporadic.Thompson.presentation`.
 -/
 
 public section
 
 namespace TauCeti.Sporadic.Thompson
 
-/-- The generator of index `i` of the presented group of `Th`: the generators `a`, `b`, `c`, `d`,
-`e`, `s`, `t`, `u` of the source have the indices `0, …, 7`. -/
+/-- The generator of index {lean}`i` of the presented group of $`\mathrm{Th}`: the generators $`a`,
+$`b`, $`c`, $`d`, $`e`, $`s`, $`t`, $`u` of the source have the indices $`0, \ldots, 7`. -/
 def gen (i : Fin 8) : presentation.Group :=
   PresentedGroup.of (i.cast presentation_generatorCount.symm)
 
-/-- The generator of index `i` is the generator of the presentation with the same index. -/
+/-- The generator of index {lean}`i` is the generator of the presentation with the same index. -/
 theorem gen_def (i : Fin 8) :
     gen i = PresentedGroup.of (i.cast presentation_generatorCount.symm) := (rfl)
 
-/-- The eight generators generate the presented group of `Th`. -/
+/-- The eight generators generate the presented group of $`\mathrm{Th}`. -/
 theorem closure_range_gen : Subgroup.closure (Set.range gen) = ⊤ := by
   rw [eq_top_iff, ← PresentedGroup.closure_range_of]
   refine Subgroup.closure_mono ?_
   rintro _ ⟨i, rfl⟩
   exact ⟨i.cast presentation_generatorCount, rfl⟩
 
-/-- **The relators of `Th` hold at the generators**: each of the thirty-nine transcribed relators
-evaluates to one at `TauCeti.Sporadic.Thompson.gen`. -/
+/-- *The relators of $`\mathrm{Th}` hold at the generators*: each of the thirty-nine transcribed
+relators evaluates to one at {name}`TauCeti.Sporadic.Thompson.gen`. -/
 theorem eval_gen_eq_one : ∀ r ∈ relatorList, r.eval gen = 1 := by
   have key : ∀ r ∈ cast (congrArg (fun k ↦ List (Relator (Fin k))) presentation_generatorCount)
       presentation.transcribed, r.eval gen = 1 :=
@@ -72,11 +78,11 @@ theorem eval_gen_eq_one : ∀ r ∈ relatorList, r.eval gen = 1 := by
       simpa [gen_def] using presentation.eval_of_eq_one r hr
   rwa [presentation_transcribed, cast_cast, cast_eq] at key
 
-/-- The fourteen relators of the first group of `TauCeti.Sporadic.Thompson.presentation`
-(`TauCeti.Sporadic.Thompson.relatorsOne`) as words in the indices of the generators, in the order
-of the transcription. They involve the involutions `a, b, c, d, e` only. The relator `a = (cd)⁴`,
-transcribed as `a ((cd)⁴)⁻¹`, is written as `a (dc)⁴`, the generators `c` and `d` being
-involutions. -/
+/-- The fourteen relators of the first group of {name}`TauCeti.Sporadic.Thompson.presentation`
+({name}`TauCeti.Sporadic.Thompson.relatorsOne`) as words in the indices of the generators, in the
+order of the transcription. They involve the involutions $`a, b, c, d, e` only. The relator
+$`a = (cd)^4`, transcribed as $`a ((cd)^4)^{-1}`, is written as $`a (dc)^4`, the generators $`c` and
+$`d` being involutions. -/
 @[expose]
 def relatorsOneWords : List (List (Fin 8)) :=
   [[0, 0], [1, 1], [2, 2], [3, 3], [4, 4], [0, 1, 0, 1, 0, 1], [0, 4, 0, 4], [1, 2, 1, 2, 1, 2],
@@ -84,7 +90,8 @@ def relatorsOneWords : List (List (Fin 8)) :=
    [1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3, 4, 1, 2, 3,
     4]]
 
-/-- Each relator word of the first group has product one in the presented group of `Th`. -/
+/-- Each relator word of the first group has product one in the presented group of $`\mathrm{Th}`.
+-/
 theorem prod_map_gen_eq_one : ∀ w ∈ relatorsOneWords, (w.map gen).prod = 1 := by
   have key : ∀ r ∈ relatorsOne, r.eval gen = 1 := fun r hr ↦
     eval_gen_eq_one r (by simp [relatorList, hr])

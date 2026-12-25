@@ -38,9 +38,9 @@ part of it.
 
 Here a system is built from the bottom level up:
 {forward (full := TauCeti.LimitGroup.NTQ.System.nil)}`System.nil` has no levels and no variables,
-and {forward (full := TauCeti.LimitGroup.NTQ.System.cons)}`System.cons S X L` puts a level $`L` in
-new variables $`X`, with coefficients in $`G[Y]`, on a system $`S` in the variables $`Y`; its
-variables are $`X \oplus Y`. Commutators are Mathlib's
+and {forward (full := TauCeti.LimitGroup.NTQ.System.cons)}`System.cons` applied to $`S`, $`X` and
+$`L` puts a level $`L` in new variables $`X`, with coefficients in $`G[Y]`, on a system $`S` in the
+variables $`Y`; its variables are $`X \oplus Y`. Commutators are Mathlib's
 $`[x, y] = x y x^{-1} y^{-1}`; only their vanishing matters.
 
 Over a fixed lower group $`H`, a centralizer level extends the full centralizer $`C_H(u)` of an
@@ -322,10 +322,9 @@ theorem comap_Rad_cons_empty {ι : G →* H} {Y : Type v} (S : System G Y) (X : 
   simpa using h (Sum.elim 1 v) (mem_V_cons.2 ⟨by simpa using hv, by simp⟩)
 
 /-- A raw TQ system is _nondegenerate_ when each of its levels has a solution in its raw lower
-group: {name}`nil` is nondegenerate, and
-{name (full := TauCeti.LimitGroup.NTQ.System.cons)}`cons S X L` is nondegenerate when $`S` is and
-the top level $`L`, with its coefficients $`G[Y]` read in $`G_{R_G(S)}` through the quotient map,
-has a solution in $`G_{R_G(S)}`. -/
+group: {name}`nil` is nondegenerate, and {name}`cons` applied to $`S`, $`X` and $`L` is
+nondegenerate when $`S` is and the top level $`L`, with its coefficients $`G[Y]` read in
+$`G_{R_G(S)}` through the quotient map, has a solution in $`G_{R_G(S)}`. -/
 def IsNondegenerate : {Y : Type v} → System G Y → Prop
   | _, nil => True
   | _, cons S _ L => S.IsNondegenerate ∧

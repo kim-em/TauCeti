@@ -10,6 +10,9 @@ public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.SpecialIsogeny.RootSub
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeF4.Carrier
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.OddPowerSteinberg
 public import TauCeti.GroupTheory.FixedPointCandidate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ree F4 Steinberg map and candidate group
@@ -21,16 +24,21 @@ is the derived subgroup of its fixed points modulo the centre of that derived su
 The ambient group consists of algebraic-closure points of the explicit prime-field short-root
 carrier. A comparison with the pinned simply connected F4 group scheme requires an isomorphism
 preserving the root subgroups and exceptional endomorphism. No finiteness or simplicity is assumed
-or proved here. The conventions follow Carter, *Simple Groups of Lie Type*, §14.
+or proved here. The conventions follow Carter, _Simple Groups of Lie Type_, §14.
 
-The root equations cover both positive and negative simple roots, indexed by the nodes of the
-index and, in `steinberg_rootSubgroupPoints`, by the node labels of the carrier itself. They
-specialize `F4ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints` and use
-`SuzukiReeIndex.pow_fieldExponent_apply_lengthPerm` for the odd iterate, following A.-C. Radu,
-*On the cohomology of the Ree groups and kernels of exceptional isogenies*,
-arXiv:2108.06291v2, §2.2. The same equation on every Weyl-transported root subgroup,
-`steinberg_weylRootSubgroupPoints`, specializes
-`F4ShortRoot.PrimeField.specialIsogeny_weylRootSubgroupPoints`.
+The root equations cover both positive and negative simple roots, indexed by the nodes of the index
+and, in
+{forward (full := TauCeti.ReeF4LieIndex.steinberg_rootSubgroupPoints)}`steinberg_rootSubgroupPoints`,
+by the node labels of the carrier itself. They specialize
+{name (full := TauCeti.F4ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints)}`F4ShortRoot.PrimeField.specialIsogeny_rootSubgroupPoints`
+and use
+{name (full := TauCeti.SuzukiReeIndex.pow_fieldExponent_apply_lengthPerm)}`SuzukiReeIndex.pow_fieldExponent_apply_lengthPerm`
+for the odd iterate, following A.-C. Radu, _On the cohomology of the Ree groups and kernels of
+exceptional isogenies_, arXiv:2108.06291v2, §2.2. The same equation on every Weyl-transported root
+subgroup,
+{forward (full := TauCeti.ReeF4LieIndex.steinberg_weylRootSubgroupPoints)}`steinberg_weylRootSubgroupPoints`,
+specializes
+{name (full := TauCeti.F4ShortRoot.PrimeField.specialIsogeny_weylRootSubgroupPoints)}`F4ShortRoot.PrimeField.specialIsogeny_weylRootSubgroupPoints`.
 -/
 
 /- Adapted from the family interface and odd-iterate construction in
@@ -119,8 +127,8 @@ theorem steinberg_def :
     (x := fun j t => d.simpleRootSubgroup j t)
     (fun j t => d.halfFrobenius_simpleRootSubgroup j t) i u
 
-/-- The Ree Steinberg map has parameter exponent `p^m * aᵢ` on each negative simple root,
-where `aᵢ` is the exceptional exponent at the source node. -/
+/-- The Ree Steinberg map has parameter exponent $`p^m \cdot a_i` on each negative simple root,
+where $`a_i` is the exceptional exponent at the source node. -/
 @[simp]
 theorem steinberg_negativeSimpleRootSubgroup (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -134,12 +142,12 @@ theorem steinberg_negativeSimpleRootSubgroup (i : Fin d.val.rank)
     (x := fun j t => d.negativeSimpleRootSubgroup j t)
     (fun j t => d.halfFrobenius_negativeSimpleRootSubgroup j t) i u
 
-/-- **The Ree Steinberg map on a one-parameter map.** Let the parameters `t` range over a monoid
-`A`. If the half-Frobenius carries the map `x` to the map `y`, raising the parameter to its `c`-th
-power, and its square squares the parameter of `y`, then the Steinberg map carries `x` to `y` and
-raises the parameter to the power `2^m * c`, for the parameter `q = 2^(2m+1)`. This is
-`SuzukiReeIndex.pow_fieldExponent_apply_pow` stated for the homomorphisms `d.halfFrobenius` and
-`d.steinberg` in characteristic two. -/
+/-- *The Ree Steinberg map on a one-parameter map.* Let the parameters {lean}`t` range over a monoid
+{lean}`A`. If the half-Frobenius carries the map {lean}`x` to the map {lean}`y`, raising the
+parameter to its {lean}`c`-th power, and its square squares the parameter of {lean}`y`, then the
+Steinberg map carries {lean}`x` to {lean}`y` and raises the parameter to the power $`2^m \cdot c`,
+for the parameter $`q = 2^{2m+1}`. This is {name}`SuzukiReeIndex.pow_fieldExponent_apply_pow` stated
+for the homomorphisms {lean}`d.halfFrobenius` and {lean}`d.steinberg` in characteristic two. -/
 theorem steinberg_apply_pow {A : Type*} [Monoid A] {x y : A → d.AmbientGroup} {c : ℕ}
     (hxy : ∀ t, d.halfFrobenius (x t) = y (t ^ c))
     (hyy : ∀ t, d.halfFrobenius (d.halfFrobenius (y t)) = y (t ^ 2)) (t : A) :
@@ -150,9 +158,9 @@ theorem steinberg_apply_pow {A : Type*} [Monoid A] {x y : A → d.AmbientGroup} 
     (y := y) (c := c) hxy (fun t ↦ by simpa only [characteristic_eq_two] using! hyy t) t
   simpa only [characteristic_eq_two] using! h
 
-/-- **The Ree Steinberg map on the carrier's own numbered simple-root subgroups**, positive and
-negative at once: it reverses the node and raises the parameter to the power `2^m` at a long node
-and `2^(m+1)` at a short one, for the parameter `q = 2^(2m+1)`. -/
+/-- *The Ree Steinberg map on the carrier's own numbered simple-root subgroups*, positive and
+negative at once: it reverses the node and raises the parameter to the power $`2^m` at a long node
+and $`2^{m+1}` at a short one, for the parameter $`q = 2^{2m+1}`. -/
 @[simp]
 theorem steinberg_rootSubgroupPoints (k : Fin 4 ⊕ Fin 4) (u : Multiplicative d.val.Closure) :
     d.steinberg (F4ShortRoot.PrimeField.rootSubgroupPoints k d.val.Closure u) =
@@ -178,9 +186,9 @@ theorem steinberg_rootSubgroupPoints (k : Fin 4 ⊕ Fin 4) (u : Multiplicative d
     (y := fun t ↦ F4ShortRoot.PrimeField.rootSubgroupPoints (F4ShortRoot.isogenyReverse k)
       d.val.Closure (Multiplicative.ofAdd t)) (hτ k) hττ (Multiplicative.toAdd u)
 
-/-- **The Ree Steinberg map on a Weyl-transported root subgroup**: every node of the Weyl word
-and its starting node are reversed, and the parameter is raised to the power `2^m` when the
-starting node is long and `2^(m+1)` when it is short, for the parameter `q = 2^(2m+1)`. -/
+/-- *The Ree Steinberg map on a Weyl-transported root subgroup*: every node of the Weyl word
+and its starting node are reversed, and the parameter is raised to the power $`2^m` when the
+starting node is long and $`2^{m+1}` when it is short, for the parameter $`q = 2^{2m+1}`. -/
 -- Rewrite before the pointwise conjugation formula of the transported root subgroup expands.
 @[simp↓]
 theorem steinberg_weylRootSubgroupPoints (l : List (Fin 4)) (i : Fin 4)

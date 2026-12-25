@@ -7,44 +7,48 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.LieType
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simplicity of the Ree groups `²G₂(q)` on the classification list
+# Simplicity of the Ree groups $`{}^2G_2(q)` on the classification list
 
-The Ree index `²G₂(3^(2m+1))` of the classification list carries, through the dispatcher
-`TauCeti.ValidLieTypeIndex.Group`, the derived subgroup of the fixed points of the Ree Steinberg
-endomorphism modulo its centre. That is the candidate group `TauCeti.ReeG2LieIndex.Group` of the
-Ree family, which `TauCeti.ReeG2LieIndex.isSimpleGroup_group` proves simple and
-`TauCeti.ReeG2LieIndex.natCard_group` proves of order `q³ (q³ + 1) (q - 1)` with `q = 3^(2m+1)`.
-This file reads those results on the dispatcher, for every parameter `m` the validity predicate
-retains.
+The Ree index $`{}^2G_2(3^{2m+1})` of the classification list carries, through the dispatcher
+{name}`TauCeti.ValidLieTypeIndex.Group`, the derived subgroup of the fixed points of the Ree
+Steinberg endomorphism modulo its centre. That is the candidate group
+{name}`TauCeti.ReeG2LieIndex.Group` of the Ree family, which
+{name}`TauCeti.ReeG2LieIndex.isSimpleGroup_group` proves simple and
+{name}`TauCeti.ReeG2LieIndex.natCard_group` proves of order $`q^3 (q^3 + 1) (q - 1)` with
+$`q = 3^{2m+1}`. This file reads those results on the dispatcher, for every parameter $`m` the
+validity predicate retains.
 
 The file follows its counterpart for the Suzuki family,
-`TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Suzuki`, whose theorem
-`TauCeti.ValidLieTypeIndex.isSimpleGroup_suzuki` reads the simplicity of the Suzuki candidate
-group on the dispatcher in the same way.
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Suzuki`, whose theorem
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.Suzuki")}`TauCeti.ValidLieTypeIndex.isSimpleGroup_suzuki`
+reads the simplicity of the Suzuki candidate group on the dispatcher in the same way.
 
 ## Main results
 
-* `TauCeti.ValidLieTypeIndex.isSimpleGroup_reeG2`: the group attached to every valid Ree index of
-  type `G₂` is simple.
-* `TauCeti.ValidLieTypeIndex.natCard_group_reeG2`: its order is `q³ (q³ + 1) (q - 1)` with
-  `q = 3^(2m+1)`; at `m = 1` this is `10073444472`.
+* {forward}`TauCeti.ValidLieTypeIndex.isSimpleGroup_reeG2`: the group attached to every valid Ree
+  index of type $`G_2` is simple.
+* {forward}`TauCeti.ValidLieTypeIndex.natCard_group_reeG2`: its order is $`q^3 (q^3 + 1) (q - 1)`
+  with $`q = 3^{2m+1}`; at $`m = 1` this is $`10073444472`.
 -/
 
 public section
 
 namespace TauCeti.ValidLieTypeIndex
 
-/-- **The Ree groups `²G₂(3^(2m+1))` on the classification list are simple.** -/
+/-- *The Ree groups $`{}^2G_2(3^{2m+1})` on the classification list are simple.* -/
 theorem isSimpleGroup_reeG2 {m : ℕ} (hv : (LieTypeIndex.reeG2 m).Valid) :
     IsSimpleGroup (ValidLieTypeIndex.Group ⟨_, hv⟩) := by
   unfold ValidLieTypeIndex.Group
   rw [steinberg_reeG2]
   exact ReeG2LieIndex.isSimpleGroup_group ⟨⟨_, hv⟩, by simp⟩
 
-/-- **The Ree group `²G₂(q)` on the classification list has order `q³ (q³ + 1) (q - 1)`**, with
-`q = 3^(2m+1)`. -/
+/-- *The Ree group $`{}^2G_2(q)` on the classification list has order $`q^3 (q^3 + 1) (q - 1)`*,
+with $`q = 3^{2m+1}`. -/
 theorem natCard_group_reeG2 {m : ℕ} (hv : (LieTypeIndex.reeG2 m).Valid) :
     Nat.card (ValidLieTypeIndex.Group ⟨_, hv⟩) =
       (3 ^ (2 * m + 1)) ^ 3 * ((3 ^ (2 * m + 1)) ^ 3 + 1) * (3 ^ (2 * m + 1) - 1) := by

@@ -7,26 +7,32 @@ module
 
 public import Mathlib.GroupTheory.PushoutI
 public import TauCeti.GroupTheory.CoprodI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amalgamated products over a trivial monoid are free products
 
-The amalgamated product `Monoid.PushoutI φ` of a family of monoids `G i` along maps
-`φ i : H →* G i` identifies the images of `H` in the factors. When `H` is trivial there is
-nothing to identify, and the amalgamated product is the free product `Monoid.CoprodI G`. For a
-family of two monoids indexed by `Bool` this is the binary free product
-`Monoid.Coprod (G false) (G true)`: an amalgam `A ∗_C B` with `C = 1` is the free product
-`A ∗ B`.
+The amalgamated product $`\operatorname{PushoutI}(\varphi)` of a family of monoids $`G_i` along maps
+$`\varphi_i`, monoid homomorphisms from $`H` to $`G_i`, identifies the images of $`H` in the
+factors. When $`H` is trivial there is nothing to identify, and the amalgamated product is the free
+product {name}`Monoid.CoprodI` of $`G`. For a family of two monoids indexed by {name}`Bool` this is
+the binary free product {name}`Monoid.Coprod` of $`G(\mathrm{false})` and $`G(\mathrm{true})`: an
+amalgam $`A \ast_C B` with $`C = 1` is the free product $`A * B`.
 
 ## Main definitions
 
-* `Monoid.PushoutI.equivCoprodI`: `PushoutI φ ≃* CoprodI G` when the base monoid is trivial.
-* `Monoid.PushoutI.equivCoprod`: `PushoutI φ ≃* Coprod (G false) (G true)` for a family indexed
-  by `Bool` over a trivial base monoid.
+* {forward}`Monoid.PushoutI.equivCoprodI`:
+  $`\operatorname{PushoutI}(\varphi) \simeq_{*} \operatorname{CoprodI}(G)` when the base monoid is
+  trivial.
+* {forward}`Monoid.PushoutI.equivCoprod`:
+  $`\operatorname{PushoutI}(\varphi) \simeq_{*} \operatorname{Coprod}(G(\mathrm{false}), G(\mathrm{true}))`
+  for a family indexed by {name}`Bool` over a trivial base monoid.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §1.1.
+* J.-P. Serre, _Trees_, Chapter I, §1.1.
 -/
 
 public section
@@ -39,7 +45,7 @@ variable {ι : Type*} {G : ι → Type*} {H : Type*} [∀ i, Monoid (G i)] [Mono
   (φ : ∀ i, H →* G i) [Subsingleton H]
 
 /-- The amalgamated product of a family of monoids over a trivial monoid is their free product:
-the canonical map `Monoid.PushoutI.ofCoprodI` from the free product is an isomorphism. -/
+the canonical map {name}`Monoid.PushoutI.ofCoprodI` from the free product is an isomorphism. -/
 def equivCoprodI : PushoutI φ ≃* CoprodI G :=
   MonoidHom.toMulEquiv
     (lift (fun _ => CoprodI.of) 1 fun i => by
@@ -75,8 +81,8 @@ variable {G : Bool → Type*} {H : Type*} [∀ i, Monoid (G i)] [Monoid H]
   (φ : ∀ i, H →* G i) [Subsingleton H]
 
 /-- The amalgamated product of two monoids over a trivial monoid is their free product: the
-inclusions of the factors `G false` and `G true` correspond to `Monoid.Coprod.inl` and
-`Monoid.Coprod.inr`. -/
+inclusions of the factors {lean}`G false` and {lean}`G true` correspond to {name}`Monoid.Coprod.inl`
+and {name}`Monoid.Coprod.inr`. -/
 def equivCoprod : PushoutI φ ≃* Coprod (G false) (G true) :=
   (equivCoprodI φ).trans (CoprodI.boolEquivCoprod G)
 

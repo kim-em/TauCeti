@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.PushoutI.Basic
 import TauCeti.Algebra.Group.Subgroup.EqOn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dehn twists of amalgamated products
@@ -17,31 +20,33 @@ factor by that parameter. The inverse uses the inverse parameter, and compositio
 multiplication of parameters in the same order. When the boundary maps are injective, the
 twist is the identity exactly when its parameter is central in the right factor.
 
-The construction works even for noninjective boundary maps; the identity criterion and the
-necessity of the centralizer hypothesis need injectivity. The two factors are indexed by `false`
-and `true`. Subgroup image formulas express preservation of their conjugacy classes, as used in
-modular groups of one-edge splittings. More generally, on each conjugate `w G_i w⁻¹` of a factor
-the twist `τ` agrees with an inner automorphism of the amalgamated product: with conjugation by
-`τ(w) w⁻¹` on the conjugates of the left factor, and by `τ(w) z w⁻¹` on those of the right factor
-(`Monoid.PushoutI.eqOn_dehnTwist_conj_of_false`, `Monoid.PushoutI.eqOn_dehnTwist_conj_of_true`).
-So `τ` carries every subgroup of such a conjugate to a conjugate of that subgroup, though in
-general not to itself. The construction uses Mathlib's `Monoid.PushoutI.lift`.
+The construction works even for noninjective boundary maps; the identity criterion and the necessity
+of the centralizer hypothesis need injectivity. The two factors are indexed by {name}`false` and
+{name}`true`. Subgroup image formulas express preservation of their conjugacy classes, as used in
+modular groups of one-edge splittings. More generally, on each conjugate $`w G_i w^{-1}` of a factor
+the twist $`\tau` agrees with an inner automorphism of the amalgamated product: with conjugation by
+$`\tau(w) w^{-1}` on the conjugates of the left factor, and by $`\tau(w) z w^{-1}` on those of the
+right factor ({forward}`Monoid.PushoutI.eqOn_dehnTwist_conj_of_false`,
+{forward}`Monoid.PushoutI.eqOn_dehnTwist_conj_of_true`). So $`\tau` carries every subgroup of such a
+conjugate to a conjugate of that subgroup, though in general not to itself. The construction uses
+Mathlib's {name}`Monoid.PushoutI.lift`.
 
 The centralizer hypothesis is necessary: with injective boundary maps, the rule fixing the left
-factor and conjugating the right factor by an element `z` of the right factor extends to an
-endomorphism exactly when `z` centralizes the image of the amalgamating group
-(`Monoid.PushoutI.exists_map_of_true_eq_iff_mem_centralizer`).
+factor and conjugating the right factor by an element $`z` of the right factor extends to an
+endomorphism exactly when $`z` centralizes the image of the amalgamating group
+({forward}`Monoid.PushoutI.exists_map_of_true_eq_iff_mem_centralizer`).
 
-A parameter in the *left* factor centralizing the image of the amalgamating group also defines
-an automorphism fixing the left factor and conjugating the right factor
-(`Monoid.PushoutI.leftDehnTwist`). These twists fix their own parameters, so they compose in the
-order opposite to multiplication of parameters. On the images of an element of the amalgamating
-group the two families agree; this is the twist of `A ∗_C B` by a central element of `C`.
+A parameter in the _left_ factor centralizing the image of the amalgamating group also defines an
+automorphism fixing the left factor and conjugating the right factor
+({forward}`Monoid.PushoutI.leftDehnTwist`). These twists fix their own parameters, so they compose
+in the order opposite to multiplication of parameters. On the images of an element of the
+amalgamating group the two families agree; this is the twist of $`A *_C B` by a central element of
+$`C`.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, §5.1.4 and §9.
-* J.-P. Serre, *Trees*, Chapter I, §1.1 (the amalgam universal property).
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, §5.1.4 and §9.
+* J.-P. Serre, _Trees_, Chapter I, §1.1 (the amalgam universal property).
 -/
 
 public section
@@ -55,7 +60,7 @@ private def twistFactor (g : PushoutI φ) : ∀ i, G i →* PushoutI φ
   | false => of false
   | true => (MulAut.conj g).toMonoidHom.comp (of true)
 
-/-- The endomorphism fixing the left factor and conjugating the right factor by an element `g`
+/-- The endomorphism fixing the left factor and conjugating the right factor by an element {lean}`g`
 of the pushout commuting with the amalgamating group. -/
 private def twistHom (g : PushoutI φ) (hg : ∀ c, Commute g (base φ c)) :
     PushoutI φ →* PushoutI φ :=
@@ -105,7 +110,7 @@ private theorem rightHom_comp (z w : Subgroup.centralizer (Set.range (φ true)))
 private theorem rightHom_one : rightHom φ 1 = MonoidHom.id _ := by
   simpa [rightHom] using twistHom_one φ
 
-/-- The Dehn twist fixing the left factor and conjugating the right factor by `z`, as a
+/-- The Dehn twist fixing the left factor and conjugating the right factor by $`z`, as a
 homomorphism from the parameters, which centralize the right-hand image of the amalgamating
 group. Composition has the same order as multiplication of the parameters. -/
 def dehnTwist : Subgroup.centralizer (Set.range (φ true)) →* MulAut (PushoutI φ) where
@@ -178,8 +183,8 @@ exactly when its parameter is central in the right factor. -/
   simp only [Subgroup.map_map]
   exact congrArg K.map (MonoidHom.ext fun b => by simp [MulAut.conj_apply])
 
-/-- On every conjugate `w A w⁻¹` of the left factor `A`, the twist `τ` agrees with conjugation by
-`τ(w) w⁻¹` in the amalgamated product. -/
+/-- On every conjugate $`w A w^{-1}` of the left factor $`A`, the twist $`\tau` agrees with
+conjugation by $`\tau(w) w^{-1}` in the amalgamated product. -/
 theorem eqOn_dehnTwist_conj_of_false (z : Subgroup.centralizer (Set.range (φ true)))
     (w : PushoutI φ) :
     Set.EqOn (dehnTwist φ z) (MulAut.conj (dehnTwist φ z w * w⁻¹))
@@ -190,8 +195,8 @@ theorem eqOn_dehnTwist_conj_of_false (z : Subgroup.centralizer (Set.range (φ tr
     simp
   simpa only [mul_one, Subgroup.coe_map, MonoidHom.coe_ofClass] using h.map_conj w
 
-/-- On every conjugate `w B w⁻¹` of the right factor `B`, the twist `τ` with parameter `z` agrees
-with conjugation by `τ(w) z w⁻¹` in the amalgamated product. -/
+/-- On every conjugate $`w B w^{-1}` of the right factor $`B`, the twist $`\tau` with parameter
+{lean}`z` agrees with conjugation by $`\tau(w) z w^{-1}` in the amalgamated product. -/
 theorem eqOn_dehnTwist_conj_of_true (z : Subgroup.centralizer (Set.range (φ true)))
     (w : PushoutI φ) :
     Set.EqOn (dehnTwist φ z) (MulAut.conj (dehnTwist φ z w * of true (z : G true) * w⁻¹))
@@ -206,9 +211,9 @@ theorem eqOn_dehnTwist_conj_of_true (z : Subgroup.centralizer (Set.range (φ tru
 /-! ### Necessity of the centralizer hypothesis -/
 
 /-- With injective boundary maps, an endomorphism of the amalgamated product that fixes the left
-factor and conjugates the right factor by an element `z` of the right factor can only exist when
-`z` centralizes the image of the amalgamating group: the prescription sends an amalgamated
-element `c` both to `c` and to `z * c * z⁻¹`. -/
+factor and conjugates the right factor by an element {lean}`z` of the right factor can only exist
+when {lean}`z` centralizes the image of the amalgamating group: the prescription sends an
+amalgamated element $`c` both to $`c` and to $`z \cdot c \cdot z^{-1}`. -/
 theorem mem_centralizer_range_of_map_of_true_eq (hφ : ∀ i, Function.Injective (φ i))
     {z : G true} (f : PushoutI φ →* PushoutI φ) (hfalse : ∀ a, f (of false a) = of false a)
     (htrue : ∀ b, f (of true b) = of true z * of true b * (of true z)⁻¹) :
@@ -219,9 +224,9 @@ theorem mem_centralizer_range_of_map_of_true_eq (hφ : ∀ i, Function.Injective
     rw [← htrue, of_apply_eq_base, ← of_apply_eq_base φ false, hfalse]
   simpa [map_mul] using (mul_inv_eq_iff_eq_mul.mp h.symm).symm
 
-/-- With injective boundary maps, the rule fixing the left factor and conjugating the right
-factor by an element `z` of the right factor defines an endomorphism of the amalgamated product
-exactly when `z` centralizes the image of the amalgamating group. -/
+/-- With injective boundary maps, the rule fixing the left factor and conjugating the right factor
+by an element {lean}`z` of the right factor defines an endomorphism of the amalgamated product
+exactly when {lean}`z` centralizes the image of the amalgamating group. -/
 theorem exists_map_of_true_eq_iff_mem_centralizer (hφ : ∀ i, Function.Injective (φ i))
     {z : G true} :
     (∃ f : PushoutI φ →* PushoutI φ, (∀ a, f (of false a) = of false a) ∧
@@ -244,10 +249,10 @@ private theorem leftHom_comp (z w : Subgroup.centralizer (Set.range (φ false)))
 private theorem leftHom_one : leftHom φ 1 = MonoidHom.id _ := by
   simpa [leftHom] using twistHom_one φ
 
-/-- The twist fixing the left factor and conjugating the right factor by a parameter `z` of the
-*left* factor centralizing the left-hand image of the amalgamating group. Since these twists fix
-their own parameters, they compose in the order opposite to multiplication of parameters:
-see `leftDehnTwist_mul`. -/
+/-- The twist fixing the left factor and conjugating the right factor by a parameter {lean}`z` of
+the _left_ factor centralizing the left-hand image of the amalgamating group. Since these twists fix
+their own parameters, they compose in the order opposite to multiplication of parameters: see
+{forward}`leftDehnTwist_mul`. -/
 def leftDehnTwist (z : Subgroup.centralizer (Set.range (φ false))) : MulAut (PushoutI φ) :=
   MonoidHom.toMulEquiv (leftHom φ z) (leftHom φ z⁻¹)
     (by rw [leftHom_comp, mul_inv_cancel, leftHom_one])

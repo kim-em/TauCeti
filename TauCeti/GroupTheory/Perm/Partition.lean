@@ -12,97 +12,113 @@ import Mathlib.GroupTheory.Perm.Fin
 import TauCeti.Combinatorics.Enumerative.Partition.Basic
 import TauCeti.Data.Multiset.Replicate
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycle types that count fixed points
 
-`Equiv.Perm.cycleType σ` lists the lengths of the cycles of `σ` that are at least two, so it
-forgets the fixed points and is a partition of `σ.support.card` rather than of the ambient
-cardinality. The factorization type of a polynomial modulo a prime is, by contrast, a partition
-of the degree that keeps its parts equal to one. The corrected invariant
+The cycle type {name}`Equiv.Perm.cycleType` of $`\sigma` lists the lengths of its cycles that are at
+least two, so it forgets the fixed points and is a partition of $`|\operatorname{support}(\sigma)|`
+rather than of the ambient cardinality. The factorization type of a polynomial modulo a prime is, by
+contrast, a partition of the degree that keeps its parts equal to one. The corrected invariant
 
-`σ.cycleType + Multiset.replicate (Fintype.card α - σ.support.card) 1`
+$`\operatorname{cycleType}(\sigma) + \operatorname{replicate}(\operatorname{card}(\alpha) - |\operatorname{support}(\sigma)|, 1)`
 
-is already in Mathlib: it is `(Equiv.Perm.partition σ).parts`, the multiset of parts of
-`Equiv.Perm.partition`, and `Equiv.Perm.parts_partition` is its defining equation. This file adds
-the API that a comparison with a multiset of factor degrees needs, on that multiset.
+is already in Mathlib: it is the multiset {name}`Nat.Partition.parts` of parts of the partition
+{name}`Equiv.Perm.partition` of $`\sigma`, and {name}`Equiv.Perm.parts_partition` is its defining
+equation. This file adds the API that a comparison with a multiset of factor degrees needs, on that
+multiset.
 
 ## Main results
 
-* `fullCycleType` is the canonical name for the complete cycle-length multiset; its bridge to
-  Mathlib's partition API and its sum, identity, conjugacy, and transport lemmas are included.
-* `Equiv.Perm.count_one_parts_partition`, `Equiv.Perm.count_parts_partition_of_ne_one`: the parts
-  equal to one are the fixed points of `σ`, and at every value other than one the multiset counts a
-  part as often as `Equiv.Perm.cycleType` does. Together with Mathlib's
-  `Equiv.Perm.filter_parts_partition_eq_cycleType` these say that no information is gained or
+* {forward (full := Equiv.Perm.fullCycleType)}`fullCycleType` is the canonical name for the complete
+  cycle-length multiset; its bridge to Mathlib's partition API and its sum, identity, conjugacy, and
+  transport lemmas are included.
+* {forward}`Equiv.Perm.count_one_parts_partition`,
+  {forward}`Equiv.Perm.count_parts_partition_of_ne_one`: the parts equal to one are the fixed points
+  of $`\sigma`, and at every value other than one the multiset counts a part as often as
+  {name}`Equiv.Perm.cycleType` does. Together with Mathlib's
+  {name}`Equiv.Perm.filter_parts_partition_eq_cycleType` these say that no information is gained or
   lost.
-* `Equiv.Perm.parts_partition_eq_cycleType_iff`: the correction is trivial exactly for a
+* {forward}`Equiv.Perm.parts_partition_eq_cycleType_iff`: the correction is trivial exactly for a
   permutation with no fixed point.
-* `Equiv.Perm.parts_partition_conj`: the multiset is constant on conjugacy classes.
-* `Equiv.Perm.lcm_parts_partition`, `Equiv.Perm.sign_of_parts_partition`: the order and the sign
-  of a permutation, read off the corrected multiset. These are the two invariants that a single
-  exhibited factorization type contributes to the group that exhibits it.
-* `Equiv.Perm.exists_orderOf_eq_iff`: the orders of the permutations of a finite type are exactly
-  the least common multiples of the partitions of its cardinality.
-* `Equiv.Perm.parts_partition_permCongr`: transport along an equivalence `α ≃ β` of the underlying
-  types leaves it unchanged. Its ingredient `Equiv.Perm.cycleType_permCongr` is proved here too,
-  since Mathlib records only `Equiv.Perm.sign_permCongr`. The form for `Equiv.permCongrHom`, the
-  group isomorphism a relabelling induces, needs no separate lemma: Mathlib's `simp` lemma
-  `Equiv.permCongrHom_coe` rewrites it to `Equiv.permCongr`.
-* `Equiv.Perm.parts_partition_of_isCycle`, `Equiv.Perm.parts_partition_swap`: the values on a cycle
-  and on a transposition, which are the two shapes the low-degree recognition theorems read.
-* `Equiv.Perm.cycleType_eq_singleton_iff`: a single cycle length `n` characterizes a cycle moving
-  `n` points; through `Equiv.Perm.filter_fullCycleType_eq_cycleType` this reads a cycle off a full
-  cycle type.
-* `Equiv.Perm.fullCycleType_eq_map_card_filter`: the full cycle type is the multiset of orbit
-  sizes, read through any function whose fibres are the orbits.
-* `Equiv.Perm.fullCycleType_eq_sum_subtypePerm`: the full cycle type is additive over the fibres
-  of any function that `σ` preserves; `Equiv.Perm.fullCycleType_eq_add_subtypePerm` is the form
-  for a `σ`-stable predicate and its complement.
-* `Equiv.Perm.fullCycleType_eq_map_univ`: the full cycle type is the multiset of the cycle
+* {forward}`Equiv.Perm.parts_partition_conj`: the multiset is constant on conjugacy classes.
+* {forward}`Equiv.Perm.lcm_parts_partition`, {forward}`Equiv.Perm.sign_of_parts_partition`: the
+  order and the sign of a permutation, read off the corrected multiset. These are the two invariants
+  that a single exhibited factorization type contributes to the group that exhibits it.
+* {forward}`Equiv.Perm.exists_orderOf_eq_iff`: the orders of the permutations of a finite type are
+  exactly the least common multiples of the partitions of its cardinality.
+* {forward}`Equiv.Perm.parts_partition_permCongr`: transport along an equivalence
+  $`\alpha \simeq \beta` of the underlying types leaves it unchanged. Its ingredient
+  {forward}`Equiv.Perm.cycleType_permCongr` is proved here too, since Mathlib records only
+  {name}`Equiv.Perm.sign_permCongr`. The form for {name}`Equiv.permCongrHom`, the group isomorphism
+  a relabelling induces, needs no separate lemma: Mathlib's {tactic}`simp` lemma
+  {name}`Equiv.permCongrHom_coe` rewrites it to {name}`Equiv.permCongr`.
+* {forward}`Equiv.Perm.parts_partition_of_isCycle`, {forward}`Equiv.Perm.parts_partition_swap`: the
+  values on a cycle and on a transposition, which are the two shapes the low-degree recognition
+  theorems read.
+* {forward}`Equiv.Perm.cycleType_eq_singleton_iff`: a single cycle length $`n` characterizes a cycle
+  moving $`n` points; through {forward}`Equiv.Perm.filter_fullCycleType_eq_cycleType` this reads a
+  cycle off a full cycle type.
+* {forward}`Equiv.Perm.fullCycleType_eq_map_card_filter`: the full cycle type is the multiset of
+  orbit sizes, read through any function whose fibres are the orbits.
+* {forward}`Equiv.Perm.fullCycleType_eq_sum_subtypePerm`: the full cycle type is additive over the
+  fibres of any function that $`\sigma` preserves;
+  {forward}`Equiv.Perm.fullCycleType_eq_add_subtypePerm` is the form for a $`\sigma`-stable
+  predicate and its complement.
+* {forward}`Equiv.Perm.fullCycleType_eq_map_univ`: the full cycle type is the multiset of the cycle
   lengths, read through any finite type labelling the cycles.
-* `Equiv.Perm.orbitQuotientEquivCycleFactorsSumFixedPoints`: the classes of `Equiv.Perm.SameCycle`
-  are the nontrivial cycle factors together with the fixed points, via the point-level map
-  `Equiv.Perm.cycleFactorOrFixedPoint`.
-* `Equiv.Perm.card_fullCycleType`: the full cycle type has one part for each class of
-  `Equiv.Perm.SameCycle`.
-* `Equiv.Perm.fullCycleType_eq_singleton_iff`: a permutation has full cycle type `{n}` exactly when
-  its action has exactly one orbit, counting a fixed point as a one-element orbit, and the carrier
-  has `n` points.
-* `Equiv.Perm.fullCycleType_addRight_eq_singleton_of_zmultiples_eq_top`: translation by an
+* {forward}`Equiv.Perm.orbitQuotientEquivCycleFactorsSumFixedPoints`: the classes of
+  {name}`Equiv.Perm.SameCycle` are the nontrivial cycle factors together with the fixed points, via
+  the point-level map {forward}`Equiv.Perm.cycleFactorOrFixedPoint`.
+* {forward}`Equiv.Perm.card_fullCycleType`: the full cycle type has one part for each class of
+  {name}`Equiv.Perm.SameCycle`.
+* {forward}`Equiv.Perm.fullCycleType_eq_singleton_iff`: a permutation has full cycle type
+  {forward_lean}`({n} : Multiset ℕ)` exactly when its action has exactly one orbit, counting a fixed
+  point as a one-element orbit, and the carrier has $`n` points.
+* {forward}`Equiv.Perm.fullCycleType_addRight_eq_singleton_of_zmultiples_eq_top`: translation by an
   additive generator of a finite group has full cycle type consisting of the group order.
-* `Equiv.Perm.fullCycleType_eq_map_card_orbit`: the full cycle type is the multiset of the sizes
-  of the orbits of `⟨σ⟩` on the carrier, with `Equiv.Perm.sameCycle_iff_mem_orbit_zpowers`,
-  `Equiv.Perm.coe_support_cycleOf_eq_orbit_zpowers` and `Equiv.Perm.orbit_zpowers_eq_singleton`
-  identifying those orbits with the cycle supports and the fixed points.
-* `Equiv.Perm.mem_fullCycleType_iff`: the parts of the full cycle type are exactly the lengths
-  of the cycles, the minimal periods of the points.
-* `Equiv.Perm.cycleType_eq_replicate_of_forall_minimalPeriod_eq`: if every moved point has
-  minimal period `k`, the cycle type consists of `#σ.support / k` parts equal to `k`.
-* `Equiv.Perm.count_one_fullCycleType_eq_card_filter`: the parts equal to one in the full cycle
-  type count the fixed points.
-* `Equiv.Perm.card_filter_inv_apply_eq_self`: a permutation and its inverse have the same number
-  of fixed points.
+* {forward}`Equiv.Perm.fullCycleType_eq_map_card_orbit`: the full cycle type is the multiset of the
+  sizes of the orbits of $`\langle\sigma\rangle` on the carrier, with
+  {name}`Equiv.Perm.sameCycle_iff_mem_orbit_zpowers`,
+  {forward}`Equiv.Perm.coe_support_cycleOf_eq_orbit_zpowers` and
+  {forward}`Equiv.Perm.orbit_zpowers_eq_singleton` identifying those orbits with the cycle supports
+  and the fixed points.
+* {forward}`Equiv.Perm.mem_fullCycleType_iff`: the parts of the full cycle type are exactly the
+  lengths of the cycles, the minimal periods of the points.
+* {forward}`Equiv.Perm.cycleType_eq_replicate_of_forall_minimalPeriod_eq`: if every moved point has
+  minimal period $`k`, the cycle type consists of $`|\operatorname{support}(\sigma)| / k` parts
+  equal to $`k`.
+* {forward}`Equiv.Perm.count_one_fullCycleType_eq_card_filter`: the parts equal to one in the full
+  cycle type count the fixed points.
+* {forward}`Equiv.Perm.card_filter_inv_apply_eq_self`: a permutation and its inverse have the same
+  number of fixed points.
 
 ## Implementation notes
 
-The definition `fullCycleType σ` below uses the same `[Fintype α] [DecidableEq α]` arguments as
-`Equiv.Perm.partition`, so the invariant is a wrapper around its defining expression. The
-public `pos_of_mem_fullCycleType` lemma exposes the positivity of its parts
-(`Nat.Partition.parts_pos`),
-and `count_fullCycleType_of_ne_one` exposes the non-one count comparison. The filter lemma
-(`Equiv.Perm.filter_parts_partition_eq_cycleType`) and the completeness of the conjugacy invariant
-(`Equiv.Perm.partition_eq_of_isConj`) remain stated for `partition.parts` and are available through
-the defining bridge. Downstream statements use `(Equiv.Perm.partition σ).parts`, which is a bare
-`Multiset ℕ` and so can be compared with a multiset of factor degrees directly; it is the bundled
-`σ.partition`, whose type `Nat.Partition n` is indexed by the ambient cardinality, that cannot.
+The definition {forward (full := Equiv.Perm.fullCycleType)}`fullCycleType` below uses the same
+{forward_lean}`Fintype α` and {forward_lean}`DecidableEq α` instance arguments as
+{name}`Equiv.Perm.partition`, so the invariant is a wrapper around its defining expression. The
+public {forward (full := Equiv.Perm.pos_of_mem_fullCycleType)}`pos_of_mem_fullCycleType` lemma
+exposes the positivity of its parts ({name}`Nat.Partition.parts_pos`), and
+{forward (full := Equiv.Perm.count_fullCycleType_of_ne_one)}`count_fullCycleType_of_ne_one` exposes
+the non-one count comparison. The filter lemma
+({name}`Equiv.Perm.filter_parts_partition_eq_cycleType`) and the completeness of the conjugacy
+invariant ({name}`Equiv.Perm.partition_eq_of_isConj`) remain stated for {name}`Nat.Partition.parts`
+of {name}`Equiv.Perm.partition` and are available through the defining bridge. Downstream statements
+use the parts {name}`Nat.Partition.parts` of {name}`Equiv.Perm.partition` of $`\sigma`, which form a
+bare {lean}`Multiset ℕ` and so can be compared with a multiset of factor degrees directly; it is the
+bundled partition {name}`Equiv.Perm.partition` of $`\sigma` itself, whose type
+{forward_lean}`Nat.Partition n` is indexed by the ambient cardinality, that cannot.
 
-Since `Equiv.Perm.partition` takes the `DecidableEq α` of its carrier as an instance argument and
-is not `noncomputable`, the multiset below is written at the carrier's own instance rather than at
-`Classical.propDecidable`, which is what the downstream comparison with a factorization type is
-stated with. The invariant and its API are in the `Equiv.Perm` namespace, so permutation
-expressions can use dot notation and the statements sit alongside the partition lemmas they
-refine.
+Since {name}`Equiv.Perm.partition` takes the {forward_lean}`DecidableEq α` of its carrier as an
+instance argument and is not marked noncomputable, the multiset below is written at the carrier's
+own instance rather than at {name}`Classical.propDecidable`, which is what the downstream comparison
+with a factorization type is stated with. The invariant and its API are in the {name}`Equiv.Perm`
+namespace, so permutation expressions can use dot notation and the statements sit alongside the
+partition lemmas they refine.
 -/
 
 public section
@@ -119,33 +135,33 @@ section
 
 variable [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 
-/-- The cycle lengths of `σ`, including one part for each fixed point.
+/-- The cycle lengths of {lean}`σ`, including one part for each fixed point.
 
-Unlike `Equiv.Perm.cycleType`, this is a partition of the cardinality of the whole carrier. It
+Unlike {name}`Equiv.Perm.cycleType`, this is a partition of the cardinality of the whole carrier. It
 is the permutation-side cycle invariant used to compare a Galois action with factor degrees. -/
 def fullCycleType (σ : Equiv.Perm α) : Multiset ℕ :=
   σ.cycleType + Multiset.replicate (Fintype.card α - σ.supportFinset.card) 1
 
 /-! ### The two halves of the multiset -/
 
-/-- The parts of `Equiv.Perm.partition` equal to one are the fixed points of `σ`. Together with
-`Equiv.Perm.filter_parts_partition_eq_cycleType`, which recovers the cycle lengths, this says that
-the correction neither gains nor loses information. -/
+/-- The parts of {name}`Equiv.Perm.partition` equal to one are the fixed points of {lean}`σ`.
+Together with {name}`Equiv.Perm.filter_parts_partition_eq_cycleType`, which recovers the cycle
+lengths, this says that the correction neither gains nor loses information. -/
 @[simp]
 theorem count_one_parts_partition (σ : Equiv.Perm α) :
     σ.partition.parts.count 1 = Fintype.card α - σ.supportFinset.card := by
   rw [parts_partition, Multiset.count_add, Multiset.count_replicate_self,
     Multiset.count_eq_zero_of_notMem fun h => (one_lt_of_mem_cycleType h).false, zero_add]
 
-/-- At every value other than one, `Equiv.Perm.partition` counts a part as often as
-`Equiv.Perm.cycleType` does. -/
+/-- At every value other than one, {name}`Equiv.Perm.partition` counts a part as often as
+{name}`Equiv.Perm.cycleType` does. -/
 @[simp]
 theorem count_parts_partition_of_ne_one (σ : Equiv.Perm α) {n : ℕ} (hn : n ≠ 1) :
     σ.partition.parts.count n = σ.cycleType.count n := by
   simp [parts_partition, Multiset.count_replicate, hn.symm]
 
-/-- The number of parts of `Equiv.Perm.partition` is the number of cycles of `σ` of length at
-least two together with its fixed points. -/
+/-- The number of parts of {name}`Equiv.Perm.partition` is the number of cycles of {lean}`σ` of
+length at least two together with its fixed points. -/
 @[simp]
 theorem card_parts_partition (σ : Equiv.Perm α) :
     Multiset.card σ.partition.parts =
@@ -154,9 +170,9 @@ theorem card_parts_partition (σ : Equiv.Perm α) :
 
 /-! ### The correction term -/
 
-/-- The correction is trivial exactly when the permutation has no fixed point. This is the one
-place where the parts of `Equiv.Perm.partition` and `Equiv.Perm.cycleType` may be exchanged, and
-the hypothesis is about `σ`, not about the ambient type. -/
+/-- The correction is trivial exactly when the permutation has no fixed point. This is the one place
+where the parts of {name}`Equiv.Perm.partition` and {name}`Equiv.Perm.cycleType` may be exchanged,
+and the hypothesis is about {lean}`σ`, not about the ambient type. -/
 theorem parts_partition_eq_cycleType_iff {σ : Equiv.Perm α} :
     σ.partition.parts = σ.cycleType ↔ σ.supportFinset = Finset.univ := by
   constructor
@@ -167,8 +183,8 @@ theorem parts_partition_eq_cycleType_iff {σ : Equiv.Perm α} :
   · intro h
     rw [parts_partition, h, Finset.card_univ, Nat.sub_self, Multiset.replicate_zero, add_zero]
 
-/-- For a permutation with no fixed point, the parts of `Equiv.Perm.partition` are
-`Equiv.Perm.cycleType`. -/
+/-- For a permutation with no fixed point, the parts of {name}`Equiv.Perm.partition` are
+{name}`Equiv.Perm.cycleType`. -/
 theorem parts_partition_eq_cycleType {σ : Equiv.Perm α}
     (hσ : σ.supportFinset = Finset.univ) : σ.partition.parts = σ.cycleType :=
   parts_partition_eq_cycleType_iff.2 hσ
@@ -196,8 +212,8 @@ theorem parts_partition_of_isCycle {σ : Equiv.Perm α} (hσ : σ.IsCycle) :
       σ.supportFinset.card ::ₘ Multiset.replicate (Fintype.card α - σ.supportFinset.card) 1 := by
   rw [parts_partition, hσ.cycleType, Multiset.singleton_add]
 
-/-- The cycle type of a transposition, with its fixed points restored: on a type with `n` points
-a transposition has parts `{2, 1, …, 1}` with `n - 2` parts equal to one. -/
+/-- The cycle type of a transposition, with its fixed points restored: on a type with $`n` points
+a transposition has parts $`\{2, 1, \ldots, 1\}` with $`n - 2` parts equal to one. -/
 theorem parts_partition_swap {x y : α} (hxy : x ≠ y) :
     (swap x y).partition.parts = 2 ::ₘ Multiset.replicate (Fintype.card α - 2) 1 := by
   rw [parts_partition_of_isCycle (isCycle_swap hxy), card_supportFinset_swap hxy]
@@ -211,8 +227,9 @@ theorem parts_partition_of_isEmpty [IsEmpty α] (σ : Equiv.Perm α) :
 
 /-! ### Conjugacy -/
 
-/-- The parts of `Equiv.Perm.partition` are constant on conjugacy classes. This is the unbundled
-form of Mathlib's `Equiv.Perm.partition_eq_of_isConj`, which also gives the converse. -/
+/-- The parts of {name}`Equiv.Perm.partition` are constant on conjugacy classes. This is the
+unbundled form of Mathlib's {name}`Equiv.Perm.partition_eq_of_isConj`, which also gives the
+converse. -/
 @[simp]
 theorem parts_partition_conj (g σ : Equiv.Perm α) :
     (g * σ * g⁻¹).partition.parts = σ.partition.parts :=
@@ -230,9 +247,9 @@ The two invariants that a single exhibited factorization type contributes: the o
 permutation it exhibits, which divides the order of any group containing it, and its sign. -/
 
 /-- The order of a permutation is the least common multiple of the parts of
-`Equiv.Perm.partition`. The parts equal to one contribute nothing, so this agrees with
-`Equiv.Perm.lcm_cycleType`; stating it here means that a factorization type can be read as a lower
-bound on the order of a group directly, without first discarding its fixed points. -/
+{name}`Equiv.Perm.partition`. The parts equal to one contribute nothing, so this agrees with
+{name}`Equiv.Perm.lcm_cycleType`; stating it here means that a factorization type can be read as a
+lower bound on the order of a group directly, without first discarding its fixed points. -/
 @[simp]
 theorem lcm_parts_partition (σ : Equiv.Perm α) :
     σ.partition.parts.lcm = orderOf σ := by
@@ -246,10 +263,10 @@ theorem dvd_of_mem_parts_partition {σ : Equiv.Perm α} {n : ℕ}
   rw [← lcm_parts_partition]
   exact Multiset.dvd_lcm hn
 
-/-- The sign of a permutation, read off the parts of `Equiv.Perm.partition`: it is the parity of
-the number of parts, corrected by the ambient cardinality. This is `Equiv.Perm.sign_of_cycleType`
-in the convention that keeps the fixed points, and the parity invariant of a Galois image is
-computed from it. -/
+/-- The sign of a permutation, read off the parts of {name}`Equiv.Perm.partition`: it is the parity
+of the number of parts, corrected by the ambient cardinality. This is
+{name}`Equiv.Perm.sign_of_cycleType` in the convention that keeps the fixed points, and the parity
+invariant of a Galois image is computed from it. -/
 theorem sign_of_parts_partition (σ : Equiv.Perm α) :
     sign σ = (-1 : ℤˣ) ^ (Fintype.card α + Multiset.card σ.partition.parts) := by
   have hle : σ.supportFinset.card ≤ Fintype.card α := by
@@ -264,10 +281,11 @@ theorem sign_of_parts_partition (σ : Equiv.Perm α) :
 
 end
 
-/-- A finite type carries a permutation of order `k` exactly when `k` is the least common multiple
-of the parts of some partition of its cardinality. A partition is realized by a permutation whose
-cycles have its parts of size at least two as lengths, by `Equiv.Perm.exists_with_cycleType_iff`;
-the parts equal to one do not change the least common multiple. -/
+/-- A finite type carries a permutation of order {lean}`k` exactly when {lean}`k` is the least
+common multiple of the parts of some partition of its cardinality. A partition is realized by a
+permutation whose cycles have its parts of size at least two as lengths, by
+{name}`Equiv.Perm.exists_with_cycleType_iff`; the parts equal to one do not change the least common
+multiple. -/
 theorem exists_orderOf_eq_iff [Finite α] {k : ℕ} :
     (∃ σ : Equiv.Perm α, orderOf σ = k) ↔
       ∃ p : (Nat.card α).Partition, p.parts.lcm = k := by
@@ -298,10 +316,10 @@ variable [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 
 /-! ### Transport along an equivalence of the underlying types -/
 
-/-- The cycle type of a permutation does not change when the underlying type is relabelled.
-Mathlib has this for `Equiv.Perm.sign` as `Equiv.Perm.sign_permCongr`, and for the extension of a
-permutation to a larger type as `Equiv.Perm.cycleType_extendDomain`; relabelling is the case of
-the latter in which the predicate cut out is `True`. -/
+/-- The cycle type of a permutation does not change when the underlying type is relabelled. Mathlib
+has this for {name}`Equiv.Perm.sign` as {name}`Equiv.Perm.sign_permCongr`, and for the extension of
+a permutation to a larger type as {name}`Equiv.Perm.cycleType_extendDomain`; relabelling is the case
+of the latter in which the predicate cut out is {name}`True`. -/
 @[simp]
 theorem cycleType_permCongr (e : α ≃ β) (σ : Equiv.Perm α) :
     (e.permCongr σ).cycleType = σ.cycleType := by
@@ -319,9 +337,10 @@ theorem card_support_permCongr (e : α ≃ β) (σ : Equiv.Perm α) :
     (e.permCongr σ).supportFinset.card = σ.supportFinset.card := by
   rw [← sum_cycleType, ← sum_cycleType, cycleType_permCongr]
 
-/-- The parts of `Equiv.Perm.partition` are natural in the underlying type: a relabelling
-`e : α ≃ β` leaves them unchanged. This is what lets a statement about the roots of a polynomial,
-which form a type with no chosen numbering, be compared with a statement about `Fin n`. -/
+/-- The parts of {name}`Equiv.Perm.partition` are natural in the underlying type: a relabelling
+$`e : \alpha \simeq \beta` leaves them unchanged. This is what lets a statement about the roots of a
+polynomial, which form a type with no chosen numbering, be compared with a statement about
+{forward_lean}`Fin n`. -/
 @[simp]
 theorem parts_partition_permCongr (e : α ≃ β) (σ : Equiv.Perm α) :
     (e.permCongr σ).partition.parts = σ.partition.parts := by
@@ -330,7 +349,7 @@ theorem parts_partition_permCongr (e : α ≃ β) (σ : Equiv.Perm α) :
 
 /-! ### The canonical full cycle type API -/
 
-/-- `fullCycleType` is the unbundled parts of Mathlib's permutation partition. -/
+/-- {name}`fullCycleType` is the unbundled parts of Mathlib's permutation partition. -/
 theorem fullCycleType_def (σ : Equiv.Perm α) :
     fullCycleType σ = σ.partition.parts := by
   rw [fullCycleType, parts_partition]
@@ -344,8 +363,8 @@ theorem filter_fullCycleType_eq_cycleType {σ : Equiv.Perm α} :
   rw [fullCycleType_def]
   exact filter_parts_partition_eq_cycleType
 
-/-- A permutation has a single cycle length `n`, and no other, exactly when it is a cycle
-moving `n` points. -/
+/-- A permutation has a single cycle length {lean}`n`, and no other, exactly when it is a cycle
+moving {lean}`n` points. -/
 @[simp]
 theorem cycleType_eq_singleton_iff {σ : Equiv.Perm α} {n : ℕ} :
     σ.cycleType = {n} ↔ σ.IsCycle ∧ σ.supportFinset.card = n := by
@@ -372,8 +391,8 @@ theorem pos_of_mem_fullCycleType {σ : Equiv.Perm α} {n : ℕ}
   rw [fullCycleType_def] at hn
   exact σ.partition.parts_pos hn
 
-/-- At every value other than one, `fullCycleType` counts a part as often as
-`Equiv.Perm.cycleType` does. -/
+/-- At every value other than one, {name}`fullCycleType` counts a part as often as
+{name}`Equiv.Perm.cycleType` does. -/
 @[simp]
 theorem count_fullCycleType_of_ne_one (σ : Equiv.Perm α) {n : ℕ} (hn : n ≠ 1) :
     (fullCycleType σ).count n = σ.cycleType.count n := by
@@ -403,7 +422,7 @@ theorem fullCycleType_of_isEmpty [IsEmpty α] (σ : Equiv.Perm α) :
   rw [fullCycleType_def, parts_partition_of_isEmpty]
 
 /-- The full cycle type is empty exactly when the carrier is empty; in particular it does not
-vanish on the identity of a nonempty type, unlike `Equiv.Perm.cycleType`. -/
+vanish on the identity of a nonempty type, unlike {name}`Equiv.Perm.cycleType`. -/
 @[simp]
 theorem fullCycleType_eq_zero_iff {σ : Equiv.Perm α} :
     fullCycleType σ = 0 ↔ Fintype.card α = 0 := by
@@ -448,7 +467,8 @@ theorem count_one_fullCycleType (σ : Equiv.Perm α) :
   exact count_one_parts_partition σ
 
 open scoped Classical in
-/-- The fibres of `m` meeting the support of `σ` have the sizes of the cycles of `σ`. -/
+/-- The fibres of {lean}`m` meeting the support of {lean}`σ` have the sizes of the cycles of
+{lean}`σ`. -/
 private theorem map_card_filter_image_eq_cycleType {γ : Type*}
     (σ : Equiv.Perm α) (m : α → γ) (hm : ∀ x y, σ.SameCycle x y ↔ m x = m y) :
     (((Finset.univ.image m).filter fun c => ∃ x ∈ σ.supportFinset, m x = c).val.map fun c =>
@@ -487,7 +507,8 @@ private theorem map_card_filter_image_eq_cycleType {γ : Type*}
     simp [eq_comm]
 
 open scoped Classical in
-/-- The fibres of `m` missing the support of `σ` are singletons, one for each fixed point. -/
+/-- The fibres of {lean}`m` missing the support of {lean}`σ` are singletons, one for each fixed
+point. -/
 private theorem map_card_filter_image_not_eq_replicate {γ : Type*}
     (σ : Equiv.Perm α) (m : α → γ) (hm : ∀ x y, σ.SameCycle x y ↔ m x = m y) :
     (((Finset.univ.image m).filter fun c => ¬ ∃ x ∈ σ.supportFinset, m x = c).val.map fun c =>
@@ -520,8 +541,8 @@ private theorem map_card_filter_image_not_eq_replicate {γ : Type*}
       (notMem_supportFinset_iff.mp (Finset.mem_compl.mp hx))).symm
 
 open scoped Classical in
-/-- If the fibres of `m : α → γ` are the orbits of `σ`, then the full cycle type of `σ` is the
-multiset of the sizes of those fibres, one for each value of `m`. -/
+/-- If the fibres of $`m : \alpha \to \gamma` are the orbits of {lean}`σ`, then the full cycle type
+of {lean}`σ` is the multiset of the sizes of those fibres, one for each value of {lean}`m`. -/
 theorem fullCycleType_eq_map_card_filter {γ : Type*}
     (σ : Equiv.Perm α) (m : α → γ) (hm : ∀ x y, σ.SameCycle x y ↔ m x = m y) :
     fullCycleType σ =
@@ -530,8 +551,9 @@ theorem fullCycleType_eq_map_card_filter {γ : Type*}
     ← map_card_filter_image_not_eq_replicate σ m hm, ← Multiset.map_add, Finset.filter_val,
     Finset.filter_val, Multiset.filter_add_not]
 
-/-- If a surjection `q : α → γ` onto a finite type has the orbits of `σ` as its fibres and
-`d c = Nat.card {x : α // q x = c}`, then `fullCycleType σ` is the multiset of values of `d`. -/
+/-- If a surjection $`q : \alpha \to \gamma` onto a finite type has the orbits of {lean}`σ` as its
+fibres and $`d(c) = \operatorname{card}\{x : \alpha \mid q(x) = c\}`, then {lean}`fullCycleType σ`
+is the multiset of values of {lean}`d`. -/
 theorem fullCycleType_eq_map_degree {γ : Type*} [Fintype γ]
     (σ : Equiv.Perm α) (q : α → γ) (hq : Function.Surjective q)
     (hm : ∀ x y, σ.SameCycle x y ↔ q x = q y) (d : γ → ℕ)
@@ -544,8 +566,9 @@ theorem fullCycleType_eq_map_degree {γ : Type*} [Fintype γ]
   rw [hd c, Nat.card_eq_fintype_card, Fintype.card_subtype]
 
 open scoped Classical in
-/-- If `σ` preserves the fibres of `π : α → ι`, then the full cycle type of `σ` is the sum, over
-the fibres, of the full cycle types of the restrictions of `σ` to them. -/
+/-- If {lean}`σ` preserves the fibres of $`\pi : \alpha \to \iota`, then the full cycle type of
+{lean}`σ` is the sum, over the fibres, of the full cycle types of the restrictions of {lean}`σ` to
+them. -/
 theorem fullCycleType_eq_sum_subtypePerm {ι : Type*} [Fintype ι]
     (σ : Equiv.Perm α) (π : α → ι) (hπ : ∀ x, π (σ x) = π x) :
     σ.fullCycleType =
@@ -601,8 +624,8 @@ theorem fullCycleType_eq_sum_subtypePerm {ι : Type*} [Fintype ι]
   simp only [Finset.mem_disjiUnion, Finset.mem_univ, true_and, Finset.mem_image]
   exact ⟨fun ⟨x, hx⟩ => ⟨π x, ⟨x, rfl⟩, hx⟩, fun ⟨_, x, hx⟩ => ⟨x, hx⟩⟩
 
-/-- If `σ` preserves a predicate `p`, then the full cycle type of `σ` is the sum of the full cycle
-types of its restrictions to `p` and to its complement. -/
+/-- If {lean}`σ` preserves a predicate {lean}`p`, then the full cycle type of {lean}`σ` is the sum
+of the full cycle types of its restrictions to {lean}`p` and to its complement. -/
 theorem fullCycleType_eq_add_subtypePerm (σ : Equiv.Perm α) (p : α → Prop) [DecidablePred p]
     (h : ∀ x, p (σ x) ↔ p x) :
     σ.fullCycleType = (σ.subtypePerm h).fullCycleType +
@@ -633,13 +656,13 @@ section
 
 variable (σ : Equiv.Perm α)
 
-/-- The orbit relation of `⟨σ⟩` is the same-cycle relation of `σ`. -/
+/-- The orbit relation of $`\langle\sigma\rangle` is the same-cycle relation of {lean}`σ`. -/
 theorem orbitRel_zpowers_apply {x y : α} :
     orbitRel (Subgroup.zpowers σ) α x y ↔ σ.SameCycle x y := by
   rw [orbitRel_apply, ← sameCycle_iff_mem_orbit_zpowers]
   exact ⟨SameCycle.symm, SameCycle.symm⟩
 
-/-- The `⟨σ⟩`-orbit of a fixed point is a singleton. -/
+/-- The $`\langle\sigma\rangle`-orbit of a fixed point is a singleton. -/
 theorem orbit_zpowers_eq_singleton {x : α} (hx : σ x = x) :
     orbit (Subgroup.zpowers σ) x = {x} := by
   ext y
@@ -654,7 +677,7 @@ end
 
 variable [Fintype α] [DecidableEq α] (σ : Equiv.Perm α)
 
-/-- The `⟨σ⟩`-orbit of a moved point is the support of its cycle. -/
+/-- The $`\langle\sigma\rangle`-orbit of a moved point is the support of its cycle. -/
 theorem coe_support_cycleOf_eq_orbit_zpowers {x : α} (hx : x ∈ σ.supportFinset) :
     ((σ.cycleOf x).supportFinset : Set α) = orbit (Subgroup.zpowers σ) x := by
   ext y
@@ -662,10 +685,10 @@ theorem coe_support_cycleOf_eq_orbit_zpowers {x : α} (hx : x ∈ σ.supportFins
   exact and_iff_left hx
 
 open scoped Classical in
-/-- If the cycles of `σ` are labelled by a finite type `γ` through
-`e : Quotient (SameCycle.setoid σ) ≃ γ`, and `f : γ → ℕ` gives the cycle of `x` the length
-`Function.minimalPeriod σ x`, then the full cycle type of `σ` is the multiset of the values of
-`f`. -/
+/-- If the cycles of {lean}`σ` are labelled by a finite type {lean}`γ` through
+{lean}`e : Quotient (SameCycle.setoid σ) ≃ γ`, and $`f : \gamma \to \mathbb{N}` gives the cycle of
+$`x` the length {forward_lean}`Function.minimalPeriod σ x`, then the full cycle type of {lean}`σ` is
+the multiset of the values of {lean}`f`. -/
 theorem fullCycleType_eq_map_univ {γ : Type*} [Fintype γ] (e : Quotient (SameCycle.setoid σ) ≃ γ)
     {f : γ → ℕ} (hf : ∀ x, f (e (Quotient.mk _ x)) = Function.minimalPeriod σ x) :
     fullCycleType σ = (Finset.univ : Finset γ).val.map f := by
@@ -680,7 +703,7 @@ theorem fullCycleType_eq_map_univ {γ : Type*} [Fintype γ] (e : Quotient (SameC
   rw [hf, ← ncard_setOf_sameCycle, ← Nat.card_coe_set_eq]
   exact Nat.card_congr (Equiv.subtypeEquivRight fun y => by simp [hm, eq_comm])
 
-/-- The parts equal to one in the full cycle type of `σ` count its fixed points. -/
+/-- The parts equal to one in the full cycle type of {lean}`σ` count its fixed points. -/
 theorem count_one_fullCycleType_eq_card_filter :
     (fullCycleType σ).count 1 = #{x | σ x = x} := by
   calc
@@ -695,20 +718,22 @@ theorem card_filter_inv_apply_eq_self : #{x | σ⁻¹ x = x} = #{x | σ x = x} :
   simp only [inv_eq_iff_eq.trans eq_comm]
 
 /-- The cycle factor of a moved point, or the point itself as a member of
-`Function.fixedPoints σ` when it is fixed: the point-level map underlying
-`Equiv.Perm.orbitQuotientEquivCycleFactorsSumFixedPoints`. -/
+{lean}`Function.fixedPoints σ` when it is fixed: the point-level map underlying
+{forward}`Equiv.Perm.orbitQuotientEquivCycleFactorsSumFixedPoints`. -/
 def cycleFactorOrFixedPoint (x : α) :
     σ.cycleFactorsFinset ⊕ Function.fixedPoints σ :=
   if hx : σ x = x then Sum.inr ⟨x, hx⟩
   else Sum.inl ⟨σ.cycleOf x, cycleOf_mem_cycleFactorsFinset_iff.mpr (mem_supportFinset_iff.mpr hx)⟩
 
-/-- At a fixed point `x`, `cycleFactorOrFixedPoint` returns `x` in the right summand. -/
+/-- At a fixed point {lean}`x`, {name}`cycleFactorOrFixedPoint` returns {lean}`x` in the right
+summand. -/
 @[simp]
 theorem cycleFactorOrFixedPoint_of_apply_eq {x : α} (hx : σ x = x) :
     σ.cycleFactorOrFixedPoint x = Sum.inr ⟨x, hx⟩ :=
   dite_eq_left hx
 
-/-- At a moved point `x`, `cycleFactorOrFixedPoint` returns `σ.cycleOf x` in the left summand. -/
+/-- At a moved point {lean}`x`, {name}`cycleFactorOrFixedPoint` returns {lean}`σ.cycleOf x` in the
+left summand. -/
 @[simp]
 theorem cycleFactorOrFixedPoint_of_apply_ne {x : α} (hx : σ x ≠ x) :
     σ.cycleFactorOrFixedPoint x =
@@ -719,7 +744,7 @@ theorem cycleFactorOrFixedPoint_of_apply_ne {x : α} (hx : σ x ≠ x) :
 /-- The orbits of a permutation are its nontrivial cycle factors together with its fixed points.
 This is the set-level decomposition underlying the full cycle partition: a nontrivial orbit is
 sent to the unique cycle factor whose support is that orbit, while a singleton orbit is sent to its
-fixed point, as a member of `Function.fixedPoints σ`. -/
+fixed point, as a member of {lean}`Function.fixedPoints σ`. -/
 noncomputable def orbitQuotientEquivCycleFactorsSumFixedPoints :
     Quotient (SameCycle.setoid σ) ≃ σ.cycleFactorsFinset ⊕ Function.fixedPoints σ where
   toFun := Quotient.lift σ.cycleFactorOrFixedPoint fun x y hxy => by
@@ -753,16 +778,16 @@ noncomputable def orbitQuotientEquivCycleFactorsSumFixedPoints :
       exact congrArg Sum.inl (Subtype.ext (cycle_is_cycleOf hc c.property).symm)
     · rw [Sum.elim_inr, Quotient.lift_mk, cycleFactorOrFixedPoint_of_apply_eq σ x.property]
 
-/-- On the class of `x`, `orbitQuotientEquivCycleFactorsSumFixedPoints` computes as
-`cycleFactorOrFixedPoint x`. -/
+/-- On the class of {lean}`x`, {name}`orbitQuotientEquivCycleFactorsSumFixedPoints` computes as
+{lean}`σ.cycleFactorOrFixedPoint x`. -/
 @[simp]
 theorem orbitQuotientEquivCycleFactorsSumFixedPoints_mk (x : α) :
     σ.orbitQuotientEquivCycleFactorsSumFixedPoints (Quotient.mk (SameCycle.setoid σ) x) =
       σ.cycleFactorOrFixedPoint x :=
   (rfl)
 
-/-- The full cycle type has one part for each orbit of `σ`, a fixed point counting as an orbit of
-its own: its number of parts is the number of classes of `Equiv.Perm.SameCycle σ`. -/
+/-- The full cycle type has one part for each orbit of {lean}`σ`, a fixed point counting as an orbit
+of its own: its number of parts is the number of classes of {lean}`Equiv.Perm.SameCycle σ`. -/
 theorem card_fullCycleType :
     Multiset.card σ.fullCycleType = Nat.card (Quotient (SameCycle.setoid σ)) := by
   classical
@@ -771,8 +796,9 @@ theorem card_fullCycleType :
       (f := Quotient.lift (Function.minimalPeriod σ) fun _ _ h => h.minimalPeriod_eq) fun _ => rfl]
   simp [Nat.card_eq_fintype_card]
 
-/-- A permutation has full cycle type `{n}` exactly when its action has exactly one orbit,
-counting a fixed point as a one-element orbit, and the carrier has `n` points. -/
+/-- A permutation has full cycle type {forward_lean}`({n} : Multiset ℕ)` exactly when its action has
+exactly one orbit, counting a fixed point as a one-element orbit, and the carrier has {lean}`n`
+points. -/
 @[simp]
 theorem fullCycleType_eq_singleton_iff {n : ℕ} :
     σ.fullCycleType = {n} ↔ (∃ x, ∀ y, σ.SameCycle x y) ∧ Fintype.card α = n := by
@@ -787,8 +813,8 @@ theorem fullCycleType_eq_singleton_iff {n : ℕ} :
   rintro ⟨⟨a, ha⟩, rfl⟩
   rw [ha, ← sum_fullCycleType σ, ha, Multiset.sum_singleton]
 
-/-- Translation by a generator `b` of a finite additive group `G` has full cycle type
-`{Fintype.card G}`. -/
+/-- Translation by a generator {lean}`b` of a finite additive group {lean}`G` has full cycle type
+{lean}`({Fintype.card G} : Multiset ℕ)`. -/
 theorem fullCycleType_addRight_eq_singleton_of_zmultiples_eq_top {G : Type*}
     [AddGroup G] [Fintype G] [DecidableEq G] {b : G} (hb : AddSubgroup.zmultiples b = ⊤) :
     (Equiv.addRight b).fullCycleType = {Fintype.card G} := by
@@ -798,9 +824,9 @@ theorem fullCycleType_addRight_eq_singleton_of_zmultiples_eq_top {G : Type*}
     ⟨⟨0, fun y => hcycle.2 (_root_.Set.mem_univ 0) (_root_.Set.mem_univ y)⟩, rfl⟩
 
 open scoped Classical in
-/-- The full cycle type of `σ` is the multiset of the sizes of the orbits of `⟨σ⟩` on the
-carrier: the cycles of length at least two are the orbits of the moved points, and each fixed
-point is an orbit of size one. -/
+/-- The full cycle type of {lean}`σ` is the multiset of the sizes of the orbits of
+$`\langle\sigma\rangle` on the carrier: the cycles of length at least two are the orbits of the
+moved points, and each fixed point is an orbit of size one. -/
 theorem fullCycleType_eq_map_card_orbit :
     fullCycleType σ =
       (Finset.univ : Finset (orbitRel.Quotient (Subgroup.zpowers σ) α)).val.map
@@ -814,8 +840,8 @@ theorem fullCycleType_eq_map_card_orbit :
   rw [he, orbitRel.Quotient.orbit_mk]
   exact natCard_orbit_zpowers σ x
 
-/-- The parts of the full cycle type of `σ` are exactly the lengths of its cycles, the minimal
-periods of the points of `α`. -/
+/-- The parts of the full cycle type of {lean}`σ` are exactly the lengths of its cycles, the minimal
+periods of the points of {lean}`α`. -/
 theorem mem_fullCycleType_iff {σ : Equiv.Perm α} {k : ℕ} :
     k ∈ fullCycleType σ ↔ ∃ x, Function.minimalPeriod σ x = k := by
   classical
@@ -831,14 +857,15 @@ theorem mem_fullCycleType_iff {σ : Equiv.Perm α} {k : ℕ} :
     rw [orbitRel.Quotient.orbit_mk]
     exact natCard_orbit_zpowers σ x
 
-/-- The length of the cycle of `σ` through `x`, its minimal period, is a part of the full cycle
-type of `σ`. -/
+/-- The length of the cycle of {lean}`σ` through {lean}`x`, its minimal period, is a part of the
+full cycle type of {lean}`σ`. -/
 theorem minimalPeriod_mem_fullCycleType (x : α) :
     Function.minimalPeriod σ x ∈ fullCycleType σ :=
   mem_fullCycleType_iff.mpr ⟨x, rfl⟩
 
-/-- If every point moved by `σ` has minimal period `k`, then every cycle of `σ` has length `k`:
-the cycle type of `σ` consists of `#σ.support / k` parts equal to `k`. -/
+/-- If every point moved by {lean}`σ` has minimal period {lean}`k`, then every cycle of {lean}`σ`
+has length {lean}`k`: the cycle type of {lean}`σ` consists of {lean}`#σ.supportFinset / k` parts
+equal to {lean}`k`. -/
 theorem cycleType_eq_replicate_of_forall_minimalPeriod_eq {σ : Equiv.Perm α} {k : ℕ}
     (h : ∀ x ∈ σ.supportFinset, Function.minimalPeriod σ x = k) :
     σ.cycleType = Multiset.replicate (#σ.supportFinset / k) k := by

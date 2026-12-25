@@ -6,44 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Concrete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Disjoint cycle notation
 
-A permutation of a finite type is written in *disjoint cycle notation* as a list of cycles, each
-cycle a list of points traversed in order, such that no point is listed twice and every cycle has
-at least two points. Fixed points are omitted, and the identity is the empty list of cycles. The
-cycle `l` denotes `List.formPerm l`, sending each listed point to the next and the last back to
-the first, and the notation denotes the product of its cycles. The cycles are
-disjoint, so they commute and the product does not depend on their order.
+A permutation of a finite type is written in _disjoint cycle notation_ as a list of cycles, each
+cycle a list of points traversed in order, such that no point is listed twice and every cycle has at
+least two points. Fixed points are omitted, and the identity is the empty list of cycles. The cycle
+$`l` denotes {name}`List.formPerm` applied to $`l`, sending each listed point to the next and the
+last back to the first, and the notation denotes the product of its cycles. The cycles are disjoint,
+so they commute and the product does not depend on their order.
 
-`Equiv.Perm.IsCycleNotation σ p` says that `p` is a disjoint cycle notation for `σ`. The lengths
-of the listed cycles are then the cycle type of `σ`, the listed points are its support, and the
-full cycle partition of `σ` is recovered by padding the lengths with one part equal to one for
-each point not listed. Reversing every cycle gives a notation for the inverse, and every
-permutation has a notation.
+{forward_lean}`Equiv.Perm.IsCycleNotation σ p` says that $`p` is a disjoint cycle notation for
+$`\sigma`. The lengths of the listed cycles are then the cycle type of $`\sigma`, the listed points
+are its support, and the full cycle partition of $`\sigma` is recovered by padding the lengths with
+one part equal to one for each point not listed. Reversing every cycle gives a notation for the
+inverse, and every permutation has a notation.
 
 ## Main definitions
 
-* `Equiv.Perm.IsCycleNotation`: `p` is a disjoint cycle notation for `σ`.
+* {forward}`Equiv.Perm.IsCycleNotation`: $`p` is a disjoint cycle notation for $`\sigma`.
 
 ## Main results
 
-* `List.Nodup.isChain_iff_forall_formPerm_inv`: a list without repetitions is a chain exactly
-  when the cyclic predecessor of each nonfirst entry is related to that entry.
-* `Equiv.Perm.IsCycleOn.formPerm_toList`: a permutation cyclic on the whole type is recovered
-  by forming a permutation from its cycle list.
-* `Equiv.Perm.IsCycleNotation.cycleType_eq`: the cycle type is the multiset of listed lengths.
-* `Equiv.Perm.IsCycleNotation.parts_partition_eq`: the full cycle partition is the listed
+* {forward}`List.Nodup.isChain_iff_forall_formPerm_inv`: a list without repetitions is a chain
+  exactly when the cyclic predecessor of each nonfirst entry is related to that entry.
+* {forward}`Equiv.Perm.IsCycleOn.formPerm_toList`: a permutation cyclic on the whole type is
+  recovered by forming a permutation from its cycle list.
+* {forward}`Equiv.Perm.IsCycleNotation.cycleType_eq`: the cycle type is the multiset of listed
+  lengths.
+* {forward}`Equiv.Perm.IsCycleNotation.parts_partition_eq`: the full cycle partition is the listed
   lengths padded by fixed points.
-* `Equiv.Perm.IsCycleNotation.inv`: reversing every cycle writes the inverse.
-* `Equiv.Perm.exists_isCycleNotation`: every permutation has a disjoint cycle notation.
+* {forward}`Equiv.Perm.IsCycleNotation.inv`: reversing every cycle writes the inverse.
+* {forward}`Equiv.Perm.exists_isCycleNotation`: every permutation has a disjoint cycle notation.
 
 ## References
 
-The proof of `Equiv.Perm.IsCycleNotation.cycleType_eq` follows the cycle-type computation in the
-construction half of Mathlib's `Equiv.Perm.exists_with_cycleType_iff`
-(`Mathlib/GroupTheory/Perm/Cycle/PossibleTypes.lean`).
+The proof of {forward}`Equiv.Perm.IsCycleNotation.cycleType_eq` follows the cycle-type computation
+in the construction half of Mathlib's
+{name (scope := "Mathlib.GroupTheory.Perm.Cycle.PossibleTypes")}`Equiv.Perm.exists_with_cycleType_iff`
+({module -checked}`Mathlib.GroupTheory.Perm.Cycle.PossibleTypes`).
 -/
 
 public section
@@ -54,7 +59,7 @@ variable {α : Type*} [DecidableEq α] {r : α → α → Prop} {a : α} {l : Li
 
 /-- In a list without repetitions, consecutive entries are related exactly when the
 predecessor of each nonfirst entry in the associated cyclic permutation is related to that entry
-by `r`. -/
+by {lean}`r`. -/
 theorem Nodup.isChain_iff_forall_formPerm_inv (hl : (a :: l).Nodup) :
     (a :: l).IsChain r ↔ ∀ x ∈ a :: l, x ≠ a → r ((a :: l).formPerm⁻¹ x) x := by
   rw [isChain_iff_getElem]
@@ -94,9 +99,11 @@ open List
 
 variable {α : Type*} [DecidableEq α]
 
-/-- `p` is a **disjoint cycle notation** for `σ`: no point is listed twice, every listed cycle has
-at least two points, and `σ` is the product of the cycles `List.formPerm l` for `l ∈ p`. Fixed
-points of `σ` are not listed, and the identity is written as the empty list. -/
+/-- {lean}`p` is a *disjoint cycle notation* for {lean}`σ`: no point is listed twice, every listed
+cycle has at least two points, and {lean}`σ` is the product of the cycles {name}`List.formPerm`
+applied to $`l` for $`l \in p`. Fixed points of {lean}`σ` are not listed, and the identity is
+written as the empty list.
+-/
 structure IsCycleNotation (σ : Perm α) (p : List (List α)) : Prop where
   /-- No point is listed twice. -/
   nodup_flatten : p.flatten.Nodup
@@ -137,7 +144,7 @@ theorem of_cons {l : List α} (h : σ.IsCycleNotation (l :: p)) :
   ⟨(nodup_append.mp (flatten_cons ▸ h.nodup_flatten)).2.1,
     fun l' hl' ↦ h.two_le_length l' (mem_cons_of_mem _ hl'), rfl⟩
 
-/-- A point is moved by `σ` exactly when it is listed. -/
+/-- A point is moved by {lean}`σ` exactly when it is listed. -/
 theorem apply_ne_self_iff (h : σ.IsCycleNotation p) {x : α} : σ x ≠ x ↔ x ∈ p.flatten := by
   induction p generalizing σ with
   | nil => simp [isCycleNotation_nil_iff.mp h]
@@ -157,8 +164,8 @@ theorem apply_ne_self_iff (h : σ.IsCycleNotation p) {x : α} : σ x ≠ x ↔ x
     rw [flatten_cons, mem_append, ← hx, ← ih h.of_cons, Ne, hσ]
     tauto
 
-/-- **Inverse in cycle notation:** reversing every cycle of a disjoint cycle notation for `σ` gives
-one for `σ⁻¹`. -/
+/-- *Inverse in cycle notation:* reversing every cycle of a disjoint cycle notation for {lean}`σ`
+gives one for $`\sigma^{-1}`. -/
 theorem inv (h : σ.IsCycleNotation p) :
     σ⁻¹.IsCycleNotation (p.map reverse) := by
   refine ⟨?_, forall_mem_map.mpr fun l hl ↦ by simpa using h.two_le_length l hl, ?_⟩
@@ -177,7 +184,7 @@ theorem inv (h : σ.IsCycleNotation p) :
 end IsCycleNotation
 
 variable [Finite α] (σ : Perm α) in
-/-- **Every permutation has a disjoint cycle notation.** -/
+/-- *Every permutation has a disjoint cycle notation.* -/
 theorem exists_isCycleNotation : ∃ p : List (List α), σ.IsCycleNotation p := by
   cases nonempty_fintype α
   induction σ using cycle_induction_on with
@@ -206,7 +213,7 @@ theorem support_eq (h : σ.IsCycleNotation p) : σ.supportFinset = p.flatten.toF
   ext x
   rw [mem_supportFinset_iff, h.apply_ne_self_iff, mem_toFinset]
 
-/-- **The cycle type is read off a disjoint cycle notation:** it is the multiset of lengths of the
+/-- *The cycle type is read off a disjoint cycle notation:* it is the multiset of lengths of the
 listed cycles. -/
 theorem cycleType_eq (h : σ.IsCycleNotation p) : σ.cycleType = (p.map length : Multiset ℕ) := by
   rw [Equiv.Perm.cycleType_eq _ h.prod_map_formPerm
@@ -220,7 +227,7 @@ theorem cycleType_eq (h : σ.IsCycleNotation p) : σ.cycleType = (p.map length :
 theorem card_support (h : σ.IsCycleNotation p) : σ.supportFinset.card = (p.map length).sum := by
   rw [← sum_cycleType, h.cycleType_eq, Multiset.sum_coe]
 
-/-- **The full cycle partition from a disjoint cycle notation:** the lengths of the listed cycles,
+/-- *The full cycle partition from a disjoint cycle notation:* the lengths of the listed cycles,
 padded by one part equal to one for each point that is not listed. -/
 theorem parts_partition_eq (h : σ.IsCycleNotation p) :
     σ.partition.parts = (p.map length : Multiset ℕ) +

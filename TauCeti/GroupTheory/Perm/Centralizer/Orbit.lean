@@ -11,33 +11,36 @@ public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import TauCeti.GroupTheory.Perm.Centralizer.Basic
 import TauCeti.GroupTheory.GroupAction.Hom
 import TauCeti.GroupTheory.GroupAction.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The orbits of the centralizer of a group action
 
-Let a group `G` act on `Ω`. The centralizer in `Equiv.Perm Ω` of the image
-`Set.range (MulAction.toPermHom G Ω)` of `G` consists of the equivariant permutations of `Ω`
-(`MulAction.mem_centralizer_range_toPermHom_iff`). Its
-orbit through a point `a` is the set of points with the same stabilizer in `G` as `a`. So this
-centralizer is transitive when `G` acts freely, and for a faithful action only then.
+Let a group $`G` act on $`\Omega`. The centralizer in {forward_lean}`Equiv.Perm Ω` of the image
+of $`G` under {name}`MulAction.toPermHom` (its {name}`Set.range`) consists of the equivariant
+permutations of $`\Omega` ({name}`MulAction.mem_centralizer_range_toPermHom_iff`). Its
+orbit through a point $`a` is the set of points with the same stabilizer in $`G` as $`a`. So this
+centralizer is transitive when $`G` acts freely, and for a faithful action only then.
 
-A subgroup `H` of `Equiv.Perm Ω` is the image of its own action
-(`Subgroup.range_coe_mulActionToPermHom`), so for `G = H` these are statements about the
-centralizer of `H`.
+A subgroup $`H` of {forward_lean}`Equiv.Perm Ω` is the image of its own action
+({name (scope := "TauCeti.GroupTheory.Perm.Subgroup")}`Subgroup.range_coe_mulActionToPermHom`), so
+for $`G = H` these are statements about the centralizer of $`H`.
 
 ## Main results
 
-* `TauCeti.MulAction.orbit_centralizer_range_toPermHom_eq_setOf_stabilizer_eq`: the orbit of `a`
-  under the centralizer of the image of an action is the set of points with the same stabilizer
-  as `a`.
-* `TauCeti.MulAction.isPretransitive_centralizer_range_toPermHom_of_isCancelSMul`,
-  `TauCeti.MulAction.isPretransitive_centralizer_range_toPermHom_iff`: the centralizer of the image
-  of a free action is transitive, and for a faithful action the centralizer is transitive exactly
-  when the action is free.
+* {forward}`TauCeti.MulAction.orbit_centralizer_range_toPermHom_eq_setOf_stabilizer_eq`: the orbit
+  of $`a` under the centralizer of the image of an action is the set of points with the same
+  stabilizer as $`a`.
+* {forward}`TauCeti.MulAction.isPretransitive_centralizer_range_toPermHom_of_isCancelSMul`,
+  {forward}`TauCeti.MulAction.isPretransitive_centralizer_range_toPermHom_iff`: the centralizer of
+  the image of a free action is transitive, and for a faithful action the centralizer is transitive
+  exactly when the action is free.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, §4.2, Lemma 4.2A and Theorem 4.2A, pp. 108-109.
 -/
 

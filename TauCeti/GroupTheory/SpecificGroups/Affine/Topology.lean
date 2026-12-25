@@ -8,16 +8,20 @@ module
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.ContinuousMap.Basic
 public import TauCeti.GroupTheory.SpecificGroups.Affine.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine maps of a topological ring
 
-For a topological ring `F`, each element `(b, a)` of the affine group `TauCeti.AffineGroup F`
-acts on `F` by the continuous map `x ↦ b + a x`.
+For a topological ring $`F`, each element $`(b, a)` of the affine group {name}`TauCeti.AffineGroup`
+$`F` acts on $`F` by the continuous map $`x \mapsto b + a x`.
 
 ## Main definitions
 
-* `TauCeti.AffineGroup.toContinuousMap`: the affine map `x ↦ b + a x` of a topological ring.
+* {forward}`TauCeti.AffineGroup.toContinuousMap`: the affine map $`x \mapsto b + a x` of a
+  topological ring.
 -/
 
 public section
@@ -26,7 +30,7 @@ namespace TauCeti.AffineGroup
 
 variable {F : Type*} [Ring F] [TopologicalSpace F] [IsTopologicalSemiring F]
 
-/-- The affine map `x ↦ b + a x` of a topological ring attached to `(b, a)`, as a continuous
+/-- The affine map $`x \mapsto b + a x` of a topological ring attached to $`(b, a)`, as a continuous
 map. -/
 def toContinuousMap (g : AffineGroup F) : C(F, F) where
   toFun x := g • x

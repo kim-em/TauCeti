@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.Solvable.DerivedLength
 public import TauCeti.GroupTheory.CompositionSeries.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived length bounded by a supplied composition series
@@ -17,7 +20,7 @@ Non-solvable groups have derived length zero, so the bound needs no solvability 
 or finiteness assumption. The Jordan–Hölder API is not required.
 
 The factors of a composition series of a solvable group are cyclic
-(`TauCeti.GroupCompositionSeries.isCyclic_quotient`): each is simple and solvable, hence
+({forward}`TauCeti.GroupCompositionSeries.isCyclic_quotient`): each is simple and solvable, hence
 commutative.
 -/
 

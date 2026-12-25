@@ -13,11 +13,14 @@ import TauCeti.Algebra.Group.Subgroup.Finite
 import TauCeti.GroupTheory.Coset.Card
 import TauCeti.GroupTheory.DerivedCentralQuotient
 import TauCeti.GroupTheory.Subgroup.Simple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal odd simple groups
 
-A **minimal odd simple group** is a nonabelian simple group of odd order all of whose proper
+A *minimal odd simple group* is a nonabelian simple group of odd order all of whose proper
 subgroups are solvable. It is the minimal counterexample to the Feit–Thompson odd order theorem:
 the standing hypothesis of Bender–Glauberman, Chapter II, and of Peterfalvi, Part I, §8, under
 which the local analysis and the character theory of the proof are carried out.
@@ -30,40 +33,43 @@ solvable. Consequently three forms of the odd order theorem are equivalent, univ
 there is no finite minimal odd simple group, every finite group of odd order is solvable, and every
 finite nonabelian simple group has even order. The equivalence does not assume any of the three.
 
-The elementary properties of a minimal odd simple group `G` used later are stated on the predicate:
+The elementary properties of a minimal odd simple group $`G` used later are stated on the predicate:
 its centre is trivial, it is perfect, the centralizer of a nontrivial element is proper, its maximal
-subgroups are self-normalizing, and every proper subgroup lies in a maximal subgroup. The first
-four are those of a nonabelian simple group, and the last holds because `G` is finite. Every proper
-subgroup is solvable by `IsMinimalOddSimple.instIsSolvableSubgroup`, which uses the field
-`IsMinimalOddSimple.proper_solvable`.
+subgroups are self-normalizing, and every proper subgroup lies in a maximal subgroup. The first four
+are those of a nonabelian simple group, and the last holds because $`G` is finite. Every proper
+subgroup is solvable by
+{forward (full := TauCeti.IsMinimalOddSimple.instIsSolvableSubgroup)}`IsMinimalOddSimple.instIsSolvableSubgroup`,
+which uses the field
+{forward (full := TauCeti.IsMinimalOddSimple.proper_solvable)}`IsMinimalOddSimple.proper_solvable`.
 
 ## Main definitions
 
-* `TauCeti.IsMinimalOddSimple`: a nonabelian simple group of odd order whose proper subgroups are
-  solvable.
+* {forward}`TauCeti.IsMinimalOddSimple`: a nonabelian simple group of odd order whose proper
+  subgroups are solvable.
 
 ## Main results
 
-* `TauCeti.IsMinimalOddSimple.not_isSolvable`: a minimal odd simple group is not solvable.
-* `TauCeti.IsMinimalOddSimple.center_eq_bot`, `TauCeti.IsMinimalOddSimple.commutator_eq_top`,
-  `TauCeti.IsMinimalOddSimple.centralizer_ne_top`,
-  `TauCeti.IsMinimalOddSimple.normalizer_eq_self_of_isCoatom` and
-  `TauCeti.IsMinimalOddSimple.exists_isCoatom_le`: the elementary properties of a minimal odd simple
-  group.
-* `TauCeti.exists_isMinimalOddSimple_quotient_of_not_isSolvable`: a nonsolvable group of odd order
-  has a minimal odd simple section.
-* `TauCeti.not_isMinimalOddSimple_tfae`: the nonexistence of minimal odd simple groups, the
+* {forward}`TauCeti.IsMinimalOddSimple.not_isSolvable`: a minimal odd simple group is not solvable.
+* {forward}`TauCeti.IsMinimalOddSimple.center_eq_bot`,
+  {forward}`TauCeti.IsMinimalOddSimple.commutator_eq_top`,
+  {forward}`TauCeti.IsMinimalOddSimple.centralizer_ne_top`,
+  {forward}`TauCeti.IsMinimalOddSimple.normalizer_eq_self_of_isCoatom` and
+  {forward}`TauCeti.IsMinimalOddSimple.exists_isCoatom_le`: the elementary properties of a minimal
+  odd simple group.
+* {forward}`TauCeti.exists_isMinimalOddSimple_quotient_of_not_isSolvable`: a nonsolvable group of
+  odd order has a minimal odd simple section.
+* {forward}`TauCeti.not_isMinimalOddSimple_tfae`: the nonexistence of minimal odd simple groups, the
   solvability of groups of odd order, and the even order of nonabelian simple groups are
   equivalent.
 
 ## References
 
-* H. Bender and G. Glauberman, *Local Analysis for the Odd Order Theorem*, London Mathematical
+* H. Bender and G. Glauberman, _Local Analysis for the Odd Order Theorem_, London Mathematical
   Society Lecture Note Series 188, Cambridge University Press, 1994, Chapter II.
-* T. Peterfalvi, *Character Theory for the Odd Order Theorem*, London Mathematical Society Lecture
+* T. Peterfalvi, _Character Theory for the Odd Order Theorem_, London Mathematical Society Lecture
   Note Series 272, Cambridge University Press, 2000, Part I, §8.
-* G. Gonthier et al., *A Machine-Checked Proof of the Odd Order Theorem*, ITP 2013, where the
-  corresponding notion is `minSimpleOddGroupType`.
+* G. Gonthier et al., _A Machine-Checked Proof of the Odd Order Theorem_, ITP 2013, where the
+  corresponding notion is the Coq structure minSimpleOddGroupType of the source.
 -/
 
 public section
@@ -76,9 +82,10 @@ open _root_.Subgroup
 
 variable (G : Type*) [Group G]
 
-/-- A **minimal odd simple group**: a nonabelian simple group of odd order all of whose proper
+/-- A *minimal odd simple group*: a nonabelian simple group of odd order all of whose proper
 subgroups are solvable. This is the minimal counterexample to the odd order theorem. Finiteness is
-not a separate field: `Odd (Nat.card G)` forces `G` to be finite (`IsMinimalOddSimple.finite`). -/
+not a separate field: {lean}`Odd (Nat.card G)` forces {lean}`G` to be finite
+({forward}`IsMinimalOddSimple.finite`). -/
 structure IsMinimalOddSimple : Prop where
   /-- A minimal odd simple group has odd order. -/
   odd : Odd (Nat.card G)
@@ -104,7 +111,7 @@ theorem not_isSolvable (h : IsMinimalOddSimple G) : ¬ Group.IsSolvable G :=
   Group.IsPerfect.not_isSolvable G
 
 /-- Proper subgroups of a minimal odd simple group are solvable. Both the ambient hypothesis
-and the properness of `H` are supplied via `Fact` for typeclass inference. See
+and the properness of {lean}`H` are supplied via {name}`Fact` for typeclass inference. See
 Bender–Glauberman, §7, following Hypothesis 7.1. -/
 instance instIsSolvableSubgroup (H : Subgroup G) [Fact (IsMinimalOddSimple G)]
     [Fact (H ≠ ⊤)] : Group.IsSolvable H :=
@@ -201,9 +208,9 @@ private theorem exists_surjective_isMinimalOddSimple_of_not_isSolvable :
     hS⟩
 
 variable {G} in
-/-- **Reduction to minimal odd simple groups.** A nonsolvable group of odd order, necessarily
-finite, has a section, the quotient `H ⧸ N` of a subgroup `H` by a normal subgroup `N` of `H`, that
-is a minimal odd simple group. -/
+/-- *Reduction to minimal odd simple groups.* A nonsolvable group of odd order, necessarily finite,
+has a section, the quotient $`H / N` of a subgroup $`H` by a normal subgroup $`N` of $`H`, that is a
+minimal odd simple group. -/
 theorem exists_isMinimalOddSimple_quotient_of_not_isSolvable (hodd : Odd (Nat.card G))
     (hG : ¬ Group.IsSolvable G) :
     ∃ (H : Subgroup G) (N : Subgroup H) (_ : N.Normal), IsMinimalOddSimple (H ⧸ N) := by
@@ -212,10 +219,10 @@ theorem exists_isMinimalOddSimple_quotient_of_not_isSolvable (hodd : Odd (Nat.ca
     exists_surjective_isMinimalOddSimple_of_not_isSolvable _ G rfl hodd hG
   exact ⟨H, f.ker, inferInstance, hS.of_mulEquiv (QuotientGroup.quotientKerEquivOfSurjective f hf)⟩
 
-/-- **Three equivalent forms of the odd order theorem.** For groups in a fixed universe, the
+/-- *Three equivalent forms of the odd order theorem.* For groups in a fixed universe, the
 following are equivalent: no group is a minimal odd simple group; every group of odd order is
 solvable; every nonabelian simple group has even order. No finiteness assumption is needed: a group
-of odd order is finite, and an infinite group has `Nat.card` equal to `0`, which is even. -/
+of odd order is finite, and an infinite group has {name}`Nat.card` equal to $`0`, which is even. -/
 theorem not_isMinimalOddSimple_tfae : List.TFAE
     [∀ (G : Type u) [Group G], ¬ IsMinimalOddSimple G,
       ∀ (G : Type u) [Group G], Odd (Nat.card G) → Group.IsSolvable G,

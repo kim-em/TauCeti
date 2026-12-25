@@ -7,26 +7,32 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import Mathlib.GroupTheory.NoncommCoprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Braid inclusions on blocks of strands
 
-`BraidGroup.castAddHom m n` and `BraidGroup.shiftHom m n` place braids on the first `m` and last
-`n` strands of `m + n` strands, respectively. These homomorphisms extend `BraidGroup.castAdd`
-and `BraidGroup.natAdd` to include the empty blocks. The two images commute, giving
-`BraidGroup.blockSum m n` on pairs of braids.
+{forward_lean (ns := TauCeti.BraidGroup)}`BraidGroup.castAddHom m n` and
+{forward_lean (ns := TauCeti.BraidGroup)}`BraidGroup.shiftHom m n` place braids on the first $`m`
+and last $`n` strands of $`m + n` strands, respectively. These homomorphisms extend
+{name (full := TauCeti.BraidGroup.castAdd)}`BraidGroup.castAdd` and
+{name (full := TauCeti.BraidGroup.natAdd)}`BraidGroup.natAdd` to include the empty blocks. The two
+images commute, giving {forward_lean (ns := TauCeti.BraidGroup)}`BraidGroup.blockSum m n` on pairs
+of braids.
 -/
 
 public section
 
 namespace TauCeti.BraidGroup
 
-/-- Place a braid on the last `n` strands, adding `m` uncrossed strands before it. -/
+/-- Place a braid on the last {lean}`n` strands, adding {lean}`m` uncrossed strands before it. -/
 def shiftHom (m : ℕ) : (n : ℕ) → BraidGroup n →* BraidGroup (m + n)
   | 0 => 1
   | _ + 1 => natAdd m
 
-/-- On nonempty blocks the inclusion is the existing `natAdd`. -/
+/-- On nonempty blocks the inclusion is the existing {name}`natAdd`. -/
 theorem shiftHom_succ (m n : ℕ) : shiftHom m (n + 1) = natAdd m := (rfl)
 
 /-- The empty braid has trivial image. -/
@@ -53,14 +59,14 @@ theorem shiftHom_zero_left (n : ℕ) :
   apply Fin.ext
   simp
 
-/-- Place a braid on the first `m` strands, adding `n` uncrossed strands after it. -/
+/-- Place a braid on the first {lean}`m` strands, adding {lean}`n` uncrossed strands after it. -/
 def castAddHom : (m n : ℕ) → BraidGroup m →* BraidGroup (m + n)
   | 0, _ => 1
   | m + 1, n =>
     (MulEquiv.cast (M := BraidGroup) (by omega : m + n + 1 = m + 1 + n)).toMonoidHom.comp
       (castAdd n)
 
-/-- On a nonempty first block, this is `castAdd` with the target strand count reindexed. -/
+/-- On a nonempty first block, this is {name}`castAdd` with the target strand count reindexed. -/
 theorem castAddHom_succ (m n : ℕ) :
     castAddHom (m + 1) n =
       (MulEquiv.cast (M := BraidGroup) (by omega : m + n + 1 = m + 1 + n)).toMonoidHom.comp
@@ -108,7 +114,7 @@ theorem commute_castAddHom_shiftHom {m n : ℕ} (a : BraidGroup m) (b : BraidGro
       have := i.isLt
       omega
 
-/-- Place two braids side by side on the first `m` and last `n` strands. -/
+/-- Place two braids side by side on the first {lean}`m` and last {lean}`n` strands. -/
 def blockSum (m n : ℕ) : BraidGroup m × BraidGroup n →* BraidGroup (m + n) :=
   (castAddHom m n).noncommCoprod (shiftHom m n) commute_castAddHom_shiftHom
 

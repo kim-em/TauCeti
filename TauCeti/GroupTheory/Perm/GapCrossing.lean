@@ -8,35 +8,38 @@ module
 public import Mathlib.GroupTheory.Perm.Fin
 public import TauCeti.Algebra.Order.BigOperators.Antitone
 import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Charging the moves of a permutation of `Fin L` across the gaps between points
+# Charging the moves of a permutation of {forward_lean}`Fin L` across the gaps between points
 
-For a permutation `σ` of `Fin L`, a point `x` with `σ x < x` crosses the gaps `c` with
-`σ x < c ≤ x`, at depth `x - c`, and a point with `x < σ x` crosses the gaps `c` with
-`x < c ≤ σ x`. The points with `x < σ x` are ranked by decreasing image (`Equiv.Perm.upRank`).
-On every set of forward-moved points closed under passing to larger images, the ranks enumerate
-an initial segment (`Equiv.Perm.image_upRank`).
+For a permutation $`\sigma` of {forward_lean}`Fin L`, a point $`x` with $`\sigma x < x` crosses the
+gaps $`c` with $`\sigma x < c \le x`, at depth $`x - c`, and a point with $`x < \sigma x` crosses
+the gaps $`c` with $`x < c \le \sigma x`. The points with $`x < \sigma x` are ranked by decreasing
+image ({forward}`Equiv.Perm.upRank`). On every set of forward-moved points closed under passing to
+larger images, the ranks enumerate an initial segment ({forward}`Equiv.Perm.image_upRank`).
 
 The backward moves have the same total length as the forward ones
-(`Equiv.Perm.sum_tsub_comp_eq_sum_comp_tsub`). At each gap as many points cross forward as
-backward. If `σ` moves the points below `N` forward and the others backward, then below every
+({name}`Equiv.Perm.sum_tsub_comp_eq_sum_comp_tsub`). At each gap as many points cross forward as
+backward. If $`\sigma` moves the points below $`N` forward and the others backward, then below every
 threshold there are at most as many backward depths as forward ranks at each gap
-(`Equiv.Perm.card_cross_backward_le`). Charging a backward move across `j` gaps by
-`ρ₀, …, ρⱼ₋₁` and every gap crossed by a forward move by `ρ` at its rank, the backward charges
-are therefore dominated by the forward ones for a nonnegative antitone `ρ`
-(`Equiv.Perm.prod_prod_range_le_prod_pow_upRank`). This is the combinatorial core of Coleman's
-coefficient bound, read off the Leibniz expansion of a Sylvester matrix.
+({forward}`Equiv.Perm.card_cross_backward_le`). Charging a backward move across $`j` gaps by
+$`\rho_0, \ldots, \rho_{j-1}` and every gap crossed by a forward move by $`\rho` at its rank, the
+backward charges are therefore dominated by the forward ones for a nonnegative antitone $`\rho`
+({forward}`Equiv.Perm.prod_prod_range_le_prod_pow_upRank`). This is the combinatorial core of
+Coleman's coefficient bound, read off the Leibniz expansion of a Sylvester matrix.
 
 ## Main results
 
-* `Equiv.Perm.prod_upRank`: products along the ranks of the forward-moved points are products
-  over an initial segment.
-* `Equiv.Perm.prod_prod_range_le_prod_pow_upRank`: the crossing estimate.
+* {forward}`Equiv.Perm.prod_upRank`: products along the ranks of the forward-moved points are
+  products over an initial segment.
+* {forward}`Equiv.Perm.prod_prod_range_le_prod_pow_upRank`: the crossing estimate.
 
 ## References
 
-* R. Coleman, *p-adic Banach spaces and families of modular forms*, Invent. Math. **127** (1997),
+* R. Coleman, _p-adic Banach spaces and families of modular forms_, Invent. Math. *127* (1997),
   417–479, Appendix A3.
 -/
 
@@ -48,11 +51,12 @@ namespace Equiv.Perm
 
 variable {L : ℕ} (σ : Perm (Fin L))
 
-/-- The rank of `x` among the points moved forward by `σ`, ordered by decreasing image. -/
+/-- The rank of {lean}`x` among the points moved forward by {lean}`σ`, ordered by decreasing image.
+-/
 def upRank (x : Fin L) : ℕ :=
   #{y : Fin L | (y : ℕ) < σ y ∧ (σ x : ℕ) < σ y}
 
-/-- The rank of `x` counts the forward-moved points whose image exceeds that of `x`. -/
+/-- The rank of {lean}`x` counts the forward-moved points whose image exceeds that of {lean}`x`. -/
 theorem upRank_def (x : Fin L) :
     σ.upRank x = #{y : Fin L | (y : ℕ) < σ y ∧ (σ x : ℕ) < σ y} := (rfl)
 
@@ -73,7 +77,7 @@ theorem upRank_injOn : Set.InjOn (upRank σ) {x : Fin L | (x : ℕ) < σ x} := b
   · exact (key hx h).ne hxy
 
 /-- On a set of forward-moved points closed under passing to larger images, the ranks enumerate
-`range` of its size. -/
+{name}`range` of its size. -/
 theorem image_upRank {S : Finset (Fin L)} (hS : ∀ x ∈ S, (x : ℕ) < σ x)
     (hclosed : ∀ x ∈ S, ∀ y : Fin L, (y : ℕ) < σ y → (σ x : ℕ) < σ y → y ∈ S) :
     S.image (upRank σ) = range #S := by
@@ -85,8 +89,8 @@ theorem image_upRank {S : Finset (Fin L)} (hS : ∀ x ∈ S, (x : ℕ) < σ x)
   simp only [mem_filter, mem_univ, true_and] at hy
   exact mem_erase.2 ⟨fun h ↦ (h ▸ hy.2).false, hclosed x hx y hy.1 hy.2⟩
 
-/-- On a set of forward-moved points closed under passing to larger images, exactly `t` points
-have rank below `t`, for `t` at most its size. -/
+/-- On a set of forward-moved points closed under passing to larger images, exactly {lean}`t` points
+have rank below {lean}`t`, for {lean}`t` at most its size. -/
 theorem card_filter_upRank_lt {S : Finset (Fin L)} (hS : ∀ x ∈ S, (x : ℕ) < σ x)
     (hclosed : ∀ x ∈ S, ∀ y : Fin L, (y : ℕ) < σ y → (σ x : ℕ) < σ y → y ∈ S) {t : ℕ}
     (ht : t ≤ #S) : #{x ∈ S | upRank σ x < t} = t := by
@@ -118,8 +122,9 @@ theorem prod_upRank {M : Type*} [CommMonoid M] (β : ℕ → M) :
   rw [← image_upRank σ (fun x hx ↦ (mem_filter.1 hx).2) fun x _ y hy _ ↦ by simpa using hy,
     prod_image fun x hx y hy ↦ upRank_injOn σ (by simpa using hx) (by simpa using hy)]
 
-/-- **Backward crossings at depth below `t`.** If `σ` moves the points below `N` forward, then the
-points that cross the gap `c` backward at depth below `t` number at most `c + t - max c N`. -/
+/-- *Backward crossings at depth below {lean}`t`.* If {lean}`σ` moves the points below {lean}`N`
+forward, then the points that cross the gap {lean}`c` backward at depth below {lean}`t` number at
+most {lean}`c + t - max c N`. -/
 theorem card_cross_backward_le_sub_max {N : ℕ} (hfwd : ∀ x : Fin L, (x : ℕ) < N → (x : ℕ) ≤ σ x)
     (c t : ℕ) :
     #{x : Fin L | ((σ x : ℕ) < c ∧ c ≤ x) ∧ (x : ℕ) - c < t} ≤ c + t - max c N := by
@@ -133,9 +138,9 @@ theorem card_cross_backward_le_sub_max {N : ℕ} (hfwd : ∀ x : Fin L, (x : ℕ
   simp only [coe_Ico, Set.mem_Ico, max_le_iff]
   omega
 
-/-- **Charges at one gap.** If `σ` moves the points below `N` forward and the others backward,
-then for every `t`, at most as many backward moves cross the gap `c` at depth below `t` as
-forward moves of rank below `t`. -/
+/-- *Charges at one gap.* If {lean}`σ` moves the points below {lean}`N` forward and the others
+backward, then for every {lean}`t`, at most as many backward moves cross the gap {lean}`c` at depth
+below {lean}`t` as forward moves of rank below {lean}`t`. -/
 theorem card_cross_backward_le {N : ℕ} (hfwd : ∀ x : Fin L, (x : ℕ) < N → (x : ℕ) ≤ σ x)
     (hbwd : ∀ x : Fin L, N ≤ (x : ℕ) → (σ x : ℕ) ≤ x) (c t : ℕ) :
     #{x : Fin L | ((σ x : ℕ) < c ∧ c ≤ x) ∧ (x : ℕ) - c < t} ≤
@@ -188,10 +193,11 @@ theorem card_cross_backward_le {N : ℕ} (hfwd : ∀ x : Fin L, (x : ℕ) < N �
     · exact Or.inr ⟨hx.1, not_lt.1 hxc⟩
   omega
 
-/-- **Crossing estimate.** If `σ` moves the points below `N` forward and the others backward, and
-`ρ` is a nonnegative antitone sequence, then the product over the backward moves of
-`∏ i < x - σ x, ρ i` is at most the product over the forward moves of
-`ρ (rank x) ^ (σ x - x)`. -/
+/-- *Crossing estimate.* If {lean}`σ` moves the points below {lean}`N` forward and the others
+backward, and {lean}`ρ` is a nonnegative antitone sequence, then the product over the backward moves
+of $`\prod_{i < x - \sigma(x)} \rho(i)` is at most the product over the forward moves of
+$`\rho(\operatorname{rank}(x))^{\sigma(x) - x}`.
+-/
 theorem prod_prod_range_le_prod_pow_upRank {N : ℕ}
     (hfwd : ∀ x : Fin L, (x : ℕ) < N → (x : ℕ) ≤ σ x)
     (hbwd : ∀ x : Fin L, N ≤ (x : ℕ) → (σ x : ℕ) ≤ x) {R : Type*} [CommMonoidWithZero R]

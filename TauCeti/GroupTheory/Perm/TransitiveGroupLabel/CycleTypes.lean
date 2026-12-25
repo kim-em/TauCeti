@@ -8,31 +8,33 @@ module
 public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Generators
 public import TauCeti.GroupTheory.Perm.ComputedCycleType
 
+set_option doc.verso true
+
 /-!
 # Full cycle types of labelled permutation groups
 
 Conjugate permutation groups exhibit the same full cycle types, including fixed points.
 Consequently a transitive-group label determines the set of cycle types, although a collection
 of exhibited types need not determine a label. This file proves the comparison and calculates
-the complete sets for the reference subgroups of all the labels `1T1` through `5T5`.
+the complete sets for the reference subgroups of all the labels $`1T_1` through $`5T_5`.
 
-In degree four the cyclic group `4T1` and the Klein four-group `4T2` have the same order, but
-only the cyclic group exhibits a four-cycle; the dihedral group `4T3` adds the type `(2, 1, 1)`,
-and the alternating group `4T4` exhibits three-cycles but neither odd type. In degree five the
+In degree four the cyclic group $`4T_1` and the Klein four-group $`4T_2` have the same order, but
+only the cyclic group exhibits a four-cycle; the dihedral group $`4T_3` adds the type $`(2, 1, 1)`,
+and the alternating group $`4T_4` exhibits three-cycles but neither odd type. In degree five the
 cyclic and dihedral groups exhibit respectively two and three types; the Frobenius group
 exhibits four. The alternating and symmetric groups exhibit four and seven types respectively.
 In particular, every type of the dihedral group also occurs in the alternating group, while
-only the symmetric group exhibits type `(2, 3)`.
+only the symmetric group exhibits type $`(2, 3)`.
 
 The finite calculations enumerate each reference from its existing generators, by
-`Finset.closureFinset` in degree at most four and by words in the generators in degree five, or
-by `Finset.univ` and its even part for the symmetric and alternating groups. They then read off
-`Equiv.Perm.computedCycleType`, which agrees with the canonical full cycle type.
+{name}`Finset.closureFinset` in degree at most four and by words in the generators in degree five,
+or by {name}`Finset.univ` and its even part for the symmetric and alternating groups. They then read
+off {name}`Equiv.Perm.computedCycleType`, which agrees with the canonical full cycle type.
 
 ## References
 
-* LMFDB, *Transitive groups*, entries `1T1` through `5T5`.
-* G. Butler and J. McKay, *The transitive groups of degree up to eleven*.
+* LMFDB, _Transitive groups_, entries $`1T_1` through $`5T_5`.
+* G. Butler and J. McKay, _The transitive groups of degree up to eleven_.
 -/
 
 public section
@@ -42,7 +44,7 @@ open Equiv Equiv.Perm
 namespace TauCeti
 
 /-- A labelled permutation subgroup exhibits exactly the full cycle types of its reference
-subgroup. The equality keeps the parts equal to one, so both sides are partitions of `n`. -/
+subgroup. The equality keeps the parts equal to one, so both sides are partitions of {lean}`n`. -/
 theorem TransitiveGroupLabel.image_fullCycleType_eq {n : ℕ} {j : TransitiveGroupIndex n}
     {G : Subgroup (Perm (Fin n))} (h : TransitiveGroupLabel j G) :
     fullCycleType '' (G : Set (Perm (Fin n))) =
@@ -53,7 +55,7 @@ theorem TransitiveGroupLabel.image_fullCycleType_eq {n : ℕ} {j : TransitiveGro
 /-! ### Degrees at most three -/
 
 -- Simplify the whole image before the defining simp lemmas unfold the reference subgroup.
-/-- The trivial group `1T1` exhibits just the type of the single fixed point. -/
+/-- The trivial group $`1T_1` exhibits just the type of the single fixed point. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_one (j : TransitiveGroupIndex 1) :
     fullCycleType '' (referenceSubgroup 1 j : Set (Perm (Fin 1))) = {({1} : Multiset ℕ)} := by
@@ -62,7 +64,7 @@ theorem image_fullCycleType_referenceSubgroup_one (j : TransitiveGroupIndex 1) :
   simpa only [Finset.coe_univ, Finset.coe_singleton, referenceSubgroup_one, Subgroup.coe_top]
     using image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The group `2T1` exhibits the identity type and the transposition type. -/
+/-- The group $`2T_1` exhibits the identity type and the transposition type. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_two (j : TransitiveGroupIndex 2) :
     fullCycleType '' (referenceSubgroup 2 j : Set (Perm (Fin 2))) =
@@ -72,7 +74,7 @@ theorem image_fullCycleType_referenceSubgroup_two (j : TransitiveGroupIndex 2) :
   simpa only [Finset.coe_univ, Finset.coe_singleton, Finset.coe_insert, referenceSubgroup_two,
     Subgroup.coe_top] using image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The cyclic group `3T1` exhibits the identity type and the three-cycle type. -/
+/-- The cyclic group $`3T_1` exhibits the identity type and the three-cycle type. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_three_zero :
     fullCycleType '' (referenceSubgroup 3 ⟨0, by simp⟩ : Set (Perm (Fin 3))) =
@@ -82,7 +84,7 @@ theorem image_fullCycleType_referenceSubgroup_three_zero :
   simpa only [Finset.coe_closureFinset, Finset.coe_singleton, Finset.coe_insert,
     referenceSubgroup_three_zero] using image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The symmetric group `3T2` exhibits every partition of three. -/
+/-- The symmetric group $`3T_2` exhibits every partition of three. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_three_one :
     fullCycleType '' (referenceSubgroup 3 ⟨1, by simp⟩ : Set (Perm (Fin 3))) =
@@ -95,7 +97,7 @@ theorem image_fullCycleType_referenceSubgroup_three_one :
 
 /-! ### Degree four -/
 
-/-- The cyclic group `4T1` exhibits the identity, a four-cycle, and the double transposition
+/-- The cyclic group $`4T_1` exhibits the identity, a four-cycle, and the double transposition
 given by its square. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_four_zero :
@@ -106,8 +108,8 @@ theorem image_fullCycleType_referenceSubgroup_four_zero :
   simpa only [Finset.coe_closureFinset, Finset.coe_singleton, Finset.coe_insert,
     referenceSubgroup_four_zero] using image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The Klein four-group `4T2` exhibits only the identity and double transpositions. Unlike its
-order, this distinguishes it from the cyclic group `4T1`. -/
+/-- The Klein four-group $`4T_2` exhibits only the identity and double transpositions. Unlike its
+order, this distinguishes it from the cyclic group $`4T_1`. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_four_one :
     fullCycleType '' (referenceSubgroup 4 ⟨1, by simp⟩ : Set (Perm (Fin 4))) =
@@ -118,8 +120,8 @@ theorem image_fullCycleType_referenceSubgroup_four_one :
   simpa only [Finset.coe_closureFinset, Finset.coe_singleton, Finset.coe_insert,
     referenceSubgroup_four_one_eq_closure] using image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The dihedral group `4T3` adds the type of a reflection through two opposite vertices to the
-types of the cyclic group `4T1`. -/
+/-- The dihedral group $`4T_3` adds the type of a reflection through two opposite vertices to the
+types of the cyclic group $`4T_1`. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_four_two :
     fullCycleType '' (referenceSubgroup 4 ⟨2, by simp⟩ : Set (Perm (Fin 4))) =
@@ -129,7 +131,7 @@ theorem image_fullCycleType_referenceSubgroup_four_two :
   simpa only [Finset.coe_closureFinset, Finset.coe_singleton, Finset.coe_insert,
     referenceSubgroup_four_two] using image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The alternating group `4T4` exhibits precisely the even partitions of four. -/
+/-- The alternating group $`4T_4` exhibits precisely the even partitions of four. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_four_three :
     fullCycleType '' (referenceSubgroup 4 ⟨3, by simp⟩ : Set (Perm (Fin 4))) =
@@ -144,7 +146,7 @@ theorem image_fullCycleType_referenceSubgroup_four_three :
   simpa only [Finset.coe_singleton, Finset.coe_insert] using
     image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The symmetric group `4T5` exhibits every partition of four. -/
+/-- The symmetric group $`4T_5` exhibits every partition of four. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_four_four :
     fullCycleType '' (referenceSubgroup 4 ⟨4, by simp⟩ : Set (Perm (Fin 4))) =
@@ -177,7 +179,7 @@ private theorem quinticWords_eq_reference {j : TransitiveGroupIndex 5}
     exact le_of_eq (Nat.card_coe_set_eq _).symm
   · exact Set.toFinite _
 
-/-- The cyclic group `5T1` exhibits just the identity type and the five-cycle type. -/
+/-- The cyclic group $`5T_1` exhibits just the identity type and the five-cycle type. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_five_zero :
     fullCycleType '' (referenceSubgroup 5 ⟨0, by simp⟩ : Set (Perm (Fin 5))) =
@@ -192,7 +194,7 @@ theorem image_fullCycleType_referenceSubgroup_five_zero :
   simpa only [Finset.coe_singleton, Finset.coe_insert] using
     image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The dihedral group `5T2` adds the double-transposition type to the two cyclic types. -/
+/-- The dihedral group $`5T_2` adds the double-transposition type to the two cyclic types. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_five_one :
     fullCycleType '' (referenceSubgroup 5 ⟨1, by simp⟩ : Set (Perm (Fin 5))) =
@@ -209,7 +211,7 @@ theorem image_fullCycleType_referenceSubgroup_five_one :
   simpa only [Finset.coe_singleton, Finset.coe_insert] using
     image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The Frobenius group `5T3` exhibits the identity, a five-cycle, a double transposition,
+/-- The Frobenius group $`5T_3` exhibits the identity, a five-cycle, a double transposition,
 and a four-cycle with one fixed point. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_five_two :
@@ -227,7 +229,7 @@ theorem image_fullCycleType_referenceSubgroup_five_two :
   simpa only [Finset.coe_singleton, Finset.coe_insert] using
     image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The alternating group `5T4` exhibits precisely the even partitions of five. -/
+/-- The alternating group $`5T_4` exhibits precisely the even partitions of five. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_five_three :
     fullCycleType '' (referenceSubgroup 5 ⟨3, by simp⟩ : Set (Perm (Fin 5))) =
@@ -242,7 +244,7 @@ theorem image_fullCycleType_referenceSubgroup_five_three :
   simpa only [Finset.coe_singleton, Finset.coe_insert] using
     image_fullCycleType_eq_of_computedCycleType hc
 
-/-- The symmetric group `5T5` exhibits every partition of five. -/
+/-- The symmetric group $`5T_5` exhibits every partition of five. -/
 @[simp↓]
 theorem image_fullCycleType_referenceSubgroup_five_four :
     fullCycleType '' (referenceSubgroup 5 ⟨4, by simp⟩ : Set (Perm (Fin 5))) =

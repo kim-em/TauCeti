@@ -8,23 +8,26 @@ module
 public import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 public import TauCeti.GroupTheory.Perm.Subgroup
 public import Mathlib.GroupTheory.RegularWreathProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regular wreath products as permutation wreath products
 
-Mathlib's regular wreath product `D ≀ᵣ Q` uses the left regular action of `Q` on itself.
-The permutation wreath product with top group the image of that action has the same
-coordinates and multiplication. The isomorphism here identifies their base coordinates
-and sends the top coordinate through the regular representation.
+Mathlib's regular wreath product {forward_lean}`D ≀ᵣ Q` uses the left regular action of $`Q` on
+itself. The permutation wreath product with top group the image of that action has the same
+coordinates and multiplication. The isomorphism here identifies their base coordinates and sends the
+top coordinate through the regular representation.
 
 ## Main results
 
-* `TauCeti.permutationWreathProductEquivRegular`: the regular wreath product as the permutation
-  wreath product for the left regular action.
-* `TauCeti.regularWreathProductEquiv`: the canonical group isomorphism from Mathlib's
+* {forward}`TauCeti.permutationWreathProductEquivRegular`: the regular wreath product as the
+  permutation wreath product for the left regular action.
+* {forward}`TauCeti.regularWreathProductEquiv`: the canonical group isomorphism from Mathlib's
   regular wreath product to the permutation-subgroup wreath product.
 
-The coordinate convention follows `Mathlib.GroupTheory.RegularWreathProduct`.
+The coordinate convention follows {module}`Mathlib.GroupTheory.RegularWreathProduct`.
 -/
 
 public section
@@ -35,9 +38,9 @@ universe u v
 
 variable (D : Type u) (Q : Type v) [Group D] [Group Q]
 
-/-- The permutation wreath product for the left regular action of `Q` on itself is Mathlib's
-regular wreath product. Both sides have base group `Q → D` and top group `Q`; this equivalence
-identifies their coordinates without changing them. -/
+/-- The permutation wreath product for the left regular action of {lean}`Q` on itself is Mathlib's
+regular wreath product. Both sides have base group $`Q \to D` and top group {lean}`Q`; this
+equivalence identifies their coordinates without changing them. -/
 def permutationWreathProductEquivRegular :
     PermutationWreathProduct D Q Q ≃* D ≀ᵣ Q where
   toFun a := ⟨a.left, a.right⟩
@@ -60,7 +63,7 @@ theorem permutationWreathProductEquivRegular_symm_apply (a : D ≀ᵣ Q) :
   rfl
 
 /-- Mathlib's regular wreath product is the permutation wreath product whose top group
-is the left regular image of `Q`. The isomorphism preserves each base coordinate. -/
+is the left regular image of {lean}`Q`. The isomorphism preserves each base coordinate. -/
 noncomputable def regularWreathProductEquiv :
     D ≀ᵣ Q ≃* PermSubgroupWreathProduct D Q (MulAction.toPermHom Q Q).range where
   toFun w := ⟨w.left, Equiv.Perm.subgroupOfMulAction Q Q w.right⟩

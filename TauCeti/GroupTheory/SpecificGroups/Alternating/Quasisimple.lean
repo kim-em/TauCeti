@@ -10,17 +10,20 @@ public import TauCeti.GroupTheory.AlmostSimple
 public import TauCeti.GroupTheory.Quasisimple
 import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
 import TauCeti.GroupTheory.IsPerfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Alternating and symmetric groups: perfectness, quasisimplicity and almost simplicity
 
-The alternating group on at least five letters is perfect (`alternatingGroup.isPerfect`). Being a
-nonabelian simple group, it is quasisimple (`alternatingGroup.isQuasisimple`) and almost simple
-(`alternatingGroup.isAlmostSimple`).
+The alternating group on at least five letters is perfect ({forward}`alternatingGroup.isPerfect`).
+Being a nonabelian simple group, it is quasisimple ({forward}`alternatingGroup.isQuasisimple`) and
+almost simple ({forward}`alternatingGroup.isAlmostSimple`).
 
-No symmetric group on a finite type is quasisimple (`Equiv.Perm.not_isQuasisimple`): the sign is a
-nontrivial homomorphism to a commutative group as soon as there are two letters, so the symmetric
-group is not perfect, while on fewer letters it is trivial.
+No symmetric group on a finite type is quasisimple ({forward}`Equiv.Perm.not_isQuasisimple`): the
+sign is a nontrivial homomorphism to a commutative group as soon as there are two letters, so the
+symmetric group is not perfect, while on fewer letters it is trivial.
 -/
 
 public section
@@ -50,7 +53,7 @@ end alternatingGroup
 
 namespace Equiv.Perm
 
-/-- **No symmetric group on a finite type is quasisimple.** -/
+/-- *No symmetric group on a finite type is quasisimple.* -/
 theorem not_isQuasisimple {β : Type*} [Finite β] : ¬IsQuasisimple (Perm β) := by
   classical
   have := Fintype.ofFinite β

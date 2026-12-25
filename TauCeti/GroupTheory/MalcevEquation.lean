@@ -18,17 +18,19 @@ set_option doc.verso true
 # Vaught's condition and Malcev's equation
 
 A group $`H` satisfies _Vaught's condition_ when $`x^2 \cdot y^2 \cdot z^2 = 1` forces $`x`, $`y`
-and $`z` to commute pairwise. By Lyndon's theorem every free group does (`IsFreeGroup.isVaught`, in
+and $`z` to commute pairwise. By Lyndon's theorem every free group does
+({name (scope := "TauCeti.GroupTheory.FreeGroup.Vaught")}`IsFreeGroup.isVaught`, in
 {module -checked}`TauCeti.GroupTheory.FreeGroup.Vaught`), while the dihedral group of order $`8`
 does not. In a torsion-free CSA group satisfying Vaught's condition and containing two noncommuting
 elements $`a` and $`b`, Malcev's equation
 $`x^2 \cdot a \cdot x^2 \cdot a^{-1} = (y \cdot b \cdot y \cdot b^{-1})^2` has only the trivial
-solution $`x = y = 1`. Thus the single word `malcevWord a b x y` vanishes exactly when both $`x` and
-$`y` do. In a CSA group, $`x = 1 \lor y = 1` holds exactly when $`x` commutes with $`y`,
-$`a \cdot y \cdot a^{-1}` and $`b \cdot y \cdot b^{-1}`
+solution $`x = y = 1`. Thus the single word {forward}`TauCeti.malcevWord` applied to $`a`, $`b`,
+$`x`, $`y` vanishes exactly when both $`x` and $`y` do. In a CSA group, $`x = 1 \lor y = 1` holds
+exactly when $`x` commutes with $`y`, $`a \cdot y \cdot a^{-1}` and $`b \cdot y \cdot b^{-1}`
 ({name}`Group.IsCSA.eq_one_or_eq_one_iff_commute_conj`); combining these three commutators with
-Malcev's word gives one word `malcevOrWord a b x y` that vanishes exactly when $`x` or $`y` does.
-These words reduce conjunctions and disjunctions of equations to a single equation; see
+Malcev's word gives one word {forward}`TauCeti.malcevOrWord` applied to $`a`, $`b`, $`x`, $`y` that
+vanishes exactly when $`x` or $`y` does. These words reduce conjunctions and disjunctions of
+equations to a single equation; see
 {module -checked}`TauCeti.GroupTheory.GroupAlgGeom.SingleEquation`.
 
 Two facts about the equation $`x^2 \cdot y^2 \cdot z^2 = 1` in arbitrary groups lead to Lyndon's
@@ -40,11 +42,12 @@ $`x`, $`y` and $`z` to pairwise commuting elements.
 
 ## Main definitions
 
-* `Group.IsVaught G`: Vaught's condition
+* {forward}`Group.IsVaught` of $`G`: Vaught's condition
   $`x^2 \cdot y^2 \cdot z^2 = 1 \to [x, y] = [x, z] = [y, z] = 1`.
-* `TauCeti.malcevWord a b x y`: Malcev's word
+* {forward}`TauCeti.malcevWord` applied to $`a`, $`b`, $`x`, $`y`: Malcev's word
   $`x^2 \cdot a \cdot x^2 \cdot a^{-1} \cdot ((y \cdot b \cdot y \cdot b^{-1})^2)^{-1}`.
-* `TauCeti.malcevOrWord a b x y`: a word vanishing exactly when $`x` or $`y` does.
+* {forward}`TauCeti.malcevOrWord` applied to $`a`, $`b`, $`x`, $`y`: a word vanishing exactly when
+  $`x` or $`y` does.
 
 ## Main results
 
@@ -85,7 +88,7 @@ variable (G : Type*) [Group G]
 
 /-- A group satisfies _Vaught's condition_ when $`x^2 \cdot y^2 \cdot z^2 = 1` forces $`x`, $`y` and
 $`z` to commute pairwise. By Lyndon's theorem every free group satisfies it
-(`IsFreeGroup.isVaught`). -/
+({name (scope := "TauCeti.GroupTheory.FreeGroup.Vaught")}`IsFreeGroup.isVaught`). -/
 def IsVaught : Prop :=
   ∀ x y z : G, x ^ 2 * y ^ 2 * z ^ 2 = 1 → Commute x y ∧ Commute x z ∧ Commute y z
 
@@ -104,9 +107,10 @@ theorem isVaught_iff_commute :
     (hG z x y (by rwa [mul_assoc, mul_eq_one_comm])).symm,
     hG y z x (by rwa [mul_eq_one_comm, ← mul_assoc])⟩⟩
 
-/-- The dihedral group of order $`8` does not satisfy Vaught's condition: for the rotation `r 1` and
-the reflection $`\operatorname{sr}(0)`, the product $`r(1)^2 \cdot sr(0)^2 \cdot r(1)^2` is trivial
-although `r 1` and $`\operatorname{sr}(0)` do not commute. -/
+/-- The dihedral group of order $`8` does not satisfy Vaught's condition: for the rotation
+{lean}`(DihedralGroup.r 1 : DihedralGroup 4)` and the reflection $`\operatorname{sr}(0)`, the
+product $`r(1)^2 \cdot sr(0)^2 \cdot r(1)^2` is trivial although
+{lean}`(DihedralGroup.r 1 : DihedralGroup 4)` and $`\operatorname{sr}(0)` do not commute. -/
 theorem not_isVaught_dihedralGroup_four : ¬IsVaught (DihedralGroup 4) := fun h =>
   absurd (h (DihedralGroup.r 1) (DihedralGroup.sr 0) (DihedralGroup.r 1) (by decide)).1.eq
     (by decide)
@@ -221,12 +225,14 @@ theorem map_malcevOrWord {F : Type*} [FunLike F G H] [MonoidHomClass F G H] (f :
 theorem malcevWord_one_one (a b : G) : malcevWord a b 1 1 = 1 := by
   simp [malcevWord]
 
-/-- `malcevOrWord a b x y` vanishes when $`x = 1`, in every group. -/
+/-- {forward}`TauCeti.malcevOrWord` applied to $`a`, $`b`, $`x`, $`y` vanishes when $`x = 1`, in
+every group. -/
 @[simp]
 theorem malcevOrWord_one_left (a b y : G) : malcevOrWord a b 1 y = 1 := by
   simp [malcevOrWord]
 
-/-- `malcevOrWord a b x y` vanishes when $`y = 1`, in every group. -/
+/-- {forward}`TauCeti.malcevOrWord` applied to $`a`, $`b`, $`x`, $`y` vanishes when $`y = 1`, in
+every group. -/
 @[simp]
 theorem malcevOrWord_one_right (a b x : G) : malcevOrWord a b x 1 = 1 := by
   simp [malcevOrWord]

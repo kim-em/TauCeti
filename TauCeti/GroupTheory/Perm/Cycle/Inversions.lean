@@ -9,21 +9,25 @@ public import Mathlib.GroupTheory.Perm.Cycle.Basic
 public import TauCeti.Data.Finset.Inversions
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
 import Mathlib.Order.Interval.Finset.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A permutation with a single orbit has at least `n - 1` inversions
+# A permutation with a single orbit has at least $`n - 1` inversions
 
-Let `σ` be a permutation of a finite type `α` with `n` elements all lying in one cycle, and let
-`β : α → γ` be an injective map into a linear order. Then at least `n - 1` pairs `(x, y)` have their
-order under `β` reversed by `σ`: `β x < β y` and `β (σ y) < β (σ x)`. For `α` itself linearly
-ordered and `β = id` these pairs are the inversions `Finset.inversions σ Finset.univ`, so an
-`n`-cycle of `Fin n` has at least `n - 1` inversions; the cycle `(0 1 ⋯ n-1)` shows that the bound
-is attained.
+Let $`\sigma` be a permutation of a finite type $`\alpha` with $`n` elements all lying in one cycle,
+and let $`\beta : \alpha \to \gamma` be an injective map into a linear order. Then at least $`n - 1`
+pairs $`(x, y)` have their order under $`\beta` reversed by $`\sigma`: $`\beta x < \beta y` and
+$`\beta(\sigma(y)) < \beta(\sigma(x))`. For $`\alpha` itself linearly ordered and $`\beta = id`
+these pairs are the inversions of $`\sigma`, {name}`Finset.inversions` of $`\sigma` on
+{name}`Finset.univ`, so an $`n`-cycle of {forward_lean}`Fin n` has at least $`n - 1` inversions; the
+cycle $`(0 1 \cdots n-1)` shows that the bound is attained.
 
-The proof counts, for each threshold `1 ≤ t < n`, an element `x` whose rank (the number of
-elements below it) is less than `t` while the rank of `σ x` is at least `t`; such an element exists
-because the set of elements of rank less than `t` is neither empty nor everything, so it is not
-stable under `σ`. The rank rises by at most the number of reversed pairs starting at `x`.
+The proof counts, for each threshold $`1 \le t < n`, an element $`x` whose rank (the number of
+elements below it) is less than $`t` while the rank of $`\sigma x` is at least $`t`; such an element
+exists because the set of elements of rank less than $`t` is neither empty nor everything, so it is
+not stable under $`\sigma`. The rank rises by at most the number of reversed pairs starting at $`x`.
 
 The bound enters lower bounds for the number of order reversals that occur while a configuration
 of points is moved to a cyclically relabelled copy of itself, as in Viehmann's count of the chart
@@ -31,10 +35,10 @@ index sets of extended semi-modules.
 
 ## Main results
 
-* `Equiv.Perm.card_sub_one_le_card_filter_lt_and_lt`: a permutation with a single orbit reverses
-  the order of at least `n - 1` pairs under any injective map into a linear order.
-* `Equiv.Perm.card_sub_one_le_card_univ_inversions`: a permutation of a finite linear order with a
-  single orbit has at least `n - 1` inversions.
+* {forward}`Equiv.Perm.card_sub_one_le_card_filter_lt_and_lt`: a permutation with a single orbit
+  reverses the order of at least $`n - 1` pairs under any injective map into a linear order.
+* {forward}`Equiv.Perm.card_sub_one_le_card_univ_inversions`: a permutation of a finite linear order
+  with a single orbit has at least $`n - 1` inversions.
 -/
 
 public section
@@ -45,8 +49,9 @@ namespace Equiv.Perm
 
 variable {α γ : Type*} [Fintype α] [LinearOrder γ]
 
-/-- The rank of `σ x`, the number of elements whose image under `β` lies below `β (σ x)`, exceeds
-that of `x` by at most the number of pairs `(x, y)` whose order `σ` reverses. -/
+/-- The rank of {lean}`σ x`, the number of elements whose image under {lean}`β` lies below
+{lean}`β (σ x)`, exceeds that of {lean}`x` by at most the number of pairs $`(x, y)` whose order
+{lean}`σ` reverses. -/
 private theorem card_filter_lt_apply_sub_le {β : α → γ} (hβ : Injective β) (σ : Perm α) (x : α) :
     #{y | β y < β (σ x)} - #{y | β y < β x} ≤ #{y | β x < β y ∧ β (σ y) < β (σ x)} := by
   classical
@@ -58,9 +63,10 @@ private theorem card_filter_lt_apply_sub_le {β : α → γ} (hβ : Injective β
   · exact absurd hy (by rw [hβ heq]; exact lt_irrefl _)
   · exact Or.inl ⟨hgt, hy⟩
 
-/-- For a permutation with a single orbit and each threshold `1 ≤ t < card α`, some element has
-rank below `t` while its image has rank at least `t`: otherwise the elements of rank below `t`
-would be stable under `σ`, and the orbit of the least element could not reach the greatest. -/
+/-- For a permutation with a single orbit and each threshold
+$`1 \le t < \operatorname{card} \alpha`, some element has rank below {lean}`t` while its image has
+rank at least {lean}`t`: otherwise the elements of rank below {lean}`t` would be stable under
+{lean}`σ`, and the orbit of the least element could not reach the greatest. -/
 private theorem exists_card_filter_lt_lt_le {β : α → γ} (hβ : Injective β) {σ : Perm α}
     (hσ : ∀ x y, σ.SameCycle x y) {t : ℕ} (ht₁ : 1 ≤ t) (ht : t < Fintype.card α) :
     ∃ x, #{y | β y < β x} < t ∧ t ≤ #{y | β y < β (σ x)} := by
@@ -89,9 +95,10 @@ private theorem exists_card_filter_lt_lt_le {β : α → γ} (hβ : Injective β
   rw [hk, hy₀'] at this
   omega
 
-/-- A permutation `σ` of a finite type whose elements all lie in one cycle reverses the order of at
-least `card α - 1` pairs under an injective map `β` into a linear order: there are at least that
-many pairs `(x, y)` with `β x < β y` and `β (σ y) < β (σ x)`. -/
+/-- A permutation {lean}`σ` of a finite type whose elements all lie in one cycle reverses the order
+of at least $`\operatorname{card} \alpha - 1` pairs under an injective map {lean}`β` into a linear
+order: there are at least that many pairs $`(x, y)` with $`\beta x < \beta y` and
+$`\beta(\sigma(y)) < \beta(\sigma(x))`. -/
 theorem card_sub_one_le_card_filter_lt_and_lt {β : α → γ} (hβ : Injective β) {σ : Perm α}
     (hσ : ∀ x y, σ.SameCycle x y) :
     Fintype.card α - 1 ≤ #{p : α × α | β p.1 < β p.2 ∧ β (σ p.2) < β (σ p.1)} := by
@@ -121,7 +128,7 @@ theorem card_sub_one_le_card_filter_lt_and_lt {β : α → γ} (hβ : Injective 
       rw [← univ_product_univ, sum_product]
 
 /-- A permutation of a finite linear order whose elements all lie in one cycle has at least
-`card α - 1` inversions. -/
+$`\operatorname{card} \alpha - 1` inversions. -/
 theorem card_sub_one_le_card_univ_inversions {α : Type*} [Fintype α] [LinearOrder α]
     {σ : Perm α} (hσ : ∀ x y, σ.SameCycle x y) :
     Fintype.card α - 1 ≤ #(univ.inversions σ) := by

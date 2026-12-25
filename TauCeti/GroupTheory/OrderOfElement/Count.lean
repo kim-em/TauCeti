@@ -9,14 +9,15 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.Data.Fintype.BigOperators
 public import Mathlib.Logic.Equiv.Basic
 
+set_option doc.verso true
+
 /-!
 # Counting elements of a given order
 
-For any monoid, the number of elements of positive order `n` is divisible by `n.totient`.
-For a left cancellative monoid this also holds at order zero.
-The finite-order elements are units, and their fibres under taking the generated cyclic subgroup
-are counted by the generators of that subgroup. An order-zero fibre is empty or infinite, so
-its natural cardinality is zero.
+For any monoid, the number of elements of positive order $`n` is divisible by {name}`Nat.totient` of
+$`n`. For a left cancellative monoid this also holds at order zero. The finite-order elements are
+units, and their fibres under taking the generated cyclic subgroup are counted by the generators of
+that subgroup. An order-zero fibre is empty or infinite, so its natural cardinality is zero.
 -/
 
 public section

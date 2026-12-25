@@ -11,42 +11,49 @@ import Mathlib.Order.Filter.Finite
 import Mathlib.Order.Filter.Map
 import TauCeti.GroupTheory.CoprodI.Word
 import TauCeti.GroupTheory.PushoutI.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homomorphisms of amalgamated products induced by homomorphisms of the factors
 
-Let `φ i : H →* G i` and `φ' i : H' →* G' i` be two families of homomorphisms over the same index
-type, with amalgamated products `Monoid.PushoutI φ` and `Monoid.PushoutI φ'`. Homomorphisms
-`f i : G i →* G' i` and `k : H →* H'` with `f i ∘ φ i = φ' i ∘ k` induce a homomorphism
-`Monoid.PushoutI.map f k _ : Monoid.PushoutI φ →* Monoid.PushoutI φ'`.
+Let $`\varphi i`, a homomorphism from $`H` to $`G i`, and $`\varphi' i`, a homomorphism from $`H'`
+to $`G' i`, be two families of homomorphisms over the same index type, with amalgamated products
+$`\operatorname{PushoutI}(\varphi)` and $`\operatorname{PushoutI}(\varphi')`. Homomorphisms $`f i`
+from $`G i` to $`G' i` and $`k` from $`H` to $`H'` with $`f i \circ \varphi i = \varphi' i \circ k`
+induce a monoid homomorphism {forward}`Monoid.PushoutI.map`, applied to $`f`, $`k` and a proof of
+this compatibility, from $`\operatorname{PushoutI}(\varphi)` to
+$`\operatorname{PushoutI}(\varphi')`.
 
 For groups, the normal form theorem gives a criterion for the induced homomorphisms to keep
-nonidentity elements, in an eventual form for a family of homomorphisms `map (f a) (k a) _` indexed
-by `a : α` along a filter (`Monoid.PushoutI.eventually_map_ne_one`): if the structure maps
-`φ' a i` of the targets are eventually injective, the `k a` eventually keep every nonidentity
-element of `H` and every letter of a factor outside the amalgamated subgroup is eventually mapped
-by the `f a i` outside the amalgamated subgroup of the target, then the reduced words of
-`PushoutI φ` are eventually mapped to reduced words, so every nonidentity element is eventually
-kept. For a single homomorphism this is the usual injectivity criterion for a subamalgam
-(`Monoid.PushoutI.map_injective`): the `φ' i` and `k` injective and every `f i` pulling the
-amalgamated subgroup `φ' i H'` back into `φ i H`. The `f i` and the `φ i` need not be assumed
-injective: under these hypotheses they are.
+nonidentity elements, in an eventual form for a family of homomorphisms
+$`\operatorname{map}(f a, k a)` indexed by $`a : \alpha` along a filter
+({forward}`Monoid.PushoutI.eventually_map_ne_one`): if the structure maps $`\varphi' a i` of the
+targets are eventually injective, the $`k a` eventually keep every nonidentity element of $`H` and
+every letter of a factor outside the amalgamated subgroup is eventually mapped by the $`f a i`
+outside the amalgamated subgroup of the target, then the reduced words of
+$`\operatorname{PushoutI}(\varphi)` are eventually mapped to reduced words, so every nonidentity
+element is eventually kept. For a single homomorphism this is the usual injectivity criterion for a
+subamalgam ({forward}`Monoid.PushoutI.map_injective`): the $`\varphi' i` and $`k` injective and
+every $`f i` pulling the amalgamated subgroup $`\varphi' i H'` back into $`\varphi i H`. The $`f i`
+and the $`\varphi i` need not be assumed injective: under these hypotheses they are.
 
 ## Main definitions
 
-* `Monoid.PushoutI.map`: the homomorphism of amalgamated products induced by a compatible family
-  of homomorphisms of the factors and of the amalgamated monoids.
+* {forward}`Monoid.PushoutI.map`: the homomorphism of amalgamated products induced by a compatible
+  family of homomorphisms of the factors and of the amalgamated monoids.
 
 ## Main results
 
-* `Monoid.PushoutI.eventually_map_ne_one`: the eventual criterion for a family of induced
+* {forward}`Monoid.PushoutI.eventually_map_ne_one`: the eventual criterion for a family of induced
   homomorphisms to keep every nonidentity element.
-* `Monoid.PushoutI.map_injective`: the injectivity criterion.
+* {forward}`Monoid.PushoutI.map_injective`: the injectivity criterion.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §1.2, Theorem 1 (the normal form theorem for amalgamated
-  products, in Mathlib as `Monoid.PushoutI.Reduced.eq_empty_of_mem_range`).
+* J.-P. Serre, _Trees_, Chapter I, §1.2, Theorem 1 (the normal form theorem for amalgamated
+  products, in Mathlib as {name}`Monoid.PushoutI.Reduced.eq_empty_of_mem_range`).
 -/
 
 public section
@@ -62,9 +69,10 @@ section Monoid
 variable [∀ i, Monoid (G i)] [∀ i, Monoid (G' i)] [Monoid H] [Monoid H'] {φ : ∀ i, H →* G i}
   {φ' : ∀ i, H' →* G' i}
 
-/-- The homomorphism `PushoutI φ →* PushoutI φ'` of amalgamated products induced by homomorphisms
-`f i : G i →* G' i` of the factors and `k : H →* H'` of the amalgamated monoids that are
-compatible with the structure maps: `f i ∘ φ i = φ' i ∘ k`. -/
+/-- The homomorphism {lean}`PushoutI φ →* PushoutI φ'` of amalgamated products induced by
+homomorphisms $`f i` from $`G i` to $`G' i` of the factors and {lean}`k : H →* H'` of the
+amalgamated monoids that are compatible with the structure maps:
+$`f i \circ \varphi i = \varphi' i \circ k`. -/
 def map (f : ∀ i, G i →* G' i) (k : H →* H') (hfk : ∀ i, (f i).comp (φ i) = (φ' i).comp k) :
     PushoutI φ →* PushoutI φ' :=
   lift (fun i => (of i).comp (f i)) ((base φ').comp k) fun i => by
@@ -89,7 +97,7 @@ theorem map_comp_base : (map f k hfk).comp (base φ) = (base φ').comp k :=
   MonoidHom.ext (map_base f k hfk)
 
 /-- On the free product of the factors, the induced homomorphism is the homomorphism of free
-products induced by the `f i`. -/
+products induced by the $`f i`. -/
 @[simp]
 theorem map_comp_ofCoprodI :
     (map f k hfk).comp ofCoprodI = ofCoprodI.comp (CoprodI.lift fun i => CoprodI.of.comp (f i)) :=
@@ -119,13 +127,13 @@ section Group
 variable [∀ i, Group (G i)] [∀ i, Group (G' i)] [Group H] [Group H'] {φ : ∀ i, H →* G i}
   {φ' : ∀ i, H' →* G' i}
 
-/-- **Normal form criterion, eventual form.** Let
-`map (f a) (k a) _ : PushoutI φ →* PushoutI (φ' a)` be homomorphisms of amalgamated products of
-groups indexed by `a : α`. If along a filter on `α` the structure maps `φ' a i` are eventually
-injective, the `k a` eventually keep every nonidentity element of `H`, and every element of a factor
-outside the amalgamated subgroup is eventually mapped by the `f a i` outside the amalgamated
-subgroup of the target, then the induced homomorphisms eventually keep every nonidentity
-element. -/
+/-- *Normal form criterion, eventual form.* Let $`\operatorname{map}(f a, k a)`, from
+$`\operatorname{PushoutI}(\varphi)` to $`\operatorname{PushoutI}(\varphi' a)`, be homomorphisms of
+amalgamated products of groups indexed by $`a : \alpha`. If along a filter on {lean}`α` the
+structure maps $`\varphi' a i` are eventually injective, the $`k a` eventually keep every
+nonidentity element of {lean}`H`, and every element of a factor outside the amalgamated subgroup is
+eventually mapped by the $`f a i` outside the amalgamated subgroup of the target, then the induced
+homomorphisms eventually keep every nonidentity element. -/
 theorem eventually_map_ne_one {α : Type*} {l : Filter α} {G' : α → ι → Type*} {H' : α → Type*}
     [∀ a i, Group (G' a i)] [∀ a, Group (H' a)] {φ' : ∀ a i, H' a →* G' a i}
     {f : ∀ a i, G i →* G' a i} {k : ∀ a, H →* H' a}
@@ -160,10 +168,10 @@ theorem eventually_map_ne_one {α : Type*} {l : Filter α} {G' : α → ι → T
   rw [map_inv, map_inv]
   exact (eq_inv_of_mul_eq_one_right h1).symm
 
-/-- A homomorphism of amalgamated products of groups induced by homomorphisms `f i` of the factors
-and an injective homomorphism `k` of the amalgamated groups is injective if the structure maps of
-the target are injective and each `f i` pulls the amalgamated subgroup of the target back into the
-amalgamated subgroup of the source. -/
+/-- A homomorphism of amalgamated products of groups induced by homomorphisms $`f i` of the factors
+and an injective homomorphism {lean}`k` of the amalgamated groups is injective if the structure maps
+of the target are injective and each $`f i` pulls the amalgamated subgroup of the target back into
+the amalgamated subgroup of the source. -/
 theorem map_injective {f : ∀ i, G i →* G' i} {k : H →* H'}
     (hfk : ∀ i, (f i).comp (φ i) = (φ' i).comp k) (hφ' : ∀ i, Injective (φ' i)) (hk : Injective k)
     (hf : ∀ i g, f i g ∈ (φ' i).range → g ∈ (φ i).range) : Injective (map f k hfk) :=

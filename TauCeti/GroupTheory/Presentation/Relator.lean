@@ -8,44 +8,50 @@ module
 public import Mathlib.Algebra.Group.Commutator
 public import Mathlib.GroupTheory.FreeGroup.Basic
 public import Mathlib.GroupTheory.FreeGroup.CyclicallyReduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auditable relator expressions
 
 Finite group presentations in print use expressions such as powers and commutators, while
-`FreeGroup` consumes flat words. This file provides a small expression language for transcribing
-those published relators and compiles it to Mathlib's canonical signed-word representation
-`List (α × Bool)`. In that representation `true` denotes a generator and `false` its inverse.
+{name}`FreeGroup` consumes flat words. This file provides a small expression language for
+transcribing those published relators and compiles it to Mathlib's canonical signed-word
+representation {forward_lean}`List (α × Bool)`. In that representation {name}`true` denotes a
+generator and {name}`false` its inverse.
 
-The central result, `TauCeti.Relator.toWord_toFreeGroup`, proves that compilation agrees with direct
-structural interpretation in the free group. This makes the compiler a checked link between a
-human-readable transcription and the relator used to define a presented group.
+The central result, {forward}`TauCeti.Relator.toWord_toFreeGroup`, proves that compilation agrees
+with direct structural interpretation in the free group. This makes the compiler a checked link
+between a human-readable transcription and the relator used to define a presented group.
 
-The representation and its interpretation reuse `FreeGroup.mk`, `FreeGroup.invRev`,
-`commutatorElement`, and their compatibility with multiplication, inversion, and natural powers
-from Mathlib.
+The representation and its interpretation reuse {name}`FreeGroup.mk`, {name}`FreeGroup.invRev`,
+{name}`commutatorElement`, and their compatibility with multiplication, inversion, and natural
+powers from Mathlib.
 
 ## Main definitions
 
-* `TauCeti.PresentationWord`: Mathlib's left-to-right list of signed generators.
-* `TauCeti.Relator`: expressions built from generators, inverse, product, power, and commutator.
-* `TauCeti.Relator.map`: renaming generators while preserving the expression structure.
-* `TauCeti.Relator.toWord`: compilation of an expression to a signed word.
-* `TauCeti.Relator.length`: the length of that word, computed from the expression without
+* {forward}`TauCeti.PresentationWord`: Mathlib's left-to-right list of signed generators.
+* {forward}`TauCeti.Relator`: expressions built from generators, inverse, product, power, and
+  commutator.
+* {forward}`TauCeti.Relator.map`: renaming generators while preserving the expression structure.
+* {forward}`TauCeti.Relator.toWord`: compilation of an expression to a signed word.
+* {forward}`TauCeti.Relator.length`: the length of that word, computed from the expression without
   expanding powers.
-* `TauCeti.Relator.eval`: structural evaluation under a generator assignment in any group.
-* `TauCeti.Relator.toFreeGroup`: evaluation at the canonical free-group generators.
-* `TauCeti.Relator.conj` and `TauCeti.Relator.div`: the conjugate `s⁻¹ r s` and the relator `r s⁻¹`
-  by which a source states an equation between two words.
-* `TauCeti.Relator.commInvInv`: the commutator `r⁻¹ s⁻¹ r s` of the presentation literature.
-* `TauCeti.Relator.relatorSet`: the free-group elements denoted by a list of expressions.
+* {forward}`TauCeti.Relator.eval`: structural evaluation under a generator assignment in any group.
+* {forward}`TauCeti.Relator.toFreeGroup`: evaluation at the canonical free-group generators.
+* {forward}`TauCeti.Relator.conj` and {forward}`TauCeti.Relator.div`: the conjugate $`s^{-1} r s`
+  and the relator $`r s^{-1}` by which a source states an equation between two words.
+* {forward}`TauCeti.Relator.commInvInv`: the commutator $`r^{-1} s^{-1} r s` of the presentation
+  literature.
+* {forward}`TauCeti.Relator.relatorSet`: the free-group elements denoted by a list of expressions.
 
 ## Main results
 
-* `TauCeti.Relator.toWord_toFreeGroup`: compilation preserves the free-group element denoted by an
-  expression.
-* `TauCeti.Relator.relatorSet_eq_of_mem_map_toWord_iff`: relator lists with the same compiled-word
-  membership denote the same relations.
+* {forward}`TauCeti.Relator.toWord_toFreeGroup`: compilation preserves the free-group element
+  denoted by an expression.
+* {forward}`TauCeti.Relator.relatorSet_eq_of_mem_map_toWord_iff`: relator lists with the same
+  compiled-word membership denote the same relations.
 -/
 
 public section
@@ -54,15 +60,17 @@ namespace TauCeti
 
 open scoped commutatorElement
 
-/-- A left-to-right word in generators of `α` and their formal inverses. The Boolean convention is
-the one used by `FreeGroup.mk`: `true` is a generator and `false` is its inverse. -/
+/-- A left-to-right word in generators of {lean}`α` and their formal inverses. The Boolean
+convention is the one used by {name}`FreeGroup.mk`: {name}`true` is a generator and {name}`false` is
+its inverse. -/
 abbrev PresentationWord (α : Type*) := List (α × Bool)
 
 /-- A human-readable relator expression.
 
-The commutator constructor is Mathlib's `commutatorElement`, that is, the convention
-`⁅r, s⁆ = r * s * r⁻¹ * s⁻¹`. A source using the convention
-`[r, s] = r⁻¹ * s⁻¹ * r * s` should be transcribed as `comm (inv r) (inv s)`. -/
+The commutator constructor is Mathlib's {name}`commutatorElement`, that is, the convention
+{lean}`∀ {G : Type} [Group G] (r s : G), ⁅r, s⁆ = r * s * r⁻¹ * s⁻¹`. A source using the convention
+$`[r, s] = r^{-1} \cdot s^{-1} \cdot r \cdot s` should be transcribed as
+{forward_lean (ns := TauCeti.Relator)}`comm (inv r) (inv s)`. -/
 inductive Relator (α : Type*) where
   /-- A generator. -/
   | gen (x : α)
@@ -72,7 +80,7 @@ inductive Relator (α : Type*) where
   | mul (r s : Relator α)
   /-- A relator expression raised to a natural power. -/
   | pow (r : Relator α) (n : ℕ)
-  /-- The commutator `⁅r, s⁆ = r * s * r⁻¹ * s⁻¹`. -/
+  /-- The commutator {lean}`∀ {G : Type} [Group G] (r s : G), ⁅r, s⁆ = r * s * r⁻¹ * s⁻¹`. -/
   | comm (r s : Relator α)
   deriving DecidableEq
 
@@ -130,9 +138,10 @@ theorem map_map {α β γ : Type*} (f : α → β) (g : β → γ) (r : Relator 
 
 /-- Compile a relator expression to a flat signed word.
 
-Inversion uses Mathlib's `FreeGroup.invRev`, which reverses the word and flips every sign. Powers
-are compiled by repeating the whole word, rather than by expanding the expression recursively. The
-five equation lemmas below are the public interface: the body itself is not exposed. -/
+Inversion uses Mathlib's {name}`FreeGroup.invRev`, which reverses the word and flips every sign.
+Powers are compiled by repeating the whole word, rather than by expanding the expression
+recursively. The five equation lemmas below are the public interface: the body itself is not
+exposed. -/
 def toWord {α : Type*} : Relator α → PresentationWord α
   | .gen x => [(x, true)]
   | .inv r => FreeGroup.invRev r.toWord
@@ -167,9 +176,11 @@ theorem toWord_pow {α : Type*} (r : Relator α) (n : ℕ) :
 /-- A power of a relator compiles to a cyclically reduced word as soon as its base does.
 
 Published relators are often a single large power, and checking the base is much cheaper than
-checking the expansion: the base of the longest `TauCeti.Sporadic.co1Presentation` relator has
-nine letters where its expansion has three hundred and fifty-one.
-`TauCeti.isCyclicallyReduced_toWord_coxeterRelator` is the case of a base with two letters. -/
+checking the expansion: the base of the longest
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Conway.One")}`TauCeti.Sporadic.co1Presentation`
+relator has nine letters where its expansion has three hundred and fifty-one.
+{name (scope := "TauCeti.GroupTheory.Presentation.Coxeter")}`TauCeti.isCyclicallyReduced_toWord_coxeterRelator`
+is the case of a base with two letters. -/
 theorem isCyclicallyReduced_toWord_pow {α : Type*} {r : Relator α}
     (h : FreeGroup.IsCyclicallyReduced r.toWord) (n : ℕ) :
     FreeGroup.IsCyclicallyReduced (Relator.pow r n).toWord := by
@@ -187,10 +198,11 @@ theorem toWord_comm {α : Type*} (r s : Relator α) :
 expression itself rather than from the compiled list.
 
 A transcribed presentation checks its published letter count against
-`TauCeti.GroupPresentation.totalLength`. Computing that count through `Relator.toWord` alone forces
-every power to be expanded, which for a relator such as `(adefcefgh)³⁹` is hundreds of signed-letter
-constructors; this function multiplies instead of repeating, and `TauCeti.Relator.length_toWord`
-certifies that the two agree.
+{name (scope := "TauCeti.GroupTheory.Presentation.GroupPresentation")}`TauCeti.GroupPresentation.totalLength`.
+Computing that count through {name}`Relator.toWord` alone forces every power to be expanded, which
+for a relator such as $`(adefcefgh)^{39}` is hundreds of signed-letter constructors; this function
+multiplies instead of repeating, and {forward}`TauCeti.Relator.length_toWord` certifies that the two
+agree.
 
 The five equations below are the interface: a module carrying transcribed relators rewrites with
 them rather than unfolding this definition. -/
@@ -229,9 +241,9 @@ theorem length_comm {α : Type*} (r s : Relator α) :
     (Relator.comm r s).length = r.length + s.length + r.length + s.length := by
   rw [length]
 
-/-- **The structural length is the length of the compiled word.**
+/-- *The structural length is the length of the compiled word.*
 
-This is stated in the direction that rewrites away `Relator.toWord`, so a letter count of a
+This is stated in the direction that rewrites away {name}`Relator.toWord`, so a letter count of a
 transcribed presentation reduces to arithmetic on the transcribed expressions. -/
 @[simp]
 theorem length_toWord {α : Type*} (r : Relator α) : r.toWord.length = r.length := by
@@ -288,10 +300,11 @@ theorem eval_map {α β G : Type*} [Group G] (f : β → G) (g : α → β) (r :
     eval f (r.map g) = eval (f ∘ g) r := by
   induction r <;> simp_all
 
-/-- Relators that hold at an assignment on `Fin m` hold along a cast of the index type: if every
-relator of a list over `Fin m` evaluates to `1` at `f ∘ Fin.cast h`, then every relator of the
-list cast to `Fin n` evaluates to `1` at `f`. This is the step needed when a presentation stores
-its relators behind a `cast` along the equation giving its number of generators. -/
+/-- Relators that hold at an assignment on {lean}`Fin m` hold along a cast of the index type: if
+every relator of a list over {lean}`Fin m` evaluates to $`1` at {lean}`f ∘ Fin.cast h`, then every
+relator of the list cast to {lean}`Fin n` evaluates to $`1` at {lean}`f`. This is the step needed
+when a presentation stores its relators behind a {name}`cast` along the equation giving its number
+of generators. -/
 theorem eval_eq_one_of_mem_cast {G : Type*} [Group G] {m n : ℕ} (h : m = n)
     {l : List (Relator (Fin m))} {f : Fin n → G}
     (H : ∀ r ∈ l, r.eval (fun i ↦ f (Fin.cast h i)) = 1) :
@@ -300,7 +313,7 @@ theorem eval_eq_one_of_mem_cast {G : Type*} [Group G] {m n : ℕ} (h : m = n)
   exact H
 
 /-- Evaluate an expression at the canonical free-group generators. This remains independent of
-`Relator.toWord`: the comparison theorem below checks that compilation preserves meaning. The
+{name}`Relator.toWord`: the comparison theorem below checks that compilation preserves meaning. The
 five equation lemmas below are the public interface. -/
 def toFreeGroup {α : Type*} : Relator α → FreeGroup α :=
   eval FreeGroup.of
@@ -346,39 +359,41 @@ theorem lift_toFreeGroup {α G : Type*} [Group G] (f : α → G) (r : Relator α
     FreeGroup.lift f r.toFreeGroup = eval f r := by
   simp [toFreeGroup, Function.comp_def]
 
-/-- The conjugate `s⁻¹ * r * s`, written `r ^ s` by most of the presentation literature.
+/-- The conjugate $`s^{-1} \cdot r \cdot s`, written $`r^s` by most of the presentation literature.
 
-Published presentations of the larger sporadic groups state many of their relators as conjugates,
-so this is the shape a transcription of such a source needs. It is a derived form rather than a
-sixth constructor: `Relator.toWord` and `Relator.toFreeGroup` therefore stay total on the five
-constructors, and `Relator.toWord_toFreeGroup` covers it with no extra case.
+Published presentations of the larger sporadic groups state many of their relators as conjugates, so
+this is the shape a transcription of such a source needs. It is a derived form rather than a sixth
+constructor: {name}`Relator.toWord` and {name}`Relator.toFreeGroup` therefore stay total on the five
+constructors, and {forward}`Relator.toWord_toFreeGroup` covers it with no extra case.
 
 The body is exposed because a module carrying transcribed relators checks properties of its list by
 kernel reduction, which needs the transcription combinators to reduce. -/
 @[expose]
 def conj {α : Type*} (r s : Relator α) : Relator α := .mul (.inv s) (.mul r s)
 
-/-- The relator `r * s⁻¹`, by which a source states the equation `r = s`.
+/-- The relator $`r \cdot s^{-1}`, by which a source states the equation $`r = s`.
 
-A published presentation freely mixes relators with relations, writing for instance `a = (cd)⁴`
-alongside `a²`; `Relator.toFreeGroup_div` computes what this denotes, so Mathlib's `div_eq_one`
-says that imposing `r s⁻¹` as a relator is imposing the source's equation `r = s`.
+A published presentation freely mixes relators with relations, writing for instance $`a = (cd)^4`
+alongside $`a^2`; {forward}`Relator.toFreeGroup_div` computes what this denotes, so Mathlib's
+{name}`div_eq_one` says that imposing $`r s^{-1}` as a relator is imposing the source's equation
+$`r = s`.
 
-The body is exposed for the same reason as that of `TauCeti.Relator.conj`. -/
+The body is exposed for the same reason as that of {name}`TauCeti.Relator.conj`. -/
 @[expose]
 def div {α : Type*} (r s : Relator α) : Relator α := .mul r (.inv s)
 
-/-- The commutator `r⁻¹ s⁻¹ r s`, written `[r, s]` by most of the presentation literature.
+/-- The commutator $`r^{-1} s^{-1} r s`, written $`[r, s]` by most of the presentation literature.
 
-Mathlib's bracket is `⁅r, s⁆ = r s r⁻¹ s⁻¹`, carried by `Relator.comm`, so the presentation
-literature's commutator is `Relator.comm` applied to the two inverses, which is what this
-abbreviates; `Relator.toFreeGroup_commInvInv` computes what it denotes.
+Mathlib's bracket is {lean}`∀ {G : Type} [Group G] (r s : G), ⁅r, s⁆ = r * s * r⁻¹ * s⁻¹`, carried
+by {name}`Relator.comm`, so the presentation literature's commutator is {name}`Relator.comm` applied
+to the two inverses, which is what this abbreviates; {forward}`Relator.toFreeGroup_commInvInv`
+computes what it denotes.
 
-The body is exposed for the same reason as that of `TauCeti.Relator.conj`. -/
+The body is exposed for the same reason as that of {name}`TauCeti.Relator.conj`. -/
 @[expose]
 def commInvInv {α : Type*} (r s : Relator α) : Relator α := .comm (.inv r) (.inv s)
 
-/-- Evaluation of a conjugate uses the convention `s⁻¹ * r * s`. -/
+/-- Evaluation of a conjugate uses the convention $`s^{-1} \cdot r \cdot s`. -/
 @[simp]
 theorem eval_conj {α G : Type*} [Group G] (f : α → G) (r s : Relator α) :
     eval f (r.conj s) = (eval f s)⁻¹ * eval f r * eval f s := by
@@ -390,7 +405,8 @@ theorem eval_div {α G : Type*} [Group G] (f : α → G) (r s : Relator α) :
     eval f (r.div s) = eval f r / eval f s := by
   simp [div, div_eq_mul_inv]
 
-/-- Evaluation of the presentation-literature commutator gives `r⁻¹ * s⁻¹ * r * s`. -/
+/-- Evaluation of the presentation-literature commutator gives
+$`r^{-1} \cdot s^{-1} \cdot r \cdot s`. -/
 @[simp]
 theorem eval_commInvInv {α G : Type*} [Group G] (f : α → G) (r s : Relator α) :
     eval f (r.commInvInv s) = (eval f r)⁻¹ * (eval f s)⁻¹ * eval f r * eval f s := by
@@ -420,8 +436,8 @@ theorem toWord_div {α : Type*} (r s : Relator α) :
     (r.div s).toWord = r.toWord ++ FreeGroup.invRev s.toWord := by
   rw [div, toWord_mul, toWord_inv]
 
-/-- The commutator expression of the presentation literature denotes `r⁻¹ s⁻¹ r s`: the expanded
-word a reviewer compares against the printed source. -/
+/-- The commutator expression of the presentation literature denotes $`r^{-1} s^{-1} r s`: the
+expanded word a reviewer compares against the printed source. -/
 @[simp]
 theorem toFreeGroup_commInvInv {α : Type*} (r s : Relator α) :
     (r.commInvInv s).toFreeGroup =
@@ -453,10 +469,11 @@ theorem relatorSet_append {α : Type*} (l l' : List (Relator α)) :
     relatorSet (l ++ l') = relatorSet l ∪ relatorSet l' := by
   simp only [relatorSet, List.mem_append, Set.ofPred_or, Set.image_union]
 
-/-- **The compiled word denotes the direct interpretation of the relator expression.**
+/-- *The compiled word denotes the direct interpretation of the relator expression.*
 
-Consequently, a reviewer may check the structured `Relator` against a published presentation while
-a `PresentedGroup` safely uses `FreeGroup.mk r.toWord` as its defining relation. -/
+Consequently, a reviewer may check the structured {name}`Relator` against a published presentation
+while a {name (scope := "Mathlib.GroupTheory.PresentedGroup")}`PresentedGroup` safely uses
+{lean}`FreeGroup.mk r.toWord` as its defining relation. -/
 @[simp]
 theorem toWord_toFreeGroup {α : Type*} (r : Relator α) :
     FreeGroup.mk r.toWord = r.toFreeGroup := by
@@ -486,14 +503,14 @@ theorem toFreeGroup_map {α β : Type*} (f : α → β) (r : Relator α) :
     (r.map f).toFreeGroup = FreeGroup.map f r.toFreeGroup := by
   simp [toFreeGroup, Function.comp_def]
 
-/-- **Two relator lists with the same compiled-word membership denote the same relations.**
+/-- *Two relator lists with the same compiled-word membership denote the same relations.*
 
-A source may present the same relation in two shapes: an involution relation is written `sᵢ ^ 2`
-by one source and `(sᵢ sᵢ) ^ 1` by another, and a list of relations carries no order. Neither
+A source may present the same relation in two shapes: an involution relation is written $`s_i^2`
+by one source and $`(s_i s_i)^1` by another, and a list of relations carries no order. Neither
 difference reaches the presented group, because the relations are the free-group elements of the
 compiled words and these agree. A transcription can therefore be compared with a generated relator
 list letter by letter, which is decidable, rather than expression by expression, which would see
-both differences. Multiplicity is irrelevant because `relatorSet` is a set. -/
+both differences. Multiplicity is irrelevant because {name}`relatorSet` is a set. -/
 theorem relatorSet_eq_of_mem_map_toWord_iff {α : Type*} {l l' : List (Relator α)}
     (h : ∀ w, w ∈ l.map toWord ↔ w ∈ l'.map toWord) : relatorSet l = relatorSet l' := by
   have key (m : List (Relator α)) : relatorSet m = FreeGroup.mk '' {w | w ∈ m.map toWord} := by

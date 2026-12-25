@@ -7,6 +7,9 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Jordan
 public import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Long cycles and transitivity
@@ -19,31 +22,33 @@ transitivity of the original action.
 
 ## Main results
 
-* `TauCeti.isPretransitive_of_isCycle_mem_of_support_eq_univ`: a permutation group containing a
-  cycle with full support is transitive.
-* `TauCeti.card_support_add_one_eq_card_iff_existsUnique_fixedPoint`: a permutation moves all but
-  one point exactly when it has a unique fixed point.
-* `TauCeti.is_two_pretransitive_of_isCycle_mem_of_existsUnique_fixedPoint`: a transitive
+* {forward}`TauCeti.isPretransitive_of_isCycle_mem_of_support_eq_univ`: a permutation group
+  containing a cycle with full support is transitive.
+* {name}`TauCeti.card_support_add_one_eq_card_iff_existsUnique_fixedPoint`: a permutation moves all
+  but one point exactly when it has a unique fixed point.
+* {forward}`TauCeti.is_two_pretransitive_of_isCycle_mem_of_existsUnique_fixedPoint`: a transitive
   permutation group containing a cycle with a unique fixed point is doubly transitive.
-* `TauCeti.isPreprimitive_of_isCycle_mem_of_existsUnique_fixedPoint`: such a group is primitive.
-* `TauCeti.is_two_pretransitive_of_isCycle_mem_of_card_support_add_one_eq_card`: a transitive
-  finite permutation group that contains a cycle moving all but one point is doubly transitive.
-* `TauCeti.isPreprimitive_of_isCycle_mem_of_card_support_add_one_eq_card`: such a group is
+* {forward}`TauCeti.isPreprimitive_of_isCycle_mem_of_existsUnique_fixedPoint`: such a group is
+  primitive.
+* {forward}`TauCeti.is_two_pretransitive_of_isCycle_mem_of_card_support_add_one_eq_card`: a
+  transitive finite permutation group that contains a cycle moving all but one point is doubly
+  transitive.
+* {forward}`TauCeti.isPreprimitive_of_isCycle_mem_of_card_support_add_one_eq_card`: such a group is
   primitive.
 
 These are recognition criteria for permutation groups such as Galois groups of polynomials. In
-`TauCeti.FieldTheory.GaloisGroups.Reduction` the long-cycle criterion turns a reduction of type
-`(1, n - 1)` into primitivity of the Galois image, a step of van der Waerden's construction of
-integral polynomials with full symmetric Galois group.
+{module -checked}`TauCeti.FieldTheory.GaloisGroups.Reduction` the long-cycle criterion turns a
+reduction of type $`(1, n - 1)` into primitivity of the Galois image, a step of van der Waerden's
+construction of integral polynomials with full symmetric Galois group.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, §2.1.
-* H. Wielandt, *Finite Permutation Groups*, Chapter II.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, §2.1.
+* H. Wielandt, _Finite Permutation Groups_, Chapter II.
 
-The point-stabilizer step is adapted from `Mathlib/GroupTheory/GroupAction/Jordan.lean`, by Antoine
-Chambert-Loir; the cycle-transitivity argument generalizes that file's
-`Equiv.Perm.isPretransitive_of_isCycle_mem` from finite support to a unique fixed point.
+The point-stabilizer step is adapted from {module}`Mathlib.GroupTheory.GroupAction.Jordan`, by
+Antoine Chambert-Loir; the cycle-transitivity argument generalizes that file's
+{name}`Equiv.Perm.isPretransitive_of_isCycle_mem` from finite support to a unique fixed point.
 -/
 
 public section

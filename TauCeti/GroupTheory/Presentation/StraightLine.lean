@@ -7,68 +7,80 @@ module
 
 public import Mathlib.Data.Fin.Tuple.Basic
 public import TauCeti.GroupTheory.Presentation.Relator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Straight-line words
 
 A word in the generators of a group can be far longer than a description of how to compute it.
-A *straight-line program* is such a description: a sequence of registers, each of which is a
+A _straight-line program_ is such a description: a sequence of registers, each of which is a
 generator, the product of two earlier registers, or the inverse of an earlier register. A program
-with `k + 1` registers can denote a word with `2 ^ k` letters, so long words are stored and
+with $`k + 1` registers can denote a word with $`2^k` letters, so long words are stored and
 evaluated in this form.
 
 This file defines straight-line programs and proves that evaluating one in a group gives the value
-of the word it denotes. The word is the *expansion* of a register: the `TauCeti.Relator`
+of the word it denotes. The word is the _expansion_ of a register: the {name}`TauCeti.Relator`
 expression obtained by substituting the expansions of the registers an instruction refers to.
 Evaluation refers to the values of earlier registers, whereas the expansion repeats their words,
 and the two agree in every group and along every homomorphism.
 
-Registers are numbered from zero in the order of insertion. An instruction can refer only to
-earlier registers, so forward and out-of-range references cannot be written. Products are taken in
-the order indicated: `.mul i j` is the value of register `i` times the value of register `j`.
-A register given by a literal number is read with `StraightLineProgram.eval_snoc_apply` and
-`StraightLineProgram.expand_snoc_apply`.
+Registers are numbered from zero in the order of insertion. An instruction can refer only to earlier
+registers, so forward and out-of-range references cannot be written. Products are taken in the order
+indicated: $`\operatorname{mul}(i, j)` is the value of register $`i` times the value of register
+$`j`. A register given by a literal number is read with
+{forward (full := TauCeti.StraightLineProgram.eval_snoc_apply)}`StraightLineProgram.eval_snoc_apply`
+and
+{forward (full := TauCeti.StraightLineProgram.expand_snoc_apply)}`StraightLineProgram.expand_snoc_apply`.
 
-Evaluation and expansion are two instances of one interpretation, `StraightLineProgram.fold`,
-which reads a program in any type carrying a value for each generator, a binary operation and a
-unary operation. `StraightLineProgram.fold_hom` transfers register values between two
-interpretations whose operations are preserved by a map.
+Evaluation and expansion are two instances of one interpretation,
+{forward (full := TauCeti.StraightLineProgram.fold)}`StraightLineProgram.fold`, which reads a
+program in any type carrying a value for each generator, a binary operation and a unary operation.
+{forward (full := TauCeti.StraightLineProgram.fold_hom)}`StraightLineProgram.fold_hom` transfers
+register values between two interpretations whose operations are preserved by a map.
 
-The register format and its interpretation follow `TauCeti.NormalClosureProgram` and
-`TauCeti.NormalClosureProgram.eval`: a program is built by appending instructions, and
-`StraightLineProgram.fold` extends the tuple of earlier values with `Fin.snoc` in the same way.
-The instructions differ: the registers of a `TauCeti.NormalClosureProgram` are built from one
-distinguished element by products, inverses and conjugation by ambient words, and those words are
-not registers, so that every register stays in the normal closure of that element. A register of a
-straight-line program is an arbitrary word in the generators.
+The register format and its interpretation follow
+{name (scope := "TauCeti.GroupTheory.Presentation.NormalGeneration")}`TauCeti.NormalClosureProgram`
+and
+{name (scope := "TauCeti.GroupTheory.Presentation.NormalGeneration")}`TauCeti.NormalClosureProgram.eval`:
+a program is built by appending instructions, and
+{forward (full := TauCeti.StraightLineProgram.fold)}`StraightLineProgram.fold` extends the tuple of
+earlier values with {name}`Fin.snoc` in the same way. The instructions differ: the registers of a
+{name (scope := "TauCeti.GroupTheory.Presentation.NormalGeneration")}`TauCeti.NormalClosureProgram`
+are built from one distinguished element by products, inverses and conjugation by ambient words, and
+those words are not registers, so that every register stays in the normal closure of that element. A
+register of a straight-line program is an arbitrary word in the generators.
 
 ## Main definitions
 
-* `TauCeti.StraightLineStep`: one instruction, referring to a given number of earlier registers.
-* `TauCeti.StraightLineProgram`: a sequence of instructions, indexed by its number of registers.
-* `TauCeti.StraightLineProgram.fold`: the registers of a program interpreted in any type with
-  interpretations of the generators, of products and of inverses.
-* `TauCeti.StraightLineProgram.eval`: the values of the registers under an assignment of the
-  generators to a type with a multiplication and an inversion, such as a group.
-* `TauCeti.StraightLineProgram.expand`: the words denoted by the registers.
+* {forward}`TauCeti.StraightLineStep`: one instruction, referring to a given number of earlier
+  registers.
+* {forward}`TauCeti.StraightLineProgram`: a sequence of instructions, indexed by its number of
+  registers.
+* {forward}`TauCeti.StraightLineProgram.fold`: the registers of a program interpreted in any type
+  with interpretations of the generators, of products and of inverses.
+* {forward}`TauCeti.StraightLineProgram.eval`: the values of the registers under an assignment of
+  the generators to a type with a multiplication and an inversion, such as a group.
+* {forward}`TauCeti.StraightLineProgram.expand`: the words denoted by the registers.
 
 ## Main results
 
-* `TauCeti.StraightLineProgram.eval_expand`: the value of the expansion of a register is the value
-  of the register.
-* `TauCeti.StraightLineProgram.map_eval`: evaluation commutes with monoid homomorphisms from a
-  group to a division monoid, in particular with group homomorphisms.
-* `TauCeti.StraightLineProgram.toFreeGroup_expand`: the free-group element denoted by the
+* {forward}`TauCeti.StraightLineProgram.eval_expand`: the value of the expansion of a register is
+  the value of the register.
+* {forward}`TauCeti.StraightLineProgram.map_eval`: evaluation commutes with monoid homomorphisms
+  from a group to a division monoid, in particular with group homomorphisms.
+* {forward}`TauCeti.StraightLineProgram.toFreeGroup_expand`: the free-group element denoted by the
   expansion of a register is its value at the free generators.
-* `TauCeti.StraightLineProgram.eval_mem_closure`: every register value lies in the subgroup
+* {forward}`TauCeti.StraightLineProgram.eval_mem_closure`: every register value lies in the subgroup
   generated by the values of the generators.
 
 ## References
 
-* L. Babai and E. Szemerédi, *On the complexity of matrix group problems I*, 25th Annual Symposium
+* L. Babai and E. Szemerédi, _On the complexity of matrix group problems I_, 25th Annual Symposium
   on Foundations of Computer Science (1984), 229–240, where straight-line programs in groups are
   introduced.
-* D. F. Holt, B. Eick and E. A. O'Brien, *Handbook of Computational Group Theory*, Chapter 3, for
+* D. F. Holt, B. Eick and E. A. O'Brien, _Handbook of Computational Group Theory_, Chapter 3, for
   their use as a representation of group elements.
 -/
 
@@ -76,7 +88,7 @@ public section
 
 namespace TauCeti
 
-/-- One instruction of a straight-line program with `n` earlier registers.
+/-- One instruction of a straight-line program with {lean}`n` earlier registers.
 Every reference is bounded, so forward and out-of-range references cannot be encoded. -/
 inductive StraightLineStep (α : Type*) (n : ℕ) where
   /-- Insert a generator. -/
@@ -90,7 +102,7 @@ namespace StraightLineStep
 
 variable {α β γ : Type*} {n : ℕ}
 
-/-- Interpret an instruction in a type `β`, given the interpretations of the generators, of
+/-- Interpret an instruction in a type {lean}`β`, given the interpretations of the generators, of
 products and of inverses, and the values of the earlier registers. -/
 def fold (gen : α → β) (mul : β → β → β) (inv : β → β) (s : StraightLineStep α n)
     (v : Fin n → β) : β :=
@@ -128,7 +140,7 @@ theorem fold_hom (h : β → γ) {gen : α → β} {mul : β → β → β} {inv
 
 end StraightLineStep
 
-/-- A straight-line program with `n` registers, each of which is a generator, a product of two
+/-- A straight-line program with $`n` registers, each of which is a generator, a product of two
 earlier registers or the inverse of an earlier register. The number of a register is its
 insertion position, starting at zero. -/
 inductive StraightLineProgram (α : Type*) : ℕ → Type _ where
@@ -142,7 +154,7 @@ namespace StraightLineProgram
 
 variable {α β γ G H : Type*} {n : ℕ}
 
-/-- Interpret all registers of a program in a type `β`, given the interpretations of the
+/-- Interpret all registers of a program in a type {lean}`β`, given the interpretations of the
 generators, of products and of inverses. Existing registers keep their numbers when an instruction
 is appended; the new value occupies the last one. -/
 def fold (gen : α → β) (mul : β → β → β) (inv : β → β) :
@@ -210,7 +222,7 @@ def eval (p : StraightLineProgram α n) (f : α → G) : Fin n → G :=
   p.fold f (· * ·) (·⁻¹)
 
 /-- Evaluation is the interpretation of a program in which a generator is read as its assigned
-value, a product as the multiplication of `G` and an inverse as the inversion of `G`. -/
+value, a product as the multiplication of {lean}`G` and an inverse as the inversion of {lean}`G`. -/
 theorem eval_def (p : StraightLineProgram α n) (f : α → G) :
     p.eval f = p.fold f (· * ·) (·⁻¹) := by
   rfl
@@ -290,7 +302,7 @@ section Group
 
 variable [Group G]
 
-/-- **A straight-line program evaluates to the value of its expansion.**
+/-- *A straight-line program evaluates to the value of its expansion.*
 
 In every group, the word denoted by a register evaluates to the value of that register. The
 right-hand side is computed from the values of the earlier registers and never forms the word on

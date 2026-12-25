@@ -9,42 +9,49 @@ public import Mathlib.GroupTheory.GroupAction.Primitive
 public import Mathlib.GroupTheory.Perm.Basic
 import TauCeti.Algebra.Group.Subgroup.Conjugates
 import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of a list of transitive groups by descent
 
-To show that a list `𝓡` of transitive subgroups of `Equiv.Perm α` represents every transitive
-subgroup up to conjugacy, it suffices to look at maximal subgroups. If `⊤ ∈ 𝓡` and, for every
-member `R` of `𝓡`, every maximal subgroup of `R` acting transitively on `α` is conjugate to a
-member of `𝓡`, then every transitive subgroup is conjugate to a member of `𝓡`
-(`TauCeti.exists_map_conj_mem_of_isPretransitive`). Indeed a transitive subgroup lies in a
-conjugate of `⊤`; if it is properly contained in a conjugate of a member `R`, it lies in a
-maximal subgroup of that conjugate, which is still transitive and is conjugate to a member of
-smaller order. This is `Subgroup.exists_map_conj_mem_of_forall_covBy` for the property of being
-transitive.
+To show that a list $`\mathcal{R}` of transitive subgroups of {forward_lean}`Equiv.Perm α`
+represents every transitive subgroup up to conjugacy, it suffices to look at maximal subgroups. If
+$`\top \in \mathcal{R}` and, for every member $`R` of $`\mathcal{R}`, every maximal subgroup of $`R`
+acting transitively on $`\alpha` is conjugate to a member of $`\mathcal{R}`, then every transitive
+subgroup is conjugate to a member of $`\mathcal{R}`
+({forward}`TauCeti.exists_map_conj_mem_of_isPretransitive`). Indeed a transitive subgroup lies in a
+conjugate of {forward_lean}`(⊤ : Subgroup (Equiv.Perm α))`; if it is properly contained in a
+conjugate of a member $`R`, it lies in a maximal subgroup of that conjugate, which is still
+transitive and is conjugate to a member of smaller order. This is
+{name}`Subgroup.exists_map_conj_mem_of_forall_covBy` for the property of being transitive.
 
-For instance, in degree three `𝓡 = {S₃, A₃}` satisfies the hypothesis, since the maximal
-subgroups of order two of `S₃` fix a point and the trivial maximal subgroup of `A₃` is not
-transitive. In degree four `{S₄, A₄, D₄, C₄}` does not: the normal Klein four-group is a
-transitive maximal subgroup of `A₄` and of `D₄` conjugate to no member.
+For instance, in degree three $`\mathcal{R} = \{S_3, A_3\}` satisfies the hypothesis, since the
+maximal subgroups of order two of $`S_3` fix a point and the trivial maximal subgroup of $`A_3` is
+not transitive. In degree four $`\{S_4, A_4, D_4, C_4\}` does not: the normal Klein four-group is a
+transitive maximal subgroup of $`A_4` and of $`D_4` conjugate to no member.
 
-The other half of a classification, that distinct members of `𝓡` are not conjugate, is checked
-on invariants of conjugacy classes of subgroups of `Equiv.Perm α`. Since conjugation by `τ` is
-`τ.permCongrHom` (`Equiv.conj_eq_permCongrHom`), the order (`Subgroup.card_map_of_injective`),
-parity (`Equiv.map_permCongrHom_le_alternatingGroup_iff`) and primitivity
-(`Equiv.isPreprimitive_map_permCongrHom_iff`) are invariants. So is the number of elements of each
-cycle type, since conjugate subgroups are almost conjugate (`Subgroup.almostConjugate_conj_smul`)
-and almost-conjugacy in `Equiv.Perm α` is equality of these numbers
-(`Subgroup.almostConjugate_iff_forall_natCard_cycleType_eq`).
+The other half of a classification, that distinct members of $`\mathcal{R}` are not conjugate, is
+checked on invariants of conjugacy classes of subgroups of {forward_lean}`Equiv.Perm α`. Since
+conjugation by $`\tau` is {forward_lean}`(τ : Equiv.Perm α).permCongrHom`
+({name}`Equiv.conj_eq_permCongrHom`), the order
+({name}`Subgroup.card_map_of_injective`), parity
+({name}`Equiv.map_permCongrHom_le_alternatingGroup_iff`) and primitivity
+({name}`Equiv.isPreprimitive_map_permCongrHom_iff`) are invariants. So is the number of elements of
+each cycle type, since conjugate subgroups are almost conjugate
+({name (scope := "TauCeti.GroupTheory.AlmostConjugate")}`Subgroup.almostConjugate_conj_smul`) and
+almost-conjugacy in {forward_lean}`Equiv.Perm α` is equality of these numbers
+({name (scope := "TauCeti.GroupTheory.AlmostConjugate")}`Subgroup.almostConjugate_iff_forall_natCard_cycleType_eq`).
 
 ## Main results
 
-* `TauCeti.exists_map_conj_mem_of_isPretransitive`: completeness by descent through transitive
-  maximal subgroups.
+* {forward}`TauCeti.exists_map_conj_mem_of_isPretransitive`: completeness by descent through
+  transitive maximal subgroups.
 
 ## References
 
-* J. H. Conway, A. Hulpke and J. McKay, *On transitive permutation groups*, LMS J. Comput. Math.
+* J. H. Conway, A. Hulpke and J. McKay, _On transitive permutation groups_, LMS J. Comput. Math.
   1 (1998), 1–8.
 -/
 
@@ -56,10 +63,11 @@ namespace TauCeti
 
 variable {α : Type*} [Finite α]
 
-/-- **Completeness by descent through transitive maximal subgroups.** Let `𝓡` be a family of
-subgroups of `Equiv.Perm α` containing `⊤`, such that for every member `R` of `𝓡`, every maximal
-subgroup of `R` acting transitively on `α` is conjugate to a member of `𝓡`. Then every transitive
-subgroup of `Equiv.Perm α` is conjugate to a member of `𝓡`. -/
+/-- *Completeness by descent through transitive maximal subgroups.* Let {lean}`𝓡` be a family of
+subgroups of {lean}`Equiv.Perm α` containing {forward_lean}`(⊤ : Subgroup (Equiv.Perm α))`, such
+that for every member $`R` of {lean}`𝓡`, every maximal subgroup of $`R` acting transitively on
+{lean}`α` is conjugate to a member of {lean}`𝓡`. Then every transitive subgroup of
+{lean}`Equiv.Perm α` is conjugate to a member of {lean}`𝓡`. -/
 theorem exists_map_conj_mem_of_isPretransitive {𝓡 : Set (Subgroup (Perm α))} (htop : ⊤ ∈ 𝓡)
     (h𝓡 : ∀ R ∈ 𝓡, ∀ M : Subgroup (Perm α), M ⋖ R → IsPretransitive M α →
       ∃ τ : Perm α, M.map (MulAut.conj τ).toMonoidHom ∈ 𝓡)

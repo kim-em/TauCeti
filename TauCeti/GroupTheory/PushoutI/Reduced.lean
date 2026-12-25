@@ -6,47 +6,52 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.PushoutI
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduced words in an amalgamated product
 
-Let `φ i : H →* G i` be a family of group homomorphisms, with amalgamated product
-`Monoid.PushoutI φ`. A word of the free product of the `G i` is *reduced*
-(`Monoid.PushoutI.Reduced`) when none of its letters lies in the amalgamated subgroup. Every element
-of the amalgamated product is an element of the amalgamated subgroup times the product of a reduced
-word: merging adjacent letters of the same factor and absorbing letters of the amalgamated subgroup
-reduces any word. This is the existence part of the normal form theorem; unlike uniqueness, it does
-not need the `φ i` to be injective.
+Let $`\varphi i`, a group homomorphism from $`H` to $`G i`, be a family of group homomorphisms, with
+amalgamated product {name}`Monoid.PushoutI` of $`\varphi`. A word of the free product of
+the $`G i` is _reduced_
+({name}`Monoid.PushoutI.Reduced`) when none of its letters lies in the amalgamated subgroup. Every
+element of the amalgamated product is an element of the amalgamated subgroup times the product of a
+reduced word: merging adjacent letters of the same factor and absorbing letters of the amalgamated
+subgroup reduces any word. This is the existence part of the normal form theorem; unlike uniqueness,
+it does not need the $`\varphi i` to be injective.
 
-When the `φ i` are injective, uniqueness (Mathlib's `Monoid.PushoutI.Reduced.eq_empty_of_mem_range`)
-says that the product of a nonempty reduced word is not in the amalgamated subgroup, and more
-precisely that reduced words whose products agree up to the amalgamated subgroup visit the same
-sequence of factors; in particular the product of a reduced word of two or more letters is in no
-factor. This file states these facts for lists of letters `⟨i, g⟩` with `g : G i`, consecutive
-letters in different factors, which is the form in which they are applied to concrete words.
+When the $`\varphi i` are injective, uniqueness (Mathlib's
+{name}`Monoid.PushoutI.Reduced.eq_empty_of_mem_range`) says that the product of a nonempty reduced
+word is not in the amalgamated subgroup, and more precisely that reduced words whose products agree
+up to the amalgamated subgroup visit the same sequence of factors; in particular the product of a
+reduced word of two or more letters is in no factor. This file states these facts for lists of
+letters $`\langle i, g\rangle` with $`g \in G i`, consecutive letters in different factors, which is
+the form in which they are applied to concrete words.
 
 ## Main results
 
-* `Monoid.PushoutI.exists_eq_base_mul_ofCoprodI_prod`: every element is `h * w` with `h` in the
-  amalgamated subgroup and `w` the product of a reduced word.
-* `Monoid.PushoutI.exists_eq_of_mul_list_prod`: every element is `g * w` with `g` in a given
-  factor `G i` and `w` the product of a reduced list of letters not starting in `G i`.
-* `Monoid.PushoutI.exists_reduced_toList_eq`: a reduced list of letters is a reduced word.
-* `Monoid.PushoutI.list_prod_notMem_range_base`: the product of a nonempty reduced list of letters
-  is not in the amalgamated subgroup.
-* `Monoid.PushoutI.map_fst_eq_of_base_mul_list_prod_eq`: two reduced lists of letters whose
+* {forward}`Monoid.PushoutI.exists_eq_base_mul_ofCoprodI_prod`: every element is $`h \cdot w` with
+  $`h` in the amalgamated subgroup and $`w` the product of a reduced word.
+* {forward}`Monoid.PushoutI.exists_eq_of_mul_list_prod`: every element is $`g \cdot w` with $`g` in
+  a given factor $`G i` and $`w` the product of a reduced list of letters not starting in $`G i`.
+* {forward}`Monoid.PushoutI.exists_reduced_toList_eq`: a reduced list of letters is a reduced word.
+* {forward}`Monoid.PushoutI.list_prod_notMem_range_base`: the product of a nonempty reduced list of
+  letters is not in the amalgamated subgroup.
+* {forward}`Monoid.PushoutI.map_fst_eq_of_base_mul_list_prod_eq`: two reduced lists of letters whose
   products agree up to the amalgamated subgroup visit the same sequence of factors.
-* `Monoid.PushoutI.length_le_one_of_list_prod_mem_range`: a reduced list of letters whose product
-  lies in a factor has at most one letter.
-* `Monoid.PushoutI.list_prod_inv_mul_of_mul_list_prod_notMem_range_base`: the conjugate
-  `w⁻¹ * g * w` of a letter `g` outside the amalgamated subgroup by the product `w` of a reduced
-  list that does not start in the factor of `g` is not in the amalgamated subgroup.
-* `Monoid.PushoutI.list_prod_inv_mul_of_mul_list_prod_notMem_range_of`: if moreover the list is
-  nonempty, this conjugate lies in no factor.
+* {forward}`Monoid.PushoutI.length_le_one_of_list_prod_mem_range`: a reduced list of letters whose
+  product lies in a factor has at most one letter.
+* {forward}`Monoid.PushoutI.list_prod_inv_mul_of_mul_list_prod_notMem_range_base`: the conjugate
+  $`w^{-1} \cdot g \cdot w` of a letter $`g` outside the amalgamated subgroup by the product $`w` of
+  a reduced list that does not start in the factor of $`g` is not in the amalgamated subgroup.
+* {forward}`Monoid.PushoutI.list_prod_inv_mul_of_mul_list_prod_notMem_range_of`: if moreover the
+  list is nonempty, this conjugate lies in no factor.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §1.2, Theorem 1 (the normal form theorem for amalgamated
+* J.-P. Serre, _Trees_, Chapter I, §1.2, Theorem 1 (the normal form theorem for amalgamated
   products).
 -/
 
@@ -59,8 +64,8 @@ open Function CoprodI
 variable {ι : Type*} {G : ι → Type*} {H : Type*} [∀ i, Group (G i)] [Group H]
   {φ : ∀ i, H →* G i}
 
-/-- Left multiplication by a letter `g : G i` preserves the products `h * w` of an element `h` of
-the amalgamated subgroup and the product `w` of a reduced word. -/
+/-- Left multiplication by a letter {lean}`g : G i` preserves the products $`h \cdot w` of an
+element {lean}`h` of the amalgamated subgroup and the product {lean}`w` of a reduced word. -/
 private theorem exists_of_mul_base_mul_ofCoprodI_prod (i : ι) (g : G i) (h : H) {w : Word G}
     (hw : Reduced φ w) : ∃ (h' : H) (w' : Word G), Reduced φ w' ∧
       of i g * (base φ h * ofCoprodI w.prod) = base φ h' * ofCoprodI w'.prod := by
@@ -103,9 +108,10 @@ theorem exists_eq_base_mul_ofCoprodI_prod (x : PushoutI φ) :
     rw [mul_assoc]
     exact hx _ (hy z hz)
 
-/-- The normal form in an amalgamated product of groups, seen from a factor `G i`: every element
-is `g * a₁ * ⋯ * aᵣ` with `g ∈ G i` and letters `aⱼ`, consecutive ones from different factors, none
-of them in the amalgamated subgroup and the first one not in `G i`. -/
+/-- The normal form in an amalgamated product of groups, seen from a factor {lean}`G i`: every
+element is $`g \cdot a_1 \cdot \cdots \cdot a_r` with $`g \in G i` and letters $`a_j`, consecutive
+ones from different factors, none of them in the amalgamated subgroup and the first one not in
+{lean}`G i`. -/
 theorem exists_eq_of_mul_list_prod (i : ι) (x : PushoutI φ) :
     ∃ (g : G i) (L : List (Σ j, G j)), L.IsChain (fun l l' => l.1 ≠ l'.1) ∧
       (∀ l ∈ L, l.2 ∉ (φ l.1).range) ∧ (∀ l ∈ L.head?, l.1 ≠ i) ∧
@@ -184,10 +190,11 @@ theorem length_le_one_of_list_prod_mem_range (hφ : ∀ i, Injective (φ i))
     simpa using (congrArg List.length (map_fst_eq_of_base_mul_list_prod_eq hφ hc hred
       (List.isChain_singleton _) (by simpa using hyr) he)).le
 
-/-- In an amalgamated product of groups, let `w` be the product of a list of `r` letters,
-consecutive ones from different factors and none of them in the amalgamated subgroup, and let `g`
-be a letter outside the amalgamated subgroup whose factor is not that of the first letter of the
-list. Then `w⁻¹ * g * w` is the product of such a list of `2 * r + 1` letters. -/
+/-- In an amalgamated product of groups, let $`w` be the product of a list of $`r` letters,
+consecutive ones from different factors and none of them in the amalgamated subgroup, and let
+{lean}`g` be a letter outside the amalgamated subgroup whose factor is not that of the first letter
+of the list. Then $`w^{-1} \cdot g \cdot w` is the product of such a list of $`2 \cdot r + 1`
+letters. -/
 private theorem exists_list_prod_eq_list_prod_inv_mul_of_mul_list_prod {L : List (Σ i, G i)}
     (hc : L.IsChain fun l l' => l.1 ≠ l'.1) (hred : ∀ l ∈ L, l.2 ∉ (φ l.1).range) {i : ι} {g : G i}
     (hg : g ∉ (φ i).range) (hi : ∀ l ∈ L.head?, l.1 ≠ i) :
@@ -212,10 +219,10 @@ private theorem exists_list_prod_eq_list_prod_inv_mul_of_mul_list_prod {L : List
   · rw [List.prod_inv_reverse]
     simp [Function.comp_def, mul_assoc]
 
-/-- In an amalgamated product of groups, let `w` be the product of a list of letters, consecutive
-ones from different factors and none of them in the amalgamated subgroup, and let `g` be a letter
-outside the amalgamated subgroup whose factor is not that of the first letter of the list. Then
-the conjugate `w⁻¹ * g * w` is not in the amalgamated subgroup. -/
+/-- In an amalgamated product of groups, let $`w` be the product of a list of letters, consecutive
+ones from different factors and none of them in the amalgamated subgroup, and let {lean}`g` be a
+letter outside the amalgamated subgroup whose factor is not that of the first letter of the list.
+Then the conjugate $`w^{-1} \cdot g \cdot w` is not in the amalgamated subgroup. -/
 theorem list_prod_inv_mul_of_mul_list_prod_notMem_range_base (hφ : ∀ i, Injective (φ i))
     {L : List (Σ i, G i)} (hc : L.IsChain fun l l' => l.1 ≠ l'.1)
     (hred : ∀ l ∈ L, l.2 ∉ (φ l.1).range) {i : ι} {g : G i} (hg : g ∉ (φ i).range)
@@ -227,10 +234,10 @@ theorem list_prod_inv_mul_of_mul_list_prod_notMem_range_base (hφ : ∀ i, Injec
   rw [← hprod]
   exact list_prod_notMem_range_base hφ (List.ne_nil_of_length_pos (by omega)) hcK hredK
 
-/-- In an amalgamated product of groups, let `w` be the product of a nonempty list of letters,
-consecutive ones from different factors and none of them in the amalgamated subgroup, and let `g`
-be a letter outside the amalgamated subgroup whose factor is not that of the first letter of the
-list. Then the conjugate `w⁻¹ * g * w` lies in no factor. -/
+/-- In an amalgamated product of groups, let $`w` be the product of a nonempty list of letters,
+consecutive ones from different factors and none of them in the amalgamated subgroup, and let
+{lean}`g` be a letter outside the amalgamated subgroup whose factor is not that of the first letter
+of the list. Then the conjugate $`w^{-1} \cdot g \cdot w` lies in no factor. -/
 theorem list_prod_inv_mul_of_mul_list_prod_notMem_range_of (hφ : ∀ i, Injective (φ i))
     {L : List (Σ i, G i)} (hL : L ≠ []) (hc : L.IsChain fun l l' => l.1 ≠ l'.1)
     (hred : ∀ l ∈ L, l.2 ∉ (φ l.1).range) {i j : ι} {g : G i} (hg : g ∉ (φ i).range)

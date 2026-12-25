@@ -7,40 +7,45 @@ module
 
 public import TauCeti.GroupTheory.Perm.WreathProduct.Monomial
 public import TauCeti.GroupTheory.QuotientGroup.ThirdIso
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Naturality of the monomial homomorphism
 
-Let `φ : G →* G'` be a group homomorphism, `U ≤ G` and `U' ≤ G'` subgroups, and
-`e : G ⧸ U ≃ G' ⧸ U'` a bijection of coset spaces induced by `φ`, so that `e ⟦g⟧ = ⟦φ g⟧`. Such an
-`e` exists exactly when `U = U'.comap φ` and every coset of `U'` meets the range of `φ`; then `φ`
-restricts to a homomorphism `ψ : U →* U'`. The image `φ '' s` of a left transversal `s` of `U` is
-a left transversal `s'` of `U'` (`Subgroup.LeftTransversal.map`, in
-`TauCeti/GroupTheory/TransversalWord.lean`), whose representative of `e x` is
-the image of the representative of `x`. The monomial homomorphisms of `s` and `s'` are related by
+Let $`\varphi` from $`G` to $`G'` be a group homomorphism, $`U \le G` and $`U' \le G'` subgroups,
+and $`e : G / U \simeq G' / U'` a bijection of coset spaces induced by $`\varphi`, so that
+$`e([g]) = [\varphi(g)]`. Such an $`e` exists exactly when $`U = \operatorname{comap}(\varphi, U')`
+and every coset of $`U'` meets the range of $`\varphi`; then $`\varphi` restricts to a homomorphism
+$`\psi` from $`U` to $`U'`. The image $`\varphi '' s` of a left transversal $`s` of $`U` is a left
+transversal $`s'` of $`U'` ({name}`Subgroup.LeftTransversal.map`, in
+{module}`TauCeti.GroupTheory.TransversalWord`), whose representative of $`e(x)` is the image of the
+representative of $`x`. The monomial homomorphisms of $`s` and $`s'` are related by
 
-```text
+```
 Φ_{s'} (φ g) = congr e (map ψ (Φ_s g)),
 ```
 
-that is, `φ` applied to the transversal words in every coordinate, followed by relabeling the
-coordinates along `e` (`Subgroup.monomialHom_map`).
+that is, $`\varphi` applied to the transversal words in every coordinate, followed by relabeling the
+coordinates along $`e` ({forward}`Subgroup.monomialHom_map`).
 
-The case that motivates this file is inflation: for a normal subgroup `N` contained in `U`, the
-quotient map `G → G ⧸ N` induces the bijection `G ⧸ U ≃ (G ⧸ N) ⧸ U.map (mk' N)` of
-`QuotientGroup.quotientEquivQuotientMapOfLE`, so the monomial homomorphism of the image of `U` in
-`G ⧸ N`, evaluated on the class of `g`, is the image of the monomial homomorphism of `U` at `g`
-(`Subgroup.monomialHom_quotient`). This is the group-level identity behind the compatibility of
-Evens' multiplicative transfer with inflation.
+The case that motivates this file is inflation: for a normal subgroup $`N` contained in $`U`, the
+quotient map $`G \to G / N` induces the bijection
+$`G / U \simeq (G / N) / \operatorname{map}(\operatorname{mk'}(N), U)` of
+{name}`QuotientGroup.quotientEquivQuotientMapOfLE`, so the monomial homomorphism of the image of
+$`U` in $`G / N`, evaluated on the class of $`g`, is the image of the monomial homomorphism of $`U`
+at $`g` ({forward}`Subgroup.monomialHom_quotient`). This is the group-level identity behind the
+compatibility of Evens' multiplicative transfer with inflation.
 
 ## Main results
 
-* `Subgroup.monomialHom_map`: naturality of the monomial homomorphism along `φ`.
-* `Subgroup.monomialHom_quotient`: the inflation case.
+* {forward}`Subgroup.monomialHom_map`: naturality of the monomial homomorphism along $`\varphi`.
+* {forward}`Subgroup.monomialHom_quotient`: the inflation case.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §§2–3 and §6.
 -/
 
@@ -52,10 +57,11 @@ open TauCeti
 
 variable {G G' : Type*} [Group G] [Group G'] {U : Subgroup G} {U' : Subgroup G'}
 
-/-- **Naturality of the monomial homomorphism.** Let `φ : G →* G'` induce the bijection `e` of
-coset spaces and restrict to `ψ : U →* U'`. The monomial homomorphism of the image transversal
-`s.map φ e he` at `φ g` is the monomial homomorphism of `s` at `g` with `ψ` applied to its
-coordinates and the coordinates relabeled along `e`. -/
+/-- *Naturality of the monomial homomorphism.* Let {lean}`φ : G →* G'` induce the bijection
+{lean}`e` of coset spaces and restrict to {lean}`ψ : U →* U'`. The monomial homomorphism of the
+image transversal {lean}`s.map φ e he` at {lean}`φ g` is the monomial homomorphism of {lean}`s` at
+{lean}`g` with {lean}`ψ` applied to its coordinates and the coordinates relabeled along {lean}`e`.
+-/
 theorem monomialHom_map (φ : G →* G') (ψ : U →* U') (hψ : ∀ u, (ψ u : G') = φ u)
     (e : G ⧸ U ≃ G' ⧸ U') (he : ∀ g : G, e g = (φ g : G' ⧸ U')) (s : U.LeftTransversal)
     (g : G) :
@@ -76,11 +82,12 @@ theorem monomialHom_map (φ : G →* G') (ψ : U →* U') (hψ : ∀ u, (ψ u : 
     simp only [monomialHom_right, WreathProduct.congr_right, WreathProduct.map_right,
       Equiv.permCongr_apply, Equiv.symm_apply_apply, apply_smul_of_apply_mk U φ e he]
 
-/-- **The monomial homomorphism and inflation.** For a normal subgroup `N` contained in `U`, the
-monomial homomorphism of the image of `U` in `G ⧸ N`, for the image of a transversal `s` of `U`
-and evaluated on the class of `g`, is the monomial homomorphism of `s` at `g` reduced modulo `N`
-in every coordinate, with the cosets of `U` relabeled as those of its image by
-`QuotientGroup.quotientEquivQuotientMapOfLE`. -/
+/-- *The monomial homomorphism and inflation.* For a normal subgroup {lean}`N` contained in
+{lean}`U`, the monomial homomorphism of the image of {lean}`U` in $`G / N`, for the image of a
+transversal {lean}`s` of {lean}`U` and evaluated on the class of {lean}`g`, is the monomial
+homomorphism of {lean}`s` at {lean}`g` reduced modulo {lean}`N` in every coordinate, with the cosets
+of {lean}`U` relabeled as those of its image by {name}`QuotientGroup.quotientEquivQuotientMapOfLE`.
+-/
 theorem monomialHom_quotient (N : Subgroup G) [N.Normal] (hNU : N ≤ U) (s : U.LeftTransversal)
     (g : G) :
     (U.map (QuotientGroup.mk' N)).monomialHom

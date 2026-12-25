@@ -17,76 +17,84 @@ import Mathlib.GroupTheory.Perm.ViaEmbedding
 import Mathlib.Tactic.Abel
 import Mathlib.Tactic.FinCases
 import TauCeti.GroupTheory.GroupAction.Orbit.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary facts about permutations
 
-`TauCeti.sum_sign_smul_eq_zero_of_mul_swap` cancels a signed sum invariant under a fixed
+{forward}`TauCeti.sum_sign_smul_eq_zero_of_mul_swap` cancels a signed sum invariant under a fixed
 transposition, for arbitrary additive commutative groups.
 
 This file records general-purpose facts about permutations: a map intertwining two permutations
-intertwines their integer powers (`Function.Semiconj.perm_zpow_right`), a transposition
+intertwines their integer powers ({forward}`Function.Semiconj.perm_zpow_right`), a transposition
 preserves the complement of a set containing neither of its swapped points, an identity between
-transpositions,
-a permutation transporting two points outside a fixed set to another such pair,
-the values of the three-cycle written as a product of two transpositions sharing a point,
-a characterization of permutations with a unique fixed point, functions constant on a permutation
+transpositions, a permutation transporting two points outside a fixed set to another such pair, the
+values of the three-cycle written as a product of two transpositions sharing a point, a
+characterization of permutations with a unique fixed point, functions constant on a permutation
 orbit, the orbit relation of an involution, a positive-power representative of a relation inside a
-periodic orbit, a function whose difference `z ↦ c (σ⁻¹ z) - c z` joins points in the same orbit
-(`Equiv.Perm.SameCycle.exists_comp_symm_sub_eq`, `Equiv.Perm.exists_comp_symm_sub_eq_sum`), the
-vanishing sum of such a difference over a finite type and summation by parts along a permutation
-(`Equiv.Perm.sum_comp_symm_sub_eq_zero`, `Equiv.Perm.two_mul_sum_comp_symm_sub_mul_self`), the
-functions that are such differences when `σ` is a single cycle on each fibre of a map, namely those
-summing to zero on every fibre (`Equiv.Perm.exists_comp_symm_sub_eq_iff_forall_sum_eq_zero`), a
-transposition of the only two points of a type forming one cycle on each fibre over a
-subsingleton, a permutation transported along an injection, the combination of two
-permutations transported along injections with disjoint ranges, a fiber-preserving permutation
-carrying one finite family to another with the same equality pattern
-(`TauCeti.exists_perm_apply_eq_of_eq_iff`), the fact that a permutation
-is a single cycle on each of its own orbits, the transport of its cycles along an equivalence of
-types, the fact that a permutation agreeing on a set with a single cycle on it is itself a single
-cycle there (`Equiv.Perm.IsCycleOn.congr`), transport of cycle quotients along conjugating
+periodic orbit, a function whose difference $`z \mapsto c(\sigma^{-1}(z)) - c(z)` joins points in
+the same orbit ({forward}`Equiv.Perm.SameCycle.exists_comp_symm_sub_eq`,
+{forward}`Equiv.Perm.exists_comp_symm_sub_eq_sum`), the vanishing sum of such a difference over a
+finite type and summation by parts along a permutation
+({forward}`Equiv.Perm.sum_comp_symm_sub_eq_zero`,
+{forward}`Equiv.Perm.two_mul_sum_comp_symm_sub_mul_self`), the functions that are such differences
+when $`\sigma` is a single cycle on each fibre of a map, namely those summing to zero on every fibre
+({forward}`Equiv.Perm.exists_comp_symm_sub_eq_iff_forall_sum_eq_zero`), a transposition of the only
+two points of a type forming one cycle on each fibre over a subsingleton, a permutation transported
+along an injection, the combination of two permutations transported along injections with disjoint
+ranges, a fiber-preserving permutation carrying one finite family to another with the same equality
+pattern ({forward}`TauCeti.exists_perm_apply_eq_of_eq_iff`), the fact that a permutation is a single
+cycle on each of its own orbits, the transport of its cycles along an equivalence of types, the fact
+that a permutation agreeing on a set with a single cycle on it is itself a single cycle there
+({forward}`Equiv.Perm.IsCycleOn.congr`), transport of cycle quotients along conjugating
 equivalences, and the factorization of an invariant function through a map on whose fibres the
-permutation is a single cycle, also stated for the difference `x ↦ c (σ⁻¹ x) - c x`
-(`Equiv.Perm.forall_comp_symm_sub_eq_zero_iff`), and a correction by a power of a cycle for a
-permutation commuting with it. The set of points on the
-cycle through `x` has `Function.minimalPeriod σ x` elements, counted by `Set.ncard`
-(`Equiv.Perm.ncard_setOf_sameCycle`, and `Equiv.Perm.minimalPeriod_eq_natCard_of_forall_sameCycle`
-for a single cycle through every point), so an equivalence that sends each cycle of one
-permutation onto a cycle of another preserves minimal periods
-(`Equiv.Perm.minimalPeriod_eq_of_forall_sameCycle_iff`). Points over distinct classes of the cycle
-quotient are distinct (`Equiv.Perm.ne_of_sameCycle_out`), the representatives `Quotient.out` of the
-`⟨σ⟩`-orbits pick exactly one point on every cycle
-(`Equiv.Perm.existsUnique_sameCycle_orbitRel_out`), every such class is nonempty
-(`Equiv.Perm.card_sameCycle_out_pos`), and precomposing with `σ` does not change a sum over a
-`σ`-orbit (`Equiv.Perm.sum_filter_sameCycle_comp`). It also identifies functions invariant under a
-permutation with functions on its cycle quotient (`TauCeti.invariantColouringEquiv`). Finally, right
-multiplication by `a` is a single cycle on the whole group exactly when `a` generates it
-(`Equiv.isCycleOn_mulRight_univ_iff`). Alternating a signed sum over permutations a second time,
-along a sign-preserving map of permutation groups, multiplies it by the number of permutations
-alternated over (`TauCeti.sum_sign_smul_sum_sign_smul_eq_card_nsmul`), and a signed sum over the
-permutations of `Fin (n + 1)` evaluated on a tuple `Fin.cons x w` expands along the slot that
-receives `x` (`TauCeti.sum_sign_smul_cons_comp_eq_sum_insertNth`), or along the entry moved to the
-front or to any other slot (`TauCeti.sum_sign_smul_comp_eq_sum_cons_removeNth`,
-`TauCeti.sum_sign_smul_comp_eq_sum_insertNth_removeNth`). Removing a pair `{a, σ a}` from an
-involution `σ` by left multiplication with `Equiv.swap a (σ a)` leaves an involution that agrees
-with `σ` off the pair (`Function.Involutive.swap_mul`,
-`Function.Involutive.swap_mul_apply_eq_self_or`), and multiplying back on the right recovers `σ`
-(`Function.Involutive.swap_mul_mul_swap`). An involutive permutation of an infinite type has
-infinitely many cycles (`Equiv.Perm.infinite_quotient_sameCycle_of_involutive`). A permutation of a
-finite type sends as many points into a set as out of it
-(`Equiv.Perm.card_filter_not_and_apply_eq`), the total decrease of a natural-number valued
-function along it equals the total increase (`Equiv.Perm.sum_tsub_comp_eq_sum_comp_tsub`), a
-permutation fixing every point except possibly one is the identity
-(`Equiv.Perm.eq_one_of_forall_ne_apply_eq_self`), and a type admitting a transposition is
-nontrivial (`Equiv.Perm.IsSwap.nontrivial`, `Equiv.Perm.IsSwap.two_le_card`). A transposition is
-an involution (`Equiv.Perm.IsSwap.mul_self_eq_one`). A nontrivial permutation of a finite linear
-order moves some element strictly upward and some element strictly downward
-(`Equiv.Perm.exists_lt_apply_of_ne_one`, `Equiv.Perm.exists_apply_lt_of_ne_one`), and for any two
-distinct elements `i ≠ j` of a linear order, either `σ` or `σ * Equiv.swap i j` preserves their
-order (`Equiv.Perm.lt_or_mul_swap_lt`), with `(σ * Equiv.swap i j)⁻¹ = σ⁻¹ * Equiv.swap (σ i) (σ j)`
-(`Equiv.Perm.mul_swap_inv`). A family relabelled along `σ⁻¹` takes at `σ a` its old value at `a`
-(`Equiv.Perm.comp_inv_apply_of_apply_eq`).
+permutation is a single cycle, also stated for the difference $`x \mapsto c(\sigma^{-1}(x)) - c(x)`
+({forward}`Equiv.Perm.forall_comp_symm_sub_eq_zero_iff`), and a correction by a power of a cycle for
+a permutation commuting with it. The set of points on the cycle through $`x` has
+{forward_lean}`Function.minimalPeriod σ x` elements, counted by {name}`Set.ncard`
+({forward}`Equiv.Perm.ncard_setOf_sameCycle`, and
+{forward}`Equiv.Perm.minimalPeriod_eq_natCard_of_forall_sameCycle` for a single cycle through every
+point), so an equivalence that sends each cycle of one permutation onto a cycle of another preserves
+minimal periods ({forward}`Equiv.Perm.minimalPeriod_eq_of_forall_sameCycle_iff`). Points over
+distinct classes of the cycle quotient are distinct ({forward}`Equiv.Perm.ne_of_sameCycle_out`), the
+representatives {name}`Quotient.out` of the $`\langle\sigma\rangle`-orbits pick exactly one point on
+every cycle ({forward}`Equiv.Perm.existsUnique_sameCycle_orbitRel_out`), every such class is
+nonempty ({forward}`Equiv.Perm.card_sameCycle_out_pos`), and precomposing with $`\sigma` does not
+change a sum over a $`\sigma`-orbit ({forward}`Equiv.Perm.sum_filter_sameCycle_comp`). It also
+identifies functions invariant under a permutation with functions on its cycle quotient
+({forward}`TauCeti.invariantColouringEquiv`). Finally, right multiplication by $`a` is a single
+cycle on the whole group exactly when $`a` generates it
+({forward}`Equiv.isCycleOn_mulRight_univ_iff`). Alternating a signed sum over permutations a second
+time, along a sign-preserving map of permutation groups, multiplies it by the number of permutations
+alternated over ({forward}`TauCeti.sum_sign_smul_sum_sign_smul_eq_card_nsmul`), and a signed sum
+over the permutations of {forward_lean}`Fin (n + 1)` evaluated on a tuple
+{forward_lean}`Fin.cons x w` expands along the slot that receives $`x`
+({forward}`TauCeti.sum_sign_smul_cons_comp_eq_sum_insertNth`), or along the entry moved to the front
+or to any other slot ({forward}`TauCeti.sum_sign_smul_comp_eq_sum_cons_removeNth`,
+{forward}`TauCeti.sum_sign_smul_comp_eq_sum_insertNth_removeNth`). Removing a pair
+$`\{a, \sigma(a)\}` from an involution $`\sigma` by left multiplication with
+$`\operatorname{swap}(a, \sigma(a))` leaves an involution that agrees with $`\sigma` off the pair
+({forward}`Function.Involutive.swap_mul`, {forward}`Function.Involutive.swap_mul_apply_eq_self_or`),
+and multiplying back on the right recovers $`\sigma`
+({forward}`Function.Involutive.swap_mul_mul_swap`). An involutive permutation of an infinite type
+has infinitely many cycles ({forward}`Equiv.Perm.infinite_quotient_sameCycle_of_involutive`). A
+permutation of a finite type sends as many points into a set as out of it
+({forward}`Equiv.Perm.card_filter_not_and_apply_eq`), the total decrease of a natural-number valued
+function along it equals the total increase ({forward}`Equiv.Perm.sum_tsub_comp_eq_sum_comp_tsub`),
+a permutation fixing every point except possibly one is the identity
+({forward}`Equiv.Perm.eq_one_of_forall_ne_apply_eq_self`), and a type admitting a transposition is
+nontrivial ({forward}`Equiv.Perm.IsSwap.nontrivial`, {forward}`Equiv.Perm.IsSwap.two_le_card`). A
+transposition is an involution ({forward}`Equiv.Perm.IsSwap.mul_self_eq_one`). A nontrivial
+permutation of a finite linear order moves some element strictly upward and some element strictly
+downward ({forward}`Equiv.Perm.exists_lt_apply_of_ne_one`,
+{forward}`Equiv.Perm.exists_apply_lt_of_ne_one`), and for any two distinct elements $`i \ne j` of a
+linear order, either $`\sigma` or $`\sigma \cdot \operatorname{swap}(i, j)` preserves their order
+({forward}`Equiv.Perm.lt_or_mul_swap_lt`), with
+$`(\sigma \cdot \operatorname{swap}(i, j))^{-1} = \sigma^{-1} \cdot \operatorname{swap}(\sigma(i), \sigma(j))`
+({forward}`Equiv.Perm.mul_swap_inv`). A family relabelled along $`\sigma^{-1}` takes at $`\sigma a`
+its old value at $`a` ({forward}`Equiv.Perm.comp_inv_apply_of_apply_eq`).
 -/
 
 public section
@@ -96,7 +104,7 @@ namespace Function.Semiconj
 variable {α γ : Type*} {σ : Equiv.Perm α} {τ : Equiv.Perm γ} {g : α → γ}
 
 /-- A map intertwining two permutations also intertwines all of their integer powers. This
-extends `Function.Semiconj.iterate_right` to negative exponents. -/
+extends {name}`Function.Semiconj.iterate_right` to negative exponents. -/
 theorem perm_zpow_right (hg : Function.Semiconj g σ τ) (k : ℤ) :
     Function.Semiconj g ⇑(σ ^ k) ⇑(τ ^ k) := by
   intro z
@@ -147,8 +155,8 @@ theorem map (hσ : σ.SameCycle x y) (hg : ∀ z, g (σ z) = τ (g z)) :
   obtain ⟨k, rfl⟩ := hσ
   exact ⟨k, (Function.Semiconj.perm_zpow_right hg k x).symm⟩
 
-/-- If a periodic point `x` of `σ` shares its orbit with `y`, some positive natural power of `σ`
-carries `x` to `y`. -/
+/-- If a periodic point {lean}`x` of {lean}`σ` shares its orbit with {lean}`y`, some positive
+natural power of {lean}`σ` carries {lean}`x` to {lean}`y`. -/
 theorem exists_pos_pow_eq_of_mem_periodicPts (h : σ.SameCycle x y)
     (hx : x ∈ Function.periodicPts (σ : α → α)) : ∃ j : ℕ, 0 < j ∧ (σ ^ j) x = y := by
   obtain ⟨k, hk⟩ := h
@@ -166,8 +174,10 @@ theorem exists_pos_pow_eq_of_mem_periodicPts (h : σ.SameCycle x y)
   rw [← zpow_natCast, Nat.cast_add, Int.toNat_of_nonneg hnonneg]
   exact hred
 
-/-- Two points `x`, `y` in the same orbit of `σ` are joined along the orbit: some `c : α → M`
-has difference `z ↦ c (σ⁻¹ z) - c z` equal to `Pi.single y a - Pi.single x a`. -/
+/-- Two points {lean}`x`, {lean}`y` in the same orbit of {lean}`σ` are joined along the orbit: some
+$`c : \alpha \to M` has difference $`z \mapsto c(\sigma^{-1}(z)) - c(z)` equal to
+{lean}`(Pi.single y a - Pi.single x a : α → M)`.
+-/
 theorem exists_comp_symm_sub_eq [DecidableEq α] {M : Type*} [AddCommGroup M]
     (h : σ.SameCycle x y) (a : M) :
     ∃ c : α → M, (fun z => c (σ.symm z) - c z) = Pi.single y a - Pi.single x a := by
@@ -193,8 +203,8 @@ theorem exists_comp_symm_sub_eq [DecidableEq α] {M : Type*} [AddCommGroup M]
     rw [step, hc, ← Equiv.Perm.mul_apply, ← zpow_one_add, h_exp]
     abel
 
-/-- If `σ` moves only points `≤ m`, every point in the cycle of a point `x` other than `x`
-itself is `≤ m`. -/
+/-- If {lean}`σ` moves only points $`\le m`, every point in the cycle of a point {lean}`x` other
+than {lean}`x` itself is $`\le m`. -/
 theorem le_of_ne_of_forall_apply_ne_le [LE α] {m : α} (hle : ∀ x, σ x ≠ x → x ≤ m)
     (h : σ.SameCycle x y) (hxy : x ≠ y) : y ≤ m :=
   hle y fun hy => hxy (h.eq_of_right hy)
@@ -229,8 +239,8 @@ variable {α : Type*} (σ : Equiv.Perm α)
 theorem isCycleOn_setOf_sameCycle (x : α) : σ.IsCycleOn {y | σ.SameCycle x y} :=
   ⟨σ.bijOn fun _ => sameCycle_apply_right, fun _ hy _ hz => hy.symm.trans hz⟩
 
-/-- Two points lie on the same cycle of `σ` exactly when one is a `⟨σ⟩`-translate of the
-other. -/
+/-- Two points lie on the same cycle of {lean}`σ` exactly when one is a
+$`\langle\sigma\rangle`-translate of the other. -/
 theorem sameCycle_iff_mem_orbit_zpowers {x y : α} :
     σ.SameCycle x y ↔ y ∈ MulAction.orbit (Subgroup.zpowers σ) x := by
   constructor
@@ -240,7 +250,8 @@ theorem sameCycle_iff_mem_orbit_zpowers {x y : α} :
     obtain ⟨i, hi⟩ := Subgroup.mem_zpowers_iff.mp g.property
     exact ⟨i, by rw [hi]; exact hg⟩
 
-/-- A point lies in the `⟨σ⟩`-orbit `ω` exactly when it lies on the cycle of `ω.out`. -/
+/-- A point lies in the $`\langle\sigma\rangle`-orbit {lean}`ω` exactly when it lies on the cycle of
+{lean}`ω.out`. -/
 theorem sameCycle_orbitRel_out_iff {x : α}
     {ω : MulAction.orbitRel.Quotient (Subgroup.zpowers σ) α} :
     σ.SameCycle ω.out x ↔
@@ -248,32 +259,32 @@ theorem sameCycle_orbitRel_out_iff {x : α}
   rw [σ.sameCycle_iff_mem_orbit_zpowers, ← MulAction.orbitRel_apply, ← Quotient.eq'',
     Quotient.out_eq']
 
-/-- The representatives `Quotient.out` of the `⟨σ⟩`-orbits pick exactly one point on every
-cycle of `σ`. -/
+/-- The representatives {name}`Quotient.out` of the $`\langle\sigma\rangle`-orbits pick exactly one
+point on every cycle of {lean}`σ`. -/
 theorem existsUnique_sameCycle_orbitRel_out (x : α) :
     ∃! ω : MulAction.orbitRel.Quotient (Subgroup.zpowers σ) α, σ.SameCycle ω.out x :=
   ⟨Quotient.mk'' x, σ.sameCycle_orbitRel_out_iff.mpr rfl,
     fun _ h ↦ (σ.sameCycle_orbitRel_out_iff.mp h).symm⟩
 
-/-- The number `Set.ncard {y | σ.SameCycle x y}` of points on the cycle of `σ` through `x` is
-`Function.minimalPeriod σ x`; a fixed point is a cycle of length one. If the cycle is infinite, then
-both sides are `0`. -/
+/-- The number {lean}`Set.ncard {y | σ.SameCycle x y}` of points on the cycle of {lean}`σ` through
+{lean}`x` is {lean}`Function.minimalPeriod σ x`; a fixed point is a cycle of length one. If the
+cycle is infinite, then both sides are $`0`. -/
 theorem ncard_setOf_sameCycle (x : α) :
     {y | σ.SameCycle x y}.ncard = Function.minimalPeriod σ x := by
   simp_rw [sameCycle_iff_mem_orbit_zpowers, Set.ofPred_mem_eq, ← Nat.card_coe_set_eq]
   exact MulAction.natCard_orbit_zpowers σ x
 
-/-- If a single cycle of `σ` passes through every point, then every point has minimal period
-`Nat.card α`. If `α` is infinite, then both sides are `0`. -/
+/-- If a single cycle of {lean}`σ` passes through every point, then every point has minimal period
+{lean}`Nat.card α`. If {lean}`α` is infinite, then both sides are $`0`. -/
 theorem minimalPeriod_eq_natCard_of_forall_sameCycle {x : α}
     (hx : ∀ y, σ.SameCycle x y) (y : α) : Function.minimalPeriod σ y = Nat.card α := by
   rw [← ncard_setOf_sameCycle, Set.eq_univ_of_forall (s := {z | σ.SameCycle y z})
     fun z => (hx y).symm.trans (hx z), Set.ncard_univ]
 
 variable {σ} in
-/-- An equivalence `f` that sends the cycle of `σ` through `x` onto the cycle of `τ` through `f x`
-preserves the minimal period: both periods count the points of these cycles. If the cycles are
-infinite, then both sides are `0`. -/
+/-- An equivalence {lean}`f` that sends the cycle of {lean}`σ` through {lean}`x` onto the cycle of
+{lean}`τ` through {lean}`f x` preserves the minimal period: both periods count the points of these
+cycles. If the cycles are infinite, then both sides are $`0`. -/
 theorem minimalPeriod_eq_of_forall_sameCycle_iff {β : Type*} {τ : Equiv.Perm β} (f : α ≃ β)
     {x : α} (h : ∀ y, σ.SameCycle x y ↔ τ.SameCycle (f x) (f y)) :
     Function.minimalPeriod σ x = Function.minimalPeriod τ (f x) := by
@@ -299,15 +310,16 @@ theorem isCycleOn_preimage_quotientMk (b : Quotient (SameCycle.setoid σ)) :
     rw [hfibre]
     exact σ.isCycleOn_setOf_sameCycle x
 
-/-- A function invariant under a permutation that is a single cycle on each fibre of `g` factors
-through `g`. -/
+/-- A function invariant under a permutation that is a single cycle on each fibre of {lean}`g`
+factors through {lean}`g`. -/
 theorem factorsThrough_of_forall_isCycleOn {ι β : Type*} {g : α → ι}
     (hσ : ∀ i, σ.IsCycleOn {x | g x = i}) {f : α → β} (hf : ∀ x, f (σ x) = f x) :
     f.FactorsThrough g :=
   fun _ b hab => ((hσ (g b)).2 hab rfl).apply_eq_of_apply_eq hf
 
-/-- If `σ` is a single cycle on each fibre of `g`, then a function `c` has vanishing difference
-`x ↦ c (σ⁻¹ x) - c x` exactly when it factors through `g`. -/
+/-- If {lean}`σ` is a single cycle on each fibre of {lean}`g`, then a function {lean}`c` has
+vanishing difference $`x \mapsto c(\sigma^{-1}(x)) - c(x)` exactly when it factors through
+{lean}`g`. -/
 theorem forall_comp_symm_sub_eq_zero_iff {ι M : Type*} [AddGroup M] {g : α → ι}
     (hσ : ∀ i, σ.IsCycleOn {x | g x = i}) (c : α → M) :
     (∀ x, c (σ.symm x) - c x = 0) ↔ ∃ a : ι → M, ∀ x, c x = a (g x) := by
@@ -331,21 +343,22 @@ theorem ne_of_sameCycle_out {x y : α} {O P : Quotient (SameCycle.setoid σ)}
   exact hOP ((Quotient.mk_eq_iff_out.mpr hx).symm.trans (Quotient.mk_eq_iff_out.mpr hy))
 
 open _root_.Finset in
-/-- A cycle of `σ` has at least one element. -/
+/-- A cycle of {lean}`σ` has at least one element. -/
 theorem card_sameCycle_out_pos [Fintype α] [DecidableRel σ.SameCycle]
     (O : Quotient (SameCycle.setoid σ)) : 0 < #{j | σ.SameCycle j O.out} :=
   card_pos.2 ⟨O.out, by simp [SameCycle.refl]⟩
 
-/-- Precomposing with `σ` does not change a product over a `σ`-orbit. -/
-@[to_additive /-- Precomposing with `σ` does not change a sum over a `σ`-orbit. -/]
+/-- Precomposing with {lean}`σ` does not change a product over a {lean}`σ`-orbit. -/
+@[to_additive /-- Precomposing with {lean}`σ` does not change a sum over a {lean}`σ`-orbit. -/]
 theorem prod_filter_sameCycle_comp {M : Type*} [CommMonoid M] [Fintype α]
     [DecidableRel σ.SameCycle] (x : α) (f : α → M) :
     ∏ y with σ.SameCycle y x, f (σ y) = ∏ y with σ.SameCycle y x, f y :=
   Finset.prod_equiv σ (fun _ => by simp [sameCycle_apply_left]) fun _ _ => rfl
 
-/-- Finitely many pairs `u i`, `v i`, each in a single orbit of `σ`, are joined along the
-orbits with weights `a i`: some `c : α → M` has difference `z ↦ c (σ⁻¹ z) - c z` equal to
-`∑ i, Pi.single (v i) (a i) - ∑ i, Pi.single (u i) (a i)`. -/
+/-- Finitely many pairs $`u(i)`, $`v(i)`, each in a single orbit of {lean}`σ`, are joined along the
+orbits with weights $`a(i)`: some $`c : \alpha \to M` has difference
+$`z \mapsto c(\sigma^{-1}(z)) - c(z)` equal to
+{lean}`(∑ i, Pi.single (v i) (a i) - ∑ i, Pi.single (u i) (a i) : α → M)`. -/
 theorem exists_comp_symm_sub_eq_sum [DecidableEq α] {ι M : Type*} [Fintype ι] [AddCommGroup M]
     {σ : Perm α} {u v : ι → α} (h : ∀ i, σ.SameCycle (u i) (v i)) (a : ι → M) :
     ∃ c : α → M, (fun z => c (σ.symm z) - c z) =
@@ -356,8 +369,9 @@ theorem exists_comp_symm_sub_eq_sum [DecidableEq α] {ι M : Type*} [Fintype ι]
   exact Finset.sum_congr rfl fun i _ => congrFun (hc i) z
 
 open _root_.Finset in
-/-- If `σ` is a single cycle on each fibre of `g`, then a function `b` is a difference
-`x ↦ c (σ⁻¹ x) - c x` exactly when it sums to zero over every fibre of `g`. -/
+/-- If {lean}`σ` is a single cycle on each fibre of {lean}`g`, then a function {lean}`b` is a
+difference $`x \mapsto c(\sigma^{-1}(x)) - c(x)` exactly when it sums to zero over every fibre of
+{lean}`g`. -/
 theorem exists_comp_symm_sub_eq_iff_forall_sum_eq_zero [Fintype α] {ι M : Type*} [DecidableEq ι]
     [AddCommGroup M] {g : α → ι} (hσ : ∀ i, σ.IsCycleOn {x | g x = i}) (b : α → M) :
     (∃ c : α → M, ∀ x, c (σ.symm x) - c x = b x) ↔ ∀ i, ∑ x with g x = i, b x = 0 := by
@@ -419,15 +433,15 @@ theorem sameCycle_permCongr {β : Type*} (e : α ≃ β) {x y : α} :
   refine ⟨fun h ↦ ?_, fun h ↦ h.map fun z ↦ by simp⟩
   simpa using h.map (g := e.symm) fun z ↦ by simp
 
-/-- The cycles of a permutation transported along an equivalence are the transported cycles:
-two points lie in the same cycle of `e.permCongr σ` exactly when their preimages under `e` lie in
-the same cycle of `σ`. -/
+/-- The cycles of a permutation transported along an equivalence are the transported cycles: two
+points lie in the same cycle of {lean}`e.permCongr σ` exactly when their preimages under {lean}`e`
+lie in the same cycle of {lean}`σ`. -/
 theorem sameCycle_permCongr_iff {β : Type*} (e : α ≃ β) {x y : β} :
     (e.permCongr σ).SameCycle x y ↔ σ.SameCycle (e.symm x) (e.symm y) := by
   rw [← sameCycle_permCongr σ e, e.apply_symm_apply, e.apply_symm_apply]
 
 /-- Transporting a permutation along an equivalence transports its cycles on a set: the analogue of
-`Equiv.Perm.IsCycleOn.conj` for an equivalence between two types. -/
+{name}`Equiv.Perm.IsCycleOn.conj` for an equivalence between two types. -/
 theorem IsCycleOn.permCongr {σ : Perm α} {β : Type*} (e : α ≃ β) {s : Set α}
     (h : σ.IsCycleOn s) : (e.permCongr σ).IsCycleOn (e '' s) := by
   refine ⟨⟨?_, (e.permCongr σ).injective.injOn, ?_⟩, ?_⟩
@@ -439,8 +453,8 @@ theorem IsCycleOn.permCongr {σ : Perm α} {β : Type*} (e : α ≃ β) {s : Set
   · rintro _ ⟨x, hx, rfl⟩ _ ⟨y, hy, rfl⟩
     exact (sameCycle_permCongr σ e).2 (h.2 hx hy)
 
-/-- A permutation agreeing on `s` with a permutation that is one cycle on `s` is itself one cycle
-on `s`. -/
+/-- A permutation agreeing on {lean}`s` with a permutation that is one cycle on {lean}`s` is itself
+one cycle on {lean}`s`. -/
 theorem IsCycleOn.congr {σ τ : Perm α} {s : Set α} (h : σ.IsCycleOn s) (hστ : Set.EqOn σ τ s) :
     τ.IsCycleOn s := by
   replace hστ : Set.EqOn τ σ s := hστ.symm
@@ -460,8 +474,8 @@ theorem IsCycleOn.congr {σ τ : Perm α} {s : Set α} (h : σ.IsCycleOn s) (hσ
   exact sameCycle_subtypePerm.mp hxy
 
 open _root_.Finset in
-/-- A permutation of a finite type sends as many points from outside `p` into `p` as from
-inside `p` out of it. -/
+/-- A permutation of a finite type sends as many points from outside {lean}`p` into {lean}`p` as
+from inside {lean}`p` out of it. -/
 theorem card_filter_not_and_apply_eq [Fintype α] (p : α → Prop) [DecidablePred p] :
     #{x | ¬p x ∧ p (σ x)} = #{x | ¬p (σ x) ∧ p x} := by
   have hσ : #{x | p (σ x)} = #{x | p x} := card_equiv σ fun x ↦ by simp
@@ -473,8 +487,8 @@ theorem card_filter_not_and_apply_eq [Fintype α] (p : α → Prop) [DecidablePr
   have h₅ : #{x | p (σ x) ∧ ¬p x} = #{x | ¬p x ∧ p (σ x)} := by simp only [and_comm]
   omega
 
-/-- For a permutation `σ` of a finite type and `f : α → ℕ`, the total decrease of `f` along
-`x ↦ σ x` equals its total increase. -/
+/-- For a permutation {lean}`σ` of a finite type and $`f : \alpha \to \mathbb{N}`, the total
+decrease of {lean}`f` along $`x \mapsto \sigma x` equals its total increase. -/
 theorem sum_tsub_comp_eq_sum_comp_tsub [Fintype α] (f : α → ℕ) :
     ∑ x, (f x - f (σ x)) = ∑ x, (f (σ x) - f x) := by
   have h : ((∑ x, (f x - f (σ x)) : ℕ) : ℤ) - ((∑ x, (f (σ x) - f x) : ℕ) : ℤ) = 0 := by
@@ -483,13 +497,17 @@ theorem sum_tsub_comp_eq_sum_comp_tsub [Fintype α] (f : α → ℕ) :
     rw [Finset.sum_sub_distrib, Equiv.sum_comp σ (fun x ↦ (f x : ℤ)), sub_self]
   omega
 
-/-- For a permutation `σ` of a finite type, the difference `x ↦ c (σ⁻¹ x) - c x` sums to zero. -/
+/-- For a permutation {lean}`σ` of a finite type, the difference
+$`x \mapsto c(\sigma^{-1}(x)) - c(x)` sums to zero.
+-/
 theorem sum_comp_symm_sub_eq_zero [Fintype α] {M : Type*} [AddCommGroup M] (c : α → M) :
     ∑ x, (c (σ.symm x) - c x) = 0 := by
   rw [Finset.sum_sub_distrib, Equiv.sum_comp σ.symm c, sub_self]
 
-/-- Summation by parts along a permutation `σ` of a finite type: twice the pairing of the
-difference `x ↦ c (σ⁻¹ x) - c x` with `c` is minus the sum of the squares of that difference. -/
+/-- Summation by parts along a permutation {lean}`σ` of a finite type: twice the pairing of the
+difference $`x \mapsto c(\sigma^{-1}(x)) - c(x)` with {lean}`c` is minus the sum of the squares of
+that difference.
+-/
 theorem two_mul_sum_comp_symm_sub_mul_self [Fintype α] {R : Type*} [CommRing R] (c : α → R) :
     2 * ∑ x, (c (σ.symm x) - c x) * c x = -∑ x, (c (σ.symm x) - c x) ^ 2 := by
   rw [Finset.mul_sum, eq_neg_iff_add_eq_zero, ← Finset.sum_add_distrib,
@@ -497,8 +515,8 @@ theorem two_mul_sum_comp_symm_sub_mul_self [Fintype α] {R : Type*} [CommRing R]
   exact Finset.sum_congr rfl fun x _ ↦ by ring
 
 variable {σ} in
-/-- A permutation that fixes every point other than `x` also fixes `x`, and is therefore the
-identity. -/
+/-- A permutation that fixes every point other than {lean}`x` also fixes {lean}`x`, and is therefore
+the identity. -/
 theorem eq_one_of_forall_ne_apply_eq_self (x : α) (h : ∀ y ≠ x, σ y = y) : σ = 1 := by
   ext y
   rw [one_apply]
@@ -518,10 +536,10 @@ end Equiv.Perm
 
 namespace Equiv
 
-/-- Right multiplication by `a` is a single cycle on the whole group exactly when `a` generates
-the group. -/
-@[to_additive /-- Right addition of `a` is a single cycle on the whole group exactly when `a`
-generates the group. -/]
+/-- Right multiplication by {lean}`a` is a single cycle on the whole group exactly when {lean}`a`
+generates the group. -/
+@[to_additive /-- Right addition of {lean}`a` is a single cycle on the whole group exactly when
+{lean}`a` generates the group. -/]
 theorem isCycleOn_mulRight_univ_iff {G : Type*} [Group G] {a : G} :
     (Equiv.mulRight a).IsCycleOn _root_.Set.univ ↔ Subgroup.zpowers a = ⊤ := by
   simp only [Subgroup.eq_top_iff', Subgroup.mem_zpowers_iff]
@@ -621,13 +639,13 @@ theorem card_filter_comp_perm {ι : Type*} [Fintype α] [DecidableEq ι]
       (Finset.univ.filter fun a => f a = i).card :=
   Finset.card_equiv g fun a => by simp only [Finset.mem_filter, Finset.mem_univ, true_and]
 
-/-- A transposition of two points outside `s` maps the complement of `s` to itself. -/
+/-- A transposition of two points outside {lean}`s` maps the complement of {lean}`s` to itself. -/
 theorem swap_apply_notMem {α : Type*} [DecidableEq α] {s : Finset α} {a b z : α}
     (ha : a ∉ s) (hb : b ∉ s) (hz : z ∉ s) : Equiv.swap a b z ∉ s := by
   rw [Equiv.swap_apply_def]; split_ifs <;> assumption
 
-/-- Any ordered pair of distinct points outside `s` can be carried to another such pair by a
-permutation fixing `s` pointwise. -/
+/-- Any ordered pair of distinct points outside {lean}`s` can be carried to another such pair by a
+permutation fixing {lean}`s` pointwise. -/
 theorem exists_pair_perm_fixed {α : Type*} {s : Set α}
     {i j i' j' : α} (hij : i ≠ j) (hi'j' : i' ≠ j')
     (hi : i ∉ s) (hj : j ∉ s) (hi' : i' ∉ s) (hj' : j' ∉ s) :
@@ -693,9 +711,9 @@ theorem card_support_add_one_eq_card_iff_existsUnique_fixedPoint (σ : Equiv.Per
   rw [← hfixed, ← Finset.card_eq_one_iff_existsUnique, Finset.card_compl]
   omega
 
-/-- Whenever `a` and `c` are both distinct from `b`, the transpositions `(a b)` and `(b c)`
-satisfy the braid relation. The two points `a` and `c` need not be distinct: for `a = c` both
-sides are `(a b)`. -/
+/-- Whenever {lean}`a` and {lean}`c` are both distinct from {lean}`b`, the transpositions $`(a\;b)`
+and $`(b\;c)` satisfy the braid relation. The two points {lean}`a` and {lean}`c` need not be
+distinct: for $`a = c` both sides are $`(a\;b)`. -/
 theorem swap_braid {α : Type*} [DecidableEq α] {a b c : α} (hab : a ≠ b) (hcb : c ≠ b) :
     Equiv.swap a b * Equiv.swap b c * Equiv.swap a b =
       Equiv.swap b c * Equiv.swap a b * Equiv.swap b c := by
@@ -709,41 +727,46 @@ theorem swap_braid {α : Type*} [DecidableEq α] {a b c : α} (hab : a ≠ b) (h
       _ = Equiv.swap b c * Equiv.swap a b * Equiv.swap b c :=
           (Equiv.swap_mul_swap_mul_swap hab hac).symm
 
-/-- The product `Equiv.swap a b * Equiv.swap b c` of two transpositions sharing the point `b`
-carries `a` to `b`. Together with `TauCeti.swap_mul_swap_apply_middle` and
-`TauCeti.swap_mul_swap_apply_right` this evaluates that product, which for three distinct points
-is the three-cycle `a ↦ b ↦ c ↦ a`, at each of the three points it moves. -/
+/-- The product {lean}`Equiv.swap a b * Equiv.swap b c` of two transpositions sharing the point
+{lean}`b` carries {lean}`a` to {lean}`b`. Together with
+{forward}`TauCeti.swap_mul_swap_apply_middle` and {forward}`TauCeti.swap_mul_swap_apply_right` this
+evaluates that product, which for three distinct points is the three-cycle
+$`a \mapsto b \mapsto c \mapsto a`, at each of the three points it moves. -/
 @[simp]
 theorem swap_mul_swap_apply_left {α : Type*} [DecidableEq α] {a b c : α} (hab : a ≠ b)
     (hca : c ≠ a) : (Equiv.swap a b * Equiv.swap b c) a = b := by
   rw [Equiv.Perm.mul_apply, Equiv.swap_apply_of_ne_of_ne hab hca.symm, Equiv.swap_apply_left]
 
-/-- The product `Equiv.swap a b * Equiv.swap b c` of two transpositions sharing the point `b`
-carries `b` to `c`, the point the second transposition moves it to. -/
+/-- The product {lean}`Equiv.swap a b * Equiv.swap b c` of two transpositions sharing the point
+{lean}`b` carries {lean}`b` to {lean}`c`, the point the second transposition moves it to. -/
 @[simp]
 theorem swap_mul_swap_apply_middle {α : Type*} [DecidableEq α] {a b c : α} (hca : c ≠ a)
     (hcb : c ≠ b) : (Equiv.swap a b * Equiv.swap b c) b = c := by
   rw [Equiv.Perm.mul_apply, Equiv.swap_apply_left, Equiv.swap_apply_of_ne_of_ne hca hcb]
 
-/-- The product `Equiv.swap a b * Equiv.swap b c` of two transpositions sharing the point `b`
-carries `c` to `a`, through the shared point `b`; no distinctness is needed for this value. -/
+/-- The product {lean}`Equiv.swap a b * Equiv.swap b c` of two transpositions sharing the point
+{lean}`b` carries {lean}`c` to {lean}`a`, through the shared point {lean}`b`; no distinctness is
+needed for this value. -/
 @[simp]
 theorem swap_mul_swap_apply_right {α : Type*} [DecidableEq α] (a b c : α) :
     (Equiv.swap a b * Equiv.swap b c) c = a := by
   rw [Equiv.Perm.mul_apply, Equiv.swap_apply_right, Equiv.swap_apply_right]
 
-/-- **A permutation along an injection extends to a permutation of the ambient type.** Given an
-injection `e : α → γ`, every permutation `σ` of `α` is realized along `e` by some
-`ρ : Equiv.Perm γ`. This is `Equiv.Perm.viaEmbedding` stated in terms of the underlying function
-of the injection, which is the form a consumer reindexing along `e` needs. -/
+/-- *A permutation along an injection extends to a permutation of the ambient type.* Given an
+injection $`e : \alpha \to \gamma`, every permutation {lean}`σ` of {lean}`α` is realized along
+{lean}`e` by some $`\rho` of type {lean}`Equiv.Perm γ`. This is {name}`Equiv.Perm.viaEmbedding`
+stated in terms of the underlying function of the injection, which is the form a consumer reindexing
+along {lean}`e` needs.
+-/
 theorem exists_perm_apply_eq {α γ : Type*} {e : α → γ} (he : Function.Injective e)
     (σ : Equiv.Perm α) : ∃ ρ : Equiv.Perm γ, ∀ a, ρ (e a) = e (σ a) :=
   ⟨σ.viaEmbedding ⟨e, he⟩, fun a => Equiv.Perm.viaEmbedding_apply (ι := ⟨e, he⟩) σ a⟩
 
-/-- **Two permutations along disjoint injections extend to one permutation of the ambient type.**
-Given injections `e : α → γ` and `f : β → γ` with disjoint ranges, every pair of permutations
-`σ` of `α` and `τ` of `β` is realized by a single `ρ : Equiv.Perm γ` which acts as `σ` along `e`
-and as `τ` along `f`. -/
+/-- *Two permutations along disjoint injections extend to one permutation of the ambient type.*
+Given injections $`e : \alpha \to \gamma` and $`f : \beta \to \gamma` with disjoint ranges, every
+pair of permutations {lean}`σ` of {lean}`α` and {lean}`τ` of {lean}`β` is realized by a single
+$`\rho` of type {lean}`Equiv.Perm γ` which acts as {lean}`σ` along {lean}`e` and as {lean}`τ` along
+{lean}`f`. -/
 theorem exists_perm_apply_eq_of_disjoint_range {α β γ : Type*} {e : α → γ} {f : β → γ}
     (he : Function.Injective e) (hf : Function.Injective f)
     (hd : Disjoint (Set.range e) (Set.range f)) (σ : Equiv.Perm α) (τ : Equiv.Perm β) :
@@ -768,11 +791,12 @@ theorem exists_perm_apply_eq_of_disjoint_range {α β γ : Type*} {e : α → γ
     rw [Equiv.Perm.mul_apply, htwo,
       Equiv.Perm.viaEmbedding_apply_of_notMem (ι := ⟨e, he⟩) _ _ hmem]
 
-/-- **Families with the same equality pattern are related by a fiber-preserving permutation.**
-If two finite families `a b : ι → β` have the same pattern of equalities between their entries,
-and corresponding entries lie in the same fiber of `c : β → γ`, then some permutation of `β`
-preserving every fiber of `c` carries `a` to `b`. Repeated entries are allowed, and `β` may be
-infinite. With `c` constant this is a permutation of `β` carrying `a` to `b`. -/
+/-- *Families with the same equality pattern are related by a fiber-preserving permutation.* If two
+finite families $`a b : \iota \to \beta` have the same pattern of equalities between their entries,
+and corresponding entries lie in the same fiber of $`c : \beta \to \gamma`, then some permutation of
+{lean}`β` preserving every fiber of {lean}`c` carries {lean}`a` to {lean}`b`. Repeated entries are
+allowed, and {lean}`β` may be infinite. With {lean}`c` constant this is a permutation of {lean}`β`
+carrying {lean}`a` to {lean}`b`. -/
 theorem exists_perm_apply_eq_of_eq_iff {ι β γ : Type*} [Finite ι] (c : β → γ) {a b : ι → β}
     (hab : ∀ i j, a i = a j ↔ b i = b j) (hc : ∀ i, c (a i) = c (b i)) :
     ∃ σ : Equiv.Perm β, (∀ x, c (σ x) = c x) ∧ ∀ i, σ (a i) = b i := by
@@ -813,11 +837,11 @@ theorem sum_sign_smul_eq_zero_of_mul_swap {M : Type*} [AddCommGroup M]
   · rw [Ne, mul_eq_left, swap_eq_one_iff]
     exact hij
 
-/-- Alternating a signed sum over the permutations of `α` a second time, along any
-sign-preserving map `ext` from the permutations of `β`, only multiplies it by the number of
-permutations of `β`. With `ext` the
-extension of permutations of a block of indices by the identity, this is the statement that the
-alternatization of a partially alternatized multilinear map is a multiple of the alternatization. -/
+/-- Alternating a signed sum over the permutations of {lean}`α` a second time, along any
+sign-preserving map {lean}`ext` from the permutations of {lean}`β`, only multiplies it by the number
+of permutations of {lean}`β`. With {lean}`ext` the extension of permutations of a block of indices
+by the identity, this is the statement that the alternatization of a partially alternatized
+multilinear map is a multiple of the alternatization. -/
 theorem sum_sign_smul_sum_sign_smul_eq_card_nsmul {β M : Type*} [Fintype β] [DecidableEq β]
     [AddCommGroup M] (ext : Perm β → Perm α) (hext : ∀ τ, sign (ext τ) = sign τ)
     (T : Perm α → M) :
@@ -830,11 +854,11 @@ theorem sum_sign_smul_sum_sign_smul_eq_card_nsmul {β M : Type*} [Fintype β] [D
   refine Fintype.sum_equiv (Equiv.mulRight (ext τ)) _ _ fun σ => ?_
   rw [Equiv.coe_mulRight, sign_mul, hext, mul_smul, smul_comm]
 
-/-- Expansion of a signed sum over the permutations of `Fin (n + 1)` along the slot that receives
-the first entry: rearranging `Fin.cons x w` by all permutations is the same as inserting `x` at
-each position `j`, with sign `(-1) ^ j`, into all rearrangements of `w`. Applied to the summand of
-an alternatization, this expands the alternatization along its first argument, in the manner of
-the Laplace expansion of a determinant along a column. -/
+/-- Expansion of a signed sum over the permutations of {lean}`Fin (n + 1)` along the slot that
+receives the first entry: rearranging {forward_lean}`Fin.cons x w` by all permutations is the same
+as inserting {lean}`x` at each position $`j`, with sign $`(-1)^j`, into all rearrangements of
+{lean}`w`. Applied to the summand of an alternatization, this expands the alternatization along its
+first argument, in the manner of the Laplace expansion of a determinant along a column. -/
 theorem sum_sign_smul_cons_comp_eq_sum_insertNth {α M : Type*} [AddCommGroup M] {n : ℕ}
     (g : (Fin (n + 1) → α) → M) (x : α) (w : Fin n → α) :
     ∑ σ : Perm (Fin (n + 1)), sign σ • g (Fin.cons x w ∘ σ) =
@@ -862,10 +886,11 @@ theorem sum_sign_smul_cons_comp_eq_sum_insertNth {α M : Type*} [AddCommGroup M]
   rw [hcomp, Perm.sign_inv, sign_decomposeFin'Symm, Perm.sign_inv, mul_smul]
   simp [Units.smul_def]
 
-/-- Expansion of a signed sum over the permutations of `Fin (n + 1)` along the entry moved to the
-front: rearranging `w` by all permutations is the same as moving each entry `w j` to the front,
-with sign `(-1) ^ j`, followed by all rearrangements of the remaining entries `j.removeNth w`.
-This is the expansion of an alternatization along the entry placed in its first argument. -/
+/-- Expansion of a signed sum over the permutations of {lean}`Fin (n + 1)` along the entry moved to
+the front: rearranging {lean}`w` by all permutations is the same as moving each entry $`w(j)` to the
+front, with sign $`(-1)^j`, followed by all rearrangements of the remaining entries
+{name (full := Fin.removeNth)}`removeNth` of {lean}`w` at $`j`. This is the expansion of an
+alternatization along the entry placed in its first argument. -/
 theorem sum_sign_smul_comp_eq_sum_cons_removeNth {α M : Type*} [AddCommGroup M] {n : ℕ}
     (g : (Fin (n + 1) → α) → M) (w : Fin (n + 1) → α) :
     ∑ σ : Perm (Fin (n + 1)), sign σ • g (w ∘ σ) =
@@ -896,10 +921,10 @@ theorem sum_sign_smul_comp_eq_sum_cons_removeNth {α M : Type*} [AddCommGroup M]
   rw [decomposeFin'_symm, hcomp, sign_decomposeFin'Symm, mul_smul]
   simp [Units.smul_def]
 
-/-- Expansion of a signed sum over the permutations of `Fin (n + 1)` along the entry moved to an
-arbitrary slot `p`: rearranging `w` by all permutations is, up to the sign `(-1) ^ p`, the same as
-inserting each entry `w j` at `p`, with sign `(-1) ^ j`, into all rearrangements of the remaining
-entries `j.removeNth w`. -/
+/-- Expansion of a signed sum over the permutations of {lean}`Fin (n + 1)` along the entry moved to
+an arbitrary slot {lean}`p`: rearranging {lean}`w` by all permutations is, up to the sign $`(-1)^p`,
+the same as inserting each entry $`w(j)` at {lean}`p`, with sign $`(-1)^j`, into all rearrangements
+of the remaining entries {name (full := Fin.removeNth)}`removeNth` of {lean}`w` at $`j`. -/
 theorem sum_sign_smul_comp_eq_sum_insertNth_removeNth {α M : Type*} [AddCommGroup M] {n : ℕ}
     (g : (Fin (n + 1) → α) → M) (w : Fin (n + 1) → α) (p : Fin (n + 1)) :
     ∑ σ : Perm (Fin (n + 1)), sign σ • g (w ∘ σ) =
@@ -917,7 +942,7 @@ theorem sum_sign_smul_comp_eq_sum_insertNth_removeNth {α M : Type*} [AddCommGro
 
 end TauCeti
 
-/-! ### Removing a transposition from an involution -/
+/-! ## Removing a transposition from an involution -/
 
 namespace Function.Involutive
 
@@ -925,8 +950,9 @@ open Equiv (Perm)
 
 variable {α : Type*} [DecidableEq α] {σ : Perm α}
 
-/-- Removing the pair `{a, σ a}` from an involution `σ` fixes its two points and keeps every other
-pair: `Equiv.swap a (σ a) * σ` agrees with `σ` away from `a` and `σ a`. -/
+/-- Removing the pair $`\{a, \sigma(a)\}` from an involution {lean}`σ` fixes its two points and
+keeps every other pair: {lean}`Equiv.swap a (σ a) * σ` agrees with {lean}`σ` away from {lean}`a` and
+{lean}`σ a`. -/
 theorem swap_mul_apply_eq_self_or (hσ : Function.Involutive σ) (a x : α) :
     ((x = a ∨ x = σ a) ∧ (Equiv.swap a (σ a) * σ) x = x) ∨
       (x ≠ a ∧ x ≠ σ a ∧ (Equiv.swap a (σ a) * σ) x = σ x) := by
@@ -940,7 +966,7 @@ theorem swap_mul_apply_eq_self_or (hσ : Function.Involutive σ) (a x : α) :
   · exact fun h => hxc (by rw [← h]; exact (hσ x).symm)
   · exact fun h => hxa (σ.injective h)
 
-/-- Removing a pair `{a, σ a}` from an involution `σ` leaves an involution. -/
+/-- Removing a pair $`\{a, \sigma(a)\}` from an involution {lean}`σ` leaves an involution. -/
 theorem swap_mul (hσ : Function.Involutive σ) (a : α) :
     Function.Involutive (Equiv.swap a (σ a) * σ) := by
   intro x
@@ -952,8 +978,8 @@ theorem swap_mul (hσ : Function.Involutive σ) (a : α) :
     · exact (hxa (σ.injective hy)).elim
   · rw [hx, hy, hσ x]
 
-/-- Putting a removed pair back: `σ = (Equiv.swap a (σ a) * σ) * Equiv.swap a (σ a)` for an
-involution `σ`. -/
+/-- Putting a removed pair back: {lean}`σ = (Equiv.swap a (σ a) * σ) * Equiv.swap a (σ a)` for an
+involution {lean}`σ`. -/
 theorem swap_mul_mul_swap (hσ : Function.Involutive σ) (a : α) :
     Equiv.swap a (σ a) * σ * Equiv.swap a (σ a) = σ := by
   rw [mul_assoc, Equiv.mul_swap_eq_swap_mul, hσ a, Equiv.swap_comm, Equiv.swap_mul_self_mul]
@@ -968,7 +994,7 @@ theorem IsSwap.nontrivial {α : Type*} [DecidableEq α] {τ : Perm α} (hτ : τ
   obtain ⟨x, y, hxy, -⟩ := hτ
   exact ⟨⟨x, y, hxy⟩⟩
 
-/-- On a finite type admitting a transposition, the cardinality is at least `2`. -/
+/-- On a finite type admitting a transposition, the cardinality is at least $`2`. -/
 theorem IsSwap.two_le_card {α : Type*} [Fintype α] [DecidableEq α] {τ : Perm α} (hτ : τ.IsSwap) :
     2 ≤ Fintype.card α := by
   have := hτ.nontrivial
@@ -989,19 +1015,19 @@ theorem exists_lt_apply_of_ne_one {α : Type*} [LinearOrder α] [Finite α] {σ 
     (hσ : σ ≠ 1) : ∃ x, x < σ x :=
   exists_apply_lt_of_ne_one (α := αᵒᵈ) hσ
 
-/-- For any permutation `σ` of a linear order and distinct `i ≠ j`, either `σ i < σ j` or
-`(σ * Equiv.swap i j) i < (σ * Equiv.swap i j) j`. -/
+/-- For any permutation {lean}`σ` of a linear order and distinct $`i \ne j`, either
+{lean}`σ i < σ j` or {lean}`(σ * Equiv.swap i j) i < (σ * Equiv.swap i j) j`. -/
 theorem lt_or_mul_swap_lt {α : Type*} [LinearOrder α] (σ : Perm α) {i j : α} (h : i ≠ j) :
     σ i < σ j ∨ (σ * Equiv.swap i j) i < (σ * Equiv.swap i j) j :=
   (σ.injective.ne h).lt_or_gt.imp id fun hlt ↦ by simpa using hlt
 
-/-- The inverse of `σ * Equiv.swap i j` equals `σ⁻¹ * Equiv.swap (σ i) (σ j)`. -/
+/-- The inverse of {lean}`σ * Equiv.swap i j` equals {lean}`σ⁻¹ * Equiv.swap (σ i) (σ j)`. -/
 theorem mul_swap_inv {α : Type*} [DecidableEq α] (σ : Perm α) (i j : α) :
     (σ * Equiv.swap i j)⁻¹ = σ⁻¹ * Equiv.swap (σ i) (σ j) := by
   rw [Equiv.mul_swap_eq_swap_mul, mul_inv_rev, Equiv.swap_inv]
 
-/-- Relabelling a family `f` along `σ` moves its value at `a` to `σ a`: if `σ a = b`, then
-`(f ∘ σ⁻¹) b = f a`. -/
+/-- Relabelling a family {lean}`f` along {lean}`σ` moves its value at {lean}`a` to {lean}`σ a`: if
+{lean}`σ a = b`, then $`(f \circ \sigma^{-1}) b = f a`. -/
 theorem comp_inv_apply_of_apply_eq {α : Type*} {β : Sort*} (f : α → β) {σ : Perm α} {a b : α}
     (h : σ a = b) : (f ∘ ⇑σ⁻¹) b = f a := by
   rw [Function.comp_apply, inv_eq_iff_eq.mpr h.symm]

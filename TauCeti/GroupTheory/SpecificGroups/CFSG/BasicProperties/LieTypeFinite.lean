@@ -7,41 +7,47 @@ module
 
 public import TauCeti.GroupTheory.FixedSubgroup.MatrixCoordinates
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.LieType
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finiteness of the Lie-type groups on the classification list
 
-Every valid Lie-type index `d` carries an ambient group `d.AmbientGroup`, a group of invertible
-matrices over the algebraic closure of `𝔽_p`, with a `q`-power Frobenius `d.frobenius` raising
-every matrix entry to the `q`-th power and a Steinberg endomorphism `d.steinberg`. Some positive
+Every valid Lie-type index $`d` carries an ambient group
+{name}`TauCeti.ValidLieTypeIndex.AmbientGroup` of $`d`, a group of invertible matrices over the
+algebraic closure of $`\mathbb{F}_p`, with a $`q`-power Frobenius
+{name}`TauCeti.ValidLieTypeIndex.frobenius` of $`d` raising every matrix entry to the $`q`-th power
+and a Steinberg endomorphism {name}`TauCeti.ValidLieTypeIndex.steinberg` of $`d`. Some positive
 iterate of the Steinberg endomorphism is a positive iterate of the Frobenius:
 
-```text
+```
 F = Frob_q                 on the nine untwisted families,
 F ^ t = Frob_q ^ t         on ²Aₙ, ²Dₙ, ²E₆ (t = 2) and ³D₄ (t = 3),
 F ^ 2 = Frob_q             on the Suzuki, Ree and Tits families.
 ```
 
-The finite-coordinate criterion `Subgroup.finite_fixedSubgroup_of_iterate_eq_iterate` therefore
-bounds the fixed points of `F` by the roots of `X ^ (q ^ k) - X` in each matrix entry, so the
-fixed subgroup `d.FixedPoints` is finite. The candidate group `d.Group`, the derived subgroup of
-the fixed points modulo its centre, is then finite as well. This is the finiteness of every
-Lie-type group on the classification list, for every parameter the validity predicate retains,
-including the Tits group and the small fields.
+The finite-coordinate criterion {name}`Subgroup.finite_fixedSubgroup_of_iterate_eq_iterate`
+therefore bounds the fixed points of $`F` by the roots of $`X^{q^k} - X` in each matrix entry, so
+the fixed subgroup {name}`TauCeti.ValidLieTypeIndex.FixedPoints` of $`d` is finite. The candidate
+group {name}`TauCeti.ValidLieTypeIndex.Group` of $`d`, the derived subgroup of the fixed points
+modulo its centre, is then finite as well. This is the finiteness of every Lie-type group on the
+classification list, for every parameter the validity predicate retains, including the Tits group
+and the small fields.
 
 ## Main results
 
-* `TauCeti.ValidLieTypeIndex.finite_fixedSubgroup_of_iterate_eq_iterate_frobenius`: an
+* {forward}`TauCeti.ValidLieTypeIndex.finite_fixedSubgroup_of_iterate_eq_iterate_frobenius`: an
   endomorphism of the ambient group with an iterate equal to a positive iterate of the Frobenius
   has finitely many fixed points.
-* `TauCeti.ValidLieTypeIndex.finite_fixedPoints`: the fixed points of the Steinberg endomorphism
-  are finite.
-* `TauCeti.ValidLieTypeIndex.finite`: every Lie-type candidate group is finite.
+* {forward}`TauCeti.ValidLieTypeIndex.finite_fixedPoints`: the fixed points of the Steinberg
+  endomorphism are finite.
+* {forward}`TauCeti.ValidLieTypeIndex.finite`: every Lie-type candidate group is finite.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §§10–11.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §§1.17–1.18.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §§10–11.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §§1.17–1.18.
 -/
 
 public section
@@ -119,10 +125,10 @@ private theorem finite_fixedSubgroup_of_usesHalfFrobenius (d : ValidLieTypeIndex
     exact Subgroup.finite_fixedSubgroup_of_iterate_eq_iterate _ one_lt_two hk
       (TitsLieIndex.coe_frobenius_apply _) hF
 
-/-- **Endomorphisms with an iterate equal to a positive iterate of the Frobenius have finitely many
-fixed points.** If `F ^ r = Frob_q ^ k` on the ambient group of a valid Lie-type index with
-`k ≠ 0`, then every point fixed by `F` has its matrix entries among the roots of
-`X ^ (q ^ k) - X`, so the fixed subgroup of `F` is finite. -/
+/-- *Endomorphisms with an iterate equal to a positive iterate of the Frobenius have finitely many
+fixed points.* If $`F^r = \operatorname{Frob}_q^k` on the ambient group of a valid Lie-type index
+with $`k \ne 0`, then every point fixed by {lean}`F` has its matrix entries among the roots of
+$`X^{q^k} - X`, so the fixed subgroup of {lean}`F` is finite. -/
 theorem finite_fixedSubgroup_of_iterate_eq_iterate_frobenius (d : ValidLieTypeIndex)
     {F : d.AmbientGroup →* d.AmbientGroup} {r k : ℕ} (hk : k ≠ 0)
     (hF : ∀ g, (⇑F)^[r] g = (⇑d.frobenius)^[k] g) : Finite (fixedSubgroup F) := by
@@ -130,7 +136,7 @@ theorem finite_fixedSubgroup_of_iterate_eq_iterate_frobenius (d : ValidLieTypeIn
   · exact finite_fixedSubgroup_of_usesHalfFrobenius d hd hk hF
   · exact finite_fixedSubgroup_of_not_usesHalfFrobenius d hd hk hF
 
-/-- **The Steinberg fixed points of every valid Lie-type index are finite.** The Steinberg
+/-- *The Steinberg fixed points of every valid Lie-type index are finite.* The Steinberg
 endomorphism squares to the Frobenius on the Suzuki, Ree and Tits families, and its twist-order
 iterate is that iterate of the Frobenius on the ordinary and graph-twisted families. -/
 instance finite_fixedPoints (d : ValidLieTypeIndex) : Finite d.FixedPoints := by
@@ -141,7 +147,7 @@ instance finite_fixedPoints (d : ValidLieTypeIndex) : Finite d.FixedPoints := by
       (GraphTwistedIndex.twistOrder_pos ⟨d, h⟩).ne'
       (congrFun (iterate_steinberg_twistOrder_of_not_usesHalfFrobenius d h))
 
-/-- **Every Lie-type group on the classification list is finite.** The candidate group of a valid
+/-- *Every Lie-type group on the classification list is finite.* The candidate group of a valid
 Lie-type index is the derived subgroup of the finite Steinberg fixed points modulo its centre. -/
 theorem finite (d : ValidLieTypeIndex) : Finite d.Group :=
   inferInstance

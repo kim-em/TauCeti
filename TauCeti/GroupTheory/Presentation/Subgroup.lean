@@ -8,23 +8,27 @@ module
 public import Mathlib.GroupTheory.PresentedGroup
 public import TauCeti.GroupTheory.Subgroup.NormalClosure
 public import Mathlib.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroup presentations from rewritten relators
 
-Let `G = ⟨α | R⟩`, and let `H` be a subgroup of the free group on `α` containing the
-normal closure of `R`. A free basis `e : FreeGroup β ≃* H` and right-coset representatives
-`T` give a presentation of the image of `H` in `G`: rewrite every `t * r * t⁻¹` in the
-basis `e`. The resulting presentation is isomorphic to the actual subgroup of `G`.
+Let $`G = \langle\alpha | R\rangle`, and let $`H` be a subgroup of the free group on $`\alpha`
+containing the normal closure of $`R`. A free basis $`e`, a multiplicative isomorphism from the free
+group on $`\beta` to $`H` and right-coset representatives $`T` give a presentation of the image of
+$`H` in $`G`: rewrite every $`t \cdot r \cdot t^{-1}` in the basis $`e`. The resulting presentation
+is isomorphic to the actual subgroup of $`G`.
 
-`PresentedGroup.subgroupPresentationEquiv` proves this kernel identification, without an
+{forward}`PresentedGroup.subgroupPresentationEquiv` proves this kernel identification, without an
 index-two, involutory-generator or finiteness restriction. Its word and generator formulas
 record the map into the original presentation. The free basis is an input: this file does
 not construct a Schreier basis or a word-rewriting algorithm for a chosen transversal.
 
 ## References
 
-* D. L. Johnson, *Presentations of Groups*, second edition, Chapter 9
+* D. L. Johnson, _Presentations of Groups_, second edition, Chapter 9
   (the Reidemeister–Schreier theorem).
 -/
 
@@ -35,9 +39,9 @@ namespace PresentedGroup
 variable {α β : Type*} (R : Set (FreeGroup α)) (H : Subgroup (FreeGroup α))
   (e : FreeGroup β ≃* H) (T : Set (FreeGroup α))
 
-/-- The conjugates of the original relators by `T`, rewritten in the free basis `e` of `H`.
-When `H` contains the original relator kernel and `G = H T`, these are complete relators
-for the image of `H` in the presented group. -/
+/-- The conjugates of the original relators by {lean}`T`, rewritten in the free basis {lean}`e` of
+{lean}`H`. When {lean}`H` contains the original relator kernel and $`G = H T`, these are complete
+relators for the image of {lean}`H` in the presented group. -/
 def subgroupRelators : Set (FreeGroup β) :=
   {w | ∃ t ∈ T, ∃ r ∈ R, t * r * t⁻¹ = (e w : FreeGroup α)}
 
@@ -48,7 +52,7 @@ theorem mem_subgroupRelators (w : FreeGroup β) :
       ∃ t ∈ T, ∃ r ∈ R, t * r * t⁻¹ = (e w : FreeGroup α) := Iff.rfl
 
 /-- The rewritten relators normally generate exactly the kernel of the original quotient
-map, restricted to the given free basis of `H`. -/
+map, restricted to the given free basis of {lean}`H`. -/
 theorem normalClosure_subgroupRelators
     (hR : Subgroup.normalClosure R ≤ H)
     (hT : ∀ g : FreeGroup α, ∃ h : H, ∃ t ∈ T, (h : FreeGroup α) * t = g) :
@@ -63,10 +67,10 @@ theorem normalClosure_subgroupRelators
     {x : H | ∃ t ∈ T, ∃ r ∈ R, t * r * t⁻¹ = (x : FreeGroup α)} e
 
 /-- The subgroup presentation obtained by rewriting transversal-conjugated relators is
-isomorphic to the actual image of `H` in the original presented group.
+isomorphic to the actual image of {lean}`H` in the original presented group.
 
-The input `e` is a proved free basis, not merely a generating family. The representatives
-may be redundant: only the factorization `g = h * t` is needed. -/
+The input {lean}`e` is a proved free basis, not merely a generating family. The representatives
+may be redundant: only the factorization $`g = h \cdot t` is needed. -/
 noncomputable def subgroupPresentationEquiv
     (hR : Subgroup.normalClosure R ≤ H)
     (hT : ∀ g : FreeGroup α, ∃ h : H, ∃ t ∈ T, (h : FreeGroup α) * t = g) :
@@ -95,7 +99,7 @@ theorem coe_subgroupPresentationEquiv_of
       mk R (e (FreeGroup.of b)) :=
   coe_subgroupPresentationEquiv_mk R H e T hR hT _
 
-/-- The inverse dictionary rewrites any word of `H` in its chosen free basis. -/
+/-- The inverse dictionary rewrites any word of {lean}`H` in its chosen free basis. -/
 @[simp]
 theorem subgroupPresentationEquiv_symm_subgroupMap
     (hR : Subgroup.normalClosure R ≤ H)
@@ -114,7 +118,7 @@ namespace Subgroup
 variable {α β : Type*} {R : Set (FreeGroup α)} (K : Subgroup (PresentedGroup R))
   (e : FreeGroup β ≃* K.comap (PresentedGroup.mk R)) (T : Set (FreeGroup α))
 
-/-- A presentation of the exact subgroup `K` of a presented group, using a free basis of its
+/-- A presentation of the exact subgroup {lean}`K` of a presented group, using a free basis of its
 preimage and the rewritten transversal-conjugated relators. No assumption that the subgroup
 is normal, finite, or of index two is imposed. -/
 noncomputable def presentationEquiv

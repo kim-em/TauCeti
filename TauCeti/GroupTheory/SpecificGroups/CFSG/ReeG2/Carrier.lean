@@ -9,75 +9,79 @@ public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Frobenius
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.Root.Datum
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Frobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ambient group of the Ree family of type `G₂`
+# The ambient group of the Ree family of type $`G_2`
 
-The Ree family `²G₂(3^(2m+1))` is built inside the group of algebraic-closure-valued points of
-the short-root type-`G₂` carrier over the prime field `𝔽₃`. That carrier is the closed subgroup
-scheme of `GL₇` generated over `𝔽₃` by the reductions of the numbered simple root subgroups and
-the weight torus of the Kostant toral closure of the seven-dimensional module `V(ϖ₁)`. This file
-attaches it to a validated Ree index, together with its numbered positive and negative simple root
-subgroups,
-rank-indexed weight torus, and the two Frobenius endomorphisms used in the fixed-point construction.
+The Ree family $`{}^2G_2(3^{2m+1})` is built inside the group of algebraic-closure-valued points of
+the short-root type-$`G_2` carrier over the prime field $`\mathbb{F}_3`. That carrier is the closed
+subgroup scheme of $`\operatorname{GL}_7` generated over $`\mathbb{F}_3` by the reductions of the
+numbered simple root subgroups and the weight torus of the Kostant toral closure of the
+seven-dimensional module $`V(\varpi_1)`. This file attaches it to a validated Ree index, together
+with its numbered positive and negative simple root subgroups, rank-indexed weight torus, and the
+two Frobenius endomorphisms used in the fixed-point construction.
 
-The carrier is taken over `𝔽₃`, rather than obtained by base change from its integral toral
-closure, because the characteristic-three exceptional isogeny is constructed on the prime-field
-carrier. The base change of the integral closure is only known to contain this carrier; no
-flatness statement identifying them is assumed here.
+The carrier is taken over $`\mathbb{F}_3`, rather than obtained by base change from its integral
+toral closure, because the characteristic-three exceptional isogeny is constructed on the
+prime-field carrier. The base change of the integral closure is only known to contain this carrier;
+no flatness statement identifying them is assumed here.
 
 ## The two Frobenius maps
 
-`TauCeti.ReeG2LieIndex.frobenius` is the `q`-power Frobenius, where
-`q = 3 ^ (2m+1)` is the field order of the index. The map
-`TauCeti.ReeG2LieIndex.primeFrobenius` is the `3`-power Frobenius, and the former is the
-`(2m+1)`-st power of the latter.
+{forward}`TauCeti.ReeG2LieIndex.frobenius` is the $`q`-power Frobenius, where
+$`q = 3^{2m+1}` is the field order of the index. The map
+{forward}`TauCeti.ReeG2LieIndex.primeFrobenius` is the $`3`-power Frobenius, and the former is the
+$`(2m+1)`-st power of the latter.
 
-Neither is the family's Steinberg endomorphism. That endomorphism is the odd power
-`τ ^ (2m+1)` of the exceptional isogeny `τ`, which exchanges the two root lengths and squares to
-the prime-field Frobenius. Thus the prime-field Frobenius is the map `τ` squares to, and the
-`q`-power Frobenius is the map the Steinberg endomorphism squares to.
+Neither is the family's Steinberg endomorphism. That endomorphism is the odd power $`\tau^{2m+1}` of
+the exceptional isogeny $`\tau`, which exchanges the two root lengths and squares to the prime-field
+Frobenius. Thus the prime-field Frobenius is the map $`\tau` squares to, and the $`q`-power
+Frobenius is the map the Steinberg endomorphism squares to.
 
-The numbering is the Bourbaki numbering of the `G₂` diagram carried by the index. No renumbering
-adapter is needed: every numbered object below is indexed by `Fin d.1.rank`, identified with the
-carrier's `Fin 2` by `TauCeti.ReeG2LieIndex.rank_eq_two`.
+The numbering is the Bourbaki numbering of the $`G_2` diagram carried by the index. No renumbering
+adapter is needed: every numbered object below is indexed by
+$`\operatorname{Fin}(\operatorname{rank})` (the rank of the index $`d`), identified with the
+carrier's {lean}`Fin 2` by {name}`TauCeti.ReeG2LieIndex.rank_eq_two`.
 
-The carrier is not identified with the pinned simply connected group scheme of type `G₂`.
+The carrier is not identified with the pinned simply connected group scheme of type $`G_2`.
 Constructions on it transfer to that pinned group only along such an identification, once one is
 proved. Nothing here asserts that the carrier is reductive, that its weight torus is maximal, or
 that any group below is finite, perfect, or simple.
 
 ## Main definitions
 
-* `TauCeti.ReeG2LieIndex.AmbientGroup`: the algebraic-closure-valued points of the carrier.
-* `TauCeti.ReeG2LieIndex.simpleRootSubgroup`: its positive simple-root subgroup at a
+* {forward}`TauCeti.ReeG2LieIndex.AmbientGroup`: the algebraic-closure-valued points of the carrier.
+* {forward}`TauCeti.ReeG2LieIndex.simpleRootSubgroup`: its positive simple-root subgroup at a
   Bourbaki-numbered node.
-* `TauCeti.ReeG2LieIndex.negativeSimpleRootSubgroup`: its negative simple-root subgroup at a
-  Bourbaki-numbered node.
-* `TauCeti.ReeG2LieIndex.weightTorus`: its weight torus in rank-indexed coordinates.
-* `TauCeti.ReeG2LieIndex.frobenius` and `TauCeti.ReeG2LieIndex.primeFrobenius`: the `q`-power and
-  `3`-power Frobenius endomorphisms of the ambient group.
+* {forward}`TauCeti.ReeG2LieIndex.negativeSimpleRootSubgroup`: its negative simple-root subgroup at
+  a Bourbaki-numbered node.
+* {forward}`TauCeti.ReeG2LieIndex.weightTorus`: its weight torus in rank-indexed coordinates.
+* {forward}`TauCeti.ReeG2LieIndex.frobenius` and {forward}`TauCeti.ReeG2LieIndex.primeFrobenius`:
+  the $`q`-power and $`3`-power Frobenius endomorphisms of the ambient group.
 
 ## Main results
 
-* `TauCeti.ReeG2LieIndex.frobenius_simpleRootSubgroup` and
-  `TauCeti.ReeG2LieIndex.primeFrobenius_simpleRootSubgroup` give the two Frobenius actions on the
-  numbered root subgroups.
-* `TauCeti.ReeG2LieIndex.rootGeneratorWeight_eq_root_simpleIndex` certifies that the carrier and
-  index use the same Bourbaki numbering of the simple roots.
-* `TauCeti.ReeG2LieIndex.weightTorus_conj_simpleRootSubgroup` states the corresponding
+* {forward}`TauCeti.ReeG2LieIndex.frobenius_simpleRootSubgroup` and
+  {forward}`TauCeti.ReeG2LieIndex.primeFrobenius_simpleRootSubgroup` give the two Frobenius actions
+  on the numbered root subgroups.
+* {forward}`TauCeti.ReeG2LieIndex.rootGeneratorWeight_eq_root_simpleIndex` certifies that the
+  carrier and index use the same Bourbaki numbering of the simple roots.
+* {forward}`TauCeti.ReeG2LieIndex.weightTorus_conj_simpleRootSubgroup` states the corresponding
   torus-conjugation equation on the index's numbered root subgroups.
-* `TauCeti.ReeG2LieIndex.frobenius_eq_primeFrobenius_pow` identifies the `q`-power Frobenius as
-  the recorded iterate of the prime-field one.
-* `TauCeti.ReeG2LieIndex.mem_fixedSubgroup_frobenius_iff` characterizes the `q`-rational points
-  by their matrix entries.
+* {forward}`TauCeti.ReeG2LieIndex.frobenius_eq_primeFrobenius_pow` identifies the $`q`-power
+  Frobenius as the recorded iterate of the prime-field one.
+* {forward}`TauCeti.ReeG2LieIndex.mem_fixedSubgroup_frobenius_iff` characterizes the $`q`-rational
+  points by their matrix entries.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 14.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate IX, for the numbering of `G₂`.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 14.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate IX, for the numbering of $`G_2`.
 -/
 
 /- Formal source: the declaration order, statements, and proof plan are adapted from the
@@ -98,15 +102,16 @@ variable (d : ReeG2LieIndex)
 
 /-! ## The ambient group and its simple root subgroups -/
 
-/-- **The ambient group attached to a validated Ree index of type `G₂`**: the points, over the
-algebraic closure of the prime field, of the short-root type-`G₂` carrier over `𝔽₃`. It is a
-subgroup of `GL₇` over that closure.
+/-- *The ambient group attached to a validated Ree index of type $`G_2`*: the points, over the
+algebraic closure of the prime field, of the short-root type-$`G_2` carrier over $`\mathbb{F}_3`. It
+is a subgroup of $`\operatorname{GL}_7` over that closure.
 
-The carrier is independent of the parameter `m`; that parameter enters through the endomorphism
+The carrier is independent of the parameter $`m`; that parameter enters through the endomorphism
 whose fixed points are taken. No finiteness or simplicity assertion is part of this definition. -/
 abbrev AmbientGroup : Type := G2ShortRoot.PrimeField.points d.val.Closure
 
-/-- The positive simple-root subgroup at the Bourbaki-numbered node `i` of the `G₂` diagram. -/
+/-- The positive simple-root subgroup at the Bourbaki-numbered node {lean}`i` of the $`G_2` diagram.
+-/
 def simpleRootSubgroup (i : Fin d.val.rank) : Multiplicative d.val.Closure →* d.AmbientGroup :=
   G2ShortRoot.PrimeField.rootSubgroupPoints (.inl (finCongr d.rank_eq_two i)) d.val.Closure
 
@@ -120,7 +125,8 @@ theorem simpleRootSubgroup_def (i : Fin d.val.rank) :
       G2ShortRoot.PrimeField.rootSubgroupPoints (.inl (finCongr d.rank_eq_two i)) d.val.Closure :=
   (rfl)
 
-/-- The negative simple-root subgroup at the Bourbaki-numbered node `i` of the `G₂` diagram. -/
+/-- The negative simple-root subgroup at the Bourbaki-numbered node {lean}`i` of the $`G_2` diagram.
+-/
 def negativeSimpleRootSubgroup (i : Fin d.val.rank) : Multiplicative d.val.Closure →* d.AmbientGroup
     :=
   G2ShortRoot.PrimeField.rootSubgroupPoints (.inr (finCongr d.rank_eq_two i)) d.val.Closure
@@ -145,11 +151,12 @@ theorem weightTorus_apply (s : Fin d.val.rank → d.val.Closureˣ) :
       (fun i => s ((finCongr d.rank_eq_two).symm i)) :=
   (rfl)
 
-/-- **The simple-root subgroups sit at the simple roots of the `G₂` root datum.** The character by
-which the carrier's split weight torus rescales the parameter of `simpleRootSubgroup i` is the
-`i`-th simple root of `TauCeti.DynkinType.simplyConnectedRootDatum` at `G₂`, in the same Bourbaki
-numbering. This is the sense in which the carrier serves the diagram the index names; it is not a
-claim that the carrier is the pinned group of that diagram, no pinning being constructed for it. -/
+/-- *The simple-root subgroups sit at the simple roots of the $`G_2` root datum.* The character by
+which the carrier's split weight torus rescales the parameter of
+{forward_lean}`simpleRootSubgroup i` is the {lean}`i`-th simple root of
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum` at $`G_2`, in the same Bourbaki numbering. This
+is the sense in which the carrier serves the diagram the index names; it is not a claim that the
+carrier is the pinned group of that diagram, no pinning being constructed for it. -/
 theorem rootGeneratorWeight_eq_root_simpleIndex (i : Fin d.val.rank) :
     DynkinType.G2.rootGeneratorWeight DynkinType.valid_G2 (.inl (finCongr d.rank_eq_two i)) =
       (DynkinType.G2.simplyConnectedRootDatum DynkinType.valid_G2).root
@@ -158,10 +165,10 @@ theorem rootGeneratorWeight_eq_root_simpleIndex (i : Fin d.val.rank) :
     DynkinType.G2.rootGeneratorWeight_inl_eq_root_simpleIndex DynkinType.valid_G2
       (finCongr d.rank_eq_two i)
 
-/-- **The simple-root subgroups sit at the simple roots of the `G₂` root datum.** A point of the
-carrier's rank-indexed split weight torus conjugates the subgroup at node `i` to itself, rescaling
-its parameter by the value of the corresponding root of
-`TauCeti.DynkinType.G2.simplyConnectedRootDatum`. -/
+/-- *The simple-root subgroups sit at the simple roots of the $`G_2` root datum.* A point of the
+carrier's rank-indexed split weight torus conjugates the subgroup at node {lean}`i` to itself,
+rescaling its parameter by the value of the corresponding root of
+{lean}`TauCeti.DynkinType.G2.simplyConnectedRootDatum`. -/
 @[simp]
 theorem weightTorus_conj_simpleRootSubgroup (i : Fin d.val.rank)
     (s : Fin d.val.rank → d.val.Closureˣ) (u : Multiplicative d.val.Closure) :
@@ -196,8 +203,8 @@ theorem weightTorus_conj_negativeSimpleRootSubgroup (i : Fin d.val.rank)
 
 /-! ## The Frobenius endomorphisms -/
 
-/-- **The `q`-power Frobenius endomorphism of the ambient group**, where
-`q = 3 ^ d.1.fieldExponent` is the field order of the Ree index.
+/-- *The $`q`-power Frobenius endomorphism of the ambient group*, where
+$`q = 3^{e}`, with $`e` the field exponent of $`d`, is the field order of the Ree index.
 
 This is not the Steinberg endomorphism; it is the map that the odd power of the exceptional
 isogeny squares to. -/
@@ -210,7 +217,7 @@ theorem frobenius_def :
     d.frobenius = G2ShortRoot.PrimeField.frobenius d.val.fieldExponent d.val.Closure :=
   (rfl)
 
-/-- The Frobenius acts on the ambient group by raising every matrix entry to the `q`-th power. -/
+/-- The Frobenius acts on the ambient group by raising every matrix entry to the $`q`-th power. -/
 @[simp]
 theorem coe_frobenius_apply (g : d.AmbientGroup) (r c : Fin 7) :
     ((d.frobenius g : Matrix.GeneralLinearGroup (Fin 7) d.val.Closure) :
@@ -220,8 +227,8 @@ theorem coe_frobenius_apply (g : d.AmbientGroup) (r c : Fin 7) :
   rw [frobenius_def, d.fieldOrder_eq_three_pow]
   exact G2ShortRoot.PrimeField.coe_frobenius_apply _ _ g r c
 
-/-- **The Frobenius preserves each numbered simple-root subgroup and raises its parameter to the
-`q`-th power**: `Frob_q (x_i(u)) = x_i(u ^ q)`. -/
+/-- *The Frobenius preserves each numbered simple-root subgroup and raises its parameter to the
+$`q`-th power*: $`\operatorname{Frob}_q(x_i(u)) = x_i(u^q)`. -/
 @[simp]
 theorem frobenius_simpleRootSubgroup (i : Fin d.val.rank) (u : Multiplicative d.val.Closure) :
     d.frobenius (d.simpleRootSubgroup i u) =
@@ -231,7 +238,7 @@ theorem frobenius_simpleRootSubgroup (i : Fin d.val.rank) (u : Multiplicative d.
     G2ShortRoot.PrimeField.frobenius_rootSubgroupPoints, d.fieldOrder_eq_three_pow]
 
 /-- The Frobenius preserves each numbered negative simple-root subgroup and raises its parameter
-to the `q`-th power. -/
+to the $`q`-th power. -/
 @[simp]
 theorem frobenius_negativeSimpleRootSubgroup (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -241,11 +248,11 @@ theorem frobenius_negativeSimpleRootSubgroup (i : Fin d.val.rank)
   rw [frobenius_def, negativeSimpleRootSubgroup_def,
     G2ShortRoot.PrimeField.frobenius_rootSubgroupPoints, d.fieldOrder_eq_three_pow]
 
-/-- **A point is fixed by the `q`-power Frobenius exactly when all of its matrix entries lie in
-the field of definition.** Writing `𝔽_q` for `TauCeti.ValidLieTypeIndex.fixedField`, these are
-the points of the carrier whose entries lie in `𝔽_q`.
+/-- *A point is fixed by the $`q`-power Frobenius exactly when all of its matrix entries lie in the
+field of definition.* Writing $`\mathbb{F}_q` for {name}`TauCeti.ValidLieTypeIndex.fixedField`,
+these are the points of the carrier whose entries lie in $`\mathbb{F}_q`.
 
-This is not a simp lemma because membership in `TauCeti.fixedSubgroup` simplifies first to an
+This is not a simp lemma because membership in {name}`TauCeti.fixedSubgroup` simplifies first to an
 equality with the Frobenius image. -/
 theorem mem_fixedSubgroup_frobenius_iff (g : d.AmbientGroup) :
     g ∈ fixedSubgroup d.frobenius ↔
@@ -255,7 +262,7 @@ theorem mem_fixedSubgroup_frobenius_iff (g : d.AmbientGroup) :
   simp only [FiniteField.mem_frobeniusFixedSubalgebra, Nat.card_zmod,
     ValidLieTypeIndex.mem_fixedField, d.fieldOrder_eq_three_pow]
 
-/-- **The prime-field Frobenius endomorphism of the ambient group**, cubing each matrix entry.
+/-- *The prime-field Frobenius endomorphism of the ambient group*, cubing each matrix entry.
 It is the map the exceptional isogeny squares to. -/
 def primeFrobenius : d.AmbientGroup →* d.AmbientGroup :=
   G2ShortRoot.PrimeField.frobenius 1 d.val.Closure
@@ -275,8 +282,8 @@ theorem coe_primeFrobenius_apply (g : d.AmbientGroup) (r c : Fin 7) :
         Matrix (Fin 7) (Fin 7) d.val.Closure) r c ^ 3 := by
   rw [primeFrobenius_def, G2ShortRoot.PrimeField.coe_frobenius_apply, pow_one]
 
-/-- **The prime-field Frobenius preserves each numbered simple-root subgroup and cubes its
-parameter**: `Frob_3 (x_i(u)) = x_i(u ^ 3)`. -/
+/-- *The prime-field Frobenius preserves each numbered simple-root subgroup and cubes its
+parameter*: $`\operatorname{Frob}_3(x_i(u)) = x_i(u^3)`. -/
 @[simp]
 theorem primeFrobenius_simpleRootSubgroup (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -295,7 +302,7 @@ theorem primeFrobenius_negativeSimpleRootSubgroup (i : Fin d.val.rank)
   rw [primeFrobenius_def, negativeSimpleRootSubgroup_def,
     G2ShortRoot.PrimeField.frobenius_rootSubgroupPoints, pow_one]
 
-/-- **The `q`-power Frobenius is the recorded power of the prime-field Frobenius.** This is the
+/-- *The $`q`-power Frobenius is the recorded power of the prime-field Frobenius.* This is the
 relation against which the square of the odd-power Steinberg endomorphism is measured. The type
 annotation selects the composition monoid structure on endomorphisms used by the power. -/
 theorem frobenius_eq_primeFrobenius_pow :

@@ -7,12 +7,15 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import TauCeti.GroupTheory.Subgroup.Centralizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half twist on three strands
 
-Conjugation by the positive half twist `TauCeti.BraidGroup.halfTwistThree` exchanges the two
-crossings. Its square, the full twist, is therefore central.
+Conjugation by the positive half twist {forward}`TauCeti.BraidGroup.halfTwistThree` exchanges the
+two crossings. Its square, the full twist, is therefore central.
 -/
 
 public section

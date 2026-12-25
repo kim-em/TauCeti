@@ -9,17 +9,20 @@ public import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 public import Mathlib.Data.Fintype.Basic
 public import TauCeti.GroupTheory.Presentation.Relator
 import Mathlib.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponent sums of relators
 
-`TauCeti.Relator.expSum i r` is the total exponent of the generator `i` in the relator `r`, that
-is, the coefficient of `i` in the image of `r` in the free abelian group on the generators.
-Commutators contribute nothing.
+{forward}`TauCeti.Relator.expSum` $`i` $`r` is the total exponent of the generator $`i` in the
+relator $`r`, that is, the coefficient of $`i` in the image of $`r` in the free abelian group on the
+generators. Commutators contribute nothing.
 
 ## Main results
 
-* `TauCeti.Relator.eval_eq_prod_zpow`: in a commutative group, a relator evaluates to the
+* {forward}`TauCeti.Relator.eval_eq_prod_zpow`: in a commutative group, a relator evaluates to the
   product of the generator values raised to their exponent sums.
 -/
 
@@ -29,7 +32,7 @@ namespace TauCeti.Relator
 
 variable {α : Type*} [DecidableEq α]
 
-/-- The total exponent of the generator `i` in a relator. Commutators contribute nothing. -/
+/-- The total exponent of the generator {lean}`i` in a relator. Commutators contribute nothing. -/
 def expSum (i : α) : Relator α → ℤ
   | .gen x => if i = x then 1 else 0
   | .inv r => -expSum i r
@@ -53,20 +56,20 @@ theorem expSum_pow (i : α) (r : Relator α) (n : ℕ) : expSum i (.pow r n) = e
 @[simp]
 theorem expSum_comm (i : α) (r s : Relator α) : expSum i (.comm r s) = 0 := by rfl
 
-/-- A conjugate `s⁻¹ r s` has the exponent sums of `r`. -/
+/-- A conjugate $`s^{-1} r s` has the exponent sums of {lean}`r`. -/
 @[simp]
 theorem expSum_conj (i : α) (r s : Relator α) : expSum i (r.conj s) = expSum i r := by
   simp only [conj, expSum_mul, expSum_inv]
   omega
 
-/-- The relator `r s⁻¹` has the exponent sums of `r` minus those of `s`. -/
+/-- The relator $`r s^{-1}` has the exponent sums of {lean}`r` minus those of {lean}`s`. -/
 @[simp]
 theorem expSum_div (i : α) (r s : Relator α) :
     expSum i (r.div s) = expSum i r - expSum i s := by
   simp only [div, expSum_mul, expSum_inv]
   omega
 
-/-- A commutator `r⁻¹ s⁻¹ r s` has exponent sum `0` at every generator. -/
+/-- A commutator $`r^{-1} s^{-1} r s` has exponent sum $`0` at every generator. -/
 @[simp]
 theorem expSum_commInvInv (i : α) (r s : Relator α) : expSum i (r.commInvInv s) = 0 := by
   simp only [commInvInv, expSum_comm]

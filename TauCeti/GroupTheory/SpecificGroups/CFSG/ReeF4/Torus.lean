@@ -7,44 +7,48 @@ module
 
 public import TauCeti.Algebra.Lie.F4.ShortRoot.PrimeField.WeightTorus
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeF4.CharacterMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The split torus in the Ree F₄ fixed-point group
 
-For `q = 2^(2m+1)` put `θ = 2^m`, so that `2θ² = q`. The exceptional isogeny of the
-characteristic-two carrier of type `F₄` sends the torus point with fundamental-weight
-coordinates `(s₀, s₁, s₂, s₃)` to `(s₃², s₂², s₁, s₀)`, and the Steinberg endomorphism of the
-Ree group `²F₄(q)`, its `(2m+1)`-st power, sends it to
+For $`q = 2^{2m+1}` put $`\theta = 2^m`, so that $`2\theta^2 = q`. The exceptional isogeny of the
+characteristic-two carrier of type $`F_4` sends the torus point with fundamental-weight coordinates
+$`(s_0, s_1, s_2, s_3)` to $`(s_3^2, s_2^2, s_1, s_0)`, and the Steinberg endomorphism of the Ree
+group $`{}^2F_4(q)`, its $`(2m+1)`-st power, sends it to
 
-```text
+```
 (s₃^(2θ), s₂^(2θ), s₁^θ, s₀^θ).
 ```
 
 Its fixed points in the ambient weight torus are therefore exactly the points
-`(a, b, b^θ, a^θ)` with `a` and `b` nonzero elements of the field with `q` elements.
+$`(a, b, b^{\theta}, a^{\theta})` with $`a` and $`b` nonzero elements of the field with $`q`
+elements.
 
 We embed two copies of the units of that field into the actual Steinberg fixed-point group. The
 embedding exhausts the intersection of the fixed-point group with the ambient weight torus, and
-its image has order `(q - 1)²`. This is the torus of the Ree group, of rank two. No comparison
+its image has order $`(q - 1)^2`. This is the torus of the Ree group, of rank two. No comparison
 with a different realization of the Ree groups is used.
 
 ## Main declarations
 
-* `TauCeti.ReeF4LieIndex.steinberg_weightTorusPoints`: the Steinberg endomorphism on the
+* {forward}`TauCeti.ReeF4LieIndex.steinberg_weightTorusPoints`: the Steinberg endomorphism on the
   ambient weight torus.
-* `TauCeti.ReeF4LieIndex.weightTorusPoints_mem_fixedSubgroup_steinberg_iff`: its fixed points
-  there.
-* `TauCeti.ReeF4LieIndex.fixedTorus`: the torus of the fixed-point group.
-* `TauCeti.ReeF4LieIndex.mem_range_fixedTorus_iff`: it is the intersection of the fixed-point
-  group with the ambient weight torus.
-* `TauCeti.ReeF4LieIndex.natCard_range_fixedTorus`: it has order `(q - 1)²`.
+* {forward}`TauCeti.ReeF4LieIndex.weightTorusPoints_mem_fixedSubgroup_steinberg_iff`: its fixed
+  points there.
+* {forward}`TauCeti.ReeF4LieIndex.fixedTorus`: the torus of the fixed-point group.
+* {forward}`TauCeti.ReeF4LieIndex.mem_range_fixedTorus_iff`: it is the intersection of the
+  fixed-point group with the ambient weight torus.
+* {forward}`TauCeti.ReeF4LieIndex.natCard_range_fixedTorus`: it has order $`(q - 1)^2`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), §§13.7 and 14.1.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* R. Ree, *A family of simple groups associated with the simple Lie algebra of type (F₄)*,
-  Amer. J. Math. **83** (1961), 401–420.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), §§13.7 and 14.1.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* R. Ree, _A family of simple groups associated with the simple Lie algebra of type (F₄)_,
+  Amer. J. Math. *83* (1961), 401–420.
 -/
 
 public section
@@ -89,9 +93,9 @@ theorem halfFrobenius_weightTorusPoints (s : Fin 4 → d.val.Closureˣ) :
   rw [halfFrobenius_def, specialIsogeny_weightTorusPoints,
     DynkinType.f4SpecialIsogenyTorusMap_def]
 
-/-- **The Ree Steinberg map on the ambient weight torus.** For the parameter `q = 2^(2m+1)` it
-reverses the four coordinates, with exponent `2^(m+1)` on the two that move to the first two
-places and `2^m` on the other two. -/
+/-- *The Ree Steinberg map on the ambient weight torus.* For the parameter $`q = 2^{2m+1}` it
+reverses the four coordinates, with exponent $`2^{m+1}` on the two that move to the first two
+places and $`2^m` on the other two. -/
 @[simp]
 theorem steinberg_weightTorusPoints (s : Fin 4 → d.val.Closureˣ) :
     d.steinberg (weightTorusPoints d.val.Closure s) =
@@ -118,16 +122,16 @@ theorem steinberg_weightTorusPoints (s : Fin 4 → d.val.Closureˣ) :
     simp [reverse, pow_succ, pow_mul]
 
 /-- The two exponents of the Steinberg map on the weight torus multiply to the field order:
-`2^m * 2^(m+1) = q` for `q = 2^(2m+1)`. -/
+$`2^m \cdot 2^{m+1} = q` for $`q = 2^{2m+1}`. -/
 theorem two_pow_halfExponent_mul_two_pow_halfExponent_add_one :
     2 ^ d.toSuzukiReeIndex.halfExponent * 2 ^ (d.toSuzukiReeIndex.halfExponent + 1) =
       d.val.fieldOrder := by
   simpa only [characteristic_eq_two] using
     d.toSuzukiReeIndex.fieldOrder_eq_characteristic_pow_halfExponent_mul.symm
 
-/-- **The fixed points of the Steinberg map in the ambient weight torus.** A torus point is fixed
-precisely when its first two parameters are `q`-rational and the last two are their
-`2^m`-th powers, in reverse order. -/
+/-- *The fixed points of the Steinberg map in the ambient weight torus.* A torus point is fixed
+precisely when its first two parameters are $`q`-rational and the last two are their
+$`2^m`-th powers, in reverse order. -/
 theorem weightTorusPoints_mem_fixedSubgroup_steinberg_iff (s : Fin 4 → d.val.Closureˣ) :
     weightTorusPoints d.val.Closure s ∈ fixedSubgroup d.steinberg ↔
       s 0 ^ d.val.fieldOrder = s 0 ∧ s 1 ^ d.val.fieldOrder = s 1 ∧
@@ -158,7 +162,7 @@ theorem weightTorusPoints_mem_fixedSubgroup_steinberg_iff (s : Fin 4 → d.val.C
 
 /-! ### The torus of the fixed-point group -/
 
-/-- The fundamental-weight coordinates `(a, b, b^(2^m), a^(2^m))` of the torus of the fixed-point
+/-- The fundamental-weight coordinates $`(a, b, b^{2^m}, a^{2^m})` of the torus of the fixed-point
 group. -/
 private def torusParameters : d.val.fixedFieldˣ × d.val.fixedFieldˣ →* (Fin 4 → d.val.Closureˣ) :=
   MonoidHom.pi
@@ -181,9 +185,9 @@ private theorem torusParameters_apply (t : d.val.fixedFieldˣ × d.val.fixedFiel
   rw [torusParameters, MonoidHom.pi_apply]
   fin_cases i <;> rfl
 
-/-- **The torus of the Ree fixed-point group**, parametrized faithfully by two nonzero elements
-`a` and `b` of the fixed field. Its ambient fundamental-weight coordinates are
-`(a, b, b^(2^m), a^(2^m))`. -/
+/-- *The torus of the Ree fixed-point group*, parametrized faithfully by two nonzero elements
+$`a` and $`b` of the fixed field. Its ambient fundamental-weight coordinates are
+$`(a, b, b^{2^m}, a^{2^m})`. -/
 def fixedTorus : d.val.fixedFieldˣ × d.val.fixedFieldˣ →* d.FixedPoints :=
   ((weightTorusPoints d.val.Closure).comp d.torusParameters).codRestrict
     (fixedSubgroup d.steinberg) fun t ↦ by
@@ -214,8 +218,8 @@ theorem fixedTorus_injective : Function.Injective d.fixedTorus := by
   exact Prod.ext (Units.map_injective Subtype.val_injective (congrFun hp 0))
     (Units.map_injective Subtype.val_injective (congrFun hp 1))
 
-/-- **The embedded Ree torus is exactly the intersection of the ambient weight torus with the
-Steinberg fixed points.** -/
+/-- *The embedded Ree torus is exactly the intersection of the ambient weight torus with the
+Steinberg fixed points.* -/
 theorem mem_range_fixedTorus_iff (g : d.FixedPoints) :
     g ∈ d.fixedTorus.range ↔ (g : d.AmbientGroup) ∈ d.weightTorus.range := by
   rw [range_weightTorus]
@@ -241,7 +245,7 @@ theorem mem_range_fixedTorus_iff (g : d.FixedPoints) :
     · exact Units.ext (congrArg Units.val h2).symm
     · exact Units.ext (congrArg Units.val h3).symm
 
-/-- **The torus of the Ree fixed-point group has order `(q - 1)²`.** -/
+/-- *The torus of the Ree fixed-point group has order $`(q - 1)^2`.* -/
 theorem natCard_range_fixedTorus :
     Nat.card d.fixedTorus.range = (d.val.fieldOrder - 1) ^ 2 := by
   rw [← Nat.card_congr (MonoidHom.ofInjective d.fixedTorus_injective).toEquiv, Nat.card_prod,

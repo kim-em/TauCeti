@@ -7,17 +7,19 @@ module
 
 public import TauCeti.GroupTheory.Perm.Coxeter
 
+set_option doc.verso true
+
 /-!
 # Cancellation of permutation lengths
 
-If every inversion of `v⁻¹` is an inversion of `u`, multiplying `u` by `v` cancels
-exactly `length v` inversions. This is the inversion-set criterion for the corresponding
-weak-order relation. It is useful when a shuffle exchanges two blocks whose images under
-`u` are in reverse order, as in tableau straightening.
+If every inversion of $`v^{-1}` is an inversion of $`u`, multiplying $`u` by $`v` cancels exactly
+$`\operatorname{length}(v)` inversions. This is the inversion-set criterion for the corresponding
+weak-order relation. It is useful when a shuffle exchanges two blocks whose images under $`u` are in
+reverse order, as in tableau straightening.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Section 3.1.
 -/
 
@@ -43,8 +45,8 @@ private theorem inversions_cancel_transposition {u v : Perm (Fin n)}
     simp only [transposition_apply_strand, transposition_apply_strandSucc] at hv
     exact (hi.not_gt hv).elim
 
-/-- If every inversion of `v⁻¹` is an inversion of `u`, right multiplication by `v`
-cancels exactly the Coxeter length of `v`. -/
+/-- If every inversion of $`v^{-1}` is an inversion of {lean}`u`, right multiplication by {lean}`v`
+cancels exactly the Coxeter length of {lean}`v`. -/
 theorem permCoxeterSystem_length_mul_add_length_of_inversions (u v : Perm (Fin n))
     (h : ∀ a b, a < b → v⁻¹ b < v⁻¹ a → u b < u a) :
     (permCoxeterSystem n).length (u * v) + (permCoxeterSystem n).length v =

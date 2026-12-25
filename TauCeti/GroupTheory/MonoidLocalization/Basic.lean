@@ -14,19 +14,19 @@ set_option doc.verso true
 /-!
 # Scalar towers through a localization of commutative monoids
 
-Let `f : M.LocalizationMap N` exhibit the commutative monoid $`N` as a localization of $`C` at a
-submonoid $`M`. Suppose that $`N` acts by monoid actions on types $`S` and $`E`, and that $`S` acts
-on $`E`. This file shows that compatibility of these actions on the image of $`C` extends to all of
-$`N`: if $`(f c \cdot s) \cdot e = f c \cdot (s \cdot e)` for every $`c : C`, then
-`IsScalarTower N S E`. For localizations of commutative semirings, this gives
-`IsLocalization.isScalarTower_of_isScalarTower` in
-{module -checked}`TauCeti.RingTheory.Localization.Defs`.
+Let $`f : M.\operatorname{LocalizationMap}(N)` exhibit the commutative monoid $`N` as a localization
+of $`C` at a submonoid $`M`. Suppose that $`N` acts by monoid actions on types $`S` and $`E`, and
+that $`S` acts on $`E`. This file shows that compatibility of these actions on the image of $`C`
+extends to all of $`N`: if $`(f c \cdot s) \cdot e = f c \cdot (s \cdot e)` for every $`c : C`, then
+$`\operatorname{IsScalarTower}(N, S, E)`. For localizations of commutative semirings, this gives
+{name (scope := "TauCeti.RingTheory.Localization.Defs")}`IsLocalization.isScalarTower_of_isScalarTower`
+in {module -checked}`TauCeti.RingTheory.Localization.Defs`.
 
 ## Main results
 
 * {forward}`Submonoid.LocalizationMap.isScalarTower`: if
   $`(f c \cdot s) \cdot e = f c \cdot (s \cdot e)` for all $`c : C`, $`s : S` and $`e : E`, then
-  `IsScalarTower N S E`.
+  {name}`IsScalarTower` for $`N`, $`S` and $`E`.
 -/
 
 public section

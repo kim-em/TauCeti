@@ -8,27 +8,33 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Canonical.AmbientGroup
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Basic
 
+set_option doc.verso true
+
 /-!
 # Frobenius on the canonical Lie-type ambient group
 
-For a valid Lie-type index `d` of characteristic `p`, `d.canonicalFrobenius k` is the
-`p ^ k`-power Frobenius on the entire canonical ambient group. In particular,
-`d.canonicalFrobenius 1` is the prime-field map in the half-Frobenius square law
-`τ ^ 2 = Frob_p`. The map `d.canonicalFrobenius d.fieldExponent` is the `q`-power field
-factor of ordinary and graph-twisted Steinberg maps; when `d.fieldExponent = 2 * m + 1`,
-it also occurs in `(τ ^ (2 * m + 1)) ^ 2 = Frob_q`. Keeping the exponent as an argument
-covers both the prime-field square law and Steinberg iterates.
+For a valid Lie-type index $`d` of characteristic $`p`,
+{forward}`ValidLieTypeIndex.canonicalFrobenius` applied to $`d` and $`k` is the $`p^k`-power
+Frobenius on the entire canonical ambient group. In particular,
+{forward}`ValidLieTypeIndex.canonicalFrobenius` applied to $`d` and $`1` is the prime-field map in
+the half-Frobenius square law $`\tau^2 = \operatorname{Frob}_p`. The map
+$`\operatorname{canonicalFrobenius}_d(\operatorname{fieldExponent}(d))` is the $`q`-power field
+factor of ordinary and graph-twisted Steinberg maps; when
+$`\operatorname{fieldExponent}(d) = 2m + 1`, it also occurs in
+$`(\tau^{2m+1})^2 = \operatorname{Frob}_q`. Keeping the exponent as an argument covers both the
+prime-field square law and Steinberg iterates.
 
-This specializes `DynkinType.ChevalleyDatum.frobenius` at the full-weight datum and the
-index's algebraic closure. It is induced by the field map, not reconstructed from root
-values or transported from one of the represented models. Its equations hold on every
-root subgroup, including negative and nonsimple roots, and on the canonical torus in
+This specializes
+{name (full := TauCeti.DynkinType.ChevalleyDatum.frobenius)}`DynkinType.ChevalleyDatum.frobenius` at
+the full-weight datum and the index's algebraic closure. It is induced by the field map, not
+reconstructed from root values or transported from one of the represented models. Its equations hold
+on every root subgroup, including negative and nonsimple roots, and on the canonical torus in
 fundamental-weight coordinates. No generation theorem for the ambient group is assumed.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 10–11.
-* R. W. Carter, *Finite Groups of Lie Type*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 10–11.
+* R. W. Carter, _Finite Groups of Lie Type_, §1.17.
 -/
 
 public section
@@ -39,8 +45,8 @@ noncomputable section
 
 variable (d : ValidLieTypeIndex)
 
-/-- The `p ^ k`-power Frobenius on all canonical ambient points, where `p` is the indexed
-characteristic. At `k = d.fieldExponent` this is the indexed `q`-power Frobenius. -/
+/-- The $`p^k`-power Frobenius on all canonical ambient points, where $`p` is the indexed
+characteristic. At {lean}`k = d.fieldExponent` this is the indexed $`q`-power Frobenius. -/
 def canonicalFrobenius (k : ℕ) : d.CanonicalAmbientGroup →* d.CanonicalAmbientGroup :=
   (d.dynkinType.scChevalleyDatum d.dynkinType_valid).frobenius d.characteristic k d.Closure
 
@@ -61,7 +67,7 @@ theorem coe_canonicalFrobenius (k : ℕ) (g : d.CanonicalAmbientGroup) :
   exact (d.dynkinType.scChevalleyDatum d.dynkinType_valid).coe_frobenius
     d.characteristic k d.Closure g
 
-/-- Each matrix entry of canonical Frobenius is raised to its `p ^ k`-th power. -/
+/-- Each matrix entry of canonical Frobenius is raised to its $`p^k`-th power. -/
 theorem coe_canonicalFrobenius_apply (k : ℕ) (g : d.CanonicalAmbientGroup)
     (i j : Fin (d.dynkinType.scWeightBasisCard d.dynkinType_valid)) :
     ((d.canonicalFrobenius k g : Matrix.GeneralLinearGroup
@@ -74,7 +80,7 @@ theorem coe_canonicalFrobenius_apply (k : ℕ) (g : d.CanonicalAmbientGroup)
   exact (d.dynkinType.scChevalleyDatum d.dynkinType_valid).coe_frobenius_apply
     d.characteristic k d.Closure g i j
 
-/-- Canonical Frobenius raises every root parameter to its `p ^ k`-th power. -/
+/-- Canonical Frobenius raises every root parameter to its $`p^k`-th power. -/
 @[simp]
 theorem canonicalFrobenius_canonicalRootSubgroup (k : ℕ)
     (γ : Fin d.dynkinType.numRoots) (u : Multiplicative d.Closure) :
@@ -88,7 +94,7 @@ theorem canonicalFrobenius_canonicalRootSubgroup (k : ℕ)
   exact h
 
 /-- On the canonical torus, Frobenius raises every fundamental-weight coordinate to its
-`p ^ k`-th power. -/
+$`p^k`-th power. -/
 @[simp]
 theorem canonicalFrobenius_canonicalTorus (k : ℕ)
     (s : Fin d.dynkinType.rank → d.Closureˣ) :
@@ -98,7 +104,7 @@ theorem canonicalFrobenius_canonicalTorus (k : ℕ)
   exact (d.dynkinType.scChevalleyDatum d.dynkinType_valid).frobenius_torusPoints
     d.characteristic k d.Closure s
 
-/-- The character pullback of canonical Frobenius is multiplication by `p ^ k` on the
+/-- The character pullback of canonical Frobenius is multiplication by $`p^k` on the
 full weight lattice. -/
 theorem isCharacterMap_canonicalFrobenius (k : ℕ) :
     IsCharacterMap d.canonicalTorus (d.canonicalFrobenius k)
@@ -122,7 +128,7 @@ theorem canonicalFrobenius_add (k m : ℕ) :
   exact (d.dynkinType.scChevalleyDatum d.dynkinType_valid).frobenius_add
     d.characteristic k d.Closure m
 
-/-- The `m`-th iterate of canonical `p ^ k`-Frobenius is canonical `p ^ (k * m)`-Frobenius.
+/-- The {lean}`m`-th iterate of canonical $`p^k`-Frobenius is canonical $`p^{k \cdot m}`-Frobenius.
 Powers here use composition of endomorphisms. -/
 theorem canonicalFrobenius_pow (k m : ℕ) :
     (show _root_.Monoid.End d.CanonicalAmbientGroup from d.canonicalFrobenius k) ^ m =

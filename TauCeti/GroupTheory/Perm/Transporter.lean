@@ -6,32 +6,37 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.Determinant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed counts of the permutations carrying one labelling to another
 
-Let `f g : ι → α` be two labellings of a finite type `ι`. A permutation `τ` of `ι` carries `g` to
-`f` when `f (τ j) = g j` for every `j`. The signed count `∑_τ sgn τ` of these permutations is the
-determinant of the `0`/`1` matrix whose entry at `(i, j)` is `1` exactly when `f i = g j`; more
-generally, the signed count of the permutations `τ` with `r (τ j) j` for every `j` is the
-determinant of the `0`/`1` matrix of a relation `r`.
+Let $`f g : \iota \to \alpha` be two labellings of a finite type $`\iota`. A permutation $`\tau` of
+$`\iota` carries $`g` to $`f` when $`f(\tau(j)) = g(j)` for every $`j`. The signed count
+$`\sum_{\tau} \operatorname{sgn} \tau` of these permutations is the determinant of the $`0`/$`1`
+matrix whose entry at $`(i, j)` is $`1` exactly when $`f(i) = g(j)`; more generally, the signed
+count of the permutations $`\tau` with $`r(\tau(j), j)` for every $`j` is the determinant of the
+$`0`/$`1` matrix of a relation $`r`.
 
-Two places with the same label under `g` give two equal columns of that matrix, and two places with
-the same label under `f` give two equal rows. So the signed count vanishes unless both labellings
-are injective. When `f` is injective, a permutation carrying `g` to `f` is unique if it exists, and
-the signed count is its sign.
+Two places with the same label under $`g` give two equal columns of that matrix, and two places with
+the same label under $`f` give two equal rows. So the signed count vanishes unless both labellings
+are injective. When $`f` is injective, a permutation carrying $`g` to $`f` is unique if it exists,
+and the signed count is its sign.
 
 These are the sign cancellations behind Murphy's pairing of his two bases of the group algebra of
-the symmetric group: with `f` and `g` recording the rows of a place in two pairs of tableaux, two
+the symmetric group: with $`f` and $`g` recording the rows of a place in two pairs of tableaux, two
 places sharing both rows are interchanged by a transposition, which cancels the terms in pairs.
 
 ## Main results
 
-* `TauCeti.sum_sign_filter_forall_eq_det`: the signed count for a relation is a determinant.
-* `TauCeti.injective_of_sum_sign_filter_forall_apply_eq_ne_zero`: a nonzero signed count forces
-  both labellings to be injective.
-* `TauCeti.sum_sign_filter_forall_apply_eq_of_injective`: for injective `f`, the signed count is
-  the sign of the unique permutation carrying `g` to `f`.
+* {forward}`TauCeti.sum_sign_filter_forall_eq_det`: the signed count for a relation is a
+  determinant.
+* {forward}`TauCeti.injective_of_sum_sign_filter_forall_apply_eq_ne_zero`: a nonzero signed count
+  forces both labellings to be injective.
+* {forward}`TauCeti.sum_sign_filter_forall_apply_eq_of_injective`: for injective $`f`, the signed
+  count is the sign of the unique permutation carrying $`g` to $`f`.
 -/
 
 public section
@@ -42,9 +47,9 @@ open Equiv Finset
 
 variable {ι α : Type*} [Fintype ι] [DecidableEq ι] {f g : ι → α}
 
-/-- **A signed count of permutations is a determinant.** For a relation `r` on `ι`, the sum of
-the signs of the permutations `τ` with `r (τ j) j` for every `j` is the determinant of the `0`/`1`
-matrix whose entry at `(i, j)` records whether `r i j`. -/
+/-- *A signed count of permutations is a determinant.* For a relation {lean}`r` on {lean}`ι`, the
+sum of the signs of the permutations $`\tau` with $`r(\tau(j), j)` for every $`j` is the determinant
+of the $`0`/$`1` matrix whose entry at $`(i, j)` records whether $`r(i, j)`. -/
 theorem sum_sign_filter_forall_eq_det (r : ι → ι → Prop) [DecidableRel r]
     [DecidablePred fun τ : Perm ι => ∀ j, r (τ j) j] :
     ∑ τ : Perm ι with (∀ j, r (τ j) j), (Perm.sign τ : ℤ) =
@@ -52,8 +57,8 @@ theorem sum_sign_filter_forall_eq_det (r : ι → ι → Prop) [DecidableRel r]
   rw [Matrix.det_apply', Finset.sum_filter]
   exact Finset.sum_congr rfl fun τ _ => by simp [Fintype.prod_boole]
 
-/-- **A nonzero signed count forces injective labellings.** If the signed count of the
-permutations carrying `g` to `f` is nonzero, then `f` and `g` are both injective. -/
+/-- *A nonzero signed count forces injective labellings.* If the signed count of the permutations
+carrying {lean}`g` to {lean}`f` is nonzero, then {lean}`f` and {lean}`g` are both injective. -/
 theorem injective_of_sum_sign_filter_forall_apply_eq_ne_zero
     [DecidablePred fun τ : Perm ι => ∀ j, f (τ j) = g j]
     (h : ∑ τ : Perm ι with (∀ j, f (τ j) = g j), (Perm.sign τ : ℤ) ≠ 0) :
@@ -66,8 +71,9 @@ theorem injective_of_sum_sign_filter_forall_apply_eq_ne_zero
   · by_contra hne
     exact h (Matrix.det_zero_of_column_eq hne fun i => by simp [hjj'])
 
-/-- **The signed count for an injective target labelling.** If `f` is injective and `τ₀` carries
-`g` to `f`, then `τ₀` is the only permutation doing so, and the signed count is its sign. -/
+/-- *The signed count for an injective target labelling.* If {lean}`f` is injective and {lean}`τ₀`
+carries {lean}`g` to {lean}`f`, then {lean}`τ₀` is the only permutation doing so, and the signed
+count is its sign. -/
 theorem sum_sign_filter_forall_apply_eq_of_injective
     [DecidablePred fun τ : Perm ι => ∀ j, f (τ j) = g j] (hf : Function.Injective f) {τ₀ : Perm ι}
     (hτ₀ : ∀ j, f (τ₀ j) = g j) :

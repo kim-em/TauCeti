@@ -6,28 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.Perm.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutation of adjacent transpositions
 
-The adjacent transpositions `(i i+1)` and `(i+1 i+2)` of `Fin (n + 1)` do not commute: their two
-products are the two three-cycles on `i`, `i+1`, `i+2`, which `TauCeti.swap_mul_swap_apply_left`
-and `TauCeti.swap_mul_swap_apply_right` tell apart at the point `i`.
+The adjacent transpositions $`(i \; i+1)` and $`(i+1 \; i+2)` of {forward_lean}`Fin (n + 1)` do not
+commute: their two products are the two three-cycles on $`i`, $`i+1`, $`i+2`, which
+{name}`TauCeti.swap_mul_swap_apply_left` and {name}`TauCeti.swap_mul_swap_apply_right` tell apart at
+the point $`i`.
 
 It follows that the noncommutation graph of the adjacent transpositions, which joins two of them
-when they do not commute, is connected: a set `J` of indices such that every `(i i+1)` with
-`i ∈ J` commutes with every `(j j+1)` with `j ∉ J` is empty or everything. This is the statement
-that the Coxeter graph of type `A` is a path, and it is the combinatorial input to the
-irreducibility of the Weyl groups of type `A`.
+when they do not commute, is connected: a set $`J` of indices such that every $`(i \; i+1)` with
+$`i \in J` commutes with every $`(j \; j+1)` with $`j \notin J` is empty or everything. This is the
+statement that the Coxeter graph of type $`A` is a path, and it is the combinatorial input to the
+irreducibility of the Weyl groups of type $`A`.
 
 ## Main results
 
-* `TauCeti.eq_empty_or_eq_univ_of_swap_castSucc_succ_mul_comm`: a set of indices whose adjacent
-  transpositions commute with those of its complement is empty or everything.
+* {forward}`TauCeti.eq_empty_or_eq_univ_of_swap_castSucc_succ_mul_comm`: a set of indices whose
+  adjacent transpositions commute with those of its complement is empty or everything.
 
 ## References
 
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4–6*, Chapter IV, §1.9.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4–6_, Chapter IV, §1.9.
 -/
 
 public section
@@ -36,10 +40,10 @@ namespace TauCeti
 
 open Equiv
 
-/-- **The noncommutation graph of the adjacent transpositions is connected**: the Coxeter graph of
-type `A` is a path. A set `J` of indices such that every adjacent transposition `(i i+1)` with
-`i ∈ J` commutes with every adjacent transposition `(j j+1)` with `j ∉ J` is empty or
-everything. -/
+/-- *The noncommutation graph of the adjacent transpositions is connected*: the Coxeter graph of
+type $`A` is a path. A set {lean}`J` of indices such that every adjacent transposition $`(i \; i+1)`
+with $`i \in J` commutes with every adjacent transposition $`(j \; j+1)` with $`j \notin J` is empty
+or everything. -/
 theorem eq_empty_or_eq_univ_of_swap_castSucc_succ_mul_comm {n : ℕ} (J : Set (Fin n))
     (hJ : ∀ i ∈ J, ∀ j ∉ J, swap i.castSucc i.succ * swap j.castSucc j.succ =
       swap j.castSucc j.succ * swap i.castSucc i.succ) :

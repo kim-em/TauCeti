@@ -6,15 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Type
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of permutations of a finite type
 
-A permutation of a finite type `α` fixes `card α - #g.support` points
-(`Equiv.Perm.natCard_fixedBy`). In particular a transposition fixes `card α - 2` points and a
-three-cycle `card α - 3` points. These are the values of the permutation character of
-`Equiv.Perm α` on `α`, stated with `MulAction.fixedBy`. Mathlib's `Equiv.Perm.card_fixedPoints`
-gives the same count for `Function.fixedPoints` in terms of `cycleType.sum`.
+A permutation of a finite type $`\alpha` fixes
+$`\operatorname{card} \alpha - \#\operatorname{support}(g)` points
+({forward}`Equiv.Perm.natCard_fixedBy`). In particular a transposition fixes
+$`\operatorname{card} \alpha - 2` points and a three-cycle $`\operatorname{card} \alpha - 3` points.
+These are the values of the permutation character of {forward_lean}`Equiv.Perm α` on $`\alpha`,
+stated with {name}`MulAction.fixedBy`. Mathlib's {name}`Equiv.Perm.card_fixedPoints` gives the same
+count for {name}`Function.fixedPoints` in terms of the sum of
+{name}`Equiv.Perm.cycleType`.
 -/
 
 public section
@@ -34,12 +40,12 @@ theorem natCard_fixedBy (g : Perm α) :
     simp [Perm.smul_def]
   rw [Nat.card_eq_card_toFinset, h, Finset.card_compl]
 
-/-- A transposition of a finite type `α` fixes `card α - 2` points. -/
+/-- A transposition of a finite type {lean}`α` fixes $`\operatorname{card} \alpha - 2` points. -/
 theorem IsSwap.natCard_fixedBy {g : Perm α} (hg : g.IsSwap) :
     Nat.card (fixedBy α g) = Fintype.card α - 2 := by
   rw [Perm.natCard_fixedBy, card_supportFinset_eq_two.2 hg]
 
-/-- A three-cycle of a finite type `α` fixes `card α - 3` points. -/
+/-- A three-cycle of a finite type {lean}`α` fixes $`\operatorname{card} \alpha - 3` points. -/
 theorem IsThreeCycle.natCard_fixedBy {g : Perm α} (hg : g.IsThreeCycle) :
     Nat.card (fixedBy α g) = Fintype.card α - 3 := by
   rw [Perm.natCard_fixedBy, hg.card_supportFinset]

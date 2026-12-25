@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.RootSystem.DynkinType
 public import Mathlib.Algebra.IsPrimePow
 public import Mathlib.Data.Fintype.Card
 import Mathlib.Tactic.DeriveFintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indices for the classification of finite simple groups
@@ -19,38 +22,41 @@ field parameter as data. Its validity predicate first imposes the conventional r
 ranges and then removes the six remaining duplicate representatives. A Lie-type index also
 determines its underlying untwisted Dynkin diagram, characteristic, and Frobenius parameter.
 
-The twenty-six sporadic names and the four-way `TauCeti.CFSGIndex` complete the indexing layer. No
-definition here asserts that a named group is finite or simple; the groups themselves are built from
-these indices elsewhere, the Lie-type entries as `TauCeti.ValidLieTypeIndex.Group`.
+The twenty-six sporadic names and the four-way {forward}`TauCeti.CFSGIndex` complete the indexing
+layer. No definition here asserts that a named group is finite or simple; the groups themselves are
+built from these indices elsewhere, the Lie-type entries as
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Unimodular")}`TauCeti.ValidLieTypeIndex.Group`.
 
 The twisted families use the Gorenstein--Lyons--Solomon and ATLAS small-field convention. Thus
-`twistedA 2 q` denotes `²A₂(q)`, with a matrix realization over the field of `q²` elements, while
-`q` itself is the Frobenius parameter. The Suzuki--Ree families instead record `m` in the field
-order `p ^ (2 * m + 1)`.
+{forward_lean (ns := TauCeti.LieTypeIndex.InStandardRange)}`twistedA 2 q` denotes $`{}^2A_2(q)`,
+with a matrix realization over the field of $`q^2` elements, while $`q` itself is the Frobenius
+parameter. The Suzuki--Ree families instead record $`m` in the field order $`p^{2 \cdot m + 1}`.
 
 ## Main definitions
 
-* `TauCeti.PrimePower`: a prime and positive exponent, retaining the data needed for a finite field.
-* `TauCeti.LieTypeIndex` and `TauCeti.LieTypeIndex.Valid`: the Lie families and their preferred
-  parameter range.
-* `TauCeti.ValidLieTypeIndex`, `TauCeti.SuzukiReeIndex`, `TauCeti.GraphTwistedIndex`, and
-  `TauCeti.UnimodularLieIndex`: the cross-family restricted domains consumed by later carrier and
-  endomorphism constructions (individual family subtypes live in their respective `Index` modules).
-* `TauCeti.SporadicName`: the conventional twenty-six sporadic names.
-* `TauCeti.CFSGIndex`: cyclic, alternating, Lie-type, and sporadic entries in the classification
-  list.
+* {forward}`TauCeti.PrimePower`: a prime and positive exponent, retaining the data needed for a
+  finite field.
+* {forward}`TauCeti.LieTypeIndex` and {forward}`TauCeti.LieTypeIndex.Valid`: the Lie families and
+  their preferred parameter range.
+* {forward}`TauCeti.ValidLieTypeIndex`, {forward}`TauCeti.SuzukiReeIndex`,
+  {forward}`TauCeti.GraphTwistedIndex`, and {forward}`TauCeti.UnimodularLieIndex`: the cross-family
+  restricted domains consumed by later carrier and endomorphism constructions (individual family
+  subtypes live in their respective Index modules).
+* {forward}`TauCeti.SporadicName`: the conventional twenty-six sporadic names.
+* {forward}`TauCeti.CFSGIndex`: cyclic, alternating, Lie-type, and sporadic entries in the
+  classification list.
 
 ## References
 
 The family names and parameter conventions, including the small isomorphism exclusions, follow
-Gorenstein--Lyons--Solomon, *The Classification of the Finite Simple Groups*, and Conway et al.,
-*Atlas of Finite Groups*. The underlying diagrams are the numbered `TauCeti.DynkinType`.
+Gorenstein--Lyons--Solomon, _The Classification of the Finite Simple Groups_, and Conway et al.,
+_Atlas of Finite Groups_. The underlying diagrams are the numbered {name}`TauCeti.DynkinType`.
 
-For the two families on the rank-two diagram `B₂`, the names `B₂(q)` and `²B₂(2^(2m+1))`, the
-retention of the rank-two symplectic family under the `B` name, and the isomorphisms that exclude
-`B₂(2)`, `B₂(3)` and `²B₂(2)` are those of Gorenstein--Lyons--Solomon, Number 1, §2.2, and of the
-Atlas; the diagram itself is N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate II at
-rank two.
+For the two families on the rank-two diagram $`B_2`, the names $`B_2(q)` and $`{}^2B_2(2^{2m+1})`,
+the retention of the rank-two symplectic family under the $`B` name, and the isomorphisms that
+exclude $`B_2(2)`, $`B_2(3)` and $`{}^2B_2(2)` are those of Gorenstein--Lyons--Solomon, Number 1,
+§2.2, and of the Atlas; the diagram itself is N. Bourbaki, _Lie Groups and Lie Algebras, Chapters
+4--6_, Plate II at rank two.
 -/
 
 public section
@@ -59,9 +65,9 @@ namespace TauCeti
 
 /-! ## Prime powers and Lie-type families -/
 
-/-- A prime power `p ^ exponent`, retaining the prime and positive exponent needed to construct its
-finite field. Unlike the proposition `IsPrimePow`, this is parameter data rather than a property of
-an already specified cardinality. -/
+/-- A prime power $`p^{\operatorname{exponent}}`, retaining the prime and positive exponent needed
+to construct its finite field. Unlike the proposition {name}`IsPrimePow`, this is parameter data
+rather than a property of an already specified cardinality. -/
 @[ext]
 structure PrimePower where
   /-- The prime base of the prime power. -/
@@ -88,9 +94,9 @@ end PrimePower
 
 /-- The families of finite groups of Lie type, with ranks given by Dynkin subscripts.
 
-The ordinary and graph-twisted constructors use the small-field GLS/ATLAS parameter `q`. The three
-Suzuki--Ree constructors record the integer `m` in field order `p ^ (2 * m + 1)`. The Tits group
-`²F₄(2)'` is listed separately from the uniform Ree family. -/
+The ordinary and graph-twisted constructors use the small-field GLS/ATLAS parameter $`q`. The three
+Suzuki--Ree constructors record the integer $`m` in field order $`p^{2 \cdot m + 1}`. The Tits group
+$`{}^2F_4(2)'` is listed separately from the uniform Ree family. -/
 inductive LieTypeIndex where
   | A (rank : ℕ) (q : PrimePower)
   | twistedA (rank : ℕ) (q : PrimePower)
@@ -117,9 +123,9 @@ namespace LieTypeIndex
 nonsimple members and systematic low-rank or characteristic-two overlaps. This is indexing data;
 it does not assert finiteness or simplicity of a group.
 
-The `B` family starts at rank two, while `C` starts at rank three and has odd characteristic. Thus
-`B₂(q) = C₂(q)` is always named `B₂(q)`, and the characteristic-two coincidence
-`Bₙ(q) = Cₙ(q)` is also kept only in the `B` family. -/
+The {name}`B` family starts at rank two, while {name}`C` starts at rank three and has odd
+characteristic. Thus $`B_2(q) = C_2(q)` is always named $`B_2(q)`, and the characteristic-two
+coincidence $`B_n(q) = C_n(q)` is also kept only in the {name}`B` family. -/
 def InStandardRange : LieTypeIndex → Prop
   | .A rank q => 1 ≤ rank ∧ (rank = 1 → 4 ≤ q.card)
   | .twistedA rank q => 2 ≤ rank ∧ (rank = 2 → 3 ≤ q.card)
@@ -149,8 +155,8 @@ instance : DecidablePred InStandardRange := fun d => by
   cases d <;> rw [inStandardRange_iff] <;> infer_instance
 
 /-- Representatives omitted in favor of the alternating or Lie-type name under which the
-classification list keeps the same group. After `InStandardRange`, these are the remaining small
-isomorphism coincidences. -/
+classification list keeps the same group. After {name}`InStandardRange`, these are the remaining
+small isomorphism coincidences. -/
 def IsDuplicateRepresentative : LieTypeIndex → Prop
   | .A rank q =>
       (rank = 1 ∧ (q.card = 4 ∨ q.card = 5 ∨ q.card = 9)) ∨
@@ -185,14 +191,14 @@ instance : DecidablePred Valid := fun d => by
   rw [valid_iff]
   infer_instance
 
-/-- An in-range `²Aₙ(q)` index has rank at least two: the reversal of a one-node diagram is trivial,
-and `²A₁(q)` is not a name on the classification list. -/
+/-- An in-range $`{}^2A_n(q)` index has rank at least two: the reversal of a one-node diagram is
+trivial, and $`{}^2A_1(q)` is not a name on the classification list. -/
 theorem two_le_of_twistedA_inStandardRange {n : ℕ} {q : PrimePower}
     (h : (twistedA n q).InStandardRange) : 2 ≤ n :=
   ((inStandardRange_iff _).mp h).1
 
-/-- An in-range `²Dₙ(q)` index has rank at least four, the range in which the `Dₙ` diagram has its
-fork. -/
+/-- An in-range $`{}^2D_n(q)` index has rank at least four, the range in which the $`D_n` diagram
+has its fork. -/
 theorem four_le_of_twistedD_inStandardRange {n : ℕ} {q : PrimePower}
     (h : (twistedD n q).InStandardRange) : 4 ≤ n :=
   (inStandardRange_iff _).mp h
@@ -214,11 +220,12 @@ instance : DecidablePred UsesHalfFrobenius := fun d => by
   cases d <;> rw [usesHalfFrobenius_iff] <;> infer_instance
 
 /-- The underlying untwisted Dynkin diagram. Twisted types map to the diagram from which they are
-constructed, so all later root indices use the node numbering of `TauCeti.DynkinType`.
+constructed, so all later root indices use the node numbering of {name}`TauCeti.DynkinType`.
 
-This is exposed because it appears in the *types* of the numbered data attached to an index: for
-`TauCeti.GraphTwistedIndex.diagramPerm` on the `²Aₙ` branch to be `TauCeti.graphPermA n`, the type
-`Fin (twistedA n q).dynkinType.rank` has to reduce to `Fin n`. -/
+This is exposed because it appears in the _types_ of the numbered data attached to an index: for
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.GraphTwisted")}`TauCeti.GraphTwistedIndex.diagramPerm`
+on the $`{}^2A_n` branch to be $`\operatorname{graphPermA}(n)`, the type
+{forward_lean}`Fin (twistedA n q).dynkinType.rank` has to reduce to {forward_lean}`Fin n`. -/
 @[expose] def dynkinType : LieTypeIndex → DynkinType
   | .A n _ | .twistedA n _ => .A n
   | .B n _ => .B n
@@ -271,12 +278,12 @@ This is exposed because it appears in the *types* of the numbered data attached 
 @[simp] theorem dynkinType_suzuki (m : ℕ) : (suzuki m).dynkinType = .B 2 := rfl
 
 /-- The Lie-type families whose underlying Dynkin diagram has unimodular Cartan matrix, namely
-`E₈`, `F₄` and `G₂`.
+$`E_8`, $`F_4` and $`G_2`.
 
-Both the untwisted families `E₈(q)`, `F₄(q)`, `G₂(q)` and the Ree families `²G₂(3^(2m+1))`,
-`²F₄(2^(2m+1))` together with the Tits index are included: the predicate constrains the diagram
-and not the Steinberg map. The Suzuki family is the one Suzuki--Ree constructor left out, its
-diagram being `B₂`, whose Cartan matrix has determinant two. -/
+Both the untwisted families $`E_8(q)`, $`F_4(q)`, $`G_2(q)` and the Ree families
+$`{}^2G_2(3^{2m+1})`, $`{}^2F_4(2^{2m+1})` together with the Tits index are included: the predicate
+constrains the diagram and not the Steinberg map. The Suzuki family is the one Suzuki--Ree
+constructor left out, its diagram being $`B_2`, whose Cartan matrix has determinant two. -/
 def HasUnimodularDiagram : LieTypeIndex → Prop
   | .E8 _ | .F4 _ | .G2 _ | .reeG2 _ | .reeF4 _ | .tits => True
   | _ => False
@@ -291,21 +298,21 @@ def HasUnimodularDiagram : LieTypeIndex → Prop
 instance : DecidablePred HasUnimodularDiagram := fun d => by
   cases d <;> rw [hasUnimodularDiagram_iff] <;> infer_instance
 
-/-- **An index has unimodular diagram exactly when its underlying Dynkin type is `E₈`, `F₄` or
-`G₂`.** -/
+/-- *An index has unimodular diagram exactly when its underlying Dynkin type is $`E_8`, $`F_4` or
+$`G_2`.* -/
 theorem hasUnimodularDiagram_iff_dynkinType (d : LieTypeIndex) :
     d.HasUnimodularDiagram ↔
       (d.dynkinType = .E8 ∨ d.dynkinType = .F4 ∨ d.dynkinType = .G2) := by
   cases d <;> simp
 
-/-- **The six families with unimodular diagram.** -/
+/-- *The six families with unimodular diagram.* -/
 theorem exists_eq_of_hasUnimodularDiagram {d : LieTypeIndex} (hd : d.HasUnimodularDiagram) :
     (∃ q : PrimePower, d = .E8 q ∨ d = .F4 q ∨ d = .G2 q) ∨
       (∃ m : ℕ, d = .reeG2 m ∨ d = .reeF4 m) ∨ d = .tits := by
   cases d <;> simp_all
 
-/-- **The three untwisted families with unimodular diagram.** Removing the Suzuki--Ree
-constructors from the previous list leaves `E₈(q)`, `F₄(q)` and `G₂(q)`. -/
+/-- *The three untwisted families with unimodular diagram.* Removing the Suzuki--Ree
+constructors from the previous list leaves $`E_8(q)`, $`F_4(q)` and $`G_2(q)`. -/
 theorem exists_eq_of_hasUnimodularDiagram_of_not_usesHalfFrobenius {d : LieTypeIndex}
     (hd : d.HasUnimodularDiagram) (hf : ¬d.UsesHalfFrobenius) :
     ∃ q : PrimePower, d = .E8 q ∨ d = .F4 q ∨ d = .G2 q := by
@@ -373,16 +380,16 @@ theorem characteristic_prime (d : LieTypeIndex) : d.characteristic.Prime := by
   cases d <;> simp only [characteristic] <;>
     first | exact PrimePower.prime_p _ | decide
 
-/-- The fact instance that equips `ZMod d.characteristic` with its field structure downstream.
+/-- The fact instance that equips {lean}`ZMod d.characteristic` with its field structure downstream.
 
-It is stated for a bare index rather than for a `TauCeti.ValidLieTypeIndex`, so that it also
-applies at an explicitly written constructor such as `LieTypeIndex.A rank q`: through
-`Subtype.val ?d` the validated form is not a matchable instance key. -/
+It is stated for a bare index rather than for a {forward}`TauCeti.ValidLieTypeIndex`, so that it
+also applies at an explicitly written constructor such as {name}`LieTypeIndex.A` applied to rank and
+$`q`: through {lean}`Subtype.val ?d` the validated form is not a matchable instance key. -/
 instance (d : LieTypeIndex) : Fact d.characteristic.Prime := ⟨d.characteristic_prime⟩
 
-/-- The Frobenius/classification parameter `q`. For ordinary and graph-twisted families this is the
-exponent in `Frob_q`, not the cardinality of the extension field used by a twisted matrix
-realization. For Suzuki--Ree families it is their field order `p ^ (2 * m + 1)`. -/
+/-- The Frobenius/classification parameter $`q`. For ordinary and graph-twisted families this is the
+exponent in $`\operatorname{Frob}_q`, not the cardinality of the extension field used by a twisted
+matrix realization. For Suzuki--Ree families it is their field order $`p^{2 \cdot m + 1}`. -/
 def fieldOrder : LieTypeIndex → ℕ
   | .A _ q | .twistedA _ q | .B _ q | .C _ q | .D _ q | .twistedD _ q
   | .E6 q | .E7 q | .E8 q | .F4 q | .G2 q | .twistedE6 q | .trialityD4 q => q.card
@@ -440,14 +447,15 @@ def fieldOrder : LieTypeIndex → ℕ
 
 @[simp] theorem fieldOrder_tits : tits.fieldOrder = 2 := by simp only [fieldOrder]
 
-/-- The exponent writing the Frobenius parameter `q` as a power of the characteristic. It is the
+/-- The exponent writing the Frobenius parameter $`q` as a power of the characteristic. It is the
 stored exponent of the prime power on the ordinary and graph-twisted branches, the odd number
-`2 * m + 1` on the Suzuki--Ree branches, whose field order is `p ^ (2 * m + 1)`, and `1` on the
-Tits branch, whose field order is the characteristic `2` itself.
+$`2 \cdot m + 1` on the Suzuki--Ree branches, whose field order is $`p^{2 \cdot m + 1}`, and $`1` on
+the Tits branch, whose field order is the characteristic $`2` itself.
 
-This is not a second numeric parameter: `fieldOrder_eq_characteristic_pow` recovers `fieldOrder`
-from it, and it exists because the `q`-power Frobenius of a field of characteristic `p` is the
-`fieldExponent`-fold iterate of the `p`-power Frobenius. -/
+This is not a second numeric parameter: {forward}`fieldOrder_eq_characteristic_pow` recovers
+{name}`fieldOrder` from it, and it exists because the $`q`-power Frobenius of a field of
+characteristic {name (full := TauCeti.PrimePower.p)}`p` is the {name}`fieldExponent`-fold iterate of
+the {name (full := TauCeti.PrimePower.p)}`p`-power Frobenius. -/
 def fieldExponent : LieTypeIndex → ℕ
   | .A _ q | .twistedA _ q | .B _ q | .C _ q | .D _ q | .twistedD _ q
   | .E6 q | .E7 q | .E8 q | .F4 q | .G2 q | .twistedE6 q | .trialityD4 q => q.exponent
@@ -511,7 +519,7 @@ theorem fieldOrder_eq_characteristic_pow (d : LieTypeIndex) :
     simp only [fieldOrder, characteristic, fieldExponent, PrimePower.card_def, pow_one]
 
 /-- The exponent writing the Frobenius parameter as a power of the characteristic is positive, so
-the Frobenius parameter is never `1`. -/
+the Frobenius parameter is never $`1`. -/
 theorem fieldExponent_pos (d : LieTypeIndex) : 0 < d.fieldExponent := by
   cases d <;>
     simp only [fieldExponent] <;>
@@ -528,17 +536,17 @@ root-datum Frobenius. -/
 theorem fieldOrder_pos (d : LieTypeIndex) : 0 < d.fieldOrder :=
   Nat.zero_lt_one.trans d.one_lt_fieldOrder
 
-/-- **An in-range index of rank one has field order at least four.** Rank one occurs only in the
-family `A₁(q)`, whose standard range excludes `q = 2` and `q = 3`. -/
+/-- *An in-range index of rank one has field order at least four.* Rank one occurs only in the
+family $`A_1(q)`, whose standard range excludes $`q = 2` and $`q = 3`. -/
 theorem InStandardRange.four_le_fieldOrder_of_rank_eq_one {d : LieTypeIndex}
     (hd : d.InStandardRange) (hr : d.dynkinType.rank = 1) : 4 ≤ d.fieldOrder := by
   cases d <;>
     simp only [inStandardRange_iff, dynkinType, DynkinType.rank, fieldOrder] at hd hr ⊢ <;>
     omega
 
-/-- **An in-range index of Dynkin type `B₂` or `G₂` does not have field order two.** These are
-the families `B₂(q)` and `G₂(q)`, whose standard ranges exclude `q = 2`, the Suzuki family, of
-field order `2 ^ (2 * m + 1)` with `m ≥ 1`, and the Ree family of type `G₂`, of odd field
+/-- *An in-range index of Dynkin type $`B_2` or $`G_2` does not have field order two.* These are
+the families $`B_2(q)` and $`G_2(q)`, whose standard ranges exclude $`q = 2`, the Suzuki family, of
+field order $`2^{2 \cdot m + 1}` with $`m \ge 1`, and the Ree family of type $`G_2`, of odd field
 order. -/
 theorem InStandardRange.fieldOrder_ne_two_of_dynkinType_eq_B_two_or_eq_G2 {d : LieTypeIndex}
     (hd : d.InStandardRange) (ht : d.dynkinType = .B 2 ∨ d.dynkinType = .G2) :
@@ -550,8 +558,8 @@ theorem InStandardRange.fieldOrder_ne_two_of_dynkinType_eq_B_two_or_eq_G2 {d : L
   case suzuki m => have := Nat.lt_pow_self (n := 2 * m + 1) (a := 2) (by norm_num); omega
   case reeG2 m => have := Nat.lt_pow_self (n := 2 * m + 1) (a := 3) (by norm_num); omega
 
-/-- The Frobenius parameter as a positive natural number, packaging `one_lt_fieldOrder`. This is
-the form taken by the later constructions that scale by `q` and need it to be positive. -/
+/-- The Frobenius parameter as a positive natural number, packaging {name}`one_lt_fieldOrder`. This
+is the form taken by the later constructions that scale by $`q` and need it to be positive. -/
 def fieldOrderPNat (d : LieTypeIndex) : ℕ+ :=
   d.fieldOrder.toPNat d.fieldOrder_pos
 
@@ -575,10 +583,10 @@ automorphism. The Suzuki--Ree and Tits branches are excluded. -/
 abbrev GraphTwistedIndex : Type _ := {d : ValidLieTypeIndex // ¬ d.val.UsesHalfFrobenius}
 
 /-- A valid index whose underlying Dynkin diagram has unimodular Cartan matrix: the six branches
-`E₈(q)`, `F₄(q)`, `G₂(q)`, `²G₂(3^(2m+1))`, `²F₄(2^(2m+1))` and `²F₄(2)'`. These are the diagrams
-on which the Geck weights span the full character lattice
-(`TauCeti.DynkinType.span_range_geckWeight_eq_top_iff`), so this subtype is the domain of the
-lattice results that span buys. -/
+$`E_8(q)`, $`F_4(q)`, $`G_2(q)`, $`{}^2G_2(3^{2m+1})`, $`{}^2F_4(2^{2m+1})` and $`{}^2F_4(2)'`.
+These are the diagrams on which the Geck weights span the full character lattice
+({name (scope := "TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.WeightSpan")}`TauCeti.DynkinType.span_range_geckWeight_eq_top_iff`),
+so this subtype is the domain of the lattice results that span buys. -/
 abbrev UnimodularLieIndex : Type _ := {d : ValidLieTypeIndex // d.val.HasUnimodularDiagram}
 
 namespace ValidLieTypeIndex
@@ -596,8 +604,8 @@ theorem dynkinType_valid (d : ValidLieTypeIndex) : d.val.dynkinType.Valid := by
     simp_all
   omega
 
-/-- The rank of the underlying untwisted Dynkin diagram. This is derived from `dynkinType`, not
-tabulated independently. -/
+/-- The rank of the underlying untwisted Dynkin diagram. This is derived from {name}`dynkinType`,
+not tabulated independently. -/
 abbrev rank (d : ValidLieTypeIndex) : ℕ := d.dynkinType.rank
 
 /-- The total characteristic map, restricted along the valid-index coercion. -/
@@ -638,39 +646,41 @@ namespace UnimodularLieIndex
 
 variable (d : UnimodularLieIndex)
 
-/-- The index `E₈(q)`. -/
+/-- The index $`E_8(q)`. -/
 abbrev e8 (q : PrimePower) : UnimodularLieIndex :=
   ⟨⟨.E8 q, by simp⟩, by simp⟩
 
-/-- The index `F₄(q)`. -/
+/-- The index $`F_4(q)`. -/
 abbrev f4 (q : PrimePower) : UnimodularLieIndex :=
   ⟨⟨.F4 q, by simp⟩, by simp⟩
 
-/-- The index `G₂(q)`, for `q` at least three: `G₂(2)` is excluded from the classification list,
-its recipe producing a group already named `²A₂(3)`. -/
+/-- The index $`G_2(q)`, for {lean}`q` at least three: $`G_2(2)` is excluded from the classification
+list, its recipe producing a group already named $`{}^2A_2(3)`. -/
 abbrev g2 (q : PrimePower) (hq : 3 ≤ q.card) : UnimodularLieIndex :=
   ⟨⟨.G2 q, by
     simp only [LieTypeIndex.valid_iff, LieTypeIndex.inStandardRange_iff,
       LieTypeIndex.isDuplicateRepresentative_iff]
     exact ⟨hq, not_false⟩⟩, by simp⟩
 
-/-- The Ree index `²G₂(3^(2m+1))`, for `m` at least one: `²G₂(3)` is excluded from the
-classification list, its recipe producing a group already named `A₁(8)`. -/
+/-- The Ree index $`{}^2G_2(3^{2m+1})`, for {lean}`m` at least one: $`{}^2G_2(3)` is excluded from
+the classification list, its recipe producing a group already named $`A_1(8)`. -/
 abbrev reeG2 (m : ℕ) (hm : 1 ≤ m) : UnimodularLieIndex :=
   ⟨⟨.reeG2 m, by
     simp only [LieTypeIndex.valid_iff, LieTypeIndex.inStandardRange_iff,
       LieTypeIndex.isDuplicateRepresentative_iff]
     exact ⟨hm, not_false⟩⟩, by simp⟩
 
-/-- The Ree index `²F₄(2^(2m+1))`, for `m` at least one: at `m = 0` the recipe returns the Tits
-group `²F₄(2)'`, which the classification list carries under the separate name `tits`. -/
+/-- The Ree index $`{}^2F_4(2^{2m+1})`, for {lean}`m` at least one: at $`m = 0` the recipe returns
+the Tits group $`{}^2F_4(2)'`, which the classification list carries under the separate name
+{forward}`tits`.
+-/
 abbrev reeF4 (m : ℕ) (hm : 1 ≤ m) : UnimodularLieIndex :=
   ⟨⟨.reeF4 m, by
     simp only [LieTypeIndex.valid_iff, LieTypeIndex.inStandardRange_iff,
       LieTypeIndex.isDuplicateRepresentative_iff]
     exact ⟨hm, not_false⟩⟩, by simp⟩
 
-/-- The Tits index `²F₄(2)'`. -/
+/-- The Tits index $`{}^2F_4(2)'`. -/
 abbrev tits : UnimodularLieIndex :=
   ⟨⟨.tits, by simp⟩, by simp⟩
 
@@ -741,8 +751,9 @@ example : (LieTypeIndex.B 3 q3).Valid := by
 
 @[expose] public section
 
-/-- The twenty-six sporadic group names. `Fi24Prime` denotes `Fi₂₄'`, and `B` and `M` denote
-the Baby Monster and Monster. -/
+/-- The twenty-six sporadic group names.
+{forward (full := TauCeti.SporadicName.Fi24Prime)}`Fi24Prime` denotes $`\mathrm{Fi}_{24}'`, and $`B`
+and {forward (full := TauCeti.SporadicName.M)}`M` denote the Baby Monster and Monster. -/
 inductive SporadicName where
   | M11 | M12 | M22 | M23 | M24
   | J1 | J2 | J3 | J4

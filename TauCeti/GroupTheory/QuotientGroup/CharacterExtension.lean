@@ -8,11 +8,13 @@ module
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 import TauCeti.GroupTheory.Coset.Fiber
 
+set_option doc.verso true
+
 /-!
 # Finiteness of character extensions through a quotient
 
-The ratio of two homomorphisms to a commutative group which agree on `H` and kill `N`
-factors through the quotient by the normal closure of `H ⊔ N`. Thus finiteness of the
+The ratio of two homomorphisms to a commutative group which agree on $`H` and kill $`N`
+factors through the quotient by the normal closure of $`H \sqcup N`. Thus finiteness of the
 homomorphisms out of that quotient bounds the number of extensions, without requiring the
 quotient itself to be finite.
 
@@ -25,8 +27,8 @@ public section
 
 namespace MonoidHom
 
-/-- A character on `H` has finitely many extensions trivial on `N` if there are finitely many
-characters on the quotient by the normal closure of `H ⊔ N`. -/
+/-- A character on {lean}`H` has finitely many extensions trivial on {lean}`N` if there are finitely
+many characters on the quotient by the normal closure of $`H \sqcup N`. -/
 theorem finite_setOf_domRestrict_eq_of_finite_quotient_hom {G A : Type*} [Group G] [CommGroup A]
     {H N : Subgroup G} [Finite ((G ⧸ Subgroup.normalClosure (↑(H ⊔ N) : Set G)) →* A)]
     (χ : H →* A) : {ψ : G →* A | ψ.domRestrict H = χ ∧ N ≤ ψ.ker}.Finite := by

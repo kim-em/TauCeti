@@ -12,32 +12,36 @@ public import Mathlib.GroupTheory.Subgroup.Simple
 import Mathlib.Data.Fintype.Powerset
 import Mathlib.Order.Preorder.Finite
 import TauCeti.Algebra.Group.Subgroup.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Surjecting onto products of simple quotients
 
-Let `f i : G →* H i` be surjections from a group `G` onto a finite family of groups, each of
-which is simple or trivial. The image of `G` in `∏ i, H i` need not be the whole product (two of
-the `f i` may have the same kernel), but it is the whole product over a suitable subfamily that
-already sees all of `G ⧸ ⨅ i, ker (f i)`. This file proves that statement. It is the group
-theory behind the description of the Galois group of a compositum of Galois extensions with
-simple Galois groups as a product of copies of those groups.
+Let $`f(i)` from $`G` to $`H(i)` be surjections from a group $`G` onto a finite family of groups,
+each of which is simple or trivial. The image of $`G` in $`\prod_i H(i)` need not be the whole
+product (two of the $`f(i)` may have the same kernel), but it is the whole product over a suitable
+subfamily that already sees all of $`G / \bigcap_i \ker(f(i))`. This file proves that statement. It
+is the group theory behind the description of the Galois group of a compositum of Galois extensions
+with simple Galois groups as a product of copies of those groups.
 
-The key step is the two-factor case: for surjections `f : G →* A` and `g : G →* B` with `B`
-simple, the pair `(f, g) : G →* A × B` is surjective exactly when `ker f` is not contained in
-`ker g`. The image of `ker f` under `g` is then a nontrivial normal subgroup of `B`, hence all of
-`B`. This is the simple-group case of Goursat's lemma.
+The key step is the two-factor case: for surjections $`f` from $`G` to $`A` and $`g` from $`G` to
+$`B` with $`B` simple, the pair $`(f, g)` from $`G` to $`A \times B` is surjective exactly when
+$`\ker f` is not contained in $`\ker g`. The image of $`\ker f` under $`g` is then a nontrivial
+normal subgroup of $`B`, hence all of $`B`. This is the simple-group case of Goursat's lemma.
 
 ## Main results
 
-* `MonoidHom.surjective_prod_iff_not_ker_le`: for surjections `f : G →* A` and `g : G →* B` with
-  `B` simple, `f.prod g` is surjective if and only if `ker f` is not contained in `ker g`.
-* `MonoidHom.surjective_pi_insert_of_not_iInf_ker_le`: a simple factor whose kernel does not
-  contain the kernel intersection of a subfamily can be added to that subfamily, keeping `G`
+* {forward}`MonoidHom.surjective_prod_iff_not_ker_le`: for surjections $`f` from $`G` to $`A` and
+  $`g` from $`G` to $`B` with $`B` simple, {name}`MonoidHom.prod` of $`f` and $`g` is surjective if
+  and only if $`\ker f` is not contained in $`\ker g`.
+* {forward}`MonoidHom.surjective_pi_insert_of_not_iInf_ker_le`: a simple factor whose kernel does
+  not contain the kernel intersection of a subfamily can be added to that subfamily, keeping $`G`
   surjecting onto the product.
-* `MonoidHom.exists_set_iInf_ker_eq_and_surjective_pi`: surjections onto a finite family of
+* {forward}`MonoidHom.exists_set_iInf_ker_eq_and_surjective_pi`: surjections onto a finite family of
   simple or trivial groups admit a subfamily of nontrivial targets with the same kernel
-  intersection, onto whose product `G` surjects.
+  intersection, onto whose product $`G` surjects.
 -/
 
 public section
@@ -46,9 +50,9 @@ namespace MonoidHom
 
 variable {G A B : Type*} [Group G] [Group A] [Group B]
 
-/-- **Surjecting onto a product with a simple factor.** For surjections `f : G →* A` and
-`g : G →* B` with `B` simple, the pair `(f, g) : G →* A × B` is surjective if and only if
-`ker f` is not contained in `ker g`. -/
+/-- *Surjecting onto a product with a simple factor.* For surjections {lean}`f : G →* A` and
+{lean}`g : G →* B` with {lean}`B` simple, the pair {lean}`(f, g) : G →* A × B` is surjective if and
+only if {lean}`ker f` is not contained in {lean}`ker g`. -/
 theorem surjective_prod_iff_not_ker_le [IsSimpleGroup B] {f : G →* A} {g : G →* B}
     (hf : Function.Surjective f) (hg : Function.Surjective g) :
     Function.Surjective (f.prod g) ↔ ¬f.ker ≤ g.ker := by
@@ -68,10 +72,10 @@ theorem surjective_prod_iff_not_ker_le [IsSimpleGroup B] {f : G →* A} {g : G �
 
 variable {ι : Type*} {H : ι → Type*} [∀ i, Group (H i)]
 
-/-- **Adding a simple factor.** Let `G` surject onto `∏ j ∈ J, H j` via the `f j`, and let
-`f i : G →* H i` be a surjection onto a simple group. If `ker (f i)` does not contain the
-intersection of the kernels of the `f j`, `j ∈ J`, then `G` also surjects onto
-`∏ j ∈ insert i J, H j`. -/
+/-- *Adding a simple factor.* Let {lean}`G` surject onto $`\prod_{j \in J} H(j)` via the $`f(j)`,
+and let {lean}`f i : G →* H i` be a surjection onto a simple group. If {lean}`ker (f i)` does not
+contain the intersection of the kernels of the $`f(j)`, $`j \in J`, then {lean}`G` also surjects
+onto $`\prod_{j \in \operatorname{insert}(i, J)} H(j)`. -/
 theorem surjective_pi_insert_of_not_iInf_ker_le {f : ∀ i, G →* H i} {J : Set ι} {i : ι}
     [IsSimpleGroup (H i)] (hi : Function.Surjective (f i))
     (hJ : Function.Surjective (MonoidHom.pi fun j : J ↦ f j))
@@ -87,10 +91,10 @@ theorem surjective_pi_insert_of_not_iInf_ker_le {f : ∀ i, G →* H i} {J : Set
   · exact hx.2
   · exact hx.1 ⟨j, hj⟩
 
-/-- **Surjecting onto a product of simple quotients.** Let `f i : G →* H i` be surjections onto a
-finite family of groups, each simple or trivial. Then there is a set `J` of indices with every
-`H j`, `j ∈ J`, nontrivial, such that the kernels of the `f j` with `j ∈ J` have the same
-intersection as all the kernels, and `G` surjects onto `∏ j ∈ J, H j`. -/
+/-- *Surjecting onto a product of simple quotients.* Let $`f(i)` from $`G` to $`H(i)` be surjections
+onto a finite family of groups, each simple or trivial. Then there is a set $`J` of indices with
+every $`H(j)`, $`j \in J`, nontrivial, such that the kernels of the $`f(j)` with $`j \in J` have the
+same intersection as all the kernels, and {lean}`G` surjects onto $`\prod_{j \in J} H(j)`. -/
 theorem exists_set_iInf_ker_eq_and_surjective_pi [Finite ι] (f : ∀ i, G →* H i)
     (hf : ∀ i, Function.Surjective (f i)) (hH : ∀ i, Subsingleton (H i) ∨ IsSimpleGroup (H i)) :
     ∃ J : Set ι, (∀ j ∈ J, Nontrivial (H j)) ∧ (⨅ j ∈ J, (f j).ker) = ⨅ i, (f i).ker ∧

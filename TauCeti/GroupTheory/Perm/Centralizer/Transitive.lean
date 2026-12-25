@@ -11,70 +11,77 @@ public import TauCeti.GroupTheory.Perm.Centralizer.Orbit
 import TauCeti.GroupTheory.GroupAction.Centralizer
 import TauCeti.GroupTheory.GroupAction.Transitive
 import TauCeti.GroupTheory.Perm.Subgroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The centralizer of a transitive group action
 
-Let a group `G` act transitively on `Ω`, let `C` be the centralizer in `Equiv.Perm Ω` of the image
-`Set.range (MulAction.toPermHom G Ω)` of `G`, and let `a` be a point with stabilizer `G_a`. Then
-`C` is isomorphic to the quotient `N_G(G_a) / G_a` of the normalizer of the stabilizer, the class
-of `n` acting by `g • a ↦ (g * n⁻¹) • a`. So `C` is trivial exactly when `G_a` is its own
-normalizer, and when `G_a` is finite the orbit of `a` under `C` is the set of fixed points of
-`G_a`.
+Let a group $`G` act transitively on $`\Omega`, let $`C` be the centralizer in
+{forward_lean}`Equiv.Perm Ω` of the image
+{forward_lean}`Set.range (MulAction.toPermHom G Ω)` of $`G`, and let
+$`a` be a point with stabilizer $`G_a`. Then $`C` is isomorphic to the quotient $`N_G(G_a) / G_a` of
+the normalizer of the stabilizer, the class of $`n` acting by
+$`g \cdot a \mapsto (g \cdot n^{-1}) \cdot a`. So $`C` is trivial exactly when $`G_a` is its own
+normalizer, and when $`G_a` is finite the orbit of $`a` under $`C` is the set of fixed points of
+$`G_a`.
 
-If a second group `N` acts transitively on `Ω` and its action commutes with that of `G`, then
-`C` is the image of `N`.
+If a second group $`N` acts transitively on $`\Omega` and its action commutes with that of $`G`,
+then $`C` is the image of $`N`.
 
-When `G` is regular, that is, transitive and free, `C` is regular and isomorphic to `G`, and the
-centralizer of `C` is the image of `G`. A group `N` with a transitive faithful action commuting
-with that of `G` is therefore isomorphic to `G`. For `G` acting on itself by left multiplication,
-`C` is the group of right multiplications.
+When $`G` is regular, that is, transitive and free, $`C` is regular and isomorphic to $`G`, and the
+centralizer of $`C` is the image of $`G`. A group $`N` with a transitive faithful action commuting
+with that of $`G` is therefore isomorphic to $`G`. For $`G` acting on itself by left multiplication,
+$`C` is the group of right multiplications.
 
-A subgroup `H` of `Equiv.Perm Ω` is the image of its own action
-(`Subgroup.range_coe_mulActionToPermHom`), so for `G = H` these are statements about the
+A subgroup $`H` of {forward_lean}`Equiv.Perm Ω` is the image of its own action
+({name}`Subgroup.range_coe_mulActionToPermHom`), so for $`G = H` these are statements about the
 centralizer of a transitive permutation group.
 
 ## Main definitions
 
-* `TauCeti.MulAction.normalizerQuotientStabilizerMulEquivCentralizer`: the isomorphism from
-  `N_G(G_a) / G_a` onto the centralizer of the image of a transitive action of `G`.
-* `TauCeti.MulAction.regularMulEquivCentralizer`: the isomorphism from `G` onto the centralizer of
-  the image of a regular action of `G`, in the coordinates given by the base point `a`.
-* `TauCeti.MulAction.regularMulEquivOfSMulCommClass`: the isomorphism from `G` acting regularly
-  onto a group acting transitively and faithfully on the same set, when the two actions commute,
-  given by the base point `a`.
+* {forward}`TauCeti.MulAction.normalizerQuotientStabilizerMulEquivCentralizer`: the isomorphism from
+  $`N_G(G_a) / G_a` onto the centralizer of the image of a transitive action of $`G`.
+* {forward}`TauCeti.MulAction.regularMulEquivCentralizer`: the isomorphism from $`G` onto the
+  centralizer of the image of a regular action of $`G`, in the coordinates given by the base point
+  $`a`.
+* {forward}`TauCeti.MulAction.regularMulEquivOfSMulCommClass`: the isomorphism from $`G` acting
+  regularly onto a group acting transitively and faithfully on the same set, when the two actions
+  commute, given by the base point $`a`.
 
 ## Main results
 
-* `TauCeti.MulAction.normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_smul`,
-  `TauCeti.MulAction.normalizerQuotientStabilizerMulEquivCentralizer_mk_smul`: the class of `n`
-  sends `g • a` to `(g * n⁻¹) • a`, and `a` to `n⁻¹ • a`.
-* `TauCeti.MulAction.orbit_centralizer_range_toPermHom_eq_fixedPoints_stabilizer`: for a finite
-  stabilizer of `a`, the orbit of `a` under the centralizer is the set of fixed points of the
-  stabilizer.
-* `TauCeti.MulAction.centralizer_range_toPermHom_eq_bot_iff_normalizer_stabilizer_eq_self`: the
-  centralizer is trivial exactly when a point stabilizer is its own normalizer.
-* `TauCeti.MulAction.regularMulEquivCentralizer_apply_smul_smul`,
-  `TauCeti.MulAction.regularMulEquivCentralizer_apply_smul`: for a regular action, the element `h`
-  goes to the permutation sending `k • a` to `(k * h⁻¹) • a`, and `a` to `h⁻¹ • a`.
-* `TauCeti.MulAction.centralizer_range_toPermHom_eq_range_of_smulCommClass`: if two transitive
-  actions commute, the centralizer of the image of one is the image of the other.
-* `TauCeti.MulAction.centralizer_centralizer_range_toPermHom`: the image of a regular action is the
-  centralizer of its centralizer.
-* `TauCeti.MulAction.regularMulEquivOfSMulCommClass_apply_smul`,
-  `TauCeti.MulAction.regularMulEquivOfSMulCommClass_symm_apply_smul`: that isomorphism sends `g`
-  to the element moving `a` to `g⁻¹ • a`, and its inverse sends `n` to the element moving `a` to
-  `n⁻¹ • a`.
-* `TauCeti.MulAction.centralizer_range_toPermHom_self`,
-  `TauCeti.MulAction.mem_centralizer_range_toPermHom_self_iff`: the centralizer of the left
+* {forward}`TauCeti.MulAction.normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_smul`,
+  {forward}`TauCeti.MulAction.normalizerQuotientStabilizerMulEquivCentralizer_mk_smul`: the class of
+  $`n` sends $`g \cdot a` to $`(g \cdot n^{-1}) \cdot a`, and $`a` to $`n^{-1} \cdot a`.
+* {forward}`TauCeti.MulAction.orbit_centralizer_range_toPermHom_eq_fixedPoints_stabilizer`: for a
+  finite stabilizer of $`a`, the orbit of $`a` under the centralizer is the set of fixed points of
+  the stabilizer.
+* {forward}`TauCeti.MulAction.centralizer_range_toPermHom_eq_bot_iff_normalizer_stabilizer_eq_self`:
+  the centralizer is trivial exactly when a point stabilizer is its own normalizer.
+* {forward}`TauCeti.MulAction.regularMulEquivCentralizer_apply_smul_smul`,
+  {forward}`TauCeti.MulAction.regularMulEquivCentralizer_apply_smul`: for a regular action, the
+  element $`h` goes to the permutation sending $`k \cdot a` to $`(k \cdot h^{-1}) \cdot a`, and $`a`
+  to $`h^{-1} \cdot a`.
+* {forward}`TauCeti.MulAction.centralizer_range_toPermHom_eq_range_of_smulCommClass`: if two
+  transitive actions commute, the centralizer of the image of one is the image of the other.
+* {forward}`TauCeti.MulAction.centralizer_centralizer_range_toPermHom`: the image of a regular
+  action is the centralizer of its centralizer.
+* {forward}`TauCeti.MulAction.regularMulEquivOfSMulCommClass_apply_smul`,
+  {forward}`TauCeti.MulAction.regularMulEquivOfSMulCommClass_symm_apply_smul`: that isomorphism
+  sends $`g` to the element moving $`a` to $`g^{-1} \cdot a`, and its inverse sends $`n` to the
+  element moving $`a` to $`n^{-1} \cdot a`.
+* {forward}`TauCeti.MulAction.centralizer_range_toPermHom_self`,
+  {forward}`TauCeti.MulAction.mem_centralizer_range_toPermHom_self_iff`: the centralizer of the left
   multiplications of a group is the group of right multiplications.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, §4.2, Lemma 4.2A and Theorem 4.2A, pp. 108-109.
-* J. S. Milne, *Group Theory*, Chapter 1 (transitive `G`-sets, coset spaces, and
-  `G`-automorphisms), for the automorphisms of a coset space as a normalizer quotient.
+* J. S. Milne, _Group Theory_, Chapter 1 (transitive $`G`-sets, coset spaces, and
+  $`G`-automorphisms), for the automorphisms of a coset space as a normalizer quotient.
 -/
 
 public section
@@ -89,10 +96,11 @@ section Pretransitive
 
 variable [IsPretransitive G Ω]
 
-/-- For a transitive action of `G` and a point `a`, the isomorphism from the quotient
-`N_G(G_a) / G_a` of the normalizer of the stabilizer of `a` onto the centralizer of the image of
-`G` in the permutations. The class of `n` goes to the permutation `g • a ↦ (g * n⁻¹) • a`; see
-`normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_smul`. -/
+/-- For a transitive action of {lean}`G` and a point {lean}`a`, the isomorphism from the quotient
+$`N_G(G_a) / G_a` of the normalizer of the stabilizer of {lean}`a` onto the centralizer of the image
+of {lean}`G` in the permutations. The class of $`n` goes to the permutation
+$`g \cdot a \mapsto (g \cdot n^{-1}) \cdot a`; see
+{forward}`normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_smul`. -/
 noncomputable def normalizerQuotientStabilizerMulEquivCentralizer (a : Ω) :
     (stabilizer G a).normalizerQuotient ≃* Subgroup.centralizer (Set.range (toPermHom G Ω)) :=
   (MulEquiv.inv' _).trans <|
@@ -101,9 +109,9 @@ noncomputable def normalizerQuotientStabilizerMulEquivCentralizer (a : Ω) :
         Subgroup.centralizer (Set.range ρ))
         (permutationRepresentation_quotientStabilizerEquiv G a)))
 
-/-- The centralizer of the coset representation, read on `Ω` through
-`TauCeti.quotientStabilizerEquiv`: the permutation attached to the class of a normalizer element
-`n` sends the translate `g • a` to `(g * n) • a`. -/
+/-- The centralizer of the coset representation, read on {lean}`Ω` through
+{name}`TauCeti.quotientStabilizerEquiv`: the permutation attached to the class of a normalizer
+element {lean}`n` sends the translate $`g \cdot a` to $`(g \cdot n) \cdot a`. -/
 private theorem coe_centralizerPermutationRepresentationQuotientMulEquiv_symm_smul (a : Ω)
     (n : Subgroup.normalizer (stabilizer G a : Set G)) (g : G) :
     ((quotientStabilizerEquiv G a).centralizerPermutationRepresentationQuotientMulEquiv.symm
@@ -112,8 +120,8 @@ private theorem coe_centralizerPermutationRepresentationQuotientMulEquiv_symm_sm
   simp only [← quotientStabilizerEquiv_mk G a,
     Equiv.coe_centralizerPermutationRepresentationQuotientMulEquiv_symm_apply]
 
-/-- The class of a normalizer element `n` acts as the permutation that the centralizer of the
-coset representation attaches to the class of `n⁻¹`. -/
+/-- The class of a normalizer element {lean}`n` acts as the permutation that the centralizer of the
+coset representation attaches to the class of $`n^{-1}`. -/
 private theorem normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_eq (a : Ω)
     (n : Subgroup.normalizer (stabilizer G a : Set G)) (x : Ω) :
     normalizerQuotientStabilizerMulEquivCentralizer G a
@@ -127,8 +135,8 @@ private theorem normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_eq (a : 
   -- acts on `Ω` by applying that permutation.
   rfl
 
-/-- The class of a normalizer element `n` acts on the translate `g • a` by right multiplication
-of `g` by `n⁻¹`. -/
+/-- The class of a normalizer element {lean}`n` acts on the translate $`g \cdot a` by right
+multiplication of {lean}`g` by $`n^{-1}`. -/
 @[simp]
 theorem normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_smul (a : Ω)
     (n : Subgroup.normalizer (stabilizer G a : Set G)) (g : G) :
@@ -137,8 +145,8 @@ theorem normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_smul (a : Ω)
   rw [normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_eq,
     coe_centralizerPermutationRepresentationQuotientMulEquiv_symm_smul, Subgroup.coe_inv]
 
-/-- The class of a normalizer element `n` sends the base point `a` to `n⁻¹ • a`. Since the
-centralizer acts freely, this value determines the permutation. -/
+/-- The class of a normalizer element {lean}`n` sends the base point {lean}`a` to $`n^{-1} \cdot a`.
+Since the centralizer acts freely, this value determines the permutation. -/
 @[simp]
 theorem normalizerQuotientStabilizerMulEquivCentralizer_mk_smul (a : Ω)
     (n : Subgroup.normalizer (stabilizer G a : Set G)) :
@@ -184,8 +192,9 @@ section Commuting
 
 variable (N : Type*) [Group N] [MulAction N Ω] [SMulCommClass G N Ω]
 
-/-- If the actions of two groups `G` and `N` on `Ω` commute and both are transitive, then the
-centralizer of the image of `G` in the permutations is the image of `N`. -/
+/-- If the actions of two groups {lean}`G` and {lean}`N` on {lean}`Ω` commute and both are
+transitive, then the centralizer of the image of {lean}`G` in the permutations is the image of
+{lean}`N`. -/
 theorem centralizer_range_toPermHom_eq_range_of_smulCommClass [IsPretransitive G Ω]
     [IsPretransitive N Ω] :
     Subgroup.centralizer (Set.range (toPermHom G Ω)) = (toPermHom N Ω).range := by
@@ -201,12 +210,13 @@ section Regular
 
 variable [IsPretransitive G Ω] [IsCancelSMul G Ω]
 
-/-- For a regular action of `G` and a base point `a`, the isomorphism from `G` onto the centralizer
-of the image of `G` in the permutations, in the coordinates `k ↦ k • a` that the base point gives
-on `Ω`: the element `h` goes to the permutation `k • a ↦ (k * h⁻¹) • a`; see
-`regularMulEquivCentralizer_apply_smul_smul`. The isomorphism depends on the base point: at the
-base point `m • a` it sends `h` to the image of `m⁻¹ * h * m` under the isomorphism at `a`, which
-is a different permutation when `m` and `h` do not commute. -/
+/-- For a regular action of {lean}`G` and a base point {lean}`a`, the isomorphism from {lean}`G`
+onto the centralizer of the image of {lean}`G` in the permutations, in the coordinates
+$`k \mapsto k \cdot a` that the base point gives on {lean}`Ω`: the element $`h` goes to the
+permutation $`k \cdot a \mapsto (k \cdot h^{-1}) \cdot a`; see
+{forward}`regularMulEquivCentralizer_apply_smul_smul`. The isomorphism depends on the base point: at
+the base point $`m \cdot a` it sends $`h` to the image of $`m^{-1} \cdot h \cdot m` under the
+isomorphism at {lean}`a`, which is a different permutation when $`m` and $`h` do not commute. -/
 noncomputable def regularMulEquivCentralizer (a : Ω) :
     G ≃* Subgroup.centralizer (Set.range (toPermHom G Ω)) :=
   QuotientGroup.quotientBot.symm.trans <|
@@ -214,9 +224,9 @@ noncomputable def regularMulEquivCentralizer (a : Ω) :
       (Subgroup.normalizerQuotientCongr (IsCancelSMul.stabilizer_eq_bot (G := G) a)).symm.trans <|
         normalizerQuotientStabilizerMulEquivCentralizer G a
 
-/-- The isomorphism of a regular action with the centralizer sends an element `n`, taken in the
-normalizer of the stabilizer of `a`, to the image of the class of `n` under
-`normalizerQuotientStabilizerMulEquivCentralizer`. -/
+/-- The isomorphism of a regular action with the centralizer sends an element {lean}`n`, taken in
+the normalizer of the stabilizer of {lean}`a`, to the image of the class of {lean}`n` under
+{name}`normalizerQuotientStabilizerMulEquivCentralizer`. -/
 private theorem regularMulEquivCentralizer_coe (a : Ω)
     (n : Subgroup.normalizer (stabilizer G a : Set G)) :
     regularMulEquivCentralizer G a n = normalizerQuotientStabilizerMulEquivCentralizer G a
@@ -226,8 +236,9 @@ private theorem regularMulEquivCentralizer_coe (a : Ω)
   -- `normalizerQuotientCongr` sends the class of an element to the class of the same element.
   rfl
 
-/-- For a regular action, the image of `h` in the centralizer sends `k • a` to `(k * h⁻¹) • a`:
-in the coordinates given by the base point, it is right multiplication by `h⁻¹`. -/
+/-- For a regular action, the image of {lean}`h` in the centralizer sends $`k \cdot a` to
+$`(k \cdot h^{-1}) \cdot a`: in the coordinates given by the base point, it is right multiplication
+by $`h^{-1}`. -/
 @[simp]
 theorem regularMulEquivCentralizer_apply_smul_smul (a : Ω) (h k : G) :
     regularMulEquivCentralizer G a h • k • a = (k * h⁻¹) • a := by
@@ -237,8 +248,8 @@ theorem regularMulEquivCentralizer_apply_smul_smul (a : Ω) (h k : G) :
   lift h to Subgroup.normalizer (stabilizer G a : Set G) using hh
   rw [regularMulEquivCentralizer_coe, normalizerQuotientStabilizerMulEquivCentralizer_mk_smul_smul]
 
-/-- For a regular action, the image of `h` in the centralizer sends the base point `a` to
-`h⁻¹ • a`. Since the centralizer acts freely, this value determines the permutation. -/
+/-- For a regular action, the image of {lean}`h` in the centralizer sends the base point {lean}`a`
+to $`h^{-1} \cdot a`. Since the centralizer acts freely, this value determines the permutation. -/
 @[simp]
 theorem regularMulEquivCentralizer_apply_smul (a : Ω) (h : G) :
     regularMulEquivCentralizer G a h • a = h⁻¹ • a := by
@@ -258,20 +269,20 @@ section Commuting
 variable (N : Type*) [Group N] [MulAction N Ω] [SMulCommClass G N Ω] [IsPretransitive N Ω]
   [FaithfulSMul N Ω]
 
-/-- Let `G` act regularly on `Ω`, and let `N` act transitively and faithfully on `Ω` (hence
-regularly) so that the two actions commute. For a base point `a`, this is the isomorphism from `G`
-onto `N` sending `g` to the element `n` with `n • a = g⁻¹ • a`; see
-`regularMulEquivOfSMulCommClass_apply_smul`. It is `regularMulEquivCentralizer G a` followed by
-the identification of the centralizer of the image of `G` with `N`; see
-`toPerm_regularMulEquivOfSMulCommClass`. -/
+/-- Let {lean}`G` act regularly on {lean}`Ω`, and let {lean}`N` act transitively and faithfully on
+{lean}`Ω` (hence regularly) so that the two actions commute. For a base point {lean}`a`, this is the
+isomorphism from {lean}`G` onto {lean}`N` sending $`g` to the element $`n` with
+$`n \cdot a = g^{-1} \cdot a`; see {forward}`regularMulEquivOfSMulCommClass_apply_smul`. It is
+{lean}`regularMulEquivCentralizer G a` followed by the identification of the centralizer of the
+image of {lean}`G` with {lean}`N`; see {forward}`toPerm_regularMulEquivOfSMulCommClass`. -/
 noncomputable def regularMulEquivOfSMulCommClass (a : Ω) : G ≃* N :=
   (regularMulEquivCentralizer G a).trans <|
     (MulEquiv.subgroupCongr (centralizer_range_toPermHom_eq_range_of_smulCommClass G N)).trans
       (MonoidHom.ofInjective (f := toPermHom N Ω) toPerm_injective).symm
 
-/-- For a regular action of `G` commuting with a transitive faithful action of `N`, the image of
-`g` under `regularMulEquivOfSMulCommClass` acts as the permutation that
-`regularMulEquivCentralizer` attaches to `g`. -/
+/-- For a regular action of {lean}`G` commuting with a transitive faithful action of {lean}`N`, the
+image of {lean}`g` under {name}`regularMulEquivOfSMulCommClass` acts as the permutation that
+{name}`regularMulEquivCentralizer` attaches to {lean}`g`. -/
 theorem toPerm_regularMulEquivOfSMulCommClass (a : Ω) (g : G) :
     toPerm (regularMulEquivOfSMulCommClass G N a g) =
       (regularMulEquivCentralizer G a g : Equiv.Perm Ω) :=
@@ -280,18 +291,19 @@ theorem toPerm_regularMulEquivOfSMulCommClass (a : Ω) (g : G) :
   -- does not change the underlying permutation.
   MonoidHom.apply_ofInjective_symm (f := toPermHom N Ω) toPerm_injective _
 
-/-- For a regular action of `G` commuting with a transitive faithful action of `N`, the
-isomorphism `regularMulEquivOfSMulCommClass` sends `g` to an element that moves the base point `a`
-to `g⁻¹ • a`. Since `N` acts freely, this value determines the element. -/
+/-- For a regular action of {lean}`G` commuting with a transitive faithful action of {lean}`N`, the
+isomorphism {name}`regularMulEquivOfSMulCommClass` sends {lean}`g` to an element that moves the base
+point {lean}`a` to $`g^{-1} \cdot a`. Since {lean}`N` acts freely, this value determines the
+element. -/
 @[simp]
 theorem regularMulEquivOfSMulCommClass_apply_smul (a : Ω) (g : G) :
     regularMulEquivOfSMulCommClass G N a g • a = g⁻¹ • a := by
   rw [← toPerm_apply, toPerm_regularMulEquivOfSMulCommClass, ← Equiv.Perm.smul_def,
     ← Subgroup.smul_def, regularMulEquivCentralizer_apply_smul]
 
-/-- For a regular action of `G` commuting with a transitive faithful action of `N`, the inverse
-of `regularMulEquivOfSMulCommClass` sends `n` to the element that moves the base point `a` to
-`n⁻¹ • a`. -/
+/-- For a regular action of {lean}`G` commuting with a transitive faithful action of {lean}`N`, the
+inverse of {name}`regularMulEquivOfSMulCommClass` sends {lean}`n` to the element that moves the base
+point {lean}`a` to $`n^{-1} \cdot a`. -/
 @[simp]
 theorem regularMulEquivOfSMulCommClass_symm_apply_smul (a : Ω) (n : N) :
     (regularMulEquivOfSMulCommClass G N a).symm n • a = n⁻¹ • a := by
@@ -304,15 +316,15 @@ end Commuting
 end Regular
 
 /-- For a group acting on itself by left multiplication, the isomorphism with the centralizer
-based at `1` sends `h` to right multiplication by `h⁻¹`. -/
+based at $`1` sends {lean}`h` to right multiplication by $`h^{-1}`. -/
 private theorem coe_regularMulEquivCentralizer_one (h : G) :
     (regularMulEquivCentralizer G (1 : G) h : Equiv.Perm G) = Equiv.mulRight h⁻¹ :=
   Equiv.ext fun k ↦ by
     simpa [Subgroup.smul_def] using regularMulEquivCentralizer_apply_smul_smul G (1 : G) h k
 
-/-- The centralizer of the left multiplications of a group, the image of the action of `G` on
+/-- The centralizer of the left multiplications of a group, the image of the action of {lean}`G` on
 itself, is the subgroup of right multiplications, the image of the action of the opposite group
-`Gᵐᵒᵖ` on `G`. -/
+$`G^{mop}` on {lean}`G`. -/
 theorem centralizer_range_toPermHom_self :
     Subgroup.centralizer (Set.range (toPermHom G G)) = (toPermHom Gᵐᵒᵖ G).range := by
   have key (m : Gᵐᵒᵖ) : toPermHom Gᵐᵒᵖ G m =
@@ -330,7 +342,7 @@ theorem centralizer_range_toPermHom_self :
 
 variable {G} in
 /-- The permutations of a group commuting with every left multiplication are the right
-multiplications `x ↦ x * g⁻¹`. -/
+multiplications $`x \mapsto x \cdot g^{-1}`. -/
 @[simp high]
 theorem mem_centralizer_range_toPermHom_self_iff {c : Equiv.Perm G} :
     c ∈ Subgroup.centralizer (Set.range (toPermHom G G)) ↔ ∃ g : G, c = Equiv.mulRight g⁻¹ := by

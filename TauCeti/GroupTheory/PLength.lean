@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.PiCore
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper p-series and p-length at most one
 
-The first three terms of the upper p-series are `O_{p'}(G)`, `O_{p',p}(G)` and
-`O_{p',p,p'}(G)`. Each new term is the preimage of the appropriate core in the quotient by
-the previous term. We call the latter two terms `upperPCore` and `upperPPrimeCore`.
+The first three terms of the upper p-series are $`O_{p'}(G)`, $`O_{p',p}(G)` and $`O_{p',p,p'}(G)`.
+Each new term is the preimage of the appropriate core in the quotient by the previous term. We call
+the latter two terms {forward (full := TauCeti.upperPCore)}`upperPCore` and
+{forward (full := TauCeti.upperPPrimeCore)}`upperPPrimeCore`.
 
-A finite group has p-length at most one if its quotient by `O_{p'}(G)` has a normal Sylow
-p-subgroup. This is equivalent to `O_{p',p,p'}(G) = G`, to the index of `O_{p',p}(G)` being
-prime to p, and to `O_{p',p}(G)` containing a Sylow p-subgroup of G. These criteria do not
+A finite group has p-length at most one if its quotient by $`O_{p'}(G)` has a normal Sylow
+p-subgroup. This is equivalent to $`O_{p',p,p'}(G) = G`, to the index of $`O_{p',p}(G)` being
+prime to p, and to $`O_{p',p}(G)` containing a Sylow p-subgroup of G. These criteria do not
 require solvability; in a solvable group they are the usual p-length condition.
 
 We prove that this condition passes to surjective images, is unchanged on factoring out a
-normal p'-subgroup, and gives the factorizations `O_{p',p}(G) = O_{p'}(G) ⊔ S` and
-`O_{p'}(G) ⊔ N_G(S) = G` for every Sylow p-subgroup S.
+normal p'-subgroup, and gives the factorizations $`O_{p',p}(G) = O_{p'}(G) \sqcup S` and
+$`O_{p'}(G) \sqcup N_G(S) = G` for every Sylow p-subgroup S.
 
 ## References
 
-* H. Bender and G. Glauberman, *Local Analysis for the Odd Order Theorem*, Chapter I, §1
+* H. Bender and G. Glauberman, _Local Analysis for the Odd Order Theorem_, Chapter I, §1
   (the upper p-series, the definition before Lemma 1.1, and Lemma 1.21), §6, Lemma 6.6,
   and §10, p. 75 (the criteria before Theorem 10.6).
-* G. Gonthier et al., *A Machine-Checked Proof of the Odd Order Theorem*, ITP 2013:
-  the Mathematical Components odd-order development, `BGsection1`, notably
-  `plength1_pseries2_quo` and the Lemma 1.21 results on quotients and normal p'-subgroups.
+* G. Gonthier et al., _A Machine-Checked Proof of the Odd Order Theorem_, ITP 2013:
+  the Mathematical Components odd-order development, the file BGsection1, notably
+  its lemma on the term $`O_{p',p}` of quotients of groups of p-length 1,
+  and the Lemma 1.21 results on quotients and normal p'-subgroups.
 -/
 
 public section
@@ -41,7 +46,7 @@ open Subgroup
 
 variable (p : ℕ) (G : Type*) [Group G]
 
-/-- The second term `O_{p',p}(G)` of the upper p-series. -/
+/-- The second term $`O_{p',p}(G)` of the upper p-series. -/
 def upperPCore : Subgroup G :=
   (piCore {p} (G ⧸ piCore {p}ᶜ G)).comap (QuotientGroup.mk' (piCore {p}ᶜ G))
 
@@ -49,7 +54,7 @@ instance upperPCore_characteristic : (upperPCore p G).Characteristic :=
   Characteristic.comap_quotient_mk (piCore_characteristic :
     (piCore {p} (G ⧸ piCore {p}ᶜ G)).Characteristic)
 
-/-- The third term `O_{p',p,p'}(G)` of the upper p-series. -/
+/-- The third term $`O_{p',p,p'}(G)` of the upper p-series. -/
 def upperPPrimeCore : Subgroup G :=
   (piCore {p}ᶜ (G ⧸ upperPCore p G)).comap (QuotientGroup.mk' (upperPCore p G))
 
@@ -110,7 +115,7 @@ theorem upperPPrimeCore_eq_top_iff_not_dvd_index [Finite G] (hp : p.Prime) :
   rw [upperPPrimeCore_eq_top_iff, isPiGroup_compl_singleton_iff hp, index_eq_card]
 
 variable (p G) in
-/-- A group has **p-length at most one** if its quotient by the p'-core has a normal
+/-- A group has *p-length at most one* if its quotient by the p'-core has a normal
 Sylow p-subgroup. For finite solvable groups this is the usual p-length condition. -/
 def HasPLengthAtMostOne : Prop :=
   ∃ P : Sylow p (G ⧸ piCore {p}ᶜ G), P.Normal
@@ -156,13 +161,13 @@ theorem hasPLengthAtMostOne_iff_upperPPrimeCore_eq_top :
   rw [hasPLengthAtMostOne_iff_not_dvd_index,
     upperPPrimeCore_eq_top_iff_not_dvd_index Fact.out]
 
-/-- Equivalently, the quotient by `O_{p',p}(G)` is a p'-group. -/
+/-- Equivalently, the quotient by $`O_{p',p}(G)` is a p'-group. -/
 theorem hasPLengthAtMostOne_iff_isPiGroup_quotient : HasPLengthAtMostOne p G ↔
     IsPiGroup {p}ᶜ (G ⧸ upperPCore p G) := by
   rw [hasPLengthAtMostOne_iff_upperPPrimeCore_eq_top, upperPPrimeCore_eq_top_iff]
 
-/-- **Bender–Glauberman, Lemma 6.6(a).** In a group of p-length at most one,
-`O_{p',p}(G)` is the join of `O_{p'}(G)` and any Sylow p-subgroup. -/
+/-- *Bender–Glauberman, Lemma 6.6(a).* In a group of p-length at most one,
+$`O_{p',p}(G)` is the join of $`O_{p'}(G)` and any Sylow p-subgroup. -/
 theorem HasPLengthAtMostOne.upperPCore_eq_sup (h : HasPLengthAtMostOne p G)
     (S : Sylow p G) : upperPCore p G = piCore {p}ᶜ G ⊔ S := by
   obtain ⟨P, hP⟩ := h
@@ -172,7 +177,7 @@ theorem HasPLengthAtMostOne.upperPCore_eq_sup (h : HasPLengthAtMostOne p G)
       (P.isPGroup.le_sylow_of_normal (S.mapSurjective (QuotientGroup.mk'_surjective _)))
   rw [upperPCore, ← hmap, comap_map_eq, QuotientGroup.ker_mk', sup_comm]
 
-/-- In a group of p-length at most one, every Sylow p-subgroup lies in `O_{p',p}(G)`. -/
+/-- In a group of p-length at most one, every Sylow p-subgroup lies in $`O_{p',p}(G)`. -/
 theorem HasPLengthAtMostOne.sylow_le_upperPCore (h : HasPLengthAtMostOne p G)
     (S : Sylow p G) : (S : Subgroup G) ≤ upperPCore p G := by
   rw [h.upperPCore_eq_sup S]
@@ -186,7 +191,7 @@ theorem hasPLengthAtMostOne_iff_exists_sylow_le : HasPLengthAtMostOne p G ↔
   exact hasPLengthAtMostOne_iff_not_dvd_index.mpr
     (fun hd => S.not_dvd_index (hd.trans (index_dvd_of_le hS)))
 
-/-- **Bender–Glauberman, Lemma 6.6(a).** In a group of p-length at most one, the p'-core
+/-- *Bender–Glauberman, Lemma 6.6(a).* In a group of p-length at most one, the p'-core
 and the normalizer of any Sylow p-subgroup generate the whole group. -/
 theorem HasPLengthAtMostOne.sup_normalizer_eq_top (h : HasPLengthAtMostOne p G)
     (S : Sylow p G) : piCore {p}ᶜ G ⊔ normalizer (S : Set G) = ⊤ := by
@@ -242,7 +247,7 @@ theorem HasPLengthAtMostOne.of_surjective_of_isPiGroup_ker {H : Type*} [Group H]
   rw [Sylow.coe_comapOfInjective]
   infer_instance
 
-/-- **Bender–Glauberman, Lemma 1.21(b).** Factoring out a normal p'-subgroup does not
+/-- *Bender–Glauberman, Lemma 1.21(b).* Factoring out a normal p'-subgroup does not
 change whether a finite group has p-length at most one. -/
 theorem _root_.Subgroup.hasPLengthAtMostOne_quotient_iff (N : Subgroup G) [N.Normal]
     (hN : IsPiGroup {p}ᶜ N) : HasPLengthAtMostOne p (G ⧸ N) ↔ HasPLengthAtMostOne p G := by

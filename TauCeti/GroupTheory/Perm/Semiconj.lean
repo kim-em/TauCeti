@@ -8,27 +8,31 @@ module
 public import Mathlib.Dynamics.PeriodicPts.Defs
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 import Mathlib.Data.ZMod.QuotientGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles of permutations intertwined by a map
 
-Let `f : α → β` intertwine a permutation `σ` of `α` with a permutation `τ` of `β`, that is
-`f (σ x) = τ (f x)` for every `x` (`Function.Semiconj f σ τ`). Then `f` carries the cycle of `x`
-onto the cycle of `f x`, going round it a whole number of times. This file records the resulting
-relations between the cycle data of `σ` and of `τ`:
+Let $`f : \alpha \to \beta` intertwine a permutation $`\sigma` of $`\alpha` with a permutation
+$`\tau` of $`\beta`, that is $`f(\sigma(x)) = \tau(f(x))` for every $`x`
+({forward_lean}`Function.Semiconj f σ τ`). Then $`f` carries the cycle of $`x` onto the cycle of
+$`f(x)`, going round it a whole number of times. This file records the resulting relations between
+the cycle data of $`\sigma` and of $`\tau`:
 
-* `Function.Semiconj.minimalPeriod_dvd`: the length of the cycle of `f x` divides the length of
-  the cycle of `x`.
-* `Function.Semiconj.ncard_sameCycle_and_eq_mul_minimalPeriod`: more precisely, the length of the
-  cycle of `x` is the length of the cycle of `f x` times the number of points of the cycle of `x`
-  that lie in the fibre of `f` through `x`.
-* `TauCeti.orbitCount_le_mul_orbitCount_of_semiconj`: if every fibre of `f` has at most `s`
-  points, then `σ` has at most `s` times as many cycles as `τ`.
+* {forward}`Function.Semiconj.minimalPeriod_dvd`: the length of the cycle of $`f(x)` divides the
+  length of the cycle of $`x`.
+* {forward}`Function.Semiconj.ncard_sameCycle_and_eq_mul_minimalPeriod`: more precisely, the length
+  of the cycle of $`x` is the length of the cycle of $`f(x)` times the number of points of the cycle
+  of $`x` that lie in the fibre of $`f` through $`x`.
+* {forward}`TauCeti.orbitCount_le_mul_orbitCount_of_semiconj`: if every fibre of $`f` has at most
+  $`s` points, then $`\sigma` has at most $`s` times as many cycles as $`\tau`.
 
-The typical instance is a permutation preserving a partition of `α` into blocks, with `f` the map
-sending a point to its block and `τ` the induced permutation of the blocks. The cycle of a block
-then has length the cycle length of any of its points divided by the number of points that cycle
-has in the block.
+The typical instance is a permutation preserving a partition of $`\alpha` into blocks, with $`f` the
+map sending a point to its block and $`\tau` the induced permutation of the blocks. The cycle of a
+block then has length the cycle length of any of its points divided by the number of points that
+cycle has in the block.
 -/
 
 public section
@@ -41,16 +45,18 @@ namespace Function.Semiconj
 
 variable {f : α → β} {fa : α → α} {fb : β → β}
 
-/-- If `f` intertwines `fa` with `fb`, the minimal period of `f x` under `fb` divides the
-minimal period of `x` under `fa`. When `x` is not periodic the right side is `0`. -/
+/-- If {lean}`f` intertwines {lean}`fa` with {lean}`fb`, the minimal period of {lean}`f x` under
+{lean}`fb` divides the minimal period of {lean}`x` under {lean}`fa`. When {lean}`x` is not periodic
+the right side is $`0`. -/
 theorem minimalPeriod_dvd (h : Semiconj f fa fb) (x : α) :
     minimalPeriod fb (f x) ∣ minimalPeriod fa x :=
   ((isPeriodicPt_minimalPeriod fa x).map h).minimalPeriod_dvd
 
 variable {σ : Perm α} {τ : Perm β}
 
-/-- If `f` intertwines the permutations `σ` and `τ`, the points of the cycle of `x` that `f`
-sends to `f x` form a single cycle of `σ ^ k`, where `k` is the length of the cycle of `f x`. -/
+/-- If {lean}`f` intertwines the permutations {lean}`σ` and {lean}`τ`, the points of the cycle of
+{lean}`x` that {lean}`f` sends to {lean}`f x` form a single cycle of $`\sigma^k`, where $`k` is the
+length of the cycle of {lean}`f x`. -/
 theorem setOf_sameCycle_and_eq (h : Semiconj f σ τ) (x : α) :
     {y | σ.SameCycle x y ∧ f y = f x} = {y | (σ ^ minimalPeriod τ (f x)).SameCycle x y} := by
   have hσ : ∀ i : ℤ, f ((σ ^ i) x) = (τ ^ i) (f x) := fun i ↦ by
@@ -75,10 +81,10 @@ theorem setOf_sameCycle_and_eq (h : Semiconj f σ τ) (x : α) :
     rw [hσ]
     exact (hk _).2 (dvd_mul_right _ _)
 
-/-- **The cycle of a point wraps round the cycle of its image.** If `f` intertwines the
-permutations `σ` and `τ` of finite types, the length of the cycle of `x` is the length of the
-cycle of `f x` times the number of points of the cycle of `x` lying in the fibre of `f`
-through `x`. -/
+/-- *The cycle of a point wraps round the cycle of its image.* If {lean}`f` intertwines the
+permutations {lean}`σ` and {lean}`τ` of finite types, the length of the cycle of {lean}`x` is the
+length of the cycle of {lean}`f x` times the number of points of the cycle of {lean}`x` lying in the
+fibre of {lean}`f` through {lean}`x`. -/
 theorem ncard_sameCycle_and_eq_mul_minimalPeriod [Finite α] (h : Semiconj f σ τ) (x : α) :
     {y | σ.SameCycle x y ∧ f y = f x}.ncard * minimalPeriod τ (f x) = minimalPeriod σ x := by
   classical
@@ -95,8 +101,9 @@ end Function.Semiconj
 
 namespace TauCeti
 
-/-- If `f` intertwines the permutations `σ` and `τ` of finite types and every fibre of `f` has at
-most `s` points, then `σ` has at most `s` times as many cycles as `τ`. -/
+/-- If {lean}`f` intertwines the permutations {lean}`σ` and {lean}`τ` of finite types and every
+fibre of {lean}`f` has at most {lean}`s` points, then {lean}`σ` has at most {lean}`s` times as many
+cycles as {lean}`τ`. -/
 theorem orbitCount_le_mul_orbitCount_of_semiconj [Finite α] [Finite β] {f : α → β}
     {σ : Perm α} {τ : Perm β} (h : Semiconj f σ τ) {s : ℕ}
     (hs : ∀ y, (f ⁻¹' {y}).ncard ≤ s) :

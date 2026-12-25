@@ -10,39 +10,43 @@ public import Mathlib.SetTheory.Cardinal.Finite
 public import TauCeti.Algebra.Group.End
 public import TauCeti.GroupTheory.GroupAction.Transitive
 public import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Counting transitive permutation representations
 
-A permutation representation `ρ : Γ →* Equiv.Perm α` of a group on a finite set splits along
-the orbit `s` of any point `a`. The orbit is invariant, `ρ` restricts to a transitive
-representation on `s` and to an arbitrary representation on the complement, and conversely
-every such pair glues back to a representation in which the orbit of `a` is `s`. Summing over
-the possible orbits, and noting that there are `n.choose k` subsets of `Fin (n + 1)` of size
-`k + 1` containing `0`, gives the classical recursion
+A permutation representation a monoid homomorphism $`\rho` from $`\Gamma` to {name}`Equiv.Perm`
+$`\alpha` of a group on a finite set splits along the orbit $`s` of any point $`a`. The orbit is
+invariant, $`\rho` restricts to a transitive representation on $`s` and to an arbitrary
+representation on the complement, and conversely every such pair glues back to a representation in
+which the orbit of $`a` is $`s`. Summing over the possible orbits, and noting that there are
+$`\binom{n}{k}` subsets of {forward_lean}`Fin (n + 1)` of size $`k + 1` containing $`0`, gives the
+classical recursion
 
-```text
+```
 #Hom(Γ, S_{n+1}) = ∑_{k=0}^{n} C(n, k) · #TransHom(Γ, S_{k+1}) · #Hom(Γ, S_{n-k})
 ```
 
-for the number of transitive representations. For a free group of rank `r`, where
-`#Hom(Γ, S_m) = (m!)^r`, this is the recursion behind Hall's count of the subgroups of finite
-index.
+for the number of transitive representations. For a free group of rank $`r`, where
+$`\#\operatorname{Hom}(\Gamma, S_m) = (m!)^r`, this is the recursion behind Hall's count of the
+subgroups of finite index.
 
 ## Main definitions
 
-* `TauCeti.orbitSplitEquiv`: representations in which the orbit of `a` is `s`, as pairs of a
-  transitive representation on `s` and a representation on its complement.
+* {forward}`TauCeti.orbitSplitEquiv`: representations in which the orbit of $`a` is $`s`, as pairs
+  of a transitive representation on $`s` and a representation on its complement.
 
 ## Main results
 
-* `TauCeti.natCard_monoidHom_perm_eq_sum`: the number of representations on a finite set, as a
-  sum over the possible orbits of a point.
-* `TauCeti.natCard_monoidHom_perm_fin_succ_eq_sum`: the recursion above.
+* {forward}`TauCeti.natCard_monoidHom_perm_eq_sum`: the number of representations on a finite set,
+  as a sum over the possible orbits of a point.
+* {forward}`TauCeti.natCard_monoidHom_perm_fin_succ_eq_sum`: the recursion above.
 
 ## References
 
-* M. Hall, Jr., *Subgroups of finite index in free groups*, Canad. J. Math. 1 (1949), 187–190.
+* M. Hall, Jr., _Subgroups of finite index in free groups_, Canad. J. Math. 1 (1949), 187–190.
 -/
 
 public section
@@ -53,9 +57,9 @@ namespace TauCeti
 
 variable {Γ α : Type*} [Group Γ] {a : α} {s : Set α} [DecidablePred (· ∈ s)]
 
-/-- **Splitting a permutation representation along an orbit.** A representation in which the
-orbit of `a` is `s` is the same thing as a transitive representation on `s` together with an
-arbitrary representation on the complement of `s`. -/
+/-- *Splitting a permutation representation along an orbit.* A representation in which the orbit of
+{lean}`a` is {lean}`s` is the same thing as a transitive representation on {lean}`s` together with
+an arbitrary representation on the complement of {lean}`s`. -/
 def orbitSplitEquiv (ha : a ∈ s) :
     {ρ : Γ →* Perm α // Set.range (fun g => ρ g a) = s} ≃
       {σ : Γ →* Perm s // IsPretransitive σ.range s} × (Γ →* Perm {x // x ∉ s}) where
@@ -123,9 +127,9 @@ theorem orbitSplitEquiv_symm_apply_coe (ha : a ∈ s)
 
 variable [Fintype α] [DecidableEq α]
 
-/-- **The orbit decomposition of the number of permutation representations.** A representation
-of `Γ` on a finite set is determined by the orbit `s` of a point `a`, a transitive representation
-on `s`, and a representation on the complement of `s`. -/
+/-- *The orbit decomposition of the number of permutation representations.* A representation of
+{lean}`Γ` on a finite set is determined by the orbit $`s` of a point {lean}`a`, a transitive
+representation on $`s`, and a representation on the complement of $`s`. -/
 theorem natCard_monoidHom_perm_eq_sum [Finite (Γ →* Perm α)] (a : α) :
     Nat.card (Γ →* Perm α) = ∑ s ∈ (univ : Finset (Finset α)).filter (a ∈ ·),
       Nat.card {σ : Γ →* Perm (Fin s.card) // IsPretransitive σ.range (Fin s.card)} *
@@ -152,10 +156,10 @@ theorem natCard_monoidHom_perm_eq_sum [Finite (Γ →* Perm α)] (a : α) :
       (Fintype.equivFinOfCardEq (α := {x // x ∉ (s.val : Set α)})
         (n := Fintype.card α - s.val.card) (by simp [Fintype.card_subtype_compl])).permCongrHom)]
 
-/-- **The orbit recursion for permutation representations.** Splitting a representation of `Γ`
-on `Fin (n + 1)` along the orbit of `0`: the orbit has some size `k + 1`, there are
-`n.choose k` choices for it, the representation is transitive on it and arbitrary on the
-remaining `n - k` points. -/
+/-- *The orbit recursion for permutation representations.* Splitting a representation of {lean}`Γ`
+on {lean}`Fin (n + 1)` along the orbit of $`0`: the orbit has some size $`k + 1`, there are
+$`\binom{n}{k}` choices for it, the representation is transitive on it and arbitrary on the
+remaining $`n - k` points. -/
 theorem natCard_monoidHom_perm_fin_succ_eq_sum (n : ℕ) [Finite (Γ →* Perm (Fin (n + 1)))] :
     Nat.card (Γ →* Perm (Fin (n + 1))) = ∑ k ∈ range (n + 1), n.choose k *
       (Nat.card {σ : Γ →* Perm (Fin (k + 1)) // IsPretransitive σ.range (Fin (k + 1))} *

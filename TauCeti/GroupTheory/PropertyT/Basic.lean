@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Continuous.AlmostInvariant
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Basic
 
+set_option doc.verso true
+
 /-!
 # Relative property (T) for discrete groups
 
@@ -18,9 +20,9 @@ images under group homomorphisms, in particular quotients. Every finite subgroup
 property (T), even when the ambient group is infinite, by averaging over that subgroup.
 
 The definition quantifies over complex Hilbert spaces in an explicit universe. The acting group
-needs no topology: `ContRepresentation` requires continuity only of the action operators.
+needs no topology: {name}`ContRepresentation` requires continuity only of the action operators.
 
-The mathematical reference is Anantharaman–Popa, *An Introduction to II₁ Factors*,
+The mathematical reference is Anantharaman–Popa, _An Introduction to II₁ Factors_,
 Definition 14.1.1 and Proposition 14.1.2.
 -/
 
@@ -33,7 +35,7 @@ universe u v w
 variable {G : Type v} [Group G]
 
 /-- A subgroup has relative property (T) if every unitary representation with almost invariant
-vectors on a complex Hilbert space in universe `u` has a nonzero vector fixed by this subgroup. -/
+vectors on a complex Hilbert space in universe $`u` has a nonzero vector fixed by this subgroup. -/
 def RelativePropertyT (Λ : Subgroup G) : Prop :=
   ∀ (H : Type u) [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     (ρ : ContRepresentation ℂ G H), ρ.IsUnitary → ρ.HasAlmostInvariantVectors →

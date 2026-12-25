@@ -7,44 +7,50 @@ module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Type
 import TauCeti.Data.Multiset.Replicate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Powers of a cycle
 
-A cycle `f` of a finite type has order the number `n = f.support.card` of points it moves
-(`Equiv.Perm.IsCycle.orderOf`), and every power `f ^ k` again moves either all of those points or
-none of them. This file computes the cycle type of such a power: whenever `n ∤ k` (equivalently,
-whenever `f ^ k ≠ 1`),
+A cycle $`f` of a finite type has order the number $`n = \#\operatorname{support}(f)` of points it
+moves ({name}`Equiv.Perm.IsCycle.orderOf`), and every power $`f^k` again moves either all of those
+points or none of them. This file computes the cycle type of such a power: whenever $`n \nmid k`
+(equivalently, whenever $`f^k \ne 1`),
 
-`(f ^ k).cycleType = Multiset.replicate d (n / d)` with `n = f.support.card` and `d = n.gcd k`,
+$`\operatorname{cycleType}(f^k) = \operatorname{replicate}(d, n / d)` with
+$`n = \#\operatorname{support}(f)` and $`d = \gcd(n, k)`,
 
-so a nonidentity power `f ^ k` splits into `gcd n k` cycles of the common length `n / gcd n k`;
-for `n ∣ k` the power is the identity and its cycle type is empty. Mathlib computes the
-order of a power (`orderOf_pow`) and decides when a power of a cycle is again a cycle
-(`Equiv.Perm.IsCycle.pow_iff`) but does not compute the cycle type of one; the extra input is that
-all the cycles of `f ^ k` have the *same* length, which holds because `(f ^ m) x = x` is
-equivalent to `orderOf f ∣ m` independently of the point `x` of the support.
+so a nonidentity power $`f^k` splits into $`\gcd(n, k)` cycles of the common length
+$`n / \gcd(n, k)`; for $`n \mid k` the power is the identity and its cycle type is empty. Mathlib
+computes the order of a power ({name}`orderOf_pow`) and decides when a power of a cycle is again a
+cycle ({name}`Equiv.Perm.IsCycle.pow_iff`) but does not compute the cycle type of one; the extra
+input is that all the cycles of $`f^k` have the _same_ length, which holds because $`(f^m) x = x` is
+equivalent to $`\operatorname{orderOf}(f) \mid m` independently of the point $`x` of the support.
 
-The torus-link grid diagrams of `TauCeti.KnotTheory.Grid.TorusLink.Basic` use this: their
-component permutation is the inverse of a power of the cyclic shift `finRotate`, and its cycle
-type counts the components of the represented link.
+The torus-link grid diagrams of {module -checked}`TauCeti.KnotTheory.Grid.TorusLink.Basic` use this:
+their component permutation is the inverse of a power of the cyclic shift
+{name (scope := "Mathlib.Logic.Equiv.Fin.Rotate")}`finRotate`, and its cycle type counts the
+components of the represented link.
 
 ## Main results
 
-* `Equiv.Perm.IsCycle.pow_apply_eq_self_iff`: `(f ^ n) x = x` holds for one point moved by the
-  cycle exactly when it holds for all of them, namely exactly when `orderOf f ∣ n`. Unlike
-  Mathlib's `Equiv.Perm.IsCycle.pow_eq_one_iff'`, this needs no finiteness of the underlying type.
-* `Equiv.Perm.IsCycle.cycleType_pow_of_not_dvd`: for `n ∤ k`, the cycle type of `f ^ k` is
-  `gcd n k` copies of `n / gcd n k`.
+* {forward}`Equiv.Perm.IsCycle.pow_apply_eq_self_iff`: $`(f^n) x = x` holds for one point moved by
+  the cycle exactly when it holds for all of them, namely exactly when
+  $`\operatorname{orderOf}(f) \mid n`. Unlike Mathlib's {name}`Equiv.Perm.IsCycle.pow_eq_one_iff'`,
+  this needs no finiteness of the underlying type.
+* {forward}`Equiv.Perm.IsCycle.cycleType_pow_of_not_dvd`: for $`n \nmid k`, the cycle type of $`f^k`
+  is $`\gcd(n, k)` copies of $`n / \gcd(n, k)`.
 
-The declarations are stated in the `Equiv.Perm.IsCycle` namespace, giving dot notation from
-`hf : f.IsCycle`, as upstream candidates.
+The declarations are stated in the {name}`Equiv.Perm.IsCycle` namespace, giving dot notation from
+a hypothesis $`hf` that $`f` is a cycle ({name}`Equiv.Perm.IsCycle`), as upstream candidates.
 
 ## References
 
 * [Mathlib PR #42723](https://github.com/leanprover-community/mathlib4/pull/42723)
-  (Kim Morrison) — the draft upstream adaptation of this file; the `Equiv.Perm.IsCycle`
-  namespace, the `orderOf`-based statement of the fixed-point lemma, and the dropped
+  (Kim Morrison) — the draft upstream adaptation of this file; the {name}`Equiv.Perm.IsCycle`
+  namespace, the {name}`orderOf`-based statement of the fixed-point lemma, and the dropped
   support-card wrapper all follow the form prepared for that PR.
 -/
 
@@ -58,8 +64,8 @@ open Equiv Equiv.Perm
 of the order of the cycle. Since the right-hand side does not depend on the point, a power of a
 cycle either moves every point the cycle moves, or fixes all of them.
 
-The underlying type need not be finite: a cycle of infinite order has `orderOf f = 0`, and then
-only `f ^ 0` fixes a moved point. -/
+The underlying type need not be finite: a cycle of infinite order has {lean}`orderOf f = 0`, and
+then only $`f^0` fixes a moved point. -/
 @[simp]
 theorem _root_.Equiv.Perm.IsCycle.pow_apply_eq_self_iff {β : Type*} {f : Perm β}
     (hf : f.IsCycle) {n : ℕ} {x : β} (hx : f x ≠ x) : (f ^ n) x = x ↔ orderOf f ∣ n := by
@@ -73,8 +79,8 @@ theorem _root_.Equiv.Perm.IsCycle.pow_apply_eq_self_iff {β : Type*} {f : Perm �
 
 variable {α : Type*} [DecidableEq α] [Fintype α] {f : Perm α}
 
-/-- Every cycle of a power of a cycle of length `n` has the same length, namely the order
-`n / gcd n k` of that power. -/
+/-- Every cycle of a power of a cycle of length $`n` has the same length, namely the order
+$`n / \gcd(n, k)` of that power. -/
 private theorem card_support_of_mem_cycleFactorsFinset_pow (hf : f.IsCycle) {k : ℕ} {c : Perm α}
     (hc : c ∈ (f ^ k).cycleFactorsFinset) :
     c.supportFinset.card = f.supportFinset.card / f.supportFinset.card.gcd k := by
@@ -91,12 +97,12 @@ private theorem card_support_of_mem_cycleFactorsFinset_pow (hf : f.IsCycle) {k :
   rw [hcyc.pow_eq_one_iff' hx, hcx, cycleOf_pow_apply_self, ← pow_mul]
   exact (hf.pow_apply_eq_self_iff hxf).trans orderOf_dvd_iff_pow_eq_one
 
-/-- The cycle type of a power of a cycle: writing `n = f.support.card` for the length of the
-cycle, the permutation `f ^ k` is a product of `gcd n k` disjoint cycles, each of length
-`n / gcd n k`.
+/-- The cycle type of a power of a cycle: writing $`n = \#\operatorname{support}(f)` for the length
+of the cycle, the permutation $`f^k` is a product of $`\gcd(n, k)` disjoint cycles, each of length
+$`n / \gcd(n, k)`.
 
-The exponent is assumed not to be a multiple of `n`, which is exactly what rules out
-`f ^ k = 1`. -/
+The exponent is assumed not to be a multiple of $`n`, which is exactly what rules out
+$`f^k = 1`. -/
 theorem _root_.Equiv.Perm.IsCycle.cycleType_pow_of_not_dvd (hf : f.IsCycle) {k : ℕ}
     (hk : ¬f.supportFinset.card ∣ k) : (f ^ k).cycleType =
       Multiset.replicate (f.supportFinset.card.gcd k)

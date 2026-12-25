@@ -7,48 +7,54 @@ module
 
 public import TauCeti.GroupTheory.CSA
 public import TauCeti.GroupTheory.PushoutI.Reduced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers of factor elements in an amalgam with malnormal edge groups
 
-Let `Monoid.PushoutI φ` be the amalgamated product of groups `G i` over a group `H`, with
-injective structure maps `φ i : H →* G i`, and let `x` be a nontrivial element of a factor `G i`.
-Suppose that the image `φ j H` is malnormal in `G j` for every other index `j`. Then `x` commutes,
-in the amalgam, only with elements of `G i`: its centralizer is the image of the centralizer of `x`
-in `G i` (`Monoid.PushoutI.centralizer_of_eq_map_of_isTISubgroup`). No condition on `x` or on
-`φ i H` inside `G i` is needed, so `x` may lie in the amalgamated subgroup.
+Consider the amalgamated product {name}`Monoid.PushoutI` of groups $`G i` over a group $`H`, with
+injective structure maps $`\varphi i`, monoid homomorphisms from $`H` to $`G i`, and let $`x` be a
+nontrivial element of a factor $`G i`. Suppose that the image $`\varphi j H` is malnormal in $`G j`
+for every other index $`j`. Then $`x` commutes, in the amalgam, only with elements of $`G i`: its
+centralizer is the image of the centralizer of $`x` in $`G i`
+({forward}`Monoid.PushoutI.centralizer_of_eq_map_of_isTISubgroup`). No condition on $`x` or on
+$`\varphi i H` inside $`G i` is needed, so $`x` may lie in the amalgamated subgroup.
 
-In the Bass–Serre tree, the subtree fixed by `x` stops at the vertices of the other factors, by
-malnormality there; so it is bounded, its centre is the vertex of `G i` or the vertex of the
-amalgamated subgroup next to it, and every element commuting with `x` fixes that centre.
+In the Bass–Serre tree, the subtree fixed by $`x` stops at the vertices of the other factors, by
+malnormality there; so it is bounded, its centre is the vertex of $`G i` or the vertex of the
+amalgamated subgroup next to it, and every element commuting with $`x` fixes that centre.
 
-Malnormality cannot be dropped: in `⟨a, b | a² = b²⟩ = ℤ ∗_{2ℤ} ℤ` the element `a²` commutes with
-`b`, which does not lie in the factor `⟨a⟩`. On the other hand the hypotheses hold in the double
-`G ∗_{C_G(u)} G` of a CSA group along the centralizer of an element.
+Malnormality cannot be dropped: in
+$`\langle a, b \mid a^2 = b^2 \rangle = \mathbb{Z} *_{2\mathbb{Z}} \mathbb{Z}` the element $`a^2`
+commutes with $`b`, which does not lie in the factor $`\langle a\rangle`. On the other hand the
+hypotheses hold in the double $`G *_{C_G(u)} G` of a CSA group along the centralizer of an element.
 
 ## Main results
 
-* `Monoid.PushoutI.centralizer_of_eq_map_of_isTISubgroup`: the centralizer of a nontrivial factor
-  element in an amalgam whose edge groups are malnormal in the other factors.
+* {forward}`Monoid.PushoutI.centralizer_of_eq_map_of_isTISubgroup`: the centralizer of a nontrivial
+  factor element in an amalgam whose edge groups are malnormal in the other factors.
 
 ## Implementation notes
 
-The proof uses normal forms rather than the Bass–Serre tree. Write an element `y` commuting with
-`x` as `y⁻¹ = a * w` with `a ∈ G i` and `w` the product of a reduced word not starting in `G i`
-(`Monoid.PushoutI.exists_eq_of_mul_list_prod`). If `w` is nontrivial, then `x` is the conjugate
-`w⁻¹ * x' * w` of `x' = a⁻¹ * x * a`. When `x'` is outside the amalgamated subgroup this conjugate
-is a reduced word of length at least three; when `x'` lies in it, malnormality turns the first
-letter `k ∈ G j` of `w` into the letter `k⁻¹ * x' * k` outside the amalgamated subgroup, and the
-conjugate is a reduced word that is either of length at least three or a single letter of `G j`.
-By the normal form theorem neither lies in `G i`: a conjugate of length at least three lies in no
-factor (`Monoid.PushoutI.list_prod_inv_mul_of_mul_list_prod_notMem_range_of`), and `G i` meets
-`G j` only in the amalgamated subgroup.
+The proof uses normal forms rather than the Bass–Serre tree. Write an element $`y` commuting with
+$`x` as $`y^{-1} = a \cdot w` with $`a \in G i` and $`w` the product of a reduced word not starting
+in $`G i` ({name}`Monoid.PushoutI.exists_eq_of_mul_list_prod`). If $`w` is nontrivial, then
+$`x` is the conjugate $`w^{-1} \cdot x' \cdot w` of $`x' = a^{-1} \cdot x \cdot a`. When $`x'` is
+outside the amalgamated subgroup this conjugate is a reduced word of length at least three; when
+$`x'` lies in it, malnormality turns the first letter $`k \in G j` of $`w` into the letter
+$`k^{-1} \cdot x' \cdot k` outside the amalgamated subgroup, and the conjugate is a reduced word
+that is either of length at least three or a single letter of $`G j`. By the normal form
+theorem neither lies in $`G i`: a conjugate of length at least three lies in no factor
+({name}`Monoid.PushoutI.list_prod_inv_mul_of_mul_list_prod_notMem_range_of`), and $`G i` meets
+$`G j` only in the amalgamated subgroup.
 
 ## References
 
-* J.-P. Serre, *Trees*, Springer (1980), Chapter I, §1.2, Theorem 1 (the normal form theorem for
+* J.-P. Serre, _Trees_, Springer (1980), Chapter I, §1.2, Theorem 1 (the normal form theorem for
   amalgamated products) and §4 (the tree of an amalgam).
-* R. C. Lyndon, P. E. Schupp, *Combinatorial Group Theory*, Springer (1977), Chapter IV, §2
+* R. C. Lyndon, P. E. Schupp, _Combinatorial Group Theory_, Springer (1977), Chapter IV, §2
   (free products with amalgamation).
 -/
 
@@ -61,10 +67,11 @@ open Function Subgroup
 variable {ι : Type*} {G : ι → Type*} [∀ i, Group (G i)] {H : Type*} [Group H]
   {φ : ∀ i, H →* G i}
 
-/-- In an amalgamated product of groups, let `w` be the product of a nonempty list of letters,
+/-- In an amalgamated product of groups, let $`w` be the product of a nonempty list of letters,
 consecutive ones from different factors and none of them in the amalgamated subgroup, whose first
-letter is not in `G i`, and suppose that the amalgamated subgroup is malnormal in every factor other
-than `G i`. Then `w` conjugates no nontrivial element of the amalgamated subgroup into `G i`. -/
+letter is not in {lean}`G i`, and suppose that the amalgamated subgroup is malnormal in every factor
+other than {lean}`G i`. Then $`w` conjugates no nontrivial element of the amalgamated subgroup into
+{lean}`G i`. -/
 private theorem list_prod_inv_mul_base_mul_list_prod_notMem_range (hφ : ∀ i, Injective (φ i))
     {i : ι} (hH : ∀ j, j ≠ i → TauCeti.IsTISubgroup (φ j).range) {L : List (Σ i, G i)} (hL : L ≠ [])
     (hc : L.IsChain fun l l' => l.1 ≠ l'.1) (hred : ∀ l ∈ L, l.2 ∉ (φ l.1).range)
@@ -95,9 +102,9 @@ private theorem list_prod_inv_mul_base_mul_list_prod_notMem_range (hφ : ∀ i, 
       (fun l hl => hred l (List.mem_cons_of_mem _ hl)) hm
       (fun l hl => ((List.isChain_cons.1 hc).1 l hl).symm)
 
-/-- **Centralizers in an amalgam with malnormal edge group.** If the structure maps are injective
-and their images are malnormal in the factors other than `G i`, the centralizer in the amalgam of a
-nontrivial element `x` of `G i` is the image of its centralizer in `G i`. -/
+/-- *Centralizers in an amalgam with malnormal edge group.* If the structure maps are injective and
+their images are malnormal in the factors other than {lean}`G i`, the centralizer in the amalgam of
+a nontrivial element {lean}`x` of {lean}`G i` is the image of its centralizer in {lean}`G i`. -/
 theorem centralizer_of_eq_map_of_isTISubgroup (hφ : ∀ j, Injective (φ j)) {i : ι}
     (hH : ∀ j, j ≠ i → TauCeti.IsTISubgroup (φ j).range) {x : G i} (hx : x ≠ 1) :
     centralizer {(of i x : PushoutI φ)} = (centralizer {x}).map (of i) := by
@@ -131,7 +138,7 @@ theorem centralizer_of_eq_map_of_isTISubgroup (hφ : ∀ j, Injective (φ j)) {i
         ⟨x, hconj.symm⟩
   · simpa using map_centralizer_le_centralizer_image {x} (of (φ := φ) i)
 
-/-! ### Examples -/
+/-! # Examples -/
 
 /-- In the double `G ∗_{C_G(u)} G` of a CSA group along the centralizer of `u`, the centralizer of
 a nontrivial element of the first copy of `G` is its centralizer in `G`. -/

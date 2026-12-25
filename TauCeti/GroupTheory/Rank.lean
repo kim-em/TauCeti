@@ -18,44 +18,57 @@ public import TauCeti.LinearAlgebra.FreeModule.ModN
 import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Algebra.Group.Submonoid.Membership
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generator rank of groups and abelian groups
 
-This file develops basic properties of `Group.rank` and `AddGroup.rank`, the minimal number of
-generators of a finitely generated group (Nikulin's length `l(M)` when `M` is finite):
+This file develops basic properties of {name}`Group.rank` and {name}`AddGroup.rank`, the minimal
+number of generators of a finitely generated group (Nikulin's length $`l(M)` when $`M` is finite):
 
-* Cyclic groups have generator rank at most `1` (`1` when nontrivial).
-* On a finitely generated abelian group `M`, `AddGroup.rank M` agrees with the `ℤ`-submodule
-  generator number `(⊤ : Submodule ℤ M).spanFinrank` (`AddGroup.rank_eq_spanFinrank`), and over
-  a quotient ring `R` of `ℤ` with `(⊤ : Submodule R M).spanFinrank`
-  (`AddGroup.rank_eq_spanFinrank_of_intCast_surjective`).
-* On a finitely generated free module over a ring `R` with the strong rank condition and
-  surjective `Int.cast : ℤ → R`, `AddGroup.rank M = finrank R M`
-  (`AddGroup.rank_eq_finrank_of_intCast_surjective`), in particular for `R = ℤ`
-  (`AddGroup.rank_eq_finrank`) and nontrivial `R = ZMod n` (`AddGroup.rank_eq_finrank_zmod`).
-* For a finite abelian `p`-group `G` (`IsAddPGroup p G` with `p` prime), the Frattini / Burnside
-  reduction identifies `AddGroup.rank G` with `finrank (ZMod p) (ModN G p)`
-  (`IsAddPGroup.rank_eq_finrank_modN`), so generator rank is additive on binary and finite indexed
-  products of finite abelian `p`-groups (`IsAddPGroup.rank_prod`, `IsAddPGroup.rank_pi`).
-* Generator ranks of cyclic groups `ZMod n` (`AddGroup.rank_zmod`, `AddGroup.rank_zmod_prime_pow`)
-  and finite products `∀ i, ZMod (n i)` with a common prime divisor (`AddGroup.rank_pi_zmod`).
-* Generator rank of a join of two finitely generated subgroups (`Subgroup.rank_sup_le`).
+* Cyclic groups have generator rank at most $`1` ($`1` when nontrivial).
+* On a finitely generated abelian group $`M`, {name}`AddGroup.rank` of $`M` agrees with the
+  $`\mathbb{Z}`-submodule generator number
+  $`\operatorname{spanFinrank}(\top : \operatorname{Submodule}(\mathbb{Z}, M))`
+  ({forward}`AddGroup.rank_eq_spanFinrank`), and over a quotient ring $`R` of $`\mathbb{Z}` with
+  {name}`Submodule.spanFinrank` of the top submodule $`(\top : \operatorname{Submodule}(R, M))`
+  ({forward}`AddGroup.rank_eq_spanFinrank_of_intCast_surjective`).
+* On a finitely generated free module over a ring $`R` with the strong rank condition and surjective
+  {name}`Int.cast` from $`\mathbb{Z}` to $`R`, {name}`AddGroup.rank` of $`M` equal to
+  {name}`Module.finrank` of $`M` over $`R`
+  ({forward}`AddGroup.rank_eq_finrank_of_intCast_surjective`), in particular for
+  $`R = \mathbb{Z}` ({forward}`AddGroup.rank_eq_finrank`) and nontrivial {forward_lean}`R = ZMod n`
+  ({forward}`AddGroup.rank_eq_finrank_zmod`).
+* For a finite abelian $`p`-group $`G` ({name}`IsAddPGroup` for $`p` and $`G` with $`p` prime), the
+  Frattini / Burnside reduction identifies {name}`AddGroup.rank` of $`G` with {name}`Module.finrank`
+  over {name}`ZMod` $`p` of {name}`ModN` $`G`, $`p` ({forward}`IsAddPGroup.rank_eq_finrank_modN`),
+  so generator rank is additive on binary and finite indexed products of finite abelian $`p`-groups
+  ({forward}`IsAddPGroup.rank_prod`, {forward}`IsAddPGroup.rank_pi`).
+* Generator ranks of cyclic groups {forward_lean}`ZMod n` ({forward}`AddGroup.rank_zmod`,
+  {forward}`AddGroup.rank_zmod_prime_pow`) and finite products
+  $`\forall i, \operatorname{ZMod}(n(i))` with a common prime divisor
+  ({forward}`AddGroup.rank_pi_zmod`).
+* Generator rank of a join of two finitely generated subgroups ({forward}`Subgroup.rank_sup_le`).
 
 ## Main statements
 
-* `Group.rank_le_one_of_isCyclic`, `Group.rank_eq_one_of_isCyclic` (and additive counterparts)
-* `AddGroup.rank_eq_spanFinrank`, `AddGroup.rank_eq_spanFinrank_of_intCast_surjective`
-* `AddGroup.rank_eq_finrank_of_intCast_surjective`, `AddGroup.rank_eq_finrank`,
-  `AddGroup.rank_eq_finrank_zmod`
-* `IsAddPGroup.eq_top_of_map_mkQ_eq_top`, `IsAddPGroup.rank_eq_finrank_modN`,
-  `IsAddPGroup.rank_prod`, `IsAddPGroup.rank_pi`
-* `AddGroup.rank_zmod`, `AddGroup.rank_zmod_prime_pow`, `AddGroup.rank_pi_zmod`
-* `Subgroup.rank_sup_le`, `AddSubgroup.rank_sup_le`
+* {forward}`Group.rank_le_one_of_isCyclic`, {forward}`Group.rank_eq_one_of_isCyclic` (and additive
+  counterparts)
+* {forward}`AddGroup.rank_eq_spanFinrank`,
+  {forward}`AddGroup.rank_eq_spanFinrank_of_intCast_surjective`
+* {forward}`AddGroup.rank_eq_finrank_of_intCast_surjective`, {forward}`AddGroup.rank_eq_finrank`,
+  {forward}`AddGroup.rank_eq_finrank_zmod`
+* {forward}`IsAddPGroup.eq_top_of_map_mkQ_eq_top`, {forward}`IsAddPGroup.rank_eq_finrank_modN`,
+  {forward}`IsAddPGroup.rank_prod`, {forward}`IsAddPGroup.rank_pi`
+* {forward}`AddGroup.rank_zmod`, {forward}`AddGroup.rank_zmod_prime_pow`,
+  {forward}`AddGroup.rank_pi_zmod`
+* {forward}`Subgroup.rank_sup_le`, {forward}`AddSubgroup.rank_sup_le`
 
 ## References
 
-* V. V. Nikulin, *Integral symmetric bilinear forms and some of their applications*, §1.1.
+* V. V. Nikulin, _Integral symmetric bilinear forms and some of their applications_, §1.1.
 -/
 
 public section
@@ -71,7 +84,7 @@ theorem rank_le_one_of_isCyclic (G : Type*) [Group G] [IsCyclic G] : Group.rank 
   rw [Finset.coe_singleton, ← Subgroup.zpowers_eq_closure]
   exact hg
 
-/-- A nontrivial cyclic group has generator rank `1`. -/
+/-- A nontrivial cyclic group has generator rank $`1`. -/
 @[to_additive rank_eq_one_of_isAddCyclic
   /-- A nontrivial cyclic additive group has generator rank `1`. -/]
 theorem rank_eq_one_of_isCyclic (G : Type*) [Group G] [IsCyclic G] [Nontrivial G] :
@@ -88,8 +101,8 @@ open Module
 
 variable (M) in
 /-- The least number of generators of a finitely generated abelian group, Mathlib's
-`AddGroup.rank`, is its least number of generators as a `ℤ`-module, Mathlib's
-`Submodule.spanFinrank`. -/
+{name}`AddGroup.rank`, is its least number of generators as a $`\mathbb{Z}`-module, Mathlib's
+{name}`Submodule.spanFinrank`. -/
 theorem rank_eq_spanFinrank [AddGroup.FG M] :
     AddGroup.rank M = (⊤ : Submodule ℤ M).spanFinrank := by
   classical
@@ -105,32 +118,33 @@ theorem rank_eq_spanFinrank [AddGroup.FG M] :
     rw [← (h _).mp hS, ← hcard, ← Set.ncard_coe_finset]
     exact Submodule.spanFinrank_span_le_ncard_of_finite S.finite_toSet
 
-/-- Over a ring `R` that is a quotient of `ℤ`, such as `ZMod n`, the least number of generators
-of a finitely generated `R`-module as an abelian group is its least number of generators as an
-`R`-module. -/
+/-- Over a ring {lean}`R` that is a quotient of $`\mathbb{Z}`, such as {forward_lean}`ZMod n`, the
+least number of generators of a finitely generated {lean}`R`-module as an abelian group is its least
+number of generators as an {lean}`R`-module. -/
 theorem rank_eq_spanFinrank_of_intCast_surjective (R : Type*) [Ring R] [Module R M]
     (hR : Function.Surjective (Int.cast : ℤ → R)) [AddGroup.FG M] :
     AddGroup.rank M = (⊤ : Submodule R M).spanFinrank := by
   rw [rank_eq_spanFinrank, ← Submodule.spanFinrank_restrictScalars_eq (R := ℤ) (S := R)
     (by simpa using hR), Submodule.restrictScalars_top]
 
-/-- Over a ring `R` with the strong rank condition that is a quotient of `ℤ`, such as `ℤ` or a
-prime field `ZMod p`, a free `R`-module that is finitely generated as an abelian group needs
-exactly `finrank R M` generators. -/
+/-- Over a ring {lean}`R` with the strong rank condition that is a quotient of $`\mathbb{Z}`, such
+as $`\mathbb{Z}` or a prime field {forward_lean}`ZMod p`, a free {lean}`R`-module that is finitely
+generated as an abelian group needs exactly {lean}`finrank R M` generators. -/
 theorem rank_eq_finrank_of_intCast_surjective (R : Type*) [Ring R] [StrongRankCondition R]
     [Module R M] [Module.Free R M] (hR : Function.Surjective (Int.cast : ℤ → R)) [AddGroup.FG M] :
     AddGroup.rank M = finrank R M := by
   rw [rank_eq_spanFinrank_of_intCast_surjective R hR, Module.finrank_eq_spanFinrank_of_free]
 
 variable (M) in
-/-- A finitely generated free abelian group needs exactly `finrank ℤ M` generators. -/
+/-- A finitely generated free abelian group needs exactly {lean}`finrank ℤ M` generators. -/
 theorem rank_eq_finrank [AddGroup.FG M] [Module.Free ℤ M] :
     AddGroup.rank M = finrank ℤ M :=
   rank_eq_finrank_of_intCast_surjective ℤ (fun n ↦ ⟨n, Int.cast_id⟩)
 
-/-- On a finitely generated free module over a nontrivial ring `ZMod n`, the additive generator rank
-equals `Module.finrank (ZMod n) V`. In particular, for prime `p`, the additive generator rank of a
-finitely generated `ZMod p`-vector space equals its `ZMod p`-dimension. -/
+/-- On a finitely generated free module over a nontrivial ring {lean}`ZMod n`, the additive
+generator rank equals {lean}`Module.finrank (ZMod n) V`. In particular, for prime $`p`, the additive
+generator rank of a finitely generated {forward_lean}`ZMod p`-vector space equals its
+{forward_lean}`ZMod p`-dimension. -/
 theorem rank_eq_finrank_zmod {n : ℕ} [Nontrivial (ZMod n)] (V : Type*) [AddCommGroup V]
     [Module (ZMod n) V] [AddGroup.FG V] [Module.Free (ZMod n) V] :
     AddGroup.rank V = finrank (ZMod n) V := by
@@ -141,33 +155,34 @@ theorem rank_eq_finrank_zmod {n : ℕ} [Nontrivial (ZMod n)] (V : Type*) [AddCom
       infer_instance
   exact rank_eq_finrank_of_intCast_surjective (ZMod n) ZMod.intCast_surjective
 
-/-- The trivial cyclic group `ZMod 1` has generator rank `0`. -/
+/-- The trivial cyclic group {lean}`ZMod 1` has generator rank $`0`. -/
 @[simp]
 theorem rank_zmod_one : AddGroup.rank (ZMod 1) = 0 :=
   rank_eq_zero (ZMod 1)
 
-/-- For `n ≠ 1`, the cyclic group `ZMod n` (including `ZMod 0 = ℤ`) has generator rank `1`. -/
+/-- For $`n \ne 1`, the cyclic group {lean}`ZMod n` (including {lean}`ZMod 0 = ℤ`) has generator
+rank $`1`. -/
 theorem rank_zmod_of_ne_one {n : ℕ} (hn : n ≠ 1) : AddGroup.rank (ZMod n) = 1 := by
   rcases eq_or_ne n 0 with rfl | hn0
   · exact rank_eq_one_of_isAddCyclic (ZMod 0)
   · have : Fact (1 < n) := ⟨Nat.one_lt_iff_ne_zero_and_ne_one.mpr ⟨hn0, hn⟩⟩
     exact rank_eq_one_of_isAddCyclic (ZMod n)
 
-/-- The generator rank of `ZMod n` is `0` for `n = 1` and `1` otherwise. -/
+/-- The generator rank of {lean}`ZMod n` is $`0` for $`n = 1` and $`1` otherwise. -/
 theorem rank_zmod (n : ℕ) : AddGroup.rank (ZMod n) = if n = 1 then 0 else 1 := by
   split_ifs with hn
   · subst hn
     exact rank_zmod_one
   · exact rank_zmod_of_ne_one hn
 
-/-- For prime `p` and `k > 0`, `ZMod (p ^ k)` has generator rank `1`. -/
+/-- For prime {lean}`p` and $`k > 0`, {lean}`ZMod (p ^ k)` has generator rank $`1`. -/
 theorem rank_zmod_prime_pow {p k : ℕ} (hp : p.Prime) (hk : 0 < k) :
     AddGroup.rank (ZMod (p ^ k)) = 1 :=
   rank_zmod_of_ne_one (Nat.one_lt_pow hk.ne' hp.one_lt).ne'
 
-/-- A product of cyclic groups `ℤ/nᵢ` whose orders share a prime factor `p` needs exactly as many
-generators as it has factors: it is a quotient of `ℤ^ι`, and it maps onto the
-`𝔽_p`-vector space `(ℤ/p)^ι`. -/
+/-- A product of cyclic groups $`\mathbb{Z}/n_i` whose orders share a prime factor {lean}`p` needs
+exactly as many generators as it has factors: it is a quotient of $`\mathbb{Z}^{\iota}`, and it maps
+onto the $`\mathbb{F}_p`-vector space $`(\mathbb{Z}/p)^{\iota}`. -/
 theorem rank_pi_zmod {ι : Type*} [Fintype ι] (n : ι → ℕ) {p : ℕ}
     (hp : p.Prime) (hn : ∀ i, p ∣ n i) : AddGroup.rank (∀ i, ZMod (n i)) = Fintype.card ι := by
   have : Fact p.Prime := ⟨hp⟩
@@ -193,8 +208,8 @@ end AddGroup
 
 namespace IsAddPGroup
 
-/-- An additive subgroup of a finite abelian `p`-group is `⊤` if its image under `ModN.mkQ p` is
-`⊤`. -/
+/-- An additive subgroup of a finite abelian {lean}`p`-group is {lean}`(⊤ : AddSubgroup G)` if its
+image under {lean}`ModN.mkQ (G := G) p` is {lean}`(⊤ : AddSubgroup G)`. -/
 theorem eq_top_of_map_mkQ_eq_top {p : ℕ} {G : Type*} [AddCommGroup G] [Finite G]
     (hG : IsAddPGroup p G) {H : AddSubgroup G} (hmap : H.map (ModN.mkQ p) = ⊤) :
     H = ⊤ := by
@@ -213,9 +228,9 @@ theorem eq_top_of_map_mkQ_eq_top {p : ℕ} {G : Type*} [AddCommGroup G] [Finite 
     (H.toAddSubmonoid.eq_top_of_forall_exists_add_nsmul hstep hkill).trans
       AddSubgroup.top_toAddSubmonoid.symm
 
-/-- **Burnside basis theorem for finite abelian `p`-groups**: for prime `p`, the minimal number of
-generators `AddGroup.rank G` of a finite abelian `p`-group `G` equals
-`finrank (ZMod p) (ModN G p)`. -/
+/-- *Burnside basis theorem for finite abelian {lean}`p`-groups*: for prime {lean}`p`, the minimal
+number of generators {lean}`AddGroup.rank G` of a finite abelian {lean}`p`-group {lean}`G` equals
+{name}`Module.finrank` over {name}`ZMod` $`p` of {name}`ModN` $`G`, $`p`. -/
 theorem rank_eq_finrank_modN {p : ℕ} (hp : p.Prime) {G : Type*} [AddCommGroup G] [Finite G]
     (hG : IsAddPGroup p G) :
     AddGroup.rank G = Module.finrank (ZMod p) (ModN G p) := by
@@ -235,7 +250,7 @@ theorem rank_eq_finrank_modN {p : ℕ} (hp : p.Prime) {G : Type*} [AddCommGroup 
   exact (AddGroup.rank_le (S := T) (hG.eq_top_of_map_mkQ_eq_top hmap)).trans
     (Finset.card_image_le.trans_eq hScard)
 
-/-- Generator rank is additive on binary products of finite abelian `p`-groups. -/
+/-- Generator rank is additive on binary products of finite abelian {lean}`p`-groups. -/
 theorem rank_prod {p : ℕ} (hp : p.Prime) {G H : Type*} [AddCommGroup G] [AddCommGroup H]
     [Finite G] [Finite H] (hG : IsAddPGroup p G) (hH : IsAddPGroup p H) :
     AddGroup.rank (G × H) = AddGroup.rank G + AddGroup.rank H := by
@@ -245,7 +260,7 @@ theorem rank_prod {p : ℕ} (hp : p.Prime) {G H : Type*} [AddCommGroup G] [AddCo
   rw [(IsAddPGroup.prod hG hH).rank_eq_finrank_modN hp, hG.rank_eq_finrank_modN hp,
     hH.rank_eq_finrank_modN hp, (ModN.prodLinearEquiv G H p).finrank_eq, Module.finrank_prod]
 
-/-- Generator rank is additive on finite indexed products of finite abelian `p`-groups. -/
+/-- Generator rank is additive on finite indexed products of finite abelian {lean}`p`-groups. -/
 theorem rank_pi {p : ℕ} (hp : p.Prime) {ι : Type*} [Fintype ι] {G : ι → Type*}
     [∀ i, AddCommGroup (G i)] [∀ i, Finite (G i)] (hG : ∀ i, IsAddPGroup p (G i)) :
     AddGroup.rank (∀ i, G i) = ∑ i, AddGroup.rank (G i) := by

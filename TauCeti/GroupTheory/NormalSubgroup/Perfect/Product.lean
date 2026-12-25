@@ -8,6 +8,8 @@ module
 
 public import TauCeti.GroupTheory.IsPerfect
 
+set_option doc.verso true
+
 /-!
 # Pairwise surjectivity for products of perfect groups
 
@@ -22,7 +24,7 @@ inverse images of the centers. This applies to symplectic groups over infinite f
 
 ## References
 
-* K. A. Ribet, *On ℓ-adic representations attached to modular forms*, Invent. Math. 28 (1975),
+* K. A. Ribet, _On ℓ-adic representations attached to modular forms_, Invent. Math. 28 (1975),
   Lemma 3.3, whose commutator proof is attributed to J.-P. Serre.
 -/
 

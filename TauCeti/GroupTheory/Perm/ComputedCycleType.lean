@@ -9,35 +9,39 @@ public import TauCeti.GroupTheory.GroupAction.Orbit.Finset
 public import TauCeti.GroupTheory.Perm.Partition
 import Mathlib.Data.ZMod.QuotientGroup
 import TauCeti.GroupTheory.Perm.Cycle.Enumeration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Executable full cycle types
 
-This file gives an executable decomposition of a permutation of a finite linearly ordered type.
-For a point `i`, `Equiv.Perm.cycleLenOf σ i` counts the points in its cycle. A point is the
-canonical representative of its cycle when it is the least point in that cycle, and
-`Equiv.Perm.computedCycleType σ` lists `cycleLenOf σ i` over those representatives.
+This file gives an executable decomposition of a permutation of a finite linearly ordered type. For
+a point $`i`, {forward}`Equiv.Perm.cycleLenOf` gives $`\operatorname{cycleLenOf}(\sigma, i)`, the
+number of points in its cycle. A point is the canonical representative of its cycle when it is the
+least point in that cycle, and {forward}`Equiv.Perm.computedCycleType` applied to $`\sigma` lists
+$`\operatorname{cycleLenOf}(\sigma, i)` over those representatives.
 
-The main theorem `Equiv.Perm.computedCycleType_eq_fullCycleType` identifies this finite search
-with `Equiv.Perm.fullCycleType`, the canonical full cycle partition. Thus computations use only
-decidable finite predicates, while mathematical statements can continue to use the canonical
-partition API.
+The main theorem {forward}`Equiv.Perm.computedCycleType_eq_fullCycleType` identifies this finite
+search with {name}`Equiv.Perm.fullCycleType`, the canonical full cycle partition. Thus computations
+use only decidable finite predicates, while mathematical statements can continue to use the
+canonical partition API.
 
 ## Main definitions
 
-* `Equiv.Perm.cycleLenOf`: the length of the cycle containing a point, computed as the size of
-  its orbit `Finset.orbitFinset {σ} i`.
-* `Equiv.Perm.IsCycleMin`: the predicate that a point is the least point of its cycle.
-* `Equiv.Perm.computedCycleType`: the multiset of cycle lengths at the cycle minima.
+* {forward}`Equiv.Perm.cycleLenOf`: the length of the cycle containing a point, computed as the size
+  of its orbit $`\operatorname{orbitFinset}(\{\sigma\}, i)`.
+* {forward}`Equiv.Perm.IsCycleMin`: the predicate that a point is the least point of its cycle.
+* {forward}`Equiv.Perm.computedCycleType`: the multiset of cycle lengths at the cycle minima.
 
 ## Main result
 
-* `Equiv.Perm.computedCycleType_eq_fullCycleType`: the computed and canonical full cycle types
-  agree.
+* {forward}`Equiv.Perm.computedCycleType_eq_fullCycleType`: the computed and canonical full cycle
+  types agree.
 
 ## References
 
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications*, §1.5.
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_, §1.5.
 -/
 
 public section
@@ -50,15 +54,15 @@ section DecidableEq
 
 variable [DecidableEq α]
 
-/-- A point lies in the computed orbit `Finset.orbitFinset {σ} i` exactly when it lies in the
-cycle of `σ` containing `i`. -/
+/-- A point lies in the computed orbit {lean}`Finset.orbitFinset {σ} i` exactly when it lies in the
+cycle of {lean}`σ` containing {lean}`i`. -/
 theorem mem_orbitFinset_singleton_iff_sameCycle {σ : Perm α} {i j : α} :
     j ∈ Finset.orbitFinset {σ} i ↔ σ.SameCycle i j := by
   rw [Finset.mem_orbitFinset, Finset.coe_singleton, ← Subgroup.zpowers_eq_closure,
     sameCycle_iff_mem_orbit_zpowers]
 
-/-- The length of the cycle of `σ` containing `i`, computed as the size of the orbit of `i`
-under `σ`. -/
+/-- The length of the cycle of {lean}`σ` containing {lean}`i`, computed as the size of the orbit of
+{lean}`i` under {lean}`σ`. -/
 @[expose] def cycleLenOf (σ : Perm α) (i : α) : ℕ :=
   (Finset.orbitFinset {σ} i).card
 
@@ -102,7 +106,7 @@ section LinearOrder
 
 variable [LinearOrder α]
 
-/-- The least point in the cycle of `i`. This is an executable canonical representative. -/
+/-- The least point in the cycle of {lean}`i`. This is an executable canonical representative. -/
 def cycleMin (σ : Perm α) (i : α) : α :=
   (Finset.orbitFinset {σ} i).min' ⟨i, Finset.mem_orbitFinset_self _ i⟩
 
@@ -154,7 +158,7 @@ theorem cycleMin_eq_self_iff {σ : Perm α} {i : α} :
       intro j hj
       exact hi j (mem_orbitFinset_singleton_iff_sameCycle.mp hj)
 
-/-- A cycle minimum in the cycle of `i` is the canonical representative of `i`. -/
+/-- A cycle minimum in the cycle of {lean}`i` is the canonical representative of {lean}`i`. -/
 theorem cycleMin_eq_of_sameCycle_of_isCycleMin {σ : Perm α} {i j : α} (hij : σ.SameCycle i j)
     (hj : σ.IsCycleMin j) : σ.cycleMin i = j :=
   (cycleMin_eq_cycleMin_iff.mpr hij).trans (cycleMin_eq_self_iff.mpr hj)

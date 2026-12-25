@@ -13,63 +13,74 @@ public import Mathlib.Logic.Equiv.Fin.Rotate
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
 import TauCeti.GroupTheory.Perm.Basic
 import TauCeti.Logic.Equiv.Fin.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enumerating a finite set along the cycles of a permutation
 
-Let `σ` be a permutation of a finite type `α`, and let `rep : J → α` pick exactly one point on every
-cycle of `σ`, that is `∀ x, ∃! j, σ.SameCycle (rep j) x`. The representatives `Quotient.out` of the
-cycle quotient are one such choice (`Equiv.Perm.existsUnique_sameCycle_out`). Each point of `α` is
-`σ ^ i` of exactly one representative `rep j`, with `i` less than the length
-`Function.minimalPeriod σ (rep j)` of its cycle. This file packages that enumeration as an
-equivalence
+Let $`\sigma` be a permutation of a finite type $`\alpha`, and let
+$`\operatorname{rep} : J \to \alpha` pick exactly one point on every cycle of $`\sigma`, that is
+$`\forall x,\ \exists!\, j,\ \operatorname{SameCycle}(\sigma, \operatorname{rep}(j), x)`. The
+representatives {name}`Quotient.out` of the cycle quotient are one such choice
+({forward}`Equiv.Perm.existsUnique_sameCycle_out`). Each point of $`\alpha` is $`\sigma^i` of
+exactly one representative $`\operatorname{rep}(j)`, with $`i` less than the length
+$`\operatorname{minimalPeriod}(\sigma, \operatorname{rep}(j))` of its cycle. This file packages that
+enumeration as an equivalence
 
-`Equiv.Perm.sigmaCycleEquiv σ rep hrep : (Σ j, Fin (minimalPeriod σ (rep j) - 1 + 1)) ≃ α`,
-`⟨j, i⟩ ↦ (σ ^ i) (rep j)`,
+$`\operatorname{sigmaCycleEquiv}(\sigma, \operatorname{rep}, \operatorname{hrep}) : (\Sigma_j \operatorname{Fin}(\operatorname{minimalPeriod}(\sigma, \operatorname{rep}(j)) - 1 + 1)) \simeq \alpha`,
+$`\langle j, i\rangle \mapsto (\sigma^i)(\operatorname{rep}(j))`,
 
-under which `σ` becomes the cyclic shift `finRotate` on every fibre
-(`Equiv.Perm.sigmaCycleEquiv_finRotate`). The length is written `(… - 1) + 1` because cycles of a
-finite type are nonempty, and an enumeration of this form is what a decomposition of a basis into
-weighted cycles takes as input: for a linear map permuting a basis up to scalars, it identifies
-the fixed vectors cycle by cycle.
+under which $`\sigma` becomes the cyclic shift {name}`finRotate` on every fibre
+({forward}`Equiv.Perm.sigmaCycleEquiv_finRotate`). The length is written $`(\ldots - 1) + 1` because
+cycles of a finite type are nonempty, and an enumeration of this form is what a decomposition of a
+basis into weighted cycles takes as input: for a linear map permuting a basis up to scalars, it
+identifies the fixed vectors cycle by cycle.
 
-Mathlib's `MulAction.selfEquivSigmaOrbits` combined with `MulAction.orbitZPowersEquiv` gives the
-same decomposition with fibres `ZMod (minimalPeriod σ x)` over the orbits of `Subgroup.zpowers σ`.
-The form here is indexed by an arbitrary choice of cycle representatives and has `Fin` fibres, on
-which `σ` is `finRotate`.
+Mathlib's {name}`MulAction.selfEquivSigmaOrbits` combined with
+{name (scope := "Mathlib.Data.ZMod.QuotientGroup")}`MulAction.orbitZPowersEquiv` gives the same
+decomposition with fibres {forward_lean}`ZMod (Function.minimalPeriod σ x)` over the orbits of
+$`\operatorname{zpowers}(\sigma)`. The form here is indexed by an arbitrary choice of cycle
+representatives and has {name}`Fin` fibres, on which $`\sigma` is {name}`finRotate`.
 
 ## Main definitions
 
-* `Equiv.Perm.SameCycleQuotient`, `Equiv.Perm.CycleCarrier`: the cycles of `σ` and their points,
-  with `Equiv.Perm.equivSigmaCycleCarrier : α ≃ Σ q, σ.CycleCarrier q`.
-* `Equiv.Perm.cycleIterateEquiv`: the points of a periodic cycle indexed by the iterates below its
-  minimal period, on which `σ` is `finRotate` (`Equiv.Perm.cycleIterateEquiv_finRotate`,
-  `Equiv.Perm.cycleIterateEquiv_symm_apply_right`).
-* `Equiv.Perm.sigmaCycleEquiv`: the enumeration of `α` along the cycles of `σ`.
-* `Equiv.Perm.orbitElemEquiv`: the enumeration along the `⟨σ⟩`-orbits with the representatives
-  `Quotient.out`, with fibres `Fin (minimalPeriod (σ • ·) ω.out)`
-  (`Equiv.Perm.orbitElemEquiv_apply`, `Equiv.Perm.orbitElemEquiv_succ`).
+* {forward}`Equiv.Perm.SameCycleQuotient`, {forward}`Equiv.Perm.CycleCarrier`: the cycles of
+  $`\sigma` and their points, with
+  {forward_lean (ns := Equiv.Perm)}`(Equiv.Perm.equivSigmaCycleCarrier σ : α ≃ Σ q, σ.CycleCarrier q)`.
+* {forward}`Equiv.Perm.cycleIterateEquiv`: the points of a periodic cycle indexed by the iterates
+  below its minimal period, on which $`\sigma` is {name}`finRotate`
+  ({forward}`Equiv.Perm.cycleIterateEquiv_finRotate`,
+  {forward}`Equiv.Perm.cycleIterateEquiv_symm_apply_right`).
+* {forward}`Equiv.Perm.sigmaCycleEquiv`: the enumeration of $`\alpha` along the cycles of $`\sigma`.
+* {forward}`Equiv.Perm.orbitElemEquiv`: the enumeration along the $`\langle\sigma\rangle`-orbits
+  with the representatives {name}`Quotient.out`, with fibres
+  $`\operatorname{Fin}(\operatorname{minimalPeriod}(x \mapsto \sigma \cdot x, \operatorname{out}(\omega)))`
+  ({forward}`Equiv.Perm.orbitElemEquiv_apply`, {forward}`Equiv.Perm.orbitElemEquiv_succ`).
 
 ## Main results
 
-* `Equiv.Perm.existsUnique_sameCycle_out`: the representatives `Quotient.out` of the cycle quotient
-  pick exactly one point on every cycle.
-* `Equiv.Perm.finite_of_existsUnique_sameCycle`: a choice of one point on every cycle of a
+* {forward}`Equiv.Perm.existsUnique_sameCycle_out`: the representatives {name}`Quotient.out` of the
+  cycle quotient pick exactly one point on every cycle.
+* {forward}`Equiv.Perm.finite_of_existsUnique_sameCycle`: a choice of one point on every cycle of a
   permutation of a finite type is indexed by a finite type.
-* `Equiv.Perm.sigmaCycleEquiv_finRotate`: `σ` acts as the cyclic shift on every cycle.
-* `Equiv.Perm.sigmaCycleEquiv_symm_fst`: a point lies in the enumerated cycle it belongs to.
-* `Equiv.Perm.prod_range_minimalPeriod`: a product over the iterates of a point below the length
-  of its cycle is the product over the points of that cycle.
-* `Equiv.Perm.prod_range_pow_eq_pow_prod_cycle`: a product over complete periods is a power
+* {forward}`Equiv.Perm.sigmaCycleEquiv_finRotate`: $`\sigma` acts as the cyclic shift on every
+  cycle.
+* {forward}`Equiv.Perm.sigmaCycleEquiv_symm_fst`: a point lies in the enumerated cycle it belongs
+  to.
+* {forward}`Equiv.Perm.prod_range_minimalPeriod`: a product over the iterates of a point below the
+  length of its cycle is the product over the points of that cycle.
+* {forward}`Equiv.Perm.prod_range_pow_eq_pow_prod_cycle`: a product over complete periods is a power
   of the distinct-cycle product, with exponent the number of periods.
-* `Equiv.Perm.prod_fin_eq_prod_range_minimalPeriod`,
-  `Equiv.Perm.prod_sigmaCycleEquiv_eq_prod_range`: a product along an enumerated cycle is the
-  product over the iterates of its representative below the length of the cycle.
-* `Equiv.Perm.partialProd_init_sigmaCycleEquiv`: the prefix products along an enumerated cycle are
-  the products over the first `i` iterates of its representative.
-* `Equiv.Perm.prod_quotient_sameCycle_prod_range`: a product over a finite type is the product
-  over the cycles of `σ` of the products along the cycles;
-  `Equiv.Perm.sum_quotient_sameCycle_sum_range` is the additive version.
+* {forward}`Equiv.Perm.prod_fin_eq_prod_range_minimalPeriod`,
+  {forward}`Equiv.Perm.prod_sigmaCycleEquiv_eq_prod_range`: a product along an enumerated cycle is
+  the product over the iterates of its representative below the length of the cycle.
+* {forward}`Equiv.Perm.partialProd_init_sigmaCycleEquiv`: the prefix products along an enumerated
+  cycle are the products over the first $`i` iterates of its representative.
+* {forward}`Equiv.Perm.prod_quotient_sameCycle_prod_range`: a product over a finite type is the
+  product over the cycles of $`\sigma` of the products along the cycles;
+  {forward}`Equiv.Perm.sum_quotient_sameCycle_sum_range` is the additive version.
 -/
 
 public section
@@ -80,8 +91,8 @@ namespace Equiv.Perm
 
 variable {α : Type*} (σ : Perm α)
 
-/-- A point lies in the cycle `O` exactly when it lies in the cycle of the representative
-`O.out`. -/
+/-- A point lies in the cycle {lean}`O` exactly when it lies in the cycle of the representative
+{lean}`O.out`. -/
 theorem sameCycle_out_iff {x : α} {O : Quotient (SameCycle.setoid σ)} :
     σ.SameCycle O.out x ↔ (⟦x⟧ : Quotient (SameCycle.setoid σ)) = O := by
   conv_rhs => rw [← Quotient.out_eq O]
@@ -93,7 +104,7 @@ theorem mk_pow_apply_out (O : Quotient (SameCycle.setoid σ)) (n : ℕ) :
     (⟦(σ ^ n) O.out⟧ : Quotient (SameCycle.setoid σ)) = O :=
   (σ.sameCycle_out_iff).mp ⟨(n : ℤ), by simp⟩
 
-/-- The representatives `Quotient.out` pick exactly one point on every cycle. -/
+/-- The representatives {name}`Quotient.out` pick exactly one point on every cycle. -/
 theorem existsUnique_sameCycle_out (x : α) :
     ∃! O : Quotient (SameCycle.setoid σ), σ.SameCycle O.out x :=
   ⟨⟦x⟧, σ.sameCycle_out_iff.mpr rfl, fun _ h ↦ (σ.sameCycle_out_iff.mp h).symm⟩
@@ -101,7 +112,7 @@ theorem existsUnique_sameCycle_out (x : α) :
 /-- The quotient by the relation of belonging to the same cycle. -/
 abbrev SameCycleQuotient := Quotient (SameCycle.setoid σ)
 
-/-- The points in the cycle indexed by the quotient class `q`. -/
+/-- The points in the cycle indexed by the quotient class {lean}`q`. -/
 abbrev CycleCarrier (q : σ.SameCycleQuotient) := {x : α // σ.SameCycle q.out x}
 
 /-- A permutation's underlying type is the disjoint union of its cycles. -/
@@ -146,7 +157,7 @@ noncomputable def cycleIterateEquiv (a : α) (ha : 0 < minimalPeriod σ a) :
 theorem cycleIterateEquiv_apply_val (a : α) (ha : 0 < minimalPeriod σ a)
     (i : Fin (minimalPeriod σ a)) : (σ.cycleIterateEquiv a ha i).val = σ^[i] a := (rfl)
 
-/-- `σ` advances the iterate index of a periodic cycle by one, cyclically. -/
+/-- {lean}`σ` advances the iterate index of a periodic cycle by one, cyclically. -/
 theorem cycleIterateEquiv_finRotate (a : α) (ha : 0 < minimalPeriod σ a)
     (i : Fin (minimalPeriod σ a)) :
     (σ.cycleIterateEquiv a ha (finRotate _ i)).val = σ (σ.cycleIterateEquiv a ha i).val := by
@@ -155,7 +166,8 @@ theorem cycleIterateEquiv_finRotate (a : α) (ha : 0 < minimalPeriod σ a)
   rw [cycleIterateEquiv_apply_val, cycleIterateEquiv_apply_val, h, iterate_mod_minimalPeriod_eq,
     iterate_succ_apply']
 
-/-- The iterate index of `σ x` on a periodic cycle is the cyclic successor of that of `x`. -/
+/-- The iterate index of {lean}`σ x` on a periodic cycle is the cyclic successor of that of
+{lean}`x`. -/
 theorem cycleIterateEquiv_symm_apply_right (a : α) (ha : 0 < minimalPeriod σ a)
     (x : {x : α // σ.SameCycle a x}) :
     (σ.cycleIterateEquiv a ha).symm ⟨σ x, x.property.apply_right⟩ =
@@ -163,14 +175,14 @@ theorem cycleIterateEquiv_symm_apply_right (a : α) (ha : 0 < minimalPeriod σ a
   rw [Equiv.symm_apply_eq]
   exact Subtype.ext (by rw [cycleIterateEquiv_finRotate, Equiv.apply_symm_apply])
 
-/-- Iterating `σ` from `a` as many times as the iterate index of a point of its cycle reaches that
-point. -/
+/-- Iterating {lean}`σ` from {lean}`a` as many times as the iterate index of a point of its cycle
+reaches that point. -/
 theorem pow_cycleIterateEquiv_symm_apply (a : α) (ha : 0 < minimalPeriod σ a)
     (x : {x : α // σ.SameCycle a x}) : (σ ^ ((σ.cycleIterateEquiv a ha).symm x : ℕ)) a = x := by
   rw [coe_pow, ← σ.cycleIterateEquiv_apply_val a ha, Equiv.apply_symm_apply]
 
 /-- The iterate index of a point of a periodic cycle is at most any number of steps leading to it
-from `a`. -/
+from {lean}`a`. -/
 theorem cycleIterateEquiv_symm_le_of_pow_apply_eq (a : α) (ha : 0 < minimalPeriod σ a)
     (x : {x : α // σ.SameCycle a x}) {k : ℕ} (hk : (σ ^ k) a = x) :
     ((σ.cycleIterateEquiv a ha).symm x : ℕ) ≤ k := by
@@ -179,7 +191,7 @@ theorem cycleIterateEquiv_symm_le_of_pow_apply_eq (a : α) (ha : 0 < minimalPeri
   rw [← (iterate_eq_iterate_iff_of_lt_minimalPeriod (Nat.mod_lt _ ha) (Fin.isLt _)).1 h]
   exact Nat.mod_le _ _
 
-/-- The base point `a` is the only point of its periodic cycle with iterate index zero. -/
+/-- The base point {lean}`a` is the only point of its periodic cycle with iterate index zero. -/
 theorem cycleIterateEquiv_symm_eq_zero_iff (a : α) (ha : 0 < minimalPeriod σ a)
     (x : {x : α // σ.SameCycle a x}) :
     ((σ.cycleIterateEquiv a ha).symm x : ℕ) = 0 ↔ (x : α) = a := by
@@ -187,7 +199,7 @@ theorem cycleIterateEquiv_symm_eq_zero_iff (a : α) (ha : 0 < minimalPeriod σ a
     (by rw [pow_zero, one_apply, h]))⟩
   simpa [h] using (σ.pow_cycleIterateEquiv_symm_apply a ha x).symm
 
-/-- Applying `σ` advances the iterate index on a periodic cycle by one modulo its length. -/
+/-- Applying {lean}`σ` advances the iterate index on a periodic cycle by one modulo its length. -/
 theorem cycleIterateEquiv_symm_apply_right_val_mod (a : α) (ha : 0 < minimalPeriod σ a)
     (x : {x : α // σ.SameCycle a x}) :
     ((σ.cycleIterateEquiv a ha).symm ⟨σ x, x.property.apply_right⟩ : ℕ) =
@@ -195,8 +207,8 @@ theorem cycleIterateEquiv_symm_apply_right_val_mod (a : α) (ha : 0 < minimalPer
   rw [cycleIterateEquiv_symm_apply_right]
   simp [finRotate_apply, Fin.val_add]
 
-/-- Applying `σ` increases the iterate index on a periodic cycle by one, unless it returns to the
-base point `a`. -/
+/-- Applying {lean}`σ` increases the iterate index on a periodic cycle by one, unless it returns to
+the base point {lean}`a`. -/
 theorem cycleIterateEquiv_symm_apply_right_val (a : α) (ha : 0 < minimalPeriod σ a)
     (x : {x : α // σ.SameCycle a x}) (hx : σ x ≠ a) :
     ((σ.cycleIterateEquiv a ha).symm ⟨σ x, x.property.apply_right⟩ : ℕ) =
@@ -205,7 +217,7 @@ theorem cycleIterateEquiv_symm_apply_right_val (a : α) (ha : 0 < minimalPeriod 
   refine h.trans (Nat.mod_eq_of_lt (lt_of_le_of_ne (Fin.isLt _) fun he => hx ?_))
   rwa [he, Nat.mod_self, cycleIterateEquiv_symm_eq_zero_iff] at h
 
-/-- The predecessor `σ⁻¹ a` of the base point has the largest iterate index on its periodic
+/-- The predecessor {lean}`σ⁻¹ a` of the base point has the largest iterate index on its periodic
 cycle. -/
 theorem cycleIterateEquiv_symm_le_symm_apply_symm (a : α) (ha : 0 < minimalPeriod σ a)
     (x : {x : α // σ.SameCycle a x}) :
@@ -264,10 +276,12 @@ private theorem bijective_sigmaCycle :
     · dsimp only
       rw [coe_pow, iterate_mod_minimalPeriod_eq, ← coe_pow, hk]
 
-/-- **The enumeration of a finite type along the cycles of a permutation.** The pair `⟨j, i⟩` of a
-cycle representative `rep j` of `σ` and an index `i` below the length
-`Function.minimalPeriod σ (rep j)` of its cycle goes to the iterate `(σ ^ i) (rep j)`. The length is
-written `(minimalPeriod σ (rep j) - 1) + 1`, which is the length since cycles are nonempty. -/
+/-- *The enumeration of a finite type along the cycles of a permutation.* The pair
+$`\langle j, i\rangle` of a cycle representative $`\operatorname{rep}(j)` of {lean}`σ` and an index
+$`i` below the length $`\operatorname{minimalPeriod}(\sigma, \operatorname{rep}(j))` of its cycle
+goes to the iterate $`(\sigma^i)(\operatorname{rep}(j))`. The length is written
+$`(\operatorname{minimalPeriod}(\sigma, \operatorname{rep}(j)) - 1) + 1`, which is the length since
+cycles are nonempty. -/
 noncomputable def sigmaCycleEquiv :
     (Σ j : J, Fin (minimalPeriod σ (rep j) - 1 + 1)) ≃ α :=
   Equiv.ofBijective _ (σ.bijective_sigmaCycle rep hrep)
@@ -277,7 +291,7 @@ theorem sigmaCycleEquiv_apply (j : J) (i : Fin (minimalPeriod σ (rep j) - 1 + 1
     σ.sigmaCycleEquiv rep hrep ⟨j, i⟩ = (σ ^ (i : ℕ)) (rep j) := by
   simp [sigmaCycleEquiv]
 
-/-- `σ` acts as the cyclic shift `finRotate` on every enumerated cycle. -/
+/-- {lean}`σ` acts as the cyclic shift {name}`finRotate` on every enumerated cycle. -/
 theorem sigmaCycleEquiv_finRotate (j : J) (i : Fin (minimalPeriod σ (rep j) - 1 + 1)) :
     σ.sigmaCycleEquiv rep hrep ⟨j, finRotate _ i⟩ = σ (σ.sigmaCycleEquiv rep hrep ⟨j, i⟩) := by
   rw [sigmaCycleEquiv_apply, sigmaCycleEquiv_apply, coe_pow, coe_pow,
@@ -287,7 +301,7 @@ theorem sigmaCycleEquiv_finRotate (j : J) (i : Fin (minimalPeriod σ (rep j) - 1
       iterate_zero_apply, iterate_minimalPeriod]
   · rfl
 
-/-- The points enumerated along the cycle of `rep j` are points of that cycle. -/
+/-- The points enumerated along the cycle of {lean}`rep j` are points of that cycle. -/
 theorem sameCycle_sigmaCycleEquiv (j : J) (i : Fin (minimalPeriod σ (rep j) - 1 + 1)) :
     σ.SameCycle (rep j) (σ.sigmaCycleEquiv rep hrep ⟨j, i⟩) :=
   ⟨(i : ℤ), by simp⟩
@@ -320,7 +334,8 @@ theorem prod_range_minimalPeriod [Fintype α] [DecidableRel σ.SameCycle] {M : T
 
 omit [Finite α] in
 /-- A product over complete periods repeats the distinct-cycle product with multiplicity
-`k / minimalPeriod σ x`. Only the point `x` needs to be periodic with period `k`. -/
+{lean}`k / minimalPeriod σ x`. Only the point {lean}`x` needs to be periodic with period {lean}`k`.
+-/
 @[to_additive sum_range_pow_eq_nsmul_sum_cycle
   /-- A sum over complete periods repeats the distinct-cycle sum with multiplicity
   `k / minimalPeriod σ x`. Only the point `x` needs to be periodic with period `k`. -/]
@@ -341,10 +356,10 @@ theorem prod_range_pow_eq_pow_prod_cycle [Fintype α] [DecidableRel σ.SameCycle
   rw [Finset.prod_range_mul_eq_prod_prod]
   simp only [hstep, Finset.prod_const, Finset.card_range, prod_range_minimalPeriod]
 
-/-- A product over the positions `Fin (minimalPeriod σ x - 1 + 1)` of the cycle of `x` is the
-product over the natural numbers below the length of that cycle. -/
-@[to_additive /-- A sum over the positions `Fin (minimalPeriod σ x - 1 + 1)` of the cycle of `x`
-is the sum over the natural numbers below the length of that cycle. -/]
+/-- A product over the positions {lean}`Fin (minimalPeriod σ x - 1 + 1)` of the cycle of {lean}`x`
+is the product over the natural numbers below the length of that cycle. -/
+@[to_additive /-- A sum over the positions {lean}`Fin (minimalPeriod σ x - 1 + 1)` of the cycle of
+{lean}`x` is the sum over the natural numbers below the length of that cycle. -/]
 theorem prod_fin_eq_prod_range_minimalPeriod {M : Type*} [CommMonoid M] (x : α) (f : ℕ → M) :
     ∏ i : Fin (minimalPeriod σ x - 1 + 1), f i = ∏ k ∈ Finset.range (minimalPeriod σ x), f k := by
   rw [Fin.prod_univ_eq_prod_range, minimalPeriod_sub_one_add_one]
@@ -359,8 +374,8 @@ theorem prod_sigmaCycleEquiv_eq_prod_range {M : Type*} [CommMonoid M] (f : α �
   simpa only [sigmaCycleEquiv_apply] using
     σ.prod_fin_eq_prod_range_minimalPeriod (rep j) fun k ↦ f ((σ ^ k) (rep j))
 
-/-- The prefix products along an enumerated cycle are the products over the first `i` iterates of
-its representative. -/
+/-- The prefix products along an enumerated cycle are the products over the first {lean}`i` iterates
+of its representative. -/
 theorem partialProd_init_sigmaCycleEquiv {M : Type*} [CommMonoid M] (f : α → M) (j : J)
     (i : Fin (minimalPeriod σ (rep j) - 1 + 1)) :
     Fin.partialProd (Fin.init fun l ↦ f (σ.sigmaCycleEquiv rep hrep ⟨j, l⟩)) i =
@@ -372,12 +387,14 @@ theorem partialProd_init_sigmaCycleEquiv {M : Type*} [CommMonoid M] (f : α → 
     simp [Fin.init]
 
 omit [Finite α] in
-/-- **Products over the cycles of a permutation.** For a permutation `σ` of a finite type, a
-product over the type is the product over the cycles `q` of `σ` of the products of the values at
-`(σ ^ i) q.out` for `i` below the length of the cycle of the representative `q.out`. -/
-@[to_additive /-- **Sums over the cycles of a permutation.** For a permutation `σ` of a finite
-type, a sum over the type is the sum over the cycles `q` of `σ` of the sums of the values at
-`(σ ^ i) q.out` for `i` below the length of the cycle of the representative `q.out`. -/]
+/-- *Products over the cycles of a permutation.* For a permutation {lean}`σ` of a finite type, a
+product over the type is the product over the cycles $`q` of {lean}`σ` of the products of the values
+at $`(\sigma^i)(\operatorname{out}(q))` for $`i` below the length of the cycle of the representative
+{name}`Quotient.out` of $`q`. -/
+@[to_additive /-- *Sums over the cycles of a permutation.* For a permutation {lean}`σ` of a finite
+type, a sum over the type is the sum over the cycles $`q` of {lean}`σ` of the sums of the values at
+$`(\sigma^i)(\operatorname{out}(q))` for $`i` below the length of the cycle of the representative
+{name}`Quotient.out` of $`q`. -/]
 theorem prod_quotient_sameCycle_prod_range [Fintype α] [Fintype (Quotient (SameCycle.setoid σ))]
     {M : Type*} [CommMonoid M] (f : α → M) :
     ∏ q : Quotient (SameCycle.setoid σ), ∏ i ∈ Finset.range (minimalPeriod σ q.out),
@@ -391,8 +408,9 @@ section OrbitElem
 
 variable {ι : Type*} [Finite ι] (σ : Perm ι)
 
-/-- The enumeration `⟨ω, t⟩ ↦ (σ ^ t) ω.out` of `ι` along the `⟨σ⟩`-orbits, obtained from
-`Equiv.Perm.sigmaCycleEquiv` with the representatives `Quotient.out`. -/
+/-- The enumeration $`\langle\omega, t\rangle \mapsto (\sigma^t)(\operatorname{out}(\omega))` of
+{lean}`ι` along the $`\langle\sigma\rangle`-orbits, obtained from {name}`Equiv.Perm.sigmaCycleEquiv`
+with the representatives {name}`Quotient.out`. -/
 noncomputable def orbitElemEquiv :
     (Σ ω : MulAction.orbitRel.Quotient (Subgroup.zpowers σ) ι,
       Fin (Function.minimalPeriod (σ • ·) ω.out)) ≃ ι :=
@@ -400,14 +418,15 @@ noncomputable def orbitElemEquiv :
       finCongr (σ.minimalPeriod_sub_one_add_one ω.out).symm).trans
     (σ.sigmaCycleEquiv Quotient.out σ.existsUnique_sameCycle_orbitRel_out)
 
-/-- The enumeration along the `⟨σ⟩`-orbits sends `⟨ω, t⟩` to `(σ ^ t) ω.out`. -/
+/-- The enumeration along the $`\langle\sigma\rangle`-orbits sends $`\langle\omega, t\rangle` to
+{lean}`(σ ^ (t : ℕ)) ω.out`. -/
 theorem orbitElemEquiv_apply (ω : MulAction.orbitRel.Quotient (Subgroup.zpowers σ) ι)
     (t : Fin (Function.minimalPeriod (σ • ·) ω.out)) :
     σ.orbitElemEquiv ⟨ω, t⟩ = (σ ^ (t : ℕ)) ω.out :=
   σ.sigmaCycleEquiv_apply Quotient.out σ.existsUnique_sameCycle_orbitRel_out ω _
 
-/-- `σ` acts as the cyclic shift `finRotate` on every fibre of the enumeration along the
-`⟨σ⟩`-orbits. -/
+/-- {lean}`σ` acts as the cyclic shift {name}`finRotate` on every fibre of the enumeration along the
+$`\langle\sigma\rangle`-orbits. -/
 theorem orbitElemEquiv_succ (ω : MulAction.orbitRel.Quotient (Subgroup.zpowers σ) ι)
     (t : Fin (Function.minimalPeriod (σ • ·) ω.out)) :
     σ (σ.orbitElemEquiv ⟨ω, t⟩) =

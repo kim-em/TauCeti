@@ -11,40 +11,50 @@ public import TauCeti.GroupTheory.Perm.ComputedCycleType
 import Mathlib.Dynamics.PeriodicPts.Lemmas
 import TauCeti.GroupTheory.Perm.Cycle.InsertLast
 import TauCeti.GroupTheory.Perm.Cycle.PeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products along the cycles of a permutation
 
-For a permutation `σ` of `Fin n` and a tuple `x : Fin n → R` in a monoid, the cycle product
-`σ.cycleProduct x i` is the product `x_i x_{σ i} ⋯` along the cycle of `σ` through `i`, read
-starting at `i`. For a function `T : R → A` to a commutative monoid, the cycle term
-`T^σ(x) = ∏ T(x_{j₁} ⋯ x_{jₛ})` is the product over the cycles `(j₁ … jₛ)` of `σ`, fixed points
-included, each cycle read from its least element `i` in the order `i, σ i, σ² i, …`.
+For a permutation $`\sigma` of {forward_lean}`Fin n` and a tuple
+$`x \colon \operatorname{Fin} n \to R` in a monoid, the cycle product
+{forward_lean}`Equiv.Perm.cycleProduct σ x i` is the product
+$`x_i x_{\sigma(i)} \cdots` along the cycle of $`\sigma` through $`i`, read starting at $`i`. For a
+function $`T \colon R \to A` to a commutative monoid, the cycle term
+$`T^\sigma(x) = \prod T(x_{j_1} \cdots x_{j_s})` is the product over the cycles $`(j_1 \ldots j_s)`
+of $`\sigma`, fixed points included, each cycle read from its least element $`i` in the order
+$`i, \sigma(i), \sigma^2(i), \ldots`.
 
-When `T(ab) = T(ba)`, `T` of a cycle product does not depend on where the cycle is read from, so
+When $`T(ab) = T(ba)`, $`T` of a cycle product does not depend on where the cycle is read from, so
 the cycle term is unchanged by relabelling the entries.
 
 ## Main declarations
 
-* `Equiv.Perm.cycleProduct σ x i`: the product `x_i x_{σ i} ⋯ x_{σ^(k-1) i}` along the cycle of
-  `i`, where `k` is the minimal period of `i`.
-* `Equiv.Perm.map_cycleProduct_eq_of_sameCycle`: for `T(ab) = T(ba)`, `T` of the cycle product
-  is the same at all points of a cycle.
-* `TauCeti.cycleTerm T σ x`: the product of `T (σ.cycleProduct x i)` over the least elements `i`
-  of the cycles of `σ`.
-* `TauCeti.cycleTerm_conj`: for `T(ab) = T(ba)`, relabelling the entries does not change the
-  cycle term.
-* `Equiv.Perm.cycleProduct_comp`, `TauCeti.cycleTerm_comp`: cycle products and cycle terms are
-  compatible with monoid homomorphisms applied to the entries.
-* `TauCeti.cycleTerm_snoc_eq_mul_cycleTerm`, `TauCeti.cycleTerm_snoc_eq_cycleTerm_update`: the
-  cycle term of a permutation of `Fin (n + 1)` in terms of the permutation of `Fin n` obtained by
-  deleting the last point from its cycle. If the last point is fixed, its entry `y` contributes
-  the factor `T y`; if it sits just before `k`, it multiplies the entry at `k` by `y` on the left.
+* {forward_lean}`Equiv.Perm.cycleProduct σ x i`: the product
+  $`x_i x_{\sigma(i)} \cdots x_{\sigma^{k-1}(i)}` along the cycle of $`i`, where $`k` is the
+  minimal period of $`i`.
+* {forward}`Equiv.Perm.map_cycleProduct_eq_of_sameCycle`: for $`T(ab) = T(ba)`, $`T` of the cycle
+  product is the same at all points of a cycle.
+* {forward_lean}`TauCeti.cycleTerm T σ x`: the product of $`T` applied to
+  {forward_lean}`Equiv.Perm.cycleProduct σ x i` over the least elements $`i` of the cycles of
+  $`\sigma`.
+* {forward}`TauCeti.cycleTerm_conj`: for $`T(ab) = T(ba)`, relabelling the entries does not change
+  the cycle term.
+* {forward}`Equiv.Perm.cycleProduct_comp`, {forward}`TauCeti.cycleTerm_comp`: cycle products and
+  cycle terms are compatible with monoid homomorphisms applied to the entries.
+* {forward}`TauCeti.cycleTerm_snoc_eq_mul_cycleTerm`,
+  {forward}`TauCeti.cycleTerm_snoc_eq_cycleTerm_update`: the cycle term of a permutation of
+  {forward_lean}`Fin (n + 1)` in terms of the permutation of {forward_lean}`Fin n` obtained by
+  deleting the last point from its cycle. If the last point is fixed, its entry $`y` contributes
+  the factor $`T(y)`; if it sits just before $`k`, it multiplies the entry at $`k` by $`y` on the
+  left.
 
 ## References
 
-* [G. Chenevier, *The p-adic analytic space of pseudocharacters of a profinite group and
-  pseudorepresentations over arbitrary rings*, §1.10](https://arxiv.org/abs/0809.0415)
+* [G. Chenevier, _The p-adic analytic space of pseudocharacters of a profinite group and
+  pseudorepresentations over arbitrary rings_, §1.10](https://arxiv.org/abs/0809.0415)
 -/
 
 public section
@@ -57,8 +67,9 @@ namespace Equiv.Perm
 
 variable {R : Type*} [Monoid R] {n : ℕ}
 
-/-- The product `x_i x_{σ i} ⋯ x_{σ^(k-1) i}` of the entries of `x` along the cycle of `σ`
-through `i`, read starting at `i`, where `k` is the minimal period of `i` under `σ`. -/
+/-- The product $`x_i x_{\sigma i} \cdots x_{\sigma^{k-1} i}` of the entries of {lean}`x` along the
+cycle of {lean}`σ` through {lean}`i`, read starting at {lean}`i`, where $`k` is the minimal period
+of {lean}`i` under {lean}`σ`. -/
 def cycleProduct (σ : Perm (Fin n)) (x : Fin n → R) (i : Fin n) : R :=
   (List.ofFn fun k : Fin (minimalPeriod σ i) ↦ x ((σ ^ (k : ℕ)) i)).prod
 
@@ -67,19 +78,20 @@ theorem cycleProduct_def (σ : Perm (Fin n)) (x : Fin n → R) (i : Fin n) :
       (List.ofFn fun k : Fin (minimalPeriod σ i) ↦ x ((σ ^ (k : ℕ)) i)).prod :=
   (rfl)
 
-/-- At a fixed point `i` of `σ` the cycle product is the entry `x i`. -/
+/-- At a fixed point {lean}`i` of {lean}`σ` the cycle product is the entry {lean}`x i`. -/
 theorem cycleProduct_of_isFixedPt {σ : Perm (Fin n)} (x : Fin n → R) {i : Fin n}
     (hi : IsFixedPt σ i) : σ.cycleProduct x i = x i := by
   have h : minimalPeriod σ i = 1 := minimalPeriod_eq_one_iff_isFixedPt.mpr hi
   rw [cycleProduct_def, List.ofFn_congr h]
   simp
 
-/-- For the identity permutation the cycle product at `i` is `x i`. -/
+/-- For the identity permutation the cycle product at {lean}`i` is {lean}`x i`. -/
 @[simp]
 theorem cycleProduct_one (x : Fin n → R) (i : Fin n) : (1 : Perm (Fin n)).cycleProduct x i = x i :=
   cycleProduct_of_isFixedPt x (by simp [IsFixedPt])
 
-/-- For the transposition of `i ≠ j`, the cycle product starting at `i` is `x i * x j`. -/
+/-- For the transposition of $`i \ne j`, the cycle product starting at {lean}`i` is
+{lean}`x i * x j`. -/
 theorem cycleProduct_swap_left (x : Fin n → R) {i j : Fin n} (hij : i ≠ j) :
     (swap i j).cycleProduct x i = x i * x j := by
   have : Fact (Nat.Prime 2) := ⟨Nat.prime_two⟩
@@ -89,12 +101,13 @@ theorem cycleProduct_swap_left (x : Fin n → R) {i j : Fin n} (hij : i ≠ j) :
   rw [cycleProduct_def, List.ofFn_congr h]
   simp [List.ofFn_succ, pow_succ]
 
-/-- For the transposition of `i ≠ j`, the cycle product starting at `j` is `x j * x i`. -/
+/-- For the transposition of $`i \ne j`, the cycle product starting at {lean}`j` is
+{lean}`x j * x i`. -/
 theorem cycleProduct_swap_right (x : Fin n → R) {i j : Fin n} (hij : i ≠ j) :
     (swap i j).cycleProduct x j = x j * x i := by
   rw [swap_comm, cycleProduct_swap_left x hij.symm]
 
-/-- Relabelling the entries along `τ` relabels the cycle products. -/
+/-- Relabelling the entries along {lean}`τ` relabels the cycle products. -/
 theorem cycleProduct_conj (σ τ : Perm (Fin n)) (x : Fin n → R) (i : Fin n) :
     (τ * σ * τ⁻¹).cycleProduct (x ∘ ⇑τ⁻¹) (τ i) = σ.cycleProduct x i := by
   have h : minimalPeriod (τ * σ * τ⁻¹) (τ i) = minimalPeriod σ i :=
@@ -104,8 +117,8 @@ theorem cycleProduct_conj (σ τ : Perm (Fin n)) (x : Fin n → R) (i : Fin n) :
   rw [cycleProduct_def, cycleProduct_def, List.ofFn_congr h]
   simp only [conj_pow, mul_apply, coe_inv, symm_apply_apply, comp_apply, Fin.val_cast]
 
-/-- If `T(ab) = T(ba)`, then `T` of the cycle product does not depend on the starting point:
-reading the cycle from `σ i` instead of `i` rotates the product. -/
+/-- If $`T(ab) = T(ba)`, then {lean}`T` of the cycle product does not depend on the starting point:
+reading the cycle from {lean}`σ i` instead of {lean}`i` rotates the product. -/
 theorem map_cycleProduct_apply {β : Type*} {T : R → β} (hT : ∀ a b, T (a * b) = T (b * a))
     (σ : Perm (Fin n)) (x : Fin n → R) (i : Fin n) :
     T (σ.cycleProduct x (σ i)) = T (σ.cycleProduct x i) := by
@@ -119,7 +132,8 @@ theorem map_cycleProduct_apply {β : Type*} {T : R → β} (hT : ∀ a b, T (a *
     List.ofFn_succ', List.ofFn_succ, List.prod_concat, List.prod_cons, hT]
   simp [← mul_apply, ← pow_succ, hper]
 
-/-- If `T(ab) = T(ba)`, then `T` of the cycle product is the same at all points of a cycle. -/
+/-- If $`T(ab) = T(ba)`, then {lean}`T` of the cycle product is the same at all points of a cycle.
+-/
 theorem map_cycleProduct_eq_of_sameCycle {β : Type*} {T : R → β}
     (hT : ∀ a b, T (a * b) = T (b * a)) {σ : Perm (Fin n)} (x : Fin n → R) {i j : Fin n}
     (hij : σ.SameCycle i j) : T (σ.cycleProduct x i) = T (σ.cycleProduct x j) := by
@@ -135,13 +149,14 @@ theorem cycleProduct_comp {R' F : Type*} [Monoid R'] [FunLike F R R'] [MonoidHom
     σ.cycleProduct (f ∘ x) i = f (σ.cycleProduct x i) := by
   simp [cycleProduct_def, map_list_prod, List.map_ofFn, Function.comp_def]
 
-/-- Changing the entries off the orbit of `i` does not change the cycle product at `i`. -/
+/-- Changing the entries off the orbit of {lean}`i` does not change the cycle product at {lean}`i`.
+-/
 theorem cycleProduct_congr {σ : Perm (Fin n)} {x x' : Fin n → R} {i : Fin n}
     (h : ∀ j : ℕ, x ((σ ^ j) i) = x' ((σ ^ j) i)) : σ.cycleProduct x i = σ.cycleProduct x' i := by
   simp only [cycleProduct_def, h]
 
-/-- Multiplying the entry at `i` by `a` on the left multiplies the cycle product read from `i` by
-`a` on the left. -/
+/-- Multiplying the entry at {lean}`i` by {lean}`a` on the left multiplies the cycle product read
+from {lean}`i` by {lean}`a` on the left. -/
 theorem cycleProduct_update_mul_self (σ : Perm (Fin n)) (x : Fin n → R) (a : R) (i : Fin n) :
     σ.cycleProduct (update x i (a * x i)) i = a * σ.cycleProduct x i := by
   obtain ⟨p, hp⟩ := σ.exists_minimalPeriod_eq_succ i
@@ -160,8 +175,9 @@ namespace TauCeti
 
 variable {R : Type*} [Monoid R] {A : Type*} [CommMonoid A] {n : ℕ}
 
-/-- The cycle term `T^σ(x) = ∏ T(x_{j₁} ⋯ x_{jₛ})` over the cycles `(j₁ … jₛ)` of `σ`, fixed
-points included, each cycle read from its least element (`Equiv.Perm.cycleProduct`). -/
+/-- The cycle term $`T^\sigma(x) = \prod T(x_{j_1} \cdots x_{j_s})` over the cycles
+$`(j_1 \ldots j_s)` of {lean}`σ`, fixed points included, each cycle read from its least element
+({name}`Equiv.Perm.cycleProduct`). -/
 def cycleTerm (T : R → A) (σ : Perm (Fin n)) (x : Fin n → R) : A :=
   ∏ i ∈ Finset.univ.filter σ.IsCycleMin, T (σ.cycleProduct x i)
 
@@ -169,13 +185,13 @@ theorem cycleTerm_def (T : R → A) (σ : Perm (Fin n)) (x : Fin n → R) :
     cycleTerm T σ x = ∏ i ∈ Finset.univ.filter σ.IsCycleMin, T (σ.cycleProduct x i) :=
   (rfl)
 
-/-- The cycle term of the empty tuple is `1`. -/
+/-- The cycle term of the empty tuple is $`1`. -/
 @[simp]
 theorem cycleTerm_fin_zero (T : R → A) (σ : Perm (Fin 0)) (x : Fin 0 → R) :
     cycleTerm T σ x = 1 := by
   simp [cycleTerm_def]
 
-/-- The cycle term of the identity is `∏ᵢ T(xᵢ)`: every point is its own cycle. -/
+/-- The cycle term of the identity is $`\prod_i T(x_i)`: every point is its own cycle. -/
 @[simp]
 theorem cycleTerm_one (T : R → A) (x : Fin n → R) :
     cycleTerm T 1 x = ∏ i, T (x i) := by
@@ -184,7 +200,7 @@ theorem cycleTerm_one (T : R → A) (x : Fin n → R) :
     exact hij.le]
   simp
 
-/-- The cycle term of the transposition of two entries is `T(x₀x₁)`: one cycle factor. -/
+/-- The cycle term of the transposition of two entries is $`T(x_0x_1)`: one cycle factor. -/
 theorem cycleTerm_swap_fin_two (T : R → A) (x : Fin 2 → R) :
     cycleTerm T (swap 0 1) x = T (x 0 * x 1) := by
   have h : Finset.univ.filter (swap 0 1 : Perm (Fin 2)).IsCycleMin = {0} := by
@@ -196,7 +212,7 @@ theorem cycleTerm_swap_fin_two (T : R → A) (x : Fin 2 → R) :
       exact absurd (h 0 ⟨1, by simp⟩) (by decide)
   rw [cycleTerm_def, h, Finset.prod_singleton, Perm.cycleProduct_swap_left x (by decide)]
 
-/-- If `T(ab) = T(ba)`, relabelling the entries along `τ` does not change the cycle term. -/
+/-- If $`T(ab) = T(ba)`, relabelling the entries along {lean}`τ` does not change the cycle term. -/
 theorem cycleTerm_conj {T : R → A} (hT : ∀ a b, T (a * b) = T (b * a))
     (σ τ : Perm (Fin n)) (x : Fin n → R) :
     cycleTerm T (τ * σ * τ⁻¹) (x ∘ ⇑τ⁻¹) = cycleTerm T σ x := by
@@ -215,8 +231,8 @@ theorem cycleTerm_conj {T : R → A} (hT : ∀ a b, T (a * b) = T (b * a))
     rw [Perm.cycleProduct_conj, hj]
     exact Perm.map_cycleProduct_eq_of_sameCycle hT x (σ.sameCycle_cycleMin j)
 
-/-- Applying a monoid homomorphism `f` to the entries before taking the cycle term of `T` is
-taking the cycle term of `T ∘ f`. -/
+/-- Applying a monoid homomorphism {lean}`f` to the entries before taking the cycle term of
+{lean}`T` is taking the cycle term of $`T \circ f`. -/
 theorem cycleTerm_comp {R' F : Type*} [Monoid R'] [FunLike F R R'] [MonoidHomClass F R R']
     (T : R' → A) (f : F) (σ : Perm (Fin n)) (x : Fin n → R) :
     cycleTerm T σ (f ∘ x) = cycleTerm (T ∘ f) σ x := by
@@ -224,12 +240,13 @@ theorem cycleTerm_comp {R' F : Type*} [Monoid R'] [FunLike F R R'] [MonoidHomCla
 
 section Insert
 
-/-! ### Adding a last point to a permutation
+/-! # Adding a last point to a permutation
 
-A permutation `τ` of `Fin (n + 1)` restricts to a permutation `σ` of `Fin n` by deleting the last
-point `Fin.last n` from its cycle. Either that point is fixed by `τ`, or it sits in the cycle of
-`σ` just before some `k`. In the second case the cycles of `τ` are those of `σ` with the last point
-inserted, and their least elements are the same (`TauCeti.GroupTheory.Perm.Cycle.InsertLast`). -/
+A permutation $`\tau` of {forward_lean}`Fin (n + 1)` restricts to a permutation $`\sigma` of
+{forward_lean}`Fin n` by deleting the last point {forward_lean}`Fin.last n` from its cycle. Either
+that point is fixed by $`\tau`, or it sits in the cycle of $`\sigma` just before some $`k`. In the
+second case the cycles of $`\tau` are those of $`\sigma` with the last point inserted, and their
+least elements are the same ({Lean.Doc.module}`TauCeti.GroupTheory.Perm.Cycle.InsertLast`). -/
 
 variable {σ : Perm (Fin n)} {τ : Perm (Fin (n + 1))} {k : Fin n}
 
@@ -249,8 +266,9 @@ private theorem cycleProduct_last_of_insert (x : Fin (n + 1) → R)
   congr 2
   exact List.ofFn_inj.mpr (funext fun j ↦ by simp [Perm.pow_succ_apply_last_of_insert hc hl j.isLt])
 
-/-- Inserting a new last point into `σ` just before `k`: the cycle term at `Fin.snoc x y`
-is the cycle term of `σ` at the tuple in which `x k` is replaced by `y * x k`. -/
+/-- Inserting a new last point into {lean}`σ` just before {lean}`k`: the cycle term at
+{forward_lean}`Fin.snoc x y` is the cycle term of {lean}`σ` at the tuple in which {lean}`x k` is
+replaced by {lean}`y * x k`. -/
 theorem cycleTerm_snoc_eq_cycleTerm_update {T : R → A} (hT : ∀ a b, T (a * b) = T (b * a))
     (hc : ∀ i, τ i.castSucc = if σ i = k then Fin.last n else (σ i).castSucc)
     (hl : τ (Fin.last n) = k.castSucc) (x : Fin n → R) (y : R) :
@@ -268,8 +286,8 @@ theorem cycleTerm_snoc_eq_cycleTerm_update {T : R → A} (hT : ∀ a b, T (a * b
     refine congrArg T (Perm.cycleProduct_congr fun j ↦ (update_of_ne (fun h ↦ hki ?_) _ _).symm)
     exact Perm.SameCycle.symm ⟨(j : ℤ), by simpa using h⟩
 
-/-- Adding a new fixed last point to `σ`: the cycle term at `Fin.snoc x y` is `T y` times the
-cycle term of `σ` at `x`. -/
+/-- Adding a new fixed last point to {lean}`σ`: the cycle term at {forward_lean}`Fin.snoc x y` is
+{lean}`T y` times the cycle term of {lean}`σ` at {lean}`x`. -/
 theorem cycleTerm_snoc_eq_mul_cycleTerm (T : R → A)
     (hc : ∀ i, τ i.castSucc = (σ i).castSucc) (hl : τ (Fin.last n) = Fin.last n)
     (x : Fin n → R) (y : R) :

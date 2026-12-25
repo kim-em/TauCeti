@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.Solvable.Composition.Series
 public import TauCeti.GroupTheory.CompositionSeries.JordanHolder
 
+set_option doc.verso true
+
 /-!
 # Derived length and composition length
 

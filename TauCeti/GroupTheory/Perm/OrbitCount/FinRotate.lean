@@ -7,18 +7,21 @@ module
 
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 public import Mathlib.GroupTheory.Perm.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits of cyclic rotation
 
 Cyclic rotation of a nonempty finite ordinal is a single cycle through every point, including the
-singleton case where the rotation is the identity: its full cycle partition has the one part `n`,
-so it has one orbit and order `n`. Its powers that are again single cycles through every point
-are exactly those with exponent coprime to `n`. The orbit count includes fixed points. The
+singleton case where the rotation is the identity: its full cycle partition has the one part $`n`,
+so it has one orbit and order $`n`. Its powers that are again single cycles through every point
+are exactly those with exponent coprime to $`n`. The orbit count includes fixed points. The
 formula is useful when a traversal permutation is identified, up to conjugacy, with cyclic
 rotation: it reduces the resulting orbit or component count to whether the underlying ordinal is
 empty. Conversely, every permutation of a finite type with a single orbit becomes cyclic rotation
-after numbering the type suitably (`TauCeti.exists_equiv_permCongr_eq_finRotate`).
+after numbering the type suitably ({forward}`TauCeti.exists_equiv_permCongr_eq_finRotate`).
 -/
 
 public section
@@ -28,7 +31,7 @@ namespace TauCeti
 open Equiv Equiv.Perm
 
 /-- The full cycle partition of cyclic rotation of a nonempty finite ordinal has the single
-part `n`. -/
+part {lean}`n`. -/
 theorem parts_partition_finRotate {n : ℕ} (hn : n ≠ 0) : (finRotate n).partition.parts = {n} := by
   rcases n with _ | _ | n
   · exact absurd rfl hn
@@ -37,13 +40,13 @@ theorem parts_partition_finRotate {n : ℕ} (hn : n ≠ 0) : (finRotate n).parti
   · rw [parts_partition_of_isCycle isCycle_finRotate, supportFinset_finRotate]
     simp
 
-/-- Cyclic rotation of a nonempty finite ordinal of length `n` has order `n`. -/
+/-- Cyclic rotation of a nonempty finite ordinal of length {lean}`n` has order {lean}`n`. -/
 theorem orderOf_finRotate {n : ℕ} (hn : n ≠ 0) : orderOf (finRotate n) = n := by
   rw [← lcm_parts_partition, parts_partition_finRotate hn, Multiset.lcm_singleton, normalize_eq]
 
-/-- A power of cyclic rotation of a nonempty finite ordinal of length `n`, with exponent coprime
-to `n`, is again a single cycle through every point: its full cycle partition has the single
-part `n`. -/
+/-- A power of cyclic rotation of a nonempty finite ordinal of length {lean}`n`, with exponent
+coprime to {lean}`n`, is again a single cycle through every point: its full cycle partition has the
+single part {lean}`n`. -/
 theorem parts_partition_finRotate_pow {n k : ℕ} (hn : n ≠ 0) (hk : k.Coprime n) :
     (finRotate n ^ k).partition.parts = {n} := by
   rcases n with _ | _ | n
@@ -55,8 +58,8 @@ theorem parts_partition_finRotate_pow {n k : ℕ} (hn : n ≠ 0) (hk : k.Coprime
       supportFinset_pow_coprime hk', supportFinset_finRotate]
     simp
 
-/-- A power of cyclic rotation of a nonempty finite ordinal of length `n` is a single cycle
-through every point exactly when its exponent is coprime to `n`. -/
+/-- A power of cyclic rotation of a nonempty finite ordinal of length {lean}`n` is a single cycle
+through every point exactly when its exponent is coprime to {lean}`n`. -/
 @[simp]
 theorem parts_partition_finRotate_pow_eq_singleton_iff {n k : ℕ} (hn : n ≠ 0) :
     (finRotate n ^ k).partition.parts = {n} ↔ k.Coprime n := by
@@ -74,9 +77,9 @@ theorem orbitCount_finRotate (n : ℕ) : orbitCount (finRotate n) = if n = 0 the
     rw [orbitCount_eq_card_parts_partition, parts_partition_of_isEmpty, Multiset.card_zero]
   · rw [orbitCount_eq_card_parts_partition, parts_partition_finRotate hn, Multiset.card_singleton]
 
-/-- **A permutation with one orbit is cyclic rotation in a suitable numbering.** A permutation
+/-- *A permutation with one orbit is cyclic rotation in a suitable numbering.* A permutation
 of a finite type with a single orbit is carried to cyclic rotation by some equivalence of the
-type with `Fin n`. -/
+type with {forward_lean}`Fin n`. -/
 theorem exists_equiv_permCongr_eq_finRotate {α : Type*} [Fintype α] {σ : Perm α}
     (hσ : orbitCount σ = 1) : ∃ e : α ≃ Fin (Fintype.card α), e.permCongr σ = finRotate _ := by
   classical

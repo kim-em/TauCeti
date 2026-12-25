@@ -8,11 +8,13 @@ module
 public import Mathlib.Data.Set.Countable
 public import Mathlib.GroupTheory.Coset.Basic
 
+set_option doc.verso true
+
 /-!
 # Avoiding countably many cosets
 
 No countable family of cosets of a countable subgroup covers an uncountable group.
-This gives a direction in `Kˣ` outside countably many forbidden classes modulo `q^ℤ`.
+This gives a direction in $`K^x` outside countably many forbidden classes modulo $`q^{\mathbb{Z}}`.
 -/
 
 public section

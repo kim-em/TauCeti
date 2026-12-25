@@ -10,49 +10,67 @@ public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 import TauCeti.GroupTheory.Complement.Conjugacy
 import TauCeti.GroupTheory.OrderOfElement.Commute
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy in the generator coset of a coprime cyclic action
 
-Let a group `S` act on a group `X` by automorphisms, form `X ⋊ S` as
-`X ⋊[MulDistribMulAction.toMulAut S X] S`, and let `C = FixedPoints.subgroup S X` be the fixed-point
-subgroup. Let `a` generate `S`. This file describes the conjugacy classes and centralizers in the
-coset of `inr a` modulo the normal factor `inl X`.
+Let a group $`S` act on a group $`X` by automorphisms, form $`X \rtimes S` as
+the {name}`SemidirectProduct` along {name}`MulDistribMulAction.toMulAut`, and let $`C`, the
+subgroup {name}`FixedPoints.subgroup` of $`S` and $`X`, be the fixed-point subgroup. Let $`a`
+generate $`S`. This file describes the conjugacy classes and centralizers in the coset of
+$`\operatorname{inr}(a)` modulo the normal factor the image of $`X`
+under {name}`SemidirectProduct.inl`.
 
-* For finite `X` and `S` of coprime orders, the power `g ^ Nat.card X` of an element `g` of the
-  coset has the order of `S` and so generates a complement of `inl X`. Conjugacy of coprime
-  complements, `Subgroup.IsComplement'.exists_mem_conj_smul_eq_of_isSolvable_quotient`, conjugates
-  this complement onto `inr S` by an element of `inl X`, and the same conjugator moves `g` to a
-  representative `inr a * inl t` with `t ∈ C`.
-* For `t ∈ C` of order prime to the order of `a`, a power of `inr a * inl t` recovers `inr a`.
-  Hence anything semiconjugating two such representatives commutes with `inr a` and has normal
-  coordinate in `C`. So `inr a * inl t₁` and `inr a * inl t₂` are conjugate in `X ⋊ S` exactly when
-  `t₁` and `t₂` are conjugate in `C`, and the centralizer of `inr a * inl t` is the pointwise
-  product of `inr S` with the image under `inl` of the centralizer of `t` in `C`.
-* Together, these say that each element of the coset is `inl z * (inr a * inl t) * (inl z)⁻¹` for
-  exactly `|C|` pairs `(z, t) ∈ X × C`. So the sum over the coset of a function invariant under
-  conjugation by `inl X` is `|X : C|` times its sum over the representatives `inr a * inl t`.
+* For finite $`X` and $`S` of coprime orders, the power $`g^{|X|}` of an element $`g` of the coset
+  has the order of $`S` and so generates a complement of $`\operatorname{inl}(X)`. Conjugacy of
+  coprime complements,
+  {name}`Subgroup.IsComplement'.exists_mem_conj_smul_eq_of_isSolvable_quotient`, conjugates this
+  complement onto the image of $`S` under {name}`SemidirectProduct.inr` by an element of
+  $`\operatorname{inl}(X)`, and the same conjugator moves $`g` to a representative
+  $`\operatorname{inr}(a) \cdot \operatorname{inl}(t)` with $`t \in C`.
+* For $`t \in C` of order prime to the order of $`a`, a power of
+  $`\operatorname{inr}(a) \cdot \operatorname{inl}(t)` recovers {name}`SemidirectProduct.inr` of
+  $`a`. Hence anything semiconjugating two such representatives commutes with
+  {name}`SemidirectProduct.inr` of $`a` and has normal coordinate in $`C`. So
+  $`\operatorname{inr}(a) \cdot \operatorname{inl}(t_1)` and
+  $`\operatorname{inr}(a) \cdot \operatorname{inl}(t_2)` are conjugate in $`X \rtimes S` exactly
+  when $`t_1` and $`t_2` are conjugate in $`C`, and the centralizer of
+  $`\operatorname{inr}(a) \cdot \operatorname{inl}(t)` is the pointwise product of
+  $`\operatorname{inr}(S)` with the image under {name}`SemidirectProduct.inl` of the centralizer of
+  $`t` in $`C`.
+* Together, these say that each element of the coset is
+  $`\operatorname{inl}(z) \cdot (\operatorname{inr}(a) \cdot \operatorname{inl}(t)) \cdot \operatorname{inl}(z)^{-1}`
+  for exactly $`|C|` pairs $`(z, t) \in X \times C`. So the sum over the coset of a function
+  invariant under conjugation by the image of $`X` under {name}`SemidirectProduct.inl` is $`|X : C|`
+  times its sum over the representatives $`\operatorname{inr}(a) \cdot \operatorname{inl}(t)`.
 
 ## Main results
 
-* `SemidirectProduct.exists_conj_inr_mul_inl_fixed_of_coprime`: every element of the coset of a
-  generator is conjugate by an element of the normal factor to `inr a * inl t` with `t ∈ C`.
-* `SemidirectProduct.semiconjBy_inr_mul_inl_iff_of_coprime`: semiconjugacy between two such
+* {forward}`SemidirectProduct.exists_conj_inr_mul_inl_fixed_of_coprime`: every element of the coset
+  of a generator is conjugate by an element of the normal factor to
+  $`\operatorname{inr}(a) \cdot \operatorname{inl}(t)` with $`t \in C`.
+* {forward}`SemidirectProduct.semiconjBy_inr_mul_inl_iff_of_coprime`: semiconjugacy between two such
   representatives, in coordinates.
-* `TauCeti.isConj_inr_mul_inl_iff_of_coprime`: two such representatives are conjugate exactly when
-  their normal coordinates are conjugate in `C`.
-* `TauCeti.mem_centralizer_singleton_inr_mul_inl_iff_of_coprime` and
-  `TauCeti.coe_centralizer_singleton_inr_mul_inl_eq_of_coprime`: the centralizer of such a
+* {forward}`TauCeti.isConj_inr_mul_inl_iff_of_coprime`: two such representatives are conjugate
+  exactly when their normal coordinates are conjugate in $`C`.
+* {forward}`TauCeti.mem_centralizer_singleton_inr_mul_inl_iff_of_coprime` and
+  {forward}`TauCeti.coe_centralizer_singleton_inr_mul_inl_eq_of_coprime`: the centralizer of such a
   representative, as a set.
-* `TauCeti.natCard_nsmul_sum_inr_mul_inl_eq_of_coprime`: a function invariant under conjugation by
-  `inl X` has `|C| ∑_{g ∈ X} F (inr a * inl g) = |X| ∑_{t ∈ C} F (inr a * inl t)`.
-* `Subgroup.natCard_nsmul_sum_mul_eq_of_coprime`: the same sum formula inside an ambient group, for
-  the coset `a * N` of a finite subgroup `N` normalized by an element `a` of coprime order.
+* {forward}`TauCeti.natCard_nsmul_sum_inr_mul_inl_eq_of_coprime`: a function invariant under
+  conjugation by the image of $`X` under {name}`SemidirectProduct.inl` has
+  $`|C| \sum_{g \in X} F(\operatorname{inr}(a) \cdot \operatorname{inl}(g)) = |X| \sum_{t \in C} F(\operatorname{inr}(a) \cdot \operatorname{inl}(t))`.
+* {forward}`Subgroup.natCard_nsmul_sum_mul_eq_of_coprime`: the same sum formula inside an ambient
+  group, for the coset $`a \cdot N` of a finite subgroup $`N` normalized by an element $`a` of
+  coprime order.
 
 ## References
 
-* G. Glauberman, [*Correspondences of characters for relatively prime operator groups*]
-  [glauberman1968], Canadian Journal of Mathematics 20 (1968), Lemma 2, p. 1471.
+* G. Glauberman,
+  [_Correspondences of characters for relatively prime operator groups_][glauberman1968],
+  Canadian Journal of Mathematics 20 (1968), Lemma 2, p. 1471.
 
 [glauberman1968]: https://doi.org/10.4153/CJM-1968-148-X
 -/
@@ -66,7 +84,8 @@ namespace SemidirectProduct
 
 variable {X S : Type*} [Group X] [Group S] [MulDistribMulAction S X] {a : S}
 
-/-- If `a` generates `S`, an element commuting with `inr a` has normal coordinate fixed by `S`. -/
+/-- If {lean}`a` generates {lean}`S`, an element commuting with {name}`SemidirectProduct.inr` of
+$`a` has normal coordinate fixed by {lean}`S`. -/
 private theorem left_mem_fixedPoints_of_commute_inr
     {g : X ⋊[MulDistribMulAction.toMulAut S X] S} (ha : zpowers a = ⊤) (h : Commute g (inr a)) :
     g.left ∈ FixedPoints.subgroup S X := by
@@ -77,9 +96,10 @@ private theorem left_mem_fixedPoints_of_commute_inr
   rw [← map_zpow] at hk
   simpa using (commute_inr_iff.mp hk).1
 
-/-- Let `a` generate `S`, and let `t₁, t₂ ∈ C` have orders whose product is prime to the order of
-`a`. Then `g` semiconjugates `inr a * inl t₁` to `inr a * inl t₂` exactly when its normal coordinate
-lies in `C` and semiconjugates `t₁` to `t₂`. -/
+/-- Let {lean}`a` generate {lean}`S`, and let $`t_1, t_2 \in C` have orders whose product is prime
+to the order of {lean}`a`. Then {lean}`g` semiconjugates {lean}`inr a * inl t₁` to
+{lean}`inr a * inl t₂` exactly when its normal coordinate lies in $`C` and semiconjugates {lean}`t₁`
+to {lean}`t₂`. -/
 theorem semiconjBy_inr_mul_inl_iff_of_coprime (g : X ⋊[MulDistribMulAction.toMulAut S X] S)
     {t₁ t₂ : FixedPoints.subgroup S X} (ha : zpowers a = ⊤)
     (hcop : Nat.Coprime (orderOf t₁ * orderOf t₂) (orderOf a)) :
@@ -112,8 +132,9 @@ theorem semiconjBy_inr_mul_inl_iff_of_coprime (g : X ⋊[MulDistribMulAction.toM
     · simpa [ht₁, ht₂, hf'] using hg.eq
     · simpa using hS.eq
 
-/-- For `g` in the coset of a generator `a` of `S`, the power `g ^ Nat.card X` has the order of
-`S` when `X` and `S` have coprime orders. -/
+/-- For {lean}`g` in the coset of a generator {lean}`a` of {lean}`S`, the power
+{lean}`g ^ Nat.card X` has the order of {lean}`S` when {lean}`X` and {lean}`S` have coprime orders.
+-/
 private theorem natCard_zpowers_pow_natCard {g : X ⋊[MulDistribMulAction.toMulAut S X] S}
     (hg : rightHom g = a) (ha : zpowers a = ⊤) (hcop : Nat.Coprime (Nat.card X) (Nat.card S)) :
     Nat.card (zpowers (g ^ Nat.card X)) = Nat.card S := by
@@ -125,8 +146,9 @@ private theorem natCard_zpowers_pow_natCard {g : X ⋊[MulDistribMulAction.toMul
   · have h := orderOf_map_dvd rightHom (g ^ Nat.card X)
     rwa [map_pow, hg, Nat.Coprime.orderOf_pow (by rw [hS]; exact hcop.symm), hS] at h
 
-/-- For finite `X` and `S` of coprime orders and `g` in the coset of a generator `a` of `S`, an
-element of the normal factor conjugates `g ^ Nat.card X` to `inr (a ^ Nat.card X)`. -/
+/-- For finite {lean}`X` and {lean}`S` of coprime orders and {lean}`g` in the coset of a generator
+{lean}`a` of {lean}`S`, an element of the normal factor conjugates {lean}`g ^ Nat.card X` to
+{lean}`(inr (a ^ Nat.card X) : X ⋊[MulDistribMulAction.toMulAut S X] S)`. -/
 private theorem exists_conj_pow_natCard_eq_inr_pow_natCard [Finite X] [Finite S]
     {g : X ⋊[MulDistribMulAction.toMulAut S X] S} (hg : rightHom g = a) (ha : zpowers a = ⊤)
     (hcop : Nat.Coprime (Nat.card X) (Nat.card S)) :
@@ -151,7 +173,7 @@ private theorem exists_conj_pow_natCard_eq_inr_pow_natCard [Finite X] [Finite S]
   have hzl : inl z.left = z := SemidirectProduct.ext (left_inl _) (by simpa using hz₀.symm)
   exact ⟨z.left, by rw [hzl, ← hs, hs₀]⟩
 
-/-- The finite case of `SemidirectProduct.exists_conj_inr_mul_inl_fixed_of_coprime`. -/
+/-- The finite case of {forward}`SemidirectProduct.exists_conj_inr_mul_inl_fixed_of_coprime`. -/
 private theorem exists_conj_inr_mul_inl_fixed_of_finite [Finite X] [Finite S]
     (g : X ⋊[MulDistribMulAction.toMulAut S X] S) (hg : rightHom g = a) (ha : zpowers a = ⊤)
     (hcop : Nat.Coprime (Nat.card X) (Nat.card S)) :
@@ -172,8 +194,10 @@ private theorem exists_conj_inr_mul_inl_fixed_of_finite [Finite X] [Finite S]
   · simp [ht']
   · simpa [hh] using hg
 
-/-- Let `a` generate `S` with `X` and `S` of coprime orders. Every element `g` of the coset of
-`inr a` modulo `inl X` is conjugate by an element of `inl X` to `inr a * inl t` with `t ∈ C`. -/
+/-- Let {lean}`a` generate {lean}`S` with {lean}`X` and {lean}`S` of coprime orders. Every element
+{lean}`g` of the coset of $`\operatorname{inr}(a)` modulo the image of $`X` under
+{name}`SemidirectProduct.inl` is conjugate by an element of $`\operatorname{inl}(X)` to
+$`\operatorname{inr}(a) \cdot \operatorname{inl}(t)` with $`t \in C`. -/
 theorem exists_conj_inr_mul_inl_fixed_of_coprime (g : X ⋊[MulDistribMulAction.toMulAut S X] S)
     (hg : rightHom g = a) (ha : zpowers a = ⊤) (hcop : Nat.Coprime (Nat.card X) (Nat.card S)) :
     ∃ (z : X) (t : FixedPoints.subgroup S X), inl z * g * (inl z)⁻¹ = inr a * inl (t : X) := by
@@ -202,9 +226,9 @@ open SemidirectProduct
 
 variable {X S : Type*} [Group X] [Group S] [MulDistribMulAction S X] {a : S}
 
-/-- Let `a` generate `S`, and let `t₁, t₂ ∈ C` have orders whose product is prime to the order of
-`a`. Then `inr a * inl t₁` and `inr a * inl t₂` are conjugate in `X ⋊ S` exactly when `t₁` and `t₂`
-are conjugate in `C`. -/
+/-- Let {lean}`a` generate {lean}`S`, and let $`t_1, t_2 \in C` have orders whose product is prime
+to the order of {lean}`a`. Then {lean}`inr a * inl t₁` and {lean}`inr a * inl t₂` are conjugate in
+$`X \rtimes S` exactly when {lean}`t₁` and {lean}`t₂` are conjugate in $`C`. -/
 theorem isConj_inr_mul_inl_iff_of_coprime {t₁ t₂ : FixedPoints.subgroup S X}
     (ha : zpowers a = ⊤) (hcop : Nat.Coprime (orderOf t₁ * orderOf t₂) (orderOf a)) :
     IsConj (inr a * inl (t₁ : X) : X ⋊[MulDistribMulAction.toMulAut S X] S) (inr a * inl (t₂ : X)) ↔
@@ -220,9 +244,9 @@ theorem isConj_inr_mul_inl_iff_of_coprime {t₁ t₂ : FixedPoints.subgroup S X}
       (semiconjBy_inr_mul_inl_iff_of_coprime _ ha hcop).2
         ⟨by simp, by simpa [SemiconjBy] using congrArg Subtype.val hc⟩⟩
 
-/-- Let `a` generate `S`, and let `t ∈ C` have order prime to the order of `a`. Then `g` centralizes
-the representative `inr a * inl t` exactly when its normal coordinate lies in `C` and commutes with
-`t`; its acting coordinate is arbitrary. -/
+/-- Let {lean}`a` generate {lean}`S`, and let $`t \in C` have order prime to the order of {lean}`a`.
+Then {lean}`g` centralizes the representative {lean}`inr a * inl t` exactly when its normal
+coordinate lies in $`C` and commutes with {lean}`t`; its acting coordinate is arbitrary. -/
 theorem mem_centralizer_singleton_inr_mul_inl_iff_of_coprime {t : FixedPoints.subgroup S X}
     {g : X ⋊[MulDistribMulAction.toMulAut S X] S} (ha : zpowers a = ⊤)
     (hcop : Nat.Coprime (orderOf t) (orderOf a)) :
@@ -231,9 +255,10 @@ theorem mem_centralizer_singleton_inr_mul_inl_iff_of_coprime {t : FixedPoints.su
   rw [mem_centralizer_singleton_iff]
   exact semiconjBy_inr_mul_inl_iff_of_coprime g ha (Nat.coprime_mul_iff_left.mpr ⟨hcop, hcop⟩)
 
-/-- Let `a` generate `S`, and let `t ∈ C` have order prime to the order of `a`. Then the centralizer
-of the representative `inr a * inl t` is the pointwise product of subsets of `X ⋊ S` of the image of
-`inr` with the image under `inl` of the centralizer of `t` in `C`. -/
+/-- Let {lean}`a` generate {lean}`S`, and let $`t \in C` have order prime to the order of {lean}`a`.
+Then the centralizer of the representative {lean}`inr a * inl t` is the pointwise product of subsets
+of $`X \rtimes S` of the image of {name}`inr` with the image under {name}`inl` of the centralizer of
+{lean}`t` in $`C`. -/
 theorem coe_centralizer_singleton_inr_mul_inl_eq_of_coprime {t : FixedPoints.subgroup S X}
     (ha : zpowers a = ⊤) (hcop : Nat.Coprime (orderOf t) (orderOf a)) :
     (centralizer ({inr a * inl (t : X)} : Set (X ⋊[MulDistribMulAction.toMulAut S X] S)) :
@@ -256,7 +281,8 @@ theorem coe_centralizer_singleton_inr_mul_inl_eq_of_coprime {t : FixedPoints.sub
     have hx' := (FixedPoints.mem_subgroup S X _).mp x.property
     simpa [hx'] using And.intro x.property (mem_centralizer_singleton_iff.mp hx)
 
-/-- Elements of `C` have orders prime to that of `a` when `X` and `S` have coprime orders. -/
+/-- Elements of $`C` have orders prime to that of {lean}`a` when {lean}`X` and {lean}`S` have
+coprime orders. -/
 private theorem coprime_orderOf_mul_orderOf_of_coprime
     (hcop : Nat.Coprime (Nat.card X) (Nat.card S)) (t₁ t₂ : FixedPoints.subgroup S X) :
     Nat.Coprime (orderOf t₁ * orderOf t₂) (orderOf a) := by
@@ -265,8 +291,10 @@ private theorem coprime_orderOf_mul_orderOf_of_coprime
   have ha := Nat.Coprime.coprime_dvd_right (orderOf_dvd_natCard a) hcop
   exact Nat.coprime_mul_iff_left.2 ⟨ha.coprime_dvd_left (hdvd t₁), ha.coprime_dvd_left (hdvd t₂)⟩
 
-/-- If `inl z₀` conjugates `inr a * inl g` to `inr a * inl t₀` with `t₀ ∈ C`, then for every
-`c ∈ C`, `inl (z₀⁻¹ * c)` conjugates `inr a * inl (c⁻¹ * t₀ * c)` back to `inr a * inl g`. -/
+/-- If {lean}`(inl z₀ : X ⋊[MulDistribMulAction.toMulAut S X] S)` conjugates {lean}`inr a * inl g`
+to {lean}`inr a * inl t₀` with $`t_0 \in C`, then for every $`c \in C`,
+{lean}`(inl (z₀⁻¹ * c) : X ⋊[MulDistribMulAction.toMulAut S X] S)` conjugates
+{lean}`inr a * inl (c⁻¹ * t₀ * c)` back to {lean}`inr a * inl g`. -/
 private theorem conj_inr_mul_inl_conj_eq {z₀ g : X} {t₀ : FixedPoints.subgroup S X}
     (h₀ : inl z₀ * (inr a * inl g) * (inl z₀)⁻¹ =
       (inr a * inl (t₀ : X) : X ⋊[MulDistribMulAction.toMulAut S X] S))
@@ -281,8 +309,10 @@ private theorem conj_inr_mul_inl_conj_eq {z₀ g : X} {t₀ : FixedPoints.subgro
   simp only [map_mul, map_inv, Subgroup.coe_mul, Subgroup.coe_inv, hg, mul_assoc, hc.left_comm]
   group
 
-/-- If `inl z` conjugates `inr a * inl t` to `inr a * inl g` and `inl z₀` conjugates the latter to
-`inr a * inl t₀`, with `t, t₀ ∈ C`, then `z₀ * z ∈ C` conjugates `t` to `t₀`. -/
+/-- If {lean}`(inl z : X ⋊[MulDistribMulAction.toMulAut S X] S)` conjugates {lean}`inr a * inl t` to
+{lean}`inr a * inl g` and {lean}`(inl z₀ : X ⋊[MulDistribMulAction.toMulAut S X] S)` conjugates the
+latter to {lean}`inr a * inl t₀`, with $`t, t_0 \in C`, then $`z_0 \cdot z \in C` conjugates
+{lean}`t` to {lean}`t₀`. -/
 private theorem exists_mem_fixedPoints_conj_eq
     (ha : zpowers a = ⊤) (hcop : Nat.Coprime (Nat.card X) (Nat.card S)) {z z₀ g : X}
     {t t₀ : FixedPoints.subgroup S X}
@@ -303,11 +333,14 @@ private theorem exists_mem_fixedPoints_conj_eq
   simp only [Subgroup.coe_mul, Subgroup.coe_inv]
   rw [mul_assoc, ← hct.eq, inv_mul_cancel_left]
 
-/-- **Sums over the generator coset.** Let `a` generate `S`, with `X` and `S` finite of coprime
-orders, and let `F` be a function on `X ⋊ S` invariant under conjugation by `inl X`. Then
-`|C| ∑_{g ∈ X} F (inr a * inl g) = |X| ∑_{t ∈ C} F (inr a * inl t)`: each element of the coset is
-conjugate to some `inr a * inl t` with `t ∈ C`, and the conjugacy class of `inr a * inl t` under
-`inl X` has `|X : C|` times as many elements as the class of `t` in `C`. -/
+/-- *Sums over the generator coset.* Let {lean}`a` generate {lean}`S`, with {lean}`X` and {lean}`S`
+finite of coprime orders, and let {lean}`F` be a function on $`X \rtimes S` invariant under
+conjugation by the image of $`X` under {name}`SemidirectProduct.inl`. Then
+$`|C| \sum_{g \in X} F(\operatorname{inr}(a) \cdot \operatorname{inl}(g)) = |X| \sum_{t \in C} F(\operatorname{inr}(a) \cdot \operatorname{inl}(t))`:
+each element of the coset is conjugate to some $`\operatorname{inr}(a) \cdot \operatorname{inl}(t)`
+with $`t \in C`, and the conjugacy class of $`\operatorname{inr}(a) \cdot \operatorname{inl}(t)`
+under $`\operatorname{inl}(X)` has $`|X : C|` times as many elements as the class of $`t` in $`C`.
+-/
 theorem natCard_nsmul_sum_inr_mul_inl_eq_of_coprime [Fintype X]
     [Fintype (FixedPoints.subgroup S X)] {M : Type*} [AddCommMonoid M]
     {F : X ⋊[MulDistribMulAction.toMulAut S X] S → M}
@@ -349,11 +382,12 @@ theorem natCard_nsmul_sum_inr_mul_inl_eq_of_coprime [Fintype X]
   rw [Fintype.card_eq_nat_card, Fintype.card_eq_nat_card] at hsum
   exact hsum
 
-/-- **Sums over a coset of a coprime element.** Let `a` normalize a finite subgroup `N` of order
-prime to the order of `a`, and let `F` be a function on the ambient group invariant under
-conjugation by `N`. Then `|C_N(a)| ∑_{n ∈ N} F (a * n) = |N| ∑_{t ∈ C_N(a)} F (a * t)`. This is
-`TauCeti.natCard_nsmul_sum_inr_mul_inl_eq_of_coprime` for the conjugation action of the cyclic
-group generated by `a` on `N`. -/
+/-- *Sums over a coset of a coprime element.* Let {lean}`a` normalize a finite subgroup {lean}`N` of
+order prime to the order of {lean}`a`, and let {lean}`F` be a function on the ambient group
+invariant under conjugation by {lean}`N`. Then
+$`|C_N(a)| \sum_{n \in N} F(a \cdot n) = |N| \sum_{t \in C_N(a)} F(a \cdot t)`. This is
+{name}`TauCeti.natCard_nsmul_sum_inr_mul_inl_eq_of_coprime` for the conjugation action of the cyclic
+group generated by {lean}`a` on {lean}`N`. -/
 theorem _root_.Subgroup.natCard_nsmul_sum_mul_eq_of_coprime {G : Type*} [Group G] (N : Subgroup G)
     [Fintype N] {a : G} [Fintype (N ⊓ centralizer {a} : Subgroup G)]
     (ha : a ∈ normalizer (N : Set G)) (hcop : (Nat.card N).Coprime (orderOf a))

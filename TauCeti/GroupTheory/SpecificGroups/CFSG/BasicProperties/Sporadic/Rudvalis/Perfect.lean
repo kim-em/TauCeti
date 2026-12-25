@@ -7,43 +7,51 @@ module
 
 public import TauCeti.GroupTheory.Presentation.Perfect
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Perfectness of the presentation of `Ru`
+# Perfectness of the presentation of {name (full := TauCeti.SporadicName.Ru)}`Ru`
 
-The exact carrier `TauCeti.SporadicName.Ru.Group`, presented by the transcribed presentation
-`TauCeti.Sporadic.ruPresentation` of the Rudvalis group on three generators `u`, `v` and `t`, is
-perfect. This is read off five of the twelve relators, `v²`, `t²`, `(uv)⁷`, `(u²v)³` and
-`(uvut)¹³`: a homomorphism to a commutative group sends `u`, `v` and `t` to elements `x`, `y` and
-`z` with `y² = z² = 1`, `x⁷y⁷ = 1`, `x⁶y³ = 1` and `x²⁶y¹³z¹³ = 1`. Dividing the second relation by
-the third gives `xy⁴ = 1`, so `x = 1`; then `y⁷ = 1` and `y² = 1` give `y = 1`; and then `z¹³ = 1`
-and `z² = 1` give `z = 1`. In the form of `TauCeti.GroupPresentation.isPerfect_of_expSum`: integer
-combinations of the exponent-sum vectors `(0, 2, 0)`, `(0, 0, 2)`, `(7, 7, 0)`, `(6, 3, 0)` and
-`(26, 13, 13)` of these relators give the three unit vectors.
+The exact carrier {lean}`TauCeti.SporadicName.Ru.Group`, presented by the transcribed presentation
+{name}`TauCeti.Sporadic.ruPresentation` of the Rudvalis group on three generators $`u`, $`v` and
+$`t`, is perfect. This is read off five of the twelve relators, $`v^2`, $`t^2`, $`(uv)^7`,
+$`(u^2v)^3` and $`(uvut)^{13}`: a homomorphism to a commutative group sends $`u`, $`v` and $`t` to
+elements $`x`, $`y` and $`z` with $`y^2 = z^2 = 1`, $`x^7y^7 = 1`, $`x^6y^3 = 1` and
+$`x^{26}y^{13}z^{13} = 1`. Dividing the second relation by the third gives $`xy^4 = 1`, so $`x = 1`;
+then $`y^7 = 1` and $`y^2 = 1` give $`y = 1`; and then $`z^{13} = 1` and $`z^2 = 1` give $`z = 1`.
+In the form of {name}`TauCeti.GroupPresentation.isPerfect_of_expSum`: integer combinations of the
+exponent-sum vectors $`(0, 2, 0)`, $`(0, 0, 2)`, $`(7, 7, 0)`, $`(6, 3, 0)` and $`(26, 13, 13)` of
+these relators give the three unit vectors.
 
 The proof does not assume finiteness or simplicity of the presented group, and does not use the
 permutation model.
 
 ## Main results
 
-* `TauCeti.Sporadic.isPerfect_group_Ru`: the exact carrier attached to the name `Ru` is perfect.
+* {forward}`TauCeti.Sporadic.isPerfect_group_Ru`: the exact carrier attached to the name
+  {name (full := TauCeti.SporadicName.Ru)}`Ru` is perfect.
 
 ## References
 
-* J. D. Bradley, R. T. Curtis, and M. Aslam Malik, *Symmetric generation of the Rudvalis group*,
-  Journal of the London Mathematical Society **82** (2010), 643--662,
-  <https://doi.org/10.1112/jlms/jdq039>, for the presentation.
-* L. H. Soicher, `tcenum`, presentation file `presentations/Ru`, commit
-  `fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1`,
-  <https://github.com/lhsoicher/tcenum/blob/fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1/presentations/Ru>.
+* J. D. Bradley, R. T. Curtis, and M. Aslam Malik, _Symmetric generation of the Rudvalis group_,
+  Journal of the London Mathematical Society *82* (2010), 643--662,
+  {url}`https://doi.org/10.1112/jlms/jdq039`, for the presentation.
+* L. H. Soicher, [tcenum](https://github.com/lhsoicher/tcenum), presentation file
+  [presentations/Ru](https://github.com/lhsoicher/tcenum/blob/fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1/presentations/Ru),
+  commit [fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1][tcenum-fb9dd89],
+  {url}`https://github.com/lhsoicher/tcenum/blob/fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1/presentations/Ru`.
+
+[tcenum-fb9dd89]: https://github.com/lhsoicher/tcenum/tree/fb9dd89130fca8ad7dc4a92537c96ce7b30b62f1
 -/
 
 public section
 
 namespace TauCeti.Sporadic
 
-/-- The exact carrier attached to the sporadic name `Ru`, presented by the twelve relators of
-`ruPresentation`, is perfect. -/
+/-- The exact carrier attached to the sporadic name {name (full := TauCeti.SporadicName.Ru)}`Ru`,
+presented by the twelve relators of {name}`ruPresentation`, is perfect. -/
 instance isPerfect_group_Ru : Group.IsPerfect SporadicName.Ru.Group := by
   refine (congrArg (fun P : GroupPresentation => Group.IsPerfect P.Group)
     SporadicName.presentation_Ru).mpr (ruPresentation.isPerfect_of_expSum ?_)

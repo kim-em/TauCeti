@@ -7,26 +7,30 @@ module
 
 public import Mathlib.Data.List.FinRange
 import Mathlib.Data.List.NodupEquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutations as lists
 
-A permutation of `Fin n` can be written in one-line notation as a list containing every element
-of `Fin n` exactly once. This file packages that correspondence as an equivalence, and records
-that the natural-valued one-line notation is a rearrangement of `[0, …, n - 1]`.
+A permutation of {forward_lean}`Fin n` can be written in one-line notation as a list containing
+every element of {forward_lean}`Fin n` exactly once. This file packages that correspondence as an
+equivalence, and records that the natural-valued one-line notation is a rearrangement of
+$`[0, \ldots, n - 1]`.
 
 ## Main declarations
 
-* `TauCeti.permutationWordEquiv`: permutations of `Fin n` correspond to the rearrangements of
-  `List.finRange n`.
-* `Equiv.Perm.ofFn_val_perm_range`: the list `[σ 0, …, σ (n - 1)]` of natural numbers is a
-  permutation of `List.range n`.
+* {forward}`TauCeti.permutationWordEquiv`: permutations of {forward_lean}`Fin n` correspond to the
+  rearrangements of {forward_lean}`List.finRange n`.
+* {forward}`Equiv.Perm.ofFn_val_perm_range`: the list $`[\sigma 0, \ldots, \sigma (n - 1)]` of
+  natural numbers is a permutation of {forward_lean}`List.range n`.
 -/
 
 public section
 
-/-- The one-line notation of a permutation of `Fin n`, read as a list of natural numbers, is a
-permutation of `[0, …, n - 1]`. -/
+/-- The one-line notation of a permutation of {lean}`Fin n`, read as a list of natural numbers, is a
+permutation of $`[0, \ldots, n - 1]`. -/
 theorem Equiv.Perm.ofFn_val_perm_range {n : ℕ} (σ : Equiv.Perm (Fin n)) :
     (List.ofFn fun i => (σ i : ℕ)).Perm (List.range n) := by
   simpa [List.ofFn_eq_map, Function.comp_def] using σ.map_finRange_perm.map Fin.val
@@ -35,9 +39,9 @@ namespace TauCeti
 
 open List
 
-/-- Permutations of `Fin n` correspond to lists containing every element of `Fin n` exactly
-once, by writing a permutation in one-line notation. The inverse sends a list to the permutation
-whose value at `i` is the `i`-th entry of the list. -/
+/-- Permutations of {lean}`Fin n` correspond to lists containing every element of {lean}`Fin n`
+exactly once, by writing a permutation in one-line notation. The inverse sends a list to the
+permutation whose value at $`i` is the $`i`-th entry of the list. -/
 def permutationWordEquiv (n : ℕ) :
     Equiv.Perm (Fin n) ≃ {w : List (Fin n) // w.Perm (finRange n)} where
   toFun σ := ⟨ofFn σ, by simpa [List.ofFn_eq_map] using σ.map_finRange_perm⟩
@@ -47,7 +51,7 @@ def permutationWordEquiv (n : ℕ) :
   left_inv σ := by ext i; simp
   right_inv w := Subtype.ext <| List.ext_getElem (by simp [w.property.length_eq]) (by simp)
 
-/-- The forward permutation-to-word equivalence is `List.ofFn`. -/
+/-- The forward permutation-to-word equivalence is {name}`List.ofFn`. -/
 @[simp]
 theorem permutationWordEquiv_apply_coe (n : ℕ) (σ : Equiv.Perm (Fin n)) :
     ((permutationWordEquiv n σ : {w : List (Fin n) // w.Perm (finRange n)}) : List (Fin n)) =

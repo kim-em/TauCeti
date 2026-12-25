@@ -8,38 +8,53 @@ module
 public import TauCeti.Algebra.Group.Hom.TwistedNorm.Basic
 public import TauCeti.Algebra.Group.Subgroup.Inflate
 public import TauCeti.GroupTheory.SemidirectProduct.TwistedRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted-norm descent for inflated semidirect-product functions
 
-Let `K ≤ G` be a subgroup stable under an endomorphism `σ : G →* G`, let `Q` act on `N` via
-`φ : Q →* MulAut N`, and let `red : K →* N` intertwine `σ` with `φ τ` for a fixed `τ : Q`.
+Let $`K \le G` be a subgroup stable under an endomorphism $`\sigma` of $`G`, let $`Q` act on $`N`
+via a monoid homomorphism $`\varphi` from $`Q` to {name}`MulAut` $`N`, and let a monoid homomorphism
+$`\operatorname{red}` from $`K` to $`N` intertwine $`\sigma` with $`\varphi \tau` for a fixed
+$`\tau : Q`.
 
-On elements of `K`, the `m`-th power of `inl (red a) * inr τ` in `N ⋊[φ] Q` computes the reduction
-of the `m`-th twisted norm `σ.twistedNorm m a`. Consequently, when `S : N ⋊[φ] Q → α` is
-`N`-conjugation-invariant, inflating `x ↦ S (inl x * inr τ)` via `Subgroup.inflateSubgroup` is
-invariant under twisted conjugation `δ ↦ k⁻¹ * δ * σ k` by `k ∈ K`; when `S` descends over the
-coset of `τ` to `X` on `N^τ` (`MonoidHom.DescendsOnCoset`), the inflated function matches the
-inflated descent on elements whose `orderOf τ`-th twisted norm agrees with the base-changed
-element.
+On elements of $`K`, the $`m`-th power of
+$`\operatorname{inl}(\operatorname{red}(a)) \cdot \operatorname{inr}(\tau)` in
+$`N \rtimes[\varphi] Q` computes the reduction of the $`m`-th twisted norm
+$`\operatorname{twistedNorm}_{\sigma}(m, a)`. Consequently, when
+$`S : N \rtimes[\varphi] Q \to \alpha` is $`N`-conjugation-invariant, inflating
+$`x \mapsto S(\operatorname{inl}(x) \cdot \operatorname{inr}(\tau))` via
+{name}`Subgroup.inflateSubgroup` is invariant under twisted conjugation
+$`\delta \mapsto k^{-1} \delta \sigma(k)` by $`k \in K`; when $`S` descends over the coset of
+$`\tau` to $`X` on $`N^{\tau}` ({name}`MonoidHom.DescendsOnCoset`), the inflated function matches
+the inflated descent on elements whose $`\operatorname{orderOf}(\tau)`-th twisted norm agrees with
+the base-changed element.
 
 ## Main results
 
-* `TauCeti.inl_red_mul_inr_pow_eq_twistedNorm`, `TauCeti.inl_red_mul_inr_pow_orderOf`: powers in
-  `N ⋊[φ] Q` compute reductions of twisted norms.
-* `TauCeti.inflateSubgroup_twistedConj`: twisted-conjugation invariance for
-  `N`-conjugation-invariant functions on `N ⋊[φ] Q`.
-* `TauCeti.inflateSubgroup_eq_of_descendsOnCoset`,
-  `TauCeti.inflateSubgroup_eq_inflateSubgroup_of_descendsOnCoset`: pointwise matching of inflated
-  functions under coset descent.
+* {forward}`TauCeti.inl_red_mul_inr_pow_eq_twistedNorm`,
+  {forward}`TauCeti.inl_red_mul_inr_pow_orderOf`: powers in $`N \rtimes[\varphi] Q` compute
+  reductions of twisted norms.
+* {forward}`TauCeti.inflateSubgroup_twistedConj`: twisted-conjugation invariance for
+  $`N`-conjugation-invariant functions on $`N \rtimes[\varphi] Q`.
+* {forward}`TauCeti.inflateSubgroup_eq_of_descendsOnCoset`,
+  {forward}`TauCeti.inflateSubgroup_eq_inflateSubgroup_of_descendsOnCoset`: pointwise matching of
+  inflated functions under coset descent.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/GaloisRep/BaseChange/ShintaniLift.lean` (`New.inflateConj`,
-`New.exists_mk_reduceGL_pow_eq_mk_reduceGL_twistedNorm`, `New.isMatchingPairAbove_inflateConj`),
-generalized from `GL_n` over local fields to arbitrary groups and equivariant reductions.
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/GaloisRep/BaseChange/ShintaniLift.lean][ShintaniLift] (the source's definition of the
+inflated conjugation function, the source's lemma relating powers of reduced elements to reductions
+of twisted norms, the source's matching-pair lemma for the inflated conjugation function),
+generalized from $`\operatorname{GL}_n` over local fields to arbitrary groups and equivariant
+reductions.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ShintaniLift]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/BaseChange/ShintaniLift.lean
 -/
 
 public section
@@ -53,8 +68,8 @@ variable {G N Q α : Type*} [Group G] [Group N] [Group Q] {σ : G →* G} {K : S
   (hK : ∀ g ∈ K, σ g ∈ K) (hred : ∀ k : K, red ⟨σ k, hK k k.property⟩ = φ τ (red k))
 
 include hred in
-/-- In `N ⋊[φ] Q`, the `m`-th power of `inl (red ⟨a, ha⟩) * inr τ` computes the reduction of
-`σ.twistedNorm m a` over `τ ^ m`. -/
+/-- In $`N \rtimes[\varphi] Q`, the {lean}`m`-th power of {lean}`inl (red ⟨a, ha⟩) * inr τ` computes
+the reduction of {lean}`σ.twistedNorm m a` over $`\tau^m`. -/
 theorem inl_red_mul_inr_pow_eq_twistedNorm {a : G} (ha : a ∈ K) (m : ℕ) :
     (inl (red ⟨a, ha⟩) * inr τ : N ⋊[φ] Q) ^ m =
       inl (red ⟨σ.twistedNorm m a, σ.twistedNorm_mem hK ha m⟩) * inr (τ ^ m) := by
@@ -68,17 +83,18 @@ theorem inl_red_mul_inr_pow_eq_twistedNorm {a : G} (ha : a ∈ K) (m : ℕ) :
   exact Subtype.ext hsub
 
 include hred in
-/-- At exponent `orderOf τ`, `(inl (red ⟨a, ha⟩) * inr τ) ^ orderOf τ` equals
-`inl (red ⟨σ.twistedNorm (orderOf τ) a, _⟩)`. -/
+/-- At exponent {lean}`orderOf τ`, {lean}`(inl (red ⟨a, ha⟩) * inr τ) ^ orderOf τ` equals
+$`\operatorname{inl}(\operatorname{red}(\operatorname{twistedNorm}_{\sigma}(\operatorname{orderOf}(\tau), a)))`.
+-/
 theorem inl_red_mul_inr_pow_orderOf {a : G} (ha : a ∈ K) :
     (inl (red ⟨a, ha⟩) * inr τ : N ⋊[φ] Q) ^ orderOf τ =
       inl (red ⟨σ.twistedNorm (orderOf τ) a, σ.twistedNorm_mem hK ha (orderOf τ)⟩) := by
   rw [inl_red_mul_inr_pow_eq_twistedNorm hK hred ha, pow_orderOf_eq_one, map_one, mul_one]
 
 include hred in
-/-- Inflating the `τ`-coset restriction of an `N`-conjugation-invariant function
-`S : N ⋊[φ] Q → α` yields a function invariant under twisted conjugation `δ ↦ k⁻¹ * δ * σ k`
-by `k ∈ K`. -/
+/-- Inflating the {lean}`τ`-coset restriction of an {lean}`N`-conjugation-invariant function
+$`S : N \rtimes[\varphi] Q \to \alpha` yields a function invariant under twisted conjugation
+$`\delta \mapsto k^{-1} \delta \sigma(k)` by $`k \in K`. -/
 theorem inflateSubgroup_twistedConj [Zero α] {S : N ⋊[φ] Q → α}
     (hS : ∀ (x : N ⋊[φ] Q) (y : N), S ((inl y)⁻¹ * x * inl y) = S x) {k : G} (hk : k ∈ K) (δ : G) :
     K.inflateSubgroup red (fun x ↦ S (inl x * inr τ)) (k⁻¹ * δ * σ k) =
@@ -101,8 +117,10 @@ theorem inflateSubgroup_twistedConj [Zero α] {S : N ⋊[φ] Q → α}
     rw [Subgroup.inflateSubgroup_of_notMem hnot, Subgroup.inflateSubgroup_of_notMem hδ]
 
 include hred in
-/-- If `S : N ⋊[φ] Q → α` descends to `X` on `N^τ`, then on `a ∈ K` whose `orderOf τ`-th twisted
-norm equals `g` with `red g ∈ N^τ`, the inflated function agrees with `X (red g)`. -/
+/-- If $`S : N \rtimes[\varphi] Q \to \alpha` descends to {lean}`X` on $`N^{\tau}`, then on
+$`a \in K` whose {lean}`orderOf τ`-th twisted norm equals {lean}`g` with
+$`\operatorname{red}(g) \in N^{\tau}`, the inflated function agrees with
+$`X(\operatorname{red}(g))`. -/
 theorem inflateSubgroup_eq_of_descendsOnCoset [Zero α] {S : N ⋊[φ] Q → α}
     {X : fixedSubgroup (φ τ).toMonoidHom → α} (hdesc : φ.DescendsOnCoset τ S X)
     {a g : G} (ha : a ∈ K) (hnorm : σ.twistedNorm (orderOf τ) a = g)
@@ -115,9 +133,10 @@ theorem inflateSubgroup_eq_of_descendsOnCoset [Zero α] {S : N ⋊[φ] Q → α}
   simpa [hnorm] using inl_red_mul_inr_pow_orderOf hK hred ha
 
 include hred in
-/-- Pointwise matching of inflated functions across a homomorphism `bc : G' →* G` compatible with
-reductions `red' : H →* N₀` and `emb : N₀ →* N^τ` when `a ∈ K ↔ g ∈ H` and
-`σ.twistedNorm (orderOf τ) a = bc g`. -/
+/-- Pointwise matching of inflated functions across a homomorphism {lean}`bc : G' →* G` compatible
+with reductions {lean}`red' : H →* N₀` and
+{lean}`emb : N₀ →* fixedSubgroup (φ τ).toMonoidHom` (into $`N^\tau`) when
+$`a \in K \leftrightarrow g \in H` and {lean}`σ.twistedNorm (orderOf τ) a = bc g`. -/
 theorem inflateSubgroup_eq_inflateSubgroup_of_descendsOnCoset [Zero α] {G' N₀ : Type*} [Group G']
     [Group N₀] {H : Subgroup G'} {bc : G' →* G} {red' : H →* N₀}
     {emb : N₀ →* fixedSubgroup (φ τ).toMonoidHom}

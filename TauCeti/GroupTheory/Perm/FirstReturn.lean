@@ -7,43 +7,49 @@ module
 
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-return permutation on a summand
 
-Let `σ` be a permutation of a finite sum `α ⊕ β`. Starting from `Sum.inl a`, the iterates of `σ`
-come back to the left summand, at the latest after `orderOf σ` steps. The **first-return map**
-sends `a` to the point of `α` where they first come back
-(`Equiv.Perm.firstReturnInl`). It is a permutation of `α`: the cycles of `σ` with the points of
-`β` skipped. This is the operation that deletes vertices from the cycles of a permutation, for
-instance the auxiliary nodes through which a curve passes from one piece of a surface to another
-when two pieces are glued together.
+Let $`\sigma` be a permutation of a finite sum $`\alpha \oplus \beta`. Starting from
+{forward_lean}`Sum.inl a`, the iterates of $`\sigma` come back to the left summand, at the latest
+after $`\operatorname{orderOf}(\sigma)` steps. The *first-return map* sends $`a` to the point of
+$`\alpha` where they first come back ({forward}`Equiv.Perm.firstReturnInl`). It is a permutation of
+$`\alpha`: the cycles of $`\sigma` with the points of $`\beta` skipped. This is the operation that
+deletes vertices from the cycles of a permutation, for instance the auxiliary nodes through which a
+curve passes from one piece of a surface to another when two pieces are glued together.
 
-The first-return map keeps the cycle structure on the left summand: two points of `α` lie on one
-cycle of the first-return map exactly when they lie on one cycle of `σ`
-(`Equiv.Perm.sameCycle_firstReturnInl_iff`), so a cycle of `σ` on a set `s` gives a cycle of the
-first-return map on the points of `α` in `s` (`Equiv.Perm.IsCycleOn.firstReturnInl`).
+The first-return map keeps the cycle structure on the left summand: two points of $`\alpha` lie on
+one cycle of the first-return map exactly when they lie on one cycle of $`\sigma`
+({forward}`Equiv.Perm.sameCycle_firstReturnInl_iff`), so a cycle of $`\sigma` on a set $`s` gives a
+cycle of the first-return map on the points of $`\alpha` in $`s`
+({forward}`Equiv.Perm.IsCycleOn.firstReturnInl`).
 
-A function on `α ⊕ β` that is constant along each step of `σ` into `β` takes the same value at the
-first-return predecessor of a point as at its `σ`-predecessor
-(`Equiv.Perm.apply_inl_firstReturnInl_symm`). For curves cut into segments labelled by the regions
-beside them, this says that deleting nodes along which the labels do not change does not change the
-labels of the merged segments.
+A function on $`\alpha \oplus \beta` that is constant along each step of $`\sigma` into $`\beta`
+takes the same value at the first-return predecessor of a point as at its $`\sigma`-predecessor
+({forward}`Equiv.Perm.apply_inl_firstReturnInl_symm`). For curves cut into segments labelled by the
+regions beside them, this says that deleting nodes along which the labels do not change does not
+change the labels of the merged segments.
 
 ## Main definitions
 
-* `Equiv.Perm.returnTimeInl`: the number of steps until the first return to the left summand.
-* `Equiv.Perm.firstReturnInl`: the first-return permutation of the left summand.
+* {forward}`Equiv.Perm.returnTimeInl`: the number of steps until the first return to the left
+  summand.
+* {forward}`Equiv.Perm.firstReturnInl`: the first-return permutation of the left summand.
 
 ## Main results
 
-* `Equiv.Perm.inl_firstReturnInl_apply`: the first return is a power of `σ`.
-* `Equiv.Perm.firstReturnInl_apply_of_apply_inl`: it agrees with `σ` when `σ` stays in `α`, and
-  `Equiv.Perm.firstReturnInl_apply_of_apply_inr` skips one step through `β`.
-* `Equiv.Perm.sameCycle_firstReturnInl_iff`: it has the cycles of `σ` on `α`.
-* `Equiv.Perm.IsCycleOn.firstReturnInl`: a cycle of `σ` restricts to a cycle of it.
-* `Equiv.Perm.apply_inl_firstReturnInl_symm`: labels constant along the skipped steps agree at the
-  two predecessors.
+* {forward}`Equiv.Perm.inl_firstReturnInl_apply`: the first return is a power of $`\sigma`.
+* {forward}`Equiv.Perm.firstReturnInl_apply_of_apply_inl`: it agrees with $`\sigma` when $`\sigma`
+  stays in $`\alpha`, and {forward}`Equiv.Perm.firstReturnInl_apply_of_apply_inr` skips one step
+  through $`\beta`.
+* {forward}`Equiv.Perm.sameCycle_firstReturnInl_iff`: it has the cycles of $`\sigma` on $`\alpha`.
+* {forward}`Equiv.Perm.IsCycleOn.firstReturnInl`: a cycle of $`\sigma` restricts to a cycle of it.
+* {forward}`Equiv.Perm.apply_inl_firstReturnInl_symm`: labels constant along the skipped steps agree
+  at the two predecessors.
 -/
 
 public section
@@ -54,14 +60,14 @@ open Function
 
 variable {α β : Type*} [Finite α] [Finite β] (σ : Perm (α ⊕ β))
 
-/-- The iterates of `σ` starting in the left summand return to it: after `orderOf σ` steps they are
-back at the start. -/
+/-- The iterates of {lean}`σ` starting in the left summand return to it: after {lean}`orderOf σ`
+steps they are back at the start. -/
 theorem exists_pos_isLeft_pow_apply_inl (a : α) :
     ∃ k, 0 < k ∧ ((σ ^ k) (.inl a)).isLeft :=
   ⟨orderOf σ, orderOf_pos σ, by simp [pow_orderOf_eq_one]⟩
 
-/-- The **first return time** of `a` to the left summand: the least `k > 0` such that
-`σ ^ k` carries `Sum.inl a` into `α`. -/
+/-- The *first return time* of {lean}`a` to the left summand: the least $`k > 0` such that
+$`\sigma^k` carries {lean}`Sum.inl a` into {lean}`α`. -/
 noncomputable def returnTimeInl (a : α) : ℕ :=
   Nat.find (σ.exists_pos_isLeft_pow_apply_inl a)
 
@@ -77,12 +83,12 @@ theorem not_isLeft_pow_apply_of_lt {a : α} {i : ℕ} (hi : 0 < i) (h : i < σ.r
     ¬ ((σ ^ i) (.inl a)).isLeft :=
   fun h' => Nat.find_min (σ.exists_pos_isLeft_pow_apply_inl a) h ⟨hi, h'⟩
 
-/-- The first return time is at most every positive time at which the iterate is in `α`. -/
+/-- The first return time is at most every positive time at which the iterate is in {lean}`α`. -/
 theorem returnTimeInl_le {a : α} {k : ℕ} (hk : 0 < k) (h : ((σ ^ k) (.inl a)).isLeft) :
     σ.returnTimeInl a ≤ k :=
   Nat.find_min' (σ.exists_pos_isLeft_pow_apply_inl a) ⟨hk, h⟩
 
-/-- The first return of `σ` to the left summand, as a function. -/
+/-- The first return of {lean}`σ` to the left summand, as a function. -/
 private noncomputable def firstReturnInlFun (a : α) : α :=
   ((σ ^ σ.returnTimeInl a) (.inl a)).getLeft (σ.isLeft_pow_returnTimeInl_apply a)
 
@@ -111,18 +117,19 @@ private theorem firstReturnInlFun_injective : Injective σ.firstReturnInlFun := 
   · exact key a b h hab
   · exact (key b a h hab.symm).symm
 
-/-- The **first-return permutation** of `σ` on the left summand: it sends `a` to the first point
-of `α` among `σ (inl a), σ² (inl a), …`. Its cycles are those of `σ` with the points of `β`
-skipped. -/
+/-- The *first-return permutation* of {lean}`σ` on the left summand: it sends $`a` to the first
+point of {lean}`α` among $`\sigma(\operatorname{inl}(a)), \sigma^2(\operatorname{inl}(a)), \ldots`.
+Its cycles are those of {lean}`σ` with the points of {lean}`β` skipped. -/
 noncomputable def firstReturnInl : Perm α :=
   Equiv.ofBijective _ (Finite.injective_iff_bijective.mp σ.firstReturnInlFun_injective)
 
-/-- The first return is the iterate of `σ` at the first return time. -/
+/-- The first return is the iterate of {lean}`σ` at the first return time. -/
 theorem inl_firstReturnInl_apply (a : α) :
     (Sum.inl (σ.firstReturnInl a) : α ⊕ β) = (σ ^ σ.returnTimeInl a) (.inl a) :=
   σ.inl_firstReturnInlFun a
 
-/-- When `σ` carries `inl a` to a point of `α`, that point is the first return. -/
+/-- When {lean}`σ` carries {lean}`(.inl a : α ⊕ β)` to a point of {lean}`α`, that point is the first
+return. -/
 theorem firstReturnInl_apply_of_apply_inl {a b : α} (h : σ (.inl a) = .inl b) :
     σ.firstReturnInl a = b := by
   have h1 : σ.returnTimeInl a = 1 :=
@@ -131,8 +138,9 @@ theorem firstReturnInl_apply_of_apply_inl {a b : α} (h : σ (.inl a) = .inl b) 
   rw [h1, pow_one, h] at this
   exact Sum.inl_injective this
 
-/-- When `σ` carries `inl a` to a point `inr b` of `β` and then to a point `inl c` of `α`, the
-first return of `a` is `c`. -/
+/-- When {lean}`σ` carries {lean}`(.inl a : α ⊕ β)` to a point {lean}`(.inr b : α ⊕ β)` of {lean}`β`
+and then to a point {lean}`(.inl c : α ⊕ β)` of {lean}`α`, the first return of {lean}`a` is
+{lean}`c`. -/
 theorem firstReturnInl_apply_of_apply_inr {a c : α} {b : β} (h₁ : σ (.inl a) = .inr b)
     (h₂ : σ (.inr b) = .inl c) : σ.firstReturnInl a = c := by
   have h2 : (σ ^ 2) (.inl a) = .inl c := by rw [pow_two, mul_apply, h₁, h₂]
@@ -146,18 +154,19 @@ theorem firstReturnInl_apply_of_apply_inr {a c : α} {b : β} (h₁ : σ (.inl a
   rw [ht, h2] at this
   exact Sum.inl_injective this
 
-/-- When `σ` carries `inl b` to `inl a`, the first-return predecessor of `a` is `b`. -/
+/-- When {lean}`σ` carries {lean}`(.inl b : α ⊕ β)` to {lean}`(.inl a : α ⊕ β)`, the first-return
+predecessor of {lean}`a` is {lean}`b`. -/
 theorem firstReturnInl_symm_apply_of_apply_inl {a b : α} (h : σ (.inl b) = .inl a) :
     σ.firstReturnInl.symm a = b := by
   rw [Equiv.symm_apply_eq, σ.firstReturnInl_apply_of_apply_inl h]
 
-/-- A point and its first return lie on one cycle of `σ`. -/
+/-- A point and its first return lie on one cycle of {lean}`σ`. -/
 theorem sameCycle_inl_firstReturnInl (a : α) :
     σ.SameCycle (.inl a) (.inl (σ.firstReturnInl a)) := by
   rw [inl_firstReturnInl_apply]
   exact sameCycle_pow_right.mpr (SameCycle.refl _ _)
 
-/-- **The first-return permutation has the cycles of `σ` on the left summand.** -/
+/-- *The first-return permutation has the cycles of {lean}`σ` on the left summand.* -/
 theorem sameCycle_firstReturnInl_iff {a b : α} :
     σ.firstReturnInl.SameCycle a b ↔ σ.SameCycle (.inl a) (.inl b) := by
   constructor
@@ -183,7 +192,7 @@ theorem sameCycle_firstReturnInl_iff {a b : α} :
         have := ih _ (Nat.sub_lt hpos (σ.returnTimeInl_pos a)) hstep
         exact sameCycle_apply_left.mp this
 
-/-- **A cycle of `σ` restricts to a cycle of the first-return permutation** on its points in the
+/-- *A cycle of {lean}`σ` restricts to a cycle of the first-return permutation* on its points in the
 left summand. -/
 theorem IsCycleOn.firstReturnInl {s : Set (α ⊕ β)} (h : σ.IsCycleOn s) :
     σ.firstReturnInl.IsCycleOn (Sum.inl ⁻¹' s) := by
@@ -199,8 +208,8 @@ section Labels
 
 variable {γ : Type*} {f : α ⊕ β → γ}
 
-/-- Along the iterates of `inl a` before its first return, a function constant along each step of
-`σ` into `β` keeps its value at `inl a`. -/
+/-- Along the iterates of {lean}`(.inl a : α ⊕ β)` before its first return, a function constant
+along each step of {lean}`σ` into {lean}`β` keeps its value at {lean}`(.inl a : α ⊕ β)`. -/
 theorem apply_pow_apply_inl_of_lt (hf : ∀ u b, σ u = .inr b → f (.inr b) = f u) {a : α} :
     ∀ i < σ.returnTimeInl a, f ((σ ^ i) (.inl a)) = f (.inl a) := by
   intro i
@@ -216,8 +225,9 @@ theorem apply_pow_apply_inl_of_lt (hf : ∀ u b, σ u = .inr b → f (.inr b) = 
     have hσ : σ ((σ ^ i) (.inl a)) = .inr b := by rw [← mul_apply, ← pow_succ', hb]
     rw [hb, hf _ b hσ, ih (Nat.lt_of_succ_lt hi)]
 
-/-- **Labels at the two predecessors.** If `f` does not change along the steps of `σ` into `β`, it
-takes the same value at the first-return predecessor of a point as at its `σ`-predecessor. -/
+/-- *Labels at the two predecessors.* If {lean}`f` does not change along the steps of {lean}`σ` into
+{lean}`β`, it takes the same value at the first-return predecessor of a point as at its
+{lean}`σ`-predecessor. -/
 theorem apply_inl_firstReturnInl_symm (hf : ∀ u b, σ u = .inr b → f (.inr b) = f u) (a : α) :
     f (.inl (σ.firstReturnInl.symm a)) = f (σ.symm (.inl a)) := by
   set y := σ.firstReturnInl.symm a

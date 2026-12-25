@@ -7,6 +7,9 @@ module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
 import TauCeti.GroupTheory.Perm.SwapFactors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbit bijections when inserting a point into a cycle
@@ -18,11 +21,11 @@ an arbitrary bijection from an equality of orbit counts. This permits transport 
 attached to individual cycles, such as the framing coefficients of a braid closure.
 
 The construction uses Mathlib's cycle quotient and Tau Ceti's transposition merge theorem
-`Equiv.Perm.SameCycle.sameCycle_or_of_swap_mul`.
+{name}`Equiv.Perm.SameCycle.sameCycle_or_of_swap_mul`.
 
-The same splicing keeps single cycles single: a permutation that is one cycle on a set `s` and
-fixes a point `p ∉ s` becomes one cycle on `insert p s` once `p` is spliced in after a point of
-`s` (`Equiv.Perm.IsCycleOn.mul_swap_insert`).
+The same splicing keeps single cycles single: a permutation that is one cycle on a set $`s` and
+fixes a point $`p \notin s` becomes one cycle on $`\operatorname{insert}(p, s)` once $`p` is spliced
+in after a point of $`s` ({forward}`Equiv.Perm.IsCycleOn.mul_swap_insert`).
 -/
 
 public section
@@ -33,8 +36,8 @@ open Function
 
 variable {α β : Type*}
 
-/-- Splicing a fixed point `p` into the cycle of `a` preserves the cycle relation between
-points other than `p`. No finiteness or periodicity is required. -/
+/-- Splicing a fixed point {lean}`p` into the cycle of {lean}`a` preserves the cycle relation
+between points other than {lean}`p`. No finiteness or periodicity is required. -/
 theorem sameCycle_mul_swap_iff_of_apply_eq_self [DecidableEq β] {τ : Perm β} {p a x y : β}
     (hp : τ p = p) (hxp : x ≠ p) (hyp : y ≠ p) :
     (τ * Equiv.swap a p).SameCycle x y ↔ τ.SameCycle x y := by
@@ -51,8 +54,8 @@ theorem sameCycle_mul_swap_iff_of_apply_eq_self [DecidableEq β] {τ : Perm β} 
       exact hx'.trans hy'.symm
   · exact fun h => hab.swap_mul_of_sameCycle h
 
-/-- Removing a point `m` from its cycle `σ p = m` by `σ * swap p m` does not change the cycle
-relation between points other than `m`. -/
+/-- Removing a point {lean}`m` from its cycle {lean}`σ p = m` by {lean}`σ * swap p m` does not
+change the cycle relation between points other than {lean}`m`. -/
 theorem sameCycle_mul_swap_iff_of_apply_eq [DecidableEq β] {σ : Perm β} {p m u v : β}
     (hσp : σ p = m) (hu : u ≠ m) (hv : v ≠ m) :
     (σ * Equiv.swap p m).SameCycle u v ↔ σ.SameCycle u v := by
@@ -72,8 +75,9 @@ theorem apply_eq_self_of_semiconj {σ : Perm α} {τ : Perm β} {f : α → β} 
   rw [← hcomm (σ⁻¹ x)]
   simp [hx]
 
-/-- Insert a new point into the orbit of `a`, after extending `σ` along an injection `f`
-whose image misses exactly that point. The orbit bijection follows `f` on old points. -/
+/-- Insert a new point into the orbit of {lean}`a`, after extending {lean}`σ` along an injection
+{lean}`f` whose image misses exactly that point. The orbit bijection follows {lean}`f` on old
+points. -/
 noncomputable def orbitQuotientEquivSplice [DecidableEq β] (σ : Perm α) (τ : Perm β)
     (f : α → β) (p : β) (a : α) (hf : Injective f) (hfp : ∀ x, f x ≠ p)
     (hsurj : ∀ y, y ≠ p → ∃ x, f x = y) (hcomm : Semiconj f σ τ) :
@@ -132,8 +136,8 @@ noncomputable def orbitQuotientEquivSplice [DecidableEq β] (σ : Perm α) (τ :
   have hp := apply_eq_self_of_semiconj hfp hsurj hcomm
   exact (SameCycle.symm ⟨1, by simp [hp]⟩)
 
-/-- Splicing a fixed point `p ∉ s` into a permutation that is one cycle on `s`, after a point
-`a ∈ s`, gives one cycle on `insert p s`. -/
+/-- Splicing a fixed point $`p \notin s` into a permutation that is one cycle on {lean}`s`, after a
+point $`a \in s`, gives one cycle on {lean}`insert p s`. -/
 theorem IsCycleOn.mul_swap_insert [DecidableEq α] {τ : Perm α} {s : Set α} {a p : α}
     (h : τ.IsCycleOn s) (ha : a ∈ s) (hp : τ p = p) (hps : p ∉ s) :
     (τ * Equiv.swap a p).IsCycleOn (insert p s) := by

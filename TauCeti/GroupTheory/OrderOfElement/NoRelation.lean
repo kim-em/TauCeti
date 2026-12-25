@@ -8,49 +8,60 @@ module
 public import Mathlib.Data.Set.Card
 public import Mathlib.GroupTheory.OrderOfElement
 public import TauCeti.Combinatorics.Additive.NoRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orbits meeting the powers of an element along a set with no short relation
 
-Let `α₀` be an element of a group `G` and `T ⊆ ℤ`. We bound how many points `y * h ^ i` of the
-orbit of `y` under right multiplication by `h` lie in the left translate
-`u₀ • ((α₀ ^ ·) '' T)`, for arbitrary `y h u₀ : G`.
+Let $`\alpha_0` be an element of a group $`G` and $`T \subseteq \mathbb{Z}`. We bound how many
+points $`y \cdot h^i` of the orbit of $`y` under right multiplication by $`h` lie in the left
+translate $`u_0 \cdot \{\alpha_0^s \mid s \in T\}`, for arbitrary $`y h u_0 : G`.
 
-Two such points `y * h ^ i = u₀ * α₀ ^ s` and `y * h ^ i' = u₀ * α₀ ^ s'` give
-`h ^ (i' - i) = α₀ ^ (s' - s)`.
+Two such points $`y \cdot h^i = u_0 \cdot \alpha_0^s` and
+$`y \cdot h^{i'} = u_0 \cdot \alpha_0^{s'}` give $`h^{i' - i} = \alpha_0^{s' - s}`.
 
-* Three distinct such points, with `a = i₁ - i₀` and `b = i₂ - i₀`, give
-  `α₀ ^ (b (s₁ - s₀)) = h ^ (a b) = α₀ ^ (a (s₂ - s₀))`, so `orderOf α₀` divides
-  `b (s₁ - s₀) - a (s₂ - s₀)`. If `|a|, |b| ≤ L` and `2 L |s - s'| < orderOf α₀` for all
-  `s, s' ∈ T`, this difference has absolute value less than `orderOf α₀`, hence vanishes: a
-  relation of length `L` among the distinct `s₀, s₁, s₂`. So if `T` has no relation of length
-  `L`, at most two points `y * h ^ i` with `i` in a set of indices of diameter at most `L` lie in
-  the translate.
-* If `orderOf h * |s - s'| < orderOf α₀` for all `s, s' ∈ T`, the whole orbit meets the
-  translate in at most one point: for `orderOf h ≠ 0`, `α₀ ^ ((s' - s) orderOf h) = 1` forces
-  `s = s'`; for `h` of infinite order, `h ^ ((i' - i) orderOf α₀) = 1` forces `i = i'`.
+* Three distinct such points, with $`a = i_1 - i_0` and $`b = i_2 - i_0`, give
+  $`\alpha_0^{b (s_1 - s_0)} = h^{a b} = \alpha_0^{a (s_2 - s_0)}`, so
+  $`\operatorname{orderOf}(\alpha_0)` divides $`b (s_1 - s_0) - a (s_2 - s_0)`. If $`|a|, |b| \le L`
+  and $`2 L |s - s'| < \operatorname{orderOf}(\alpha_0)` for all $`s, s' \in T`, this difference has
+  absolute value less than $`\operatorname{orderOf}(\alpha_0)`, hence vanishes: a relation of length
+  $`L` among the distinct $`s_0, s_1, s_2`. So if $`T` has no relation of length $`L`, at most two
+  points $`y \cdot h^i` with $`i` in a set of indices of diameter at most $`L` lie in the translate.
+* If $`\operatorname{orderOf}(h) \cdot |s - s'| < \operatorname{orderOf}(\alpha_0)` for all
+  $`s, s' \in T`, the whole orbit meets the translate in at most one point: for
+  $`\operatorname{orderOf}(h) \ne 0`, $`\alpha_0^{(s' - s) \operatorname{orderOf}(h)} = 1` forces
+  $`s = s'`; for $`h` of infinite order, $`h^{(i' - i) \operatorname{orderOf}(\alpha_0)} = 1` forces
+  $`i = i'`.
 
 ## Main results
 
-* `TauCeti.NoRelation.encard_image_inter_le_two`: if `T` has no relation of length `L` and
-  `2 L |s - s'| < orderOf α₀` on `T`, then for every set `I ⊆ ℤ` of diameter at most `L`, at most
-  two of the points `y * h ^ i`, `i ∈ I`, lie in `u₀ • ((α₀ ^ ·) '' T)`.
-* `TauCeti.NoRelation.encard_setOf_mem_le_two`: the same bound for the indices `i ∈ I` with
-  `y * h ^ i ∈ u₀ • ((α₀ ^ ·) '' T)`, when `h ^ n ≠ 1` for `0 < n ≤ L`.
-* `TauCeti.subsingleton_smul_zpowers_inter_smul_image_zpow`: if `orderOf h * |s - s'| < orderOf α₀`
-  on `T`, the orbit `y • zpowers h` contains at most one point of `u₀ • ((α₀ ^ ·) '' T)`.
-* `TauCeti.NoRelation.encard_setOf_mem_Ico_le_two`,
-  `TauCeti.subsingleton_smul_zpowers_inter_smul_image_zpow_of_orderOf_le`: the two bounds for
-  `T ⊆ [0, orderOf α₀ / (4 L))`, with `4 L < orderOf h` for `L` consecutive positions and
-  `orderOf h ≤ 4 L` for the whole orbit. Such sets `T` are given by `TauCeti.exists_noRelation`.
+* {forward}`TauCeti.NoRelation.encard_image_inter_le_two`: if $`T` has no relation of length $`L`
+  and $`2 L |s - s'| < \operatorname{orderOf}(\alpha_0)` on $`T`, then for every set
+  $`I \subseteq \mathbb{Z}` of diameter at most $`L`, at most two of the points $`y \cdot h^i`,
+  $`i \in I`, lie in $`u_0 \cdot \{\alpha_0^s \mid s \in T\}`.
+* {forward}`TauCeti.NoRelation.encard_setOf_mem_le_two`: the same bound for the indices $`i \in I`
+  with $`y \cdot h^i \in u_0 \cdot \{\alpha_0^s \mid s \in T\}`, when $`h^n \ne 1` for
+  $`0 < n \le L`.
+* {forward}`TauCeti.subsingleton_smul_zpowers_inter_smul_image_zpow`: if
+  $`\operatorname{orderOf}(h) \cdot |s - s'| < \operatorname{orderOf}(\alpha_0)` on $`T`, the orbit
+  $`y \cdot \operatorname{zpowers}(h)` contains at most one point of
+  $`u_0 \cdot \{\alpha_0^s \mid s \in T\}`.
+* {forward}`TauCeti.NoRelation.encard_setOf_mem_Ico_le_two`,
+  {forward}`TauCeti.subsingleton_smul_zpowers_inter_smul_image_zpow_of_orderOf_le`: the two bounds
+  for $`T \subseteq [0, \operatorname{orderOf}(\alpha_0) / (4 L))`, with
+  $`4 L < \operatorname{orderOf}(h)` for $`L` consecutive positions and
+  $`\operatorname{orderOf}(h) \le 4 L` for the whole orbit. Such sets $`T` are given by
+  {name}`TauCeti.exists_noRelation`.
 
 ## References
 
 * L. Alpöge et al., Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
   https://github.com/leanprover-community/riemann-hypothesis: both bounds, on cyclic hosts, are
-  `Formalism.HC.Frame.hostThickOrbit`, the source of the statements here.
-* `TauCeti.NoRelation` and `TauCeti.exists_noRelation` are in
-  `TauCeti.Combinatorics.Additive.NoRelation`.
+  the source's thick-orbit result for host frames, the source of the statements here.
+* {name}`TauCeti.NoRelation` and {name}`TauCeti.exists_noRelation` are in
+  {module}`TauCeti.Combinatorics.Additive.NoRelation`.
 -/
 
 public section
@@ -62,16 +73,17 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {L : ℕ} {T : Set ℤ} {α₀ h : G}
 
-/-- Two points `y * h ^ i = u₀ * α₀ ^ s` and `y * h ^ i' = u₀ * α₀ ^ s'` give
-`h ^ (i' - i) = α₀ ^ (s' - s)`. -/
+/-- Two points $`y \cdot h^i = u_0 \cdot \alpha_0^s` and {lean}`y * h ^ i' = u₀ * α₀ ^ s'` give
+$`h^{i' - i} = \alpha_0^{s' - s}`. -/
 private lemma zpow_sub_eq_zpow_sub {y u₀ : G} {i i' s s' : ℤ} (e : u₀ * α₀ ^ s = y * h ^ i)
     (e' : u₀ * α₀ ^ s' = y * h ^ i') : h ^ (i' - i) = α₀ ^ (s' - s) := by
   have key : h ^ (i' - i) = (y * h ^ i)⁻¹ * (y * h ^ i') := by group
   rw [key, ← e, ← e']
   group
 
-/-- Three distinct points `y * h ^ iₖ = u₀ * α₀ ^ sₖ` with `sₖ ∈ T` and `|iₖ - i₀| ≤ L` give a
-relation of length `L` in `T` when `2 L |s - s'| < orderOf α₀` on `T`. -/
+/-- Three distinct points $`y \cdot h^{i_k} = u_0 \cdot \alpha_0^{s_k}` with $`s_k \in T` and
+$`|i_k - i_0| \le L` give a relation of length {lean}`L` in {lean}`T` when
+$`2 L |s - s'| < \operatorname{orderOf}(\alpha_0)` on {lean}`T`. -/
 private lemma false_of_three {y u₀ : G} (hT : NoRelation L T)
     (hdiam : ∀ s ∈ T, ∀ s' ∈ T, 2 * L * |s - s'| < orderOf α₀) {i₀ i₁ i₂ s₀ s₁ s₂ : ℤ}
     (hs₀ : s₀ ∈ T) (hs₁ : s₁ ∈ T) (hs₂ : s₂ ∈ T) (hi₁ : |i₁ - i₀| ≤ L) (hi₂ : |i₂ - i₀| ≤ L)
@@ -93,11 +105,13 @@ private lemma false_of_three {y u₀ : G} (hT : NoRelation L T)
     (abs_pos.2 (sub_ne_zero.2 fun hi => h₀₁ (by rw [hi]))) hi₁
     (abs_pos.2 (sub_ne_zero.2 fun hi => h₀₂ (by rw [hi]))) hi₂ (by linear_combination -hrel)
 
-/-- **Few points of an orbit window in a translate.** Let `T ⊆ ℤ` have no relation of length `L`
-and satisfy `2 L |s - s'| < orderOf α₀` for all `s, s' ∈ T`. For every set of indices `I ⊆ ℤ` of
-diameter at most `L` and all `y h u₀ : G`, at most two of the points `y * h ^ i`, `i ∈ I`, lie in
-`u₀ • ((α₀ ^ ·) '' T)`. No hypothesis on `h` is needed; `I` may be `Finset.Ico i₀ (i₀ + L)`, the
-indices of `L` consecutive points of the orbit, or `Finset.Icc i₀ (i₀ + L)`. -/
+/-- *Few points of an orbit window in a translate.* Let $`T \subseteq \mathbb{Z}` have no relation
+of length {lean}`L` and satisfy $`2 L |s - s'| < \operatorname{orderOf}(\alpha_0)` for all
+$`s, s' \in T`. For every set of indices $`I \subseteq \mathbb{Z}` of diameter at most {lean}`L` and
+all $`y h u_0 : G`, at most two of the points $`y \cdot h^i`, $`i \in I`, lie in
+{lean}`u₀ • ((α₀ ^ ·) '' T)`. No hypothesis on {lean}`h` is needed; {lean}`I` may be
+{lean}`fun i₀ : ℤ => Finset.Ico i₀ (i₀ + L)` applied to $`i_0`, the indices of {lean}`L` consecutive
+points of the orbit, or {lean}`fun i₀ : ℤ => Finset.Icc i₀ (i₀ + L)` applied to $`i_0`. -/
 theorem NoRelation.encard_image_inter_le_two (hT : NoRelation L T)
     (hdiam : ∀ s ∈ T, ∀ s' ∈ T, 2 * L * |s - s'| < orderOf α₀) {I : Set ℤ}
     (hI : ∀ i ∈ I, ∀ i' ∈ I, |i - i'| ≤ L) (y h u₀ : G) :
@@ -115,11 +129,12 @@ theorem NoRelation.encard_image_inter_le_two (hT : NoRelation L T)
     (by rw [f₀, f₁]; exact hinj.ne (by decide)) (by rw [f₀, f₂]; exact hinj.ne (by decide))
     (by rw [f₁, f₂]; exact hinj.ne (by decide))
 
-/-- **Few marked positions in an orbit window.** Let `T ⊆ ℤ` have no relation of length `L` and
-satisfy `2 L |s - s'| < orderOf α₀` for all `s, s' ∈ T`, and let `h ^ n ≠ 1` for `0 < n ≤ L` (for
-instance `L < orderOf h`, or `h` of infinite order). For every set of indices `I ⊆ ℤ` of diameter
-at most `L` and all `y u₀ : G`, at most two indices `i ∈ I` satisfy
-`y * h ^ i ∈ u₀ • ((α₀ ^ ·) '' T)`. -/
+/-- *Few marked positions in an orbit window.* Let $`T \subseteq \mathbb{Z}` have no relation of
+length {lean}`L` and satisfy $`2 L |s - s'| < \operatorname{orderOf}(\alpha_0)` for all
+$`s, s' \in T`, and let $`h^n \ne 1` for $`0 < n \le L` (for instance {lean}`L < orderOf h`, or
+{lean}`h` of infinite order). For every set of indices $`I \subseteq \mathbb{Z}` of diameter at most
+{lean}`L` and all $`y u_0 : G`, at most two indices $`i \in I` satisfy
+$`y \cdot h^i \in u_0 \cdot \{\alpha_0^s \mid s \in T\}`. -/
 theorem NoRelation.encard_setOf_mem_le_two (hT : NoRelation L T)
     (hdiam : ∀ s ∈ T, ∀ s' ∈ T, 2 * L * |s - s'| < orderOf α₀) {I : Set ℤ}
     (hI : ∀ i ∈ I, ∀ i' ∈ I, |i - i'| ≤ L) (hh : ∀ n : ℕ, 0 < n → n ≤ L → h ^ n ≠ 1)
@@ -136,10 +151,12 @@ theorem NoRelation.encard_setOf_mem_le_two (hT : NoRelation L T)
   rintro _ ⟨i, hi, rfl⟩
   exact ⟨mem_image_of_mem _ hi.1, hi.2⟩
 
-/-- **An orbit meets a translate at most once.** If `orderOf h * |s - s'| < orderOf α₀` for all
-`s, s' ∈ T`, then for all `y u₀ : G` the left coset `y • zpowers h` (the orbit `y ⟨h⟩`) contains
-at most one point of `u₀ • ((α₀ ^ ·) '' T)`. This covers `h` of infinite order
-(`orderOf h = 0`), where the hypothesis only asks `orderOf α₀ ≠ 0` when `T` is nonempty. -/
+/-- *An orbit meets a translate at most once.* If
+$`\operatorname{orderOf}(h) \cdot |s - s'| < \operatorname{orderOf}(\alpha_0)` for all
+$`s, s' \in T`, then for all $`y u_0 : G` the left coset $`y \cdot \operatorname{zpowers}(h)` (the
+orbit $`y \langle h\rangle`) contains at most one point of {lean}`u₀ • ((α₀ ^ ·) '' T)`. This covers
+{lean}`h` of infinite order ({lean}`orderOf h = 0`), where the hypothesis only asks
+{lean}`orderOf α₀ ≠ 0` when {lean}`T` is nonempty. -/
 theorem subsingleton_smul_zpowers_inter_smul_image_zpow
     (hdiam : ∀ s ∈ T, ∀ s' ∈ T, orderOf h * |s - s'| < orderOf α₀) (y u₀ : G) :
     (y • (Subgroup.zpowers h : Set G) ∩ u₀ • ((fun s => α₀ ^ s) '' T)).Subsingleton := by
@@ -168,9 +185,9 @@ theorem subsingleton_smul_zpowers_inter_smul_image_zpow
   dsimp only
   rw [smul_eq_mul, smul_eq_mul, ← sub_add_cancel i' i, zpow_add, h1, one_mul]
 
-/-! ### The bounds for `T ⊆ [0, orderOf α₀ / (4 L))` -/
+/-! ### The bounds for $`T \subseteq [0, \operatorname{orderOf}(\alpha_0) / (4 L))` -/
 
-/-- For `s, s' ∈ [0, M / (4 L))` and `c ≤ 4 L`, `c |s - s'| < M`. -/
+/-- For $`s, s' \in [0, M / (4 L))` and $`c \le 4 L`, {lean}`c * |s - s'| < M`. -/
 private lemma mul_abs_sub_lt {M c : ℕ} (hc : c ≤ 4 * L) {s s' : ℤ}
     (hs : 0 ≤ s ∧ (s : ℝ) < M / (4 * L)) (hs' : 0 ≤ s' ∧ (s' : ℝ) < M / (4 * L)) :
     c * |s - s'| < M := by
@@ -186,10 +203,12 @@ private lemma mul_abs_sub_lt {M c : ℕ} (hc : c ≤ 4 * L) {s s' : ℤ}
       _ < M := by rwa [lt_div_iff₀' hL] at h1
   exact_mod_cast h2
 
-/-- **Part (a) for `T ⊆ [0, orderOf α₀ / (4 L))`.** If `T ⊆ [0, orderOf α₀ / (4 L))` has no
-relation of length `L` and `4 L < orderOf h`, then among the `L` consecutive positions
-`i₀ ≤ i < i₀ + L` at most two satisfy `y * h ^ i ∈ u₀ • ((α₀ ^ ·) '' T)`; these positions give
-distinct points. A special case of `TauCeti.NoRelation.encard_setOf_mem_le_two`. -/
+/-- *Part (a) for $`T \subseteq [0, \operatorname{orderOf}(\alpha_0) / (4 L))`.* If
+$`T \subseteq [0, \operatorname{orderOf}(\alpha_0) / (4 L))` has no relation of length {lean}`L` and
+$`4 L < \operatorname{orderOf}(h)`, then among the {lean}`L` consecutive positions
+$`i_0 \le i < i_0 + L` at most two satisfy $`y \cdot h^i \in u_0 \cdot \{\alpha_0^s \mid s \in T\}`;
+these positions give distinct points. A special case of
+{name}`TauCeti.NoRelation.encard_setOf_mem_le_two`. -/
 theorem NoRelation.encard_setOf_mem_Ico_le_two (hT : NoRelation L T)
     (hTM : ∀ s ∈ T, 0 ≤ s ∧ (s : ℝ) < orderOf α₀ / (4 * L)) (hh : 4 * L < orderOf h)
     (y u₀ : G) (i₀ : ℤ) :
@@ -200,10 +219,11 @@ theorem NoRelation.encard_setOf_mem_Ico_le_two (hT : NoRelation L T)
     (fun i hi i' hi' => abs_le.2 ⟨by linarith [hi.1, hi'.2], by linarith [hi.2, hi'.1]⟩)
     (fun n hn hnL => pow_ne_one_of_lt_orderOf hn.ne' (by omega)) y u₀
 
-/-- **Part (b) for `T ⊆ [0, orderOf α₀ / (4 L))`.** If `T ⊆ [0, orderOf α₀ / (4 L))` and
-`orderOf h ≤ 4 L`, the orbit `y • zpowers h` contains at most one point of
-`u₀ • ((α₀ ^ ·) '' T)`. A special case of
-`TauCeti.subsingleton_smul_zpowers_inter_smul_image_zpow`. -/
+/-- *Part (b) for $`T \subseteq [0, \operatorname{orderOf}(\alpha_0) / (4 L))`.* If
+$`T \subseteq [0, \operatorname{orderOf}(\alpha_0) / (4 L))` and
+$`\operatorname{orderOf}(h) \le 4 L`, the orbit $`y \cdot \operatorname{zpowers}(h)` contains at
+most one point of {lean}`u₀ • ((α₀ ^ ·) '' T)`. A special case of
+{name}`TauCeti.subsingleton_smul_zpowers_inter_smul_image_zpow`. -/
 theorem subsingleton_smul_zpowers_inter_smul_image_zpow_of_orderOf_le
     (hTM : ∀ s ∈ T, 0 ≤ s ∧ (s : ℝ) < orderOf α₀ / (4 * L)) (hh : orderOf h ≤ 4 * L)
     (y u₀ : G) :

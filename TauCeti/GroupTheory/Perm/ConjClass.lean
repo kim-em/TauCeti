@@ -8,27 +8,29 @@ module
 public import Mathlib.Algebra.Group.ConjFinite
 public import TauCeti.Algebra.Group.Subgroup.Finite
 public import TauCeti.GroupTheory.Perm.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The conjugacy classes of a cycle type in a group of permutations
 
-An `S_n`-cycle type can meet several conjugacy classes of a subgroup `G ≤ S_n`, and can meet none,
-so the elements of `G` of a prescribed full cycle type are counted by a sum over a finite index
-set of `G`-classes rather than by a single class size. This file names that index set, for a
+An $`S_n`-cycle type can meet several conjugacy classes of a subgroup $`G \le S_n`, and can meet
+none, so the elements of $`G` of a prescribed full cycle type are counted by a sum over a finite
+index set of $`G`-classes rather than by a single class size. This file names that index set, for a
 group of permutations of any finite carrier, and identifies the union of those classes with the
-elements of that cycle type. A finite group has only finitely many conjugacy classes, so the
-classes of a given cycle type form a `Finset`, and the count over them is a finite sum of class
-sizes.
+elements of that cycle type. A finite group has only finitely many conjugacy classes, so the classes
+of a given cycle type form a {name}`Finset`, and the count over them is a finite sum of class sizes.
 
 ## Main results
 
-* `Subgroup.classesOfFullCycleType`: the conjugacy classes of `G` whose members have full
-  cycle type `mu`.
-* `Subgroup.iUnionClassesOfFullCycleType`: the set of the elements of `G` of full cycle
-  type `mu`, the union of those classes.
-* `Subgroup.mem_iUnionClassesOfFullCycleType`: an element of `G` is a member of one of the
-  classes of type `mu` exactly when it has full cycle type `mu`.
-* `Subgroup.mem_iUnion_classesOfFullCycleType`: that same characterization with the union
+* {forward}`Subgroup.classesOfFullCycleType`: the conjugacy classes of $`G` whose members have full
+  cycle type $`\mu`.
+* {forward}`Subgroup.iUnionClassesOfFullCycleType`: the set of the elements of $`G` of full cycle
+  type $`\mu`, the union of those classes.
+* {forward}`Subgroup.mem_iUnionClassesOfFullCycleType`: an element of $`G` is a member of one of the
+  classes of type $`\mu` exactly when it has full cycle type $`\mu`.
+* {forward}`Subgroup.mem_iUnion_classesOfFullCycleType`: that same characterization with the union
   of the classes written out.
 -/
 
@@ -43,10 +45,11 @@ namespace Subgroup
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
 open scoped Classical in
-/-- The conjugacy classes of the subgroup `G` whose members have full cycle type `mu`.
+/-- The conjugacy classes of the subgroup {lean}`G` whose members have full cycle type {lean}`mu`.
 
-One `S_n`-cycle type can meet several `G`-classes, and can meet none, so the elements of `G` of a
-prescribed cycle type are counted by a sum over this index set rather than by one class size. -/
+One $`S_n`-cycle type can meet several {lean}`G`-classes, and can meet none, so the elements of
+{lean}`G` of a prescribed cycle type are counted by a sum over this index set rather than by one
+class size. -/
 noncomputable def classesOfFullCycleType (G : Subgroup (Equiv.Perm α))
     (mu : Multiset ℕ) : Finset (ConjClasses G) :=
   {C ∈ (Finset.univ : Finset (ConjClasses G)) | ∃ g : G, ConjClasses.mk g = C ∧
@@ -59,18 +62,18 @@ theorem mem_classesOfFullCycleType {G : Subgroup (Equiv.Perm α)}
       ∃ g : G, ConjClasses.mk g = C ∧ (g : Equiv.Perm α).fullCycleType = mu := by
   simp [classesOfFullCycleType]
 
-/-- The elements of `G` of full cycle type `mu`: the union of the conjugacy classes recorded by
-`Subgroup.classesOfFullCycleType`. This is the set whose membership
-`Subgroup.mem_iUnionClassesOfFullCycleType` characterizes, and the set whose size is the
+/-- The elements of {lean}`G` of full cycle type {lean}`mu`: the union of the conjugacy classes
+recorded by {name}`Subgroup.classesOfFullCycleType`. This is the set whose membership
+{forward}`Subgroup.mem_iUnionClassesOfFullCycleType` characterizes, and the set whose size is the
 sum of those class sizes. -/
 noncomputable def iUnionClassesOfFullCycleType
     (G : Subgroup (Equiv.Perm α)) (mu : Multiset ℕ) : Set G :=
   ⋃ C ∈ G.classesOfFullCycleType mu, C.carrier
 
-/-- **An element of `G` is a member of one of its classes of type `mu` exactly when it has full
-cycle type `mu`.** One cycle type can meet several classes, and this says that the union of the
-classes recorded by `Subgroup.classesOfFullCycleType` is exactly the set of elements of
-that type. -/
+/-- *An element of {lean}`G` is a member of one of its classes of type {lean}`mu` exactly when it
+has full cycle type {lean}`mu`.* One cycle type can meet several classes, and this says that the
+union of the classes recorded by {name}`Subgroup.classesOfFullCycleType` is exactly the set of
+elements of that type. -/
 theorem mem_iUnion_classesOfFullCycleType (G : Subgroup (Equiv.Perm α))
     (mu : Multiset ℕ) (g : G) :
     g ∈ ⋃ C ∈ G.classesOfFullCycleType mu, C.carrier ↔
@@ -94,8 +97,8 @@ theorem mem_iUnion_classesOfFullCycleType (G : Subgroup (Equiv.Perm α))
     refine Set.mem_iUnion.2 ⟨mem_classesOfFullCycleType.2 ⟨g, rfl, hg⟩, ?_⟩
     exact ConjClasses.mem_carrier_iff_mk_eq.2 rfl
 
-/-- The same characterization as `Subgroup.mem_iUnion_classesOfFullCycleType`, read on the
-named set `Subgroup.iUnionClassesOfFullCycleType`, whose left-hand side is in simp normal
+/-- The same characterization as {name}`Subgroup.mem_iUnion_classesOfFullCycleType`, read on the
+named set {name}`Subgroup.iUnionClassesOfFullCycleType`, whose left-hand side is in simp normal
 form and so normalizes membership to the cycle-type condition. -/
 @[simp]
 theorem mem_iUnionClassesOfFullCycleType {G : Subgroup (Equiv.Perm α)}

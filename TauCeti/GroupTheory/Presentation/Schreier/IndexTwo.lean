@@ -11,64 +11,67 @@ public import Mathlib.GroupTheory.SemidirectProduct
 public import TauCeti.GroupTheory.Presentation.GroupPresentation
 public import TauCeti.GroupTheory.PresentedGroup
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Index-two Reidemeister--Schreier rewriting for presentations by involutions
 
-Let `G = ⟨X | R⟩` be a group presented by involutions: every generator squares to the identity in
-`G`, and every relator of `R` other than those squares is a word of even length. Sending every
-generator to the nontrivial element of `C₂` then defines the **parity homomorphism**
-`G →* C₂`, and its kernel is a subgroup of index at most two. The Reidemeister--Schreier method
-presents that kernel on the Schreier generators of the transversal `{1, a}` for a distinguished
-generator `a`: the generator attached to `x ≠ a` is `a x`, the one attached to `a` is trivial, and
-a source word `x₁ x₂ x₃ ⋯` of even length rewrites as `(a x₁)⁻¹ (a x₂) (a x₃)⁻¹ ⋯`, the sign of
-each letter alternating with its position. The rewrite of a relator `r` and of its conjugate
-`a r a` together present the kernel.
+Let $`G = \langle X | R\rangle` be a group presented by involutions: every generator squares to the
+identity in $`G`, and every relator of $`R` other than those squares is a word of even length.
+Sending every generator to the nontrivial element of $`C_2` then defines the *parity homomorphism*
+$`G \to C_2`, and its kernel is a subgroup of index at most two. The Reidemeister--Schreier method
+presents that kernel on the Schreier generators of the transversal $`\{1, a\}` for a distinguished
+generator $`a`: the generator attached to $`x \ne a` is $`a x`, the one attached to $`a` is trivial,
+and a source word $`x_1 x_2 x_3 \cdots` of even length rewrites as
+$`(a x_1)^{-1} (a x_2) (a x_3)^{-1} \cdots`, the sign of each letter alternating with its position.
+The rewrite of a relator $`r` and of its conjugate $`a r a` together present the kernel.
 
-This file proves that theorem for such presentations. `TauCeti.schreierWord` is the rewrite,
-`TauCeti.schreierRelators` is the rewritten relator set, `TauCeti.IsSchreierIndexTwoSource`
-records the hypotheses on the source presentation, and
-`TauCeti.IsSchreierIndexTwoSource.mulEquivKerParityHom` is the identification of the rewritten
-presented group with the kernel of the parity homomorphism. The kernel is the commutator subgroup
-as soon as all generators agree in the abelianization,
-`TauCeti.IsSchreierIndexTwoSource.commutator_eq_ker_parityHom`.
+This file proves that theorem for such presentations. {forward}`TauCeti.schreierWord` is the
+rewrite, {forward}`TauCeti.schreierRelators` is the rewritten relator set,
+{forward}`TauCeti.IsSchreierIndexTwoSource` records the hypotheses on the source presentation, and
+{forward}`TauCeti.IsSchreierIndexTwoSource.mulEquivKerParityHom` is the identification of the
+rewritten presented group with the kernel of the parity homomorphism. The kernel is the commutator
+subgroup as soon as all generators agree in the abelianization,
+{forward}`TauCeti.IsSchreierIndexTwoSource.commutator_eq_ker_parityHom`.
 
-The generator index type of the rewritten presentation is left free, as an equivalence `e` between
-the source generators other than `a` and a type `β`, so that a transcription indexed by `Fin n` is
-a direct instance.
+The generator index type of the rewritten presentation is left free, as an equivalence $`e` between
+the source generators other than $`a` and a type $`\beta`, so that a transcription indexed by
+{forward_lean}`Fin n` is a direct instance.
 
 ## Main definitions
 
-* `TauCeti.lengthParity`: the homomorphism from the free group to `C₂` sending every generator to
-  the nontrivial element.
-* `TauCeti.schreierWord` and `TauCeti.schreierRelators`: the Reidemeister--Schreier rewrite of a
-  word and of a set of words for the transversal `{1, a}`.
-* `TauCeti.IsSchreierIndexTwoSource`: the hypotheses on a source presentation `R` and the set `W`
-  of words to rewrite.
-* `TauCeti.IsSchreierIndexTwoSource.parityHom`: the parity homomorphism of the source presented
-  group.
-* `TauCeti.IsSchreierIndexTwoSource.toPresentedGroup`: the homomorphism from the rewritten
-  presented group to the source presented group, sending the Schreier generator of `x` to `a x`.
-* `TauCeti.IsSchreierIndexTwoSource.mulEquivKerParityHom` and
-  `TauCeti.IsSchreierIndexTwoSource.mulEquivCommutator`: the rewritten presented group is the
-  kernel of the parity homomorphism, and the commutator subgroup when all generators agree in the
-  abelianization.
-* `TauCeti.GroupPresentation.mulEquivCommutator`: the same identification for a transcribed
+* {forward}`TauCeti.lengthParity`: the homomorphism from the free group to $`C_2` sending every
+  generator to the nontrivial element.
+* {forward}`TauCeti.schreierWord` and {forward}`TauCeti.schreierRelators`: the
+  Reidemeister--Schreier rewrite of a word and of a set of words for the transversal $`\{1, a\}`.
+* {forward}`TauCeti.IsSchreierIndexTwoSource`: the hypotheses on a source presentation $`R` and the
+  set $`W` of words to rewrite.
+* {forward}`TauCeti.IsSchreierIndexTwoSource.parityHom`: the parity homomorphism of the source
+  presented group.
+* {forward}`TauCeti.IsSchreierIndexTwoSource.toPresentedGroup`: the homomorphism from the rewritten
+  presented group to the source presented group, sending the Schreier generator of $`x` to $`a x`.
+* {forward}`TauCeti.IsSchreierIndexTwoSource.mulEquivKerParityHom` and
+  {forward}`TauCeti.IsSchreierIndexTwoSource.mulEquivCommutator`: the rewritten presented group is
+  the kernel of the parity homomorphism, and the commutator subgroup when all generators agree in
+  the abelianization.
+* {forward}`TauCeti.GroupPresentation.mulEquivCommutator`: the same identification for a transcribed
   presentation row whose relations are the rewritten relators.
 
 ## Main results
 
-* `TauCeti.IsSchreierIndexTwoSource.range_toPresentedGroup_eq_ker_parityHom`: the rewritten
+* {forward}`TauCeti.IsSchreierIndexTwoSource.range_toPresentedGroup_eq_ker_parityHom`: the rewritten
   presented group maps onto the kernel of the parity homomorphism.
-* `TauCeti.IsSchreierIndexTwoSource.toPresentedGroup_injective`: that map is injective.
-* `TauCeti.IsSchreierIndexTwoSource.commutator_eq_ker_parityHom`: the kernel of the parity
+* {forward}`TauCeti.IsSchreierIndexTwoSource.toPresentedGroup_injective`: that map is injective.
+* {forward}`TauCeti.IsSchreierIndexTwoSource.commutator_eq_ker_parityHom`: the kernel of the parity
   homomorphism is the commutator subgroup when all generators agree in the abelianization.
 
 ## References
 
-* W. Magnus, A. Karrass and D. Solitar, *Combinatorial Group Theory*, §2.3, for the
+* W. Magnus, A. Karrass and D. Solitar, _Combinatorial Group Theory_, §2.3, for the
   Reidemeister--Schreier method.
-* D. L. Johnson, *Presentations of Groups*, 2nd ed., Chapter 9.
+* D. L. Johnson, _Presentations of Groups_, 2nd ed., Chapter 9.
 -/
 
 public section
@@ -81,9 +84,9 @@ variable {α β : Type*}
 
 /-! ## The length parity -/
 
-/-- **The length parity of a word**: the homomorphism from the free group on `α` to `C₂` sending
-every generator to the nontrivial element. On the word `L` it is the parity of the length of `L`,
-`TauCeti.lengthParity_mk`. -/
+/-- *The length parity of a word*: the homomorphism from the free group on {lean}`α` to $`C_2`
+sending every generator to the nontrivial element. On the word $`L` it is the parity of the length
+of $`L`, {forward}`TauCeti.lengthParity_mk`. -/
 def lengthParity (α : Type*) : FreeGroup α →* Multiplicative (ZMod 2) :=
   FreeGroup.lift fun _ => ofAdd 1
 
@@ -99,7 +102,7 @@ theorem lengthParity_mk_singleton_false (x : α) :
     List.prod_nil, Bool.cond_false, mul_one, lengthParity_of]
   decide
 
-/-- **The length parity of a word is the parity of its length.** -/
+/-- *The length parity of a word is the parity of its length.* -/
 theorem lengthParity_mk (L : PresentationWord α) :
     lengthParity α (FreeGroup.mk L) = ofAdd (L.length : ZMod 2) := by
   induction L with
@@ -120,15 +123,15 @@ section Rewrite
 
 variable [DecidableEq α] (a : α) (e : {x : α // x ≠ a} ≃ β)
 
-/-- **The Reidemeister--Schreier rewrite of a word** for the transversal `{1, a}`, on the Schreier
-generators indexed by `β` through `e`. The Boolean `positive` records whether the current
-transversal representative is `a`: a source letter `x ≠ a` read at representative `a` contributes
-the generator `a x` and read at representative `1` contributes its inverse, the letter `a`
-contributes nothing, and every letter switches the representative. The sign of a source letter is
-ignored, the source generators being involutions.
+/-- *The Reidemeister--Schreier rewrite of a word* for the transversal $`\{1, a\}`, on the Schreier
+generators indexed by {lean}`β` through {lean}`e`. The Boolean $`\mathit{positive}` records whether
+the current transversal representative is {lean}`a`: a source letter $`x \ne a` read at
+representative {lean}`a` contributes the generator $`a x` and read at representative $`1`
+contributes its inverse, the letter {lean}`a` contributes nothing, and every letter switches the
+representative. The sign of a source letter is ignored, the source generators being involutions.
 
-Starting from `false` rewrites the word itself, starting from `true` rewrites its conjugate by
-`a`. -/
+Starting from {name}`false` rewrites the word itself, starting from {name}`true` rewrites its
+conjugate by {lean}`a`. -/
 def schreierWord : Bool → PresentationWord α → PresentationWord β
   | _, [] => []
   | positive, (x, _) :: w =>
@@ -139,9 +142,9 @@ def schreierWord : Bool → PresentationWord α → PresentationWord β
 theorem schreierWord_nil (positive : Bool) : schreierWord a e positive [] = [] := by
   simp only [schreierWord]
 
-/-- One step of the rewrite: the letter `a` contributes nothing and any other letter contributes
-its Schreier generator, inverted exactly when the current representative is `1`; the representative
-then switches. -/
+/-- One step of the rewrite: the letter {lean}`a` contributes nothing and any other letter
+contributes its Schreier generator, inverted exactly when the current representative is $`1`; the
+representative then switches. -/
 @[simp]
 theorem schreierWord_cons (positive : Bool) (x : α) (s : Bool) (w : PresentationWord α) :
     schreierWord a e positive ((x, s) :: w) =
@@ -166,9 +169,9 @@ theorem schreierWord_cons_eq_append (positive : Bool) (x : α) (s : Bool) (w : P
       schreierWord a e positive [(x, s)] ++ schreierWord a e (!positive) w := by
   simp [schreierWord_cons]
 
-/-- **The Reidemeister--Schreier relators** of a set `W` of source words: the rewrites of every
-word of `W` from both transversal representatives, that is, the rewrites of `w` and of
-`a w a` for every `w ∈ W`. -/
+/-- *The Reidemeister--Schreier relators* of a set {lean}`W` of source words: the rewrites of every
+word of {lean}`W` from both transversal representatives, that is, the rewrites of $`w` and of
+$`a w a` for every $`w \in W`. -/
 def schreierRelators (W : Set (PresentationWord α)) : Set (FreeGroup β) :=
   {r | ∃ (positive : Bool) (w : PresentationWord α),
     w ∈ W ∧ FreeGroup.mk (schreierWord a e positive w) = r}
@@ -188,9 +191,10 @@ theorem mk_schreierWord_mem_schreierRelators (positive : Bool) {w : Presentation
 
 variable (W)
 
-/-- **The Schreier generator of a source generator** in the rewritten presented group: the class of
-the generator indexed by `x` for `x ≠ a`, and the identity for `x = a`. It stands for the element
-`a x` of the source group, `TauCeti.IsSchreierIndexTwoSource.toPresentedGroup_schreierGenerator`. -/
+/-- *The Schreier generator of a source generator* in the rewritten presented group: the class of
+the generator indexed by {lean}`x` for $`x \ne a`, and the identity for $`x = a`. It stands for the
+element $`a x` of the source group,
+{forward}`TauCeti.IsSchreierIndexTwoSource.toPresentedGroup_schreierGenerator`. -/
 def schreierGenerator (x : α) : PresentedGroup (schreierRelators a e W) :=
   if hx : x = a then 1 else PresentedGroup.of (e ⟨x, hx⟩)
 
@@ -202,13 +206,14 @@ theorem schreierGenerator_of_ne {x : α} (hx : x ≠ a) :
     schreierGenerator a e W x = PresentedGroup.of (e ⟨x, hx⟩) := by
   simp [schreierGenerator, hx]
 
-/-- The Schreier generator of the source generator indexed by `y` is the generator `y`. -/
+/-- The Schreier generator of the source generator indexed by {lean}`y` is the generator {lean}`y`.
+-/
 @[simp]
 theorem schreierGenerator_symm (y : β) :
     schreierGenerator a e W (e.symm y).val = PresentedGroup.of y := by
   rw [schreierGenerator_of_ne a e W (e.symm y).property, Subtype.coe_eta, Equiv.apply_symm_apply]
 
-/-- The class of the singleton rewrite of a source letter read at representative `1` is the inverse
+/-- The class of the singleton rewrite of a source letter read at representative $`1` is the inverse
 of its Schreier generator. -/
 theorem mk_mk_schreierWord_singleton (x : α) (s : Bool) :
     PresentedGroup.mk (schreierRelators a e W) (FreeGroup.mk (schreierWord a e false [(x, s)])) =
@@ -221,11 +226,12 @@ theorem mk_mk_schreierWord_singleton (x : α) (s : Bool) :
 
 /-! ## Conjugation by the transversal element -/
 
-/-- **Inverting every generator on a rewritten word** flips the representative it is read from:
-the homomorphism `FreeGroup β →* PresentedGroup R` sending each generator to the inverse of its
-class sends the rewrite of `L` from representative `b` to the class of the rewrite of `L` from
-`!b`, for any set `R` of relators. That this homomorphism descends to an endomorphism of
-`PresentedGroup R` is not claimed here; it is proved for `schreierInvHom`. -/
+/-- *Inverting every generator on a rewritten word* flips the representative it is read from: the
+homomorphism {lean}`FreeGroup β →* PresentedGroup R` sending each generator to the inverse of its
+class sends the rewrite of {lean}`L` from representative {lean}`b` to the class of the rewrite of
+{lean}`L` from {lean}`!b`, for any set {lean}`R` of relators. That this homomorphism descends to an
+endomorphism of {lean}`PresentedGroup R` is not claimed here; it is proved for
+{forward}`schreierInvHom`. -/
 private theorem lift_inv_mk_schreierWord {R : Set (FreeGroup β)} (b : Bool)
     (L : PresentationWord α) :
     FreeGroup.lift (fun y => (PresentedGroup.of y : PresentedGroup R)⁻¹)
@@ -233,9 +239,9 @@ private theorem lift_inv_mk_schreierWord {R : Set (FreeGroup β)} (b : Bool)
       PresentedGroup.mk R (FreeGroup.mk (schreierWord a e (!b) L)) := by
   rw [FreeGroup.lift_inv_mk, FreeGroup.lift_mk, ← PresentedGroup.mk_mk, ← schreierWord_not]
 
-/-- **Inverting every Schreier generator**, as an endomorphism of the rewritten presented group. It
-is the action of conjugation by `a` on the kernel, since `a (a x) a⁻¹ = x a = (a x)⁻¹` for
-involutions; it is an automorphism, `TauCeti.schreierInvAut`. -/
+/-- *Inverting every Schreier generator*, as an endomorphism of the rewritten presented group. It is
+the action of conjugation by {lean}`a` on the kernel, since $`a (a x) a^{-1} = x a = (a x)^{-1}` for
+involutions; it is an automorphism, {forward}`TauCeti.schreierInvAut`. -/
 def schreierInvHom :
     PresentedGroup (schreierRelators a e W) →* PresentedGroup (schreierRelators a e W) :=
   PresentedGroup.toGroup (f := fun y => (PresentedGroup.of y)⁻¹) (by
@@ -266,7 +272,7 @@ theorem schreierInvHom_schreierGenerator (x : α) :
   · simp
   · exact schreierInvHom_of a e W _
 
-/-- **Inverting every Schreier generator**, as an automorphism of the rewritten presented group. -/
+/-- *Inverting every Schreier generator*, as an automorphism of the rewritten presented group. -/
 def schreierInvAut : MulAut (PresentedGroup (schreierRelators a e W)) :=
   MonoidHom.toMulEquiv (schreierInvHom a e W) (schreierInvHom a e W)
     (by ext y; simp) (by ext y; simp)
@@ -281,8 +287,8 @@ theorem schreierInvAut_sq : schreierInvAut a e W ^ 2 = 1 := by
   ext g
   simp [sq]
 
-/-- **The action of `C₂` on the rewritten presented group** through the inverting automorphism:
-the nontrivial element acts by `TauCeti.schreierInvAut`. -/
+/-- *The action of $`C_2` on the rewritten presented group* through the inverting automorphism:
+the nontrivial element acts by {name}`TauCeti.schreierInvAut`. -/
 def schreierConjAction :
     Multiplicative (ZMod 2) →* MulAut (PresentedGroup (schreierRelators a e W)) where
   toFun g := schreierInvAut a e W ^ g.toAdd.val
@@ -295,7 +301,7 @@ theorem schreierConjAction_apply (g : Multiplicative (ZMod 2)) :
     schreierConjAction a e W g = schreierInvAut a e W ^ g.toAdd.val :=
   (rfl)
 
-/-- The nontrivial element of `C₂` acts by inverting every Schreier generator. -/
+/-- The nontrivial element of $`C_2` acts by inverting every Schreier generator. -/
 theorem schreierConjAction_ofAdd_one :
     schreierConjAction a e W (ofAdd 1) = schreierInvAut a e W := by
   simp [schreierConjAction_apply, ZMod.val_one_eq_one_mod]
@@ -304,12 +310,12 @@ end Rewrite
 
 /-! ## The source presentation -/
 
-/-- **The hypotheses of index-two Reidemeister--Schreier rewriting on a source presentation.** The
-group is `PresentedGroup R`; `W` is the set of source words to rewrite. Every generator is an
-involution in the presented group, every word of `W` has even length and is a relation of the
-presented group, and every relator of `R` is either the class of a word of `W` or the square of a
-generator. The squares are what the rewrite leaves out: they rewrite to words that are trivial in
-the free group. -/
+/-- *The hypotheses of index-two Reidemeister--Schreier rewriting on a source presentation.* The
+group is {lean}`PresentedGroup R`; {lean}`W` is the set of source words to rewrite. Every generator
+is an involution in the presented group, every word of {lean}`W` has even length and is a relation
+of the presented group, and every relator of {lean}`R` is either the class of a word of {lean}`W` or
+the square of a generator. The squares are what the rewrite leaves out: they rewrite to words that
+are trivial in the free group. -/
 structure IsSchreierIndexTwoSource (R : Set (FreeGroup α)) (W : Set (PresentationWord α)) :
     Prop where
   /-- Every generator is an involution in the presented group. -/
@@ -350,8 +356,8 @@ theorem lengthParity_eq_one : ∀ r ∈ R, lengthParity α r = 1 := by
   · rw [map_mul, lengthParity_of, ← ofAdd_add]
     decide
 
-/-- **The parity homomorphism of the source presented group**: every generator goes to the
-nontrivial element of `C₂`. -/
+/-- *The parity homomorphism of the source presented group*: every generator goes to the
+nontrivial element of $`C_2`. -/
 def parityHom : PresentedGroup R →* Multiplicative (ZMod 2) :=
   PresentedGroup.toGroup (f := fun _ => ofAdd 1) h.lengthParity_eq_one
 
@@ -379,10 +385,11 @@ theorem mk_mk_mem_ker_parityHom_iff (L : PresentationWord α) :
 
 variable [DecidableEq α] (a : α) (e : {x : α // x ≠ a} ≃ β)
 
-/-- The lift of `y ↦ a x_y` to the free group evaluates a rewritten word against the source word,
-up to the transversal representatives at the two ends. Writing `t true = a` and `t false = 1`,
-the rewrite of `w` from representative `t` satisfies `ρ(w) · t' = t · w`, where `t'` is the
-representative reached after reading `w`. -/
+/-- The lift of $`y \mapsto a x_y` to the free group evaluates a rewritten word against the source
+word, up to the transversal representatives at the two ends. Writing $`t(\mathrm{true}) = a` and
+$`t(\mathrm{false}) = 1`, the rewrite of {lean}`w` from representative $`t` satisfies
+$`\rho(w) \cdot t' = t \cdot w`, where $`t'` is the representative reached after reading {lean}`w`.
+-/
 theorem lift_mk_schreierWord (positive : Bool) (w : PresentationWord α) :
     FreeGroup.lift (fun y : β =>
         (PresentedGroup.of a : PresentedGroup R) * PresentedGroup.of (e.symm y).val)
@@ -423,11 +430,11 @@ theorem lift_mk_schreierWord_of_mem {w : PresentationWord α} (hw : w ∈ W) (po
   rw [hodd, Bool.xor_false, h.mk_mk_eq_one w hw, mul_one] at key
   exact mul_right_cancel (key.trans (one_mul _).symm)
 
-/-- **The homomorphism from the rewritten presented group to the source presented group**, sending
-the Schreier generator indexed by `y` to `a x_y`, for `x_y` the source generator it names. It is
-injective, `TauCeti.IsSchreierIndexTwoSource.toPresentedGroup_injective`, with range the kernel of
-the parity homomorphism,
-`TauCeti.IsSchreierIndexTwoSource.range_toPresentedGroup_eq_ker_parityHom`. -/
+/-- *The homomorphism from the rewritten presented group to the source presented group*, sending the
+Schreier generator indexed by $`y` to $`a x_y`, for $`x_y` the source generator it names. It is
+injective, {forward}`TauCeti.IsSchreierIndexTwoSource.toPresentedGroup_injective`, with range the
+kernel of the parity homomorphism,
+{forward}`TauCeti.IsSchreierIndexTwoSource.range_toPresentedGroup_eq_ker_parityHom`. -/
 def toPresentedGroup : PresentedGroup (schreierRelators a e W) →* PresentedGroup R :=
   PresentedGroup.toGroup
     (f := fun y => (PresentedGroup.of a : PresentedGroup R) * PresentedGroup.of (e.symm y).val) (by
@@ -446,7 +453,7 @@ theorem toPresentedGroup_mk (z : FreeGroup β) :
         (PresentedGroup.of a : PresentedGroup R) * PresentedGroup.of (e.symm y).val) z :=
   (rfl)
 
-/-- The Schreier generator of `x` goes to `a x`. -/
+/-- The Schreier generator of {lean}`x` goes to $`a x`. -/
 @[simp]
 theorem toPresentedGroup_schreierGenerator (x : α) :
     h.toPresentedGroup a e (schreierGenerator a e W x) =
@@ -456,7 +463,7 @@ theorem toPresentedGroup_schreierGenerator (x : α) :
   · rw [hx, map_one, h.of_mul_of]
   · rw [toPresentedGroup_of, Equiv.symm_apply_apply]
 
-/-- **The rewrite of an even-length word from representative `1` goes to the word itself.** -/
+/-- *The rewrite of an even-length word from representative $`1` goes to the word itself.* -/
 theorem toPresentedGroup_mk_mk_schreierWord {w : PresentationWord α} (hw : Even w.length) :
     h.toPresentedGroup a e (PresentedGroup.mk _ (FreeGroup.mk (schreierWord a e false w))) =
       PresentedGroup.mk R (FreeGroup.mk w) := by
@@ -474,7 +481,7 @@ theorem parityHom_toPresentedGroup (g : PresentedGroup (schreierRelators a e W))
     decide
   exact DFunLike.congr_fun hcomp g
 
-/-- **The rewritten presented group maps onto the kernel of the parity homomorphism.** -/
+/-- *The rewritten presented group maps onto the kernel of the parity homomorphism.* -/
 theorem range_toPresentedGroup_eq_ker_parityHom :
     (h.toPresentedGroup a e).range = h.parityHom.ker := by
   ext g
@@ -488,11 +495,11 @@ theorem range_toPresentedGroup_eq_ker_parityHom :
     rw [h.mk_mk_mem_ker_parityHom_iff] at hg
     exact MonoidHom.mem_range.mpr ⟨_, h.toPresentedGroup_mk_mk_schreierWord a e hg⟩
 
-/-! ### Injectivity, through the semidirect product `H ⋊ C₂` -/
+/-! ### Injectivity, through the semidirect product $`H \rtimes C_2` -/
 
 omit h in
-/-- The letter map of the source generators into `H ⋊ C₂`: `x ↦ ((a x)⁻¹, t)`, for `t` the
-nontrivial element of `C₂`. -/
+/-- The letter map of the source generators into $`H \rtimes C_2`: $`x \mapsto ((a x)^{-1}, t)`, for
+$`t` the nontrivial element of $`C_2`. -/
 private def semidirectLetter (x : α) :
     PresentedGroup (schreierRelators a e W) ⋊[schreierConjAction a e W] Multiplicative (ZMod 2) :=
   ⟨(schreierGenerator a e W x)⁻¹, ofAdd 1⟩
@@ -506,8 +513,8 @@ private theorem semidirectLetter_mul_self (x : α) :
     decide
 
 omit h in
-/-- Reading a source word letter by letter in `H ⋊ C₂` produces its rewrite from representative
-`1` together with its length parity. -/
+/-- Reading a source word letter by letter in $`H \rtimes C_2` produces its rewrite from
+representative $`1` together with its length parity. -/
 private theorem lift_semidirectLetter_mk (L : PresentationWord α) :
     FreeGroup.lift (semidirectLetter a e (W := W)) (FreeGroup.mk L) =
       ⟨PresentedGroup.mk _ (FreeGroup.mk (schreierWord a e false L)),
@@ -542,7 +549,7 @@ private theorem lift_semidirectLetter_mk (L : PresentationWord α) :
         ofAdd_add]
       exact mul_comm _ _
 
-/-- The homomorphism from the source presented group to `H ⋊ C₂`. -/
+/-- The homomorphism from the source presented group to $`H \rtimes C_2`. -/
 private def toSemidirectProduct :
     PresentedGroup R →*
       PresentedGroup (schreierRelators a e W) ⋊[schreierConjAction a e W] Multiplicative (ZMod 2) :=
@@ -566,8 +573,8 @@ private theorem toSemidirectProduct_comp_toPresentedGroup :
   · simp only [semidirectLetter, SemidirectProduct.mul_right, SemidirectProduct.right_inl]
     decide
 
-/-- **The map from the rewritten presented group is injective**: composed with the map of the
-source presented group into `H ⋊ C₂` it is the inclusion of `H`. -/
+/-- *The map from the rewritten presented group is injective*: composed with the map of the
+source presented group into $`H \rtimes C_2` it is the inclusion of $`H`. -/
 theorem toPresentedGroup_injective : Function.Injective (h.toPresentedGroup a e) := by
   intro g₁ g₂ hg
   have key := congrArg (toSemidirectProduct h a e) hg
@@ -577,9 +584,9 @@ theorem toPresentedGroup_injective : Function.Injective (h.toPresentedGroup a e)
 
 /-! ### The identification -/
 
-/-- **Index-two Reidemeister--Schreier rewriting.** The group presented by the rewrites of the
+/-- *Index-two Reidemeister--Schreier rewriting.* The group presented by the rewrites of the
 source words is the kernel of the parity homomorphism of the source presented group, the Schreier
-generator indexed by `y` going to `a x_y`. -/
+generator indexed by $`y` going to $`a x_y`. -/
 noncomputable def mulEquivKerParityHom :
     PresentedGroup (schreierRelators a e W) ≃* ↥h.parityHom.ker :=
   (MonoidHom.ofInjective (h.toPresentedGroup_injective a e)).trans
@@ -591,7 +598,7 @@ theorem coe_mulEquivKerParityHom_apply (g : PresentedGroup (schreierRelators a e
   simp [mulEquivKerParityHom, MulEquiv.subgroupCongr_apply, MonoidHom.ofInjective_apply]
 
 omit [DecidableEq α] in
-/-- **The kernel of the parity homomorphism is the commutator subgroup** as soon as all generators
+/-- *The kernel of the parity homomorphism is the commutator subgroup* as soon as all generators
 agree in the abelianization: an even-length word is then an even power of one element of order at
 most two there. -/
 theorem commutator_eq_ker_parityHom
@@ -616,7 +623,7 @@ theorem commutator_eq_ker_parityHom
   rw [← Group.Abelianization.ker_of, hf]
   exact h.parityHom.ker_le_comap f.ker
 
-/-- **Index-two Reidemeister--Schreier rewriting onto the commutator subgroup.** When all
+/-- *Index-two Reidemeister--Schreier rewriting onto the commutator subgroup.* When all
 generators agree in the abelianization, the group presented by the rewrites of the source words is
 the commutator subgroup of the source presented group. -/
 noncomputable def mulEquivCommutator
@@ -642,12 +649,12 @@ section Row
 
 variable [DecidableEq α] {R : Set (FreeGroup α)} {W : Set (PresentationWord α)}
 
-/-- **A transcribed presentation row presents the commutator subgroup of a source presentation**
-when its relations have the same normal closure as the Reidemeister--Schreier relators of the
-source words, indexed by the row's generators through `e`, and the source generators agree in the
-abelianization. This is `TauCeti.IsSchreierIndexTwoSource.mulEquivCommutator` for a row in the
-auditable format, so that a transcription can be identified with the subgroup its source
-describes. -/
+/-- *A transcribed presentation row presents the commutator subgroup of a source presentation* when
+its relations have the same normal closure as the Reidemeister--Schreier relators of the source
+words, indexed by the row's generators through {lean}`e`, and the source generators agree in the
+abelianization. This is {name}`TauCeti.IsSchreierIndexTwoSource.mulEquivCommutator` for a row in the
+auditable format, so that a transcription can be identified with the subgroup its source describes.
+-/
 noncomputable def GroupPresentation.mulEquivCommutator (P : GroupPresentation)
     (h : IsSchreierIndexTwoSource R W) (a : α) (e : {x : α // x ≠ a} ≃ Fin P.generatorCount)
     (habel : ∀ x : α, Group.Abelianization.of (PresentedGroup.of x : PresentedGroup R) =
@@ -659,7 +666,8 @@ noncomputable def GroupPresentation.mulEquivCommutator (P : GroupPresentation)
     rw [P.relatorSet_eq_relatorSet_transcribed]
     exact hrel)).trans (h.mulEquivCommutator a e habel)
 
-/-- The row generator indexed by `i` goes to `a x`, for `x` the source generator it names. -/
+/-- The row generator indexed by {lean}`i` goes to $`a x`, for $`x` the source generator it names.
+-/
 @[simp]
 theorem GroupPresentation.coe_mulEquivCommutator_of (P : GroupPresentation)
     (h : IsSchreierIndexTwoSource R W) (a : α) (e : {x : α // x ≠ a} ≃ Fin P.generatorCount)

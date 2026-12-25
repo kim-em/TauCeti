@@ -9,20 +9,26 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.LieType
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.TwistedA.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.Simple
 import TauCeti.FieldTheory.Finite.PowNeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Simplicity of the twisted type-`A` groups on the classification list
+# Simplicity of the twisted type-$`A` groups on the classification list
 
-For every valid `²A_r(q)` (`2 ≤ r`, and `3 ≤ q` when `r = 2`), we prove `SU_{r+1}(q)` perfect
-(`TauCeti.TypeALieIndex.commutator_specialUnitary_eq_top`), identify `(ofTwistedA r q hv).Group`
-with `PSU_{r+1}(q)` (`TauCeti.TypeALieIndex.projectiveSpecialUnitaryEquivGroup`), and deduce
-simplicity (`TauCeti.TypeALieIndex.isSimpleGroup_group_ofTwistedA`,
-`TauCeti.ValidLieTypeIndex.isSimpleGroup_twistedA`).
+For every valid $`{}^2A_r(q)` ($`2 \le r`, and $`3 \le q` when $`r = 2`), we prove
+$`\operatorname{SU}_{r+1}(q)` perfect
+({forward}`TauCeti.TypeALieIndex.commutator_specialUnitary_eq_top`), identify
+{name}`TauCeti.ValidLieTypeIndex.Group` of {name}`TauCeti.TypeALieIndex.ofTwistedA` applied to $`r`,
+$`q` and $`hv` with $`\operatorname{PSU}_{r+1}(q)`
+({forward}`TauCeti.TypeALieIndex.projectiveSpecialUnitaryEquivGroup`), and deduce simplicity
+({forward}`TauCeti.TypeALieIndex.isSimpleGroup_group_ofTwistedA`,
+{forward}`TauCeti.ValidLieTypeIndex.isSimpleGroup_twistedA`).
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), §14.1.
-* D. E. Taylor, *The Geometry of the Classical Groups*, Heldermann (1992), Chapter 10.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), §14.1.
+* D. E. Taylor, _The Geometry of the Classical Groups_, Heldermann (1992), Chapter 10.
 -/
 
 public section
@@ -73,7 +79,7 @@ private theorem isSimpleGroup_and_commutator_specialIsometryGroup_ofTwistedA (r 
   exact ⟨commutator_specialIsometryGroup_eq_top hσ hQ hdet htr hadm hperf,
     isSimpleGroup_quotient_center_specialIsometryGroup hσ hQ hdet htr hadm hperf⟩
 
-/-- **The finite special unitary group of `²A_r(q)` is perfect.** -/
+/-- *The finite special unitary group of $`{}^2A_r(q)` is perfect.* -/
 theorem commutator_specialUnitary_eq_top (r : ℕ) (q : PrimePower)
     (hv : (LieTypeIndex.twistedA r q).Valid) :
     commutator (fixedSubgroup
@@ -81,7 +87,8 @@ theorem commutator_specialUnitary_eq_top (r : ℕ) (q : PrimePower)
   rw [(ofTwistedA r q hv).val.fixedSubgroup_galoisFieldTwistedFrobenius_eq_specialIsometryGroup]
   exact (isSimpleGroup_and_commutator_specialIsometryGroup_ofTwistedA r q hv).left
 
-/-- **The group attached to `²A_r(q)` is the projective special unitary group `PSU_{r+1}(q)`.** -/
+/-- *The group attached to $`{}^2A_r(q)` is the projective special unitary group
+$`\operatorname{PSU}_{r+1}(q)`.* -/
 def projectiveSpecialUnitaryEquivGroup (r : ℕ) (q : PrimePower)
     (hv : (LieTypeIndex.twistedA r q).Valid) :
     (fixedSubgroup ((ofTwistedA r q hv).val.galoisFieldTwistedFrobenius
@@ -91,7 +98,8 @@ def projectiveSpecialUnitaryEquivGroup (r : ℕ) (q : PrimePower)
   DerivedCentralQuotient.quotientCenterEquivOfPerfect (commutator_specialUnitary_eq_top r q hv)
     (specialUnitaryEquivFixedPoints r q hv)
 
-/-- The isomorphism with `PSU_{r+1}(q)` maps a derived central class to the fixed-point class. -/
+/-- The isomorphism with $`\operatorname{PSU}_{r+1}(q)` maps a derived central class to the
+fixed-point class. -/
 @[simp]
 theorem projectiveSpecialUnitaryEquivGroup_mk (r : ℕ) (q : PrimePower)
     (hv : (LieTypeIndex.twistedA r q).Valid) (x : commutator (fixedSubgroup
@@ -103,7 +111,7 @@ theorem projectiveSpecialUnitaryEquivGroup_mk (r : ℕ) (q : PrimePower)
           (ofTwistedA r q hv).Group) :=
   DerivedCentralQuotient.quotientCenterEquivOfPerfect_mk _ _ x
 
-/-- **The group attached to `²A_r(q)` is simple**, for every valid index. -/
+/-- *The group attached to $`{}^2A_r(q)` is simple*, for every valid index. -/
 theorem isSimpleGroup_group_ofTwistedA (r : ℕ) (q : PrimePower)
     (hv : (LieTypeIndex.twistedA r q).Valid) : IsSimpleGroup (ofTwistedA r q hv).Group := by
   let d := (ofTwistedA r q hv).val
@@ -116,7 +124,7 @@ end TauCeti.TypeALieIndex
 
 namespace TauCeti.ValidLieTypeIndex
 
-/-- **Every `²A_r(q)` on the classification list is simple.** -/
+/-- *Every $`{}^2A_r(q)` on the classification list is simple.* -/
 theorem isSimpleGroup_twistedA {r : ℕ} {q : PrimePower} (hv : (LieTypeIndex.twistedA r q).Valid) :
     IsSimpleGroup (ValidLieTypeIndex.Group ⟨_, hv⟩) := by
   unfold ValidLieTypeIndex.Group; rw [steinberg_twistedA, GraphTwistedIndex.steinberg_twistedA]

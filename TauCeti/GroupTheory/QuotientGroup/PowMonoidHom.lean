@@ -8,46 +8,60 @@ module
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import TauCeti.GroupTheory.Coset.Fiber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power classes of a commutative group under equivalences
 
-The group of `n`-th power classes of a commutative group `G` is the quotient
-`G ⧸ (powMonoidHom n).range`, the spelling `Mathlib.RingTheory.DedekindDomain.SelmerGroup` uses.
-This file transports that quotient along a multiplicative equivalence of arbitrary commutative
-groups, not only groups of units. For units of commutative monoids, Mathlib's `Units.ModPow`
-(`Mathlib.GroupTheory.QuotientGroup.UnitsModPow`) provides the same quotient together with
-`Units.ModPow.congr` and the product decomposition `Units.ModPow.piEquiv`.
+The group of $`n`-th power classes of a commutative group $`G` is the quotient
+$`G / \operatorname{range}(\operatorname{powMonoidHom}(n))`, the spelling
+{module -checked}`Mathlib.RingTheory.DedekindDomain.SelmerGroup` uses. This file transports that
+quotient along a multiplicative equivalence of arbitrary commutative groups, not only groups of
+units. For units of commutative monoids, Mathlib's
+{name (scope := "Mathlib.GroupTheory.QuotientGroup.UnitsModPow")}`Units.ModPow`
+({module -checked}`Mathlib.GroupTheory.QuotientGroup.UnitsModPow`) provides the same quotient
+together with {name (scope := "Mathlib.GroupTheory.QuotientGroup.UnitsModPow")}`Units.ModPow.congr`
+and the product decomposition
+{name (scope := "Mathlib.GroupTheory.QuotientGroup.UnitsModPow")}`Units.ModPow.piEquiv`.
 
 ## Main definitions
 
-* `QuotientGroup.congrRangePowMonoidHom`: an equivalence `G ≃* H` induces
-  `G ⧸ (powMonoidHom n).range ≃* H ⧸ (powMonoidHom n).range`.
+* {forward}`QuotientGroup.congrRangePowMonoidHom`: an equivalence $`G \simeq_{*} H` induces
+  $`G / \operatorname{range}(\operatorname{powMonoidHom}(n)) \simeq_{*} H / \operatorname{range}(\operatorname{powMonoidHom}(n))`.
 
 ## Main results
 
-* `QuotientGroup.congrRangePowMonoidHom_refl`, `QuotientGroup.congrRangePowMonoidHom_trans`: the
-  induced equivalence of power classes sends the identity to the identity and composites to
-  composites.
-* `QuotientGroup.pow_eq_one_quotient_range_powMonoidHom`: every `n`-th power class is killed by
-  `n`.
-* `QuotientGroup.exists_out_mk_subgroupOf_range_powMonoidHom_eq_mul_pow`: a chosen representative
-  modulo `H ∩ Gⁿ` of an element `x ∈ H` differs from `x` in `G` by an `n`-th power.
-* `QuotientGroup.mk_eq_mk_zpowers_iff`: two elements represent the same class modulo a normal
-  cyclic subgroup `Subgroup.zpowers q` iff they differ by an integer power of `q`.
-* `QuotientGroup.finite_ker_powMonoidHom_quotient_zpowers` and
-  `QuotientGroup.finite_preimage_powMonoidHom_quotient_zpowers`: when `{u : G | u ^ n = 1}` is
-  finite, every fibre of `x ↦ x ^ n` on `G ⧸ Subgroup.zpowers q` is finite.
+* {forward}`QuotientGroup.congrRangePowMonoidHom_refl`,
+  {forward}`QuotientGroup.congrRangePowMonoidHom_trans`: the induced equivalence of power classes
+  sends the identity to the identity and composites to composites.
+* {forward}`QuotientGroup.pow_eq_one_quotient_range_powMonoidHom`: every $`n`-th power class is
+  killed by $`n`.
+* {forward}`QuotientGroup.exists_out_mk_subgroupOf_range_powMonoidHom_eq_mul_pow`: a chosen
+  representative modulo $`H \cap G^n` of an element $`x \in H` differs from $`x` in $`G` by an
+  $`n`-th power.
+* {forward}`QuotientGroup.mk_eq_mk_zpowers_iff`: two elements represent the same class modulo a
+  normal cyclic subgroup {name}`Subgroup.zpowers` of $`q` iff they differ by an integer power of
+  $`q`.
+* {forward}`QuotientGroup.finite_ker_powMonoidHom_quotient_zpowers` and
+  {forward}`QuotientGroup.finite_preimage_powMonoidHom_quotient_zpowers`: when
+  $`\{u \in G \mid u^n = 1\}` is finite, every fibre of $`x \mapsto x^n` on
+  $`G / \operatorname{zpowers}(q)` is finite.
 
 ## Provenance
 
-`QuotientGroup.congrRangePowMonoidHom` is adapted, with the author's proof, from Michael Stoll's
-`EllipticCurves` project (`github.com/MichaelStollBayreuth/EllipticCurves`, Apache-2.0, commit
-`66889eada51a`), `EllipticCurves/Mathlib/Basic.lean`, section `modPow`, where it is stated for
-the source's `Units.modPow` abbreviation.
-`QuotientGroup.pow_eq_one_quotient_range_powMonoidHom`,
-`QuotientGroup.congrRangePowMonoidHom_refl` and `QuotientGroup.congrRangePowMonoidHom_trans` are
-not from the source.
+{forward}`QuotientGroup.congrRangePowMonoidHom` is adapted, with the author's proof, from Michael
+Stoll's EllipticCurves project ([github.com/MichaelStollBayreuth/EllipticCurves][EllipticCurves],
+Apache-2.0, commit [66889eada51a][EllipticCurves-66889ea]),
+[EllipticCurves/Mathlib/Basic.lean][Basic], section modPow, where it is stated for the source's
+Units.modPow abbreviation. {forward}`QuotientGroup.pow_eq_one_quotient_range_powMonoidHom`,
+{forward}`QuotientGroup.congrRangePowMonoidHom_refl` and
+{forward}`QuotientGroup.congrRangePowMonoidHom_trans` are not from the source.
+
+[EllipticCurves]: https://github.com/MichaelStollBayreuth/EllipticCurves
+[EllipticCurves-66889ea]: https://github.com/MichaelStollBayreuth/EllipticCurves/tree/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e
+[Basic]: https://github.com/MichaelStollBayreuth/EllipticCurves/blob/66889eada51a74c2f5dfb7fb5909b0b5a0a2d96e/EllipticCurves/Mathlib/Basic.lean
 -/
 
 public section
@@ -57,7 +71,7 @@ namespace QuotientGroup
 variable {G H : Type*} [CommGroup G] [CommGroup H]
 
 /-- A multiplicative equivalence of commutative groups induces one on the quotients by the
-subgroups of `n`-th powers. -/
+subgroups of {lean}`n`-th powers. -/
 def congrRangePowMonoidHom (e : G ≃* H) (n : ℕ) :
     G ⧸ (powMonoidHom n : G →* G).range ≃* H ⧸ (powMonoidHom n : H →* H).range :=
   QuotientGroup.congr _ _ e (e.map_range_powMonoidHom n)
@@ -67,7 +81,7 @@ lemma congrRangePowMonoidHom_mk (e : G ≃* H) (n : ℕ) (g : G) :
     congrRangePowMonoidHom e n (QuotientGroup.mk g) = QuotientGroup.mk (e g) :=
   (rfl)
 
-/-- The inverse of `congrRangePowMonoidHom e n` is induced by the inverse of `e`. -/
+/-- The inverse of {lean}`congrRangePowMonoidHom e n` is induced by the inverse of {lean}`e`. -/
 @[simp]
 lemma congrRangePowMonoidHom_symm (e : G ≃* H) (n : ℕ) :
     (congrRangePowMonoidHom e n).symm = congrRangePowMonoidHom e.symm n := by
@@ -91,7 +105,7 @@ lemma congrRangePowMonoidHom_trans {I : Type*} [CommGroup I] (e : G ≃* H) (e' 
     | H g => rw [MulEquiv.trans_apply, congrRangePowMonoidHom_mk, congrRangePowMonoidHom_mk,
         congrRangePowMonoidHom_mk, MulEquiv.trans_apply]
 
-/-- Every class modulo the subgroup of `n`-th powers is killed by `n`. -/
+/-- Every class modulo the subgroup of {lean}`n`-th powers is killed by {lean}`n`. -/
 @[simp]
 theorem pow_eq_one_quotient_range_powMonoidHom (n : ℕ)
     (x : G ⧸ (powMonoidHom n : G →* G).range) :
@@ -99,8 +113,9 @@ theorem pow_eq_one_quotient_range_powMonoidHom (n : ℕ)
   induction x using QuotientGroup.induction_on with
   | H g => rw [← QuotientGroup.mk_pow, QuotientGroup.eq_one_iff]; exact ⟨g, rfl⟩
 
-/-- For a subgroup `H` of a commutative group `G` and `x ∈ H`, the chosen representative
-`(QuotientGroup.mk x).out` modulo `H ∩ Gⁿ` differs from `x` in `G` by an `n`-th power. -/
+/-- For a subgroup {lean}`H` of a commutative group {lean}`G` and $`x \in H`, the chosen
+representative {lean}`(QuotientGroup.mk x).out` modulo $`H \cap G^n` differs from {lean}`x` in
+{lean}`G` by an {lean}`n`-th power. -/
 theorem exists_out_mk_subgroupOf_range_powMonoidHom_eq_mul_pow (H : Subgroup G) (n : ℕ) (x : H) :
     ∃ z : G,
       ((QuotientGroup.mk (s := (powMonoidHom n : G →* G).range.subgroupOf H) x).out : G) =
@@ -111,8 +126,8 @@ theorem exists_out_mk_subgroupOf_range_powMonoidHom_eq_mul_pow (H : Subgroup G) 
   have hyz : (y : G) = z ^ n := hz.symm
   exact ⟨z, (congrArg Subtype.val hout).trans (by simp [hyz])⟩
 
-/-- Two elements represent the same class modulo a normal cyclic subgroup `Subgroup.zpowers q`
-if and only if they differ by an integer power of `q`. -/
+/-- Two elements represent the same class modulo a normal cyclic subgroup {lean}`Subgroup.zpowers q`
+if and only if they differ by an integer power of {lean}`q`. -/
 theorem mk_eq_mk_zpowers_iff {G : Type*} [Group G] {q x y : G} [(Subgroup.zpowers q).Normal] :
     QuotientGroup.mk (s := Subgroup.zpowers q) x = QuotientGroup.mk y ↔
       ∃ k : ℤ, x = q ^ k * y := by
@@ -120,7 +135,7 @@ theorem mk_eq_mk_zpowers_iff {G : Type*} [Group G] {q x y : G} [(Subgroup.zpower
   exact exists_congr fun k ↦
     ⟨fun h ↦ by rw [h, div_mul_cancel], fun h ↦ by rw [h, mul_div_cancel_right]⟩
 
-/-- If `{u : G | u ^ n = 1}` is finite, then `{x : G ⧸ Subgroup.zpowers q | x ^ n = 1}`
+/-- If {lean}`{u : G | u ^ n = 1}` is finite, then {lean}`{x : G ⧸ Subgroup.zpowers q | x ^ n = 1}`
 is finite. -/
 theorem finite_ker_powMonoidHom_quotient_zpowers (q : G) {n : ℕ}
     (hfin : {u : G | u ^ n = 1}.Finite) :
@@ -164,8 +179,8 @@ theorem finite_ker_powMonoidHom_quotient_zpowers (q : G) {n : ℕ}
     · rw [QuotientGroup.mk_mul, QuotientGroup.mk_zpow,
         (QuotientGroup.eq_one_iff (x := q)).mpr (Subgroup.mem_zpowers q), one_zpow, mul_one]
 
-/-- If `{u : G | u ^ n = 1}` is finite, then every fibre of `x ↦ x ^ n` on
-`G ⧸ Subgroup.zpowers q` is finite. -/
+/-- If {lean}`{u : G | u ^ n = 1}` is finite, then every fibre of $`x \mapsto x^n` on
+{lean}`G ⧸ Subgroup.zpowers q` is finite. -/
 theorem finite_preimage_powMonoidHom_quotient_zpowers (q : G) {n : ℕ}
     (hfin : {u : G | u ^ n = 1}.Finite) (w : G ⧸ Subgroup.zpowers q) :
     {x : G ⧸ Subgroup.zpowers q | x ^ n = w}.Finite := by

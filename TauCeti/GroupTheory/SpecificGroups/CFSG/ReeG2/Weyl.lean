@@ -7,53 +7,60 @@ module
 
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.LongestWeyl
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Torus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl representative in the Ree G₂ fixed-point group
 
-The Steinberg endomorphism of the Ree group `²G₂(q)`, `q = 3^(2m+1)`, is an odd power of the
-exceptional isogeny `τ` of the characteristic-three carrier of type `G₂`. It induces on the Weyl
-group, dihedral of order twelve, the automorphism exchanging the two simple reflections, whose
-only nontrivial fixed element is the longest element `w₀ = (s₀ s₁)³`. So the Weyl group of the
+The Steinberg endomorphism of the Ree group $`{}^2G_2(q)`, $`q = 3^{2m+1}`, is an odd power of the
+exceptional isogeny $`\tau` of the characteristic-three carrier of type $`G_2`. It induces on the
+Weyl group, dihedral of order twelve, the automorphism exchanging the two simple reflections, whose
+only nontrivial fixed element is the longest element $`w_0 = (s_0 s_1)^3`. So the Weyl group of the
 Ree group has order two, and the Ree group has Lie rank one.
 
-This file constructs the representative of `w₀` inside the Steinberg fixed points. The pinned
-words `nᵢ = xᵢ(1) x₋ᵢ(-1) xᵢ(1)` are exchanged by `τ`, and the braid relation gives
+This file constructs the representative of $`w_0` inside the Steinberg fixed points. The pinned
+words $`n_i = x_i(1) x_{-i}(-1) x_i(1)` are exchanged by $`\tau`, and the braid relation gives
 
-```text
+```
 n = (n₀ n₁)³ = (n₁ n₀)³,
 ```
 
-so `n` is fixed by `τ`, hence by the Steinberg endomorphism. No torus correction is needed. The
-element `n` is an involution of the fixed-point group, it normalizes the torus of
-`TauCeti.ReeG2LieIndex.fixedTorus` and inverts each of its elements, it does not lie in that
+so $`n` is fixed by $`\tau`, hence by the Steinberg endomorphism. No torus correction is needed. The
+element $`n` is an involution of the fixed-point group, it normalizes the torus of
+{name}`TauCeti.ReeG2LieIndex.fixedTorus` and inverts each of its elements, it does not lie in that
 torus, and in the ambient group it exchanges each simple root subgroup with its opposite.
 
 An element of the fixed-point group that normalizes the torus, has its square in the torus and
-conjugates some element of the upper triangular subgroup out of that subgroup is what the
-rank-one construction `TauCeti.TitsSystem.ofRankOneOfTorus` takes as its Weyl element. The Bruhat
-decomposition and the Tits system themselves are not constructed here: they are in
-`TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Bruhat` and
-`TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.TitsSystem`. No comparison with a different
-realization of the Ree groups is used.
+conjugates some element of the upper triangular subgroup out of that subgroup is what the rank-one
+construction
+{name (scope := "TauCeti.GroupTheory.TitsSystem.RankOne")}`TauCeti.TitsSystem.ofRankOneOfTorus`
+takes as its Weyl element. The Bruhat decomposition and the Tits system themselves are not
+constructed here: they are in
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Bruhat` and
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.TitsSystem`. No comparison with a
+different realization of the Ree groups is used.
 
 ## Main declarations
 
-* `TauCeti.ReeG2LieIndex.steinberg_longestWeylPoint`: the Steinberg endomorphism fixes `n`.
-* `TauCeti.ReeG2LieIndex.fixedWeylRepresentative`: the element `n` of the fixed-point group.
-* `TauCeti.ReeG2LieIndex.fixedWeylRepresentative_mul_self`: it is an involution.
-* `TauCeti.ReeG2LieIndex.fixedWeylRepresentative_conj_fixedTorus`: it inverts the torus.
-* `TauCeti.ReeG2LieIndex.fixedWeylRepresentative_notMem_range_fixedTorus`: it is not in the
+* {forward}`TauCeti.ReeG2LieIndex.steinberg_longestWeylPoint`: the Steinberg endomorphism fixes
+  $`n`.
+* {forward}`TauCeti.ReeG2LieIndex.fixedWeylRepresentative`: the element $`n` of the fixed-point
+  group.
+* {forward}`TauCeti.ReeG2LieIndex.fixedWeylRepresentative_mul_self`: it is an involution.
+* {forward}`TauCeti.ReeG2LieIndex.fixedWeylRepresentative_conj_fixedTorus`: it inverts the torus.
+* {forward}`TauCeti.ReeG2LieIndex.fixedWeylRepresentative_notMem_range_fixedTorus`: it is not in the
   torus.
-* `TauCeti.ReeG2LieIndex.longestWeylPoint_conj_simpleRootSubgroup`: it exchanges the simple
+* {forward}`TauCeti.ReeG2LieIndex.longestWeylPoint_conj_simpleRootSubgroup`: it exchanges the simple
   root subgroups of the ambient group with their opposites.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), §§13.7 and 14.1.
-* R. Steinberg, *Lectures on Chevalley Groups*, §11.
-* R. Ree, *A family of simple groups associated with the simple Lie algebra of type (G₂)*,
-  Amer. J. Math. **83** (1961), 432–462.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), §§13.7 and 14.1.
+* R. Steinberg, _Lectures on Chevalley Groups_, §11.
+* R. Ree, _A family of simple groups associated with the simple Lie algebra of type (G₂)_,
+  Amer. J. Math. *83* (1961), 432–462.
 -/
 
 public section
@@ -101,7 +108,7 @@ theorem halfFrobenius_longestWeylPoint :
     d.halfFrobenius (longestWeylPoint d.val.Closure) = longestWeylPoint d.val.Closure := by
   rw [halfFrobenius_def, specialIsogeny_longestWeylPoint]
 
-/-- **The Ree Steinberg endomorphism fixes the longest Weyl representative.** -/
+/-- *The Ree Steinberg endomorphism fixes the longest Weyl representative.* -/
 @[simp]
 theorem steinberg_longestWeylPoint :
     d.steinberg (longestWeylPoint d.val.Closure) = longestWeylPoint d.val.Closure := by
@@ -111,7 +118,7 @@ theorem steinberg_longestWeylPoint :
 
 /-! ### The Weyl representative in the fixed-point group -/
 
-/-- The Weyl representative of the Ree group: the longest Weyl representative `(n₀ n₁)³` of the
+/-- The Weyl representative of the Ree group: the longest Weyl representative $`(n_0 n_1)^3` of the
 ambient group, as an element of the Steinberg fixed points. -/
 def fixedWeylRepresentative : d.FixedPoints :=
   ⟨longestWeylPoint d.val.Closure, mem_fixedSubgroup.mpr d.steinberg_longestWeylPoint⟩
@@ -123,7 +130,7 @@ theorem coe_fixedWeylRepresentative :
     (d.fixedWeylRepresentative : d.AmbientGroup) = longestWeylPoint d.val.Closure :=
   (rfl)
 
-/-- **The Weyl representative of the Ree group is an involution.** -/
+/-- *The Weyl representative of the Ree group is an involution.* -/
 @[simp]
 theorem fixedWeylRepresentative_mul_self :
     d.fixedWeylRepresentative * d.fixedWeylRepresentative = 1 :=
@@ -133,8 +140,8 @@ theorem fixedWeylRepresentative_mul_self :
 theorem inv_fixedWeylRepresentative : d.fixedWeylRepresentative⁻¹ = d.fixedWeylRepresentative :=
   inv_eq_of_mul_eq_one_left d.fixedWeylRepresentative_mul_self
 
-/-- **Left multiplication by the Weyl representative of the Ree group reverses the rows of a
-matrix**, with the sign `(-1) ^ a` at the row `a`. -/
+/-- *Left multiplication by the Weyl representative of the Ree group reverses the rows of a
+matrix*, with the sign $`(-1)^a` at the row {lean}`a`. -/
 theorem coe_fixedWeylRepresentative_mul_apply (g : d.FixedPoints) (a b : Fin 7) :
     ((((d.fixedWeylRepresentative * g : d.FixedPoints) : d.AmbientGroup) :
         Matrix.GeneralLinearGroup (Fin 7) d.val.Closure) :
@@ -144,7 +151,7 @@ theorem coe_fixedWeylRepresentative_mul_apply (g : d.FixedPoints) (a b : Fin 7) 
   rw [Subgroup.coe_mul, Subgroup.coe_mul, coe_fixedWeylRepresentative, coe_longestWeylPoint,
     G2ShortRoot.IntegralToralClosure.coe_longestWeylPoint_mul_apply]
 
-/-- **The Weyl representative inverts the torus of the Ree group.** -/
+/-- *The Weyl representative inverts the torus of the Ree group.* -/
 @[simp]
 theorem fixedWeylRepresentative_conj_fixedTorus (t : d.val.fixedFieldˣ) :
     d.fixedWeylRepresentative * d.fixedTorus t * d.fixedWeylRepresentative⁻¹ =
@@ -159,7 +166,7 @@ theorem fixedWeylRepresentative_mem_normalizer_range_fixedTorus :
   d.fixedTorus.mem_normalizer_range_of_surjective inv_surjective fun t => by
     rw [fixedWeylRepresentative_conj_fixedTorus, map_inv]
 
-/-- **The Weyl representative does not lie in the torus of the Ree group**, so its class in the
+/-- *The Weyl representative does not lie in the torus of the Ree group*, so its class in the
 quotient of the normalizer by the torus is nontrivial. -/
 theorem fixedWeylRepresentative_notMem_range_fixedTorus :
     d.fixedWeylRepresentative ∉ d.fixedTorus.range := by

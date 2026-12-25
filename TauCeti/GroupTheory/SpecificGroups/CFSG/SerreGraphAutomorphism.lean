@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Algebra.Lie.Presentation.Serre.Automorphism
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.GraphTwisted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Serre graph automorphisms for the graph-twisted families
@@ -14,34 +17,38 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.GraphTwisted
 For a graph-twisted finite group of Lie type, the graph part of its Steinberg endomorphism starts
 with the automorphism of the split semisimple Lie algebra which permutes the Chevalley generators
 according to the symmetry of the Dynkin diagram. This file constructs that automorphism on the
-explicit Serre presentation attached to every `TauCeti.GraphTwistedIndex`.
+explicit Serre presentation attached to every {name}`TauCeti.GraphTwistedIndex`.
 
 The construction joins two existing pieces of pinned data. The permutation
-`TauCeti.GraphTwistedIndex.diagramPerm` records the Bourbaki-numbered diagram symmetry selected by
-the CFSG index, and `TauCeti.serreDiagramAut` turns any Cartan-matrix symmetry into an automorphism
-of the corresponding Serre Lie algebra. The matrix invariance proof here is the audit boundary
-between them. No root datum, Lie algebra, or automorphism is selected by choice.
+{name}`TauCeti.GraphTwistedIndex.diagramPerm` records the Bourbaki-numbered diagram symmetry
+selected by the CFSG index, and {name}`TauCeti.serreDiagramAut` turns any Cartan-matrix symmetry
+into an automorphism of the corresponding Serre Lie algebra. The matrix invariance proof here is the
+audit boundary between them. No root datum, Lie algebra, or automorphism is selected by choice.
 
 The resulting automorphism sends each of the three generator families without signs,
 
-```text
+```
 H_i ↦ H_{γ i},   E_i ↦ E_{γ i},   F_i ↦ F_{γ i},
 ```
 
-and its iterate at `twistOrder` is the identity. Thus the order-two relations for `²Aₙ`, `²Dₙ`
-and `²E₆`, and the order-three relation for `³D₄`, are already present before the automorphism
-is descended through the Kostant form to the pinned group scheme. It also commutes with the
-Chevalley involution, as both automorphisms visibly do on the Serre generators.
+and its iterate at {forward_lean (ns := TauCeti.GraphTwistedIndex)}`twistOrder` is the identity.
+Thus the order-two relations for $`{}^2A_n`, $`{}^2D_n` and $`{}^2E_6`, and the order-three relation
+for $`{}^3D_4`, are already present before the automorphism is descended through the Kostant form to
+the pinned group scheme. It also commutes with the Chevalley involution, as both automorphisms
+visibly do on the Serre generators.
 
 ## Main declarations
 
-* `TauCeti.GraphTwistedIndex.serreGraphAut`: the graph automorphism of the Serre Lie algebra of an
-  indexed Dynkin diagram.
-* `TauCeti.GraphTwistedIndex.serreGraphAut_serreH`, `serreGraphAut_serreE`, and
-  `serreGraphAut_serreF`: its action on the Chevalley generators.
-* `TauCeti.GraphTwistedIndex.serreGraphAut_iterate_twistOrder`: the required order relation.
-* `TauCeti.GraphTwistedIndex.serreChevalleyInvolution_comm_serreGraphAut`: compatibility with the
-  Chevalley involution.
+* {forward}`TauCeti.GraphTwistedIndex.serreGraphAut`: the graph automorphism of the Serre Lie
+  algebra of an indexed Dynkin diagram.
+* {forward}`TauCeti.GraphTwistedIndex.serreGraphAut_serreH`,
+  {forward (full := TauCeti.GraphTwistedIndex.serreGraphAut_serreE)}`serreGraphAut_serreE`, and
+  {forward (full := TauCeti.GraphTwistedIndex.serreGraphAut_serreF)}`serreGraphAut_serreF`: its
+  action on the Chevalley generators.
+* {forward}`TauCeti.GraphTwistedIndex.serreGraphAut_iterate_twistOrder`: the required order
+  relation.
+* {forward}`TauCeti.GraphTwistedIndex.serreChevalleyInvolution_comm_serreGraphAut`: compatibility
+  with the Chevalley involution.
 
 ## References
 
@@ -59,7 +66,7 @@ variable (d : GraphTwistedIndex)
 variable (R : Type u) [CommRing R]
 
 /-- The diagram permutation selected by a graph-twisted index preserves the Cartan matrix of its
-underlying untwisted Dynkin diagram. This is the matrix form consumed by `serreDiagramAut`. -/
+underlying untwisted Dynkin diagram. This is the matrix form consumed by {name}`serreDiagramAut`. -/
 @[simp]
 theorem cartanMatrix_submatrix_diagramPerm :
     d.val.dynkinType.cartanMatrix.submatrix d.diagramPerm d.diagramPerm =
@@ -79,15 +86,15 @@ theorem cartanMatrix_transpose_submatrix_diagramPerm :
 /-- The graph automorphism of the Serre Lie algebra attached to a graph-twisted index.
 
 It is induced by the pinned permutation of the Bourbaki-numbered nodes. On an untwisted family the
-permutation is the identity; on `²Aₙ`, `²Dₙ`, `²E₆`, and `³D₄` it is respectively the chain
-reversal, fork exchange, `E₆` involution, or triality. -/
+permutation is the identity; on $`{}^2A_n`, $`{}^2D_n`, $`{}^2E_6`, and $`{}^3D_4` it is
+respectively the chain reversal, fork exchange, $`E_6` involution, or triality. -/
 noncomputable def serreGraphAut :
     Matrix.ToLieAlgebra R (Matrix.transpose d.val.dynkinType.cartanMatrix) ≃ₗ⁅R⁆
       Matrix.ToLieAlgebra R (Matrix.transpose d.val.dynkinType.cartanMatrix) :=
   serreDiagramAut R (Matrix.transpose d.val.dynkinType.cartanMatrix)
     d.cartanMatrix_transpose_submatrix_diagramPerm
 
-/-- The graph automorphism sends the `i`-th Cartan generator to the generator indexed by the
+/-- The graph automorphism sends the {lean}`i`-th Cartan generator to the generator indexed by the
 diagram permutation. -/
 @[simp]
 theorem serreGraphAut_serreH (i : Fin d.val.rank) :
@@ -97,8 +104,8 @@ theorem serreGraphAut_serreH (i : Fin d.val.rank) :
   serreDiagramAut_serreH R (Matrix.transpose d.val.dynkinType.cartanMatrix)
     d.cartanMatrix_transpose_submatrix_diagramPerm i
 
-/-- The graph automorphism sends the `i`-th positive simple-root generator to the generator indexed
-by the diagram permutation, without changing its sign. -/
+/-- The graph automorphism sends the {lean}`i`-th positive simple-root generator to the generator
+indexed by the diagram permutation, without changing its sign. -/
 @[simp]
 theorem serreGraphAut_serreE (i : Fin d.val.rank) :
     d.serreGraphAut R
@@ -107,8 +114,8 @@ theorem serreGraphAut_serreE (i : Fin d.val.rank) :
   serreDiagramAut_serreE R (Matrix.transpose d.val.dynkinType.cartanMatrix)
     d.cartanMatrix_transpose_submatrix_diagramPerm i
 
-/-- The graph automorphism sends the `i`-th negative simple-root generator to the generator indexed
-by the diagram permutation, without changing its sign. -/
+/-- The graph automorphism sends the {lean}`i`-th negative simple-root generator to the generator
+indexed by the diagram permutation, without changing its sign. -/
 @[simp]
 theorem serreGraphAut_serreF (i : Fin d.val.rank) :
     d.serreGraphAut R
@@ -117,9 +124,10 @@ theorem serreGraphAut_serreF (i : Fin d.val.rank) :
   serreDiagramAut_serreF R (Matrix.transpose d.val.dynkinType.cartanMatrix)
     d.cartanMatrix_transpose_submatrix_diagramPerm i
 
-/-- Applying the Serre graph automorphism `twistOrder` times is the identity. This is the uniform
-form of `γ² = 1` on `²Aₙ`, `²Dₙ`, and `²E₆`, and `γ³ = 1` on `³D₄`; on an untwisted family
-the twist order is one and the automorphism itself is the identity. -/
+/-- Applying the Serre graph automorphism {name}`twistOrder` times is the identity. This is the
+uniform form of $`\gamma^2 = 1` on $`{}^2A_n`, $`{}^2D_n`, and $`{}^2E_6`, and $`\gamma^3 = 1` on
+$`{}^3D_4`; on an untwisted family the twist order is one and the automorphism itself is the
+identity. -/
 @[simp]
 theorem serreGraphAut_iterate_twistOrder :
     (d.serreGraphAut R : _ → _)^[d.twistOrder] = id :=

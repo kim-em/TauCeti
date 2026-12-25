@@ -9,13 +9,15 @@ public import TauCeti.GroupTheory.SpecificGroups.Affine.Cycle.Type
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Separating affine monodromies by a power of a translation
 
-Over a field of prime order, consider two pairs of translations `(x, a)` and `(y, b)`.
-Write their displacements as `X, A, Y, B`. If `A ≠ 0` and `X B ≠ Y A`, there is an
-exponent `m` between zero and the field order minus one such that `x * a ^ m` is the
-identity and `y * b ^ m` acts by a single full cycle. The exponent represents `-X / A`.
+Over a field of prime order, consider two pairs of translations $`(x, a)` and $`(y, b)`.
+Write their displacements as $`X, A, Y, B`. If $`A \ne 0` and $`X B \ne Y A`, there is an
+exponent $`m` between zero and the field order minus one such that $`x \cdot a^m` is the
+identity and $`y \cdot b^m` acts by a single full cycle. The exponent represents $`-X / A`.
 
 This is the affine calculation in Lawrence and Venkatesh, Lemma 8.8. For two distinct
 linear parts there is a strictly positive exponent that works for every pair of translations
@@ -33,7 +35,7 @@ section Field
 
 variable {F : Type*} [Field F] [Fintype F]
 
-/-- One positive exponent subtracts the prescribed unit `c` from the coefficient
+/-- One positive exponent subtracts the prescribed unit {lean}`c` from the coefficient
 of the translation, simultaneously for every affine map and every translation. -/
 theorem exists_conj_mul_pow_eq_inl_sub (hp : (Fintype.card F).Prime) (c : Fˣ)
     {s : ℤ} (hs : (s : F) ≠ 0) :
@@ -46,10 +48,10 @@ theorem exists_conj_mul_pow_eq_inl_sub (hp : (Fintype.card F).Prime) (c : Fˣ)
 
 variable [DecidableEq F]
 
-/-- Suppose the first twisting translation `a` is nontrivial and the displacement
-vectors of `(x, a)` and `(y, b)` are not proportional. Some exponent `m` below the field
-order makes `x * a ^ m` the identity and `y * b ^ m` a full cycle. The second twisting
-translation `b` may be the identity. -/
+/-- Suppose the first twisting translation {lean}`a` is nontrivial and the displacement
+vectors of $`(x, a)` and $`(y, b)` are not proportional. Some exponent $`m` below the field
+order makes $`x \cdot a^m` the identity and $`y \cdot b^m` a full cycle. The second twisting
+translation {lean}`b` may be the identity. -/
 theorem exists_mul_pow_eq_one_and_fullCycleType (hp : (Fintype.card F).Prime)
     {x a y b : AffineGroup F} (hx : x.right = 1) (ha : a.right = 1)
     (hy : y.right = 1) (hb : b.right = 1) (ha₀ : a.left.toAdd ≠ 0)
@@ -69,7 +71,7 @@ theorem exists_mul_pow_eq_one_and_fullCycleType (hp : (Fintype.card F).Prime)
 
 /-- Distinct linear parts are detected by the conjugate of a translation followed by
 a bounded positive power of that translation. The first translation may be trivial, and
-any step `s` nonzero in the field works, including both choices of sign. -/
+any step {lean}`s` nonzero in the field works, including both choices of sign. -/
 theorem exists_conj_mul_pow_eq_one_and_fullCycleType (hp : (Fintype.card F).Prime)
     {g h a b : AffineGroup F} (hne : g.right ≠ h.right)
     (ha : a.right = 1) (hb : b.right = 1) (hb₀ : b.left.toAdd ≠ 0)

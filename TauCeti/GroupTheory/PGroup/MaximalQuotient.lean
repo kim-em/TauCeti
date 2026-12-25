@@ -10,37 +10,45 @@ public import Mathlib.GroupTheory.PGroup
 public import Mathlib.RingTheory.IntegralDomain
 import Mathlib.Data.Nat.Factorization.Basic
 import TauCeti.Algebra.Group.PowerClassGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The maximal `p`-quotient of a commutative group
+# The maximal $`p`-quotient of a commutative group
 
-For a commutative group `G` and a natural number `p`, `TauCeti.MaximalPQuotient G p` is the
-quotient of `G` by its `ordProj[p] #G`-th powers, where `ordProj[p] #G` is the full power of `p`
-dividing the order `#G`. When `G` is finite and `p` is prime this is the maximal `p`-quotient of
-`G`: it is a `p`-group of order `ordProj[p] #G`, and every homomorphism from `G` to a `p`-group
-factors through it (`TauCeti.MaximalPQuotient.lift`). When `G` is infinite (`#G = 0`) or `p` is not
-prime, `ordProj[p] #G = 1` and the quotient is trivial.
+For a commutative group $`G` and a natural number $`p`, {forward}`TauCeti.MaximalPQuotient` of $`G`
+and $`p` is the quotient of $`G` by its $`\operatorname{ordProj}_p(\#G)`-th powers, where
+$`\operatorname{ordProj}_p(\#G)` is the full power of $`p` dividing the order $`\#G`. When $`G` is
+finite and $`p` is prime this is the maximal $`p`-quotient of $`G`: it is a $`p`-group of order
+$`\operatorname{ordProj}_p(\#G)`, and every homomorphism from $`G` to a $`p`-group factors through
+it ({forward}`TauCeti.MaximalPQuotient.lift`). When $`G` is infinite ($`\#G = 0`) or $`p` is not
+prime, $`\operatorname{ordProj}_p(\#G) = 1` and the quotient is trivial.
 
-The main example is the unit group `k(v)ˣ` of the residue field at a finite place `v` of a number
-field: its maximal `p`-quotient `Δ_v` is the group through which, at an auxiliary prime `v` of the
-Taylor–Wiles method, the inertia characters of a deformation factor. The unit group of a finite
-domain is cyclic, so its maximal `p`-quotient is cyclic too.
+The main example is the unit group $`k(v)^x` of the residue field at a finite place $`v` of a number
+field: its maximal $`p`-quotient $`\Delta_v` is the group through which, at an auxiliary prime $`v`
+of the Taylor–Wiles method, the inertia characters of a deformation factor. The unit group of a
+finite domain is cyclic, so its maximal $`p`-quotient is cyclic too.
 
 ## Main definitions
 
-* `TauCeti.MaximalPQuotient G p`: the quotient `G ⧸ G^(ordProj[p] #G)`, a commutative group.
-* `TauCeti.MaximalPQuotient.of`: the quotient map `G →* MaximalPQuotient G p`.
-* `TauCeti.MaximalPQuotient.lift`: for finite `G` and prime `p`, a homomorphism from `G` to a
-  `p`-group factors through `MaximalPQuotient G p`.
+* {forward}`TauCeti.MaximalPQuotient` of $`G` and $`p`: the quotient
+  $`G / G^{\operatorname{ordProj}_p(\#G)}`, a commutative group.
+* {forward}`TauCeti.MaximalPQuotient.of`: the quotient map a monoid homomorphism from $`G` to
+  {forward}`TauCeti.MaximalPQuotient` of $`G` and $`p`.
+* {forward}`TauCeti.MaximalPQuotient.lift`: for finite $`G` and prime $`p`, a homomorphism from $`G`
+  to a $`p`-group factors through {forward}`TauCeti.MaximalPQuotient` of $`G` and $`p`.
 
 ## Main results
 
-* `TauCeti.MaximalPQuotient.ker_of`: the kernel of the quotient map is the subgroup of
-  `ordProj[p] #G`-th powers.
-* `TauCeti.MaximalPQuotient.natCard_eq`: `MaximalPQuotient G p` has `ordProj[p] #G` elements.
-* `TauCeti.MaximalPQuotient.isPGroup`: `MaximalPQuotient G p` is a `p`-group.
-* The instances: `MaximalPQuotient G p` is finite, cyclic when `G` is, and cyclic when `G` is the
-  unit group of a domain.
+* {forward}`TauCeti.MaximalPQuotient.ker_of`: the kernel of the quotient map is the subgroup of
+  $`\operatorname{ordProj}_p(\#G)`-th powers.
+* {forward}`TauCeti.MaximalPQuotient.natCard_eq`: {forward}`TauCeti.MaximalPQuotient` of $`G` and
+  $`p` has $`\operatorname{ordProj}_p(\#G)` elements.
+* {forward}`TauCeti.MaximalPQuotient.isPGroup`: {forward}`TauCeti.MaximalPQuotient` of $`G` and $`p`
+  is a $`p`-group.
+* The instances: {forward}`TauCeti.MaximalPQuotient` of $`G` and $`p` is finite, cyclic when $`G`
+  is, and cyclic when $`G` is the unit group of a domain.
 -/
 
 public section
@@ -49,10 +57,11 @@ namespace TauCeti
 
 variable (G : Type*) [CommGroup G] (p : ℕ)
 
-/-- **The maximal `p`-quotient** of a commutative group `G`: the quotient of `G` by its
-`ordProj[p] #G`-th powers, `ordProj[p] #G` being the full power of `p` dividing `#G`. For finite
-`G` and prime `p` it is the largest quotient of `G` that is a `p`-group
-(`TauCeti.MaximalPQuotient.lift`); for infinite `G` or non-prime `p` it is trivial. -/
+/-- *The maximal {lean}`p`-quotient* of a commutative group {lean}`G`: the quotient of {lean}`G` by
+its $`\operatorname{ordProj}_p(\#G)`-th powers, $`\operatorname{ordProj}_p(\#G)` being the full
+power of {lean}`p` dividing $`\#G`. For finite {lean}`G` and prime {lean}`p` it is the largest
+quotient of {lean}`G` that is a {lean}`p`-group ({forward}`TauCeti.MaximalPQuotient.lift`); for
+infinite {lean}`G` or non-prime {lean}`p` it is trivial. -/
 @[expose] def MaximalPQuotient : Type _ :=
   G ⧸ (powMonoidHom (ordProj[p] (Nat.card G)) : G →* G).range
 
@@ -61,37 +70,38 @@ namespace MaximalPQuotient
 noncomputable instance : CommGroup (MaximalPQuotient G p) :=
   QuotientGroup.Quotient.commGroup _
 
-/-- The quotient map from `G` onto its maximal `p`-quotient. -/
+/-- The quotient map from {lean}`G` onto its maximal {lean}`p`-quotient. -/
 noncomputable def of : G →* MaximalPQuotient G p :=
   QuotientGroup.mk' _
 
-/-- The quotient map onto the maximal `p`-quotient is surjective. -/
+/-- The quotient map onto the maximal {lean}`p`-quotient is surjective. -/
 theorem of_surjective : Function.Surjective (of G p) :=
   QuotientGroup.mk'_surjective _
 
-/-- The kernel of the quotient map onto the maximal `p`-quotient is the subgroup of
-`ordProj[p] #G`-th powers. -/
+/-- The kernel of the quotient map onto the maximal {lean}`p`-quotient is the subgroup of
+$`\operatorname{ordProj}_p(\#G)`-th powers. -/
 @[simp]
 theorem ker_of : (of G p).ker = (powMonoidHom (ordProj[p] (Nat.card G)) : G →* G).range :=
   QuotientGroup.ker_mk' _
 
-/-- An element of `G` maps to `1` in the maximal `p`-quotient exactly when it is an
-`ordProj[p] #G`-th power. -/
+/-- An element of {lean}`G` maps to $`1` in the maximal {lean}`p`-quotient exactly when it is an
+$`\operatorname{ordProj}_p(\#G)`-th power. -/
 theorem of_eq_one_iff {g : G} : of G p g = 1 ↔ ∃ h : G, h ^ ordProj[p] (Nat.card G) = g := by
   rw [← MonoidHom.mem_ker, ker_of]
   simp
 
 variable {G p}
 
-/-- Two homomorphisms out of the maximal `p`-quotient that agree on the image of `G` are equal. -/
+/-- Two homomorphisms out of the maximal {lean}`p`-quotient that agree on the image of {lean}`G` are
+equal. -/
 @[ext]
 theorem hom_ext {M : Type*} [Monoid M] {f g : MaximalPQuotient G p →* M}
     (h : f.comp (of G p) = g.comp (of G p)) : f = g :=
   QuotientGroup.monoidHom_ext _ h
 
-/-- **The universal property of the maximal `p`-quotient.** For a finite commutative group `G` and
-a prime `p`, every homomorphism from `G` to a `p`-group `P` factors through
-`MaximalPQuotient G p`. -/
+/-- *The universal property of the maximal {lean}`p`-quotient.* For a finite commutative group
+{lean}`G` and a prime {lean}`p`, every homomorphism from {lean}`G` to a {lean}`p`-group {lean}`P`
+factors through {lean}`MaximalPQuotient G p`. -/
 noncomputable def lift [Finite G] [hp : Fact p.Prime] {P : Type*} [Group P] (hP : IsPGroup p P)
     (f : G →* P) : MaximalPQuotient G p →* P :=
   QuotientGroup.lift _ f <| by
@@ -116,8 +126,8 @@ theorem lift_comp_of [Finite G] [Fact p.Prime] {P : Type*} [Group P] (hP : IsPGr
 
 variable (G p)
 
-/-- **The order of the maximal `p`-quotient** is `ordProj[p] #G`, the full power of `p` dividing
-`#G`. -/
+/-- *The order of the maximal {lean}`p`-quotient* is $`\operatorname{ordProj}_p(\#G)`, the full
+power of {lean}`p` dividing $`\#G`. -/
 theorem natCard_eq : Nat.card (MaximalPQuotient G p) = ordProj[p] (Nat.card G) := by
   rw [MaximalPQuotient, ← Subgroup.index_eq_card]
   exact index_range_powMonoidHom_ordProj G p
@@ -125,15 +135,15 @@ theorem natCard_eq : Nat.card (MaximalPQuotient G p) = ordProj[p] (Nat.card G) :
 instance : Finite (MaximalPQuotient G p) :=
   Nat.finite_of_card_ne_zero <| (natCard_eq G p).trans_ne (Nat.ordProj_pos _ p).ne'
 
-/-- The maximal `p`-quotient is a `p`-group. -/
+/-- The maximal {lean}`p`-quotient is a {lean}`p`-group. -/
 theorem isPGroup : IsPGroup p (MaximalPQuotient G p) :=
   .of_card (natCard_eq G p)
 
 instance [IsCyclic G] : IsCyclic (MaximalPQuotient G p) :=
   isCyclic_of_surjective (of G p) (of_surjective G p)
 
-/-- The maximal `p`-quotient of the unit group of a domain is cyclic: for a finite domain the unit
-group is cyclic, and for an infinite one the maximal `p`-quotient is trivial. -/
+/-- The maximal {lean}`p`-quotient of the unit group of a domain is cyclic: for a finite domain the
+unit group is cyclic, and for an infinite one the maximal {lean}`p`-quotient is trivial. -/
 instance isCyclic_units (R : Type*) [CommRing R] [IsDomain R] :
     IsCyclic (MaximalPQuotient Rˣ p) := by
   rcases finite_or_infinite Rˣ with _ | _

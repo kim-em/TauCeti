@@ -9,44 +9,48 @@ public import Mathlib.Algebra.MonoidAlgebra.Basic
 public import Mathlib.Algebra.MonoidAlgebra.MapDomain
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hecke skein relation on braid group algebras
 
-Over a commutative ring `S` with a parameter `z`, the Hecke skein submodule of the group algebra
-`S[BraidGroup n]` is spanned by the elements `b * σᵢ * c - b * σᵢ⁻¹ * c - z • (b * c)`. It is a
-two-sided ideal, and the quotient by it is the Iwahori-Hecke algebra of type `A` in the skein
-normalization `gᵢ - gᵢ⁻¹ = z`.
+Over a commutative ring $`S` with a parameter $`z`, the Hecke skein submodule of the group algebra
+$`S[\operatorname{BraidGroup}(n)]` is spanned by the elements
+$`b \cdot \sigma_i \cdot c - b \cdot \sigma_i^{-1} \cdot c - z \cdot (b \cdot c)`. It is a two-sided
+ideal, and the quotient by it is the Iwahori-Hecke algebra of type $`A` in the skein normalization
+$`g_i - g_i^{-1} = z`.
 
 The main result is the spanning half of the inductive structure of these Hecke algebras, the
-decomposition `H(n + 2) = H(n + 1) + H(n + 1) σ H(n + 1)` with `σ` the last elementary braid:
-modulo the Hecke skein submodule, every element
-of `S[BraidGroup (n + 2)]` is an `S`-linear combination of braids of the forms `ι b` and
-`ι b * σ * ι c`, where `ι` adds an uncrossed last strand and `σ` is the last elementary braid
-(`TauCeti.BraidGroup.strandSpan_sup_heckeSkein_eq_top`). This is the input to the trace-theoretic
-construction of the HOMFLY polynomial: a Markov trace is determined on the second kind of braid by
-its value on `c * b`, and on the first by its value on `b`, so induction on the number of strands
-evaluates it everywhere.
+decomposition $`H(n + 2) = H(n + 1) + H(n + 1) \sigma H(n + 1)` with $`\sigma` the last elementary
+braid: modulo the Hecke skein submodule, every element of $`S[\operatorname{BraidGroup}(n + 2)]` is
+an $`S`-linear combination of braids of the forms $`\iota b` and
+$`\iota(b) \cdot \sigma \cdot \iota(c)`, where $`\iota` adds an uncrossed last strand and $`\sigma`
+is the last elementary braid ({forward}`TauCeti.BraidGroup.strandSpan_sup_heckeSkein_eq_top`). This
+is the input to the trace-theoretic construction of the HOMFLY polynomial: a Markov trace is
+determined on the second kind of braid by its value on $`c \cdot b`, and on the first by its value
+on $`b`, so induction on the number of strands evaluates it everywhere.
 
 ## Main definitions
 
-* `TauCeti.BraidGroup.heckeSkein S z n`: the span of the Hecke skein relators in all braid
-  contexts.
-* `TauCeti.BraidGroup.strandSpan S n`: the span of the braids `ι b` and `ι b * σ * ι c` in
-  `S[BraidGroup (n + 2)]`.
+* {forward}`TauCeti.BraidGroup.heckeSkein` $`S` $`z` $`n`: the span of the Hecke skein relators in
+  all braid contexts.
+* {forward}`TauCeti.BraidGroup.strandSpan` $`S` $`n`: the span of the braids $`\iota b` and
+  $`\iota(b) \cdot \sigma \cdot \iota(c)` in $`S[\operatorname{BraidGroup}(n + 2)]`.
 
 ## Main results
 
-* `TauCeti.BraidGroup.mul_mem_heckeSkein` and `TauCeti.BraidGroup.mem_heckeSkein_mul`: the Hecke
-  skein submodule is a two-sided ideal.
-* `TauCeti.BraidGroup.strandSpan_sup_heckeSkein_eq_top`: the spanning decomposition.
+* {forward}`TauCeti.BraidGroup.mul_mem_heckeSkein` and
+  {forward}`TauCeti.BraidGroup.mem_heckeSkein_mul`: the Hecke skein submodule is a two-sided ideal.
+* {forward}`TauCeti.BraidGroup.strandSpan_sup_heckeSkein_eq_top`: the spanning decomposition.
 
 ## References
 
-* V. F. R. Jones, *Hecke algebra representations of braid groups and link polynomials*,
+* V. F. R. Jones, _Hecke algebra representations of braid groups and link polynomials_,
   Ann. of Math. 126 (1987), 335–388, Section 4 (the decomposition of the Hecke algebras used
   for the Ocneanu trace).
-* C. Kassel, V. Turaev, *Braid Groups*, Graduate Texts in Mathematics 247, Springer (2008),
+* C. Kassel, V. Turaev, _Braid Groups_, Graduate Texts in Mathematics 247, Springer (2008),
   Section 4.2.
 -/
 
@@ -62,7 +66,9 @@ namespace BraidGroup
 
 variable (S : Type*) [CommRing S] (z : S) {n : ℕ}
 
-/-- The Hecke skein relator `b * σᵢ * c - b * σᵢ⁻¹ * c - z • (b * c)` in the group algebra. -/
+/-- The Hecke skein relator
+$`b \cdot \sigma_i \cdot c - b \cdot \sigma_i^{-1} \cdot c - z \cdot (b \cdot c)` in the group
+algebra. -/
 def heckeRelator (b c : BraidGroup n) (i : Fin (n - 1)) : S[BraidGroup n] :=
   single (b * sigma i * c) 1 - single (b * (sigma i)⁻¹ * c) 1 - single (b * c) z
 
@@ -73,9 +79,10 @@ theorem heckeRelator_def (b c : BraidGroup n) (i : Fin (n - 1)) :
   (rfl)
 
 variable (n) in
-/-- The Hecke skein submodule of `S[BraidGroup n]`: the `S`-span of the Hecke skein relators
-`b * σᵢ * c - b * σᵢ⁻¹ * c - z • (b * c)` over all braids `b`, `c` and elementary braids `σᵢ`.
-It is a two-sided ideal (`mul_mem_heckeSkein`, `mem_heckeSkein_mul`). -/
+/-- The Hecke skein submodule of {lean}`S[BraidGroup n]`: the {lean}`S`-span of the Hecke skein
+relators $`b \cdot \sigma_i \cdot c - b \cdot \sigma_i^{-1} \cdot c - z \cdot (b \cdot c)` over all
+braids $`b`, $`c` and elementary braids $`\sigma_i`. It is a two-sided ideal
+({forward}`mul_mem_heckeSkein`, {forward}`mem_heckeSkein_mul`). -/
 def heckeSkein : Submodule S S[BraidGroup n] :=
   Submodule.span S (Set.range fun p : BraidGroup n × BraidGroup n × Fin (n - 1) ↦
     heckeRelator S z p.1 p.2.1 p.2.2)
@@ -150,16 +157,17 @@ theorem mapDomain_strandIncl_mem_heckeSkein {x : S[BraidGroup (n + 1)]}
   | smul r x _ hx => rw [map_smul]; exact Submodule.smul_mem _ r hx
 
 variable (n) in
-/-- The span in `S[BraidGroup (n + 2)]` of the braids `ι b` and `ι b * σ * ι c`, where `ι` adds an
-uncrossed last strand and `σ` is the last elementary braid, crossing the new strand. -/
+/-- The span in {lean}`S[BraidGroup (n + 2)]` of the braids $`\iota b` and
+$`\iota(b) \cdot \sigma \cdot \iota(c)`, where $`\iota` adds an uncrossed last strand and $`\sigma`
+is the last elementary braid, crossing the new strand. -/
 def strandSpan : Submodule S S[BraidGroup (n + 2)] :=
   Submodule.span S
     (Set.range (fun b : BraidGroup (n + 1) ↦ single (strandIncl b) (1 : S)) ∪
       Set.range fun p : BraidGroup (n + 1) × BraidGroup (n + 1) ↦
         single (strandIncl p.1 * sigma (n := n + 2) (Fin.last n) * strandIncl p.2) (1 : S))
 
-/-- A submodule contains `strandSpan` exactly when it contains the braids `ι b` and
-`ι b * σ * ι c`. -/
+/-- A submodule contains {name}`strandSpan` exactly when it contains the braids $`\iota b` and
+$`\iota(b) \cdot \sigma \cdot \iota(c)`. -/
 theorem strandSpan_le_iff {p : Submodule S S[BraidGroup (n + 2)]} :
     strandSpan S n ≤ p ↔ (∀ b, single (strandIncl b) (1 : S) ∈ p) ∧
       ∀ b c, single (strandIncl b * sigma (n := n + 2) (Fin.last n) * strandIncl c) (1 : S) ∈
@@ -168,12 +176,13 @@ theorem strandSpan_le_iff {p : Submodule S S[BraidGroup (n + 2)]} :
     Set.range_subset_iff]
   exact and_congr Iff.rfl ⟨fun h b c ↦ h (b, c), fun h q ↦ h q.1 q.2⟩
 
-/-- A braid with an uncrossed last strand lies in `strandSpan`. -/
+/-- A braid with an uncrossed last strand lies in {name}`strandSpan`. -/
 theorem single_strandIncl_mem_strandSpan (b : BraidGroup (n + 1)) :
     single (strandIncl b) (1 : S) ∈ strandSpan S n :=
   Submodule.subset_span (Or.inl ⟨b, rfl⟩)
 
-/-- A braid crossing the last strand once, at the last elementary braid, lies in `strandSpan`. -/
+/-- A braid crossing the last strand once, at the last elementary braid, lies in {name}`strandSpan`.
+-/
 theorem single_strandIncl_mul_sigma_mul_strandIncl_mem_strandSpan (b c : BraidGroup (n + 1)) :
     single (strandIncl b * sigma (n := n + 2) (Fin.last n) * strandIncl c) (1 : S) ∈
       strandSpan S n :=
@@ -181,15 +190,16 @@ theorem single_strandIncl_mul_sigma_mul_strandIncl_mem_strandSpan (b c : BraidGr
 
 /-! ### The spanning decomposition -/
 
-/-- Conjugating `ι d` past the last crossing on both sides doubles that crossing. -/
+/-- Conjugating $`\iota d` past the last crossing on both sides doubles that crossing. -/
 private theorem mul_sigma_mul_strandIncl_strandIncl_mul_sigma (g : BraidGroup (n + 3))
     (d : BraidGroup (n + 1)) :
     g * sigma (Fin.last (n + 1)) * strandIncl (strandIncl d) * sigma (Fin.last (n + 1)) =
       g * strandIncl (strandIncl d) * sigma (Fin.last (n + 1)) * sigma (Fin.last (n + 1)) := by
   rw [mul_assoc g, (commute_sigma_last_strandIncl_strandIncl d).eq, ← mul_assoc]
 
-/-- Conjugating `ι d * σ' * ι e` past the last crossing `σ` on both sides, where `σ'` is the
-crossing below it, moves `σ` between two copies of `σ'` by the braid relation. -/
+/-- Conjugating $`\iota(d) \cdot \sigma' \cdot \iota(e)` past the last crossing $`\sigma` on both
+sides, where $`\sigma'` is the crossing below it, moves $`\sigma` between two copies of $`\sigma'`
+by the braid relation. -/
 private theorem mul_sigma_mul_strandIncl_mul_sigma (g : BraidGroup (n + 3))
     (d e : BraidGroup (n + 1)) :
     g * sigma (Fin.last (n + 1)) *
@@ -213,7 +223,8 @@ private theorem mul_sigma_mul_strandIncl_mul_sigma (g : BraidGroup (n + 3))
 
 variable {S z}
 
-/-- Removing a doubled crossing: `g * σ * σ = g + z • (g * σ)` modulo the Hecke skein submodule. -/
+/-- Removing a doubled crossing: $`g \cdot \sigma \cdot \sigma = g + z \cdot (g \cdot \sigma)`
+modulo the Hecke skein submodule. -/
 private theorem single_mul_sigma_mul_sigma_mem (g : BraidGroup (n + 1)) :
     single (strandIncl g * sigma (n := n + 2) (Fin.last n) * sigma (Fin.last n)) (1 : S) ∈
       strandSpan S n ⊔ heckeSkein S z (n + 2) := by
@@ -229,8 +240,9 @@ private theorem single_mul_sigma_mul_sigma_mem (g : BraidGroup (n + 1)) :
   exact Submodule.smul_mem _ z (Submodule.mem_sup_left
     (single_strandIncl_mul_sigma_mul_strandIncl_mem_strandSpan S g 1))
 
-/-- Right multiplication by an elementary braid preserves `strandSpan ⊔ heckeSkein`, once the
-products `ι b * σ * ι c * σ` are known to lie in it. -/
+/-- Right multiplication by an elementary braid preserves
+{lean}`strandSpan S n ⊔ heckeSkein S z (n + 2)`, once the products
+$`\iota(b) \cdot \sigma \cdot \iota(c) \cdot \sigma` are known to lie in it. -/
 private theorem mul_single_sigma_mem
     (h : ∀ b c : BraidGroup (n + 1),
       single (strandIncl b * sigma (n := n + 2) (Fin.last n) * strandIncl c *
@@ -264,8 +276,8 @@ private theorem mul_single_sigma_mem
   | add m m' _ _ hm hm' => rw [add_mul]; exact add_mem hm hm'
   | smul r m _ hm => rw [smul_mul_assoc]; exact Submodule.smul_mem _ r hm
 
-/-- The step of the decomposition: once the products `ι b * σ * ι c * σ` are known to decompose,
-every element does. -/
+/-- The step of the decomposition: once the products
+$`\iota(b) \cdot \sigma \cdot \iota(c) \cdot \sigma` are known to decompose, every element does. -/
 private theorem strandSpan_sup_heckeSkein_eq_top_of_forall
     (h : ∀ b c : BraidGroup (n + 1),
       single (strandIncl b * sigma (n := n + 2) (Fin.last n) * strandIncl c *
@@ -306,8 +318,9 @@ private theorem strandSpan_sup_heckeSkein_eq_top_of_forall
   | add x x' hx hx' => exact add_mem hx hx'
   | smul r x hx => exact Submodule.smul_mem _ r hx
 
-/-- The decomposition one level down survives conjugation past the two new crossings: if `y`
-decomposes in `S[BraidGroup (n + 2)]`, then `ι b * σ * ι y * σ` decomposes one level up. -/
+/-- The decomposition one level down survives conjugation past the two new crossings: if {lean}`y`
+decomposes in {lean}`S[BraidGroup (n + 2)]`, then
+$`\iota(b) \cdot \sigma \cdot \iota(y) \cdot \sigma` decomposes one level up. -/
 private theorem single_mul_mapDomain_mul_single_mem (b : BraidGroup (n + 2))
     {y : S[BraidGroup (n + 2)]} (hy : y ∈ strandSpan S n ⊔ heckeSkein S z (n + 2)) :
     single (strandIncl b * sigma (n := n + 3) (Fin.last (n + 1))) 1 *
@@ -338,10 +351,10 @@ private theorem single_mul_mapDomain_mul_single_mem (b : BraidGroup (n + 2))
 
 variable (S z)
 
-/-- **The spanning decomposition of the braid group algebra modulo the Hecke skein relation.**
-Every element of `S[BraidGroup (n + 2)]` is, modulo the Hecke skein submodule, an `S`-linear
-combination of braids `ι b` and `ι b * σ * ι c`, where `ι` adds an uncrossed last strand and `σ`
-is the last elementary braid. -/
+/-- *The spanning decomposition of the braid group algebra modulo the Hecke skein relation.* Every
+element of {lean}`S[BraidGroup (n + 2)]` is, modulo the Hecke skein submodule, an {lean}`S`-linear
+combination of braids $`\iota b` and $`\iota(b) \cdot \sigma \cdot \iota(c)`, where $`\iota` adds an
+uncrossed last strand and $`\sigma` is the last elementary braid. -/
 theorem strandSpan_sup_heckeSkein_eq_top (n : ℕ) :
     strandSpan S n ⊔ heckeSkein S z (n + 2) = ⊤ := by
   induction n with

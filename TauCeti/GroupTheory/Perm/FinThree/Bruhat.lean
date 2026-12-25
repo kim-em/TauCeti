@@ -10,26 +10,28 @@ public import TauCeti.GroupTheory.Coxeter.Bruhat.Basic
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Bruhat order on the symmetric group on three letters
 
-In `S₃`, two distinct permutations are comparable in Bruhat order precisely when their
-Coxeter lengths are distinct. Thus its four levels have sizes `1, 2, 2, 1`, with every
+In $`S_3`, two distinct permutations are comparable in Bruhat order precisely when their
+Coxeter lengths are distinct. Thus its four levels have sizes $`1, 2, 2, 1`, with every
 vertex below every vertex of greater length. This explicit order calculation identifies
 the maximal chains used in the simplicial model of paths with Bruhat-ordered directions.
 
 The proof uses the subword criterion and the inversion formula for Coxeter length from
-`TauCeti.permCoxeterSystem`, rather than introducing a separate finite poset.
+{name}`TauCeti.permCoxeterSystem`, rather than introducing a separate finite poset.
 
-Reference: Björner–Brenti, *Combinatorics of Coxeter Groups*, §§1.5 and 2.2.
+Reference: Björner–Brenti, _Combinatorics of Coxeter Groups_, §§1.5 and 2.2.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The six permutations of three letters, ordered as `1, s, t, st, ts, sts`, where
-`s = (0 1)` and `t = (1 2)`. This labels the four Bruhat levels of sizes `1, 2, 2, 1`. -/
+/-- The six permutations of three letters, ordered as $`1, s, t, st, ts, sts`, where
+$`s = (0\ 1)` and $`t = (1\ 2)`. This labels the four Bruhat levels of sizes $`1, 2, 2, 1`. -/
 def symmetricThreeVertex (i : Fin 6) : Equiv.Perm (Fin 3) :=
   ![1, Equiv.swap 0 1, Equiv.swap 1 2,
     Equiv.swap 0 1 * Equiv.swap 1 2, Equiv.swap 1 2 * Equiv.swap 0 1,
@@ -61,7 +63,7 @@ private theorem isReduced_word (i : Fin 6) :
     permCoxeterSystem_length_eq_card_inversion]
   fin_cases i <;> decide
 
-/-- The ranks of the six Bruhat vertices are `0, 1, 1, 2, 2, 3`. -/
+/-- The ranks of the six Bruhat vertices are $`0, 1, 1, 2, 2, 3`. -/
 @[simp]
 theorem length_symmetricThreeVertex (i : Fin 6) :
     (permCoxeterSystem 3).length (symmetricThreeVertex i) = ![0, 1, 1, 2, 2, 3] i := by

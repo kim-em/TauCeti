@@ -49,7 +49,7 @@ apply to them.
 
 ## Main definitions
 
-* `TauCeti.LyndonLength G Λ`: Lyndon length functions $`G \to \Lambda`.
+* {forward}`TauCeti.LyndonLength`: Lyndon length functions $`G \to \Lambda`.
 * {forward}`TauCeti.LyndonLength.gromovProduct`: the Gromov product $`c(g, f)` in
   $`\operatorname{DivisibleHull}(\Lambda)`.
 * {forward}`TauCeti.LyndonLength.IsFree`: axioms (L4) and (L5).
@@ -363,8 +363,8 @@ theorem IsFree.comap {l : LyndonLength G Λ} (hl : l.IsFree) {φ : H →* G}
     simpa using hl.lt_map_sq (φ g) ((map_ne_one_iff φ hφ).2 hg)
 
 /-- A homomorphism along which the restriction of a Lyndon length function is free is injective.
-In particular, a length-preserving homomorphism {lean}`φ` (that is, `l.comap φ = l₀`) out of a group
-with a free length function $`l_0` is injective. -/
+In particular, a length-preserving homomorphism {lean}`φ` (that is,
+$`l \circ \varphi = l_0`) out of a group with a free length function $`l_0` is injective. -/
 theorem injective_of_isFree_comap {l : LyndonLength G Λ} {φ : H →* G} (h : (l.comap φ).IsFree) :
     Function.Injective φ :=
   (injective_iff_map_eq_one φ).2 fun _ hg => h.eq_one_of_map_eq_zero (by simp [hg])

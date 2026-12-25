@@ -30,15 +30,18 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.ONan
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Rudvalis
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Suzuki
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Thompson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentations of the sporadic groups
 
 This file assembles the twenty-six independently transcribed sporadic-group presentations into the
-total function `TauCeti.SporadicName.presentation`. Each branch is the explicit, cited
-`TauCeti.GroupPresentation` defined in its group-specific module. The theorem
-`TauCeti.presentation_matchesMetadata` combines the individual relator-count checks, while
-`TauCeti.SporadicName.Group` is the concrete group defined by the
+total function {forward}`TauCeti.SporadicName.presentation`. Each branch is the explicit, cited
+{name}`TauCeti.GroupPresentation` defined in its group-specific module. The theorem
+{forward}`TauCeti.presentation_matchesMetadata` combines the individual relator-count checks, while
+{forward}`TauCeti.SporadicName.Group` is the concrete group defined by the
 selected presentation.
 
 The mathematical and bibliographic sources for each presentation are recorded in the corresponding
@@ -46,12 +49,13 @@ imported module.
 
 ## Main definitions
 
-* `TauCeti.SporadicName.presentation`: the complete presentation attached to a sporadic name.
-* `TauCeti.SporadicName.Group`: the group defined by that presentation.
+* {forward}`TauCeti.SporadicName.presentation`: the complete presentation attached to a sporadic
+  name.
+* {forward}`TauCeti.SporadicName.Group`: the group defined by that presentation.
 
 ## Main results
 
-* `TauCeti.presentation_matchesMetadata`: every selected presentation has the stated
+* {forward}`TauCeti.presentation_matchesMetadata`: every selected presentation has the stated
   number of relators.
 -/
 
@@ -101,10 +105,10 @@ theorem SporadicName.presentation_HS : SporadicName.HS.presentation = Sporadic.h
 
 /-- Every sporadic presentation has the relator count stated in its metadata.
 
-This is deliberately not `@[simp]`: `GroupPresentation.matchesMetadata_iff` is itself a `simp`
-lemma, so the left-hand side `s.presentation.matchesMetadata` simplifies to the count
-equation and is not in simp normal form, which the `simpNF` linter rejects. Apply the theorem
-directly, or pass it to `simp` as an argument. -/
+This is deliberately not {attr}`@[simp]`: {name}`GroupPresentation.matchesMetadata_iff` is itself a
+{tactic}`simp` lemma, so the left-hand side {lean}`s.presentation.matchesMetadata` simplifies to the
+count equation and is not in simp normal form, which the {name}`Batteries.Linter.simpNF` linter
+rejects. Apply the theorem directly, or pass it to {tactic}`simp` as an argument. -/
 theorem presentation_matchesMetadata (s : SporadicName) :
     s.presentation.matchesMetadata := by
   cases s with
@@ -135,42 +139,43 @@ theorem presentation_matchesMetadata (s : SporadicName) :
   | B => exact Sporadic.BabyMonster.matchesMetadata_presentation
   | M => exact Sporadic.Monster.presentation_matchesMetadata
 
-/-- The presentation selected for `M₁₁` is the transcribed presentation
-`TauCeti.Sporadic.m11Presentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`M_{11}` is the transcribed presentation
+{name}`TauCeti.Sporadic.m11Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_M11 : SporadicName.M11.presentation = Sporadic.m11Presentation :=
   (rfl)
 
-/-- The presentation selected for `Suz` is the transcribed presentation
-`TauCeti.Sporadic.suzPresentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for {forward_lean (ns := TauCeti.SporadicName)}`Suz` is the
+transcribed presentation {name}`TauCeti.Sporadic.suzPresentation`. The body of
+{name}`TauCeti.SporadicName.presentation` is not exposed to importing modules, so this equation is
+how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_Suz : SporadicName.Suz.presentation = Sporadic.suzPresentation :=
   (rfl)
 
-/-- The presentation selected for `M₁₂` is the transcribed presentation
-`TauCeti.Sporadic.m12Presentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`M_{12}` is the transcribed presentation
+{name}`TauCeti.Sporadic.m12Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_M12 : SporadicName.M12.presentation = Sporadic.m12Presentation :=
   (rfl)
 
-/-- The presentation selected for `M₂₂` is the transcribed Conder–Havas–Ramsay presentation
-`TauCeti.Sporadic.m22Presentation`. -/
+/-- The presentation selected for $`M_{22}` is the transcribed Conder–Havas–Ramsay presentation
+{name}`TauCeti.Sporadic.m22Presentation`. -/
 @[simp]
 theorem SporadicName.presentation_M22 : SporadicName.M22.presentation = Sporadic.m22Presentation :=
   (rfl)
 
-/-- The presentation selected for `M₂₃` is the transcribed ATLAS presentation
-`TauCeti.Sporadic.m23Presentation`. -/
+/-- The presentation selected for $`M_{23}` is the transcribed ATLAS presentation
+{name}`TauCeti.Sporadic.m23Presentation`. -/
 @[simp]
 theorem SporadicName.presentation_M23 : SporadicName.M23.presentation = Sporadic.m23Presentation :=
   (rfl)
 
-/-- The presentation selected for `Fi₂₂` is the transcribed ATLAS presentation
-`TauCeti.Sporadic.fi22Presentation`. The body of `TauCeti.SporadicName.presentation` is not
-exposed to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`\mathrm{Fi}_{22}` is the transcribed ATLAS presentation
+{name}`TauCeti.Sporadic.fi22Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_Fi22 :
     SporadicName.Fi22.presentation = Sporadic.fi22Presentation :=
@@ -179,76 +184,78 @@ theorem SporadicName.presentation_Fi22 :
 /-- The sporadic group concretely defined by its selected finite presentation. -/
 abbrev SporadicName.Group (s : SporadicName) : Type := s.presentation.Group
 
-/-- The presentation selected for `M₂₄` is the transcribed ATLAS presentation
-`TauCeti.Sporadic.m24Presentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`M_{24}` is the transcribed ATLAS presentation
+{name}`TauCeti.Sporadic.m24Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_M24 : SporadicName.M24.presentation = Sporadic.m24Presentation :=
   (rfl)
 
-/-- The presentation selected for `Ru` is Soicher's transcribed presentation
-`TauCeti.Sporadic.ruPresentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for {forward_lean (ns := TauCeti.SporadicName)}`Ru` is Soicher's
+transcribed presentation {name}`TauCeti.Sporadic.ruPresentation`. The body of
+{name}`TauCeti.SporadicName.presentation` is not exposed to importing modules, so this equation is
+how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_Ru : SporadicName.Ru.presentation = Sporadic.ruPresentation :=
   (rfl)
 
-/-- The presentation selected for `Co₁` is the transcribed Praeger–Soicher presentation
-`TauCeti.Sporadic.co1Presentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`\mathrm{Co}_1` is the transcribed Praeger–Soicher presentation
+{name}`TauCeti.Sporadic.co1Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_Co1 : SporadicName.Co1.presentation = Sporadic.co1Presentation :=
   (rfl)
 
-/-- The presentation selected for `Co₂` is the transcribed ATLAS presentation
-`TauCeti.Sporadic.co2Presentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`\mathrm{Co}_2` is the transcribed ATLAS presentation
+{name}`TauCeti.Sporadic.co2Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_Co2 : SporadicName.Co2.presentation = Sporadic.co2Presentation :=
   (rfl)
 
-/-- The presentation selected for `McL` is the transcribed ATLAS presentation
-`TauCeti.Sporadic.mclPresentation`. -/
+/-- The presentation selected for {forward_lean (ns := TauCeti.SporadicName)}`McL` is the
+transcribed ATLAS presentation {name}`TauCeti.Sporadic.mclPresentation`. -/
 @[simp]
 theorem SporadicName.presentation_McL : SporadicName.McL.presentation = Sporadic.mclPresentation :=
   (rfl)
 
-/-- The presentation selected for `Co₃` is Djoković's transcribed presentation
-`TauCeti.Sporadic.co3Presentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`\mathrm{Co}_3` is Djoković's transcribed presentation
+{name}`TauCeti.Sporadic.co3Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_Co3 : SporadicName.Co3.presentation = Sporadic.co3Presentation :=
   (rfl)
 
-/-- The presentation selected for `J₂` is Stoytchev's transcribed presentation
-`TauCeti.Sporadic.j2Presentation`. -/
+/-- The presentation selected for $`J_2` is Stoytchev's transcribed presentation
+{name}`TauCeti.Sporadic.j2Presentation`. -/
 @[simp]
 theorem SporadicName.presentation_J2 : SporadicName.J2.presentation = Sporadic.j2Presentation :=
   (rfl)
 
-/-- The presentation selected for `He` is the transcribed ATLAS presentation
-`TauCeti.Sporadic.hePresentation`. -/
+/-- The presentation selected for {forward_lean (ns := TauCeti.SporadicName)}`He` is the transcribed
+ATLAS presentation {name}`TauCeti.Sporadic.hePresentation`. -/
 @[simp]
 theorem SporadicName.presentation_He : SporadicName.He.presentation = Sporadic.hePresentation :=
   (rfl)
 
-/-- The presentation selected for `J₃` is the transcribed ATLAS presentation
-`TauCeti.Sporadic.j3Presentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`J_3` is the transcribed ATLAS presentation
+{name}`TauCeti.Sporadic.j3Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_J3 : SporadicName.J3.presentation = Sporadic.j3Presentation :=
   (rfl)
 
-/-- The presentation selected for `J₄` is the transcribed ATLAS presentation
-`TauCeti.Sporadic.j4Presentation`. The body of `TauCeti.SporadicName.presentation` is not exposed
-to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for $`J_4` is the transcribed ATLAS presentation
+{name}`TauCeti.Sporadic.j4Presentation`. The body of {name}`TauCeti.SporadicName.presentation` is
+not exposed to importing modules, so this equation is how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_J4 : SporadicName.J4.presentation = Sporadic.j4Presentation :=
   (rfl)
 
-/-- The presentation selected for `Th` is the transcribed Havas–Soicher–Wilson presentation
-`TauCeti.Sporadic.Thompson.presentation`. The body of `TauCeti.SporadicName.presentation` is not
-exposed to importing modules, so this equation is how they reach it. -/
+/-- The presentation selected for {forward_lean (ns := TauCeti.SporadicName)}`Th` is the transcribed
+Havas–Soicher–Wilson presentation {name}`TauCeti.Sporadic.Thompson.presentation`. The body of
+{name}`TauCeti.SporadicName.presentation` is not exposed to importing modules, so this equation is
+how they reach it. -/
 @[simp]
 theorem SporadicName.presentation_Th :
     SporadicName.Th.presentation = Sporadic.Thompson.presentation :=

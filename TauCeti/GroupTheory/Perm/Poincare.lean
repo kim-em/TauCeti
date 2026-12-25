@@ -9,21 +9,23 @@ public import TauCeti.GroupTheory.Perm.Coxeter
 public import TauCeti.GroupTheory.Coxeter.Poincare
 public import Mathlib.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # The Poincaré polynomial of the symmetric group
 
-The length generating function of permutations on `n` letters is the product of the
-geometric sums `1 + x + ⋯ + x^(d-1)` for `1 ≤ d ≤ n`. The formula holds over any
+The length generating function of permutations on $`n` letters is the product of the
+geometric sums $`1 + x + \cdots + x^{d-1}` for $`1 \le d \le n`. The formula holds over any
 commutative semiring, including at parameters where a factor vanishes. In particular,
-at `x = q²` it gives the quantum factorial used to normalize Hecke symmetrizers.
+at $`x = q^2` it gives the quantum factorial used to normalize Hecke symmetrizers.
 
 The combinatorial step uses the inversion and Coxeter-length insertion formulas for
-Mathlib's `Equiv.Perm.decomposeFin'`: inserting the value `i` at the first position creates
-exactly `i` new inversions and preserves the inversions between all remaining positions.
+Mathlib's {name}`Equiv.Perm.decomposeFin'`: inserting the value $`i` at the first position creates
+exactly $`i` new inversions and preserves the inversions between all remaining positions.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Sections 1.3 and 1.5.
 -/
 
@@ -33,8 +35,8 @@ open Finset
 
 namespace TauCeti
 
-/-- The length generating function of `Sₙ` is the quantum factorial
-`∏ d ∈ Icc 1 n, (1 + x + ⋯ + x^(d-1))`. -/
+/-- The length generating function of $`S_n` is the quantum factorial
+$`\prod_{d=1}^{n} (1 + x + \cdots + x^{d-1})`. -/
 theorem sum_pow_permCoxeterSystem_length {R : Type*} [CommSemiring R] (x : R) (n : ℕ) :
     (∑ σ : Equiv.Perm (Fin n), x ^ (permCoxeterSystem n).length σ) =
       ∏ d ∈ Icc 1 n, ∑ j ∈ range d, x ^ j := by
@@ -51,7 +53,7 @@ theorem sum_pow_permCoxeterSystem_length {R : Type*} [CommSemiring R] (x : R) (n
     conv_rhs => rw [prod_Icc_succ_top (by omega)]
     exact mul_comm _ _
 
-/-- The Poincaré polynomial of `Sₙ` is the product of its geometric-sum factors. -/
+/-- The Poincaré polynomial of $`S_n` is the product of its geometric-sum factors. -/
 theorem poincarePolynomial_permCoxeterSystem (n : ℕ) :
     poincarePolynomial (permCoxeterSystem n) =
       ∏ d ∈ Icc 1 n, ∑ j ∈ range d, (Polynomial.X : Polynomial ℤ) ^ j := by

@@ -12,95 +12,110 @@ import TauCeti.GroupTheory.GroupAction.Closure
 import TauCeti.GroupTheory.Perm.Cycle.Colouring
 import TauCeti.GroupTheory.Perm.ProdCongr
 import TauCeti.Order.MinMax
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The number of orbits of a permutation
 
-A permutation `σ` of a type `α` partitions `α` into the classes of `Equiv.Perm.SameCycle σ`.
-This file counts them: `TauCeti.orbitCount σ` is the cardinality of that quotient. Unlike
-`Equiv.Perm.cycleType`, which records only the cycles of length at least two, every fixed point
-of `σ` contributes an orbit of its own here.
+A permutation $`\sigma` of a type $`\alpha` partitions $`\alpha` into the classes of
+{forward_lean}`Equiv.Perm.SameCycle σ`. This file counts them: {forward_lean}`TauCeti.orbitCount σ`
+is the cardinality of that quotient. Unlike {name}`Equiv.Perm.cycleType`, which records only the
+cycles of length at least two, every fixed point of $`\sigma` contributes an orbit of its own here.
 
 The file then proves how the count responds to three ways of changing a permutation: adjoining a
 point, splicing a fixed point into another orbit, and merging two orbits. The first two compare a
-permutation with one of a *different* type and are stated to allow that; the third compares two
+permutation with one of a _different_ type and are stated to allow that; the third compares two
 permutations of the same type.
 
-* `TauCeti.orbitCount_eq_natCard_orbitRelQuotient_zpowers`: the orbit count is the number of
-  orbits of the cyclic subgroup `⟨σ⟩`.
-* `TauCeti.orbitCount_conj`: conjugation does not change the number of orbits.
-* `TauCeti.orbitCount_mul_comm` and `Equiv.Perm.sameCycle_mul_comm_iff`: the two products `σ * τ`
-  and `τ * σ` are conjugate, so they have the same number of orbits, and their cycles correspond
-  under `σ`.
-* `Function.Involutive.orbitCount_eq_natCard_le`: an involution of a linear order has one orbit
-  for each point `i` with `i ≤ f i`.
-* `TauCeti.orbitCount_prodCongrRight_const`: permuting the second factor of a product by the same
-  permutation over every point of the first multiplies the number of orbits by the size of the
-  first factor.
-* `Equiv.Perm.orbitCount_eq_card_parts_partition`: on a finite type, the orbit count is the number
-  of parts in Mathlib's full, fixed-point-aware permutation partition, through
-  `Equiv.Perm.card_fullCycleType` of `TauCeti.GroupTheory.Perm.Partition`.
-* `Equiv.Perm.card_eq_orbitCount_of_map_eq_fullCycleType`: reading `orbitCount σ` from any finite
-  set whose values match `fullCycleType σ`.
-* `TauCeti.orbitCount_eq_one_of_forall_sameCycle`: a transitive permutation of a nonempty type has
-  orbit count one.
-* `TauCeti.exists_not_sameCycle_apply_of_isPretransitive_closure`: if `σ` has more than one
-  orbit but generates a transitive group together with a set `S`, then some member of `S`
-  moves a point to another orbit of `σ`.
-* `Equiv.Perm.orbitCount_le_card`: on a finite type, a permutation has at most as many orbits as
-  the type has points, the orbits being the classes of a partition of it.
-* `Equiv.Perm.card_image_invariantColouringEquiv_le_orbitCount` and
-  `Equiv.Perm.card_image_invariantColouringEquiv_eq_orbitCount_iff`: an invariant colouring uses at
-  most one colour per orbit and attains the bound exactly when its orbit labels are injective.
-* `Equiv.Perm.SameCycle.of_forall_sameCycle_apply`: a permutation moving every point within its
-  cycle of `π` has each of its cycles inside a cycle of `π`.
-* `Equiv.Perm.isCycleOn_fiber_of_forall_sameCycle_apply`: inserting points into the cycles of a
-  permutation keeps one cycle on every fibre of an invariant map.
-* `TauCeti.orbitCount_le_card_orbitRelQuotient`: a subgroup of permutations moving every point
-  within its cycle of `π` has at least as many orbits as `π`.
-* `Equiv.Perm.card_le_orderOf_mul_orbitCount`: conversely, the number of points is at most the
-  order of the permutation times its number of orbits, each orbit length dividing the order.
-* `Equiv.Perm.sign_eq_neg_one_pow_card_sub_orbitCount`: the sign is determined by the parity of
-  the number of points minus the number of orbits, and `Equiv.Perm.neg_one_pow_card_mul_sign`
-  restates this as `(-1) ^ |α| * sign σ = (-1) ^ orbitCount σ` in any ring.
-* `Equiv.Perm.mul_orbitCount_of_pow_prime_eq_one`: if `σ ^ p = 1` for a prime `p`, then
-  `p` times the number of orbits is the number of points plus `p - 1` times the number of fixed
-  points.
-* `TauCeti.orbitCount_add_one_eq_of_semiconj`: if `σ : Equiv.Perm α` is carried by an injection
-  `f : α → β` to `τ : Equiv.Perm β`, and `f` misses exactly one point `p` of `β`, then `τ` has one
-  orbit more than `σ` — the extra orbit is the fixed point `p`.
-* `TauCeti.orbitCount_mul_swap_add_one`: multiplying a permutation by a transposition that moves
-  one of its fixed points splices that fixed point into another orbit, so the count drops by one.
-* `List.IsSwapForest.map` transports swap forests along embeddings.
-* `List.IsSwapForest.orbitCount_mul_add_length`: a swap forest of `n` transpositions removes
-  `n` orbits from a permutation fixing its inserted endpoints; `orbitCount_add_length`
-  specializes this to the identity.
-* `TauCeti.orbitCount_add_one_of_merge`: if the orbits of `τ` are the orbits of `σ` with the orbit
-  of one point and the orbit of another merged, then `τ` has one orbit fewer.
+* {forward}`TauCeti.orbitCount_eq_natCard_orbitRelQuotient_zpowers`: the orbit count is the number
+  of orbits of the cyclic subgroup $`\langle\sigma\rangle`.
+* {forward}`TauCeti.orbitCount_conj`: conjugation does not change the number of orbits.
+* {forward}`TauCeti.orbitCount_mul_comm` and {forward}`Equiv.Perm.sameCycle_mul_comm_iff`: the two
+  products $`\sigma \cdot \tau` and $`\tau \cdot \sigma` are conjugate, so they have the same number
+  of orbits, and their cycles correspond under $`\sigma`.
+* {forward}`Function.Involutive.orbitCount_eq_natCard_le`: an involution of a linear order has one
+  orbit for each point $`i` with $`i \le f i`.
+* {forward}`TauCeti.orbitCount_prodCongrRight_const`: permuting the second factor of a product by
+  the same permutation over every point of the first multiplies the number of orbits by the size of
+  the first factor.
+* {forward}`Equiv.Perm.orbitCount_eq_card_parts_partition`: on a finite type, the orbit count is the
+  number of parts in Mathlib's full, fixed-point-aware permutation partition, through
+  {name}`Equiv.Perm.card_fullCycleType` of {module}`TauCeti.GroupTheory.Perm.Partition`.
+* {forward}`Equiv.Perm.card_eq_orbitCount_of_map_eq_fullCycleType`: reading
+  {forward_lean (ns := TauCeti)}`orbitCount σ` from any finite set whose values match
+  $`\operatorname{fullCycleType}(\sigma)`.
+* {forward}`TauCeti.orbitCount_eq_one_of_forall_sameCycle`: a transitive permutation of a nonempty
+  type has orbit count one.
+* {forward}`TauCeti.exists_not_sameCycle_apply_of_isPretransitive_closure`: if $`\sigma` has more
+  than one orbit but generates a transitive group together with a set $`S`, then some member of $`S`
+  moves a point to another orbit of $`\sigma`.
+* {forward}`Equiv.Perm.orbitCount_le_card`: on a finite type, a permutation has at most as many
+  orbits as the type has points, the orbits being the classes of a partition of it.
+* {forward}`Equiv.Perm.card_image_invariantColouringEquiv_le_orbitCount` and
+  {forward}`Equiv.Perm.card_image_invariantColouringEquiv_eq_orbitCount_iff`: an invariant colouring
+  uses at most one colour per orbit and attains the bound exactly when its orbit labels are
+  injective.
+* {forward}`Equiv.Perm.SameCycle.of_forall_sameCycle_apply`: a permutation moving every point within
+  its cycle of $`\pi` has each of its cycles inside a cycle of $`\pi`.
+* {forward}`Equiv.Perm.isCycleOn_fiber_of_forall_sameCycle_apply`: inserting points into the cycles
+  of a permutation keeps one cycle on every fibre of an invariant map.
+* {forward}`TauCeti.orbitCount_le_card_orbitRelQuotient`: a subgroup of permutations moving every
+  point within its cycle of $`\pi` has at least as many orbits as $`\pi`.
+* {forward}`Equiv.Perm.card_le_orderOf_mul_orbitCount`: conversely, the number of points is at most
+  the order of the permutation times its number of orbits, each orbit length dividing the order.
+* {forward}`Equiv.Perm.sign_eq_neg_one_pow_card_sub_orbitCount`: the sign is determined by the
+  parity of the number of points minus the number of orbits, and
+  {forward}`Equiv.Perm.neg_one_pow_card_mul_sign` restates this as
+  $`(-1)^{|\alpha|} \cdot \operatorname{sign}(\sigma) = (-1)^{\operatorname{orbitCount}(\sigma)}` in
+  any ring.
+* {forward}`Equiv.Perm.mul_orbitCount_of_pow_prime_eq_one`: if $`\sigma^p = 1` for a prime $`p`,
+  then $`p` times the number of orbits is the number of points plus $`p - 1` times the number of
+  fixed points.
+* {forward}`TauCeti.orbitCount_add_one_eq_of_semiconj`: if
+  {forward_lean (ns := TauCeti)}`(σ : Equiv.Perm α)` is carried by an injection
+  $`f : \alpha \to \beta` to {forward_lean (ns := TauCeti)}`(τ : Equiv.Perm β)`, and $`f` misses
+  exactly one point $`p` of $`\beta`, then $`\tau` has one orbit more than $`\sigma` — the extra
+  orbit is the fixed point $`p`.
+* {forward}`TauCeti.orbitCount_mul_swap_add_one`: multiplying a permutation by a transposition that
+  moves one of its fixed points splices that fixed point into another orbit, so the count drops by
+  one.
+* {forward}`List.IsSwapForest.map` transports swap forests along embeddings.
+* {forward}`List.IsSwapForest.orbitCount_mul_add_length`: a swap forest of $`n` transpositions
+  removes $`n` orbits from a permutation fixing its inserted endpoints;
+  {forward (full := List.IsSwapForest.orbitCount_add_length)}`orbitCount_add_length` specializes
+  this to the identity.
+* {forward}`TauCeti.orbitCount_add_one_of_merge`: if the orbits of $`\tau` are the orbits of
+  $`\sigma` with the orbit of one point and the orbit of another merged, then $`\tau` has one orbit
+  fewer.
 
-Composing `TauCeti.orbitCount_add_one_eq_of_semiconj` with `TauCeti.orbitCount_mul_swap_add_one`
-says that adjoining a point to a permutation and immediately splicing it into an existing orbit
-leaves the number of orbits unchanged. That composite is the reason this file exists: it is the
-invariance of the number of components of a link under the stabilization move on braids, in
-`TauCeti/KnotTheory/Markov/Basic.lean`.
+Composing {forward}`TauCeti.orbitCount_add_one_eq_of_semiconj` with
+{forward}`TauCeti.orbitCount_mul_swap_add_one` says that adjoining a point to a permutation and
+immediately splicing it into an existing orbit leaves the number of orbits unchanged. That composite
+is the reason this file exists: it is the invariance of the number of components of a link under the
+stabilization move on braids, in {module -checked}`TauCeti.KnotTheory.Markov.Basic`.
 
 ## Implementation notes
 
-`orbitCount` is `Nat.card` of a `Quotient`, so it is `0` when the permutation has infinitely many
-orbits or no orbits at all. The three orbit-addition and orbit-removal results assume only that the
-quotient of the relevant permutation by `Equiv.Perm.SameCycle` is finite; conjugation preserves
-the count without any finiteness assumption.
+{forward (full := TauCeti.orbitCount)}`orbitCount` is {name}`Nat.card` of a {name}`Quotient`, so it
+is $`0` when the permutation has infinitely many orbits or no orbits at all. The three
+orbit-addition and orbit-removal results assume only that the quotient of the relevant permutation
+by {name}`Equiv.Perm.SameCycle` is finite; conjugation preserves the count without any finiteness
+assumption.
 
-The two cross-type results, `TauCeti.orbitCount_add_one_eq_of_semiconj` and
-`TauCeti.orbitCount_mul_swap_add_one`, are deduced from one private lemma,
-`orbitCount_add_one_eq_aux`, whose input is a map `F : α → β` carrying the orbits of `σ`
-bijectively onto the orbits of `τ` other than a fixed point `p` of `τ`. Its `SameCycle` hypothesis
-comes from Mathlib's `Equiv.Perm.sameCycle_extendDomain` for adjoining a point. For splicing a
-point into an orbit, a one-step statement is propagated over all integer powers by the private
-lemma `sameCycle_zpow_of_forall_sameCycle_apply`, whose public form is
-`Equiv.Perm.SameCycle.map_of_forall_sameCycle_apply`. `TauCeti.orbitCount_add_one_of_merge` does not
-go through that lemma: it exhibits the orbits of `τ` as the orbits of `σ` with one class removed
-and finishes through `Equiv.optionSubtypeNe`.
+The two cross-type results, {forward}`TauCeti.orbitCount_add_one_eq_of_semiconj` and
+{forward}`TauCeti.orbitCount_mul_swap_add_one`, are deduced from one private lemma,
+{forward}`TauCeti.orbitCount_add_one_eq_aux`, whose input is a map $`F : \alpha \to \beta` carrying
+the orbits of $`\sigma` bijectively onto the orbits of $`\tau` other than a fixed point $`p` of
+$`\tau`. Its {forward_lean (ns := Equiv.Perm.SameCycle)}`SameCycle` hypothesis comes from Mathlib's
+{name}`Equiv.Perm.sameCycle_extendDomain` for adjoining a point. For splicing a point into an orbit,
+a one-step statement is propagated over all integer powers by the private lemma
+{forward}`TauCeti.sameCycle_zpow_of_forall_sameCycle_apply`, whose public form is
+{forward}`Equiv.Perm.SameCycle.map_of_forall_sameCycle_apply`.
+{forward}`TauCeti.orbitCount_add_one_of_merge` does not go through that lemma: it exhibits the
+orbits of $`\tau` as the orbits of $`\sigma` with one class removed and finishes through
+{name}`Equiv.optionSubtypeNe`.
 -/
 
 public section
@@ -112,11 +127,11 @@ open scoped Finset
 
 variable {α β : Type*}
 
-/-- The number of orbits of the cyclic group generated by a permutation `σ`, that is, the number
-of classes of `Equiv.Perm.SameCycle σ`. Every fixed point of `σ` is an orbit, so on a finite type
-this counts the cycles of `σ` *together with* its fixed points, whereas
-`Equiv.Perm.cycleType` records only the former. Being a `Nat.card`, it is `0` when there are
-infinitely many orbits. -/
+/-- The number of orbits of the cyclic group generated by a permutation {lean}`σ`, that is, the
+number of classes of {lean}`Equiv.Perm.SameCycle σ`. Every fixed point of {lean}`σ` is an orbit, so
+on a finite type this counts the cycles of {lean}`σ` _together with_ its fixed points, whereas
+{name}`Equiv.Perm.cycleType` records only the former. Being a {name}`Nat.card`, it is $`0` when
+there are infinitely many orbits. -/
 noncomputable def orbitCount (σ : Equiv.Perm α) : ℕ :=
   Nat.card (Quotient (Equiv.Perm.SameCycle.setoid σ))
 
@@ -124,7 +139,7 @@ noncomputable def orbitCount (σ : Equiv.Perm α) : ℕ :=
 theorem orbitCount_def (σ : Equiv.Perm α) :
     orbitCount σ = Nat.card (Quotient (Equiv.Perm.SameCycle.setoid σ)) := (rfl)
 
-/-- The orbit count is the number of orbits of the cyclic subgroup `⟨σ⟩`. -/
+/-- The orbit count is the number of orbits of the cyclic subgroup $`\langle\sigma\rangle`. -/
 theorem orbitCount_eq_natCard_orbitRelQuotient_zpowers (σ : Equiv.Perm α) :
     orbitCount σ = Nat.card (MulAction.orbitRel.Quotient (Subgroup.zpowers σ) α) := by
   rw [orbitCount_def]
@@ -148,7 +163,7 @@ theorem _root_.Equiv.Perm.card_image_invariantColouringEquiv_eq_orbitCount_iff
   simpa only [Set.image_univ, Set.injOn_univ, ← Nat.card_coe_set_eq, Nat.card_univ] using
     Set.ncard_image_iff (f := f) h
 
-/-- Each point of `α` is its own orbit under the identity permutation. -/
+/-- Each point of {lean}`α` is its own orbit under the identity permutation. -/
 @[simp]
 theorem orbitCount_one : orbitCount (1 : Equiv.Perm α) = Nat.card α := by
   refine (Nat.card_congr (Equiv.ofBijective (Quotient.mk (SameCycle.setoid (1 : Perm α)))
@@ -175,9 +190,9 @@ theorem orbitCount_le_one_iff [Finite α] {σ : Equiv.Perm α} :
     (Quotient.mk _ y)), fun h ↦ ⟨fun q r ↦ Quotient.inductionOn₂ q r fun x y ↦
       Quotient.sound (h x y)⟩⟩
 
-/-- If a permutation `σ` with more than one orbit generates, together with a set `S` of
-permutations, a subgroup acting transitively, then some permutation in `S` moves some point to a
-different orbit of `σ`. -/
+/-- If a permutation {lean}`σ` with more than one orbit generates, together with a set {lean}`S` of
+permutations, a subgroup acting transitively, then some permutation in {lean}`S` moves some point to
+a different orbit of {lean}`σ`. -/
 theorem exists_not_sameCycle_apply_of_isPretransitive_closure [Nonempty α] {σ : Equiv.Perm α}
     {S : Set (Equiv.Perm α)} (hconn : MulAction.IsPretransitive (Subgroup.closure (insert σ S)) α)
     (hσ : orbitCount σ ≠ 1) : ∃ g ∈ S, ∃ x, ¬ σ.SameCycle x (g x) := by
@@ -202,8 +217,8 @@ theorem _root_.Equiv.Perm.orbitCount_pos [Finite α] [Nonempty α] (σ : Equiv.P
   rw [orbitCount_def]
   exact Nat.card_pos
 
-/-- Conjugate permutations have the same number of orbits: conjugation by `g` relabels the points
-by `g`, hence relabels the orbits. -/
+/-- Conjugate permutations have the same number of orbits: conjugation by {lean}`g` relabels the
+points by {lean}`g`, hence relabels the orbits. -/
 @[simp]
 theorem orbitCount_conj (g σ : Equiv.Perm α) : orbitCount (g * σ * g⁻¹) = orbitCount σ := by
   refine (Nat.card_congr (Quotient.congr (ra := SameCycle.setoid σ)
@@ -214,7 +229,8 @@ theorem orbitCount_conj (g σ : Equiv.Perm α) : orbitCount (g * σ * g⁻¹) = 
   exact h.symm
 
 /-- The two products of a pair of permutations are conjugate by either factor, so a pair of points
-lies in one cycle of `τ * σ` exactly when their images under `σ` lie in one cycle of `σ * τ`. -/
+lies in one cycle of $`\tau \cdot \sigma` exactly when their images under {lean}`σ` lie in one cycle
+of $`\sigma \cdot \tau`. -/
 theorem _root_.Equiv.Perm.sameCycle_mul_comm_iff (σ τ : Equiv.Perm α) {x y : α} :
     (τ * σ).SameCycle x y ↔ (σ * τ).SameCycle (σ x) (σ y) := by
   rw [show σ * τ = σ * (τ * σ) * σ⁻¹ by group, sameCycle_conj]
@@ -252,8 +268,8 @@ theorem _root_.Equiv.orbitCount_permCongr (e : α ≃ β) (σ : Equiv.Perm α) :
     rw [← hz, Equiv.permCongr_apply, Equiv.symm_apply_apply] at hi
     exact hi
 
-/-- An involution of a linearly ordered type has one orbit for each point `i` with `i ≤ f i`:
-each orbit `{i, f i}` is represented by its least element. -/
+/-- An involution of a linearly ordered type has one orbit for each point $`i` with $`i \le f i`:
+each orbit $`\{i, f(i)\}` is represented by its least element. -/
 theorem _root_.Function.Involutive.orbitCount_eq_natCard_le [LinearOrder α] {f : Equiv.Perm α}
     (hf : Function.Involutive f) : orbitCount f = Nat.card {i : α // i ≤ f i} := by
   -- each orbit `{i, f i}` is sent to its least element
@@ -271,8 +287,8 @@ theorem _root_.Function.Involutive.orbitCount_eq_natCard_le [LinearOrder α] {f 
   exact Nat.card_congr ((Quotient.congrRight (r := SameCycle.setoid f) (r' := Setoid.ker r)
     hker).trans (Setoid.quotientKerEquivOfSurjective r hr))
 
-/-- Rotating the second coordinate of `α × β` by the same permutation `τ` over every point of `α`
-has one copy of each orbit of `τ` over every point of `α`. -/
+/-- Rotating the second coordinate of $`\alpha \times \beta` by the same permutation {lean}`τ` over
+every point of {lean}`α` has one copy of each orbit of {lean}`τ` over every point of {lean}`α`. -/
 theorem orbitCount_prodCongrRight_const (τ : Equiv.Perm β) :
     orbitCount (Equiv.prodCongrRight fun _ : α ↦ τ) = Nat.card α * orbitCount τ := by
   have hsc : ∀ x y : α × β, SameCycle (Equiv.prodCongrRight fun _ : α ↦ τ) x y ↔
@@ -287,13 +303,14 @@ section Finite
 variable [Fintype α] [DecidableEq α]
 
 /-- The number of permutation orbits is the number of parts in its full cycle partition. This
-identifies `orbitCount`, defined from `SameCycle`, with Mathlib's fixed-point-aware cycle data. -/
+identifies {name}`orbitCount`, defined from {name}`SameCycle`, with Mathlib's fixed-point-aware
+cycle data. -/
 theorem _root_.Equiv.Perm.orbitCount_eq_card_parts_partition (σ : Equiv.Perm α) :
     orbitCount σ = σ.partition.parts.card := by
   rw [orbitCount_def, ← Equiv.Perm.card_fullCycleType, Equiv.Perm.fullCycleType_def]
 
-/-- If a multiset of values of `w` on a finite set `s` equals `fullCycleType σ`, then `s` has
-`orbitCount σ` elements. -/
+/-- If a multiset of values of {lean}`w` on a finite set {lean}`s` equals {lean}`fullCycleType σ`,
+then {lean}`s` has {lean}`orbitCount σ` elements. -/
 theorem _root_.Equiv.Perm.card_eq_orbitCount_of_map_eq_fullCycleType {ι : Type*}
     {s : Finset ι} {w : ι → ℕ} {σ : Equiv.Perm α}
     (h : s.val.map w = Equiv.Perm.fullCycleType σ) :
@@ -314,8 +331,8 @@ theorem _root_.Equiv.Perm.sign_eq_neg_one_pow_card_sub_orbitCount (σ : Equiv.Pe
   rw [h, pow_add, pow_mul]
   simp
 
-/-- The sign of a finite permutation times `(-1) ^ |α|` is `(-1)` to the number of orbits, in any
-ring. -/
+/-- The sign of a finite permutation times $`(-1)^{|\alpha|}` is $`(-1)` to the number of orbits, in
+any ring. -/
 theorem _root_.Equiv.Perm.neg_one_pow_card_mul_sign {R : Type*} [Ring R] (σ : Equiv.Perm α) :
     (-1 : R) ^ Fintype.card α * ((Equiv.Perm.sign σ : ℤ) : R) = (-1 : R) ^ orbitCount σ := by
   have hle := σ.orbitCount_le_card.trans_eq Nat.card_eq_fintype_card
@@ -326,9 +343,9 @@ theorem _root_.Equiv.Perm.neg_one_pow_card_mul_sign {R : Type*} [Ring R] (σ : E
     Units.val_one, Int.cast_pow, Int.cast_neg, Int.cast_one, ← pow_add, hadd, pow_add, pow_mul]
   simp
 
-/-- If `σ ^ p = 1` for a prime `p`, every orbit of `σ` is a fixed point or has exactly `p` points,
-so `p` times the number of orbits is the number of points plus `p - 1` times the number of fixed
-points. -/
+/-- If $`\sigma^p = 1` for a prime {lean}`p`, every orbit of {lean}`σ` is a fixed point or has
+exactly {lean}`p` points, so {lean}`p` times the number of orbits is the number of points plus
+$`p - 1` times the number of fixed points. -/
 theorem _root_.Equiv.Perm.mul_orbitCount_of_pow_prime_eq_one {p : ℕ} [Fact p.Prime]
     {σ : Equiv.Perm α} (hσ : σ ^ p = 1) :
     p * orbitCount σ = Fintype.card α + (p - 1) * #{x | σ x = x} := by
@@ -344,8 +361,8 @@ theorem _root_.Equiv.Perm.mul_orbitCount_of_pow_prime_eq_one {p : ℕ} [Fact p.P
 
 end Finite
 
-/-- A permutation of a finite type has at least `Nat.card α / orderOf σ` orbits: every orbit has
-length dividing the order of `σ`, so at most `orderOf σ` points. -/
+/-- A permutation of a finite type has at least {lean}`Nat.card α / orderOf σ` orbits: every orbit
+has length dividing the order of {lean}`σ`, so at most {lean}`orderOf σ` points. -/
 theorem _root_.Equiv.Perm.card_le_orderOf_mul_orbitCount [Finite α] (σ : Equiv.Perm α) :
     Nat.card α ≤ orderOf σ * orbitCount σ := by
   classical
@@ -354,9 +371,9 @@ theorem _root_.Equiv.Perm.card_le_orderOf_mul_orbitCount [Finite α] (σ : Equiv
   exact σ.partition.parts_sum.symm.le.trans <| Multiset.sum_le_card_nsmul _ _ fun k hk ↦
     Nat.le_of_dvd (orderOf_pos σ) (dvd_of_mem_parts_partition hk)
 
-/-- Propagate a one-step comparison over all integer powers: if every point `x` of `β` lies in the
-same `π`-cycle as its image `g x` does after one step of `σ`, then it lies in the same `π`-cycle
-as its image after any number of steps, forwards or backwards. -/
+/-- Propagate a one-step comparison over all integer powers: if every point {lean}`x` of {lean}`β`
+lies in the same {lean}`π`-cycle as its image {lean}`g x` does after one step of {lean}`σ`, then it
+lies in the same {lean}`π`-cycle as its image after any number of steps, forwards or backwards. -/
 private theorem sameCycle_zpow_of_forall_sameCycle_apply {π : Equiv.Perm α}
     {σ : Equiv.Perm β} {g : β → α}
     (h : ∀ x, SameCycle π (g x) (g (σ x))) (i : ℤ) (x : β) :
@@ -376,26 +393,27 @@ private theorem sameCycle_zpow_of_forall_sameCycle_apply {π : Equiv.Perm α}
     rw [sub_eq_add_neg, zpow_add, hneg, Equiv.Perm.mul_apply]
     exact (hinv x).trans (ih (σ⁻¹ x))
 
-/-- If a map `g` carries every point and its image under `σ` into one cycle of `π`, then it carries
-each cycle of `σ` into a cycle of `π`. -/
+/-- If a map {lean}`g` carries every point and its image under {lean}`σ` into one cycle of
+{lean}`π`, then it carries each cycle of {lean}`σ` into a cycle of {lean}`π`. -/
 theorem _root_.Equiv.Perm.SameCycle.map_of_forall_sameCycle_apply {π : Equiv.Perm α}
     {σ : Equiv.Perm β} {g : β → α} (h : ∀ x, π.SameCycle (g x) (g (σ x))) {x y : β}
     (hxy : σ.SameCycle x y) : π.SameCycle (g x) (g y) := by
   obtain ⟨i, rfl⟩ := hxy
   exact sameCycle_zpow_of_forall_sameCycle_apply h i x
 
-/-- If `τ` moves every point within its cycle of `π`, then each cycle of `τ` lies in a cycle of
-`π`. -/
+/-- If {lean}`τ` moves every point within its cycle of {lean}`π`, then each cycle of {lean}`τ` lies
+in a cycle of {lean}`π`. -/
 theorem _root_.Equiv.Perm.SameCycle.of_forall_sameCycle_apply {π τ : Equiv.Perm α}
     (h : ∀ x, π.SameCycle x (τ x)) {x y : α} (hxy : τ.SameCycle x y) : π.SameCycle x y :=
   hxy.map_of_forall_sameCycle_apply (g := id) h
 
-/-- **Inserting points into cycles keeps one cycle per fibre.** Suppose `σ` is one cycle on every
-fibre of `f : β → ι`, and `π` preserves a map `g : α → ι` which restricts to `f` along `e`. If `e`
-carries each step of `σ` into a cycle of `π` and every point of `α` lies on the cycle of some
-`e x`, then `π` is one cycle on every fibre of `g`. This is the situation of a permutation `π`
-whose cycles are those of `σ` with new points inserted between consecutive points, read through
-the inclusion `e` of the old points. -/
+/-- *Inserting points into cycles keeps one cycle per fibre.* Suppose {lean}`σ` is one cycle on
+every fibre of $`f : \beta \to \iota`, and {lean}`π` preserves a map $`g : \alpha \to \iota` which
+restricts to {lean}`f` along {lean}`e`. If {lean}`e` carries each step of {lean}`σ` into a cycle of
+{lean}`π` and every point of {lean}`α` lies on the cycle of some $`e(x)`, then {lean}`π` is one
+cycle on every fibre of {lean}`g`. This is the situation of a permutation {lean}`π` whose cycles are
+those of {lean}`σ` with new points inserted between consecutive points, read through the inclusion
+{lean}`e` of the old points. -/
 theorem _root_.Equiv.Perm.isCycleOn_fiber_of_forall_sameCycle_apply {ι : Type*}
     {σ : Equiv.Perm β} {π : Equiv.Perm α} {e : β → α} {f : β → ι} {g : α → ι}
     (hσ : ∀ i, σ.IsCycleOn {x | f x = i}) (hg : ∀ y, g (π y) = g y)
@@ -410,8 +428,9 @@ theorem _root_.Equiv.Perm.isCycleOn_fiber_of_forall_sameCycle_apply {ι : Type*}
   exact hx.symm.trans
     ((SameCycle.map_of_forall_sameCycle_apply hstep ((hσ i).2 hxi hxi')).trans hx')
 
-/-- If every permutation in a subgroup `H` moves every point within its cycle of `π`, then `H` has
-at least as many orbits as `π`: each orbit of `H` lies in a cycle of `π`. -/
+/-- If every permutation in a subgroup {lean}`H` moves every point within its cycle of {lean}`π`,
+then {lean}`H` has at least as many orbits as {lean}`π`: each orbit of {lean}`H` lies in a cycle of
+{lean}`π`. -/
 theorem orbitCount_le_card_orbitRelQuotient [Finite α] {π : Equiv.Perm α}
     {H : Subgroup (Equiv.Perm α)} (hH : ∀ g ∈ H, ∀ x, π.SameCycle x (g x)) :
     orbitCount π ≤ Nat.card (MulAction.orbitRel.Quotient H α) := by
@@ -428,9 +447,10 @@ theorem orbitCount_le_card_orbitRelQuotient [Finite α] {π : Equiv.Perm α}
   rw [orbitCount_def]
   exact Nat.card_le_card_of_surjective f hf
 
-/-- The counting step shared by the two results below. A map `F : α → β` whose fibrewise behaviour
-identifies the `σ`-orbits with the `τ`-orbits, and whose image is exactly the complement of a
-fixed point `p` of `τ`, exhibits `τ` as having one orbit more than `σ`. -/
+/-- The counting step shared by the two results below. A map $`F : \alpha \to \beta` whose fibrewise
+behaviour identifies the {lean}`σ`-orbits with the {lean}`τ`-orbits, and whose image is exactly the
+complement of a fixed point {lean}`p` of {lean}`τ`, exhibits {lean}`τ` as having one orbit more than
+{lean}`σ`. -/
 private theorem orbitCount_add_one_eq_aux {σ : Equiv.Perm α} {τ : Equiv.Perm β}
     [Finite (Quotient (SameCycle.setoid τ))]
     {F : α → β} {p : β} (hiff : ∀ x y, SameCycle σ x y ↔ SameCycle τ (F x) (F y))
@@ -462,9 +482,10 @@ private theorem orbitCount_add_one_eq_aux {σ : Equiv.Perm α} {τ : Equiv.Perm 
     ← Finite.card_option (α := { c : Quotient (SameCycle.setoid τ) // c ≠ Quotient.mk _ p })]
   exact Nat.card_congr (Equiv.optionSubtypeNe (Quotient.mk (SameCycle.setoid τ) p))
 
-/-- **Adjoining a fixed point adds one orbit.** If an injection `f : α → β` intertwines
-`σ : Equiv.Perm α` with `τ : Equiv.Perm β` and its image is the complement of a single point `p`,
-then `p` is a fixed point of `τ` and is the only orbit of `τ` that is not an orbit of `σ`. -/
+/-- *Adjoining a fixed point adds one orbit.* If an injection $`f : \alpha \to \beta` intertwines
+{lean}`σ : Equiv.Perm α` with {lean}`τ : Equiv.Perm β` and its image is the complement of a single
+point {lean}`p`, then {lean}`p` is a fixed point of {lean}`τ` and is the only orbit of {lean}`τ`
+that is not an orbit of {lean}`σ`. -/
 theorem orbitCount_add_one_eq_of_semiconj {f : α → β} {p : β} {σ : Equiv.Perm α}
     {τ : Equiv.Perm β} [Finite (Quotient (SameCycle.setoid τ))]
     (hf : Function.Injective f) (hfp : ∀ x, f x ≠ p)
@@ -497,9 +518,9 @@ theorem orbitCount_add_one_eq_of_semiconj {f : α → β} {p : β} {σ : Equiv.P
   rw [hτ]
   exact (Equiv.Perm.sameCycle_extendDomain (g := σ) (f := e)).symm
 
-/-- **Splicing a fixed point into another orbit removes one orbit.** If `τ` fixes `p` and `a ≠ p`,
-then in `τ * Equiv.swap a p` the point `p` has joined the orbit of `a`, and no other orbit has
-changed. -/
+/-- *Splicing a fixed point into another orbit removes one orbit.* If {lean}`τ` fixes {lean}`p` and
+$`a \ne p`, then in {lean}`τ * Equiv.swap a p` the point {lean}`p` has joined the orbit of
+{lean}`a`, and no other orbit has changed. -/
 theorem orbitCount_mul_swap_add_one [DecidableEq β] {τ : Equiv.Perm β}
     [Finite (Quotient (SameCycle.setoid τ))] {p a : β}
     (hp : τ p = p) (hne : a ≠ p) :
@@ -558,11 +579,12 @@ theorem orbitCount_mul_swap_add_one [DecidableEq β] {τ : Equiv.Perm β}
       rw [id, hi]
     exact ((hFsame x).trans hxy).trans (hFsame y).symm
 
-/-- A list of transpositions `[(a₁, p₁), …, (aₙ, pₙ)]` is a *swap forest* if each factor
-`Equiv.swap aᵢ pᵢ` moves a point `pᵢ ≠ aᵢ` that the product of the later factors still fixes. The
-head of the list is the rightmost factor of the product
-`(factors.reverse.map (Function.uncurry Equiv.swap)).prod`, so each factor splices a fixed point
-into another orbit, as in `TauCeti.orbitCount_mul_swap_add_one`. -/
+/-- A list of transpositions $`[(a_1, p_1), \ldots, (a_n, p_n)]` is a _swap forest_ if each factor
+$`\operatorname{swap}(a_i, p_i)` moves a point $`p_i \ne a_i` that the product of the later factors
+still fixes. The head of the list is the rightmost factor of the product
+{lean}`fun factors : List (β × β) => (factors.reverse.map (Function.uncurry Equiv.swap)).prod`, so
+each factor splices a fixed point into another orbit, as in
+{name}`TauCeti.orbitCount_mul_swap_add_one`. -/
 def _root_.List.IsSwapForest [DecidableEq β] : List (β × β) → Prop
   | [] => True
   | (a, p) :: factors =>
@@ -574,8 +596,8 @@ def _root_.List.IsSwapForest [DecidableEq β] : List (β × β) → Prop
     ([] : List (β × β)).IsSwapForest :=
   trivial
 
-/-- Unfolding `List.IsSwapForest` at a cons: the tail is a swap forest and the new factor
-moves a point `p ≠ a` fixed by the product of the tail. -/
+/-- Unfolding {name}`List.IsSwapForest` at a cons: the tail is a swap forest and the new factor
+moves a point $`p \ne a` fixed by the product of the tail. -/
 @[simp] theorem _root_.List.isSwapForest_cons [DecidableEq β] (a p : β)
     (factors : List (β × β)) :
     ((a, p) :: factors).IsSwapForest ↔
@@ -607,7 +629,7 @@ theorem _root_.List.IsSwapForest.map {γ : Type*} [DecidableEq β] [DecidableEq 
         Function.uncurry_def] using
         (hprod factors.reverse p).trans (congrArg e hforest.2.1)
 
-/-- **A swap forest splices fixed points into a permutation.** If the permutation fixes the
+/-- *A swap forest splices fixed points into a permutation.* If the permutation fixes the
 second endpoint of every factor, multiplying by the forest removes one orbit per factor. -/
 theorem _root_.List.IsSwapForest.orbitCount_mul_add_length [DecidableEq β] [Finite β]
     {factors : List (β × β)} (hforest : factors.IsSwapForest) (τ : Equiv.Perm β)
@@ -627,15 +649,15 @@ theorem _root_.List.IsSwapForest.orbitCount_mul_add_length [DecidableEq β] [Fin
         List.prod_singleton, Function.uncurry_apply_pair, List.length_cons, mul_assoc] at hstep ⊢
       omega
 
-/-- **A swap forest removes one orbit per factor.** The product of a swap forest of `n`
-transpositions on a finite type has `n` orbits fewer than the identity. -/
+/-- *A swap forest removes one orbit per factor.* The product of a swap forest of $`n`
+transpositions on a finite type has $`n` orbits fewer than the identity. -/
 theorem _root_.List.IsSwapForest.orbitCount_add_length [DecidableEq β] [Finite β]
     {factors : List (β × β)} (hforest : factors.IsSwapForest) :
     orbitCount (factors.reverse.map (Function.uncurry Equiv.swap)).prod + factors.length =
       Nat.card β := by
   simpa [orbitCount_one] using hforest.orbitCount_mul_add_length 1 (by simp)
 
-/-- **A swap forest splices fixed points on the left.** If a permutation fixes the second
+/-- *A swap forest splices fixed points on the left.* If a permutation fixes the second
 endpoint of every factor, multiplying by the factors in their listed order removes one orbit
 per factor. -/
 theorem _root_.List.IsSwapForest.orbitCount_prod_mul_add_length [DecidableEq β] [Finite β]
@@ -655,11 +677,11 @@ theorem _root_.List.IsSwapForest.orbitCount_prod_mul_add_length [DecidableEq β]
   rw [hprod, ← mul_inv_rev, Equiv.Perm.orbitCount_inv, Equiv.Perm.orbitCount_inv] at hcount
   exact hcount
 
-/-- **Merging two orbits removes one orbit.** If every orbit of `σ` is contained in an orbit of
-`τ`, if two points `a` and `b` lying in different orbits of `σ` lie in one orbit of `τ`, and if no
-orbit of `τ` merges more than those two, then `τ` has exactly one orbit fewer than `σ`. The last
-hypothesis is the honest content: without it nothing stops `τ` from gluing the orbits of `σ`
-wholesale. -/
+/-- *Merging two orbits removes one orbit.* If every orbit of {lean}`σ` is contained in an orbit of
+{lean}`τ`, if two points {lean}`a` and {lean}`b` lying in different orbits of {lean}`σ` lie in one
+orbit of {lean}`τ`, and if no orbit of {lean}`τ` merges more than those two, then {lean}`τ` has
+exactly one orbit fewer than {lean}`σ`. The last hypothesis is the honest content: without it
+nothing stops {lean}`τ` from gluing the orbits of {lean}`σ` wholesale. -/
 theorem orbitCount_add_one_of_merge {σ τ : Equiv.Perm α}
     [Finite (Quotient (SameCycle.setoid σ))] {a b : α}
     (hle : ∀ {u v : α}, SameCycle σ u v → SameCycle τ u v)

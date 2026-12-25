@@ -8,102 +8,107 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.RootDatumAutomorphism
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Unimodular
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.GeckLattice.TwistedFrobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ordinary Steinberg map of a Lie-type index on the Geck carrier
 
-Thirteen of the seventeen Lie-type constructors take an *ordinary* Steinberg endomorphism, the
-field Frobenius composed with a graph automorphism of the pinned ambient group; the remaining four
-take an odd power of a half-Frobenius instead. `TauCeti.GraphTwistedIndex` is exactly the subtype
-of the first thirteen, and `TauCeti.GraphTwistedIndex.diagramPerm` already attaches to each of them
-the permutation `σ` of the Bourbaki-numbered simple roots that its graph automorphism realizes.
-This file realizes that permutation on the carrier: it produces the graph automorphism
-`TauCeti.GraphTwistedIndex.geckGraphAut` of the Geck point group of the index and composes it with
-the `q`-power Frobenius, giving `TauCeti.GraphTwistedIndex.geckSteinberg`.
+Thirteen of the seventeen Lie-type constructors take an _ordinary_ Steinberg endomorphism, the field
+Frobenius composed with a graph automorphism of the pinned ambient group; the remaining four take an
+odd power of a half-Frobenius instead. {name}`TauCeti.GraphTwistedIndex` is exactly the subtype of
+the first thirteen, and {name}`TauCeti.GraphTwistedIndex.diagramPerm` already attaches to each of
+them the permutation $`\sigma` of the Bourbaki-numbered simple roots that its graph automorphism
+realizes. This file realizes that permutation on the carrier: it produces the graph automorphism
+{forward}`TauCeti.GraphTwistedIndex.geckGraphAut` of the Geck point group of the index and composes
+it with the $`q`-power Frobenius, giving {forward}`TauCeti.GraphTwistedIndex.geckSteinberg`.
 
 Both halves already exist and are joined rather than rebuilt. On the diagram side,
-`TauCeti.GraphTwistedIndex.diagramPerm_mem_diagramSymmetry` reads `σ` as a symmetry of the
-Bourbaki-numbered Cartan matrix; on the carrier side, that is exactly what
-`TauCeti.DynkinType.geckGraphAutPoints` and `TauCeti.DynkinType.geckTwistedFrobenius` consume. The
-work here is the assignment of one to the other, and the resulting equations on the numbered root
-subgroups of `TauCeti.ValidLieTypeIndex.geckRootSubgroup`:
+{name}`TauCeti.GraphTwistedIndex.diagramPerm_mem_diagramSymmetry` reads $`\sigma` as a symmetry of
+the Bourbaki-numbered Cartan matrix; on the carrier side, that is exactly what
+{name}`TauCeti.DynkinType.geckGraphAutPoints` and {name}`TauCeti.DynkinType.geckTwistedFrobenius`
+consume. The work here is the assignment of one to the other, and the resulting equations on the
+numbered root subgroups of {name}`TauCeti.ValidLieTypeIndex.geckRootSubgroup`:
 
-```text
+```
 γ (x_i(u)) = x_{σ i}(u),        F (x_i(u)) = x_{σ i}(u ^ q),
 ```
 
 together with the two relations of the graph factor of a graph-twisted Steinberg map, namely that
-`γ` commutes with the Frobenius and that the twist order recorded by the index annihilates it,
-`γ ^ 2 = 1` on `²Aₙ`, `²Dₙ` and `²E₆` and `γ ^ 3 = 1` on `³D₄`.
+$`\gamma` commutes with the Frobenius and that the twist order recorded by the index annihilates it,
+$`\gamma^2 = 1` on $`{}^2A_n`, $`{}^2D_n` and $`{}^2E_6` and $`\gamma^3 = 1` on $`{}^3D_4`.
 
-The nine untwisted families are indices of this subtype too, with `σ = 1`, so the construction is
-total on the thirteen ordinary constructors and degenerates to the plain Frobenius exactly where
+The nine untwisted families are indices of this subtype too, with $`\sigma = 1`, so the construction
+is total on the thirteen ordinary constructors and degenerates to the plain Frobenius exactly where
 the printed family name carries no superscript. On the three untwisted families whose diagram is
 unimodular that degeneration is
-`TauCeti.UnimodularExceptionalIndex.steinberg_eq_geckSteinberg`, which identifies the map built
-here with the Steinberg map those three branches already carry, so the uniform map extends the
+{forward}`TauCeti.UnimodularExceptionalIndex.steinberg_eq_geckSteinberg`, which identifies the map
+built here with the Steinberg map those three branches already carry, so the uniform map extends the
 special case rather than competing with it.
 
-The `geck` prefix is the same disclaimer it carries in
-`TauCeti/GroupTheory/SpecificGroups/CFSG/GeckCarrier.lean`. Geck's module is the adjoint module, so
-outside the `E₈`, `F₄` and `G₂` diagrams the characters occurring in the carrier generate the root
-lattice and not the whole character lattice of the pinned torus, and the carrier is therefore not
-yet the pinned simply connected group. No declaration below asserts that it is,
-nor that any group here is finite, perfect or simple, and no fixed-point subgroup is formed on a
-branch whose carrier has not been identified.
+The {lit}`geck` prefix is the same disclaimer it carries in
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.GeckCarrier`. Geck's module is the adjoint module,
+so outside the $`E_8`, $`F_4` and $`G_2` diagrams the characters occurring in the carrier generate
+the root lattice and not the whole character lattice of the pinned torus, and the carrier is
+therefore not yet the pinned simply connected group. No declaration below asserts that it is, nor
+that any group here is finite, perfect or simple, and no fixed-point subgroup is formed on a branch
+whose carrier has not been identified.
 
 ## Main definitions
 
-* `TauCeti.GraphTwistedIndex.geckGraphAut`: the graph automorphism of the Geck point group of an
-  ordinary Lie-type index, realizing its pinned diagram permutation.
-* `TauCeti.GraphTwistedIndex.geckSteinberg`: the ordinary Steinberg map `γ ∘ Frob_q` of that index
-  on the same carrier.
-* `TauCeti.UnimodularExceptionalIndex.toGraphTwistedIndex`: the three untwisted unimodular
-  families `E₈(q)`, `F₄(q)` and `G₂(q)` as ordinary indices.
+* {forward}`TauCeti.GraphTwistedIndex.geckGraphAut`: the graph automorphism of the Geck point group
+  of an ordinary Lie-type index, realizing its pinned diagram permutation.
+* {forward}`TauCeti.GraphTwistedIndex.geckSteinberg`: the ordinary Steinberg map
+  $`\gamma \circ \operatorname{Frob}_q` of that index on the same carrier.
+* {forward}`TauCeti.UnimodularExceptionalIndex.toGraphTwistedIndex`: the three untwisted unimodular
+  families $`E_8(q)`, $`F_4(q)` and $`G_2(q)` as ordinary indices.
 
 ## Main results
 
-* `TauCeti.GraphTwistedIndex.geckGraphAut_geckRootSubgroup`: the graph automorphism renumbers the
-  root subgroups by the diagram permutation and leaves their parameters alone.
-* `TauCeti.GraphTwistedIndex.geckGraphAut_geckWeightTorus`: it relabels the coordinates of a
-  weight-torus point by the inverse of that permutation.
-* `TauCeti.GraphTwistedIndex.geckGraphAut_pow_twistOrder`: the twist order of the index annihilates
-  the graph automorphism.
-* `TauCeti.GraphTwistedIndex.geckGraphAut_comp_geckFrobenius`: the graph automorphism commutes with
-  the Frobenius, so `TauCeti.GraphTwistedIndex.geckSteinberg_eq_geckGraphAut_comp` and
-  `TauCeti.GraphTwistedIndex.geckSteinberg_eq_geckFrobenius_comp` are the same map.
-* `TauCeti.GraphTwistedIndex.geckSteinberg_geckRootSubgroup`: the Steinberg map raises the
-  parameter of every numbered root subgroup to the `q`-th power and renumbers it by the diagram
+* {forward}`TauCeti.GraphTwistedIndex.geckGraphAut_geckRootSubgroup`: the graph automorphism
+  renumbers the root subgroups by the diagram permutation and leaves their parameters alone.
+* {forward}`TauCeti.GraphTwistedIndex.geckGraphAut_geckWeightTorus`: it relabels the coordinates of
+  a weight-torus point by the inverse of that permutation.
+* {forward}`TauCeti.GraphTwistedIndex.geckGraphAut_pow_twistOrder`: the twist order of the index
+  annihilates the graph automorphism.
+* {forward}`TauCeti.GraphTwistedIndex.geckGraphAut_comp_geckFrobenius`: the graph automorphism
+  commutes with the Frobenius, so
+  {forward}`TauCeti.GraphTwistedIndex.geckSteinberg_eq_geckGraphAut_comp` and
+  {forward}`TauCeti.GraphTwistedIndex.geckSteinberg_eq_geckFrobenius_comp` are the same map.
+* {forward}`TauCeti.GraphTwistedIndex.geckSteinberg_geckRootSubgroup`: the Steinberg map raises the
+  parameter of every numbered root subgroup to the $`q`-th power and renumbers it by the diagram
   permutation.
-* `TauCeti.GraphTwistedIndex.geckSteinberg_geckWeightTorus`: it raises every coordinate of a
-  weight-torus point to the `q`-th power and relabels them by the inverse of that permutation.
-* `TauCeti.GraphTwistedIndex.geckWeightTorus_mem_fixedSubgroup_geckSteinberg`: a weight-torus point
-  satisfying the resulting twisted equations `s_{σ⁻¹ k} ^ q = s_k` is fixed by the Steinberg map.
-* `TauCeti.GraphTwistedIndex.geckSteinberg_eq_geckFrobenius_of_diagramPerm_eq_one`: on an untwisted
-  family it is the Frobenius.
-* `TauCeti.UnimodularExceptionalIndex.steinberg_eq_geckSteinberg`: it agrees with the Steinberg map
-  already attached to `E₈(q)`, `F₄(q)` and `G₂(q)`.
+* {forward}`TauCeti.GraphTwistedIndex.geckSteinberg_geckWeightTorus`: it raises every coordinate of
+  a weight-torus point to the $`q`-th power and relabels them by the inverse of that permutation.
+* {forward}`TauCeti.GraphTwistedIndex.geckWeightTorus_mem_fixedSubgroup_geckSteinberg`: a
+  weight-torus point satisfying the resulting twisted equations $`s_{\sigma^{-1} k}^q = s_k` is
+  fixed by the Steinberg map.
+* {forward}`TauCeti.GraphTwistedIndex.geckSteinberg_eq_geckFrobenius_of_diagramPerm_eq_one`: on an
+  untwisted family it is the Frobenius.
+* {forward}`TauCeti.UnimodularExceptionalIndex.steinberg_eq_geckSteinberg`: it agrees with the
+  Steinberg map already attached to $`E_8(q)`, $`F_4(q)` and $`G_2(q)`.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §§1.15 and
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §§1.15 and
   1.17, for the graph-twisted Steinberg endomorphisms and their conventions.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs Amer. Math. Soc. **80** (1968),
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs Amer. Math. Soc. *80* (1968),
   §11.
-* M. Geck, *On the construction of semisimple Lie algebras and Chevalley groups*,
-  Proc. Amer. Math. Soc. **145** (2017), 3233--3247, for the matrix realization of the carrier.
+* M. Geck, _On the construction of semisimple Lie algebras and Chevalley groups_,
+  Proc. Amer. Math. Soc. *145* (2017), 3233--3247, for the matrix realization of the carrier.
 
 ## Related files
 
-The simple-root-subgroup equations and the order relations are proved here for all thirteen
-ordinary indices at once, against the diagram permutations that
-`TauCeti/GroupTheory/SpecificGroups/CFSG/GraphTwisted.lean` pins. The carrier is the Geck one,
+The simple-root-subgroup equations and the order relations are proved here for all thirteen ordinary
+indices at once, against the diagram permutations that
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.GraphTwisted` pins. The carrier is the Geck one,
 whose identification with the pinned simply connected Chevalley--Demazure group of
-`TauCeti.DynkinType.simplyConnectedRootDatum` is not proved here. This file stands to
-`TauCeti/GroupTheory/SpecificGroups/CFSG/Datum/Steinberg.lean` as
-`TauCeti/GroupTheory/SpecificGroups/CFSG/GeckCarrier.lean` stands to
-`TauCeti/GroupTheory/SpecificGroups/CFSG/Datum/Frobenius.lean`: the same map one layer up, on
-points instead of on the root datum.
+{name}`TauCeti.DynkinType.simplyConnectedRootDatum` is not proved here. This file stands to
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Steinberg` as
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.GeckCarrier` stands to
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.Datum.Frobenius`: the same map one layer
+up, on points instead of on the root datum.
 -/
 
 public section
@@ -118,7 +123,7 @@ variable (d : GraphTwistedIndex)
 
 /-! ## The graph automorphism of the Geck point group -/
 
-/-- **The graph automorphism of the Geck point group of an ordinary Lie-type index**: the
+/-- *The graph automorphism of the Geck point group of an ordinary Lie-type index*: the
 automorphism of the carrier realizing the index's pinned diagram permutation, namely conjugation by
 the matrix of the induced permutation of the Geck coordinates. It is the identity on the nine
 untwisted families, where that permutation is the identity.
@@ -151,10 +156,11 @@ theorem coe_geckGraphAut (g : ValidLieTypeIndex.GeckGroup d.val) :
   exact d.val.dynkinType.coe_geckGraphAutPoints d.val.dynkinType_valid
     d.diagramPerm_mem_diagramSymmetry d.val.Closure g
 
-/-- **The graph automorphism renumbers the root subgroups by the diagram permutation and leaves
-their parameters alone.** On a simple root subgroup this is the equation `γ (x_α(t)) = x_{γ α}(t)`
-of the graph factor of a graph-twisted Steinberg map, proved here on the Geck carrier. The
-same node permutation acts on the raising and on the lowering generators. -/
+/-- *The graph automorphism renumbers the root subgroups by the diagram permutation and leaves their
+parameters alone.* On a simple root subgroup this is the equation
+$`\gamma (x_{\alpha}(t)) = x_{\gamma \alpha}(t)` of the graph factor of a graph-twisted Steinberg
+map, proved here on the Geck carrier. The same node permutation acts on the raising and on the
+lowering generators. -/
 @[simp]
 theorem geckGraphAut_geckRootSubgroup (i : Fin d.val.rank ⊕ Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -171,9 +177,9 @@ theorem geckGraphAut_geckRootSubgroup (i : Fin d.val.rank ⊕ Fin d.val.rank)
     ValidLieTypeIndex.coe_geckRootSubgroup]
   exact h
 
-/-- **The graph automorphism relabels the coordinates of a weight-torus point** by the inverse of
+/-- *The graph automorphism relabels the coordinates of a weight-torus point* by the inverse of
 the diagram permutation, leaving the torus itself invariant. This is the torus half of the pinning
-equation that `TauCeti.GraphTwistedIndex.geckGraphAut_geckRootSubgroup` states on root
+equation that {name}`TauCeti.GraphTwistedIndex.geckGraphAut_geckRootSubgroup` states on root
 subgroups. -/
 @[simp]
 theorem geckGraphAut_geckWeightTorus (s : Fin d.val.rank → d.val.Closureˣ) :
@@ -183,16 +189,17 @@ theorem geckGraphAut_geckWeightTorus (s : Fin d.val.rank → d.val.Closureˣ) :
   exact d.val.dynkinType.geckGraphAutPoints_geckWeightTorusPoints d.val.dynkinType_valid
     d.diagramPerm_mem_diagramSymmetry d.val.Closure s
 
-/-- **The twist order recorded by an index annihilates its graph automorphism.** This is `γ ^ 2 = 1`
-for `²Aₙ`, `²Dₙ` and `²E₆`, `γ ^ 3 = 1` for `³D₄`, and the trivial relation on an untwisted family,
-which is the order relation of the graph factor of a graph-twisted Steinberg map. -/
+/-- *The twist order recorded by an index annihilates its graph automorphism.* This is
+$`\gamma^2 = 1` for $`{}^2A_n`, $`{}^2D_n` and $`{}^2E_6`, $`\gamma^3 = 1` for $`{}^3D_4`, and the
+trivial relation on an untwisted family, which is the order relation of the graph factor of a
+graph-twisted Steinberg map. -/
 @[simp]
 theorem geckGraphAut_pow_twistOrder : d.geckGraphAut ^ d.twistOrder = 1 := by
   rw [geckGraphAut_def]
   exact DynkinType.geckGraphAutPoints_pow_eq_one d.val.dynkinType_valid
     d.diagramPerm_mem_diagramSymmetry d.val.Closure d.diagramPerm_pow_twistOrder
 
-/-- **An index whose diagram permutation is trivial has trivial graph automorphism**, which is the
+/-- *An index whose diagram permutation is trivial has trivial graph automorphism*, which is the
 case of the nine untwisted families. -/
 theorem geckGraphAut_eq_one_of_diagramPerm_eq_one (h : d.diagramPerm = 1) :
     d.geckGraphAut = 1 := by
@@ -209,8 +216,8 @@ theorem geckGraphAut_eq_one_of_diagramPerm_eq_one (h : d.diagramPerm = 1) :
 
 /-! ## The ordinary Steinberg map -/
 
-/-- **The ordinary Steinberg map of a Lie-type index on its Geck point group**: the pinned graph
-automorphism after the `q`-power Frobenius, for `q` the field order recorded by the index. It is
+/-- *The ordinary Steinberg map of a Lie-type index on its Geck point group*: the pinned graph
+automorphism after the $`q`-power Frobenius, for $`q` the field order recorded by the index. It is
 defined on the thirteen constructors whose Steinberg map is not an odd power of a half-Frobenius,
 and the four that are excluded are not indices of this subtype, so no value is invented for
 them. -/
@@ -234,7 +241,7 @@ theorem geckSteinberg_apply (g : ValidLieTypeIndex.GeckGroup d.val) :
   exact d.val.dynkinType.geckTwistedFrobenius_apply d.val.dynkinType_valid
     d.diagramPerm_mem_diagramSymmetry d.val.characteristic d.val.fieldExponent d.val.Closure g
 
-/-- **The graph automorphism commutes with the Frobenius.** This is the second relation of the graph
+/-- *The graph automorphism commutes with the Frobenius.* This is the second relation of the graph
 factor of a graph-twisted Steinberg map, read on the Geck point group. -/
 theorem geckGraphAut_comp_geckFrobenius :
     d.geckGraphAut.toMonoidHom.comp d.val.geckFrobenius =
@@ -243,22 +250,22 @@ theorem geckGraphAut_comp_geckFrobenius :
   exact d.val.dynkinType.geckGraphAutPoints_comp_geckFrobenius d.val.dynkinType_valid
     d.diagramPerm_mem_diagramSymmetry d.val.characteristic d.val.fieldExponent d.val.Closure
 
-/-- **The defining factorization of the Steinberg map**, the graph automorphism after the
+/-- *The defining factorization of the Steinberg map*, the graph automorphism after the
 Frobenius. -/
 theorem geckSteinberg_eq_geckGraphAut_comp :
     d.geckSteinberg = d.geckGraphAut.toMonoidHom.comp d.val.geckFrobenius :=
   MonoidHom.ext fun g => d.geckSteinberg_apply g
 
-/-- **The Steinberg map is the same composite in the other order**, since its two factors
+/-- *The Steinberg map is the same composite in the other order*, since its two factors
 commute. -/
 theorem geckSteinberg_eq_geckFrobenius_comp :
     d.geckSteinberg = d.val.geckFrobenius.comp d.geckGraphAut.toMonoidHom := by
   rw [geckSteinberg_eq_geckGraphAut_comp, geckGraphAut_comp_geckFrobenius]
 
-/-- **The Steinberg map raises the parameter of every numbered root subgroup to the `q`-th power
-and renumbers it by the diagram permutation.** On a simple root subgroup this is the equation
-`F (x_{α_i}(t)) = x_{α_{σ i}}(t ^ q)` of an ordinary Steinberg map, proved here on the Geck
-carrier for all thirteen ordinary families at once. -/
+/-- *The Steinberg map raises the parameter of every numbered root subgroup to the $`q`-th power and
+renumbers it by the diagram permutation.* On a simple root subgroup this is the equation
+$`F(x_{\alpha_i}(t)) = x_{\alpha_{\sigma(i)}}(t^q)` of an ordinary Steinberg map, proved here on the
+Geck carrier for all thirteen ordinary families at once. -/
 @[simp]
 theorem geckSteinberg_geckRootSubgroup (i : Fin d.val.rank ⊕ Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :
@@ -268,10 +275,10 @@ theorem geckSteinberg_geckRootSubgroup (i : Fin d.val.rank ⊕ Fin d.val.rank)
   rw [geckSteinberg_apply, ValidLieTypeIndex.geckFrobenius_geckRootSubgroup,
     geckGraphAut_geckRootSubgroup]
 
-/-- **The Steinberg map raises every coordinate of a weight-torus point to the `q`-th power and
-relabels them by the inverse of the diagram permutation.** This is the equation the map satisfies
+/-- *The Steinberg map raises every coordinate of a weight-torus point to the $`q`-th power and
+relabels them by the inverse of the diagram permutation.* This is the equation the map satisfies
 on the second half of the pinned data, beside
-`TauCeti.GraphTwistedIndex.geckSteinberg_geckRootSubgroup` on the root subgroups. -/
+{name}`TauCeti.GraphTwistedIndex.geckSteinberg_geckRootSubgroup` on the root subgroups. -/
 @[simp]
 theorem geckSteinberg_geckWeightTorus (s : Fin d.val.rank → d.val.Closureˣ) :
     d.geckSteinberg (d.val.geckWeightTorus s) =
@@ -280,17 +287,17 @@ theorem geckSteinberg_geckWeightTorus (s : Fin d.val.rank → d.val.Closureˣ) :
     geckGraphAut_geckWeightTorus]
   exact congrArg _ (funext fun k => Pi.pow_apply s d.val.fieldOrder _)
 
-/-- **A weight-torus point satisfying the twisted equations of an index is fixed by its Steinberg
-map.** On an untwisted family, where the diagram permutation is the identity, the condition says
-that every coordinate lies in the field of definition `𝔽_q`; on a graph-twisted family it couples
-instead the coordinates that the permutation exchanges. -/
+/-- *A weight-torus point satisfying the twisted equations of an index is fixed by its Steinberg
+map.* On an untwisted family, where the diagram permutation is the identity, the condition says that
+every coordinate lies in the field of definition $`\mathbb{F}_q`; on a graph-twisted family it
+couples instead the coordinates that the permutation exchanges. -/
 theorem geckWeightTorus_mem_fixedSubgroup_geckSteinberg (s : Fin d.val.rank → d.val.Closureˣ)
     (hs : ∀ k, s (d.diagramPerm⁻¹ k) ^ d.val.fieldOrder = s k) :
     d.val.geckWeightTorus s ∈ fixedSubgroup d.geckSteinberg := by
   rw [mem_fixedSubgroup, geckSteinberg_geckWeightTorus]
   exact congrArg _ (funext hs)
 
-/-- **On a family whose diagram permutation is trivial the Steinberg map is the plain Frobenius.**
+/-- *On a family whose diagram permutation is trivial the Steinberg map is the plain Frobenius.*
 Those are the nine untwisted constructors, where the printed family name carries no superscript. -/
 theorem geckSteinberg_eq_geckFrobenius_of_diagramPerm_eq_one (h : d.diagramPerm = 1) :
     d.geckSteinberg = d.val.geckFrobenius := by
@@ -308,12 +315,12 @@ namespace UnimodularExceptionalIndex
 variable (d : UnimodularExceptionalIndex)
 
 /-- An index with unimodular diagram whose Steinberg map is not a half-Frobenius power, regarded as
-an ordinary index. These are the three untwisted families `E₈(q)`, `F₄(q)` and `G₂(q)`, none of
-which carries a diagram symmetry. -/
+an ordinary index. These are the three untwisted families $`E_8(q)`, $`F_4(q)` and $`G_2(q)`, none
+of which carries a diagram symmetry. -/
 abbrev toGraphTwistedIndex : GraphTwistedIndex := ⟨d.val.val, d.property⟩
 
 /-- The diagram permutation of an untwisted unimodular exceptional index is the identity: the
-`E₈`, `F₄` and `G₂` diagrams have no nontrivial symmetry, and none of the three families is
+$`E_8`, $`F_4` and $`G_2` diagrams have no nontrivial symmetry, and none of the three families is
 twisted. -/
 theorem diagramPerm_toGraphTwistedIndex : d.toGraphTwistedIndex.diagramPerm = 1 := by
   obtain ⟨⟨⟨e, hv⟩, hu⟩, hf⟩ := d
@@ -323,10 +330,10 @@ theorem diagramPerm_toGraphTwistedIndex : d.toGraphTwistedIndex.diagramPerm = 1 
   · exact GraphTwistedIndex.diagramPerm_F4 hv
   · exact GraphTwistedIndex.diagramPerm_G2 hv
 
-/-- **The Steinberg map already attached to `E₈(q)`, `F₄(q)` and `G₂(q)` is the ordinary Steinberg
-map of the same index.** The uniform construction of this file therefore extends the untwisted
-special case of `TauCeti/GroupTheory/SpecificGroups/CFSG/Unimodular.lean` rather than competing
-with it. -/
+/-- *The Steinberg map already attached to $`E_8(q)`, $`F_4(q)` and $`G_2(q)` is the ordinary
+Steinberg map of the same index.* The uniform construction of this file therefore extends the
+untwisted special case of {module}`TauCeti.GroupTheory.SpecificGroups.CFSG.Unimodular` rather than
+competing with it. -/
 theorem steinberg_eq_geckSteinberg :
     d.steinberg = d.toGraphTwistedIndex.geckSteinberg := by
   rw [steinberg_eq_geckFrobenius,

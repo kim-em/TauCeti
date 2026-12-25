@@ -7,35 +7,39 @@ module
 
 public import TauCeti.GroupTheory.FreeGroup.Basic
 public import TauCeti.GroupTheory.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Changing generators of a group presentation
 
-Suppose auxiliary generators `b : β` have definitions `b = w b`, where each `w b` is a word
-in the retained generators `α`. Substituting those words in every other relator gives an
+Suppose auxiliary generators $`b : \beta` have definitions $`b = w(b)`, where each $`w(b)` is a word
+in the retained generators $`\alpha`. Substituting those words in every other relator gives an
 isomorphic presented group. The other relators may involve both kinds of generators.
 
-`PresentedGroup.eliminateGenerators` implements this Tietze transformation for an arbitrary
+{forward}`PresentedGroup.eliminateGenerators` implements this Tietze transformation for an arbitrary
 family of auxiliary generators. Its generator equations specify both directions of the
 isomorphism, so it can be composed with presentation dictionaries without choosing an
 unspecified isomorphism. Neither generator type nor the relator set needs to be finite.
 
-`PresentedGroup.equivOfGeneratorWords` handles a general change of generators: forward and
+{forward}`PresentedGroup.equivOfGeneratorWords` handles a general change of generators: forward and
 recovery words must preserve the relations and recover each generator modulo the original
 relations. The words need not be inverse substitutions in the free groups. Its evaluation
 lemmas retain both dictionaries on arbitrary words, not merely an unspecified isomorphism.
 
-`PresentedGroup.adjoinGenerators` is the converse move for relators in the old generators: new
-generators with defining words in the old generators may be added to any presentation.
-`PresentedGroup.splitRelator` replaces a relator `u * v` by the two relators `u * d` and
-`d⁻¹ * v` for a new generator `d`. This is the presentation counterpart of cutting a polygonal
-face with boundary word `u v` into the faces `u d` and `d⁻¹ v` along a new side `d`.
+{forward}`PresentedGroup.adjoinGenerators` is the converse move for relators in the old generators:
+new generators with defining words in the old generators may be added to any presentation.
+{forward}`PresentedGroup.splitRelator` replaces a relator $`u \cdot v` by the two relators
+$`u \cdot d` and $`d^{-1} \cdot v` for a new generator $`d`. This is the presentation counterpart of
+cutting a polygonal face with boundary word $`u v` into the faces $`u d` and $`d^{-1} v` along a new
+side $`d`.
 
 ## References
 
-* R. C. Lyndon and P. E. Schupp, *Combinatorial Group Theory*, Chapter II, §2
+* R. C. Lyndon and P. E. Schupp, _Combinatorial Group Theory_, Chapter II, §2
   (Tietze transformations).
-* J. Gallier and D. Xu, *A Guide to the Classification Theorem for Compact Surfaces*,
+* J. Gallier and D. Xu, _A Guide to the Classification Theorem for Compact Surfaces_,
   Chapter 6, Definition 6.3, operation (P2) (cutting a face along a new edge).
 -/
 
@@ -65,7 +69,7 @@ variable {R : Set (FreeGroup α)} {S : Set (FreeGroup β)}
   (hvu : ∀ a, mk R (FreeGroup.lift v (u a)) = of a)
   (huv : ∀ b, mk S (FreeGroup.lift u (v b)) = of b)
 
-/-- **A change of generators specified by forward and recovery words.** If both word
+/-- *A change of generators specified by forward and recovery words.* If both word
 substitutions preserve the defining relations and the two composite substitutions recover
 every generator in its presented group, they induce inverse group isomorphisms.
 
@@ -123,10 +127,11 @@ end GeneratorWords
 
 /-- Eliminate auxiliary generators with defining words in the retained generators.
 
-The source presentation has generators `α ⊕ β`, the defining relators
-`b * (w b)⁻¹`, and arbitrary additional relators `R`. The target has generators `α`
-and the relators obtained from `R` by substituting `w b` for every auxiliary generator.
-The forward map performs that substitution; the inverse includes the retained generators. -/
+The source presentation has generators $`\alpha \oplus \beta`, the defining relators
+$`b \cdot w(b)^{-1}`, and arbitrary additional relators {lean}`R`. The target has generators
+{lean}`α` and the relators obtained from {lean}`R` by substituting $`w(b)` for every auxiliary
+generator. The forward map performs that substitution; the inverse includes the retained generators.
+-/
 def eliminateGenerators (w : β → FreeGroup α) (R : Set (FreeGroup (α ⊕ β))) :
     PresentedGroup
       (Set.range (fun b ↦ FreeGroup.of (Sum.inr b) * (FreeGroup.map Sum.inl (w b))⁻¹) ∪ R) ≃*
@@ -212,15 +217,15 @@ section AdjoinGenerators
 
 variable (w : β → FreeGroup α) (R : Set (FreeGroup α))
 
-/-- **Adjoining generators defined by words.** New generators `b : β`, each with a defining
-relator `b * (w b)⁻¹` for a word `w b` in the old generators `α`, do not change the group
-presented by relators `R` in the old generators.
+/-- *Adjoining generators defined by words.* New generators $`b : \beta`, each with a defining
+relator $`b \cdot w(b)^{-1}` for a word $`w(b)` in the old generators {lean}`α`, do not change the
+group presented by relators {lean}`R` in the old generators.
 
-The forward map includes the old generators; the inverse substitutes `w b` for each new
-generator `b`. This is the inverse of
-`PresentedGroup.eliminateGenerators w (FreeGroup.map Sum.inl '' R)`, after identifying its
-substituted relators `FreeGroup.lift (Sum.elim FreeGroup.of w) '' (FreeGroup.map Sum.inl '' R)`
-with `R`. -/
+The forward map includes the old generators; the inverse substitutes $`w(b)` for each new generator
+$`b`. This is the inverse of
+{lean}`PresentedGroup.eliminateGenerators w (FreeGroup.map Sum.inl '' R)`, after identifying its
+substituted relators
+{lean}`FreeGroup.lift (Sum.elim FreeGroup.of w) '' (FreeGroup.map Sum.inl '' R)` with {lean}`R`. -/
 def adjoinGenerators : PresentedGroup R ≃* PresentedGroup
     (Set.range (fun b ↦ FreeGroup.of (Sum.inr b) * (FreeGroup.map Sum.inl (w b))⁻¹) ∪
       FreeGroup.map Sum.inl '' R) :=
@@ -294,12 +299,12 @@ private theorem normalClosure_adjoin_eq_split : Subgroup.normalClosure
     · rw [SetLike.mem_coe, ← mk_eq_one_iff, map_mul, map_inv, hd, inv_mul_cancel]
     · exact Subgroup.subset_normalClosure (Or.inr ⟨r, Set.mem_insert_of_mem _ hr, rfl⟩)
 
-/-- **Splitting a relator along a fresh generator.** Replacing a relator `u * v` by the two
-relators `u * d` and `d⁻¹ * v`, where `d` is a new generator, does not change the presented
-group. Geometrically, a face with boundary word `u v` is cut into the two faces `u d` and
-`d⁻¹ v` along a new side `d`.
+/-- *Splitting a relator along a fresh generator.* Replacing a relator $`u \cdot v` by the two
+relators $`u \cdot d` and $`d^{-1} \cdot v`, where $`d` is a new generator, does not change the
+presented group. Geometrically, a face with boundary word $`u v` is cut into the two faces $`u d`
+and $`d^{-1} v` along a new side $`d`.
 
-The forward map includes the old generators; the inverse sends `d` to `v`. -/
+The forward map includes the old generators; the inverse sends $`d` to {lean}`v`. -/
 def splitRelator : PresentedGroup (insert (u * v) R) ≃* PresentedGroup
     ({FreeGroup.map Sum.inl u * FreeGroup.of (Sum.inr () : α ⊕ Unit),
         (FreeGroup.of (Sum.inr () : α ⊕ Unit))⁻¹ * FreeGroup.map Sum.inl v} ∪
@@ -319,7 +324,7 @@ theorem splitRelator_mk (r : FreeGroup α) :
 theorem splitRelator_of (a : α) : splitRelator R u v (of a) = of (Sum.inl a) := by
   simp [of]
 
-/-- On an arbitrary word, the inverse of splitting a relator substitutes `v` for the new
+/-- On an arbitrary word, the inverse of splitting a relator substitutes {lean}`v` for the new
 generator. -/
 @[simp]
 theorem splitRelator_symm_mk (r : FreeGroup (α ⊕ Unit)) : (splitRelator R u v).symm (mk _ r) =
@@ -331,7 +336,7 @@ theorem splitRelator_symm_mk (r : FreeGroup (α ⊕ Unit)) : (splitRelator R u v
 theorem splitRelator_symm_of_inl (a : α) : (splitRelator R u v).symm (of (Sum.inl a)) = of a := by
   simp [of]
 
-/-- The inverse of splitting a relator sends the new generator to `v`. -/
+/-- The inverse of splitting a relator sends the new generator to {lean}`v`. -/
 @[simp]
 theorem splitRelator_symm_of_inr (x : Unit) :
     (splitRelator R u v).symm (of (Sum.inr x)) = mk _ v := by

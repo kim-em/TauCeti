@@ -17,20 +17,23 @@ import Mathlib.GroupTheory.SpecificGroups.Cyclic
 import Mathlib.Order.Atoms.Finite
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.GroupTheory.Index.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived words and solvable groups
 
-The `n`th derived word evaluates a perfect binary argument tree of depth `n` by balanced
+The $`n`th derived word evaluates a perfect binary argument tree of depth $`n` by balanced
 commutators: the zeroth word is one group element, and the successor word is the commutator of two
-copies of the preceding word. This file proves that its values generate the `n`th derived subgroup.
+copies of the preceding word. This file proves that its values generate the $`n`th derived subgroup.
 Consequently, a group is solvable exactly when one derived word is identically one. It also records
 that solvability is invariant under isomorphism, and the characterization of solvability for
 direct products via the two surjective projections and the converse product instance, that a
 nontrivial finite solvable group has a normal subgroup of prime index, and that in a perfect group
 a normal subgroup supplemented by a solvable subgroup, or by a subgroup normalizing a solvable
 subgroup whose conjugates generate the group, is the whole group; hence a proper normal subgroup of
-a perfect group with a simple quotient by a solvable normal subgroup `N` lies in `N`. A group is
+a perfect group with a simple quotient by a solvable normal subgroup $`N` lies in $`N`. A group is
 solvable when every element outside some proper subgroup squares to one. Finally, the image of a
 homomorphism is solvable as soon as the image of a normal subgroup with solvable quotient is.
 
@@ -40,42 +43,44 @@ subgroup-valued definition of the derived series cannot be compared pointwise in
 
 ## Main declarations
 
-* `MulEquiv.isSolvable_congr`: isomorphic groups are solvable together.
-* `TauCeti.isSolvable_prod_iff`: `G × H` is solvable if and only if both `G` and `H` are.
-* `Pi.isSolvable`: a product of finitely many solvable groups is solvable.
-* `Group.IsSolvable.exists_normal_index_prime`: a nontrivial finite solvable group has a normal
-  subgroup of prime index.
-* `Subgroup.exists_normal_le_index_prime`: a proper normal subgroup with finite solvable
+* {forward}`MulEquiv.isSolvable_congr`: isomorphic groups are solvable together.
+* {forward}`TauCeti.isSolvable_prod_iff`: $`G \times H` is solvable if and only if both $`G` and
+  $`H` are.
+* {forward}`Pi.isSolvable`: a product of finitely many solvable groups is solvable.
+* {forward}`Group.IsSolvable.exists_normal_index_prime`: a nontrivial finite solvable group has a
+  normal subgroup of prime index.
+* {forward}`Subgroup.exists_normal_le_index_prime`: a proper normal subgroup with finite solvable
   quotient lies in a normal subgroup of prime index.
-* `Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable`: in a perfect group, a normal
+* {forward}`Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable`: in a perfect group, a normal
   subgroup supplemented by a solvable subgroup is the whole group.
-* `Subgroup.Normal.le_of_isSimpleGroup_quotient`: in a perfect group with a simple quotient by a
-  solvable normal subgroup `N`, every proper normal subgroup lies in `N`.
-* `Subgroup.Normal.eq_top_of_self_sup_eq_top_of_le_normalizer`: in a perfect group, a normal
-  subgroup supplemented by a subgroup normalizing a solvable subgroup whose conjugates generate the
-  group is the whole group.
-* `Group.isSolvable_of_forall_notMem_mul_self_eq_one`: a group with a proper subgroup outside
-  which every element squares to one is solvable.
-* `MonoidHom.isSolvable_range_of_isSolvable_map`: a homomorphism whose image of a normal subgroup
-  with solvable quotient is solvable has solvable image.
-* `Subgroup.isSolvable_sup_of_le_normalizer`: two solvable subgroups generate a solvable subgroup
-  when the first normalizes the second.
-* `MonoidHom.isSolvable_comap`: the preimage of a solvable subgroup under a homomorphism with
-  solvable kernel is solvable.
-* `TauCeti.DerivedWordArgs`: the recursively paired arguments of a derived word.
-* `TauCeti.derivedWord`: the balanced iterated commutator word.
-* `TauCeti.map_derivedWord`: derived words commute with group homomorphisms.
-* `TauCeti.derivedSeries_eq_closure_range_derivedWord`: the values of the `n`th derived word
-  generate the `n`th derived subgroup.
-* `TauCeti.derivedWord_mem_derivedSeries`: derived-word values lie in the corresponding derived
-  subgroup.
-* `TauCeti.derivedSeries_eq_bot_iff_derivedWord_eq_one`: a fixed derived subgroup vanishes exactly
-  when its derived word is identically one.
-* `TauCeti.isSolvable_iff_exists_derivedWord_eq_one`: solvability is equivalent to a derived-word
-  identity.
+* {forward}`Subgroup.Normal.le_of_isSimpleGroup_quotient`: in a perfect group with a simple quotient
+  by a solvable normal subgroup $`N`, every proper normal subgroup lies in $`N`.
+* {forward}`Subgroup.Normal.eq_top_of_self_sup_eq_top_of_le_normalizer`: in a perfect group, a
+  normal subgroup supplemented by a subgroup normalizing a solvable subgroup whose conjugates
+  generate the group is the whole group.
+* {forward}`Group.isSolvable_of_forall_notMem_mul_self_eq_one`: a group with a proper subgroup
+  outside which every element squares to one is solvable.
+* {forward}`MonoidHom.isSolvable_range_of_isSolvable_map`: a homomorphism whose image of a normal
+  subgroup with solvable quotient is solvable has solvable image.
+* {forward}`Subgroup.isSolvable_sup_of_le_normalizer`: two solvable subgroups generate a solvable
+  subgroup when the first normalizes the second.
+* {forward}`MonoidHom.isSolvable_comap`: the preimage of a solvable subgroup under a homomorphism
+  with solvable kernel is solvable.
+* {forward}`TauCeti.DerivedWordArgs`: the recursively paired arguments of a derived word.
+* {forward}`TauCeti.derivedWord`: the balanced iterated commutator word.
+* {forward}`TauCeti.map_derivedWord`: derived words commute with group homomorphisms.
+* {forward}`TauCeti.derivedSeries_eq_closure_range_derivedWord`: the values of the $`n`th derived
+  word generate the $`n`th derived subgroup.
+* {forward}`TauCeti.derivedWord_mem_derivedSeries`: derived-word values lie in the corresponding
+  derived subgroup.
+* {forward}`TauCeti.derivedSeries_eq_bot_iff_derivedWord_eq_one`: a fixed derived subgroup vanishes
+  exactly when its derived word is identically one.
+* {forward}`TauCeti.isSolvable_iff_exists_derivedWord_eq_one`: solvability is equivalent to a
+  derived-word identity.
 
-This is a prerequisite for descending geometric solvability along schematically dense morphisms
-from smooth affine groups, which is done in `TauCeti.Algebra.AlgebraicGroup.Solvable.Reduced`.
+This is a prerequisite for descending geometric solvability along schematically dense morphisms from
+smooth affine groups, which is done in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Solvable.Reduced`.
 -/
 
 public section
@@ -135,10 +140,10 @@ theorem _root_.Subgroup.exists_normal_le_index_prime {G : Type*} [Group G] (H : 
     (QuotientGroup.ker_mk' H).ge.trans (MonoidHom.ker_le_comap _ _), ?_⟩
   rwa [Subgroup.index_comap_of_surjective _ (QuotientGroup.mk'_surjective H)]
 
-/-- In a perfect group, a normal subgroup `N` supplemented by a solvable subgroup `H`, in the sense
-that `N ⊔ H = ⊤`, is the whole group: the quotient by `N` is both perfect and a solvable image of
-`H`. This is the solvable analogue of
-`Subgroup.Normal.commutator_le_of_self_sup_commutative_eq_top`. -/
+/-- In a perfect group, a normal subgroup {lean}`N` supplemented by a solvable subgroup {lean}`H`,
+in the sense that $`N \sqcup H = \top`, is the whole group: the quotient by {lean}`N` is both
+perfect and a solvable image of {lean}`H`. This is the solvable analogue of
+{name}`Subgroup.Normal.commutator_le_of_self_sup_commutative_eq_top`. -/
 theorem _root_.Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable {G : Type*} [Group G]
     [Group.IsPerfect G] {N : Subgroup G} [N.Normal] {H : Subgroup G} (hNH : N ⊔ H = ⊤)
     [Group.IsSolvable H] : N = ⊤ := by
@@ -150,9 +155,10 @@ theorem _root_.Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable {G : Type
   exact Group.IsPerfect.not_isSolvable (G ⧸ N)
     (Group.isSolvable_of_surjective (MonoidHom.range_eq_top.mp hrange))
 
-/-- In a perfect group `G` whose quotient by a solvable normal subgroup `N` is simple, every proper
-normal subgroup `K` is contained in `N`: otherwise `K` maps onto the simple quotient, so `K ⊔ N = ⊤`
-and `Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable` forces `K = ⊤`. -/
+/-- In a perfect group {lean}`G` whose quotient by a solvable normal subgroup {lean}`N` is simple,
+every proper normal subgroup {lean}`K` is contained in {lean}`N`: otherwise {lean}`K` maps onto the
+simple quotient, so $`K \sqcup N = \top` and
+{name}`Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable` forces $`K = \top`. -/
 theorem _root_.Subgroup.Normal.le_of_isSimpleGroup_quotient {G : Type*} [Group G]
     [Group.IsPerfect G] {K : Subgroup G} (hK : K.Normal) (hK' : K ≠ ⊤) {N : Subgroup G} [N.Normal]
     [Group.IsSolvable N] [IsSimpleGroup (G ⧸ N)] : K ≤ N := by
@@ -165,10 +171,11 @@ theorem _root_.Subgroup.Normal.le_of_isSimpleGroup_quotient {G : Type*} [Group G
     have := hK
     exact absurd (Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable hsup.symm) hK'
 
-/-- In a perfect group, let `U` be a solvable subgroup whose conjugates generate the group, and let
-`B` normalize `U`. Then a normal subgroup `H` supplemented by `B`, in the sense that `H ⊔ B = ⊤`, is
-the whole group: modulo `H` the image of `B` is everything, so the image of `U` is normal and hence
-everything, and `Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable` applies to `U`. -/
+/-- In a perfect group, let {lean}`U` be a solvable subgroup whose conjugates generate the group,
+and let {lean}`B` normalize {lean}`U`. Then a normal subgroup {lean}`H` supplemented by {lean}`B`,
+in the sense that $`H \sqcup B = \top`, is the whole group: modulo {lean}`H` the image of {lean}`B`
+is everything, so the image of {lean}`U` is normal and hence everything, and
+{name}`Subgroup.Normal.eq_top_of_self_sup_eq_top_of_isSolvable` applies to {lean}`U`. -/
 theorem _root_.Subgroup.Normal.eq_top_of_self_sup_eq_top_of_le_normalizer {G : Type*} [Group G]
     [Group.IsPerfect G] {H : Subgroup G} [H.Normal] {B U : Subgroup G} [Group.IsSolvable U]
     (hBU : B ≤ Subgroup.normalizer (U : Set G)) (hU : Subgroup.normalClosure (U : Set G) = ⊤)
@@ -182,9 +189,10 @@ theorem _root_.Subgroup.Normal.eq_top_of_self_sup_eq_top_of_le_normalizer {G : T
   rw [eq_top_iff, ← Subgroup.map_top_of_surjective _ hπ, ← hU, Subgroup.map_normalClosure _ _ hπ]
   exact Subgroup.normalClosure_le_normal (Subgroup.coe_map _ U).ge
 
-/-- A group with a proper subgroup `M` such that every element outside `M` squares to one is
-solvable. Conjugation by any element outside `M` inverts `M`, so `M` is normal and commutative, and
-every element of `G ⧸ M` squares to one, so the quotient is commutative as well. -/
+/-- A group with a proper subgroup {lean}`M` such that every element outside {lean}`M` squares to
+one is solvable. Conjugation by any element outside {lean}`M` inverts {lean}`M`, so {lean}`M` is
+normal and commutative, and every element of $`G / M` squares to one, so the quotient is commutative
+as well. -/
 theorem _root_.Group.isSolvable_of_forall_notMem_mul_self_eq_one {G : Type*} [Group G]
     {M : Subgroup G} (hM : M ≠ ⊤) (h : ∀ x ∉ M, x * x = 1) :
     Group.IsSolvable G := by
@@ -208,9 +216,9 @@ theorem _root_.Group.isSolvable_of_forall_notMem_mul_self_eq_one {G : Type*} [Gr
   exact ⟨inferInstance, Group.isSolvable_of_comm fun a b ↦ (Commute.of_orderOf_dvd_two
     (fun q ↦ orderOf_dvd_of_pow_eq_one ((sq q).trans (hsq q))) a b).eq⟩
 
-/-- If a homomorphism `f` maps a normal subgroup `N` with solvable quotient onto a solvable
-subgroup, then the whole image of `f` is solvable: the image of `N` is normal in the image of `f`,
-with quotient a quotient of `G ⧸ N`. -/
+/-- If a homomorphism {lean}`f` maps a normal subgroup {lean}`N` with solvable quotient onto a
+solvable subgroup, then the whole image of {lean}`f` is solvable: the image of {lean}`N` is normal
+in the image of {lean}`f`, with quotient a quotient of $`G / N`. -/
 theorem _root_.MonoidHom.isSolvable_range_of_isSolvable_map {G H : Type*} [Group G] [Group H]
     (f : G →* H) (N : Subgroup G) [N.Normal] [Group.IsSolvable (G ⧸ N)]
     [Group.IsSolvable (N.map f)] : Group.IsSolvable f.range := by
@@ -317,9 +325,9 @@ theorem map_comp {G : Type u} {H : Type v} {K : Type*} (g : H → K) (f : G → 
 
 end DerivedWordArgs
 
-/-- Evaluate a depth-`n` argument tree by balanced commutators: a leaf evaluates to its element,
-and a node to the commutator of the values of its two subtrees. Its values generate
-`Subgroup.derivedSeries G n` (`derivedSeries_eq_closure_range_derivedWord`). -/
+/-- Evaluate a depth-{lean}`n` argument tree by balanced commutators: a leaf evaluates to its
+element, and a node to the commutator of the values of its two subtrees. Its values generate
+{lean}`Subgroup.derivedSeries G n` ({forward}`derivedSeries_eq_closure_range_derivedWord`). -/
 def derivedWord (G : Type u) [Group G] :
     (n : ℕ) → DerivedWordArgs G n → G
   | 0, .leaf x => x
@@ -357,7 +365,7 @@ private theorem conj_derivedWord (G : Type u) [Group G] (g : G) (n : ℕ)
       derivedWord G n (DerivedWordArgs.map (MulAut.conj g) n x) := by
   simpa only [MulAut.conj_apply] using map_derivedWord (MulAut.conj g) n x
 
-/-- The values of the `n`th derived word generate the `n`th derived subgroup. -/
+/-- The values of the {lean}`n`th derived word generate the {lean}`n`th derived subgroup. -/
 theorem derivedSeries_eq_closure_range_derivedWord (G : Type u) [Group G] (n : ℕ) :
     Subgroup.derivedSeries G n = Subgroup.closure (Set.range (derivedWord G n)) := by
   induction n with
@@ -389,15 +397,15 @@ theorem derivedSeries_eq_closure_range_derivedWord (G : Type u) [Group G] (n : �
               (Subgroup.subset_closure ⟨x, rfl⟩)
               (Subgroup.subset_closure ⟨y, rfl⟩)
 
-/-- Every value of the `n`th derived word belongs to the `n`th derived subgroup. -/
+/-- Every value of the {lean}`n`th derived word belongs to the {lean}`n`th derived subgroup. -/
 theorem derivedWord_mem_derivedSeries (G : Type u) [Group G] (n : ℕ)
     (x : DerivedWordArgs G n) :
     derivedWord G n x ∈ Subgroup.derivedSeries G n := by
   rw [derivedSeries_eq_closure_range_derivedWord]
   exact Subgroup.subset_closure ⟨x, rfl⟩
 
-/-- The `n`th derived subgroup is trivial exactly when the `n`th derived word is identically
-one. -/
+/-- The {lean}`n`th derived subgroup is trivial exactly when the {lean}`n`th derived word is
+identically one. -/
 theorem derivedSeries_eq_bot_iff_derivedWord_eq_one (G : Type u) [Group G] (n : ℕ) :
     Subgroup.derivedSeries G n = ⊥ ↔ ∀ x : DerivedWordArgs G n, derivedWord G n x = 1 := by
   constructor

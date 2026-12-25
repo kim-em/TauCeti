@@ -7,11 +7,13 @@ module
 
 public import Mathlib.GroupTheory.OrderOfElement
 
+set_option doc.verso true
+
 /-!
 # Powers of an element of order one less than the cardinality
 
-In a monoid with zero, an element with multiplicative order `n` in a monoid of size
-`n + 1` has exactly the nonzero elements as its powers.
+In a monoid with zero, an element with multiplicative order $`n` in a monoid of size
+$`n + 1` has exactly the nonzero elements as its powers.
 -/
 
 public section

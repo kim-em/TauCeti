@@ -7,45 +7,48 @@ module
 
 public import TauCeti.GroupTheory.Perm.Recognition
 public import TauCeti.GroupTheory.Sylow.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sylow `5`-subgroups of `S₅` and the orders of its transitive subgroups
+# Sylow $`5`-subgroups of $`S_5` and the orders of its transitive subgroups
 
-Let `α` be a type with five elements, so that `Equiv.Perm α` is the symmetric group `S₅` of
-order `120`. Its Sylow `5`-subgroups have order `5`; there are six of them, and each has a
-normalizer of order `20`.
+Let $`\alpha` be a type with five elements, so that {forward_lean}`Equiv.Perm α` is the symmetric
+group $`S_5` of order $`120`. Its Sylow $`5`-subgroups have order $`5`; there are six of them, and
+each has a normalizer of order $`20`.
 
-The main result is a dichotomy for a subgroup `G` of `S₅` whose order is divisible by `5`:
-either `G` lies between a Sylow `5`-subgroup `P` of `S₅` and its normalizer, or `G` contains
-the alternating group. The two cases are distinguished by whether `G` has one or six Sylow
-`5`-subgroups.
+The main result is a dichotomy for a subgroup $`G` of $`S_5` whose order is divisible by $`5`:
+either $`G` lies between a Sylow $`5`-subgroup $`P` of $`S_5` and its normalizer, or $`G` contains
+the alternating group. The two cases are distinguished by whether $`G` has one or six Sylow
+$`5`-subgroups.
 
-Applied to a transitive subgroup, whose order is divisible by `5`, this shows that the order of a
-transitive subgroup of `S₅` is one of `5`, `10`, `20`, `60`, `120`. This is the first half of the
-classification of the transitive subgroups of `S₅`: the transitive subgroups of order `60` and
-`120` are `A₅` and `S₅`, and those of order dividing `20` sit inside the normalizer of a Sylow
-`5`-subgroup.
+Applied to a transitive subgroup, whose order is divisible by $`5`, this shows that the order of a
+transitive subgroup of $`S_5` is one of $`5`, $`10`, $`20`, $`60`, $`120`. This is the first half of
+the classification of the transitive subgroups of $`S_5`: the transitive subgroups of order $`60`
+and $`120` are $`A_5` and $`S_5`, and those of order dividing $`20` sit inside the normalizer of a
+Sylow $`5`-subgroup.
 
 ## Main results
 
-* `TauCeti.card_sylow_five_perm`: `S₅` has six Sylow `5`-subgroups.
-* `TauCeti.card_normalizer_sylow_five_perm`: each has a normalizer of order `20`.
-* `TauCeti.card_sylow_five_eq_one_or_six`: a subgroup of `S₅` has one or six Sylow
-  `5`-subgroups.
-* `TauCeti.exists_sylow_le_le_normalizer_of_card_sylow_five_eq_one`: if it has one, it lies
-  between a Sylow `5`-subgroup of `S₅` and its normalizer.
-* `TauCeti.eq_alternatingGroup_or_eq_top_of_thirty_dvd_natCard`: a subgroup of `S₅` of order
-  divisible by `30` is `A₅` or `S₅`.
-* `TauCeti.exists_sylow_le_le_normalizer_or_alternatingGroup_le`: a subgroup of `S₅` of order
-  divisible by `5` lies between a Sylow `5`-subgroup and its normalizer, or contains `A₅`.
-* `TauCeti.natCard_mem_of_five_dvd_natCard`: a subgroup of `S₅` of order divisible by `5` has
-  order `5`, `10`, `20`, `60` or `120`.
-* `TauCeti.natCard_mem_of_natCard_eq_five_of_isPretransitive`: in particular so does a transitive
-  subgroup of `S₅`.
+* {forward}`TauCeti.card_sylow_five_perm`: $`S_5` has six Sylow $`5`-subgroups.
+* {forward}`TauCeti.card_normalizer_sylow_five_perm`: each has a normalizer of order $`20`.
+* {forward}`TauCeti.card_sylow_five_eq_one_or_six`: a subgroup of $`S_5` has one or six Sylow
+  $`5`-subgroups.
+* {forward}`TauCeti.exists_sylow_le_le_normalizer_of_card_sylow_five_eq_one`: if it has one, it lies
+  between a Sylow $`5`-subgroup of $`S_5` and its normalizer.
+* {forward}`TauCeti.eq_alternatingGroup_or_eq_top_of_thirty_dvd_natCard`: a subgroup of $`S_5` of
+  order divisible by $`30` is $`A_5` or $`S_5`.
+* {forward}`TauCeti.exists_sylow_le_le_normalizer_or_alternatingGroup_le`: a subgroup of $`S_5` of
+  order divisible by $`5` lies between a Sylow $`5`-subgroup and its normalizer, or contains $`A_5`.
+* {forward}`TauCeti.natCard_mem_of_five_dvd_natCard`: a subgroup of $`S_5` of order divisible by
+  $`5` has order $`5`, $`10`, $`20`, $`60` or $`120`.
+* {forward}`TauCeti.natCard_mem_of_natCard_eq_five_of_isPretransitive`: in particular so does a
+  transitive subgroup of $`S_5`.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, GTM 163, Springer, 1996, §2 and §5.2.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, GTM 163, Springer, 1996, §2 and §5.2.
 -/
 
 public section
@@ -62,7 +65,7 @@ private theorem natCard_perm_eq_120 [Finite α] (hα : Nat.card α = 5) : Nat.ca
   rw [Nat.card_perm, hα]
   rfl
 
-/-- The symmetric group on five points has exactly six Sylow `5`-subgroups. -/
+/-- The symmetric group on five points has exactly six Sylow $`5`-subgroups. -/
 theorem card_sylow_five_perm (hα : Nat.card α = 5) :
     Nat.card (Sylow 5 (Perm α)) = 6 := by
   let _ : Finite α := Nat.finite_of_card_ne_zero (by omega)
@@ -92,8 +95,8 @@ theorem card_sylow_five_perm (hα : Nat.card α = 5) :
   unfold Nat.ModEq at hmod
   interval_cases n <;> omega
 
-/-- The normalizer of a Sylow `5`-subgroup of the symmetric group on five points has order
-`20`. -/
+/-- The normalizer of a Sylow $`5`-subgroup of the symmetric group on five points has order
+$`20`. -/
 theorem card_normalizer_sylow_five_perm (hα : Nat.card α = 5) (P : Sylow 5 (Perm α)) :
     Nat.card (normalizer (P : Set (Perm α))) = 20 := by
   let _ : Finite α := Nat.finite_of_card_ne_zero (by omega)
@@ -101,7 +104,7 @@ theorem card_normalizer_sylow_five_perm (hα : Nat.card α = 5) (P : Sylow 5 (Pe
   rw [← P.card_eq_index_normalizer, card_sylow_five_perm hα, natCard_perm_eq_120 hα] at h
   omega
 
-/-- A subgroup of the symmetric group on five points has one or six Sylow `5`-subgroups. -/
+/-- A subgroup of the symmetric group on five points has one or six Sylow $`5`-subgroups. -/
 theorem card_sylow_five_eq_one_or_six (hα : Nat.card α = 5)
     (G : Subgroup (Perm α)) :
     Nat.card (Sylow 5 G) = 1 ∨ Nat.card (Sylow 5 G) = 6 := by
@@ -131,9 +134,9 @@ theorem card_sylow_five_eq_one_or_six (hα : Nat.card α = 5)
       _ = (Q : Subgroup G) := (Subgroup.eq_bot_of_card_eq _ (by
         rw [Sylow.card_eq_multiplicity, Nat.factorization_eq_zero_of_not_dvd h5, pow_zero])).symm
 
-/-- A subgroup `G` of the symmetric group on five points whose order is divisible by `5` and which
-has a unique Sylow `5`-subgroup lies between a Sylow `5`-subgroup of the symmetric group and its
-normalizer. -/
+/-- A subgroup {lean}`G` of the symmetric group on five points whose order is divisible by $`5` and
+which has a unique Sylow $`5`-subgroup lies between a Sylow $`5`-subgroup of the symmetric group and
+its normalizer. -/
 theorem exists_sylow_le_le_normalizer_of_card_sylow_five_eq_one (hα : Nat.card α = 5)
     (G : Subgroup (Perm α)) (h5 : 5 ∣ Nat.card G) (h1 : Nat.card (Sylow 5 G) = 1) :
     ∃ P : Sylow 5 (Perm α), (P : Subgroup (Perm α)) ≤ G ∧ G ≤ normalizer (P : Set (Perm α)) := by
@@ -158,7 +161,7 @@ theorem exists_sylow_le_le_normalizer_of_card_sylow_five_eq_one (hα : Nat.card 
       _ ≤ _ := le_normalizer_map _
   rwa [hPQ] at key
 
-/-- A subgroup of the symmetric group on five points whose order is divisible by `30` is the
+/-- A subgroup of the symmetric group on five points whose order is divisible by $`30` is the
 alternating group or the whole symmetric group. -/
 theorem eq_alternatingGroup_or_eq_top_of_thirty_dvd_natCard (hα : Nat.card α = 5)
     (G : Subgroup (Perm α)) (h30 : 30 ∣ Nat.card G) :
@@ -187,8 +190,8 @@ theorem eq_alternatingGroup_or_eq_top_of_thirty_dvd_natCard (hα : Nat.card α =
     rw [h] at hGi
     omega
 
-/-- A subgroup `G` of the symmetric group on five points whose order is divisible by `5` either
-lies between a Sylow `5`-subgroup of the symmetric group and its normalizer, or contains the
+/-- A subgroup {lean}`G` of the symmetric group on five points whose order is divisible by $`5`
+either lies between a Sylow $`5`-subgroup of the symmetric group and its normalizer, or contains the
 alternating group. -/
 theorem exists_sylow_le_le_normalizer_or_alternatingGroup_le (hα : Nat.card α = 5)
     (G : Subgroup (Perm α)) (h5 : 5 ∣ Nat.card G) :
@@ -211,8 +214,8 @@ theorem exists_sylow_le_le_normalizer_or_alternatingGroup_le (hα : Nat.card α 
     · simpa only using hG.symm.le
     · exact hG ▸ le_top
 
-/-- A subgroup of the symmetric group on five points whose order is divisible by `5` has order
-`5`, `10`, `20`, `60` or `120`. -/
+/-- A subgroup of the symmetric group on five points whose order is divisible by $`5` has order
+$`5`, $`10`, $`20`, $`60` or $`120`. -/
 theorem natCard_mem_of_five_dvd_natCard (hα : Nat.card α = 5)
     (G : Subgroup (Perm α)) (h5 : 5 ∣ Nat.card G) :
     Nat.card G ∈ ({5, 10, 20, 60, 120} : Finset ℕ) := by
@@ -235,8 +238,8 @@ theorem natCard_mem_of_five_dvd_natCard (hα : Nat.card α = 5)
     have : k ≤ 2 := by have := Nat.le_of_dvd (by norm_num) hG; omega
     interval_cases k <;> first | decide | omega
 
-/-- A transitive subgroup of the symmetric group on five points has order `5`, `10`, `20`,
-`60` or `120`. -/
+/-- A transitive subgroup of the symmetric group on five points has order $`5`, $`10`, $`20`,
+$`60` or $`120`. -/
 theorem natCard_mem_of_natCard_eq_five_of_isPretransitive (hα : Nat.card α = 5)
     (G : Subgroup (Perm α)) [MulAction.IsPretransitive G α] :
     Nat.card G ∈ ({5, 10, 20, 60, 120} : Finset ℕ) := by

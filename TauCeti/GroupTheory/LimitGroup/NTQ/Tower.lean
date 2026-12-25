@@ -40,8 +40,8 @@ different group in general.
   {forward (full := TauCeti.LimitGroup.NTQ.TowerLevel.Carrier)}`TowerLevel.Carrier`,
   {forward (full := TauCeti.LimitGroup.NTQ.TowerLevel.inclusion)}`TowerLevel.inclusion` and
   {forward (full := TauCeti.LimitGroup.NTQ.TowerLevel.retraction)}`TowerLevel.retraction`.
-* `TauCeti.LimitGroup.NTQ.Tower G T ι`: a normalized tower over $`G` with top carrier $`T` and
-  coefficient homomorphism $`\iota` from $`G` to $`T`, with
+* {forward}`TauCeti.LimitGroup.NTQ.Tower` $`G` $`T` $`\iota`: a normalized tower over $`G` with top
+  carrier $`T` and coefficient homomorphism $`\iota` from $`G` to $`T`, with
   {forward (full := TauCeti.LimitGroup.NTQ.Tower.height)}`Tower.height` and
   {forward (full := TauCeti.LimitGroup.NTQ.Tower.retraction)}`Tower.retraction`;
   {forward (full := TauCeti.LimitGroup.NTQ.Tower.single)}`Tower.single` $`L` is the tower with the
@@ -147,10 +147,18 @@ section Equations
 
 /-! The defining equations of {forward}`inclusion` and {forward}`retraction` on the four kinds of
 level, for rewriting after a case split, as homomorphisms and as functions. Rewrite an applied map
-with the function forms `coe_…`: they replace the whole coercion, so that the result is an
-application of a homomorphism between the underlying groups. They are not {tactic}`simp` lemmas:
-their right-hand sides live on the underlying groups, where the {tactic}`simp` lemmas about elements
-of the carrier no longer apply. -/
+with the function forms
+{forward}`TauCeti.LimitGroup.NTQ.TowerLevel.coe_inclusion_quadratic`,
+{forward}`TauCeti.LimitGroup.NTQ.TowerLevel.coe_inclusion_centralizer`,
+{forward}`TauCeti.LimitGroup.NTQ.TowerLevel.coe_inclusion_abelian`,
+{forward}`TauCeti.LimitGroup.NTQ.TowerLevel.coe_inclusion_free`,
+{forward}`TauCeti.LimitGroup.NTQ.TowerLevel.coe_retraction_quadratic`,
+{forward}`TauCeti.LimitGroup.NTQ.TowerLevel.coe_retraction_centralizer`,
+{forward}`TauCeti.LimitGroup.NTQ.TowerLevel.coe_retraction_abelian` and
+{forward}`TauCeti.LimitGroup.NTQ.TowerLevel.coe_retraction_free`: they replace the whole coercion,
+so that the result is an application of a homomorphism between the underlying groups. They are not
+{tactic}`simp` lemmas: their right-hand sides live on the underlying groups, where the
+{tactic}`simp` lemmas about elements of the carrier no longer apply. -/
 
 variable {X : Type u} [Finite X]
 

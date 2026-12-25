@@ -8,21 +8,25 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Block
 public import Mathlib.Order.Preorder.Finite
 import TauCeti.GroupTheory.Perm.Transporter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Signed counts of the permutations carrying one antitone sequence above another
 
-Let `β` and `η` be antitone sequences indexed by a finite linear order `ι` with values in a
-preorder.  Say that a permutation `τ` of `ι` **dominates** `β` by `η` when `β j ≤ η (τ j)` for
-every `j`.  The signed count of the dominating permutations is `1` when the comparisons
-`β j ≤ η i` cut out exactly the initial segments `i ≤ j`, and `0` otherwise.
+Let $`\beta` and $`\eta` be antitone sequences indexed by a finite linear order $`\iota` with values
+in a preorder. Say that a permutation $`\tau` of $`\iota` *dominates* $`\beta` by $`\eta` when
+$`\beta(j) \le \eta(\tau(j))` for every $`j`. The signed count of the dominating permutations is
+$`1` when the comparisons $`\beta j \le \eta i` cut out exactly the initial segments $`i \le j`, and
+$`0` otherwise.
 
-The signed count is the determinant of the `0`/`1` matrix of the comparisons `β j ≤ η i`.  Because
-`η` decreases, each row of that matrix is the indicator of an initial segment of `ι`; because
-`β` decreases, those initial segments grow with the row.  A chain of `Fintype.card ι` nested initial
-segments of `ι` either repeats a term — and two rows coincide — or starts empty — and a row
-vanishes — or is the complete flag, in which case the matrix is lower triangular with unit
-diagonal.
+The signed count is the determinant of the $`0`/$`1` matrix of the comparisons
+$`\beta j \le \eta i`. Because $`\eta` decreases, each row of that matrix is the indicator of an
+initial segment of $`\iota`; because $`\beta` decreases, those initial segments grow with the row. A
+chain of $`\operatorname{card}(\iota)` nested initial segments of $`\iota` either repeats a term —
+and two rows coincide — or starts empty — and a row vanishes — or is the complete flag, in which
+case the matrix is lower triangular with unit diagonal.
 
 The three cases are the cancellation behind the Pieri rule for Schur polynomials: adding a monomial
 to the beta-numbers of a shape and sorting the result back into decreasing order leaves exactly the
@@ -31,7 +35,7 @@ against the opposite one.
 
 ## Main results
 
-* `TauCeti.sum_sign_filter_forall_le_of_antitone`: the signed count of the permutations
+* {forward}`TauCeti.sum_sign_filter_forall_le_of_antitone`: the signed count of the permutations
   dominating one antitone sequence by another.
 -/
 
@@ -43,10 +47,10 @@ open Equiv Finset
 
 variable {ι α : Type*} [Fintype ι] [LinearOrder ι] [Preorder α] {β η : ι → α}
 
-/-- **The signed count of the permutations carrying `β` above `η`.**  For antitone `β` and `η`
-indexed by a finite linear order `ι`, the sum of the signs of the permutations `τ` with
-`β j ≤ η (τ j)` for every `j` is `1` when the comparisons `β j ≤ η i` hold exactly for `i ≤ j`,
-and `0` otherwise. -/
+/-- *The signed count of the permutations carrying {lean}`β` above {lean}`η`.* For antitone
+{lean}`β` and {lean}`η` indexed by a finite linear order {lean}`ι`, the sum of the signs of the
+permutations $`\tau` with $`\beta(j) \le \eta(\tau(j))` for every $`j` is $`1` when the comparisons
+$`\beta j \le \eta i` hold exactly for $`i \le j`, and $`0` otherwise. -/
 theorem sum_sign_filter_forall_le_of_antitone [DecidablePred fun τ : Perm ι => ∀ j, β j ≤ η (τ j)]
     [Decidable (∀ i j, β j ≤ η i ↔ i ≤ j)] (hβ : Antitone β) (hη : Antitone η) :
     ∑ τ : Perm ι with (∀ j, β j ≤ η (τ j)), (Perm.sign τ : ℤ) =

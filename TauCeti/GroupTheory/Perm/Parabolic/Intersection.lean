@@ -7,26 +7,29 @@ module
 
 public import TauCeti.GroupTheory.Perm.Parabolic
 import TauCeti.Order.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Intersections along distinguished parabolic double cosets
 
-For monotone block maps `f` and `g`, let `W_f` and `W_g` be their standard parabolic
-subgroups of the symmetric group. If `d` is increasing on each `f`-block, then
-`W_f ∩ d⁻¹ W_g d` is standard parabolic: its generators are precisely the adjacent pairs
-in the same `f`-block whose images under `d` lie in the same `g`-block.
+For monotone block maps $`f` and $`g`, let $`W_f` and $`W_g` be their standard parabolic
+subgroups of the symmetric group. If $`d` is increasing on each $`f`-block, then
+$`W_f \cap d^{-1} W_g d` is standard parabolic: its generators are precisely the adjacent pairs
+in the same $`f`-block whose images under $`d` lie in the same $`g`-block.
 
-If `d⁻¹` is also increasing on each `g`-block, every such adjacent pair has adjacent
-images. Thus a nontrivial intersection supplies simple generators `s_i` and `s_j` with
-`d s_i = s_j d`. This is the collision criterion used to cancel products of row and
+If $`d^{-1}` is also increasing on each $`g`-block, every such adjacent pair has adjacent
+images. Thus a nontrivial intersection supplies simple generators $`s_i` and $`s_j` with
+$`d s_i = s_j d`. This is the collision criterion used to cancel products of row and
 column Hecke symmetrizers without dividing by the difference of their eigenvalues.
 The results allow consecutive blocks of arbitrary sizes, including empty generator sets.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Section 2.4.
-* A. Mathas, *Iwahori–Hecke algebras and Schur algebras of the symmetric group*,
+* A. Mathas, _Iwahori–Hecke algebras and Schur algebras of the symmetric group_,
   University Lecture Series 15, AMS (1999), Section 1.3.
 -/
 
@@ -39,9 +42,9 @@ open BraidGroup
 variable {n : ℕ} {α β : Type*} [PartialOrder α] [PartialOrder β]
   {f : Fin n → α} {g : Fin n → β} {d : Equiv.Perm (Fin n)}
 
-/-- **The intersection along a minimal representative is standard parabolic.** Its simple
+/-- *The intersection along a minimal representative is standard parabolic.* Its simple
 indices keep both the original block and the block of the image fixed. The conjugate subgroup
-is expressed as a comap so that membership means `d * w * d⁻¹ ∈ W_g`. -/
+is expressed as a comap so that membership means $`d \cdot w \cdot d^{-1} \in W_g`. -/
 theorem parabolic_levelParabolicSet_inf_comap_conj_eq (hf : Monotone f) (hg : Monotone g)
     (hd : (permCoxeterSystem n).IsMinimalCosetRep (levelParabolicSet f) d) :
     (permCoxeterSystem n).parabolic (levelParabolicSet f) ⊓
@@ -93,9 +96,9 @@ private theorem val_apply_strandSucc_eq_succ_of_isMinimalCosetRep
   have := val_strandSucc i
   omega
 
-/-- **An adjacent pair mapping into one block gives intertwining simple generators.** If
-`d⁻¹` is minimal on the `g`-blocks and the images of `i, i+1` lie in one `g`-block, then
-`d * s_i = s_j * d` for some `j ∈ levelParabolicSet g`. -/
+/-- *An adjacent pair mapping into one block gives intertwining simple generators.* If $`d^{-1}` is
+minimal on the {lean}`g`-blocks and the images of $`i, i+1` lie in one {lean}`g`-block, then
+$`d \cdot s_i = s_j \cdot d` for some {forward_lean}`j ∈ levelParabolicSet g`. -/
 theorem exists_mul_transposition_eq_transposition_mul_of_isMinimalCosetRep
     (hg : Monotone g)
     (hdi : (permCoxeterSystem n).IsMinimalCosetRep (levelParabolicSet g) d⁻¹)
@@ -113,9 +116,9 @@ theorem exists_mul_transposition_eq_transposition_mul_of_isMinimalCosetRep
     exact mem_levelParabolicSet.mp hgi
   · simp only [transposition_eq_swap, Equiv.mul_swap_eq_swap_mul, hj₀, hj₁]
 
-/-- **A block collision gives intertwining simple generators.** If distinct letters lie in
-one `f`-block and their images lie in one `g`-block, a distinguished double-coset representative
-intertwines a simple generator of each parabolic. -/
+/-- *A block collision gives intertwining simple generators.* If distinct letters lie in one
+{lean}`f`-block and their images lie in one {lean}`g`-block, a distinguished double-coset
+representative intertwines a simple generator of each parabolic. -/
 theorem exists_mul_transposition_eq_transposition_mul_of_isMinimalCosetRep_of_not_injective
     (hf : Monotone f) (hg : Monotone g)
     (hd : (permCoxeterSystem n).IsMinimalCosetRep (levelParabolicSet f) d)

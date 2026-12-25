@@ -6,12 +6,15 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Torsion quotient groups
 
-The quotient `G ⧸ N` of a group by a normal subgroup is torsion exactly when some positive power
-of every element of `G` lies in `N` (`QuotientGroup.isMulTorsion_iff_exists_pow_mem`).
+The quotient $`G / N` of a group by a normal subgroup is torsion exactly when some positive power
+of every element of $`G` lies in $`N` ({forward}`QuotientGroup.isMulTorsion_iff_exists_pow_mem`).
 -/
 
 public section
@@ -20,10 +23,10 @@ namespace QuotientGroup
 
 variable {G : Type*} [Group G] {N : Subgroup G} [N.Normal]
 
-/-- **A quotient group is torsion exactly when every element has a positive power in the
-subgroup.** -/
-@[to_additive /-- **A quotient additive group is torsion exactly when every element has a positive
-multiple in the subgroup.** -/]
+/-- *A quotient group is torsion exactly when every element has a positive power in the
+subgroup.* -/
+@[to_additive /-- *A quotient additive group is torsion exactly when every element has a positive
+multiple in the subgroup.* -/]
 theorem isMulTorsion_iff_exists_pow_mem :
     IsMulTorsion (G ⧸ N) ↔ ∀ g : G, ∃ n : ℕ, 0 < n ∧ g ^ n ∈ N := by
   refine ⟨fun ht g ↦ ?_, fun h q ↦ ?_⟩

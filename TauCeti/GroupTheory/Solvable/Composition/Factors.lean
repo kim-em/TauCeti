@@ -10,27 +10,32 @@ public import Mathlib.GroupTheory.SpecificGroups.Cyclic
 public import Mathlib.GroupTheory.Solvable
 public import Mathlib.NumberTheory.ArithmeticFunction.Misc
 public import TauCeti.GroupTheory.CompositionSeries.JordanHolder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Composition factors of finite solvable groups
 
-The composition factors of a finite solvable group `G` are the cyclic groups `ZMod p` of prime
-order, one for each prime factor `p` of `Nat.card G` counted with multiplicity; in particular the
-composition length of `G` is the number `Ω(Nat.card G)` of these prime factors. For instance the
-composition factors of `ZMod 12` are `ZMod 2`, `ZMod 2` and `ZMod 3`. Solvability is needed: the
-alternating group `A₅` of order `60 = 2² · 3 · 5` is simple, so it is its own only composition
-factor.
+The composition factors of a finite solvable group $`G` are the cyclic groups {forward_lean}`ZMod p`
+of prime order, one for each prime factor $`p` of {forward_lean}`Nat.card G` counted with
+multiplicity; in particular the composition length of $`G` is the number
+{forward_lean}`ArithmeticFunction.cardFactors (Nat.card G)` of these prime factors. For instance
+the composition factors of {lean}`ZMod 12` are {lean}`ZMod 2`, {lean}`ZMod 2` and {lean}`ZMod 3`.
+Solvability is needed: the alternating group $`A_5` of order $`60 = 2^2 \cdot 3 \cdot 5`
+is simple, so it is its own only composition factor.
 
-The proof is by induction on the order. A maximal normal subgroup `N` of a nontrivial finite
-solvable group `G` has a simple solvable, hence cyclic of prime order `p`, quotient `G ⧸ N`, and
-the composition factors of `G` are those of `N` together with `ZMod p`, while
-`Nat.card G = p * Nat.card N`.
+The proof is by induction on the order. A maximal normal subgroup $`N` of a nontrivial finite
+solvable group $`G` has a simple solvable, hence cyclic of prime order $`p`, quotient $`G / N`, and
+the composition factors of $`G` are those of $`N` together with {forward_lean}`ZMod p`, while
+{forward_lean}`Nat.card G = p * Nat.card N`.
 
 ## Main results
 
-* `TauCeti.compositionFactors_of_isSolvable`: the composition factors of a finite solvable group.
-* `TauCeti.compositionLength_of_isSolvable`: the composition length of a finite solvable group is
-  `Ω(Nat.card G)`.
+* {forward}`TauCeti.compositionFactors_of_isSolvable`: the composition factors of a finite solvable
+  group.
+* {forward}`TauCeti.compositionLength_of_isSolvable`: the composition length of a finite solvable
+  group is {forward_lean}`ArithmeticFunction.cardFactors (Nat.card G)`.
 -/
 
 public section
@@ -39,9 +44,9 @@ universe u
 
 namespace TauCeti
 
-/-- The **composition factors of a finite solvable group** are the cyclic groups `ZMod p` of
-prime order `p`, one for each prime factor `p` of the order of the group, counted with
-multiplicity. -/
+/-- The *composition factors of a finite solvable group* are the cyclic groups
+{forward_lean}`ZMod p` of prime order $`p`, one for each prime factor $`p` of the order of the
+group, counted with multiplicity. -/
 theorem compositionFactors_of_isSolvable (G : Type u) [Group G] [Finite G] [Group.IsSolvable G] :
     compositionFactors G =
       ((Nat.card G).primeFactorsList.pmap
@@ -80,8 +85,9 @@ theorem compositionFactors_of_isSolvable (G : Type u) [Group G] [Finite G] [Grou
       (H₂ := fun _ h ↦ hperm.symm.subset h |> Nat.prime_of_mem_primeFactorsList)),
     List.pmap_cons, ← Multiset.cons_coe, Multiset.singleton_add]
 
-/-- The composition length of a finite solvable group `G` is the number `Ω(Nat.card G)` of prime
-factors of its order, counted with multiplicity. -/
+/-- The composition length of a finite solvable group {lean}`G` is the number
+{lean}`ArithmeticFunction.cardFactors (Nat.card G)` of prime factors of its order, counted with
+multiplicity. -/
 theorem compositionLength_of_isSolvable (G : Type u) [Group G] [Finite G] [Group.IsSolvable G] :
     compositionLength G = ArithmeticFunction.cardFactors (Nat.card G) := by
   rw [← card_compositionFactors, compositionFactors_of_isSolvable, Multiset.coe_card,

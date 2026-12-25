@@ -10,23 +10,24 @@ public import TauCeti.GroupTheory.NormalSubgroup.MinimalNormal
 public import TauCeti.GroupTheory.Solvable.Basic
 import Mathlib.Data.Set.Finite.Lattice
 
+set_option doc.verso true
+
 /-!
 # The solvable radical of a group
 
-`Subgroup.solvableRadical G` is the join of the normal solvable subgroups of `G`. It is
-characteristic for every group. If its carrier is finitely generated, it is solvable, hence the
-largest normal solvable subgroup. If its carrier is finite, it is trivial exactly when the group
-has no abelian minimal normal subgroup. The quotient by any solvable radical has trivial
-solvable radical, and surjective
-homomorphisms with solvable kernel preserve the radical. These statements apply in particular to
-every finite group.
+{forward}`Subgroup.solvableRadical` of $`G` is the join of the normal solvable subgroups of $`G`. It
+is characteristic for every group. If its carrier is finitely generated, it is solvable, hence the
+largest normal solvable subgroup. If its carrier is finite, it is trivial exactly when the group has
+no abelian minimal normal subgroup. The quotient by any solvable radical has trivial solvable
+radical, and surjective homomorphisms with solvable kernel preserve the radical. These statements
+apply in particular to every finite group.
 
 A join of solvable subgroups is solvable when the first normalizes the second, by Mathlib's
-`QuotientGroup.quotientInfEquivProdNormalizerQuotient` and
-`Group.isSolvable_of_subgroup_quotient`. In particular, normal solvable subgroups are closed under
-finite joins. Finite generation puts all generators of the radical into one such subgroup.
-Finiteness also ensures that a nontrivial radical contains a minimal normal subgroup of the
-ambient group.
+{name}`QuotientGroup.quotientInfEquivProdNormalizerQuotient` and
+{name}`Group.isSolvable_of_subgroup_quotient`. In particular, normal solvable subgroups are closed
+under finite joins. Finite generation puts all generators of the radical into one such subgroup.
+Finiteness also ensures that a nontrivial radical contains a minimal normal subgroup of the ambient
+group.
 -/
 
 public section
@@ -35,8 +36,8 @@ namespace Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- The join of the normal solvable subgroups of `G`. It is solvable when its carrier is finitely
-generated. -/
+/-- The join of the normal solvable subgroups of {lean}`G`. It is solvable when its carrier is
+finitely generated. -/
 def solvableRadical (G : Type*) [Group G] : Subgroup G :=
   sSup {N | N.Normal ∧ Group.IsSolvable N}
 

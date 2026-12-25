@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.AmbientGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Negative simple roots in the represented Lie-type groups
 
-`ValidLieTypeIndex.negativeSimpleRootSubgroup` supplies the negative counterpart of
-`ValidLieTypeIndex.simpleRootSubgroup` on every represented ambient group. Both use the same
-Bourbaki node numbering and additive parameter field. In particular, the Suzuki branch uses
-exactly the same B₂-to-C₂ node adapter as its positive counterpart. The branch equations identify
-the maps with the lowering root maps of the existing spin, symplectic, minuscule, tripled,
-short-root, and Geck carriers.
+{forward (full := TauCeti.ValidLieTypeIndex.negativeSimpleRootSubgroup)}`ValidLieTypeIndex.negativeSimpleRootSubgroup`
+supplies the negative counterpart of
+{name (full := TauCeti.ValidLieTypeIndex.simpleRootSubgroup)}`ValidLieTypeIndex.simpleRootSubgroup`
+on every represented ambient group. Both use the same Bourbaki node numbering and additive parameter
+field. In particular, the Suzuki branch uses exactly the same B₂-to-C₂ node adapter as its positive
+counterpart. The branch equations identify the maps with the lowering root maps of the existing
+spin, symplectic, minuscule, tripled, short-root, and Geck carriers.
 
 The uniform Frobenius equation holds on these negative root maps as well as on the positive
 ones. These maps provide the other half of the pinning needed to compare represented models;
 no identification with a canonical group, or generation of the ambient point group, is asserted.
 
-The dispatch follows `ValidLieTypeIndex.AmbientGroup` and the positive-root assembly in
-`Assembly.AmbientGroup`. The root maps and their Frobenius equations are those of the native
-carriers, without a new root enumeration or a new validity predicate.
+The dispatch follows
+{name (full := TauCeti.ValidLieTypeIndex.AmbientGroup)}`ValidLieTypeIndex.AmbientGroup` and the
+positive-root assembly in {module}`TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.AmbientGroup`.
+The root maps and their Frobenius equations are those of the native carriers, without a new root
+enumeration or a new validity predicate.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.17.
 -/
 
 public section
@@ -38,7 +44,7 @@ namespace TauCeti.ValidLieTypeIndex
 noncomputable section
 
 /-- The negative simple root map at a Bourbaki-numbered node of a valid Lie-type index.
-Its parameter is additive, just as for `simpleRootSubgroup`; negating that parameter in the
+Its parameter is additive, just as for {name}`simpleRootSubgroup`; negating that parameter in the
 positive root map would instead remain in the positive root subgroup. -/
 def negativeSimpleRootSubgroup :
     (d : ValidLieTypeIndex) → Fin d.rank → Multiplicative d.Closure →* d.AmbientGroup

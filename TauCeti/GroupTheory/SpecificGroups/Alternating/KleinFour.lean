@@ -12,58 +12,69 @@ import TauCeti.Algebra.Group.Subgroup.Normalizer
 import TauCeti.Algebra.Group.Subgroup.Pointwise
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import TauCeti.GroupTheory.SpecificGroups.Alternating.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Complements of the Klein four-group in the alternating group on four letters
 
-On a four-element type `α`, the subgroup `alternatingGroup.kleinFour α` of `alternatingGroup α`
-consists of the identity and the three double transpositions. Every nonidentity element has cycle
-type `{2, 2}`, hence moves all four points, so `alternatingGroup.kleinFour α` acts freely and
-transitively on `α` (`TauCeti.kleinFourEquiv`).
+On a four-element type $`\alpha`, the subgroup $`\operatorname{kleinFour}(\alpha)`
+({name}`alternatingGroup.kleinFour`) of $`\operatorname{alternatingGroup}(\alpha)` consists of the
+identity and the three double transpositions. Every nonidentity element has cycle type
+{lean}`({2, 2} : Multiset ℕ)`, hence moves all four points, so $`\operatorname{kleinFour}(\alpha)`
+acts freely and transitively on $`\alpha` ({forward}`TauCeti.kleinFourEquiv`).
 
-By `Subgroup.isComplement'_stabilizer`, this regular action makes each point stabilizer
-`MulAction.stabilizer (alternatingGroup α) a` a complement of `alternatingGroup.kleinFour α` in
-`alternatingGroup α` (`TauCeti.isComplement'_kleinFour_stabilizer`), of order three. Conversely,
-any complement has order three, is a Sylow `3`-subgroup, and fixes a unique point of `α` because
-`4 ≡ 1 [MOD 3]`. Thus `a ↦ MulAction.stabilizer (alternatingGroup α) a` is a bijection from `α`
-onto the complements of `alternatingGroup.kleinFour α` (`TauCeti.kleinFourComplementEquiv`).
+By {name}`Subgroup.isComplement'_stabilizer`, this regular action makes each point stabilizer
+$`\operatorname{Stab}_{\operatorname{alternatingGroup}(\alpha)}(a)` ({name}`MulAction.stabilizer`)
+a complement of $`\operatorname{kleinFour}(\alpha)` in $`\operatorname{alternatingGroup}(\alpha)`
+({forward}`TauCeti.isComplement'_kleinFour_stabilizer`), of order three. Conversely, any
+complement has order three, is a Sylow $`3`-subgroup, and fixes a unique point of $`\alpha` because
+{lean}`4 ≡ 1 [MOD 3]`. Thus
+$`a \mapsto \operatorname{Stab}_{\operatorname{alternatingGroup}(\alpha)}(a)` is a bijection
+from $`\alpha` onto the complements of $`\operatorname{kleinFour}(\alpha)`
+({forward}`TauCeti.kleinFourComplementEquiv`).
 
-Conjugation by `alternatingGroup.kleinFour α` permutes the four complements sharply transitively
-(`TauCeti.existsUnique_kleinFour_conj_smul_eq`), and consequently
-`MulAction.stabilizer (alternatingGroup α) a` is the unique complement normalized by
-`MulAction.stabilizer (alternatingGroup α) a`
-(`TauCeti.isComplement'_kleinFour_and_stabilizer_le_normalizer_iff`). Crossed projections and
-local complements of `alternatingGroup.kleinFour α` in `alternatingGroup α` (inside `Equiv.Perm α`)
-are developed in `TauCeti.GroupTheory.Complement.KleinFour`.
+Conjugation by $`\operatorname{kleinFour}(\alpha)` permutes the four complements sharply
+transitively ({forward}`TauCeti.existsUnique_kleinFour_conj_smul_eq`), and consequently
+$`\operatorname{Stab}_{\operatorname{alternatingGroup}(\alpha)}(a)` is the unique complement
+normalized by $`\operatorname{Stab}_{\operatorname{alternatingGroup}(\alpha)}(a)`
+({forward}`TauCeti.isComplement'_kleinFour_and_stabilizer_le_normalizer_iff`). Crossed projections
+and local complements of $`\operatorname{kleinFour}(\alpha)` in
+$`\operatorname{alternatingGroup}(\alpha)` (inside {forward_lean}`Equiv.Perm α`) are developed in
+{module -checked}`TauCeti.GroupTheory.Complement.KleinFour`.
 
 ## Main definitions
 
-* `TauCeti.kleinFourEquiv`: the orbit bijection `alternatingGroup.kleinFour α ≃ α` sending `v` to
-  `v • a` when `Nat.card α = 4`.
-* `TauCeti.kleinFourComplementEquiv`: the bijection between `α` and the complements of
-  `alternatingGroup.kleinFour α` in `alternatingGroup α` sending `a` to
-  `MulAction.stabilizer (alternatingGroup α) a`.
+* {forward}`TauCeti.kleinFourEquiv`: the orbit bijection
+  $`\operatorname{kleinFour}(\alpha) \simeq \alpha` sending $`v` to $`v \cdot a` when
+  {forward_lean}`Nat.card α = 4`.
+* {forward}`TauCeti.kleinFourComplementEquiv`: the bijection between $`\alpha` and the complements
+  of $`\operatorname{kleinFour}(\alpha)` in $`\operatorname{alternatingGroup}(\alpha)` sending $`a`
+  to $`\operatorname{Stab}_{\operatorname{alternatingGroup}(\alpha)}(a)`.
 
 ## Main results
 
-* `TauCeti.normal_map_subtype_kleinFour`, `TauCeti.normal_kleinFour'`: normality of
-  `alternatingGroup.kleinFour α` in `Equiv.Perm α` and in `alternatingGroup α`, for arbitrary `α`.
-* `TauCeti.mem_kleinFour_iff_sq_eq_one`: for `Nat.card α ≤ 4`, `alternatingGroup.kleinFour α`
-  consists of the elements whose square is `1`.
-* `TauCeti.isComplement'_kleinFour_iff_card_eq_three`,
-  `TauCeti.isComplement'_kleinFour_iff_exists_sylow_three`,
-  `TauCeti.isComplement'_kleinFour_iff_exists_stabilizer`: characterizations of the complements of
-  `alternatingGroup.kleinFour α` by order `3`, as Sylow `3`-subgroups (for `Nat.card α ≤ 4`), and
-  as point stabilizers.
-* `TauCeti.existsUnique_kleinFour_conj_smul_eq`: for `Nat.card α ≤ 4`, any two complements of
-  `alternatingGroup.kleinFour α` are conjugate by a unique element of
-  `alternatingGroup.kleinFour α`.
-* `TauCeti.isComplement'_kleinFour_and_stabilizer_le_normalizer_iff`: uniqueness of the complement
-  normalized by a point stabilizer `MulAction.stabilizer (alternatingGroup α) a`.
+* {forward}`TauCeti.normal_map_subtype_kleinFour`, {forward}`TauCeti.normal_kleinFour'`: normality
+  of $`\operatorname{kleinFour}(\alpha)` in {forward_lean}`Equiv.Perm α` and in
+  $`\operatorname{alternatingGroup}(\alpha)`, for arbitrary $`\alpha`.
+* {forward}`TauCeti.mem_kleinFour_iff_sq_eq_one`: for {forward_lean}`Nat.card α ≤ 4`,
+  $`\operatorname{kleinFour}(\alpha)` consists of the elements whose square is $`1`.
+* {forward}`TauCeti.isComplement'_kleinFour_iff_card_eq_three`,
+  {forward}`TauCeti.isComplement'_kleinFour_iff_exists_sylow_three`,
+  {forward}`TauCeti.isComplement'_kleinFour_iff_exists_stabilizer`: characterizations of the
+  complements of $`\operatorname{kleinFour}(\alpha)` by order $`3`, as Sylow $`3`-subgroups (for
+  {forward_lean}`Nat.card α ≤ 4`), and as point stabilizers.
+* {forward}`TauCeti.existsUnique_kleinFour_conj_smul_eq`: for {forward_lean}`Nat.card α ≤ 4`, any
+  two complements of $`\operatorname{kleinFour}(\alpha)` are conjugate by a unique element of
+  $`\operatorname{kleinFour}(\alpha)`.
+* {forward}`TauCeti.isComplement'_kleinFour_and_stabilizer_le_normalizer_iff`: uniqueness of the
+  complement normalized by a point stabilizer
+  $`\operatorname{Stab}_{\operatorname{alternatingGroup}(\alpha)}(a)`.
 
 ## References
 
-* W. Gaschütz, *Zur Erweiterungstheorie der endlichen Gruppen*, J. reine angew. Math. 190
+* W. Gaschütz, _Zur Erweiterungstheorie der endlichen Gruppen_, J. reine angew. Math. 190
   (1952), 93–107.
 -/
 
@@ -76,10 +87,10 @@ namespace TauCeti
 
 variable {α : Type*} [Fintype α] [DecidableEq α]
 
-/-! ### Normality, commutativity, and action of `alternatingGroup.kleinFour` -/
+/-! ### Normality, commutativity, and action of {name}`alternatingGroup.kleinFour` -/
 
-/-- Viewed inside `Equiv.Perm α`, the subgroup `alternatingGroup.kleinFour α` is normal in the
-full symmetric group for any finite type `α`. -/
+/-- Viewed inside {lean}`Equiv.Perm α`, the subgroup {lean}`alternatingGroup.kleinFour α` is normal
+in the full symmetric group for any finite type {lean}`α`. -/
 instance normal_map_subtype_kleinFour :
     ((alternatingGroup.kleinFour α).map (alternatingGroup α).subtype).Normal := by
   have heq : (alternatingGroup.kleinFour α).map (alternatingGroup α).subtype =
@@ -91,13 +102,14 @@ instance normal_map_subtype_kleinFour :
   exact Subgroup.closure_normal_of_forall_conj_mem fun g σ hσ => by
     simpa only [Set.mem_ofPred_eq, cycleType_conj] using hσ
 
-/-- The subgroup `alternatingGroup.kleinFour α` generated by permutations of cycle type `{2, 2}`
-is normal in `alternatingGroup α` for any finite type `α`. -/
+/-- The subgroup {lean}`alternatingGroup.kleinFour α` generated by permutations of cycle type
+{lean}`({2, 2} : Multiset ℕ)` is normal in {lean}`alternatingGroup α` for any finite type {lean}`α`.
+-/
 instance normal_kleinFour' : (alternatingGroup.kleinFour α).Normal :=
   normal_map_subtype_kleinFour.of_map_subtype
 
-/-- When `α` has fewer than four elements, there are no double transpositions and
-`alternatingGroup.kleinFour α` is trivial. -/
+/-- When {lean}`α` has fewer than four elements, there are no double transpositions and
+{lean}`alternatingGroup.kleinFour α` is trivial. -/
 theorem kleinFour_eq_bot_of_card_lt_four (hα : Nat.card α < 4) :
     alternatingGroup.kleinFour α = ⊥ := by
   rw [alternatingGroup.kleinFour, Subgroup.closure_eq_bot_iff]
@@ -111,7 +123,7 @@ theorem kleinFour_eq_bot_of_card_lt_four (hα : Nat.card α < 4) :
     decide
   omega
 
-/-- For `Nat.card α ≤ 4`, `alternatingGroup.kleinFour α` is commutative. -/
+/-- For {lean}`Nat.card α ≤ 4`, {lean}`alternatingGroup.kleinFour α` is commutative. -/
 theorem isMulCommutative_kleinFour (hα : Nat.card α ≤ 4) :
     IsMulCommutative (alternatingGroup.kleinFour α) := by
   rcases lt_or_eq_of_le hα with hlt | hα4
@@ -120,7 +132,7 @@ theorem isMulCommutative_kleinFour (hα : Nat.card α ≤ 4) :
   · have := alternatingGroup.kleinFour_isKleinFour hα4
     exact IsKleinFour.isMulCommutative
 
-/-- For `Nat.card α ≤ 4`, `alternatingGroup.kleinFour α` is a `2`-group. -/
+/-- For {lean}`Nat.card α ≤ 4`, {lean}`alternatingGroup.kleinFour α` is a $`2`-group. -/
 theorem isPGroup_two_kleinFour (hα : Nat.card α ≤ 4) :
     IsPGroup 2 (alternatingGroup.kleinFour α) := by
   rcases lt_or_eq_of_le hα with hlt | hα4
@@ -128,8 +140,8 @@ theorem isPGroup_two_kleinFour (hα : Nat.card α ≤ 4) :
     exact IsPGroup.of_bot
   · exact IsPGroup.of_card (n := 2) (alternatingGroup.kleinFour_card_of_card_eq_four hα4)
 
-/-- For `Nat.card α ≤ 4`, an element of `alternatingGroup α` belongs to
-`alternatingGroup.kleinFour α` if and only if its square is `1`. -/
+/-- For {lean}`Nat.card α ≤ 4`, an element of {lean}`alternatingGroup α` belongs to
+{lean}`alternatingGroup.kleinFour α` if and only if its square is $`1`. -/
 theorem mem_kleinFour_iff_sq_eq_one (hα : Nat.card α ≤ 4) {g : alternatingGroup α} :
     g ∈ alternatingGroup.kleinFour α ↔ g ^ 2 = 1 := by
   rcases lt_or_eq_of_le hα with hlt | hα4
@@ -157,8 +169,8 @@ theorem mem_kleinFour_iff_sq_eq_one (hα : Nat.card α ≤ 4) {g : alternatingGr
           (by simpa only [pow_one, ← Subgroup.coe_pow, Subgroup.coe_one] using
             congrArg Subtype.val h2))
 
-/-- For `Nat.card α ≤ 4`, every nonidentity element of `alternatingGroup.kleinFour α` acts
-without fixed points on `α`. -/
+/-- For {lean}`Nat.card α ≤ 4`, every nonidentity element of {lean}`alternatingGroup.kleinFour α`
+acts without fixed points on {lean}`α`. -/
 theorem smul_ne_self_of_mem_kleinFour (hα : Nat.card α ≤ 4) {g : alternatingGroup α}
     (hg : g ∈ alternatingGroup.kleinFour α) (hne : g ≠ 1) (a : α) : g • a ≠ a := by
   rcases lt_or_eq_of_le hα with hlt | hα4
@@ -174,8 +186,8 @@ theorem smul_ne_self_of_mem_kleinFour (hα : Nat.card α ≤ 4) {g : alternating
     rw [Subgroup.smul_def, Perm.smul_def]
     exact mem_supportFinset_iff.mp (hsupp ▸ Finset.mem_univ a)
 
-/-- For `Nat.card α ≤ 4`, the action of `alternatingGroup.kleinFour α` on `α` has trivial point
-stabilizers. -/
+/-- For {lean}`Nat.card α ≤ 4`, the action of {lean}`alternatingGroup.kleinFour α` on {lean}`α` has
+trivial point stabilizers. -/
 theorem stabilizer_kleinFour_eq_bot (hα : Nat.card α ≤ 4) (a : α) :
     MulAction.stabilizer (alternatingGroup.kleinFour α) a = ⊥ := by
   rw [eq_bot_iff]
@@ -185,8 +197,8 @@ theorem stabilizer_kleinFour_eq_bot (hα : Nat.card α ≤ 4) (a : α) :
   rw [MulAction.mem_stabilizer_iff, Subgroup.smul_def] at hv
   exact smul_ne_self_of_mem_kleinFour hα v.property (Subtype.coe_ne_coe.mpr hne) a hv
 
-/-- For `Nat.card α ≤ 4`, evaluating elements of `alternatingGroup.kleinFour α` at a base point
-`a : α` is injective. -/
+/-- For {lean}`Nat.card α ≤ 4`, evaluating elements of {lean}`alternatingGroup.kleinFour α` at a
+base point $`a : \alpha` is injective. -/
 theorem smul_kleinFour_injective (hα : Nat.card α ≤ 4) (a : α) :
     Function.Injective (fun v : alternatingGroup.kleinFour α => v • a) := by
   intro v₁ v₂ (h : v₁ • a = v₂ • a)
@@ -197,8 +209,8 @@ theorem smul_kleinFour_injective (hα : Nat.card α ≤ 4) (a : α) :
     exact hfix
   exact inv_mul_eq_one.mp (Subgroup.mem_bot.mp hmem)
 
-/-- When `Nat.card α = 4`, the orbit map `v ↦ v • a` identifies `alternatingGroup.kleinFour α`
-with `α`. -/
+/-- When {lean}`Nat.card α = 4`, the orbit map $`v \mapsto v \cdot a` identifies
+{lean}`alternatingGroup.kleinFour α` with {lean}`α`. -/
 noncomputable def kleinFourEquiv (hα4 : Nat.card α = 4) (a : α) :
     alternatingGroup.kleinFour α ≃ α :=
   Equiv.ofBijective (fun v => v • a) <|
@@ -206,21 +218,22 @@ noncomputable def kleinFourEquiv (hα4 : Nat.card α = 4) (a : α) :
       ⟨smul_kleinFour_injective hα4.le a,
         (alternatingGroup.kleinFour_card_of_card_eq_four hα4).trans hα4.symm⟩
 
-/-- `TauCeti.kleinFourEquiv` acts by evaluating permutations at the base point `a`. -/
+/-- {name}`TauCeti.kleinFourEquiv` acts by evaluating permutations at the base point {lean}`a`. -/
 @[simp]
 theorem kleinFourEquiv_apply (hα4 : Nat.card α = 4) (a : α) (v : alternatingGroup.kleinFour α) :
     kleinFourEquiv hα4 a v = v • a := by
   rfl
 
-/-- The inverse of `TauCeti.kleinFourEquiv` sends `b` to an element carrying `a` to `b`. -/
+/-- The inverse of {name}`TauCeti.kleinFourEquiv` sends {lean}`b` to an element carrying {lean}`a`
+to {lean}`b`. -/
 @[simp]
 theorem kleinFourEquiv_symm_apply_smul (hα4 : Nat.card α = 4) (a b : α) :
     (kleinFourEquiv hα4 a).symm b • a = b := by
   rw [← kleinFourEquiv_apply hα4 a]
   exact (kleinFourEquiv hα4 a).apply_symm_apply b
 
-/-- The inverse of `TauCeti.kleinFourEquiv` cancels the action of `alternatingGroup.kleinFour α`
-on the base point `a`. -/
+/-- The inverse of {name}`TauCeti.kleinFourEquiv` cancels the action of
+{lean}`alternatingGroup.kleinFour α` on the base point {lean}`a`. -/
 @[simp]
 theorem kleinFourEquiv_symm_smul (hα4 : Nat.card α = 4) (a : α)
     (v : alternatingGroup.kleinFour α) :
@@ -228,31 +241,32 @@ theorem kleinFourEquiv_symm_smul (hα4 : Nat.card α = 4) (a : α)
   rw [← kleinFourEquiv_apply hα4 a]
   exact (kleinFourEquiv hα4 a).symm_apply_apply v
 
-/-- The inverse of `TauCeti.kleinFourEquiv` cancels the coerced `alternatingGroup α`-action of
-`v : alternatingGroup.kleinFour α` on the base point `a`. -/
+/-- The inverse of {name}`TauCeti.kleinFourEquiv` cancels the coerced
+{lean}`alternatingGroup α`-action of {lean}`v : alternatingGroup.kleinFour α` on the base point
+{lean}`a`. -/
 @[simp]
 theorem kleinFourEquiv_symm_coe_smul (hα4 : Nat.card α = 4) (a : α)
     (v : alternatingGroup.kleinFour α) :
     (kleinFourEquiv hα4 a).symm ((v : alternatingGroup α) • a) = v := by
   rw [← Subgroup.smul_def, kleinFourEquiv_symm_smul]
 
-/-- The inverse of `TauCeti.kleinFourEquiv` sends the base point `a` to `1`. -/
+/-- The inverse of {name}`TauCeti.kleinFourEquiv` sends the base point {lean}`a` to $`1`. -/
 @[simp]
 theorem kleinFourEquiv_symm_self (hα4 : Nat.card α = 4) (a : α) :
     (kleinFourEquiv hα4 a).symm a = 1 := by
   rw [(kleinFourEquiv hα4 a).symm_apply_eq, kleinFourEquiv_apply, one_smul]
 
-/-- `(kleinFourEquiv hα4 a).symm b` is characterized as the unique element of
-`alternatingGroup.kleinFour α` mapping `a` to `b`. -/
+/-- {lean}`(kleinFourEquiv hα4 a).symm b` is characterized as the unique element of
+{lean}`alternatingGroup.kleinFour α` mapping {lean}`a` to {lean}`b`. -/
 theorem kleinFourEquiv_symm_eq_iff (hα4 : Nat.card α = 4) (a b : α)
     (v : alternatingGroup.kleinFour α) :
     (kleinFourEquiv hα4 a).symm b = v ↔ v • a = b := by
   rw [(kleinFourEquiv hα4 a).symm_apply_eq, kleinFourEquiv_apply, eq_comm]
 
-/-! ### Classification of complements of `alternatingGroup.kleinFour` -/
+/-! ### Classification of complements of {name}`alternatingGroup.kleinFour` -/
 
-/-- When `Nat.card α = 4`, every point stabilizer in `alternatingGroup α` is a complement of
-`alternatingGroup.kleinFour α`. -/
+/-- When {lean}`Nat.card α = 4`, every point stabilizer in {lean}`alternatingGroup α` is a
+complement of {lean}`alternatingGroup.kleinFour α`. -/
 theorem isComplement'_kleinFour_stabilizer (hα4 : Nat.card α = 4) (a : α) :
     (alternatingGroup.kleinFour α).IsComplement' (MulAction.stabilizer (alternatingGroup α) a) := by
   refine Subgroup.isComplement'_stabilizer a
@@ -262,7 +276,8 @@ theorem isComplement'_kleinFour_stabilizer (hα4 : Nat.card α = 4) (a : α) :
   rw [Subgroup.smul_def, Subgroup.coe_inv, inv_smul_eq_iff]
   exact (kleinFourEquiv_symm_apply_smul hα4 a (g • a)).symm
 
-/-- When `Nat.card α = 4`, every point stabilizer in `alternatingGroup α` has order `3`. -/
+/-- When {lean}`Nat.card α = 4`, every point stabilizer in {lean}`alternatingGroup α` has order
+$`3`. -/
 theorem card_stabilizer_alternatingGroup_of_card_eq_four (hα4 : Nat.card α = 4) (a : α) :
     Nat.card (MulAction.stabilizer (alternatingGroup α) a) = 3 := by
   have h := (isComplement'_kleinFour_stabilizer hα4 a).card_mul_card
@@ -270,8 +285,8 @@ theorem card_stabilizer_alternatingGroup_of_card_eq_four (hα4 : Nat.card α = 4
     alternatingGroup.card_of_card_eq_four hα4] at h
   omega
 
-/-- When `Nat.card α = 4`, a subgroup of `alternatingGroup α` complements
-`alternatingGroup.kleinFour α` if and only if it has order `3`. -/
+/-- When {lean}`Nat.card α = 4`, a subgroup of {lean}`alternatingGroup α` complements
+{lean}`alternatingGroup.kleinFour α` if and only if it has order $`3`. -/
 theorem isComplement'_kleinFour_iff_card_eq_three (hα4 : Nat.card α = 4)
     {D : Subgroup (alternatingGroup α)} :
     (alternatingGroup.kleinFour α).IsComplement' D ↔ Nat.card D = 3 := by
@@ -288,8 +303,8 @@ theorem isComplement'_kleinFour_iff_card_eq_three (hα4 : Nat.card α = 4)
     · rw [alternatingGroup.kleinFour_card_of_card_eq_four hα4, hD]
       decide
 
-/-- For `Nat.card α ≤ 4`, the complements of `alternatingGroup.kleinFour α` in
-`alternatingGroup α` are precisely the Sylow `3`-subgroups. -/
+/-- For {lean}`Nat.card α ≤ 4`, the complements of {lean}`alternatingGroup.kleinFour α` in
+{lean}`alternatingGroup α` are precisely the Sylow $`3`-subgroups. -/
 theorem isComplement'_kleinFour_iff_exists_sylow_three (hα : Nat.card α ≤ 4)
     {D : Subgroup (alternatingGroup α)} :
     (alternatingGroup.kleinFour α).IsComplement' D ↔
@@ -322,8 +337,8 @@ theorem isComplement'_kleinFour_iff_exists_sylow_three (hα : Nat.card α ≤ 4)
         Nat.factorization_eq_zero_of_not_dvd (by decide), Nat.prime_three.factorization_self]
       simp
 
-/-- When `Nat.card α = 4`, the complements of `alternatingGroup.kleinFour α` in
-`alternatingGroup α` are precisely the point stabilizers. -/
+/-- When {lean}`Nat.card α = 4`, the complements of {lean}`alternatingGroup.kleinFour α` in
+{lean}`alternatingGroup α` are precisely the point stabilizers. -/
 theorem isComplement'_kleinFour_iff_exists_stabilizer (hα4 : Nat.card α = 4)
     {D : Subgroup (alternatingGroup α)} :
     (alternatingGroup.kleinFour α).IsComplement' D ↔
@@ -345,8 +360,8 @@ theorem isComplement'_kleinFour_iff_exists_stabilizer (hα4 : Nat.card α = 4)
   · rintro ⟨a, rfl⟩
     exact isComplement'_kleinFour_stabilizer hα4 a
 
-/-- When `Nat.card α = 4`, every complement of `alternatingGroup.kleinFour α` in
-`alternatingGroup α` is the point stabilizer of a unique element of `α`. -/
+/-- When {lean}`Nat.card α = 4`, every complement of {lean}`alternatingGroup.kleinFour α` in
+{lean}`alternatingGroup α` is the point stabilizer of a unique element of {lean}`α`. -/
 theorem existsUnique_stabilizer_eq_of_isComplement'_kleinFour (hα4 : Nat.card α = 4)
     {D : Subgroup (alternatingGroup α)} (hD : (alternatingGroup.kleinFour α).IsComplement' D) :
     ∃! a : α, MulAction.stabilizer (alternatingGroup α) a = D := by
@@ -355,8 +370,9 @@ theorem existsUnique_stabilizer_eq_of_isComplement'_kleinFour (hα4 : Nat.card �
   exact eq_of_forall_mem_stabilizer_alternatingGroup_smul_eq hα4.ge fun g hg =>
     MulAction.mem_stabilizer_iff.mp (hb.symm ▸ hg)
 
-/-- When `Nat.card α = 4`, sending `a : α` to `MulAction.stabilizer (alternatingGroup α) a`
-identifies `α` with the complements of `alternatingGroup.kleinFour α` in `alternatingGroup α`. -/
+/-- When {lean}`Nat.card α = 4`, the map
+{lean}`fun a : α ↦ MulAction.stabilizer (alternatingGroup α) a` identifies {lean}`α` with the
+complements of {lean}`alternatingGroup.kleinFour α` in {lean}`alternatingGroup α`. -/
 noncomputable def kleinFourComplementEquiv (hα4 : Nat.card α = 4) :
     α ≃ {D : Subgroup (alternatingGroup α) // (alternatingGroup.kleinFour α).IsComplement' D} :=
   Equiv.ofBijective (fun a => ⟨MulAction.stabilizer (alternatingGroup α) a,
@@ -370,14 +386,16 @@ noncomputable def kleinFourComplementEquiv (hα4 : Nat.card α = 4) :
         let ⟨a, ha⟩ := (isComplement'_kleinFour_iff_exists_stabilizer hα4).mp hD
         ⟨a, Subtype.ext ha.symm⟩⟩
 
-/-- `TauCeti.kleinFourComplementEquiv` sends `a` to the point stabilizer of `a`. -/
+/-- {name}`TauCeti.kleinFourComplementEquiv` sends {lean}`a` to the point stabilizer of {lean}`a`.
+-/
 @[simp]
 theorem coe_kleinFourComplementEquiv_apply (hα4 : Nat.card α = 4) (a : α) :
     (kleinFourComplementEquiv hα4 a : Subgroup (alternatingGroup α)) =
       MulAction.stabilizer (alternatingGroup α) a := by
   rfl
 
-/-- The inverse of `TauCeti.kleinFourComplementEquiv` recovers the fixed point of a complement. -/
+/-- The inverse of {name}`TauCeti.kleinFourComplementEquiv` recovers the fixed point of a
+complement. -/
 @[simp]
 theorem stabilizer_kleinFourComplementEquiv_symm_apply (hα4 : Nat.card α = 4)
     (D : {D : Subgroup (alternatingGroup α) // (alternatingGroup.kleinFour α).IsComplement' D}) :
@@ -385,7 +403,8 @@ theorem stabilizer_kleinFourComplementEquiv_symm_apply (hα4 : Nat.card α = 4)
   rw [← coe_kleinFourComplementEquiv_apply hα4]
   exact congrArg Subtype.val ((kleinFourComplementEquiv hα4).apply_symm_apply D)
 
-/-- `(kleinFourComplementEquiv hα4).symm D` is `a` if and only if `D` is the stabilizer of `a`. -/
+/-- {lean}`(kleinFourComplementEquiv hα4).symm D` is {lean}`a` if and only if {lean}`D` is the
+stabilizer of {lean}`a`. -/
 theorem kleinFourComplementEquiv_symm_eq_iff (hα4 : Nat.card α = 4)
     (D : {D : Subgroup (alternatingGroup α) // (alternatingGroup.kleinFour α).IsComplement' D})
     (a : α) :
@@ -393,17 +412,18 @@ theorem kleinFourComplementEquiv_symm_eq_iff (hα4 : Nat.card α = 4)
       (D : Subgroup (alternatingGroup α)) = MulAction.stabilizer (alternatingGroup α) a :=
   (kleinFourComplementEquiv hα4).symm_apply_eq.trans Subtype.ext_iff
 
-/-- When `Nat.card α = 4`, `alternatingGroup.kleinFour α` has exactly four complements in
-`alternatingGroup α`. -/
+/-- When {lean}`Nat.card α = 4`, {lean}`alternatingGroup.kleinFour α` has exactly four complements
+in {lean}`alternatingGroup α`. -/
 theorem card_isComplement'_kleinFour (hα4 : Nat.card α = 4) :
     Nat.card {D : Subgroup (alternatingGroup α) //
       (alternatingGroup.kleinFour α).IsComplement' D} = 4 :=
   (Nat.card_congr (kleinFourComplementEquiv hα4).symm).trans hα4
 
-/-! ### `V₄`-conjugacy and invariant complements in `alternatingGroup α` -/
+/-! ### $`V_4`-conjugacy and invariant complements in $`\operatorname{alternatingGroup}(\alpha)` -/
 
-/-- For `Nat.card α ≤ 4`, any two complements of `alternatingGroup.kleinFour α` in
-`alternatingGroup α` are conjugate by a unique element of `alternatingGroup.kleinFour α`. -/
+/-- For {lean}`Nat.card α ≤ 4`, any two complements of {lean}`alternatingGroup.kleinFour α` in
+{lean}`alternatingGroup α` are conjugate by a unique element of
+{lean}`alternatingGroup.kleinFour α`. -/
 theorem existsUnique_kleinFour_conj_smul_eq (hα : Nat.card α ≤ 4)
     {D D' : Subgroup (alternatingGroup α)}
     (hD : (alternatingGroup.kleinFour α).IsComplement' D)
@@ -427,9 +447,9 @@ theorem existsUnique_kleinFour_conj_smul_eq (hα : Nat.card α ≤ 4)
           (isComplement'_kleinFour_stabilizer hα4 b)).unique hv rfl
       exact ((kleinFourEquiv_symm_eq_iff hα4 a b v).mpr hva).symm
 
-/-- When `Nat.card α = 4`, `MulAction.stabilizer (alternatingGroup α) a` is the unique complement
-of `alternatingGroup.kleinFour α` in `alternatingGroup α` normalized by
-`MulAction.stabilizer (alternatingGroup α) a`. -/
+/-- When {lean}`Nat.card α = 4`, {lean}`MulAction.stabilizer (alternatingGroup α) a` is the unique
+complement of {lean}`alternatingGroup.kleinFour α` in {lean}`alternatingGroup α` normalized by
+{lean}`MulAction.stabilizer (alternatingGroup α) a`. -/
 theorem isComplement'_kleinFour_and_stabilizer_le_normalizer_iff (hα4 : Nat.card α = 4) (a : α)
     {D : Subgroup (alternatingGroup α)} :
     (alternatingGroup.kleinFour α).IsComplement' D ∧

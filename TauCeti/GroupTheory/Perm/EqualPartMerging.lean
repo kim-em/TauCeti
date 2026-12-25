@@ -9,38 +9,44 @@ public import TauCeti.Data.Multiset.EqualPartMerging
 public import TauCeti.GroupTheory.Perm.Partition
 import Mathlib.Algebra.Order.Group.Multiset
 import TauCeti.GroupTheory.Perm.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutations whose cycle type is a merging of a partition
 
-For a partition `ρ` of `n`, a bound `y`, and a finite carrier `α`, `TauCeti.mergePerms α y ρ` is
-the set of permutations of `α` whose full cycle type (with fixed points counted as parts `1`) is a
-`y`-merging of the parts of `ρ`, in the sense of `TauCeti.EqualPartMerging`. Membership forces
-`n` to be the cardinality of `α`, and the set is closed under conjugation and relabelling.
+For a partition $`\rho` of $`n`, a bound $`y`, and a finite carrier $`\alpha`,
+{forward}`TauCeti.mergePerms`, applied to $`\alpha`, $`y` and $`\rho`, is the set of permutations of
+$`\alpha` whose full cycle type (with fixed points counted as parts $`1`) is a $`y`-merging of the
+parts of $`\rho`, in the sense of {name}`TauCeti.EqualPartMerging`. Membership forces $`n` to be the
+cardinality of $`\alpha`, and the set is closed under conjugation and relabelling.
 
-The source of such permutations is `Function.Semiconj.equalPartMerging_replicate_fullCycleType`:
-if `r : α → β` intertwines `σ` with a permutation `ψ` consisting of a single cycle of length `d`,
-and every fibre of `r` has `m` points, then the cycles of `σ` lying over that cycle have lengths
-`d * mᵢ` with `0 < mᵢ ≤ m` and `∑ mᵢ = m`, so the full cycle type of `σ` is an `m`-merging of `m`
-copies of `d`. Applied to the reduction of the roots of a polynomial modulo a prime and a
-Frobenius element, it compares the cycle type of the Frobenius element with the factor degrees
-at a ramified prime (Bary-Soroker, Koukoulopoulos and Kozma, *Irreducibility of random
+The source of such permutations is
+{forward}`Function.Semiconj.equalPartMerging_replicate_fullCycleType`: if $`r : \alpha \to \beta`
+intertwines $`\sigma` with a permutation $`\psi` consisting of a single cycle of length $`d`, and
+every fibre of $`r` has $`m` points, then the cycles of $`\sigma` lying over that cycle have lengths
+$`d \cdot m_i` with $`0 < m_i \le m` and $`\sum_i m_i = m`, so the full cycle type of $`\sigma` is
+an $`m`-merging of $`m` copies of $`d`. Applied to the reduction of the roots of a polynomial modulo
+a prime and a Frobenius element, it compares the cycle type of the Frobenius element with the factor
+degrees at a ramified prime (Bary-Soroker, Koukoulopoulos and Kozma, *Irreducibility of random
 polynomials: general measures*, Lemma 11.3 and Claim 11.4).
 
 ## Main definitions
 
-* `TauCeti.mergePerms α y ρ`: the permutations whose full cycle type is a `y`-merging of `ρ.parts`.
+* {forward}`TauCeti.mergePerms`, applied to $`\alpha`, $`y` and $`\rho`: the permutations whose full
+  cycle type is a $`y`-merging of {forward_lean}`(ρ : Nat.Partition n).parts`.
 
 ## Main results
 
-* `TauCeti.mergePerms_mono`: the set grows with the bound.
-* `TauCeti.card_eq_of_mem_mergePerms`: a member forces `Fintype.card α = n`.
-* `TauCeti.conj_mem_mergePerms_iff`, `TauCeti.permCongr_mem_mergePerms_iff`: invariance under
-  conjugation and under relabelling along `α ≃ β`.
-* `TauCeti.mem_mergePerms_iff_of_lt_two`: for `1 ≤ y < 2`, membership says the full cycle type
-  is `ρ.parts`.
-* `Function.Semiconj.equalPartMerging_replicate_fullCycleType`: cycles lying over a single cycle
-  of length `d`, with fibres of `m` points, form an `m`-merging of `m` copies of `d`.
+* {forward}`TauCeti.mergePerms_mono`: the set grows with the bound.
+* {forward}`TauCeti.card_eq_of_mem_mergePerms`: a member forces $`\operatorname{card}(\alpha) = n`.
+* {forward}`TauCeti.conj_mem_mergePerms_iff`, {forward}`TauCeti.permCongr_mem_mergePerms_iff`:
+  invariance under conjugation and under relabelling along $`\alpha \simeq \beta`.
+* {forward}`TauCeti.mem_mergePerms_iff_of_lt_two`: for $`1 \le y < 2`, membership says the full
+  cycle type is {forward_lean}`(ρ : Nat.Partition n).parts`.
+* {forward}`Function.Semiconj.equalPartMerging_replicate_fullCycleType`: cycles lying over a single
+  cycle of length $`d`, with fibres of $`m` points, form an $`m`-merging of $`m` copies of $`d`.
 -/
 
 public section
@@ -55,8 +61,8 @@ variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq
   {n : ℕ} {y z : ℝ} {ρ : n.Partition} {σ : Perm α}
 
 variable (α) in
-/-- The permutations of `α` whose full cycle type, fixed points counted as parts `1`, is a
-`y`-merging of the parts of the partition `ρ`. -/
+/-- The permutations of {lean}`α` whose full cycle type, fixed points counted as parts $`1`, is a
+{lean}`y`-merging of the parts of the partition {lean}`ρ`. -/
 def mergePerms (y : ℝ) (ρ : n.Partition) : Set (Perm α) :=
   {σ | EqualPartMerging y ρ.parts σ.fullCycleType}
 
@@ -69,23 +75,24 @@ theorem mem_mergePerms : σ ∈ mergePerms α y ρ ↔ EqualPartMerging y ρ.par
 theorem mergePerms_mono (hyz : y ≤ z) : mergePerms α y ρ ⊆ mergePerms α z ρ :=
   fun _ hσ => EqualPartMerging.mono hσ hyz
 
-/-- A permutation whose full cycle type is a merging of a partition of `n` acts on a carrier of
-cardinality `n`. -/
+/-- A permutation whose full cycle type is a merging of a partition of {lean}`n` acts on a carrier
+of cardinality {lean}`n`. -/
 theorem card_eq_of_mem_mergePerms (hσ : σ ∈ mergePerms α y ρ) : Fintype.card α = n := by
   rw [← sum_fullCycleType σ, ← hσ.sum_eq, ρ.parts_sum]
 
-/-- Conjugation preserves membership in `mergePerms`. -/
+/-- Conjugation preserves membership in {name}`mergePerms`. -/
 theorem conj_mem_mergePerms_iff (g : Perm α) :
     g * σ * g⁻¹ ∈ mergePerms α y ρ ↔ σ ∈ mergePerms α y ρ := by
   simp
 
-/-- Relabelling the carrier along `e : α ≃ β` preserves membership in `mergePerms`. -/
+/-- Relabelling the carrier along $`e : \alpha \simeq \beta` preserves membership in
+{name}`mergePerms`. -/
 theorem permCongr_mem_mergePerms_iff (e : α ≃ β) :
     e.permCongr σ ∈ mergePerms β y ρ ↔ σ ∈ mergePerms α y ρ := by
   simp
 
-/-- For `1 ≤ y < 2`, a permutation lies in `mergePerms α y ρ` exactly when its full cycle type is
-the multiset of parts of `ρ`. -/
+/-- For $`1 \le y < 2`, a permutation lies in {lean}`mergePerms α y ρ` exactly when its full cycle
+type is the multiset of parts of {lean}`ρ`. -/
 theorem mem_mergePerms_iff_of_lt_two (hy₁ : 1 ≤ y) (hy₂ : y < 2) :
     σ ∈ mergePerms α y ρ ↔ ρ.parts = σ.fullCycleType := by
   rw [mem_mergePerms, equalPartMerging_iff_eq_of_lt_two hy₁ hy₂]
@@ -103,9 +110,9 @@ open TauCeti
 
 variable {α β : Type*} [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 
-/-- If the cycles `q` of `σ` have lengths `K q * d` with `0 < K q ≤ m` and `∑ q, K q = m`, then
-the full cycle type of `σ` is an `m`-merging of `m` copies of `d`, with one block of `K q`
-copies of `d` for each cycle. -/
+/-- If the cycles $`q` of {lean}`σ` have lengths $`K(q) \cdot d` with $`0 < K q \le m` and
+{lean}`∑ q, K q = m`, then the full cycle type of {lean}`σ` is an {lean}`m`-merging of {lean}`m`
+copies of {lean}`d`, with one block of $`K(q)` copies of {lean}`d` for each cycle. -/
 private theorem equalPartMerging_of_cycle_counts {σ : Perm α}
     [Fintype (Quotient (SameCycle.setoid σ))] {d m : ℕ} (K : Quotient (SameCycle.setoid σ) → ℕ)
     (hK : ∀ x, K (Quotient.mk _ x) * d = minimalPeriod σ x) (hKpos : ∀ q, 0 < K q)
@@ -129,8 +136,9 @@ private theorem equalPartMerging_of_cycle_counts {σ : Perm α}
 
 omit [DecidableEq α] [Fintype β] in
 open scoped Classical in
-/-- The points over `r x` lying on the cycle of `x`, counted as a filter of the quotient by
-`σ.SameCycle`, are the set of points `y` with `σ.SameCycle x y` and `r y = r x`. -/
+/-- The points over {lean}`r x` lying on the cycle of {lean}`x`, counted as a filter of the quotient
+by {lean}`σ.SameCycle`, are the set of points $`y` with $`\operatorname{SameCycle}_\sigma(x, y)` and
+$`r(y) = r(x)`. -/
 private theorem card_filter_mk_eq_ncard_sameCycle {σ : Perm α} (r : α → β) (x : α) :
     #{y | r y = r x ∧ Quotient.mk (SameCycle.setoid σ) y = Quotient.mk _ x} =
       {y | σ.SameCycle x y ∧ r y = r x}.ncard := by
@@ -142,11 +150,12 @@ private theorem card_filter_mk_eq_ncard_sameCycle {σ : Perm α} (r : α → β)
   simp only [Finset.coe_filter, Finset.mem_univ, true_and, Set.mem_ofPred_eq, Quotient.eq]
   exact and_comm.trans (and_congr_left' ⟨SameCycle.symm, SameCycle.symm⟩)
 
-/-- **Cycles above a single cycle merge equal parts.** Let `r : α → β` intertwine `σ` with a
-permutation `ψ` that is a single cycle of length `d`, fixed points included, and let every fibre
-of `r` have `m` points. Then each cycle of `σ` has length `d * mᵢ`, where `0 < mᵢ ≤ m` is the
-number of its points in any one fibre, and these `mᵢ` sum to `m`. So the full cycle type of `σ` is
-an `m`-merging of `m` copies of `d`: one block of `mᵢ` copies of `d` for each cycle. -/
+/-- *Cycles above a single cycle merge equal parts.* Let $`r : \alpha \to \beta` intertwine
+{lean}`σ` with a permutation {lean}`ψ` that is a single cycle of length {lean}`d`, fixed points
+included, and let every fibre of {lean}`r` have {lean}`m` points. Then each cycle of {lean}`σ` has
+length $`d \cdot m_i`, where $`0 < m_i \le m` is the number of its points in any one fibre, and
+these $`m_i` sum to {lean}`m`. So the full cycle type of {lean}`σ` is an {lean}`m`-merging of
+{lean}`m` copies of {lean}`d`: one block of $`m_i` copies of {lean}`d` for each cycle. -/
 theorem equalPartMerging_replicate_fullCycleType {r : α → β} {σ : Perm α} {ψ : Perm β}
     (h : Semiconj r σ ψ) {d m : ℕ} (hψ : ψ.fullCycleType = {d})
     (hr : ∀ b, Fintype.card {a // r a = b} = m) :

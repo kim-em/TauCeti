@@ -8,19 +8,22 @@ module
 public import Mathlib.GroupTheory.PGroup
 import TauCeti.GroupTheory.Complement.Local
 import TauCeti.GroupTheory.PGroup.Coset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elements of prime-power order in a coset of a normal `p'`-subgroup
+# Elements of prime-power order in a coset of a normal $`p'`-subgroup
 
-Let `N` be a normal subgroup of order prime to `p`. Two elements of `p`-power order lying in the
-same coset of `N` are conjugate by an element of `N`
-(`TauCeti.exists_mem_conj_eq_of_mul_inv_mem`). Indeed, if `t` has `p`-power order then `⟨t⟩` is a
-complement of `N` in `N ⟨t⟩`, so it is a Sylow `p`-subgroup there, and every `p`-subgroup of
-`N ⟨t⟩` lies in a conjugate of it.
+Let $`N` be a normal subgroup of order prime to $`p`. Two elements of $`p`-power order lying in the
+same coset of $`N` are conjugate by an element of $`N`
+({forward}`TauCeti.exists_mem_conj_eq_of_mul_inv_mem`). Indeed, if $`t` has $`p`-power order then
+$`\langle t\rangle` is a complement of $`N` in $`N \langle t\rangle`, so it is a Sylow $`p`-subgroup
+there, and every $`p`-subgroup of $`N \langle t\rangle` lies in a conjugate of it.
 
-This is the conjugacy statement behind the description of the subgroup `Z*_p(G)` through
-centralizers: an element `t` of `p`-power order is central modulo the `p'`-core `N` exactly when
-`G = C_G(t) N`.
+This is the conjugacy statement behind the description of the subgroup $`Z^*_p(G)` through
+centralizers: an element $`t` of $`p`-power order is central modulo the $`p'`-core $`N` exactly when
+$`G = C_G(t) N`.
 
 ## References
 
@@ -36,8 +39,9 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {p : ℕ} [Fact p.Prime] {N : Subgroup G} [N.Normal]
 
-/-- Let `N` be a normal subgroup of order prime to `p`. If `t` and `x` have `p`-power order and
-lie in the same coset of `N`, then some `n ∈ N` conjugates `x` to `t`. -/
+/-- Let {lean}`N` be a normal subgroup of order prime to {lean}`p`. If {lean}`t` and {lean}`x` have
+{lean}`p`-power order and lie in the same coset of {lean}`N`, then some $`n \in N` conjugates
+{lean}`x` to {lean}`t`. -/
 theorem exists_mem_conj_eq_of_mul_inv_mem [Finite G] (hN : ¬ p ∣ Nat.card N) {t x : G}
     (ht : IsPGroup p (zpowers t)) (hx : IsPGroup p (zpowers x)) (hxt : x * t⁻¹ ∈ N) :
     ∃ n ∈ N, n * x * n⁻¹ = t := by

@@ -7,18 +7,23 @@ module
 
 public import TauCeti.Combinatorics.Words.MarkClusters
 public import TauCeti.GroupTheory.OrderOfElement.NoRelation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclic words marked by intersections with a power image
 
-For a word of period `N` read along a group orbit, mark the positions at which the orbit meets
-a target set. For a translated power image in a long orbit, the window bound from `NoRelation`
-gives clusters of at most two nearby marks. If the target meets the orbit in at most one point,
-then any two marked exponents differ by a multiple of the orbit order. The short-orbit bound
-from `NoRelation` supplies this hypothesis for translated power images.
+For a word of period $`N` read along a group orbit, mark the positions at which the orbit meets a
+target set. For a translated power image in a long orbit, the window bound from
+{forward_lean (ns := TauCeti.NoRelation)}`NoRelation` gives clusters of at most two nearby marks. If
+the target meets the orbit in at most one point, then any two marked exponents differ by a multiple
+of the orbit order. The short-orbit bound from {forward_lean (ns := TauCeti.NoRelation)}`NoRelation`
+supplies this hypothesis for translated power images.
 
-The motivating orbit bounds for thick places are those of Levent Alpöge's formalization
-`Formalism.HC.Frame.hostThickOrbit` and `GlobalTheory.HTW.LongWindow.main`.
+The motivating orbit bounds for thick places are those of Levent Alpöge's formalization the source's
+host thick orbit lemma (in its Formalism.HC.Frame module) and the source's main long window theorem
+(in its GlobalTheory.HTW.LongWindow module).
 -/
 
 public section
@@ -30,13 +35,14 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {N L j : ℕ} {T : Set ℤ} {a y h u : G}
 
-/-- The positions in `ZMod N` with a representative exponent `i` for which `y * h ^ i ∈ S`.
-When `orderOf h ∣ N`, membership does not depend on the choice of representative. -/
+/-- The positions in {lean}`ZMod N` with a representative exponent $`i` for which
+$`y \cdot h^i \in S`. When {lean}`orderOf h ∣ N`, membership does not depend on the choice of
+representative. -/
 def orbitMarks (N : ℕ) (y h : G) (S : Set G) : Set (ZMod N) :=
   ((↑) : ℤ → ZMod N) '' {i | y * h ^ i ∈ S}
 
-/-- A position is marked iff some integer representative exponent lands in `S`. This holds
-for every period; `intCast_mem_orbitMarks_iff` simplifies it at compatible periods. -/
+/-- A position is marked iff some integer representative exponent lands in {lean}`S`. This holds
+for every period; {forward}`intCast_mem_orbitMarks_iff` simplifies it at compatible periods. -/
 theorem mem_orbitMarks_iff {S : Set G} {i : ZMod N} :
     i ∈ orbitMarks N y h S ↔ ∃ k : ℤ, y * h ^ k ∈ S ∧ (k : ZMod N) = i :=
   Iff.rfl
@@ -61,15 +67,15 @@ theorem intCast_mem_orbitMarks_iff (hN : orderOf h ∣ N) (S : Set G) (i : ℤ) 
     exact ⟨i, hi, rfl⟩
 
 /-- In a long orbit, a translated power image of a set without short relations marks at most
-two positions in each window of `L` consecutive exponents. -/
+two positions in each window of {lean}`L` consecutive exponents. -/
 theorem NoRelation.encard_orbitMarks_window_le_two (hT : NoRelation L T) (hN : orderOf h ∣ N)
     (hTM : ∀ s ∈ T, 0 ≤ s ∧ (s : ℝ) < orderOf a / (4 * L)) (hh : 4 * L < orderOf h)
     (k : ℤ) :
     {i ∈ Ico k (k + L) | (i : ZMod N) ∈ orbitMarks N y h (u • ((a ^ ·) '' T))}.encard ≤ 2 := by
   simpa only [intCast_mem_orbitMarks_iff hN] using hT.encard_setOf_mem_Ico_le_two hTM hh y u k
 
-/-- The long-orbit word has clusters of depth `j` when the `2 * j + 1` positions tested fit
-in a window of length `L`. -/
+/-- The long-orbit word has clusters of depth {lean}`j` when the $`2 \cdot j + 1` positions tested
+fit in a window of length {lean}`L`. -/
 theorem NoRelation.hasMarkClusters_orbitMarks (hT : NoRelation L T) (hN : orderOf h ∣ N)
     (hTM : ∀ s ∈ T, 0 ≤ s ∧ (s : ℝ) < orderOf a / (4 * L)) (hh : 4 * L < orderOf h)
     (hj : 2 * j < L) : (orbitMarks N y h (u • ((a ^ ·) '' T))).HasMarkClusters j :=

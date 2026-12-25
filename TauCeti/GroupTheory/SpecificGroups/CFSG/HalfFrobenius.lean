@@ -7,34 +7,40 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialIsogeny
 public import TauCeti.LinearAlgebra.RootSystem.Isogeny.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The odd half-Frobenius power of a Suzuki--Ree index
 
-The Steinberg endomorphism of a Suzuki, Ree or Tits group is not a Frobenius but an *odd power of
-a half-Frobenius*: the exceptional isogeny `τ` of the pinned ambient group, which squares to the
-prime-field Frobenius, raised to the odd exponent `2 * m + 1`. This file takes that odd power on
-root data, where `τ` already lives as
-`TauCeti.SuzukiReeIndex.datumSpecialIsogeny`, and proves the relation
+The Steinberg endomorphism of a Suzuki, Ree or Tits group is not a Frobenius but an *odd power of a
+half-Frobenius*: the exceptional isogeny $`\tau` of the pinned ambient group, which squares to the
+prime-field Frobenius, raised to the odd exponent $`2 \cdot m + 1`. This file takes that odd power
+on root data, where $`\tau` already lives as {name}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny`, and
+proves the relation
 
-```text
+```
 steinberg (m) ^ 2 = Frob_(p ^ (2 * m + 1)).
 ```
 
-The exponent is not a new parameter. `TauCeti.LieTypeIndex.fieldExponent` already writes the field
-order of an index as a power of its characteristic, and on all four half-Frobenius branches it is
-odd: it is `2 * m + 1` on the three Suzuki--Ree families and `1` on the Tits index, whose Steinberg
-map is `τ` itself. So `TauCeti.SuzukiReeIndex.halfExponent` reads off the `m` those four branches
-share, `fieldExponent_eq_two_mul_halfExponent_add_one` is the odd decomposition, and the Steinberg
-map is the `fieldExponent`-th power throughout. Squaring it then lands on the scaling by
-`TauCeti.LieTypeIndex.fieldOrder` rather than on some separately tabulated field order, which is
-the check that the exponent convention and the field-order data of the index agree.
+The exponent is not a new parameter. {name}`TauCeti.LieTypeIndex.fieldExponent` already writes the
+field order of an index as a power of its characteristic, and on all four half-Frobenius branches it
+is odd: it is $`2 \cdot m + 1` on the three Suzuki--Ree families and $`1` on the Tits index, whose
+Steinberg map is $`\tau` itself. So {forward}`TauCeti.SuzukiReeIndex.halfExponent` reads off the
+$`m` those four branches share,
+{forward (full := TauCeti.SuzukiReeIndex.fieldExponent_eq_two_mul_halfExponent_add_one)}`fieldExponent_eq_two_mul_halfExponent_add_one`
+is the odd decomposition, and the Steinberg map is the
+{name (full := TauCeti.ValidLieTypeIndex.fieldExponent)}`fieldExponent`-th power throughout.
+Squaring it then lands on the scaling by {name}`TauCeti.LieTypeIndex.fieldOrder` rather than on some
+separately tabulated field order, which is the check that the exponent convention and the
+field-order data of the index agree.
 
-The odd power is genuinely a new map and not a rescaled identity: it is a scaling times `τ`, so it
-permutes the roots exactly as `τ` does, by the length-exchanging permutation
-`TauCeti.SuzukiReeIndex.lengthPerm` on the numbered simple roots, and merely multiplies the pinned
-exponents of `τ` by `p ^ m`. The resulting relations on the numbered simple roots and coroots are
-recorded below, since a consumer lifting this map to the pinned group scheme states its
+The odd power is genuinely a new map and not a rescaled identity: it is a scaling times $`\tau`, so
+it permutes the roots exactly as $`\tau` does, by the length-exchanging permutation
+{name}`TauCeti.SuzukiReeIndex.lengthPerm` on the numbered simple roots, and merely multiplies the
+pinned exponents of $`\tau` by $`p^m`. The resulting relations on the numbered simple roots and
+coroots are recorded below, since a consumer lifting this map to the pinned group scheme states its
 conventions against them.
 
 Nothing here is a group. Lifting these isogenies from root data to the pinned
@@ -43,42 +49,42 @@ work.
 
 ## Main definitions
 
-* `TauCeti.SuzukiReeIndex.halfExponent`: the `m` in the field order `p ^ (2 * m + 1)`.
-* `TauCeti.SuzukiReeIndex.datumSteinberg`: the odd power `τ ^ (2 * m + 1)` of the special isogeny
-  selected by the index, on its pinned simply connected root datum.
+* {forward}`TauCeti.SuzukiReeIndex.halfExponent`: the $`m` in the field order $`p^{2 \cdot m + 1}`.
+* {forward}`TauCeti.SuzukiReeIndex.datumSteinberg`: the odd power $`\tau^{2 \cdot m + 1}` of the
+  special isogeny selected by the index, on its pinned simply connected root datum.
 
 ## Main results
 
-* `TauCeti.SuzukiReeIndex.fieldExponent_eq_two_mul_halfExponent_add_one` and
-  `TauCeti.SuzukiReeIndex.odd_fieldExponent`: the field exponent of a half-Frobenius index is odd,
-  with half `halfExponent`.
-* `TauCeti.SuzukiReeIndex.fieldOrder_eq_characteristic_pow_halfExponent_mul`: the field order is
-  `p ^ m * p ^ (m + 1)`.
-* `TauCeti.SuzukiReeIndex.halfExponent_eq_zero_iff`: it vanishes exactly on the Tits index, and
-  `TauCeti.SuzukiReeIndex.datumSteinberg_tits` is the resulting degeneration of the Steinberg map
-  to the special isogeny itself there.
-* `TauCeti.SuzukiReeIndex.datumSteinberg_mul_self`: the square of the Steinberg map is the scaling
-  by the field order of the index, the root-datum form of
-  `steinberg (m) ^ 2 = Frob_(p ^ (2 * m + 1))`.
-* `TauCeti.SuzukiReeIndex.datumSteinberg_eq_smulId_mul`: it is the scaling by `p ^ m` times the
-  special isogeny, which is what keeps the odd power from collapsing to a scaling.
-* `TauCeti.SuzukiReeIndex.datumSteinberg_indexEquiv`,
-  `TauCeti.SuzukiReeIndex.datumSteinberg_exponent`,
-  `TauCeti.SuzukiReeIndex.datumSteinberg_weightMap` and
-  `TauCeti.SuzukiReeIndex.datumSteinberg_coweightMap`: it permutes the roots exactly as the special
-  isogeny does, and its exponents and its two lattice maps are those of the special isogeny scaled
-  by `p ^ m`.
-* `TauCeti.SuzukiReeIndex.datumSteinberg_weightMap_root_simpleIndex` and
-  `TauCeti.SuzukiReeIndex.datumSteinberg_coweightMap_coroot_simpleIndex`: the defining relations on
-  the numbered simple roots and coroots.
+* {forward}`TauCeti.SuzukiReeIndex.fieldExponent_eq_two_mul_halfExponent_add_one` and
+  {forward}`TauCeti.SuzukiReeIndex.odd_fieldExponent`: the field exponent of a half-Frobenius index
+  is odd, with half {forward (full := TauCeti.SuzukiReeIndex.halfExponent)}`halfExponent`.
+* {forward}`TauCeti.SuzukiReeIndex.fieldOrder_eq_characteristic_pow_halfExponent_mul`: the field
+  order is $`p^m \cdot p^{m + 1}`.
+* {forward}`TauCeti.SuzukiReeIndex.halfExponent_eq_zero_iff`: it vanishes exactly on the Tits index,
+  and {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_tits` is the resulting degeneration of the
+  Steinberg map to the special isogeny itself there.
+* {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_mul_self`: the square of the Steinberg map is the
+  scaling by the field order of the index, the root-datum form of
+  $`\operatorname{steinberg}(m)^2 = \operatorname{Frob}_{p^{2 \cdot m + 1}}`.
+* {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_eq_smulId_mul`: it is the scaling by $`p^m` times
+  the special isogeny, which is what keeps the odd power from collapsing to a scaling.
+* {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_indexEquiv`,
+  {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_exponent`,
+  {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_weightMap` and
+  {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_coweightMap`: it permutes the roots exactly as the
+  special isogeny does, and its exponents and its two lattice maps are those of the special isogeny
+  scaled by $`p^m`.
+* {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_weightMap_root_simpleIndex` and
+  {forward}`TauCeti.SuzukiReeIndex.datumSteinberg_coweightMap_coroot_simpleIndex`: the defining
+  relations on the numbered simple roots and coroots.
 
 ## References
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §13.
-* *On the cohomology of the Ree groups and kernels of exceptional isogenies*,
-  [arXiv:2108.06291](https://arxiv.org/abs/2108.06291), for the formulation `τ ^ 2 = Frob_p` and
-  its odd powers.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §13.
+* _On the cohomology of the Ree groups and kernels of exceptional isogenies_,
+  [arXiv:2108.06291](https://arxiv.org/abs/2108.06291), for the formulation
+  $`\tau^2 = \operatorname{Frob}_p` and its odd powers.
 -/
 
 public section
@@ -89,8 +95,8 @@ namespace SuzukiReeIndex
 
 /-! ## The odd exponent -/
 
-/-- The odd-power parameter `m` of a Suzuki--Ree index: the `m` in the field order
-`p ^ (2 * m + 1)` recorded by the three Suzuki--Ree families, and `0` on the Tits index, whose
+/-- The odd-power parameter $`m` of a Suzuki--Ree index: the $`m` in the field order
+$`p^{2 \cdot m + 1}` recorded by the three Suzuki--Ree families, and $`0` on the Tits index, whose
 Steinberg map is the half-Frobenius itself.
 
 The four branch equations below name it on each family, so no consumer needs this body. -/
@@ -119,23 +125,24 @@ def halfExponent (e : SuzukiReeIndex) : ℕ :=
     halfExponent ⟨⟨.suzuki m, hvalid⟩, by simp⟩ = m := by
   simp only [halfExponent]
 
-/-- A Ree `G₂` index contributes its own parameter. -/
+/-- A Ree $`G_2` index contributes its own parameter. -/
 @[simp] theorem halfExponent_reeG2 (m : ℕ) (hvalid : (LieTypeIndex.reeG2 m).Valid) :
     halfExponent ⟨⟨.reeG2 m, hvalid⟩, by simp⟩ = m := by
   simp only [halfExponent]
 
-/-- A Ree `F₄` index contributes its own parameter. -/
+/-- A Ree $`F_4` index contributes its own parameter. -/
 @[simp] theorem halfExponent_reeF4 (m : ℕ) (hvalid : (LieTypeIndex.reeF4 m).Valid) :
     halfExponent ⟨⟨.reeF4 m, hvalid⟩, by simp⟩ = m := by
   simp only [halfExponent]
 
-/-- The Tits index is the `m = 0` member of the `F₄` half-Frobenius family. -/
+/-- The Tits index is the $`m = 0` member of the $`F_4` half-Frobenius family. -/
 @[simp] theorem halfExponent_tits :
     halfExponent ⟨⟨.tits, by simp⟩, by simp⟩ = 0 := by
   simp only [halfExponent]
 
-/-- **The field exponent of a half-Frobenius index is `2 * m + 1`.** The Steinberg map is the
-`fieldExponent`-th power of the half-Frobenius, so this is what makes it an odd power. -/
+/-- *The field exponent of a half-Frobenius index is $`2 \cdot m + 1`.* The Steinberg map is the
+{name (full := TauCeti.ValidLieTypeIndex.fieldExponent)}`fieldExponent`-th power of the
+half-Frobenius, so this is what makes it an odd power. -/
 theorem fieldExponent_eq_two_mul_halfExponent_add_one (e : SuzukiReeIndex) :
     e.val.fieldExponent = 2 * e.halfExponent + 1 := by
   obtain ⟨⟨d, hvalid⟩, hhalf⟩ := e
@@ -146,8 +153,8 @@ theorem fieldExponent_eq_two_mul_halfExponent_add_one (e : SuzukiReeIndex) :
 theorem odd_fieldExponent (e : SuzukiReeIndex) : Odd e.val.fieldExponent :=
   ⟨e.halfExponent, e.fieldExponent_eq_two_mul_halfExponent_add_one⟩
 
-/-- **The field order of a half-Frobenius index is `p ^ m * p ^ (m + 1)`.** The Steinberg map of
-a Suzuki--Ree branch raises the parameters it exchanges to the powers `p ^ m` and `p ^ (m + 1)`,
+/-- *The field order of a half-Frobenius index is $`p^m \cdot p^{m + 1}`.* The Steinberg map of
+a Suzuki--Ree branch raises the parameters it exchanges to the powers $`p^m` and $`p^{m + 1}`,
 and applying it twice raises them to the field order. -/
 theorem fieldOrder_eq_characteristic_pow_halfExponent_mul (e : SuzukiReeIndex) :
     e.val.fieldOrder =
@@ -157,10 +164,10 @@ theorem fieldOrder_eq_characteristic_pow_halfExponent_mul (e : SuzukiReeIndex) :
   congr 1
   omega
 
-/-- **The odd-power parameter vanishes exactly on the Tits index.** The three Suzuki--Ree families
-start at `m = 1`: their `m = 0` members are the nonsimple `²B₂(2)`, the likewise nonsimple
-`²G₂(3)`, whose derived subgroup is the group the list carries as `A₁(8)`, and `²F₄(2)`, whose
-derived subgroup the list carries under the separate Tits name. So the Tits index is the only
+/-- *The odd-power parameter vanishes exactly on the Tits index.* The three Suzuki--Ree families
+start at $`m = 1`: their $`m = 0` members are the nonsimple $`{}^2B_2(2)`, the likewise nonsimple
+$`{}^2G_2(3)`, whose derived subgroup is the group the list carries as $`A_1(8)`, and $`{}^2F_4(2)`,
+whose derived subgroup the list carries under the separate Tits name. So the Tits index is the only
 half-Frobenius index whose Steinberg map is the special isogeny itself. -/
 theorem halfExponent_eq_zero_iff (e : SuzukiReeIndex) :
     e.halfExponent = 0 ↔ e.val.val = .tits := by
@@ -175,9 +182,10 @@ theorem halfExponent_eq_zero_iff (e : SuzukiReeIndex) :
 
 /-! ## The Steinberg map on the root datum -/
 
-/-- **The Steinberg map of a Suzuki--Ree index on its pinned simply connected root datum**: the
-odd power `τ ^ (2 * m + 1)` of the special isogeny selected by the index, written as its
-`fieldExponent`-th power. On the Tits index the exponent is `1` and the map is `τ` itself. -/
+/-- *The Steinberg map of a Suzuki--Ree index on its pinned simply connected root datum*: the odd
+power $`\tau^{2 \cdot m + 1}` of the special isogeny selected by the index, written as its
+{name (full := TauCeti.ValidLieTypeIndex.fieldExponent)}`fieldExponent`-th power. On the Tits index
+the exponent is $`1` and the map is $`\tau` itself. -/
 noncomputable def datumSteinberg (e : SuzukiReeIndex) :
     RootPairingIsogeny (e.val.dynkinType.simplyConnectedRootDatum e.val.dynkinType_valid)
       (e.val.dynkinType.simplyConnectedRootDatum e.val.dynkinType_valid) :=
@@ -192,7 +200,7 @@ theorem datumSteinberg_weightMap_eq_pow (e : SuzukiReeIndex) :
     e.datumSteinberg.weightMap = e.datumSpecialIsogeny.weightMap ^ e.val.fieldExponent := by
   rw [datumSteinberg, RootPairingIsogeny.weightMap_pow]
 
-/-- **The Steinberg map is a scaling times the special isogeny**, by `p ^ m`. Every computation
+/-- *The Steinberg map is a scaling times the special isogeny*, by $`p^m`. Every computation
 below is read off this decomposition. -/
 theorem datumSteinberg_eq_smulId_mul (e : SuzukiReeIndex) :
     e.datumSteinberg =
@@ -201,8 +209,8 @@ theorem datumSteinberg_eq_smulId_mul (e : SuzukiReeIndex) :
   rw [datumSteinberg, fieldExponent_eq_two_mul_halfExponent_add_one]
   exact RootPairingIsogeny.pow_two_mul_add_one_eq_smulId_mul _ e.datumSpecialIsogeny_mul_self _
 
-/-- On the Tits index the Steinberg map is the special isogeny of `F₄` itself, the `m = 0` case of
-the odd power. -/
+/-- On the Tits index the Steinberg map is the special isogeny of $`F_4` itself, the $`m = 0` case
+of the odd power. -/
 @[simp] theorem datumSteinberg_tits :
     datumSteinberg ⟨⟨.tits, by simp⟩, by simp⟩ =
       datumSpecialIsogeny ⟨⟨.tits, by simp⟩, by simp⟩ := by
@@ -212,10 +220,11 @@ the odd power. -/
 
 /-! ### The square relation -/
 
-/-- **The square of the Steinberg map is the scaling by the field order of the index.** This is the
-root-datum form of `steinberg (m) ^ 2 = Frob_(p ^ (2 * m + 1))`: squaring the odd power of the
-half-Frobenius returns the Frobenius of the field the index names, `2 ^ (2 * m + 1)` for the Suzuki
-and Ree `F₄` families, `3 ^ (2 * m + 1)` for Ree `G₂`, and `2` for the Tits index. -/
+/-- *The square of the Steinberg map is the scaling by the field order of the index.* This is the
+root-datum form of $`\operatorname{steinberg}(m)^2 = \operatorname{Frob}_{p^{2 \cdot m + 1}}`:
+squaring the odd power of the half-Frobenius returns the Frobenius of the field the index names,
+$`2^{2 \cdot m + 1}` for the Suzuki and Ree $`F_4` families, $`3^{2 \cdot m + 1}` for Ree $`G_2`,
+and $`2` for the Tits index. -/
 @[simp] theorem datumSteinberg_mul_self (e : SuzukiReeIndex) :
     e.datumSteinberg * e.datumSteinberg =
       RootPairingIsogeny.smulId _ e.val.val.fieldOrderPNat := by
@@ -229,22 +238,23 @@ and Ree `F₄` families, `3 ^ (2 * m + 1)` for Ree `G₂`, and `2` for the Tits 
 
 /-! ### The four pieces of data -/
 
-/-- **The Steinberg map permutes the roots exactly as the special isogeny does**, since the
+/-- *The Steinberg map permutes the roots exactly as the special isogeny does*, since the
 scaling separating the two fixes every index. -/
 @[simp] theorem datumSteinberg_indexEquiv (e : SuzukiReeIndex) :
     e.datumSteinberg.indexEquiv = e.datumSpecialIsogeny.indexEquiv := by
   rw [datumSteinberg, fieldExponent_eq_two_mul_halfExponent_add_one]
   exact RootPairingIsogeny.indexEquiv_pow_two_mul_add_one _ e.datumSpecialIsogeny_mul_self _
 
-/-- **The rescaling exponents of the Steinberg map** are those of the special isogeny multiplied by
-`p ^ m`. At a numbered simple root the exponent of the special isogeny is the squared length of
-that node, so this is `p ^ m` at a short simple root and `p ^ (m + 1)` at a long one.
+/-- *The rescaling exponents of the Steinberg map* are those of the special isogeny multiplied by
+$`p^m`. At a numbered simple root the exponent of the special isogeny is the squared length of
+that node, so this is $`p^m` at a short simple root and $`p^{m + 1}` at a long one.
 
-The `exponent` field is indexed by the source of the character map, which is the image node of the
-group-scheme isogeny, so the sentence above is about that image node. The simple-root relation
-below instead uses `TauCeti.SuzukiReeIndex.exponent i` at the node `i` it starts from, which is `1`
-at a long node and the characteristic at a short one. Hence the factor there is `p ^ m` at a long
-`i` and `p ^ (m + 1)` at a short `i`: the two nodes are exchanged by the length permutation. -/
+The {name}`exponent` field is indexed by the source of the character map, which is the image node of
+the group-scheme isogeny, so the sentence above is about that image node. The simple-root relation
+below instead uses {forward_lean}`TauCeti.SuzukiReeIndex.exponent i` at the node {lean}`i` it starts
+from, which is $`1` at a long node and the characteristic at a short one. Hence the factor there is
+$`p^m` at a long {lean}`i` and $`p^{m + 1}` at a short {lean}`i`: the two nodes are exchanged by the
+length permutation. -/
 @[simp] theorem datumSteinberg_exponent (e : SuzukiReeIndex)
     (i : Fin e.val.dynkinType.numRoots) :
     e.datumSteinberg.exponent i =
@@ -252,14 +262,14 @@ at a long node and the characteristic at a short one. Hence the factor there is 
   rw [datumSteinberg, fieldExponent_eq_two_mul_halfExponent_add_one]
   exact RootPairingIsogeny.exponent_pow_two_mul_add_one _ e.datumSpecialIsogeny_mul_self _ i
 
-/-- **The character map of the Steinberg map** is `p ^ m` times that of the special isogeny. -/
+/-- *The character map of the Steinberg map* is $`p^m` times that of the special isogeny. -/
 @[simp] theorem datumSteinberg_weightMap (e : SuzukiReeIndex) :
     e.datumSteinberg.weightMap =
       (e.val.characteristic ^ e.halfExponent) • e.datumSpecialIsogeny.weightMap := by
   rw [datumSteinberg, fieldExponent_eq_two_mul_halfExponent_add_one]
   exact RootPairingIsogeny.weightMap_pow_two_mul_add_one _ e.datumSpecialIsogeny_mul_self _
 
-/-- **The cocharacter map of the Steinberg map** is `p ^ m` times that of the special isogeny. -/
+/-- *The cocharacter map of the Steinberg map* is $`p^m` times that of the special isogeny. -/
 @[simp] theorem datumSteinberg_coweightMap (e : SuzukiReeIndex) :
     e.datumSteinberg.coweightMap =
       (e.val.characteristic ^ e.halfExponent) • e.datumSpecialIsogeny.coweightMap := by
@@ -268,14 +278,15 @@ at a long node and the characteristic at a short one. Hence the factor there is 
 
 /-! ### The defining relations on the numbered simple roots -/
 
-/-- **The relation defining the Steinberg map on the simple roots.** The character map carries the
-simple root at the length-exchanged node to the simple root at `i`, rescaled by
-`p ^ m * TauCeti.SuzukiReeIndex.exponent i`, which is `p ^ m` at a long node and `p ^ (m + 1)` at a
+/-- *The relation defining the Steinberg map on the simple roots.* The character map carries the
+simple root at the length-exchanged node to the simple root at {lean}`i`, rescaled by $`p^m` times
+{lean}`TauCeti.SuzukiReeIndex.exponent e i`, which is $`p^m` at a long node and $`p^{m + 1}` at a
 short one.
 
 The character map is the pullback along the group-scheme isogeny, so this is the root-datum shadow
-of `steinberg (x_{α_i}(t)) = x_{α_{σ i}}(t ^ (p ^ m * exponent i))`, with the exponent indexed by
-`i` rather than by its image. -/
+of
+$`\operatorname{steinberg}(x_{\alpha_i}(t)) = x_{\alpha_{\sigma(i)}}(t^{p^m \cdot \operatorname{exponent}(i)})`,
+with the exponent indexed by {lean}`i` rather than by its image. -/
 theorem datumSteinberg_weightMap_root_simpleIndex (e : SuzukiReeIndex) (i : Fin e.val.rank) :
     e.datumSteinberg.weightMap
         ((e.val.dynkinType.simplyConnectedRootDatum e.val.dynkinType_valid).root
@@ -289,10 +300,10 @@ theorem datumSteinberg_weightMap_root_simpleIndex (e : SuzukiReeIndex) (i : Fin 
   match_scalars
   ring
 
-/-- **The relation defining the Steinberg map on the simple coroots.** Dually to
-`TauCeti.SuzukiReeIndex.datumSteinberg_weightMap_root_simpleIndex`, the cocharacter map runs the
-other way, so it carries the simple coroot at `i` to the one at the length-exchanged node, rescaled
-by the same factor. -/
+/-- *The relation defining the Steinberg map on the simple coroots.* Dually to
+{name}`TauCeti.SuzukiReeIndex.datumSteinberg_weightMap_root_simpleIndex`, the cocharacter map runs
+the other way, so it carries the simple coroot at {lean}`i` to the one at the length-exchanged node,
+rescaled by the same factor. -/
 theorem datumSteinberg_coweightMap_coroot_simpleIndex (e : SuzukiReeIndex) (i : Fin e.val.rank) :
     e.datumSteinberg.coweightMap
         ((e.val.dynkinType.simplyConnectedRootDatum e.val.dynkinType_valid).coroot

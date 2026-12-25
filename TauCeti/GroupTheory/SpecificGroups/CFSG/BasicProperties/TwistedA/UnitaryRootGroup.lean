@@ -8,22 +8,25 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.Heisenberg.Unitary.Commutator
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.BasicProperties.TwistedA.Basic
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Isometry.RankOne.RootAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The twisted root group of `SU₃(q)` in the Steinberg fixed points
+# The twisted root group of $`\operatorname{SU}_3(q)` in the Steinberg fixed points
 
-The upper unitriangular root group of `SU₃(q)` has matrices
-`!![1, x, z; 0, 1, x^q; 0, 0, 1]` with `z + z^q = x x^q`.
+The upper unitriangular root group of $`\operatorname{SU}_3(q)` has matrices
+{forward_lean}`!![1, x, z; 0, 1, x^q; 0, 0, 1]` with $`z + z^q = x x^q`.
 We embed the corresponding unitary subgroup of the Heisenberg group into the finite
-special unitary model and then into the actual Steinberg fixed points of `²A₂(q)`.
+special unitary model and then into the actual Steinberg fixed points of $`{}^2A_2(q)`.
 The embedding is injective and retains the matrix coordinates under finite-field descent.
 The inherited multiplication and central commutator formulas describe this root subgroup.
 Its derived subgroup is exactly its centre, also on its image in the Steinberg fixed points.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), Chapter 13.
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), Chapter 13.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
 -/
 
 public section
@@ -50,7 +53,7 @@ theorem heisenbergGroup_toSpecialLinear_mem_fixedSubgroup_galoisFieldTwistedFrob
     ← HeisenbergGroup.mem_unitarySubgroup_iff_transpose_map_toMatrix_mul_mul_eq]
 
 /-- The embedding of the unitary Heisenberg root subgroup into the finite special unitary
-model `SU₃(q)` by its upper unitriangular matrix. -/
+model $`\operatorname{SU}_3(q)` by its upper unitriangular matrix. -/
 def rankTwoUpperUnitaryRootHom :
     HeisenbergGroup.unitarySubgroup
         (iterateFrobenius (GaloisField d.characteristic (d.fieldExponent * 2))
@@ -126,7 +129,7 @@ end TauCeti.ValidLieTypeIndex
 namespace TauCeti.TypeALieIndex
 
 /-- The injective embedding of the unitary root group into the Steinberg fixed points of
-`²A₂(q)`, via finite-field descent. -/
+$`{}^2A_2(q)`, via finite-field descent. -/
 def rankTwoUpperUnitaryRootHom (q : PrimePower) (hv : (LieTypeIndex.twistedA 2 q).Valid) :
     HeisenbergGroup.unitarySubgroup
         (iterateFrobenius (GaloisField (ofTwistedA 2 q hv).val.characteristic
@@ -186,7 +189,7 @@ theorem rankTwoUpperUnitaryRootHom_injective (q : PrimePower)
   (specialUnitaryEquivFixedPoints 2 q hv).injective.comp
     (ofTwistedA 2 q hv).val.rankTwoUpperUnitaryRootHom_injective
 
-/-- The upper root subgroup of the actual Steinberg fixed points of `²A₂(q)` has derived
+/-- The upper root subgroup of the actual Steinberg fixed points of $`{}^2A_2(q)` has derived
 subgroup equal to its centre, including in characteristic two. -/
 theorem commutator_range_rankTwoUpperUnitaryRootHom_eq_center (q : PrimePower)
     (hv : (LieTypeIndex.twistedA 2 q).Valid) :

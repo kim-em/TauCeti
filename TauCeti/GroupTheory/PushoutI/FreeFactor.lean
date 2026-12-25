@@ -9,38 +9,45 @@ public import Mathlib.GroupTheory.PushoutI
 public import TauCeti.GroupTheory.Coprod.Factors
 import TauCeti.Algebra.Group.ULift
 import TauCeti.GroupTheory.PushoutI.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Amalgamating a free product along its first factor
 
-For a homomorphism `φ : H →* G` of monoids and a monoid `Q`, the amalgamated product
-`G ∗_H (H ∗ Q)` of `G` and the free product `H ∗ Q`, along `φ` and the inclusion of the factor `H`,
-is the free product `G ∗ Q`: the amalgamation identifies the factor `H` of `H ∗ Q` with its image
-`φ(H)` in `G`, and the free factor `Q` is left untouched. Both monoids have the same universal
-property, that of a pair of homomorphisms on `G` and on `Q`. The two factors `G` and `H ∗ Q`, which
-may lie in different universes, form the family `Monoid.Coprod.Factors G (H ∗ Q)` of their `ULift`s
-indexed by `Bool`.
+For a homomorphism $`\varphi` from $`H` to $`G` of monoids and a monoid $`Q`, the amalgamated
+product $`G *_H (H * Q)` of $`G` and the free product $`H * Q`, along $`\varphi` and the inclusion
+of the factor $`H`, is the free product $`G * Q`: the amalgamation identifies the factor $`H` of
+$`H * Q` with its image $`\varphi(H)` in $`G`, and the free factor $`Q` is left untouched. Both
+monoids have the same universal property, that of a pair of homomorphisms on $`G` and on $`Q`. The
+two factors $`G` and $`H * Q`, which may lie in different universes, form the family
+{name}`Monoid.Coprod.Factors` (applied to $`G` and $`H * Q`) of their {name}`ULift`s indexed by
+{name}`Bool`.
 
-For a further homomorphism `ψ : Q →* G`, the amalgamated product `G ∗_H (H ∗ Q)` maps to the double
-`G ∗_H G` of `G` along `φ` by the identity on `G` and by `φ` together with `ψ` on `H ∗ Q`. For
-groups, this homomorphism is injective when `φ` together with `ψ` is an injective homomorphism
-`H ∗ Q →* G`.
+For a further homomorphism $`\psi` from $`Q` to $`G`, the amalgamated product $`G *_H (H * Q)` maps
+to the double $`G *_H G` of $`G` along $`\varphi` by the identity on $`G` and by $`\varphi` together
+with $`\psi` on $`H * Q`. For groups, this homomorphism is injective when $`\varphi` together with
+$`\psi` is an injective homomorphism from $`H * Q` to $`G`.
 
 ## Main definitions
 
-* `Monoid.PushoutI.freeFactorMap φ`: the two homomorphisms from `H` that are amalgamated: `φ`
-  into `G`, and the inclusion `inl` of the first factor into `H ∗ Q`.
-* `Monoid.PushoutI.freeFactorEquiv φ`: the isomorphism `G ∗_H (H ∗ Q) ≃* G ∗ Q`.
-* `Monoid.PushoutI.freeFactorToDouble φ ψ`: the homomorphism `G ∗_H (H ∗ Q) →* G ∗_H G`.
+* {forward}`Monoid.PushoutI.freeFactorMap` φ: the two homomorphisms from $`H` that are amalgamated:
+  $`\varphi` into $`G`, and the inclusion {name}`Monoid.Coprod.inl` of the first factor into
+  $`H * Q`.
+* {forward}`Monoid.PushoutI.freeFactorEquiv` φ: the isomorphism $`G *_H (H * Q) \simeq_{*} G * Q`.
+* {forward}`Monoid.PushoutI.freeFactorToDouble` φ ψ: the homomorphism from $`G *_H (H * Q)` to
+  $`G *_H G`.
 
 ## Main results
 
-* `Monoid.PushoutI.freeFactorToDouble_injective`: `freeFactorToDouble φ ψ` is injective when
-  `Monoid.Coprod.lift φ ψ` is.
+* {forward}`Monoid.PushoutI.freeFactorToDouble_injective`:
+  {forward}`Monoid.PushoutI.freeFactorToDouble` φ ψ is injective when {name}`Monoid.Coprod.lift` φ ψ
+  is.
 
 ## References
 
-* J.-P. Serre, *Trees*, Chapter I, §1.1 (amalgamated products and their universal property).
+* J.-P. Serre, _Trees_, Chapter I, §1.1 (amalgamated products and their universal property).
 -/
 
 public section
@@ -55,8 +62,9 @@ section Monoid
 
 variable [Monoid G] [Monoid H] [Monoid Q]
 
-/-- The two homomorphisms from `H` amalgamated in `G ∗_H (H ∗ Q)`, into the factors
-`Factors G (H ∗ Q)`: `φ` into `G` and the inclusion `inl` of the first factor into `H ∗ Q`. -/
+/-- The two homomorphisms from {lean}`H` amalgamated in $`G *_H (H * Q)`, into the factors
+{lean}`Factors G (H ∗ Q)`: {lean}`φ` into {lean}`G` and the inclusion {name}`inl` of the first
+factor into $`H * Q`. -/
 def freeFactorMap (φ : H →* G) : ∀ b, H →* Factors G (H ∗ Q) b
   | false => MulEquiv.ulift.symm.toMonoidHom.comp φ
   | true => MulEquiv.ulift.symm.toMonoidHom.comp inl
@@ -74,7 +82,7 @@ theorem freeFactorMap_true (φ : H →* G) :
 -- The domain of `of true` is written `ULift (H ∗ Q)`, the reduced form of `Factors G (H ∗ Q) true`
 -- under which `simp` looks the terms it rewrites up; the discrimination tree would otherwise store
 -- it unreduced, and the lemma would never fire.
-/-- The amalgamation identifies `h ∈ H` in the factor `H ∗ Q` with `φ h ∈ G`. -/
+/-- The amalgamation identifies $`h \in H` in the factor $`H * Q` with $`\varphi h \in G`. -/
 @[simp]
 theorem of_true_up_inl_freeFactorMap (φ : H →* G) (h : H) :
     @DFunLike.coe (ULift (H ∗ Q) →* PushoutI (freeFactorMap (Q := Q) φ)) (ULift (H ∗ Q)) _ _
@@ -83,15 +91,15 @@ theorem of_true_up_inl_freeFactorMap (φ : H →* G) (h : H) :
   (of_apply_eq_base (freeFactorMap φ) true h).trans
     (of_apply_eq_base (freeFactorMap φ) false h).symm
 
-/-- The homomorphisms from the factors of `G ∗_H (H ∗ Q)` to `G ∗ Q`: the inclusion of `G`, and
-`φ` on `H` together with the inclusion of `Q`. -/
+/-- The homomorphisms from the factors of $`G *_H (H * Q)` to $`G * Q`: the inclusion of {lean}`G`,
+and {lean}`φ` on {lean}`H` together with the inclusion of {lean}`Q`. -/
 private def toCoprod (φ : H →* G) : ∀ b, Factors G (H ∗ Q) b →* G ∗ Q
   | false => inl.comp MulEquiv.ulift.toMonoidHom
   | true => (Coprod.map φ (.id Q)).comp MulEquiv.ulift.toMonoidHom
 
-/-- **Amalgamating a free product along its first factor.** For `φ : H →* G`, the amalgamated
-product `G ∗_H (H ∗ Q)` is the free product `G ∗ Q`: `g ∈ G` and `q ∈ Q` are sent to themselves,
-and `h ∈ H` to `φ h`. -/
+/-- *Amalgamating a free product along its first factor.* For {lean}`φ : H →* G`, the amalgamated
+product $`G *_H (H * Q)` is the free product $`G * Q`: $`g \in G` and $`q \in Q` are sent to
+themselves, and $`h \in H` to $`\varphi h`. -/
 def freeFactorEquiv (φ : H →* G) : PushoutI (freeFactorMap (Q := Q) φ) ≃* G ∗ Q :=
   MonoidHom.toMulEquiv
     (lift (toCoprod φ) (inl.comp φ) fun b => by cases b <;> ext <;> simp [toCoprod])
@@ -138,7 +146,7 @@ theorem freeFactorEquiv_symm_inr (q : Q) :
 
 -- The domain `Factors G (H ∗ Q) b` of the composite is `no_index`, for the reason given at
 -- `freeFactorEquiv_of_false`.
-/-- On the factor `G`, `freeFactorEquiv φ` is the inclusion of `G`. -/
+/-- On the factor {lean}`G`, {lean}`freeFactorEquiv (Q := Q) φ` is the inclusion of {lean}`G`. -/
 @[simp]
 theorem freeFactorEquiv_comp_of_false :
     (MonoidHom.ofClass (freeFactorEquiv (Q := Q) φ)).comp (M := no_index (Factors G (H ∗ Q) false))
@@ -146,7 +154,8 @@ theorem freeFactorEquiv_comp_of_false :
       inl.comp MulEquiv.ulift.toMonoidHom := by
   ext; simp
 
-/-- On the factor `H ∗ Q`, `freeFactorEquiv φ` is `φ` on `H` and the inclusion on `Q`. -/
+/-- On the factor $`H * Q`, {lean}`freeFactorEquiv (Q := Q) φ` is {lean}`φ` on {lean}`H` and the
+inclusion on {lean}`Q`. -/
 @[simp]
 theorem freeFactorEquiv_comp_of_true :
     (MonoidHom.ofClass (freeFactorEquiv φ)).comp (M := no_index (Factors G (H ∗ Q) true))
@@ -154,14 +163,16 @@ theorem freeFactorEquiv_comp_of_true :
       (Coprod.map φ (.id Q)).comp MulEquiv.ulift.toMonoidHom := by
   ext; simp
 
-/-- On `G`, the inverse of `freeFactorEquiv φ` is the inclusion of the factor `G`. -/
+/-- On {lean}`G`, the inverse of {lean}`freeFactorEquiv (Q := Q) φ` is the inclusion of the factor
+{lean}`G`. -/
 @[simp]
 theorem freeFactorEquiv_symm_comp_inl :
     (MonoidHom.ofClass (freeFactorEquiv (Q := Q) φ).symm).comp inl =
       (of false).comp MulEquiv.ulift.symm.toMonoidHom := by
   ext; simp
 
-/-- On `Q`, the inverse of `freeFactorEquiv φ` is the inclusion of `Q` into the factor `H ∗ Q`. -/
+/-- On {lean}`Q`, the inverse of {lean}`freeFactorEquiv (Q := Q) φ` is the inclusion of {lean}`Q`
+into the factor $`H * Q`. -/
 @[simp]
 theorem freeFactorEquiv_symm_comp_inr :
     (MonoidHom.ofClass (freeFactorEquiv φ).symm).comp inr =
@@ -169,8 +180,8 @@ theorem freeFactorEquiv_symm_comp_inr :
         (MulEquiv.ulift.symm.toMonoidHom.comp inr) := by
   ext; simp
 
-/-- The homomorphisms from the factors `G` and `H ∗ Q` of `G ∗_H (H ∗ Q)` to `G`: the identity, and
-`φ` together with `ψ`. -/
+/-- The homomorphisms from the factors {lean}`G` and $`H * Q` of $`G *_H (H * Q)` to {lean}`G`: the
+identity, and {lean}`φ` together with {lean}`ψ`. -/
 private def toDoubleFactor (ψ : Q →* G) : ∀ b, Factors G (H ∗ Q) b →* G
   | false => MulEquiv.ulift.toMonoidHom
   | true => (Coprod.lift φ ψ).comp MulEquiv.ulift.toMonoidHom
@@ -181,9 +192,12 @@ private theorem toDoubleFactor_comp_freeFactorMap (ψ : Q →* G) (b : Bool) :
 
 -- `noncomputable`: compiled code may only use `map` from a public import, and this file imports
 -- `TauCeti.GroupTheory.PushoutI.Map` privately.
-/-- The homomorphism `G ∗_H (H ∗ Q) →* G ∗_H G` to the double of `G` along `φ` that is the identity
-from `G` to the first copy of `G`, and `φ` together with `ψ : Q →* G` from `H ∗ Q` to the second
-copy: the homomorphism of amalgamated products induced by these maps of the factors. -/
+/-- The homomorphism
+{lean}`PushoutI (freeFactorMap (Q := Q) φ) →* PushoutI fun _ : Bool => φ`, from
+$`G *_H (H * Q)` to the double $`G *_H G` of {lean}`G` along {lean}`φ`, that is the identity
+from {lean}`G` to the first copy of {lean}`G`, and {lean}`φ` together with {lean}`ψ : Q →* G`
+from $`H * Q` to the second copy: the homomorphism of amalgamated products induced by these maps
+of the factors. -/
 noncomputable def freeFactorToDouble (ψ : Q →* G) :
     PushoutI (freeFactorMap (Q := Q) φ) →* PushoutI fun _ : Bool => φ :=
   map (toDoubleFactor φ ψ) (.id H) fun b => by
@@ -211,15 +225,16 @@ theorem freeFactorToDouble_base (h : H) :
   rw [freeFactorToDouble, map_base, MonoidHom.id_apply]
 
 -- The domain of the composite is `no_index`, as in `freeFactorEquiv_comp_of_false`.
-/-- On the factor `G`, `freeFactorToDouble φ ψ` is the inclusion of the first copy of `G`. -/
+/-- On the factor {lean}`G`, {lean}`freeFactorToDouble φ ψ` is the inclusion of the first copy of
+{lean}`G`. -/
 @[simp]
 theorem freeFactorToDouble_comp_of_false :
     (freeFactorToDouble φ ψ).comp (M := no_index (Factors G (H ∗ Q) false)) (of false) =
       (of false).comp MulEquiv.ulift.toMonoidHom := by
   ext; simp
 
-/-- On the factor `H ∗ Q`, `freeFactorToDouble φ ψ` is `φ` together with `ψ`, followed by the
-inclusion of the second copy of `G`. -/
+/-- On the factor $`H * Q`, {lean}`freeFactorToDouble φ ψ` is {lean}`φ` together with {lean}`ψ`,
+followed by the inclusion of the second copy of {lean}`G`. -/
 @[simp]
 theorem freeFactorToDouble_comp_of_true :
     (freeFactorToDouble φ ψ).comp (M := no_index (Factors G (H ∗ Q) true))
@@ -229,8 +244,8 @@ theorem freeFactorToDouble_comp_of_true :
 
 end Monoid
 
-/-- The homomorphism `G ∗_H (H ∗ Q) →* G ∗_H G` is injective when `φ` together with `ψ` is an
-injective homomorphism `H ∗ Q →* G`. -/
+/-- The homomorphism from $`G *_H (H * Q)` to $`G *_H G` is injective when {lean}`φ` together with
+{lean}`ψ` is an injective homomorphism {lean}`H ∗ Q →* G`. -/
 theorem freeFactorToDouble_injective [Group G] [Group H] [Group Q] {φ : H →* G} {ψ : Q →* G}
     (hφψ : Function.Injective (Coprod.lift φ ψ)) : Function.Injective (freeFactorToDouble φ ψ) := by
   have hφ : Function.Injective φ := fun a b hab => inl_injective (hφψ (by simpa using hab))

@@ -6,13 +6,16 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction along a finite cycle
 
 A property that holds at one point of a finite cycle and is preserved by the permutation holds
-throughout the cycle. `Equiv.Perm.IsCycleOn.induction` packages this principle for propagating
-properties, such as reachability or adjacency, around a cycle.
+throughout the cycle. {forward}`Equiv.Perm.IsCycleOn.induction` packages this principle for
+propagating properties, such as reachability or adjacency, around a cycle.
 -/
 
 public section

@@ -12,36 +12,48 @@ public import TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Schem
 import all TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Points
 import all TauCeti.Algebra.Lie.UniversalEnveloping.Kostant.RootSubgroup.Scheme.ToralClosure.Steinberg
 import all TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.LieAlgebra.DiagramAutomorphism.ToralClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indexed Steinberg maps on simply connected full-weight points
 
-For an ordinary or graph-twisted index, `GraphTwistedIndex.scSteinberg` composes the integral
-full-weight diagram action with the index's field Frobenius. It acts on the entire point group
-of the full-weight Kostant toral closure, not just on its root-generated subgroup. This is the
-point group of the simply connected Chevalley scheme by
-`DynkinType.chevalleyGroup_eq_kostantToralPointsSubgroup`; no additional carrier is defined here.
+For an ordinary or graph-twisted index,
+{forward (full := TauCeti.GraphTwistedIndex.scSteinberg)}`GraphTwistedIndex.scSteinberg` composes
+the integral full-weight diagram action with the index's field Frobenius. It acts on the entire
+point group of the full-weight Kostant toral closure, not just on its root-generated subgroup. This
+is the point group of the simply connected Chevalley scheme by
+{name (scope := "TauCeti.Algebra.AlgebraicGroup.Chevalley.SimplyConnected")}`TauCeti.DynkinType.chevalleyGroup_eq_kostantToralPointsSubgroup`;
+no additional carrier is defined here.
 
-The map has the prescribed values on both signs of the simple roots and on the weight torus.
-On every root subgroup, `scSteinberg_chevalleyToralRootSubgroupPoints` sends the parameter `u`
-at `α` to `ε u ^ q` at the diagram image of `α`, where `ε` is the sign of the pinned diagram
-action at the source root. At nonsimple roots this sign need not be one. The formula combines
-`DynkinType.scToralDiagramAutPoints_chevalleyToralRootSubgroupPoints` with matrix Frobenius
-naturality, without a point-generation assumption.
+The map has the prescribed values on both signs of the simple roots and on the weight torus. On
+every root subgroup,
+{forward (full := TauCeti.GraphTwistedIndex.scSteinberg_chevalleyToralRootSubgroupPoints)}`scSteinberg_chevalleyToralRootSubgroupPoints`
+sends the parameter $`u` at $`\alpha` to $`\varepsilon u^q` at the diagram image of $`\alpha`, where
+$`\varepsilon` is the sign of the pinned diagram action at the source root. At nonsimple roots this
+sign need not be one. The formula combines
+{name (full := TauCeti.DynkinType.scToralDiagramAutPoints_chevalleyToralRootSubgroupPoints)}`DynkinType.scToralDiagramAutPoints_chevalleyToralRootSubgroupPoints`
+with matrix Frobenius naturality, without a point-generation assumption.
 
-Its character pullback agrees with the independently defined `GraphTwistedIndex.datumSteinberg`,
-and its twist-order iterate is Frobenius. These statements hold over any commutative value ring
-of the indexed exponential characteristic, in particular over `ValidLieTypeIndex.Closure`.
+Its character pullback agrees with the independently defined
+{name (full := TauCeti.GraphTwistedIndex.datumSteinberg)}`GraphTwistedIndex.datumSteinberg`, and its
+twist-order iterate is Frobenius. These statements hold over any commutative value ring of the
+indexed exponential characteristic, in particular over
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Closure")}`TauCeti.ValidLieTypeIndex.Closure`.
 No finiteness, simplicity, or generation assertion is used.
 
-The construction specializes `kostantToralSteinberg` and the integral symmetries
-`DynkinType.scModuleDiagramEquiv`. Character compatibility and the power law use the generic
-whole-point theorems, without reconstructing an action from its values on root subgroups.
+The construction specializes
+{name (full := TauCeti.UniversalEnvelopingAlgebra.kostantToralSteinberg)}`kostantToralSteinberg` and
+the integral symmetries
+{name (full := TauCeti.DynkinType.scModuleDiagramEquiv)}`DynkinType.scModuleDiagramEquiv`. Character
+compatibility and the power law use the generic whole-point theorems, without reconstructing an
+action from its values on root subgroups.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 10, Theorem 29, and Chapter 11.
-* R. W. Carter, *Finite Groups of Lie Type*, §§1.15–1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 10, Theorem 29, and Chapter 11.
+* R. W. Carter, _Finite Groups of Lie Type_, §§1.15–1.17.
 -/
 
 public section
@@ -184,7 +196,7 @@ theorem isCharacterMap_scSteinberg :
   -- Transport only the character parameter, leaving the whole-point construction fixed.
   exact Eq.mp (congrArg (IsCharacterMap _ (d.scSteinberg A)) hw) h
 
-/-- The torus coordinates are raised to `q` and then relabelled by the inverse diagram action. -/
+/-- The torus coordinates are raised to $`q` and then relabelled by the inverse diagram action. -/
 @[simp]
 theorem scSteinberg_weightTorus (s : Fin d.val.rank → Aˣ) :
     d.scSteinberg A (kostantToralWeightTorusPoints _ _ _ _ _ _ _ _ A s) =
@@ -197,7 +209,7 @@ theorem scSteinberg_weightTorus (s : Fin d.val.rank → Aˣ) :
     LinearMap.comp_id, DynkinType.diagramAut_inv_weightMap, torusPointMap_nsmul,
     torusPointMap_funCongrLeft, MonoidHom.pow_apply, Pi.pow_apply, Equiv.Perm.inv_def]
 
-/-- The native twist-order power of the indexed Steinberg map is `q^r`-Frobenius.
+/-- The native twist-order power of the indexed Steinberg map is $`q^r`-Frobenius.
 The Frobenius iteration index is the product of the field exponent and the twist order. -/
 -- Select composition, rather than pointwise operations on bundled homomorphisms.
 theorem scSteinberg_pow_twistOrder :

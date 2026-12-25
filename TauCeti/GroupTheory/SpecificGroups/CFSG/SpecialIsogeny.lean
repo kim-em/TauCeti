@@ -9,83 +9,90 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.SuzukiRee
 public import TauCeti.LinearAlgebra.RootSystem.Isogeny.Special
 public import TauCeti.LinearAlgebra.RootSystem.SimplyConnectedRootDatum.Assembly
 public import TauCeti.LinearAlgebra.RootSystem.SpecialNodePermutations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special isogeny selected by a Suzuki--Ree index
 
 The Steinberg endomorphism of a Suzuki or Ree group is an odd power of the exceptional isogeny of
-its pinned ambient group. That isogeny exists only for `B₂` and `F₄` in characteristic two and for
-`G₂` in characteristic three, and this file selects it, on root data, for every
-`TauCeti.SuzukiReeIndex`: the Suzuki family takes the special isogeny of the pinned `B₂` datum, the
-Ree `G₂` family that of `G₂`, and the Ree `F₄` family together with the Tits index that of `F₄`.
+its pinned ambient group. That isogeny exists only for $`B_2` and $`F_4` in characteristic two and
+for $`G_2` in characteristic three, and this file selects it, on root data, for every
+{name}`TauCeti.SuzukiReeIndex`: the Suzuki family takes the special isogeny of the pinned $`B_2`
+datum, the Ree $`G_2` family that of $`G_2`, and the Ree $`F_4` family together with the Tits index
+that of $`F_4`.
 
 The point of selecting it here rather than downstream is that the selection carries a convention,
-and the convention has to be checked against the one `TauCeti.SuzukiReeIndex.exponent` records.
-Its exponent assignment attaches `1` to a long simple root and the defining characteristic to a
-short one, which is a genuine choice: the opposite assignment also squares to the prime-field
+and the convention has to be checked against the one {name}`TauCeti.SuzukiReeIndex.exponent`
+records. Its exponent assignment attaches $`1` to a long simple root and the defining characteristic
+to a short one, which is a genuine choice: the opposite assignment also squares to the prime-field
 Frobenius. The upstream isogenies are pinned instead by squared root lengths, and
-`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_exponent_simpleIndex` and
-`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_root_simpleIndex` are the statements that
-the two agree. In the form the second one takes,
+{forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_exponent_simpleIndex` and
+{forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_root_simpleIndex` are the statements
+that the two agree. In the form the second one takes,
 
-```text
+```
 τ (root (σ i)) = exponent i • root i,
 ```
 
-the character map is the pullback along the group-scheme isogeny, so the exponent is indexed by
-the node `i` whose root subgroup is being raised to a power and not by its image `σ i`; this is
-the root-datum shadow of `τ (x_{α_i}(t)) = x_{α_{σ i}}(t ^ exponent i)`.
+the character map is the pullback along the group-scheme isogeny, so the exponent is indexed by the
+node $`i` whose root subgroup is being raised to a power and not by its image $`\sigma i`; this is
+the root-datum shadow of
+$`\tau(x_{\alpha_i}(t)) = x_{\alpha_{\sigma i}}(t^{\operatorname{exponent}(i)})`.
 
 The permutation of nodes is checked in the same way.
-`TauCeti.SuzukiReeIndex.isSpecialNodePerm_lengthPerm` reads the length permutation the index
-carries as a `TauCeti.DynkinType.IsSpecialNodePerm`, which is the uniform root-level notion, and
-`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_indexEquiv_simpleIndex` says the upstream isogeny
-permutes the simple-root indices by exactly that permutation. Since a special node permutation is
-unique when it exists (`TauCeti.DynkinType.IsSpecialNodePerm.unique`), no second convention can
-sneak in.
+{forward}`TauCeti.SuzukiReeIndex.isSpecialNodePerm_lengthPerm` reads the length permutation the
+index carries as a {name}`TauCeti.DynkinType.IsSpecialNodePerm`, which is the uniform root-level
+notion, and {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_indexEquiv_simpleIndex` says the
+upstream isogeny permutes the simple-root indices by exactly that permutation. Since a special node
+permutation is unique when it exists ({name}`TauCeti.DynkinType.IsSpecialNodePerm.unique`), no
+second convention can sneak in.
 
 Nothing here is a group. The lift of these three isogenies from root data to the pinned
 Chevalley--Demazure group schemes, and hence the finite groups themselves, are separate work.
 
 ## Main definitions
 
-* `TauCeti.SuzukiReeIndex.datumSpecialIsogeny`: the special isogeny of the pinned simply connected
-  root datum of the underlying untwisted Dynkin type of a Suzuki--Ree index.
+* {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny`: the special isogeny of the pinned simply
+  connected root datum of the underlying untwisted Dynkin type of a Suzuki--Ree index.
 
 ## Main results
 
-* `TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_suzuki` and its fifteen siblings: the
-  branch equations naming the selected isogeny on each of the four half-Frobenius families.
-* `TauCeti.SuzukiReeIndex.isSpecialNodePerm_lengthPerm`: the pinned length permutation of an index
-  is the special node permutation of its Dynkin type.
-* `TauCeti.SuzukiReeIndex.rootLength_eq_characteristic_of_isLongSimpleRoot` and
-  `TauCeti.SuzukiReeIndex.rootLength_eq_one_of_not_isLongSimpleRoot`: the two squared root lengths
-  of such an index are its defining characteristic and one.
-* `TauCeti.SuzukiReeIndex.rootLength_lengthPerm`: the squared length of the length-exchanged node
-  is the index's exponent, so the two conventions are the same one.
-* `TauCeti.SuzukiReeIndex.datumSpecialIsogeny_indexEquiv_simpleIndex` and
-  `TauCeti.SuzukiReeIndex.datumSpecialIsogeny_exponent_simpleIndex`: the selected isogeny permutes
-  the simple-root indices by the pinned length permutation, with the pinned exponents.
-* `TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_root_simpleIndex` and
-  `TauCeti.SuzukiReeIndex.datumSpecialIsogeny_coweightMap_coroot_simpleIndex`: the defining
+* {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_suzuki` and its fifteen siblings:
+  the branch equations naming the selected isogeny on each of the four half-Frobenius families.
+* {forward}`TauCeti.SuzukiReeIndex.isSpecialNodePerm_lengthPerm`: the pinned length permutation of
+  an index is the special node permutation of its Dynkin type.
+* {forward}`TauCeti.SuzukiReeIndex.rootLength_eq_characteristic_of_isLongSimpleRoot` and
+  {forward}`TauCeti.SuzukiReeIndex.rootLength_eq_one_of_not_isLongSimpleRoot`: the two squared root
+  lengths of such an index are its defining characteristic and one.
+* {forward}`TauCeti.SuzukiReeIndex.rootLength_lengthPerm`: the squared length of the
+  length-exchanged node is the index's exponent, so the two conventions are the same one.
+* {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_indexEquiv_simpleIndex` and
+  {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_exponent_simpleIndex`: the selected isogeny
+  permutes the simple-root indices by the pinned length permutation, with the pinned exponents.
+* {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_root_simpleIndex` and
+  {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_coweightMap_coroot_simpleIndex`: the defining
   relation of the exceptional isogeny on the simple roots and on the simple coroots, in the
-  exponent convention of `TauCeti.SuzukiReeIndex.exponent`.
-* `TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_apply`: the character map in
-  fundamental-weight coordinates, `(τ^* χ) i = exponent i * χ (σ i)`.
-* `TauCeti.SuzukiReeIndex.datumSpecialIsogeny_mul_self`: its square is scaling by the defining
-  characteristic, which is the root-datum form of `τ ^ 2 = Frob_p`.
+  exponent convention of {name}`TauCeti.SuzukiReeIndex.exponent`.
+* {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_apply`: the character map in
+  fundamental-weight coordinates,
+  $`(\tau^* \chi)(i) = \operatorname{exponent}(i) \cdot \chi(\sigma i)`.
+* {forward}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_mul_self`: its square is scaling by the
+  defining characteristic, which is the root-datum form of $`\tau^2 = \operatorname{Frob}_p`.
 
 ## Related files and references
 
-The exponent convention of `TauCeti.SuzukiReeIndex.exponent` is stated against
-`TauCeti.DynkinType.IsLongSimpleRoot`. The isogeny selected here is the root-datum half of the
+The exponent convention of {name}`TauCeti.SuzukiReeIndex.exponent` is stated against
+{name}`TauCeti.DynkinType.IsLongSimpleRoot`. The isogeny selected here is the root-datum half of the
 special isogenies in characteristics two and three, whose group-scheme half is separate work; the
-odd power is taken in `TauCeti/GroupTheory/SpecificGroups/CFSG/HalfFrobenius.lean`. This file is to
-the Suzuki--Ree Steinberg maps what
-`TauCeti/GroupTheory/SpecificGroups/CFSG/RootDatumAutomorphism.lean` is to the graph-twisted ones.
+odd power is taken in {module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.HalfFrobenius`. This
+file is to the Suzuki--Ree Steinberg maps what
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.CFSG.RootDatumAutomorphism` is to the
+graph-twisted ones.
 
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS 80 (1968), §11.
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3--12.4.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS 80 (1968), §11.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3--12.4.
 -/
 
 public section
@@ -94,12 +101,11 @@ namespace TauCeti
 
 /-! ## Transport along an equality of root pairings
 
-The special isogenies are constructed on the pinned data of the family modules, while a
-Suzuki--Ree index names its datum through `TauCeti.DynkinType.simplyConnectedRootDatum`. The two
-are equal, by the branch equations of that dispatcher, but not syntactically so; the transport
-below reads one as the other. None of the four pieces of data of an isogeny has a type mentioning
-the root pairing, so the transport moves only its three proof obligations and leaves the data
-alone. -/
+The special isogenies are constructed on the pinned data of the family modules, while a Suzuki--Ree
+index names its datum through {name}`TauCeti.DynkinType.simplyConnectedRootDatum`. The two are
+equal, by the branch equations of that dispatcher, but not syntactically so; the transport below
+reads one as the other. None of the four pieces of data of an isogeny has a type mentioning the root
+pairing, so the transport moves only its three proof obligations and leaves the data alone. -/
 
 /-- An isogeny of a root pairing with itself, read as one of an equal root pairing with itself. -/
 private def congrIsogeny {ι R M N : Type*} [CommRing R] [AddCommGroup M] [Module R M]
@@ -133,10 +139,10 @@ open DynkinType
 
 /-! ## The selected isogeny -/
 
-/-- **The special isogeny of the pinned simply connected root datum selected by a Suzuki--Ree
-index**: the exceptional isogeny of `B₂` in characteristic two for the Suzuki family, of `G₂` in
-characteristic three for the Ree `G₂` family, and of `F₄` in characteristic two for the Ree `F₄`
-family and the Tits index.
+/-- *The special isogeny of the pinned simply connected root datum selected by a Suzuki--Ree index*:
+the exceptional isogeny of $`B_2` in characteristic two for the Suzuki family, of $`G_2` in
+characteristic three for the Ree $`G_2` family, and of $`F_4` in characteristic two for the Ree
+$`F_4` family and the Tits index.
 
 The sixteen branch equations below name the selected isogeny on each family, field by field, so no
 consumer needs this body. -/
@@ -165,105 +171,105 @@ noncomputable def datumSpecialIsogeny (e : SuzukiReeIndex) :
 /-! ### Branch equations
 
 The four pieces of data of an isogeny are recorded one family at a time. Together they determine
-the selected isogeny, since `TauCeti.RootPairingIsogeny` is extensional in exactly these four
+the selected isogeny, since {name}`TauCeti.RootPairingIsogeny` is extensional in exactly these four
 fields. -/
 
 section Branches
 
 variable (m : ℕ)
 
-/-- The character map of the isogeny selected by a Suzuki index is that of the `B₂` special
+/-- The character map of the isogeny selected by a Suzuki index is that of the $`B_2` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_weightMap_suzuki (hv : (LieTypeIndex.suzuki m).Valid) :
     (datumSpecialIsogeny ⟨⟨.suzuki m, hv⟩, by simp⟩).weightMap = b2SpecialIsogeny.weightMap :=
   (rfl)
 
-/-- The cocharacter map of the isogeny selected by a Suzuki index is that of the `B₂` special
+/-- The cocharacter map of the isogeny selected by a Suzuki index is that of the $`B_2` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_coweightMap_suzuki (hv : (LieTypeIndex.suzuki m).Valid) :
     (datumSpecialIsogeny ⟨⟨.suzuki m, hv⟩, by simp⟩).coweightMap = b2SpecialIsogeny.coweightMap :=
   (rfl)
 
-/-- The root permutation of the isogeny selected by a Suzuki index is that of the `B₂` special
+/-- The root permutation of the isogeny selected by a Suzuki index is that of the $`B_2` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_indexEquiv_suzuki (hv : (LieTypeIndex.suzuki m).Valid) :
     (datumSpecialIsogeny ⟨⟨.suzuki m, hv⟩, by simp⟩).indexEquiv = b2SpecialIsogeny.indexEquiv :=
   (rfl)
 
-/-- The rescaling exponents of the isogeny selected by a Suzuki index are those of the `B₂` special
-isogeny. -/
+/-- The rescaling exponents of the isogeny selected by a Suzuki index are those of the $`B_2`
+special isogeny. -/
 @[simp] theorem datumSpecialIsogeny_exponent_suzuki (hv : (LieTypeIndex.suzuki m).Valid) :
     (datumSpecialIsogeny ⟨⟨.suzuki m, hv⟩, by simp⟩).exponent = b2SpecialIsogeny.exponent :=
   (rfl)
 
-/-- The character map of the isogeny selected by a Ree `G₂` index is that of the `G₂` special
+/-- The character map of the isogeny selected by a Ree $`G_2` index is that of the $`G_2` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_weightMap_reeG2 (hv : (LieTypeIndex.reeG2 m).Valid) :
     (datumSpecialIsogeny ⟨⟨.reeG2 m, hv⟩, by simp⟩).weightMap = g2SpecialIsogeny.weightMap :=
   (rfl)
 
-/-- The cocharacter map of the isogeny selected by a Ree `G₂` index is that of the `G₂` special
+/-- The cocharacter map of the isogeny selected by a Ree $`G_2` index is that of the $`G_2` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_coweightMap_reeG2 (hv : (LieTypeIndex.reeG2 m).Valid) :
     (datumSpecialIsogeny ⟨⟨.reeG2 m, hv⟩, by simp⟩).coweightMap = g2SpecialIsogeny.coweightMap :=
   (rfl)
 
-/-- The root permutation of the isogeny selected by a Ree `G₂` index is that of the `G₂` special
+/-- The root permutation of the isogeny selected by a Ree $`G_2` index is that of the $`G_2` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_indexEquiv_reeG2 (hv : (LieTypeIndex.reeG2 m).Valid) :
     (datumSpecialIsogeny ⟨⟨.reeG2 m, hv⟩, by simp⟩).indexEquiv = g2SpecialIsogeny.indexEquiv :=
   (rfl)
 
-/-- The rescaling exponents of the isogeny selected by a Ree `G₂` index are those of the `G₂`
+/-- The rescaling exponents of the isogeny selected by a Ree $`G_2` index are those of the $`G_2`
 special isogeny. -/
 @[simp] theorem datumSpecialIsogeny_exponent_reeG2 (hv : (LieTypeIndex.reeG2 m).Valid) :
     (datumSpecialIsogeny ⟨⟨.reeG2 m, hv⟩, by simp⟩).exponent = g2SpecialIsogeny.exponent :=
   (rfl)
 
-/-- The character map of the isogeny selected by a Ree `F₄` index is that of the `F₄` special
+/-- The character map of the isogeny selected by a Ree $`F_4` index is that of the $`F_4` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_weightMap_reeF4 (hv : (LieTypeIndex.reeF4 m).Valid) :
     (datumSpecialIsogeny ⟨⟨.reeF4 m, hv⟩, by simp⟩).weightMap = f4SpecialIsogeny.weightMap :=
   (rfl)
 
-/-- The cocharacter map of the isogeny selected by a Ree `F₄` index is that of the `F₄` special
+/-- The cocharacter map of the isogeny selected by a Ree $`F_4` index is that of the $`F_4` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_coweightMap_reeF4 (hv : (LieTypeIndex.reeF4 m).Valid) :
     (datumSpecialIsogeny ⟨⟨.reeF4 m, hv⟩, by simp⟩).coweightMap = f4SpecialIsogeny.coweightMap :=
   (rfl)
 
-/-- The root permutation of the isogeny selected by a Ree `F₄` index is that of the `F₄` special
+/-- The root permutation of the isogeny selected by a Ree $`F_4` index is that of the $`F_4` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_indexEquiv_reeF4 (hv : (LieTypeIndex.reeF4 m).Valid) :
     (datumSpecialIsogeny ⟨⟨.reeF4 m, hv⟩, by simp⟩).indexEquiv = f4SpecialIsogeny.indexEquiv :=
   (rfl)
 
-/-- The rescaling exponents of the isogeny selected by a Ree `F₄` index are those of the `F₄`
+/-- The rescaling exponents of the isogeny selected by a Ree $`F_4` index are those of the $`F_4`
 special isogeny. -/
 @[simp] theorem datumSpecialIsogeny_exponent_reeF4 (hv : (LieTypeIndex.reeF4 m).Valid) :
     (datumSpecialIsogeny ⟨⟨.reeF4 m, hv⟩, by simp⟩).exponent = f4SpecialIsogeny.exponent :=
   (rfl)
 
-/-- The character map of the isogeny selected by the Tits index is that of the `F₄` special
+/-- The character map of the isogeny selected by the Tits index is that of the $`F_4` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_weightMap_tits :
     (datumSpecialIsogeny ⟨⟨.tits, by simp⟩, by simp⟩).weightMap = f4SpecialIsogeny.weightMap :=
   (rfl)
 
-/-- The cocharacter map of the isogeny selected by the Tits index is that of the `F₄` special
+/-- The cocharacter map of the isogeny selected by the Tits index is that of the $`F_4` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_coweightMap_tits :
     (datumSpecialIsogeny ⟨⟨.tits, by simp⟩, by simp⟩).coweightMap = f4SpecialIsogeny.coweightMap :=
   (rfl)
 
-/-- The root permutation of the isogeny selected by the Tits index is that of the `F₄` special
+/-- The root permutation of the isogeny selected by the Tits index is that of the $`F_4` special
 isogeny. -/
 @[simp] theorem datumSpecialIsogeny_indexEquiv_tits :
     (datumSpecialIsogeny ⟨⟨.tits, by simp⟩, by simp⟩).indexEquiv = f4SpecialIsogeny.indexEquiv :=
   (rfl)
 
-/-- The rescaling exponents of the isogeny selected by the Tits index are those of the `F₄` special
-isogeny. -/
+/-- The rescaling exponents of the isogeny selected by the Tits index are those of the $`F_4`
+special isogeny. -/
 @[simp] theorem datumSpecialIsogeny_exponent_tits :
     (datumSpecialIsogeny ⟨⟨.tits, by simp⟩, by simp⟩).exponent = f4SpecialIsogeny.exponent :=
   (rfl)
@@ -272,10 +278,10 @@ end Branches
 
 /-! ## The length permutation and the root-length convention -/
 
-/-- **The pinned length permutation of a Suzuki--Ree index is the special node permutation of its
-Dynkin type.** Both defining conditions are already proved of it: it exchanges long and short
+/-- *The pinned length permutation of a Suzuki--Ree index is the special node permutation of its
+Dynkin type.* Both defining conditions are already proved of it: it exchanges long and short
 simple roots and transposes the Cartan matrix. Since a special node permutation is unique
-(`TauCeti.DynkinType.IsSpecialNodePerm.unique`), this leaves no room for a competing
+({name}`TauCeti.DynkinType.IsSpecialNodePerm.unique`), this leaves no room for a competing
 length-exchanging convention. -/
 theorem isSpecialNodePerm_lengthPerm (e : SuzukiReeIndex) :
     e.val.dynkinType.IsSpecialNodePerm e.lengthPerm where
@@ -323,22 +329,22 @@ private theorem rootLength_eq_ite (e : SuzukiReeIndex) (i : Fin e.val.rank) :
     decide
 
 /-- A long simple root of a Suzuki--Ree index has squared length the defining characteristic: two
-for `B₂` and `F₄`, three for `G₂`. -/
+for $`B_2` and $`F_4`, three for $`G_2`. -/
 @[simp] theorem rootLength_eq_characteristic_of_isLongSimpleRoot (e : SuzukiReeIndex)
     (i : Fin e.val.rank) (hi : e.val.dynkinType.IsLongSimpleRoot i) :
     e.val.dynkinType.rootLength i = (e.val.characteristic : ℤ) := by
   simp [rootLength_eq_ite, hi]
 
 /-- A short simple root of a Suzuki--Ree index has squared length one: the normalisation of
-`TauCeti.DynkinType.rootLength` makes the shorter of the two lengths `1`. -/
+{name}`TauCeti.DynkinType.rootLength` makes the shorter of the two lengths $`1`. -/
 @[simp] theorem rootLength_eq_one_of_not_isLongSimpleRoot (e : SuzukiReeIndex) (i : Fin e.val.rank)
     (hi : ¬ e.val.dynkinType.IsLongSimpleRoot i) : e.val.dynkinType.rootLength i = 1 := by
   simp [rootLength_eq_ite, hi]
 
-/-- **The exponent convention of a Suzuki--Ree index is the root-length convention.** The squared
-length of the node paired with `i` by the length permutation is the exponent the exceptional
-isogeny attaches to the root subgroup of `i`: it is `1` when `i` is long, because the paired node
-is then short, and the defining characteristic when `i` is short. -/
+/-- *The exponent convention of a Suzuki--Ree index is the root-length convention.* The squared
+length of the node paired with {lean}`i` by the length permutation is the exponent the exceptional
+isogeny attaches to the root subgroup of {lean}`i`: it is $`1` when {lean}`i` is long, because the
+paired node is then short, and the defining characteristic when {lean}`i` is short. -/
 @[simp] theorem rootLength_lengthPerm (e : SuzukiReeIndex) (i : Fin e.val.rank) :
     e.val.dynkinType.rootLength (e.lengthPerm i) = (e.exponent i : ℤ) := by
   by_cases hi : e.val.dynkinType.IsLongSimpleRoot i
@@ -405,9 +411,9 @@ private theorem f4SpecialIsogeny_exponent_simpleIndex (ht : F4.Valid) (i : Fin F
   (congrArg f4SpecialIsogeny.exponent (simpleIndex_F4 ht i)).trans
     ((f4SpecialIsogeny_exponent _).trans (f4Length_castAdd i))
 
-/-- **The selected isogeny permutes the simple-root indices by the pinned length permutation.**
+/-- *The selected isogeny permutes the simple-root indices by the pinned length permutation.*
 This is the check that the node convention of the upstream isogeny is the one
-`TauCeti.SuzukiReeIndex.lengthPerm` fixes. -/
+{name}`TauCeti.SuzukiReeIndex.lengthPerm` fixes. -/
 @[simp] theorem datumSpecialIsogeny_indexEquiv_simpleIndex (e : SuzukiReeIndex)
     (i : Fin e.val.rank) :
     e.datumSpecialIsogeny.indexEquiv (e.val.dynkinType.simpleIndex e.val.dynkinType_valid i) =
@@ -427,11 +433,11 @@ This is the check that the node convention of the upstream isogeny is the one
     rw [datumSpecialIsogeny_indexEquiv_tits, lengthPerm_tits]
     exact f4SpecialIsogeny_indexEquiv_simpleIndex _ i
 
-/-- **The exponent of the selected isogeny at a simple-root index is the squared length of that
-node.** The isogeny's `exponent` field is indexed by the source of its character map, which is the
-image node of the group-scheme isogeny; combined with
-`TauCeti.SuzukiReeIndex.rootLength_lengthPerm` this is the index's assignment of `1` to a long
-simple root and the characteristic to a short one. -/
+/-- *The exponent of the selected isogeny at a simple-root index is the squared length of that
+node.* The isogeny's {name}`exponent` field is indexed by the source of its character map, which is
+the image node of the group-scheme isogeny; combined with
+{name}`TauCeti.SuzukiReeIndex.rootLength_lengthPerm` this is the index's assignment of $`1` to a
+long simple root and the characteristic to a short one. -/
 @[simp] theorem datumSpecialIsogeny_exponent_simpleIndex (e : SuzukiReeIndex) (i : Fin e.val.rank) :
     e.datumSpecialIsogeny.exponent (e.val.dynkinType.simpleIndex e.val.dynkinType_valid i) =
       e.val.dynkinType.rootLength i := by
@@ -450,14 +456,15 @@ simple root and the characteristic to a short one. -/
     rw [datumSpecialIsogeny_exponent_tits]
     exact f4SpecialIsogeny_exponent_simpleIndex _ i
 
-/-- **The defining relation of the exceptional isogeny on the simple roots, in the exponent
-convention of `TauCeti.SuzukiReeIndex.exponent`.** The character map carries the simple root at the
-length-exchanged node to the simple root at `i`, rescaled by `TauCeti.SuzukiReeIndex.exponent i`,
-which is `1` at a long node and the defining characteristic at a short one.
+/-- *The defining relation of the exceptional isogeny on the simple roots, in the exponent
+convention of {name}`TauCeti.SuzukiReeIndex.exponent`.* The character map carries the simple root at
+the length-exchanged node to the simple root at {lean}`i`, rescaled by
+{forward_lean}`TauCeti.SuzukiReeIndex.exponent i`, which is $`1` at a long node and the defining
+characteristic at a short one.
 
 The character map is the pullback along the group-scheme isogeny, so this is the root-datum shadow
-of `τ (x_{α_i}(t)) = x_{α_{σ i}}(t ^ exponent i)`, with the exponent indexed by `i` rather than by
-its image. -/
+of $`\tau(x_{\alpha_i}(t)) = x_{\alpha_{\sigma i}}(t^{\operatorname{exponent}(i)})`, with the
+exponent indexed by {lean}`i` rather than by its image. -/
 theorem datumSpecialIsogeny_weightMap_root_simpleIndex (e : SuzukiReeIndex) (i : Fin e.val.rank) :
     e.datumSpecialIsogeny.weightMap
         ((e.val.dynkinType.simplyConnectedRootDatum e.val.dynkinType_valid).root
@@ -469,10 +476,10 @@ theorem datumSpecialIsogeny_weightMap_root_simpleIndex (e : SuzukiReeIndex) (i :
     lengthPerm_lengthPerm, datumSpecialIsogeny_exponent_simpleIndex, rootLength_lengthPerm]
   simp only [Int.cast_id]
 
-/-- **The defining relation of the exceptional isogeny on the simple coroots.** Dually to
-`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_root_simpleIndex`, the cocharacter map runs
-the other way, so it carries the simple coroot at `i` to the one at the length-exchanged node,
-rescaled by the same `TauCeti.SuzukiReeIndex.exponent i`. -/
+/-- *The defining relation of the exceptional isogeny on the simple coroots.* Dually to
+{name}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_weightMap_root_simpleIndex`, the cocharacter map
+runs the other way, so it carries the simple coroot at {lean}`i` to the one at the length-exchanged
+node, rescaled by the same {forward_lean}`TauCeti.SuzukiReeIndex.exponent i`. -/
 theorem datumSpecialIsogeny_coweightMap_coroot_simpleIndex (e : SuzukiReeIndex)
     (i : Fin e.val.rank) :
     e.datumSpecialIsogeny.coweightMap
@@ -487,11 +494,11 @@ theorem datumSpecialIsogeny_coweightMap_coroot_simpleIndex (e : SuzukiReeIndex)
   rw [h, datumSpecialIsogeny_exponent_simpleIndex, rootLength_lengthPerm]
   simp only [Int.cast_id]
 
-/-- **The character map of the exceptional isogeny in fundamental-weight coordinates.** The
-pullback of a character `χ` has, at the node `i`, the coordinate of `χ` at the length-exchanged
-node, rescaled by `TauCeti.SuzukiReeIndex.exponent i`. This is the transpose of
-`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_coweightMap_coroot_simpleIndex`, the simple coroots
-being the standard basis of the cocharacter lattice. -/
+/-- *The character map of the exceptional isogeny in fundamental-weight coordinates.* The pullback
+of a character {lean}`χ` has, at the node {lean}`i`, the coordinate of {lean}`χ` at the
+length-exchanged node, rescaled by {forward_lean}`TauCeti.SuzukiReeIndex.exponent i`. This is the
+transpose of {name}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny_coweightMap_coroot_simpleIndex`, the
+simple coroots being the standard basis of the cocharacter lattice. -/
 @[simp]
 theorem datumSpecialIsogeny_weightMap_apply (e : SuzukiReeIndex) (χ : Fin e.val.rank → ℤ)
     (i : Fin e.val.rank) :
@@ -507,9 +514,9 @@ theorem datumSpecialIsogeny_weightMap_apply (e : SuzukiReeIndex) (χ : Fin e.val
 
 /-! ## The square relation -/
 
-/-- **The square of the selected isogeny is scaling by the defining characteristic.** This is the
-root-datum form of `τ ^ 2 = Frob_p`, uniformly over the four half-Frobenius families; the odd
-powers of `τ` that cut out the Suzuki, Ree and Tits groups are read off it. -/
+/-- *The square of the selected isogeny is scaling by the defining characteristic.* This is the
+root-datum form of $`\tau^2 = \operatorname{Frob}_p`, uniformly over the four half-Frobenius
+families; the odd powers of $`\tau` that cut out the Suzuki, Ree and Tits groups are read off it. -/
 @[simp] theorem datumSpecialIsogeny_mul_self (e : SuzukiReeIndex) :
     e.datumSpecialIsogeny * e.datumSpecialIsogeny =
       RootPairingIsogeny.smulId _ ⟨e.val.characteristic, e.val.characteristic_prime.pos⟩ := by

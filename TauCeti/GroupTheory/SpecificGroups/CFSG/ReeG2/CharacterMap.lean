@@ -8,24 +8,27 @@ module
 public import TauCeti.Algebra.Lie.G2.ShortRoot.PrimeField.CharacterMap
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Basic
 
+set_option doc.verso true
+
 /-!
 # The Ree G₂ exceptional and Steinberg character maps
 
-For every valid parameter of `²G₂(3^(2m+1))`, the exceptional and Steinberg endomorphisms of the
-represented short-root carrier have the character pullbacks of the independently defined
-root-datum maps `TauCeti.SuzukiReeIndex.datumSpecialIsogeny` and
-`TauCeti.SuzukiReeIndex.datumSteinberg`. The torus is the carrier's actual
-weight torus, in the same two fundamental-weight coordinates as the G₂ datum.
+For every valid parameter of $`{}^2G_2(3^{2m+1})`, the exceptional and Steinberg endomorphisms of
+the represented short-root carrier have the character pullbacks of the independently defined
+root-datum maps {name}`TauCeti.SuzukiReeIndex.datumSpecialIsogeny` and
+{name}`TauCeti.SuzukiReeIndex.datumSteinberg`. The torus is the carrier's actual weight torus, in
+the same two fundamental-weight coordinates as the G₂ datum.
 
-The torus parameters are indexed by the rank of the validated index; `weightTorus_apply`
-records their identification with the carrier's two coordinates. The result compares the
-existing matrix endomorphism with its root-datum counterpart, without claiming an equivalence
-between the represented carrier and a canonical Chevalley–Demazure group.
+The torus parameters are indexed by the rank of the validated index;
+{name (full := TauCeti.ReeG2LieIndex.weightTorus_apply)}`weightTorus_apply` records their
+identification with the carrier's two coordinates. The result compares the existing matrix
+endomorphism with its root-datum counterpart, without claiming an equivalence between the
+represented carrier and a canonical Chevalley–Demazure group.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §12.4.
-* A.-C. Radu, *On the cohomology of the Ree groups and kernels of exceptional isogenies*,
+* R. W. Carter, _Simple Groups of Lie Type_, §12.4.
+* A.-C. Radu, _On the cohomology of the Ree groups and kernels of exceptional isogenies_,
   arXiv:2108.06291v2, §2.2, for the odd-power construction.
 -/
 
@@ -66,8 +69,8 @@ theorem isCharacterMap_halfFrobenius :
   exact (G2ShortRoot.PrimeField.isCharacterMap_specialIsogeny d.val.Closure).map_apply _
 
 /-- The represented Ree G₂ Steinberg map pulls characters back by the native root-datum
-Steinberg map, for every valid Ree parameter. The exponent is the recorded `2 * m + 1`,
-not the field order `3 ^ (2 * m + 1)`. -/
+Steinberg map, for every valid Ree parameter. The exponent is the recorded $`2 \cdot m + 1`,
+not the field order $`3^{2 \cdot m + 1}`. -/
 theorem isCharacterMap_steinberg :
     IsCharacterMap d.weightTorus d.steinberg d.toSuzukiReeIndex.datumSteinberg.weightMap := by
   rw [SuzukiReeIndex.datumSteinberg_weightMap_eq_pow, steinberg_def]

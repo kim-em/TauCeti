@@ -8,63 +8,71 @@ module
 public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Basic
 public import TauCeti.Algebra.Group.Subgroup.Conjugates
 import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Classification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy classes of transitive permutation groups
 
-The table of transitive groups of degree `n` lists one subgroup of `Equiv.Perm (Fin n)` for each
-conjugacy class of transitive subgroups, conjugacy being taken in the full symmetric group. This
-file defines the type of these classes and compares it with the labels of the reference family.
+The table of transitive groups of degree $`n` lists one subgroup of
+{forward_lean}`Equiv.Perm (Fin n)` for each conjugacy class of transitive subgroups, conjugacy being
+taken in the full symmetric group. This file defines the type of these classes and compares it with
+the labels of the reference family.
 
-A subgroup of `Equiv.Perm α` is conjugated by `τ` as `G.map (MulAut.conj τ).toMonoidHom`, which is
-the pointwise action of `ConjAct (Equiv.Perm α)` on `Subgroup (Equiv.Perm α)`. Transitivity is
-invariant under conjugation (`Equiv.isPretransitive_map_conj_iff`), so an orbit of this action
-that contains one transitive subgroup consists of transitive subgroups
-(`TauCeti.TransitiveSubgroupClass.isPretransitive_of_mk_eq`).
+A subgroup of {forward_lean}`Equiv.Perm α` is conjugated by $`\tau` as
+{forward_lean}`(G : Subgroup (Equiv.Perm α)).map (MulAut.conj τ).toMonoidHom`, which is
+the pointwise action of {forward_lean}`ConjAct (Equiv.Perm α)` on
+{forward_lean}`Subgroup (Equiv.Perm α)`. Transitivity is invariant under conjugation
+({name}`Equiv.isPretransitive_map_conj_iff`), so an
+orbit of this action that contains one transitive subgroup consists of transitive subgroups
+({forward}`TauCeti.TransitiveSubgroupClass.isPretransitive_of_mk_eq`).
 
-An equivalence `α ≃ β` transports subgroups of `Equiv.Perm α` to subgroups of `Equiv.Perm β`, and
-so identifies the conjugacy classes of transitive subgroups on both sides. Two equivalences
-differ by a permutation of `β`, which acts trivially on conjugacy classes, so the identification
-does not depend on the equivalence. In particular the classes of transitive subgroups of the
-symmetric group on any `n`-element set are those of `Equiv.Perm (Fin n)`.
+An equivalence $`\alpha \simeq \beta` transports subgroups of {forward_lean}`Equiv.Perm α` to
+subgroups of {forward_lean}`Equiv.Perm β`, and so identifies the conjugacy classes of transitive
+subgroups on both sides. Two equivalences differ by a permutation of $`\beta`, which acts trivially
+on conjugacy classes, so the identification does not depend on the equivalence. In particular the
+classes of transitive subgroups of the symmetric group on any $`n`-element set are those of
+{forward_lean}`Equiv.Perm (Fin n)`.
 
 The labels of the reference family are compared with the classes through the class of each
-reference subgroup: a subgroup carries the label `j` exactly when it lies in the class of the
-reference subgroup of `j`. So the reference classes enumerate the classes without repetition
+reference subgroup: a subgroup carries the label $`j` exactly when it lies in the class of the
+reference subgroup of $`j`. So the reference classes enumerate the classes without repetition
 exactly when every transitive subgroup carries exactly one label. In degrees one to five this is
-the native classification, and the classes number `1, 1, 2, 5, 5`. In degree zero there is one
+the native classification, and the classes number $`1, 1, 2, 5, 5`. In degree zero there is one
 class, that of the trivial group, which acts transitively on the empty set, but no label.
 
 ## Main definitions
 
-* `TauCeti.TransitiveSubgroupClass α`: the conjugacy classes of transitive subgroups of
-  `Equiv.Perm α`.
-* `TauCeti.TransitiveSubgroupClass.mk`: the class of a transitive subgroup.
-* `TauCeti.TransitiveSubgroupClass.congr`: the classes on `α` and on `β` are identified by an
-  equivalence `α ≃ β`.
-* `TauCeti.TransitiveSubgroupClass.reference`: the class of the reference subgroup of a label.
+* {forward_lean}`TauCeti.TransitiveSubgroupClass α`: the conjugacy classes of transitive subgroups
+  of {forward_lean}`Equiv.Perm α`.
+* {forward}`TauCeti.TransitiveSubgroupClass.mk`: the class of a transitive subgroup.
+* {forward}`TauCeti.TransitiveSubgroupClass.congr`: the classes on $`\alpha` and on $`\beta` are
+  identified by an equivalence $`\alpha \simeq \beta`.
+* {forward}`TauCeti.TransitiveSubgroupClass.reference`: the class of the reference subgroup of a
+  label.
 
 ## Main results
 
-* `TauCeti.TransitiveSubgroupClass.mk_eq_mk_iff`: two transitive subgroups have the same class
-  exactly when they are conjugate.
-* `TauCeti.TransitiveSubgroupClass.congr_eq_congr`: the identification along an equivalence does
-  not depend on the equivalence.
-* `TauCeti.TransitiveSubgroupClass.mk_eq_reference_iff`: a transitive subgroup lies in the class
-  of the reference subgroup of `j` exactly when it carries the label `j`.
-* `TauCeti.TransitiveSubgroupClass.reference_bijective_iff`: the reference classes enumerate the
-  classes exactly when every transitive subgroup carries exactly one label, which in degrees one
-  to five is `TauCeti.existsUnique_transitiveGroupLabel`
-  (`TauCeti.TransitiveSubgroupClass.reference_bijective`).
-* `TauCeti.natCard_transitiveSubgroupClass_fin`: in degrees one to five the number of classes is
-  the number `1, 1, 2, 5, 5` of labels; `TauCeti.natCard_transitiveSubgroupClass_fin_zero`: in
-  degree zero there is one class.
+* {forward}`TauCeti.TransitiveSubgroupClass.mk_eq_mk_iff`: two transitive subgroups have the same
+  class exactly when they are conjugate.
+* {forward}`TauCeti.TransitiveSubgroupClass.congr_eq_congr`: the identification along an equivalence
+  does not depend on the equivalence.
+* {forward}`TauCeti.TransitiveSubgroupClass.mk_eq_reference_iff`: a transitive subgroup lies in the
+  class of the reference subgroup of $`j` exactly when it carries the label $`j`.
+* {forward}`TauCeti.TransitiveSubgroupClass.reference_bijective_iff`: the reference classes
+  enumerate the classes exactly when every transitive subgroup carries exactly one label, which in
+  degrees one to five is {name}`TauCeti.existsUnique_transitiveGroupLabel`
+  ({forward}`TauCeti.TransitiveSubgroupClass.reference_bijective`).
+* {forward}`TauCeti.natCard_transitiveSubgroupClass_fin`: in degrees one to five the number of
+  classes is the number $`1, 1, 2, 5, 5` of labels;
+  {forward}`TauCeti.natCard_transitiveSubgroupClass_fin_zero`: in degree zero there is one class.
 
 ## References
 
-* G. Butler and J. McKay, *The transitive groups of degree up to eleven*, Comm. Algebra 11
+* G. Butler and J. McKay, _The transitive groups of degree up to eleven_, Comm. Algebra 11
   (1983), 863–911.
-* J. H. Conway, A. Hulpke and J. McKay, *On transitive permutation groups*, LMS J. Comput. Math.
+* J. H. Conway, A. Hulpke and J. McKay, _On transitive permutation groups_, LMS J. Comput. Math.
   1 (1998), 1–8.
 -/
 
@@ -77,11 +85,11 @@ namespace TauCeti
 
 variable {α β : Type*}
 
-/-- The **conjugacy classes of transitive subgroups** of `Equiv.Perm α`: the orbits of
-`ConjAct (Equiv.Perm α)`, acting on `Subgroup (Equiv.Perm α)` by conjugation, that contain a
-subgroup acting transitively on `α`. Such an orbit consists of transitive subgroups
-(`TauCeti.TransitiveSubgroupClass.isPretransitive_of_mk_eq`). For `α = Fin n` these are the classes
-that the table of transitive groups of degree `n` lists. -/
+/-- The *conjugacy classes of transitive subgroups* of {lean}`Equiv.Perm α`: the orbits of
+{lean}`ConjAct (Equiv.Perm α)`, acting on {lean}`Subgroup (Equiv.Perm α)` by conjugation, that
+contain a subgroup acting transitively on {lean}`α`. Such an orbit consists of transitive subgroups
+({forward}`TauCeti.TransitiveSubgroupClass.isPretransitive_of_mk_eq`). For {forward_lean}`α = Fin n`
+these are the classes that the table of transitive groups of degree $`n` lists. -/
 @[ext]
 structure TransitiveSubgroupClass (α : Type*) where
   /-- The class with a given orbit, which contains a transitive subgroup. -/
@@ -98,7 +106,7 @@ theorem orbit_injective :
     Function.Injective (orbit : TransitiveSubgroupClass α → _) :=
   fun _ _ ↦ TransitiveSubgroupClass.ext
 
-/-- The conjugacy class of a transitive subgroup of `Equiv.Perm α`. -/
+/-- The conjugacy class of a transitive subgroup of {lean}`Equiv.Perm α`. -/
 def mk (G : Subgroup (Perm α)) (hG : IsPretransitive G α) : TransitiveSubgroupClass α :=
   ⟨Quotient.mk'' G, G, rfl, hG⟩
 
@@ -122,7 +130,7 @@ theorem ind {P : TransitiveSubgroupClass α → Prop}
   obtain ⟨G, hG, rfl⟩ := c.exists_mk_eq
   exact h G hG
 
-/-- **Every subgroup in the orbit of a class is transitive**: transitivity is a conjugation
+/-- *Every subgroup in the orbit of a class is transitive*: transitivity is a conjugation
 invariant, so an orbit containing one transitive subgroup consists of transitive subgroups. -/
 theorem isPretransitive_of_mk_eq (c : TransitiveSubgroupClass α) {G : Subgroup (Perm α)}
     (hG : Quotient.mk'' G = c.orbit) : IsPretransitive G α := by
@@ -169,8 +177,9 @@ theorem exists_isPretransitive_mk_iff (G : Subgroup (Perm α)) :
       IsPretransitive G α :=
   ⟨fun hG ↦ isPretransitive_of_mk_eq (ofOrbit _ hG) rfl, fun hG ↦ ⟨G, rfl, hG⟩⟩
 
-/-- Transport along an equivalence `e : α ≃ β` sends exactly the conjugacy classes of subgroups of
-`Equiv.Perm α` that contain a transitive subgroup to those of `Equiv.Perm β` that contain one. -/
+/-- Transport along an equivalence $`e : \alpha \simeq \beta` sends exactly the conjugacy classes of
+subgroups of {lean}`Equiv.Perm α` that contain a transitive subgroup to those of
+{lean}`Equiv.Perm β` that contain one. -/
 theorem exists_isPretransitive_orbitRelQuotientSubgroupEquiv_iff (e : α ≃ β)
     (c : orbitRel.Quotient (ConjAct (Perm α)) (Subgroup (Perm α))) :
     (∃ H : Subgroup (Perm β),
@@ -182,21 +191,24 @@ theorem exists_isPretransitive_orbitRelQuotientSubgroupEquiv_iff (e : α ≃ β)
       exists_isPretransitive_mk_iff, ← MulEquiv.toMonoidHom_eq_coe,
       isPretransitive_map_permCongrHom_iff]
 
-/-- **Transport of classes along an equivalence.** An equivalence `e : α ≃ β` identifies the
-conjugacy classes of transitive subgroups of `Equiv.Perm α` and of `Equiv.Perm β`, sending the
-class of `G` to the class of its transport along `e`. By
-`TauCeti.TransitiveSubgroupClass.congr_eq_congr` the identification does not depend on `e`. -/
+/-- *Transport of classes along an equivalence.* An equivalence $`e : \alpha \simeq \beta`
+identifies the conjugacy classes of transitive subgroups of {lean}`Equiv.Perm α` and of
+{lean}`Equiv.Perm β`, sending the class of $`G` to the class of its transport along {lean}`e`. By
+{forward}`TauCeti.TransitiveSubgroupClass.congr_eq_congr` the identification does not depend on
+{lean}`e`. -/
 def congr (e : α ≃ β) : TransitiveSubgroupClass α ≃ TransitiveSubgroupClass β :=
   equivSubtype.trans <| (e.permCongrHom.orbitRelQuotientSubgroupEquiv.subtypeEquiv fun c ↦
     (exists_isPretransitive_orbitRelQuotientSubgroupEquiv_iff e c).symm).trans equivSubtype.symm
 
-/-- The orbit of the transport of a class is the transport of its orbit; this unfolds `congr`. -/
+/-- The orbit of the transport of a class is the transport of its orbit; this unfolds {name}`congr`.
+-/
 @[simp]
 theorem orbit_congr (e : α ≃ β) (c : TransitiveSubgroupClass α) :
     (congr e c).orbit = e.permCongrHom.orbitRelQuotientSubgroupEquiv c.orbit :=
   (rfl)
 
-/-- The transport of the class of `G` along `e` is the class of the transport of `G`. -/
+/-- The transport of the class of {lean}`G` along {lean}`e` is the class of the transport of
+{lean}`G`. -/
 @[simp]
 theorem congr_mk (e : α ≃ β) (G : Subgroup (Perm α)) (hG : IsPretransitive G α) :
     congr e (mk G hG) = mk (G.map e.permCongrHom.toMonoidHom)
@@ -214,7 +226,8 @@ theorem congr_refl : congr (Equiv.refl α) = Equiv.refl _ := by
     rw [congr_mk, Equiv.refl_apply, mk_eq_mk_iff]
     exact ⟨1, by ext; simp [← Perm.one_def]⟩
 
-/-- Transporting along `e` and then along `f` is transporting along `e.trans f`. -/
+/-- Transporting along {lean}`e` and then along {lean}`f` is transporting along {lean}`e.trans f`.
+-/
 @[simp]
 theorem congr_trans {γ : Type*} (e : α ≃ β) (f : β ≃ γ) :
     (congr e).trans (congr f) = congr (e.trans f) := by
@@ -226,14 +239,14 @@ theorem congr_trans {γ : Type*} (e : α ≃ β) (f : β ≃ γ) :
     simp only [MulEquiv.toMonoidHom_eq_coe]
     rw [← MulEquiv.toMonoidHom_trans, Equiv.permCongrHom_trans]
 
-/-- The inverse of the transport along `e` is the transport along `e.symm`. -/
+/-- The inverse of the transport along {lean}`e` is the transport along {lean}`e.symm`. -/
 @[simp]
 theorem congr_symm (e : α ≃ β) : (congr e).symm = congr e.symm :=
   Equiv.symm_eq_iff_trans_eq_refl.mpr <| by rw [congr_trans, Equiv.self_trans_symm, congr_refl]
 
-/-- **The transport of classes does not depend on the equivalence.** Two equivalences
-`e e' : α ≃ β` differ by the permutation `e.symm.trans e'` of `β`, and conjugation by a
-permutation fixes every conjugacy class. -/
+/-- *The transport of classes does not depend on the equivalence.* Two equivalences
+$`e e' : \alpha \simeq \beta` differ by the permutation {lean}`e.symm.trans e'` of {lean}`β`, and
+conjugation by a permutation fixes every conjugacy class. -/
 theorem congr_eq_congr (e e' : α ≃ β) : congr e = congr e' := by
   refine Equiv.ext fun c ↦ ?_
   induction c using ind with
@@ -243,20 +256,20 @@ theorem congr_eq_congr (e e' : α ≃ β) : congr e = congr e' := by
 
 /-! ### Reference classes -/
 
-/-- The class of the reference subgroup of the label `j`. -/
+/-- The class of the reference subgroup of the label {lean}`j`. -/
 def reference (n : ℕ) (j : TransitiveGroupIndex n) : TransitiveSubgroupClass (Fin n) :=
   mk (referenceSubgroup n j) (isPretransitive_referenceSubgroup n j)
 
-/-- **Labels are classes.** A transitive subgroup lies in the class of the reference subgroup of
-`j` exactly when it carries the label `j`. -/
+/-- *Labels are classes.* A transitive subgroup lies in the class of the reference subgroup of
+{lean}`j` exactly when it carries the label {lean}`j`. -/
 @[simp]
 theorem mk_eq_reference_iff {n : ℕ} {j : TransitiveGroupIndex n} {G : Subgroup (Perm (Fin n))}
     {hG : IsPretransitive G (Fin n)} :
     mk G hG = reference n j ↔ TransitiveGroupLabel j G :=
   mk_eq_mk_iff.trans (transitiveGroupLabel_iff j G).symm
 
-/-- **Enumeration of the classes by labels.** The reference classes enumerate the conjugacy
-classes of transitive subgroups of `Equiv.Perm (Fin n)` without repetition exactly when every
+/-- *Enumeration of the classes by labels.* The reference classes enumerate the conjugacy
+classes of transitive subgroups of {lean}`Equiv.Perm (Fin n)` without repetition exactly when every
 transitive subgroup carries exactly one label. -/
 theorem reference_bijective_iff {n : ℕ} :
     Function.Bijective (reference n) ↔
@@ -287,8 +300,9 @@ end TransitiveSubgroupClass
 
 open TransitiveSubgroupClass
 
-/-- **The number of transitive groups in degrees one to five.** For `1 ≤ n ≤ 5` the symmetric group
-on `n` points has `1, 1, 2, 5, 5` conjugacy classes of transitive subgroups, one for each label. -/
+/-- *The number of transitive groups in degrees one to five.* For $`1 \le n \le 5` the symmetric
+group on {lean}`n` points has $`1, 1, 2, 5, 5` conjugacy classes of transitive subgroups, one for
+each label. -/
 theorem natCard_transitiveSubgroupClass_fin {n : ℕ} (h1 : 1 ≤ n) (h5 : n ≤ 5) :
     Nat.card (TransitiveSubgroupClass (Fin n)) = numTransitiveGroups n := by
   rw [← Nat.card_eq_of_bijective _ (reference_bijective h1 h5), Nat.card_eq_fintype_card,

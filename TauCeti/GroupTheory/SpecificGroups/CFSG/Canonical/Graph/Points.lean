@@ -10,30 +10,40 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.Canonical.Frobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Canonical.Graph.Steinberg
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Basic
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.GraphAutomorphism
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Graph-twisted Steinberg maps on the canonical ambient group
 
-`GraphTwistedIndex.canonicalSteinberg` is the pinned graph action after field Frobenius on
-`ValidLieTypeIndex.CanonicalAmbientGroup`. It specializes `GraphTwistedIndex.scSteinberg`
-through the equality of the simply connected Chevalley points with the full-weight Kostant
-toral points. This identification leaves every underlying matrix unchanged; it is not a
-comparison with a represented family model. The map factors as `γ_σ ∘ Frob_q`, for the pinned
-graph automorphism `DynkinType.chevalleyGraphAut` of the simply connected Chevalley group and the
-canonical `q`-power Frobenius `ValidLieTypeIndex.canonicalFrobenius`, and these two factors
-commute.
+{forward (full := TauCeti.GraphTwistedIndex.canonicalSteinberg)}`GraphTwistedIndex.canonicalSteinberg`
+is the pinned graph action after field Frobenius on
+{name (full := TauCeti.ValidLieTypeIndex.CanonicalAmbientGroup)}`ValidLieTypeIndex.CanonicalAmbientGroup`.
+It specializes {name (full := TauCeti.GraphTwistedIndex.scSteinberg)}`GraphTwistedIndex.scSteinberg`
+through the equality of the simply connected Chevalley points with the full-weight Kostant toral
+points. This identification leaves every underlying matrix unchanged; it is not a comparison with a
+represented family model. The map factors as $`\gamma_{\sigma} \circ \operatorname{Frob}_q`, for the
+pinned graph automorphism
+{name (full := TauCeti.DynkinType.chevalleyGraphAut)}`DynkinType.chevalleyGraphAut` of the simply
+connected Chevalley group and the canonical $`q`-power Frobenius
+{name (full := TauCeti.ValidLieTypeIndex.canonicalFrobenius)}`ValidLieTypeIndex.canonicalFrobenius`,
+and these two factors commute.
 
-The root-subgroup equations, on every root and on the positive and negative simple roots, use
-the canonical root maps, and the character pullback uses `ValidLieTypeIndex.canonicalTorus` in
-fundamental-weight coordinates. All of them are read off the factorization `γ_σ ∘ Frob_q`. The
-native twist-order iterate is the datum's `q^r`-Frobenius, namely `ChevalleyDatum.frobenius` at
-`fieldExponent * twistOrder`. Thus the independently constructed map is available on the same
-carrier as the canonical pinning, without assuming point generation.
+The root-subgroup equations, on every root and on the positive and negative simple roots, use the
+canonical root maps, and the character pullback uses
+{name (full := TauCeti.ValidLieTypeIndex.canonicalTorus)}`ValidLieTypeIndex.canonicalTorus` in
+fundamental-weight coordinates. All of them are read off the factorization
+$`\gamma_{\sigma} \circ \operatorname{Frob}_q`. The native twist-order iterate is the datum's
+$`q^r`-Frobenius, namely
+{name (full := TauCeti.DynkinType.ChevalleyDatum.frobenius)}`ChevalleyDatum.frobenius` at
+$`\operatorname{fieldExponent} \cdot \operatorname{twistOrder}`. Thus the independently constructed
+map is available on the same carrier as the canonical pinning, without assuming point generation.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapters 10–11.
-* R. W. Carter, *Finite Groups of Lie Type*, §§1.15–1.17.
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapters 10–11.
+* R. W. Carter, _Finite Groups of Lie Type_, §§1.15–1.17.
 -/
 
 public section
@@ -110,9 +120,11 @@ theorem coe_canonicalSteinberg (g : d.val.CanonicalAmbientGroup) :
   have h := congrArg Subtype.val (d.pointEquiv_canonicalSteinberg g)
   simpa only [coe_pointEquiv, coe_scSteinberg] using h
 
-/-- **The canonical Steinberg map is the graph automorphism after Frobenius**, pointwise:
-`Fᶜ g = γ_σ (Frob_q g)`, for the pinned graph automorphism `γ_σ` of the simply connected
-Chevalley group at the index's diagram permutation and the canonical `q`-power Frobenius. -/
+/-- *The canonical Steinberg map is the graph automorphism after Frobenius*, pointwise:
+$`F^{c}(g) = \gamma_{\sigma}(\operatorname{Frob}_q(g))`, for the pinned graph automorphism
+$`\gamma_{\sigma}` of the simply connected Chevalley group at the index's diagram permutation and
+the canonical $`q`-power Frobenius.
+-/
 theorem canonicalSteinberg_apply (g : d.val.CanonicalAmbientGroup) :
     d.canonicalSteinberg g =
       d.val.dynkinType.chevalleyGraphAut d.val.dynkinType_valid d.diagramPerm_mem_diagramSymmetry
@@ -123,9 +135,10 @@ theorem canonicalSteinberg_apply (g : d.val.CanonicalAmbientGroup) :
   congr 2
   exact (d.val.coe_canonicalFrobenius d.val.fieldExponent g).symm
 
-/-- **The canonical Steinberg map is the graph automorphism after the Frobenius map of the
-Chevalley datum**, pointwise: `Fᶜ g = γ_σ (Frob_q g)` with `Frob_q` written as
-`ChevalleyDatum.frobenius` at the characteristic and the field exponent of the index. -/
+/-- *The canonical Steinberg map is the graph automorphism after the Frobenius map of the Chevalley
+datum*, pointwise: $`F^{c}(g) = \gamma_{\sigma}(\operatorname{Frob}_q(g))` with
+$`\operatorname{Frob}_q` written as {name}`ChevalleyDatum.frobenius` at the characteristic and the
+field exponent of the index. -/
 theorem canonicalSteinberg_eq_chevalleyGraphAut_frobenius (g : d.val.CanonicalAmbientGroup) :
     d.canonicalSteinberg g =
       d.val.dynkinType.chevalleyGraphAut d.val.dynkinType_valid d.diagramPerm_mem_diagramSymmetry
@@ -135,17 +148,18 @@ theorem canonicalSteinberg_eq_chevalleyGraphAut_frobenius (g : d.val.CanonicalAm
   (d.canonicalSteinberg_apply g).trans
     (congrArg _ (DFunLike.congr_fun (d.val.canonicalFrobenius_def d.val.fieldExponent) g))
 
-/-- **The canonical Steinberg map is the graph automorphism after Frobenius**:
-`Fᶜ = γ_σ ∘ Frob_q`. -/
+/-- *The canonical Steinberg map is the graph automorphism after Frobenius*:
+$`F^{c} = \gamma_{\sigma} \circ \operatorname{Frob}_q`. -/
 theorem canonicalSteinberg_eq_chevalleyGraphAut_comp_canonicalFrobenius :
     d.canonicalSteinberg =
       (d.val.dynkinType.chevalleyGraphAut d.val.dynkinType_valid d.diagramPerm_mem_diagramSymmetry
           d.val.Closure).toMonoidHom.comp (d.val.canonicalFrobenius d.val.fieldExponent) :=
   MonoidHom.ext d.canonicalSteinberg_apply
 
-/-- **The canonical Steinberg map is Frobenius after the graph automorphism**:
-`Fᶜ = Frob_q ∘ γ_σ`, the reverse factorization. The commutation `γ_σ ∘ Frob_q = Frob_q ∘ γ_σ`
-of the two factors themselves is `DynkinType.chevalleyGraphAut_comp_frobenius`. -/
+/-- *The canonical Steinberg map is Frobenius after the graph automorphism*:
+$`F^{c} = \operatorname{Frob}_q \circ \gamma_{\sigma}`, the reverse factorization. The commutation
+$`\gamma_{\sigma} \circ \operatorname{Frob}_q = \operatorname{Frob}_q \circ \gamma_{\sigma}` of the
+two factors themselves is {name}`DynkinType.chevalleyGraphAut_comp_frobenius`. -/
 theorem canonicalSteinberg_eq_canonicalFrobenius_comp_chevalleyGraphAut :
     d.canonicalSteinberg =
       (d.val.canonicalFrobenius d.val.fieldExponent).comp
@@ -155,9 +169,10 @@ theorem canonicalSteinberg_eq_canonicalFrobenius_comp_chevalleyGraphAut :
     ValidLieTypeIndex.canonicalFrobenius_def]
   exact chevalleyGraphAut_comp_frobenius _ _ _ _ _
 
-/-- **The canonical Steinberg map on every root subgroup**: it sends `x_α(u)` to
-`x_{σ α}(ε u ^ q)`, where `σ α` is the image of `α` under the diagram permutation and `ε = ±1` is
-the sign of the graph automorphism on the Chevalley root vector at `α`. -/
+/-- *The canonical Steinberg map on every root subgroup*: it sends $`x_{\alpha}(u)` to
+$`x_{\sigma \alpha}(\varepsilon u^q)`, where $`\sigma \alpha` is the image of {lean}`α` under the
+diagram permutation and $`\varepsilon = \pm1` is the sign of the graph automorphism on the Chevalley
+root vector at {lean}`α`. -/
 @[simp low]
 theorem canonicalSteinberg_canonicalRootSubgroup (α : Fin d.val.dynkinType.numRoots)
     (u : d.val.Closure) :
@@ -194,8 +209,8 @@ theorem canonicalSteinberg_canonicalRootSubgroup_simpleIndex (i : Fin d.val.rank
     d.canonicalSteinberg_canonicalRootSubgroup
       (d.val.dynkinType.simpleIndex d.val.dynkinType_valid i) (Multiplicative.toAdd u)
 
-/-- On a negative simple root, the canonical Steinberg map applies `d.diagramPerm` and
-raises the additive parameter to the small-field order `d.1.fieldOrder`. -/
+/-- On a negative simple root, the canonical Steinberg map applies {lean}`d.diagramPerm` and
+raises the additive parameter to the small-field order {lean}`d.1.fieldOrder`. -/
 @[simp]
 theorem canonicalSteinberg_canonicalRootSubgroup_reflectionPerm_simpleIndex
     (i : Fin d.val.rank) (u : Multiplicative d.val.Closure) :
@@ -236,7 +251,7 @@ theorem isCharacterMap_canonicalSteinberg :
     LinearMap.comp_id, ValidLieTypeIndex.canonicalTorus_def]
   exact h
 
-/-- In fundamental-weight coordinates, the canonical map raises to `q` and relabels by the
+/-- In fundamental-weight coordinates, the canonical map raises to $`q` and relabels by the
 inverse diagram permutation. -/
 @[simp]
 theorem canonicalSteinberg_canonicalTorus (s : Fin d.val.rank → d.val.Closureˣ) :
@@ -250,7 +265,7 @@ theorem canonicalSteinberg_canonicalTorus (s : Fin d.val.rank → d.val.Closure�
   rw [canonicalSteinberg_eq_chevalleyGraphAut_frobenius, ValidLieTypeIndex.canonicalTorus_def]
   exact h
 
-/-- The native twist-order iterate on canonical points is `q^r`-Frobenius. The field
+/-- The native twist-order iterate on canonical points is $`q^r`-Frobenius. The field
 Frobenius iteration index is the product of the field exponent and the twist order. -/
 -- Select composition, rather than pointwise operations on bundled homomorphisms.
 theorem canonicalSteinberg_pow_twistOrder :

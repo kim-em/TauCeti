@@ -15,108 +15,129 @@ public import TauCeti.Algebra.Group.Prod
 public import TauCeti.Algebra.Group.Hom.TwistedNorm.Basic
 import Mathlib.Algebra.BigOperators.Group.Finset.Basic
 import Mathlib.Algebra.BigOperators.Ring.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semidirect products and multiplication of normalizing subgroups
 
-Let `H` and `K` be subgroups of a group `G` with `K ≤ Subgroup.normalizer H`. Multiplication then
-carries the external semidirect product `H ⋊ K` into `G` (`SemidirectProduct.monoidHomSubgroup`),
-and its image is the join `H ⊔ K`. The corresponding elementwise normal form of `H ⊔ K` is
-`Subgroup.mem_sup_of_right_le_normalizer_left` in `TauCeti.Algebra.Group.Subgroup.Pointwise`.
-An invariant normal subgroup of the first factor is normal in the full semidirect product
-(`Subgroup.normal_map_inl`). When `D` is a complement of the normal subgroup `N`, the inverse
-of Mathlib's isomorphism `SemidirectProduct.mulEquivSubgroup : N ⋊ D ≃* G` is the unique
-decomposition `g = n * d` of `Subgroup.IsComplement.equiv`. More generally, when `K` normalizes
-`H` and the two meet trivially, multiplication is an isomorphism `H ⋊ K ≃* H ⊔ K`, with no
-normality of `H` in the ambient group (`SemidirectProduct.mulEquivSup`).
+Let $`H` and $`K` be subgroups of a group $`G` with $`K \le \operatorname{normalizer}(H)`.
+Multiplication then carries the external semidirect product $`H \rtimes K` into $`G`
+({name}`SemidirectProduct.monoidHomSubgroup`), and its image is the join $`H \sqcup K`. The
+corresponding elementwise normal form of $`H \sqcup K` is
+{name (scope := "TauCeti.Algebra.Group.Subgroup.Pointwise")}`Subgroup.mem_sup_of_right_le_normalizer_left`
+in {module -checked}`TauCeti.Algebra.Group.Subgroup.Pointwise`. An invariant normal subgroup of the
+first factor is normal in the full semidirect product ({forward}`Subgroup.normal_map_inl`). When
+$`D` is a complement of the normal subgroup $`N`, the inverse of Mathlib's isomorphism
+{name}`SemidirectProduct.mulEquivSubgroup`, $`N \rtimes D \simeq_{*} G`, is the unique
+decomposition $`g = n \cdot d` of
+{name}`Subgroup.IsComplement.equiv`. More generally, when $`K` normalizes $`H` and the two meet
+trivially, multiplication is an isomorphism $`H \rtimes K \simeq_{*} H \sqcup K`, with no normality
+of $`H` in the ambient group ({forward}`SemidirectProduct.mulEquivSup`).
 
 ## Main results
 
-* `SemidirectProduct.mul_inl_mul_inv`: conjugating the normal factor by an element `g` applies
-  the action of `g.right` and conjugation by `g.left`.
-* `SemidirectProduct.inr_mul_inl`: moving the acting group past the normal factor applies the
-  action.
-* `SemidirectProduct.commute_inr_inl`: when `a` fixes `t`, `inr a` commutes with `inl t`;
-  `SemidirectProduct.commute_inr_inl_of_mem_fixedPoints`: the case of a fixed point of a
-  `MulDistribMulAction`.
-* `SemidirectProduct.prodFixedPointsHom`: the homomorphism `S × C → X ⋊ S`,
-  `(s, t) ↦ inr s * inl t`, for the fixed-point subgroup `C` of a `MulDistribMulAction`.
-* `SemidirectProduct.inr_mul_inl_pow`: when `a` fixes `t`, powers of `inr a * inl t` are computed
-  coordinatewise; `SemidirectProduct.inr_mul_inl_pow_of_pow_eq_one`: if moreover `t ^ n = 1`, the
-  `n`-th power is `inr (a ^ n)`.
-* `TauCeti.inl_mul_inr_pow`: the powers of `inl n * inr g` are given by the twisted norms of `n`
-  under `φ g`.
-* `SemidirectProduct.pow_left`, `SemidirectProduct.pow_right`: the coordinates of a power; the first
-  one is a twisted norm.
-* `SemidirectProduct.mul_eq_pow_mul_iff`: the relation `x * y = y ^ q * x` as one equation in `N`.
-* `MonoidHom.map_left_pow`: for any `s : N ⋊[φ] Q` and `k : ℕ`, applying a homomorphism `ν : N →* A`
-  into a commutative monoid to `(s ^ k).left` gives
-  `∏ i ∈ Finset.range k, ν ((φ s.right ^ i) s.left)`.
-* `TauCeti.inl_mul_inl_mul_inr_mul_inv`: conjugating `inl a * inr g` by `inl x` replaces
-  `a` by `x * a * (φ g x)⁻¹`; `TauCeti.inl_mul_inl_mul_inr_mul_inv_eq_of_eq` reads it backwards.
-* `SemidirectProduct.inl_left_of_right_eq_one`: recover an element with trivial acting coordinate.
-* `SemidirectProduct.commute_inr_iff`: commuting with `inr a` in coordinates.
-* `SemidirectProduct.mul_inl_mul_inv_of_comm`: when the normal factor is commutative, conjugating
-  a translation applies the action of the acting component.
-* `SemidirectProduct.instFinite`, `SemidirectProduct.instFintype`: a semidirect product of finite
-  groups is finite.
-* `SemidirectProduct.leftSubgroup`, `SemidirectProduct.leftSubgroupEquiv`: the subgroup
-  `{s : N ⋊[φ] Q | s.left ∈ T}` for a `φ`-stable `T ≤ N`, and its isomorphism with `N' ⋊[φ'] Q`
-  along an injective equivariant homomorphism `f : N' →* N`.
-* `SemidirectProduct.map_mem_of_forall_mem_iff`,
-  `SemidirectProduct.natCard_eq_natCard_mul_natCard_of_forall_mem_iff`: if the elements of a
-  subgroup `P` are the `g` with `g.left ∈ B`, then `B` is stable under the acting group and
-  `|P| = |B| · |Q|`.
-* `SemidirectProduct.lift_apply`: the external lift evaluates a pair by multiplying the
+* {forward}`SemidirectProduct.mul_inl_mul_inv`: conjugating the normal factor by an element $`g`
+  applies the action of {name}`SemidirectProduct.right` of $`g` and conjugation by
+  {name}`SemidirectProduct.left` of $`g`.
+* {forward}`SemidirectProduct.inr_mul_inl`: moving the acting group past the normal factor applies
+  the action.
+* {forward}`SemidirectProduct.commute_inr_inl`: when $`a` fixes $`t`,
+  {forward_lean (ns := MonoidHom)}`inr a` commutes with {forward_lean (ns := MonoidHom)}`inl t`;
+  {forward}`SemidirectProduct.commute_inr_inl_of_mem_fixedPoints`: the case of a fixed point of a
+  {name}`MulDistribMulAction`.
+* {forward}`SemidirectProduct.prodFixedPointsHom`: the homomorphism $`S \times C \to X \rtimes S`,
+  $`(s, t) \mapsto \operatorname{inr}(s) \cdot \operatorname{inl}(t)`, for the fixed-point subgroup
+  $`C` of a {name}`MulDistribMulAction`.
+* {forward}`SemidirectProduct.inr_mul_inl_pow`: when $`a` fixes $`t`, powers of
+  $`\operatorname{inr}(a) \cdot \operatorname{inl}(t)` are computed coordinatewise;
+  {forward}`SemidirectProduct.inr_mul_inl_pow_of_pow_eq_one`: if moreover $`t^n = 1`, the $`n`-th
+  power is $`\operatorname{inr}(a^n)`.
+* {forward}`TauCeti.inl_mul_inr_pow`: the powers of
+  $`\operatorname{inl}(n) \cdot \operatorname{inr}(g)` are given by the twisted norms of $`n` under
+  $`\varphi g`.
+* {forward}`SemidirectProduct.pow_left`, {forward}`SemidirectProduct.pow_right`: the coordinates of
+  a power; the first one is a twisted norm.
+* {forward}`SemidirectProduct.mul_eq_pow_mul_iff`: the relation $`x \cdot y = y^q \cdot x` as one
+  equation in $`N`.
+* {forward}`MonoidHom.map_left_pow`: for any $`s : N \rtimes[\varphi] Q` and $`k : \mathbb{N}`,
+  applying a homomorphism $`\nu` from $`N` to $`A` into a commutative monoid to the left coordinate
+  of $`s^k` gives $`\prod_{i \in \operatorname{range}(k)} \nu((\varphi(r)^i)(l))`, where $`l` and
+  $`r` are the left and right coordinates of $`s`.
+* {forward}`TauCeti.inl_mul_inl_mul_inr_mul_inv`: conjugating
+  $`\operatorname{inl}(a) \cdot \operatorname{inr}(g)` by {forward_lean (ns := MonoidHom)}`inl x`
+  replaces $`a` by $`x \cdot a \cdot (\varphi(g)(x))^{-1}`;
+  {forward}`TauCeti.inl_mul_inl_mul_inr_mul_inv_eq_of_eq` reads it backwards.
+* {forward}`SemidirectProduct.inl_left_of_right_eq_one`: recover an element with trivial acting
+  coordinate.
+* {forward}`SemidirectProduct.commute_inr_iff`: commuting with
+  {forward_lean (ns := MonoidHom)}`inr a` in coordinates.
+* {forward}`SemidirectProduct.mul_inl_mul_inv_of_comm`: when the normal factor is commutative,
+  conjugating a translation applies the action of the acting component.
+* {forward}`SemidirectProduct.instFinite`, {forward}`SemidirectProduct.instFintype`: a semidirect
+  product of finite groups is finite.
+* {forward}`SemidirectProduct.leftSubgroup`, {forward}`SemidirectProduct.leftSubgroupEquiv`: the
+  subgroup of the $`s : N \rtimes[\varphi] Q` whose left coordinate lies in $`T` for a
+  $`\varphi`-stable $`T \le N`, and its isomorphism with $`N' \rtimes[\varphi'] Q` along an
+  injective equivariant homomorphism $`f` from $`N'` to $`N`.
+* {forward}`SemidirectProduct.map_mem_of_forall_mem_iff`,
+  {forward}`SemidirectProduct.natCard_eq_natCard_mul_natCard_of_forall_mem_iff`: if the elements of
+  a subgroup $`P` are the $`g` with {name}`SemidirectProduct.left` of $`g` lying in $`B`, then $`B`
+  is stable under the acting group and $`|P| = |B| \cdot |Q|`.
+* {forward}`SemidirectProduct.lift_apply`: the external lift evaluates a pair by multiplying the
   images of its components.
-* `SemidirectProduct.range_monoidHomSubgroup`: the range of the semidirect-product
-  multiplication homomorphism is `H ⊔ K`.
-* `SemidirectProduct.ker_rightHom_sup_range_inr`: the kernel of the projection to the acting group
-  and the acting group generate the semidirect product.
-* `SemidirectProduct.index_ker_rightHom`: the kernel of the projection to the acting group has
-  index the order of the acting group.
-* `SemidirectProduct.isComplement'_ker_rightHom_range_inr`: that kernel and the image of the acting
-  group are complements.
-* `SemidirectProduct.conj_smul_range_inr_eq_iff`: an element of the normal factor normalizes the
-  image of the acting group exactly when it is fixed by the action.
-* `SemidirectProduct.mulEquivKerRightHom`: `SemidirectProduct.inl` is an isomorphism from the
-  normal factor onto the kernel of the projection to the acting group.
-* `SemidirectProduct.card_ker_rightHom`: that kernel has the cardinality of the normal factor.
-* `SemidirectProduct.isComplement'_ker_rightHom_of_card_eq`: for finite factors of coprime orders,
-  a subgroup of the order of the acting group complements that kernel.
-* `SemidirectProduct.coprime_card_index_ker_rightHom`: if the two factors have coprime orders, that
-  kernel has order coprime to its index.
-* `SemidirectProduct.isSolvable_ker_rightHom` and
-  `SemidirectProduct.isSolvable_quotient_ker_rightHom`: that kernel is solvable if the normal
-  factor is, and the quotient by it is solvable if the acting group is.
-* `SemidirectProduct.isSolvable`: a semidirect product of solvable groups is solvable.
-* `SemidirectProduct.infinite_range_inl`: the image of the normal factor is infinite whenever the
-  normal factor is infinite.
-* `SemidirectProduct.mem_ker_monoidHomSubgroup_iff`: its kernel consists of antidiagonal pairs.
-* `SemidirectProduct.ker_monoidHomSubgroup_le_ker_lift_iff`: an external lift kills this kernel
-  exactly when the two maps agree on the intersection.
-* `SemidirectProduct.injective_monoidHomSubgroup_iff`,
-  `SemidirectProduct.surjective_monoidHomSubgroup_iff`, and
-  `SemidirectProduct.bijective_monoidHomSubgroup_iff`: injectivity, surjectivity, and bijectivity
-  criteria for `SemidirectProduct.monoidHomSubgroup`.
-* `SemidirectProduct.mulEquivSup`: when moreover `H ⊓ K = ⊥`, multiplication is an isomorphism
-  `H ⋊ K ≃* H ⊔ K`.
-* `SemidirectProduct.mulEquivSubgroup_symm_trans_equivProd`,
-  `SemidirectProduct.toEquiv_mulEquivSubgroup`, and
-  `SemidirectProduct.toEquiv_mulEquivSubgroup_symm`: for a complement `D` of a normal subgroup `N`,
-  `SemidirectProduct.mulEquivSubgroup` and `Subgroup.IsComplement.equiv` are mutually inverse
-  modulo `SemidirectProduct.equivProd`.
-* `SemidirectProduct.mulEquivSubgroup_symm_apply_left`,
-  `SemidirectProduct.mulEquivSubgroup_symm_apply_right`,
-  `SemidirectProduct.mulEquivSubgroup_symm_eq_inl_mul_inr`, and
-  `SemidirectProduct.rightHom_comp_mulEquivSubgroup_symm`: projections and quotient description
-  of `(SemidirectProduct.mulEquivSubgroup h).symm`.
-* `SemidirectProduct.congrHom`: the coordinatewise action on `N ⋊[φ] Q` of a monoid that acts
-  compatibly on `N` and `Q`.
-* `MonoidHom.secondFactorAction` and `MonoidHom.prodActionMulEquiv`: for a product action
-  `φ : P × E →* MulAut Γ`, the second factor acts on `Γ ⋊ P` through `Γ`, and the iterated
-  semidirect product `(Γ ⋊ P) ⋊ E` is isomorphic to `Γ ⋊[φ] (P × E)` in the original
-  coordinates.
+* {forward}`SemidirectProduct.range_monoidHomSubgroup`: the range of the semidirect-product
+  multiplication homomorphism is $`H \sqcup K`.
+* {forward}`SemidirectProduct.ker_rightHom_sup_range_inr`: the kernel of the projection to the
+  acting group and the acting group generate the semidirect product.
+* {forward}`SemidirectProduct.index_ker_rightHom`: the kernel of the projection to the acting group
+  has index the order of the acting group.
+* {forward}`SemidirectProduct.isComplement'_ker_rightHom_range_inr`: that kernel and the image of
+  the acting group are complements.
+* {forward}`SemidirectProduct.conj_smul_range_inr_eq_iff`: an element of the normal factor
+  normalizes the image of the acting group exactly when it is fixed by the action.
+* {forward}`SemidirectProduct.mulEquivKerRightHom`: {name}`SemidirectProduct.inl` is an isomorphism
+  from the normal factor onto the kernel of the projection to the acting group.
+* {forward}`SemidirectProduct.card_ker_rightHom`: that kernel has the cardinality of the normal
+  factor.
+* {forward}`SemidirectProduct.isComplement'_ker_rightHom_of_card_eq`: for finite factors of coprime
+  orders, a subgroup of the order of the acting group complements that kernel.
+* {forward}`SemidirectProduct.coprime_card_index_ker_rightHom`: if the two factors have coprime
+  orders, that kernel has order coprime to its index.
+* {forward}`SemidirectProduct.isSolvable_ker_rightHom` and
+  {forward}`SemidirectProduct.isSolvable_quotient_ker_rightHom`: that kernel is solvable if the
+  normal factor is, and the quotient by it is solvable if the acting group is.
+* {forward}`SemidirectProduct.isSolvable`: a semidirect product of solvable groups is solvable.
+* {forward}`SemidirectProduct.infinite_range_inl`: the image of the normal factor is infinite
+  whenever the normal factor is infinite.
+* {forward}`SemidirectProduct.mem_ker_monoidHomSubgroup_iff`: its kernel consists of antidiagonal
+  pairs.
+* {forward}`SemidirectProduct.ker_monoidHomSubgroup_le_ker_lift_iff`: an external lift kills this
+  kernel exactly when the two maps agree on the intersection.
+* {forward}`SemidirectProduct.injective_monoidHomSubgroup_iff`,
+  {forward}`SemidirectProduct.surjective_monoidHomSubgroup_iff`, and
+  {forward}`SemidirectProduct.bijective_monoidHomSubgroup_iff`: injectivity, surjectivity, and
+  bijectivity criteria for {name}`SemidirectProduct.monoidHomSubgroup`.
+* {forward}`SemidirectProduct.mulEquivSup`: when moreover $`H \sqcap K = \bot`, multiplication is an
+  isomorphism $`H \rtimes K \simeq_{*} H \sqcup K`.
+* {forward}`SemidirectProduct.mulEquivSubgroup_symm_trans_equivProd`,
+  {forward}`SemidirectProduct.toEquiv_mulEquivSubgroup`, and
+  {forward}`SemidirectProduct.toEquiv_mulEquivSubgroup_symm`: for a complement $`D` of a normal
+  subgroup $`N`, {name}`SemidirectProduct.mulEquivSubgroup` and {name}`Subgroup.IsComplement.equiv`
+  are mutually inverse modulo {name}`SemidirectProduct.equivProd`.
+* {forward}`SemidirectProduct.mulEquivSubgroup_symm_apply_left`,
+  {forward}`SemidirectProduct.mulEquivSubgroup_symm_apply_right`,
+  {forward}`SemidirectProduct.mulEquivSubgroup_symm_eq_inl_mul_inr`, and
+  {forward}`SemidirectProduct.rightHom_comp_mulEquivSubgroup_symm`: projections and quotient
+  description of the inverse of {name}`SemidirectProduct.mulEquivSubgroup`.
+* {forward}`SemidirectProduct.congrHom`: the coordinatewise action on $`N \rtimes[\varphi] Q` of a
+  monoid that acts compatibly on $`N` and $`Q`.
+* {forward}`MonoidHom.secondFactorAction` and {forward}`MonoidHom.prodActionMulEquiv`: for a product
+  action $`\varphi` from $`P \times E` to {name}`MulAut` $`\Gamma`, the second factor acts on
+  $`\Gamma \rtimes P` through $`\Gamma`, and the iterated semidirect product
+  $`(\Gamma \rtimes P) \rtimes E` is isomorphic to $`\Gamma \rtimes[\varphi] (P \times E)` in the
+  original coordinates.
 -/
 
 public section
@@ -125,8 +146,9 @@ variable {G : Type*} [Group G] {H K : Subgroup G}
 
 namespace SemidirectProduct
 
-/-- **Conjugation of the normal factor**: `g * inl n * g⁻¹ = inl (g.left * φ g.right n * g.left⁻¹)`
-for every element `g` of the semidirect product. -/
+/-- *Conjugation of the normal factor*:
+{lean}`g * inl n * g⁻¹ = inl (g.left * φ g.right n * g.left⁻¹)` for every element {lean}`g` of the
+semidirect product. -/
 theorem mul_inl_mul_inv {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} (g : N ⋊[φ] Q)
     (n : N) : g * inl n * g⁻¹ = inl (g.left * φ g.right n * g.left⁻¹) := by
   ext <;> simp [mul_assoc]
@@ -151,28 +173,30 @@ end Subgroup
 
 namespace SemidirectProduct
 
-/-- Moving an element of the acting group past an element of the normal factor applies the action
-to the latter: `inr g * inl n = inl (φ g n) * inr g`. This is Mathlib's `SemidirectProduct.inl_aut`
-with `inr g` moved to the right. -/
+/-- Moving an element of the acting group past an element of the normal factor applies the action to
+the latter: {lean}`inr g * inl n = inl (φ g n) * inr g`. This is Mathlib's
+{name}`SemidirectProduct.inl_aut` with {forward_lean (ns := MonoidHom)}`inr g` moved to the right.
+-/
 theorem inr_mul_inl {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} (g : Q) (n : N) :
     (inr g * inl n : N ⋊[φ] Q) = inl (φ g n) * inr g := by
   rw [inl_aut, map_inv, inv_mul_cancel_right]
 
-/-- When `a` fixes `t`, the elements `inr a` and `inl t` commute. -/
+/-- When {lean}`a` fixes {lean}`t`, the elements {forward_lean (ns := MonoidHom)}`inr a` and
+{forward_lean (ns := MonoidHom)}`inl t` commute. -/
 theorem commute_inr_inl {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} {a : Q} {t : N}
     (ht : φ a t = t) : Commute (inr a : N ⋊[φ] Q) (inl t) := by
   ext <;> simp [ht]
 
-/-- For an action by `MulDistribMulAction`, every element of the acting group commutes with the
-image of a fixed point. -/
+/-- For an action by {name}`MulDistribMulAction`, every element of the acting group commutes with
+the image of a fixed point. -/
 theorem commute_inr_inl_of_mem_fixedPoints {X S : Type*} [Group X] [Group S]
     [MulDistribMulAction S X] (s : S) {t : X} (ht : t ∈ FixedPoints.subgroup S X) :
     Commute (inr s : X ⋊[MulDistribMulAction.toMulAut S X] S) (inl t) :=
   commute_inr_inl ((FixedPoints.mem_subgroup S X t).1 ht s)
 
-/-- For an action by `MulDistribMulAction`, the homomorphism `S × C → X ⋊ S`,
-`(s, t) ↦ inr s * inl t`, where `C = FixedPoints.subgroup S X`: the images of `S` and of `C`
-commute. -/
+/-- For an action by {name}`MulDistribMulAction`, the homomorphism $`S \times C \to X \rtimes S`,
+$`(s, t) \mapsto \operatorname{inr}(s) \cdot \operatorname{inl}(t)`, where $`C` is
+{lean}`FixedPoints.subgroup S X`: the images of {lean}`S` and of $`C` commute. -/
 def prodFixedPointsHom (X S : Type*) [Group X] [Group S] [MulDistribMulAction S X] :
     S × FixedPoints.subgroup S X →* X ⋊[MulDistribMulAction.toMulAut S X] S :=
   inr.noncommCoprod (inl.comp (FixedPoints.subgroup S X).subtype) fun s t =>
@@ -184,13 +208,14 @@ theorem prodFixedPointsHom_apply {X S : Type*} [Group X] [Group S] [MulDistribMu
     prodFixedPointsHom X S x = inr x.1 * inl (x.2 : X) :=
   MonoidHom.noncommCoprod_apply _ _ _ x
 
-/-- When `a` fixes `t`, the powers of `inr a * inl t` are computed coordinatewise:
-`(inr a * inl t) ^ n = inr (a ^ n) * inl (t ^ n)`. -/
+/-- When {lean}`a` fixes {lean}`t`, the powers of {lean}`inr a * inl t` are computed coordinatewise:
+{lean}`(inr a * inl t) ^ n = inr (a ^ n) * inl (t ^ n)`. -/
 theorem inr_mul_inl_pow {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} {a : Q} {t : N}
     (ht : φ a t = t) (n : ℕ) : (inr a * inl t : N ⋊[φ] Q) ^ n = inr (a ^ n) * inl (t ^ n) := by
   rw [(commute_inr_inl ht).mul_pow, map_pow, map_pow]
 
-/-- When `a` fixes `t` and `t ^ n = 1`, the `n`-th power of `inr a * inl t` is `inr (a ^ n)`. -/
+/-- When {lean}`a` fixes {lean}`t` and $`t^n = 1`, the {lean}`n`-th power of {lean}`inr a * inl t`
+is $`\operatorname{inr}(a^n)`. -/
 theorem inr_mul_inl_pow_of_pow_eq_one {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     {a : Q} {t : N} (ht : φ a t = t) {n : ℕ} (htn : t ^ n = 1) :
     (inr a * inl t : N ⋊[φ] Q) ^ n = inr (a ^ n) := by
@@ -201,16 +226,17 @@ theorem inl_left_of_right_eq_one {N Q : Type*} [Group N] [Group Q] {φ : Q →* 
     {g : N ⋊[φ] Q} (h : g.right = 1) : inl g.left = g := by
   simpa only [h, map_one, mul_one] using inl_left_mul_inr_right g
 
-/-- An element `g` commutes with `inr a` exactly when `a` fixes the normal coordinate of `g` and
-commutes with its acting coordinate. -/
+/-- An element {lean}`g` commutes with {forward_lean (ns := MonoidHom)}`inr a` exactly when
+{lean}`a` fixes the normal coordinate of {lean}`g` and commutes with its acting coordinate. -/
 theorem commute_inr_iff {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} {g : N ⋊[φ] Q}
     {a : Q} : Commute g (inr a) ↔ φ a g.left = g.left ∧ Commute g.right a := by
   simp only [Commute, SemiconjBy, SemidirectProduct.ext_iff, mul_left, mul_right, left_inr,
     right_inr, map_one, mul_one, one_mul]
   exact and_congr_left' eq_comm
 
-/-- When the normal factor is commutative, conjugating `inl n` by `x` applies the action of the
-acting component of `x` to `n`: `x * inl n * x⁻¹ = inl (φ x.right n)`. -/
+/-- When the normal factor is commutative, conjugating {forward_lean (ns := MonoidHom)}`inl n` by
+{lean}`x` applies the action of the acting component of {lean}`x` to {lean}`n`:
+{lean}`x * inl n * x⁻¹ = inl (φ x.right n)`. -/
 theorem mul_inl_mul_inv_of_comm {N Q : Type*} [CommGroup N] [Group Q] {φ : Q →* MulAut N}
     (x : N ⋊[φ] Q) (n : N) : x * inl n * x⁻¹ = inl (φ x.right n) := by
   rw [mul_inl_mul_inv, mul_inv_cancel_comm]
@@ -221,13 +247,16 @@ instance instFinite {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} [Fi
   Finite.of_equiv _ equivProd.symm
 
 /-- A semidirect product of finite types is a finite type, enumerated through the underlying
-product of sets `SemidirectProduct.equivProd`. -/
+product of sets {name}`SemidirectProduct.equivProd`. -/
 instance instFintype {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} [Fintype N]
     [Fintype Q] : Fintype (N ⋊[φ] Q) :=
   Fintype.ofEquiv _ equivProd.symm
 
-/-- If the elements of a subgroup `P` of `N ⋊[φ] Q` are the `g` with `g.left ∈ B`, then `B` is
-stable under the action of `Q`, as `P` contains `inr q` and `inl b` for `b ∈ B`. -/
+/-- If the elements of a subgroup {lean}`P` of $`N \rtimes[\varphi] Q` are the $`g` with
+{name}`SemidirectProduct.left` of $`g` lying in $`B`, then {lean}`B` is stable under the action of
+{lean}`Q`, as {lean}`P` contains {forward_lean (ns := MonoidHom)}`inr q` and
+{forward_lean (ns := MonoidHom)}`inl b` for $`b \in B`.
+-/
 theorem map_mem_of_forall_mem_iff {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     {B : Subgroup N} {P : Subgroup (N ⋊[φ] Q)} (hP : ∀ g, g ∈ P ↔ g.left ∈ B) (q : Q) {b : N}
     (hb : b ∈ B) : φ q b ∈ B := by
@@ -235,8 +264,8 @@ theorem map_mem_of_forall_mem_iff {N Q : Type*} [Group N] [Group Q] {φ : Q →*
   have hconj := P.mul_mem (P.mul_mem (hq q) ((hP (inl b)).mpr hb)) (hq q⁻¹)
   simpa [hP] using hconj
 
-/-- A subgroup of `N ⋊[φ] Q` whose elements are the `g` with `g.left ∈ B` has `|B| · |Q|`
-elements. -/
+/-- A subgroup of $`N \rtimes[\varphi] Q` whose elements are the $`g` with
+{name}`SemidirectProduct.left` of $`g` lying in $`B` has $`|B| \cdot |Q|` elements. -/
 theorem natCard_eq_natCard_mul_natCard_of_forall_mem_iff {N Q : Type*} [Group N] [Group Q]
     {φ : Q →* MulAut N} {B : Subgroup N} {P : Subgroup (N ⋊[φ] Q)}
     (hP : ∀ g, g ∈ P ↔ g.left ∈ B) : Nat.card P = Nat.card B * Nat.card Q :=
@@ -322,8 +351,8 @@ theorem isComplement'_ker_rightHom_range_inr {N Q : Type*} [Group N] [Group Q]
     exact Set.mul_mem_mul (by simp) ⟨x.right, rfl⟩
 
 open scoped Pointwise in
-/-- An element `inl n` of the normal factor normalizes the image of the acting group exactly when
-`n` is fixed by the action. -/
+/-- An element {forward_lean (ns := MonoidHom)}`inl n` of the normal factor normalizes the image of
+the acting group exactly when {lean}`n` is fixed by the action. -/
 theorem conj_smul_range_inr_eq_iff {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     {n : N} :
     MulAut.conj (inl n : N ⋊[φ] Q) • (inr : Q →* N ⋊[φ] Q).range = (inr : Q →* N ⋊[φ] Q).range ↔
@@ -349,20 +378,21 @@ theorem conj_smul_range_inr_eq_iff {N Q : Type*} [Group N] [Group Q] {φ : Q →
     · rintro ⟨g, rfl⟩
       exact ⟨inr g, ⟨g, rfl⟩, hfix g⟩
 
-/-- **The normal factor is the kernel of the projection.** `SemidirectProduct.inl` is an
-isomorphism from `N` onto the kernel of `SemidirectProduct.rightHom : N ⋊[φ] Q →* Q`. -/
+/-- *The normal factor is the kernel of the projection.* {name}`SemidirectProduct.inl` is an
+isomorphism from {lean}`N` onto the kernel of {lean}`SemidirectProduct.rightHom : N ⋊[φ] Q →* Q`. -/
 noncomputable def mulEquivKerRightHom {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} :
     N ≃* (rightHom : N ⋊[φ] Q →* Q).ker :=
   (MonoidHom.ofInjective inl_injective).trans (MulEquiv.subgroupCongr range_inl_eq_ker_rightHom)
 
-/-- `SemidirectProduct.mulEquivKerRightHom` sends `n` to `inl n`. -/
+/-- {name}`SemidirectProduct.mulEquivKerRightHom` sends {lean}`n` to
+{forward_lean (ns := MonoidHom)}`inl n`. -/
 @[simp]
 theorem coe_mulEquivKerRightHom_apply {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     (n : N) : (mulEquivKerRightHom (φ := φ) n : N ⋊[φ] Q) = inl n := by
   simp [mulEquivKerRightHom, MonoidHom.ofInjective_apply]
 
-/-- The inverse of `SemidirectProduct.mulEquivKerRightHom` sends an element of the kernel of
-`SemidirectProduct.rightHom` to its normal component. -/
+/-- The inverse of {name}`SemidirectProduct.mulEquivKerRightHom` sends an element of the kernel of
+{name}`SemidirectProduct.rightHom` to its normal component. -/
 @[simp]
 theorem mulEquivKerRightHom_symm_apply {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     (x : (rightHom : N ⋊[φ] Q →* Q).ker) :
@@ -388,7 +418,8 @@ theorem isComplement'_ker_rightHom_of_card_eq {N Q : Type*} [Group N] [Group Q]
   · rwa [card_ker_rightHom, hL]
 
 /-- If the orders of the acting group and the normal factor are coprime, the kernel of
-`SemidirectProduct.rightHom`, the image of the normal factor, has order coprime to its index. -/
+{name}`SemidirectProduct.rightHom`, the image of the normal factor, has order coprime to its index.
+-/
 theorem coprime_card_index_ker_rightHom {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     (hcop : Nat.Coprime (Nat.card Q) (Nat.card N)) :
     Nat.Coprime (Nat.card (rightHom : N ⋊[φ] Q →* Q).ker)
@@ -396,12 +427,12 @@ theorem coprime_card_index_ker_rightHom {N Q : Type*} [Group N] [Group Q] {φ : 
   rw [index_ker_rightHom, ← Nat.card_congr mulEquivKerRightHom.toEquiv]
   exact hcop.symm
 
-/-- The kernel of `SemidirectProduct.rightHom` is solvable if the normal factor is. -/
+/-- The kernel of {name}`SemidirectProduct.rightHom` is solvable if the normal factor is. -/
 instance isSolvable_ker_rightHom {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     [Group.IsSolvable N] : Group.IsSolvable (rightHom : N ⋊[φ] Q →* Q).ker :=
   Group.isSolvable_of_surjective (f := mulEquivKerRightHom.toMonoidHom) (MulEquiv.surjective _)
 
-/-- The quotient by the kernel of `SemidirectProduct.rightHom` is solvable if the acting group
+/-- The quotient by the kernel of {name}`SemidirectProduct.rightHom` is solvable if the acting group
 is. -/
 instance isSolvable_quotient_ker_rightHom {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     [Group.IsSolvable Q] : Group.IsSolvable ((N ⋊[φ] Q) ⧸ (rightHom : N ⋊[φ] Q →* Q).ker) :=
@@ -419,33 +450,35 @@ section mulEquivSubgroup
 
 variable {N : Subgroup G} [N.Normal] {D : Subgroup G} (h : N.IsComplement' D)
 
-/-- The inverse of `mulEquivSubgroup h` sends `g` to its complement decomposition `g = n * d`,
-read as a pair in the semidirect product. -/
+/-- The inverse of {lean}`mulEquivSubgroup h` sends {lean}`g` to its complement decomposition
+$`g = n \cdot d`, read as a pair in the semidirect product. -/
 theorem mulEquivSubgroup_symm_apply_eq (g : G) :
     (mulEquivSubgroup h).symm g = equivProd.symm (h.equiv g) := by
   apply (mulEquivSubgroup h).injective
   rw [MulEquiv.apply_symm_apply, mulEquivSubgroup_apply]
   exact (h.equiv_fst_mul_equiv_snd g).symm
 
-/-- The normal component of `(mulEquivSubgroup h).symm g` is the `N`-factor of `g = n * d`. -/
+/-- The normal component of {lean}`(mulEquivSubgroup h).symm g` is the {lean}`N`-factor of
+$`g = n \cdot d`. -/
 theorem mulEquivSubgroup_symm_apply_left (g : G) :
     ((mulEquivSubgroup h).symm g).left = (h.equiv g).1 := by
   rw [mulEquivSubgroup_symm_apply_eq, equivProd_symm_apply_left]
 
-/-- The acting component of `(mulEquivSubgroup h).symm g` is the `D`-factor of `g = n * d`. -/
+/-- The acting component of {lean}`(mulEquivSubgroup h).symm g` is the {lean}`D`-factor of
+$`g = n \cdot d`. -/
 theorem mulEquivSubgroup_symm_apply_right (g : G) :
     ((mulEquivSubgroup h).symm g).right = (h.equiv g).2 := by
   rw [mulEquivSubgroup_symm_apply_eq, equivProd_symm_apply_right]
 
-/-- The isomorphism `N ⋊ D ≃* G` of complementary subgroups is inverse to the complement
-decomposition: its inverse, followed by the identification of `N ⋊ D` with `N × D` as types, is
-`Subgroup.IsComplement.equiv`. -/
+/-- The isomorphism $`N \rtimes D \simeq_{*} G` of complementary subgroups is inverse to the
+complement decomposition: its inverse, followed by the identification of $`N \rtimes D` with
+$`N \times D` as types, is {name}`Subgroup.IsComplement.equiv`. -/
 theorem mulEquivSubgroup_symm_trans_equivProd :
     (mulEquivSubgroup h).symm.toEquiv.trans equivProd = h.equiv :=
   Equiv.ext fun g =>
     (congrArg equivProd (mulEquivSubgroup_symm_apply_eq h g)).trans (equivProd.apply_symm_apply _)
 
-/-- The underlying homomorphism of `SemidirectProduct.mulEquivSubgroup` is subgroup
+/-- The underlying homomorphism of {name}`SemidirectProduct.mulEquivSubgroup` is subgroup
 multiplication. -/
 @[simp]
 theorem coe_mulEquivSubgroup :
@@ -454,54 +487,55 @@ theorem coe_mulEquivSubgroup :
   ext x
   exact mulEquivSubgroup_apply h x
 
-/-- As an equivalence of types, `SemidirectProduct.mulEquivSubgroup` factors through `N × D` via
-the inverse of the complement decomposition `Subgroup.IsComplement.equiv`. -/
+/-- As an equivalence of types, {name}`SemidirectProduct.mulEquivSubgroup` factors through
+$`N \times D` via the inverse of the complement decomposition {name}`Subgroup.IsComplement.equiv`.
+-/
 theorem toEquiv_mulEquivSubgroup :
     (mulEquivSubgroup h).toEquiv = equivProd.trans h.equiv.symm := by
   ext x
   exact mulEquivSubgroup_apply h x
 
-/-- The inverse of `SemidirectProduct.mulEquivSubgroup` is the complement decomposition
-`Subgroup.IsComplement.equiv` read in the semidirect product. -/
+/-- The inverse of {name}`SemidirectProduct.mulEquivSubgroup` is the complement decomposition
+{name}`Subgroup.IsComplement.equiv` read in the semidirect product. -/
 theorem toEquiv_mulEquivSubgroup_symm :
     (mulEquivSubgroup h).symm.toEquiv = h.equiv.trans equivProd.symm :=
   congrArg Equiv.symm (toEquiv_mulEquivSubgroup h)
 
-/-- `(SemidirectProduct.mulEquivSubgroup h).symm` decomposes an element into the product of its
-left and right subgroup components inside the semidirect product. -/
+/-- {lean}`(SemidirectProduct.mulEquivSubgroup h).symm` decomposes an element into the product of
+its left and right subgroup components inside the semidirect product. -/
 theorem mulEquivSubgroup_symm_eq_inl_mul_inr (g : G) :
     (mulEquivSubgroup h).symm g = inl (h.equiv g).1 * inr (h.equiv g).2 := by
   rw [← inl_left_mul_inr_right ((mulEquivSubgroup h).symm g), mulEquivSubgroup_symm_apply_left,
     mulEquivSubgroup_symm_apply_right]
 
-/-- On the normal factor, `(SemidirectProduct.mulEquivSubgroup h).symm` agrees with
-`SemidirectProduct.inl`. -/
+/-- On the normal factor, {lean}`(SemidirectProduct.mulEquivSubgroup h).symm` agrees with
+{name}`SemidirectProduct.inl`. -/
 theorem mulEquivSubgroup_symm_coe_left (x : N) :
     (mulEquivSubgroup h).symm (x : G) = inl x :=
   (MulEquiv.symm_apply_eq _).mpr (by simp)
 
-/-- On the complementary factor, `(SemidirectProduct.mulEquivSubgroup h).symm` agrees with
-`SemidirectProduct.inr`. -/
+/-- On the complementary factor, {lean}`(SemidirectProduct.mulEquivSubgroup h).symm` agrees with
+{name}`SemidirectProduct.inr`. -/
 theorem mulEquivSubgroup_symm_coe_right (x : D) :
     (mulEquivSubgroup h).symm (x : G) = inr x :=
   (MulEquiv.symm_apply_eq _).mpr (by simp)
 
-/-- Restricting `(SemidirectProduct.mulEquivSubgroup h).symm` to the normal factor gives
-`SemidirectProduct.inl`. -/
+/-- Restricting {lean}`(SemidirectProduct.mulEquivSubgroup h).symm` to the normal factor gives
+{name}`SemidirectProduct.inl`. -/
 @[simp]
 theorem mulEquivSubgroup_symm_comp_subtype_left :
     (MonoidHom.ofClass (mulEquivSubgroup h).symm).comp N.subtype = inl :=
   MonoidHom.ext (mulEquivSubgroup_symm_coe_left h)
 
-/-- Restricting `(SemidirectProduct.mulEquivSubgroup h).symm` to the complementary factor gives
-`SemidirectProduct.inr`. -/
+/-- Restricting {lean}`(SemidirectProduct.mulEquivSubgroup h).symm` to the complementary factor
+gives {name}`SemidirectProduct.inr`. -/
 @[simp]
 theorem mulEquivSubgroup_symm_comp_subtype_right :
     (MonoidHom.ofClass (mulEquivSubgroup h).symm).comp D.subtype = inr :=
   MonoidHom.ext (mulEquivSubgroup_symm_coe_right h)
 
-/-- Projecting `(SemidirectProduct.mulEquivSubgroup h).symm` to the complementary factor agrees
-with `Subgroup.IsComplement'.QuotientMulEquiv` after the quotient map. -/
+/-- Projecting {lean}`(SemidirectProduct.mulEquivSubgroup h).symm` to the complementary factor
+agrees with {name}`Subgroup.IsComplement'.QuotientMulEquiv` after the quotient map. -/
 @[simp]
 theorem rightHom_comp_mulEquivSubgroup_symm :
     rightHom.comp (MonoidHom.ofClass (mulEquivSubgroup h).symm) =
@@ -519,7 +553,8 @@ theorem rightHom_comp_mulEquivSubgroup_symm :
 
 end mulEquivSubgroup
 
-/-- If `N` is infinite, then the image of `SemidirectProduct.inl` in `N ⋊[φ] Q` is infinite. -/
+/-- If {lean}`N` is infinite, then the image of {name}`SemidirectProduct.inl` in
+$`N \rtimes[\varphi] Q` is infinite. -/
 theorem infinite_range_inl {N Q : Type*} [Group N] [Infinite N] [Group Q] {φ : Q →* MulAut N} :
     Infinite (inl : N →* N ⋊[φ] Q).range :=
   (Equiv.ofBijective (inl : N →* N ⋊[φ] Q).rangeRestrict
@@ -536,7 +571,8 @@ theorem mem_ker_monoidHomSubgroup_iff
     x ∈ (monoidHomSubgroup hLE).ker ↔ (x.left : G) = (x.right : G)⁻¹ := by
   rw [MonoidHom.mem_ker, monoidHomSubgroup_apply, mul_eq_one_iff_eq_inv]
 
-/-- Multiplication from `H ⋊ K` has trivial kernel precisely when `H` and `K` are disjoint. -/
+/-- Multiplication from $`H \rtimes K` has trivial kernel precisely when {lean}`H` and {lean}`K` are
+disjoint. -/
 @[simp]
 theorem ker_monoidHomSubgroup_eq_bot_iff :
     (monoidHomSubgroup hLE).ker = ⊥ ↔ Disjoint H K := by
@@ -557,23 +593,27 @@ theorem ker_monoidHomSubgroup_eq_bot_iff :
     have hr : (x.right : G) = 1 := inv_eq_one.mp (hpair.symm.trans hl)
     exact SemidirectProduct.ext (Subtype.ext hl) (Subtype.ext hr)
 
-/-- Multiplication from `H ⋊ K` is injective precisely when `H` and `K` are disjoint. -/
+/-- Multiplication from $`H \rtimes K` is injective precisely when {lean}`H` and {lean}`K` are
+disjoint. -/
 theorem injective_monoidHomSubgroup_iff :
     Function.Injective (monoidHomSubgroup hLE) ↔ Disjoint H K :=
   (MonoidHom.ker_eq_bot_iff _).symm.trans (ker_monoidHomSubgroup_eq_bot_iff hLE)
 
-/-- Multiplication from `H ⋊ K` is surjective precisely when `H` and `K` generate `G`. -/
+/-- Multiplication from $`H \rtimes K` is surjective precisely when {lean}`H` and {lean}`K` generate
+{lean}`G`. -/
 theorem surjective_monoidHomSubgroup_iff :
     Function.Surjective (monoidHomSubgroup hLE) ↔ H ⊔ K = ⊤ :=
   MonoidHom.range_eq_top.symm.trans (by rw [range_monoidHomSubgroup])
 
-/-- Multiplication from `H ⋊ K` is bijective precisely when `H` and `K` are complements. -/
+/-- Multiplication from $`H \rtimes K` is bijective precisely when {lean}`H` and {lean}`K` are
+complements. -/
 theorem bijective_monoidHomSubgroup_iff :
     Function.Bijective (monoidHomSubgroup hLE) ↔ H.IsComplement' K :=
   equivProd.bijective_comp fun x : H × K => (x.1 : G) * x.2
 
-/-- **A semidirect product of two subgroups meeting trivially is their join.** If `K` normalizes
-`H` and `H ⊓ K = ⊥`, multiplication is an isomorphism `H ⋊ K ≃* H ⊔ K`. -/
+/-- *A semidirect product of two subgroups meeting trivially is their join.* If {lean}`K` normalizes
+{lean}`H` and $`H \sqcap K = \bot`, multiplication is an isomorphism
+$`H \rtimes K \simeq_{*} H \sqcup K`. -/
 noncomputable def mulEquivSup (h : H ⊓ K = ⊥) :
     H ⋊[(H.normalizerMonoidHom).comp (Subgroup.inclusion hLE)] K ≃* ↥(H ⊔ K) :=
   (MonoidHom.ofInjective ((injective_monoidHomSubgroup_iff hLE).mpr (disjoint_iff.mpr h))).trans
@@ -585,7 +625,7 @@ theorem coe_mulEquivSup_apply (h : H ⊓ K = ⊥)
     (mulEquivSup hLE h x : G) = x.left * x.right :=
   monoidHomSubgroup_apply hLE x
 
-/-- The two components of the inverse of `mulEquivSup` multiply back to the given element. -/
+/-- The two components of the inverse of {name}`mulEquivSup` multiply back to the given element. -/
 theorem left_mul_right_mulEquivSup_symm_apply (h : H ⊓ K = ⊥) (g : ↥(H ⊔ K)) :
     (((mulEquivSup hLE h).symm g).left : G) * ((mulEquivSup hLE h).symm g).right = g := by
   rw [← coe_mulEquivSup_apply hLE h, MulEquiv.apply_symm_apply]
@@ -635,8 +675,9 @@ variable {Γ N Q : Type*} [Monoid Γ] [Group N] [Group Q] (φ : Q →* MulAut N)
   (hφ : ∀ (γ : Γ) (q : Q) (n : N), αN γ (φ q n) = φ (αQ γ q) (αN γ n))
 
 include hφ in
-/-- The action of a monoid `Γ` on `N ⋊[φ] Q` by `γ • ⟨n, q⟩ = ⟨αN γ n, αQ γ q⟩`, for actions `αN`
-and `αQ` of `Γ` that are compatible with `φ`. -/
+/-- The action of a monoid {lean}`Γ` on $`N \rtimes[\varphi] Q` by
+$`\gamma \cdot (n, q) = (\alpha_N(\gamma)(n), \alpha_Q(\gamma)(q))`, for actions {lean}`αN` and
+{lean}`αQ` of {lean}`Γ` that are compatible with {lean}`φ`. -/
 def congrHom : Γ →* MulAut (N ⋊[φ] Q) where
   toFun γ := SemidirectProduct.congr (αN γ) (αQ γ) fun q ↦ by
     ext n
@@ -663,9 +704,9 @@ section Monoid
 
 variable [Monoid E] (φ : P × E →* MulAut Γ)
 
-/-- For a product action of `P × E` on `Γ`, the second factor acts on `Γ ⋊ P` through its action
-on `Γ`, fixing the `P`-coordinate. The two factors commute, so this is an action by
-automorphisms. -/
+/-- For a product action of $`P \times E` on {lean}`Γ`, the second factor acts on
+$`\Gamma \rtimes P` through its action on {lean}`Γ`, fixing the {lean}`P`-coordinate. The two
+factors commute, so this is an action by automorphisms. -/
 def secondFactorAction : E →* MulAut (Γ ⋊[φ.comp (inl P E)] P) where
   toFun e := SemidirectProduct.congr (φ.comp (inr P E) e) (MulEquiv.refl P) fun p ↦
     (φ.commute_apply_mk_one_apply_one_mk p e).symm.eq
@@ -678,26 +719,27 @@ def secondFactorAction : E →* MulAut (Γ ⋊[φ.comp (inl P E)] P) where
     · simp [← Prod.one_mk_mul_one_mk, -Prod.mk_mul_mk]
     · simp
 
-/-- `MonoidHom.secondFactorAction` acts on the `Γ`-coordinate through the product action. -/
+/-- {name}`MonoidHom.secondFactorAction` acts on the {lean}`Γ`-coordinate through the product
+action. -/
 @[simp]
 theorem secondFactorAction_apply_left (e : E) (x : Γ ⋊[φ.comp (inl P E)] P) :
     (φ.secondFactorAction e x).left = φ (1, e) x.left := by
   simp [secondFactorAction]
 
-/-- `MonoidHom.secondFactorAction` fixes the `P`-coordinate. -/
+/-- {name}`MonoidHom.secondFactorAction` fixes the {lean}`P`-coordinate. -/
 @[simp]
 theorem secondFactorAction_apply_right (e : E) (x : Γ ⋊[φ.comp (inl P E)] P) :
     (φ.secondFactorAction e x).right = x.right := by
   simp [secondFactorAction]
 
-/-- The inverse of `MonoidHom.secondFactorAction e` acts on the `Γ`-coordinate through the
-inverse of `φ (1, e)`. -/
+/-- The inverse of {lean}`MonoidHom.secondFactorAction φ e` acts on the {lean}`Γ`-coordinate through
+the inverse of {lean}`φ (1, e)`. -/
 @[simp]
 theorem secondFactorAction_symm_apply_left (e : E) (x : Γ ⋊[φ.comp (inl P E)] P) :
     ((φ.secondFactorAction e).symm x).left = (φ (1, e)).symm x.left := by
   simp [secondFactorAction]
 
-/-- The inverse of `MonoidHom.secondFactorAction e` fixes the `P`-coordinate. -/
+/-- The inverse of {lean}`MonoidHom.secondFactorAction φ e` fixes the {lean}`P`-coordinate. -/
 @[simp]
 theorem secondFactorAction_symm_apply_right (e : E) (x : Γ ⋊[φ.comp (inl P E)] P) :
     ((φ.secondFactorAction e).symm x).right = x.right := by
@@ -716,42 +758,43 @@ def prodActionMulEquiv :
         (Equiv.prodAssoc Γ P E).trans SemidirectProduct.equivProd.symm with
     map_mul' x y := by ext <;> simp }
 
-/-- `MonoidHom.prodActionMulEquiv` keeps the `Γ`-coordinate. -/
+/-- {name}`MonoidHom.prodActionMulEquiv` keeps the {lean}`Γ`-coordinate. -/
 @[simp]
 theorem prodActionMulEquiv_apply_left
     (x : (Γ ⋊[φ.comp (inl P E)] P) ⋊[φ.secondFactorAction] E) :
     (φ.prodActionMulEquiv x).left = x.left.left := by
   simp [prodActionMulEquiv]
 
-/-- `MonoidHom.prodActionMulEquiv` pairs the `P`- and `E`-coordinates. -/
+/-- {name}`MonoidHom.prodActionMulEquiv` pairs the {lean}`P`- and {lean}`E`-coordinates. -/
 @[simp]
 theorem prodActionMulEquiv_apply_right
     (x : (Γ ⋊[φ.comp (inl P E)] P) ⋊[φ.secondFactorAction] E) :
     (φ.prodActionMulEquiv x).right = (x.left.right, x.right) := by
   simp [prodActionMulEquiv]
 
-/-- The inverse of `MonoidHom.prodActionMulEquiv` keeps the `Γ`-coordinate and the
-`P`-component of the acting coordinate in its first factor. -/
+/-- The inverse of {name}`MonoidHom.prodActionMulEquiv` keeps the {lean}`Γ`-coordinate and the
+{lean}`P`-component of the acting coordinate in its first factor. -/
 @[simp]
 theorem prodActionMulEquiv_symm_apply_left (x : Γ ⋊[φ] (P × E)) :
     (φ.prodActionMulEquiv.symm x).left = ⟨x.left, x.right.1⟩ := by
   ext <;> simp [prodActionMulEquiv]
 
-/-- The inverse of `MonoidHom.prodActionMulEquiv` keeps the `E`-component of the acting
+/-- The inverse of {name}`MonoidHom.prodActionMulEquiv` keeps the {lean}`E`-component of the acting
 coordinate. -/
 @[simp]
 theorem prodActionMulEquiv_symm_apply_right (x : Γ ⋊[φ] (P × E)) :
     (φ.prodActionMulEquiv.symm x).right = x.right.2 := by
   simp [prodActionMulEquiv]
 
-/-- `MonoidHom.prodActionMulEquiv` keeps the `Γ`- and `P`-coordinates of the first semidirect
-product and inserts the identity as the `E`-coordinate. -/
+/-- {name}`MonoidHom.prodActionMulEquiv` keeps the {lean}`Γ`- and {lean}`P`-coordinates of the first
+semidirect product and inserts the identity as the {lean}`E`-coordinate. -/
 @[simp]
 theorem prodActionMulEquiv_inl (x : Γ ⋊[φ.comp (inl P E)] P) :
     φ.prodActionMulEquiv (SemidirectProduct.inl x) = ⟨x.left, (x.right, 1)⟩ := by
   ext <;> simp
 
-/-- `MonoidHom.prodActionMulEquiv` sends the second acting factor `E` to its copy in `P × E`. -/
+/-- {name}`MonoidHom.prodActionMulEquiv` sends the second acting factor {lean}`E` to its copy in
+$`P \times E`. -/
 @[simp]
 theorem prodActionMulEquiv_inr (e : E) :
     φ.prodActionMulEquiv (SemidirectProduct.inr e) = SemidirectProduct.inr (1, e) := by
@@ -765,8 +808,9 @@ theorem _root_.SemidirectProduct.pow_right {N Q : Type*} [Group N] [Group Q] {φ
     (x : N ⋊[φ] Q) (n : ℕ) : (x ^ n).right = x.right ^ n :=
   map_pow SemidirectProduct.rightHom x n
 
-/-- For any `s : N ⋊[φ] Q` and `k : ℕ`, applying a homomorphism `ν : N →* A` into a commutative
-monoid to `(s ^ k).left` gives the product of `ν ((φ s.right ^ i) s.left)` for `0 ≤ i < k`. -/
+/-- For any $`s : N \rtimes[\varphi] Q` and $`k : \mathbb{N}`, applying a homomorphism
+{lean}`ν : N →* A` into a commutative monoid to {lean}`(s ^ k).left` gives the product of
+{lean}`fun i : ℕ => ν ((φ s.right ^ i) s.left)` for $`0 \le i < k`. -/
 theorem map_left_pow {N Q A : Type*} [Group N] [Group Q] [CommMonoid A] {φ : Q →* MulAut N}
     (ν : N →* A) (s : N ⋊[φ] Q) (k : ℕ) :
     ν (s ^ k).left = ∏ i ∈ Finset.range k, ν ((φ s.right ^ i) s.left) := by
@@ -782,8 +826,10 @@ namespace TauCeti
 
 open SemidirectProduct
 
-/-- The powers of `inl n * inr g` are given by the twisted norms of `n` under `φ g`:
-`(inl n * inr g) ^ k = inl (n * φ g n * ⋯ * (φ g)^(k - 1) n) * inr (g ^ k)`. -/
+/-- The powers of {lean}`inl n * inr g` are given by the twisted norms of {lean}`n` under
+{lean}`φ g`:
+$`(\operatorname{inl}(n) \cdot \operatorname{inr}(g))^k = \operatorname{inl}(n \cdot \varphi(g)(n) \cdots \varphi(g)^{k-1}(n)) \cdot \operatorname{inr}(g^k)`.
+-/
 theorem inl_mul_inr_pow {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} (n : N) (g : Q)
     (k : ℕ) :
     (inl n * inr g : N ⋊[φ] Q) ^ k = inl ((φ g).toMonoidHom.twistedNorm k n) * inr (g ^ k) := by
@@ -793,15 +839,15 @@ theorem inl_mul_inr_pow {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     rw [pow_succ', ih]
     ext <;> simp [MonoidHom.twistedNorm_succ, pow_succ', mul_assoc, -map_pow]
 
-/-- Conjugating `inl a * inr g` by `inl x` twists `a` by `x`:
-`inl x * (inl a * inr g) * (inl x)⁻¹ = inl (x * a * (φ g x)⁻¹) * inr g`. -/
+/-- Conjugating {lean}`inl a * inr g` by {forward_lean (ns := MonoidHom)}`inl x` twists {lean}`a` by
+{lean}`x`: {lean}`inl x * (inl a * inr g) * (inl x)⁻¹ = inl (x * a * (φ g x)⁻¹) * inr g`. -/
 theorem inl_mul_inl_mul_inr_mul_inv {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N}
     (x a : N) (g : Q) :
     (inl x * (inl a * inr g) * (inl x)⁻¹ : N ⋊[φ] Q) = inl (x * a * (φ g x)⁻¹) * inr g := by
   ext <;> simp [mul_assoc]
 
-/-- An element `g` over `q` whose component in `N` is `x * a * (φ q x)⁻¹` is the conjugate of
-`inl a * inr q` by `inl x`. -/
+/-- An element {lean}`g` over {lean}`q` whose component in {lean}`N` is {lean}`x * a * (φ q x)⁻¹` is
+the conjugate of {lean}`inl a * inr q` by {forward_lean (ns := MonoidHom)}`inl x`. -/
 theorem inl_mul_inl_mul_inr_mul_inv_eq_of_eq {N Q : Type*} [Group N] [Group Q]
     {φ : Q →* MulAut N} {x a : N} {q : Q} {g : N ⋊[φ] Q} (hg : g.right = q)
     (h : x * a * (φ q x)⁻¹ = g.left) : inl x * (inl a * inr q) * (inl x)⁻¹ = g := by
@@ -811,18 +857,18 @@ end TauCeti
 
 namespace SemidirectProduct
 
-/-- The first coordinate of `x ^ n` is the twisted norm `a * φ g a * ⋯ * (φ g)^(n - 1) a` for
-`x = (a, g)`. -/
+/-- The first coordinate of $`x^n` is the twisted norm
+$`a \cdot \varphi(g)(a) \cdots \varphi(g)^{n-1}(a)` for $`x = (a, g)`. -/
 @[simp]
 theorem pow_left {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} (x : N ⋊[φ] Q) (n : ℕ) :
     (x ^ n).left = (φ x.right).toMonoidHom.twistedNorm n x.left := by
   conv_lhs => rw [← inl_left_mul_inr_right x, TauCeti.inl_mul_inr_pow]
   simp [-map_pow]
 
-/-- If the second coordinates of `x` and `y` satisfy `g * h = h ^ q * g`, then
-`x * y = y ^ q * x` is equivalent to the equation of the first coordinates. For the tame relation
-between a Frobenius lift and a generator of tame inertia, this is the equation that the values of a
-crossed cocycle on these two elements satisfy. -/
+/-- If the second coordinates of {lean}`x` and {lean}`y` satisfy $`g \cdot h = h^q \cdot g`, then
+$`x \cdot y = y^q \cdot x` is equivalent to the equation of the first coordinates. For the tame
+relation between a Frobenius lift and a generator of tame inertia, this is the equation that the
+values of a crossed cocycle on these two elements satisfy. -/
 theorem mul_eq_pow_mul_iff {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut N} {x y : N ⋊[φ] Q}
     {q : ℕ} (h : x.right * y.right = y.right ^ q * x.right) :
     x * y = y ^ q * x ↔
@@ -831,8 +877,9 @@ theorem mul_eq_pow_mul_iff {N Q : Type*} [Group N] [Group Q] {φ : Q →* MulAut
   rw [SemidirectProduct.ext_iff]
   simp only [mul_left, mul_right, pow_left, pow_right, h, and_true]
 
-/-- Splitting the normalized Hermitian pairing on a finite semidirect product `N ⋊[φ] Q` over the
-cosets of `N` separates the identity coset from the non-identity cosets `σ ≠ 1`. -/
+/-- Splitting the normalized Hermitian pairing on a finite semidirect product
+$`N \rtimes[\varphi] Q` over the cosets of {lean}`N` separates the identity coset from the
+non-identity cosets $`\sigma \ne 1`. -/
 theorem card_mul_inv_card_mul_sum_star_mul {N Q K : Type*} [Group N] [Group Q] [Fintype N]
     [Fintype Q] [DecidableEq Q] [DivisionSemiring K] [Star K] {φ : Q →* MulAut N}
     [Fintype (N ⋊[φ] Q)] (hQ : (Fintype.card Q : K) ≠ 0) (Ψ Ψ' : N ⋊[φ] Q → K) :
@@ -853,8 +900,8 @@ theorem card_mul_inv_card_mul_sum_star_mul {N Q K : Type*} [Group N] [Group Q] [
     ← Finset.add_sum_erase _ _ (Finset.mem_univ (1 : Q))]
   simp
 
-/-- The subgroup `{s : N ⋊[φ] Q | s.left ∈ T}` of a semidirect product, for a `φ`-stable
-subgroup `T ≤ N`. -/
+/-- The subgroup {lean}`{s : N ⋊[φ] Q | s.left ∈ T}` of a semidirect product, for a {lean}`φ`-stable
+subgroup $`T \le N`. -/
 def leftSubgroup {N Q : Type*} [Group N] [Group Q] (φ : Q →* MulAut N) (T : Subgroup N)
     (hT : ∀ q : Q, ∀ x ∈ T, φ q x ∈ T) : Subgroup (N ⋊[φ] Q) where
   carrier := {s | s.left ∈ T}
@@ -862,13 +909,14 @@ def leftSubgroup {N Q : Type*} [Group N] [Group Q] (φ : Q →* MulAut N) (T : S
   mul_mem' ha hb := T.mul_mem ha (hT _ _ hb)
   inv_mem' ha := hT _ _ (T.inv_mem ha)
 
-/-- Membership in `SemidirectProduct.leftSubgroup`. -/
+/-- Membership in {name}`SemidirectProduct.leftSubgroup`. -/
 @[simp]
 theorem mem_leftSubgroup {N Q : Type*} [Group N] [Group Q] (φ : Q →* MulAut N) (T : Subgroup N)
     (hT : ∀ q : Q, ∀ x ∈ T, φ q x ∈ T) (s : N ⋊[φ] Q) :
     s ∈ leftSubgroup φ T hT ↔ s.left ∈ T := Iff.rfl
 
-/-- The range of an equivariant homomorphism `f : N' →* N` is closed under the action `φ`. -/
+/-- The range of an equivariant homomorphism {lean}`f : N' →* N` is closed under the action
+{lean}`φ`. -/
 theorem _root_.MonoidHom.apply_mem_range_of_equivariant {N N' Q : Type*} [Group N] [Group N']
     [Group Q] (f : N' →* N) {φ : Q →* MulAut N} {φ' : Q →* MulAut N'}
     (hact : ∀ (q : Q) (x : N'), f (φ' q x) = φ q (f x)) (q : Q) (x : N) (hx : x ∈ f.range) :
@@ -876,8 +924,9 @@ theorem _root_.MonoidHom.apply_mem_range_of_equivariant {N N' Q : Type*} [Group 
   obtain ⟨y, rfl⟩ := hx
   exact ⟨φ' q y, hact q y⟩
 
-/-- Transporting `leftSubgroup φ f.range (f.apply_mem_range_of_equivariant hact)` along an injective
-equivariant homomorphism `f : N' →* N` yields an isomorphism with `N' ⋊[φ'] Q`. -/
+/-- Transporting {lean}`leftSubgroup φ f.range (f.apply_mem_range_of_equivariant hact)` along an
+injective equivariant homomorphism {lean}`f : N' →* N` yields an isomorphism with
+$`N' \rtimes[\varphi'] Q`. -/
 noncomputable def leftSubgroupEquiv {N N' Q : Type*} [Group N] [Group N'] [Group Q]
     {φ : Q →* MulAut N} {φ' : Q →* MulAut N'} (f : N' →* N) (hf : Function.Injective f)
     (hact : ∀ (q : Q) (x : N'), f (φ' q x) = φ q (f x)) :
@@ -894,7 +943,7 @@ noncomputable def leftSubgroupEquiv {N N' Q : Type*} [Group N] [Group N'] [Group
     · rintro ⟨x, hx⟩; exact ⟨⟨x, s.right⟩, SemidirectProduct.ext hx rfl⟩
   ((MonoidHom.ofInjective hm).trans (MulEquiv.subgroupCongr hrange)).symm
 
-/-- Evaluation of `(leftSubgroupEquiv f hf hact).symm`. -/
+/-- Evaluation of {lean}`(leftSubgroupEquiv f hf hact).symm`. -/
 @[simp]
 theorem leftSubgroupEquiv_symm_apply_val {N N' Q : Type*} [Group N] [Group N'] [Group Q]
     {φ : Q →* MulAut N} {φ' : Q →* MulAut N'} (f : N' →* N) (hf : Function.Injective f)
@@ -904,7 +953,7 @@ theorem leftSubgroupEquiv_symm_apply_val {N N' Q : Type*} [Group N] [Group N'] [
   refine (MonoidHom.ofInjective_apply (hf := _) (x := p)).trans ?_
   exact SemidirectProduct.ext (by simp) (by simp)
 
-/-- The left coordinate of `leftSubgroupEquiv`. -/
+/-- The left coordinate of {name}`leftSubgroupEquiv`. -/
 @[simp]
 theorem leftSubgroupEquiv_apply_left {N N' Q : Type*} [Group N] [Group N'] [Group Q]
     {φ : Q →* MulAut N} {φ' : Q →* MulAut N'} (f : N' →* N) (hf : Function.Injective f)
@@ -916,7 +965,7 @@ theorem leftSubgroupEquiv_apply_left {N N' Q : Type*} [Group N] [Group N'] [Grou
   rw [leftSubgroupEquiv_symm_apply_val] at h
   exact h
 
-/-- The right coordinate of `leftSubgroupEquiv`. -/
+/-- The right coordinate of {name}`leftSubgroupEquiv`. -/
 @[simp]
 theorem leftSubgroupEquiv_apply_right {N N' Q : Type*} [Group N] [Group N'] [Group Q]
     {φ : Q →* MulAut N} {φ' : Q →* MulAut N'} (f : N' →* N) (hf : Function.Injective f)
@@ -928,7 +977,8 @@ theorem leftSubgroupEquiv_apply_right {N N' Q : Type*} [Group N] [Group N'] [Gro
   rw [leftSubgroupEquiv_symm_apply_val] at h
   exact h
 
-/-- Evaluation of `leftSubgroupEquiv` on an element of the form `inl (f x)`. -/
+/-- Evaluation of {name}`leftSubgroupEquiv` on an element of the form
+{lean}`(inl (f x) : N ⋊[φ] Q)`. -/
 @[simp]
 theorem leftSubgroupEquiv_apply_inl {N N' Q : Type*} [Group N] [Group N'] [Group Q]
     {φ : Q →* MulAut N} {φ' : Q →* MulAut N'} (f : N' →* N) (hf : Function.Injective f)

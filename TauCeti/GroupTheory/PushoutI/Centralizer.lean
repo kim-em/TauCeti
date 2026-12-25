@@ -12,6 +12,9 @@ public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.GroupTheory.SpecificGroups.Cyclic.Subgroup
 import TauCeti.Data.Int.DivMod
 import TauCeti.Data.Int.UnitStep
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers in an amalgamated product
@@ -21,64 +24,64 @@ factor not conjugate into the amalgamated subgroup, and elements conjugate into 
 
 ## Elements of a factor
 
-Let `φ i : H →* G i` be a family of injective group homomorphisms, with amalgamated product
-`Monoid.PushoutI φ`. If an element `g` of a factor `G i` is not conjugate in `G i` into the
-amalgamated subgroup `φ i H`, then every element of the amalgamated product commuting with `g`
-lies in `G i`: the centralizer of `g` in the amalgamated product is its centralizer in `G i`.
-In the action of the amalgamated product on its Bass–Serre tree, such a `g` fixes the vertex
-`G i` and no edge at it, so it fixes no other vertex, and an element commuting with `g`
-preserves its fixed point set.
+Let $`\varphi(i)`, a group homomorphism from $`H` to $`G(i)`, be a family of injective group
+homomorphisms, with amalgamated product {name}`Monoid.PushoutI` φ. If an element $`g` of a factor
+$`G(i)` is not conjugate in $`G(i)` into the amalgamated subgroup $`\varphi i H`, then every element
+of the amalgamated product commuting with $`g` lies in $`G(i)`: the centralizer of $`g` in the
+amalgamated product is its centralizer in $`G(i)`. In the action of the amalgamated product on its
+Bass–Serre tree, such a $`g` fixes the vertex $`G(i)` and no edge at it, so it fixes no other
+vertex, and an element commuting with $`g` preserves its fixed point set.
 
-The proof uses normal forms rather than the Bass–Serre tree: write an element `x` commuting with
-`g` as `a * w` with `a ∈ G i` and `w` a reduced word not starting in `G i`
-(`Monoid.PushoutI.exists_eq_of_mul_list_prod`). If `w` is nonempty, then
-`x⁻¹ * g * x = w⁻¹ * (a⁻¹ * g * a) * w` lies in no factor
-(`Monoid.PushoutI.list_prod_inv_mul_of_mul_list_prod_notMem_range_of`), but it equals `g`.
+The proof uses normal forms rather than the Bass–Serre tree: write an element $`x` commuting with
+$`g` as $`a \cdot w` with $`a \in G i` and $`w` a reduced word not starting in $`G(i)`
+({name}`Monoid.PushoutI.exists_eq_of_mul_list_prod`). If $`w` is nonempty, then
+$`x^{-1} \cdot g \cdot x = w^{-1} \cdot (a^{-1} \cdot g \cdot a) \cdot w` lies in no factor
+({name}`Monoid.PushoutI.list_prod_inv_mul_of_mul_list_prod_notMem_range_of`), but it equals $`g`.
 
 ## Hyperbolic elements
 
-Let `E = A ∗_C B` be an amalgamated product of two groups, Mathlib's `Monoid.PushoutI` over `Bool`
-with injective maps of `C` into the factors, and suppose that `C` is malnormal in one factor. The
-centralizer of an element of `E` conjugate into neither factor is cyclic.
+Let $`E = A *_C B` be an amalgamated product of two groups, Mathlib's {name}`Monoid.PushoutI` over
+{name}`Bool` with injective maps of $`C` into the factors, and suppose that $`C` is malnormal in one
+factor. The centralizer of an element of $`E` conjugate into neither factor is cyclic.
 
-In the Bass–Serre tree of the amalgam such an element `x` is hyperbolic: it translates a line, its
-axis, and an element commuting with `x` preserves the axis and translates it in the direction of
-`x`. At a vertex of the malnormal factor, the stabilizer of the two edges of the axis is
-`C ∩ a C a⁻¹ = 1` for a letter `a ∉ C`, so the centralizer of `x` acts faithfully on the axis by
-translations and embeds in `ℤ`.
+In the Bass–Serre tree of the amalgam such an element $`x` is hyperbolic: it translates a line, its
+axis, and an element commuting with $`x` preserves the axis and translates it in the direction of
+$`x`. At a vertex of the malnormal factor, the stabilizer of the two edges of the axis is
+$`C \cap a C a^{-1} = 1` for a letter $`a \notin C`, so the centralizer of $`x` acts faithfully on
+the axis by translations and embeds in $`\mathbb{Z}`.
 
-The proof follows this picture with normal forms in place of the tree. A conjugate of `x` is
-cyclically reduced, `a₁ ⋯ aᵣ` with `r ≥ 2` letters alternately from `A ∖ C` and `B ∖ C`, the first
-and the last from different factors. The cosets `P m C` of the partial products `P m` of the
-periodic word `⋯ a₁ ⋯ aᵣ a₁ ⋯ aᵣ ⋯` play the role of the edges of the axis, and the number of
-letters of a normal form, an invariant of the element, plays the role of the distance. An element
-`g` for which `g⁻¹ x g` has at most `r` letters lies in one of the cosets `P m C`; so an element
-commuting with `x` permutes these cosets, by a translation of the index since it commutes with
-`x`.
+The proof follows this picture with normal forms in place of the tree. A conjugate of $`x` is
+cyclically reduced, $`a_1 \cdots a_r` with $`r \ge 2` letters alternately from $`A \setminus C` and
+$`B \setminus C`, the first and the last from different factors. The cosets $`P(m) C` of the partial
+products $`P(m)` of the periodic word $`\cdots a_1 \cdots a_r a_1 \cdots a_r \cdots` play the role
+of the edges of the axis, and the number of letters of a normal form, an invariant of the element,
+plays the role of the distance. An element $`g` for which $`g^{-1} x g` has at most $`r` letters
+lies in one of the cosets $`P(m) C`; so an element commuting with $`x` permutes these cosets, by a
+translation of the index since it commutes with $`x`.
 
 ## Main results
 
-* `Monoid.PushoutI.centralizer_of_eq_map`: the centralizer of an element of a factor that is not
-  conjugate in that factor into the amalgamated subgroup.
-* `Monoid.PushoutI.isCyclic_centralizer`: in `A ∗_C B` with `C` malnormal in one factor, the
-  centralizer of an element conjugate into neither factor is cyclic.
+* {forward}`Monoid.PushoutI.centralizer_of_eq_map`: the centralizer of an element of a factor that
+  is not conjugate in that factor into the amalgamated subgroup.
+* {forward}`Monoid.PushoutI.isCyclic_centralizer`: in $`A *_C B` with $`C` malnormal in one factor,
+  the centralizer of an element conjugate into neither factor is cyclic.
 
 ## Implementation notes
 
-Inside the proofs for hyperbolic elements a letter is a pair `(i, e)` of a factor `i` and an
-element `e` of the amalgam in the image of that factor and not in the image of `C`, so that letters
-of one factor can be multiplied without casts between the factors; the normal form lemmas of
-`TauCeti.GroupTheory.PushoutI.Reduced` are translated to such lists once.
+Inside the proofs for hyperbolic elements a letter is a pair $`(i, e)` of a factor $`i` and an
+element $`e` of the amalgam in the image of that factor and not in the image of $`C`, so that
+letters of one factor can be multiplied without casts between the factors; the normal form lemmas of
+{module}`TauCeti.GroupTheory.PushoutI.Reduced` are translated to such lists once.
 
 ## References
 
-* W. Magnus, A. Karrass, D. Solitar, *Combinatorial group theory*, Theorem 4.5 (commuting
+* W. Magnus, A. Karrass, D. Solitar, _Combinatorial group theory_, Theorem 4.5 (commuting
   elements of an amalgamated product), as used in G. Baumslag, A. Myasnikov, V. Remeslennikov,
-  *Algebraic geometry over groups I: Algebraic sets and ideal theory*, J. Algebra 219 (1999),
+  _Algebraic geometry over groups I: Algebraic sets and ideal theory_, J. Algebra 219 (1999),
   proof of Theorem A2.
-* J.-P. Serre, *Trees*, Chapter I, §1.2, Theorem 1 (the normal form theorem), §4 (the tree of an
+* J.-P. Serre, _Trees_, Chapter I, §1.2, Theorem 1 (the normal form theorem), §4 (the tree of an
   amalgam) and §6 (hyperbolic automorphisms and their axes).
-* R. C. Lyndon, P. E. Schupp, *Combinatorial group theory*, Chapter IV, §2 (normal forms in free
+* R. C. Lyndon, P. E. Schupp, _Combinatorial group theory_, Chapter IV, §2 (normal forms in free
   products with amalgamation).
 * O. Kharlampovich, A. Myasnikov, V. Remeslennikov, D. Serbin, *Subgroups of fully residually free
   groups: algorithmic problems*, Contemp. Math. 360 (2004), §5, Lemma 19.
@@ -98,9 +101,10 @@ variable {ι : Type*} {G : ι → Type*} {H : Type*} [∀ i, Group (G i)] [Group
 /-! ### Centralizers of elements of a factor -/
 
 open Subgroup in
-/-- **Centralizers of factor elements away from the amalgamated subgroup.** If an element `g` of
-a factor `G i` of an amalgamated product of groups is not conjugate in `G i` into the amalgamated
-subgroup, then its centralizer in the amalgamated product is its centralizer in `G i`. -/
+/-- *Centralizers of factor elements away from the amalgamated subgroup.* If an element {lean}`g` of
+a factor {lean}`G i` of an amalgamated product of groups is not conjugate in {lean}`G i` into the
+amalgamated subgroup, then its centralizer in the amalgamated product is its centralizer in
+{lean}`G i`. -/
 theorem centralizer_of_eq_map (hφ : ∀ i, Injective (φ i)) {i : ι} {g : G i}
     (hg : ∀ k : G i, k * g * k⁻¹ ∉ (φ i).range) :
     centralizer {of (φ := φ) i g} = (centralizer {g}).map (of i) := by
@@ -122,8 +126,8 @@ theorem centralizer_of_eq_map (hφ : ∀ i, Injective (φ i)) {i : ι} {g : G i}
 
 /-! ### Letters as elements of the amalgamated product -/
 
-/-- A letter of the amalgamated product from the factor `l.1`: an element `l.2` of the image of
-`G l.1` that is not in the image of the amalgamated subgroup. -/
+/-- A letter of the amalgamated product from the factor {lean}`l.1`: an element {lean}`l.2` of the
+image of {lean}`G l.1` that is not in the image of the amalgamated subgroup. -/
 private def IsLetter (l : ι × PushoutI φ) : Prop :=
   l.2 ∈ (of (φ := φ) l.1).range ∧ l.2 ∉ (base φ).range
 
@@ -198,8 +202,8 @@ private theorem getLast?_revInv (L : List (ι × PushoutI φ)) :
     (revInv L).getLast? = L.head?.map fun l => (l.1, l.2⁻¹) := by
   simp [revInv]
 
-/-- The conjugate of a reduced list `Z` by a reduced list `K` whose first letter is in a factor
-different from those of the first and the last letters of `Z` is reduced. -/
+/-- The conjugate of a reduced list {lean}`Z` by a reduced list {lean}`K` whose first letter is in a
+factor different from those of the first and the last letters of {lean}`Z` is reduced. -/
 private theorem IsRed.conj {Z K : List (ι × PushoutI φ)} (hZ : IsRed Z) (hK : IsRed K)
     (hfirst : ∀ z ∈ Z.head?, ∀ k ∈ K.head?, z.1 ≠ k.1)
     (hlast : ∀ z ∈ Z.getLast?, ∀ k ∈ K.head?, z.1 ≠ k.1) (hZne : Z ≠ []) :
@@ -270,10 +274,10 @@ variable {H : Type*} [Group H] {G : Bool → Type*} [∀ b, Group (G b)] {φ : �
 
 /-! ### The axis of a cyclically reduced element -/
 
-/-- A periodic bi-infinite reduced word in `A ∗_C B`: letters `ℓ m` for `m : ℤ`, consecutive ones
-from different factors, of period `r > 0`, with partial products `P (m + 1) = P m * ℓ m`. Then
-`P r` is a cyclically reduced element and the cosets `P m C` form its axis in the Bass–Serre
-tree. -/
+/-- A periodic bi-infinite reduced word in $`A *_C B`: letters $`\mathcal{l} m` for
+$`m : \mathbb{Z}`, consecutive ones from different factors, of period $`r > 0`, with partial
+products $`P(m + 1) = P(m) \cdot \mathcal{l}(m)`. Then $`P(r)` is a cyclically reduced element and
+the cosets $`P(m) C` form its axis in the Bass–Serre tree. -/
 private structure Axis (φ : ∀ b, H →* G b) where
   /-- The letters. -/
   ℓ : ℤ → Bool × PushoutI φ
@@ -290,7 +294,7 @@ private structure Axis (φ : ∀ b, H →* G b) where
 
 namespace Axis
 
-/-- The axis read from the letter `ℓ k` on. -/
+/-- The axis read from the letter $`\mathcal{l} k` on. -/
 private def shift (A : Axis φ) (k : ℤ) : Axis φ where
   ℓ m := A.ℓ (m + k)
   P m := (A.P k)⁻¹ * A.P (m + k)
@@ -302,7 +306,7 @@ private def shift (A : Axis φ) (k : ℤ) : Axis φ where
   P_zero := by simp
   P_succ m := by rw [add_right_comm, A.P_succ, mul_assoc]
 
-/-- The axis read backwards, with inverted letters: the axis of `(P r)⁻¹`. -/
+/-- The axis read backwards, with inverted letters: the axis of $`(P r)^{-1}`. -/
 private def reverse (A : Axis φ) : Axis φ where
   ℓ m := ((A.ℓ (-1 - m)).1, (A.ℓ (-1 - m)).2⁻¹)
   P m := A.P (-m)
@@ -327,7 +331,7 @@ private def reverse (A : Axis φ) : Axis φ where
     rw [hm] at this
     rw [this, hm', mul_inv_cancel_right]
 
-/-- The letters `ℓ a, …, ℓ (a + k - 1)`. -/
+/-- The letters $`\mathcal{l} a, \ldots, \mathcal{l} (a + k - 1)`. -/
 private def seg (A : Axis φ) (a : ℤ) : ℕ → List (Bool × PushoutI φ)
   | 0 => []
   | k + 1 => A.ℓ a :: A.seg (a + 1) k
@@ -371,7 +375,7 @@ private theorem P_add (A : Axis φ) (a : ℤ) (k : ℕ) : A.P (a + k) = A.P a * 
     push_cast
     ring_nf
 
-/-- Left multiplication by `P r` translates the axis by its period. -/
+/-- Left multiplication by $`P(r)` translates the axis by its period. -/
 private theorem P_add_r (A : Axis φ) (m : ℤ) : A.P (m + A.r) = A.P A.r * A.P m := by
   induction m using Int.induction_on with
   | zero => simp [A.P_zero]
@@ -406,8 +410,10 @@ private theorem P_one (A : Axis φ) : A.P 1 = (A.ℓ 0).2 := by
 private theorem lprod_seg_r (A : Axis φ) : lprod (A.seg 0 A.r) = A.P A.r := by
   simpa [A.P_zero] using (A.P_add 0 A.r).symm
 
-/-- For a letter `e` of the factor of `ℓ 0` with `ℓ 0⁻¹ * e ∉ C`, the word
-`(e⁻¹ * ℓ 0) (ℓ 1) ⋯ (ℓ (r - 1)) e`, whose product is `e⁻¹ * P r * e`, is reduced. -/
+/-- For a letter {lean}`e` of the factor of $`\mathcal{l} 0` with
+$`\mathcal{l}(0^{-1}) \cdot e \notin C`, the word
+$`(e^{-1} \cdot \mathcal{l}(0))(\mathcal{l}(1)) \cdots (\mathcal{l}(r - 1))(e)`, whose product is
+$`e^{-1} \cdot P(r) \cdot e`, is reduced. -/
 private theorem isRed_conj_seg (A : Axis φ) {j : Bool} {e : PushoutI φ} (he : IsLetter (j, e))
     (hj : j = (A.ℓ 0).1) (hd : (A.ℓ 0).2⁻¹ * e ∉ (base φ).range) {r' : ℕ} (hr' : A.r = r' + 2) :
     IsRed ((j, e⁻¹ * (A.ℓ 0).2) :: (A.seg 1 (r' + 1) ++ [(j, e)])) := by
@@ -430,8 +436,9 @@ private theorem isRed_conj_seg (A : Axis φ) {j : Bool} {e : PushoutI φ} (he : 
     subst ha ha'
     exact hlast
 
-/-- If the first letter `e` of `e * k` lies in the factor of `ℓ 0` and `ℓ 0⁻¹ * e ∉ C`, then
-`(e * k)⁻¹ * P r * (e * k)` is a reduced word with `r + 1 + 2 * |k|` letters. -/
+/-- If the first letter {lean}`e` of $`e \cdot k` lies in the factor of $`\mathcal{l} 0` and
+$`\mathcal{l}(0^{-1}) \cdot e \notin C`, then $`(e \cdot k)^{-1} \cdot P(r) \cdot (e \cdot k)` is a
+reduced word with $`r + 1 + 2 \cdot |k|` letters. -/
 private theorem exists_conj_eq_lprod_of_notMem (A : Axis φ) {j : Bool} {e : PushoutI φ}
     {K : List (Bool × PushoutI φ)} (hK : IsRed ((j, e) :: K)) (hj : j = (A.ℓ 0).1)
     (hd : (A.ℓ 0).2⁻¹ * e ∉ (base φ).range) :
@@ -455,10 +462,11 @@ private theorem exists_conj_eq_lprod_of_notMem (A : Axis φ) {j : Bool} {e : Pus
   · rw [lprod_conj, ← A.lprod_seg_r, hr', seg_succ]
     simp [Z, mul_assoc]
 
-/-- One step of `exists_P_inv_mul_mem`: if the first letter `e` of `g = e * k` lies in the factor
-of `ℓ 0` and the claim holds for `k` and every axis, it holds for `g`. Either `ℓ 0⁻¹ * e` lies in
-the amalgamated subgroup, and `g` lies on the axis shifted by one, or `g⁻¹ * P r * g` has more than
-`r` letters. -/
+/-- One step of {forward}`Monoid.PushoutI.Axis.exists_P_inv_mul_mem`: if the first letter {lean}`e`
+of $`g = e \cdot k` lies in the factor of $`\mathcal{l} 0` and the claim holds for $`k` and every
+axis, it holds for $`g`. Either $`\mathcal{l}(0^{-1}) \cdot e` lies in the amalgamated subgroup, and
+$`g` lies on the axis shifted by one, or $`g^{-1} \cdot P(r) \cdot g` has more than {name}`r`
+letters. -/
 private theorem exists_P_inv_mul_mem_step (hφ : ∀ b, Injective (φ b)) (A : Axis φ) {j : Bool}
     {e : PushoutI φ} {K : List (Bool × PushoutI φ)} (hK : IsRed ((j, e) :: K)) (hj : j = (A.ℓ 0).1)
     (ih : ∀ (A' : Axis φ) (c : H) (L : List (Bool × PushoutI φ)), IsRed L → L.length ≤ A'.r →
@@ -484,8 +492,10 @@ private theorem exists_P_inv_mul_mem_step (hφ : ∀ b, Injective (φ b)) (A : A
     have := hL'.length_eq hφ hL (h := 1) (h' := 1) (by rw [← heq, hconj])
     omega
 
-/-- **The elements with a short conjugate of `P r` lie on the axis.** If `g⁻¹ * P r * g` is the
-product of a reduced word with at most `r` letters, then `g ∈ P m C` for some `m`. -/
+/-- *The elements with a short conjugate of $`P(r)` lie on the axis.* If
+$`g^{-1} \cdot P(r) \cdot g` is the product of a reduced word with at most {name}`r` letters, then
+$`g \in P m C` for some $`m`.
+-/
 private theorem exists_P_inv_mul_mem (hφ : ∀ b, Injective (φ b)) :
     ∀ (K : List (Bool × PushoutI φ)), IsRed K → ∀ (A : Axis φ) (c : H)
       (L : List (Bool × PushoutI φ)), IsRed L → L.length ≤ A.r →
@@ -516,7 +526,7 @@ private theorem exists_P_inv_mul_mem (hφ : ∀ b, Injective (φ b)) :
           group)
       exact ⟨-m, by simpa [reverse] using hm⟩
 
-/-- `P a⁻¹ * P b` is a reduced word with `|b - a|` letters. -/
+/-- $`P(a^{-1}) \cdot P(b)` is a reduced word with $`|b - a|` letters. -/
 private theorem exists_P_inv_mul_P (A : Axis φ) (a b : ℤ) :
     ∃ L, IsRed L ∧ L.length = (b - a).natAbs ∧ (A.P a)⁻¹ * A.P b = lprod L := by
   rcases le_total a b with h | h
@@ -529,7 +539,7 @@ private theorem exists_P_inv_mul_P (A : Axis φ) (a b : ℤ) :
     refine ⟨revInv (A.seg b k), isRed_revInv (A.isRed_seg b k), by simp, ?_⟩
     rw [lprod_revInv, A.P_add, mul_inv_rev, inv_mul_cancel_right]
 
-/-- The cosets `P m C` of the axis are distinct. -/
+/-- The cosets $`P(m) C` of the axis are distinct. -/
 private theorem eq_of_P_inv_mul_P_mem (hφ : ∀ b, Injective (φ b)) (A : Axis φ) {a b : ℤ}
     (h : (A.P a)⁻¹ * A.P b ∈ (base φ).range) : a = b := by
   obtain ⟨L, hL, hlen, heq⟩ := A.exists_P_inv_mul_P a b
@@ -538,7 +548,7 @@ private theorem eq_of_P_inv_mul_P_mem (hφ : ∀ b, Injective (φ b)) (A : Axis 
   rw [this, List.length_nil, eq_comm, Int.natAbs_eq_zero, sub_eq_zero] at hlen
   exact hlen.symm
 
-/-- An element maps a coset `P m C` of the axis into at most one coset `P k C`. -/
+/-- An element maps a coset $`P(m) C` of the axis into at most one coset $`P(k) C`. -/
 private theorem eq_of_mem_of_mem (hφ : ∀ b, Injective (φ b)) (A : Axis φ) {y : PushoutI φ}
     {m k k' : ℤ} (hk : (A.P k)⁻¹ * (y * A.P m) ∈ (base φ).range)
     (hk' : (A.P k')⁻¹ * (y * A.P m) ∈ (base φ).range) : k = k' :=
@@ -554,7 +564,7 @@ private theorem eq_add_one_or_eq_sub_one (hφ : ∀ b, Injective (φ b)) (A : Ax
   rw [this, List.length_singleton, eq_comm, Int.natAbs_eq_iff] at hlen
   omega
 
-/-- An element commuting with `P r` maps each coset `P m C` of the axis to a coset of the
+/-- An element commuting with $`P(r)` maps each coset $`P(m) C` of the axis to a coset of the
 axis. -/
 private theorem exists_P_inv_mul_mul_P_mem (hφ : ∀ b, Injective (φ b)) (A : Axis φ) {y : PushoutI φ}
     (hy : Commute y (A.P A.r)) (m : ℤ) :
@@ -569,8 +579,8 @@ private theorem exists_P_inv_mul_mul_P_mem (hφ : ∀ b, Injective (φ b)) (A : 
   nth_rw 2 [← hconj]
   group
 
-/-- **An element commuting with `P r` translates the axis**: there is `τ` with
-`y * P m ∈ P (m + τ) C` for all `m`. -/
+/-- *An element commuting with $`P(r)` translates the axis*: there is $`\tau` with
+$`y \cdot P(m) \in P(m + \tau, C)` for all $`m`. -/
 private theorem exists_translation (hφ : ∀ b, Injective (φ b)) (A : Axis φ) {y : PushoutI φ}
     (hy : Commute y (A.P A.r)) :
     ∃ τ : ℤ, ∀ m, (A.P (m + τ))⁻¹ * (y * A.P m) ∈ (base φ).range := by
@@ -602,9 +612,9 @@ private theorem exists_translation (hφ : ∀ b, Injective (φ b)) (A : Axis φ)
   rw [add_comm, ← htr m]
   exact hσ m
 
-/-- **The pointwise stabilizer of the axis is trivial** when the amalgamated subgroup is
+/-- *The pointwise stabilizer of the axis is trivial* when the amalgamated subgroup is
 malnormal in one factor: the axis passes through a vertex of that factor, where the stabilizer of
-the two adjacent edges is `C ∩ a⁻¹ C a = 1` for a letter `a ∉ C`. -/
+the two adjacent edges is $`C \cap a^{-1} C a = 1` for a letter $`a \notin C`. -/
 private theorem eq_one_of_forall_mem (hφ : ∀ b, Injective (φ b)) (A : Axis φ) {b : Bool}
     (hT : TauCeti.IsTISubgroup (φ b).range) {y : PushoutI φ}
     (hy : ∀ m, (A.P m)⁻¹ * (y * A.P m) ∈ (base φ).range) : y = 1 := by
@@ -631,7 +641,7 @@ private theorem eq_one_of_forall_mem (hφ : ∀ b, Injective (φ b)) (A : Axis �
     rw [← hc₀, ← of_apply_eq_base φ b, h1, map_one]
   simpa [mul_assoc] using congrArg (fun z => A.P m * z * (A.P m)⁻¹) h2
 
-/-- **The centralizer of the cyclically reduced element `P r` is cyclic**, when the amalgamated
+/-- *The centralizer of the cyclically reduced element $`P(r)` is cyclic*, when the amalgamated
 subgroup is malnormal in one factor: it acts on the axis by translations, faithfully. -/
 private theorem isCyclic_centralizer (hφ : ∀ b, Injective (φ b)) (A : Axis φ) {b : Bool}
     (hT : TauCeti.IsTISubgroup (φ b).range) : IsCyclic (Subgroup.centralizer {A.P A.r}) := by
@@ -656,8 +666,8 @@ private theorem lprod_take_add_one (Z : List (Bool × PushoutI φ)) (j : ℕ) (h
 
 namespace Axis
 
-/-- The axis of a cyclically reduced word `Z`: the letters of `Z` repeated periodically, with
-`P m = Z ^ q * (the first j letters of Z)` for `m = q * |Z| + j`. -/
+/-- The axis of a cyclically reduced word {lean}`Z`: the letters of {lean}`Z` repeated periodically,
+with $`P(m) = Z^q \cdot (\text{the first } j \text{ letters of } Z)` for $`m = q \cdot |Z| + j`. -/
 private def ofList (Z : List (Bool × PushoutI φ)) (hZ : IsRed Z) (hne : Z ≠ [])
     (hcyc : (Z.head hne).1 ≠ (Z.getLast hne).1) : Axis φ where
   ℓ m := Z.getD (m % Z.length).toNat (false, 1)
@@ -712,8 +722,8 @@ private theorem ofList_P_r (Z : List (Bool × PushoutI φ)) (hZ : IsRed Z) (hne 
 
 end Axis
 
-/-- One step of cyclic reduction: a reduced word of length `≥ 2` whose first and last letters lie
-in the same factor is conjugate to `c * w` for a shorter reduced word `w`. -/
+/-- One step of cyclic reduction: a reduced word of length $`\ge 2` whose first and last letters lie
+in the same factor is conjugate to $`c \cdot w` for a shorter reduced word $`w`. -/
 private theorem exists_conj_shorter {j : Bool} {e : PushoutI φ} {M : List (Bool × PushoutI φ)}
     {l : Bool × PushoutI φ} (hZ : IsRed ((j, e) :: (M ++ [l]))) (hl : l.1 = j) :
     ∃ (w : PushoutI φ) (c : H) (M' : List (Bool × PushoutI φ)), IsRed M' ∧
@@ -734,8 +744,8 @@ private theorem exists_conj_shorter {j : Bool} {e : PushoutI φ} {M : List (Bool
     · rw [inv_inv, hconj]
       simp
 
-/-- **Cyclic reduction.** Every element of the amalgam is conjugate into a factor or to the
-cyclically reduced element `P r` of an axis. -/
+/-- *Cyclic reduction.* Every element of the amalgam is conjugate into a factor or to the
+cyclically reduced element $`P(r)` of an axis. -/
 private theorem exists_conj_eq_P_r (n : ℕ) :
     ∀ (K : List (Bool × PushoutI φ)), K.length = n → IsRed K → ∀ c : H,
       (∃ (i : Bool) (y : PushoutI φ), y * (base φ c * lprod K) * y⁻¹ ∈ (of (φ := φ) i).range) ∨
@@ -766,7 +776,7 @@ private theorem exists_conj_eq_P_r (n : ℕ) :
   · exact Or.inl ⟨i, y * w, by rw [← hw] at hy; simpa [mul_assoc] using hy⟩
   · exact Or.inr ⟨y * w, A, by rw [← hy, ← hw]; group⟩
 
-/-- In an amalgamated product `A ∗_C B` in which `C` is malnormal in one of the factors, the
+/-- In an amalgamated product $`A *_C B` in which $`C` is malnormal in one of the factors, the
 centralizer of an element conjugate into neither factor is cyclic. -/
 theorem isCyclic_centralizer (hφ : ∀ b, Injective (φ b)) {b : Bool}
     (hT : TauCeti.IsTISubgroup (φ b).range) {x : PushoutI φ}

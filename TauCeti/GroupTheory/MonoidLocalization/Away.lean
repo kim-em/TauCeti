@@ -18,10 +18,11 @@ set_option doc.verso true
 
 In a commutative monoid with zero, the units of a localization away from a regular prime element
 $`p` are precisely the products $`u \cdot p^k` with $`u \in M^x` and $`k \in \mathbb{Z}`. More
-generally, when $`f` is regular and associated to a finite product `∏ i ∈ s, p i` of primes (not
-necessarily distinct), an element $`x` of a monoid localization
-`F : Submonoid.LocalizationMap.AwayMap f N` is a unit if and only if clearing a power $`f^n` yields
-`u * ∏ i ∈ s, p i ^ k i` for some unit $`u \in M^x` and exponents $`k : \iota \to \mathbb{N}`.
+generally, when $`f` is regular and associated to a finite product $`\prod_{i \in s} p(i)` of primes
+(not necessarily distinct), an element $`x` of a monoid localization $`F`, a
+{name}`Submonoid.LocalizationMap.AwayMap` of $`f` into $`N`, is a unit if and only if clearing a
+power $`f^n` yields $`u \cdot \prod_{i \in s} p(i)^{k(i)}` for some unit $`u \in M^x` and exponents
+$`k : \iota \to \mathbb{N}`.
 
 In particular, for a regular prime $`p`, an element not divisible by $`p` is already a unit if it
 becomes a unit after localizing away from $`p`.
@@ -66,7 +67,7 @@ variable {ι M N : Type*} [CommMonoidWithZero M] [CommMonoid N]
 
 /-- In a monoid localization away from a regular element {lean}`f` associated to a finite product
 {lean}`∏ i ∈ s, p i` of primes, an element {lean}`x` is a unit if and only if multiplying by some
-power $`f^n` produces `u * ∏ i ∈ s, p i ^ k i` for a unit $`u \in M^x` and exponents
+power $`f^n` produces $`u \cdot \prod_{i \in s} p(i)^{k(i)}` for a unit $`u \in M^x` and exponents
 $`k : \iota \to \mathbb{N}`. -/
 theorem isUnit_iff_exists_mul_pow_eq_finsetProd {f : M} (F : AwayMap f N)
     {s : Finset ι} {p : ι → M} (hp : ∀ i ∈ s, Prime (p i))

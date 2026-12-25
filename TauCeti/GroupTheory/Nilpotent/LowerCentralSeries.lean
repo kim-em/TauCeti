@@ -7,28 +7,34 @@ module
 
 public import Mathlib.GroupTheory.Nilpotent.LowerCentralSeries
 import TauCeti.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Commutators of terms of the lower central series
 
-Write `γ₁ = H, γ₂ = ⁅H, H⁆, …` for the lower central series of a subgroup `H`, so that
-`γ_{n+1}` is Mathlib's `H.lowerCentralSeries n`. This file proves that the series is a filtration
-for commutators, `⁅γ_i, γ_j⁆ ≤ γ_{i+j}`, by induction on `j` with the Three Subgroups Lemma. As a
-consequence the `k`-th derived subgroup of a group lies in `γ_{2^k}`, which bounds the derived
-length of a nilpotent group logarithmically in its nilpotency class. Mathlib's
-`Subgroup.derivedSeries_le_lowerCentralSeries_top` only gives `G⁽ᵏ⁾ ≤ γ_{k+1}`.
+Write $`\gamma_1 = H, \gamma_2 = [H, H], \ldots` for the lower central series of a subgroup $`H`, so
+that $`\gamma_{n+1}` is Mathlib's {name}`Subgroup.lowerCentralSeries` of $`H` at $`n`. This file
+proves that the series is a filtration for commutators, $`[\gamma_i, \gamma_j] \le \gamma_{i+j}`, by
+induction on $`j` with the Three Subgroups Lemma. As a consequence the $`k`-th derived subgroup of a
+group lies in $`\gamma_{2^k}`, which bounds the derived length of a nilpotent group logarithmically
+in its nilpotency class. Mathlib's {name}`Subgroup.derivedSeries_le_lowerCentralSeries_top` only
+gives $`G^{(k)} \le \gamma_{k+1}`.
 
 ## Main results
 
-* `Subgroup.commutator_lowerCentralSeries_le`: `⁅γ_{i+1}, γ_{j+1}⁆ ≤ γ_{i+j+2}`, written with
-  Mathlib's indexing as `⁅H.lowerCentralSeries i, H.lowerCentralSeries j⁆ ≤
-  H.lowerCentralSeries (i + j + 1)`.
-* `TauCeti.top_lowerCentralSeries_succ_le_commutator`: `γ_{k+2} ≤ γ₂`, the commutator subgroup.
-* `TauCeti.derivedSeries_le_lowerCentralSeries_top_two_pow_sub_one`: `G⁽ᵏ⁾ ≤ γ_{2^k}`.
+* {forward}`Subgroup.commutator_lowerCentralSeries_le`:
+  $`[\gamma_{i+1}, \gamma_{j+1}] \le \gamma_{i+j+2}`, written with Mathlib's indexing as
+  {lean}`∀ {G : Type} [Group G] (H : Subgroup G) (i j : ℕ), ⁅H.lowerCentralSeries i, H.lowerCentralSeries j⁆ ≤ H.lowerCentralSeries (i + j + 1)`.
+* {forward}`TauCeti.top_lowerCentralSeries_succ_le_commutator`: $`\gamma_{k+2} \le \gamma_2`, the
+  commutator subgroup.
+* {forward}`TauCeti.derivedSeries_le_lowerCentralSeries_top_two_pow_sub_one`:
+  $`G^{(k)} \le \gamma_{2^k}`.
 
 ## References
 
-* D. J. S. Robinson, *A Course in the Theory of Groups*, 2nd ed., Graduate Texts in
+* D. J. S. Robinson, _A Course in the Theory of Groups_, 2nd ed., Graduate Texts in
   Mathematics 80, Springer, 1996, §5.1.
 -/
 
@@ -40,8 +46,8 @@ variable {G : Type*} [Group G]
 
 namespace Subgroup
 
-/-- The case of a normal subgroup, where every term of the series is normal in `G`, so that the
-Three Subgroups Lemma applies modulo a term of the series. -/
+/-- The case of a normal subgroup, where every term of the series is normal in {lean}`G`, so that
+the Three Subgroups Lemma applies modulo a term of the series. -/
 private theorem commutator_lowerCentralSeries_le_of_normal (N : Subgroup G) [N.Normal]
     (i j : ℕ) :
     ⁅N.lowerCentralSeries i, N.lowerCentralSeries j⁆ ≤ N.lowerCentralSeries (i + j + 1) := by
@@ -57,8 +63,9 @@ private theorem commutator_lowerCentralSeries_le_of_normal (N : Subgroup G) [N.N
     · exact (commutator_mono (ih i) le_rfl).trans_eq
         (by rw [← lowerCentralSeries_succ, add_assoc i j 1])
 
-/-- The lower central series of a subgroup `H` is a filtration for commutators:
-`⁅γ_{i+1}, γ_{j+1}⁆ ≤ γ_{i+j+2}`, where `γ_{n+1} = H.lowerCentralSeries n`. -/
+/-- The lower central series of a subgroup {lean}`H` is a filtration for commutators:
+$`[\gamma_{i+1}, \gamma_{j+1}] \le \gamma_{i+j+2}`, where $`\gamma_{n+1}` is
+{lean}`H.lowerCentralSeries` applied to $`n`. -/
 theorem commutator_lowerCentralSeries_le (H : Subgroup G) (i j : ℕ) :
     ⁅H.lowerCentralSeries i, H.lowerCentralSeries j⁆ ≤ H.lowerCentralSeries (i + j + 1) := by
   -- Transport the case `⊤` in the group `H` along the inclusion `H → G`.
@@ -71,14 +78,14 @@ namespace TauCeti
 
 open Subgroup
 
-/-- From the second term `γ₂` on, the terms of the lower central series of `G` lie in the
-commutator subgroup `γ₂ = (⊤ : Subgroup G).lowerCentralSeries 1`. -/
+/-- From the second term $`\gamma_2` on, the terms of the lower central series of {lean}`G` lie in
+the commutator subgroup $`\gamma_2` = {lean}`(⊤ : Subgroup G).lowerCentralSeries 1`. -/
 theorem top_lowerCentralSeries_succ_le_commutator (k : ℕ) :
     (⊤ : Subgroup G).lowerCentralSeries (k + 1) ≤ commutator G :=
   (lowerCentralSeries_antitone ⊤ (Nat.le_add_left 1 k)).trans_eq top_lowerCentralSeries_one
 
-/-- The `k`-th derived subgroup lies in the `2^k`-th term `γ_{2^k}` of the lower central series,
-which is `(⊤ : Subgroup G).lowerCentralSeries (2 ^ k - 1)`. -/
+/-- The {lean}`k`-th derived subgroup lies in the $`2^k`-th term $`\gamma_{2^k}` of the lower
+central series, which is {lean}`(⊤ : Subgroup G).lowerCentralSeries (2 ^ k - 1)`. -/
 theorem derivedSeries_le_lowerCentralSeries_top_two_pow_sub_one (k : ℕ) :
     Subgroup.derivedSeries G k ≤ (⊤ : Subgroup G).lowerCentralSeries (2 ^ k - 1) := by
   induction k with

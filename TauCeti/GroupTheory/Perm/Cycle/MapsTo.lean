@@ -10,19 +10,22 @@ import Mathlib.GroupTheory.Perm.Basic
 import Mathlib.GroupTheory.Perm.Cycle.Factors
 import TauCeti.Dynamics.PeriodicPts.Finite
 import TauCeti.Logic.Equiv.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A cycle inside an invariant set of a self-map
 
-Let `f : α → α` be a self-map of a finite type and let `s` be a nonempty set with `f '' s ⊆ s`
-on which `f` has no fixed point. Then some cyclic permutation `c` has its support in `s` and
-agrees with `f` on its support: the forward orbit of a point of `s` enters a periodic orbit of
-`f` inside `s`, and this periodic orbit is a cycle of `f`.
+Let $`f : \alpha \to \alpha` be a self-map of a finite type and let $`s` be a nonempty set with
+$`f '' s \subseteq s` on which $`f` has no fixed point. Then some cyclic permutation $`c` has its
+support in $`s` and agrees with $`f` on its support: the forward orbit of a point of $`s` enters a
+periodic orbit of $`f` inside $`s`, and this periodic orbit is a cycle of $`f`.
 
 ## Main statements
 
-* `Set.MapsTo.exists_isCycle`: a nonempty `f`-invariant set without fixed points of `f` contains
-  the support of a cyclic permutation that agrees with `f` on its support.
+* {forward}`Set.MapsTo.exists_isCycle`: a nonempty $`f`-invariant set without fixed points of $`f`
+  contains the support of a cyclic permutation that agrees with $`f` on its support.
 -/
 
 public section
@@ -33,9 +36,9 @@ namespace Set.MapsTo
 
 variable {α : Type*} [Fintype α] [DecidableEq α] {f : α → α} {s : Set α}
 
-/-- If a self-map `f` of a finite type maps a nonempty set `s` into itself and has no fixed point
-in `s`, then there is a cyclic permutation `c` whose support lies in `s` and which agrees with `f`
-on its support. -/
+/-- If a self-map {lean}`f` of a finite type maps a nonempty set {lean}`s` into itself and has no
+fixed point in {lean}`s`, then there is a cyclic permutation $`c` whose support lies in {lean}`s`
+and which agrees with {lean}`f` on its support. -/
 theorem exists_isCycle (hs : MapsTo f s s) (hf : ∀ x ∈ s, f x ≠ x) (hne : s.Nonempty) :
     ∃ c : Perm α, c.IsCycle ∧ ∀ x ∈ c.supportFinset, x ∈ s ∧ c x = f x := by
   classical

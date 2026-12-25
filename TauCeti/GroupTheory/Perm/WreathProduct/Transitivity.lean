@@ -6,40 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.Perm.WreathProduct.Monomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity of the monomial homomorphism
 
-Let `V ≤ U ≤ G` be subgroups, `s` a left transversal of `U` in `G` and `t` a left transversal of
-`V` in `U`. The monomial homomorphism of `V`, taken for the composite transversal
-`Subgroup.compositeLeftTransversal`, is obtained in three steps from those of `U` and of `V` in
-`U`:
+Let $`V \le U \le G` be subgroups, $`s` a left transversal of $`U` in $`G` and $`t` a left
+transversal of $`V` in $`U`. The monomial homomorphism of $`V`, taken for the composite transversal
+{name}`Subgroup.compositeLeftTransversal`, is obtained in three steps from those of $`U` and of $`V`
+in $`U`:
 
-```text
+```
 G ──Φ_U──▶ U ≀ Sym(G ⧸ U) ──Φ_V^U──▶ (V ≀ Sym(U ⧸ V)) ≀ Sym(G ⧸ U)
   ──flatten──▶ V ≀ Sym((G ⧸ U) × (U ⧸ V)) ≅ V ≀ Sym(G ⧸ V).
 ```
 
-The second map applies the monomial homomorphism of `V` in `U` in every coordinate, the third
-is `TauCeti.WreathProduct.flatten`, and the last relabels `(G ⧸ U) × (U ⧸ V)` as `G ⧸ V` by
-Mathlib's `Subgroup.quotientEquivProdOfLE'` and identifies `V.subgroupOf U` with `V`. On
-coordinates this is the composite transversal word `TauCeti.lWord_compositeTransversal`, and on
-permutations it is the description of the translation action of `G` on `G ⧸ V` in the tower
-coordinates.
+The second map applies the monomial homomorphism of $`V` in $`U` in every coordinate, the third is
+{name}`TauCeti.WreathProduct.flatten`, and the last relabels $`(G / U) \times (U / V)` as $`G / V`
+by Mathlib's {name}`Subgroup.quotientEquivProdOfLE'` and identifies {name}`Subgroup.subgroupOf`
+applied to $`V` and $`U` (the subgroup $`V` viewed inside $`U`) with $`V`. On coordinates this is
+the composite transversal word {name}`TauCeti.lWord_compositeTransversal`, and on permutations it is
+the description of the translation action of $`G` on $`G / V` in the tower coordinates.
 
 This is the group-theoretic form of the transitivity of Evens' multiplicative transfer: the norm
-from `V` to `G` is computed through the monomial homomorphism of `V`, and this identity splits it
-as the norm from `U` to `G` of the norm from `V` to `U`.
+from $`V` to $`G` is computed through the monomial homomorphism of $`V`, and this identity splits it
+as the norm from $`U` to $`G` of the norm from $`V` to $`U`.
 
 ## Main results
 
-* `Subgroup.monomialHom_compositeLeftTransversal`: the monomial homomorphism of a subgroup tower
-  `V ≤ U ≤ G` for the composite transversal is the flattened composite of the monomial
-  homomorphisms of `U ≤ G` and `V ≤ U`.
+* {forward}`Subgroup.monomialHom_compositeLeftTransversal`: the monomial homomorphism of a subgroup
+  tower $`V \le U \le G` for the composite transversal is the flattened composite of the monomial
+  homomorphisms of $`U \le G` and $`V \le U`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §6.
 -/
 
@@ -51,11 +54,12 @@ open TauCeti
 
 variable {G : Type*} [Group G] {U V : Subgroup G} (hVU : V ≤ U)
 
-/-- **Transitivity of the monomial homomorphism.** For `V ≤ U ≤ G`, a left transversal `s` of
-`U` and a left transversal `t` of `V` in `U`, the monomial homomorphism of `V` for the composite
-transversal is the monomial homomorphism of `U`, followed coordinatewise by that of `V` in `U`,
-flattened to the index set `(G ⧸ U) × (U ⧸ V)`, and relabeled to `G ⧸ V` by the tower coordinates
-`Subgroup.quotientEquivProdOfLE'` with `V.subgroupOf U` identified with `V`. -/
+/-- *Transitivity of the monomial homomorphism.* For $`V \le U \le G`, a left transversal {lean}`s`
+of {lean}`U` and a left transversal {lean}`t` of {lean}`V` in {lean}`U`, the monomial homomorphism
+of {lean}`V` for the composite transversal is the monomial homomorphism of {lean}`U`, followed
+coordinatewise by that of {lean}`V` in {lean}`U`, flattened to the index set
+$`(G / U) \times (U / V)`, and relabeled to $`G / V` by the tower coordinates
+{name}`Subgroup.quotientEquivProdOfLE'` with {lean}`V.subgroupOf U` identified with {lean}`V`. -/
 theorem monomialHom_compositeLeftTransversal (s : U.LeftTransversal)
     (t : (V.subgroupOf U).LeftTransversal) (g : G) :
     V.monomialHom (compositeLeftTransversal hVU s t) g =

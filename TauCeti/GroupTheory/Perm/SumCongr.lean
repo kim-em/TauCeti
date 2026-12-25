@@ -16,55 +16,66 @@ import Mathlib.Tactic.Abel
 import TauCeti.Logic.Equiv.Fin.Rotate
 import TauCeti.GroupTheory.Perm.Splice
 import TauCeti.GroupTheory.Perm.WreathProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cycles of a permutation acting separately on the two halves of a sum
 
-`Equiv.Perm.sumCongr σ τ` permutes `α ⊕ β` by `σ` on the left summand and by `τ` on the right
-one. Every cycle stays inside one of the two halves, so all the cycle data simply concatenates.
+{forward_lean}`Equiv.Perm.sumCongr σ τ` permutes $`\alpha \oplus \beta` by $`\sigma` on the left
+summand and by $`\tau` on the right one. Every cycle stays inside one of the two halves, so all the
+cycle data simply concatenates.
 
 ## Main results
 
-* `Equiv.Perm.cycleType_sumCongr`, `Equiv.Perm.card_supportFinset_sumCongr`,
-  `Equiv.Perm.parts_partition_sumCongr`: the cycle type, the number of moved points and the parts
-  of the full, fixed-point-aware partition are additive.
-* `Equiv.Perm.orbitCount_sumCongr`: so is the number of orbits, fixed points included.
-* `Equiv.Perm.sameCycleQuotientSumCongrEquiv`: the cycle quotient decomposes as the sum of
+* {forward}`Equiv.Perm.cycleType_sumCongr`, {forward}`Equiv.Perm.card_supportFinset_sumCongr`,
+  {forward}`Equiv.Perm.parts_partition_sumCongr`: the cycle type, the number of moved points and the
+  parts of the full, fixed-point-aware partition are additive.
+* {forward}`Equiv.Perm.orbitCount_sumCongr`: so is the number of orbits, fixed points included.
+* {forward}`Equiv.Perm.sameCycleQuotientSumCongrEquiv`: the cycle quotient decomposes as the sum of
   the cycle quotients of the two summands.
-* `Equiv.Perm.orbitCount_sumCongr_one_mul_swap_mul_swap_mul_swap_mul_swap`: splicing four
+* {forward}`Equiv.Perm.orbitCount_sumCongr_one_mul_swap_mul_swap_mul_swap_mul_swap`: splicing four
   adjoined fixed points into the orbits of a permutation leaves its number of orbits.
-* `Equiv.Perm.isCycleOn_sumCongr_mul_swap_fiber`: one transposition splices a whole finite cycle
-  of the right summand into a cycle of the left one.
-* `Equiv.Perm.sumCongr_zpow`, `Equiv.Perm.sumCongr_pow`: powers are taken summandwise.
-* `Equiv.Perm.minimalPeriod_sumCongr_inl`, `Equiv.Perm.minimalPeriod_sumCongr_inr`: so are the
-  lengths of the cycles.
-* `Equiv.Perm.sameCycle_sumCongr_inl`, `Equiv.Perm.sameCycle_sumCongr_inr`: two points of one
-  summand share a cycle exactly when they share a cycle of the permutation of that summand.
-* `Equiv.Perm.IsCycleOn.sumCongr_inl`, `Equiv.Perm.IsCycleOn.sumCongr_inr`: so a cycle of one
-  summand on a set is a cycle of the sum permutation on the copy of that set.
-* `Equiv.Perm.isCycleOn_sumCongr_fiber`: adjoining a whole cycle as one new fibre keeps a
+* {forward}`Equiv.Perm.isCycleOn_sumCongr_mul_swap_fiber`: one transposition splices a whole finite
+  cycle of the right summand into a cycle of the left one.
+* {forward}`Equiv.Perm.sumCongr_zpow`, {forward}`Equiv.Perm.sumCongr_pow`: powers are taken
+  summandwise.
+* {forward}`Equiv.Perm.minimalPeriod_sumCongr_inl`,
+  {forward}`Equiv.Perm.minimalPeriod_sumCongr_inr`: so are the lengths of the cycles.
+* {forward}`Equiv.Perm.sameCycle_sumCongr_inl`, {forward}`Equiv.Perm.sameCycle_sumCongr_inr`: two
+  points of one summand share a cycle exactly when they share a cycle of the permutation of that
+  summand.
+* {forward}`Equiv.Perm.IsCycleOn.sumCongr_inl`, {forward}`Equiv.Perm.IsCycleOn.sumCongr_inr`: so a
+  cycle of one summand on a set is a cycle of the sum permutation on the copy of that set.
+* {forward}`Equiv.Perm.isCycleOn_sumCongr_fiber`: adjoining a whole cycle as one new fibre keeps a
   permutation a cycle on every fibre.
-* `Equiv.Perm.isCycleOn_sumCongr_one_mul_swap_mul_swap_fiber`: splicing two adjoined fixed points
-  after a point `a` keeps a permutation a cycle on every fibre, when both new points join the
-  fibre of `a`; `Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inl_self` and its companions
-  evaluate the spliced permutation and its inverse.
-* `Equiv.Perm.existsUnique_sameCycle_sumCongr`: representatives of the cycles of the two summands
-  together represent the cycles of the sum.
-* `Equiv.Perm.exists_sumCongr_mul_prodCongrLeft_of_commute_sumSwap`: a permutation of `α ⊕ α`
-  commuting with `Sum.swap` factors into `Equiv.Perm.sumCongr π π` and a fibrewise permutation
-  along `Equiv.boolProdEquivSum α`.
-* `Equiv.Perm.sign_sumComm`: the sign of `Equiv.sumComm α α` is `(-1) ^ Fintype.card α`.
-* `Equiv.Perm.finSumPerm`: the same construction read on `Fin (m + n)` through
-  `finSumFinEquiv`, with `Equiv.Perm.finSumPermHom` packaging it as a monoid homomorphism from
-  `Equiv.Perm (Fin m) × Equiv.Perm (Fin n)`, and with the two cycle-counting results transported.
-* `Equiv.Perm.finSumPermHom_injective`: a block permutation determines its two blocks, so
-  `Equiv.Perm.finSumPermEquivRange` identifies `Equiv.Perm (Fin m) × Equiv.Perm (Fin n)` with the
-  block subgroup, of order `m! n!` (`Equiv.Perm.card_range_finSumPermHom`), whose elements are
-  characterized by preserving `{x | (x : ℕ) < m}` (`Equiv.Perm.mem_range_finSumPermHom_iff`).
-* `Equiv.Perm.sign_finSumPerm`: its sign is the product of the signs of the two blocks.
-* `Equiv.Perm.finRotate_add_eq_swap_mul_finSumPerm`: the cyclic rotation of `Fin (m + n)` is the
-  blockwise rotation followed by one transposition between the blocks.
-* `Fin.append_comp_finSumPerm`: it permutes the two halves of an appended tuple separately.
+* {forward}`Equiv.Perm.isCycleOn_sumCongr_one_mul_swap_mul_swap_fiber`: splicing two adjoined fixed
+  points after a point $`a` keeps a permutation a cycle on every fibre, when both new points join
+  the fibre of $`a`; {forward}`Equiv.Perm.sumCongr_one_mul_swap_mul_swap_apply_inl_self` and its
+  companions evaluate the spliced permutation and its inverse.
+* {forward}`Equiv.Perm.existsUnique_sameCycle_sumCongr`: representatives of the cycles of the two
+  summands together represent the cycles of the sum.
+* {forward}`Equiv.Perm.exists_sumCongr_mul_prodCongrLeft_of_commute_sumSwap`: a permutation of
+  $`\alpha \oplus \alpha` commuting with {name}`Sum.swap` factors into
+  {forward_lean}`Equiv.Perm.sumCongr π π` and a fibrewise permutation along
+  {forward_lean}`Equiv.boolProdEquivSum α`.
+* {forward}`Equiv.Perm.sign_sumComm`: the sign of {forward_lean}`Equiv.sumComm α α` is
+  $`(-1)^{\operatorname{card}(\alpha)}`.
+* {forward}`Equiv.Perm.finSumPerm`: the same construction read on {forward_lean}`Fin (m + n)`
+  through {name}`finSumFinEquiv`, with {forward}`Equiv.Perm.finSumPermHom` packaging it as a monoid
+  homomorphism from {forward_lean}`Equiv.Perm (Fin m) × Equiv.Perm (Fin n)`, and with the two
+  cycle-counting results transported.
+* {forward}`Equiv.Perm.finSumPermHom_injective`: a block permutation determines its two blocks, so
+  {forward}`Equiv.Perm.finSumPermEquivRange` identifies
+  {forward_lean}`Equiv.Perm (Fin m) × Equiv.Perm (Fin n)` with the block subgroup, of order
+  $`m!\,n!` ({forward}`Equiv.Perm.card_range_finSumPermHom`), whose elements are characterized by
+  preserving {forward_lean}`{x | (x : ℕ) < m}` ({forward}`Equiv.Perm.mem_range_finSumPermHom_iff`).
+* {forward}`Equiv.Perm.sign_finSumPerm`: its sign is the product of the signs of the two blocks.
+* {forward}`Equiv.Perm.finRotate_add_eq_swap_mul_finSumPerm`: the cyclic rotation of
+  {forward_lean}`Fin (m + n)` is the blockwise rotation followed by one transposition between the
+  blocks.
+* {forward}`Fin.append_comp_finSumPerm`: it permutes the two halves of an appended tuple separately.
 -/
 
 public section
@@ -78,7 +89,7 @@ variable {α β : Type*}
 /-! ### Splitting a sum permutation into its two halves -/
 
 /-- A permutation of the left summand, extended by the identity, is the extension of its domain
-along `Equiv.sumIsLeft`. -/
+along {name}`Equiv.sumIsLeft`. -/
 theorem sumCongr_one_eq_extendDomain (σ : Perm α) :
     Perm.sumCongr σ (1 : Perm β) =
       σ.extendDomain (Equiv.sumIsLeft (α := α) (β := β)).symm := by
@@ -92,7 +103,7 @@ theorem sumCongr_one_eq_extendDomain (σ : Perm α) :
     rfl
 
 /-- A permutation of the right summand, extended by the identity, is the extension of its domain
-along `Equiv.sumIsRight`. -/
+along {name}`Equiv.sumIsRight`. -/
 theorem one_sumCongr_eq_extendDomain (τ : Perm β) :
     Perm.sumCongr (1 : Perm α) τ =
       τ.extendDomain (Equiv.sumIsRight (α := α) (β := β)).symm := by
@@ -126,32 +137,32 @@ theorem sumCongr_pow (σ : Perm α) (τ : Perm β) (k : ℕ) :
     Perm.sumCongr σ τ ^ k = Perm.sumCongr (σ ^ k) (τ ^ k) := by
   simpa using (map_pow (Perm.sumCongrHom α β) (σ, τ) k).symm
 
-/-- A point of the left summand has the same period under `Equiv.Perm.sumCongr σ τ` as under
-`σ`. -/
+/-- A point of the left summand has the same period under {lean}`Equiv.Perm.sumCongr σ τ` as under
+{lean}`σ`. -/
 @[simp]
 theorem minimalPeriod_sumCongr_inl (σ : Perm α) (τ : Perm β) (a : α) :
     Function.minimalPeriod (Perm.sumCongr σ τ) (.inl a) = Function.minimalPeriod σ a :=
   Function.minimalPeriod_eq_minimalPeriod_iff.mpr fun n ↦ by
     simp [Function.IsPeriodicPt, Function.IsFixedPt, ← coe_pow]
 
-/-- A point of the right summand has the same period under `Equiv.Perm.sumCongr σ τ` as under
-`τ`. -/
+/-- A point of the right summand has the same period under {lean}`Equiv.Perm.sumCongr σ τ` as under
+{lean}`τ`. -/
 @[simp]
 theorem minimalPeriod_sumCongr_inr (σ : Perm α) (τ : Perm β) (b : β) :
     Function.minimalPeriod (Perm.sumCongr σ τ) (.inr b) = Function.minimalPeriod τ b :=
   Function.minimalPeriod_eq_minimalPeriod_iff.mpr fun n ↦ by
     simp [Function.IsPeriodicPt, Function.IsFixedPt, ← coe_pow]
 
-/-- Two points of the left summand lie in one cycle of `Equiv.Perm.sumCongr σ τ` exactly when they
-lie in one cycle of `σ`. -/
+/-- Two points of the left summand lie in one cycle of {lean}`Equiv.Perm.sumCongr σ τ` exactly when
+they lie in one cycle of {lean}`σ`. -/
 @[simp]
 theorem sameCycle_sumCongr_inl {σ : Perm α} {τ : Perm β} {a b : α} :
     (Perm.sumCongr σ τ).SameCycle (.inl a) (.inl b) ↔ σ.SameCycle a b :=
   exists_congr fun k => by
     rw [Perm.sumCongr_zpow, Perm.sumCongr_apply, Sum.map_inl, Sum.inl.injEq]
 
-/-- Two points of the right summand lie in one cycle of `Equiv.Perm.sumCongr σ τ` exactly when
-they lie in one cycle of `τ`. -/
+/-- Two points of the right summand lie in one cycle of {lean}`Equiv.Perm.sumCongr σ τ` exactly when
+they lie in one cycle of {lean}`τ`. -/
 @[simp]
 theorem sameCycle_sumCongr_inr {σ : Perm α} {τ : Perm β} {a b : β} :
     (Perm.sumCongr σ τ).SameCycle (.inr a) (.inr b) ↔ τ.SameCycle a b :=
@@ -166,8 +177,8 @@ theorem sameCycle_sumCongr_inr {σ : Perm α} {τ : Perm β} {a b : β} :
   simp only [Perm.sumCongr_zpow, Perm.sumCongr_apply, Sum.map_inl,
     Sum.inl_ne_inr] at hk
 
-/-- A cycle of `σ` on `s` is a cycle of `Equiv.Perm.sumCongr σ τ` on the copy of `s` in the left
-summand. -/
+/-- A cycle of {lean}`σ` on {lean}`s` is a cycle of {lean}`Equiv.Perm.sumCongr σ τ` on the copy of
+{lean}`s` in the left summand. -/
 theorem IsCycleOn.sumCongr_inl {σ : Perm α} {s : Set α} (h : σ.IsCycleOn s) (τ : Perm β) :
     (Perm.sumCongr σ τ).IsCycleOn (Sum.inl '' s) := by
   refine ⟨(Perm.sumCongr σ τ).bijOn fun x => ?_, ?_⟩
@@ -175,8 +186,8 @@ theorem IsCycleOn.sumCongr_inl {σ : Perm α} {s : Set α} (h : σ.IsCycleOn s) 
   · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
     exact sameCycle_sumCongr_inl.mpr (h.2 ha hb)
 
-/-- A cycle of `τ` on `s` is a cycle of `Equiv.Perm.sumCongr σ τ` on the copy of `s` in the right
-summand. -/
+/-- A cycle of {lean}`τ` on {lean}`s` is a cycle of {lean}`Equiv.Perm.sumCongr σ τ` on the copy of
+{lean}`s` in the right summand. -/
 theorem IsCycleOn.sumCongr_inr {τ : Perm β} {s : Set β} (h : τ.IsCycleOn s) (σ : Perm α) :
     (Perm.sumCongr σ τ).IsCycleOn (Sum.inr '' s) := by
   refine ⟨(Perm.sumCongr σ τ).bijOn fun x => ?_, ?_⟩
@@ -184,9 +195,10 @@ theorem IsCycleOn.sumCongr_inr {τ : Perm β} {s : Set β} (h : τ.IsCycleOn s) 
   · rintro _ ⟨a, ha, rfl⟩ _ ⟨b, hb, rfl⟩
     exact sameCycle_sumCongr_inr.mpr (h.2 ha hb)
 
-/-- Adjoining a whole cycle as one new fibre: if `σ` is a cycle on every fibre of `f` and `τ` is
-one cycle on all of `β`, then `Equiv.Perm.sumCongr σ τ` is a cycle on every fibre of the map
-sending `α` to the first `n` labels by `f` and `β` to the last label. -/
+/-- Adjoining a whole cycle as one new fibre: if {lean}`σ` is a cycle on every fibre of {lean}`f`
+and {lean}`τ` is one cycle on all of {lean}`β`, then {lean}`Equiv.Perm.sumCongr σ τ` is a cycle on
+every fibre of the map sending {lean}`α` to the first {lean}`n` labels by {lean}`f` and {lean}`β` to
+the last label. -/
 theorem isCycleOn_sumCongr_fiber {n : ℕ} {σ : Perm α} {τ : Perm β} {f : α → Fin n}
     (hσ : ∀ i, σ.IsCycleOn {a | f a = i}) (hτ : τ.IsCycleOn _root_.Set.univ) (i : Fin (n + 1)) :
     (Perm.sumCongr σ τ).IsCycleOn
@@ -199,9 +211,10 @@ theorem isCycleOn_sumCongr_fiber {n : ℕ} {σ : Perm α} {τ : Perm β} {f : α
     convert (hσ i).sumCongr_inl _ using 2
     ext (a | b) <;> simp [(Fin.castSucc_ne_last _).symm]
 
-/-- Splice the two adjoined fixed points `Sum.inr 0` and `Sum.inr 1`, in this order, after `a`
-into the cycle of `σ` through `a`. If `σ` is one cycle on every fibre of `f`, the result is one
-cycle on every fibre of the extension of `f` sending both new points to `f a`. -/
+/-- Splice the two adjoined fixed points {lean}`Sum.inr 0` and {lean}`Sum.inr 1`, in this order,
+after {lean}`a` into the cycle of {lean}`σ` through {lean}`a`. If {lean}`σ` is one cycle on every
+fibre of {lean}`f`, the result is one cycle on every fibre of the extension of {lean}`f` sending
+both new points to {lean}`f a`. -/
 theorem isCycleOn_sumCongr_one_mul_swap_mul_swap_fiber {ι : Type*} [DecidableEq α]
     {σ : Perm α} {f : α → ι} (hσ : ∀ i, σ.IsCycleOn {x | f x = i}) (a : α) (i : ι) :
     (Perm.sumCongr σ (1 : Perm (Fin 2)) * Equiv.swap (Sum.inl a) (Sum.inr 1) *
@@ -226,10 +239,11 @@ theorem isCycleOn_sumCongr_one_mul_swap_mul_swap_fiber {ι : Type*} [DecidableEq
     have hxa : x ≠ a := fun h => hi (h ▸ hx)
     simp [swap_apply_of_ne_of_ne, hxa]
 
-/-- **Splicing a whole finite cycle after a point.** If `σ` is one cycle on every fibre of `f` and
-the finite type `β` is one cycle of `τ`, then `Equiv.Perm.sumCongr σ τ * swap (.inl a) (.inr b)`,
-which follows `a` by `τ b` and the predecessor of `τ b` by `σ a`, is one cycle on every fibre of
-the extension of `f` sending all of `β` to `f a`. -/
+/-- *Splicing a whole finite cycle after a point.* If {lean}`σ` is one cycle on every fibre of
+{lean}`f` and the finite type {lean}`β` is one cycle of {lean}`τ`, then
+{lean}`Equiv.Perm.sumCongr σ τ * swap (.inl a) (.inr b)`, which follows {lean}`a` by {lean}`τ b` and
+the predecessor of {lean}`τ b` by {lean}`σ a`, is one cycle on every fibre of the extension of
+{lean}`f` sending all of {lean}`β` to {lean}`f a`. -/
 theorem isCycleOn_sumCongr_mul_swap_fiber {ι : Type*} [DecidableEq α] [DecidableEq β] [Finite β]
     {σ : Perm α} {τ : Perm β} {f : α → ι} (hσ : ∀ i, σ.IsCycleOn {x | f x = i})
     (hτ : ∀ b b', τ.SameCycle b b') (a : α) (b : β) (i : ι) :
@@ -281,14 +295,17 @@ theorem isCycleOn_sumCongr_mul_swap_fiber {ι : Type*} [DecidableEq α] [Decidab
 
 /-! ### Splicing two adjoined fixed points after a point
 
-`Equiv.Perm.sumCongr σ 1 * swap (.inl a) (.inr 1) * swap (.inl a) (.inr 0)` inserts the two
-adjoined points `Sum.inr 0` and then `Sum.inr 1` after `a` into the cycle of `σ` through `a`. -/
+For a permutation $`\sigma` of $`\alpha` and a point $`a`, the map
+{lean}`fun [DecidableEq α] (σ : Perm α) (a : α) =>
+  Equiv.Perm.sumCongr σ (1 : Perm (Fin 2)) * swap (.inl a) (.inr 1) * swap (.inl a) (.inr 0)`
+sends $`(\sigma, a)` to a permutation that inserts the two adjoined points {lean}`Sum.inr 0` and
+then {lean}`Sum.inr 1` after $`a` into the cycle of $`\sigma` through $`a`. -/
 
 section SpliceTwo
 
 variable [DecidableEq α] (σ : Perm α) (a : α)
 
-/-- After splicing, `a` is followed by the first new point. -/
+/-- After splicing, {lean}`a` is followed by the first new point. -/
 theorem sumCongr_one_mul_swap_mul_swap_apply_inl_self :
     (Perm.sumCongr σ (1 : Perm (Fin 2)) * swap (Sum.inl a) (Sum.inr 1) *
       swap (Sum.inl a) (Sum.inr 0) : Perm (α ⊕ Fin 2)) (Sum.inl a) = Sum.inr 0 := by
@@ -300,19 +317,19 @@ theorem sumCongr_one_mul_swap_mul_swap_apply_inr_zero :
       swap (Sum.inl a) (Sum.inr 0) : Perm (α ⊕ Fin 2)) (Sum.inr 0) = Sum.inr 1 := by
   simp
 
-/-- After splicing, the second new point is followed by the old successor of `a`. -/
+/-- After splicing, the second new point is followed by the old successor of {lean}`a`. -/
 theorem sumCongr_one_mul_swap_mul_swap_apply_inr_one :
     (Perm.sumCongr σ (1 : Perm (Fin 2)) * swap (Sum.inl a) (Sum.inr 1) *
       swap (Sum.inl a) (Sum.inr 0) : Perm (α ⊕ Fin 2)) (Sum.inr 1) = Sum.inl (σ a) := by
   simp [swap_apply_def]
 
-/-- Splicing after `a` moves an old point other than `a` as before. -/
+/-- Splicing after {lean}`a` moves an old point other than {lean}`a` as before. -/
 theorem sumCongr_one_mul_swap_mul_swap_apply_inl_of_ne {q : α} (hq : q ≠ a) :
     (Perm.sumCongr σ (1 : Perm (Fin 2)) * swap (Sum.inl a) (Sum.inr 1) *
       swap (Sum.inl a) (Sum.inr 0) : Perm (α ⊕ Fin 2)) (Sum.inl q) = Sum.inl (σ q) := by
   simp [swap_apply_def, hq]
 
-/-- After splicing, the predecessor of the first new point is `a`. -/
+/-- After splicing, the predecessor of the first new point is {lean}`a`. -/
 theorem sumCongr_one_mul_swap_mul_swap_symm_apply_inr_zero :
     (Perm.sumCongr σ (1 : Perm (Fin 2)) * swap (Sum.inl a) (Sum.inr 1) *
       swap (Sum.inl a) (Sum.inr 0)).symm (Sum.inr 0) = Sum.inl a := by
@@ -324,22 +341,23 @@ theorem sumCongr_one_mul_swap_mul_swap_symm_apply_inr_one :
       swap (Sum.inl a) (Sum.inr 0)).symm (Sum.inr 1) = Sum.inr 0 := by
   rw [symm_apply_eq, sumCongr_one_mul_swap_mul_swap_apply_inr_zero]
 
-/-- After splicing, the predecessor of the old successor of `a` is the second new point. -/
+/-- After splicing, the predecessor of the old successor of {lean}`a` is the second new point. -/
 theorem sumCongr_one_mul_swap_mul_swap_symm_apply_inl_apply_self :
     (Perm.sumCongr σ (1 : Perm (Fin 2)) * swap (Sum.inl a) (Sum.inr 1) *
       swap (Sum.inl a) (Sum.inr 0)).symm (Sum.inl (σ a)) = Sum.inr 1 := by
   rw [symm_apply_eq, sumCongr_one_mul_swap_mul_swap_apply_inr_one]
 
-/-- After splicing, an old point other than the old successor of `a` has its old predecessor. -/
+/-- After splicing, an old point other than the old successor of {lean}`a` has its old predecessor.
+-/
 theorem sumCongr_one_mul_swap_mul_swap_symm_apply_inl_of_ne {q : α} (hq : q ≠ σ a) :
     (Perm.sumCongr σ (1 : Perm (Fin 2)) * swap (Sum.inl a) (Sum.inr 1) *
       swap (Sum.inl a) (Sum.inr 0)).symm (Sum.inl q) = Sum.inl (σ.symm q) := by
   have hq' : σ.symm q ≠ a := fun h => hq (by rw [← h, apply_symm_apply])
   rw [symm_apply_eq, sumCongr_one_mul_swap_mul_swap_apply_inl_of_ne σ a hq', apply_symm_apply]
 
-/-- Labels read at the predecessor of an old point after splicing: a labelling `f` of the new
-points that agrees with `g` away from `a` and gives the second new point the label of `a` reads
-the label of the old predecessor. -/
+/-- Labels read at the predecessor of an old point after splicing: a labelling {lean}`f` of the new
+points that agrees with {lean}`g` away from {lean}`a` and gives the second new point the label of
+{lean}`a` reads the label of the old predecessor. -/
 theorem apply_sumCongr_one_mul_swap_mul_swap_symm_apply_inl {X : Type*} {f : α ⊕ Fin 2 → X}
     {g : α → X} (h₁ : f (Sum.inr 1) = g a) (hne : ∀ r, r ≠ a → f (.inl r) = g r) (q : α) :
     f ((Perm.sumCongr σ (1 : Perm (Fin 2)) * swap (Sum.inl a) (Sum.inr 1) *
@@ -352,8 +370,8 @@ theorem apply_sumCongr_one_mul_swap_mul_swap_symm_apply_inl {X : Type*} {f : α 
 
 end SpliceTwo
 
-/-- Choices of one point on every cycle of `σ` and of `τ` together choose one point on every
-cycle of `Equiv.Perm.sumCongr σ τ`. -/
+/-- Choices of one point on every cycle of {lean}`σ` and of {lean}`τ` together choose one point on
+every cycle of {lean}`Equiv.Perm.sumCongr σ τ`. -/
 theorem existsUnique_sameCycle_sumCongr {J K : Type*} {σ : Perm α} {τ : Perm β} {r : J → α}
     {t : K → β} (hr : ∀ x, ∃! j, σ.SameCycle (r j) x) (ht : ∀ y, ∃! k, τ.SameCycle (t k) y) :
     ∀ z, ∃! l, (Perm.sumCongr σ τ).SameCycle (Sum.map r t l) z := by
@@ -414,7 +432,8 @@ section Finite
 
 variable [Fintype α] [DecidableEq α] [Fintype β] [DecidableEq β]
 
-/-- The cycles of `Equiv.Perm.sumCongr σ τ` are those of `σ` together with those of `τ`. -/
+/-- The cycles of {lean}`Equiv.Perm.sumCongr σ τ` are those of {lean}`σ` together with those of
+{lean}`τ`. -/
 @[simp]
 theorem cycleType_sumCongr (σ : Perm α) (τ : Perm β) :
     (Perm.sumCongr σ τ).cycleType = σ.cycleType + τ.cycleType := by
@@ -424,15 +443,15 @@ theorem cycleType_sumCongr (σ : Perm α) (τ : Perm β) :
     Perm.sumCongr_one_eq_extendDomain, Perm.one_sumCongr_eq_extendDomain,
     cycleType_extendDomain, cycleType_extendDomain]
 
-/-- The points moved by `Equiv.Perm.sumCongr σ τ` are those moved by `σ` together with those
-moved by `τ`. -/
+/-- The points moved by {lean}`Equiv.Perm.sumCongr σ τ` are those moved by {lean}`σ` together with
+those moved by {lean}`τ`. -/
 @[simp]
 theorem card_supportFinset_sumCongr (σ : Perm α) (τ : Perm β) :
     (Perm.sumCongr σ τ).supportFinset.card = σ.supportFinset.card + τ.supportFinset.card := by
   rw [← sum_cycleType, ← sum_cycleType, ← sum_cycleType, cycleType_sumCongr, Multiset.sum_add]
 
-/-- The full, fixed-point-aware cycle partition of a sum permutation is the concatenation of the
-two partitions it is assembled from. Unlike `Equiv.Perm.cycleType_sumCongr` this keeps track of
+/-- The full, fixed-point-aware cycle partition of a sum permutation is the concatenation of the two
+partitions it is assembled from. Unlike {name}`Equiv.Perm.cycleType_sumCongr` this keeps track of
 the fixed points, and it is the form the Euler characteristic of a disjoint sum of permutation
 triples is computed from. -/
 @[simp]
@@ -448,8 +467,8 @@ theorem parts_partition_sumCongr (σ : Perm α) (τ : Perm β) :
 
 end Finite
 
-/-- The orbits of `Equiv.Perm.sumCongr σ τ`, fixed points included, are those of `σ` together
-with those of `τ`. -/
+/-- The orbits of {lean}`Equiv.Perm.sumCongr σ τ`, fixed points included, are those of {lean}`σ`
+together with those of {lean}`τ`. -/
 @[simp]
 theorem orbitCount_sumCongr [Finite α] [Finite β] (σ : Perm α) (τ : Perm β) :
     orbitCount (Perm.sumCongr σ τ) = orbitCount σ + orbitCount τ := by
@@ -483,9 +502,10 @@ theorem orbitCount_sumCongr_mul_swap_mul_swap_add_two
   rw [Perm.orbitCount_sumCongr] at h₁
   omega
 
-/-- **Splicing four adjoined fixed points.** Adjoin four fixed points to `σ` and splice each of
-them into an orbit, `i₀` after `x₀`, then `i₁` after `x₁`, `i₂` after `x₂` and `i₃` after `x₃`:
-each splice removes one orbit, so as many orbits as `σ` has are left. -/
+/-- *Splicing four adjoined fixed points.* Adjoin four fixed points to {lean}`σ` and splice each of
+them into an orbit, {lean}`i₀` after {lean}`x₀`, then {lean}`i₁` after {lean}`x₁`, {lean}`i₂` after
+{lean}`x₂` and {lean}`i₃` after {lean}`x₃`: each splice removes one orbit, so as many orbits as
+{lean}`σ` has are left. -/
 theorem orbitCount_sumCongr_one_mul_swap_mul_swap_mul_swap_mul_swap
     [DecidableEq α] [Finite α] (σ : Perm α) (x₀ x₁ x₂ x₃ : α) {i₀ i₁ i₂ i₃ : Fin 4}
     (h₀₁ : i₀ ≠ i₁) (h₀₂ : i₀ ≠ i₂) (h₀₃ : i₀ ≠ i₃) (h₁₂ : i₁ ≠ i₂) (h₁₃ : i₁ ≠ i₃)
@@ -511,17 +531,19 @@ theorem orbitCount_sumCongr_one_mul_swap_mul_swap_mul_swap_mul_swap
     rw [Perm.orbitCount_sumCongr, orbitCount_one, Nat.card_eq_fintype_card, Fintype.card_fin]
   omega
 
-/-! ### The sum of a permutation of `Fin m` and a permutation of `Fin n` -/
+/-! ### The sum of a permutation of {forward_lean}`Fin m` and a permutation of {forward_lean}`Fin n`
+-/
 
 variable {m n : ℕ}
 
-/-- The permutation of `Fin (m + n)` that acts as `σ` on the first `m` labels and as `τ` on the
-last `n`, the two blocks being separated by `finSumFinEquiv`. -/
+/-- The permutation of {lean}`Fin (m + n)` that acts as {lean}`σ` on the first {lean}`m` labels and
+as {lean}`τ` on the last {lean}`n`, the two blocks being separated by {name}`finSumFinEquiv`. -/
 def finSumPerm (σ : Perm (Fin m)) (τ : Perm (Fin n)) : Perm (Fin (m + n)) :=
   finSumFinEquiv.permCongr (Perm.sumCongr σ τ)
 
-/-- Permuting the first `m` labels and the last `n` labels separately, as a monoid homomorphism.
-Its range is the subgroup of `Equiv.Perm (Fin (m + n))` preserving the two blocks. -/
+/-- Permuting the first {lean}`m` labels and the last {lean}`n` labels separately, as a monoid
+homomorphism. Its range is the subgroup of {lean}`Equiv.Perm (Fin (m + n))` preserving the two
+blocks. -/
 def finSumPermHom (m n : ℕ) :
     Perm (Fin m) × Perm (Fin n) →* Perm (Fin (m + n)) :=
   finSumFinEquiv.permCongrHom.toMonoidHom.comp (Perm.sumCongrHom (Fin m) (Fin n))
@@ -552,9 +574,9 @@ theorem finSumPerm_apply_natAdd (σ : Perm (Fin m)) (τ : Perm (Fin n))
 theorem finSumPermHom_injective (m n : ℕ) : Function.Injective (finSumPermHom m n) :=
   finSumFinEquiv.permCongrHom.injective.comp sumCongrHom_injective
 
-/-- `Sₘ × Sₙ` is isomorphic to the block subgroup, the range of the block embedding
-`Equiv.Perm.finSumPermHom m n`: the subgroup of permutations of `Fin (m + n)` preserving the first
-`m` points. -/
+/-- $`S_m \times S_n` is isomorphic to the block subgroup, the range of the block embedding
+{lean}`Equiv.Perm.finSumPermHom m n`: the subgroup of permutations of {lean}`Fin (m + n)` preserving
+the first {lean}`m` points. -/
 noncomputable def finSumPermEquivRange (m n : ℕ) :
     Perm (Fin m) × Perm (Fin n) ≃* (finSumPermHom m n).range :=
   MonoidHom.ofInjective (finSumPermHom_injective m n)
@@ -565,7 +587,8 @@ theorem coe_finSumPermEquivRange (p : Perm (Fin m) × Perm (Fin n)) :
     (finSumPermEquivRange m n p : Perm (Fin (m + n))) = finSumPerm p.1 p.2 :=
   (MonoidHom.ofInjective_apply _).trans (finSumPermHom_apply p)
 
-/-- The block sum `σ ⊕ τ`, as an element of the block subgroup, corresponds to the pair `(σ, τ)`. -/
+/-- The block sum $`\sigma \oplus \tau`, as an element of the block subgroup, corresponds to the
+pair $`(\sigma, \tau)`. -/
 @[simp]
 theorem finSumPermEquivRange_symm_mk (σ : Perm (Fin m)) (τ : Perm (Fin n))
     (h : finSumPerm σ τ ∈ (finSumPermHom m n).range) :
@@ -578,14 +601,15 @@ theorem finSumPerm_finSumPermEquivRange_symm (s : (finSumPermHom m n).range) :
     finSumPerm ((finSumPermEquivRange m n).symm s).1 ((finSumPermEquivRange m n).symm s).2 = s := by
   rw [← coe_finSumPermEquivRange, MulEquiv.apply_symm_apply]
 
-/-- The block subgroup `Sₘ × Sₙ` of `S_(m+n)` has order `m! n!`. -/
+/-- The block subgroup $`S_m \times S_n` of $`S_{m+n}` has order $`m!\,n!`. -/
 theorem card_range_finSumPermHom (m n : ℕ) :
     Nat.card (finSumPermHom m n).range = m.factorial * n.factorial := by
   rw [← Nat.card_congr (finSumPermEquivRange m n).toEquiv, Nat.card_prod, Nat.card_perm,
     Nat.card_perm, Nat.card_eq_fintype_card, Fintype.card_fin, Nat.card_eq_fintype_card,
     Fintype.card_fin]
 
-/-- **A permutation lies in `Sₘ × Sₙ` exactly when it preserves the first `m` letters.** -/
+/-- *A permutation lies in $`S_m \times S_n` exactly when it preserves the first {lean}`m` letters.*
+-/
 theorem mem_range_finSumPermHom_iff {π : Perm (Fin (m + n))} :
     π ∈ (finSumPermHom m n).range ↔ ∀ x : Fin (m + n), (π x : ℕ) < m ↔ (x : ℕ) < m := by
   refine ⟨?_, fun h ↦ ?_⟩
@@ -620,43 +644,44 @@ theorem finSumPerm_mul (σ σ' : Perm (Fin m)) (τ τ' : Perm (Fin n)) :
     finSumPerm σ τ * finSumPerm σ' τ' = finSumPerm (σ * σ') (τ * τ') :=
   (map_mul (finSumPermHom m n) (σ, τ) (σ', τ')).symm
 
-/-- Powers of `Equiv.Perm.finSumPerm σ τ` are taken blockwise. -/
+/-- Powers of {lean}`Equiv.Perm.finSumPerm σ τ` are taken blockwise. -/
 @[simp]
 theorem finSumPerm_pow (σ : Perm (Fin m)) (τ : Perm (Fin n)) (k : ℕ) :
     finSumPerm σ τ ^ k = finSumPerm (σ ^ k) (τ ^ k) :=
   (map_pow (finSumPermHom m n) (σ, τ) k).symm
 
-/-- The full cycle partition of `Equiv.Perm.finSumPerm σ τ` is the concatenation of those of `σ`
-and of `τ`. -/
+/-- The full cycle partition of {lean}`Equiv.Perm.finSumPerm σ τ` is the concatenation of those of
+{lean}`σ` and of {lean}`τ`. -/
 @[simp]
 theorem parts_partition_finSumPerm (σ : Perm (Fin m)) (τ : Perm (Fin n)) :
     (finSumPerm σ τ).partition.parts = σ.partition.parts + τ.partition.parts := by
   rw [finSumPerm, parts_partition_permCongr, parts_partition_sumCongr]
 
-/-- The number of orbits of `Equiv.Perm.finSumPerm σ τ`, fixed points included, is the sum of the
-numbers of orbits of `σ` and of `τ`. -/
+/-- The number of orbits of {lean}`Equiv.Perm.finSumPerm σ τ`, fixed points included, is the sum of
+the numbers of orbits of {lean}`σ` and of {lean}`τ`. -/
 @[simp]
 theorem orbitCount_finSumPerm (σ : Perm (Fin m)) (τ : Perm (Fin n)) :
     orbitCount (finSumPerm σ τ) = orbitCount σ + orbitCount τ := by
   rw [finSumPerm, orbitCount_permCongr, orbitCount_sumCongr]
 
-/-- The sign of `Equiv.Perm.finSumPerm σ τ` is the product of the signs of `σ` and of `τ`. -/
+/-- The sign of {lean}`Equiv.Perm.finSumPerm σ τ` is the product of the signs of {lean}`σ` and of
+{lean}`τ`. -/
 @[simp]
 theorem sign_finSumPerm (σ : Perm (Fin m)) (τ : Perm (Fin n)) :
     sign (finSumPerm σ τ) = sign σ * sign τ := by
   rw [finSumPerm, sign_permCongr, sign_sumCongr]
 
-/-- Under `Equiv.Perm.finSumPerm σ τ`, a point of the first block and a point of the second block
-never lie in the same cycle. -/
+/-- Under {lean}`Equiv.Perm.finSumPerm σ τ`, a point of the first block and a point of the second
+block never lie in the same cycle. -/
 @[simp]
 theorem not_sameCycle_finSumPerm_castAdd_natAdd (σ : Perm (Fin m)) (τ : Perm (Fin n))
     (i : Fin m) (j : Fin n) : ¬ (finSumPerm σ τ).SameCycle (Fin.castAdd n i) (Fin.natAdd m j) := by
   rw [← finSumFinEquiv_apply_left, ← finSumFinEquiv_apply_right, finSumPerm, sameCycle_permCongr]
   exact not_sameCycle_sumCongr_inl_inr σ τ i j
 
-/-- **Rotating a split ordinal.** For nonempty blocks, the cyclic rotation of `Fin (m + n)` is the
-rotation of each block separately followed by the exchange of the first points of the two blocks,
-which joins the two rotations into one cycle. -/
+/-- *Rotating a split ordinal.* For nonempty blocks, the cyclic rotation of {lean}`Fin (m + n)` is
+the rotation of each block separately followed by the exchange of the first points of the two
+blocks, which joins the two rotations into one cycle. -/
 theorem finRotate_add_eq_swap_mul_finSumPerm [NeZero m] [NeZero n] :
     finRotate (m + n) = swap (Fin.castAdd n 0) (Fin.natAdd m 0) *
       finSumPerm (finRotate m) (finRotate n) := by
@@ -674,9 +699,10 @@ theorem finRotate_add_eq_swap_mul_finSumPerm [NeZero m] [NeZero n] :
     split_ifs <;> simp only [Fin.ext_iff, Fin.val_castAdd, Fin.val_natAdd, Fin.val_zero,
       Fin.coe_finRotate_eq_ite] at * <;> split_ifs at * <;> omega
 
-/-- **Centralizer of `Sum.swap` in `Equiv.Perm (α ⊕ α)`.** Every permutation of `α ⊕ α` commuting
-with `Sum.swap` permutes the `α`-fibres by some `π : Equiv.Perm α` and, within each fibre, acts on
-its two elements through `Equiv.boolProdEquivSum α`. -/
+/-- *Centralizer of {name}`Sum.swap` in {lean}`Equiv.Perm (α ⊕ α)`.* Every permutation of
+$`\alpha \oplus \alpha` commuting with {name}`Sum.swap` permutes the {lean}`α`-fibres by some
+$`\pi` of type {lean}`Equiv.Perm α` and, within each fibre, acts on its two elements through
+{lean}`Equiv.boolProdEquivSum α`. -/
 theorem exists_sumCongr_mul_prodCongrLeft_of_commute_sumSwap {ψ : Perm (α ⊕ α)}
     (hψ : ∀ x, ψ x.swap = (ψ x).swap) :
     ∃ (π : Perm α) (τ : α → Perm Bool),
@@ -704,8 +730,9 @@ theorem exists_sumCongr_mul_prodCongrLeft_of_commute_sumSwap {ψ : Perm (α ⊕ 
     Equiv.permCongr_apply, Equiv.symm_apply_apply, Equiv.prodCongrLeft_apply, hmap,
     Perm.smul_def]
 
-/-- **The sign of `Equiv.sumComm α α`** is `(-1) ^ Fintype.card α`, since it is the product of the
-`|α|` disjoint transpositions exchanging `Sum.inl i` with `Sum.inr i`. -/
+/-- *The sign of {lean}`Equiv.sumComm α α`* is {lean}`(-1) ^ Fintype.card α`, since it is the
+product of the $`|\alpha|` disjoint transpositions exchanging {forward_lean}`Sum.inl i` with
+{forward_lean}`Sum.inr i`. -/
 @[simp]
 theorem sign_sumComm (α : Type*) [Fintype α] [DecidableEq α] :
     sign (Equiv.sumComm α α) = (-1 : ℤˣ) ^ Fintype.card α := by

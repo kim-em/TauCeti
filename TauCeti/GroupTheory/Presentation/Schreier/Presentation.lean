@@ -7,6 +7,9 @@ module
 
 public import TauCeti.GroupTheory.Presentation.Schreier.Rewriting
 public import TauCeti.GroupTheory.PresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Presentations of stabilizers by signed Schreier rewriting
@@ -17,14 +20,14 @@ to one. The stabilizer has generators indexed by positive edges. Its relators ar
 of the original relators at every state, together
 with the rewrites of the representative words at the base point.
 
-`TauCeti.Schreier.stabilizerEquiv` identifies this presentation with the actual stabilizer.
+{forward}`TauCeti.Schreier.stabilizerEquiv` identifies this presentation with the actual stabilizer.
 Representatives need not form a prefix-closed Schreier transversal: the representative-word
 relators account for redundant edge generators. No finite-index or involution assumption is used.
 This permits subsequent Tietze elimination without assuming a free basis for the stabilizer.
 
 ## References
 
-* D. L. Johnson, *Presentations of Groups*, second edition, Chapter 9
+* D. L. Johnson, _Presentations of Groups_, second edition, Chapter 9
   (Reidemeister--Schreier rewriting).
 -/
 
@@ -77,7 +80,7 @@ private theorem rewritten_relators_sound (v : FreeGroup (Q × α)) (hv : v ∈ R
     simp
 
 /-- The canonical map from the rewritten presentation to the actual stabilizer. An edge
-`(q,a)` denotes `r_q a r_{σ(a)(q)}⁻¹`. -/
+$`(q,a)` denotes $`r_q a r_{\sigma(a)(q)}^{-1}`. -/
 def stabilizerHom : K →* MulAction.stabilizer G b :=
   PresentedGroup.toGroup (rewritten_relators_sound W b r hr hb)
 
@@ -185,7 +188,7 @@ theorem stabilizerHom_injective : Function.Injective (stabilizerHom W b r hr hb)
   rw [hxy] at hx
   simpa using congrArg Prod.snd (hx.symm.trans hy)
 
-/-- **Reidemeister--Schreier presentation theorem.** Rewriting the defining relations at
+/-- *Reidemeister--Schreier presentation theorem.* Rewriting the defining relations at
 every state and killing representative-word rewrites presents the actual point stabilizer,
 provided inverse representatives reach every state and the base representative evaluates to one.
 All generators, including redundant edges, retain their specified word dictionary. -/

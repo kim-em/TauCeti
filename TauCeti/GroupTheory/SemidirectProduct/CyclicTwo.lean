@@ -8,24 +8,29 @@ module
 public import Mathlib.GroupTheory.SemidirectProduct
 public import TauCeti.Data.ZMod.MonoidHomEquiv
 public import TauCeti.Data.ZMod.Two
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semidirect products by the cyclic group of order two
 
-Write `C₂ = Multiplicative (ZMod 2)` and `σ = ofAdd 1` for its generator. An action
-`φ : C₂ →* MulAut N` is determined by the involution `θ = φ σ`, and in `N ⋊[φ] C₂` an element
-`(n, σ)` squares to `(n θ(n), 1)`, so it is an involution exactly when `θ n = n⁻¹`
-(`SemidirectProduct.sq_eq_one_iff_of_right_ne_one`).
+Write {forward_lean}`C₂ = Multiplicative (ZMod 2)` and $`\sigma = \operatorname{ofAdd}(1)` for its
+generator. An action $`\varphi`, a monoid homomorphism from $`C_2` to $`\operatorname{MulAut}(N)`,
+is determined by the involution $`\theta = \varphi \sigma`, and in $`N \rtimes[\varphi] C_2` an
+element $`(n, \sigma)` squares to $`(n \theta(n), 1)`, so it is an involution exactly when
+$`\theta n = n^{-1}` ({forward}`SemidirectProduct.sq_eq_one_iff_of_right_ne_one`).
 
-For a commutative group `G`, inversion is such an involution, and `TauCeti.inversionAction G` is
-the action of `C₂` on `G` whose generator acts by inversion. Its semidirect product
-`G ⋊[inversionAction G] C₂` is the generalized dihedral group of `G`.
+For a commutative group $`G`, inversion is such an involution, and
+{forward}`TauCeti.inversionAction` $`G` is the action of $`C_2` on $`G` whose generator acts by
+inversion. Its semidirect product $`G \rtimes[\operatorname{inversionAction}(G)] C_2` is the
+generalized dihedral group of $`G`.
 
 ## Main results
 
-* `SemidirectProduct.sq_eq_one_iff_of_right_ne_one`: `(n, σ)` is an involution of `N ⋊[φ] C₂`
-  exactly when `φ σ n = n⁻¹`.
-* `TauCeti.inversionAction`: the action of `C₂` on a commutative group by inversion.
+* {forward}`SemidirectProduct.sq_eq_one_iff_of_right_ne_one`: $`(n, \sigma)` is an involution of
+  $`N \rtimes[\varphi] C_2` exactly when $`\varphi \sigma n = n^{-1}`.
+* {forward}`TauCeti.inversionAction`: the action of $`C_2` on a commutative group by inversion.
 -/
 
 public section
@@ -36,8 +41,8 @@ namespace SemidirectProduct
 
 variable {N : Type*} [Group N] {φ : Multiplicative (ZMod 2) →* MulAut N}
 
-/-- An element of `N ⋊[φ] C₂` over the generator of `C₂` squares to the identity exactly when the
-generator sends its normal coordinate to its inverse. -/
+/-- An element of $`N \rtimes[\varphi] C_2` over the generator of $`C_2` squares to the identity
+exactly when the generator sends its normal coordinate to its inverse. -/
 theorem sq_eq_one_iff_of_right_ne_one {x : N ⋊[φ] Multiplicative (ZMod 2)} (hx : x.right ≠ 1) :
     x ^ 2 = 1 ↔ φ (.ofAdd 1) x.left = x.left⁻¹ := by
   have hx : x.right = .ofAdd 1 := x.right.eq_one_or_eq_ofAdd_one.resolve_left hx
@@ -50,11 +55,11 @@ namespace TauCeti
 
 variable (G : Type*) [CommGroup G]
 
-/-- The action of `C₂` on a commutative group `G` whose generator acts by inversion. -/
+/-- The action of $`C_2` on a commutative group {lean}`G` whose generator acts by inversion. -/
 noncomputable def inversionAction : Multiplicative (ZMod 2) →* MulAut G :=
   (zmodMonoidHomEquiv 2 _).symm ⟨MulEquiv.inv G, MulEquiv.ext fun _ ↦ by simp [sq]⟩
 
-/-- The generator of `C₂` acts by inversion. -/
+/-- The generator of $`C_2` acts by inversion. -/
 @[simp]
 theorem inversionAction_ofAdd_one : inversionAction G (.ofAdd 1) = MulEquiv.inv G :=
   zmodMonoidHomEquiv_symm_apply_ofAdd_one _

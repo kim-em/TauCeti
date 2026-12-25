@@ -13,44 +13,49 @@ import Mathlib.Data.Finite.Perm
 import Mathlib.Tactic.IntervalCases
 import TauCeti.Algebra.Group.Conj
 import TauCeti.GroupTheory.SpecificGroups.Dihedral.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Nonsplitting conjugacy classes
 
-A conjugacy class `c` of a group `G` is *nonsplitting* if it generates `G` and, for every subgroup
-`H`, any two members of `c` lying in `H` are already conjugate in `H`. Since `c` is a whole class of
-`G`, the second condition says that `c ∩ H` is either empty or a single conjugacy class of `H`.
+A conjugacy class $`c` of a group $`G` is _nonsplitting_ if it generates $`G` and, for every
+subgroup $`H`, any two members of $`c` lying in $`H` are already conjugate in $`H`. Since $`c` is a
+whole class of $`G`, the second condition says that $`c \cap H` is either empty or a single
+conjugacy class of $`H`.
 
 This is the hypothesis of the homological stability theorem of Ellenberg, Venkatesh and Westerland
-for Hurwitz spaces of branched covers with monodromy in `c`: it is what makes the braid orbits of
-`c`-valued tuples generating a fixed subgroup stabilize under concatenation with a member of `c`.
-For the transpositions of `S₄`, which are not nonsplitting, the number of these orbits grows with
+for Hurwitz spaces of branched covers with monodromy in $`c`: it is what makes the braid orbits of
+$`c`-valued tuples generating a fixed subgroup stabilize under concatenation with a member of $`c`.
+For the transpositions of $`S_4`, which are not nonsplitting, the number of these orbits grows with
 the length of the tuples.
 
 ## Main definitions
 
-* `ConjClasses.IsNonsplitting`: the nonsplitting property of a conjugacy class.
+* {forward}`ConjClasses.IsNonsplitting`: the nonsplitting property of a conjugacy class.
 
 ## Main results
 
-* `ConjClasses.IsNonsplitting.carrier_mk_eq_preimage`: for a nonsplitting class `c` and a member
-  `g` of `c` lying in `H`, the class of `g` in `H` is `c ∩ H`.
-* `ConjClasses.isNonsplitting_iff`: the formulation in which `c ∩ H` is empty or one class of `H`.
-* `ConjClasses.IsNonsplitting.isNonsplitting_mk_subgroup`: if `c ∩ H` is nonempty and generates
-  `H`, it is a nonsplitting class of `H`.
-* `ConjClasses.IsNonsplitting.map_of_surjective`: surjective group homomorphisms preserve the
-  property.
-* `ConjClasses.isNonsplitting_map_mulEquiv_iff`: group isomorphisms preserve and reflect the
-  property.
-* `ConjClasses.IsNonsplitting.eq_of_commute`: two commuting members of a nonsplitting class are
-  equal.
-* `TauCeti.isNonsplitting_mk_iff_of_orderOf_eq_two`: in a group of order not divisible by `4`, in
-  particular of order twice an odd number, the class of involutions is nonsplitting exactly when it
-  generates the group.
-* `TauCeti.isNonsplitting_mk_dihedralSr`: the reflections of a dihedral group of order `2n`, `n`
-  odd, form a nonsplitting class.
-* `Equiv.Perm.isNonsplitting_mk_swap_iff`: the transpositions of a finite symmetric group form a
-  nonsplitting class exactly when there are at most three points.
+* {forward}`ConjClasses.IsNonsplitting.carrier_mk_eq_preimage`: for a nonsplitting class $`c` and a
+  member $`g` of $`c` lying in $`H`, the class of $`g` in $`H` is $`c \cap H`.
+* {forward}`ConjClasses.isNonsplitting_iff`: the formulation in which $`c \cap H` is empty or one
+  class of $`H`.
+* {forward}`ConjClasses.IsNonsplitting.isNonsplitting_mk_subgroup`: if $`c \cap H` is nonempty and
+  generates $`H`, it is a nonsplitting class of $`H`.
+* {forward}`ConjClasses.IsNonsplitting.map_of_surjective`: surjective group homomorphisms preserve
+  the property.
+* {forward}`ConjClasses.isNonsplitting_map_mulEquiv_iff`: group isomorphisms preserve and reflect
+  the property.
+* {forward}`ConjClasses.IsNonsplitting.eq_of_commute`: two commuting members of a nonsplitting class
+  are equal.
+* {forward}`TauCeti.isNonsplitting_mk_iff_of_orderOf_eq_two`: in a group of order not divisible by
+  $`4`, in particular of order twice an odd number, the class of involutions is nonsplitting exactly
+  when it generates the group.
+* {forward}`TauCeti.isNonsplitting_mk_dihedralSr`: the reflections of a dihedral group of order
+  $`2n`, $`n` odd, form a nonsplitting class.
+* {forward}`Equiv.Perm.isNonsplitting_mk_swap_iff`: the transpositions of a finite symmetric group
+  form a nonsplitting class exactly when there are at most three points.
 
 ## References
 
@@ -65,27 +70,29 @@ namespace ConjClasses
 
 variable {G G' : Type*} [Group G] [Group G'] {c : ConjClasses G}
 
-/-- A conjugacy class `c` of `G` is *nonsplitting* (Ellenberg–Venkatesh–Westerland,
-Definition 3.1) if it generates `G` and, for every subgroup `H`, any two members of `c` lying in `H`
-are conjugate by an element of `H`. Since `c` is a whole class of `G`, the second condition says
-that `c ∩ H` is empty or a single conjugacy class of `H` (`ConjClasses.isNonsplitting_iff`). -/
+/-- A conjugacy class {lean}`c` of {lean}`G` is _nonsplitting_ (Ellenberg–Venkatesh–Westerland,
+Definition 3.1) if it generates {lean}`G` and, for every subgroup $`H`, any two members of {lean}`c`
+lying in $`H` are conjugate by an element of $`H`. Since {lean}`c` is a whole class of {lean}`G`,
+the second condition says that $`c \cap H` is empty or a single conjugacy class of $`H`
+({forward}`ConjClasses.isNonsplitting_iff`). -/
 structure IsNonsplitting (c : ConjClasses G) : Prop where
   /-- A nonsplitting class generates the group. -/
   closure_carrier_eq_top : Subgroup.closure c.carrier = ⊤
-  /-- Two members of a nonsplitting class lying in a subgroup `H` are conjugate by an element
-  of `H`. -/
+  /-- Two members of a nonsplitting class lying in a subgroup {lean}`H` are conjugate by an element
+  of {lean}`H`. -/
   exists_mem_conj_eq {H : Subgroup G} {g h : G} :
     g ∈ c.carrier → h ∈ c.carrier → g ∈ H → h ∈ H → ∃ x ∈ H, x * g * x⁻¹ = h
 
-/-- Two members of a nonsplitting class lying in a subgroup `H` are conjugate in `H`. -/
+/-- Two members of a nonsplitting class lying in a subgroup {lean}`H` are conjugate in {lean}`H`. -/
 theorem IsNonsplitting.isConj (hc : c.IsNonsplitting) {H : Subgroup G} {g h : G}
     (hgc : g ∈ c.carrier) (hhc : h ∈ c.carrier) (hgH : g ∈ H) (hhH : h ∈ H) :
     IsConj (⟨g, hgH⟩ : H) ⟨h, hhH⟩ := by
   obtain ⟨x, hxH, hx⟩ := hc.exists_mem_conj_eq hgc hhc hgH hhH
   exact isConj_iff.mpr ⟨⟨x, hxH⟩, Subtype.ext hx⟩
 
-/-- For a member `g` of a nonsplitting class `c` lying in a subgroup `H`, the conjugacy class of
-`g` in `H` consists of exactly the members of `c` lying in `H`. -/
+/-- For a member {lean}`g` of a nonsplitting class {lean}`c` lying in a subgroup {lean}`H`, the
+conjugacy class of {lean}`g` in {lean}`H` consists of exactly the members of {lean}`c` lying in
+{lean}`H`. -/
 theorem IsNonsplitting.carrier_mk_eq_preimage (hc : c.IsNonsplitting) {H : Subgroup G} {g : G}
     (hgc : g ∈ c.carrier) (hgH : g ∈ H) :
     (ConjClasses.mk (⟨g, hgH⟩ : H)).carrier = ((↑) : H → G) ⁻¹' c.carrier := by
@@ -96,9 +103,9 @@ theorem IsNonsplitting.carrier_mk_eq_preimage (hc : c.IsNonsplitting) {H : Subgr
   rw [← hgc, mk_eq_mk_iff_isConj]
   simpa using H.subtype.map_isConj hx
 
-/-- **The nonsplitting property as in Ellenberg–Venkatesh–Westerland**: `c` generates `G`, and for
-every subgroup `H` the members of `c` lying in `H` form either the empty set or a single conjugacy
-class of `H`. -/
+/-- *The nonsplitting property as in Ellenberg–Venkatesh–Westerland*: {lean}`c` generates {lean}`G`,
+and for every subgroup $`H` the members of {lean}`c` lying in $`H` form either the empty set or a
+single conjugacy class of $`H`. -/
 theorem isNonsplitting_iff :
     c.IsNonsplitting ↔ Subgroup.closure c.carrier = ⊤ ∧
       ∀ H : Subgroup G, ((↑) : H → G) ⁻¹' c.carrier = ∅ ∨
@@ -116,8 +123,9 @@ theorem isNonsplitting_iff :
       obtain ⟨x, hx⟩ := isConj_iff.mp (mk_eq_mk_iff_isConj.mp (hg.trans hh.symm))
       exact ⟨x, x.property, congrArg Subtype.val hx⟩
 
-/-- If a nonsplitting class `c` meets a subgroup `H` in a set generating `H`, then the members of
-`c` lying in `H` form a nonsplitting class of `H`, the class in `H` of any one of them. -/
+/-- If a nonsplitting class {lean}`c` meets a subgroup {lean}`H` in a set generating {lean}`H`, then
+the members of {lean}`c` lying in {lean}`H` form a nonsplitting class of {lean}`H`, the class in
+{lean}`H` of any one of them. -/
 theorem IsNonsplitting.isNonsplitting_mk_subgroup (hc : c.IsNonsplitting) {H : Subgroup G}
     {g : G} (hgc : g ∈ c.carrier) (hgH : g ∈ H) (hgen : Subgroup.closure (c.carrier ∩ H) = H) :
     (ConjClasses.mk (⟨g, hgH⟩ : H)).IsNonsplitting := by
@@ -174,8 +182,8 @@ namespace TauCeti
 
 variable {G : Type*} [Group G]
 
-/-- **Ellenberg–Venkatesh–Westerland, Lemma 3.2.** In a group whose order is not divisible by `4`,
-for instance a finite group of order `2s` with `s` odd, the elements of order `2` form a single
+/-- *Ellenberg–Venkatesh–Westerland, Lemma 3.2.* In a group whose order is not divisible by $`4`,
+for instance a finite group of order $`2s` with $`s` odd, the elements of order $`2` form a single
 conjugacy class, and this class is nonsplitting exactly when it generates the group. -/
 theorem isNonsplitting_mk_iff_of_orderOf_eq_two (h4 : ¬ 4 ∣ Nat.card G) {g : G}
     (hg : orderOf g = 2) :
@@ -188,8 +196,8 @@ theorem isNonsplitting_mk_iff_of_orderOf_eq_two (h4 : ¬ 4 ∣ Nat.card G) {g : 
     (g := ⟨x, hxH⟩) (h := ⟨y, hyH⟩) (by rwa [Subgroup.orderOf_mk]) (by rwa [Subgroup.orderOf_mk])
   exact ⟨z, z.property, congrArg Subtype.val hz⟩
 
-/-- The reflections of a dihedral group of order `2n` with `n` odd form a nonsplitting conjugacy
-class. For `n = 3` this is the class of transpositions of `S₃`. -/
+/-- The reflections of a dihedral group of order $`2n` with {lean}`n` odd form a nonsplitting
+conjugacy class. For $`n = 3` this is the class of transpositions of $`S_3`. -/
 theorem isNonsplitting_mk_dihedralSr {n : ℕ} (hn : Odd n) (i : ZMod n) :
     (ConjClasses.mk (DihedralGroup.sr i)).IsNonsplitting := by
   have h4 : ¬ 4 ∣ Nat.card (DihedralGroup n) := by
@@ -207,10 +215,10 @@ namespace Equiv.Perm
 
 variable {α : Type*} [DecidableEq α]
 
-/-- **Transposition classes.** The transpositions of the symmetric group on a finite set `α` form
-a nonsplitting conjugacy class exactly when `α` has at most three points. With three points this
-is `S₃`, whose order `6` is twice an odd number; with four or more, two disjoint transpositions
-commute, which a nonsplitting class forbids. -/
+/-- *Transposition classes.* The transpositions of the symmetric group on a finite set {lean}`α`
+form a nonsplitting conjugacy class exactly when {lean}`α` has at most three points. With three
+points this is $`S_3`, whose order $`6` is twice an odd number; with four or more, two disjoint
+transpositions commute, which a nonsplitting class forbids. -/
 theorem isNonsplitting_mk_swap_iff [Finite α] {a b : α} (hab : a ≠ b) :
     (ConjClasses.mk (swap a b)).IsNonsplitting ↔ Nat.card α ≤ 3 := by
   refine ⟨fun hc => ?_, fun hα => ?_⟩

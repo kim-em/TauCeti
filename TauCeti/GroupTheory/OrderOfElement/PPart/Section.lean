@@ -9,59 +9,67 @@ public import Mathlib.GroupTheory.Index
 public import Mathlib.GroupTheory.Torsion
 public import TauCeti.GroupTheory.OrderOfElement.PPart
 import TauCeti.Algebra.Group.Conj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `p`-sections of a group
+# $`p`-sections of a group
 
-Fix a prime `p`. The **`p`-section** of an element `x` of `p`-power order is the set of elements
-`g` whose `p`-part `TauCeti.pPart p g` is conjugate to `x`. The sections of a set of
-representatives of the conjugacy classes of `p`-elements partition the group, and each section is
-described by the centralizer of its representative: an element of finite order has `p`-part
-exactly `x` when it is `s * x` for a `p`-regular element `s` of `C_G(x)`, and two such elements
-are conjugate in `G` exactly when their `p`-free parts are conjugate in `C_G(x)`. So in a torsion
-group the conjugacy classes of `G` inside the section of `x` correspond to the `p`-regular
-conjugacy classes of `C_G(x)`, and the number of conjugacy classes of a finite group is the sum,
-over the classes of `p`-elements, of the number of `p`-regular classes of their centralizers.
+Fix a prime $`p`. The *$`p`-section* of an element $`x` of $`p`-power order is the set of elements
+$`g` whose $`p`-part {name}`TauCeti.pPart` of $`p` and $`g` is conjugate to $`x`. The sections of a
+set of representatives of the conjugacy classes of $`p`-elements partition the group, and each
+section is described by the centralizer of its representative: an element of finite order has
+$`p`-part exactly $`x` when it is $`s \cdot x` for a $`p`-regular element $`s` of $`C_G(x)`, and two
+such elements are conjugate in $`G` exactly when their $`p`-free parts are conjugate in $`C_G(x)`.
+So in a torsion group the conjugacy classes of $`G` inside the section of $`x` correspond to the
+$`p`-regular conjugacy classes of $`C_G(x)`, and the number of conjugacy classes of a finite group
+is the sum, over the classes of $`p`-elements, of the number of $`p`-regular classes of their
+centralizers.
 
 This is the indexing of modular character theory: generalized decomposition numbers and Brauer's
-second main theorem are stated section by section, with the Brauer characters of `C_G(x)` on the
-`p`-regular part. The induction library indexes sections by the `p`-regular part instead
-(`TauCeti.pSectionIndicator`); the two indexings are different.
+second main theorem are stated section by section, with the Brauer characters of $`C_G(x)` on the
+$`p`-regular part. The induction library indexes sections by the $`p`-regular part instead
+({name (scope := "TauCeti.RepresentationTheory.Induction.PElementary")}`TauCeti.pSectionIndicator`);
+the two indexings are different.
 
-An element `s` is **`p`-regular** when `(orderOf s).Coprime p`.
+An element $`s` is *$`p`-regular* when $`\gcd(\operatorname{orderOf}(s), p) = 1`.
 
 ## Main definitions
 
-* `TauCeti.pSection p x`: the `p`-section of `x`.
-* `TauCeti.pRegularConjClasses p G`: the conjugacy classes of `p`-regular elements.
-* `TauCeti.pFreePartEquiv`: `g ↦ pFreePart p g`, from the elements with `p`-part `x` to the
-  `p`-regular elements of `C_G(x)`.
-* `TauCeti.centralizerConjClassesMul x`: the class of `s` in `C_G(x)` goes to the class of `s * x`
-  in `G`.
+* {forward}`TauCeti.pSection` of $`p` and $`x`: the $`p`-section of $`x`.
+* {forward_lean (ns := TauCeti)}`pRegularConjClasses p G`: the conjugacy classes of $`p`-regular
+  elements.
+* {forward}`TauCeti.pFreePartEquiv`: $`g \mapsto \operatorname{pFreePart}(p, g)`, from the elements
+  with $`p`-part $`x` to the $`p`-regular elements of $`C_G(x)`.
+* {forward_lean (ns := TauCeti)}`centralizerConjClassesMul x`: the class of $`s` in $`C_G(x)` goes
+  to the class of $`s \cdot x` in $`G`.
 
 ## Main results
 
-* `TauCeti.existsUnique_mem_pSection`: the sections of a set of representatives of the conjugacy
-  classes of `p`-elements partition `G`.
-* `TauCeti.pPart_eq_iff_exists_mul_eq`: the elements with `p`-part `x` are the products `s * x`
-  with `s` a `p`-regular element of `C_G(x)`.
-* `TauCeti.pFreePartEquiv_conj`: the parametrization is equivariant for conjugation by `C_G(x)`.
-* `TauCeti.isConj_iff_exists_mem_centralizer`: two elements with `p`-part `x` are conjugate in
-  `G` exactly when their `p`-free parts are conjugate by an element of `C_G(x)`.
-* `TauCeti.bijOn_centralizerConjClassesMul`: the `p`-regular classes of `C_G(x)` correspond to the
-  classes of `G` in the section of `x`.
-* `TauCeti.natCard_conjClasses_eq_sum`: the number of conjugacy classes of a finite group is the
-  sum, over representatives `x` of the classes of `p`-elements, of the number of `p`-regular
-  classes of `C_G(x)`.
-* `TauCeti.ncard_conjugatesOf_eq_index_mul`: the class of `g` has `|G : C_G(x)|` times as many
-  elements as the class of its `p`-free part in `C_G(x)`, where `x` is the `p`-part of `g`.
+* {forward}`TauCeti.existsUnique_mem_pSection`: the sections of a set of representatives of the
+  conjugacy classes of $`p`-elements partition $`G`.
+* {forward}`TauCeti.pPart_eq_iff_exists_mul_eq`: the elements with $`p`-part $`x` are the products
+  $`s \cdot x` with $`s` a $`p`-regular element of $`C_G(x)`.
+* {forward}`TauCeti.pFreePartEquiv_conj`: the parametrization is equivariant for conjugation by
+  $`C_G(x)`.
+* {forward}`TauCeti.isConj_iff_exists_mem_centralizer`: two elements with $`p`-part $`x` are
+  conjugate in $`G` exactly when their $`p`-free parts are conjugate by an element of $`C_G(x)`.
+* {forward}`TauCeti.bijOn_centralizerConjClassesMul`: the $`p`-regular classes of $`C_G(x)`
+  correspond to the classes of $`G` in the section of $`x`.
+* {forward}`TauCeti.natCard_conjClasses_eq_sum`: the number of conjugacy classes of a finite group
+  is the sum, over representatives $`x` of the classes of $`p`-elements, of the number of
+  $`p`-regular classes of $`C_G(x)`.
+* {forward}`TauCeti.ncard_conjugatesOf_eq_index_mul`: the class of $`g` has $`|G : C_G(x)|` times as
+  many elements as the class of its $`p`-free part in $`C_G(x)`, where $`x` is the $`p`-part of
+  $`g`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press (2016),
-  Lemma 9.3.4, for the factorisation of an element into commuting `p`- and `p'`-parts and the
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press (2016),
+  Lemma 9.3.4, for the factorisation of an element into commuting $`p`- and $`p'`-parts and the
   conjugacy of the factors of conjugate elements.
-* J. M. Martínez, *Modular representation theory of finite groups*, course notes, Firenze (2024),
+* J. M. Martínez, _Modular representation theory of finite groups_, course notes, Firenze (2024),
   Lecture 1.
 -/
 
@@ -75,17 +83,18 @@ variable {G : Type*} [Group G] {p : ℕ}
 
 /-! ### Sections -/
 
-/-- The **`p`-section** of `x`: the elements of `G` whose `p`-part is conjugate to `x`. It is
-used for `x` of `p`-power order, the shape of every `p`-part (`TauCeti.orderOf_pPart`). -/
+/-- The *{lean}`p`-section* of {lean}`x`: the elements of {lean}`G` whose {lean}`p`-part is
+conjugate to {lean}`x`. It is used for {lean}`x` of {lean}`p`-power order, the shape of every
+{lean}`p`-part ({name}`TauCeti.orderOf_pPart`). -/
 def pSection (p : ℕ) (x : G) : Set G := {g | IsConj (pPart p g) x}
 
 @[simp]
 theorem mem_pSection {x g : G} : g ∈ pSection p x ↔ IsConj (pPart p g) x := Iff.rfl
 
-/-- Every element lies in the section of its own `p`-part. -/
+/-- Every element lies in the section of its own {lean}`p`-part. -/
 theorem mem_pSection_pPart (p : ℕ) (g : G) : g ∈ pSection p (pPart p g) := IsConj.refl _
 
-/-- An element of `p`-power order lies in its own section. -/
+/-- An element of {lean}`p`-power order lies in its own section. -/
 theorem mem_pSection_self (hp : p.Prime) {x : G} {k : ℕ} (hx : orderOf x = p ^ k) :
     x ∈ pSection p x := by
   rw [mem_pSection, pPart_eq_self hp hx]
@@ -101,7 +110,7 @@ theorem mem_pSection_of_isConj {x g h : G} (hg : g ∈ pSection p x) (hgh : IsCo
 theorem pSection_eq_of_isConj {x y : G} (h : IsConj x y) : pSection p x = pSection p y :=
   Set.ext fun _ => ⟨fun hg => hg.trans h, fun hg => hg.trans h.symm⟩
 
-/-- The sections of two elements of `p`-power order coincide exactly when the elements are
+/-- The sections of two elements of {lean}`p`-power order coincide exactly when the elements are
 conjugate. -/
 theorem pSection_eq_pSection_iff (hp : p.Prime) {x y : G} {k : ℕ} (hx : orderOf x = p ^ k) :
     pSection p x = pSection p y ↔ IsConj x y := by
@@ -113,44 +122,45 @@ theorem pSection_eq_pSection_iff (hp : p.Prime) {x y : G} {k : ℕ} (hx : orderO
 theorem disjoint_pSection {x y : G} (h : ¬ IsConj x y) : Disjoint (pSection p x) (pSection p y) :=
   Set.disjoint_left.2 fun _ hx hy => h (hx.symm.trans hy)
 
-/-- **The sections partition the group.** For a family `r` of pairwise non-conjugate elements
-meeting every conjugacy class of elements of `p`-power order, every element lies in the section
-of exactly one `r i`. -/
+/-- *The sections partition the group.* For a family {lean}`r` of pairwise non-conjugate elements
+meeting every conjugacy class of elements of {lean}`p`-power order, every element lies in the
+section of exactly one $`r(i)`. -/
 theorem existsUnique_mem_pSection {ι : Type*} (r : ι → G) (hr : ∀ i j, IsConj (r i) (r j) → i = j)
     (hcov : ∀ x : G, ∀ k : ℕ, orderOf x = p ^ k → ∃ i, IsConj x (r i)) (g : G) :
     ∃! i, g ∈ pSection p (r i) := by
   obtain ⟨i, hi⟩ := hcov (pPart p g) _ (orderOf_pPart p g)
   exact ⟨i, hi, fun j hj => hr j i (hj.symm.trans hi)⟩
 
-/-! ### The elements with a given `p`-part -/
+/-! ### The elements with a given $`p`-part -/
 
-/-- The `p`-free part of `g` lies in the centralizer of its `p`-part. -/
+/-- The {lean}`p`-free part of {lean}`g` lies in the centralizer of its {lean}`p`-part. -/
 theorem pFreePart_mem_centralizer_pPart (p : ℕ) (g : G) :
     pFreePart p g ∈ centralizer {pPart p g} :=
   mem_centralizer_singleton_iff.2 (commute_pFreePart_pPart p g)
 
-/-- Conjugation by an element of `C_G(x)` preserves the elements with `p`-part `x`. -/
+/-- Conjugation by an element of $`C_G(x)` preserves the elements with {lean}`p`-part {lean}`x`. -/
 theorem pPart_conj_of_mem_centralizer {x c g : G} (hc : c ∈ centralizer {x})
     (hg : pPart p g = x) : pPart p (c * g * c⁻¹) = x := by
   rw [pPart_conj, hg, (mem_centralizer_singleton_iff.1 hc).eq, mul_inv_cancel_right]
 
-/-- For `x` of `p`-power order and `s` a `p`-regular element of `C_G(x)`, the `p`-part of `s * x`
-is `x`. -/
+/-- For {lean}`x` of {lean}`p`-power order and {lean}`s` a {lean}`p`-regular element of $`C_G(x)`,
+the {lean}`p`-part of $`s \cdot x` is {lean}`x`. -/
 theorem pPart_mul_of_mem_centralizer (hp : p.Prime) {x s : G} {k : ℕ} (hx : orderOf x = p ^ k)
     (hs : s ∈ centralizer {x}) (hsp : (orderOf s).Coprime p) : pPart p (s * x) = x :=
   (eq_pPart hp (mem_centralizer_singleton_iff.1 hs) rfl
     ((Nat.Prime.coprime_iff_not_dvd hp).1 hsp.symm) hx).symm
 
-/-- For `x` of `p`-power order and `s` a `p`-regular element of `C_G(x)`, the `p`-free part of
-`s * x` is `s`. -/
+/-- For {lean}`x` of {lean}`p`-power order and {lean}`s` a {lean}`p`-regular element of $`C_G(x)`,
+the {lean}`p`-free part of $`s \cdot x` is {lean}`s`. -/
 theorem pFreePart_mul_of_mem_centralizer (hp : p.Prime) {x s : G} {k : ℕ}
     (hx : orderOf x = p ^ k) (hs : s ∈ centralizer {x}) (hsp : (orderOf s).Coprime p) :
     pFreePart p (s * x) = s :=
   (eq_pFreePart hp (mem_centralizer_singleton_iff.1 hs) rfl
     ((Nat.Prime.coprime_iff_not_dvd hp).1 hsp.symm) hx).symm
 
-/-- **The elements with `p`-part `x`.** For `x` of `p`-power order, an element `g` of finite order
-has `p`-part `x` exactly when `g = s * x` for a `p`-regular element `s` of `C_G(x)`. -/
+/-- *The elements with {lean}`p`-part {lean}`x`.* For {lean}`x` of {lean}`p`-power order, an element
+{lean}`g` of finite order has {lean}`p`-part {lean}`x` exactly when $`g = s \cdot x` for a
+{lean}`p`-regular element $`s` of $`C_G(x)`. -/
 theorem pPart_eq_iff_exists_mul_eq (hp : p.Prime) {x g : G} {k : ℕ} (hx : orderOf x = p ^ k)
     (hg : IsOfFinOrder g) :
     pPart p g = x ↔ ∃ s ∈ centralizer {x}, (orderOf s).Coprime p ∧ s * x = g := by
@@ -161,9 +171,10 @@ theorem pPart_eq_iff_exists_mul_eq (hp : p.Prime) {x g : G} {k : ℕ} (hx : orde
   · rintro ⟨s, hs, hsp, rfl⟩
     exact pPart_mul_of_mem_centralizer hp hx hs hsp
 
-/-- **The parametrization of the elements with `p`-part `x`.** For `x` of `p`-power order in a
-torsion group, `g ↦ pFreePart p g` is a bijection from the elements with `p`-part `x` to the
-`p`-regular elements of `C_G(x)`, with inverse `s ↦ s * x`. -/
+/-- *The parametrization of the elements with {lean}`p`-part {lean}`x`.* For {lean}`x` of
+{lean}`p`-power order in a torsion group, $`g \mapsto \operatorname{pFreePart}(p, g)` is a bijection
+from the elements with {lean}`p`-part {lean}`x` to the {lean}`p`-regular elements of $`C_G(x)`, with
+inverse $`s \mapsto s \cdot x`. -/
 noncomputable def pFreePartEquiv (hp : p.Prime) {x : G} {k : ℕ} (hx : orderOf x = p ^ k)
     (hG : IsMulTorsion G) :
     {g : G // pPart p g = x} ≃ {s : centralizer {x} // (orderOf s).Coprime p} where
@@ -191,8 +202,8 @@ theorem coe_pFreePartEquiv_apply (g : {g : G // pPart p g = x}) :
 theorem coe_pFreePartEquiv_symm_apply (s : {s : centralizer {x} // (orderOf s).Coprime p}) :
     ((pFreePartEquiv hp hx hG).symm s).val = s.val * x := (rfl)
 
-/-- **The parametrization is `C_G(x)`-equivariant.** Conjugating an element with `p`-part `x` by
-an element of `C_G(x)` conjugates its `p`-free part. -/
+/-- *The parametrization is $`C_G(x)`-equivariant.* Conjugating an element with {lean}`p`-part
+{lean}`x` by an element of $`C_G(x)` conjugates its {lean}`p`-free part. -/
 theorem pFreePartEquiv_conj (c : centralizer {x}) (g : {g : G // pPart p g = x}) :
     (pFreePartEquiv hp hx hG ⟨c * g.val * c⁻¹,
       pPart_conj_of_mem_centralizer c.property g.property⟩).val =
@@ -202,9 +213,9 @@ theorem pFreePartEquiv_conj (c : centralizer {x}) (g : {g : G // pPart p g = x})
 
 end pFreePartEquiv
 
-/-- **Conjugacy within a section.** Two elements with `p`-part `x` are conjugate in `G` exactly
-when an element of `C_G(x)` conjugates the `p`-free part of one to that of the other: a
-conjugator carrying one to the other carries `x` to `x`. -/
+/-- *Conjugacy within a section.* Two elements with {lean}`p`-part {lean}`x` are conjugate in
+{lean}`G` exactly when an element of $`C_G(x)` conjugates the {lean}`p`-free part of one to that of
+the other: a conjugator carrying one to the other carries {lean}`x` to {lean}`x`. -/
 theorem isConj_iff_exists_mem_centralizer {x g h : G} (hg : pPart p g = x) (hh : pPart p h = x) :
     IsConj g h ↔ ∃ c ∈ centralizer {x}, c * pFreePart p g * c⁻¹ = pFreePart p h := by
   refine ⟨fun hgh => ?_, fun ⟨c, hc, hcg⟩ => isConj_iff.2 ⟨c, ?_⟩⟩
@@ -219,21 +230,22 @@ theorem isConj_iff_exists_mem_centralizer {x g h : G} (hg : pPart p g = x) (hh :
           group
       _ = h := by rw [hcg, hg, hcx, ← hh, pFreePart_mul_pPart]
 
-/-! ### `p`-regular classes -/
+/-! ### $`p`-regular classes -/
 
-/-- The **`p`-regular conjugacy classes** of a group: the classes of elements whose order is
-coprime to `p`. -/
+/-- The *{lean}`p`-regular conjugacy classes* of a group: the classes of elements whose order is
+coprime to {lean}`p`. -/
 def pRegularConjClasses (p : ℕ) (G : Type*) [Group G] : Set (ConjClasses G) :=
   {c | ∃ g : G, ConjClasses.mk g = c ∧ (orderOf g).Coprime p}
 
 variable (p) in
-/-- Membership in the `p`-regular conjugacy classes. -/
+/-- Membership in the {lean}`p`-regular conjugacy classes. -/
 theorem mem_pRegularConjClasses_iff {c : ConjClasses G} :
     c ∈ pRegularConjClasses p G ↔ ∃ g : G, ConjClasses.mk g = c ∧ (orderOf g).Coprime p :=
   Iff.rfl
 
 variable (p) in
-/-- The class of `g` is `p`-regular exactly when the order of `g` is coprime to `p`. -/
+/-- The class of {lean}`g` is {lean}`p`-regular exactly when the order of {lean}`g` is coprime to
+{lean}`p`. -/
 @[simp]
 theorem mk_mem_pRegularConjClasses_iff {g : G} :
     ConjClasses.mk g ∈ pRegularConjClasses p G ↔ (orderOf g).Coprime p := by
@@ -241,17 +253,18 @@ theorem mk_mem_pRegularConjClasses_iff {g : G} :
   rintro ⟨h, hh, hp⟩
   rwa [← (ConjClasses.mk_eq_mk_iff_isConj.1 hh).orderOf_eq]
 
-/-- The chosen representative of a `p`-regular conjugacy class has order coprime to `p`. -/
+/-- The chosen representative of a {lean}`p`-regular conjugacy class has order coprime to {lean}`p`.
+-/
 theorem coprime_orderOf_out_of_mem_pRegularConjClasses {c : ConjClasses G}
     (hc : c ∈ pRegularConjClasses p G) : (orderOf c.out).Coprime p :=
   (mk_mem_pRegularConjClasses_iff p).1 <| by rwa [ConjClasses.mk_out]
 
 /-! ### Conjugacy classes in a section -/
 
-/-- The map sending the conjugacy class of `s` in `C_G(x)` to the conjugacy class of `s * x` in
-`G`. For `x` of `p`-power order in a torsion group it maps the `p`-regular classes of `C_G(x)`
-bijectively onto the classes of `G` in the `p`-section of `x`
-(`TauCeti.bijOn_centralizerConjClassesMul`). -/
+/-- The map sending the conjugacy class of $`s` in $`C_G(x)` to the conjugacy class of $`s \cdot x`
+in {lean}`G`. For {lean}`x` of $`p`-power order in a torsion group it maps the $`p`-regular classes
+of $`C_G(x)` bijectively onto the classes of {lean}`G` in the $`p`-section of {lean}`x`
+({forward}`TauCeti.bijOn_centralizerConjClassesMul`). -/
 def centralizerConjClassesMul (x : G) : ConjClasses (centralizer {x}) → ConjClasses G :=
   Quotient.lift (fun s => ConjClasses.mk ((s : G) * x)) fun s t hst => by
     obtain ⟨c, rfl⟩ := isConj_iff.1 hst
@@ -264,9 +277,10 @@ def centralizerConjClassesMul (x : G) : ConjClasses (centralizer {x}) → ConjCl
 theorem centralizerConjClassesMul_mk (x : G) (s : centralizer {x}) :
     centralizerConjClassesMul x (ConjClasses.mk s) = ConjClasses.mk ((s : G) * x) := (rfl)
 
-/-- **The class bijection of a section.** For `x` of `p`-power order in a torsion group,
-`s ↦ s * x` induces a bijection from the conjugacy classes of `p`-regular elements of `C_G(x)`
-to the conjugacy classes of `G` contained in the `p`-section of `x`. -/
+/-- *The class bijection of a section.* For {lean}`x` of {lean}`p`-power order in a torsion group,
+$`s \mapsto s \cdot x` induces a bijection from the conjugacy classes of {lean}`p`-regular elements
+of $`C_G(x)` to the conjugacy classes of {lean}`G` contained in the {lean}`p`-section of {lean}`x`.
+-/
 theorem bijOn_centralizerConjClassesMul (hp : p.Prime) {x : G} {k : ℕ} (hx : orderOf x = p ^ k)
     (hG : IsMulTorsion G) :
     Set.BijOn (centralizerConjClassesMul x) (pRegularConjClasses p (centralizer {x}))
@@ -296,17 +310,19 @@ theorem bijOn_centralizerConjClassesMul (hp : p.Prime) {x : G} {k : ℕ} (hx : o
       rw [← coe_pFreePartEquiv_symm_apply hp hx hG, Equiv.symm_apply_apply]
     exact hs ▸ isConj_iff.2 ⟨c, rfl⟩
 
-/-- For `x` of `p`-power order in a torsion group, the number of conjugacy classes of `G` in the
-`p`-section of `x` is the number of conjugacy classes of `p`-regular elements of `C_G(x)`. -/
+/-- For {lean}`x` of {lean}`p`-power order in a torsion group, the number of conjugacy classes of
+{lean}`G` in the {lean}`p`-section of {lean}`x` is the number of conjugacy classes of
+{lean}`p`-regular elements of $`C_G(x)`. -/
 theorem natCard_conjClasses_pSection (hp : p.Prime) {x : G} {k : ℕ} (hx : orderOf x = p ^ k)
     (hG : IsMulTorsion G) :
     Nat.card {C : ConjClasses G // ∃ g : G, ConjClasses.mk g = C ∧ g ∈ pSection p x} =
       Nat.card (pRegularConjClasses p (centralizer {x})) :=
   (Nat.card_congr ((bijOn_centralizerConjClassesMul hp hx hG).equiv _)).symm
 
-/-- **The class count by sections.** Let `r` be a set of representatives of the conjugacy classes
-of `p`-elements of a finite group `G`. The number of conjugacy classes of `G` is the sum over `i`
-of the number of conjugacy classes of `p`-regular elements of `C_G(r i)`. -/
+/-- *The class count by sections.* Let {lean}`r` be a set of representatives of the conjugacy
+classes of {lean}`p`-elements of a finite group {lean}`G`. The number of conjugacy classes of
+{lean}`G` is the sum over $`i` of the number of conjugacy classes of {lean}`p`-regular elements of
+$`C_G(r i)`. -/
 theorem natCard_conjClasses_eq_sum (hp : p.Prime) [Finite G] {ι : Type*} [Fintype ι] (r : ι → G)
     (hrp : ∀ i, ∃ k : ℕ, orderOf (r i) = p ^ k) (hr : ∀ i j, IsConj (r i) (r j) → i = j)
     (hcov : ∀ x : G, ∀ k : ℕ, orderOf x = p ^ k → ∃ i, IsConj x (r i)) :
@@ -327,9 +343,9 @@ theorem natCard_conjClasses_eq_sum (hp : p.Prime) [Finite G] {ι : Type*} [Finty
   rw [← natCard_conjClasses_pSection hp hk isMulTorsion_of_finite]
   exact Nat.card_congr (Equiv.subtypeEquivRight (hf · i))
 
-/-- **Class sizes in a section.** With `x` the `p`-part of `g`, the conjugacy class of `g` in `G`
-has `|G : C_G(x)|` times as many elements as the conjugacy class of the `p`-free part of `g` in
-`C_G(x)`. -/
+/-- *Class sizes in a section.* With $`x` the {lean}`p`-part of {lean}`g`, the conjugacy class of
+{lean}`g` in {lean}`G` has $`|G : C_G(x)|` times as many elements as the conjugacy class of the
+{lean}`p`-free part of {lean}`g` in $`C_G(x)`. -/
 theorem ncard_conjugatesOf_eq_index_mul (p : ℕ) (g : G) :
     (conjugatesOf g).ncard = (centralizer {pPart p g}).index *
       (conjugatesOf (⟨pFreePart p g, pFreePart_mem_centralizer_pPart p g⟩ :

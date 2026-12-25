@@ -8,53 +8,57 @@ module
 public import Mathlib.Data.Nat.Squarefree
 public import Mathlib.GroupTheory.Exponent
 public import TauCeti.GroupTheory.NormalSubgroup.MinimalNormal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The socle of a group
 
-The socle `Subgroup.socle G` of a group `G` is the join of its minimal normal subgroups. It is a
-characteristic subgroup, and for a finite group it is the internal direct product of finitely many
-minimal normal subgroups, since these are the atoms of the modular lattice of normal subgroups. A
-finite group has trivial socle only when it is trivial, and a simple group is its own socle. So is
-a finite minimal normal subgroup `N` of a group `G`: the conjugates under `G` of a minimal normal
-subgroup of `N` are minimal normal subgroups of `N` and generate it.
+The socle $`\operatorname{socle}(G)` of a group $`G` is the join of its minimal normal subgroups. It
+is a characteristic subgroup, and for a finite group it is the internal direct product of finitely
+many minimal normal subgroups, since these are the atoms of the modular lattice of normal subgroups.
+A finite group has trivial socle only when it is trivial, and a simple group is its own socle. So is
+a finite minimal normal subgroup $`N` of a group $`G`: the conjugates under $`G` of a minimal normal
+subgroup of $`N` are minimal normal subgroups of $`N` and generate it.
 
 Two distinct minimal normal subgroups meet trivially and so commute elementwise. Hence the socle
 is commutative exactly when every minimal normal subgroup is. This holds in a solvable group, whose
-minimal normal subgroups are commutative; when `G` is moreover finite, its minimal normal
+minimal normal subgroups are commutative; when $`G` is moreover finite, its minimal normal
 subgroups are elementary abelian, so the exponent of the socle is squarefree.
 
 ## Main definitions
 
-* `Subgroup.socle G`: the join of the minimal normal subgroups of `G`.
+* {forward}`Subgroup.socle` of $`G`: the join of the minimal normal subgroups of $`G`.
 
 ## Main results
 
-* `Subgroup.socle_le_iff`: the universal property of the socle as a join.
-* `Subgroup.map_socle`: a group isomorphism maps the socle onto the socle.
-* `Subgroup.characteristic_socle`: the socle is a characteristic subgroup.
-* `Subgroup.socle_eq_bot_iff`: a finite group has trivial socle exactly when it is trivial.
-* `Subgroup.IsMinimalNormal.socle_eq_of_forall_eq`,
-  `Subgroup.IsMinimalNormal.socle_eq_sup_of_forall_eq_or_eq`: the socle of a group with exactly one
-  minimal normal subgroup `N` is `N`, and with exactly the minimal normal subgroups `K` and `L` it
-  is `K ⊔ L`.
-* `Subgroup.IsMinimalNormal.socle_eq_of_centralizer_le`: a minimal normal subgroup containing its
-  centralizer is the socle.
-* `Subgroup.socle_eq_of_centralizer_eq_bot`: a normal subgroup that is a simple group with trivial
-  centralizer is the socle.
-* `Subgroup.socle_eq_top`: the socle of a simple group is the whole group.
-* `Subgroup.IsMinimalNormal.socle_eq_top`: a finite minimal normal subgroup is its own socle.
-* `Subgroup.exists_iSupIndep_iSup_eq_socle`: the socle of a finite group is the join of an
+* {forward}`Subgroup.socle_le_iff`: the universal property of the socle as a join.
+* {forward}`Subgroup.map_socle`: a group isomorphism maps the socle onto the socle.
+* {forward}`Subgroup.characteristic_socle`: the socle is a characteristic subgroup.
+* {forward}`Subgroup.socle_eq_bot_iff`: a finite group has trivial socle exactly when it is trivial.
+* {forward}`Subgroup.IsMinimalNormal.socle_eq_of_forall_eq`,
+  {forward}`Subgroup.IsMinimalNormal.socle_eq_sup_of_forall_eq_or_eq`: the socle of a group with
+  exactly one minimal normal subgroup $`N` is $`N`, and with exactly the minimal normal subgroups
+  $`K` and $`L` it is $`K \sqcup L`.
+* {forward}`Subgroup.IsMinimalNormal.socle_eq_of_centralizer_le`: a minimal normal subgroup
+  containing its centralizer is the socle.
+* {forward}`Subgroup.socle_eq_of_centralizer_eq_bot`: a normal subgroup that is a simple group with
+  trivial centralizer is the socle.
+* {forward}`Subgroup.socle_eq_top`: the socle of a simple group is the whole group.
+* {forward}`Subgroup.IsMinimalNormal.socle_eq_top`: a finite minimal normal subgroup is its own
+  socle.
+* {forward}`Subgroup.exists_iSupIndep_iSup_eq_socle`: the socle of a finite group is the join of an
   independent finite family of minimal normal subgroups.
-* `Subgroup.isMulCommutative_socle_iff`: the socle is commutative exactly when every minimal normal
-  subgroup is.
-* `Subgroup.isMulCommutative_socle`: the socle of a solvable group is commutative.
-* `Subgroup.squarefree_exponent_socle`: the socle of a finite solvable group has squarefree
+* {forward}`Subgroup.isMulCommutative_socle_iff`: the socle is commutative exactly when every
+  minimal normal subgroup is.
+* {forward}`Subgroup.isMulCommutative_socle`: the socle of a solvable group is commutative.
+* {forward}`Subgroup.squarefree_exponent_socle`: the socle of a finite solvable group has squarefree
   exponent.
 
 ## References
 
-* D. J. S. Robinson, *A Course in the Theory of Groups*, 2nd ed., Graduate Texts in Mathematics 80,
+* D. J. S. Robinson, _A Course in the Theory of Groups_, 2nd ed., Graduate Texts in Mathematics 80,
   Springer, 1996, 3.3.15 and 3.3.16.
 -/
 
@@ -65,7 +69,7 @@ namespace Subgroup
 variable {G : Type*} [Group G]
 
 variable (G) in
-/-- The **socle** of a group `G`: the join of the minimal normal subgroups of `G`. -/
+/-- The *socle* of a group {lean}`G`: the join of the minimal normal subgroups of {lean}`G`. -/
 def socle : Subgroup G :=
   sSup {N | N.IsMinimalNormal}
 
@@ -76,7 +80,7 @@ theorem socle_def : socle G = sSup {N : Subgroup G | N.IsMinimalNormal} :=
 theorem le_socle {N : Subgroup G} (hN : N.IsMinimalNormal) : N ≤ socle G :=
   le_sSup hN
 
-/-- The socle lies in a subgroup `H` exactly when every minimal normal subgroup does. -/
+/-- The socle lies in a subgroup {lean}`H` exactly when every minimal normal subgroup does. -/
 theorem socle_le_iff {H : Subgroup G} :
     socle G ≤ H ↔ ∀ N : Subgroup G, N.IsMinimalNormal → N ≤ H :=
   sSup_le_iff
@@ -105,13 +109,14 @@ theorem map_socle {G' : Type*} [Group G'] (e : G ≃* G') :
 instance characteristic_socle : (socle G).Characteristic :=
   characteristic_iff_map_eq.2 map_socle
 
-/-- A minimal normal subgroup `N` to which every minimal normal subgroup is equal is the socle. -/
+/-- A minimal normal subgroup {lean}`N` to which every minimal normal subgroup is equal is the
+socle. -/
 theorem IsMinimalNormal.socle_eq_of_forall_eq {N : Subgroup G} (hN : N.IsMinimalNormal)
     (h : ∀ M : Subgroup G, M.IsMinimalNormal → M = N) : socle G = N :=
   le_antisymm (socle_le_iff.mpr fun _ hM ↦ (h _ hM).le) (le_socle hN)
 
-/-- If `K` and `L` are minimal normal subgroups and every minimal normal subgroup is `K` or `L`,
-then the socle is `K ⊔ L`. -/
+/-- If {lean}`K` and {lean}`L` are minimal normal subgroups and every minimal normal subgroup is
+{lean}`K` or {lean}`L`, then the socle is $`K \sqcup L`. -/
 theorem IsMinimalNormal.socle_eq_sup_of_forall_eq_or_eq {K L : Subgroup G}
     (hK : K.IsMinimalNormal) (hL : L.IsMinimalNormal)
     (h : ∀ M : Subgroup G, M.IsMinimalNormal → M = K ∨ M = L) : socle G = K ⊔ L :=
@@ -142,8 +147,8 @@ theorem socle_eq_bot_iff [Finite G] : socle G = ⊥ ↔ Subsingleton G := by
 theorem socle_eq_top [IsSimpleGroup G] : socle G = ⊤ :=
   top_le_iff.1 (le_socle (isMinimalNormal_top_iff.2 inferInstance))
 
-/-- A finite minimal normal subgroup `N` of a group `G`, as a group, is its own socle: its minimal
-normal subgroups generate it. -/
+/-- A finite minimal normal subgroup {lean}`N` of a group {lean}`G`, as a group, is its own socle:
+its minimal normal subgroups generate it. -/
 theorem IsMinimalNormal.socle_eq_top {N : Subgroup G} [Finite N] (hN : N.IsMinimalNormal) :
     socle N = ⊤ := by
   have := hN.normal
@@ -154,7 +159,7 @@ theorem IsMinimalNormal.socle_eq_top {N : Subgroup G} [Finite N] (hN : N.IsMinim
   rw [eq_top_iff, ← hN.iSup_map_conjNormal_eq_top hA.ne_bot]
   exact iSup_le fun g ↦ le_socle (hA.map_mulEquiv (MulAut.conjNormal g))
 
-/-- **The socle is a direct product of minimal normal subgroups.** The socle of a finite group is
+/-- *The socle is a direct product of minimal normal subgroups.* The socle of a finite group is
 the join of an independent finite family of minimal normal subgroups; equivalently, it is their
 internal direct product. -/
 theorem exists_iSupIndep_iSup_eq_socle [Finite G] :
@@ -178,11 +183,11 @@ theorem isMulCommutative_socle_iff :
       exact setLike_mul_comm hx hy
     · exact hN.commute_of_ne hM hne hx hy
 
-/-- **The socle of a solvable group is commutative.** -/
+/-- *The socle of a solvable group is commutative.* -/
 instance isMulCommutative_socle [Group.IsSolvable G] : IsMulCommutative (socle G) :=
   isMulCommutative_socle_iff.2 fun _ hN ↦ hN.isMulCommutative
 
-/-- **The socle of a finite solvable group has squarefree exponent.** -/
+/-- *The socle of a finite solvable group has squarefree exponent.* -/
 theorem squarefree_exponent_socle [Finite G] [Group.IsSolvable G] :
     Squarefree (Monoid.exponent (socle G)) := by
   -- The socle is a commutative group generated by elements of prime order, so its exponent

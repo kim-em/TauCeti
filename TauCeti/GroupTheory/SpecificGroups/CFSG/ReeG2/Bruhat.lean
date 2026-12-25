@@ -10,61 +10,64 @@ public import Mathlib.GroupTheory.DoubleCoset
 import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.Algebra.Lie.G2.ShortRoot.CrossProduct.TwistedFixedPoint
 import TauCeti.GroupTheory.GroupAction.TwoTransitive.DoubleCoset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Bruhat decomposition of the Ree G₂ fixed-point group
 
-For `q = 3^(2m+1)`, let `G` be the group of Steinberg fixed points of the Ree family `²G₂(q)`,
-with its Borel subgroup `B` of `TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Borel`, its
-unipotent elements `u(x, y, z)` and its Weyl representative `n`. This file proves the Bruhat
-decomposition of rank one
+For $`q = 3^{2m+1}`, let $`G` be the group of Steinberg fixed points of the Ree family
+$`{}^2G_2(q)`, with its Borel subgroup $`B` of
+{module}`TauCeti.GroupTheory.SpecificGroups.CFSG.ReeG2.Borel`, its unipotent elements $`u(x, y, z)`
+and its Weyl representative $`n`. This file proves the Bruhat decomposition of rank one
 
-```text
+```
 G = B ⊔ U n B,
 ```
 
-in which every element outside `B` is `u(x, y, z) n b` for unique `x`, `y`, `z` in the field
-with `q` elements and a unique `b` in `B`. Hence `G` has order `q³ (q³ + 1) (q - 1)`.
+in which every element outside $`B` is $`u(x, y, z) n b` for unique $`x`, $`y`, $`z` in the field
+with $`q` elements and a unique $`b` in $`B`. Hence $`G` has order $`q^3 (q^3 + 1) (q - 1)`.
 
-The matrices of `G` act on a space of dimension seven, and `B` consists of the upper-triangular
-ones. The proof reads everything off the first column `v` of a matrix `g` of `G`.
+The matrices of $`G` act on a space of dimension seven, and $`B` consists of the upper-triangular
+ones. The proof reads everything off the first column $`v` of a matrix $`g` of $`G`.
 
-* If the last entry of `v` vanishes then `g` lies in `B`
-  (`TauCeti.ReeG2LieIndex.mem_fixedBorelSubgroup_iff_apply_six_zero_eq_zero`). This is the
-  statement that `B` is the stabilizer of a line; it rests on the criterion
-  `TauCeti.G2ShortRoot.isUpperTriangular_of_g2SpecialIsogeny_map_eq` for the matrices that
+* If the last entry of $`v` vanishes then $`g` lies in $`B`
+  ({forward}`TauCeti.ReeG2LieIndex.mem_fixedBorelSubgroup_iff_apply_six_zero_eq_zero`). This is the
+  statement that $`B` is the stabilizer of a line; it rests on the criterion
+  {name}`TauCeti.G2ShortRoot.isUpperTriangular_of_g2SpecialIsogeny_map_eq` for the matrices that
   preserve the cross product and are fixed by the twisted special isogeny.
-* Otherwise some unipotent element `u` clears the entries of the first column of `u g` at the
-  indices `3`, `4` and `5`, and then that column is a multiple of the last basis vector
-  (`TauCeti.G2ShortRoot.apply_zero_eq_zero_of_g2SpecialIsogeny_map_eq_of_apply_six_zero_ne_zero`).
-  The Weyl representative reverses the rows, so `n u g` lies in `B`.
+* Otherwise some unipotent element $`u` clears the entries of the first column of $`u g` at the
+  indices $`3`, $`4` and $`5`, and then that column is a multiple of the last basis vector
+  ({name}`TauCeti.G2ShortRoot.apply_zero_eq_zero_of_g2SpecialIsogeny_map_eq_of_apply_six_zero_ne_zero`).
+  The Weyl representative reverses the rows, so $`n u g` lies in $`B`.
 
-Uniqueness comes from the fact that `n B n⁻¹` meets the unipotent subgroup trivially. No
+Uniqueness comes from the fact that $`n B n^{-1}` meets the unipotent subgroup trivially. No
 comparison with a different group realization is used.
 
 ## Main results
 
-* `TauCeti.ReeG2LieIndex.mem_fixedBorelSubgroup_iff_apply_six_zero_eq_zero`: a Steinberg fixed
-  point lies in the Borel subgroup exactly when the last entry of its first column vanishes.
-* `TauCeti.ReeG2LieIndex.exists_eq_fixedUnipotent_mul_fixedWeylRepresentative_mul` and
-  `TauCeti.ReeG2LieIndex.fixedUnipotent_mul_fixedWeylRepresentative_mul_inj`: the normal form
-  `u(x, y, z) n b` of the elements outside the Borel subgroup, and its uniqueness.
-* `TauCeti.ReeG2LieIndex.mul_fixedWeylRepresentative_mul_inj`: an element `u` of the unipotent
-  subgroup `U` and an element `b` of `B` are determined by `u n b`.
-* `TauCeti.ReeG2LieIndex.mem_fixedBorelSubgroup_or_mem_doubleCoset_fixedUnipotentSubgroup`: the
-  Bruhat decomposition `G = B ⊔ U n B`.
-* `TauCeti.ReeG2LieIndex.mem_doubleCoset_fixedWeylRepresentative_iff` and
-  `TauCeti.ReeG2LieIndex.mem_fixedBorelSubgroup_or_mem_doubleCoset`: the Bruhat decomposition
-  `G = B ⊔ B n B`.
-* `TauCeti.ReeG2LieIndex.natCard_fixedPoints`: the group of Steinberg fixed points has order
-  `q³ (q³ + 1) (q - 1)`.
+* {forward}`TauCeti.ReeG2LieIndex.mem_fixedBorelSubgroup_iff_apply_six_zero_eq_zero`: a Steinberg
+  fixed point lies in the Borel subgroup exactly when the last entry of its first column vanishes.
+* {forward}`TauCeti.ReeG2LieIndex.exists_eq_fixedUnipotent_mul_fixedWeylRepresentative_mul` and
+  {forward}`TauCeti.ReeG2LieIndex.fixedUnipotent_mul_fixedWeylRepresentative_mul_inj`: the normal
+  form $`u(x, y, z) n b` of the elements outside the Borel subgroup, and its uniqueness.
+* {forward}`TauCeti.ReeG2LieIndex.mul_fixedWeylRepresentative_mul_inj`: an element $`u` of the
+  unipotent subgroup $`U` and an element $`b` of $`B` are determined by $`u n b`.
+* {forward}`TauCeti.ReeG2LieIndex.mem_fixedBorelSubgroup_or_mem_doubleCoset_fixedUnipotentSubgroup`:
+  the Bruhat decomposition $`G = B \sqcup U n B`.
+* {forward}`TauCeti.ReeG2LieIndex.mem_doubleCoset_fixedWeylRepresentative_iff` and
+  {forward}`TauCeti.ReeG2LieIndex.mem_fixedBorelSubgroup_or_mem_doubleCoset`: the Bruhat
+  decomposition $`G = B \sqcup B n B`.
+* {forward}`TauCeti.ReeG2LieIndex.natCard_fixedPoints`: the group of Steinberg fixed points has
+  order $`q^3 (q^3 + 1) (q - 1)`.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), §§13.5, 13.6 and 14.1.
-* R. Ree, *A family of simple groups associated with the simple Lie algebra of type (G₂)*,
-  Amer. J. Math. **83** (1961), 432--462.
-* J. Tits, *Les groupes simples de Suzuki et de Ree*, Séminaire Bourbaki **210** (1960/61).
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), §§13.5, 13.6 and 14.1.
+* R. Ree, _A family of simple groups associated with the simple Lie algebra of type (G₂)_,
+  Amer. J. Math. *83* (1961), 432--462.
+* J. Tits, _Les groupes simples de Suzuki et de Ree_, Séminaire Bourbaki *210* (1960/61).
 -/
 
 public section
@@ -81,12 +84,12 @@ variable (d : ReeG2LieIndex)
 
 /-! ### The Borel subgroup as the stabilizer of a line -/
 
-/-- The element `2` of the algebraic closure of the field with three elements is nonzero. -/
+/-- The element $`2` of the algebraic closure of the field with three elements is nonzero. -/
 private theorem two_ne_zero_closure : (2 : d.val.Closure) ≠ 0 :=
   ((CharP.isUnit_ofNat_iff (p := 3) Nat.prime_three).mpr (by decide)).ne_zero
 
-/-- **A Steinberg fixed point lies in the Borel subgroup of the Ree group exactly when the last
-entry of the first column of its matrix vanishes**: the Borel subgroup is the stabilizer of the
+/-- *A Steinberg fixed point lies in the Borel subgroup of the Ree group exactly when the last
+entry of the first column of its matrix vanishes*: the Borel subgroup is the stabilizer of the
 line spanned by the first basis vector. -/
 theorem mem_fixedBorelSubgroup_iff_apply_six_zero_eq_zero (g : d.FixedPoints) :
     g ∈ d.fixedBorelSubgroup ↔
@@ -101,7 +104,7 @@ theorem mem_fixedBorelSubgroup_iff_apply_six_zero_eq_zero (g : d.FixedPoints) :
 /-! ### The big cell -/
 
 /-- The last four entries of the first column of the product of a unipotent element and a
-Steinberg fixed point, with `s = 3^(m+1)` for the parameter `q = 3^(2m+1)`. -/
+Steinberg fixed point, with $`s = 3^{m+1}` for the parameter $`q = 3^{2m+1}`. -/
 private theorem coe_fixedUnipotent_mul_apply_zero (x y z : d.val.fixedField) (g : d.FixedPoints) :
     letI M := (((g : d.AmbientGroup) : GL (Fin 7) d.val.Closure) :
       Matrix (Fin 7) (Fin 7) d.val.Closure)
@@ -117,9 +120,10 @@ private theorem coe_fixedUnipotent_mul_apply_zero (x y z : d.val.fixedField) (g 
     ← pow_mul, ← pow_succ]
   simp
 
-/-- For a Steinberg fixed point `g` outside the Borel subgroup of the Ree group, some unipotent
-element `u` puts `n u g` in the Borel subgroup: it clears the entries of the first column at the
-indices `3`, `4` and `5`, and then that column is a multiple of the last basis vector. -/
+/-- For a Steinberg fixed point {lean}`g` outside the Borel subgroup of the Ree group, some
+unipotent element $`u` puts $`n u g` in the Borel subgroup: it clears the entries of the first
+column at the indices $`3`, $`4` and $`5`, and then that column is a multiple of the last basis
+vector. -/
 private theorem exists_fixedWeylRepresentative_mul_fixedUnipotent_mul_mem {g : d.FixedPoints}
     (hg : g ∉ d.fixedBorelSubgroup) :
     ∃ x y z, d.fixedWeylRepresentative * d.fixedUnipotent x y z * g ∈ d.fixedBorelSubgroup := by
@@ -162,9 +166,9 @@ private theorem exists_fixedWeylRepresentative_mul_fixedUnipotent_mul_mem {g : d
     ring
   · rwa [h6]
 
-/-- **The big cell of the Ree group**: every Steinberg fixed point outside the Borel subgroup is
-`u(x, y, z) n b` for a unipotent element `u(x, y, z)`, the Weyl representative `n` and an element
-`b` of the Borel subgroup. -/
+/-- *The big cell of the Ree group*: every Steinberg fixed point outside the Borel subgroup is
+$`u(x, y, z) n b` for a unipotent element $`u(x, y, z)`, the Weyl representative $`n` and an element
+$`b` of the Borel subgroup. -/
 theorem exists_eq_fixedUnipotent_mul_fixedWeylRepresentative_mul {g : d.FixedPoints}
     (hg : g ∉ d.fixedBorelSubgroup) :
     ∃ x y z, ∃ b ∈ d.fixedBorelSubgroup,
@@ -174,15 +178,15 @@ theorem exists_eq_fixedUnipotent_mul_fixedWeylRepresentative_mul {g : d.FixedPoi
   rw [← fixedUnipotent_inv, mul_assoc, mul_assoc, ← mul_assoc d.fixedWeylRepresentative,
     fixedWeylRepresentative_mul_self, one_mul, inv_mul_cancel_left]
 
-/-- A product `a n b` of the Weyl representative `n` of the Ree group with elements `a` and `b` of
-the Borel subgroup does not lie in the Borel subgroup. -/
+/-- A product $`a n b` of the Weyl representative $`n` of the Ree group with elements {lean}`a` and
+{lean}`b` of the Borel subgroup does not lie in the Borel subgroup. -/
 theorem mul_fixedWeylRepresentative_mul_notMem_fixedBorelSubgroup {a b : d.FixedPoints}
     (ha : a ∈ d.fixedBorelSubgroup) (hb : b ∈ d.fixedBorelSubgroup) :
     a * d.fixedWeylRepresentative * b ∉ d.fixedBorelSubgroup := fun h ↦
   d.fixedWeylRepresentative_notMem_fixedBorelSubgroup <|
     (Subgroup.mul_mem_cancel_left _ ha).mp ((Subgroup.mul_mem_cancel_right _ hb).mp h)
 
-/-- An element `u(x, y, z) n b` of the big cell of the Ree group does not lie in the Borel
+/-- An element $`u(x, y, z) n b` of the big cell of the Ree group does not lie in the Borel
 subgroup. -/
 @[simp]
 theorem fixedUnipotent_mul_fixedWeylRepresentative_mul_notMem_fixedBorelSubgroup
@@ -191,9 +195,9 @@ theorem fixedUnipotent_mul_fixedWeylRepresentative_mul_notMem_fixedBorelSubgroup
   d.mul_fixedWeylRepresentative_mul_notMem_fixedBorelSubgroup
     (d.fixedUnipotent_mem_fixedBorelSubgroup x y z) hb
 
-/-- **The factors of an element of the big cell of the Ree group are unique**: an element `u` of
-the unipotent subgroup and an element `b` of the Borel subgroup are determined by `u n b`, since
-the unipotent subgroup meets `n B n⁻¹` trivially. -/
+/-- *The factors of an element of the big cell of the Ree group are unique*: an element {lean}`u` of
+the unipotent subgroup and an element {lean}`b` of the Borel subgroup are determined by $`u n b`,
+since the unipotent subgroup meets $`n B n^{-1}` trivially. -/
 theorem mul_fixedWeylRepresentative_mul_inj {u u' b b' : d.FixedPoints}
     (hu : u ∈ d.fixedUnipotentSubgroup) (hu' : u' ∈ d.fixedUnipotentSubgroup)
     (hb : b ∈ d.fixedBorelSubgroup) (hb' : b' ∈ d.fixedBorelSubgroup) :
@@ -208,8 +212,8 @@ theorem mul_fixedWeylRepresentative_mul_inj {u u' b b' : d.FixedPoints}
   · rintro ⟨rfl, rfl⟩
     rfl
 
-/-- **The normal form of the big cell of the Ree group is unique**: the parameters of the
-unipotent element and the element of the Borel subgroup are determined by `u(x, y, z) n b`. -/
+/-- *The normal form of the big cell of the Ree group is unique*: the parameters of the
+unipotent element and the element of the Borel subgroup are determined by $`u(x, y, z) n b`. -/
 @[simp]
 theorem fixedUnipotent_mul_fixedWeylRepresentative_mul_inj {x y z x' y' z' : d.val.fixedField}
     {b b' : d.FixedPoints} (hb : b ∈ d.fixedBorelSubgroup) (hb' : b' ∈ d.fixedBorelSubgroup) :
@@ -221,9 +225,9 @@ theorem fixedUnipotent_mul_fixedWeylRepresentative_mul_inj {x y z x' y' z' : d.v
 
 /-! ### The Bruhat decomposition -/
 
-/-- **The rank-one Bruhat decomposition of the Ree group, with the unipotent subgroup**: every
-Steinberg fixed point lies in the Borel subgroup `B` or in the double coset `U n B` of the Weyl
-representative, where `U` is the unipotent subgroup. -/
+/-- *The rank-one Bruhat decomposition of the Ree group, with the unipotent subgroup*: every
+Steinberg fixed point lies in the Borel subgroup $`B` or in the double coset $`U n B` of the Weyl
+representative, where $`U` is the unipotent subgroup. -/
 theorem mem_fixedBorelSubgroup_or_mem_doubleCoset_fixedUnipotentSubgroup (g : d.FixedPoints) :
     g ∈ d.fixedBorelSubgroup ∨
       g ∈ DoubleCoset.doubleCoset d.fixedWeylRepresentative
@@ -233,8 +237,8 @@ theorem mem_fixedBorelSubgroup_or_mem_doubleCoset_fixedUnipotentSubgroup (g : d.
   exact DoubleCoset.mem_doubleCoset.mpr
     ⟨_, d.fixedUnipotent_mem_fixedUnipotentSubgroup x y z, b, hb, rfl⟩
 
-/-- **The double coset of the Weyl representative of the Ree group is the complement of the Borel
-subgroup**: the Bruhat decomposition `G = B ⊔ B n B`. -/
+/-- *The double coset of the Weyl representative of the Ree group is the complement of the Borel
+subgroup*: the Bruhat decomposition $`G = B \sqcup B n B`. -/
 theorem mem_doubleCoset_fixedWeylRepresentative_iff (g : d.FixedPoints) :
     g ∈ DoubleCoset.doubleCoset d.fixedWeylRepresentative d.fixedBorelSubgroup
         d.fixedBorelSubgroup ↔ g ∉ d.fixedBorelSubgroup := by
@@ -247,8 +251,8 @@ theorem mem_doubleCoset_fixedWeylRepresentative_iff (g : d.FixedPoints) :
     exact DoubleCoset.mem_doubleCoset.mpr
       ⟨u, d.fixedUnipotentSubgroup_le_fixedBorelSubgroup hu, b, hb, rfl⟩
 
-/-- **The rank-one Bruhat decomposition of the Ree group**: every Steinberg fixed point lies in
-the Borel subgroup `B` or in the double coset `B n B` of the Weyl representative. -/
+/-- *The rank-one Bruhat decomposition of the Ree group*: every Steinberg fixed point lies in
+the Borel subgroup $`B` or in the double coset $`B n B` of the Weyl representative. -/
 theorem mem_fixedBorelSubgroup_or_mem_doubleCoset (g : d.FixedPoints) :
     g ∈ d.fixedBorelSubgroup ∨
       g ∈ DoubleCoset.doubleCoset d.fixedWeylRepresentative d.fixedBorelSubgroup
@@ -257,9 +261,9 @@ theorem mem_fixedBorelSubgroup_or_mem_doubleCoset (g : d.FixedPoints) :
 
 /-! ### The order -/
 
-/-- **The group of Steinberg fixed points of the Ree family has order `q³ (q³ + 1) (q - 1)`**: the
-Borel subgroup has order `q³ (q - 1)` and the big cell is the product of the unipotent subgroup,
-of order `q³`, and the Borel subgroup. -/
+/-- *The group of Steinberg fixed points of the Ree family has order $`q^3 (q^3 + 1) (q - 1)`*: the
+Borel subgroup has order $`q^3 (q - 1)` and the big cell is the product of the unipotent subgroup,
+of order $`q^3`, and the Borel subgroup. -/
 theorem natCard_fixedPoints :
     Nat.card d.FixedPoints =
       d.val.fieldOrder ^ 3 * (d.val.fieldOrder ^ 3 + 1) * (d.val.fieldOrder - 1) := by

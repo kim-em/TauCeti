@@ -13,14 +13,16 @@ public import Mathlib.Algebra.Field.ZMod
 import Mathlib.Data.Fintype.EquivFin
 public import Mathlib.GroupTheory.Sylow
 
+set_option doc.verso true
+
 /-!
 # The two-by-two wreath product in the symmetric group on four points
 
 The imprimitive action of the cyclic group of order two, wreath itself, permutes four points.
-Its faithful image has order eight and index three in `S₄`, hence is a Sylow two-subgroup, and it
-carries the transitive-group label `4T3` of the dihedral group of order eight. The action is not
+Its faithful image has order eight and index three in $`S_4`, hence is a Sylow two-subgroup, and it
+carries the transitive-group label $`4T_3` of the dihedral group of order eight. The action is not
 primitive: its two fibres of two points are nontrivial blocks.
-We write the cyclic group as `Multiplicative (ZMod 2)`: its group law is addition modulo two.
+We write the cyclic group as {lean}`Multiplicative (ZMod 2)`: its group law is addition modulo two.
 -/
 
 public section
@@ -29,7 +31,9 @@ open Equiv
 
 namespace TauCeti
 
-/-- The imprimitive action of `C₂ ≀ S₂` on two blocks of two points, transported to `Fin 4`. -/
+/-- The imprimitive action of $`C_2 \wr S_2` on two blocks of two points, transported to
+{lean}`Fin 4`.
+-/
 noncomputable def wreathTwoToPermFour :
     WreathProduct (Multiplicative (ZMod 2)) (Fin 2) →* Perm (Fin 4) :=
   (Fintype.equivFinOfCardEq (α := Fin 2 × ZMod 2) (by decide)).permCongrHom.toMonoidHom.comp
@@ -49,7 +53,7 @@ theorem wreathTwoToPermFour_injective : Function.Injective wreathTwoToPermFour :
   exact (Fintype.equivFinOfCardEq (α := Fin 2 × ZMod 2) (by decide)).permCongrHom.injective.comp
     (WreathProduct.imprimitiveToPerm_injective (Multiplicative (ZMod 2)) (Fin 2) (ZMod 2))
 
-/-- The imprimitive action of `C₂ ≀ S₂` on four points is not primitive: its two fibres of two
+/-- The imprimitive action of $`C_2 \wr S_2` on four points is not primitive: its two fibres of two
 points are nontrivial blocks. -/
 theorem not_isPreprimitive_range_wreathTwoToPermFour :
     ¬ MulAction.IsPreprimitive wreathTwoToPermFour.range (Fin 4) := by
@@ -73,7 +77,7 @@ private theorem wreathTwoToPermFour_rangeRestrict_bijective :
   · rintro ⟨x, ⟨y, rfl⟩⟩
     exact ⟨y, rfl⟩
 
-/-- The image of `C₂ ≀ S₂` in `S₄` has order eight. -/
+/-- The image of $`C_2 \wr S_2` in $`S_4` has order eight. -/
 theorem natCard_range_wreathTwoToPermFour :
     Nat.card wreathTwoToPermFour.range = 8 := by
   have hcard := Nat.card_congr (Equiv.ofBijective _ wreathTwoToPermFour_rangeRestrict_bijective)
@@ -81,7 +85,7 @@ theorem natCard_range_wreathTwoToPermFour :
   rw [← Nat.card_congr (Multiplicative.ofAdd (α := ZMod 2))]
   simp [Nat.card_eq_fintype_card, ZMod.card]
 
-/-- The image of `C₂ ≀ S₂` has index three in `S₄`. -/
+/-- The image of $`C_2 \wr S_2` has index three in $`S_4`. -/
 @[simp]
 theorem index_range_wreathTwoToPermFour : wreathTwoToPermFour.range.index = 3 := by
   have h := wreathTwoToPermFour.range.index_mul_card
@@ -90,7 +94,7 @@ theorem index_range_wreathTwoToPermFour : wreathTwoToPermFour.range.index = 3 :=
     simpa [Nat.factorial] using h
   omega
 
-/-- The image of `C₂ ≀ S₂` is a Sylow two-subgroup of `S₄`. -/
+/-- The image of $`C_2 \wr S_2` is a Sylow two-subgroup of $`S_4`. -/
 noncomputable def wreathTwoSylowFour : Sylow 2 (Perm (Fin 4)) :=
   (IsPGroup.of_card (n := 3) natCard_range_wreathTwoToPermFour).toSylow
     (by rw [index_range_wreathTwoToPermFour]; decide)
@@ -100,7 +104,7 @@ theorem wreathTwoSylowFour_toSubgroup :
     (wreathTwoSylowFour : Subgroup (Perm (Fin 4))) = wreathTwoToPermFour.range := by
   simp [wreathTwoSylowFour]
 
-/-- The two-by-two wreath product is canonically isomorphic to its Sylow image in `S₄`. -/
+/-- The two-by-two wreath product is canonically isomorphic to its Sylow image in $`S_4`. -/
 noncomputable def wreathTwoSylowFourEquiv :
     WreathProduct (Multiplicative (ZMod 2)) (Fin 2) ≃* wreathTwoSylowFour := by
   rw [wreathTwoSylowFour_toSubgroup]
@@ -117,7 +121,7 @@ theorem coe_wreathTwoSylowFourEquiv (w :
   cases wreathTwoSylowFour_toSubgroup
   rfl
 
-/-- The Sylow image of the two-by-two wreath product has the transitive-group label `4T3`. -/
+/-- The Sylow image of the two-by-two wreath product has the transitive-group label $`4T_3`. -/
 theorem transitiveGroupLabel_wreathTwoToPermFour :
     TransitiveGroupLabel (⟨2, by simp⟩ : TransitiveGroupIndex 4)
       wreathTwoToPermFour.range :=

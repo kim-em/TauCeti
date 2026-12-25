@@ -12,82 +12,95 @@ public import TauCeti.GroupTheory.Perm.Inversion
 public import TauCeti.GroupTheory.SpecificGroups.Braid.Basic
 import TauCeti.Data.Fin.Basic
 import TauCeti.Data.List.Rotate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symmetric group as the Coxeter group of type `A`
+# The symmetric group as the Coxeter group of type $`A`
 
-The symmetric group on `n` letters is the Coxeter group of type `A_{n-1}`: with the adjacent
-transpositions `s i = (i i+1)`, `i < n - 1`, as simple reflections, `Equiv.Perm (Fin n)` is
-presented by the Coxeter matrix `CoxeterMatrix.A (n - 1)`. This file constructs that Coxeter
-system, `TauCeti.permCoxeterSystem n`, and identifies its combinatorics:
+The symmetric group on $`n` letters is the Coxeter group of type $`A_{n-1}`: with the adjacent
+transpositions $`s(i) = (i \; i+1)`, $`i < n - 1`, as simple reflections,
+{forward_lean}`Equiv.Perm (Fin n)` is presented by the Coxeter matrix
+{forward_lean}`CoxeterMatrix.A (n - 1)`. This file constructs that Coxeter system,
+{forward_lean}`TauCeti.permCoxeterSystem n`, and identifies its combinatorics:
 
-* a simple reflection `s i` is a right descent of `σ` exactly when `σ` reverses the order of the
-  two letters `i` and `i + 1`;
-* the Coxeter length of `σ` is its number of inversions, the pairs `x < y` with `σ y < σ x`;
+* a simple reflection $`s(i)` is a right descent of $`\sigma` exactly when $`\sigma` reverses the
+  order of the two letters $`i` and $`i + 1`;
+* the Coxeter length of $`\sigma` is its number of inversions, the pairs $`x < y` with
+  $`\sigma y < \sigma x`;
 * a Coxeter element, a product of all the adjacent transpositions each taken once in any order, is
-  an `n`-cycle, so the Coxeter number of type `A_{n-1}` is `n`. In the natural order the product
-  `s 0 * s 1 * ⋯ * s (n - 2)` is the cycle `(0 1 ⋯ n-1)`.
+  an $`n`-cycle, so the Coxeter number of type $`A_{n-1}` is $`n`. In the natural order the product
+  $`s(0) \cdot s(1) \cdot \cdots \cdot s(n - 2)` is the cycle $`(0 1 \cdots n-1)`.
 
-The indexing follows `TauCeti.BraidGroup`: the simple reflection `s i` is
-`TauCeti.BraidGroup.transposition i`, which swaps the strands `TauCeti.BraidGroup.strand i` and
-`TauCeti.BraidGroup.strandSucc i`, so that the canonical map from the braid group onto this
-Coxeter group is the strand permutation `TauCeti.BraidGroup.permHom`.
+The indexing follows {name}`TauCeti.BraidGroup`: the simple reflection $`s(i)` is
+{forward_lean}`TauCeti.BraidGroup.transposition i`, which swaps the strands
+{forward_lean}`TauCeti.BraidGroup.strand i` and {forward_lean}`TauCeti.BraidGroup.strandSucc i`, so
+that the canonical map from the braid group onto this Coxeter group is the strand permutation
+{name}`TauCeti.BraidGroup.permHom`.
 
-With the Coxeter system in place, the general Coxeter theory applies to permutations: reduced
-words and the length API of `Mathlib.GroupTheory.Coxeter.Length`, and Matsumoto's theorem
-`TauCeti.matsumoto`, which evaluates braid-relation-satisfying generators of any monoid along
-reduced words of a permutation. That is the form in which the standard basis `T_w` of a type-`A`
-Iwahori–Hecke algebra is defined.
+With the Coxeter system in place, the general Coxeter theory applies to permutations: reduced words
+and the length API of {module}`Mathlib.GroupTheory.Coxeter.Length`, and Matsumoto's theorem
+{name (scope := "TauCeti.GroupTheory.Coxeter.Matsumoto")}`TauCeti.matsumoto`, which evaluates
+braid-relation-satisfying generators of any monoid along reduced words of a permutation. That is the
+form in which the standard basis $`T_w` of a type-$`A` Iwahori–Hecke algebra is defined.
 
 ## Main definitions
 
-* `TauCeti.permCoxeterSystem n`: the Coxeter system of type `A_{n-1}` on `Equiv.Perm (Fin n)`.
+* {forward_lean}`TauCeti.permCoxeterSystem n`: the Coxeter system of type $`A_{n-1}` on
+  {forward_lean}`Equiv.Perm (Fin n)`.
 
 ## Main results
 
-* `TauCeti.permCoxeterSystem_simple`: its simple reflections are the adjacent transpositions.
-* `TauCeti.isRightDescent_permCoxeterSystem_iff` and `TauCeti.isLeftDescent_permCoxeterSystem_iff`:
-  descents are the reversed adjacent pairs of `σ` and of `σ⁻¹`.
-* `TauCeti.permCoxeterSystem_length_eq_card_inversion`: the Coxeter length is the number of
+* {forward}`TauCeti.permCoxeterSystem_simple`: its simple reflections are the adjacent
+  transpositions.
+* {forward}`TauCeti.isRightDescent_permCoxeterSystem_iff` and
+  {forward}`TauCeti.isLeftDescent_permCoxeterSystem_iff`: descents are the reversed adjacent pairs
+  of $`\sigma` and of $`\sigma^{-1}`.
+* {forward}`TauCeti.permCoxeterSystem_length_eq_card_inversion`: the Coxeter length is the number of
   inversions.
-* `TauCeti.card_filter_lt_and_comp_lt_eq_permCoxeterSystem_length`: the pairs inverted by a
-  rearrangement `s ∘ σ` of a strictly sorted `s ∘ τ` number the Coxeter length of `τ⁻¹ * σ`.
-* `TauCeti.lengthPowHom_neg_one_permCoxeterSystem`: the length-parity character `w ↦ (-1) ^ ℓ(w)`
-  is `Equiv.Perm.sign`.
-* `Equiv.Perm.permCoxeterSystem_length_decomposeFin'Symm`: inserting `i` at the first position
-  adds `i` to the Coxeter length.
-* `TauCeti.isCycle_wordProd_permCoxeterSystem`, `TauCeti.cycleType_wordProd_permCoxeterSystem`
-  and `TauCeti.orderOf_wordProd_permCoxeterSystem`: every Coxeter element is a cycle through all
-  `n` letters, of order `n`.
-* `TauCeti.permCoxeterSystem_wordProd_finRange`: the Coxeter element in the natural order is
-  `finRotate n`.
-* `TauCeti.prod_map_transposition_take_reverse_apply_zero` and
-  `TauCeti.prod_map_transposition_take_reverse_apply_of_lt`: the descending product
-  `s (t - 1) * ⋯ * s 0` sends `0` to `t` and fixes the letters beyond `t`.
-* `TauCeti.BraidGroup.permHom_eq_toCoxeterGroup`: the strand permutation of a braid is the
-  canonical map from the Artin group of type `A` onto its Coxeter group.
+* {forward}`TauCeti.card_filter_lt_and_comp_lt_eq_permCoxeterSystem_length`: the pairs inverted by a
+  rearrangement $`s \circ \sigma` of a strictly sorted $`s \circ \tau` number the Coxeter length of
+  $`\tau^{-1} \cdot \sigma`.
+* {forward}`TauCeti.lengthPowHom_neg_one_permCoxeterSystem`: the length-parity character
+  $`w \mapsto (-1)^{\mathcal{l}}(w)` is {name}`Equiv.Perm.sign`.
+* {forward}`Equiv.Perm.permCoxeterSystem_length_decomposeFin'Symm`: inserting $`i` at the first
+  position adds $`i` to the Coxeter length.
+* {forward}`TauCeti.isCycle_wordProd_permCoxeterSystem`,
+  {forward}`TauCeti.cycleType_wordProd_permCoxeterSystem` and
+  {forward}`TauCeti.orderOf_wordProd_permCoxeterSystem`: every Coxeter element is a cycle through
+  all $`n` letters, of order $`n`.
+* {forward}`TauCeti.permCoxeterSystem_wordProd_finRange`: the Coxeter element in the natural order
+  is {forward_lean}`finRotate n`.
+* {forward}`TauCeti.prod_map_transposition_take_reverse_apply_zero` and
+  {forward}`TauCeti.prod_map_transposition_take_reverse_apply_of_lt`: the descending product
+  $`s(t - 1) \cdot \cdots \cdot s(0)` sends $`0` to $`t` and fixes the letters beyond $`t`.
+* {forward}`TauCeti.BraidGroup.permHom_eq_toCoxeterGroup`: the strand permutation of a braid is the
+  canonical map from the Artin group of type $`A` onto its Coxeter group.
 
 ## Implementation notes
 
-The Coxeter system is produced by `CoxeterSystem.ofExchange`, the characterization of Coxeter
-systems by the exchange condition. The exchange condition for adjacent transpositions comes from
-one observation: along a word `s_{a₁} ⋯ s_{aₖ}` for `σ`, follow the two values taken at the letters
-`i` and `i + 1` by the suffix products `s_{aⱼ} ⋯ s_{aₖ}`. An adjacent transposition reverses the
-relative order of exactly one pair of values, so if `σ` reverses the order of `i` and `i + 1`, some
-letter `s_{aⱼ}` reverses that pair, and deleting it spells `σ * s i`.
+The Coxeter system is produced by {name}`CoxeterSystem.ofExchange`, the characterization of Coxeter
+systems by the exchange condition. The exchange condition for adjacent transpositions comes from one
+observation: along a word $`s_{a_1} \cdots s_{a_k}` for $`\sigma`, follow the two values taken at
+the letters $`i` and $`i + 1` by the suffix products $`s_{a_j} \cdots s_{a_k}`. An adjacent
+transposition reverses the relative order of exactly one pair of values, so if $`\sigma` reverses
+the order of $`i` and $`i + 1`, some letter $`s_{a_j}` reverses that pair, and deleting it spells
+$`\sigma \cdot s(i)`.
 
-That a Coxeter element is an `n`-cycle is proved for all orderings at once, by induction on `k`: a
-word using each of `s 0, …, s (k - 1)` exactly once spells a cycle through the letters `0, …, k`.
-Cutting a word that uses each of `s 0, …, s k` once at its letter `s k` writes it as `a * s k * b`,
-which is conjugate by `a` to `s k * (b * a)`. The word for `b * a` uses each of
-`s 0, …, s (k - 1)` once, so it spells a cycle through `0, …, k`, and composing with `s k`, the
-transposition of `k` with the new letter `k + 1`, inserts `k + 1` into that cycle.
+That a Coxeter element is an $`n`-cycle is proved for all orderings at once, by induction on $`k`: a
+word using each of $`s 0, \ldots, s (k - 1)` exactly once spells a cycle through the letters
+$`0, \ldots, k`. Cutting a word that uses each of $`s 0, \ldots, s k` once at its letter $`s(k)`
+writes it as $`a \cdot s(k) \cdot b`, which is conjugate by $`a` to $`s(k) \cdot (b \cdot a)`. The
+word for $`b \cdot a` uses each of $`s 0, \ldots, s (k - 1)` once, so it spells a cycle through
+$`0, \ldots, k`, and composing with $`s(k)`, the transposition of $`k` with the new letter $`k + 1`,
+inserts $`k + 1` into that cycle.
 
 ## References
 
-* A. Björner and F. Brenti, *Combinatorics of Coxeter Groups*, Springer GTM 231 (2005),
+* A. Björner and F. Brenti, _Combinatorics of Coxeter Groups_, Springer GTM 231 (2005),
   Sections 1.5 and 1.6.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, CUP (1990), Section 1.9.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, CUP (1990), Section 1.9.
 -/
 
 public section
@@ -98,7 +111,7 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The product of two adjacent transpositions has the order prescribed by the type-`A` Coxeter
+/-- The product of two adjacent transpositions has the order prescribed by the type-$`A` Coxeter
 matrix. -/
 private theorem orderOf_transposition_mul_transposition (i j : Fin (n - 1)) :
     orderOf (transposition i * transposition j) = CoxeterMatrix.A (n - 1) i j := by
@@ -127,9 +140,9 @@ private theorem orderOf_transposition_mul_transposition (i j : Fin (n - 1)) :
       ← transposition_mul_transposition_comm h2, mul_assoc, transposition_mul_self, mul_one,
       transposition_mul_self]
 
-/-- **Exchange for adjacent transpositions.** If the product `σ` of a word in the adjacent
-transpositions reverses the order of the letters `i` and `i + 1`, then deleting one letter of the
-word spells `σ * s i`. The word need not be reduced. -/
+/-- *Exchange for adjacent transpositions.* If the product $`\sigma` of a word in the adjacent
+transpositions reverses the order of the letters {lean}`i` and $`i + 1`, then deleting one letter of
+the word spells $`\sigma \cdot s(i)`. The word need not be reduced. -/
 private theorem exists_prod_eraseIdx_eq_mul_transposition (ω : List (Fin (n - 1)))
     {i : Fin (n - 1)} (h : (ω.map transposition).prod (strandSucc i) <
       (ω.map transposition).prod (strand i)) :
@@ -152,7 +165,7 @@ private theorem exists_prod_eraseIdx_eq_mul_transposition (ω : List (Fin (n - 1
       refine ⟨0, by simp, ?_⟩
       rw [List.eraseIdx_cons_zero, mul_assoc, hcomm, ← mul_assoc, transposition_mul_self, one_mul]
 
-/-- The homomorphism from the Coxeter group of type `A_{n-1}` to the symmetric group sending each
+/-- The homomorphism from the Coxeter group of type $`A_{n-1}` to the symmetric group sending each
 simple reflection to the corresponding adjacent transposition. -/
 private noncomputable def toPerm (n : ℕ) : (CoxeterMatrix.A (n - 1)).Group →* Equiv.Perm (Fin n) :=
   (CoxeterMatrix.A (n - 1)).toCoxeterSystem.lift
@@ -180,7 +193,7 @@ private theorem toPerm_surjective (n : ℕ) : Function.Surjective (toPerm n) := 
   rw [← h, MonoidHom.coe_comp] at hs
   exact hs.of_comp
 
-/-- The least number of adjacent transpositions whose product is `σ`. -/
+/-- The least number of adjacent transpositions whose product is {lean}`σ`. -/
 private noncomputable def wordLength (n : ℕ) (σ : Equiv.Perm (Fin n)) : ℕ :=
   sInf {k | ∃ ω : List (Fin (n - 1)),
     toPerm n ((CoxeterMatrix.A (n - 1)).toCoxeterSystem.wordProd ω) = σ ∧ ω.length = k}
@@ -219,8 +232,8 @@ private theorem exchange_toPerm (ω : List (Fin (n - 1))) (i : Fin (n - 1))
   rw [List.length_eraseIdx_of_lt hj] at hle
   omega
 
-/-- The symmetric group `Equiv.Perm (Fin n)` as the Coxeter group of type `A_{n-1}`, with the
-adjacent transpositions `TauCeti.BraidGroup.transposition i` as simple reflections. -/
+/-- The symmetric group {lean}`Equiv.Perm (Fin n)` as the Coxeter group of type $`A_{n-1}`, with the
+adjacent transpositions {forward_lean}`TauCeti.BraidGroup.transposition i` as simple reflections. -/
 noncomputable def permCoxeterSystem (n : ℕ) :
     CoxeterSystem (CoxeterMatrix.A (n - 1)) (Equiv.Perm (Fin n)) :=
   (CoxeterMatrix.A (n - 1)).toCoxeterSystem.ofExchange (toPerm n) (wordLength n)
@@ -229,22 +242,22 @@ noncomputable def permCoxeterSystem (n : ℕ) :
       exact orderOf_transposition_mul_transposition i j)
     isLeast_wordLength exchange_toPerm
 
-/-- The simple reflections of the type-`A` Coxeter system on `Equiv.Perm (Fin n)` are the
+/-- The simple reflections of the type-$`A` Coxeter system on {lean}`Equiv.Perm (Fin n)` are the
 adjacent transpositions. -/
 @[simp]
 theorem permCoxeterSystem_simple (i : Fin (n - 1)) :
     (permCoxeterSystem n).simple i = transposition i := by
   rw [permCoxeterSystem, CoxeterSystem.ofExchange_simple, toPerm_simple]
 
-/-- A word in the type-`A` Coxeter system on `Equiv.Perm (Fin n)` spells the product of the
+/-- A word in the type-$`A` Coxeter system on {lean}`Equiv.Perm (Fin n)` spells the product of the
 corresponding adjacent transpositions. -/
 @[simp]
 theorem permCoxeterSystem_wordProd (ω : List (Fin (n - 1))) :
     (permCoxeterSystem n).wordProd ω = (ω.map transposition).prod := by
   rw [CoxeterSystem.wordProd, funext permCoxeterSystem_simple]
 
-/-- Right multiplication by `s i` shortens a permutation that reverses the order of the letters
-`i` and `i + 1`. -/
+/-- Right multiplication by $`s(i)` shortens a permutation that reverses the order of the letters
+{lean}`i` and $`i + 1`. -/
 private theorem length_mul_transposition_lt {σ : Equiv.Perm (Fin n)} {i : Fin (n - 1)}
     (h : σ (strandSucc i) < σ (strand i)) :
     (permCoxeterSystem n).length (σ * transposition i) < (permCoxeterSystem n).length σ := by
@@ -256,8 +269,8 @@ private theorem length_mul_transposition_lt {σ : Equiv.Perm (Fin n)} {i : Fin (
   rw [hω.eq, permCoxeterSystem_wordProd]
   omega
 
-/-- **Right descents of a permutation.** The simple reflection `s i` is a right descent of `σ`
-exactly when `σ` reverses the order of the letters `i` and `i + 1`. -/
+/-- *Right descents of a permutation.* The simple reflection $`s(i)` is a right descent of {lean}`σ`
+exactly when {lean}`σ` reverses the order of the letters {lean}`i` and $`i + 1`. -/
 theorem isRightDescent_permCoxeterSystem_iff {σ : Equiv.Perm (Fin n)} {i : Fin (n - 1)} :
     (permCoxeterSystem n).IsRightDescent σ i ↔ σ (strandSucc i) < σ (strand i) := by
   refine ⟨fun hd ↦ ?_, fun h ↦ by
@@ -271,14 +284,14 @@ theorem isRightDescent_permCoxeterSystem_iff {σ : Equiv.Perm (Fin n)} {i : Fin 
   rw [CoxeterSystem.IsRightDescent, permCoxeterSystem_simple] at hd
   omega
 
-/-- **Left descents of a permutation.** The simple reflection `s i` is a left descent of `σ`
-exactly when `σ⁻¹` reverses the order of the letters `i` and `i + 1`. -/
+/-- *Left descents of a permutation.* The simple reflection $`s(i)` is a left descent of {lean}`σ`
+exactly when $`\sigma^{-1}` reverses the order of the letters {lean}`i` and $`i + 1`. -/
 theorem isLeftDescent_permCoxeterSystem_iff {σ : Equiv.Perm (Fin n)} {i : Fin (n - 1)} :
     (permCoxeterSystem n).IsLeftDescent σ i ↔ σ⁻¹ (strandSucc i) < σ⁻¹ (strand i) := by
   rw [← CoxeterSystem.isRightDescent_inv_iff, isRightDescent_permCoxeterSystem_iff]
 
-/-- **The Coxeter length of a permutation is its number of inversions**, the pairs of letters
-`x < y` with `σ y < σ x`. -/
+/-- *The Coxeter length of a permutation is its number of inversions*, the pairs of letters
+$`x < y` with $`\sigma y < \sigma x`. -/
 theorem permCoxeterSystem_length_eq_card_inversion (σ : Equiv.Perm (Fin n)) :
     (permCoxeterSystem n).length σ =
       (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ σ p.2 < σ p.1).card := by
@@ -305,9 +318,10 @@ theorem permCoxeterSystem_length_eq_card_inversion (σ : Equiv.Perm (Fin n)) :
       Finset.inversions_univ] at hcard
     rw [← hcard, ← ih _ hlen]
 
-/-- **Inversions of a rearrangement are a Coxeter length.** If `τ` sorts `s` strictly increasingly,
-the pairs `x < y` inverted by `s ∘ σ`, that is, with `s (σ y) < s (σ x)`, are the inversions of
-`τ⁻¹ * σ`, so their number is the Coxeter length of `τ⁻¹ * σ`. -/
+/-- *Inversions of a rearrangement are a Coxeter length.* If {lean}`τ` sorts {lean}`s` strictly
+increasingly, the pairs $`x < y` inverted by $`s \circ \sigma`, that is, with
+$`s(\sigma(y)) < s(\sigma(x))`, are the inversions of $`\tau^{-1} \cdot \sigma`, so their number is
+the Coxeter length of $`\tau^{-1} \cdot \sigma`. -/
 theorem card_filter_lt_and_comp_lt_eq_permCoxeterSystem_length {α : Type*} [LinearOrder α]
     {s : Fin n → α} {τ : Equiv.Perm (Fin n)} (hτ : StrictMono (s ∘ τ)) (σ : Equiv.Perm (Fin n)) :
     (Finset.univ.filter fun p : Fin n × Fin n => p.1 < p.2 ∧ s (σ p.2) < s (σ p.1)).card =
@@ -317,7 +331,8 @@ theorem card_filter_lt_and_comp_lt_eq_permCoxeterSystem_length {α : Type*} [Lin
   rw [← hτ.lt_iff_lt]
   simp
 
-/-- **The length-parity character of `TauCeti.permCoxeterSystem n` is `Equiv.Perm.sign`.** -/
+/-- *The length-parity character of {lean}`TauCeti.permCoxeterSystem n` is {name}`Equiv.Perm.sign`.*
+-/
 theorem lengthPowHom_neg_one_permCoxeterSystem (n : ℕ)
     (h : (-1 : ℤˣ) ^ 2 = 1 := by decide) :
     (permCoxeterSystem n).lengthPowHom (-1 : ℤˣ) h = Equiv.Perm.sign :=
@@ -337,7 +352,7 @@ theorem _root_.Equiv.Perm.neg_one_pow_length_permCoxeterSystem {R : Type*} [Ring
 
 /-! ### Coxeter elements -/
 
-/-- A product of adjacent transpositions `s i` with `i < k` preserves the letters `≤ k`. -/
+/-- A product of adjacent transpositions $`s(i)` with $`i < k` preserves the letters $`\le k`. -/
 private theorem val_prod_map_transposition_le_iff {k : ℕ} {ω : List (Fin (n - 1))}
     (hω : ∀ i ∈ ω, (i : ℕ) < k) (y : Fin n) :
     ((ω.map transposition).prod y : ℕ) ≤ k ↔ (y : ℕ) ≤ k := by
@@ -349,8 +364,8 @@ private theorem val_prod_map_transposition_le_iff {k : ℕ} {ω : List (Fin (n -
       ← ih fun i hi ↦ hω i (List.mem_cons_of_mem a hi)]
     split_ifs <;> omega
 
-/-- The core induction: a product of the adjacent transpositions `s i`, `i < k`, each taken once
-in any order, is the cycle through the letters `0, …, k` in some order. -/
+/-- The core induction: a product of the adjacent transpositions $`s(i)`, $`i < k`, each taken once
+in any order, is the cycle through the letters $`0, \ldots, k` in some order. -/
 private theorem exists_formPerm_eq_prod_map_transposition (k : ℕ) (hk : k < n)
     (ω : List (Fin (n - 1))) (hω : ω.Nodup) (hmem : ∀ i, i ∈ ω ↔ (i : ℕ) < k) :
     ∃ L : List (Fin n), L.Nodup ∧ (∀ x, x ∈ L ↔ (x : ℕ) ≤ k) ∧
@@ -407,8 +422,8 @@ private theorem exists_formPerm_eq_prod_map_transposition (k : ℕ) (hk : k < n)
       ext x
       simp
 
-/-- A word using each simple reflection of `S_n` exactly once spells a single cycle through all `n`
-letters. -/
+/-- A word using each simple reflection of $`S_n` exactly once spells a single cycle through all
+{lean}`n` letters. -/
 private theorem exists_formPerm_eq_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
     (hω : ω.Perm (List.finRange (n - 1))) (hn : n ≠ 0) :
     ∃ L : List (Fin n), L.Nodup ∧ L.length = n ∧ (permCoxeterSystem n).wordProd ω = L.formPerm := by
@@ -419,15 +434,15 @@ private theorem exists_formPerm_eq_wordProd_permCoxeterSystem {ω : List (Fin (n
     Finset.eq_univ_of_forall fun x ↦ List.mem_toFinset.mpr ((hLmem x).2 (by omega))
   rw [← List.toFinset_card_of_nodup hLnd, huniv, Finset.card_univ, Fintype.card_fin]
 
-/-- **A Coxeter element of `S_n` is an `n`-cycle.** A product of all the adjacent transpositions,
-each taken once in any order, is a cycle. -/
+/-- *A Coxeter element of $`S_n` is an {lean}`n`-cycle.* A product of all the adjacent
+transpositions, each taken once in any order, is a cycle. -/
 theorem isCycle_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
     (hω : ω.Perm (List.finRange (n - 1))) (hn : 2 ≤ n) :
     ((permCoxeterSystem n).wordProd ω).IsCycle := by
   obtain ⟨L, hLnd, hLlen, hL⟩ := exists_formPerm_eq_wordProd_permCoxeterSystem hω (by omega)
   exact hL ▸ List.isCycle_formPerm hLnd (by rw [hLlen]; exact hn)
 
-/-- A Coxeter element of `S_n`, for `n ≥ 2`, moves every letter. -/
+/-- A Coxeter element of $`S_n`, for $`n \ge 2`, moves every letter. -/
 theorem supportFinset_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
     (hω : ω.Perm (List.finRange (n - 1))) (hn : 2 ≤ n) :
     ((permCoxeterSystem n).wordProd ω).supportFinset = Finset.univ := by
@@ -436,14 +451,14 @@ theorem supportFinset_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
   refine Finset.eq_univ_of_card _ ?_
   rw [List.toFinset_card_of_nodup hLnd, hLlen, Fintype.card_fin]
 
-/-- The cycle type of a Coxeter element of `S_n`, for `n ≥ 2`, is `{n}`. -/
+/-- The cycle type of a Coxeter element of $`S_n`, for $`n \ge 2`, is {lean}`({n} : Multiset ℕ)`. -/
 theorem cycleType_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
     (hω : ω.Perm (List.finRange (n - 1))) (hn : 2 ≤ n) :
     ((permCoxeterSystem n).wordProd ω).cycleType = {n} := by
   rw [(isCycle_wordProd_permCoxeterSystem hω hn).cycleType,
     supportFinset_wordProd_permCoxeterSystem hω hn, Finset.card_univ, Fintype.card_fin]
 
-/-- Any two letters lie in the same cycle of a Coxeter element of `S_n`. -/
+/-- Any two letters lie in the same cycle of a Coxeter element of $`S_n`. -/
 theorem sameCycle_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
     (hω : ω.Perm (List.finRange (n - 1))) (x y : Fin n) :
     ((permCoxeterSystem n).wordProd ω).SameCycle x y := by
@@ -455,8 +470,8 @@ theorem sameCycle_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
       (Equiv.Perm.mem_supportFinset_iff.mp (hsupp ▸ Finset.mem_univ x))
       (Equiv.Perm.mem_supportFinset_iff.mp (hsupp ▸ Finset.mem_univ y))
 
-/-- **The Coxeter number of type `A_{n-1}` is `n`.** Every Coxeter element of `S_n`, a product of
-all the adjacent transpositions each taken once in any order, has order `n`. -/
+/-- *The Coxeter number of type $`A_{n-1}` is {lean}`n`.* Every Coxeter element of $`S_n`, a product
+of all the adjacent transpositions each taken once in any order, has order {lean}`n`. -/
 theorem orderOf_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
     (hω : ω.Perm (List.finRange (n - 1))) (hn : n ≠ 0) :
     orderOf ((permCoxeterSystem n).wordProd ω) = n := by
@@ -466,8 +481,8 @@ theorem orderOf_wordProd_permCoxeterSystem {ω : List (Fin (n - 1))}
   · rw [(isCycle_wordProd_permCoxeterSystem hω hn').orderOf,
       supportFinset_wordProd_permCoxeterSystem hω hn', Finset.card_univ, Fintype.card_fin]
 
-/-- The product `s 0 * ⋯ * s (k - 1)` of the first `k` adjacent transpositions is the cycle
-`(0 1 ⋯ k)`. -/
+/-- The product $`s(0) \cdot \cdots \cdot s(k - 1)` of the first {lean}`k` adjacent transpositions
+is the cycle $`(0 1 \cdots k)`. -/
 private theorem val_prod_map_transposition_take_finRange {k : ℕ} (hk : k ≤ n - 1) (x : Fin n) :
     ((((List.finRange (n - 1)).take k).map transposition).prod x : ℕ) =
       if (x : ℕ) < k then (x : ℕ) + 1 else if (x : ℕ) = k then 0 else x := by
@@ -483,9 +498,11 @@ private theorem val_prod_map_transposition_take_finRange {k : ℕ} (hk : k ≤ n
     simp only [Fin.val_cast]
     split_ifs <;> omega
 
-/-- **The Coxeter cycle of `S_n`.** The Coxeter element `s 0 * s 1 * ⋯ * s (n - 2)`, the product
-of the adjacent transpositions in their natural order, is the cycle `(0 1 ⋯ n-1)`, that is
-`finRotate n : i ↦ i + 1` modulo `n`. -/
+/-- *The Coxeter cycle of $`S_n`.* The Coxeter element
+$`s(0) \cdot s(1) \cdot \cdots \cdot s(n - 2)`, the product of the adjacent transpositions in their
+natural order, is the cycle $`(0 1 \cdots n-1)`, that is {lean}`finRotate n`, $`i \mapsto i + 1`
+modulo {lean}`n`.
+-/
 theorem permCoxeterSystem_wordProd_finRange :
     (permCoxeterSystem n).wordProd (List.finRange (n - 1)) = finRotate n := by
   ext x
@@ -501,8 +518,8 @@ theorem permCoxeterSystem_wordProd_reverse_finRange :
     (permCoxeterSystem n).wordProd (List.finRange (n - 1)).reverse = (finRotate n)⁻¹ := by
   rw [CoxeterSystem.wordProd_reverse, permCoxeterSystem_wordProd_finRange]
 
-/-- The rotation `finRotate n` has Coxeter length `n - 1`: its inversions are the pairs formed
-by a letter before the last one and the last letter. -/
+/-- The rotation {lean}`finRotate n` has Coxeter length $`n - 1`: its inversions are the pairs
+formed by a letter before the last one and the last letter. -/
 theorem permCoxeterSystem_length_finRotate :
     (permCoxeterSystem n).length (finRotate n) = n - 1 := by
   rcases n with _ | m
@@ -529,22 +546,23 @@ theorem permCoxeterSystem_length_finRotate :
       exact ⟨Fin.castSucc_lt_last x, by simp [Fin.lt_def]⟩
   rw [hs, Finset.card_map, Finset.card_univ, Fintype.card_fin, Nat.add_sub_cancel]
 
-/-- The natural word `s 0 * s 1 * ⋯ * s (n - 2)` of the Coxeter cycle is reduced. -/
+/-- The natural word $`s(0) \cdot s(1) \cdot \cdots \cdot s(n - 2)` of the Coxeter cycle is reduced.
+-/
 theorem permCoxeterSystem_isReduced_finRange :
     (permCoxeterSystem n).IsReduced (List.finRange (n - 1)) := by
   rw [CoxeterSystem.IsReduced, permCoxeterSystem_wordProd_finRange,
     permCoxeterSystem_length_finRotate, List.length_finRange]
 
-/-- The descending product `s (t - 1) * ⋯ * s 0` of the first `t` adjacent transpositions sends
-the first letter to `t`. -/
+/-- The descending product $`s(t - 1) \cdot \cdots \cdot s(0)` of the first {lean}`t` adjacent
+transpositions sends the first letter to {lean}`t`. -/
 theorem prod_map_transposition_take_reverse_apply_zero (t : ℕ) (ht : t < n + 1) :
     ((((List.finRange (n + 1 - 1)).take t).reverse).map transposition).prod 0 = ⟨t, ht⟩ := by
   rw [← permCoxeterSystem_wordProd, CoxeterSystem.wordProd_reverse, permCoxeterSystem_wordProd,
     Equiv.Perm.inv_eq_iff_eq, Fin.ext_iff, val_prod_map_transposition_take_finRange (by omega)]
   simp
 
-/-- The descending product `s (t - 1) * ⋯ * s 0` of the first `t` adjacent transpositions fixes
-the letters beyond `t`. -/
+/-- The descending product $`s(t - 1) \cdot \cdots \cdot s(0)` of the first {lean}`t` adjacent
+transpositions fixes the letters beyond {lean}`t`. -/
 theorem prod_map_transposition_take_reverse_apply_of_lt (t : ℕ) {s : Fin (n + 1)}
     (hs : t < (s : ℕ)) :
     ((((List.finRange (n + 1 - 1)).take t).reverse).map transposition).prod s = s := by
@@ -556,8 +574,8 @@ end TauCeti
 
 namespace Equiv.Perm
 
-/-- The length of the permutation obtained by inserting `i` at the first position is
-`i` plus the length of the original permutation. -/
+/-- The length of the permutation obtained by inserting {lean}`i` at the first position is
+{lean}`i` plus the length of the original permutation. -/
 -- The explicit Coxeter index keeps the characteristic rule in simp normal form.
 @[simp]
 theorem permCoxeterSystem_length_decomposeFin'Symm {n : ℕ}
@@ -571,7 +589,7 @@ end Equiv.Perm
 
 namespace TauCeti.BraidGroup
 
-/-- The strand permutation of a braid is the canonical map from the Artin group of type `A` onto
+/-- The strand permutation of a braid is the canonical map from the Artin group of type $`A` onto
 its Coxeter group, realized as the symmetric group. -/
 theorem permHom_eq_toCoxeterGroup (n : ℕ) :
     permHom n = ArtinGroup.toCoxeterGroup (TauCeti.permCoxeterSystem n) :=

@@ -7,44 +7,47 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Suzuki.Basic
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeB.Two.Agreement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Suzuki special isogeny in the pinned symplectic model
 
-This file extends the shared rank-two `B₂` carrier comparison with the data specific to a
-`TauCeti.SuzukiLieIndex`. On the standard symplectic matrix group it uses the existing
+This file extends the shared rank-two $`B_2` carrier comparison with the data specific to a
+{name}`TauCeti.SuzukiLieIndex`. On the standard symplectic matrix group it uses the existing
 characteristic-two special isogeny, defines its odd power, and transports both maps independently
 to the pinned `Sp₄/ℤ` scheme points. It then proves that the shared carrier equivalence intertwines
 both maps.
 
-The pinned half-Frobenius is the matrix special isogeny `TauCeti.specialIsogeny`, rather than a
-map transported from the explicit carrier. Its odd power is therefore an independently built
+The pinned half-Frobenius is the matrix special isogeny {name}`TauCeti.specialIsogeny`, rather than
+a map transported from the explicit carrier. Its odd power is therefore an independently built
 pinned Steinberg map. The square relation and the numbered simple-root equations below verify that
 this pinned map has the expected half-Frobenius behavior.
 
 ## Main definitions
 
-* `TauCeti.SuzukiLieIndex.symplecticSteinberg`: the odd power of the imported special isogeny on
-  the standard symplectic matrix group.
-* `TauCeti.SuzukiLieIndex.pinnedHalfFrobenius` and
-  `TauCeti.SuzukiLieIndex.pinnedSteinberg`: the corresponding independently defined maps on the
-  pinned scheme points.
+* {forward}`TauCeti.SuzukiLieIndex.symplecticSteinberg`: the odd power of the imported special
+  isogeny on the standard symplectic matrix group.
+* {forward}`TauCeti.SuzukiLieIndex.pinnedHalfFrobenius` and
+  {forward}`TauCeti.SuzukiLieIndex.pinnedSteinberg`: the corresponding independently defined maps on
+  the pinned scheme points.
 
 ## Main results
 
-* `TauCeti.SuzukiLieIndex.carrierEquivPinned_halfFrobenius` and
-  `TauCeti.SuzukiLieIndex.carrierEquivPinned_steinberg`: the carrier equivalence intertwines the
-  Suzuki maps.
-* `TauCeti.SuzukiLieIndex.pinnedHalfFrobenius_pinnedHalfFrobenius`: the pinned special isogeny
-  squares to prime-field Frobenius.
-* `TauCeti.SuzukiLieIndex.pinnedHalfFrobenius_pinnedSimpleRootSubgroup`: its action on the
+* {forward}`TauCeti.SuzukiLieIndex.carrierEquivPinned_halfFrobenius` and
+  {forward}`TauCeti.SuzukiLieIndex.carrierEquivPinned_steinberg`: the carrier equivalence
+  intertwines the Suzuki maps.
+* {forward}`TauCeti.SuzukiLieIndex.pinnedHalfFrobenius_pinnedHalfFrobenius`: the pinned special
+  isogeny squares to prime-field Frobenius.
+* {forward}`TauCeti.SuzukiLieIndex.pinnedHalfFrobenius_pinnedSimpleRootSubgroup`: its action on the
   numbered simple-root subgroups has the expected exponents.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§12.3 and 13.4.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plates II and III.
+* R. W. Carter, _Simple Groups of Lie Type_, §§12.3 and 13.4.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plates II and III.
 -/
 
 public section
@@ -58,8 +61,8 @@ variable (d : SuzukiLieIndex)
 
 /-! ## The special isogeny and the Steinberg map on the symplectic side -/
 
-/-- **The Steinberg map of a Suzuki index on the standard symplectic matrix group**: the odd power
-`τ ^ (2m+1)` of the special isogeny, for `2m+1` the field exponent the index records. -/
+/-- *The Steinberg map of a Suzuki index on the standard symplectic matrix group*: the odd power
+$`\tau^{2m+1}` of the special isogeny, for $`2m+1` the field exponent the index records. -/
 noncomputable def symplecticSteinberg :
     d.toRankTwoBLieIndex.StandardGroup →* d.toRankTwoBLieIndex.StandardGroup :=
   HPow.hPow (α := Monoid.End d.toRankTwoBLieIndex.StandardGroup)
@@ -72,8 +75,8 @@ noncomputable def pinnedHalfFrobenius :
     ((TauCeti.specialIsogeny (R := d.val.Closure)).comp
       d.toRankTwoBLieIndex.pinnedEquivSymplectic.toMonoidHom)
 
-/-- **The independently defined Steinberg map on the pinned symplectic scheme points**: the odd
-power `τ ^ (2m+1)` of the pinned special isogeny. -/
+/-- *The independently defined Steinberg map on the pinned symplectic scheme points*: the odd
+power $`\tau^{2m+1}` of the pinned special isogeny. -/
 noncomputable def pinnedSteinberg :
     d.toRankTwoBLieIndex.PinnedGroup →* d.toRankTwoBLieIndex.PinnedGroup :=
   HPow.hPow (α := Monoid.End d.toRankTwoBLieIndex.PinnedGroup) d.pinnedHalfFrobenius
@@ -108,7 +111,7 @@ theorem pinnedEquivSymplectic_pinnedSteinberg (g : d.toRankTwoBLieIndex.PinnedGr
 
 /-! ## The comparison on a Suzuki index -/
 
-/-- **The carrier equivalence intertwines the two special isogenies.** -/
+/-- *The carrier equivalence intertwines the two special isogenies.* -/
 @[simp]
 theorem carrierEquivSymplectic_halfFrobenius (g : d.toRankTwoBLieIndex.AmbientGroup) :
     d.toRankTwoBLieIndex.carrierEquivSymplectic (d.halfFrobenius g) =
@@ -117,7 +120,7 @@ theorem carrierEquivSymplectic_halfFrobenius (g : d.toRankTwoBLieIndex.AmbientGr
     RankTwoBLieIndex.carrierEquivSymplectic_apply, halfFrobenius_def,
     SpStd.pointsMulEquivGLSymplecticFin_specialIsogeny]
 
-/-- **The carrier equivalence intertwines the two Steinberg maps.** Both sides are the same odd
+/-- *The carrier equivalence intertwines the two Steinberg maps.* Both sides are the same odd
 power of their own special isogeny. -/
 @[simp]
 theorem carrierEquivSymplectic_steinberg (g : d.toRankTwoBLieIndex.AmbientGroup) :
@@ -146,8 +149,8 @@ theorem carrierEquivPinned_halfFrobenius (g : d.toRankTwoBLieIndex.AmbientGroup)
     carrierEquivSymplectic_halfFrobenius, pinnedEquivSymplectic_pinnedHalfFrobenius,
     RankTwoBLieIndex.pinnedEquivSymplectic_carrierEquivPinned]
 
-/-- **The explicit carrier's Steinberg map agrees with the independently defined Steinberg map on
-the pinned symplectic scheme points.** -/
+/-- *The explicit carrier's Steinberg map agrees with the independently defined Steinberg map on
+the pinned symplectic scheme points.* -/
 @[simp]
 theorem carrierEquivPinned_steinberg (g : d.toRankTwoBLieIndex.AmbientGroup) :
     d.toRankTwoBLieIndex.carrierEquivPinned (d.steinberg g) =
@@ -159,8 +162,8 @@ theorem carrierEquivPinned_steinberg (g : d.toRankTwoBLieIndex.AmbientGroup) :
 
 /-! ## The pinned half-Frobenius is a half-Frobenius -/
 
-/-- **The square of the special isogeny on the pinned symplectic scheme points is the prime-field
-Frobenius.** Together with the simple-root equation below this is what makes the pinned map a
+/-- *The square of the special isogeny on the pinned symplectic scheme points is the prime-field
+Frobenius.* Together with the simple-root equation below this is what makes the pinned map a
 half-Frobenius in the sense the Suzuki family's Steinberg map is built from. -/
 @[simp]
 theorem pinnedHalfFrobenius_pinnedHalfFrobenius (g : d.toRankTwoBLieIndex.PinnedGroup) :
@@ -175,8 +178,8 @@ theorem pinnedHalfFrobenius_pinnedHalfFrobenius (g : d.toRankTwoBLieIndex.Pinned
     ← carrierEquivSymplectic_halfFrobenius, halfFrobenius_halfFrobenius,
     RankTwoBLieIndex.carrierEquivSymplectic_primeFrobenius]
 
-/-- **The special isogeny exchanges the two numbered simple root subgroups of the standard
-symplectic matrix group**, raising the parameter to the index's exponent at that root, which is one
+/-- *The special isogeny exchanges the two numbered simple root subgroups of the standard
+symplectic matrix group*, raising the parameter to the index's exponent at that root, which is one
 at the long simple root and the defining characteristic at the short one. -/
 @[simp]
 theorem specialIsogeny_symplecticSimpleRootSubgroup (i : Fin d.val.rank)
@@ -190,8 +193,8 @@ theorem specialIsogeny_symplecticSimpleRootSubgroup (i : Fin d.val.rank)
     ← carrierEquivSymplectic_halfFrobenius, halfFrobenius_simpleRootSubgroup,
     RankTwoBLieIndex.carrierEquivSymplectic_simpleRootSubgroup]
 
-/-- **The special isogeny exchanges the two numbered simple root subgroups of the pinned symplectic
-scheme points**, with the same exponents. -/
+/-- *The special isogeny exchanges the two numbered simple root subgroups of the pinned symplectic
+scheme points*, with the same exponents. -/
 @[simp]
 theorem pinnedHalfFrobenius_pinnedSimpleRootSubgroup (i : Fin d.val.rank)
     (u : Multiplicative d.val.Closure) :

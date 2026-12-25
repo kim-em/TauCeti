@@ -10,29 +10,41 @@ public import Mathlib.GroupTheory.Perm.Cycle.Factors
 public import TauCeti.GroupTheory.Perm.ComputedCycleType
 import Mathlib.Dynamics.PeriodicPts.Lemmas
 import TauCeti.GroupTheory.Perm.Cycle.PeriodicOrbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cycles of a permutation with a last point inserted
 
-A permutation `τ` of `Fin (n + 1)` restricts to a permutation `σ` of `Fin n` by deleting the last
-point `Fin.last n` from its cycle. Either that point is fixed by `τ`, so that
-`τ i.castSucc = (σ i).castSucc` for all `i`, or it sits in the cycle of `σ` just before some `k`,
-so that `τ (Fin.last n) = k.castSucc` and `τ i.castSucc` is `Fin.last n` when `σ i = k` and
-`(σ i).castSucc` otherwise. This file compares the orbits, minimal periods, cycles and cycle
-minima of `τ` and `σ` in both cases.
+A permutation $`\tau` of {forward_lean}`Fin (n + 1)` restricts to a permutation $`\sigma` of
+{forward_lean}`Fin n` by deleting the last point {forward_lean}`Fin.last n` from its cycle. Either
+that point is fixed by $`\tau`, so that
+{forward_lean}`(τ : Equiv.Perm (Fin (n + 1))) (i : Fin n).castSucc = ((σ : Equiv.Perm (Fin n)) i).castSucc`
+for all $`i`, or it sits in the cycle of $`\sigma` just before some $`k`, so that
+{forward_lean}`(τ : Equiv.Perm (Fin (n + 1))) (Fin.last n) = (k : Fin n).castSucc` and
+{forward_lean}`(τ : Equiv.Perm (Fin (n + 1))) (i : Fin n).castSucc` is {forward_lean}`Fin.last n`
+when $`\sigma i = k` and {forward_lean}`((σ : Equiv.Perm (Fin n)) (i : Fin n)).castSucc` otherwise.
+This file compares the orbits, minimal periods, cycles and cycle minima of $`\tau` and $`\sigma` in
+both cases.
 
 ## Main declarations
 
-* `Equiv.Perm.pow_apply_castSucc_of_forall`, `Equiv.Perm.minimalPeriod_castSucc_of_forall`,
-  `Equiv.Perm.sameCycle_castSucc_iff_of_forall`: if `τ` follows `σ` along the orbit of `i`, the
-  orbit, minimal period and cycle of `i.castSucc` under `τ` are those of `i` under `σ`.
-* `Equiv.Perm.pow_succ_apply_last_of_insert`, `Equiv.Perm.minimalPeriod_last_of_insert`,
-  `Equiv.Perm.sameCycle_last_castSucc_iff_of_insert`: if the last point is inserted just before
-  `k`, its orbit runs through the orbit of `k`, and its cycle is that of `k` with one more point.
-* `Equiv.Perm.sameCycle_castSucc_castSucc_iff_of_insert`,
-  `Equiv.Perm.filter_isCycleMin_of_insert`, `Equiv.Perm.filter_isCycleMin_of_fix`: the points of
-  `Fin n` lie in the same cycle of `τ` exactly when they do for `σ`, and the cycle minima of `τ`
-  are those of `σ`, together with the last point when it is fixed.
+* {forward}`Equiv.Perm.pow_apply_castSucc_of_forall`,
+  {forward}`Equiv.Perm.minimalPeriod_castSucc_of_forall`,
+  {forward}`Equiv.Perm.sameCycle_castSucc_iff_of_forall`: if $`\tau` follows $`\sigma` along the
+  orbit of $`i`, the orbit, minimal period and cycle of {forward_lean}`(i : Fin n).castSucc` under
+  $`\tau` are those of $`i` under $`\sigma`.
+* {forward}`Equiv.Perm.pow_succ_apply_last_of_insert`,
+  {forward}`Equiv.Perm.minimalPeriod_last_of_insert`,
+  {forward}`Equiv.Perm.sameCycle_last_castSucc_iff_of_insert`: if the last point is inserted just
+  before $`k`, its orbit runs through the orbit of $`k`, and its cycle is that of $`k` with one more
+  point.
+* {forward}`Equiv.Perm.sameCycle_castSucc_castSucc_iff_of_insert`,
+  {forward}`Equiv.Perm.filter_isCycleMin_of_insert`, {forward}`Equiv.Perm.filter_isCycleMin_of_fix`:
+  the points of {forward_lean}`Fin n` lie in the same cycle of $`\tau` exactly when they do for
+  $`\sigma`, and the cycle minima of $`\tau` are those of $`\sigma`, together with the last point
+  when it is fixed.
 -/
 
 public section
@@ -43,10 +55,10 @@ namespace Equiv.Perm
 
 variable {n : ℕ} {σ : Perm (Fin n)} {τ : Perm (Fin (n + 1))} {k : Fin n}
 
-/-! ### Following `σ` along an orbit -/
+/-! ### Following $`\sigma` along an orbit -/
 
-/-- If `τ` follows `σ` along the orbit of `i`, read through `Fin.castSucc`, then so do its
-powers. -/
+/-- If {lean}`τ` follows {lean}`σ` along the orbit of {lean}`i`, read through {name}`Fin.castSucc`,
+then so do its powers. -/
 theorem pow_apply_castSucc_of_forall
     {i : Fin n} (h : ∀ j : ℕ, τ ((σ ^ j) i).castSucc = ((σ ^ (j + 1)) i).castSucc) (j : ℕ) :
     (τ ^ j) i.castSucc = ((σ ^ j) i).castSucc := by
@@ -54,8 +66,8 @@ theorem pow_apply_castSucc_of_forall
   | zero => simp
   | succ j ih => rw [pow_succ', mul_apply, ih, h]
 
-/-- If `τ` follows `σ` along the orbit of `i`, then `i.castSucc` has the same minimal period under
-`τ` as `i` under `σ`. -/
+/-- If {lean}`τ` follows {lean}`σ` along the orbit of {lean}`i`, then {lean}`i.castSucc` has the
+same minimal period under {lean}`τ` as {lean}`i` under {lean}`σ`. -/
 theorem minimalPeriod_castSucc_of_forall
     {i : Fin n} (h : ∀ j : ℕ, τ ((σ ^ j) i).castSucc = ((σ ^ (j + 1)) i).castSucc) :
     minimalPeriod τ i.castSucc = minimalPeriod σ i :=
@@ -63,8 +75,8 @@ theorem minimalPeriod_castSucc_of_forall
     simp only [IsPeriodicPt, IsFixedPt, iterate_eq_pow, pow_apply_castSucc_of_forall h,
       Fin.castSucc_inj]
 
-/-- If `τ` follows `σ` along the orbit of `i`, then the cycle of `i.castSucc` under `τ` is the
-image of the orbit of `i` under `σ`. -/
+/-- If {lean}`τ` follows {lean}`σ` along the orbit of {lean}`i`, then the cycle of
+{lean}`i.castSucc` under {lean}`τ` is the image of the orbit of {lean}`i` under {lean}`σ`. -/
 theorem sameCycle_castSucc_iff_of_forall
     {i : Fin n} (h : ∀ j : ℕ, τ ((σ ^ j) i).castSucc = ((σ ^ (j + 1)) i).castSucc)
     (u : Fin (n + 1)) : τ.SameCycle i.castSucc u ↔ ∃ j : ℕ, ((σ ^ j) i).castSucc = u := by
@@ -72,8 +84,9 @@ theorem sameCycle_castSucc_iff_of_forall
   obtain ⟨j, hj⟩ := hu.exists_nat_pow_eq
   exact ⟨j, by rw [← hj, pow_apply_castSucc_of_forall h]⟩
 
-/-- If `τ` follows `σ` along the orbit of `i`, then `i.castSucc` and `j.castSucc` lie in the same
-cycle of `τ` exactly when `i` and `j` lie in the same cycle of `σ`. -/
+/-- If {lean}`τ` follows {lean}`σ` along the orbit of {lean}`i`, then {lean}`i.castSucc` and
+{lean}`j.castSucc` lie in the same cycle of {lean}`τ` exactly when {lean}`i` and {lean}`j` lie in
+the same cycle of {lean}`σ`. -/
 theorem sameCycle_castSucc_castSucc_iff_of_forall {i : Fin n}
     (h : ∀ j : ℕ, τ ((σ ^ j) i).castSucc = ((σ ^ (j + 1)) i).castSucc) (j : Fin n) :
     τ.SameCycle i.castSucc j.castSucc ↔ σ.SameCycle i j := by
@@ -81,16 +94,16 @@ theorem sameCycle_castSucc_castSucc_iff_of_forall {i : Fin n}
   simp only [Fin.castSucc_inj]
   exact ⟨fun ⟨m, hm⟩ ↦ ⟨m, by simp [hm]⟩, fun h ↦ h.exists_nat_pow_eq⟩
 
-/-- If `τ` agrees with `σ` on `Fin n`, read through `Fin.castSucc`, then `τ` follows `σ` along
-every orbit. -/
+/-- If {lean}`τ` agrees with {lean}`σ` on {lean}`Fin n`, read through {name}`Fin.castSucc`, then
+{lean}`τ` follows {lean}`σ` along every orbit. -/
 theorem apply_castSucc_pow_apply_of_fix (hc : ∀ i, τ i.castSucc = (σ i).castSucc) (i : Fin n)
     (j : ℕ) : τ ((σ ^ j) i).castSucc = ((σ ^ (j + 1)) i).castSucc := by
   rw [hc, pow_succ', mul_apply]
 
-/-! ### Inserting the last point just before `k` -/
+/-! ### Inserting the last point just before $`k` -/
 
-/-- If the last point is inserted just before `k`, then `τ` follows `σ` along every orbit that
-does not contain `k`. -/
+/-- If the last point is inserted just before {lean}`k`, then {lean}`τ` follows {lean}`σ` along
+every orbit that does not contain {lean}`k`. -/
 theorem apply_castSucc_pow_apply_of_insert
     (hc : ∀ i, τ i.castSucc = if σ i = k then Fin.last n else (σ i).castSucc)
     {i : Fin n} (hi : ¬ σ.SameCycle k i) (j : ℕ) :
@@ -98,8 +111,8 @@ theorem apply_castSucc_pow_apply_of_insert
   rw [hc, ite_eq_right fun h ↦ hi (SameCycle.symm ⟨((j + 1 : ℕ) : ℤ), by
     rw [zpow_natCast, pow_succ', mul_apply, h]⟩), pow_succ', mul_apply]
 
-/-- If the last point is inserted just before `k`, then before returning, the orbit of the last
-point under `τ` runs through the orbit of `k` under `σ`. -/
+/-- If the last point is inserted just before {lean}`k`, then before returning, the orbit of the
+last point under {lean}`τ` runs through the orbit of {lean}`k` under {lean}`σ`. -/
 theorem pow_succ_apply_last_of_insert
     (hc : ∀ i, τ i.castSucc = if σ i = k then Fin.last n else (σ i).castSucc)
     (hl : τ (Fin.last n) = k.castSucc) {j : ℕ} (hj : j < minimalPeriod σ k) :
@@ -110,8 +123,8 @@ theorem pow_succ_apply_last_of_insert
     rw [pow_succ', mul_apply, ih (by omega), hc, ← mul_apply, ← pow_succ',
       ite_eq_right (pow_apply_ne_self_of_pos_of_lt_minimalPeriod j.succ_ne_zero hj)]
 
-/-- If the last point is inserted just before `k`, it returns to itself after one more step than
-`k` does under `σ`. -/
+/-- If the last point is inserted just before {lean}`k`, it returns to itself after one more step
+than {lean}`k` does under {lean}`σ`. -/
 theorem pow_minimalPeriod_add_one_apply_last_of_insert
     (hc : ∀ i, τ i.castSucc = if σ i = k then Fin.last n else (σ i).castSucc)
     (hl : τ (Fin.last n) = k.castSucc) :
@@ -124,8 +137,8 @@ theorem pow_minimalPeriod_add_one_apply_last_of_insert
     ← mul_apply, ← pow_succ', h]
   simp
 
-/-- If the last point is inserted just before `k`, its minimal period under `τ` is one more than
-that of `k` under `σ`. -/
+/-- If the last point is inserted just before {lean}`k`, its minimal period under {lean}`τ` is one
+more than that of {lean}`k` under {lean}`σ`. -/
 theorem minimalPeriod_last_of_insert
     (hc : ∀ i, τ i.castSucc = if σ i = k then Fin.last n else (σ i).castSucc)
     (hl : τ (Fin.last n) = k.castSucc) :
@@ -142,8 +155,8 @@ theorem minimalPeriod_last_of_insert
     pow_succ_apply_last_of_insert hc hl (by omega)] at h
   exact Fin.castSucc_ne_last _ h
 
-/-- If the last point is inserted just before `k`, it lies in the same cycle of `τ` as
-`i.castSucc` exactly when `k` and `i` lie in the same cycle of `σ`. -/
+/-- If the last point is inserted just before {lean}`k`, it lies in the same cycle of {lean}`τ` as
+{lean}`i.castSucc` exactly when {lean}`k` and {lean}`i` lie in the same cycle of {lean}`σ`. -/
 theorem sameCycle_last_castSucc_iff_of_insert
     (hc : ∀ i, τ i.castSucc = if σ i = k then Fin.last n else (σ i).castSucc)
     (hl : τ (Fin.last n) = k.castSucc) (i : Fin n) :
@@ -171,8 +184,9 @@ theorem sameCycle_last_castSucc_iff_of_insert
     rw [zpow_natCast, pow_succ_apply_last_of_insert hc hl (Nat.mod_lt _ hp),
       ← iterate_eq_pow, iterate_mod_minimalPeriod_eq, iterate_eq_pow, hm]
 
-/-- If the last point is inserted just before `k`, then `i.castSucc` and `j.castSucc` lie in the
-same cycle of `τ` exactly when `i` and `j` lie in the same cycle of `σ`. -/
+/-- If the last point is inserted just before {lean}`k`, then {lean}`i.castSucc` and
+{lean}`j.castSucc` lie in the same cycle of {lean}`τ` exactly when {lean}`i` and {lean}`j` lie in
+the same cycle of {lean}`σ`. -/
 theorem sameCycle_castSucc_castSucc_iff_of_insert
     (hc : ∀ i, τ i.castSucc = if σ i = k then Fin.last n else (σ i).castSucc)
     (hl : τ (Fin.last n) = k.castSucc) (i j : Fin n) :
@@ -187,8 +201,9 @@ theorem sameCycle_castSucc_castSucc_iff_of_insert
 
 /-! ### Cycle minima -/
 
-/-- If `τ` and `σ` have the same cycles on `Fin n`, read through `Fin.castSucc`, then `i.castSucc`
-is a cycle minimum of `τ` exactly when `i` is a cycle minimum of `σ`. -/
+/-- If {lean}`τ` and {lean}`σ` have the same cycles on {lean}`Fin n`, read through
+{name}`Fin.castSucc`, then {lean}`i.castSucc` is a cycle minimum of {lean}`τ` exactly when {lean}`i`
+is a cycle minimum of {lean}`σ`. -/
 theorem isCycleMin_castSucc_iff
     (h : ∀ i j : Fin n, τ.SameCycle i.castSucc j.castSucc ↔ σ.SameCycle i j) (i : Fin n) :
     τ.IsCycleMin i.castSucc ↔ σ.IsCycleMin i := by
@@ -198,7 +213,8 @@ theorem isCycleMin_castSucc_iff
     | last => exact (Fin.castSucc_lt_last i).le
     | cast j => exact Fin.castSucc_le_castSucc_iff.mpr (hi j ((h i j).mp hu))
 
-/-- If the last point is inserted just before `k`, the cycle minima of `τ` are those of `σ`. -/
+/-- If the last point is inserted just before {lean}`k`, the cycle minima of {lean}`τ` are those of
+{lean}`σ`. -/
 theorem filter_isCycleMin_of_insert
     (hc : ∀ i, τ i.castSucc = if σ i = k then Fin.last n else (σ i).castSucc)
     (hl : τ (Fin.last n) = k.castSucc) :
@@ -213,8 +229,8 @@ theorem filter_isCycleMin_of_insert
   | cast i =>
     simp [isCycleMin_castSucc_iff (sameCycle_castSucc_castSucc_iff_of_insert hc hl)]
 
-/-- If `τ` fixes the last point and agrees with `σ` elsewhere, the cycle minima of `τ` are those
-of `σ` together with the last point. -/
+/-- If {lean}`τ` fixes the last point and agrees with {lean}`σ` elsewhere, the cycle minima of
+{lean}`τ` are those of {lean}`σ` together with the last point. -/
 theorem filter_isCycleMin_of_fix
     (hc : ∀ i, τ i.castSucc = (σ i).castSucc) (hl : τ (Fin.last n) = Fin.last n) :
     Finset.univ.filter τ.IsCycleMin =

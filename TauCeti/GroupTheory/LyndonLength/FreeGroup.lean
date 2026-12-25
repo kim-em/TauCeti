@@ -41,13 +41,13 @@ free on a nontrivial group, this shows that freeness and regularity are independ
 Two elements $`u`, $`v` of a free group that do not commute are separated for word length: the
 cancellation in $`u^m v^n` is the same for all large $`m` and $`n`. Indeed, the reduced words of
 $`u^{-m}` and $`v^n` begin with long prefixes of the attracting rays of $`u^{-1}` and $`v`, and
-these rays differ within their first $`\|u\| \|v\|` letters, $`\|\cdot\|` being word length, unless $`u`
-and $`v` commute.
+these rays differ within their first $`\|u\| \|v\|` letters, $`\|\cdot\|` being word length, unless
+$`u` and $`v` commute.
 
 ## Main definitions
 
-* `TauCeti.LyndonLength.freeGroupNorm α`: word length on {forward_lean}`FreeGroup α` as a Lyndon
-  length function.
+* {forward_lean}`TauCeti.LyndonLength.freeGroupNorm α`: word length on {forward_lean}`FreeGroup α`
+  as a Lyndon length function.
 
 ## Main results
 
@@ -160,9 +160,9 @@ theorem gromovProduct_freeGroupNorm_of_mul_of_of_mul_of {a b c : α} (hbc : b �
 
 /-- Regularity is not inherited by subgroups: for letters $`b \ne c`, the restriction of word length
 to the subgroup $`\langle ab, ac\rangle` of a free group is not regular, although it is free
-(`isFree_freeGroupNorm.comap (Subgroup.subtype_injective _)`). The Gromov product of $`ab` and
-$`ac` is $`1` ({name}`gromovProduct_freeGroupNorm_of_mul_of_of_mul_of`), while every element of the
-subgroup has even length. -/
+({lean}`(isFree_freeGroupNorm (α := α)).comap (Subgroup.subtype_injective _)`). The Gromov product
+of $`ab` and $`ac` is $`1` ({name}`gromovProduct_freeGroupNorm_of_mul_of_of_mul_of`), while every
+element of the subgroup has even length. -/
 theorem not_isRegular_comap_freeGroupNorm_subtype_closure {a b c : α} (hbc : b ≠ c) :
     ¬((freeGroupNorm α).comap (Subgroup.closure {of a * of b, of a * of c}).subtype).IsRegular := by
   intro h

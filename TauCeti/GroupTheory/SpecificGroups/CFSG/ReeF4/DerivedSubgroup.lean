@@ -9,40 +9,48 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeF4.EndRankOne
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.ReeF4.MiddleUnipotent
 import TauCeti.FieldTheory.Finite.PowNeOne
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Perfect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups of the Ree F₄ fixed-point group inside its derived subgroup
 
-For `q = 2^(2m+1)` with `m ≥ 1`, so that `q ≥ 8`, put `θ = 2^m`, so that `2θ² = q`. The Steinberg
-endomorphism acts on the ambient group, the points of the explicit short-root carrier of type `F₄`
-over the algebraic closure of the field with two elements, and `d.FixedPoints` is its group of
-fixed points, the Ree F₄ fixed-point group of the title. It plays the role of the Ree group
-`²F₄(q)`, but no comparison with another construction of the Ree groups is made or used here.
-The fixed-point group contains the torus of the elements `h(a, b)`, the rank-one subgroup `SL₂(q)`
-at the orbit `{α₀, α₃}` of simple roots, and the twisted root group of the elements `u(t, s)` at
-the orbit `{α₁, α₂}`. This file shows that all three lie in the derived subgroup of the
-fixed-point group, and so do the Weyl representatives of the two orbits.
+For $`q = 2^{2m+1}` with $`m \ge 1`, so that $`q \ge 8`, put $`\theta = 2^m`, so that
+$`2\theta^2 = q`. The Steinberg endomorphism acts on the ambient group, the points of the explicit
+short-root carrier of type $`F_4` over the algebraic closure of the field with two elements, and
+{name}`TauCeti.ReeF4LieIndex.FixedPoints` of $`d` is its group of fixed points, the Ree F₄
+fixed-point group of the title. It plays the role of the Ree group $`{}^2F_4(q)`, but no comparison
+with another construction of the Ree groups is made or used here. The fixed-point group contains the
+torus of the elements $`h(a, b)`, the rank-one subgroup $`\operatorname{SL}_2(q)` at the orbit
+$`\{\alpha_0, \alpha_3\}` of simple roots, and the twisted root group of the elements $`u(t, s)` at
+the orbit $`\{\alpha_1, \alpha_2\}`. This file shows that all three lie in the derived subgroup of
+the fixed-point group, and so do the Weyl representatives of the two orbits.
 
-* The rank-one subgroup is perfect, because `SL₂(q)` is perfect for `q ≥ 4` and here `q ≥ 8`.
-* A torus element `h` scales the two parameters of `u(t, s)` by two factors `λ` and `μ`, so that
+* The rank-one subgroup is perfect, because $`\operatorname{SL}_2(q)` is perfect for $`q \ge 4` and
+  here $`q \ge 8`.
+* A torus element $`h` scales the two parameters of $`u(t, s)` by two factors $`\lambda` and $`\mu`,
+  so that
 
-  ```text
+  ```
   [h, u(t, s)] = u((λ + 1) t, (μ + 1) s + (λ + 1) t^(2θ + 1)).
   ```
 
-  When neither `λ` nor `μ` is one, both equations can be solved for `t` and `s`, and every element
-  of the twisted root group is a commutator with `h`. For `h = h(1, b)` the factors are
-  `λ = b^(2θ - 1)` and `μ = b`. As `m ≥ 1`, the field has `q = 2θ² > 2θ` elements, so some nonzero
-  `b` has `b^(2θ) ≠ b`, and then neither factor is one. So one torus element `h(1, b)` takes
-  every element of the twisted root group as a commutator, and the commutator of the torus with
-  the twisted root group is the whole twisted root group.
-* The torus elements `h(a, 1)` are the diagonal matrices of the rank-one subgroup, and
-  `h(1, b)` is the commutator of the Weyl representative of the orbit `{α₁, α₂}`, which sends
-  `h(1, c)` to `h(1, c⁻¹)`, with the torus element `h(1, c⁻¹)` for a square root `c` of `b`.
-* The Weyl representative of the orbit `{α₀, α₃}` is an element of the rank-one subgroup. The
-  Weyl representative `n` of the orbit `{α₁, α₂}` is the product
-  `u(0, 1) · n u(1, 1) n⁻¹ · u(1, 0)` of two elements of the twisted root group and a conjugate
-  of a third, and the derived subgroup is normal.
+  When neither $`\lambda` nor $`\mu` is one, both equations can be solved for $`t` and $`s`, and
+  every element of the twisted root group is a commutator with $`h`. For $`h = h(1, b)` the factors
+  are $`\lambda = b^{2\theta - 1}` and $`\mu = b`. As $`m \ge 1`, the field has
+  $`q = 2\theta^2 > 2\theta` elements, so some nonzero $`b` has $`b^{2\theta} \ne b`, and then
+  neither factor is one. So one torus element $`h(1, b)` takes every element of the twisted root
+  group as a commutator, and the commutator of the torus with the twisted root group is the whole
+  twisted root group.
+* The torus elements $`h(a, 1)` are the diagonal matrices of the rank-one subgroup, and $`h(1, b)`
+  is the commutator of the Weyl representative of the orbit $`\{\alpha_1, \alpha_2\}`, which sends
+  $`h(1, c)` to $`h(1, c^{-1})`, with the torus element $`h(1, c^{-1})` for a square root $`c` of
+  $`b`.
+* The Weyl representative of the orbit $`\{\alpha_0, \alpha_3\}` is an element of the rank-one
+  subgroup. The Weyl representative $`n` of the orbit $`\{\alpha_1, \alpha_2\}` is the product
+  $`u(0, 1) \cdot n u(1, 1) n^{-1} \cdot u(1, 0)` of two elements of the twisted root group and a
+  conjugate of a third, and the derived subgroup is normal.
 
 The fixed-point group is not shown to be perfect here. For that it would suffice that the
 fixed-point group is generated by the conjugates of subgroups lying in its derived subgroup, such
@@ -52,30 +60,31 @@ of the two orbits of simple roots, all of which lie in the derived subgroup by t
 
 ## Main declarations
 
-* `TauCeti.ReeF4LieIndex.isPerfect_range_fixedEndRankOne`: the rank-one subgroup is perfect.
-* `TauCeti.ReeF4LieIndex.range_fixedEndRankOne_le_commutator`: the rank-one subgroup lies in the
-  derived subgroup of the fixed-point group.
-* `TauCeti.ReeF4LieIndex.exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent_of_ne_one`:
+* {forward}`TauCeti.ReeF4LieIndex.isPerfect_range_fixedEndRankOne`: the rank-one subgroup is
+  perfect.
+* {forward}`TauCeti.ReeF4LieIndex.range_fixedEndRankOne_le_commutator`: the rank-one subgroup lies
+  in the derived subgroup of the fixed-point group.
+* {forward}`TauCeti.ReeF4LieIndex.exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent_of_ne_one`:
   a torus element whose two scaling factors are not one takes every element of the twisted root
-  group at the orbit `{α₁, α₂}` as a commutator.
-* `TauCeti.ReeF4LieIndex.exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent`: some torus
-  element `h(1, b)` does so.
-* `TauCeti.ReeF4LieIndex.commutator_range_fixedTorus_fixedMiddleUnipotentSubgroup_eq_right`: the
-  commutator of the torus with that twisted root group is the whole twisted root group.
-* `TauCeti.ReeF4LieIndex.fixedMiddleUnipotentSubgroup_le_commutator` and
-  `TauCeti.ReeF4LieIndex.range_fixedTorus_le_commutator`: the twisted root group and the torus lie
-  in the derived subgroup.
-* `TauCeti.ReeF4LieIndex.fixedEndWeylRepresentative_mem_commutator`,
-  `TauCeti.ReeF4LieIndex.fixedMiddleWeylRepresentative_mem_commutator` and
-  `TauCeti.ReeF4LieIndex.fixedCoxeterWeylRepresentative_mem_commutator`: the two Weyl
+  group at the orbit $`\{\alpha_1, \alpha_2\}` as a commutator.
+* {forward}`TauCeti.ReeF4LieIndex.exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent`: some
+  torus element $`h(1, b)` does so.
+* {forward}`TauCeti.ReeF4LieIndex.commutator_range_fixedTorus_fixedMiddleUnipotentSubgroup_eq_right`:
+  the commutator of the torus with that twisted root group is the whole twisted root group.
+* {forward}`TauCeti.ReeF4LieIndex.fixedMiddleUnipotentSubgroup_le_commutator` and
+  {forward}`TauCeti.ReeF4LieIndex.range_fixedTorus_le_commutator`: the twisted root group and the
+  torus lie in the derived subgroup.
+* {forward}`TauCeti.ReeF4LieIndex.fixedEndWeylRepresentative_mem_commutator`,
+  {forward}`TauCeti.ReeF4LieIndex.fixedMiddleWeylRepresentative_mem_commutator` and
+  {forward}`TauCeti.ReeF4LieIndex.fixedCoxeterWeylRepresentative_mem_commutator`: the two Weyl
   representatives and their product lie in the derived subgroup.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), §§11.1, 13.7 and 14.4.
-* R. Steinberg, *Lectures on Chevalley Groups*, §§4 and 11.
-* R. Ree, *A family of simple groups associated with the simple Lie algebra of type (F₄)*,
-  Amer. J. Math. **83** (1961), 401–420.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), §§11.1, 13.7 and 14.4.
+* R. Steinberg, _Lectures on Chevalley Groups_, §§4 and 11.
+* R. Ree, _A family of simple groups associated with the simple Lie algebra of type (F₄)_,
+  Amer. J. Math. *83* (1961), 401–420.
 -/
 
 public section
@@ -94,8 +103,8 @@ variable (d : ReeF4LieIndex)
 
 /-! ### The rank-one subgroup -/
 
-/-- **The rank-one subgroup `SL₂(q)` of the Ree F₄ fixed-point group is perfect**, because
-`q ≥ 8`. -/
+/-- *The rank-one subgroup $`\operatorname{SL}_2(q)` of the Ree F₄ fixed-point group is perfect*,
+because $`q \ge 8`. -/
 theorem isPerfect_range_fixedEndRankOne : Group.IsPerfect d.fixedEndRankOne.range := by
   have : Group.IsPerfect SL(2, d.val.fixedField) :=
     ⟨commutator_eq_top_of_four_le_natCard <| by
@@ -103,8 +112,8 @@ theorem isPerfect_range_fixedEndRankOne : Group.IsPerfect d.fixedEndRankOne.rang
       exact le_trans (by norm_num) d.eight_le_fieldOrder⟩
   exact Group.IsPerfect.range d.fixedEndRankOne
 
-/-- The rank-one subgroup `SL₂(q)` of the Ree F₄ fixed-point group lies in the derived subgroup
-of the fixed-point group. -/
+/-- The rank-one subgroup $`\operatorname{SL}_2(q)` of the Ree F₄ fixed-point group lies in the
+derived subgroup of the fixed-point group. -/
 theorem range_fixedEndRankOne_le_commutator :
     d.fixedEndRankOne.range ≤ commutator d.FixedPoints := by
   have := d.isPerfect_range_fixedEndRankOne
@@ -114,11 +123,11 @@ theorem range_fixedEndRankOne_le_commutator :
 
 /-! ### The twisted root group at the middle nodes -/
 
-/-- **A torus element of the Ree F₄ fixed-point group whose two scaling factors on the twisted
-root group at the orbit `{α₁, α₂}` are not one takes every element of that group as a commutator**:
-with `θ = 2^m` for the parameter `q = 2^(2m+1)`, if the torus element `h` of parameters `(a, b)`
-has `b^(2θ) / (a^θ b) ≠ 1` and `b / a^(θ + 1) ≠ 1`, then every `u(t, s)` is the commutator of `h`
-with an element of the twisted root group. -/
+/-- *A torus element of the Ree F₄ fixed-point group whose two scaling factors on the twisted root
+group at the orbit $`\{\alpha_1, \alpha_2\}` are not one takes every element of that group as a
+commutator*: with $`\theta = 2^m` for the parameter $`q = 2^{2m+1}`, if the torus element {lean}`h`
+of parameters $`(a, b)` has $`b^{2\theta} / (a^{\theta} b) \ne 1` and $`b / a^{\theta + 1} \ne 1`,
+then every $`u(t, s)` is the commutator of {lean}`h` with an element of the twisted root group. -/
 theorem exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent_of_ne_one
     {h : d.val.fixedFieldˣ × d.val.fixedFieldˣ}
     (hl : h.2 ^ 2 ^ (d.toSuzukiReeIndex.halfExponent + 1) /
@@ -139,12 +148,13 @@ theorem exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent_of_ne_one
   obtain ⟨t', s', ht', hs'⟩ := key _ _ hl hm (2 ^ (d.toSuzukiReeIndex.halfExponent + 1) + 1)
   exact ⟨t', s', by rw [commutatorElement_fixedTorus_fixedMiddleUnipotent, ht', hs']⟩
 
-/-- **One torus element of the Ree F₄ fixed-point group, `q ≥ 8`, takes every element of the
-twisted root group at the orbit `{α₁, α₂}` as a commutator**: for some unit `b`, every `u(t, s)`
-is the commutator of the torus element `h(1, b)` with an element of that group. The field has
-more than `2θ` elements, for `θ = 2^m` and `q = 2^(2m+1)`, so some nonzero `b` has
-`b^(2θ) ≠ b`, and `exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent_of_ne_one` applies
-to `h(1, b)`. -/
+/-- *One torus element of the Ree F₄ fixed-point group, $`q \ge 8`, takes every element of the
+twisted root group at the orbit $`\{\alpha_1, \alpha_2\}` as a commutator*: for some unit $`b`,
+every $`u(t, s)` is the commutator of the torus element $`h(1, b)` with an element of that group.
+The field has more than $`2\theta` elements, for $`\theta = 2^m` and $`q = 2^{2m+1}`, so some
+nonzero $`b` has $`b^{2\theta} \ne b`, and
+{name}`exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent_of_ne_one` applies to $`h(1, b)`.
+-/
 theorem exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent :
     ∃ b : d.val.fixedFieldˣ, ∀ t s : d.val.fixedField, ∃ t' s',
       ⁅d.fixedTorus (1, b), d.fixedMiddleUnipotent t' s'⁆ = d.fixedMiddleUnipotent t s := by
@@ -168,8 +178,8 @@ theorem exists_commutatorElement_fixedTorus_eq_fixedMiddleUnipotent :
   · simpa [Units.ext_iff, div_eq_one] using hb.symm
   · simpa [Units.ext_iff] using hb1
 
-/-- **The commutator of the torus of the Ree F₄ fixed-point group, `q ≥ 8`, with the twisted root
-group at the orbit `{α₁, α₂}` is the whole twisted root group.** -/
+/-- *The commutator of the torus of the Ree F₄ fixed-point group, $`q \ge 8`, with the twisted root
+group at the orbit $`\{\alpha_1, \alpha_2\}` is the whole twisted root group.* -/
 @[simp]
 theorem commutator_range_fixedTorus_fixedMiddleUnipotentSubgroup_eq_right :
     ⁅d.fixedTorus.range, d.fixedMiddleUnipotentSubgroup⁆ = d.fixedMiddleUnipotentSubgroup := by
@@ -182,8 +192,8 @@ theorem commutator_range_fixedTorus_fixedMiddleUnipotentSubgroup_eq_right :
   exact Subgroup.commutator_mem_commutator ⟨(1, b), rfl⟩
     (d.fixedMiddleUnipotent_mem_fixedMiddleUnipotentSubgroup t' s')
 
-/-- The twisted root group of the Ree F₄ fixed-point group at the orbit `{α₁, α₂}` lies in the
-derived subgroup of the fixed-point group. -/
+/-- The twisted root group of the Ree F₄ fixed-point group at the orbit $`\{\alpha_1, \alpha_2\}`
+lies in the derived subgroup of the fixed-point group. -/
 theorem fixedMiddleUnipotentSubgroup_le_commutator :
     d.fixedMiddleUnipotentSubgroup ≤ commutator d.FixedPoints :=
   calc d.fixedMiddleUnipotentSubgroup
@@ -193,10 +203,10 @@ theorem fixedMiddleUnipotentSubgroup_le_commutator :
 
 /-! ### The torus -/
 
-/-- **The torus of the Ree F₄ fixed-point group lies in the derived subgroup of the fixed-point
-group.** The element `h(a, 1)` is a diagonal matrix of the perfect rank-one subgroup, and
-`h(1, b)` is the commutator of the Weyl representative of the orbit `{α₁, α₂}` with the torus
-element `h(1, c⁻¹)`, where `c` is the square root of `b`. -/
+/-- *The torus of the Ree F₄ fixed-point group lies in the derived subgroup of the fixed-point
+group.* The element $`h(a, 1)` is a diagonal matrix of the perfect rank-one subgroup, and $`h(1, b)`
+is the commutator of the Weyl representative of the orbit $`\{\alpha_1, \alpha_2\}` with the torus
+element $`h(1, c^{-1})`, where $`c` is the square root of $`b`. -/
 theorem range_fixedTorus_le_commutator : d.fixedTorus.range ≤ commutator d.FixedPoints := by
   rintro _ ⟨⟨a, b⟩, rfl⟩
   -- Every element of a finite field of characteristic two is a square.
@@ -216,18 +226,18 @@ theorem range_fixedTorus_le_commutator : d.fixedTorus.range ≤ commutator d.Fix
 
 /-! ### The Weyl representatives -/
 
-/-- The Weyl representative of the Ree F₄ fixed-point group, `q ≥ 8`, at the orbit `{α₀, α₃}` lies
-in the derived subgroup of the fixed-point group: it is an element of the perfect rank-one
-subgroup. -/
+/-- The Weyl representative of the Ree F₄ fixed-point group, $`q \ge 8`, at the orbit
+$`\{\alpha_0, \alpha_3\}` lies in the derived subgroup of the fixed-point group: it is an element of
+the perfect rank-one subgroup. -/
 theorem fixedEndWeylRepresentative_mem_commutator :
     d.fixedEndWeylRepresentative ∈ commutator d.FixedPoints :=
   d.range_fixedEndRankOne_le_commutator d.fixedEndWeylRepresentative_mem_range_fixedEndRankOne
 
-/-- **The Weyl representative of the Ree F₄ fixed-point group, `q ≥ 8`, at the orbit `{α₁, α₂}`
-lies in the derived subgroup of the fixed-point group.** It is the product
-`u(0, 1) · n u(1, 1) n⁻¹ · u(1, 0)` of two elements of the twisted root group at that orbit and a
-conjugate of a third, the twisted root group lies in the derived subgroup, and the derived
-subgroup is normal. -/
+/-- *The Weyl representative of the Ree F₄ fixed-point group, $`q \ge 8`, at the orbit
+$`\{\alpha_1, \alpha_2\}` lies in the derived subgroup of the fixed-point group.* It is the product
+$`u(0, 1) \cdot n u(1, 1) n^{-1} \cdot u(1, 0)` of two elements of the twisted root group at that
+orbit and a conjugate of a third, the twisted root group lies in the derived subgroup, and the
+derived subgroup is normal. -/
 theorem fixedMiddleWeylRepresentative_mem_commutator :
     d.fixedMiddleWeylRepresentative ∈ commutator d.FixedPoints := by
   have hu (t s : d.val.fixedField) : d.fixedMiddleUnipotent t s ∈ commutator d.FixedPoints :=
@@ -239,7 +249,7 @@ theorem fixedMiddleWeylRepresentative_mem_commutator :
   rw [d.fixedMiddleWeylRepresentative_eq_mul_fixedMiddleUnipotent]
   simpa only [mul_assoc] using mul_mem (mul_mem (hu 0 1) hconj) (hu 1 0)
 
-/-- The product of the two Weyl representatives of the Ree F₄ fixed-point group, `q ≥ 8`, lies in
+/-- The product of the two Weyl representatives of the Ree F₄ fixed-point group, $`q \ge 8`, lies in
 the derived subgroup of the fixed-point group. -/
 theorem fixedCoxeterWeylRepresentative_mem_commutator :
     d.fixedCoxeterWeylRepresentative ∈ commutator d.FixedPoints := by

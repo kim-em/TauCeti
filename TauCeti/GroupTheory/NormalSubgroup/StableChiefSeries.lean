@@ -10,54 +10,64 @@ public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Order.JordanHolder
 public import TauCeti.GroupTheory.Commutator.Basic
 public import TauCeti.GroupTheory.NormalSubgroup.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Chief series of a group with operators
 
-Let a monoid `Γ` act on a group `G` by endomorphisms (`MulDistribMulAction Γ G`). The normal
-subgroups of `G` that are stable under `Γ` form a complete sublattice
-`TauCeti.stableNormalSubgroups Γ G` of `Subgroup G`, with underlying type
-`TauCeti.StableNormalSubgroup Γ G`. Like the lattice of all normal subgroups, it satisfies
-Dedekind's modular law, so Mathlib's Jordan–Hölder theory of `CompositionSeries` applies to it.
+Let a monoid $`\Gamma` act on a group $`G` by endomorphisms ({name}`MulDistribMulAction` Γ G). The
+normal subgroups of $`G` that are stable under $`\Gamma` form a complete sublattice
+{forward}`TauCeti.stableNormalSubgroups` Γ G of {name}`Subgroup` $`G`, with underlying type
+{forward}`TauCeti.StableNormalSubgroup` Γ G. Like the lattice of all normal subgroups, it satisfies
+Dedekind's modular law, so Mathlib's Jordan–Hölder theory of {name}`CompositionSeries` applies to
+it.
 
-A **`Γ`-chief series** is a composition series in this lattice: a chain of `Γ`-stable normal
-subgroups in which each term is covered by the next among the `Γ`-stable normal subgroups. For
-`M ≤ N` stable, `Γ` acts on the factor `N ⧸ M`, and the **Jordan–Hölder theorem** for `Γ`-chief
-series says that two `Γ`-chief series with the same ends have the same factors up to
-`Γ`-equivariant isomorphism and reordering. When `Γ` acts trivially, the `Γ`-stable normal
-subgroups are all the normal subgroups, and this is the Jordan–Hölder theorem for the chief series
-of `TauCeti.ChiefSeries`. For nilpotent groups, in particular finite `p`-groups, `Γ`-chief series
-are the maximal central `Γ`-series, see `TauCeti.GroupTheory.Nilpotent.StableChiefSeries`; for
-`p`-groups their factors are moreover elementary abelian, see
-`TauCeti.GroupTheory.PGroup.StableChiefSeries`.
+A *$`\Gamma`-chief series* is a composition series in this lattice: a chain of $`\Gamma`-stable
+normal subgroups in which each term is covered by the next among the $`\Gamma`-stable normal
+subgroups. For $`M \le N` stable, $`\Gamma` acts on the factor $`N / M`, and the *Jordan–Hölder
+theorem* for $`\Gamma`-chief series says that two $`\Gamma`-chief series with the same ends have the
+same factors up to $`\Gamma`-equivariant isomorphism and reordering. When $`\Gamma` acts trivially,
+the $`\Gamma`-stable normal subgroups are all the normal subgroups, and this is the Jordan–Hölder
+theorem for the chief series of
+{name (scope := "TauCeti.GroupTheory.NormalSubgroup.ChiefSeries")}`TauCeti.ChiefSeries`. For
+nilpotent groups, in particular finite $`p`-groups, $`\Gamma`-chief series are the maximal central
+$`\Gamma`-series, see {module -checked}`TauCeti.GroupTheory.Nilpotent.StableChiefSeries`; for
+$`p`-groups their factors are moreover elementary abelian, see
+{module -checked}`TauCeti.GroupTheory.PGroup.StableChiefSeries`.
 
 ## Main definitions
 
-* `TauCeti.StableNormalSubgroup Γ G`: the complete modular lattice of `Γ`-stable normal subgroups.
-* `TauCeti.StableNormalSubgroup.Factor M N`: the factor `N ⧸ M`, with its induced `Γ`-action.
-* `TauCeti.StableNormalSubgroup.torsionBy x y hc n`: when `y ⧸ x` is central, the elements of `y`
-  whose `n`-th power lies in `x`, as a `Γ`-stable normal subgroup.
-* `TauCeti.StableNormalSubgroup.FactorIso p q`: the factors of the pairs `p` and `q` are
-  isomorphic as groups with `Γ`-action.
-* `TauCeti.StableChiefSeries Γ G`: `Γ`-chief series of `G`.
-* `TauCeti.StableNormalSubgroup.mapEquiv`, `TauCeti.StableChiefSeries.map`: transport along a
-  `Γ`-equivariant group isomorphism.
+* {forward}`TauCeti.StableNormalSubgroup` Γ G: the complete modular lattice of $`\Gamma`-stable
+  normal subgroups.
+* {forward}`TauCeti.StableNormalSubgroup.Factor` $`M` $`N`: the factor $`N / M`, with its induced
+  $`\Gamma`-action.
+* {forward}`TauCeti.StableNormalSubgroup.torsionBy` x y hc n: when $`y / x` is central, the elements
+  of $`y` whose $`n`-th power lies in $`x`, as a $`\Gamma`-stable normal subgroup.
+* {forward}`TauCeti.StableNormalSubgroup.FactorIso` $`p` $`q`: the factors of the pairs $`p` and
+  $`q` are isomorphic as groups with $`\Gamma`-action.
+* {forward}`TauCeti.StableChiefSeries` Γ G: $`\Gamma`-chief series of $`G`.
+* {forward}`TauCeti.StableNormalSubgroup.mapEquiv`, {forward}`TauCeti.StableChiefSeries.map`:
+  transport along a $`\Gamma`-equivariant group isomorphism.
 
 ## Main results
 
-* `TauCeti.StableNormalSubgroup.commutator_top_mem_stableNormalSubgroups`: `⁅N, ⊤⁆` is again a
-  `Γ`-stable normal subgroup.
-* `TauCeti.exists_stableChiefSeries`: a group with both chain conditions on `Γ`-stable normal
-  subgroups, for instance a finite group, has a `Γ`-chief series from `⊥` to `⊤`.
-* `TauCeti.StableNormalSubgroup.factorIso_sup_left`: the second isomorphism theorem
-  `(x ⊔ y) ⧸ x ≅ y ⧸ (x ⊓ y)`, `Γ`-equivariantly.
-* `TauCeti.StableChiefSeries.exists_equiv_factorIso`: **Jordan–Hölder for `Γ`-chief series**.
-* `TauCeti.StableChiefSeries.factorIso_map`: a `Γ`-equivariant isomorphism transports a `Γ`-chief
-  series together with its factors.
+* {forward}`TauCeti.StableNormalSubgroup.commutator_top_mem_stableNormalSubgroups`: $`[N, \top]` is
+  again a $`\Gamma`-stable normal subgroup.
+* {forward}`TauCeti.exists_stableChiefSeries`: a group with both chain conditions on
+  $`\Gamma`-stable normal subgroups, for instance a finite group, has a $`\Gamma`-chief series from
+  $`\bot` to $`\top`.
+* {forward}`TauCeti.StableNormalSubgroup.factorIso_sup_left`: the second isomorphism theorem
+  $`(x \sqcup y) / x \cong y / (x \sqcap y)`, $`\Gamma`-equivariantly.
+* {forward}`TauCeti.StableChiefSeries.exists_equiv_factorIso`: *Jordan–Hölder for $`\Gamma`-chief
+  series*.
+* {forward}`TauCeti.StableChiefSeries.factorIso_map`: a $`\Gamma`-equivariant isomorphism transports
+  a $`\Gamma`-chief series together with its factors.
 
 ## References
 
-* N. Bourbaki, *Algebra I*, Chapter I, §4.7 (Jordan–Hölder theorem for groups with operators).
+* N. Bourbaki, _Algebra I_, Chapter I, §4.7 (Jordan–Hölder theorem for groups with operators).
 -/
 
 public section
@@ -68,8 +78,9 @@ namespace TauCeti
 
 variable (Γ G : Type*) [Monoid Γ] [Group G] [MulDistribMulAction Γ G]
 
-/-- The normal subgroups of `G` that are stable under the action of `Γ`, as a complete sublattice
-of `Subgroup G`: arbitrary joins and meets of such subgroups are again such subgroups. -/
+/-- The normal subgroups of {lean}`G` that are stable under the action of {lean}`Γ`, as a complete
+sublattice of {lean}`Subgroup G`: arbitrary joins and meets of such subgroups are again such
+subgroups. -/
 def stableNormalSubgroups : CompleteSublattice (Subgroup G) :=
   CompleteSublattice.mk' {N | N.Normal ∧ ∀ γ : Γ, ∀ x ∈ N, γ • x ∈ N}
     (fun s hs ↦ ⟨sSup_normal s fun N hN ↦ (hs hN).1, fun γ x hx ↦
@@ -84,7 +95,7 @@ theorem mem_stableNormalSubgroups {N : Subgroup G} :
     N ∈ stableNormalSubgroups Γ G ↔ N.Normal ∧ ∀ γ : Γ, ∀ x ∈ N, γ • x ∈ N :=
   Iff.rfl
 
-/-- The complete lattice of `Γ`-stable normal subgroups of `G`, ordered by inclusion. -/
+/-- The complete lattice of {lean}`Γ`-stable normal subgroups of {lean}`G`, ordered by inclusion. -/
 abbrev StableNormalSubgroup : Type _ :=
   stableNormalSubgroups Γ G
 
@@ -92,11 +103,11 @@ namespace StableNormalSubgroup
 
 variable {Γ G}
 
-/-- The underlying subgroup of a `Γ`-stable normal subgroup is normal. -/
+/-- The underlying subgroup of a {lean}`Γ`-stable normal subgroup is normal. -/
 instance (N : StableNormalSubgroup Γ G) : (N : Subgroup G).Normal :=
   N.property.1
 
-/-- A `Γ`-stable normal subgroup is closed under the action of `Γ`. -/
+/-- A {lean}`Γ`-stable normal subgroup is closed under the action of {lean}`Γ`. -/
 theorem smul_mem (N : StableNormalSubgroup Γ G) (γ : Γ) {x : G} (hx : x ∈ (N : Subgroup G)) :
     γ • x ∈ (N : Subgroup G) :=
   N.property.2 γ x hx
@@ -111,12 +122,13 @@ theorem coe_inf (M N : StableNormalSubgroup Γ G) :
     ((M ⊓ N : StableNormalSubgroup Γ G) : Subgroup G) = (M : Subgroup G) ⊓ N :=
   rfl
 
-/-- **Dedekind's modular law** for `Γ`-stable normal subgroups. -/
+/-- *Dedekind's modular law* for {lean}`Γ`-stable normal subgroups. -/
 instance instIsModularLattice : IsModularLattice (StableNormalSubgroup Γ G) where
   sup_inf_le_assoc_of_le {_} B {_} h :=
     Subtype.coe_le_coe.mp (sup_inf_assoc_of_le_of_normal (B : Subgroup G) h).le
 
-/-- The commutator subgroup `⁅N, ⊤⁆` of a `Γ`-stable normal subgroup `N` is `Γ`-stable. -/
+/-- The commutator subgroup $`[N, \top]` of a {lean}`Γ`-stable normal subgroup {lean}`N` is
+{lean}`Γ`-stable. -/
 theorem commutator_top_mem_stableNormalSubgroups (N : StableNormalSubgroup Γ G) :
     ⁅(N : Subgroup G), ⊤⁆ ∈ stableNormalSubgroups Γ G := by
   refine mem_stableNormalSubgroups.mpr ⟨inferInstance, fun γ ↦ ?_⟩
@@ -126,9 +138,10 @@ theorem commutator_top_mem_stableNormalSubgroups (N : StableNormalSubgroup Γ G)
     exact commutator_mem_commutator (N.smul_mem γ ha) (mem_top _)
   exact fun a ha ↦ this ha
 
-/-- The elements of `y` whose `n`-th power lies in `x`, for `Γ`-stable normal subgroups `x` and `y`
-with `⁅y, ⊤⁆ ≤ x`, that is, with `y ⧸ x` central in `G ⧸ x`. Centrality makes this the preimage
-in `y` of the `n`-torsion of the abelian group `y ⧸ x`, so it is a `Γ`-stable normal subgroup. -/
+/-- The elements of {lean}`y` whose {lean}`n`-th power lies in {lean}`x`, for {lean}`Γ`-stable
+normal subgroups {lean}`x` and {lean}`y` with {lean}`⁅(y : Subgroup G), ⊤⁆ ≤ (x : Subgroup G)`, that
+is, with $`y / x` central in $`G / x`. Centrality makes this the preimage in {lean}`y` of the
+{lean}`n`-torsion of the abelian group $`y / x`, so it is a {lean}`Γ`-stable normal subgroup. -/
 def torsionBy (x y : StableNormalSubgroup Γ G) (hc : ⁅(y : Subgroup G), ⊤⁆ ≤ (x : Subgroup G))
     (n : ℕ) : StableNormalSubgroup Γ G :=
   ⟨{ carrier := {b | b ∈ (y : Subgroup G) ∧ b ^ n ∈ (x : Subgroup G)}
@@ -153,7 +166,7 @@ theorem mem_torsionBy {x y : StableNormalSubgroup Γ G}
     b ∈ (x.torsionBy y hc n : Subgroup G) ↔ b ∈ (y : Subgroup G) ∧ b ^ n ∈ (x : Subgroup G) :=
   Iff.rfl
 
-/-- `Γ` acts on each `Γ`-stable normal subgroup by restriction. -/
+/-- {lean}`Γ` acts on each {lean}`Γ`-stable normal subgroup by restriction. -/
 instance (N : StableNormalSubgroup Γ G) : MulDistribMulAction Γ (N : Subgroup G) where
   smul γ x := ⟨γ • (x : G), N.smul_mem γ x.property⟩
   one_smul x := Subtype.ext (one_smul Γ (x : G))
@@ -166,12 +179,13 @@ theorem coe_smul (N : StableNormalSubgroup Γ G) (γ : Γ) (x : (N : Subgroup G)
     ((γ • x : (N : Subgroup G)) : G) = γ • (x : G) :=
   rfl
 
-/-- The **factor** `N ⧸ M` of two `Γ`-stable normal subgroups, that is, `N ⧸ M.subgroupOf N`.
-When `M ≤ N` this is the quotient of `N` by `M`. -/
+/-- The *factor* $`N / M` of two {lean}`Γ`-stable normal subgroups, that is,
+{lean}`(N : Subgroup G) ⧸ (M : Subgroup G).subgroupOf N`. When $`M \le N` this is the quotient of
+{lean}`N` by {lean}`M`. -/
 abbrev Factor (M N : StableNormalSubgroup Γ G) : Type _ :=
   (N : Subgroup G) ⧸ (M : Subgroup G).subgroupOf N
 
-/-- `Γ` acts on the factor `N ⧸ M` through its action on `N`. -/
+/-- {lean}`Γ` acts on the factor $`N / M` through its action on {lean}`N`. -/
 instance (M N : StableNormalSubgroup Γ G) : MulDistribMulAction Γ (M.Factor N) where
   smul γ := QuotientGroup.map _ _ (MulDistribMulAction.toMonoidHom (N : Subgroup G) γ)
     fun _ hx ↦ M.smul_mem γ hx
@@ -186,7 +200,7 @@ theorem smul_mk {M N : StableNormalSubgroup Γ G} (γ : Γ) (x : (N : Subgroup G
     γ • (x : M.Factor N) = ((γ • x : (N : Subgroup G)) : M.Factor N) :=
   rfl
 
-/-- The factor `N ⧸ M` is nontrivial when `M < N`. -/
+/-- The factor $`N / M` is nontrivial when $`M < N`. -/
 theorem nontrivial_factor_of_lt {M N : StableNormalSubgroup Γ G} (h : M < N) :
     Nontrivial (M.Factor N) := by
   obtain ⟨x, hxN, hxM⟩ := exists_mem_notMem_of_lt (Subtype.coe_lt_coe.mpr h)
@@ -198,9 +212,10 @@ section FactorIso
 variable {G' G'' : Type*} [Group G'] [MulDistribMulAction Γ G'] [Group G'']
   [MulDistribMulAction Γ G'']
 
-/-- The factor `p.2 ⧸ p.1` of a pair of `Γ`-stable normal subgroups of `G` and the factor
-`q.2 ⧸ q.1` of a pair of `Γ`-stable normal subgroups of `G'` are isomorphic as groups with
-`Γ`-action: some group isomorphism between them commutes with the action of `Γ`. -/
+/-- The factor {lean}`p.1.Factor p.2` of a pair of {lean}`Γ`-stable normal subgroups of {lean}`G`
+and the factor {lean}`q.1.Factor q.2` of a pair of {lean}`Γ`-stable normal subgroups of {lean}`G'`
+are isomorphic as groups with {lean}`Γ`-action: some group isomorphism between them commutes with
+the action of {lean}`Γ`. -/
 def FactorIso (p : StableNormalSubgroup Γ G × StableNormalSubgroup Γ G)
     (q : StableNormalSubgroup Γ G' × StableNormalSubgroup Γ G') : Prop :=
   ∃ e : p.1.Factor p.2 ≃* q.1.Factor q.2, ∀ (γ : Γ) (a : p.1.Factor p.2), e (γ • a) = γ • e a
@@ -225,8 +240,8 @@ theorem FactorIso.trans {p : StableNormalSubgroup Γ G × StableNormalSubgroup �
 
 end FactorIso
 
-/-- The **second isomorphism theorem** for `Γ`-stable normal subgroups: the factors `(x ⊔ y) ⧸ x`
-and `y ⧸ (x ⊓ y)` are isomorphic as groups with `Γ`-action. -/
+/-- The *second isomorphism theorem* for {lean}`Γ`-stable normal subgroups: the factors
+$`(x \sqcup y) / x` and $`y / (x \sqcap y)` are isomorphic as groups with {lean}`Γ`-action. -/
 theorem factorIso_sup_left (x y : StableNormalSubgroup Γ G) : FactorIso (x, x ⊔ y) (x ⊓ y, y) := by
   rw [sup_comm]
   let e : (x ⊓ y).Factor y ≃* x.Factor (y ⊔ x) :=
@@ -242,8 +257,8 @@ theorem factorIso_sup_left (x y : StableNormalSubgroup Γ G) : FactorIso (x, x �
   rw [smul_mk, he, he, smul_mk]
   exact congrArg QuotientGroup.mk (Subtype.ext rfl)
 
-/-- Intervals that are isomorphic in the sense of the Jordan–Hölder lattice of `Γ`-stable normal
-subgroups have factors that are isomorphic as groups with `Γ`-action. -/
+/-- Intervals that are isomorphic in the sense of the Jordan–Hölder lattice of {lean}`Γ`-stable
+normal subgroups have factors that are isomorphic as groups with {lean}`Γ`-action. -/
 theorem factorIso_of_iso {p q : StableNormalSubgroup Γ G × StableNormalSubgroup Γ G}
     (h : JordanHolderLattice.Iso p q) : FactorIso p q :=
   JordanHolderLattice.Iso.rel FactorIso (FactorIso.refl _) FactorIso.symm FactorIso.trans
@@ -253,8 +268,8 @@ section Map
 
 variable {G' : Type*} [Group G'] [MulDistribMulAction Γ G']
 
-/-- A `Γ`-equivariant group isomorphism `G ≃* G'` maps the `Γ`-stable normal subgroups of `G`
-order-isomorphically onto those of `G'`, by taking images. -/
+/-- A {lean}`Γ`-equivariant group isomorphism {lean}`G ≃* G'` maps the {lean}`Γ`-stable normal
+subgroups of {lean}`G` order-isomorphically onto those of {lean}`G'`, by taking images. -/
 def mapEquiv (e : G ≃* G') (he : ∀ (γ : Γ) (x : G), e (γ • x) = γ • e x) :
     StableNormalSubgroup Γ G ≃o StableNormalSubgroup Γ G' where
   toFun N := ⟨(N : Subgroup G).map (e : G →* G'),
@@ -279,8 +294,8 @@ theorem coe_mapEquiv_symm (e : G ≃* G') (he : ∀ (γ : Γ) (x : G), e (γ •
     ((mapEquiv e he).symm N : Subgroup G) = (N : Subgroup G').comap (e : G →* G') :=
   (rfl)
 
-/-- A `Γ`-equivariant group isomorphism `e : G ≃* G'` induces a `Γ`-equivariant isomorphism from
-the factor `N ⧸ M` onto the factor `e(N) ⧸ e(M)`. -/
+/-- A {lean}`Γ`-equivariant group isomorphism {lean}`e : G ≃* G'` induces a {lean}`Γ`-equivariant
+isomorphism from the factor $`N / M` onto the factor $`e(N) / e(M)`. -/
 theorem factorIso_mapEquiv (e : G ≃* G') (he : ∀ (γ : Γ) (x : G), e (γ • x) = γ • e x)
     (p : StableNormalSubgroup Γ G × StableNormalSubgroup Γ G) :
     FactorIso p (mapEquiv e he p.1, mapEquiv e he p.2) := by
@@ -303,14 +318,15 @@ end Map
 
 end StableNormalSubgroup
 
-/-- A **`Γ`-chief series** of `G`: a composition series in the modular lattice of `Γ`-stable
-normal subgroups of `G`, each term covered by the next among the `Γ`-stable normal subgroups. -/
+/-- A *{lean}`Γ`-chief series* of {lean}`G`: a composition series in the modular lattice of
+{lean}`Γ`-stable normal subgroups of {lean}`G`, each term covered by the next among the
+{lean}`Γ`-stable normal subgroups. -/
 abbrev StableChiefSeries : Type _ :=
   CompositionSeries (StableNormalSubgroup Γ G)
 
 variable {Γ G} in
-/-- A group satisfying both chain conditions on `Γ`-stable normal subgroups, for instance a finite
-group, has a `Γ`-chief series from `⊥` to `⊤`. -/
+/-- A group satisfying both chain conditions on {lean}`Γ`-stable normal subgroups, for instance a
+finite group, has a {lean}`Γ`-chief series from $`\bot` to $`\top`. -/
 theorem exists_stableChiefSeries [WellFoundedLT (StableNormalSubgroup Γ G)]
     [WellFoundedGT (StableNormalSubgroup Γ G)] :
     ∃ s : StableChiefSeries Γ G, s.head = ⊥ ∧ s.last = ⊤ := by
@@ -324,9 +340,10 @@ open StableNormalSubgroup
 
 variable {Γ G}
 
-/-- **Jordan–Hölder for `Γ`-chief series.** Two `Γ`-chief series with the same first and last
-terms, for instance two `Γ`-chief series from `⊥` to `⊤`, have the same length, and their factors
-correspond under a bijection of the indices by `Γ`-equivariant isomorphisms. -/
+/-- *Jordan–Hölder for {lean}`Γ`-chief series.* Two {lean}`Γ`-chief series with the same first and
+last terms, for instance two {lean}`Γ`-chief series from $`\bot` to $`\top`, have the same length,
+and their factors correspond under a bijection of the indices by {lean}`Γ`-equivariant isomorphisms.
+-/
 theorem exists_equiv_factorIso (s t : StableChiefSeries Γ G) (h₁ : s.head = t.head)
     (h₂ : s.last = t.last) :
     ∃ e : Fin s.length ≃ Fin t.length, ∀ i : Fin s.length,
@@ -336,8 +353,9 @@ theorem exists_equiv_factorIso (s t : StableChiefSeries Γ G) (h₁ : s.head = t
 
 variable {G' : Type*} [Group G'] [MulDistribMulAction Γ G']
 
-/-- The image of a `Γ`-chief series of `G` under a `Γ`-equivariant group isomorphism `G ≃* G'`.
-Its body is exposed because the index type of the image depends on its length. -/
+/-- The image of a {lean}`Γ`-chief series of {lean}`G` under a {lean}`Γ`-equivariant group
+isomorphism {lean}`G ≃* G'`. Its body is exposed because the index type of the image depends on its
+length. -/
 @[expose] def map (s : StableChiefSeries Γ G) (e : G ≃* G')
     (he : ∀ (γ : Γ) (x : G), e (γ • x) = γ • e x) :
     StableChiefSeries Γ G' :=
@@ -355,8 +373,8 @@ theorem length_map (s : StableChiefSeries Γ G) (e : G ≃* G')
     (s.map e he).length = s.length :=
   rfl
 
-/-- The factors of the image of a `Γ`-chief series under a `Γ`-equivariant isomorphism are
-`Γ`-equivariantly isomorphic to the corresponding factors of the original series. -/
+/-- The factors of the image of a {lean}`Γ`-chief series under a {lean}`Γ`-equivariant isomorphism
+are {lean}`Γ`-equivariantly isomorphic to the corresponding factors of the original series. -/
 theorem factorIso_map (s : StableChiefSeries Γ G) (e : G ≃* G')
     (he : ∀ (γ : Γ) (x : G), e (γ • x) = γ • e x) (i : Fin s.length) :
     FactorIso (s i.castSucc, s i.succ) (s.map e he i.castSucc, s.map e he i.succ) :=

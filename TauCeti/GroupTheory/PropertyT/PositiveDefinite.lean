@@ -10,48 +10,55 @@ public import TauCeti.RepresentationTheory.Continuous.Unitary.PositiveDefinite
 import TauCeti.Analysis.InnerProductSpace.UnitVector
 import TauCeti.Analysis.RCLike.Basic
 import TauCeti.RepresentationTheory.Continuous.Unitary.OrbitConvexHull
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative property (T) through positive-definite functions
 
-A subgroup `Λ` of a discrete group `Γ` has relative property (T) when every net of positive-definite
-functions `φᵢ : Γ → ℂ` with `φᵢ 1 = 1` converging pointwise to `1` converges uniformly on `Λ`. In
-uniform form: for every `ε > 0` there are a finite set `F ⊆ Γ` and a `δ > 0` such that every such
-`φ` with `‖φ g - 1‖ < δ` for `g ∈ F` satisfies `‖φ h - 1‖ < ε` for every `h ∈ Λ`.
+A subgroup $`\Lambda` of a discrete group $`\Gamma` has relative property (T) when every net of
+positive-definite functions $`\varphi_i : \Gamma \to \mathbb{C}` with $`\varphi_i 1 = 1` converging
+pointwise to $`1` converges uniformly on $`\Lambda`. In uniform form: for every $`\varepsilon > 0`
+there are a finite set $`F \subseteq \Gamma` and a $`\delta > 0` such that every such $`\varphi`
+with $`\|\varphi g - 1\| < \delta` for $`g \in F` satisfies $`\|\varphi h - 1\| < \varepsilon` for
+every $`h \in \Lambda`.
 
 Either condition implies relative property (T), for every subgroup and in every universe of
-representations. A unit vector `ξ` moved little by a finite set gives the coefficient
-`g ↦ ⟪ξ, ρ g ξ⟫`, a normalized positive-definite function close to `1` on that set. If it is
-within `ε < 1` of `1` on `Λ`, its real part is at least `1 - ε` there, and the element of minimal
-norm in the closed convex hull of the `Λ`-orbit of `ξ` is a nonzero `Λ`-invariant vector.
+representations. A unit vector $`\xi` moved little by a finite set gives the coefficient
+$`g \mapsto \langle \xi, \rho(g)\, \xi \rangle`, a normalized positive-definite function close to
+$`1` on that set. If it is within $`\varepsilon < 1` of $`1` on $`\Lambda`, its real part is at
+least $`1 - \varepsilon` there, and the element of minimal norm in the closed convex hull of the
+$`\Lambda`-orbit of $`\xi` is a nonzero $`\Lambda`-invariant vector.
 
-Conversely, when `Λ` is normal, relative property (T) gives the uniform form. The GNS vector of
-a normalized positive-definite function close to `1` on a finite set is a unit vector moved little
-by that set, so by the quantitative Kazhdan-pair theorem it lies close to a `Λ`-invariant vector,
-and the coefficient of a vector close to a `Λ`-invariant one is close to `1` on `Λ`. The converse
-for subgroups that are not normal is a theorem of Jolissaint and is not proved here.
+Conversely, when $`\Lambda` is normal, relative property (T) gives the uniform form. The GNS vector
+of a normalized positive-definite function close to $`1` on a finite set is a unit vector moved
+little by that set, so by the quantitative Kazhdan-pair theorem it lies close to a
+$`\Lambda`-invariant vector, and the coefficient of a vector close to a $`\Lambda`-invariant one is
+close to $`1` on $`\Lambda`. The converse for subgroups that are not normal is a theorem of
+Jolissaint and is not proved here.
 
 Relative property (T) is used here with Hilbert spaces in the universe of the group, which
 contains the GNS spaces of positive-definite functions on it.
 
 ## Main statements
 
-* `Subgroup.RelativePropertyT.exists_forall_norm_sub_one_lt`: for a normal subgroup, relative
-  property (T) gives the uniform form.
-* `Subgroup.RelativePropertyT.tendstoUniformlyOn`: for a normal subgroup with relative property
-  (T), normalized positive-definite functions converging pointwise to `1` converge uniformly on
-  the subgroup.
-* `Subgroup.relativePropertyT_of_exists_forall_norm_sub_one_lt` and
-  `Subgroup.relativePropertyT_of_forall_tendstoUniformlyOn`: each form implies relative
+* {forward}`Subgroup.RelativePropertyT.exists_forall_norm_sub_one_lt`: for a normal subgroup,
+  relative property (T) gives the uniform form.
+* {forward}`Subgroup.RelativePropertyT.tendstoUniformlyOn`: for a normal subgroup with relative
+  property (T), normalized positive-definite functions converging pointwise to $`1` converge
+  uniformly on the subgroup.
+* {forward}`Subgroup.relativePropertyT_of_exists_forall_norm_sub_one_lt` and
+  {forward}`Subgroup.relativePropertyT_of_forall_tendstoUniformlyOn`: each form implies relative
   property (T).
-* `Subgroup.relativePropertyT_iff_forall_exists_forall_norm_sub_one_lt` and
-  `Subgroup.relativePropertyT_iff_forall_tendstoUniformlyOn`: the equivalences for normal
+* {forward}`Subgroup.relativePropertyT_iff_forall_exists_forall_norm_sub_one_lt` and
+  {forward}`Subgroup.relativePropertyT_iff_forall_tendstoUniformlyOn`: the equivalences for normal
   subgroups.
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Proposition 14.1.2.
-* P. Jolissaint, *On property (T) for pairs of topological groups*, Enseign. Math. (2) 51 (2005),
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Proposition 14.1.2.
+* P. Jolissaint, _On property (T) for pairs of topological groups_, Enseign. Math. (2) 51 (2005),
   31–45.
 -/
 
@@ -68,10 +75,11 @@ open ContRepresentation
 
 variable {Γ : Type v} [Group Γ] {Λ : Subgroup Γ}
 
-/-- **Relative property (T) by positive-definite functions, uniform form.** If a normal subgroup
-`Λ` has relative property (T), then for every `ε > 0` there are a finite set `F` and a `δ > 0` such
-that every positive-definite function `φ` with `φ 1 = 1` and `‖φ g - 1‖ < δ` for `g ∈ F` satisfies
-`‖φ h - 1‖ < ε` for every `h ∈ Λ`. -/
+/-- *Relative property (T) by positive-definite functions, uniform form.* If a normal subgroup
+{lean}`Λ` has relative property (T), then for every $`\varepsilon > 0` there are a finite set $`F`
+and a $`\delta > 0` such that every positive-definite function $`\varphi` with $`\varphi 1 = 1` and
+$`\|\varphi g - 1\| < \delta` for $`g \in F` satisfies $`\|\varphi h - 1\| < \varepsilon` for every
+$`h \in \Lambda`. -/
 theorem RelativePropertyT.exists_forall_norm_sub_one_lt [Λ.Normal]
     (hΛ : Λ.RelativePropertyT.{v}) {ε : ℝ} (hε : 0 < ε) :
     ∃ (F : Finset Γ) (δ : ℝ), 0 < δ ∧ ∀ φ : Γ → ℂ,
@@ -96,9 +104,9 @@ theorem RelativePropertyT.exists_forall_norm_sub_one_lt [Λ.Normal]
     _ ≤ ‖π h ξ - ξ‖ := TauCeti.norm_inner_sub_one_le (hφ.norm_gnsVector_one hφ1) _
     _ < ε := by linarith
 
-/-- **Relative property (T) by positive-definite functions.** If a normal subgroup `Λ` has relative
-property (T), then every net of positive-definite functions `φᵢ` with `φᵢ 1 = 1` converging
-pointwise to `1` converges to `1` uniformly on `Λ`. -/
+/-- *Relative property (T) by positive-definite functions.* If a normal subgroup {lean}`Λ` has
+relative property (T), then every net of positive-definite functions $`\varphi_i` with
+$`\varphi_i 1 = 1` converging pointwise to $`1` converges to $`1` uniformly on {lean}`Λ`. -/
 theorem RelativePropertyT.tendstoUniformlyOn [Λ.Normal] (hΛ : Λ.RelativePropertyT.{v})
     {ι : Type*} {l : Filter ι} {φ : ι → Γ → ℂ}
     (hφ : ∀ i, (Matrix.of fun g h ↦ φ i (g⁻¹ * h)).PosSemidef) (hφ1 : ∀ i, φ i 1 = 1)
@@ -113,10 +121,11 @@ theorem RelativePropertyT.tendstoUniformlyOn [Λ.Normal] (hΛ : Λ.RelativePrope
   rw [dist_comm, dist_eq_norm]
   exact hF (φ i) (hφ i) (hφ1 i) hi h hh
 
-/-- **Relative property (T) from positive-definite functions, uniform form.** Let `ε < 1`. If there
-are a finite set `F` and a `δ > 0` such that every positive-definite function `φ` with `φ 1 = 1`
-and `‖φ g - 1‖ < δ` for `g ∈ F` satisfies `‖φ h - 1‖ < ε` for every `h ∈ Λ`, then `Λ` has relative
-property (T), in every universe of representations. -/
+/-- *Relative property (T) from positive-definite functions, uniform form.* Let $`\varepsilon < 1`.
+If there are a finite set $`F` and a $`\delta > 0` such that every positive-definite function
+$`\varphi` with $`\varphi 1 = 1` and $`\|\varphi g - 1\| < \delta` for $`g \in F` satisfies
+$`\|\varphi h - 1\| < \varepsilon` for every $`h \in \Lambda`, then {lean}`Λ` has relative property
+(T), in every universe of representations. -/
 theorem relativePropertyT_of_exists_forall_norm_sub_one_lt {ε : ℝ} (hε : ε < 1)
     (hΛ : ∃ (F : Finset Γ) (δ : ℝ), 0 < δ ∧ ∀ φ : Γ → ℂ,
       (Matrix.of fun g h ↦ φ (g⁻¹ * h)).PosSemidef → φ 1 = 1 →
@@ -135,10 +144,10 @@ theorem relativePropertyT_of_exists_forall_norm_sub_one_lt {ε : ℝ} (hε : ε 
   simp only [restrict_apply_apply, coe_subtype]
   linarith [hclose h h.property, RCLike.one_sub_re_le_norm_sub_one ⟪ξ, ρ h ξ⟫_ℂ]
 
-/-- **Relative property (T) from positive-definite functions.** If every net of positive-definite
-functions `φᵢ` with `φᵢ 1 = 1` converging pointwise to `1`, indexed by a type in the universe of
-`Γ`, converges to `1` uniformly on `Λ`, then `Λ` has relative property (T), in every universe of
-representations. -/
+/-- *Relative property (T) from positive-definite functions.* If every net of positive-definite
+functions $`\varphi_i` with $`\varphi_i 1 = 1` converging pointwise to $`1`, indexed by a type in
+the universe of {lean}`Γ`, converges to $`1` uniformly on {lean}`Λ`, then {lean}`Λ` has relative
+property (T), in every universe of representations. -/
 theorem relativePropertyT_of_forall_tendstoUniformlyOn
     (hΛ : ∀ (ι : Type v) (l : Filter ι) (φ : ι → Γ → ℂ),
       (∀ i, (Matrix.of fun g h ↦ φ i (g⁻¹ * h)).PosSemidef) → (∀ i, φ i 1 = 1) →
@@ -166,10 +175,11 @@ theorem relativePropertyT_of_forall_tendstoUniformlyOn
   rw [dist_comm, dist_eq_norm] at this
   exact (hφh i).not_gt this
 
-/-- **Relative property (T) by positive-definite functions, uniform form.** A normal subgroup `Λ`
-has relative property (T) exactly when for every `ε > 0` there are a finite set `F` and a `δ > 0`
-such that every positive-definite function `φ` with `φ 1 = 1` and `‖φ g - 1‖ < δ` for `g ∈ F`
-satisfies `‖φ h - 1‖ < ε` for every `h ∈ Λ`. -/
+/-- *Relative property (T) by positive-definite functions, uniform form.* A normal subgroup
+{lean}`Λ` has relative property (T) exactly when for every $`\varepsilon > 0` there are a finite set
+$`F` and a $`\delta > 0` such that every positive-definite function $`\varphi` with $`\varphi 1 = 1`
+and $`\|\varphi g - 1\| < \delta` for $`g \in F` satisfies $`\|\varphi h - 1\| < \varepsilon` for
+every $`h \in \Lambda`. -/
 theorem relativePropertyT_iff_forall_exists_forall_norm_sub_one_lt [Λ.Normal] :
     Λ.RelativePropertyT.{v} ↔ ∀ ε > 0, ∃ (F : Finset Γ) (δ : ℝ), 0 < δ ∧ ∀ φ : Γ → ℂ,
       (Matrix.of fun g h ↦ φ (g⁻¹ * h)).PosSemidef → φ 1 = 1 →
@@ -177,9 +187,10 @@ theorem relativePropertyT_iff_forall_exists_forall_norm_sub_one_lt [Λ.Normal] :
   ⟨fun hΛ _ hε ↦ hΛ.exists_forall_norm_sub_one_lt hε, fun h ↦
     relativePropertyT_of_exists_forall_norm_sub_one_lt (by norm_num) (h (1 / 2) (by norm_num))⟩
 
-/-- **Relative property (T) by positive-definite functions.** A normal subgroup `Λ` has relative
-property (T) exactly when every net of positive-definite functions `φᵢ` with `φᵢ 1 = 1` converging
-pointwise to `1` converges to `1` uniformly on `Λ` (Anantharaman–Popa, Proposition 14.1.2). -/
+/-- *Relative property (T) by positive-definite functions.* A normal subgroup {lean}`Λ` has relative
+property (T) exactly when every net of positive-definite functions $`\varphi_i` with
+$`\varphi_i 1 = 1` converging pointwise to $`1` converges to $`1` uniformly on {lean}`Λ`
+(Anantharaman–Popa, Proposition 14.1.2). -/
 theorem relativePropertyT_iff_forall_tendstoUniformlyOn [Λ.Normal] :
     Λ.RelativePropertyT.{v} ↔ ∀ (ι : Type v) (l : Filter ι) (φ : ι → Γ → ℂ),
       (∀ i, (Matrix.of fun g h ↦ φ i (g⁻¹ * h)).PosSemidef) → (∀ i, φ i 1 = 1) →

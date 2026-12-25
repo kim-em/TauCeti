@@ -8,24 +8,28 @@ module
 public import Mathlib.Algebra.Field.ZMod
 public import TauCeti.GroupTheory.SpecificGroups.Affine.Basic
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Derived subgroup of the affine group
 
-Every commutator over a commutative ring is a translation. If a multiplier `a` has
-`a - 1` invertible, every translation is a commutator of dilation by `a` with
+Every commutator over a commutative ring is a translation. If a multiplier $`a` has
+$`a - 1` invertible, every translation is a commutator of dilation by $`a` with
 another translation. Thus the derived subgroup is the translation subgroup, in
 particular over a field with a nonidentity unit, including a prime field of order at least three.
 
 ## Main results
 
-* `AffineGroup.commutator_le_affineTranslationSubgroup`: the inclusion over a commutative ring.
-* `AffineGroup.commutator_eq_affineTranslationSubgroup_of_isUnit_sub_one`: equality when a unit
-  differs from `1` by a unit.
-* `AffineGroup.commutator_eq_affineTranslationSubgroup`: equality over a field with a nonidentity
-  unit.
-* `AffineGroup.commutator_eq_affineTranslationSubgroup_zmod`: equality over a prime field of
-  order at least three.
+* {forward (full := TauCeti.AffineGroup.commutator_le_affineTranslationSubgroup)}`AffineGroup.commutator_le_affineTranslationSubgroup`:
+  the inclusion over a commutative ring.
+* {forward (full := TauCeti.AffineGroup.commutator_eq_affineTranslationSubgroup_of_isUnit_sub_one)}`AffineGroup.commutator_eq_affineTranslationSubgroup_of_isUnit_sub_one`:
+  equality when a unit differs from $`1` by a unit.
+* {forward (full := TauCeti.AffineGroup.commutator_eq_affineTranslationSubgroup)}`AffineGroup.commutator_eq_affineTranslationSubgroup`:
+  equality over a field with a nonidentity unit.
+* {forward (full := TauCeti.AffineGroup.commutator_eq_affineTranslationSubgroup_zmod)}`AffineGroup.commutator_eq_affineTranslationSubgroup_zmod`:
+  equality over a prime field of order at least three.
 -/
 
 public section

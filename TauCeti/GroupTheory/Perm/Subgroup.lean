@@ -10,44 +10,51 @@ public import Mathlib.GroupTheory.Perm.Subgroup
 public import Mathlib.Order.Sum.Order
 import Mathlib.GroupTheory.Perm.Finite
 import TauCeti.Data.Fintype.Sort
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Subgroups of permutation groups
 
 These formulas describe how the permutation associated by Mathlib's
-`Equiv.Perm.subgroupOfMulAction`, and its inverse permutation, act on points of a faithful action.
-A subgroup of `Equiv.Perm α` is the image of its own action on `α`
-(`Subgroup.range_mulActionToPermHom`, `Subgroup.range_coe_mulActionToPermHom`).
+{name}`Equiv.Perm.subgroupOfMulAction`, and its inverse permutation, act on points of a faithful
+action. A subgroup of {forward_lean}`Equiv.Perm α` is the image of its own action on $`\alpha`
+({forward}`Subgroup.range_mulActionToPermHom`, {forward}`Subgroup.range_coe_mulActionToPermHom`).
 
-When `ι` has a single element, the transpositions `swap (inl default) x` of `ι ⊕ κ` form a left
-transversal of the subgroup `Perm ι × Perm κ`, the range of `Equiv.Perm.sumCongrHom`
-(`Equiv.Perm.isComplement_range_swap_inl_sumCongrHom_range`). When `κ₁` and `κ₂` are finite linear
-orders, so do the shuffles, the permutations `σ` of `κ₁ ⊕ κ₂` that are increasing on each summand
-for the order induced by an injective map `f : κ₁ ⊕ κ₂ → L` to a linear order
-(`Equiv.Perm.isComplement_setOf_strictMono_sumCongrHom_range`), for instance for the lexicographic
-order (`Equiv.Perm.isComplement_setOf_strictMono_toLex_sumCongrHom_range`). Any non-identity shuffle
-must carry at least one element of the left summand into the right summand
-(`Equiv.Perm.exists_apply_inl_eq_inr_of_strictMono_of_ne_one`,
-`Equiv.Perm.exists_apply_inl_eq_inr_of_strictMono_toLex_of_ne_one`). The underlying fact is
+When $`\iota` has a single element, the transpositions
+$`\operatorname{swap}(\operatorname{inl}(\operatorname{default}), x)` of $`\iota \oplus \kappa` form
+a left transversal of the subgroup $`\operatorname{Perm}(\iota) \times \operatorname{Perm}(\kappa)`,
+the range of {name}`Equiv.Perm.sumCongrHom`
+({forward}`Equiv.Perm.isComplement_range_swap_inl_sumCongrHom_range`). When $`\kappa_1` and
+$`\kappa_2` are finite linear orders, so do the shuffles, the permutations $`\sigma` of
+$`\kappa_1 \oplus \kappa_2` that are increasing on each summand for the order induced by an
+injective map $`f : \kappa_1 \oplus \kappa_2 \to L` to a linear order
+({forward}`Equiv.Perm.isComplement_setOf_strictMono_sumCongrHom_range`), for instance for the
+lexicographic order ({forward}`Equiv.Perm.isComplement_setOf_strictMono_toLex_sumCongrHom_range`).
+Any non-identity shuffle must carry at least one element of the left summand into the right summand
+({forward}`Equiv.Perm.exists_apply_inl_eq_inr_of_strictMono_of_ne_one`,
+{forward}`Equiv.Perm.exists_apply_inl_eq_inr_of_strictMono_toLex_of_ne_one`). The underlying fact is
 that exactly one permutation of a finite linear order sorts the values of an injective map
-(`Equiv.Perm.existsUnique_strictMono_comp`, from `TauCeti.Data.Fintype.Sort`).
+({name}`Equiv.Perm.existsUnique_strictMono_comp`, from {module}`TauCeti.Data.Fintype.Sort`).
 
-The stabilizer of a point `a` in `Equiv.Perm α` is isomorphic to the permutations of the other
-points, `{x // x ≠ a}`, by restriction and extension by `a ↦ a` (`Equiv.Perm.stabilizerMulEquiv`).
+The stabilizer of a point $`a` in {forward_lean}`Equiv.Perm α` is isomorphic to the permutations of
+the other points, {forward_lean}`{x // x ≠ a}`, by restriction and extension by $`a \mapsto a`
+({forward}`Equiv.Perm.stabilizerMulEquiv`).
 -/
 
 public section
 
 namespace TauCeti
 
-/-- Restricting `MulAction.toPermHom` to its image leaves its action on points unchanged. -/
+/-- Restricting {name}`MulAction.toPermHom` to its image leaves its action on points unchanged. -/
 @[simp]
 theorem subgroupOfMulAction_apply {G H : Type*} [Group G] [MulAction G H]
     [FaithfulSMul G H] (g : G) (x : H) :
     ((Equiv.Perm.subgroupOfMulAction G H g : (MulAction.toPermHom G H).range) :
       Equiv.Perm H) x = g • x := rfl
 
-/-- The inverse permutation associated to `g` acts by `g⁻¹`. -/
+/-- The inverse permutation associated to {lean}`g` acts by $`g^{-1}`. -/
 @[simp]
 theorem subgroupOfMulAction_inv_apply {G H : Type*} [Group G] [MulAction G H]
     [FaithfulSMul G H] (g : G) (x : H) :
@@ -59,9 +66,9 @@ end TauCeti
 
 namespace Subgroup
 
-/-- A group of permutations is the image of its own action, as a set of permutations. Rewriting
-with this lemma turns a statement about the centralizer of `Set.range (MulAction.toPermHom H α)`
-into one about the centralizer of `H`. -/
+/-- A group of permutations is the image of its own action, as a set of permutations. Rewriting with
+this lemma turns a statement about the centralizer of {lean}`Set.range (MulAction.toPermHom H α)`
+into one about the centralizer of {lean}`H`. -/
 @[simp]
 theorem range_coe_mulActionToPermHom {α : Type*} (H : Subgroup (Equiv.Perm α)) :
     Set.range (MulAction.toPermHom H α) = H :=
@@ -77,8 +84,9 @@ end Subgroup
 
 namespace Equiv.Perm
 
-/-- The transpositions of `inl default` with the elements of `ι ⊕ κ` (including the identity) form
-a left transversal of `Perm ι × Perm κ` in `Perm (ι ⊕ κ)` when `ι` has a single element. -/
+/-- The transpositions of {lean}`(Sum.inl default : ι ⊕ κ)` with the elements of
+$`\iota \oplus \kappa` (including the identity) form a left transversal of {lean}`Perm ι × Perm κ`
+in {lean}`Perm (ι ⊕ κ)` when {lean}`ι` has a single element. -/
 theorem isComplement_range_swap_inl_sumCongrHom_range (ι κ : Type*) [Unique ι] [DecidableEq ι]
     [DecidableEq κ] :
     Subgroup.IsComplement (Set.range fun x : ι ⊕ κ => swap (.inl default) x)
@@ -105,9 +113,9 @@ theorem isComplement_range_swap_inl_sumCongrHom_range (ι κ : Type*) [Unique ι
     simpa [Unique.eq_default (p default)] using congr($hpq (Sum.inl default)).symm
   simp [(swap_apply_eq_iff.mp h).trans (swap_apply_left _ _)]
 
-/-- The shuffles, the permutations of `κ₁ ⊕ κ₂` that are increasing on each summand for the order
-induced by an injective map `f` to a linear order, form a left transversal of
-`Perm κ₁ × Perm κ₂` in `Perm (κ₁ ⊕ κ₂)`. -/
+/-- The shuffles, the permutations of $`\kappa_1 \oplus \kappa_2` that are increasing on each
+summand for the order induced by an injective map {lean}`f` to a linear order, form a left
+transversal of {lean}`Perm κ₁ × Perm κ₂` in {lean}`Perm (κ₁ ⊕ κ₂)`. -/
 theorem isComplement_setOf_strictMono_sumCongrHom_range {κ₁ κ₂ L : Type*} [LinearOrder κ₁]
     [Finite κ₁] [LinearOrder κ₂] [Finite κ₂] [LinearOrder L] {f : κ₁ ⊕ κ₂ → L}
     (hf : Function.Injective f) :
@@ -139,9 +147,9 @@ theorem isComplement_setOf_strictMono_sumCongrHom_range {κ₁ κ₂ L : Type*} 
   ext1
   simp only [hpu _ ht.1, hqu _ ht.2]
 
-/-- The `(κ₁, κ₂)`-shuffles, the permutations of `κ₁ ⊕ κ₂` that are increasing on each summand
-for the lexicographic order, form a left transversal of `Perm κ₁ × Perm κ₂` in
-`Perm (κ₁ ⊕ κ₂)`. -/
+/-- The $`(\kappa_1, \kappa_2)`-shuffles, the permutations of $`\kappa_1 \oplus \kappa_2` that are
+increasing on each summand for the lexicographic order, form a left transversal of
+{lean}`Perm κ₁ × Perm κ₂` in {lean}`Perm (κ₁ ⊕ κ₂)`. -/
 theorem isComplement_setOf_strictMono_toLex_sumCongrHom_range (κ₁ κ₂ : Type*) [LinearOrder κ₁]
     [Finite κ₁] [LinearOrder κ₂] [Finite κ₂] :
     Subgroup.IsComplement
@@ -149,9 +157,10 @@ theorem isComplement_setOf_strictMono_toLex_sumCongrHom_range (κ₁ κ₂ : Typ
       (sumCongrHom κ₁ κ₂).range :=
   isComplement_setOf_strictMono_sumCongrHom_range toLex.injective
 
-/-- If `f : κ₁ ⊕ κ₂ → L` is strictly increasing on each summand of `κ₁ ⊕ κ₂`, then any non-identity
-permutation `σ` of `κ₁ ⊕ κ₂` such that `f ∘ σ` is also strictly increasing on each summand sends at
-least one element of `κ₁` into `κ₂`. -/
+/-- If $`f : \kappa_1 \oplus \kappa_2 \to L` is strictly increasing on each summand of
+$`\kappa_1 \oplus \kappa_2`, then any non-identity permutation {lean}`σ` of
+$`\kappa_1 \oplus \kappa_2` such that $`f \circ \sigma` is also strictly increasing on each summand
+sends at least one element of {lean}`κ₁` into {lean}`κ₂`. -/
 theorem exists_apply_inl_eq_inr_of_strictMono_of_ne_one {κ₁ κ₂ L : Type*} [LinearOrder κ₁]
     [Finite κ₁] [LinearOrder κ₂] [Finite κ₂] [LinearOrder L] {f : κ₁ ⊕ κ₂ → L}
     (hfl : StrictMono (f ∘ Sum.inl)) (hfr : StrictMono (f ∘ Sum.inr))
@@ -171,8 +180,8 @@ theorem exists_apply_inl_eq_inr_of_strictMono_of_ne_one {κ₁ κ₂ L : Type*} 
     (by simpa [← hpq, Function.comp_def] using hσr) hfr
   exact hne (by simpa [hp, hq] using hpq.symm)
 
-/-- Any non-identity `(κ₁, κ₂)`-shuffle (strictly increasing on each summand in `Sum.Lex`) sends at
-least one element of `κ₁` into `κ₂`. -/
+/-- Any non-identity $`(\kappa_1, \kappa_2)`-shuffle (strictly increasing on each summand in
+{name}`Sum.Lex`) sends at least one element of {lean}`κ₁` into {lean}`κ₂`. -/
 theorem exists_apply_inl_eq_inr_of_strictMono_toLex_of_ne_one {κ₁ κ₂ : Type*} [LinearOrder κ₁]
     [Finite κ₁] [LinearOrder κ₂] [Finite κ₂] {σ : Perm (κ₁ ⊕ κ₂)}
     (hσl : StrictMono (toLex ∘ σ ∘ Sum.inl)) (hσr : StrictMono (toLex ∘ σ ∘ Sum.inr))
@@ -187,14 +196,14 @@ section Stabilizer
 variable {α : Type*} [DecidableEq α]
 
 omit [DecidableEq α] in
-/-- A permutation lies in the stabilizer of `a` exactly when it sends `a` to itself. -/
+/-- A permutation lies in the stabilizer of {lean}`a` exactly when it sends {lean}`a` to itself. -/
 theorem mem_stabilizer_iff {a : α} {w : Perm α} :
     w ∈ MulAction.stabilizer (Perm α) a ↔ w a = a := by
   rw [MulAction.mem_stabilizer_iff, Perm.smul_def]
 
-/-- The stabilizer of a point `a` in `Perm α` is isomorphic to the group of permutations of the
-other points: a permutation fixing `a` restricts to `{x // x ≠ a}`, and a permutation of
-`{x // x ≠ a}` extends by fixing `a`. -/
+/-- The stabilizer of a point {lean}`a` in {lean}`Perm α` is isomorphic to the group of permutations
+of the other points: a permutation fixing {lean}`a` restricts to {lean}`{x // x ≠ a}`, and a
+permutation of {lean}`{x // x ≠ a}` extends by fixing {lean}`a`. -/
 def stabilizerMulEquiv (a : α) :
     MulAction.stabilizer (Perm α) a ≃* Perm {x // x ≠ a} where
   toFun w := (w : Perm α).subtypePerm fun _ ↦
@@ -207,22 +216,23 @@ def stabilizerMulEquiv (a : α) :
   right_inv f := subtypePerm_ofSubtype f
   map_mul' _ _ := (subtypePerm_mul _ _ _ _).symm
 
-/-- `Equiv.Perm.stabilizerMulEquiv` restricts a permutation fixing `a` to the other points. -/
+/-- {name}`Equiv.Perm.stabilizerMulEquiv` restricts a permutation fixing {lean}`a` to the other
+points. -/
 @[simp]
 theorem stabilizerMulEquiv_apply_coe {a : α}
     (w : MulAction.stabilizer (Perm α) a) (x : {x // x ≠ a}) :
     (stabilizerMulEquiv a w x : α) = (w : Perm α) x :=
   (rfl)
 
-/-- The inverse of `Equiv.Perm.stabilizerMulEquiv` acts on the points other than `a` as the given
-permutation. -/
+/-- The inverse of {name}`Equiv.Perm.stabilizerMulEquiv` acts on the points other than {lean}`a` as
+the given permutation. -/
 @[simp]
 theorem stabilizerMulEquiv_symm_apply_coe {a : α} (f : Perm {x // x ≠ a})
     (x : {x // x ≠ a}) :
     ((stabilizerMulEquiv a).symm f : Perm α) x = f x :=
   ofSubtype_apply_coe f x
 
-/-- The inverse of `Equiv.Perm.stabilizerMulEquiv` fixes `a`. -/
+/-- The inverse of {name}`Equiv.Perm.stabilizerMulEquiv` fixes {lean}`a`. -/
 @[simp]
 theorem stabilizerMulEquiv_symm_apply_self {a : α} (f : Perm {x // x ≠ a}) :
     ((stabilizerMulEquiv a).symm f : Perm α) a = a :=

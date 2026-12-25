@@ -13,81 +13,85 @@ public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeC.Index
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeE6.Index
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeE7.Index
 public import TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagram permutations of the graph-twisted families
 
 The Steinberg endomorphism of a finite group of Lie type that is not of Suzuki--Ree type is the
-field Frobenius composed with a graph automorphism `γ` of the underlying pinned Chevalley group.
-That automorphism is determined by a permutation of the numbered simple roots, and this
-file attaches that permutation to every index it can occur for, namely to every
-`TauCeti.GraphTwistedIndex`.
+field Frobenius composed with a graph automorphism $`\gamma` of the underlying pinned Chevalley
+group. That automorphism is determined by a permutation of the numbered simple roots, and this file
+attaches that permutation to every index it can occur for, namely to every
+{name}`TauCeti.GraphTwistedIndex`.
 
-The permutations themselves are pinned as `Fin` data by
-`TauCeti/LinearAlgebra/RootSystem/DiagramPermutations/Basic.lean`.
-What is new here is the assignment of one of them to each family: the identity on the nine
-untwisted families, the chain reversal on `²Aₙ`, the fork exchange on `²Dₙ`, the order-two symmetry
-on `²E₆`, and triality on `³D₄`. The
-assignment is total on `TauCeti.GraphTwistedIndex` and defined nowhere else: the Suzuki--Ree and
-Tits indices are excluded by that subtype, whose defining hypothesis discharges their branches, so
-no diagram permutation is invented for a family whose Steinberg map is an odd power of a
-half-Frobenius.
+The permutations themselves are pinned as {name}`Fin` data by
+{module}`TauCeti.LinearAlgebra.RootSystem.DiagramPermutations.Basic`. What is new here is the
+assignment of one of them to each family: the identity on the nine untwisted families, the chain
+reversal on $`{}^2A_n`, the fork exchange on $`{}^2D_n`, the order-two symmetry on $`{}^2E_6`, and
+triality on $`{}^3D_4`. The assignment is total on {name}`TauCeti.GraphTwistedIndex` and defined
+nowhere else: the Suzuki--Ree and Tits indices are excluded by that subtype, whose defining
+hypothesis discharges their branches, so no diagram permutation is invented for a family whose
+Steinberg map is an odd power of a half-Frobenius.
 
 Two properties of the assignment are proved. Each permutation is an automorphism of the Cartan
-matrix of the underlying diagram, which is what lets it be realized by an automorphism of the
-pinned group; and its order is the superscript in the printed family name, recorded here as
-`TauCeti.GraphTwistedIndex.twistOrder`. The relations `γ ^ 2 = 1` for `²Aₙ`, `²Dₙ` and `²E₆` and
-`γ ^ 3 = 1` for `³D₄` are the uniform `TauCeti.GraphTwistedIndex.diagramPerm_pow_twistOrder`.
+matrix of the underlying diagram, which is what lets it be realized by an automorphism of the pinned
+group; and its order is the superscript in the printed family name, recorded here as
+{forward}`TauCeti.GraphTwistedIndex.twistOrder`. The relations $`\gamma^2 = 1` for $`{}^2A_n`,
+$`{}^2D_n` and $`{}^2E_6` and $`\gamma^3 = 1` for $`{}^3D_4` are the uniform
+{forward}`TauCeti.GraphTwistedIndex.diagramPerm_pow_twistOrder`.
 
 ## Main definitions
 
-* `TauCeti.GraphTwistedIndex.diagramPerm`: the permutation of numbered simple roots that
+* {forward}`TauCeti.GraphTwistedIndex.diagramPerm`: the permutation of numbered simple roots that
   the Steinberg map of a graph-twisted index composes with the field Frobenius.
-* `TauCeti.GraphTwistedIndex.twistOrder`: the order of that permutation, which is the superscript
-  in the family name.
-* `TauCeti.TypeALieIndex.toGraphTwistedIndex`, `TauCeti.TypeBLieIndex.toGraphTwistedIndex`,
-  `TauCeti.TypeB2LieIndex.toGraphTwistedIndex`,
-  `TauCeti.TypeCLieIndex.toGraphTwistedIndex`,
-  `TauCeti.TypeE6LieIndex.toGraphTwistedIndex`,
-  `TauCeti.TypeTwistedE6LieIndex.toGraphTwistedIndex`,
-  `TauCeti.TypeE7LieIndex.toGraphTwistedIndex` and
-  `TauCeti.TypeDDiagramLieIndex.toGraphTwistedIndex`: the two type-A families, `Aₙ(q)` and
-  `²Aₙ(q)`, the untwisted type-B family and its rank-two specialization `B₂(q)`, the untwisted
-  type-C family, the two families on the `E₆` diagram, the untwisted family `E₇(q)`, and the
-  three families on a type-`D` diagram, as indices of that subtype, so that the permutations above
-  are attached to them.
+* {forward}`TauCeti.GraphTwistedIndex.twistOrder`: the order of that permutation, which is the
+  superscript in the family name.
+* {forward}`TauCeti.TypeALieIndex.toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeBLieIndex.toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeB2LieIndex.toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeCLieIndex.toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeE6LieIndex.toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeTwistedE6LieIndex.toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeE7LieIndex.toGraphTwistedIndex` and
+  {forward}`TauCeti.TypeDDiagramLieIndex.toGraphTwistedIndex`: the two type-A families, $`A_n(q)`
+  and $`{}^2A_n(q)`, the untwisted type-B family and its rank-two specialization $`B_2(q)`, the
+  untwisted type-C family, the two families on the $`E_6` diagram, the untwisted family $`E_7(q)`,
+  and the three families on a type-$`D` diagram, as indices of that subtype, so that the
+  permutations above are attached to them.
 
 ## Main results
 
-* `TauCeti.GraphTwistedIndex.cartanMatrix_diagramPerm`: the permutation attached to an index is an
-  automorphism of the Cartan matrix of its underlying Dynkin diagram.
-* `TauCeti.GraphTwistedIndex.diagramPerm_pow_twistOrder`,
-  `TauCeti.GraphTwistedIndex.orderOf_diagramPerm` and
-  `TauCeti.GraphTwistedIndex.twistOrder_pos`: the twist order annihilates the permutation, is
-  exactly its order, and is positive.
-* `TauCeti.TypeBLieIndex.diagramPerm_eq_one`: the untwisted family `Bₙ(q)`, including its rank-two
-  specialization, twists by nothing.
-* `TauCeti.TypeE6LieIndex.diagramPerm_toGraphTwistedIndex` and
-  `TauCeti.TypeTwistedE6LieIndex.diagramPerm_toGraphTwistedIndex`: the two families on the `E₆`
-  diagram take the identity and `TauCeti.graphPermE6` respectively, which is the distinction
-  between them.
-* `TauCeti.TypeE7LieIndex.diagramPerm_toGraphTwistedIndex`: the single family on the `E₇` diagram
-  takes the identity, that diagram having no symmetry to twist by.
-* `TauCeti.TypeDLieIndex.diagramPerm_toGraphTwistedIndex`,
-  `TauCeti.TypeTwistedDLieIndex.diagramPerm_toGraphTwistedIndex`,
-  `TauCeti.TypeTwistedDLieIndex.twistOrder_toGraphTwistedIndex`,
-  `TauCeti.TypeTrialityD4LieIndex.diagramPerm_toGraphTwistedIndex` and
-  `TauCeti.TypeTrialityD4LieIndex.twistOrder_toGraphTwistedIndex`: the three families on a type-`D`
-  diagram are told apart by an untwisted permutation, by the fork exchange, and by triality, of
-  twist orders two and three.
+* {forward}`TauCeti.GraphTwistedIndex.cartanMatrix_diagramPerm`: the permutation attached to an
+  index is an automorphism of the Cartan matrix of its underlying Dynkin diagram.
+* {forward}`TauCeti.GraphTwistedIndex.diagramPerm_pow_twistOrder`,
+  {forward}`TauCeti.GraphTwistedIndex.orderOf_diagramPerm` and
+  {forward}`TauCeti.GraphTwistedIndex.twistOrder_pos`: the twist order annihilates the permutation,
+  is exactly its order, and is positive.
+* {forward}`TauCeti.TypeBLieIndex.diagramPerm_eq_one`: the untwisted family $`B_n(q)`, including its
+  rank-two specialization, twists by nothing.
+* {forward}`TauCeti.TypeE6LieIndex.diagramPerm_toGraphTwistedIndex` and
+  {forward}`TauCeti.TypeTwistedE6LieIndex.diagramPerm_toGraphTwistedIndex`: the two families on the
+  $`E_6` diagram take the identity and {name}`TauCeti.graphPermE6` respectively, which is the
+  distinction between them.
+* {forward}`TauCeti.TypeE7LieIndex.diagramPerm_toGraphTwistedIndex`: the single family on the $`E_7`
+  diagram takes the identity, that diagram having no symmetry to twist by.
+* {forward}`TauCeti.TypeDLieIndex.diagramPerm_toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeTwistedDLieIndex.diagramPerm_toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeTwistedDLieIndex.twistOrder_toGraphTwistedIndex`,
+  {forward}`TauCeti.TypeTrialityD4LieIndex.diagramPerm_toGraphTwistedIndex` and
+  {forward}`TauCeti.TypeTrialityD4LieIndex.twistOrder_toGraphTwistedIndex`: the three families on a
+  type-$`D` diagram are told apart by an untwisted permutation, by the fork exchange, and by
+  triality, of twist orders two and three.
 
 ## References
 
 This file transcribes the table of families and diagram permutations; the equations
-`γ (x_α(t)) = x_{γ α}(t)` on the simple root subgroups are not proved here.
+$`\gamma (x_{\alpha}(t)) = x_{\gamma \alpha}(t)` on the simple root subgroups are not proved here.
 The conventions follow Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex
-Characters*, and the node numbering of `TauCeti.DynkinType`: Bourbaki's, except that type `D`
-follows `CartanMatrix.D`.
+Characters*, and the node numbering of {name}`TauCeti.DynkinType`: Bourbaki's, except that type $`D`
+follows {name}`CartanMatrix.D`.
 -/
 
 public section
@@ -99,13 +103,14 @@ namespace GraphTwistedIndex
 open LieTypeIndex (two_le_of_twistedA_inStandardRange four_le_of_twistedD_inStandardRange
   usesHalfFrobenius_iff)
 
-/-- The permutation `γ` of the numbered simple roots that the Steinberg map of a
+/-- The permutation $`\gamma` of the numbered simple roots that the Steinberg map of a
 graph-twisted index composes with the field Frobenius.
 
-It is the identity on the untwisted families, the chain reversal `TauCeti.graphPermA` on `²Aₙ`, the
-fork exchange `TauCeti.graphPermD` on `²Dₙ`, `TauCeti.graphPermE6` on `²E₆`, and
-`TauCeti.trialityPermD4` on `³D₄`. The four Suzuki--Ree and Tits constructors are not indices of
-this subtype, and their branches are closed by that hypothesis rather than by a chosen value. -/
+It is the identity on the untwisted families, the chain reversal {name}`TauCeti.graphPermA` on
+$`{}^2A_n`, the fork exchange {name}`TauCeti.graphPermD` on $`{}^2D_n`, {name}`TauCeti.graphPermE6`
+on $`{}^2E_6`, and {name}`TauCeti.trialityPermD4` on $`{}^3D_4`. The four Suzuki--Ree and Tits
+constructors are not indices of this subtype, and their branches are closed by that hypothesis
+rather than by a chosen value. -/
 def diagramPerm : (d : GraphTwistedIndex) → Equiv.Perm (Fin d.val.rank)
   | ⟨⟨.A _ _, _⟩, _⟩ => 1
   | ⟨⟨.B _ _, _⟩, _⟩ => 1
@@ -127,8 +132,8 @@ def diagramPerm : (d : GraphTwistedIndex) → Equiv.Perm (Fin d.val.rank)
       absurd ((usesHalfFrobenius_iff _).mpr trivial) hh
 
 /-- The order of the diagram permutation of a graph-twisted index: the superscript in the printed
-family name. It is `1` on the untwisted families, `2` on `²Aₙ`, `²Dₙ` and `²E₆`, and `3` on
-`³D₄`. -/
+family name. It is $`1` on the untwisted families, $`2` on $`{}^2A_n`, $`{}^2D_n` and $`{}^2E_6`,
+and $`3` on $`{}^3D_4`. -/
 def twistOrder : GraphTwistedIndex → ℕ
   | ⟨⟨.A _ _, _⟩, _⟩ => 1
   | ⟨⟨.B _ _, _⟩, _⟩ => 1
@@ -148,15 +153,15 @@ def twistOrder : GraphTwistedIndex → ℕ
 
 /-! ### The pinned table
 
-The following two families of equations are the table of families and permutations. They
-are exhaustive for `TauCeti.GraphTwistedIndex`, since the Suzuki--Ree and Tits constructors are not
-indices of that subtype. -/
+The following two families of equations are the table of families and permutations. They are
+exhaustive for {name}`TauCeti.GraphTwistedIndex`, since the Suzuki--Ree and Tits constructors are
+not indices of that subtype. -/
 
 section Untwisted
 
 variable {n : ℕ} {q : PrimePower}
 
-/-- The untwisted family `Aₙ(q)` is not graph-twisted. -/
+/-- The untwisted family $`A_n(q)` is not graph-twisted. -/
 @[simp] theorem diagramPerm_A (hv : (LieTypeIndex.A n q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -165,7 +170,7 @@ variable {n : ℕ} {q : PrimePower}
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [twistOrder]
 
-/-- The untwisted family `Bₙ(q)` is not graph-twisted. -/
+/-- The untwisted family $`B_n(q)` is not graph-twisted. -/
 @[simp] theorem diagramPerm_B (hv : (LieTypeIndex.B n q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -174,7 +179,7 @@ variable {n : ℕ} {q : PrimePower}
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [twistOrder]
 
-/-- The untwisted family `Cₙ(q)` is not graph-twisted. -/
+/-- The untwisted family $`C_n(q)` is not graph-twisted. -/
 @[simp] theorem diagramPerm_C (hv : (LieTypeIndex.C n q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -183,7 +188,7 @@ variable {n : ℕ} {q : PrimePower}
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [twistOrder]
 
-/-- The untwisted family `Dₙ(q)` is not graph-twisted; its fork exchange is `²Dₙ(q)`. -/
+/-- The untwisted family $`D_n(q)` is not graph-twisted; its fork exchange is $`{}^2D_n(q)`. -/
 @[simp] theorem diagramPerm_D (hv : (LieTypeIndex.D n q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -192,7 +197,7 @@ variable {n : ℕ} {q : PrimePower}
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [twistOrder]
 
-/-- The untwisted family `E₆(q)` is not graph-twisted; its diagram symmetry is `²E₆(q)`. -/
+/-- The untwisted family $`E_6(q)` is not graph-twisted; its diagram symmetry is $`{}^2E_6(q)`. -/
 @[simp] theorem diagramPerm_E6 (hv : (LieTypeIndex.E6 q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -201,7 +206,7 @@ variable {n : ℕ} {q : PrimePower}
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [twistOrder]
 
-/-- The family `E₇(q)` is not graph-twisted; the `E₇` diagram has no nontrivial symmetry. -/
+/-- The family $`E_7(q)` is not graph-twisted; the $`E_7` diagram has no nontrivial symmetry. -/
 @[simp] theorem diagramPerm_E7 (hv : (LieTypeIndex.E7 q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -210,7 +215,7 @@ variable {n : ℕ} {q : PrimePower}
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [twistOrder]
 
-/-- The family `E₈(q)` is not graph-twisted; the `E₈` diagram has no nontrivial symmetry. -/
+/-- The family $`E_8(q)` is not graph-twisted; the $`E_8` diagram has no nontrivial symmetry. -/
 @[simp] theorem diagramPerm_E8 (hv : (LieTypeIndex.E8 q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -219,8 +224,9 @@ variable {n : ℕ} {q : PrimePower}
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [twistOrder]
 
-/-- The family `F₄(q)` is not graph-twisted; the length-exchanging symmetry of the `F₄` diagram is
-not an automorphism of its Cartan matrix, and enters only through the half-Frobenius of `²F₄`. -/
+/-- The family $`F_4(q)` is not graph-twisted; the length-exchanging symmetry of the $`F_4` diagram
+is not an automorphism of its Cartan matrix, and enters only through the half-Frobenius of
+$`{}^2F_4`. -/
 @[simp] theorem diagramPerm_F4 (hv : (LieTypeIndex.F4 q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -229,8 +235,9 @@ not an automorphism of its Cartan matrix, and enters only through the half-Frobe
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [twistOrder]
 
-/-- The family `G₂(q)` is not graph-twisted; the length-exchanging symmetry of the `G₂` diagram is
-not an automorphism of its Cartan matrix, and enters only through the half-Frobenius of `²G₂`. -/
+/-- The family $`G_2(q)` is not graph-twisted; the length-exchanging symmetry of the $`G_2` diagram
+is not an automorphism of its Cartan matrix, and enters only through the half-Frobenius of
+$`{}^2G_2`. -/
 @[simp] theorem diagramPerm_G2 (hv : (LieTypeIndex.G2 q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 1 := by
   simp only [diagramPerm]
@@ -250,7 +257,7 @@ variable {n : ℕ} {q : PrimePower}
 type, using the exposed definitions of `LieTypeIndex.dynkinType` and `DynkinType.rank`. In the
 `twistedD` case, proof irrelevance also identifies the two rank proofs passed to `graphPermD`. -/
 
-/-- The unitary family `²Aₙ(q)` twists by the reversal of the `Aₙ` chain. -/
+/-- The unitary family $`{}^2A_n(q)` twists by the reversal of the $`A_n` chain. -/
 @[simp] theorem diagramPerm_twistedA (hv : (LieTypeIndex.twistedA n q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = graphPermA n := by
   simp only [diagramPerm]
@@ -260,7 +267,7 @@ type, using the exposed definitions of `LieTypeIndex.dynkinType` and `DynkinType
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 2 := by
   simp only [twistOrder]
 
-/-- The family `²Dₙ(q)` twists by the exchange of the two fork nodes of the `Dₙ` diagram. -/
+/-- The family $`{}^2D_n(q)` twists by the exchange of the two fork nodes of the $`D_n` diagram. -/
 @[simp] theorem diagramPerm_twistedD (hv : (LieTypeIndex.twistedD n q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ =
       graphPermD n (by
@@ -273,7 +280,7 @@ type, using the exposed definitions of `LieTypeIndex.dynkinType` and `DynkinType
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 2 := by
   simp only [twistOrder]
 
-/-- The family `²E₆(q)` twists by the order-two symmetry of the `E₆` diagram. -/
+/-- The family $`{}^2E_6(q)` twists by the order-two symmetry of the $`E_6` diagram. -/
 @[simp] theorem diagramPerm_twistedE6 (hv : (LieTypeIndex.twistedE6 q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = graphPermE6 := by
   simp only [diagramPerm]
@@ -283,7 +290,7 @@ type, using the exposed definitions of `LieTypeIndex.dynkinType` and `DynkinType
     twistOrder ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = 2 := by
   simp only [twistOrder]
 
-/-- The family `³D₄(q)` twists by triality, the order-three symmetry of the `D₄` diagram. -/
+/-- The family $`{}^3D_4(q)` twists by triality, the order-three symmetry of the $`D_4` diagram. -/
 @[simp] theorem diagramPerm_trialityD4 (hv : (LieTypeIndex.trialityD4 q).Valid) :
     diagramPerm ⟨⟨_, hv⟩, by simp [usesHalfFrobenius_iff]⟩ = trialityPermD4 := by
   simp only [diagramPerm]
@@ -340,15 +347,15 @@ in the family name is not an independent convention. -/
       absurd ((usesHalfFrobenius_iff _).mpr trivial) hh
 
 /-- The twist order annihilates the diagram permutation. On the twisted families this is the
-relation `γ ^ 2 = 1` for `²Aₙ`, `²Dₙ` and `²E₆` and `γ ^ 3 = 1` for `³D₄` required of a Steinberg
-map of the form `γ ∘ Frob_q`. -/
+relation $`\gamma^2 = 1` for $`{}^2A_n`, $`{}^2D_n` and $`{}^2E_6` and $`\gamma^3 = 1` for
+$`{}^3D_4` required of a Steinberg map of the form $`\gamma \circ \operatorname{Frob}_q`. -/
 @[simp] theorem diagramPerm_pow_twistOrder (d : GraphTwistedIndex) :
     d.diagramPerm ^ d.twistOrder = 1 := by
   rw [← orderOf_diagramPerm d]
   exact pow_orderOf_eq_one d.diagramPerm
 
 /-- The twist order of an index is positive, being the order of a permutation of a finite set. It is
-`1`, `2` or `3`, and never `0`. -/
+$`1`, $`2` or $`3`, and never $`0`. -/
 theorem twistOrder_pos (d : GraphTwistedIndex) : 0 < d.twistOrder := by
   rw [← orderOf_diagramPerm d]
   exact orderOf_pos d.diagramPerm
@@ -361,27 +368,27 @@ namespace TypeALieIndex
 
 open LieTypeIndex (not_usesHalfFrobenius_of_isTypeA)
 
-/-- A type-A index, regarded as an ordinary-or-graph-twisted index. Neither `Aₙ(q)` nor `²Aₙ(q)`
-uses a half-Frobenius, so both carry a diagram permutation: the identity on the untwisted family
-and the chain reversal on the twisted one. -/
+/-- A type-A index, regarded as an ordinary-or-graph-twisted index. Neither $`A_n(q)` nor
+$`{}^2A_n(q)` uses a half-Frobenius, so both carry a diagram permutation: the identity on the
+untwisted family and the chain reversal on the twisted one. -/
 abbrev toGraphTwistedIndex (d : TypeALieIndex) : GraphTwistedIndex :=
   ⟨d.val, not_usesHalfFrobenius_of_isTypeA d.property⟩
 
 end TypeALieIndex
 
-/-! ### The untwisted type-`B` family as graph-twisted indices -/
+/-! ### The untwisted type-$`B` family as graph-twisted indices -/
 
 namespace TypeBLieIndex
 
 open LieTypeIndex (not_usesHalfFrobenius_of_isTypeB)
 
-/-- Regard a validated type-`B` index as an index of the non-half-Frobenius subtype. The
-untwisted family `Bₙ(q)` lies in this subtype, unlike the Suzuki family it shares the rank-two
+/-- Regard a validated type-$`B` index as an index of the non-half-Frobenius subtype. The
+untwisted family $`B_n(q)` lies in this subtype, unlike the Suzuki family it shares the rank-two
 diagram with. -/
 abbrev toGraphTwistedIndex (d : TypeBLieIndex) : GraphTwistedIndex :=
   ⟨d.val, not_usesHalfFrobenius_of_isTypeB d.property⟩
 
-/-- **The diagram permutation assigned to the untwisted family `Bₙ(q)` is the identity.** This is
+/-- *The diagram permutation assigned to the untwisted family $`B_n(q)` is the identity.* This is
 the index-level convention; no Steinberg map is constructed here. -/
 @[simp]
 theorem diagramPerm_eq_one (d : TypeBLieIndex) : d.toGraphTwistedIndex.diagramPerm = 1 := by
@@ -390,12 +397,12 @@ theorem diagramPerm_eq_one (d : TypeBLieIndex) : d.toGraphTwistedIndex.diagramPe
 
 end TypeBLieIndex
 
-/-! ### The untwisted family `B₂(q)` as a graph-twisted index -/
+/-! ### The untwisted family $`B_2(q)` as a graph-twisted index -/
 
 namespace TypeB2LieIndex
 
-/-- The untwisted rank-two family `B₂(q)`, regarded as an ordinary-or-graph-twisted index through
-its specialization to the general type-`B` family. -/
+/-- The untwisted rank-two family $`B_2(q)`, regarded as an ordinary-or-graph-twisted index through
+its specialization to the general type-$`B` family. -/
 abbrev toGraphTwistedIndex (d : TypeB2LieIndex) : GraphTwistedIndex :=
   d.toTypeBLieIndex.toGraphTwistedIndex
 
@@ -407,12 +414,12 @@ namespace TypeCLieIndex
 
 open LieTypeIndex (not_usesHalfFrobenius_of_isTypeC)
 
-/-- A type-`C` index, regarded as an ordinary-or-graph-twisted index. The untwisted family does
+/-- A type-$`C` index, regarded as an ordinary-or-graph-twisted index. The untwisted family does
 not use a half-Frobenius and its diagram permutation is the identity. -/
 abbrev toGraphTwistedIndex (d : TypeCLieIndex) : GraphTwistedIndex :=
   ⟨d.val, not_usesHalfFrobenius_of_isTypeC d.property⟩
 
-/-- The diagram permutation of an untwisted type-`C` index is the identity. -/
+/-- The diagram permutation of an untwisted type-$`C` index is the identity. -/
 @[simp]
 theorem diagramPerm_eq_one (d : TypeCLieIndex) : d.toGraphTwistedIndex.diagramPerm = 1 := by
   obtain ⟨rank, q, hvalid, rfl⟩ := d.exists_eq_of
@@ -420,20 +427,20 @@ theorem diagramPerm_eq_one (d : TypeCLieIndex) : d.toGraphTwistedIndex.diagramPe
 
 end TypeCLieIndex
 
-/-! ### The untwisted family `E₆(q)` as graph-twisted indices -/
+/-! ### The untwisted family $`E_6(q)` as graph-twisted indices -/
 
 namespace TypeE6LieIndex
 
 open LieTypeIndex (not_usesHalfFrobenius_of_isTypeE6)
 
-/-- The untwisted family `E₆(q)`, regarded as an ordinary-or-graph-twisted index. It uses no
+/-- The untwisted family $`E_6(q)`, regarded as an ordinary-or-graph-twisted index. It uses no
 half-Frobenius, so it carries a diagram permutation, namely the identity. -/
 abbrev toGraphTwistedIndex (d : TypeE6LieIndex) : GraphTwistedIndex :=
   ⟨d.val, not_usesHalfFrobenius_of_isTypeE6 d.property⟩
 
-/-- **The diagram permutation of the untwisted family `E₆(q)` is the identity**, which is what
-places it among the untwisted families, whose Steinberg map is `Frob_q` outright. The nontrivial
-symmetry of the `E₆` diagram belongs to `²E₆(q)`. -/
+/-- *The diagram permutation of the untwisted family $`E_6(q)` is the identity*, which is what
+places it among the untwisted families, whose Steinberg map is $`\operatorname{Frob}_q` outright.
+The nontrivial symmetry of the $`E_6` diagram belongs to $`{}^2E_6(q)`. -/
 @[simp]
 theorem diagramPerm_toGraphTwistedIndex (d : TypeE6LieIndex) :
     d.toGraphTwistedIndex.diagramPerm = 1 := by
@@ -442,7 +449,7 @@ theorem diagramPerm_toGraphTwistedIndex (d : TypeE6LieIndex) :
 
 end TypeE6LieIndex
 
-/-! ### The graph-twisted family `²E₆(q)` as a graph-twisted index -/
+/-! ### The graph-twisted family $`{}^2E_6(q)` as a graph-twisted index -/
 
 namespace TypeTwistedE6LieIndex
 
@@ -450,15 +457,16 @@ open LieTypeIndex (not_usesHalfFrobenius_of_isTypeTwistedE6)
 
 variable (d : TypeTwistedE6LieIndex)
 
-/-- The graph-twisted family `²E₆(q)`, regarded as an ordinary-or-graph-twisted index. It uses no
-half-Frobenius, so it carries a diagram permutation, namely the nontrivial one. -/
+/-- The graph-twisted family $`{}^2E_6(q)`, regarded as an ordinary-or-graph-twisted index. It uses
+no half-Frobenius, so it carries a diagram permutation, namely the nontrivial one. -/
 abbrev toGraphTwistedIndex : GraphTwistedIndex :=
   ⟨d.val, not_usesHalfFrobenius_of_isTypeTwistedE6 d.property⟩
 
-/-- **The diagram permutation of the graph-twisted family `²E₆(q)` is `TauCeti.graphPermE6`**, the
-order-two symmetry of the `E₆` diagram, read in the index's own copy `Fin d.1.rank` of the Bourbaki
-index type. This is what makes the Steinberg map of the family `γ₂ ∘ Frob_q`; the
-untwisted family `E₆(q)` takes the identity instead. -/
+/-- *The diagram permutation of the graph-twisted family $`{}^2E_6(q)` is
+{name}`TauCeti.graphPermE6`*, the order-two symmetry of the $`E_6` diagram, read in the index's own
+copy {lean}`Fin d.1.rank` of the Bourbaki index type. This is what makes the Steinberg map of the
+family $`\gamma_2 \circ \operatorname{Frob}_q`; the untwisted family $`E_6(q)` takes the identity
+instead. -/
 @[simp]
 theorem diagramPerm_toGraphTwistedIndex (i : Fin d.val.rank) :
     d.toGraphTwistedIndex.diagramPerm i =
@@ -469,7 +477,7 @@ theorem diagramPerm_toGraphTwistedIndex (i : Fin d.val.rank) :
   -- identity map of `Fin 6` and no `Fin.cast` lemma is needed to remove them.
   rfl
 
-/-- The twist order of `²E₆(q)` is two, the superscript in the printed family name. -/
+/-- The twist order of $`{}^2E_6(q)` is two, the superscript in the printed family name. -/
 @[simp]
 theorem twistOrder_toGraphTwistedIndex : d.toGraphTwistedIndex.twistOrder = 2 := by
   obtain ⟨q, rfl⟩ := d.exists_eq_of
@@ -477,19 +485,19 @@ theorem twistOrder_toGraphTwistedIndex : d.toGraphTwistedIndex.twistOrder = 2 :=
 
 end TypeTwistedE6LieIndex
 
-/-! ### The untwisted family `E₇(q)` as a graph-twisted index -/
+/-! ### The untwisted family $`E_7(q)` as a graph-twisted index -/
 
 namespace TypeE7LieIndex
 
 open LieTypeIndex (not_usesHalfFrobenius_of_isTypeE7)
 
-/-- The untwisted family `E₇(q)`, regarded as an ordinary-or-graph-twisted index. It uses no
+/-- The untwisted family $`E_7(q)`, regarded as an ordinary-or-graph-twisted index. It uses no
 half-Frobenius, so it carries a diagram permutation, namely the identity. -/
 abbrev toGraphTwistedIndex (d : TypeE7LieIndex) : GraphTwistedIndex :=
   ⟨d.val, not_usesHalfFrobenius_of_isTypeE7 d.property⟩
 
-/-- **The diagram permutation of the untwisted family `E₇(q)` is the identity**, so the Steinberg
-map of the family is the field Frobenius outright. The `E₇` diagram is a tree with no nontrivial
+/-- *The diagram permutation of the untwisted family $`E_7(q)` is the identity*, so the Steinberg
+map of the family is the field Frobenius outright. The $`E_7` diagram is a tree with no nontrivial
 symmetry, so no second family shares it to be told apart from. -/
 @[simp]
 theorem diagramPerm_toGraphTwistedIndex (d : TypeE7LieIndex) :
@@ -499,22 +507,23 @@ theorem diagramPerm_toGraphTwistedIndex (d : TypeE7LieIndex) :
 
 end TypeE7LieIndex
 
-/-! ### The families on a type-`D` diagram as graph-twisted indices
+/-! ### The families on a type-$`D` diagram as graph-twisted indices
 
-The three classification-list families on a `Dₙ` diagram all take an ordinary Steinberg map, and
+The three classification-list families on a $`D_n` diagram all take an ordinary Steinberg map, and
 they are told apart by the permutation it composes with: the identity, the fork exchange, and
 triality. What is recorded below of an abstract index of each subtype is the family-defining
-reading: the permutation itself on each family, the identity at every rank on the untwisted
-family, the pinned `TauCeti.graphPermD` at the index's own rank on the graph-twisted family, and
-triality on `³D₄(q)`; and its order on the two twisted families. Triality lives on `Fin 4` while
-the permutation of an abstract index lives on `Fin d.1.rank`, so on `³D₄(q)` it is read through
-the two `finCongr` casts along `TauCeti.TypeTrialityD4LieIndex.rank_eq_four`. -/
+reading: the permutation itself on each family, the identity at every rank on the untwisted family,
+the pinned {name}`TauCeti.graphPermD` at the index's own rank on the graph-twisted family, and
+triality on $`{}^3D_4(q)`; and its order on the two twisted families. Triality lives on
+{lean}`Fin 4` while the permutation of an abstract index lives on $`\operatorname{Fin}(n)`, for $`n`
+the rank of the index $`d`,, so on $`{}^3D_4(q)` it is read through the two {name}`finCongr` casts
+along {name}`TauCeti.TypeTrialityD4LieIndex.rank_eq_four`. -/
 
 namespace TypeDDiagramLieIndex
 
 open LieTypeIndex (not_usesHalfFrobenius_of_hasTypeDDiagram)
 
-/-- An index on a type-`D` diagram, regarded as an ordinary-or-graph-twisted index. None of the
+/-- An index on a type-$`D` diagram, regarded as an ordinary-or-graph-twisted index. None of the
 three families uses a half-Frobenius, so each carries a diagram permutation. -/
 abbrev toGraphTwistedIndex (d : TypeDDiagramLieIndex) : GraphTwistedIndex :=
   ⟨d.val, not_usesHalfFrobenius_of_hasTypeDDiagram d.property⟩
@@ -523,9 +532,9 @@ end TypeDDiagramLieIndex
 
 namespace TypeDLieIndex
 
-/-- **The diagram permutation of the untwisted family `Dₙ(q)` is the identity**, which places it
-among the untwisted families, whose Steinberg map is `Frob_q` outright. The two
-symmetries of the `Dₙ` diagram belong to `²Dₙ(q)` and, at rank four, to `³D₄(q)`. -/
+/-- *The diagram permutation of the untwisted family $`D_n(q)` is the identity*, which places it
+among the untwisted families, whose Steinberg map is $`\operatorname{Frob}_q` outright. The two
+symmetries of the $`D_n` diagram belong to $`{}^2D_n(q)` and, at rank four, to $`{}^3D_4(q)`. -/
 @[simp]
 theorem diagramPerm_toGraphTwistedIndex (d : TypeDLieIndex) :
     d.toTypeDDiagramLieIndex.toGraphTwistedIndex.diagramPerm = 1 := by
@@ -536,10 +545,10 @@ end TypeDLieIndex
 
 namespace TypeTwistedDLieIndex
 
-/-- **The diagram permutation of the graph-twisted family `²Dₙ(q)` is the fork exchange
-`TauCeti.graphPermD`**, the involution of the `Dₙ` diagram exchanging its two fork nodes, read at
-the index's own rank. The rank is at least four by `TauCeti.TypeDDiagramLieIndex.four_le_rank`, so
-the fork exchange is defined at it. -/
+/-- *The diagram permutation of the graph-twisted family $`{}^2D_n(q)` is the fork exchange
+{name}`TauCeti.graphPermD`*, the involution of the $`D_n` diagram exchanging its two fork nodes,
+read at the index's own rank. The rank is at least four by
+{name}`TauCeti.TypeDDiagramLieIndex.four_le_rank`, so the fork exchange is defined at it. -/
 @[simp]
 theorem diagramPerm_toGraphTwistedIndex (d : TypeTwistedDLieIndex) :
     d.toTypeDDiagramLieIndex.toGraphTwistedIndex.diagramPerm =
@@ -551,8 +560,8 @@ theorem diagramPerm_toGraphTwistedIndex (d : TypeTwistedDLieIndex) :
   -- rank proofs passed to `graphPermD` are identified by proof irrelevance.
   rfl
 
-/-- **The family `²Dₙ(q)` has twist order two**, its diagram permutation being the exchange of the
-two fork nodes of the `Dₙ` diagram. -/
+/-- *The family $`{}^2D_n(q)` has twist order two*, its diagram permutation being the exchange of
+the two fork nodes of the $`D_n` diagram. -/
 @[simp]
 theorem twistOrder_toGraphTwistedIndex (d : TypeTwistedDLieIndex) :
     d.toTypeDDiagramLieIndex.toGraphTwistedIndex.twistOrder = 2 := by
@@ -563,10 +572,10 @@ end TypeTwistedDLieIndex
 
 namespace TypeTrialityD4LieIndex
 
-/-- **The diagram permutation of the triality-twisted family `³D₄(q)` is
-`TauCeti.trialityPermD4`**, the order-three symmetry of the `D₄` diagram, read in the index's own
-copy `Fin d.1.rank` of the node index type. It is the permutation of the simple-root subgroups
-that the Steinberg map `γ₃ ∘ Frob_q` of the family realizes. -/
+/-- *The diagram permutation of the triality-twisted family $`{}^3D_4(q)` is
+{name}`TauCeti.trialityPermD4`*, the order-three symmetry of the $`D_4` diagram, read in the index's
+own copy {lean}`Fin d.1.rank` of the node index type. It is the permutation of the simple-root
+subgroups that the Steinberg map $`\gamma_3 \circ \operatorname{Frob}_q` of the family realizes. -/
 @[simp]
 theorem diagramPerm_toGraphTwistedIndex (d : TypeTrialityD4LieIndex) (i : Fin d.val.rank) :
     d.toTypeDDiagramLieIndex.toGraphTwistedIndex.diagramPerm i =
@@ -577,9 +586,9 @@ theorem diagramPerm_toGraphTwistedIndex (d : TypeTrialityD4LieIndex) (i : Fin d.
   -- identity map of `Fin 4` and no `Fin.cast` lemma is needed to remove them.
   rfl
 
-/-- **The family `³D₄(q)` has twist order three**, its diagram permutation being triality, the
-order-three symmetry of the `D₄` diagram that three-cycles the outer nodes and fixes the centre. It
-is the one family on the classification list whose twist order is three. -/
+/-- *The family $`{}^3D_4(q)` has twist order three*, its diagram permutation being triality, the
+order-three symmetry of the $`D_4` diagram that three-cycles the outer nodes and fixes the centre.
+It is the one family on the classification list whose twist order is three. -/
 @[simp]
 theorem twistOrder_toGraphTwistedIndex (d : TypeTrialityD4LieIndex) :
     d.toTypeDDiagramLieIndex.toGraphTwistedIndex.twistOrder = 3 := by

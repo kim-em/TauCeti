@@ -9,27 +9,33 @@ public import Mathlib.Analysis.Matrix.Order
 public import Mathlib.GroupTheory.GroupAction.Quotient
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Order.Filter.Cofinite.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restriction, limits, zero extension and induction of positive-definite functions
 
-A function `φ : G → 𝕜` on a group, valued in an `RCLike` field `𝕜`, is positive definite when
-`∑ᵢ ∑ⱼ conj (cᵢ) cⱼ φ (gᵢ⁻¹ gⱼ) ≥ 0` for all finite families, that is, when the kernel
-`(g, h) ↦ φ (g⁻¹ * h)` is positive semidefinite in the sense of Mathlib's `Matrix.PosSemidef`.
-This file proves that positive-definite functions on discrete groups are stable under the
-operations used to pass between a group and its subgroups:
+A function $`\varphi : G \to \mathbb{k}` on a group, valued in an {name}`RCLike` field
+$`\mathbb{k}`, is positive definite when
+$`\sum_i \sum_j \overline{c_i} \, c_j \, \varphi(g_i^{-1} g_j) \ge 0` for all finite families, that
+is, when the kernel $`(g, h) \mapsto \varphi(g^{-1} h)` is positive semidefinite in the sense of
+Mathlib's {name}`Matrix.PosSemidef`. This file proves that positive-definite functions on discrete
+groups are stable under the operations used to pass between a group and its subgroups:
 
 * restriction along a group homomorphism, in particular to a subgroup;
 * pointwise limits along any nontrivial filter;
-* extension by zero from a subgroup `H` to `G`;
-* induction from a subgroup `H` of finite index: for a section `s` of `G → G ⧸ H`, the function
-  `g ↦ [G : H]⁻¹ ∑_{x ∈ G ⧸ H} φ₀ ((s (g • x))⁻¹ * g * s x)`, with `φ₀` the extension of `φ`
-  by zero. Its arguments `(s (g • x))⁻¹ * g * s x` lie in `H`; it agrees with `φ` at `1`, vanishes
-  at infinity when `φ` does, and is uniformly close to `1` on `g` when `φ` is close to `1` at
-  the finitely many points `(s (g • x))⁻¹ * g * s x`.
+* extension by zero from a subgroup $`H` to $`G`;
+* induction from a subgroup $`H` of finite index: for a section $`s` of $`G \to G / H`, the function
+  $`g \mapsto [G : H]^{-1} \sum_{x \in G / H} \varphi_0((s(g \cdot x))^{-1} \, g \, s(x))`, with
+  $`\varphi_0` the extension of $`\varphi` by zero. Its arguments
+  $`(s(g \cdot x))^{-1} \, g \, s(x)` lie in $`H`; it agrees with $`\varphi` at $`1`, vanishes at
+  infinity when $`\varphi` does, and is uniformly close to $`1` on $`g` when $`\varphi` is close to
+  $`1` at the finitely many points $`(s(g \cdot x))^{-1} \, g \, s(x)`.
 
 Pointwise products are covered by Mathlib's Schur product theorem
-`Matrix.PosSemidef.hadamard`, since the kernel of `φ * ψ` is the Hadamard product of the kernels.
+{name}`Matrix.PosSemidef.hadamard`, since the kernel of $`\varphi \cdot \psi` is the Hadamard
+product of the kernels.
 
 Extension by zero and induction are the two ways a positive-definite function on a subgroup
 yields one on the whole group, and they carry vanishing at infinity along. They give the
@@ -37,19 +43,19 @@ permanence of the Haagerup property under increasing unions and finite-index ove
 
 ## Main declarations
 
-* `Matrix.PosSemidef.comp_monoidHom`: restriction along a group homomorphism.
-* `TauCeti.posSemidef_inv_mul_of_tendsto`: pointwise limits.
-* `Matrix.PosSemidef.extend_subtype`: extension by zero from a subgroup.
-* `TauCeti.inducedFun`: the function induced from a subgroup of finite index along a section,
-  with `TauCeti.posSemidef_inducedFun`, `TauCeti.inducedFun_one`,
-  `TauCeti.tendsto_inducedFun_cofinite` and `TauCeti.norm_inducedFun_sub_one_lt`.
+* {forward}`Matrix.PosSemidef.comp_monoidHom`: restriction along a group homomorphism.
+* {forward}`TauCeti.posSemidef_inv_mul_of_tendsto`: pointwise limits.
+* {forward}`Matrix.PosSemidef.extend_subtype`: extension by zero from a subgroup.
+* {forward}`TauCeti.inducedFun`: the function induced from a subgroup of finite index along a
+  section, with {forward}`TauCeti.posSemidef_inducedFun`, {forward}`TauCeti.inducedFun_one`,
+  {forward}`TauCeti.tendsto_inducedFun_cofinite` and {forward}`TauCeti.norm_inducedFun_sub_one_lt`.
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, §16.1.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, §16.1.
 * P.-A. Cherix, M. Cowling, P. Jolissaint, P. Julg and A. Valette, *Groups with the Haagerup
   property*, Progress in Mathematics 197, Birkhäuser (2001).
-* B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Appendix C.
+* B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Appendix C.
 -/
 
 public section
@@ -63,16 +69,17 @@ namespace Matrix.PosSemidef
 
 variable {𝕜 G K : Type*} [RCLike 𝕜] [Group G] [Group K]
 
-/-- The restriction of a positive-definite function on `G` along a group homomorphism `f : K →* G`
-is positive definite. In particular, the restriction to a subgroup is positive definite. -/
+/-- The restriction of a positive-definite function on {lean}`G` along a group homomorphism
+{lean}`f : K →* G` is positive definite. In particular, the restriction to a subgroup is positive
+definite. -/
 theorem comp_monoidHom {φ : G → 𝕜} (hφ : (of fun g h : G ↦ φ (g⁻¹ * h)).PosSemidef)
     (f : K →* G) : (of fun a b : K ↦ φ (f (a⁻¹ * b))).PosSemidef := by
   convert hφ.submatrix f using 1
   ext a b
   simp
 
-/-- **Extension by zero.** The extension by zero of a positive-definite function on a subgroup
-`H` is a positive-definite function on `G`. -/
+/-- *Extension by zero.* The extension by zero of a positive-definite function on a subgroup
+{lean}`H` is a positive-definite function on {lean}`G`. -/
 theorem extend_subtype {H : Subgroup G} {φ : H → 𝕜}
     (hφ : (of fun a b : H ↦ φ (a⁻¹ * b)).PosSemidef) :
     (of fun g h : G ↦ Function.extend Subtype.val φ 0 (g⁻¹ * h)).PosSemidef := by
@@ -113,8 +120,9 @@ theorem posSemidef_inv_mul_of_tendsto {ι : Type*} {l : Filter ι} [l.NeBot] {φ
 
 variable {H : Subgroup G}
 
-/-- For a section `s` of the projection `G → G ⧸ H`, the element `(s (g • x))⁻¹ * g * s x` lies in
-`H`: both `s (g • x)` and `g * s x` represent the coset `g • x`. -/
+/-- For a section {lean}`s` of the projection $`G \to G / H`, the element
+{lean}`(s (g • x))⁻¹ * g * s x` lies in {lean}`H`: both {lean}`s (g • x)` and {lean}`g * s x`
+represent the coset $`g \cdot x`. -/
 theorem inv_mul_mul_mem_of_section {s : G ⧸ H → G} (hs : ∀ x, (s x : G ⧸ H) = x) (g : G)
     (x : G ⧸ H) : (s (g • x))⁻¹ * g * s x ∈ H := by
   rw [mul_assoc, ← QuotientGroup.eq, hs]
@@ -123,29 +131,30 @@ theorem inv_mul_mul_mem_of_section {s : G ⧸ H → G} (hs : ∀ x, (s x : G ⧸
 
 variable [Fintype (G ⧸ H)]
 
-/-- The function induced from a function `φ` on a subgroup `H` of finite index along a map
-`s : G ⧸ H → G`, normally a section of the projection `G → G ⧸ H`: its value at `g` is the average
-over the cosets `x` of the extension by zero of `φ` at `(s (g • x))⁻¹ * g * s x`. When `s` is a
-section and `φ` is positive definite with `φ 1 = 1`, this is the coefficient of the induced unitary
-representation at a unit vector spread evenly over the cosets. -/
+/-- The function induced from a function {lean}`φ` on a subgroup {lean}`H` of finite index along a
+map $`s : G / H \to G`, normally a section of the projection $`G \to G / H`: its value at {lean}`g`
+is the average over the cosets $`x` of the extension by zero of {lean}`φ` at
+$`(s(g \cdot x))^{-1} \, g \, s(x)`. When {lean}`s` is a section and {lean}`φ` is positive definite
+with {lean}`φ 1 = 1`, this is the coefficient of the induced unitary representation at a unit vector
+spread evenly over the cosets. -/
 def inducedFun (s : G ⧸ H → G) (φ : H → 𝕜) (g : G) : 𝕜 :=
   (Fintype.card (G ⧸ H) : 𝕜)⁻¹ * ∑ x, Function.extend Subtype.val φ 0 ((s (g • x))⁻¹ * g * s x)
 
-/-- The defining formula of `TauCeti.inducedFun`. -/
+/-- The defining formula of {name}`TauCeti.inducedFun`. -/
 theorem inducedFun_apply (s : G ⧸ H → G) (φ : H → 𝕜) (g : G) :
     inducedFun s φ g = (Fintype.card (G ⧸ H) : 𝕜)⁻¹ *
       ∑ x, Function.extend Subtype.val φ 0 ((s (g • x))⁻¹ * g * s x) :=
   (rfl)
 
-/-- The induced function agrees with `φ` at the identity. -/
+/-- The induced function agrees with {lean}`φ` at the identity. -/
 @[simp]
 theorem inducedFun_one (s : G ⧸ H → G) (φ : H → 𝕜) : inducedFun s φ 1 = φ 1 := by
   have h1 : Function.extend Subtype.val φ 0 (1 : G) = φ 1 :=
     Subtype.val_injective.extend_apply φ 0 (1 : H)
   simp [inducedFun_apply, h1]
 
-/-- **Induction.** The function induced from a positive-definite function on a subgroup of finite
-index is positive definite, along any map `s : G ⧸ H → G`. -/
+/-- *Induction.* The function induced from a positive-definite function on a subgroup of finite
+index is positive definite, along any map $`s : G / H \to G`. -/
 theorem posSemidef_inducedFun (s : G ⧸ H → G) {φ : H → 𝕜}
     (hφ : (of fun a b : H ↦ φ (a⁻¹ * b)).PosSemidef) :
     (of fun g h : G ↦ inducedFun s φ (g⁻¹ * h)).PosSemidef := by
@@ -180,8 +189,9 @@ theorem tendsto_inducedFun_cofinite (s : G ⧸ H → G) {φ : H → 𝕜}
   rw [Finset.sum_const_zero, mul_zero] at h
   exact h.congr fun g ↦ (inducedFun_apply s φ g).symm
 
-/-- If `φ` is within `ε` of `1` at the finitely many elements `(s (g • x))⁻¹ * g * s x` of `H`, then
-the induced function is within `ε` of `1` at `g`. -/
+/-- If {lean}`φ` is within {lean}`ε` of $`1` at the finitely many elements
+$`(s(g \cdot x))^{-1} \, g \, s(x)` of {lean}`H`, then the induced function is within {lean}`ε` of
+$`1` at {lean}`g`. -/
 theorem norm_inducedFun_sub_one_lt {s : G ⧸ H → G} (hs : ∀ x, (s x : G ⧸ H) = x) {φ : H → 𝕜}
     {g : G} {ε : ℝ}
     (hφ : ∀ x, ‖φ ⟨(s (g • x))⁻¹ * g * s x, inv_mul_mul_mem_of_section hs g x⟩ - 1‖ < ε) :

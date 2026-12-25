@@ -7,6 +7,8 @@ module
 
 public import TauCeti.GroupTheory.Perm.FiberSubgroup
 
+set_option doc.verso true
+
 /-!
 # Levi Weyl groups of labelled variables
 
@@ -24,9 +26,11 @@ namespace TauCeti
 variable {Φ : Type*} {N p : ℕ}
 
 variable (Φ N p) in
-/-- The permutations of `(τ, i)` that preserve each label `τ` and each block `i < p` and `p ≤ i`.
-For `p ≤ N`, this is the Weyl group of the Levi subgroup `∏_τ (GL_p × GL_(N - p))` of `∏_τ GL_N`.
-For `N < p`, the first block has size `N` and the second is empty. -/
+/-- The permutations of $`(\tau, i)` that preserve each label $`\tau` and each block $`i < p` and
+$`p \le i`. For $`p \le N`, this is the Weyl group of the Levi subgroup
+$`\prod_{\tau} (\operatorname{GL}_p \times \operatorname{GL}_{N - p})` of
+$`\prod_{\tau} \operatorname{GL}_N`. For $`N < p`, the first block has size {lean}`N` and the second
+is empty. -/
 def leviWeylGroup : Subgroup (Perm (Φ × Fin N)) :=
   fiberSubgroup (fun v : Φ × Fin N ↦ (v.1, decide ((v.2 : ℕ) < p)))
 

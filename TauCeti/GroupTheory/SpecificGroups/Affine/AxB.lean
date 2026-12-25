@@ -9,16 +9,18 @@ public import Mathlib.Algebra.Ring.Subring.Units
 public import Mathlib.Topology.Instances.Real.Lemmas
 public import TauCeti.GroupTheory.SpecificGroups.Affine.Basic
 
+set_option doc.verso true
+
 /-!
 # The positive affine group of the real line
 
-The group of maps `x ↦ a x + b` with `a > 0` is the semidirect product of real translations
-by the positive units, using the restriction of `TauCeti.affineAction`. We use coordinates
-`(a, b)` in this order for integration.
+The group of maps $`x \mapsto a x + b` with $`a > 0` is the semidirect product of real translations
+by the positive units, using the restriction of {name}`TauCeti.affineAction`. We use coordinates
+$`(a, b)` in this order for integration.
 They identify the group with an open half-plane, with multiplication
-`(a, b) (a', b') = (a a', a b' + b)`.
+$`(a, b)(a', b') = (a a', a b' + b)`.
 
-See Klimyk and Vilenkin, *Representations of Lie Groups and Special Functions*, §2.8.
+See Klimyk and Vilenkin, _Representations of Lie Groups and Special Functions_, §2.8.
 -/
 
 public section
@@ -52,7 +54,7 @@ theorem a_pos (g : AxB) : 0 < g.a := (Units.mem_posSubgroup _).mp g.right.proper
 theorem ext {g h : AxB} (ha : g.a = h.a) (hb : g.b = h.b) : g = h :=
   SemidirectProduct.ext (Multiplicative.toAdd.injective hb) (Subtype.ext (Units.ext ha))
 
-/-- The affine map with dilation `a` and translation `b`. -/
+/-- The affine map with dilation {name}`a` and translation {name}`b`. -/
 noncomputable def mk (a b : ℝ) (ha : 0 < a) : AxB :=
   ⟨Multiplicative.ofAdd b, ⟨Units.mk0 a ha.ne', (Units.mem_posSubgroup _).mpr ha⟩⟩
 

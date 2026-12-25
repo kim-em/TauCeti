@@ -7,6 +7,8 @@ module
 
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
 
+set_option doc.verso true
+
 /-!
 # Cycle partitions of permutations on dependent sums
 
@@ -14,8 +16,8 @@ A permutation acting separately on the fibres of a dependent sum has the cycles 
 its fibre permutations, including their fixed points. This gives the cycle partitions and
 cycle counts used when a finite cover is decomposed into its connected components.
 
-The partition calculation uses `Equiv.Perm.fullCycleType_eq_sum_subtypePerm`, the
-invariant-fibre decomposition theorem, and `Equiv.sigmaSubtype` to identify each fibre.
+The partition calculation uses {name}`Equiv.Perm.fullCycleType_eq_sum_subtypePerm`, the
+invariant-fibre decomposition theorem, and {name}`Equiv.sigmaSubtype` to identify each fibre.
 -/
 
 public section

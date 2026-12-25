@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.PropertyT.Foelner
 import TauCeti.GroupTheory.Amenable.Int
 
+set_option doc.verso true
+
 /-!
 # The integers do not have property (T)
 
@@ -16,7 +18,7 @@ normalized indicators of intervals, but no nonzero invariant vector. Thus the in
 does not have property (T). The counterexample works in every universe in which the Hilbert
 spaces in the definition are quantified.
 
-The reference is Bekka–de la Harpe–Valette, *Kazhdan's Property (T)*, Appendix G.5.
+The reference is Bekka–de la Harpe–Valette, _Kazhdan's Property (T)_, Appendix G.5.
 -/
 
 public section

@@ -15,49 +15,59 @@ import TauCeti.Algebra.Group.Subgroup.Map
 import TauCeti.GroupTheory.GroupAction.Orbit.Finset
 import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 import TauCeti.GroupTheory.GroupAction.Transitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reference transitive permutation groups in degree at most seven
 
-This file defines the reference permutation groups underlying the standard `nTj` labels in
+This file defines the reference permutation groups underlying the standard $`nT_j` labels in
 degrees at most seven. A label records the ambient conjugacy class of a subgroup of the
 symmetric group; it does not attach an abstract group name or classify arbitrary subgroups.
 
 The chosen generators are the zero-based translations of the representatives in the LMFDB
-transitive-groups table, which in degrees six and seven are the generators of the
-transitive-groups library of Hulpke, in its order `6T1`--`6T16` and `7T1`--`7T7`. The reference
-family is empty outside degrees one through seven.
+transitive-groups table, which in degrees six and seven are the generators of the transitive-groups
+library of Hulpke, in its order $`6T_1`--$`6T_{16}` and $`7T_1`--$`7T_7`. The reference family is
+empty outside degrees one through seven.
 
 ## Main definitions
 
-* `numTransitiveGroups`: the number of reference groups in each supported degree.
-* `TransitiveGroupIndex`: the type of valid zero-based label indices.
-* `referenceSubgroup`: the subgroup represented by a valid index.
-* `TransitiveGroupLabel`: conjugacy to a reference subgroup.
+* {forward (full := TauCeti.numTransitiveGroups)}`numTransitiveGroups`: the number of reference
+  groups in each supported degree.
+* {forward (full := TauCeti.TransitiveGroupIndex)}`TransitiveGroupIndex`: the type of valid
+  zero-based label indices.
+* {forward (full := TauCeti.referenceSubgroup)}`referenceSubgroup`: the subgroup represented by a
+  valid index.
+* {forward (full := TauCeti.TransitiveGroupLabel)}`TransitiveGroupLabel`: conjugacy to a reference
+  subgroup.
 
 ## Main results
 
-* `TauCeti.isPretransitive_referenceSubgroup`: every reference subgroup is transitive.
-* `Subgroup.transitiveGroupLabel_map_permCongrHom_iff`: the label of a permutation group on an
-  arbitrary set of `n` points does not depend on the numbering by `Fin n` used to read it.
-* `TauCeti.TransitiveGroupLabel.exists_le_map_conj_of_le`: inclusion of a reference subgroup in
-  a larger subgroup transports to inclusion of the labelled subgroup in a conjugate, and
-  `TauCeti.TransitiveGroupLabel.exists_le_map_conj_iff`: a labelled subgroup lies in a conjugate
-  of a fixed subgroup exactly when its reference subgroup does.
-* `TauCeti.TransitiveGroupLabel.natCard_eq`, `TauCeti.TransitiveGroupLabel.le_alternatingGroup_iff`,
-  `TauCeti.TransitiveGroupLabel.isPretransitive_inf_alternatingGroup_iff`,
-  `TauCeti.TransitiveGroupLabel.isPreprimitive_iff`,
-  `TauCeti.TransitiveGroupLabel.isSolvable_iff`, `TauCeti.TransitiveGroupLabel.isCyclic_iff`:
-  a labelled subgroup has the order, parity, even-part transitivity, primitivity, solvability,
-  and cyclicity of its reference.
-* `TauCeti.transitiveGroupLabel_one`, `TauCeti.transitiveGroupLabel_two_iff`: in degrees one and
-  two, a subgroup carries the unique label exactly when it is transitive.
+* {forward}`TauCeti.isPretransitive_referenceSubgroup`: every reference subgroup is transitive.
+* {forward}`Subgroup.transitiveGroupLabel_map_permCongrHom_iff`: the label of a permutation group on
+  an arbitrary set of $`n` points does not depend on the numbering by {forward_lean}`Fin n` used to
+  read it.
+* {forward}`TauCeti.TransitiveGroupLabel.exists_le_map_conj_of_le`: inclusion of a reference
+  subgroup in a larger subgroup transports to inclusion of the labelled subgroup in a conjugate, and
+  {forward}`TauCeti.TransitiveGroupLabel.exists_le_map_conj_iff`: a labelled subgroup lies in a
+  conjugate of a fixed subgroup exactly when its reference subgroup does.
+* {forward}`TauCeti.TransitiveGroupLabel.natCard_eq`,
+  {forward}`TauCeti.TransitiveGroupLabel.le_alternatingGroup_iff`,
+  {forward}`TauCeti.TransitiveGroupLabel.isPretransitive_inf_alternatingGroup_iff`,
+  {forward}`TauCeti.TransitiveGroupLabel.isPreprimitive_iff`,
+  {forward}`TauCeti.TransitiveGroupLabel.isSolvable_iff`,
+  {forward}`TauCeti.TransitiveGroupLabel.isCyclic_iff`: a labelled subgroup has the order, parity,
+  even-part transitivity, primitivity, solvability, and cyclicity of its reference.
+* {forward}`TauCeti.transitiveGroupLabel_one`, {forward}`TauCeti.transitiveGroupLabel_two_iff`: in
+  degrees one and two, a subgroup carries the unique label exactly when it is transitive.
 
 ## References
 
-* LMFDB, *Transitive groups*, entries of degrees at most seven.
-* G. Butler and J. McKay, *The transitive groups of degree up to eleven*.
-* A. Hulpke, *TransGrp*, the transitive-groups library of GAP, file `lib/trans.grp`.
+* LMFDB, _Transitive groups_, entries of degrees at most seven.
+* G. Butler and J. McKay, _The transitive groups of degree up to eleven_.
+* A. Hulpke, _TransGrp_, the transitive-groups library of GAP, file
+  [lib/trans.grp](https://github.com/gap-packages/transgrp/blob/master/lib/trans.grp).
 -/
 
 public section
@@ -68,7 +78,7 @@ open Equiv Equiv.Perm _root_.MulAction TauCeti.MulAction
 
 /-- The number of reference transitive permutation groups in a supported degree.
 
-The supported values are `1, 1, 2, 5, 5, 16, 7` in degrees one through seven, and zero in every
+The supported values are $`1, 1, 2, 5, 5, 16, 7` in degrees one through seven, and zero in every
 other degree. -/
 def numTransitiveGroups : ℕ → ℕ
   | 1 | 2 => 1
@@ -113,9 +123,9 @@ theorem numTransitiveGroups_eq_zero_of_seven_lt {n : ℕ} (hn : 7 < n) :
   obtain ⟨k, rfl⟩ : ∃ k, n = k + 8 := ⟨n - 8, by omega⟩
   simp [numTransitiveGroups]
 
-/-- A zero-based index for a transitive-group label in degree `n`.
+/-- A zero-based index for a transitive-group label in degree {lean}`n`.
 
-An index `j` is displayed externally as `nT(j + 1)`. -/
+An index $`j` is displayed externally as $`\operatorname{nT}(j + 1)`. -/
 abbrev TransitiveGroupIndex (n : ℕ) := Fin (numTransitiveGroups n)
 
 /-- There are no labels in degree zero, so a label index has a positive degree. -/
@@ -145,7 +155,7 @@ private def referenceSubgroup5 : Fin 5 → Subgroup (Perm (Fin 5))
   | 3 => alternatingGroup (Fin 5)
   | 4 => ⊤
 
-/-- The degree-six reference subgroups `6T1`--`6T16`, generated by the zero-based translations
+/-- The degree-six reference subgroups $`6T_1`--$`6T_{16}`, generated by the zero-based translations
 of the generators of the transitive-groups library; the last two rows are the alternating and the
 symmetric group. -/
 private def referenceSubgroup6 : Fin 16 → Subgroup (Perm (Fin 6)) :=
@@ -166,11 +176,11 @@ private def referenceSubgroup6 : Fin 16 → Subgroup (Perm (Fin 6)) :=
     alternatingGroup (Fin 6),
     ⊤]
 
-/-- The degree-seven reference subgroups `7T1`--`7T7`. The row `7T1` is generated by the rotation
-`finRotate 7` alone, the zero-based translation of the seven-cycle `(1,2,3,4,5,6,7)` of the
-transitive-groups library; the rows `7T2`--`7T5` are generated by the rotation together with the
-translation of the second generator of the library; the last two rows are the alternating and the
-symmetric group. -/
+/-- The degree-seven reference subgroups $`7T_1`--$`7T_7`. The row $`7T_1` is generated by the
+rotation {lean}`finRotate 7` alone, the zero-based translation of the seven-cycle $`(1,2,3,4,5,6,7)`
+of the transitive-groups library; the rows $`7T_2`--$`7T_5` are generated by the rotation together
+with the translation of the second generator of the library; the last two rows are the alternating
+and the symmetric group. -/
 private def referenceSubgroup7 : Fin 7 → Subgroup (Perm (Fin 7)) :=
   ![Subgroup.closure {finRotate 7},
     Subgroup.closure {finRotate 7, c[0, 5] * c[1, 4] * c[2, 3]},
@@ -182,8 +192,8 @@ private def referenceSubgroup7 : Fin 7 → Subgroup (Perm (Fin 7)) :=
 
 /-- The reference subgroup represented by a transitive-group label of degree at most seven.
 
-The entries use the standard ordering `1T1`, `2T1`, `3T1`--`3T2`, `4T1`--`4T5`, `5T1`--`5T5`,
-`6T1`--`6T16`, and `7T1`--`7T7`. -/
+The entries use the standard ordering $`1T_1`, $`2T_1`, $`3T_1`--$`3T_2`, $`4T_1`--$`4T_5`,
+$`5T_1`--$`5T_5`, $`6T_1`--$`6T_{16}`, and $`7T_1`--$`7T_7`. -/
 def referenceSubgroup (n : ℕ) : TransitiveGroupIndex n → Subgroup (Perm (Fin n)) :=
   match n with
   | 0 => Fin.elim0
@@ -196,7 +206,7 @@ def referenceSubgroup (n : ℕ) : TransitiveGroupIndex n → Subgroup (Perm (Fin
   | 7 => referenceSubgroup7
   | _ + 8 => Fin.elim0
 
-/-- A subgroup has label `j` when it is conjugate in the ambient symmetric group to the
+/-- A subgroup has label {lean}`j` when it is conjugate in the ambient symmetric group to the
 corresponding reference subgroup. -/
 def TransitiveGroupLabel {n : ℕ} (j : TransitiveGroupIndex n)
     (G : Subgroup (Perm (Fin n))) : Prop :=
@@ -209,53 +219,53 @@ theorem transitiveGroupLabel_iff {n : ℕ} (j : TransitiveGroupIndex n)
       ∃ τ : Perm (Fin n), Subgroup.map (MulAut.conj τ).toMonoidHom G = referenceSubgroup n j :=
   (Iff.rfl)
 
-/-- The reference subgroup for `1T1` is the full symmetric group on one letter. -/
+/-- The reference subgroup for $`1T_1` is the full symmetric group on one letter. -/
 @[simp]
 theorem referenceSubgroup_one (j : TransitiveGroupIndex 1) :
     referenceSubgroup 1 j = ⊤ := by simp [referenceSubgroup]
 
-/-- The reference subgroup for `2T1` is the full symmetric group on two letters. -/
+/-- The reference subgroup for $`2T_1` is the full symmetric group on two letters. -/
 @[simp]
 theorem referenceSubgroup_two (j : TransitiveGroupIndex 2) :
     referenceSubgroup 2 j = ⊤ := by simp [referenceSubgroup]
 
-/-- The reference subgroup for `3T1` is generated by a rotation. -/
+/-- The reference subgroup for $`3T_1` is generated by a rotation. -/
 @[simp]
 theorem referenceSubgroup_three_zero :
     referenceSubgroup 3 ⟨0, by simp [numTransitiveGroups]⟩ =
       Subgroup.closure {finRotate 3} := by
   simp [referenceSubgroup, referenceSubgroup3]
 
-/-- The reference subgroup for `3T2` is the full symmetric group. -/
+/-- The reference subgroup for $`3T_2` is the full symmetric group. -/
 @[simp]
 theorem referenceSubgroup_three_one :
     referenceSubgroup 3 ⟨1, by simp [numTransitiveGroups]⟩ = ⊤ := by
   simp [referenceSubgroup, referenceSubgroup3]
 
-/-- The reference subgroup for `4T1` is generated by a rotation. -/
+/-- The reference subgroup for $`4T_1` is generated by a rotation. -/
 @[simp]
 theorem referenceSubgroup_four_zero :
     referenceSubgroup 4 ⟨0, by simp [numTransitiveGroups]⟩ =
       Subgroup.closure {finRotate 4} := by
   simp [referenceSubgroup, referenceSubgroup4]
 
-/-- The reference subgroup for `4T2` is the canonical Klein-four subgroup. -/
+/-- The reference subgroup for $`4T_2` is the canonical Klein-four subgroup. -/
 @[simp]
 theorem referenceSubgroup_four_one :
     referenceSubgroup 4 ⟨1, by simp [numTransitiveGroups]⟩ =
       (alternatingGroup.kleinFour (Fin 4)).map (alternatingGroup (Fin 4)).subtype := by
   simp [referenceSubgroup, referenceSubgroup4]
 
-/-- The reference subgroup for `4T3` is generated by a rotation and a diagonal swap. -/
+/-- The reference subgroup for $`4T_3` is generated by a rotation and a diagonal swap. -/
 @[simp]
 theorem referenceSubgroup_four_two :
     referenceSubgroup 4 ⟨2, by simp [numTransitiveGroups]⟩ =
       Subgroup.closure {finRotate 4, swap 0 2} := by
   simp [referenceSubgroup, referenceSubgroup4]
 
-/-- The reference subgroup for `4T3` is the dihedral group of the square `0, 1, 2, 3`: a
-permutation lies in it exactly when it preserves the pairing `{{0, 2}, {1, 3}}` of opposite
-vertices, that is, commutes with `i ↦ i + 2`. -/
+/-- The reference subgroup for $`4T_3` is the dihedral group of the square $`0, 1, 2, 3`: a
+permutation lies in it exactly when it preserves the pairing $`\{\{0, 2\}, \{1, 3\}\}` of opposite
+vertices, that is, commutes with $`i \mapsto i + 2`. -/
 theorem mem_referenceSubgroup_four_two_iff {σ : Perm (Fin 4)} :
     σ ∈ referenceSubgroup 4 ⟨2, by simp [numTransitiveGroups]⟩ ↔ ∀ i, σ (i + 2) = σ i + 2 := by
   rw [referenceSubgroup_four_two]
@@ -281,102 +291,103 @@ theorem mem_referenceSubgroup_four_two_iff {σ : Perm (Fin 4)} :
     exact mul_mem (pow_mem (Subgroup.subset_closure (by simp)) _)
       (pow_mem (Subgroup.subset_closure (by simp)) _)
 
-/-- The reference subgroup for `4T4` is the alternating group. -/
+/-- The reference subgroup for $`4T_4` is the alternating group. -/
 @[simp]
 theorem referenceSubgroup_four_three :
     referenceSubgroup 4 ⟨3, by simp [numTransitiveGroups]⟩ = alternatingGroup (Fin 4) := by
   simp [referenceSubgroup, referenceSubgroup4]
 
-/-- The reference subgroup for `4T5` is the full symmetric group. -/
+/-- The reference subgroup for $`4T_5` is the full symmetric group. -/
 @[simp]
 theorem referenceSubgroup_four_four :
     referenceSubgroup 4 ⟨4, by simp [numTransitiveGroups]⟩ = ⊤ := by
   simp [referenceSubgroup, referenceSubgroup4]
 
-/-- The reference subgroup for `5T1` is generated by a rotation. -/
+/-- The reference subgroup for $`5T_1` is generated by a rotation. -/
 @[simp]
 theorem referenceSubgroup_five_zero :
     referenceSubgroup 5 ⟨0, by simp [numTransitiveGroups]⟩ =
       Subgroup.closure {finRotate 5} := by
   simp [referenceSubgroup, referenceSubgroup5]
 
-/-- The reference subgroup for `5T2` is generated by a rotation and a double swap. -/
+/-- The reference subgroup for $`5T_2` is generated by a rotation and a double swap. -/
 @[simp]
 theorem referenceSubgroup_five_one :
     referenceSubgroup 5 ⟨1, by simp [numTransitiveGroups]⟩ =
       Subgroup.closure {finRotate 5, swap 0 3 * swap 1 2} := by
   simp [referenceSubgroup, referenceSubgroup5]
 
-/-- The reference subgroup for `5T3` is generated by a rotation and a Frobenius complement. -/
+/-- The reference subgroup for $`5T_3` is generated by a rotation and a Frobenius complement. -/
 @[simp]
 theorem referenceSubgroup_five_two :
     referenceSubgroup 5 ⟨2, by simp [numTransitiveGroups]⟩ =
       Subgroup.closure {finRotate 5, [0, 1, 3, 2].formPerm} := by
   simp [referenceSubgroup, referenceSubgroup5, frobeniusComplement5]
 
-/-- The reference subgroup for `5T4` is the alternating group. -/
+/-- The reference subgroup for $`5T_4` is the alternating group. -/
 @[simp]
 theorem referenceSubgroup_five_three :
     referenceSubgroup 5 ⟨3, by simp [numTransitiveGroups]⟩ = alternatingGroup (Fin 5) := by
   simp [referenceSubgroup, referenceSubgroup5]
 
-/-- The reference subgroup for `5T5` is the full symmetric group. -/
+/-- The reference subgroup for $`5T_5` is the full symmetric group. -/
 @[simp]
 theorem referenceSubgroup_five_four :
     referenceSubgroup 5 ⟨4, by simp [numTransitiveGroups]⟩ = ⊤ := by
   simp [referenceSubgroup, referenceSubgroup5]
 
-/-- The reference subgroup for `6T1` is generated by the rotation `finRotate 6`. -/
+/-- The reference subgroup for $`6T_1` is generated by the rotation {lean}`finRotate 6`. -/
 @[simp]
 theorem referenceSubgroup_six_zero :
     referenceSubgroup 6 ⟨0, by simp⟩ = Subgroup.closure {finRotate 6} :=
   (rfl)
 
-/-- The reference subgroup for `6T2` is generated by `(0 2 4)(1 3 5)` and `(0 3)(1 2)(4 5)`. -/
+/-- The reference subgroup for $`6T_2` is generated by $`(0\;2\;4)(1\;3\;5)` and
+$`(0\;3)(1\;2)(4\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_one :
     referenceSubgroup 6 ⟨1, by simp⟩ =
       Subgroup.closure {c[0, 2, 4] * c[1, 3, 5], c[0, 3] * c[1, 2] * c[4, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T3` is generated by the rotation `finRotate 6` and
-`(0 3)(1 2)(4 5)`. -/
+/-- The reference subgroup for $`6T_3` is generated by the rotation {lean}`finRotate 6` and
+$`(0\;3)(1\;2)(4\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_two :
     referenceSubgroup 6 ⟨2, by simp⟩ =
       Subgroup.closure {finRotate 6, c[0, 3] * c[1, 2] * c[4, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T4` is generated by `(0 3)(1 4)` and `(0 2 4)(1 3 5)`. -/
+/-- The reference subgroup for $`6T_4` is generated by $`(0\;3)(1\;4)` and $`(0\;2\;4)(1\;3\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_three :
     referenceSubgroup 6 ⟨3, by simp⟩ =
       Subgroup.closure {c[0, 3] * c[1, 4], c[0, 2, 4] * c[1, 3, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T5` is generated by `(1 3 5)` and `(0 3)(1 4)(2 5)`. -/
+/-- The reference subgroup for $`6T_5` is generated by $`(1\;3\;5)` and $`(0\;3)(1\;4)(2\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_four :
     referenceSubgroup 6 ⟨4, by simp⟩ =
       Subgroup.closure {c[1, 3, 5], c[0, 3] * c[1, 4] * c[2, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T6` is generated by `(2 5)` and `(0 2 4)(1 3 5)`. -/
+/-- The reference subgroup for $`6T_6` is generated by $`(2\;5)` and $`(0\;2\;4)(1\;3\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_five :
     referenceSubgroup 6 ⟨5, by simp⟩ = Subgroup.closure {c[2, 5], c[0, 2, 4] * c[1, 3, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T7` is generated by `(0 3)(1 4)`, `(0 2 4)(1 3 5)` and
-`(0 4)(1 3)`. -/
+/-- The reference subgroup for $`6T_7` is generated by $`(0\;3)(1\;4)`, $`(0\;2\;4)(1\;3\;5)` and
+$`(0\;4)(1\;3)`. -/
 @[simp]
 theorem referenceSubgroup_six_six :
     referenceSubgroup 6 ⟨6, by simp⟩ =
       Subgroup.closure {c[0, 3] * c[1, 4], c[0, 2, 4] * c[1, 3, 5], c[0, 4] * c[1, 3]} :=
   (rfl)
 
-/-- The reference subgroup for `6T8` is generated by `(0 3)(1 4)`, `(0 2 4)(1 3 5)` and
-`(0 4)(1 3)(2 5)`. -/
+/-- The reference subgroup for $`6T_8` is generated by $`(0\;3)(1\;4)`, $`(0\;2\;4)(1\;3\;5)` and
+$`(0\;4)(1\;3)(2\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_seven :
     referenceSubgroup 6 ⟨7, by simp⟩ =
@@ -384,113 +395,117 @@ theorem referenceSubgroup_six_seven :
         {c[0, 3] * c[1, 4], c[0, 2, 4] * c[1, 3, 5], c[0, 4] * c[1, 3] * c[2, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T9` is generated by `(1 3 5)`, `(0 4)(1 3)` and
-`(0 3)(1 4)(2 5)`. -/
+/-- The reference subgroup for $`6T_9` is generated by $`(1\;3\;5)`, $`(0\;4)(1\;3)` and
+$`(0\;3)(1\;4)(2\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_eight :
     referenceSubgroup 6 ⟨8, by simp⟩ =
       Subgroup.closure {c[1, 3, 5], c[0, 4] * c[1, 3], c[0, 3] * c[1, 4] * c[2, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T10` is generated by `(1 3 5)`, `(0 4)(1 3)` and
-`(0 3 4 1)(2 5)`. -/
+/-- The reference subgroup for $`6T_{10}` is generated by $`(1\;3\;5)`, $`(0\;4)(1\;3)` and
+$`(0\;3\;4\;1)(2\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_nine :
     referenceSubgroup 6 ⟨9, by simp⟩ =
       Subgroup.closure {c[1, 3, 5], c[0, 4] * c[1, 3], c[0, 3, 4, 1] * c[2, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T11` is generated by `(2 5)`, `(0 2 4)(1 3 5)` and `(0 4)(1 3)`. -/
+/-- The reference subgroup for $`6T_{11}` is generated by $`(2\;5)`, $`(0\;2\;4)(1\;3\;5)` and
+$`(0\;4)(1\;3)`. -/
 @[simp]
 theorem referenceSubgroup_six_ten :
     referenceSubgroup 6 ⟨10, by simp⟩ =
       Subgroup.closure {c[2, 5], c[0, 2, 4] * c[1, 3, 5], c[0, 4] * c[1, 3]} :=
   (rfl)
 
-/-- The reference subgroup for `6T12` is generated by `(0 1 2 3 5)` and `(0 3)(4 5)`. -/
+/-- The reference subgroup for $`6T_{12}` is generated by $`(0\;1\;2\;3\;5)` and $`(0\;3)(4\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_eleven :
     referenceSubgroup 6 ⟨11, by simp⟩ =
       Subgroup.closure {c[0, 1, 2, 3, 5], c[0, 3] * c[4, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T13` is generated by `(1 3 5)`, `(1 3)` and `(0 3)(1 4)(2 5)`. -/
+/-- The reference subgroup for $`6T_{13}` is generated by $`(1\;3\;5)`, $`(1\;3)` and
+$`(0\;3)(1\;4)(2\;5)`.
+-/
 @[simp]
 theorem referenceSubgroup_six_twelve :
     referenceSubgroup 6 ⟨12, by simp⟩ =
       Subgroup.closure {c[1, 3, 5], c[1, 3], c[0, 3] * c[1, 4] * c[2, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T14` is generated by `(0 1 2 3 5)` and `(0 1)(2 3)(4 5)`. -/
+/-- The reference subgroup for $`6T_{14}` is generated by $`(0\;1\;2\;3\;5)` and
+$`(0\;1)(2\;3)(4\;5)`. -/
 @[simp]
 theorem referenceSubgroup_six_thirteen :
     referenceSubgroup 6 ⟨13, by simp⟩ =
       Subgroup.closure {c[0, 1, 2, 3, 5], c[0, 1] * c[2, 3] * c[4, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `6T15` is the alternating group. -/
+/-- The reference subgroup for $`6T_{15}` is the alternating group. -/
 @[simp]
 theorem referenceSubgroup_six_fourteen :
     referenceSubgroup 6 ⟨14, by simp⟩ = alternatingGroup (Fin 6) :=
   (rfl)
 
-/-- The reference subgroup for `6T16` is the full symmetric group. -/
+/-- The reference subgroup for $`6T_{16}` is the full symmetric group. -/
 @[simp]
 theorem referenceSubgroup_six_fifteen :
     referenceSubgroup 6 ⟨15, by simp⟩ = ⊤ :=
   (rfl)
 
-/-- The reference subgroup for `7T1` is generated by the rotation `finRotate 7`. -/
+/-- The reference subgroup for $`7T_1` is generated by the rotation {lean}`finRotate 7`. -/
 @[simp]
 theorem referenceSubgroup_seven_zero :
     referenceSubgroup 7 ⟨0, by simp⟩ = Subgroup.closure {finRotate 7} :=
   (rfl)
 
-/-- The reference subgroup for `7T2` is generated by the rotation `finRotate 7` and the
-reflection `(0 5)(1 4)(2 3)`. -/
+/-- The reference subgroup for $`7T_2` is generated by the rotation {lean}`finRotate 7` and the
+reflection $`(0\;5)(1\;4)(2\;3)`. -/
 @[simp]
 theorem referenceSubgroup_seven_one :
     referenceSubgroup 7 ⟨1, by simp⟩ =
       Subgroup.closure {finRotate 7, c[0, 5] * c[1, 4] * c[2, 3]} :=
   (rfl)
 
-/-- The reference subgroup for `7T3` is generated by the rotation `finRotate 7` and
-`(0 1 3)(2 5 4)`. -/
+/-- The reference subgroup for $`7T_3` is generated by the rotation {lean}`finRotate 7` and
+$`(0\;1\;3)(2\;5\;4)`. -/
 @[simp]
 theorem referenceSubgroup_seven_two :
     referenceSubgroup 7 ⟨2, by simp⟩ =
       Subgroup.closure {finRotate 7, c[0, 1, 3] * c[2, 5, 4]} :=
   (rfl)
 
-/-- The reference subgroup for `7T4` is generated by the rotation `finRotate 7` and the six-cycle
-`(0 2 1 5 3 4)`. -/
+/-- The reference subgroup for $`7T_4` is generated by the rotation {lean}`finRotate 7` and the
+six-cycle $`(0\;2\;1\;5\;3\;4)`. -/
 @[simp]
 theorem referenceSubgroup_seven_three :
     referenceSubgroup 7 ⟨3, by simp⟩ =
       Subgroup.closure {finRotate 7, c[0, 2, 1, 5, 3, 4]} :=
   (rfl)
 
-/-- The reference subgroup for `7T5` is generated by the rotation `finRotate 7` and
-`(0 1)(2 5)`. -/
+/-- The reference subgroup for $`7T_5` is generated by the rotation {lean}`finRotate 7` and
+$`(0\;1)(2\;5)`. -/
 @[simp]
 theorem referenceSubgroup_seven_four :
     referenceSubgroup 7 ⟨4, by simp⟩ = Subgroup.closure {finRotate 7, c[0, 1] * c[2, 5]} :=
   (rfl)
 
-/-- The reference subgroup for `7T6` is the alternating group. -/
+/-- The reference subgroup for $`7T_6` is the alternating group. -/
 @[simp]
 theorem referenceSubgroup_seven_five :
     referenceSubgroup 7 ⟨5, by simp⟩ = alternatingGroup (Fin 7) :=
   (rfl)
 
-/-- The reference subgroup for `7T7` is the full symmetric group. -/
+/-- The reference subgroup for $`7T_7` is the full symmetric group. -/
 @[simp]
 theorem referenceSubgroup_seven_six :
     referenceSubgroup 7 ⟨6, by simp⟩ = ⊤ :=
   (rfl)
 
-/-- Every degree-seven reference subgroup contains the rotation `finRotate 7`: it is the first
-generator of `7T1` through `7T5`, and it is an even permutation. -/
+/-- Every degree-seven reference subgroup contains the rotation {lean}`finRotate 7`: it is the first
+generator of $`7T_1` through $`7T_5`, and it is an even permutation. -/
 theorem finRotate_mem_referenceSubgroup_seven (j : TransitiveGroupIndex 7) :
     finRotate 7 ∈ referenceSubgroup 7 j := by
   obtain ⟨k, hk⟩ := j
@@ -618,8 +633,8 @@ theorem isPretransitive_referenceSubgroup :
   | 7, j => isPretransitive_of_finRotate_mem (finRotate_mem_referenceSubgroup_seven j)
   | _ + 8, j => j.elim0
 
-/-- **The degree divides the order of a reference subgroup.** The order of the reference subgroup
-`referenceSubgroup n j` of the label `nT(j + 1)` is divisible by `n`. -/
+/-- *The degree divides the order of a reference subgroup.* The order of the reference subgroup
+{lean}`referenceSubgroup n j` of the label $`\operatorname{nT}(j + 1)` is divisible by {lean}`n`. -/
 theorem dvd_natCard_referenceSubgroup (n : ℕ) (j : TransitiveGroupIndex n) :
     n ∣ Nat.card (referenceSubgroup n j) := by
   have : NeZero n := ⟨(pos_of_transitiveGroupIndex j).ne'⟩
@@ -678,7 +693,7 @@ theorem TransitiveGroupLabel.isPretransitive {n : ℕ} {j : TransitiveGroupIndex
   simp only [MulEquiv.coe_toMonoidHom, MulAut.conj_apply, Equiv.Perm.mul_apply,
     Equiv.Perm.inv_def, Equiv.symm_apply_apply]
 
-/-- A label is witnessed by a transport of the subgroup along a renumbering of `Fin n`. -/
+/-- A label is witnessed by a transport of the subgroup along a renumbering of {lean}`Fin n`. -/
 theorem TransitiveGroupLabel.exists_map_permCongrHom_eq {n : ℕ} {j : TransitiveGroupIndex n}
     {G : Subgroup (Perm (Fin n))} (h : TransitiveGroupLabel j G) :
     ∃ τ : Perm (Fin n), G.map τ.permCongrHom.toMonoidHom = referenceSubgroup n j := by
@@ -694,8 +709,8 @@ theorem TransitiveGroupLabel.nonempty_mulEquiv_referenceSubgroup {n : ℕ}
   obtain ⟨τ, hτ⟩ := h.exists_map_permCongrHom_eq
   exact ⟨Subgroup.congrOfMapEq τ.permCongrHom hτ⟩
 
-/-- If a subgroup carries the label `j` and the reference subgroup for `j` lies in `H`, then the
-subgroup lies in a conjugate of `H`. -/
+/-- If a subgroup carries the label {lean}`j` and the reference subgroup for {lean}`j` lies in
+{lean}`H`, then the subgroup lies in a conjugate of {lean}`H`. -/
 theorem TransitiveGroupLabel.exists_le_map_conj_of_le {n : ℕ} {j : TransitiveGroupIndex n}
     {G H : Subgroup (Perm (Fin n))} (h : TransitiveGroupLabel j G)
     (hle : referenceSubgroup n j ≤ H) :
@@ -708,9 +723,9 @@ theorem TransitiveGroupLabel.exists_le_map_conj_of_le {n : ℕ} {j : TransitiveG
       MonoidHom.id (Perm (Fin n)) := by ext; simp
   rwa [hcomp, Subgroup.map_id] at hmap
 
-/-- **Conjugating into a subgroup depends only on the label.** A subgroup with the label `j` lies
-in a conjugate of `H` exactly when the reference subgroup of `j` does. This is what lets a
-criterion that confines a permutation group to a conjugate of a fixed subgroup, such as the
+/-- *Conjugating into a subgroup depends only on the label.* A subgroup with the label {lean}`j`
+lies in a conjugate of {lean}`H` exactly when the reference subgroup of {lean}`j` does. This is what
+lets a criterion that confines a permutation group to a conjugate of a fixed subgroup, such as the
 existence of a root of a resolvent, be read as a condition on the label. -/
 theorem TransitiveGroupLabel.exists_le_map_conj_iff {n : ℕ} {j : TransitiveGroupIndex n}
     {G H : Subgroup (Perm (Fin n))} (h : TransitiveGroupLabel j G) :
@@ -733,8 +748,8 @@ theorem TransitiveGroupLabel.exists_le_map_conj_iff {n : ℕ} {j : TransitiveGro
     ext σ
     simp [mul_assoc]
 
-/-- Reading a permutation group on `n` points through two numberings by `Fin n` gives the same
-transitive-group labels. -/
+/-- Reading a permutation group on {lean}`n` points through two numberings by {lean}`Fin n` gives
+the same transitive-group labels. -/
 theorem _root_.Subgroup.transitiveGroupLabel_map_permCongrHom_iff {α : Type*} {n : ℕ}
     {j : TransitiveGroupIndex n} (G : Subgroup (Perm α)) (e e' : α ≃ Fin n) :
     TransitiveGroupLabel j (G.map e.permCongrHom.toMonoidHom) ↔
@@ -795,13 +810,13 @@ theorem TransitiveGroupLabel.isCyclic_iff {n : ℕ} {j : TransitiveGroupIndex n}
   rw [← hτ, MulEquiv.toMonoidHom_eq_coe]
   exact MulEquiv.isCyclic (τ.permCongrHom.subgroupMap G)
 
-/-- In degree one every subgroup carries the label `1T1`. -/
+/-- In degree one every subgroup carries the label $`1T_1`. -/
 @[simp]
 theorem transitiveGroupLabel_one (j : TransitiveGroupIndex 1) (G : Subgroup (Perm (Fin 1))) :
     TransitiveGroupLabel j G :=
   ⟨1, Subsingleton.elim _ _⟩
 
-/-- In degree two a subgroup carries the label `2T1` exactly when it is transitive: the only
+/-- In degree two a subgroup carries the label $`2T_1` exactly when it is transitive: the only
 transitive subgroup of the symmetric group on two letters is the whole group. -/
 @[simp]
 theorem transitiveGroupLabel_two_iff (j : TransitiveGroupIndex 2) (G : Subgroup (Perm (Fin 2))) :

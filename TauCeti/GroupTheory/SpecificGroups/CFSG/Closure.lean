@@ -8,6 +8,9 @@ module
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Index
 public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.FieldTheory.IsAlgClosed.AlgebraicClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraic closures for finite groups of Lie type
@@ -19,7 +22,7 @@ and characteristic structures are the canonical Mathlib instances rather than pa
 
 ## Main definition
 
-* `TauCeti.ValidLieTypeIndex.Closure`: the algebraic closure of the index's prime field.
+* {forward}`TauCeti.ValidLieTypeIndex.Closure`: the algebraic closure of the index's prime field.
 -/
 
 public section

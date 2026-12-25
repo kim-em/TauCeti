@@ -9,26 +9,31 @@ import TauCeti.GroupTheory.SimpleGroupUniverse
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Assembly.HalfFrobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The statement of the classification of finite simple groups
 
 This file assembles the explicit cyclic, alternating, Lie-type, and sporadic carriers indexed by
-`TauCeti.CFSGIndex`. It then records the classification as a named proposition. No finiteness or
-simplicity property of a listed carrier is asserted here, and the classification proposition is
-not proved. The Lie-type branches use explicit carriers; their identification with the pinned
-simply connected group schemes remains separate. The sporadic branches use the recorded
-finite presentations, without assuming any recognition theorem for the presented groups.
+{name}`TauCeti.CFSGIndex`. It then records the classification as a named proposition. No finiteness
+or simplicity property of a listed carrier is asserted here, and the classification proposition is
+not proved. The Lie-type branches use explicit carriers; their identification with the pinned simply
+connected group schemes remains separate. The sporadic branches use the recorded finite
+presentations, without assuming any recognition theorem for the presented groups.
 
 ## Main definitions
 
-* `TauCeti.CFSGIndex.Group`: the concrete carrier selected by an index on the classification list.
-* `TauCeti.ClassificationStatement`: every finite simple group is isomorphic to a listed carrier,
-  with `TauCeti.classificationStatement_iff` stating the quantified proposition it names.
+* {forward}`TauCeti.CFSGIndex.Group`: the concrete carrier selected by an index on the
+  classification list.
+* {forward}`TauCeti.ClassificationStatement`: every finite simple group is isomorphic to a listed
+  carrier, with {forward}`TauCeti.classificationStatement_iff` stating the quantified proposition it
+  names.
 
 ## Main results
 
-* `TauCeti.ClassificationStatement.of_universe`: the statement in one universe implies the
+* {forward}`TauCeti.ClassificationStatement.of_universe`: the statement in one universe implies the
   statement in every universe.
 
 -/
@@ -49,7 +54,7 @@ noncomputable instance (i : CFSGIndex) : Group i.Group := by
 
 universe u v
 
-/-- **Classification of finite simple groups, statement only.** Every finite simple group is
+/-- *Classification of finite simple groups, statement only.* Every finite simple group is
 isomorphic to one of the explicitly constructed groups on the classification list. -/
 def ClassificationStatement : Prop :=
   ∀ (G : Type u) [Group G] [Finite G] [IsSimpleGroup G],

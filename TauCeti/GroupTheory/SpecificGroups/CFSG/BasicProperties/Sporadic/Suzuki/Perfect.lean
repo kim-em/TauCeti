@@ -7,37 +7,41 @@ module
 
 public import TauCeti.GroupTheory.Presentation.Perfect
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Perfectness of the presentation of `Suz`
+# Perfectness of the presentation of {name (full := TauCeti.SporadicName.Suz)}`Suz`
 
-The exact carrier `TauCeti.SporadicName.Suz.Group`, presented by the transcribed presentation
-`TauCeti.Sporadic.suzPresentation` of the sporadic Suzuki group on seven involutions `a`, …, `g`,
-is perfect. This is read off the relators: a homomorphism to a commutative group sends every
-generator to an element of order at most `2`, so it kills `a = (cd)⁴`; then `(ab)⁵`, `(bc)³`,
-`(bf)³` and `(gb)³` kill `b`, `c`, `f` and `g`; then `((bcdcd)⁵e)³` kills `e`, and `(de)³` kills
-`d`. In the form of `TauCeti.GroupPresentation.isPerfect_of_expSum`: integer combinations of the
-exponent-sum vectors of the relators give the seven unit vectors.
+The exact carrier {lean}`TauCeti.SporadicName.Suz.Group`, presented by the transcribed presentation
+{name}`TauCeti.Sporadic.suzPresentation` of the sporadic Suzuki group on seven involutions $`a`, …,
+$`g`, is perfect. This is read off the relators: a homomorphism to a commutative group sends every
+generator to an element of order at most $`2`, so it kills $`a = (cd)^4`; then $`(ab)^5`, $`(bc)^3`,
+$`(bf)^3` and $`(gb)^3` kill $`b`, $`c`, $`f` and $`g`; then $`((bcdcd)^5e)^3` kills $`e`, and
+$`(de)^3` kills $`d`. In the form of {name}`TauCeti.GroupPresentation.isPerfect_of_expSum`: integer
+combinations of the exponent-sum vectors of the relators give the seven unit vectors.
 
 The proof does not assume finiteness or simplicity of the presented group, and does not use the
 permutation model.
 
 ## Main results
 
-* `TauCeti.Sporadic.isPerfect_group_Suz`: the exact carrier attached to the name `Suz` is perfect.
+* {forward}`TauCeti.Sporadic.isPerfect_group_Suz`: the exact carrier attached to the name
+  {name (full := TauCeti.SporadicName.Suz)}`Suz` is perfect.
 
 ## References
 
-* R. Lindenbergh, *Group Presentations Library*, version 1.0, record `GPLTable.Suz.1`,
-  <https://doris.tudelft.nl/~rlindenbergh/GPL/gpl.g>, for the presentation.
+* R. Lindenbergh, _Group Presentations Library_, version 1.0, record GPLTable.Suz.1,
+  {url}`https://doris.tudelft.nl/~rlindenbergh/GPL/gpl.g`, for the presentation.
 -/
 
 public section
 
 namespace TauCeti.Sporadic
 
-/-- The exact carrier attached to the sporadic name `Suz`, presented by the thirty-four relators
-of `suzPresentation`, is perfect. -/
+/-- The exact carrier attached to the sporadic name {name (full := TauCeti.SporadicName.Suz)}`Suz`,
+presented by the thirty-four relators of {name}`suzPresentation`, is perfect. -/
 instance isPerfect_group_Suz : Group.IsPerfect SporadicName.Suz.Group := by
   refine (congrArg (fun P : GroupPresentation => Group.IsPerfect P.Group)
     SporadicName.presentation_Suz).mpr (suzPresentation.isPerfect_of_expSum ?_)

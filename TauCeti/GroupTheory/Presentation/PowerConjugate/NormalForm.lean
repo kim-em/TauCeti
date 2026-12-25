@@ -7,28 +7,31 @@ module
 
 public import TauCeti.GroupTheory.Presentation.PowerConjugate.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounded normal forms from power-conjugate relations
 
-For generators `x₀, …, xₙ₋₁` with triangular power-conjugate relations and positive power
-bounds `mᵢ`, every element of the generated subgroup has an expression
-`xₙ₋₁ ^ eₙ₋₁ * … * x₀ ^ e₀`, with `eᵢ < mᵢ`. The descending order agrees with the cyclic
-extension convention `h * x ^ k` of `Subgroup.mem_sup_zpowers_iff_exists_mul_pow`.
+For generators $`x_0, \ldots, x_{n-1}` with triangular power-conjugate relations and positive power
+bounds $`m_i`, every element of the generated subgroup has an expression
+$`x_{n-1}^{e_{n-1}} \cdots x_0^{e_0}`, with $`e_i < m_i`. The descending order agrees with the
+cyclic extension convention $`h \cdot x^k` of {name}`Subgroup.mem_sup_zpowers_iff_exists_mul_pow`.
 
-`powerConjugateNormalForm` evaluates these bounded exponent tuples in the actual generated
-subgroup, with existence proved in `PowerConjugate.Basic`. This module gives the ambient
-membership characterization, uniqueness criterion, and homomorphism comparison.
-Surjectivity turns universal checks on that subgroup into finite checks on
-tuples, for example when certifying conjugacy coverage in a Sylow subgroup. No consistency
-or uniqueness of the expressions is assumed. The tuples give unique normal forms exactly
-when the subgroup order attains the product of the power bounds.
+{name}`TauCeti.powerConjugateNormalForm` evaluates these bounded exponent tuples in the actual
+generated subgroup, with existence proved in
+{module}`TauCeti.GroupTheory.Presentation.PowerConjugate.Basic`. This module gives the ambient
+membership characterization, uniqueness criterion, and homomorphism comparison. Surjectivity turns
+universal checks on that subgroup into finite checks on tuples, for example when certifying
+conjugacy coverage in a Sylow subgroup. No consistency or uniqueness of the expressions is assumed.
+The tuples give unique normal forms exactly when the subgroup order attains the product of the power
+bounds.
 
 The ambient group need not be finite. In a presented group, the relations must be proved
 in that presented group; their validity in a finite permutation image alone does not suffice.
 
 ## References
 
-* D. F. Holt, B. Eick and E. A. O'Brien, *Handbook of Computational Group Theory*,
+* D. F. Holt, B. Eick and E. A. O'Brien, _Handbook of Computational Group Theory_,
   Chapter 8, for power-conjugate presentations and collection.
 -/
 
@@ -69,7 +72,7 @@ theorem mem_closure_iff_exists_powerConjugateNormalForm {n : ℕ} (x : Fin n →
   · rintro ⟨e, rfl⟩
     exact (powerConjugateNormalForm x m e).property
 
-/-- **Uniqueness of bounded normal forms is equivalent to attaining the order bound.**
+/-- *Uniqueness of bounded normal forms is equivalent to attaining the order bound.*
 Under the triangular power-conjugate relations, distinct exponent tuples represent distinct
 elements exactly when the generated subgroup has order equal to the product of the bounds. -/
 theorem powerConjugateNormalForm_injective_iff {n : ℕ} (x : Fin n → G)

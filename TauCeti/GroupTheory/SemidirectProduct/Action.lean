@@ -7,42 +7,51 @@ module
 
 public import Mathlib.GroupTheory.GroupAction.Basic
 public import Mathlib.GroupTheory.SemidirectProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a semidirect product on its normal factor
 
-For groups `N` and `H` and a homomorphism `φ : H →* MulAut N`, the semidirect product `N ⋊[φ] H`
-acts on `N` by `g • x = g.left * φ g.right x`: the normal factor acts by left multiplication and
-the other factor through `φ`. For `H = MulAut N` and `φ` the identity this is the action of the
-holomorph of `N` on `N`.
+For groups $`N` and $`H` and a homomorphism $`\varphi` from $`H` to {name}`MulAut` $`N`, the
+semidirect product $`N \rtimes[\varphi] H` acts on $`N` by
+$`g \cdot x = g_{\text{left}} \cdot \varphi(g_{\text{right}})(x)`: the normal factor acts by left
+multiplication and the other factor through $`\varphi`. For $`H = \operatorname{MulAut}(N)` and
+$`\varphi` the identity this is the action of the holomorph of $`N` on $`N`.
 
-The normal factor, the kernel of `SemidirectProduct.rightHom`, acts regularly, and the stabilizer
-of `1` is the image of `H`. So `N ⋊[φ] H` is a group acting with a regular normal subgroup and a
-prescribed point stabilizer. The action is faithful exactly when `φ` is injective.
+The normal factor, the kernel of {name}`SemidirectProduct.rightHom`, acts regularly, and the
+stabilizer of $`1` is the image of $`H`. So $`N \rtimes[\varphi] H` is a group acting with a regular
+normal subgroup and a prescribed point stabilizer. The action is faithful exactly when $`\varphi` is
+injective.
 
 The action and the two instances for the normal factor are scoped instances, activated by
-`open scoped SemidirectProduct.AffineAction`. They are not global because `N ⋊[φ] H` has a second
-natural action on `N`, in which the normal factor acts by conjugation and `H` through `φ`.
+{syntax command}`open scoped SemidirectProduct.AffineAction`. They are not global because
+$`N \rtimes[\varphi] H` has a second natural action on $`N`, in which the normal factor acts by
+conjugation and $`H` through $`\varphi`.
 
 Conversely, every group acting on a set with a regular normal subgroup is of this form (Dixon and
-Mortimer, §7.2): identifying the set with the regular normal subgroup `N` by the orbit map of a
-point turns the action into this one, for the point stabilizer acting on `N` by conjugation. That
-converse is not proved in this file. Mathlib's `SemidirectProduct.mulEquivSubgroup` supplies only
-its underlying group isomorphism, from the semidirect product of a normal subgroup by a complement.
+Mortimer, §7.2): identifying the set with the regular normal subgroup $`N` by the orbit map of a
+point turns the action into this one, for the point stabilizer acting on $`N` by conjugation. That
+converse is not proved in this file. Mathlib's {name}`SemidirectProduct.mulEquivSubgroup` supplies
+only its underlying group isomorphism, from the semidirect product of a normal subgroup by a
+complement.
 
 ## Main results
 
-* `SemidirectProduct.smul_def`, `SemidirectProduct.inl_smul`, `SemidirectProduct.inr_smul`: the
-  formula for the action, and its values on the two factors.
-* `SemidirectProduct.stabilizer_one`: the stabilizer of `1` is the range of
-  `SemidirectProduct.inr`.
-* `SemidirectProduct.faithfulSMul_iff`: the action is faithful if and only if `φ` is injective.
+* {forward}`SemidirectProduct.smul_def`, {forward}`SemidirectProduct.inl_smul`,
+  {forward}`SemidirectProduct.inr_smul`: the formula for the action, and its values on the two
+  factors.
+* {forward}`SemidirectProduct.stabilizer_one`: the stabilizer of $`1` is the range of
+  {name}`SemidirectProduct.inr`.
+* {forward}`SemidirectProduct.faithfulSMul_iff`: the action is faithful if and only if $`\varphi` is
+  injective.
 
 ## References
 
-* P. J. Cameron, *Permutation Groups*, London Mathematical Society Student Texts 45, Cambridge
+* P. J. Cameron, _Permutation Groups_, London Mathematical Society Student Texts 45, Cambridge
   University Press, 1999, §1.7.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Graduate Texts in Mathematics 163, Springer,
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Graduate Texts in Mathematics 163, Springer,
   1996, Exercise 1.6.16 and §7.2.
 -/
 
@@ -54,8 +63,9 @@ variable {N H : Type*} [Group N] [Group H] {φ : H →* MulAut N}
 
 namespace AffineAction
 
-/-- The semidirect product `N ⋊[φ] H` acts on `N` by `g • x = g.left * φ g.right x`. This is a
-scoped instance: use `open scoped SemidirectProduct.AffineAction`. -/
+/-- The semidirect product $`N \rtimes[\varphi] H` acts on {lean}`N` by
+$`g \cdot x = g_{\text{left}} \cdot \varphi(g_{\text{right}})(x)`. This is a scoped instance: use
+{syntax command}`open scoped SemidirectProduct.AffineAction`. -/
 scoped instance instSMul : SMul (N ⋊[φ] H) N where
   smul g x := g.left * φ g.right x
 
@@ -63,25 +73,27 @@ end AffineAction
 
 open scoped AffineAction
 
-/-- An element `g` of `N ⋊[φ] H` sends `x : N` to `g.left * φ g.right x`. -/
+/-- An element {lean}`g` of $`N \rtimes[\varphi] H` sends $`x : N` to {lean}`g.left * φ g.right x`.
+-/
 theorem smul_def (g : N ⋊[φ] H) (x : N) : g • x = g.left * φ g.right x := (rfl)
 
 namespace AffineAction
 
-/-- The semidirect product `N ⋊[φ] H` acts on `N`, the factor `N` by left multiplication and the
-factor `H` through `φ`. This is a scoped instance: use
-`open scoped SemidirectProduct.AffineAction`. -/
+/-- The semidirect product $`N \rtimes[\varphi] H` acts on {lean}`N`, the factor {lean}`N` by left
+multiplication and the factor {lean}`H` through {lean}`φ`. This is a scoped instance: use
+{syntax command}`open scoped SemidirectProduct.AffineAction`. -/
 scoped instance instMulAction : MulAction (N ⋊[φ] H) N where
   one_smul x := by simp [smul_def]
   mul_smul g h x := by simp [smul_def, mul_assoc]
 
-/-- The normal factor of `N ⋊[φ] H`, the kernel of the projection to `H`, acts transitively on
-`N`. -/
+/-- The normal factor of $`N \rtimes[\varphi] H`, the kernel of the projection to {lean}`H`, acts
+transitively on {lean}`N`. -/
 scoped instance : MulAction.IsPretransitive (rightHom : N ⋊[φ] H →* H).ker N where
   exists_smul_eq x y :=
     ⟨⟨inl (y * x⁻¹), by simp [MonoidHom.mem_ker]⟩, by simp [Subgroup.smul_def, smul_def]⟩
 
-/-- The normal factor of `N ⋊[φ] H`, the kernel of the projection to `H`, acts freely on `N`. -/
+/-- The normal factor of $`N \rtimes[\varphi] H`, the kernel of the projection to {lean}`H`, acts
+freely on {lean}`N`. -/
 scoped instance : IsCancelSMul (rightHom : N ⋊[φ] H →* H).ker N :=
   isCancelSMul_iff_eq_one_of_smul_eq.mpr fun g x hx ↦ by
     have hr : (g : N ⋊[φ] H).right = 1 := by
@@ -92,22 +104,24 @@ scoped instance : IsCancelSMul (rightHom : N ⋊[φ] H →* H).ker N :=
 
 end AffineAction
 
-/-- The factor `N` of `N ⋊[φ] H` acts on `N` by left multiplication. -/
+/-- The factor {lean}`N` of $`N \rtimes[\varphi] H` acts on {lean}`N` by left multiplication. -/
 @[simp] theorem inl_smul (n x : N) : (inl n : N ⋊[φ] H) • x = n * x := by
   simp [smul_def]
 
-/-- The factor `H` of `N ⋊[φ] H` acts on `N` through `φ`. -/
+/-- The factor {lean}`H` of $`N \rtimes[\varphi] H` acts on {lean}`N` through {lean}`φ`. -/
 @[simp] theorem inr_smul (h : H) (x : N) : (inr h : N ⋊[φ] H) • x = φ h x := by
   simp [smul_def]
 
-/-- In the action of `N ⋊[φ] H` on `N`, the stabilizer of `1` is the image of `H`. -/
+/-- In the action of $`N \rtimes[\varphi] H` on {lean}`N`, the stabilizer of $`1` is the image of
+{lean}`H`. -/
 theorem stabilizer_one :
     MulAction.stabilizer (N ⋊[φ] H) (1 : N) = (inr : H →* N ⋊[φ] H).range := by
   ext g
   simp only [MulAction.mem_stabilizer_iff, smul_def, map_one, mul_one, MonoidHom.mem_range]
   exact ⟨fun h ↦ ⟨g.right, SemidirectProduct.ext h.symm rfl⟩, fun ⟨k, hk⟩ ↦ hk ▸ left_inr k⟩
 
-/-- The action of `N ⋊[φ] H` on `N` is faithful if and only if `φ` is injective. -/
+/-- The action of $`N \rtimes[\varphi] H` on {lean}`N` is faithful if and only if {lean}`φ` is
+injective. -/
 theorem faithfulSMul_iff : FaithfulSMul (N ⋊[φ] H) N ↔ Function.Injective φ := by
   refine ⟨fun h g k hgk ↦ inr_injective (h.eq_of_smul_eq_smul fun x ↦ by simp [hgk]),
     fun h ↦ ⟨fun {g k} hgk ↦ ?_⟩⟩

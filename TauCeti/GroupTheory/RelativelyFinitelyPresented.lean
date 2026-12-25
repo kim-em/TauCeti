@@ -7,43 +7,49 @@ module
 
 public import TauCeti.GroupTheory.Coprod.Finiteness
 public import TauCeti.GroupTheory.FinitelyPresentedGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Groups finitely presented relative to a family of subgroups
 
-Let `G` be a group and `ℋ` a family of subgroups of `G`. A homomorphism `φ` from a free group
-`F(Ω)` to `G` extends to the natural homomorphism `F(Ω) ∗ (∗_{H ∈ ℋ} H) → G` which is the
-inclusion on every `H ∈ ℋ`. The group `G` is *finitely presented relative to `ℋ`* when `Ω` can be
-chosen finite so that this homomorphism is surjective and its kernel is the normal closure of a
-finite set (Guirardel–Levitt, Definition 1.8, following Osin). The definition is used for finite
-families `ℋ`, but it does not need finiteness, which is therefore a hypothesis of the results
-that use it.
+Let $`G` be a group and $`\mathcal{H}` a family of subgroups of $`G`. A homomorphism $`\varphi` from
+a free group $`F(\Omega)` to $`G` extends to the natural homomorphism
+$`F(\Omega) * (*_{H \in \mathcal{H}} H) \to G` which is the inclusion on every $`H \in \mathcal{H}`.
+The group $`G` is _finitely presented relative to $`\mathcal{H}`_ when $`\Omega` can be chosen
+finite so that this homomorphism is surjective and its kernel is the normal closure of a finite set
+(Guirardel–Levitt, Definition 1.8, following Osin). The definition is used for finite families
+$`\mathcal{H}`, but it does not need finiteness, which is therefore a hypothesis of the results that
+use it.
 
 The family is a set of subgroups, as for trees relative to a family of subgroups, so a subgroup
 contributes a single free factor.
 
 ## Main definitions
 
-* `TauCeti.Group.relPresentationHom`: the natural homomorphism `F(Ω) ∗ (∗_{H ∈ ℋ} H) → G`.
-* `TauCeti.Group.IsFinitelyPresentedRel`: `G` is finitely presented relative to `ℋ`.
+* {forward}`TauCeti.Group.relPresentationHom`: the natural homomorphism
+  $`F(\Omega) * (*_{H \in \mathcal{H}} H) \to G`.
+* {forward}`TauCeti.Group.IsFinitelyPresentedRel`: $`G` is finitely presented relative to
+  $`\mathcal{H}`.
 
 ## Main results
 
-* `TauCeti.Group.IsFinitelyPresentedRel.isFinitelyNormallyGenerated_ker`,
-  `TauCeti.Group.isFinitelyPresentedRel_iff_of_surjective`: relative finite presentation does not
-  depend on the finite relative generating set.
-* `TauCeti.Group.isFinitelyPresentedRel_empty`: finite presentation relative to the empty family
-  is finite presentation.
-* `TauCeti.Group.IsFinitelyPresentedRel.of_isFinitelyPresented`: a finitely presented group is
-  finitely presented relative to every finite family of finitely generated subgroups.
-* `TauCeti.Group.IsFinitelyPresentedRel.fg`: a group finitely presented relative to a finite
-  family of finitely generated subgroups is finitely generated.
-* `TauCeti.Group.isFinitelyPresentedRel_singleton_top`: every group, finitely generated or not,
-  is finitely presented relative to itself.
+* {forward}`TauCeti.Group.IsFinitelyPresentedRel.isFinitelyNormallyGenerated_ker`,
+  {forward}`TauCeti.Group.isFinitelyPresentedRel_iff_of_surjective`: relative finite presentation
+  does not depend on the finite relative generating set.
+* {forward}`TauCeti.Group.isFinitelyPresentedRel_empty`: finite presentation relative to the empty
+  family is finite presentation.
+* {forward}`TauCeti.Group.IsFinitelyPresentedRel.of_isFinitelyPresented`: a finitely presented group
+  is finitely presented relative to every finite family of finitely generated subgroups.
+* {forward}`TauCeti.Group.IsFinitelyPresentedRel.fg`: a group finitely presented relative to a
+  finite family of finitely generated subgroups is finitely generated.
+* {forward}`TauCeti.Group.isFinitelyPresentedRel_singleton_top`: every group, finitely generated or
+  not, is finitely presented relative to itself.
 
 ## References
 
-* V. Guirardel and G. Levitt, *JSJ decompositions of groups*, Astérisque 395 (2017), §1.7,
+* V. Guirardel and G. Levitt, _JSJ decompositions of groups_, Astérisque 395 (2017), §1.7,
   Definitions 1.6 and 1.8 and the remarks following them, and §2.5, the recollection before the
   proof of Proposition 2.24.
 * D. V. Osin, *Relatively hyperbolic groups: intrinsic geometry, algebraic properties, and
@@ -61,15 +67,16 @@ namespace Group
 variable {G : Type*} [Group G] {α β : Type*} {ℋ : Set (Subgroup G)}
 
 variable (α ℋ) in
-/-- The free product `F(Ω) ∗ (∗_{H ∈ ℋ} H)` of the free group on `Ω` and the subgroups in the
-family `ℋ`. -/
+/-- The free product $`F(\Omega) * (*_{H \in \mathcal{H}} H)` of the free group on $`\Omega` and the
+subgroups in the family {lean}`ℋ`. -/
 abbrev RelFreeProduct : Type _ :=
   -- The monoid structure of each factor is given as that of the group `H`: with the structure
   -- found by instance search, unification does not find the group structure of the free product.
   Coprod (FreeGroup α) (@CoprodI ℋ (fun H => (H : Subgroup G)) fun H => H.val.toGroup.toMonoid)
 
-/-- The natural homomorphism `F(Ω) ∗ (∗_{H ∈ ℋ} H) → G` extending a homomorphism `φ` from the
-free group `F(Ω)` to `G` by the inclusions of the subgroups in the family `ℋ`. -/
+/-- The natural homomorphism $`F(\Omega) * (*_{H \in \mathcal{H}} H) \to G` extending a homomorphism
+{lean}`φ` from the free group $`F(\Omega)` to {lean}`G` by the inclusions of the subgroups in the
+family {lean}`ℋ`. -/
 def relPresentationHom (φ : FreeGroup α →* G) (ℋ : Set (Subgroup G)) : RelFreeProduct α ℋ →* G :=
   Coprod.lift φ (CoprodI.lift fun H => H.val.subtype)
 
@@ -95,13 +102,13 @@ theorem relPresentationHom_surjective_iff {φ : FreeGroup α →* G} :
     Surjective (relPresentationHom φ ℋ) ↔ φ.range ⊔ sSup ℋ = ⊤ := by
   rw [← MonoidHom.range_eq_top, range_relPresentationHom]
 
-/-- If `φ` is already surjective, so is the natural homomorphism. -/
+/-- If {lean}`φ` is already surjective, so is the natural homomorphism. -/
 theorem relPresentationHom_surjective {φ : FreeGroup α →* G} (hφ : Surjective φ) :
     Surjective (relPresentationHom φ ℋ) := by
   simp [relPresentationHom_surjective_iff, MonoidHom.range_eq_top.2 hφ]
 
-/-- The free product `F(Ω) ∗ (∗_{H ∈ ℋ} H)` is generated by the free generators and the
-subgroups in the family. -/
+/-- The free product $`F(\Omega) * (*_{H \in \mathcal{H}} H)` is generated by the free generators
+and the subgroups in the family. -/
 private theorem closure_generators :
     Subgroup.closure ((Coprod.inl '' Set.range FreeGroup.of : Set (RelFreeProduct α ℋ)) ∪
       Set.range Coprod.inr) = ⊤ := by
@@ -141,9 +148,10 @@ theorem isFinitelyNormallyGenerated_ker_relPresentationHom [Finite β] {φ : Fre
   · simp at hne
 
 variable (ℋ) in
-/-- A group `G` is finitely presented relative to a family `ℋ` of subgroups when there is a
-finite family `Ω` of elements of `G` such that the natural homomorphism
-`F(Ω) ∗ (∗_{H ∈ ℋ} H) → G` is surjective and its kernel is the normal closure of a finite set. -/
+/-- A group {lean}`G` is finitely presented relative to a family {lean}`ℋ` of subgroups when there
+is a finite family $`\Omega` of elements of {lean}`G` such that the natural homomorphism
+$`F(\Omega) * (*_{H \in \mathcal{H}} H) \to G` is surjective and its kernel is the normal closure of
+a finite set. -/
 def IsFinitelyPresentedRel : Prop :=
   ∃ (n : ℕ) (φ : FreeGroup (Fin n) →* G), Surjective (relPresentationHom φ ℋ) ∧
     (relPresentationHom φ ℋ).ker.IsFinitelyNormallyGenerated
@@ -153,8 +161,8 @@ theorem isFinitelyPresentedRel_iff : IsFinitelyPresentedRel ℋ ↔
     ∃ (n : ℕ) (φ : FreeGroup (Fin n) →* G), Surjective (relPresentationHom φ ℋ) ∧
       (relPresentationHom φ ℋ).ker.IsFinitelyNormallyGenerated := Iff.rfl
 
-/-- If `G` is finitely presented relative to `ℋ`, then the kernel of the natural homomorphism of
-every finite relative generating family is the normal closure of a finite set. -/
+/-- If {lean}`G` is finitely presented relative to {lean}`ℋ`, then the kernel of the natural
+homomorphism of every finite relative generating family is the normal closure of a finite set. -/
 theorem IsFinitelyPresentedRel.isFinitelyNormallyGenerated_ker [Finite α]
     (h : IsFinitelyPresentedRel ℋ) {ψ : FreeGroup α →* G}
     (hψ : Surjective (relPresentationHom ψ ℋ)) :
@@ -163,7 +171,7 @@ theorem IsFinitelyPresentedRel.isFinitelyNormallyGenerated_ker [Finite α]
   exact isFinitelyNormallyGenerated_ker_relPresentationHom hφ hker hψ
 
 /-- A finite relative generating family whose natural homomorphism has a finitely normally
-generated kernel exhibits `G` as finitely presented relative to `ℋ`. -/
+generated kernel exhibits {lean}`G` as finitely presented relative to {lean}`ℋ`. -/
 theorem IsFinitelyPresentedRel.of_isFinitelyNormallyGenerated_ker [Finite α] {ψ : FreeGroup α →* G}
     (hψ : Surjective (relPresentationHom ψ ℋ))
     (hker : (relPresentationHom ψ ℋ).ker.IsFinitelyNormallyGenerated) :
@@ -178,8 +186,8 @@ theorem IsFinitelyPresentedRel.of_isFinitelyNormallyGenerated_ker [Finite α] {�
     rwa [relPresentationHom_surjective_iff, hφ, ← relPresentationHom_surjective_iff]
   exact ⟨n, φ, hφ', isFinitelyNormallyGenerated_ker_relPresentationHom hψ hker hφ'⟩
 
-/-- For a finite relative generating family, `G` is finitely presented relative to `ℋ` exactly
-when the kernel of the natural homomorphism is the normal closure of a finite set. -/
+/-- For a finite relative generating family, {lean}`G` is finitely presented relative to {lean}`ℋ`
+exactly when the kernel of the natural homomorphism is the normal closure of a finite set. -/
 theorem isFinitelyPresentedRel_iff_of_surjective [Finite α] {ψ : FreeGroup α →* G}
     (hψ : Surjective (relPresentationHom ψ ℋ)) :
     IsFinitelyPresentedRel ℋ ↔ (relPresentationHom ψ ℋ).ker.IsFinitelyNormallyGenerated :=

@@ -12,31 +12,33 @@ import TauCeti.GroupTheory.Perm.InvariantRelation
 import Mathlib.Data.Fin.VecNotation
 import Mathlib.Data.Nat.Bits
 
+set_option doc.verso true
+
 /-!
 # Basic orbits and a base of the first Janko model
 
-The ATLAS permutation model `TauCeti.Sporadic.J1` is transitive on its 266 points. The
-stabilizer of `0` has an orbit of length 110 containing `1`. Consequently the order of `J1`
-is 29260 times the order of its pointwise stabilizer of `{0, 1}`. That stabilizer has an
-orbit of length six containing `2`, and only the identity fixes all three points. Thus
-`0, 1, 2` is a base, with basic-orbit lengths `266, 110, 6`.
+The ATLAS permutation model {name}`TauCeti.Sporadic.J1` is transitive on its 266 points. The
+stabilizer of $`0` has an orbit of length 110 containing $`1`. Consequently the order of $`J_1`
+is 29260 times the order of its pointwise stabilizer of $`\{0, 1\}`. That stabilizer has an
+orbit of length six containing $`2`, and only the identity fixes all three points. Thus
+$`0, 1, 2` is a base, with basic-orbit lengths $`266, 110, 6`.
 
-Explicit words in the ATLAS generators witness the orbit lower bounds. For the second upper
-bound, a binary relation is checked to be invariant under both generators, hence under their
-closure. Its row at `0` contains exactly the 110 points reached by the second set of words.
-Common-neighbor counts in this relation force the two-point stabilizer to fix `242`, bounding
-the third orbit by six points. For an element fixing `0, 1, 2`, four common-neighbor counts
-and the relation pattern first force `59` to be fixed and then distinguish every point.
-The relation, counts and words are finite proof data; neither the group order nor the orbit
-computation is assumed. All finite checks are performed in the Lean kernel. The orbit proofs
-follow the same method as `TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Orbits`.
+Explicit words in the ATLAS generators witness the orbit lower bounds. For the second upper bound, a
+binary relation is checked to be invariant under both generators, hence under their closure. Its row
+at $`0` contains exactly the 110 points reached by the second set of words. Common-neighbor counts
+in this relation force the two-point stabilizer to fix $`242`, bounding the third orbit by six
+points. For an element fixing $`0, 1, 2`, four common-neighbor counts and the relation pattern first
+force $`59` to be fixed and then distinguish every point. The relation, counts and words are finite
+proof data; neither the group order nor the orbit computation is assumed. All finite checks are
+performed in the Lean kernel. The orbit proofs follow the same method as
+{module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Orbits`.
 
 ## References
 
-* R. A. Wilson, R. A. Parker, J. N. Bray et al., *ATLAS of Finite Group Representations*,
-  version 3, representation `J1G1-p266B0`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/J1G1-p266B0>.
-* Á. Seress, *Permutation Group Algorithms*, Cambridge Tracts in Mathematics 152,
+* R. A. Wilson, R. A. Parker, J. N. Bray et al., _ATLAS of Finite Group Representations_,
+  version 3, representation J1G1-p266B0,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/permrep/J1G1-p266B0`.
+* Á. Seress, _Permutation Group Algorithms_, Cambridge Tracts in Mathematics 152,
   Cambridge University Press, 2003, §4.1.
 -/
 
@@ -109,7 +111,7 @@ instance : IsPretransitive J1 (Fin 266) :=
   (isPretransitive_iff_base (0 : Fin 266)).mpr fun x =>
     ⟨⟨wordValue (orbitWords x), wordValue_mem _⟩, orbitWords_apply x⟩
 
-/-- The point sequence `0, 1, 2, …` (modulo 266) used for the first Janko stabilizer chain.
+/-- The point sequence $`0, 1, 2, \ldots` (modulo 266) used for the first Janko stabilizer chain.
 The first three points are the prescribed points for the order calculation. -/
 def pointSequence (i : ℕ) : Fin 266 := Fin.ofNat 266 i
 
@@ -490,7 +492,7 @@ private theorem stabilizerWords_apply : ∀ x ∈ suborbit,
     wordValue (stabilizerWords x) 0 = 0 ∧ wordValue (stabilizerWords x) 1 = x := by
   decide +kernel
 
-/-- The complete orbit of `1` under the stabilizer of `0` in the ATLAS model. -/
+/-- The complete orbit of $`1` under the stabilizer of $`0` in the ATLAS model. -/
 theorem orbit_stabilizerChain_one :
     orbit (J1.stabilizerChain pointSequence 1) (1 : Fin 266) =
       (↑(
@@ -514,7 +516,7 @@ theorem orbit_stabilizerChain_one :
     exact mem_orbit_iff.mpr
       ⟨⟨wordValue (stabilizerWords x), wordValue_mem _, mem_stabilizer_iff.mpr h0⟩, h1⟩
 
-/-- The second basic orbit along `0, 1` has length 110, strictly less than 265. -/
+/-- The second basic orbit along $`0, 1` has length 110, strictly less than 265. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_one :
     (orbit (J1.stabilizerChain pointSequence 1) (1 : Fin 266)).ncard = 110 := by
@@ -633,7 +635,7 @@ private theorem signature_injective :
   simp only [signature, Prod.mk.injEq]
   decide +kernel
 
-/-- The points `0, 1, 2` form a base of the ATLAS first Janko model. -/
+/-- The points $`0, 1, 2` form a base of the ATLAS first Janko model. -/
 theorem stabilizerChain_three_eq_bot : J1.stabilizerChain pointSequence 3 = ⊥ := by
   apply (Subgroup.eq_bot_iff_forall _).mpr
   intro g hg
@@ -671,7 +673,7 @@ private theorem thirdWords_apply : ∀ x ∈ ({2, 17, 216, 222, 239, 264} : Fins
       wordValue (thirdWords x) 2 = x := by
   decide +kernel
 
-/-- The orbit of `2` under the pointwise stabilizer of `{0, 1}` has precisely six points. -/
+/-- The orbit of $`2` under the pointwise stabilizer of $`\{0, 1\}` has precisely six points. -/
 theorem orbit_stabilizerChain_two :
     orbit (J1.stabilizerChain pointSequence 2) (2 : Fin 266) =
       (↑({2, 17, 216, 222, 239, 264} : Finset (Fin 266)) : Set (Fin 266)) := by
@@ -694,14 +696,14 @@ theorem orbit_stabilizerChain_two :
     refine ⟨wordValue_mem _, fun j hj => ?_⟩
     interval_cases j <;> assumption
 
-/-- The last basic orbit along the base `0, 1, 2` has length six. -/
+/-- The last basic orbit along the base $`0, 1, 2` has length six. -/
 @[simp]
 theorem ncard_orbit_stabilizerChain_two :
     (orbit (J1.stabilizerChain pointSequence 2) (2 : Fin 266)).ncard = 6 := by
   rw [orbit_stabilizerChain_two, Set.ncard_coe_finset]
   decide
 
-/-- The pointwise stabilizer of `{0, 1}` in the ATLAS first Janko model has order six. -/
+/-- The pointwise stabilizer of $`\{0, 1\}` in the ATLAS first Janko model has order six. -/
 theorem card_stabilizerChain_two : Nat.card (J1.stabilizerChain pointSequence 2) = 6 := by
   simpa only [Nat.reduceAdd, pointSequence_apply, Fin.reduceOfNat,
     ncard_orbit_stabilizerChain_two, stabilizerChain_three_eq_bot,

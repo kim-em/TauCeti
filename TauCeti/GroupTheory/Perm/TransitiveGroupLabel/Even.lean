@@ -7,11 +7,13 @@ module
 
 public import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Classification
 
+set_option doc.verso true
+
 /-!
 # Transitivity of the even part of a quartic permutation group
 
-Intersecting a transitive subgroup of `S₄` with `A₄` distinguishes the cyclic group `4T1`
-from the dihedral group `4T3`. This is the permutation step in the test using the discriminant
+Intersecting a transitive subgroup of $`S_4` with $`A_4` distinguishes the cyclic group $`4T_1`
+from the dihedral group $`4T_3`. This is the permutation step in the test using the discriminant
 quadratic field: its fixing subgroup is the even part of the Galois group, and irreducibility
 over that field is equivalent to transitivity of that subgroup on the four roots.
 
@@ -67,7 +69,7 @@ theorem isPretransitive_referenceSubgroup_four_two_inf_alternatingGroup :
     (h := isPretransitive_referenceSubgroup 4 ⟨1, by simp⟩)
 
 /-- The even part of a transitive quartic permutation group is transitive exactly when the group
-is not the cyclic group `4T1`. In particular, this separates the cyclic and dihedral groups. -/
+is not the cyclic group $`4T_1`. In particular, this separates the cyclic and dihedral groups. -/
 theorem TransitiveGroupLabel.isPretransitive_inf_alternatingGroup_iff_ne_zero
     {j : TransitiveGroupIndex 4} {G : Subgroup (Perm (Fin 4))}
     (h : TransitiveGroupLabel j G) :

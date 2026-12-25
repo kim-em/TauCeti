@@ -7,19 +7,22 @@ module
 
 public import Mathlib.GroupTheory.PGroup
 
-/-!
-# Quotient `p`-group constraints on group homomorphisms
+set_option doc.verso true
 
-When `G ⧸ H` is a `p`-group, any two monoid homomorphisms from `G` that agree on `H` have equal
-`p^k`-th powers at every element of `G` for some `k : ℕ`.
+/-!
+# Quotient $`p`-group constraints on group homomorphisms
+
+When $`G / H` is a $`p`-group, any two monoid homomorphisms from $`G` that agree on $`H` have equal
+$`p^k`-th powers at every element of $`G` for some $`k : \mathbb{N}`.
 -/
 
 public section
 
 namespace IsPGroup
 
-/-- When `G ⧸ H` is a `p`-group, any two monoid homomorphisms from `G` with the same restriction
-to `H` have equal `p^k`-th powers at every element `g ∈ G` for some `k : ℕ`. -/
+/-- When $`G / H` is a {lean}`p`-group, any two monoid homomorphisms from {lean}`G` with the same
+restriction to {lean}`H` have equal $`p^k`-th powers at every element $`g \in G` for some
+$`k : \mathbb{N}`. -/
 theorem exists_pow_pow_eq_of_comp_eq {G M : Type*} [Group G] [Monoid M]
     {H : Subgroup G} [H.Normal] {p : ℕ} (hGH : IsPGroup p (G ⧸ H))
     {ψ₁ ψ₂ : G →* M} (hH : ψ₁.comp H.subtype = ψ₂.comp H.subtype) (g : G) :

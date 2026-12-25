@@ -8,13 +8,17 @@ module
 public import Mathlib.GroupTheory.OreLocalization.Basic
 public import Mathlib.Algebra.Group.Units.Hom
 public import Mathlib.Algebra.Group.Submonoid.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative maps of Ore localizations
 
 The universal lift of an injective monoid homomorphism remains injective, and an inclusion of
 denominator submonoids induces a monoid homomorphism between their Ore localizations.
-`mapOfLE_self` identifies the map for equality with the identity. By `mapOfLE_comp_mapOfLE`,
+{forward (full := OreLocalization.mapOfLE_self)}`mapOfLE_self` identifies the map for equality with
+the identity. By {forward (full := OreLocalization.mapOfLE_comp_mapOfLE)}`mapOfLE_comp_mapOfLE`,
 enlarging the denominator submonoid twice gives the map for the composite inclusion.
 -/
 

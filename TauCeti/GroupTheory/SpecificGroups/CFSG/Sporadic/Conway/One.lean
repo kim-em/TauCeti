@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.Presentation.GroupPresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A transcribed presentation of the first Conway group
 
-This file carries the `Co₁` row of the sporadic presentation data. It records presentation
-`GPLTable.Co1.1` from Roderik Lindenbergh's Group Presentations Library as a
-`TauCeti.GroupPresentation`, together with the exact source, generator convention, transcription
-notes, expected counts, and decidable checks on the transcription.
+This file carries the $`\mathrm{Co}_1` row of the sporadic presentation data. It records
+presentation GPLTable.Co1.1 from Roderik Lindenbergh's Group Presentations Library as a
+{name}`TauCeti.GroupPresentation`, together with the exact source, generator convention,
+transcription notes, expected counts, and decidable checks on the transcription.
 
 The presentation uses the Coxeter graph encoded by
 
-```text
+```
 b4h3a3b5c3d3f4c3e4a, b4g4f, e6f6h.
 ```
 
@@ -25,90 +28,95 @@ All eight generators are involutions and every omitted edge has label two. Thus 
 contributes eight square relations, thirteen labeled-edge relations, and fifteen omitted-edge
 relations. The source then appends
 
-```text
+```
 a = (cf)²,  e = (bg)²,  b = (ef)³,  d = (bh)²,  d = (eah)³,
 (adfh)³,  (baefg)³,  (cef)⁷,  (adefcefgh)³⁹.
 ```
 
-An equality `x = y` in the source is the relator `x⁻¹y`. The complete presentation therefore has
-45 relators, whose compiled words have 611 signed letters. The theorems below check both figures
+An equality $`x = y` in the source is the relator $`x^{-1}y`. The complete presentation therefore
+has 45 relators, whose compiled words have 611 signed letters. The theorems below check both figures
 from the transcribed expressions.
 
-The library identifies this record as a presentation of `Co₁` originating in Praeger--Soicher,
-whose construction uses low-rank representations and graphs for sporadic groups. The stored data
-is a full presentation of the abstract group, not a semi-presentation for recognizing generators
-in an already constructed group. This file asserts no order, finiteness, simplicity, or
-identification result.
+The library identifies this record as a presentation of $`\mathrm{Co}_1` originating in
+Praeger--Soicher, whose construction uses low-rank representations and graphs for sporadic groups.
+The stored data is a full presentation of the abstract group, not a semi-presentation for
+recognizing generators in an already constructed group. This file asserts no order, finiteness,
+simplicity, or identification result.
 
 ## Independent source-to-Lean read-through
 
-An independent read-through used the bytes of `gpl.g` whose SHA-256 digest is
-`8b90a7a65317a585b5b74d015083bd2fa3db8a969c117a220d00d7e8773103c8`. The exact source record is
+An independent read-through used the bytes of gpl.g whose SHA-256 digest is
+8b90a7a65317a585b5b74d015083bd2fa3db8a969c117a220d00d7e8773103c8. The exact source record is
 
-```text
+```
 presdef := [ "b4h3a3b5c3d3f4c3e4a,b4g4f,e6f6h", ,
     "a=(cf)^2,e=(bg)^2,b=(ef)^3,d=(bh)^2,d=(eah)^3,\
      (adfh)^3,(baefg)^3,(cef)^7,(adefcefgh)^(39)",,  ],
 ```
 
-`GetGenerators` gives the decoder's first-occurrence order `b,h,a,c,d,f,e,g`; the Lean row instead
-uses the alphabetical order `a,b,c,d,e,f,g,h`. After that explicit renaming, `DeCoxList` and its
-calls to `AddTrivialRelations` and `AddNonEdgeRelations` give the same relation multiset recorded by
-`co1Presentation_relatorLetters`, regrouped by kind. Entries 1--8 are the eight generator squares;
-entries 9--21 are
+the GPL function GetGenerators gives the decoder's first-occurrence order $`b,h,a,c,d,f,e,g`; the
+Lean row instead uses the alphabetical order $`a,b,c,d,e,f,g,h`. After that explicit renaming, the
+GPL function DeCoxList and its calls to AddTrivialRelations and AddNonEdgeRelations give the same
+relation multiset recorded by
+{forward (full := TauCeti.Sporadic.co1Presentation_relatorLetters)}`co1Presentation_relatorLetters`,
+regrouped by kind. Entries 1--8 are the eight generator squares; entries 9--21 are
 
-```text
+```
 (ab)^3,(ae)^4,(ah)^3,(bc)^5,(bg)^4,(bh)^4,(cd)^3,
 (ce)^3,(cf)^4,(df)^3,(ef)^6,(fg)^4,(fh)^6;
 ```
 
 and entries 22--36 are the exponent-two nonedges
 
-```text
+```
 ac,ad,af,ag, bd,be,bf, cg,ch, de,dg,dh, eg,eh, gh.
 ```
 
-`MakeWordList` compiles an equality `x = y` as `x⁻¹y`. Entries 37--45 are therefore, in source
-order, `a⁻¹(cf)²`, `e⁻¹(bg)²`, `b⁻¹(ef)³`, `d⁻¹(bh)²`, `d⁻¹(eah)³`, `(adfh)³`, `(baefg)³`,
-`(cef)⁷`, and `(adefcefgh)³⁹`. There is no change to any word or exponent and no dropped or
-duplicated relation, only the presentation-irrelevant renaming and regrouping just described. This
-closes the row's source-to-Lean read-through.
+the GPL function MakeWordList compiles an equality $`x = y` as $`x^{-1}y`. Entries 37--45 are
+therefore, in source order, $`a^{-1}(cf)^2`, $`e^{-1}(bg)^2`, $`b^{-1}(ef)^3`, $`d^{-1}(bh)^2`,
+$`d^{-1}(eah)^3`, $`(adfh)^3`, $`(baefg)^3`, $`(cef)^7`, and $`(adefcefgh)^{39}`. There is no change
+to any word or exponent and no dropped or duplicated relation, only the presentation-irrelevant
+renaming and regrouping just described. This closes the row's source-to-Lean read-through.
 
-The independent `FiniteSimpleGroups` comparison does not apply: at commit
-`7f09e33a9ceef6b59ce03e34cd4f0558c763e325`, that development has sporadic constructions for
-`Co₂` and `Co₃` but not `Co₁`.
+The independent FiniteSimpleGroups comparison does not apply: at commit
+[7f09e33a9ceef6b59ce03e34cd4f0558c763e325][finitesimplegroupslean-7f09e33], that development has
+sporadic constructions for $`\mathrm{Co}_2` and $`\mathrm{Co}_3` but not $`\mathrm{Co}_1`.
 
 The row is a sealed definition, so it publishes an equation for each of its fields: the transcribed
 relator expressions with their generator indices written out and this file's three private relator
 lists concatenated, and the provenance a manifest row exists to record. Together with
-`TauCeti.GroupPresentation.relators_def` and `TauCeti.GroupPresentation.mem_relatorSet_iff` the
-first of those determines the compiled words and the relations defining the presented group, so a
-consumer reasons about the row without unfolding it.
+{name}`TauCeti.GroupPresentation.relators_def` and
+{name}`TauCeti.GroupPresentation.mem_relatorSet_iff` the first of those determines the compiled
+words and the relations defining the presented group, so a consumer reasons about the row without
+unfolding it.
 
 These field equations and the decidable checks beside them follow the shape that the
-`TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Janko` modules established for a manifest row.
+TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Janko modules established for a manifest row.
 
 ## Main definitions and results
 
-* `TauCeti.Sporadic.co1Presentation`: the GPL finite presentation of the first Conway group `Co₁`.
-* `TauCeti.Sporadic.co1Presentation_transcribed` and the equations for the remaining fields: the
-  characterization of the sealed row.
-* `TauCeti.Sporadic.co1Presentation_relatorLetters`: the forty-five compiled words checked against
-  the decoder output in the independent source-to-Lean read-through.
-* `TauCeti.Sporadic.co1Presentation_map_length_relators`,
-  `TauCeti.Sporadic.co1Presentation_totalLength` and
-  `TauCeti.Sporadic.co1Presentation_relatorsCyclicallyReduced`: the three checks on the compiled
-  words.
+* {forward}`TauCeti.Sporadic.co1Presentation`: the GPL finite presentation of the first Conway group
+  $`\mathrm{Co}_1`.
+* {forward}`TauCeti.Sporadic.co1Presentation_transcribed` and the equations for the remaining
+  fields: the characterization of the sealed row.
+* {forward}`TauCeti.Sporadic.co1Presentation_relatorLetters`: the forty-five compiled words checked
+  against the decoder output in the independent source-to-Lean read-through.
+* {forward}`TauCeti.Sporadic.co1Presentation_map_length_relators`,
+  {forward}`TauCeti.Sporadic.co1Presentation_totalLength` and
+  {forward}`TauCeti.Sporadic.co1Presentation_relatorsCyclicallyReduced`: the three checks on the
+  compiled words.
 
 ## References
 
-* R. Lindenbergh, *Group Presentations Library*, version 1.0, record `GPLTable.Co1.1`,
-  <https://doris.tudelft.nl/~rlindenbergh/GPL/gpl.g>.
-* C. E. Praeger and L. H. Soicher, *Low Rank Representations and Graphs for Sporadic Groups*,
+* R. Lindenbergh, _Group Presentations Library_, version 1.0, record GPLTable.Co1.1,
+  {url}`https://doris.tudelft.nl/~rlindenbergh/GPL/gpl.g`.
+* C. E. Praeger and L. H. Soicher, _Low Rank Representations and Graphs for Sporadic Groups_,
   Cambridge University Press, 1997, Chapter 4, doi:10.1017/CBO9780511526039.005.
-* KitaKen1, `finite-simple-groups-lean`, commit
-  `7f09e33a9ceef6b59ce03e34cd4f0558c763e325`,
-  <https://github.com/KitaKen1/finite-simple-groups-lean/tree/7f09e33a9ceef6b59ce03e34cd4f0558c763e325/FiniteSimpleGroups/Sporadic>.
+* KitaKen1, finite-simple-groups-lean, commit
+  [7f09e33a9ceef6b59ce03e34cd4f0558c763e325][finitesimplegroupslean-7f09e33],
+  {url}`https://github.com/KitaKen1/finite-simple-groups-lean/tree/7f09e33a9ceef6b59ce03e34cd4f0558c763e325/FiniteSimpleGroups/Sporadic`.
+
+[finitesimplegroupslean-7f09e33]: https://github.com/KitaKen1/finite-simple-groups-lean/tree/7f09e33a9ceef6b59ce03e34cd4f0558c763e325
 -/
 
 public section
@@ -135,7 +143,7 @@ private abbrev h : Relator (Fin 8) := .gen 7
 local infixl:70 " ⬝ " => Relator.mul
 
 /-- The eight involution relations and thirteen labeled-edge relations decoded from the three
-Coxeter paths of `GPLTable.Co1.1`. -/
+Coxeter paths of GPLTable.Co1.1. -/
 private def co1NodeAndEdgeRelators : List (Relator (Fin 8)) :=
   [ .pow a 2,
     .pow b 2,
@@ -160,7 +168,7 @@ private def co1NodeAndEdgeRelators : List (Relator (Fin 8)) :=
     .pow (f ⬝ h) 6 ]
 
 /-- The fifteen omitted-edge relations decoded from the three Coxeter paths of
-`GPLTable.Co1.1`. Each omitted edge has label two. -/
+GPLTable.Co1.1. Each omitted edge has label two. -/
 private def co1NonedgeRelators : List (Relator (Fin 8)) :=
   [ .pow (a ⬝ c) 2,
     .pow (a ⬝ d) 2,
@@ -178,8 +186,8 @@ private def co1NonedgeRelators : List (Relator (Fin 8)) :=
     .pow (e ⬝ h) 2,
     .pow (g ⬝ h) 2 ]
 
-/-- The nine words following the Coxeter paths in `GPLTable.Co1.1`. An equality `x = y` is stored
-as the relator `x⁻¹y`, following the GPL decoder. -/
+/-- The nine words following the Coxeter paths in GPLTable.Co1.1. An equality $`x = y` is stored
+as the relator $`x^{-1}y`, following the GPL decoder. -/
 private def co1AdditionalRelators : List (Relator (Fin 8)) :=
   [ .inv a ⬝ .pow (c ⬝ f) 2,
     .inv e ⬝ .pow (b ⬝ g) 2,
@@ -191,14 +199,16 @@ private def co1AdditionalRelators : List (Relator (Fin 8)) :=
     .pow (c ⬝ e ⬝ f) 7,
     .pow (a ⬝ d ⬝ e ⬝ f ⬝ c ⬝ e ⬝ f ⬝ g ⬝ h) 39 ]
 
-/-- The Group Presentations Library finite presentation `GPLTable.Co1.1` of the first Conway
-group `Co₁` on generators `a`, `b`, `c`, `d`, `e`, `f`, `g`, and `h`.
+/-- The Group Presentations Library finite presentation GPLTable.Co1.1 of the first Conway group
+$`\mathrm{Co}_1` on generators {name}`a`, {name}`b`, {name}`c`, {name}`d`, {name}`e`, {name}`f`,
+{name}`g`, and {name}`h`.
 
 The source describes this as a full presentation of the abstract group and identifies its origin
 as Praeger--Soicher. No structural property of the presented group is asserted here: this
 definition records only the cited generators and relations.
 
-Generator order (starting at index zero): `a`, `b`, `c`, `d`, `e`, `f`, `g`, `h`.
+Generator order (starting at index zero): {name}`a`, {name}`b`, {name}`c`, {name}`d`, {name}`e`,
+{name}`f`, {name}`g`, {name}`h`.
 
 Source: R. Lindenbergh, Group Presentations Library, version 1.0; presentation attributed there to
 C. E. Praeger and L. H. Soicher, Low Rank Representations and Graphs for Sporadic Groups,
@@ -207,15 +217,15 @@ Cambridge University Press, 1997.
 Source locator: GPLTable.Co1.1 in https://doris.tudelft.nl/~rlindenbergh/GPL/gpl.g;
 Praeger--Soicher, Chapter 4, doi:10.1017/CBO9780511526039.005
 
-Generator convention: The source generators are indexed alphabetically in Lean: indices 0 through
-7 are a,b,c,d,e,f,g,h. This is a relabeling of the GPL decoder's first-occurrence map
-b,h,a,c,d,f,e,g and preserves every named relation. A Coxeter path declares each node to be an
-involution, a labeled edge x-m-y declares `(x*y)^m` = 1, and an omitted edge declares `(x*y)^2` =
-1. An equality x = y compiles to `x^-1*y`, and products are read left to right.
+Generator convention: The source generators are indexed alphabetically in Lean: indices 0 through 7
+are a,b,c,d,e,f,g,h. This is a relabeling of the GPL decoder's first-occurrence map b,h,a,c,d,f,e,g
+and preserves every named relation. A Coxeter path declares each node to be an involution, a labeled
+edge x-m-y declares $`(x\cdot y)^m` = 1, and an omitted edge declares $`(x\cdot y)^2` =
+1. An equality x = y compiles to $`x^{-1}\cdot y`, and products are read left to right.
 
 Transcription notes: Expand the paths b4h3a3b5c3d3f4c3e4a, b4g4f, and e6f6h to eight square
 relations, thirteen labeled-edge relations, and fifteen omitted-edge relations. Append the nine
-words in presdef[3], interpreting each equality as left-hand inverse times right-hand side, and
+words in presdef\[3\], interpreting each equality as left-hand inverse times right-hand side, and
 reindex the named generators alphabetically. The expected relator count and total length are
 derived from this exact expansion. The module documentation records the completed itemized
 source-to-Lean read-through. FiniteSimpleGroups does not cover Co1, so its separate
@@ -225,28 +235,27 @@ def co1Presentation : GroupPresentation where
   expectedRelatorCount := 45
   transcribed := co1NodeAndEdgeRelators ++ co1NonedgeRelators ++ co1AdditionalRelators
 
-/-- The number of generators in the presentation of `Co₁`. The row's body is sealed, so this is
-what lets a
-consumer see that it is an eight-generator presentation. -/
+/-- The number of generators in the presentation of $`\mathrm{Co}_1`. The row's body is sealed, so
+this is what lets a consumer see that it is an eight-generator presentation. -/
 @[simp]
 theorem co1Presentation_generatorCount : co1Presentation.generatorCount = 8 := by
   simp [co1Presentation]
 
-/-- The relator count `Co₁`'s source states; see
-`TauCeti.Sporadic.co1Presentation_generatorCount`. -/
+/-- The relator count $`\mathrm{Co}_1`'s source states; see
+{name}`TauCeti.Sporadic.co1Presentation_generatorCount`. -/
 @[simp]
 theorem co1Presentation_expectedRelatorCount : co1Presentation.expectedRelatorCount = 45 := by
   simp [co1Presentation]
 
-/-- The relator expressions transcribed for `Co₁`, with their generator indices written out and the
-three private relator lists of this file concatenated.
+/-- The relator expressions transcribed for $`\mathrm{Co}_1`, with their generator indices written
+out and the three private relator lists of this file concatenated.
 
 The row's body is sealed, so this is the equation that characterizes it: with
-`TauCeti.GroupPresentation.relators_def` it determines the compiled words, and with
-`TauCeti.GroupPresentation.mem_relatorSet_iff` it determines the relations defining
-`TauCeti.GroupPresentation.Group`, so a consumer never has to unfold the row. Indices `0` through
-`7` are the involutions `a` through `h`, and the bounds come from
-`TauCeti.Sporadic.co1Presentation_generatorCount`. -/
+{name}`TauCeti.GroupPresentation.relators_def` it determines the compiled words, and with
+{name}`TauCeti.GroupPresentation.mem_relatorSet_iff` it determines the relations defining
+{name}`TauCeti.GroupPresentation.Group`, so a consumer never has to unfold the row. Indices $`0`
+through $`7` are the involutions {name}`a` through {name}`h`, and the bounds come from
+{name}`TauCeti.Sporadic.co1Presentation_generatorCount`. -/
 @[simp]
 theorem co1Presentation_transcribed :
     co1Presentation.transcribed =
@@ -305,9 +314,9 @@ theorem co1Presentation_transcribed :
           .gen ⟨7, by simp⟩) 39 ] := by
   simp [co1Presentation, co1NodeAndEdgeRelators, co1NonedgeRelators, co1AdditionalRelators]
 
-/-- The compiled relator words of `Co₁`, generated from the nodes, edges, nonedges, and nine
-additional words of `GPLTable.Co1.1`. A letter `(i, true)` is generator `i`, while `(i, false)` is
-its inverse. -/
+/-- The compiled relator words of $`\mathrm{Co}_1`, generated from the nodes, edges, nonedges, and
+nine additional words of GPLTable.Co1.1. A letter {forward_lean}`(i, true)` is generator $`i`, while
+{forward_lean}`(i, false)` is its inverse. -/
 theorem co1Presentation_relatorLetters :
     co1Presentation.relatorLetters =
       let powWord (w : List (Nat × Bool)) (n : ℕ) := (List.replicate n w).flatten
@@ -337,17 +346,18 @@ theorem co1Presentation_relatorLetters :
     List.map_flatten, List.map_replicate, List.reverse_cons, List.reverse_nil, Bool.not_true,
     List.cons_append, List.nil_append, List.range_succ, List.range_zero]
 
-/-- The relator count recorded for `Co₁` agrees with the transcribed data. -/
+/-- The relator count recorded for $`\mathrm{Co}_1` agrees with the transcribed data. -/
 theorem co1Presentation_matchesMetadata : co1Presentation.matchesMetadata := by
   decide
 
-/-- The lengths of the forty-five compiled relator words for `Co₁`, in the order in which the three
-Coxeter paths and the nine trailing words are decoded.
+/-- The lengths of the forty-five compiled relator words for $`\mathrm{Co}_1`, in the order in which
+the three Coxeter paths and the nine trailing words are decoded.
 
 Reading the counts off one relator at a time is what lets a reviewer locate a discrepancy, rather
-than only observe one in the total of `TauCeti.Sporadic.co1Presentation_totalLength`, which sums
-exactly this list. The lengths are computed through `TauCeti.Relator.length_toWord`, which
-multiplies rather than repeats, so the thirty-ninth power at the end never has to be expanded. -/
+than only observe one in the total of {forward}`TauCeti.Sporadic.co1Presentation_totalLength`, which
+sums exactly this list. The lengths are computed through {name}`TauCeti.Relator.length_toWord`,
+which multiplies rather than repeats, so the thirty-ninth power at the end never has to be expanded.
+-/
 theorem co1Presentation_map_length_relators :
     co1Presentation.relators.map List.length =
       [2, 2, 2, 2, 2, 2, 2, 2,
@@ -359,8 +369,9 @@ theorem co1Presentation_map_length_relators :
     Relator.length_toWord, Relator.length_gen, Relator.length_inv, Relator.length_mul,
     Relator.length_pow, List.cons_append, List.nil_append]
 
-/-- The compiled relators of the `Co₁` presentation contain `611` signed letters in total: the sum
-of the per-relator lengths of `TauCeti.Sporadic.co1Presentation_map_length_relators`. -/
+/-- The compiled relators of the $`\mathrm{Co}_1` presentation contain $`611` signed letters in
+total: the sum of the per-relator lengths of
+{name}`TauCeti.Sporadic.co1Presentation_map_length_relators`. -/
 theorem co1Presentation_totalLength : co1Presentation.totalLength = 611 := by
   rw [GroupPresentation.totalLength_def, co1Presentation_map_length_relators]
   decide
@@ -375,14 +386,15 @@ private theorem isCyclicallyReduced_toWord_of_mem_co1NonedgeRelators :
     ∀ r ∈ co1NonedgeRelators, FreeGroup.IsCyclicallyReduced (Relator.toWord r) := by
   simp [co1NonedgeRelators, FreeGroup.IsCyclicallyReduced, FreeGroup.IsReduced]
 
-/-- The relators taken from `presdef[3]` compile to cyclically reduced words.
+/-- The relators taken from the third entry of the source record's presentation definition compile
+to cyclically reduced words.
 
-Each alternative is dispatched by the shape of its relator, not by goal position: a relator that
-is a power is checked on its base through `TauCeti.Relator.isCyclicallyReduced_toWord_pow`, and
-every other relator is checked by direct computation, so inserting, removing, or reordering
-relators cannot redirect a branch. The power route is also what makes the last relator tractable
-at all: it is a thirty-ninth power whose expansion has three hundred and fifty-one of the
-presentation's letters, and expanding it exhausts the elaborator. -/
+Each alternative is dispatched by the shape of its relator, not by goal position: a relator that is
+a power is checked on its base through {name}`TauCeti.Relator.isCyclicallyReduced_toWord_pow`, and
+every other relator is checked by direct computation, so inserting, removing, or reordering relators
+cannot redirect a branch. The power route is also what makes the last relator tractable at all: it
+is a thirty-ninth power whose expansion has three hundred and fifty-one of the presentation's
+letters, and expanding it exhausts the elaborator. -/
 private theorem isCyclicallyReduced_toWord_of_mem_co1AdditionalRelators :
     ∀ r ∈ co1AdditionalRelators, FreeGroup.IsCyclicallyReduced (Relator.toWord r) := by
   intro r hr
@@ -393,7 +405,7 @@ private theorem isCyclicallyReduced_toWord_of_mem_co1AdditionalRelators :
       (by simp [FreeGroup.IsCyclicallyReduced, FreeGroup.IsReduced]) _
   | simp [FreeGroup.IsCyclicallyReduced, FreeGroup.IsReduced, FreeGroup.invRev]
 
-/-- Every transcribed `Co₁` relator expression compiles to a cyclically reduced word. -/
+/-- Every transcribed $`\mathrm{Co}_1` relator expression compiles to a cyclically reduced word. -/
 private theorem isCyclicallyReduced_toWord_of_mem_co1Transcribed :
     ∀ r ∈ co1Presentation.transcribed, FreeGroup.IsCyclicallyReduced (Relator.toWord r) := by
   intro r hr
@@ -403,10 +415,10 @@ private theorem isCyclicallyReduced_toWord_of_mem_co1Transcribed :
     · exact isCyclicallyReduced_toWord_of_mem_co1NonedgeRelators r h
   · exact isCyclicallyReduced_toWord_of_mem_co1AdditionalRelators r h
 
-/-- Every compiled `Co₁` relator is cyclically reduced, hence by
-`FreeGroup.IsCyclicallyReduced.isReduced` freely reduced, so the letter count recorded by
-`TauCeti.Sporadic.co1Presentation_totalLength` is comparable with a published presentation length,
-which is normally measured on freely reduced relators. -/
+/-- Every compiled $`\mathrm{Co}_1` relator is cyclically reduced, hence by
+{name}`FreeGroup.IsCyclicallyReduced.isReduced` freely reduced, so the letter count recorded by
+{name}`TauCeti.Sporadic.co1Presentation_totalLength` is comparable with a published presentation
+length, which is normally measured on freely reduced relators. -/
 theorem co1Presentation_relatorsCyclicallyReduced :
     co1Presentation.relatorsCyclicallyReduced := by
   rw [GroupPresentation.relatorsCyclicallyReduced_iff, GroupPresentation.relators_def]

@@ -7,34 +7,38 @@ module
 
 public import Mathlib.GroupTheory.PGroup
 public import TauCeti.GroupTheory.Nilpotent.StableChiefSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Elementary abelian factors of chief series of `p`-groups with operators
+# Elementary abelian factors of chief series of $`p`-groups with operators
 
-Let a monoid `Γ` act by endomorphisms on a nilpotent group `G`, for instance a finite `p`-group.
-By `TauCeti.GroupTheory.Nilpotent.StableChiefSeries`, the `Γ`-chief series of `G` are its maximal
-central `Γ`-series, and their factors are abelian with no `Γ`-stable subgroups other than the
-trivial ones. This file shows that when `G` is moreover a `p`-group these factors have exponent
-dividing `p`. Hence every factor of a maximal central `Γ`-series of a finite `p`-group is a nonzero
-`𝔽_p`-vector space on which `Γ` acts with no stable subspace other than `0` and the whole space,
-that is, a simple `𝔽_p[Γ]`-module; by the Jordan–Hölder theorem
-`TauCeti.StableChiefSeries.exists_equiv_factorIso` the multiset of these modules does not depend
-on the series. The results here are stated for the factor groups and their `Γ`-actions; the
-`𝔽_p`-module structure is not constructed.
+Let a monoid $`\Gamma` act by endomorphisms on a nilpotent group $`G`, for instance a finite
+$`p`-group. By {module}`TauCeti.GroupTheory.Nilpotent.StableChiefSeries`, the $`\Gamma`-chief series
+of $`G` are its maximal central $`\Gamma`-series, and their factors are abelian with no
+$`\Gamma`-stable subgroups other than the trivial ones. This file shows that when $`G` is moreover a
+$`p`-group these factors have exponent dividing $`p`. Hence every factor of a maximal central
+$`\Gamma`-series of a finite $`p`-group is a nonzero $`\mathbb{F}_p`-vector space on which $`\Gamma`
+acts with no stable subspace other than $`0` and the whole space, that is, a simple
+$`\mathbb{F}_p[\Gamma]`-module; by the Jordan–Hölder theorem
+{name}`TauCeti.StableChiefSeries.exists_equiv_factorIso` the multiset of these modules does not
+depend on the series. The results here are stated for the factor groups and their $`\Gamma`-actions;
+the $`\mathbb{F}_p`-module structure is not constructed.
 
-For a covering `x ⋖ y`, centrality makes the elements of `y` whose `p`-th power lies in `x` a
-`Γ`-stable normal subgroup (`TauCeti.StableNormalSubgroup.torsionBy`) strictly above `x`, hence
-equal to `y`.
+For a covering $`x \lessdot y`, centrality makes the elements of $`y` whose $`p`-th power lies in
+$`x` a $`\Gamma`-stable normal subgroup ({name}`TauCeti.StableNormalSubgroup.torsionBy`) strictly
+above $`x`, hence equal to $`y`.
 
 ## Main results
 
-* `TauCeti.StableNormalSubgroup.pow_mem_of_covBy`: for a nilpotent `p`-group, the factor of a
-  covering has exponent dividing `p`.
-* `TauCeti.StableNormalSubgroup.pow_eq_one_of_covBy`: the same, stated in the factor group.
+* {forward}`TauCeti.StableNormalSubgroup.pow_mem_of_covBy`: for a nilpotent $`p`-group, the factor
+  of a covering has exponent dividing $`p`.
+* {forward}`TauCeti.StableNormalSubgroup.pow_eq_one_of_covBy`: the same, stated in the factor group.
 
 ## References
 
-* N. Fakhruddin, C. Khare, S. Patrikis, *Lifting and automorphy of reducible mod `p` Galois
+* N. Fakhruddin, C. Khare, S. Patrikis, *Lifting and automorphy of reducible mod $`p` Galois
   representations over global fields*, Invent. Math. 228 (2022), Appendix A, before Lemma A.3.
 -/
 
@@ -47,8 +51,9 @@ namespace TauCeti.StableNormalSubgroup
 variable {Γ G : Type*} [Monoid Γ] [Group G] [MulDistribMulAction Γ G]
   {x y : StableNormalSubgroup Γ G}
 
-/-- **The factors of a `Γ`-chief series of a nilpotent `p`-group have exponent dividing `p`.** If
-`x ⋖ y` among the `Γ`-stable normal subgroups, then `a ^ p ∈ x` for every `a ∈ y`. -/
+/-- *The factors of a {lean}`Γ`-chief series of a nilpotent {lean}`p`-group have exponent dividing
+{lean}`p`.* If {lean}`x ⋖ y` among the {lean}`Γ`-stable normal subgroups, then $`a^p \in x` for
+every $`a \in y`. -/
 theorem pow_mem_of_covBy {p : ℕ} (hG : IsPGroup p G) [Group.IsNilpotent G] (h : x ⋖ y) {a : G}
     (ha : a ∈ (y : Subgroup G)) : a ^ p ∈ (x : Subgroup G) := by
   let K := x.torsionBy y (commutator_le_of_covBy h) p
@@ -71,8 +76,8 @@ theorem pow_mem_of_covBy {p : ℕ} (hG : IsPGroup p G) [Group.IsNilpotent G] (h 
   · exact absurd hKx.symm hxK'
   · exact (mem_torsionBy.mp ((congrArg Subtype.val hKy).ge ha)).2
 
-/-- The factor of a covering of `Γ`-stable normal subgroups of a nilpotent `p`-group has exponent
-dividing `p`. -/
+/-- The factor of a covering of {lean}`Γ`-stable normal subgroups of a nilpotent {lean}`p`-group has
+exponent dividing {lean}`p`. -/
 theorem pow_eq_one_of_covBy {p : ℕ} (hG : IsPGroup p G) [Group.IsNilpotent G] (h : x ⋖ y)
     (q : x.Factor y) : q ^ p = 1 :=
   QuotientGroup.induction_on q fun a ↦ by

@@ -9,24 +9,26 @@ public import TauCeti.GroupTheory.ArtinCoefficient
 public import TauCeti.GroupTheory.Perm.FinThree.Subgroup
 import Mathlib.Data.Finite.Perm
 
+set_option doc.verso true
+
 /-!
 # Artin coefficients of the symmetric group on three points
 
-The coefficient of the trivial subgroup is `-3`, those of the three point stabilizers
-and the alternating subgroup are `1`, and that of the whole group is `0`.
+The coefficient of the trivial subgroup is $`-3`, those of the three point stabilizers
+and the alternating subgroup are $`1`, and that of the whole group is $`0`.
 These are integral coefficients: they can be used in induction identities in every
 characteristic, including characteristics two and three.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §9.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §9.2.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The Artin coefficient of the whole symmetric group `S₃` is zero. -/
+/-- The Artin coefficient of the whole symmetric group $`S_3` is zero. -/
 @[simp]
 theorem artinCoeff_top_perm_fin_three :
     (⊤ : Subgroup (Equiv.Perm (Fin 3))).artinCoeff = 0 := by
@@ -34,7 +36,7 @@ theorem artinCoeff_top_perm_fin_three :
   simpa only [Subgroup.topEquiv.isCyclic, Equiv.Perm.isCyclic_iff_card_le_two,
     Nat.card_fin] using (by decide : ¬ 3 ≤ 2)
 
-/-- Each point stabilizer of `S₃` has Artin coefficient one. -/
+/-- Each point stabilizer of $`S_3` has Artin coefficient one. -/
 @[simp]
 theorem artinCoeff_stabilizer_perm_fin_three (a : Fin 3) :
     (MulAction.stabilizer (Equiv.Perm (Fin 3)) a).artinCoeff = 1 := by
@@ -55,7 +57,7 @@ theorem artinCoeff_stabilizer_perm_fin_three (a : Fin 3) :
     hmem, hbot, halt, ite_false, zero_add, add_zero, ite_self] at h
   fin_cases a <;> simpa using h
 
-/-- The alternating subgroup of `S₃` has Artin coefficient one. -/
+/-- The alternating subgroup of $`S_3` has Artin coefficient one. -/
 @[simp]
 theorem artinCoeff_alternatingGroup_fin_three : (alternatingGroup (Fin 3)).artinCoeff = 1 := by
   have hbot : finRotate 3 ∉ (⊥ : Subgroup (Equiv.Perm (Fin 3))) := by
@@ -73,7 +75,7 @@ theorem artinCoeff_alternatingGroup_fin_three : (alternatingGroup (Fin 3)).artin
   simpa only [finsum_eq_if, Subgroup.finsum_fin_three, artinCoeff_top_perm_fin_three,
     hbot, hstab, halt, ite_true, ite_false, zero_add, add_zero, ite_self] using h
 
-/-- The trivial subgroup of `S₃` has Artin coefficient minus three. -/
+/-- The trivial subgroup of $`S_3` has Artin coefficient minus three. -/
 @[simp]
 theorem artinCoeff_bot_perm_fin_three :
     (⊥ : Subgroup (Equiv.Perm (Fin 3))).artinCoeff = -3 := by
@@ -84,7 +86,7 @@ theorem artinCoeff_bot_perm_fin_three :
     artinCoeff_top_perm_fin_three] at h
   omega
 
-/-- Artin's fixed-point identity for `S₃`, with all subgroup coefficients evaluated. -/
+/-- Artin's fixed-point identity for $`S_3`, with all subgroup coefficients evaluated. -/
 theorem sum_artinCoeff_mul_card_fixedBy_perm_fin_three_eq_six (g : Equiv.Perm (Fin 3)) :
     -3 * (Nat.card (MulAction.fixedBy
         (Equiv.Perm (Fin 3) ⧸ (⊥ : Subgroup (Equiv.Perm (Fin 3)))) g) : ℤ) +

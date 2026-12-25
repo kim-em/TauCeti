@@ -12,77 +12,83 @@ public import TauCeti.GroupTheory.PGroup.Extraspecial
 import Mathlib.Algebra.Module.ZMod
 import TauCeti.GroupTheory.NormalSubgroup.Uniserial
 import TauCeti.RepresentationTheory.Subrepresentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normal subgroups of a group with a normal extraspecial subgroup
 
-Let `Q` be a normal subgroup of a group `G`, let `p` be a prime, and let `φ : Q → V` be a
-homomorphism to the additive group of a vector space `V` over the field with `p` elements. The
-group `G` acts on `Q` by conjugation, and we suppose that `φ` is equivariant for a representation
-`ρ` of `G` on `V`: `φ (g * q * g⁻¹) = ρ g (φ q)`. When `φ` is surjective, `V` is the section
-`Q / ker φ` of `G`, with the action of `G` induced by conjugation.
+Let $`Q` be a normal subgroup of a group $`G`, let $`p` be a prime, and let $`\varphi : Q \to V` be
+a homomorphism to the additive group of a vector space $`V` over the field with $`p` elements. The
+group $`G` acts on $`Q` by conjugation, and we suppose that $`\varphi` is equivariant for a
+representation $`\rho` of $`G` on $`V`: $`\varphi(g \cdot q \cdot g^{-1}) = \rho(g, \varphi(q))`.
+When $`\varphi` is surjective, $`V` is the section $`Q / \ker \varphi` of $`G`, with the action of
+$`G` induced by conjugation.
 
-If `ρ` is irreducible, the section is a chief factor of `G`: a normal subgroup `N` of `G` meets
-`Q` inside `ker φ`, or covers `Q` modulo `ker φ`
-(`Subgroup.Normal.inf_le_map_ker_or_le_sup_map_ker`). The reason is that the image of `N ⊓ Q`
-under `φ` is an additive subgroup of `V` stable under `G`, hence a subrepresentation, since the
-scalars are the integers modulo `p`
-(`Subgroup.le_ker_or_sup_ker_eq_top_of_forall_mem_map`).
+If $`\rho` is irreducible, the section is a chief factor of $`G`: a normal subgroup $`N` of $`G`
+meets $`Q` inside $`\ker \varphi`, or covers $`Q` modulo $`\ker \varphi`
+({forward}`Subgroup.Normal.inf_le_map_ker_or_le_sup_map_ker`). The reason is that the image of
+$`N \sqcap Q` under $`\varphi` is an additive subgroup of $`V` stable under $`G`, hence a
+subrepresentation, since the scalars are the integers modulo $`p`
+({forward}`Subgroup.le_ker_or_sup_ker_eq_top_of_forall_mem_map`).
 
-The main result is the case of an extraspecial group `Q`, with `φ` onto and `ker φ` the centre
-`Z(Q)`, so that `V` is `Q / Z(Q)`. If `G ⧸ Q` is simple and `ρ` is irreducible, then the normal
-subgroups of `G` are `1`, `Z(Q)`, `Q` and `G`
-(`Subgroup.Normal.eq_bot_or_eq_map_center_or_eq_or_eq_top`). Faithfulness of the action of
-`G ⧸ Q` on `V` is not a hypothesis. It holds as soon as `Q` is not abelian and `ker φ` is central
-(`Representation.ker_eq_of_isIrreducible_of_ker_le_center`): an irreducible representation on
-which `G` acts trivially is a line, and a group that is cyclic modulo a central subgroup is
-abelian. A second form of the theorem starts from a surjection `π : G → H` onto a simple group
-with extraspecial kernel and from an irreducible representation of `H`
-(`Subgroup.Normal.eq_bot_or_eq_map_center_ker_or_eq_ker_or_eq_top`).
+The main result is the case of an extraspecial group $`Q`, with $`\varphi` onto and $`\ker \varphi`
+the centre $`Z(Q)`, so that $`V` is $`Q / Z(Q)`. If $`G / Q` is simple and $`\rho` is irreducible,
+then the normal subgroups of $`G` are $`1`, $`Z(Q)`, $`Q` and $`G`
+({forward}`Subgroup.Normal.eq_bot_or_eq_map_center_or_eq_or_eq_top`). Faithfulness of the action of
+$`G / Q` on $`V` is not a hypothesis. It holds as soon as $`Q` is not abelian and $`\ker \varphi` is
+central ({forward}`Representation.ker_eq_of_isIrreducible_of_ker_le_center`): an irreducible
+representation on which $`G` acts trivially is a line, and a group that is cyclic modulo a central
+subgroup is abelian. A second form of the theorem starts from a surjection $`\pi : G \to H` onto a
+simple group with extraspecial kernel and from an irreducible representation of $`H`
+({forward}`Subgroup.Normal.eq_bot_or_eq_map_center_ker_or_eq_ker_or_eq_top`).
 
-The smallest example is `G = SL(2, 3)`, with `Q` the quaternion group, `H` cyclic of order three
-and `V` the plane over the field with two elements, on which a generator of `H` permutes the three
-lines cyclically: the normal subgroups of `SL(2, 3)` are `1`, `{1, -1}`, `Q` and `SL(2, 3)`. The
-example that motivates the theorem is the centralizer `2^{1+24}.Co₁` of a `2B` involution of the
-Monster, where `H` is the first Conway group, which is simple, and `V` is the Leech lattice modulo
-two, on which it acts irreducibly.
+The smallest example is $`G = \operatorname{SL}(2, 3)`, with $`Q` the quaternion group, $`H` cyclic
+of order three and $`V` the plane over the field with two elements, on which a generator of $`H`
+permutes the three lines cyclically: the normal subgroups of $`\operatorname{SL}(2, 3)` are $`1`,
+$`\{1, -1\}`, $`Q` and $`\operatorname{SL}(2, 3)`. The example that motivates the theorem is the
+centralizer $`2^{1+24}.\operatorname{Co}_1` of a $`2B` involution of the Monster, where $`H` is the
+first Conway group, which is simple, and $`V` is the Leech lattice modulo two, on which it acts
+irreducibly.
 
 Irreducibility, simplicity of the quotient and the extraspecial hypothesis are all needed.
 
-* Irreducibility: in the dihedral group of order 16, generated by a rotation `r` of order eight
-  and a reflection `s`, let `Q` be the dihedral subgroup of order eight generated by `r ^ 2` and
-  `s`. It is extraspecial of index two, and `r` acts on `Q / Z(Q)` by exchanging the classes of
-  `s` and `r ^ 2 * s`. The class of `r ^ 2` is fixed, and the cyclic subgroup of order four that
-  `r ^ 2` generates is a normal subgroup strictly between `Z(Q)` and `Q`.
-* Simplicity of `G ⧸ Q`: in the direct product of `SL(2, 3)` with a group `C` of order two, with
-  `Q` the quaternion group, the quotient `G ⧸ Q` is cyclic of order six, and `C` is normal.
-* The extraspecial hypothesis: in the same group, let `Q` be the product of the quaternion group
-  and `C`. Then `G ⧸ Q` is simple, and `Q` modulo its centre is the same irreducible plane, but
-  the centre of `Q` has order four, and `C` is a normal subgroup properly contained in it.
+* Irreducibility: in the dihedral group of order 16, generated by a rotation $`r` of order eight
+  and a reflection $`s`, let $`Q` be the dihedral subgroup of order eight generated by $`r^2` and
+  $`s`. It is extraspecial of index two, and $`r` acts on $`Q / Z(Q)` by exchanging the classes of
+  $`s` and $`r^2 \cdot s`. The class of $`r^2` is fixed, and the cyclic subgroup of order four that
+  $`r^2` generates is a normal subgroup strictly between $`Z(Q)` and $`Q`.
+* Simplicity of $`G / Q`: in the direct product of $`\operatorname{SL}(2, 3)` with a group $`C` of
+  order two, with $`Q` the quaternion group, the quotient $`G / Q` is cyclic of order six, and $`C`
+  is normal.
+* The extraspecial hypothesis: in the same group, let $`Q` be the product of the quaternion group
+  and $`C`. Then $`G / Q` is simple, and $`Q` modulo its centre is the same irreducible plane, but
+  the centre of $`Q` has order four, and $`C` is a normal subgroup properly contained in it.
 
 ## Main results
 
-* `Subgroup.le_ker_or_sup_ker_eq_top_of_forall_mem_map`: a subgroup of `Q` whose image in an
-  irreducible representation over the prime field is stable lies in `ker φ` or covers `Q`
-  modulo `ker φ`.
-* `Subgroup.Normal.inf_le_map_ker_or_le_sup_map_ker`: a section of `G` that is an irreducible
-  representation over the prime field is a chief factor.
-* `Representation.mem_ker_iff_forall_commutatorElement_mem_map_ker`: the kernel of the action of
-  `G` on a section `Q / K` is the centralizer of `Q` modulo `K`.
-* `Representation.ker_eq_of_isIrreducible_of_ker_le_center`: if `Q` is not abelian, `K` is
-  central in `Q`, `G ⧸ Q` is simple and the action on `Q / K` is irreducible, then this action
-  has kernel `Q`.
-* `Subgroup.Normal.eq_bot_or_eq_map_center_or_eq_or_eq_top`: the normal subgroups of a group `G`
-  with a normal extraspecial subgroup `Q` such that `G ⧸ Q` is simple and acts irreducibly on
-  `Q / Z(Q)`.
-* `Subgroup.Normal.eq_bot_or_eq_map_center_ker_or_eq_ker_or_eq_top`: the same for the kernel of
-  a surjection onto a simple group with an irreducible representation.
+* {forward}`Subgroup.le_ker_or_sup_ker_eq_top_of_forall_mem_map`: a subgroup of $`Q` whose image in
+  an irreducible representation over the prime field is stable lies in $`\ker \varphi` or covers
+  $`Q` modulo $`\ker \varphi`.
+* {forward}`Subgroup.Normal.inf_le_map_ker_or_le_sup_map_ker`: a section of $`G` that is an
+  irreducible representation over the prime field is a chief factor.
+* {forward}`Representation.mem_ker_iff_forall_commutatorElement_mem_map_ker`: the kernel of the
+  action of $`G` on a section $`Q / K` is the centralizer of $`Q` modulo $`K`.
+* {forward}`Representation.ker_eq_of_isIrreducible_of_ker_le_center`: if $`Q` is not abelian, $`K`
+  is central in $`Q`, $`G / Q` is simple and the action on $`Q / K` is irreducible, then this action
+  has kernel $`Q`.
+* {forward}`Subgroup.Normal.eq_bot_or_eq_map_center_or_eq_or_eq_top`: the normal subgroups of a
+  group $`G` with a normal extraspecial subgroup $`Q` such that $`G / Q` is simple and acts
+  irreducibly on $`Q / Z(Q)`.
+* {forward}`Subgroup.Normal.eq_bot_or_eq_map_center_ker_or_eq_ker_or_eq_top`: the same for the
+  kernel of a surjection onto a simple group with an irreducible representation.
 
 ## References
 
-* G. Höhn and M. Seysen, *The order of the Monster finite simple group*, arXiv:2508.01037,
+* G. Höhn and M. Seysen, _The order of the Monster finite simple group_, arXiv:2508.01037,
   Lemma 5.5.
-* S. Carnahan, *Why do the symmetries of the monster vertex algebra form a finite simple group?*,
+* S. Carnahan, _Why do the symmetries of the monster vertex algebra form a finite simple group?_,
   arXiv:2206.15391, Lemma 4.5.
 -/
 
@@ -98,11 +104,12 @@ variable {p : ℕ} [Fact p.Prime] {G Q V : Type*} [Monoid G] [Group Q] [AddCommG
   [Module (ZMod p) V] {ρ : Representation (ZMod p) G V} [ρ.IsIrreducible]
   {φ : Q →* Multiplicative V} {K : Subgroup Q}
 
-/-- **Subgroups with invariant image in an irreducible representation.** Let `φ` be a homomorphism
-from a group `Q` to the additive group of a vector space `V` over the field with `p` elements,
-and `ρ` an irreducible representation of a monoid `G` on `V`. A subgroup `K` of `Q` whose image
-in `V` is stable under `G` lies in the kernel of `φ`, or generates `Q` together with the kernel
-of `φ`: its image is an additive subgroup, hence a subspace over the field with `p` elements. -/
+/-- *Subgroups with invariant image in an irreducible representation.* Let {lean}`φ` be a
+homomorphism from a group {lean}`Q` to the additive group of a vector space {lean}`V` over the field
+with {lean}`p` elements, and {lean}`ρ` an irreducible representation of a monoid {lean}`G` on
+{lean}`V`. A subgroup {lean}`K` of {lean}`Q` whose image in {lean}`V` is stable under {lean}`G` lies
+in the kernel of {lean}`φ`, or generates {lean}`Q` together with the kernel of {lean}`φ`: its image
+is an additive subgroup, hence a subspace over the field with {lean}`p` elements. -/
 theorem Subgroup.le_ker_or_sup_ker_eq_top_of_forall_mem_map
     (hK : ∀ g, ∀ k ∈ K, .ofAdd (ρ g (φ k).toAdd) ∈ K.map φ) :
     K ≤ φ.ker ∨ K ⊔ φ.ker = ⊤ := by
@@ -135,10 +142,11 @@ section Kernel
 variable {k G V : Type*} [CommSemiring k] [Group G] [AddCommGroup V] [Module k V]
   {Q : Subgroup G} [Q.Normal] {φ : Q →* Multiplicative V}
 
-/-- **The kernel of the action on a section.** Let `φ` be a homomorphism from a normal subgroup
-`Q` of `G` onto the additive group of a module `V`, equivariant for the conjugation action of `G`
-on `Q` and a representation `ρ` of `G` on `V`. An element of `G` acts trivially on `V` exactly
-when its commutators with the elements of `Q` lie in the kernel of `φ`. -/
+/-- *The kernel of the action on a section.* Let {lean}`φ` be a homomorphism from a normal subgroup
+{lean}`Q` of {lean}`G` onto the additive group of a module {lean}`V`, equivariant for the
+conjugation action of {lean}`G` on {lean}`Q` and a representation {lean}`ρ` of {lean}`G` on
+{lean}`V`. An element of {lean}`G` acts trivially on {lean}`V` exactly when its commutators with the
+elements of {lean}`Q` lie in the kernel of {lean}`φ`. -/
 theorem Representation.mem_ker_iff_forall_commutatorElement_mem_map_ker
     (ρ : Representation k G V) (hφ : Surjective φ)
     (hρφ : ∀ (g : G) (q : Q), φ (MulAut.conjNormal g q) = .ofAdd (ρ g (φ q).toAdd)) {g : G} :
@@ -162,11 +170,12 @@ end Kernel
 variable {p : ℕ} [Fact p.Prime] {G H V : Type*} [Group G] [Group H] [AddCommGroup V]
   [Module (ZMod p) V] {N : Subgroup G}
 
-/-- **A section that is an irreducible representation is a chief factor.** Let `Q` be a normal
-subgroup of `G` and `φ` a homomorphism from `Q` to the additive group of a vector space `V` over
-the field with `p` elements that is equivariant for the conjugation action of `G` on `Q` and an
-irreducible representation `ρ` of `G` on `V`. Then a normal subgroup `N` of `G` meets `Q` inside
-the kernel of `φ`, or covers `Q` modulo the kernel of `φ`. -/
+/-- *A section that is an irreducible representation is a chief factor.* Let {lean}`Q` be a normal
+subgroup of {lean}`G` and {lean}`φ` a homomorphism from {lean}`Q` to the additive group of a vector
+space {lean}`V` over the field with {lean}`p` elements that is equivariant for the conjugation
+action of {lean}`G` on {lean}`Q` and an irreducible representation {lean}`ρ` of {lean}`G` on
+{lean}`V`. Then a normal subgroup {lean}`N` of {lean}`G` meets {lean}`Q` inside the kernel of
+{lean}`φ`, or covers {lean}`Q` modulo the kernel of {lean}`φ`. -/
 theorem Subgroup.Normal.inf_le_map_ker_or_le_sup_map_ker {ρ : Representation (ZMod p) G V}
     [ρ.IsIrreducible] (hN : N.Normal) {Q : Subgroup G} [Q.Normal] {φ : Q →* Multiplicative V}
     (hρφ : ∀ (g : G) (q : Q), φ (MulAut.conjNormal g q) = .ofAdd (ρ g (φ q).toAdd)) :
@@ -185,12 +194,13 @@ theorem Subgroup.Normal.inf_le_map_ker_or_le_sup_map_ker {ρ : Representation (Z
     rw [map_sup, subgroupOf_map_subtype, ← MonoidHom.range_eq_map, range_subtype] at hQ
     exact hQ.ge.trans (sup_le_sup_right inf_le_left _)
 
-/-- **A simple quotient acts faithfully on a nonabelian normal subgroup modulo a central
-subgroup.** Let `Q` be a normal subgroup of `G` that is not abelian, with simple quotient `G ⧸ Q`,
-and let `φ` be a homomorphism from `Q` onto the additive group of a vector space `V` over the
-field with `p` elements, with central kernel, equivariant for the conjugation action of `G` on
-`Q` and an irreducible representation `ρ` of `G` on `V`. Then the elements of `G` that act
-trivially on `V` are the elements of `Q`. -/
+/-- *A simple quotient acts faithfully on a nonabelian normal subgroup modulo a central subgroup.*
+Let {lean}`Q` be a normal subgroup of {lean}`G` that is not abelian, with simple quotient $`G / Q`,
+and let {lean}`φ` be a homomorphism from {lean}`Q` onto the additive group of a vector space
+{lean}`V` over the field with {lean}`p` elements, with central kernel, equivariant for the
+conjugation action of {lean}`G` on {lean}`Q` and an irreducible representation {lean}`ρ` of
+{lean}`G` on {lean}`V`. Then the elements of {lean}`G` that act trivially on {lean}`V` are the
+elements of {lean}`Q`. -/
 theorem Representation.ker_eq_of_isIrreducible_of_ker_le_center
     (ρ : Representation (ZMod p) G V) [ρ.IsIrreducible] {Q : Subgroup G} [Q.Normal]
     [IsSimpleGroup (G ⧸ Q)] {φ : Q →* Multiplicative V} (hφ : Surjective φ)
@@ -225,12 +235,13 @@ theorem Representation.ker_eq_of_isIrreducible_of_ker_le_center
       Set.singleton_subset_iff] at h
     exact ha h
 
-/-- **The normal subgroups of a group with a normal extraspecial subgroup.** Let `Q` be a normal
-extraspecial `p`-subgroup of `G` with simple quotient `G ⧸ Q`, and let `φ` be a homomorphism from
-`Q` onto the additive group of a vector space `V` over the field with `p` elements, with kernel
-the centre of `Q`, equivariant for the conjugation action of `G` on `Q` and an irreducible
-representation `ρ` of `G` on `V`. Then the normal subgroups of `G` are `⊥`, the centre of `Q`,
-`Q` and `⊤`. -/
+/-- *The normal subgroups of a group with a normal extraspecial subgroup.* Let {lean}`Q` be a normal
+extraspecial {lean}`p`-subgroup of {lean}`G` with simple quotient $`G / Q`, and let {lean}`φ` be a
+homomorphism from {lean}`Q` onto the additive group of a vector space {lean}`V` over the field with
+{lean}`p` elements, with kernel the centre of {lean}`Q`, equivariant for the conjugation action of
+{lean}`G` on {lean}`Q` and an irreducible representation {lean}`ρ` of {lean}`G` on {lean}`V`. Then
+the normal subgroups of {lean}`G` are {lean}`(⊥ : Subgroup G)`, the centre of {lean}`Q`, {lean}`Q`
+and {lean}`(⊤ : Subgroup G)`. -/
 theorem Subgroup.Normal.eq_bot_or_eq_map_center_or_eq_or_eq_top
     {ρ : Representation (ZMod p) G V} [ρ.IsIrreducible] (hN : N.Normal) {Q : Subgroup G}
     [Q.Normal] [IsSimpleGroup (G ⧸ Q)] {φ : Q →* Multiplicative V} (hQ : IsExtraspecial p Q)
@@ -255,12 +266,13 @@ theorem Subgroup.Normal.eq_bot_or_eq_map_center_or_eq_or_eq_top
     rw [hker]
     exact hg q q.property
 
-/-- **The normal subgroups of an extension of a simple group by an extraspecial group.** Let
-`π : G → H` be a surjection onto a simple group whose kernel `Q` is an extraspecial `p`-group,
-and let `φ` be a homomorphism from `Q` onto the additive group of a vector space `V` over the
-field with `p` elements, with kernel the centre of `Q`, equivariant for the conjugation action
-of `G` on `Q` and an irreducible representation `ρ` of `H` on `V`. Then the normal subgroups of
-`G` are `⊥`, the centre of `Q`, `Q` and `⊤`. -/
+/-- *The normal subgroups of an extension of a simple group by an extraspecial group.* Let
+$`\pi : G \to H` be a surjection onto a simple group whose kernel $`Q` is an extraspecial
+{lean}`p`-group, and let {lean}`φ` be a homomorphism from $`Q` onto the additive group of a vector
+space {lean}`V` over the field with {lean}`p` elements, with kernel the centre of $`Q`, equivariant
+for the conjugation action of {lean}`G` on $`Q` and an irreducible representation {lean}`ρ` of
+{lean}`H` on {lean}`V`. Then the normal subgroups of {lean}`G` are {lean}`(⊥ : Subgroup G)`, the
+centre of $`Q`, $`Q` and {lean}`(⊤ : Subgroup G)`. -/
 theorem Subgroup.Normal.eq_bot_or_eq_map_center_ker_or_eq_ker_or_eq_top [IsSimpleGroup H]
     {π : G →* H} {ρ : Representation (ZMod p) H V} [ρ.IsIrreducible]
     {φ : π.ker →* Multiplicative V} (hN : N.Normal) (hπ : Surjective π)

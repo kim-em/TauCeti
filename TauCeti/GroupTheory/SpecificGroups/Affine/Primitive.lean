@@ -12,45 +12,49 @@ import Mathlib.Data.Finite.Perm
 import Mathlib.RingTheory.IntegralDomain
 import TauCeti.GroupTheory.Perm.PermCongr
 import TauCeti.GroupTheory.Perm.Recognition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The affine group `AGL(1, F)` as a primitive permutation group
+# The affine group $`\operatorname{AGL}(1, F)` as a primitive permutation group
 
-The one-dimensional affine group `TauCeti.AffineGroup F` of a division ring `F` acts on `F` by
-`x ↦ b + a x`. This action is `2`-transitive: any two distinct points can be sent to any two
-distinct points by an affine map. In particular it is primitive.
+The one-dimensional affine group {name}`TauCeti.AffineGroup` $`F` of a division ring $`F` acts on
+$`F` by $`x \mapsto b + a x`. This action is $`2`-transitive: any two distinct points can be sent to
+any two distinct points by an affine map. In particular it is primitive.
 
-For a finite division ring with `q` elements the image of `AGL(1, F)` in the permutations of `F`
-therefore has order `q (q - 1)`, which is smaller than the order `q! / 2` of the alternating group
-as soon as `q ≥ 5`. It nevertheless contains long cycles, in two ways.
+For a finite division ring with $`q` elements the image of $`\operatorname{AGL}(1, F)` in the
+permutations of $`F` therefore has order $`q(q - 1)`, which is smaller than the order $`q! / 2` of
+the alternating group as soon as $`q \ge 5`. It nevertheless contains long cycles, in two ways.
 
-* For a finite field, multiplication by a generator of the cyclic group `Fˣ` is a single cycle
-  of length `q - 1` fixing `0`.
-* When `q` is prime, transitivity forces a cycle of length `q`.
+* For a finite field, multiplication by a generator of the cyclic group $`F^x` is a single cycle
+  of length $`q - 1` fixing $`0`.
+* When $`q` is prime, transitivity forces a cycle of length $`q`.
 
-These are the classical witnesses that the bound `p + 3 ≤ n` in Jordan's theorem
-`TauCeti.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem` cannot be weakened to `p ≤ n` or to
-`p + 1 ≤ n`: `AGL(1, 5)` is primitive of degree `5` and contains a `5`-cycle, and `AGL(1, 8)` is
-primitive of degree `8` and contains a `7`-cycle, yet neither contains the alternating group. The
-two counterexamples are stated in `TauCeti.GroupTheory.Perm.Jordan.Counterexamples`.
+These are the classical witnesses that the bound $`p + 3 \le n` in Jordan's theorem
+{name (scope := "TauCeti.GroupTheory.Perm.Jordan")}`TauCeti.alternatingGroup_le_of_isPreprimitive_of_isCycle_mem`
+cannot be weakened to $`p \le n` or to $`p + 1 \le n`: $`\operatorname{AGL}(1, 5)` is primitive of
+degree $`5` and contains a $`5`-cycle, and $`\operatorname{AGL}(1, 8)` is primitive of degree $`8`
+and contains a $`7`-cycle, yet neither contains the alternating group. The two counterexamples are
+stated in {module -checked}`TauCeti.GroupTheory.Perm.Jordan.Counterexamples`.
 
 ## Main results
 
-* `TauCeti.AffineGroup.isPreprimitive`: `AGL(1, F)` acts primitively on `F`, being
-  `2`-transitive.
-* `TauCeti.AffineGroup.natCard_range_toPermHom`: the permutation image of `AGL(1, F)` has order
-  `q (q - 1)`.
-* `TauCeti.AffineGroup.not_alternatingGroup_le_range_toPermHom`: for `q ≥ 5` the image does not
-  contain the alternating group.
-* `TauCeti.AffineGroup.exists_isCycle_mem_range_toPermHom_support_eq_compl_zero`: over a finite
-  field with at least three elements the image contains a cycle with support `{0}ᶜ`.
-* `TauCeti.AffineGroup.exists_isCycle_mem_range_toPermHom_support_eq_univ`: in prime degree the
-  image contains a full cycle.
+* {forward}`TauCeti.AffineGroup.isPreprimitive`: $`\operatorname{AGL}(1, F)` acts primitively on
+  $`F`, being $`2`-transitive.
+* {forward}`TauCeti.AffineGroup.natCard_range_toPermHom`: the permutation image of
+  $`\operatorname{AGL}(1, F)` has order $`q(q - 1)`.
+* {forward}`TauCeti.AffineGroup.not_alternatingGroup_le_range_toPermHom`: for $`q \ge 5` the image
+  does not contain the alternating group.
+* {forward}`TauCeti.AffineGroup.exists_isCycle_mem_range_toPermHom_support_eq_compl_zero`: over a
+  finite field with at least three elements the image contains a cycle with support $`\{0\}^{c}`.
+* {forward}`TauCeti.AffineGroup.exists_isCycle_mem_range_toPermHom_support_eq_univ`: in prime degree
+  the image contains a full cycle.
 
 ## References
 
-* H. Wielandt, *Finite Permutation Groups*, §13.
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, §3.3 and §7.7.
+* H. Wielandt, _Finite Permutation Groups_, §13.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, §3.3 and §7.7.
 -/
 
 public section
@@ -65,7 +69,7 @@ section DivisionRing
 
 variable {F : Type*} [DivisionRing F]
 
-/-- The affine group of a division ring acts `2`-transitively on it: two distinct points can be
+/-- The affine group of a division ring acts $`2`-transitively on it: two distinct points can be
 sent to any two distinct points by an affine map. -/
 instance isMultiplyPretransitive_two : IsMultiplyPretransitive (AffineGroup F) F 2 := by
   rw [is_two_pretransitive_iff]
@@ -85,14 +89,14 @@ instance isPreprimitive : IsPreprimitive (AffineGroup F) F :=
   isPreprimitive_of_is_two_pretransitive inferInstance
 
 /-- The image of the affine group in the permutations of the division ring has order
-`|F| (|F| - 1)`. -/
+$`|F| (|F| - 1)`. -/
 theorem natCard_range_toPermHom :
     Nat.card (toPermHom (AffineGroup F) F).range = Nat.card F * (Nat.card F - 1) :=
   (Nat.card_congr (MonoidHom.ofInjective (f := toPermHom (AffineGroup F) F)
     toPerm_injective).toEquiv.symm).trans (card_affineGroup F)
 
-/-- **`AGL(1, F)` does not contain the alternating group** once `F` has at least five elements:
-its order `q (q - 1)` is smaller than `q! / 2`. -/
+/-- *$`\operatorname{AGL}(1, F)` does not contain the alternating group* once {lean}`F` has at least
+five elements: its order $`q(q - 1)` is smaller than $`q! / 2`. -/
 theorem not_alternatingGroup_le_range_toPermHom [Fintype F] [DecidableEq F]
     (hF : 5 ≤ Nat.card F) :
     ¬ alternatingGroup F ≤ (toPermHom (AffineGroup F) F).range := by
@@ -108,8 +112,9 @@ theorem not_alternatingGroup_le_range_toPermHom [Fintype F] [DecidableEq F]
   rw [Nat.factorial_succ, Nat.factorial_succ] at h2
   nlinarith
 
-/-- **`AGL(1, F)` contains a full cycle in prime degree.** When the number of elements of `F` is
-prime, the transitive group `AGL(1, F)` contains a cycle moving every point. -/
+/-- *$`\operatorname{AGL}(1, F)` contains a full cycle in prime degree.* When the number of elements
+of {lean}`F` is prime, the transitive group $`\operatorname{AGL}(1, F)` contains a cycle moving
+every point. -/
 theorem exists_isCycle_mem_range_toPermHom_support_eq_univ [Fintype F] [DecidableEq F]
     (hp : (Nat.card F).Prime) :
     ∃ g ∈ (toPermHom (AffineGroup F) F).range, g.IsCycle ∧ g.supportFinset = univ :=
@@ -123,9 +128,9 @@ section Field
 
 variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
-/-- **`AGL(1, F)` contains a cycle of length `q - 1`.** Over a finite field with at least three
-elements, multiplication by a generator of the cyclic group `Fˣ` is a single cycle moving every
-nonzero element and fixing `0`. -/
+/-- *$`\operatorname{AGL}(1, F)` contains a cycle of length $`q - 1`.* Over a finite field with at
+least three elements, multiplication by a generator of the cyclic group $`F^x` is a single cycle
+moving every nonzero element and fixing $`0`. -/
 theorem exists_isCycle_mem_range_toPermHom_support_eq_compl_zero (hF : 2 < Nat.card F) :
     ∃ g ∈ (toPermHom (AffineGroup F) F).range, g.IsCycle ∧ g.supportFinset = {0}ᶜ := by
   obtain ⟨u, hu⟩ := IsCyclic.exists_generator (α := Fˣ)

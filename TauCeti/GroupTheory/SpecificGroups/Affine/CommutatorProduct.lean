@@ -13,6 +13,9 @@ public import TauCeti.GroupTheory.Commutator.Product
 public import TauCeti.GroupTheory.SpecificGroups.Affine.Basic
 import Mathlib.GroupTheory.Index
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating tuples in the affine group with nontrivial commutator product
@@ -27,9 +30,9 @@ every translation by conjugation. Consequently, among tuples with nontrivial com
 product, generation can be tested on the multipliers alone.
 
 The three parts of Lawrence and Venkatesh, Lemma 2.11, are
-`TauCeti.AffineGroup.pairedSubgroup_eq_top_iff`,
-`TauCeti.AffineGroup.image_linearParts_generating` and
-`TauCeti.AffineGroup.card_generating_lifts`. The first two work over arbitrary fields.
+{forward}`TauCeti.AffineGroup.pairedSubgroup_eq_top_iff`,
+{forward}`TauCeti.AffineGroup.image_linearParts_generating` and
+{forward}`TauCeti.AffineGroup.card_generating_lifts`. The first two work over arbitrary fields.
 The count holds over every finite field, with no restriction on the number of pairs beyond
 the existence of a nontrivial multiplier.
 -/
@@ -52,7 +55,7 @@ variable {R : Type*} [Ring R]
 def linearParts (x : ι → AffineGroup R × AffineGroup R) : ι → Rˣ × Rˣ :=
   fun i ↦ ((x i).1.right, (x i).2.right)
 
-/-- Read the two multipliers of the pair at `i`. -/
+/-- Read the two multipliers of the pair at {lean}`i`. -/
 @[simp]
 theorem linearParts_apply (x : ι → AffineGroup R × AffineGroup R) (i : ι) :
     linearParts x i = ((x i).1.right, (x i).2.right) := (rfl)
@@ -61,7 +64,7 @@ theorem linearParts_apply (x : ι → AffineGroup R × AffineGroup R) (i : ι) :
 def translationParts (x : ι → AffineGroup R × AffineGroup R) : ι → R × R :=
   fun i ↦ ((x i).1.left.toAdd, (x i).2.left.toAdd)
 
-/-- Read both translation parameters of the pair at `i`. -/
+/-- Read both translation parameters of the pair at {lean}`i`. -/
 @[simp]
 theorem translationParts_apply (x : ι → AffineGroup R × AffineGroup R) (i : ι) :
     translationParts x i = ((x i).1.left.toAdd, (x i).2.left.toAdd) := (rfl)
@@ -141,7 +144,7 @@ end CommRing
 
 variable {F : Type*} [Field F]
 
-/-- **Lawrence–Venkatesh, Lemma 2.11(a).** For nontrivial commutator product, generation is
+/-- *Lawrence–Venkatesh, Lemma 2.11(a).* For nontrivial commutator product, generation is
 detected by the linear parts. -/
 theorem pairedSubgroup_eq_top_iff {x : Fin s → AffineGroup F × AffineGroup F}
     (hx : commutatorProduct s x ≠ 1) :
@@ -177,7 +180,7 @@ theorem commutatorForm_surjective {u : Fin s → Fˣ × Fˣ} (hu : u ≠ 1) :
   · have h₂ : 1 - ((u i).2 : F) ≠ 0 := sub_ne_zero.mpr (Ne.symm h)
     exact ⟨Pi.single i (t / (1 - ((u i).2 : F)), 0), by rw [he]; simp [mul_div_cancel₀ _ h₂]⟩
 
-/-- **Lawrence–Venkatesh, Lemma 2.11(b).** The possible multipliers of generating tuples
+/-- *Lawrence–Venkatesh, Lemma 2.11(b).* The possible multipliers of generating tuples
 with nontrivial commutator product are
 exactly the nontrivial generating tuples of units. The exclusion of the trivial tuple only
 matters over the field with two elements. -/
@@ -198,8 +201,8 @@ theorem image_linearParts_generating :
       simp [commutatorProduct_eq_one_iff, x.property, hx, hv]
     exact ⟨x.val, ⟨hne, (pairedSubgroup_eq_top_iff hne).mpr (x.property.symm ▸ hgen)⟩, x.property⟩
 
-/-- With any nontrivial choice of multipliers, exactly a fraction `1 - 1/q` of translation
-parameters give a nonzero commutator form over the field of order `q`. -/
+/-- With any nontrivial choice of multipliers, exactly a fraction $`1 - 1/q` of translation
+parameters give a nonzero commutator form over the field of order $`q`. -/
 theorem card_subtype_commutatorForm_ne_zero_eq [Fintype F] {u : Fin s → Fˣ × Fˣ} (hu : u ≠ 1) :
     Nat.card {v // commutatorForm u v ≠ 0} =
       Fintype.card F ^ (2 * s - 1) * (Fintype.card F - 1) := by
@@ -226,8 +229,8 @@ theorem card_subtype_commutatorForm_ne_zero_eq [Fintype F] {u : Fin s → Fˣ ×
     rw [← Nat.card_coe_set_eq, SetLike.coe_sort_coe]
   rw [hcompl, hc, hk, Nat.mul_sub, mul_one]
 
-/-- **Lawrence–Venkatesh, Lemma 2.11(c).** Over a finite field of order `q`, each nontrivial
-generating tuple of multipliers has exactly `q^(2s-1) (q-1)` generating affine lifts with
+/-- *Lawrence–Venkatesh, Lemma 2.11(c).* Over a finite field of order $`q`, each nontrivial
+generating tuple of multipliers has exactly $`q^{2s-1} (q-1)` generating affine lifts with
 nontrivial commutator product. -/
 theorem card_generating_lifts [Fintype F] {u : Fin s → Fˣ × Fˣ}
     (hu : u ≠ 1) (hgen : pairedSubgroup u = ⊤) :

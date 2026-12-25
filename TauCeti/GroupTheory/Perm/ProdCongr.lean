@@ -6,28 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.GroupTheory.Perm.Cycle.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cycles of a permutation acting on one factor of a product
 
-`Equiv.prodCongrLeft σ` permutes `α × β` by `σ b` on the first factor over each point `b` of the
-second factor and fixes the second factor; `Equiv.prodCongrRight τ` permutes the second factor by
-`τ a` over each point `a` of the first factor and fixes the first. Their powers act by the powers
-of the `σ b` and `τ a`, so their cycles are the cycles of the `σ b` and `τ a` paired with single
-points of the fixed factor. This is how the cyclic order of the intersection
-points along each circle of a family of parallel circles, such as the horizontal or vertical
-circles of a toroidal grid, is read off a single permutation.
+{forward_lean}`Equiv.prodCongrLeft σ` permutes $`\alpha \times \beta` by $`\sigma b` on the first
+factor over each point $`b` of the second factor and fixes the second factor;
+{forward_lean}`Equiv.prodCongrRight τ` permutes the second factor by $`\tau a` over each point $`a`
+of the first factor and fixes the first. Their powers act by the powers of the $`\sigma b` and
+$`\tau a`, so their cycles are the cycles of the $`\sigma b` and $`\tau a` paired with single points
+of the fixed factor. This is how the cyclic order of the intersection points along each circle of a
+family of parallel circles, such as the horizontal or vertical circles of a toroidal grid, is read
+off a single permutation.
 
 ## Main results
 
-* `Equiv.Perm.prodCongrLeft_zpow`, `Equiv.Perm.prodCongrRight_zpow`: powers are taken on the
-  permuted factor.
-* `Equiv.Perm.sameCycle_prodCongrLeft_iff`, `Equiv.Perm.sameCycle_prodCongrRight_iff`: two points
-  share a cycle exactly when they agree on the fixed factor and their other coordinates share a
-  cycle of the permutation over that point.
-* `Equiv.Perm.IsCycleOn.prodCongrLeft`, `Equiv.Perm.IsCycleOn.prodCongrRight`: if the permutation
-  over `b` is one cycle on `s`, then the product permutation is one cycle on the slice
-  `s ×ˢ {b}`, respectively `{a} ×ˢ t`.
+* {forward}`Equiv.Perm.prodCongrLeft_zpow`, {forward}`Equiv.Perm.prodCongrRight_zpow`: powers are
+  taken on the permuted factor.
+* {forward}`Equiv.Perm.sameCycle_prodCongrLeft_iff`,
+  {forward}`Equiv.Perm.sameCycle_prodCongrRight_iff`: two points share a cycle exactly when they
+  agree on the fixed factor and their other coordinates share a cycle of the permutation over that
+  point.
+* {forward}`Equiv.Perm.IsCycleOn.prodCongrLeft`, {forward}`Equiv.Perm.IsCycleOn.prodCongrRight`: if
+  the permutation over $`b` is one cycle on $`s`, then the product permutation is one cycle on the
+  slice {forward_lean}`s ×ˢ {b}`, respectively {forward_lean}`{a} ×ˢ t`.
 -/
 
 public section
@@ -77,8 +82,8 @@ theorem sameCycle_prodCongrRight_iff (τ : α → Perm β) {x y : α × β} :
   simp only [SameCycle, prodCongrRight_zpow, Equiv.prodCongrRight_apply, Prod.mk.injEq]
   exact ⟨fun ⟨k, ha, hb⟩ => ⟨ha, k, hb⟩, fun ⟨ha, k, hb⟩ => ⟨k, ha, hb⟩⟩
 
-/-- If the permutation of the first factor over `b` is one cycle on `s`, then the family acts on
-the product as one cycle on the slice `s ×ˢ {b}`. -/
+/-- If the permutation of the first factor over {lean}`b` is one cycle on {lean}`s`, then the family
+acts on the product as one cycle on the slice {lean}`s ×ˢ {b}`. -/
 theorem IsCycleOn.prodCongrLeft {σ : β → Perm α} {s : Set α} {b : β} (h : (σ b).IsCycleOn s) :
     IsCycleOn (Equiv.prodCongrLeft σ) (s ×ˢ {b}) := by
   refine ⟨Equiv.bijOn _ fun p => ?_, fun p hp q hq => ?_⟩
@@ -89,8 +94,8 @@ theorem IsCycleOn.prodCongrLeft {σ : β → Perm α} {s : Set α} {b : β} (h :
     rw [Set.mem_singleton_iff.1 hp.2]
     exact h.2 hp.1 hq.1
 
-/-- If the permutation of the second factor over `a` is one cycle on `t`, then the family acts on
-the product as one cycle on the slice `{a} ×ˢ t`. -/
+/-- If the permutation of the second factor over {lean}`a` is one cycle on {lean}`t`, then the
+family acts on the product as one cycle on the slice {lean}`{a} ×ˢ t`. -/
 theorem IsCycleOn.prodCongrRight {τ : α → Perm β} {t : Set β} {a : α} (h : (τ a).IsCycleOn t) :
     IsCycleOn (Equiv.prodCongrRight τ) ({a} ×ˢ t) := by
   refine ⟨Equiv.bijOn _ fun p => ?_, fun p hp q hq => ?_⟩

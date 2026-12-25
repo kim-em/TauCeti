@@ -7,35 +7,41 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-field coordinates for groups of Lie type
 
-The fixed-point constructions of finite groups of Lie type use matrices over algebraic closures
-of prime fields, while concrete finite matrix groups are naturally written over Mathlib's
-`GaloisField p e`. This file supplies the coordinate bridge between those realizations of the
-field with `p ^ e` elements.
+The fixed-point constructions of finite groups of Lie type use matrices over algebraic closures of
+prime fields, while concrete finite matrix groups are naturally written over Mathlib's
+{name}`GaloisField` $`p` $`e`. This file supplies the coordinate bridge between those realizations
+of the field with $`p^e` elements.
 
-For a valid Lie-type index `d`, `TauCeti.ValidLieTypeIndex.galoisFieldEmbedding` embeds Mathlib's
-finite field into `d.Closure` with image the `d.fieldOrder`-Frobenius-fixed field. The results below
-lift that embedding entrywise to matrices and invertible matrices. In particular, a matrix over
-the closure comes from finite-field coordinates exactly when each of its entries is fixed by the
-field Frobenius.
+For a valid Lie-type index $`d`, {name}`TauCeti.ValidLieTypeIndex.galoisFieldEmbedding` embeds
+Mathlib's finite field into
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Closure")}`TauCeti.ValidLieTypeIndex.Closure`
+of $`d` with image the
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.CFSG.Index")}`TauCeti.ValidLieTypeIndex.fieldOrder`
+(of $`d`)-Frobenius-fixed field. The results below lift that embedding entrywise to matrices and
+invertible matrices. In particular, a matrix over the closure comes from finite-field coordinates
+exactly when each of its entries is fixed by the field Frobenius.
 
 The Suzuki comparison is the immediate consumer: its fixed-point carrier is defined over the
 closure, while the explicit four-dimensional matrix group is defined over
-`GaloisField 2 (2 * m + 1)`. No group comparison is made here; these results identify only the
-coefficient fields and their matrix coordinates.
+{forward_lean}`GaloisField 2 (2 * m + 1)`. No group comparison is made here; these results identify
+only the coefficient fields and their matrix coordinates.
 
 ## Main result
 
-* `Matrix.GeneralLinearGroup.mem_range_map_galoisFieldEmbedding_iff`: an
+* {forward}`Matrix.GeneralLinearGroup.mem_range_map_galoisFieldEmbedding_iff`: an
   invertible matrix over the closure comes from the finite field exactly when its entries are
   Frobenius-fixed.
 
 ## References
 
-* M. Suzuki, *On a class of doubly transitive groups*, Annals of Mathematics **75** (1962),
+* M. Suzuki, _On a class of doubly transitive groups_, Annals of Mathematics *75* (1962),
   105--145.
 -/
 
@@ -51,7 +57,7 @@ namespace Matrix
 variable {d : ValidLieTypeIndex}
 
 /-- A matrix over the closure has finite-field coordinates exactly when every entry is fixed by
-the `q`-power Frobenius. -/
+the $`q`-power Frobenius. -/
 theorem exists_map_galoisFieldEmbedding_iff_frobenius
     {m n : Type*} (A : Matrix m n d.Closure) :
     (∃ B : Matrix m n (GaloisField d.characteristic d.fieldExponent),
@@ -79,10 +85,10 @@ namespace Matrix.GeneralLinearGroup
 variable {d : ValidLieTypeIndex}
 
 /-- An invertible matrix over the closure comes by scalar extension from Mathlib's finite field
-exactly when every matrix entry is fixed by the `q`-power Frobenius.
+exactly when every matrix entry is fixed by the $`q`-power Frobenius.
 
-This is not a `simp` lemma: `MonoidHom.mem_range` already unfolds the left-hand side into an
-existential, so it is not in `simp`-normal form. -/
+This is not a {tactic}`simp` lemma: {name}`MonoidHom.mem_range` already unfolds the left-hand side
+into an existential, so it is not in {tactic}`simp`-normal form. -/
 theorem mem_range_map_galoisFieldEmbedding_iff
     {n : Type*} [Fintype n] [DecidableEq n]
     (g : Matrix.GeneralLinearGroup n d.Closure) :

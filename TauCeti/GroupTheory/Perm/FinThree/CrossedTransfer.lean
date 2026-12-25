@@ -9,40 +9,48 @@ public import TauCeti.GroupTheory.Complement.Gaschutz
 public import TauCeti.GroupTheory.Perm.FinThree.Complement
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import TauCeti.GroupTheory.Perm.AlternatingCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Crossed transfer and change-of-transversal normalization in `S₃`
+# Crossed transfer and change-of-transversal normalization in $`S_3`
 
-For the normal alternating subgroup `A₃ = alternatingGroup (Fin 3)` of
-`S₃ = Equiv.Perm (Fin 3)`, this file evaluates the Gaschütz crossed transfer and its
+For the normal alternating subgroup {forward_lean}`A₃ = alternatingGroup (Fin 3)` of
+{forward_lean}`S₃ = Equiv.Perm (Fin 3)`, this file evaluates the Gaschütz crossed transfer and its
 change-of-transversal behavior along the canonical splitting transversals
-`TauCeti.alternatingGroupFinThreeSplittingEquiv a` (`a : Fin 3`):
+{forward_lean}`TauCeti.alternatingGroupFinThreeSplittingEquiv a`
+({forward_lean (ns := TauCeti)}`(a : Fin 3)`):
 
-* Along any transversal of `A₃`, the untwisted transversal-word product vanishes identically
-  (`TauCeti.prod_lWord_alternatingGroup_fin_three`) because it computes the classical transfer
-  homomorphism `S₃ →* A₃`.
-* With the conjugation twist along `TauCeti.alternatingGroupFinThreeSplittingEquiv a`, the crossed
-  transfer of the local projection on `A₃` equals `(c_a ·) ^ 2`
-  (`TauCeti.crossedTransfer_leftProjection_alternatingGroup_fin_three`), whose modular-inverse
-  power recovers `TauCeti.symmetricThreeCrossedProjection a`
-  (`TauCeti.crossedTransfer_leftProjection_pow_inv_index_alternatingGroup_fin_three`) and yields
-  `gaschutzComplement = stabilizer a`
-  (`TauCeti.gaschutzComplement_alternatingGroup_fin_three`).
-* Comparing `a` and `b` produces the unnormalized change-of-transversal element
-  `TauCeti.symmetricThreeChangeTransversal a b` with permutation coercion
-  `finRotate 3 ^ (a - b).val` (`TauCeti.coe_symmetricThreeChangeTransversal`). Conjugating
-  `stabilizer a` by `symmetricThreeChangeTransversal a b` yields `stabilizer (-(a + b))`
-  (`TauCeti.conj_symmetricThreeChangeTransversal_smul_stabilizer`), which for `a ≠ b` is the third
-  complement distinct from `stabilizer b`
-  (`TauCeti.gaschutzComplement_ne_conj_symmetricThreeChangeTransversal_smul`), showing why the
-  inverse-exponent power in `Subgroup.IsLocalComplement.gaschutzComplement_changeTransversal`
-  cannot be omitted.
+* Along any transversal of $`A_3`, the untwisted transversal-word product vanishes identically
+  ({forward}`TauCeti.prod_lWord_alternatingGroup_fin_three`) because it computes the classical
+  transfer homomorphism $`S_3 \to A_3`.
+* With the conjugation twist along {forward_lean}`TauCeti.alternatingGroupFinThreeSplittingEquiv a`,
+  the crossed transfer of the local projection on $`A_3` equals $`(c_a \cdot)^2`
+  ({forward}`TauCeti.crossedTransfer_leftProjection_alternatingGroup_fin_three`), whose
+  modular-inverse power recovers {forward_lean}`TauCeti.symmetricThreeCrossedProjection a`
+  ({forward}`TauCeti.crossedTransfer_leftProjection_pow_inv_index_alternatingGroup_fin_three`) and
+  yields {name}`Subgroup.IsLocalComplement.gaschutzComplement` $`=`
+  {forward_lean (ns := TauCeti)}`MulAction.stabilizer (Equiv.Perm (Fin 3)) (a : Fin 3)`
+  ({forward}`TauCeti.gaschutzComplement_alternatingGroup_fin_three`).
+* Comparing $`a` and $`b` produces the unnormalized change-of-transversal element
+  {forward_lean}`TauCeti.symmetricThreeChangeTransversal a b` with permutation coercion
+  {forward_lean (ns := TauCeti)}`finRotate 3 ^ ((a : Fin 3) - b).val`
+  ({forward}`TauCeti.coe_symmetricThreeChangeTransversal`). Conjugating
+  $`\operatorname{stabilizer}(a)` by
+  {forward_lean (ns := TauCeti)}`symmetricThreeChangeTransversal a b` yields
+  $`\operatorname{stabilizer}(-(a + b))`
+  ({forward}`TauCeti.conj_symmetricThreeChangeTransversal_smul_stabilizer`), which for $`a \ne b` is
+  the third complement distinct from $`\operatorname{stabilizer}(b)`
+  ({forward}`TauCeti.gaschutzComplement_ne_conj_symmetricThreeChangeTransversal_smul`), showing why
+  the inverse-exponent power in
+  {name}`Subgroup.IsLocalComplement.gaschutzComplement_changeTransversal` cannot be omitted.
 
 ## References
 
-* W. Gaschütz, *Zur Erweiterungstheorie der endlichen Gruppen*, J. reine angew. Math. 190
+* W. Gaschütz, _Zur Erweiterungstheorie der endlichen Gruppen_, J. reine angew. Math. 190
   (1952), 93–107.
-* B. Sambale, *On the converse of Gaschütz' complement theorem*, arXiv:2303.00254.
+* B. Sambale, _On the converse of Gaschütz' complement theorem_, arXiv:2303.00254.
 -/
 
 public section
@@ -53,9 +61,11 @@ namespace TauCeti
 
 attribute [local instance] Subgroup.conjugationAction Subgroup.fintypeQuotientOfFiniteIndex
 
-/-- Omitting the conjugation action `t u • ·` from `crossedTransfer` collapses the product of
-transversal words in `A₃` to `1` for *every* transversal `t` and *every* `g ∈ S₃`, because the
-untwisted product computes the classical transfer homomorphism `S₃ →* A₃`. -/
+/-- Omitting the conjugation action $`t u \cdot \cdot` from {name}`crossedTransfer` collapses the
+product of transversal words in $`A_3` to $`1` for _every_ transversal {lean}`t` and _every_
+$`g \in S_3`, because the untwisted product computes the classical transfer homomorphism
+$`S_3 \to A_3`.
+-/
 @[simp]
 theorem prod_lWord_alternatingGroup_fin_three
     (t : Equiv.Perm (Fin 3) ⧸ alternatingGroup (Fin 3) → Equiv.Perm (Fin 3))
@@ -69,8 +79,9 @@ theorem prod_lWord_alternatingGroup_fin_three
   rw [monoidHom_perm_alternatingGroup_fin_three_apply_eq_one] at htr
   simpa only [MonoidHom.id_apply] using htr.symm
 
-/-- Along `alternatingGroupFinThreeSplittingEquiv a`, the unnormalized crossed transfer of the
-local projection on `A₃` equals the square `(c_a ·) ^ 2` of `symmetricThreeCrossedProjection a`. -/
+/-- Along {lean}`alternatingGroupFinThreeSplittingEquiv a`, the unnormalized crossed transfer of the
+local projection on $`A_3` equals the square $`(c_a \cdot)^2` of
+{lean}`symmetricThreeCrossedProjection a`. -/
 theorem crossedTransfer_leftProjection_alternatingGroup_fin_three
     (h : (alternatingGroup (Fin 3)).IsLocalComplement ⊥ (alternatingGroup (Fin 3))) (a : Fin 3)
     (g : Equiv.Perm (Fin 3)) :
@@ -83,8 +94,8 @@ theorem crossedTransfer_leftProjection_alternatingGroup_fin_three
     (alternatingGroupFinThreeSplittingEquiv_mem_stabilizer a) g,
     alternatingGroup.index_eq_two, ← symmetricThreeCrossedProjection_def]
 
-/-- Normalizing the crossed transfer by the inverse exponent `e = 2` recovers
-`symmetricThreeCrossedProjection a`. -/
+/-- Normalizing the crossed transfer by the inverse exponent $`e = 2` recovers
+{lean}`symmetricThreeCrossedProjection a`. -/
 theorem crossedTransfer_leftProjection_pow_inv_index_alternatingGroup_fin_three
     (h : (alternatingGroup (Fin 3)).IsLocalComplement ⊥ (alternatingGroup (Fin 3))) (a : Fin 3)
     (g : Equiv.Perm (Fin 3)) :
@@ -100,8 +111,8 @@ theorem crossedTransfer_leftProjection_pow_inv_index_alternatingGroup_fin_three
     (alternatingGroupFinThreeSplittingEquiv_mem_stabilizer a),
     ← symmetricThreeCrossedProjection_def]
 
-/-- The Gaschütz complement of `⊥` in `A₃` along `alternatingGroupFinThreeSplittingEquiv a` is
-`stabilizer a`. -/
+/-- The Gaschütz complement of {lean}`(⊥ : Subgroup (Equiv.Perm (Fin 3)))` in $`A_3` along
+{lean}`alternatingGroupFinThreeSplittingEquiv a` is $`\operatorname{stabilizer}(a)`. -/
 theorem gaschutzComplement_alternatingGroup_fin_three
     (h : (alternatingGroup (Fin 3)).IsLocalComplement ⊥ (alternatingGroup (Fin 3))) (a : Fin 3) :
     h.gaschutzComplement
@@ -114,8 +125,9 @@ theorem gaschutzComplement_alternatingGroup_fin_three
     (isComplement'_alternatingGroup_stabilizer_perm_fin_three a) bot_le
     (alternatingGroupFinThreeSplittingEquiv_mem_stabilizer a)
 
-/-- Any transposition `swap (a + 1) (a + 2)` inverts every element `m ∈ A₃` by conjugation, so
-in the order-`3` group `A₃` the coboundary value `(swap • m) / m` equals `m` itself. -/
+/-- Any transposition $`\operatorname{swap}(a + 1, a + 2)` inverts every element $`m \in A_3` by
+conjugation, so in the order-$`3` group $`A_3` the coboundary value
+{lean}`(Equiv.swap (a + 1) (a + 2) : Equiv.Perm (Fin 3)) • m / m` equals {lean}`m` itself. -/
 private theorem swap_smul_div_self_alternatingGroup_fin_three (a : Fin 3)
     (m : alternatingGroup (Fin 3)) :
     (Equiv.swap (a + 1) (a + 2) : Equiv.Perm (Fin 3)) • m / m = m := by
@@ -132,8 +144,9 @@ private theorem swap_smul_div_self_alternatingGroup_fin_three (a : Fin 3)
     simpa only [card_alternatingGroup_fin_three, pow_three] using pow_card_eq_one' (x := m)
   rw [hsmul, div_eq_mul_inv, ← mul_inv_rev, inv_eq_of_mul_eq_one_left hcube]
 
-/-- The unnormalized change-of-transversal element in `A₃` comparing
-`alternatingGroupFinThreeSplittingEquiv a` and `alternatingGroupFinThreeSplittingEquiv b`. -/
+/-- The unnormalized change-of-transversal element in $`A_3` comparing
+{lean}`alternatingGroupFinThreeSplittingEquiv a` and
+{lean}`alternatingGroupFinThreeSplittingEquiv b`. -/
 noncomputable def symmetricThreeChangeTransversal (a b : Fin 3) : alternatingGroup (Fin 3) :=
   ∏ v : Equiv.Perm (Fin 3) ⧸ alternatingGroup (Fin 3),
     alternatingGroupFinThreeSplittingEquiv a v •
@@ -147,8 +160,8 @@ noncomputable def symmetricThreeChangeTransversal (a b : Fin 3) : alternatingGro
             (mk_alternatingGroupFinThreeSplittingEquiv a)
             (mk_alternatingGroupFinThreeSplittingEquiv b) v⟩
 
-/-- Unfolding formula for `symmetricThreeChangeTransversal` as the twisted product of transversal
-differences across `S₃ ⧸ A₃`. -/
+/-- Unfolding formula for {name}`symmetricThreeChangeTransversal` as the twisted product of
+transversal differences across $`S_3 / A_3`. -/
 theorem symmetricThreeChangeTransversal_def (a b : Fin 3) :
     symmetricThreeChangeTransversal a b =
       ∏ v : Equiv.Perm (Fin 3) ⧸ alternatingGroup (Fin 3),
@@ -164,8 +177,8 @@ theorem symmetricThreeChangeTransversal_def (a b : Fin 3) :
                 (mk_alternatingGroupFinThreeSplittingEquiv b) v⟩ :=
   (rfl)
 
-/-- `symmetricThreeChangeTransversal a b` equals the square (hence inverse) of
-`(alternatingGroupFinThreeOrbitEquiv a).symm b`. -/
+/-- {lean}`symmetricThreeChangeTransversal a b` equals the square (hence inverse) of
+{lean}`(alternatingGroupFinThreeOrbitEquiv a).symm b`. -/
 theorem symmetricThreeChangeTransversal_eq_orbitEquiv_symm_sq (a b : Fin 3) :
     symmetricThreeChangeTransversal a b =
       ((alternatingGroupFinThreeOrbitEquiv a).symm b) ^ 2 := by
@@ -186,8 +199,8 @@ theorem symmetricThreeChangeTransversal_eq_orbitEquiv_symm_sq (a b : Fin 3) :
     swap_smul_div_self_alternatingGroup_fin_three] at hprinc
   exact hchg.symm.trans (by rw [hprinc])
 
-/-- Closed form for `symmetricThreeChangeTransversal a b` as a permutation:
-`finRotate 3 ^ (a - b).val`. -/
+/-- Closed form for {lean}`symmetricThreeChangeTransversal a b` as a permutation:
+{lean}`finRotate 3 ^ (a - b).val`. -/
 @[simp]
 theorem coe_symmetricThreeChangeTransversal (a b : Fin 3) :
     (symmetricThreeChangeTransversal a b : Equiv.Perm (Fin 3)) =
@@ -197,17 +210,17 @@ theorem coe_symmetricThreeChangeTransversal (a b : Fin 3) :
   revert b a
   decide
 
-/-- Along identical transversals `a = b`, `symmetricThreeChangeTransversal a a` is `1`. -/
+/-- Along identical transversals $`a = b`, {lean}`symmetricThreeChangeTransversal a a` is $`1`. -/
 @[simp]
 theorem symmetricThreeChangeTransversal_self (a : Fin 3) :
     symmetricThreeChangeTransversal a a = 1 := by
   rw [symmetricThreeChangeTransversal_eq_orbitEquiv_symm_sq,
     alternatingGroupFinThreeOrbitEquiv_symm_self, one_pow]
 
-/-- Conjugating `stabilizer a` by the unnormalized change-of-transversal element
-`symmetricThreeChangeTransversal a b` gives `stabilizer (-(a + b))` (which equals `stabilizer a`
-when `a = b`, and the third complement distinct from both `stabilizer a` and `stabilizer b` when
-`a ≠ b`). -/
+/-- Conjugating $`\operatorname{stabilizer}(a)` by the unnormalized change-of-transversal element
+{lean}`symmetricThreeChangeTransversal a b` gives $`\operatorname{stabilizer}(-(a + b))` (which
+equals $`\operatorname{stabilizer}(a)` when $`a = b`, and the third complement distinct from both
+$`\operatorname{stabilizer}(a)` and $`\operatorname{stabilizer}(b)` when $`a \ne b`). -/
 theorem conj_symmetricThreeChangeTransversal_smul_stabilizer (a b : Fin 3) :
     MulAut.conj (symmetricThreeChangeTransversal a b : Equiv.Perm (Fin 3)) •
       MulAction.stabilizer (Equiv.Perm (Fin 3)) a =
@@ -217,10 +230,10 @@ theorem conj_symmetricThreeChangeTransversal_smul_stabilizer (a b : Fin 3) :
   revert b a
   decide
 
-/-- For any two distinct points `a ≠ b`, the Gaschütz complements along
-`alternatingGroupFinThreeSplittingEquiv a` and `alternatingGroupFinThreeSplittingEquiv b` are *not*
-conjugate by the unnormalized change-of-transversal element
-`symmetricThreeChangeTransversal a b`. -/
+/-- For any two distinct points $`a \ne b`, the Gaschütz complements along
+{lean}`alternatingGroupFinThreeSplittingEquiv a` and
+{lean}`alternatingGroupFinThreeSplittingEquiv b` are _not_ conjugate by the unnormalized
+change-of-transversal element {lean}`symmetricThreeChangeTransversal a b`. -/
 theorem gaschutzComplement_ne_conj_symmetricThreeChangeTransversal_smul
     (h : (alternatingGroup (Fin 3)).IsLocalComplement ⊥ (alternatingGroup (Fin 3))) {a b : Fin 3}
     (hab : a ≠ b) :

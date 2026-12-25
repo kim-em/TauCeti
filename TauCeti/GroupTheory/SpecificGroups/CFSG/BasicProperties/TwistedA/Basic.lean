@@ -7,44 +7,51 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.SpecialUnitaryFrobenius
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.TypeA.Agreement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Steinberg fixed points of the unitary groups on the classification list
 
-The carrier of the graph-twisted type-`A` index `²A_r(q)` is the explicit full-weight Chevalley
-carrier, which `TauCeti.TypeALieIndex.carrierEquivSpecialLinear` identifies with `SL_{r+1}` over
-the algebraic closure of the prime field. Under that identification the Steinberg map of the index
-becomes `g ↦ θ (g ^ (q))`, with `θ` the signed reverse-inverse-transpose automorphism
-(`TauCeti.TypeALieIndex.specialLinearSteinberg_ofTwistedA`).
+The carrier of the graph-twisted type-$`A` index $`{}^2A_r(q)` is the explicit full-weight Chevalley
+carrier, which {name}`TauCeti.TypeALieIndex.carrierEquivSpecialLinear` identifies with
+$`\operatorname{SL}_{r+1}` over the algebraic closure of the prime field. Under that identification
+the Steinberg map of the index becomes $`g \mapsto \theta (g^q)`, with $`\theta` the signed
+reverse-inverse-transpose automorphism
+({name}`TauCeti.TypeALieIndex.specialLinearSteinberg_ofTwistedA`).
 
-This file transports the fixed points of the Steinberg map along that identification, and then
-along `TauCeti.ValidLieTypeIndex.specialUnitaryEquivFrobeniusFixedPoints`, which identifies the
-fixed points of `g ↦ θ (g ^ (q))` over the closure with those in `SL_{r+1}(𝔽_{q²})`. The
-composite `TauCeti.TypeALieIndex.specialUnitaryEquivFixedPoints` is an isomorphism between the
-finite special unitary group `SU_{r+1}(q)`, realized as the fixed subgroup of
-`TauCeti.ValidLieTypeIndex.galoisFieldTwistedFrobenius`, and the fixed points
-`TauCeti.TypeALieIndex.FixedPoints` of the index. By
-`TauCeti.ValidLieTypeIndex.mem_fixedSubgroup_galoisFieldTwistedFrobenius_iff`, that finite group is
-the group of determinant-one isometries of the sesquilinear form on `𝔽_{q²} ^ (r + 1)` with the
-signed reversal Gram matrix, so the candidate group `TauCeti.TypeALieIndex.Group` of the index is,
-through `TauCeti.DerivedCentralQuotient.congr`, the derived subgroup of that special unitary group
+This file transports the fixed points of the Steinberg map along that identification, and then along
+{name}`TauCeti.ValidLieTypeIndex.specialUnitaryEquivFrobeniusFixedPoints`, which identifies the
+fixed points of $`g \mapsto \theta (g^q)` over the closure with those in
+$`\operatorname{SL}_{r+1}(\mathbb{F}_{q^2})`. The composite
+{forward}`TauCeti.TypeALieIndex.specialUnitaryEquivFixedPoints` is an isomorphism between the finite
+special unitary group $`\operatorname{SU}_{r+1}(q)`, realized as the fixed subgroup of
+{name}`TauCeti.ValidLieTypeIndex.galoisFieldTwistedFrobenius`, and the fixed points
+{name}`TauCeti.TypeALieIndex.FixedPoints` of the index. By
+{name}`TauCeti.ValidLieTypeIndex.mem_fixedSubgroup_galoisFieldTwistedFrobenius_iff`, that finite
+group is the group of determinant-one isometries of the sesquilinear form on
+$`\mathbb{F}_{q^2}^{r + 1}` with the signed reversal Gram matrix, so the candidate group
+{name}`TauCeti.TypeALieIndex.Group` of the index is, through
+{name}`TauCeti.DerivedCentralQuotient.congr`, the derived subgroup of that special unitary group
 modulo its centre. Nothing here asserts that this quotient is nontrivial or simple.
 
 ## Main definitions and results
 
-* `TauCeti.TypeALieIndex.specialUnitaryEquivFixedPoints`: the Steinberg fixed points of `²A_r(q)`
-  are the finite special unitary group, the fixed points of the graph-twisted Frobenius of
-  `SL_{r+1}(𝔽_{q²})`.
-* `TauCeti.TypeALieIndex.coe_specialUnitaryEquivFixedPoints`: the fixed point attached to a finite
-  matrix is that matrix read over the closure.
-* `TauCeti.TypeALieIndex.specialIsometryEquivFixedPoints`: the determinant-one isometries of the
-  signed reversal form over `𝔽_{q²}` are identified with the Steinberg fixed points of `²A_r(q)`.
-* `TauCeti.TypeALieIndex.coe_specialIsometryEquivFixedPoints`: the special-isometry comparison
-  sends a finite matrix to its coefficient extension over the closure.
+* {forward}`TauCeti.TypeALieIndex.specialUnitaryEquivFixedPoints`: the Steinberg fixed points of
+  $`{}^2A_r(q)` are the finite special unitary group, the fixed points of the graph-twisted
+  Frobenius of $`\operatorname{SL}_{r+1}(\mathbb{F}_{q^2})`.
+* {forward}`TauCeti.TypeALieIndex.coe_specialUnitaryEquivFixedPoints`: the fixed point attached to a
+  finite matrix is that matrix read over the closure.
+* {forward}`TauCeti.TypeALieIndex.specialIsometryEquivFixedPoints`: the determinant-one isometries
+  of the signed reversal form over $`\mathbb{F}_{q^2}` are identified with the Steinberg fixed
+  points of $`{}^2A_r(q)`.
+* {forward}`TauCeti.TypeALieIndex.coe_specialIsometryEquivFixedPoints`: the special-isometry
+  comparison sends a finite matrix to its coefficient extension over the closure.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, Wiley (1972), §§13.1 and 14.1.
+* R. W. Carter, _Simple Groups of Lie Type_, Wiley (1972), §§13.1 and 14.1.
 -/
 
 public section
@@ -53,8 +60,8 @@ noncomputable section
 
 namespace TauCeti.TypeALieIndex
 
-/-- The carrier equivalence of `²A_r(q)` intertwines the carrier Steinberg map with the
-graph-twisted `q`-power Frobenius of `SL_{r+1}` over the closure. -/
+/-- The carrier equivalence of $`{}^2A_r(q)` intertwines the carrier Steinberg map with the
+graph-twisted {lean}`q`-power Frobenius of $`\operatorname{SL}_{r+1}` over the closure. -/
 private theorem carrierEquivSpecialLinear_comp_steinberg_ofTwistedA (r : ℕ) (q : PrimePower)
     (hv : (LieTypeIndex.twistedA r q).Valid) :
     ((ofTwistedA r q hv).carrierEquivSpecialLinear :
@@ -70,11 +77,11 @@ private theorem carrierEquivSpecialLinear_comp_steinberg_ofTwistedA (r : ℕ) (q
   rw [← specialLinearSteinberg_ofTwistedA]
   exact MonoidHom.ext fun g ↦ (ofTwistedA r q hv).carrierEquivSpecialLinear_steinberg g
 
-/-- **The Steinberg fixed points of `²A_r(q)` are the finite special unitary group.** They are
-isomorphic to the points of `SL_{r+1}(𝔽_{q²})` fixed by the graph-twisted `q`-power Frobenius,
-which are the determinant-one isometries of the sesquilinear form with the signed reversal Gram
-matrix. The isomorphism is the coefficient extension to the closure followed by the inverse of
-the carrier equivalence. -/
+/-- *The Steinberg fixed points of $`{}^2A_r(q)` are the finite special unitary group.* They are
+isomorphic to the points of $`\operatorname{SL}_{r+1}(\mathbb{F}_{q^2})` fixed by the graph-twisted
+{lean}`q`-power Frobenius, which are the determinant-one isometries of the sesquilinear form with
+the signed reversal Gram matrix. The isomorphism is the coefficient extension to the closure
+followed by the inverse of the carrier equivalence. -/
 def specialUnitaryEquivFixedPoints (r : ℕ) (q : PrimePower)
     (hv : (LieTypeIndex.twistedA r q).Valid) :
     fixedSubgroup ((ofTwistedA r q hv).val.galoisFieldTwistedFrobenius (ofTwistedA r q hv).val.rank)
@@ -112,7 +119,7 @@ local notation "σ" => iterateFrobenius K (ValidLieTypeIndex.characteristic (Sub
   (ValidLieTypeIndex.fieldExponent (Subtype.val d))
 
 /-- Identify the signed-reversal special isometries with the exact Steinberg fixed points
-of `²A_r(q)`, by coefficient extension and the designated-carrier comparison. -/
+of $`{}^2A_r(q)`, by coefficient extension and the designated-carrier comparison. -/
 def specialIsometryEquivFixedPoints :
     (typeAGraphConjugator r K : Matrix (Fin (r + 1)) (Fin (r + 1)) K).specialIsometryGroup σ ≃*
       (d).FixedPoints :=

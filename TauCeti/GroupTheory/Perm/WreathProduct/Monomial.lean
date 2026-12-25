@@ -10,19 +10,22 @@ public import TauCeti.GroupTheory.TransversalWord
 public import TauCeti.GroupTheory.GroupAction.Orbit.Quotient
 import Mathlib.GroupTheory.GroupAction.Period
 
+set_option doc.verso true
+
 /-!
 # The monomial homomorphism of a subgroup transversal
 
-A transversal for `U ≤ G` embeds `G` in the permutation wreath product with base group `U`
-and coordinates indexed by `G ⧸ U`. Its permutation part is left translation on cosets; its
-coordinate at `x` is the transversal word `r(x)⁻¹ g r(g⁻¹ • x)`, where
-`r = U.leftTransversalRep s` for `s : U.LeftTransversal`. Mathlib's bundled transversal supplies
-the representatives and their section property; the monomial maps consume that same choice.
-The cocycle law gives the homomorphism, and both the coset-indexed and finite-coordinate forms
-are injective. The public maps live in the `Subgroup` namespace and are called as
-`U.monomialHom s` and `U.monomialFinHom s e`, where `e` labels the cosets by `Fin U.index`.
-Continuity for an open subgroup is proved in
-`TauCeti.Topology.Algebra.Group.WreathProduct.Monomial`.
+A transversal for $`U \le G` embeds $`G` in the permutation wreath product with base group $`U` and
+coordinates indexed by $`G / U`. Its permutation part is left translation on cosets; its coordinate
+at $`x` is the transversal word $`r(x)^{-1} g r(g^{-1} \cdot x)`, where $`r` =
+{name}`Subgroup.leftTransversalRep` applied to $`U` and $`s` for $`s` a
+{name}`Subgroup.LeftTransversal` of $`U`. Mathlib's bundled transversal supplies the representatives
+and their section property; the monomial maps consume that same choice. The cocycle law gives the
+homomorphism, and both the coset-indexed and finite-coordinate forms are injective. The public maps
+{forward}`Subgroup.monomialHom` and {forward}`Subgroup.monomialFinHom` live in the {name}`Subgroup`
+namespace and are called by dot notation on $`U`, with arguments $`s` and $`s, e` respectively,
+where $`e` labels the cosets by $`\operatorname{Fin}(\operatorname{index}(U))`. Continuity for an
+open subgroup is proved in {module -checked}`TauCeti.Topology.Algebra.Group.WreathProduct.Monomial`.
 
 This is the monomial construction used in Evens' multiplicative transfer; see L. Evens,
 "A generalization of the transfer map in the cohomology of groups", Trans. AMS 108 (1963),
@@ -39,9 +42,10 @@ universe u v
 
 variable {G : Type u} [Group G] (U : Subgroup G)
 
-/-- The monomial homomorphism associated to a bundled transversal `s` of `U`. Its permutation
-part is left translation on `G ⧸ U`; the coordinate at `x` is the element
-`r(x)⁻¹ g r(g⁻¹ • x)` of `U`, where `r = U.leftTransversalRep s`. -/
+/-- The monomial homomorphism associated to a bundled transversal {lean}`s` of {lean}`U`. Its
+permutation part is left translation on $`G / U`; the coordinate at $`x` is the element
+$`r(x)^{-1} g r(g^{-1} \cdot x)` of {lean}`U`, where $`r` = {name}`Subgroup.leftTransversalRep`
+applied to $`U` and $`s`. -/
 noncomputable def monomialHom (s : U.LeftTransversal) :
     G →* WreathProduct U (G ⧸ U) where
   toFun g := ⟨(fun x => ⟨lWord U (leftTransversalRep U s) x g,
@@ -65,7 +69,8 @@ noncomputable def monomialHom (s : U.LeftTransversal) :
         (lWord_mul_lWord U (leftTransversalRep U s) x g h).symm
     · exact map_mul (MulAction.toPermHom G (G ⧸ U)) g h
 
-/-- The coordinate of the monomial homomorphism is the transversal word as an element of `U`. -/
+/-- The coordinate of the monomial homomorphism is the transversal word as an element of {lean}`U`.
+-/
 @[simp] theorem monomialHom_left (s : U.LeftTransversal)
     (g : G) (x : G ⧸ U) :
     (monomialHom U s g).left x = ⟨lWord U (leftTransversalRep U s) x g,
@@ -109,9 +114,10 @@ theorem monomialHom_injective (s : U.LeftTransversal) :
 
 section FiniteCoordinates
 
-/-- Relabel the cosets by `Fin (G : U)` using a chosen bijection `e`. The coordinate at `i`
-is the transversal word at `e.symm i`. For a finite-index subgroup, one possible `e` is
-`Finite.equivFinOfCardEq U.index_eq_card.symm`. -/
+/-- Relabel the cosets by $`\operatorname{Fin}(G : U)` using a chosen bijection {lean}`e`. The
+coordinate at $`i` is the transversal word at $`e^{-1}(i)`. For a finite-index subgroup, one
+possible {lean}`e` is {name}`Finite.equivFinOfCardEq` applied to
+{lean}`U.index_eq_card.symm`. -/
 noncomputable def monomialFinHom (s : U.LeftTransversal)
     (e : G ⧸ U ≃ Fin U.index) :
     G →* WreathProduct U (Fin U.index) :=
@@ -124,7 +130,8 @@ theorem monomialFinHom_apply (s : U.LeftTransversal)
     monomialFinHom U s e g = WreathProduct.congr e (monomialHom U s g) := by
   rfl
 
-/-- A finite coordinate is the transversal word at the corresponding coset, as an element of `U`. -/
+/-- A finite coordinate is the transversal word at the corresponding coset, as an element of
+{lean}`U`. -/
 @[simp] theorem monomialFinHom_left (s : U.LeftTransversal)
     (e : G ⧸ U ≃ Fin U.index)
     (g : G) (i : Fin U.index) :
@@ -155,15 +162,15 @@ theorem monomialFinHom_injective (s : U.LeftTransversal)
 
 end FiniteCoordinates
 
-/-- The right projection of the monomial homomorphism is the permutation representation of `G` on
-`G ⧸ U`. -/
+/-- The right projection of the monomial homomorphism is the permutation representation of {lean}`G`
+on $`G / U`. -/
 @[simp]
 theorem rightHom_comp_monomialHom (s : U.LeftTransversal) :
     (SemidirectProduct.rightHom : WreathProduct U (G ⧸ U) →* Equiv.Perm (G ⧸ U)).comp
         (monomialHom U s) = MulAction.toPermHom G (G ⧸ U) :=
   MonoidHom.ext fun g ↦ Equiv.Perm.ext (monomialHom_right U s g)
 
-/-- Integer powers of `(U.monomialHom s g).right` act on `G ⧸ U` as powers of `g`. -/
+/-- Integer powers of {lean}`(U.monomialHom s g).right` act on $`G / U` as powers of {lean}`g`. -/
 @[simp]
 theorem monomialHom_right_zpow (s : U.LeftTransversal) (g : G) (k : ℤ) (x : G ⧸ U) :
     ((monomialHom U s g).right ^ k) x = g ^ k • x := by
@@ -172,9 +179,9 @@ theorem monomialHom_right_zpow (s : U.LeftTransversal) (g : G) (k : ℤ) (x : G 
   rw [MonoidHom.comp_apply, SemidirectProduct.rightHom_eq_right] at h
   rw [h, ← map_zpow, MulAction.toPermHom_apply, MulAction.toPerm_apply]
 
-/-- **Orbit monodromy of the monomial homomorphism.** The product of the base coordinates of
-`U.monomialHom s g` along a `⟨(U.monomialHom s g).right⟩`-orbit on `G ⧸ U` equals the coset
-monodromy element in `U`. -/
+/-- *Orbit monodromy of the monomial homomorphism.* The product of the base coordinates of
+{lean}`U.monomialHom s g` along a {lean}`Subgroup.zpowers (U.monomialHom s g).right`-orbit on
+$`G / U` equals the coset monodromy element in {lean}`U`. -/
 theorem monomialHom_orbit_prod (s : U.LeftTransversal) (g : G) (q : G ⧸ U) :
     (List.ofFn fun t : Fin (Function.minimalPeriod ((monomialHom U s g).right • ·) q) ↦
         (monomialHom U s g).left (((monomialHom U s g).right⁻¹ ^ (t : ℕ)) q)).prod =

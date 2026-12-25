@@ -6,35 +6,42 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.GroupTheory.Perm.OrbitCount.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inserting copies of points into the cycles of a permutation
 
-Given a permutation `τ` of `α`, a predicate `S` and a predicate `before`, the permutation
-`Equiv.Perm.insertCopies τ S before` of `α ⊕ {p // S p}` has the cycles of `τ` with the copy
-`Sum.inr p` of each point `p` satisfying `S` inserted next to `p`: just before `p` when `before p`
-holds, and just after `p` otherwise. It is the product
-`copySwap S before * Equiv.Perm.sumCongr τ 1 * copySwap S (¬before ·)`, where
-`Equiv.Perm.copySwap S s` swaps every point `p` satisfying `S p` and `s p` with its copy.
+Given a permutation $`\tau` of $`\alpha`, a predicate $`S` and a predicate $`\operatorname{before}`,
+the permutation $`\operatorname{insertCopies}(\tau, S, \operatorname{before})` of
+$`\alpha \oplus \{p \mid S(p)\}` has the cycles of $`\tau` with the copy {forward_lean}`Sum.inr p`
+of each point $`p` satisfying $`S` inserted next to $`p`: just before $`p` when
+$`\operatorname{before}(p)` holds, and just after $`p` otherwise. It is the product
+$`\operatorname{copySwap}(S, \operatorname{before}) \cdot \operatorname{sumCongr}(\tau, 1) \cdot \operatorname{copySwap}(S, \neg \operatorname{before})`,
+where {forward_lean}`Equiv.Perm.copySwap S s` swaps every point $`p` satisfying $`S(p)` and $`s(p)`
+with its copy.
 
-Every map `f : α → ι` invariant under `τ` extends to `α ⊕ {p // S p}` by sending each copy to the
-value at its point, and when `τ` is one cycle on every fibre of `f`, so is the new permutation on
-every fibre of the extension (`Equiv.Perm.isCycleOn_insertCopies_fiber`).
+Every map $`f : \alpha \to \iota` invariant under $`\tau` extends to
+$`\alpha \oplus \{p \mid S(p)\}` by sending each copy to the value at its point, and when $`\tau` is
+one cycle on every fibre of $`f`, so is the new permutation on every fibre of the extension
+({forward}`Equiv.Perm.isCycleOn_insertCopies_fiber`).
 
-This is the successor along the `β`-curves after a handle slide of a Heegaard diagram, where the
-copies are those of the intersection points on the curve slid over, and `before` is the sign of
-the crossing.
+This is the successor along the $`\beta`-curves after a handle slide of a Heegaard diagram, where
+the copies are those of the intersection points on the curve slid over, and $`\operatorname{before}`
+is the sign of the crossing.
 
 ## Main definitions
 
-* `Equiv.Perm.copySwap`: the swap of the points satisfying a predicate with their copies.
-* `Equiv.Perm.insertCopies`: the permutation with the copies inserted into the cycles.
+* {forward}`Equiv.Perm.copySwap`: the swap of the points satisfying a predicate with their copies.
+* {forward}`Equiv.Perm.insertCopies`: the permutation with the copies inserted into the cycles.
 
 ## Main results
 
-* `Equiv.Perm.sumElim_insertCopies`: the inserted permutation preserves the extension of every
-  invariant map.
-* `Equiv.Perm.isCycleOn_insertCopies_fiber`: it is one cycle on every fibre of that extension.
+* {forward}`Equiv.Perm.sumElim_insertCopies`: the inserted permutation preserves the extension of
+  every invariant map.
+* {forward}`Equiv.Perm.isCycleOn_insertCopies_fiber`: it is one cycle on every fibre of that
+  extension.
 -/
 
 public section
@@ -50,8 +57,8 @@ section CopySwap
 variable (S s : α → Prop)
 
 open scoped Classical in
-/-- The swap of every point `p` with `S p` and `s p` with its copy `Sum.inr ⟨p, _⟩`, as a
-function. -/
+/-- The swap of every point $`p` with $`S(p)` and $`s(p)` with its copy $`\operatorname{inr}(p)`, as
+a function. -/
 private noncomputable def copySwapFun : α ⊕ {p // S p} → α ⊕ {p // S p} :=
   Sum.elim (fun p => if h : S p ∧ s p then .inr ⟨p, h.1⟩ else .inl p)
     fun q => if s q then .inl q.val else .inr q
@@ -62,8 +69,8 @@ private theorem copySwapFun_involutive : Function.Involutive (copySwapFun S s) :
   · by_cases h : S p ∧ s p <;> simp [copySwapFun, h]
   · by_cases h : s q <;> simp [copySwapFun, h, q.property]
 
-/-- The swap of every point `p` with `S p` and `s p` with its copy `Sum.inr ⟨p, _⟩` in
-`α ⊕ {p // S p}`; every other point is fixed. -/
+/-- The swap of every point $`p` with $`S(p)` and $`s(p)` with its copy $`\operatorname{inr}(p)` in
+{lean}`α ⊕ {p // S p}`; every other point is fixed. -/
 noncomputable def copySwap : Perm (α ⊕ {p // S p}) :=
   Function.Involutive.toPerm _ (copySwapFun_involutive S s)
 
@@ -97,9 +104,9 @@ end CopySwap
 
 section InsertCopies
 
-/-- The permutation of `α ⊕ {p // S p}` whose cycles are those of `τ` with the copy `Sum.inr p` of
-each point `p` satisfying `S` inserted just before `p` when `before p` holds, and just after `p`
-otherwise. -/
+/-- The permutation of {lean}`α ⊕ {p // S p}` whose cycles are those of {lean}`τ` with the copy
+{forward_lean}`Sum.inr p` of each point $`p` satisfying {lean}`S` inserted just before $`p` when
+$`\operatorname{before}(p)` holds, and just after $`p` otherwise. -/
 noncomputable def insertCopies (τ : Perm α) (S before : α → Prop) : Perm (α ⊕ {p // S p}) :=
   copySwap S before * sumCongr τ 1 * copySwap S fun p => ¬before p
 
@@ -208,8 +215,8 @@ theorem insertCopies_symm_inr_eq_inl {q : {p // S p}} (hq : before q)
     (by simpa using hq)]
   simp
 
-/-- A map invariant under `τ`, extended to the copies by its values at their points, is invariant
-under the inserted permutation. -/
+/-- A map invariant under {lean}`τ`, extended to the copies by its values at their points, is
+invariant under the inserted permutation. -/
 theorem sumElim_insertCopies {f : α → ι} (hf : ∀ p, f (τ p) = f p) (x : α ⊕ {p // S p}) :
     Sum.elim f (f ∘ Subtype.val) (insertCopies τ S before x) = Sum.elim f (f ∘ Subtype.val) x := by
   rcases x with p | q
@@ -259,8 +266,8 @@ private theorem sameCycle_insertCopies_inl_apply (p : α) :
     · exact Or.inr ⟨hτ.1, hτ.2, insertCopies_inl_eq_inr hp hτ.1 hτ.2⟩
     · exact Or.inl (insertCopies_inl_eq_inl hp hτ)
 
-/-- If `τ` is one cycle on every fibre of `f`, then the inserted permutation is one cycle on every
-fibre of the extension of `f` sending each copy to the value at its point. -/
+/-- If {lean}`τ` is one cycle on every fibre of {lean}`f`, then the inserted permutation is one
+cycle on every fibre of the extension of {lean}`f` sending each copy to the value at its point. -/
 theorem isCycleOn_insertCopies_fiber {f : α → ι} (hτ : ∀ i, τ.IsCycleOn {p | f p = i}) (i : ι) :
     (insertCopies τ S before).IsCycleOn {x | Sum.elim f (f ∘ Subtype.val) x = i} := by
   refine isCycleOn_fiber_of_forall_sameCycle_apply (e := Sum.inl) (f := f) hτ

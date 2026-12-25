@@ -7,25 +7,29 @@ module
 
 public import TauCeti.GroupTheory.PropertyT.KazhdanPair
 public import TauCeti.RepresentationTheory.Continuous.Unitary.Induced
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative property (T) and subgroups of finite index
 
 Relative property (T) is insensitive to passing to and from subgroups of finite index:
 
-* **Finite-index overgroups.** If a normal subgroup `N` of `Γ` has relative property (T), so does
-  every subgroup `Λ` in which `N ⊓ Λ` has finite index. Almost invariant vectors are close to
-  `N`-invariant vectors, by the quantitative form of relative property (T) for normal subgroups,
-  and averaging an `N`-invariant vector over coset representatives of `N ⊓ Λ` in `Λ` produces a
-  nearby `Λ`-invariant vector.
-* **Finite-index subgroups.** If a normal subgroup `Λ` of `Γ` has relative property (T) and `K` has
-  finite index in `Γ`, then `Λ ⊓ K` has relative property (T) in `K`. A representation of `K` with
-  almost invariant vectors induces one of `Γ` with almost invariant vectors; a nonzero vector of the
-  induced representation fixed by `Λ` has a nonzero value, and its values are fixed by `Λ ⊓ K`.
+* *Finite-index overgroups.* If a normal subgroup $`N` of $`\Gamma` has relative property (T), so
+  does every subgroup $`\Lambda` in which $`N \sqcap \Lambda` has finite index. Almost invariant
+  vectors are close to $`N`-invariant vectors, by the quantitative form of relative property (T) for
+  normal subgroups, and averaging an $`N`-invariant vector over coset representatives of
+  $`N \sqcap \Lambda` in $`\Lambda` produces a nearby $`\Lambda`-invariant vector.
+* *Finite-index subgroups.* If a normal subgroup $`\Lambda` of $`\Gamma` has relative property (T)
+  and $`K` has finite index in $`\Gamma`, then $`\Lambda \sqcap K` has relative property (T) in
+  $`K`. A representation of $`K` with almost invariant vectors induces one of $`\Gamma` with almost
+  invariant vectors; a nonzero vector of the induced representation fixed by $`\Lambda` has a
+  nonzero value, and its values are fixed by $`\Lambda \sqcap K`.
 
 Together these give the classical statement that a group has property (T) if and only if one, or
 equivalently every, subgroup of finite index has property (T)
-(`Subgroup.relativePropertyT_top_iff_of_finiteIndex`).
+({forward}`Subgroup.relativePropertyT_top_iff_of_finiteIndex`).
 
 Relative property (T) is used with Hilbert spaces in a universe containing the group, which
 contains the Hilbert direct sums behind the Kazhdan pair characterization and the spaces of the
@@ -33,17 +37,17 @@ induced representations.
 
 ## Main statements
 
-* `Subgroup.RelativePropertyT.of_relIndex_ne_zero`: relative property (T) passes from a normal
-  subgroup `N` to every subgroup in which `N` has finite relative index.
-* `Subgroup.RelativePropertyT.subgroupOf`: relative property (T) of a normal subgroup `Λ` passes to
-  `Λ ⊓ K` inside a subgroup `K` of finite index.
-* `Subgroup.relativePropertyT_top_iff_of_finiteIndex`: a group has property (T) if and only if a
-  subgroup of finite index has property (T).
+* {forward}`Subgroup.RelativePropertyT.of_relIndex_ne_zero`: relative property (T) passes from a
+  normal subgroup $`N` to every subgroup in which $`N` has finite relative index.
+* {forward}`Subgroup.RelativePropertyT.subgroupOf`: relative property (T) of a normal subgroup
+  $`\Lambda` passes to $`\Lambda \sqcap K` inside a subgroup $`K` of finite index.
+* {forward}`Subgroup.relativePropertyT_top_iff_of_finiteIndex`: a group has property (T) if and only
+  if a subgroup of finite index has property (T).
 
 ## References
 
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, §14.1.
-* B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Cambridge University Press
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, §14.1.
+* B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Cambridge University Press
   (2008), Theorem 1.7.1.
 -/
 
@@ -57,8 +61,9 @@ open ContRepresentation
 
 variable {Γ : Type v} [Group Γ]
 
-/-- **Relative property (T) passes to finite-index overgroups.** If a normal subgroup `N` has
-relative property (T), then so does every subgroup `Λ` in which `N ⊓ Λ` has finite index. -/
+/-- *Relative property (T) passes to finite-index overgroups.* If a normal subgroup {lean}`N` has
+relative property (T), then so does every subgroup {lean}`Λ` in which $`N \sqcap \Lambda` has finite
+index. -/
 theorem RelativePropertyT.of_relIndex_ne_zero {N Λ : Subgroup Γ} [N.Normal]
     (hN : N.RelativePropertyT.{max u v}) (hNΛ : N.relIndex Λ ≠ 0) :
     Λ.RelativePropertyT.{max u v} := by
@@ -93,9 +98,9 @@ theorem RelativePropertyT.of_relIndex_ne_zero {N Λ : Subgroup Γ} [N.Normal]
   rw [hw0, zero_sub, norm_neg] at hwη
   linarith [norm_sub_norm_le ξ η]
 
-/-- **Relative property (T) passes to subgroups of finite index.** If a normal subgroup `Λ` of `Γ`
-has relative property (T) and `K` has finite index in `Γ`, then `Λ ⊓ K` has relative property (T)
-in `K`. -/
+/-- *Relative property (T) passes to subgroups of finite index.* If a normal subgroup {lean}`Λ` of
+{lean}`Γ` has relative property (T) and {lean}`K` has finite index in {lean}`Γ`, then
+$`\Lambda \sqcap K` has relative property (T) in {lean}`K`. -/
 theorem RelativePropertyT.subgroupOf {Λ : Subgroup Γ} [Λ.Normal]
     (hΛ : Λ.RelativePropertyT.{max u v}) (K : Subgroup Γ) [K.FiniteIndex] :
     (Λ.subgroupOf K).RelativePropertyT.{max u v} := by
@@ -111,7 +116,7 @@ theorem RelativePropertyT.subgroupOf {Λ : Subgroup Γ} [Λ.Normal]
     exact hf0 (PiLp.ext h)
   exact ⟨f x, hx, apply_mem_invariants_of_mem_invariants_induced ρ hf x⟩
 
-/-- **Property (T) and subgroups of finite index.** A group has property (T) if and only if a
+/-- *Property (T) and subgroups of finite index.* A group has property (T) if and only if a
 subgroup of finite index has property (T). -/
 theorem relativePropertyT_top_iff_of_finiteIndex (K : Subgroup Γ) [K.FiniteIndex] :
     (⊤ : Subgroup Γ).RelativePropertyT.{max u v} ↔

@@ -8,46 +8,51 @@ module
 public import TauCeti.Algebra.AlgebraicGroup.Chevalley.Frobenius.Graph.FixedPoints
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Canonical.Graph.Points
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of the Steinberg map on the canonical ambient group
 
-For a graph-twisted index `d` with Dynkin type `t`, characteristic `p`, field order `q = p ^ e`
-and twist order `r`, the canonical ambient group is the group of points of the simply connected
-Chevalley group scheme `G_sc(t)` over the algebraic closure `K` of the prime field, and the
-canonical Steinberg map is `F = γ_σ ∘ Frob_q`, with `F ^ r = Frob_{q ^ r}`.
+For a graph-twisted index $`d` with Dynkin type $`t`, characteristic $`p`, field order $`q = p^e`
+and twist order $`r`, the canonical ambient group is the group of points of the simply connected
+Chevalley group scheme $`G_{\mathrm{sc}}(t)` over the algebraic closure $`K` of the prime field, and
+the canonical Steinberg map is $`F = \gamma_\sigma \circ \operatorname{Frob}_q`, with
+$`F^r = \operatorname{Frob}_{q^r}`.
 
-The fixed points of `F` are therefore fixed by the `q ^ r`-power Frobenius, so they form a finite
-group and are points over the subfield of `K` with `q ^ r` elements. Consequently they are the
-fixed points of the same graph–Frobenius map on `G_sc(t)(B)` for every ring `B` embedded in `K`
-whose image contains that subfield; the ring `B` itself may be infinite. For `B` the field with
-`q ^ r` elements, embedded by the chosen embedding, this is the model of the twisted group inside
-the finite group `G_sc(t)(𝔽_{q ^ r})`, as `SU_n(q)` sits in `SL_n(𝔽_{q²})`.
+The fixed points of $`F` are therefore fixed by the $`q^r`-power Frobenius, so they form a finite
+group and are points over the subfield of $`K` with $`q^r` elements. Consequently they are the fixed
+points of the same graph–Frobenius map on $`G_{\mathrm{sc}}(t)(B)` for every ring $`B` embedded in
+$`K` whose image contains that subfield; the ring $`B` itself may be infinite. For $`B` the field
+with $`q^r` elements, embedded by the chosen embedding, this is the model of the twisted group
+inside the finite group $`G_{\mathrm{sc}}(t)(\mathbb{F}_{q^r})`, as $`\operatorname{SU}_n(q)` sits
+in $`\operatorname{SL}_n(\mathbb{F}_{q^2})`.
 
 No comparison with the represented family carriers is made here, and no generation theorem
 for the canonical ambient group is used.
 
 ## Main definitions
 
-* `TauCeti.GraphTwistedIndex.canonicalSteinbergFixedMulEquiv`: the isomorphism from the fixed
-  points of the graph–Frobenius map over a ring embedded in `K` whose image contains the subfield
-  with `q ^ r` elements onto the fixed points of the canonical Steinberg map.
-* `TauCeti.GraphTwistedIndex.galoisFieldCanonicalSteinbergFixedMulEquiv`: its specialization to
-  the field with `q ^ r` elements and its chosen embedding.
+* {forward}`TauCeti.GraphTwistedIndex.canonicalSteinbergFixedMulEquiv`: the isomorphism from the
+  fixed points of the graph–Frobenius map over a ring embedded in $`K` whose image contains the
+  subfield with $`q^r` elements onto the fixed points of the canonical Steinberg map.
+* {forward}`TauCeti.GraphTwistedIndex.galoisFieldCanonicalSteinbergFixedMulEquiv`: its
+  specialization to the field with $`q^r` elements and its chosen embedding.
 
 ## Main results
 
-* `TauCeti.GraphTwistedIndex.fixedSubgroup_canonicalSteinberg_le_fixedSubgroup_canonicalFrobenius`:
-  the fixed points of the canonical Steinberg map are fixed by the `q ^ r`-Frobenius.
-* `TauCeti.GraphTwistedIndex.finite_fixedSubgroup_canonicalSteinberg`: the fixed points of the
-  canonical Steinberg map form a finite group.
-* `TauCeti.GraphTwistedIndex.fixedSubgroup_canonicalSteinberg_le_range_map`: every fixed point of
-  the canonical Steinberg map is the image of a point over the smaller ring.
+* {forward}`TauCeti.GraphTwistedIndex.fixedSubgroup_canonicalSteinberg_le_fixedSubgroup_canonicalFrobenius`:
+  the fixed points of the canonical Steinberg map are fixed by the $`q^r`-Frobenius.
+* {forward}`TauCeti.GraphTwistedIndex.finite_fixedSubgroup_canonicalSteinberg`: the fixed points of
+  the canonical Steinberg map form a finite group.
+* {forward}`TauCeti.GraphTwistedIndex.fixedSubgroup_canonicalSteinberg_le_range_map`: every fixed
+  point of the canonical Steinberg map is the image of a point over the smaller ring.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 11.
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*,
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 11.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_,
   §§1.17–1.19.
 -/
 
@@ -63,8 +68,8 @@ noncomputable section
 
 variable (d : GraphTwistedIndex)
 
-/-- **The fixed points of the canonical Steinberg map are fixed by a Frobenius**: for an index
-of field order `q` and twist order `r`, by the `q ^ r`-power Frobenius. -/
+/-- *The fixed points of the canonical Steinberg map are fixed by a Frobenius*: for an index
+of field order $`q` and twist order $`r`, by the $`q^r`-power Frobenius. -/
 theorem fixedSubgroup_canonicalSteinberg_le_fixedSubgroup_canonicalFrobenius :
     fixedSubgroup d.canonicalSteinberg ≤
       fixedSubgroup (d.val.canonicalFrobenius (d.val.fieldExponent * d.twistOrder)) := by
@@ -75,7 +80,7 @@ theorem fixedSubgroup_canonicalSteinberg_le_fixedSubgroup_canonicalFrobenius :
     d.val.dynkinType_valid d.diagramPerm_mem_diagramSymmetry d.val.characteristic
     d.val.fieldExponent d.val.Closure d.diagramPerm_pow_twistOrder
 
-/-- **The fixed points of the canonical Steinberg map form a finite group.** -/
+/-- *The fixed points of the canonical Steinberg map form a finite group.* -/
 theorem finite_fixedSubgroup_canonicalSteinberg :
     Finite ↥(fixedSubgroup d.canonicalSteinberg) := by
   rw [d.canonicalSteinberg_eq_chevalleyGraphAut_comp_canonicalFrobenius,
@@ -85,14 +90,15 @@ theorem finite_fixedSubgroup_canonicalSteinberg :
     d.val.fieldExponent d.val.Closure d.val.characteristic_prime.ne_one
     d.val.fieldExponent_pos.ne'
 
-/-! ## Descent to a ring containing the field with `q ^ r` elements -/
+/-! ## Descent to a ring containing the field with $`q^r` elements -/
 
 variable {B : Type w} [CommRing B] {f : B →+* d.val.Closure}
 
-/-- **Every fixed point of the canonical Steinberg map comes from the smaller ring.** If
-`f : B →+* K` is an injective homomorphism into the closure whose range contains the subfield
-with `q ^ r` elements, for `q` the field order and `r` the twist order of the index, then every
-fixed point of the canonical Steinberg map is the image of a point of `G_sc(t)(B)`. -/
+/-- *Every fixed point of the canonical Steinberg map comes from the smaller ring.* If {lean}`f`, a
+ring homomorphism from {lean}`B` to $`K`, is an injective homomorphism into the closure whose range
+contains the subfield with $`q^r` elements, for $`q` the field order and $`r` the twist order of the
+index, then every fixed point of the canonical Steinberg map is the image of a point of
+$`G_{\mathrm{sc}}(t)(B)`. -/
 theorem fixedSubgroup_canonicalSteinberg_le_range_map (hinj : Function.Injective f)
     (hf : frobeniusFixedSubring d.val.Closure d.val.characteristic
       (d.val.fieldExponent * d.twistOrder) ≤ f.range) :
@@ -107,8 +113,9 @@ theorem fixedSubgroup_canonicalSteinberg_le_range_map (hinj : Function.Injective
 
 variable [ExpChar B d.val.characteristic]
 
-/-- A homomorphism from a ring `B` to the closure intertwines the graph–Frobenius map
-`γ_σ ∘ Frob_q` of `G_sc(t)(B)` with the canonical Steinberg map. -/
+/-- A homomorphism from a ring {name}`B` to the closure intertwines the graph–Frobenius map
+$`\gamma_\sigma \circ \operatorname{Frob}_q` of $`G_{\mathrm{sc}}(t)(B)` with the canonical
+Steinberg map. -/
 theorem map_comp_chevalleyGraphAut_comp_frobenius_eq_canonicalSteinberg_comp_map
     (f : B →+* d.val.Closure) :
     (((d.val.dynkinType.scChevalleyDatum d.val.dynkinType_valid).pointsPresentation B).map
@@ -127,13 +134,14 @@ theorem map_comp_chevalleyGraphAut_comp_frobenius_eq_canonicalSteinberg_comp_map
   exact d.val.dynkinType.map_comp_chevalleyGraphAut_comp_frobenius d.val.dynkinType_valid
     d.diagramPerm_mem_diagramSymmetry f
 
-/-- **The fixed points of the canonical Steinberg map descend to a ring containing the field
-with `q ^ r` elements.** Let `f : B →+* K` be an injective homomorphism into the closure whose
-range contains the subfield with `q ^ r` elements, for `q` the field order and `r` the twist
-order of the index. Then `f` induces an isomorphism from the fixed points of the graph–Frobenius
-map `γ_σ ∘ Frob_q` on `G_sc(t)(B)` onto the fixed points of the canonical Steinberg map. The
-ring `B` need not be finite. The finite-field model is the specialization to the field with
-`q ^ r` elements, `TauCeti.GraphTwistedIndex.galoisFieldCanonicalSteinbergFixedMulEquiv`. -/
+/-- *The fixed points of the canonical Steinberg map descend to a ring containing the field with
+$`q^r` elements.* Let {lean}`f`, a ring homomorphism from {lean}`B` to $`K`, be an injective
+homomorphism into the closure whose range contains the subfield with $`q^r` elements, for $`q` the
+field order and $`r` the twist order of the index. Then {lean}`f` induces an isomorphism from the
+fixed points of the graph–Frobenius map $`\gamma_\sigma \circ \operatorname{Frob}_q` on
+$`G_{\mathrm{sc}}(t)(B)` onto the fixed points of the canonical Steinberg map. The ring {name}`B`
+need not be finite. The finite-field model is the specialization to the field with $`q^r` elements,
+{forward}`TauCeti.GraphTwistedIndex.galoisFieldCanonicalSteinbergFixedMulEquiv`. -/
 def canonicalSteinbergFixedMulEquiv (hinj : Function.Injective f)
     (hf : frobeniusFixedSubring d.val.Closure d.val.characteristic
       (d.val.fieldExponent * d.twistOrder) ≤ f.range) :
@@ -148,7 +156,7 @@ def canonicalSteinbergFixedMulEquiv (hinj : Function.Injective f)
       B).map_injective _ hinj)
     (d.fixedSubgroup_canonicalSteinberg_le_range_map hinj hf)
 
-/-- The isomorphism onto the fixed points of the canonical Steinberg map applies `f` to every
+/-- The isomorphism onto the fixed points of the canonical Steinberg map applies {lean}`f` to every
 matrix entry. -/
 @[simp]
 theorem coe_canonicalSteinbergFixedMulEquiv_apply (hinj : Function.Injective f)
@@ -166,7 +174,7 @@ theorem coe_canonicalSteinbergFixedMulEquiv_apply (hinj : Function.Injective f)
   exact MonoidHom.coe_fixedSubgroupCongrOfInjective_apply _ _ _ _ x
 
 /-- The inverse of the isomorphism reads a fixed point of the canonical Steinberg map as a
-point over `B`: mapping it back along `f` returns the point one started from. -/
+point over {name}`B`: mapping it back along {lean}`f` returns the point one started from. -/
 @[simp]
 theorem map_canonicalSteinbergFixedMulEquiv_symm_apply (hinj : Function.Injective f)
     (hf : frobeniusFixedSubring d.val.Closure d.val.characteristic
@@ -181,14 +189,14 @@ theorem map_canonicalSteinbergFixedMulEquiv_symm_apply (hinj : Function.Injectiv
   rw [canonicalSteinbergFixedMulEquiv]
   exact MonoidHom.map_fixedSubgroupCongrOfInjective_symm_apply _ _ _ _ y
 
-/-! ## The model over the field with `q ^ r` elements -/
+/-! ## The model over the field with $`q^r` elements -/
 
-/-- **The fixed points of the canonical Steinberg map are the fixed points of the
-graph–Frobenius map over the field with `q ^ r` elements.** The chosen embedding of the field
-with `q ^ r` elements into the closure, for `q` the field order and `r` the twist order of the
-index, induces an isomorphism from the fixed points of the graph–Frobenius map `γ_σ ∘ Frob_q`
-on the finite group `G_sc(t)(𝔽_{q ^ r})` onto the fixed points of the canonical Steinberg map.
-This is the finite-field model of a graph-twisted group on the canonical carrier. -/
+/-- *The fixed points of the canonical Steinberg map are the fixed points of the graph–Frobenius map
+over the field with $`q^r` elements.* The chosen embedding of the field with $`q^r` elements into
+the closure, for $`q` the field order and $`r` the twist order of the index, induces an isomorphism
+from the fixed points of the graph–Frobenius map $`\gamma_\sigma \circ \operatorname{Frob}_q` on the
+finite group $`G_{\mathrm{sc}}(t)(\mathbb{F}_{q^r})` onto the fixed points of the canonical
+Steinberg map. This is the finite-field model of a graph-twisted group on the canonical carrier. -/
 def galoisFieldCanonicalSteinbergFixedMulEquiv :
     ↥(fixedSubgroup ((d.val.dynkinType.chevalleyGraphAut d.val.dynkinType_valid
         d.diagramPerm_mem_diagramSymmetry
@@ -201,7 +209,7 @@ def galoisFieldCanonicalSteinbergFixedMulEquiv :
     (d.val.extensionGaloisFieldEmbedding d.twistOrder d.twistOrder_pos.ne').injective
     (d.val.range_extensionGaloisFieldEmbedding_eq_frobeniusFixedSubring d.twistOrder_pos.ne').ge
 
-/-- The isomorphism from the fixed points over the field with `q ^ r` elements applies the
+/-- The isomorphism from the fixed points over the field with $`q^r` elements applies the
 chosen embedding of that field to every matrix entry. -/
 @[simp]
 theorem coe_galoisFieldCanonicalSteinbergFixedMulEquiv_apply
@@ -220,7 +228,7 @@ theorem coe_galoisFieldCanonicalSteinbergFixedMulEquiv_apply
   rw [galoisFieldCanonicalSteinbergFixedMulEquiv, coe_canonicalSteinbergFixedMulEquiv_apply]
 
 /-- The inverse of the isomorphism reads a fixed point of the canonical Steinberg map as a
-point over the field with `q ^ r` elements: applying the chosen embedding of that field to its
+point over the field with $`q^r` elements: applying the chosen embedding of that field to its
 matrix entries returns the point one started from. -/
 @[simp]
 theorem map_galoisFieldCanonicalSteinbergFixedMulEquiv_symm_apply

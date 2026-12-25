@@ -8,21 +8,23 @@ module
 public import TauCeti.GroupTheory.Perm.WreathProduct.Monomial
 import Mathlib.Tactic.Group
 
+set_option doc.verso true
+
 /-!
 # Changing the transversal in the monomial embedding
 
 The monomial embedding of a group into the wreath product of a subgroup depends on a choice of
 representatives for the left cosets. Two choices give conjugate embeddings. The conjugating
-element belongs to the base group: at a coset `x` it is the difference between the two chosen
-representatives at `x`.
+element belongs to the base group: at a coset $`x` it is the difference between the two chosen
+representatives at $`x`.
 
 This relation is the algebraic input for independence of the transversal in tensor induction and
 in the Evens norm. It uses no topology or finite-index assumption. The coordinate identity is
-`TauCeti.transversalDiff_mul_lWord`.
+{name}`TauCeti.transversalDiff_mul_lWord`.
 
 ## References
 
-* L. Evens, *A generalization of the transfer map in the cohomology of groups*,
+* L. Evens, _A generalization of the transfer map in the cohomology of groups_,
   Transactions of the American Mathematical Society 108 (1963), §§2–3.
 -/
 
@@ -35,7 +37,7 @@ open TauCeti
 variable {G : Type*} [Group G] (U : Subgroup G)
 
 /-- The base-group element comparing the monomial embeddings obtained from two left
-transversals. Its coordinate at `x` is `r_s(x)⁻¹ r_t(x)` in `U`. -/
+transversals. Its coordinate at $`x` is $`r_s(x)^{-1} r_t(x)` in {lean}`U`. -/
 noncomputable def monomialChangeTransversal (s t : U.LeftTransversal) :
     WreathProduct U (G ⧸ U) :=
   SemidirectProduct.inl fun x ↦
@@ -109,7 +111,7 @@ theorem monomialHom_changeTransversal (s t : U.LeftTransversal) (g : G) :
           (monomialHom U s g * monomialChangeTransversal U s t) := by rw [h]
     _ = _ := by group
 
-/-- Relabeling the cosets by `Fin U.index` carries the same conjugacy to the finite-coordinate
+/-- Relabeling the cosets by {lean}`Fin U.index` carries the same conjugacy to the finite-coordinate
 monomial embeddings. -/
 theorem monomialFinHom_changeTransversal (s t : U.LeftTransversal)
     (e : G ⧸ U ≃ Fin U.index) (g : G) :

@@ -12,83 +12,90 @@ import TauCeti.GroupTheory.GroupAction.Transitive
 import TauCeti.GroupTheory.Perm.FinFour.Matching
 import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.Cyclic
 import TauCeti.GroupTheory.Perm.TransitiveGroupLabel.KleinFour
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Transitive subgroups of `S₃`, `S₄` and `S₅`
+# Transitive subgroups of $`S_3`, $`S_4` and $`S_5`
 
-This file classifies the transitive subgroups of the symmetric groups on three, four and five
-points up to conjugacy: each of them is conjugate to exactly one of the reference subgroups of
-`TauCeti.referenceSubgroup`, so it carries exactly one of the labels `3T1`, `3T2`, respectively
-`4T1`, …, `4T5`, respectively `5T1`, …, `5T5`.
+This file classifies the transitive subgroups of the symmetric groups on three, four and five points
+up to conjugacy: each of them is conjugate to exactly one of the reference subgroups of
+{name}`TauCeti.referenceSubgroup`, so it carries exactly one of the labels $`3T_1`, $`3T_2`,
+respectively $`4T_1`, …, $`4T_5`, respectively $`5T_1`, …, $`5T_5`.
 
 The existence half runs through the order of the subgroup. A transitive subgroup of
-`Equiv.Perm (Fin n)` has order divisible by `n`, by the orbit-stabilizer theorem, and dividing
-`n !`.
+{forward_lean}`Equiv.Perm (Fin n)` has order divisible by $`n`, by the orbit-stabilizer theorem, and
+dividing {forward_lean}`Nat.factorial n`.
 
-* In degree three the order is `3` or `6`. Order `6` is the whole group, and order `3` is index
-  two, so it is the alternating group, which is the reference subgroup of `3T1`.
-* In degree four the order is `4`, `8`, `12` or `24`. Order `24` is the whole group and order
-  `12` is the alternating group, as in degree three. Order `8` is a Sylow `2`-subgroup, and so is
-  the reference subgroup of `4T3`, so the two are conjugate by Sylow's theorem. Order `4` acts
-  regularly: if the subgroup contains an element of order four, that element is a four-cycle,
-  it generates the subgroup, and conjugating it onto `finRotate 4` gives `4T1`; otherwise every
+* In degree three the order is $`3` or $`6`. Order $`6` is the whole group, and order $`3` is index
+  two, so it is the alternating group, which is the reference subgroup of $`3T_1`.
+* In degree four the order is $`4`, $`8`, $`12` or $`24`. Order $`24` is the whole group and order
+  $`12` is the alternating group, as in degree three. Order $`8` is a Sylow $`2`-subgroup, and so is
+  the reference subgroup of $`4T_3`, so the two are conjugate by Sylow's theorem. Order $`4` acts
+  regularly: if the subgroup contains an element of order four, that element is a four-cycle, it
+  generates the subgroup, and conjugating it onto {lean}`finRotate 4` gives $`4T_1`; otherwise every
   nontrivial element is a fixed-point-free involution, that is a double transposition, and the
-  subgroup is the Klein four-group of `4T2`.
-* In degree five the order is `5`, `10`, `20`, `60` or `120`
-  (`TauCeti.natCard_mem_of_natCard_eq_five_of_isPretransitive`). Orders `120` and `60` are the
-  whole group and the alternating group. A subgroup of order dividing `20` has a unique Sylow
-  `5`-subgroup, so it lies in the normalizer of that subgroup; conjugating the Sylow subgroup
-  onto the rotation group `5T1` carries the subgroup between `5T1` and its normalizer, the
-  Frobenius group `5T3` of affine maps of `ℤ/5`. A subgroup of order `10` in between has index
-  two in `5T3`, so it contains the square of every element of `5T3`, and in particular the
-  square `i ↦ 3 - i` of `i ↦ 2 i + 1`, which generates `5T2` together with the rotation.
+  subgroup is the Klein four-group of $`4T_2`.
+* In degree five the order is $`5`, $`10`, $`20`, $`60` or $`120`
+  ({name}`TauCeti.natCard_mem_of_natCard_eq_five_of_isPretransitive`). Orders $`120` and $`60` are
+  the whole group and the alternating group. A subgroup of order dividing $`20` has a unique Sylow
+  $`5`-subgroup, so it lies in the normalizer of that subgroup; conjugating the Sylow subgroup onto
+  the rotation group $`5T_1` carries the subgroup between $`5T_1` and its normalizer, the Frobenius
+  group $`5T_3` of affine maps of $`\mathbb{Z}/5`. A subgroup of order $`10` in between has index
+  two in $`5T_3`, so it contains the square of every element of $`5T_3`, and in particular the
+  square $`i \mapsto 3 - i` of $`i \mapsto 2 i + 1`, which generates $`5T_2` together with the
+  rotation.
 
 The uniqueness half compares invariants: the orders of the reference subgroups in each degree
-are pairwise distinct, except for `4T1` and `4T2`, which have order four and are told apart by
-parity, since `4T1` contains the odd permutation `finRotate 4`.
+are pairwise distinct, except for $`4T_1` and $`4T_2`, which have order four and are told apart by
+parity, since $`4T_1` contains the odd permutation {lean}`finRotate 4`.
 
-On the way, the orders of the reference subgroups of degrees three, four and five are computed,
-the reference subgroup of `3T1` is identified with the alternating group, that of `4T3` with the
-centralizer of the double transposition `finRotate 4 ^ 2`, and that of `5T3` with the normalizer
-of the rotation group `5T1`.
+On the way, the orders of the reference subgroups of degrees three, four and five are computed, the
+reference subgroup of $`3T_1` is identified with the alternating group, that of $`4T_3` with the
+centralizer of the double transposition {lean}`finRotate 4 ^ 2`, and that of $`5T_3` with the
+normalizer of the rotation group $`5T_1`.
 
 ## Main results
 
-* `TauCeti.natCard_referenceSubgroup_three_zero`, …, `TauCeti.natCard_referenceSubgroup_five_four`:
-  the orders `3, 6`, `4, 4, 8, 12, 24` and `5, 10, 20, 60, 120` of the reference subgroups in
-  degrees three, four and five.
-* `TauCeti.not_isCyclic_referenceSubgroup_four_one`: the reference subgroup of `4T2` is not
-  cyclic, unlike that of `4T1` (`TauCeti.isCyclic_referenceSubgroup_index_zero`).
-* `TauCeti.index_referenceSubgroup_five_two`: the reference subgroup of `5T3` has index six.
-* `TauCeti.not_isSwap_of_mem_referenceSubgroup_five_two`: the reference subgroup of `5T3`
+* {forward}`TauCeti.natCard_referenceSubgroup_three_zero`, …,
+  {forward}`TauCeti.natCard_referenceSubgroup_five_four`: the orders $`3, 6`, $`4, 4, 8, 12, 24` and
+  $`5, 10, 20, 60, 120` of the reference subgroups in degrees three, four and five.
+* {forward}`TauCeti.not_isCyclic_referenceSubgroup_four_one`: the reference subgroup of $`4T_2` is
+  not cyclic, unlike that of $`4T_1` ({name}`TauCeti.isCyclic_referenceSubgroup_index_zero`).
+* {forward}`TauCeti.index_referenceSubgroup_five_two`: the reference subgroup of $`5T_3` has index
+  six.
+* {forward}`TauCeti.not_isSwap_of_mem_referenceSubgroup_five_two`: the reference subgroup of $`5T_3`
   contains no transposition.
-* `TauCeti.referenceSubgroup_five_two_eq_normalizer_referenceSubgroup_five_zero`: the reference
-  subgroup of `5T3` is the normalizer of that of `5T1`.
-* `TauCeti.referenceSubgroup_three_zero_le_alternatingGroup`,
-  `TauCeti.not_referenceSubgroup_three_one_le_alternatingGroup`: the parities of `3T1` and `3T2`,
-  `TauCeti.referenceSubgroup_four_le_alternatingGroup_iff`: the parities of the five quartic labels,
-  and `TauCeti.referenceSubgroup_five_le_alternatingGroup_iff`: the parities of the five quintic
-  labels.
-* `TauCeti.exists_le_map_conj_referenceSubgroup_four_two_iff`: a reference subgroup of degree four
-  lies in a conjugate of the dihedral group of `4T3` exactly for the labels `4T1`, `4T2` and
-  `4T3`.
-* `TauCeti.TransitiveGroupLabel.eq_of_three`, `TauCeti.TransitiveGroupLabel.eq_of_four`,
-  `TauCeti.TransitiveGroupLabel.eq_of_five`: in degrees three, four and five a subgroup carries
-  at most one label.
-* `TauCeti.existsUnique_transitiveGroupLabel_three`,
-  `TauCeti.existsUnique_transitiveGroupLabel_four`,
-  `TauCeti.existsUnique_transitiveGroupLabel_five`: a transitive subgroup of the symmetric group
-  on three, four, respectively five, points carries exactly one label, and
-  `TauCeti.existsUnique_transitiveGroupLabel`: the same in every degree from one to five.
-* `TauCeti.exists_transitiveGroupLabel_three_iff`, `TauCeti.exists_transitiveGroupLabel_four_iff`,
-  `TauCeti.exists_transitiveGroupLabel_five_iff`: a subgroup carries a label exactly when it is
-  transitive.
+* {forward}`TauCeti.referenceSubgroup_five_two_eq_normalizer_referenceSubgroup_five_zero`: the
+  reference subgroup of $`5T_3` is the normalizer of that of $`5T_1`.
+* {forward}`TauCeti.referenceSubgroup_three_zero_le_alternatingGroup`,
+  {forward}`TauCeti.not_referenceSubgroup_three_one_le_alternatingGroup`: the parities of $`3T_1`
+  and $`3T_2`, {forward}`TauCeti.referenceSubgroup_four_le_alternatingGroup_iff`: the parities of
+  the five quartic labels, and {forward}`TauCeti.referenceSubgroup_five_le_alternatingGroup_iff`:
+  the parities of the five quintic labels.
+* {forward}`TauCeti.exists_le_map_conj_referenceSubgroup_four_two_iff`: a reference subgroup of
+  degree four lies in a conjugate of the dihedral group of $`4T_3` exactly for the labels $`4T_1`,
+  $`4T_2` and $`4T_3`.
+* {forward}`TauCeti.TransitiveGroupLabel.eq_of_three`,
+  {forward}`TauCeti.TransitiveGroupLabel.eq_of_four`,
+  {forward}`TauCeti.TransitiveGroupLabel.eq_of_five`: in degrees three, four and five a subgroup
+  carries at most one label.
+* {forward}`TauCeti.existsUnique_transitiveGroupLabel_three`,
+  {forward}`TauCeti.existsUnique_transitiveGroupLabel_four`,
+  {forward}`TauCeti.existsUnique_transitiveGroupLabel_five`: a transitive subgroup of the symmetric
+  group on three, four, respectively five, points carries exactly one label, and
+  {forward}`TauCeti.existsUnique_transitiveGroupLabel`: the same in every degree from one to five.
+* {forward}`TauCeti.exists_transitiveGroupLabel_three_iff`,
+  {forward}`TauCeti.exists_transitiveGroupLabel_four_iff`,
+  {forward}`TauCeti.exists_transitiveGroupLabel_five_iff`: a subgroup carries a label exactly when
+  it is transitive.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, GTM 163, Springer, 1996, §2 and
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, GTM 163, Springer, 1996, §2 and
   Appendix B.
-* LMFDB, *Transitive groups*, entries of degrees three, four and five.
+* LMFDB, _Transitive groups_, entries of degrees three, four and five.
 -/
 
 public section
@@ -106,7 +113,7 @@ private theorem transitiveGroupLabel_of_eq {n : ℕ} {j : TransitiveGroupIndex n
 
 /-! ### Degree three -/
 
-/-- The reference subgroup of `3T1`, generated by the rotation of three points, is the
+/-- The reference subgroup of $`3T_1`, generated by the rotation of three points, is the
 alternating group. -/
 theorem closure_finRotate_three_eq_alternatingGroup :
     Subgroup.closure {finRotate 3} = alternatingGroup (Fin 3) := by
@@ -117,24 +124,24 @@ theorem closure_finRotate_three_eq_alternatingGroup :
     orderOf_eq_prime (p := 3) (by decide) (by decide), nat_card_alternatingGroup]
   simp [Nat.factorial]
 
-/-- The reference subgroup of `3T1` has order `3`. -/
+/-- The reference subgroup of $`3T_1` has order $`3`. -/
 theorem natCard_referenceSubgroup_three_zero :
     Nat.card (referenceSubgroup 3 ⟨0, by simp⟩) = 3 :=
   natCard_referenceSubgroup_index_zero _
 
-/-- The reference subgroup of `3T2` has order `6`. -/
+/-- The reference subgroup of $`3T_2` has order $`6`. -/
 theorem natCard_referenceSubgroup_three_one :
     Nat.card (referenceSubgroup 3 ⟨1, by simp⟩) = 6 := by
   rw [referenceSubgroup_three_one, Subgroup.card_top, Nat.card_perm]
   simp [Nat.factorial]
 
-/-- The reference subgroup of `3T1` consists of even permutations. -/
+/-- The reference subgroup of $`3T_1` consists of even permutations. -/
 theorem referenceSubgroup_three_zero_le_alternatingGroup :
     referenceSubgroup 3 ⟨0, by simp⟩ ≤ alternatingGroup (Fin 3) := by
   rw [referenceSubgroup_three_zero, closure_finRotate_three_eq_alternatingGroup]
 
-/-- The reference subgroup of `3T2` is not contained in the alternating group: it contains the
-odd permutation `swap 0 1`. -/
+/-- The reference subgroup of $`3T_2` is not contained in the alternating group: it contains the
+odd permutation {lean}`swap 0 1`. -/
 theorem not_referenceSubgroup_three_one_le_alternatingGroup :
     ¬ referenceSubgroup 3 ⟨1, by simp⟩ ≤ alternatingGroup (Fin 3) := by
   rw [referenceSubgroup_three_one]
@@ -180,8 +187,8 @@ theorem TransitiveGroupLabel.eq_of_three {j k : TransitiveGroupIndex 3}
     | simp only [natCard_referenceSubgroup_three_zero, natCard_referenceSubgroup_three_one] at h
       omega
 
-/-- A transitive subgroup of the symmetric group on three points carries exactly one label, `3T1`
-or `3T2`. -/
+/-- A transitive subgroup of the symmetric group on three points carries exactly one label, $`3T_1`
+or $`3T_2`. -/
 theorem existsUnique_transitiveGroupLabel_three (G : Subgroup (Perm (Fin 3)))
     [IsPretransitive G (Fin 3)] : ∃! j, TransitiveGroupLabel j G :=
   (exists_transitiveGroupLabel_three G).elim fun j hj =>
@@ -195,25 +202,25 @@ theorem exists_transitiveGroupLabel_three_iff (G : Subgroup (Perm (Fin 3))) :
 
 /-! ### Degree four -/
 
-/-- The reference subgroup of `4T3`, generated by the rotation of four points and the
+/-- The reference subgroup of $`4T_3`, generated by the rotation of four points and the
 transposition of two opposite points, is the centralizer of the double transposition
-`finRotate 4 ^ 2`. -/
+{lean}`finRotate 4 ^ 2`. -/
 theorem closure_finRotate_four_swap_eq_centralizer :
     Subgroup.closure {finRotate 4, swap 0 2} = Subgroup.centralizer {finRotate 4 ^ 2} := by
   rw [← centralizer_symmetricGroupFourMatching_two_eq_closure, symmetricGroupFourMatching_two,
     show finRotate 4 ^ 2 = swap 0 2 * swap 1 3 by decide]
 
-/-- The reference subgroup of `4T1` has order `4`. -/
+/-- The reference subgroup of $`4T_1` has order $`4`. -/
 theorem natCard_referenceSubgroup_four_zero :
     Nat.card (referenceSubgroup 4 ⟨0, by simp⟩) = 4 :=
   natCard_referenceSubgroup_index_zero _
 
-/-- The reference subgroup of `4T2` has order `4`. -/
+/-- The reference subgroup of $`4T_2` has order $`4`. -/
 theorem natCard_referenceSubgroup_four_one :
     Nat.card (referenceSubgroup 4 ⟨1, by simp⟩) = 4 :=
   IsKleinFour.card_four
 
-/-- The reference subgroup of `4T3` has order `8`. -/
+/-- The reference subgroup of $`4T_3` has order $`8`. -/
 theorem natCard_referenceSubgroup_four_two :
     Nat.card (referenceSubgroup 4 ⟨2, by simp⟩) = 8 := by
   simp only [referenceSubgroup_four_two, closure_finRotate_four_swap_eq_centralizer,
@@ -221,46 +228,46 @@ theorem natCard_referenceSubgroup_four_two :
     commute_iff_eq]
   decide
 
-/-- The reference subgroup of `4T4` has order `12`. -/
+/-- The reference subgroup of $`4T_4` has order $`12`. -/
 theorem natCard_referenceSubgroup_four_three :
     Nat.card (referenceSubgroup 4 ⟨3, by simp⟩) = 12 := by
   rw [referenceSubgroup_four_three, alternatingGroup.card_of_card_eq_four (by simp)]
 
-/-- The reference subgroup of `4T5` has order `24`. -/
+/-- The reference subgroup of $`4T_5` has order $`24`. -/
 theorem natCard_referenceSubgroup_four_four :
     Nat.card (referenceSubgroup 4 ⟨4, by simp⟩) = 24 := by
   rw [referenceSubgroup_four_four, Subgroup.card_top, Nat.card_perm]
   simp [Nat.factorial]
 
-/-- The reference subgroup of `4T2` is not cyclic: it is the Klein four-group. -/
+/-- The reference subgroup of $`4T_2` is not cyclic: it is the Klein four-group. -/
 theorem not_isCyclic_referenceSubgroup_four_one :
     ¬ IsCyclic (referenceSubgroup 4 ⟨1, by simp⟩) :=
   IsKleinFour.not_isCyclic
 
-/-- The reference subgroup of `4T1` is not contained in the alternating group: it contains the
-odd permutation `finRotate 4`. -/
+/-- The reference subgroup of $`4T_1` is not contained in the alternating group: it contains the
+odd permutation {lean}`finRotate 4`. -/
 theorem not_referenceSubgroup_four_zero_le_alternatingGroup :
     ¬ referenceSubgroup 4 ⟨0, by simp⟩ ≤ alternatingGroup (Fin 4) := by
   simp only [referenceSubgroup_four_zero, Subgroup.closure_le, Set.singleton_subset_iff,
     SetLike.mem_coe, mem_alternatingGroup, sign_finRotate]
   decide
 
-/-- The reference subgroup of `4T2` consists of even permutations. -/
+/-- The reference subgroup of $`4T_2` consists of even permutations. -/
 theorem referenceSubgroup_four_one_le_alternatingGroup :
     referenceSubgroup 4 ⟨1, by simp⟩ ≤ alternatingGroup (Fin 4) := by
   rw [referenceSubgroup_four_one]
   exact Subgroup.map_subtype_le _
 
-/-- The reference subgroup of `4T1`, the cyclic group of the rotation of four points, lies in
-that of `4T3`. -/
+/-- The reference subgroup of $`4T_1`, the cyclic group of the rotation of four points, lies in
+that of $`4T_3`. -/
 theorem referenceSubgroup_four_zero_le_referenceSubgroup_four_two :
     referenceSubgroup 4 ⟨0, by simp⟩ ≤ referenceSubgroup 4 ⟨2, by simp⟩ := by
   rw [referenceSubgroup_four_zero, referenceSubgroup_four_two]
   exact Subgroup.closure_mono (by simp)
 
-/-- The reference subgroup of `4T2`, the Klein four-group, lies in that of `4T3`: its nontrivial
+/-- The reference subgroup of $`4T_2`, the Klein four-group, lies in that of $`4T_3`: its nontrivial
 elements are the three double transpositions, and each of them commutes with the double
-transposition `finRotate 4 ^ 2`. -/
+transposition {lean}`finRotate 4 ^ 2`. -/
 theorem referenceSubgroup_four_one_le_referenceSubgroup_four_two :
     referenceSubgroup 4 ⟨1, by simp⟩ ≤ referenceSubgroup 4 ⟨2, by simp⟩ := by
   rw [referenceSubgroup_four_one, referenceSubgroup_four_two,
@@ -278,28 +285,28 @@ theorem referenceSubgroup_four_one_le_referenceSubgroup_four_two :
         symmetricGroupFourMatching_one, symmetricGroupFourMatching_two] <;>
       decide +kernel
 
-/-- The reference subgroup of `4T3` is not contained in the alternating group: it contains the
-odd permutation `finRotate 4`. -/
+/-- The reference subgroup of $`4T_3` is not contained in the alternating group: it contains the
+odd permutation {lean}`finRotate 4`. -/
 theorem not_referenceSubgroup_four_two_le_alternatingGroup :
     ¬ referenceSubgroup 4 ⟨2, by simp⟩ ≤ alternatingGroup (Fin 4) := fun h =>
   not_referenceSubgroup_four_zero_le_alternatingGroup
     (referenceSubgroup_four_zero_le_referenceSubgroup_four_two.trans h)
 
-/-- The reference subgroup of `4T4` consists of even permutations. -/
+/-- The reference subgroup of $`4T_4` consists of even permutations. -/
 theorem referenceSubgroup_four_three_le_alternatingGroup :
     referenceSubgroup 4 ⟨3, by simp⟩ ≤ alternatingGroup (Fin 4) :=
   le_of_eq referenceSubgroup_four_three
 
-/-- The reference subgroup of `4T5` is not contained in the alternating group. -/
+/-- The reference subgroup of $`4T_5` is not contained in the alternating group. -/
 theorem not_referenceSubgroup_four_four_le_alternatingGroup :
     ¬ referenceSubgroup 4 ⟨4, by simp⟩ ≤ alternatingGroup (Fin 4) := fun h =>
   not_referenceSubgroup_four_zero_le_alternatingGroup
     (le_top.trans (referenceSubgroup_four_four ▸ h))
 
-/-- **The parities of the quartic labels.** Of the five transitive subgroups of the symmetric
-group on four points, the Klein four-group of `4T2` and the alternating group of `4T4` consist of
-even permutations, and the cyclic, dihedral and symmetric groups of `4T1`, `4T3` and `4T5` do
-not. -/
+/-- *The parities of the quartic labels.* Of the five transitive subgroups of the symmetric group on
+four points, the Klein four-group of $`4T_2` and the alternating group of $`4T_4` consist of even
+permutations, and the cyclic, dihedral and symmetric groups of $`4T_1`, $`4T_3` and $`4T_5` do not.
+-/
 theorem referenceSubgroup_four_le_alternatingGroup_iff (j : TransitiveGroupIndex 4) :
     referenceSubgroup 4 j ≤ alternatingGroup (Fin 4) ↔ (j : ℕ) = 1 ∨ (j : ℕ) = 3 := by
   obtain ⟨a, ha⟩ := j
@@ -311,10 +318,10 @@ theorem referenceSubgroup_four_le_alternatingGroup_iff (j : TransitiveGroupIndex
   · exact iff_of_true referenceSubgroup_four_three_le_alternatingGroup (by simp)
   · exact iff_of_false not_referenceSubgroup_four_four_le_alternatingGroup (by simp)
 
-/-- **Which quartic labels a dihedral group of order eight contains.** A reference subgroup of
-degree four lies in a conjugate of the reference subgroup of `4T3` exactly for the labels `4T1`,
-`4T2` and `4T3`; the alternating group of `4T4` and the symmetric group of `4T5` have order `12`
-and `24`, which do not divide `8`. -/
+/-- *Which quartic labels a dihedral group of order eight contains.* A reference subgroup of degree
+four lies in a conjugate of the reference subgroup of $`4T_3` exactly for the labels $`4T_1`,
+$`4T_2` and $`4T_3`; the alternating group of $`4T_4` and the symmetric group of $`4T_5` have order
+$`12` and $`24`, which do not divide $`8`. -/
 theorem exists_le_map_conj_referenceSubgroup_four_two_iff (j : TransitiveGroupIndex 4) :
     (∃ τ : Perm (Fin 4), referenceSubgroup 4 j ≤
         (referenceSubgroup 4 ⟨2, by simp⟩).map (MulAut.conj τ).toMonoidHom) ↔ (j : ℕ) ≤ 2 := by
@@ -368,7 +375,7 @@ theorem TransitiveGroupLabel.eq_of_four {j k : TransitiveGroupIndex 4}
       omega
 
 /-- A subgroup of order four of the symmetric group on four points that is not killed by squaring
-carries the label `4T1`. -/
+carries the label $`4T_1`. -/
 theorem _root_.Subgroup.transitiveGroupLabel_four_zero_of_exists_sq_ne_one
     (G : Subgroup (Perm (Fin 4))) (hG : Nat.card G = 4) (hcyc : ∃ g ∈ G, g ^ 2 ≠ 1) :
     TransitiveGroupLabel (⟨0, by simp⟩ : TransitiveGroupIndex 4) G := by
@@ -390,7 +397,7 @@ theorem _root_.Subgroup.transitiveGroupLabel_four_zero_of_exists_sq_ne_one
     MulEquiv.coe_toMonoidHom, MulAut.conj_apply, hτ]
 
 /-- A transitive subgroup of order four of the symmetric group on four points carries a label,
-`4T1` if it is cyclic and `4T2` otherwise. -/
+$`4T_1` if it is cyclic and $`4T_2` otherwise. -/
 private theorem exists_transitiveGroupLabel_four_of_natCard_eq_four (G : Subgroup (Perm (Fin 4)))
     [IsPretransitive G (Fin 4)] (hG : Nat.card G = 4) : ∃ j, TransitiveGroupLabel j G := by
   -- Either `G` contains an element of order four, which generates it, or every element of `G`
@@ -423,10 +430,10 @@ private theorem exists_transitiveGroupLabel_four_of_natCard_eq_four (G : Subgrou
     exact (Set.ext_iff.1 (alternatingGroup.coe_kleinFour_of_card_eq_four (by simp)) _).2
       (Or.inr hcycle)
 
-/-- **A subgroup of the symmetric group on four points with the order of `4T3`, `4T4` or `4T5`
-carries that label.** For `2 ≤ j`, the reference subgroup of `4T(j + 1)` has order `8`, `12` or
-`24`. Order eight makes the subgroup a Sylow `2`-subgroup, conjugate to the reference subgroup of
-`4T3`; order twelve makes it the alternating group, of index two; order `24` makes it the whole
+/-- *A subgroup of the symmetric group on four points with the order of $`4T_3`, $`4T_4` or $`4T_5`
+carries that label.* For $`2 \le j`, the reference subgroup of $`4T(j + 1)` has order $`8`, $`12` or
+$`24`. Order eight makes the subgroup a Sylow $`2`-subgroup, conjugate to the reference subgroup of
+$`4T_3`; order twelve makes it the alternating group, of index two; order $`24` makes it the whole
 group. No transitivity is assumed: it follows from the order. -/
 theorem _root_.Subgroup.transitiveGroupLabel_four_of_two_le_of_natCard_eq
     (G : Subgroup (Perm (Fin 4))) {j : TransitiveGroupIndex 4} (hj : 2 ≤ (j : ℕ))
@@ -485,7 +492,7 @@ theorem exists_transitiveGroupLabel_four (G : Subgroup (Perm (Fin 4)))
       (by decide) (by rw [hk, natCard_referenceSubgroup_four_four])⟩
 
 /-- A transitive subgroup of the symmetric group on four points carries exactly one label, one of
-`4T1`, …, `4T5`. -/
+$`4T_1`, …, $`4T_5`. -/
 theorem existsUnique_transitiveGroupLabel_four (G : Subgroup (Perm (Fin 4)))
     [IsPretransitive G (Fin 4)] : ∃! j, TransitiveGroupLabel j G :=
   (exists_transitiveGroupLabel_four G).elim fun j hj =>
@@ -503,12 +510,12 @@ section DegreeFive
 
 local instance transitiveGroupLabelFactPrimeFive : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
 
-/-- The reference subgroup of `5T1` has order `5`. -/
+/-- The reference subgroup of $`5T_1` has order $`5`. -/
 theorem natCard_referenceSubgroup_five_zero :
     Nat.card (referenceSubgroup 5 ⟨0, by simp⟩) = 5 :=
   natCard_referenceSubgroup_index_zero _
 
-/-- The reference subgroup of `5T1` is a Sylow `5`-subgroup of the symmetric group on five
+/-- The reference subgroup of $`5T_1` is a Sylow $`5`-subgroup of the symmetric group on five
 points. -/
 theorem exists_sylow_eq_referenceSubgroup_five_zero :
     ∃ P : Sylow 5 (Perm (Fin 5)),
@@ -522,20 +529,21 @@ theorem exists_sylow_eq_referenceSubgroup_five_zero :
     omega
   exact ⟨(IsPGroup.of_card (n := 1) (hC.trans (pow_one 5).symm)).toSylow (hCi ▸ by decide), rfl⟩
 
-/-- The reference subgroup of `5T1` lies in that of `5T2`. -/
+/-- The reference subgroup of $`5T_1` lies in that of $`5T_2`. -/
 theorem referenceSubgroup_five_zero_le_referenceSubgroup_five_one :
     referenceSubgroup 5 ⟨0, by simp⟩ ≤ referenceSubgroup 5 ⟨1, by simp⟩ := by
   rw [referenceSubgroup_five_zero, referenceSubgroup_five_one]
   exact Subgroup.closure_mono (by simp)
 
-/-- The reference subgroup of `5T1` lies in that of `5T3`. -/
+/-- The reference subgroup of $`5T_1` lies in that of $`5T_3`. -/
 theorem referenceSubgroup_five_zero_le_referenceSubgroup_five_two :
     referenceSubgroup 5 ⟨0, by simp⟩ ≤ referenceSubgroup 5 ⟨2, by simp⟩ := by
   rw [referenceSubgroup_five_zero, referenceSubgroup_five_two]
   exact Subgroup.closure_mono (by simp)
 
-/-- The reference subgroup of `5T3`, generated by the rotation `i ↦ i + 1` and the affine map
-`i ↦ 2 i + 1` of `ℤ/5`, is the normalizer of the reference subgroup of `5T1`. -/
+/-- The reference subgroup of $`5T_3`, generated by the rotation $`i \mapsto i + 1` and the affine
+map $`i \mapsto 2 i + 1` of $`\mathbb{Z}/5`, is the normalizer of the reference subgroup of $`5T_1`.
+-/
 theorem referenceSubgroup_five_two_eq_normalizer_referenceSubgroup_five_zero :
     referenceSubgroup 5 ⟨2, by simp⟩ =
       Subgroup.normalizer (referenceSubgroup 5 ⟨0, by simp⟩ : Set (Perm (Fin 5))) := by
@@ -582,7 +590,7 @@ theorem referenceSubgroup_five_two_eq_normalizer_referenceSubgroup_five_zero :
   exact Nat.le_of_dvd Nat.card_pos
     (Nat.Coprime.mul_dvd_of_dvd_of_dvd (by decide : Nat.Coprime 5 4) h5 h4)
 
-/-- The reference subgroup of `5T3` has order `20`. -/
+/-- The reference subgroup of $`5T_3` has order $`20`. -/
 theorem natCard_referenceSubgroup_five_two :
     Nat.card (referenceSubgroup 5 ⟨2, by simp⟩) = 20 := by
   obtain ⟨P, hP⟩ := exists_sylow_eq_referenceSubgroup_five_zero
@@ -593,8 +601,8 @@ private theorem formPerm_five_sq_eq_doubleSwap :
     ([0, 1, 3, 2].formPerm : Perm (Fin 5)) ^ 2 = swap 0 3 * swap 1 2 := by
   decide
 
-/-- The reference subgroup of `5T2` lies in that of `5T3`: the double transposition
-`i ↦ 3 - i` generating it with the rotation is the square of `i ↦ 2 i + 1`. -/
+/-- The reference subgroup of $`5T_2` lies in that of $`5T_3`: the double transposition
+$`i \mapsto 3 - i` generating it with the rotation is the square of $`i \mapsto 2 i + 1`. -/
 theorem referenceSubgroup_five_one_le_referenceSubgroup_five_two :
     referenceSubgroup 5 ⟨1, by simp⟩ ≤ referenceSubgroup 5 ⟨2, by simp⟩ := by
   rw [referenceSubgroup_five_one, referenceSubgroup_five_two, Subgroup.closure_le]
@@ -603,7 +611,7 @@ theorem referenceSubgroup_five_one_le_referenceSubgroup_five_two :
   · rw [← formPerm_five_sq_eq_doubleSwap]
     exact pow_mem (Subgroup.subset_closure (by simp)) _
 
-/-- The reference subgroup of `5T3` has index `6`. -/
+/-- The reference subgroup of $`5T_3` has index $`6`. -/
 theorem index_referenceSubgroup_five_two :
     (referenceSubgroup 5 ⟨2, by simp⟩).index = 6 := by
   have h := (referenceSubgroup 5 ⟨2, by simp⟩).index_mul_card
@@ -611,9 +619,9 @@ theorem index_referenceSubgroup_five_two :
   simp only [Nat.factorial] at h
   omega
 
-/-- The reference subgroup of `5T3` contains no transposition: a subgroup of
-`Equiv.Perm (Fin 5)` whose order is divisible by `5` and which contains a transposition is the
-whole symmetric group, whereas this one has order `20`. -/
+/-- The reference subgroup of $`5T_3` contains no transposition: a subgroup of
+{lean}`Equiv.Perm (Fin 5)` whose order is divisible by $`5` and which contains a transposition is
+the whole symmetric group, whereas this one has order $`20`. -/
 theorem not_isSwap_of_mem_referenceSubgroup_five_two {σ : Perm (Fin 5)}
     (hσ : σ ∈ referenceSubgroup 5 ⟨2, by simp⟩) : ¬ σ.IsSwap := by
   classical
@@ -625,14 +633,14 @@ theorem not_isSwap_of_mem_referenceSubgroup_five_two {σ : Perm (Fin 5)}
   rw [htop, Subgroup.card_top, Nat.card_perm, Nat.card_fin] at h
   simp [Nat.factorial] at h
 
-/-- The reference subgroup of `5T2` consists of even permutations. -/
+/-- The reference subgroup of $`5T_2` consists of even permutations. -/
 theorem referenceSubgroup_five_one_le_alternatingGroup :
     referenceSubgroup 5 ⟨1, by simp⟩ ≤ alternatingGroup (Fin 5) := by
   rw [referenceSubgroup_five_one, Subgroup.closure_le]
   rintro σ (rfl | rfl) <;> rw [SetLike.mem_coe, mem_alternatingGroup] <;> decide
 
-/-- The reference subgroup of `5T3` is not contained in the alternating group: it contains the
-odd permutation `i ↦ 2 i + 1`, a four-cycle. -/
+/-- The reference subgroup of $`5T_3` is not contained in the alternating group: it contains the
+odd permutation $`i \mapsto 2 i + 1`, a four-cycle. -/
 theorem not_referenceSubgroup_five_two_le_alternatingGroup :
     ¬ referenceSubgroup 5 ⟨2, by simp⟩ ≤ alternatingGroup (Fin 5) := by
   rw [referenceSubgroup_five_two, Subgroup.closure_le]
@@ -640,7 +648,7 @@ theorem not_referenceSubgroup_five_two_le_alternatingGroup :
   exact absurd (mem_alternatingGroup.1 (h (by simp : ([0, 1, 3, 2].formPerm : Perm (Fin 5)) ∈ _)))
     (by decide)
 
-/-- The reference subgroup of `5T2` has order `10`. -/
+/-- The reference subgroup of $`5T_2` has order $`10`. -/
 theorem natCard_referenceSubgroup_five_one :
     Nat.card (referenceSubgroup 5 ⟨1, by simp⟩) = 10 := by
   have h20 := Subgroup.card_dvd_of_le referenceSubgroup_five_one_le_referenceSubgroup_five_two
@@ -662,36 +670,36 @@ theorem natCard_referenceSubgroup_five_one :
   have : g ≤ 20 := Nat.le_of_dvd (by decide) h20
   interval_cases g <;> omega
 
-/-- The reference subgroup of `5T4` has order `60`. -/
+/-- The reference subgroup of $`5T_4` has order $`60`. -/
 theorem natCard_referenceSubgroup_five_three :
     Nat.card (referenceSubgroup 5 ⟨3, by simp⟩) = 60 := by
   rw [referenceSubgroup_five_three, nat_card_alternatingGroup]
   simp [Nat.factorial]
 
-/-- The reference subgroup of `5T5` has order `120`. -/
+/-- The reference subgroup of $`5T_5` has order $`120`. -/
 theorem natCard_referenceSubgroup_five_four :
     Nat.card (referenceSubgroup 5 ⟨4, by simp⟩) = 120 := by
   rw [referenceSubgroup_five_four, Subgroup.card_top, Nat.card_perm, Nat.card_fin]
   norm_num [Nat.factorial]
 
-/-- The reference subgroup of `5T1`, the rotation group, consists of even permutations: it lies
-in the dihedral group of `5T2`. -/
+/-- The reference subgroup of $`5T_1`, the rotation group, consists of even permutations: it lies
+in the dihedral group of $`5T_2`. -/
 theorem referenceSubgroup_five_zero_le_alternatingGroup :
     referenceSubgroup 5 ⟨0, by simp⟩ ≤ alternatingGroup (Fin 5) :=
   referenceSubgroup_five_zero_le_referenceSubgroup_five_one.trans
     referenceSubgroup_five_one_le_alternatingGroup
 
-/-- The reference subgroup of `5T5` is not contained in the alternating group: it is the whole
-symmetric group, which contains the odd permutations of `5T3`. -/
+/-- The reference subgroup of $`5T_5` is not contained in the alternating group: it is the whole
+symmetric group, which contains the odd permutations of $`5T_3`. -/
 theorem not_referenceSubgroup_five_four_le_alternatingGroup :
     ¬ referenceSubgroup 5 ⟨4, by simp⟩ ≤ alternatingGroup (Fin 5) := fun h =>
   not_referenceSubgroup_five_two_le_alternatingGroup
     (le_top.trans (referenceSubgroup_five_four ▸ h))
 
-/-- **The parities of the quintic labels.** Of the five transitive subgroups of the symmetric
-group on five points, the cyclic group of `5T1`, the dihedral group of `5T2` and the alternating
-group of `5T4` consist of even permutations, and the Frobenius group of `5T3` and the symmetric
-group of `5T5` do not. -/
+/-- *The parities of the quintic labels.* Of the five transitive subgroups of the symmetric
+group on five points, the cyclic group of $`5T_1`, the dihedral group of $`5T_2` and the alternating
+group of $`5T_4` consist of even permutations, and the Frobenius group of $`5T_3` and the symmetric
+group of $`5T_5` do not. -/
 theorem referenceSubgroup_five_le_alternatingGroup_iff (j : TransitiveGroupIndex 5) :
     referenceSubgroup 5 j ≤ alternatingGroup (Fin 5) ↔
       (j : ℕ) = 0 ∨ (j : ℕ) = 1 ∨ (j : ℕ) = 3 := by
@@ -721,7 +729,7 @@ theorem TransitiveGroupLabel.eq_of_five {j k : TransitiveGroupIndex 5}
       omega
 
 /-- A subgroup of the symmetric group on five points lying between the reference subgroups of
-`5T1` and `5T3` carries a label. -/
+$`5T_1` and $`5T_3` carries a label. -/
 private theorem exists_transitiveGroupLabel_five_of_le_of_le {H : Subgroup (Perm (Fin 5))}
     (hC : referenceSubgroup 5 ⟨0, by simp⟩ ≤ H) (hF : H ≤ referenceSubgroup 5 ⟨2, by simp⟩) :
     ∃ j, TransitiveGroupLabel j H := by
@@ -770,7 +778,7 @@ private theorem exists_transitiveGroupLabel_five_of_le_of_le {H : Subgroup (Perm
   · exact ⟨⟨2, by simp⟩, transitiveGroupLabel_of_eq
       (Subgroup.eq_of_le_of_card_ge hF (by rw [hH, natCard_referenceSubgroup_five_two]))⟩
 
-/-- A subgroup of the symmetric group on five points of order `5`, `10` or `20` carries a
+/-- A subgroup of the symmetric group on five points of order $`5`, $`10` or $`20` carries a
 label. -/
 private theorem exists_transitiveGroupLabel_five_of_natCard_dvd_twenty
     (G : Subgroup (Perm (Fin 5))) (h5 : 5 ∣ Nat.card G) (h20 : Nat.card G ∣ 20) :
@@ -829,7 +837,7 @@ theorem exists_transitiveGroupLabel_five (G : Subgroup (Perm (Fin 5)))
     (by simpa using natCard_dvd_natCard_of_isPretransitive (G := G) (X := Fin 5))
 
 /-- A transitive subgroup of the symmetric group on five points carries exactly one label, one of
-`5T1`, …, `5T5`. -/
+$`5T_1`, …, $`5T_5`. -/
 theorem existsUnique_transitiveGroupLabel_five (G : Subgroup (Perm (Fin 5)))
     [IsPretransitive G (Fin 5)] : ∃! j, TransitiveGroupLabel j G :=
   (exists_transitiveGroupLabel_five G).elim fun j hj =>
@@ -843,8 +851,8 @@ theorem exists_transitiveGroupLabel_five_iff (G : Subgroup (Perm (Fin 5))) :
 
 end DegreeFive
 
-/-- **The labelled classification in degrees one to five.** A transitive subgroup of the symmetric
-group on `n` points, `1 ≤ n ≤ 5`, carries exactly one label. -/
+/-- *The labelled classification in degrees one to five.* A transitive subgroup of the symmetric
+group on {lean}`n` points, $`1 \le n \le 5`, carries exactly one label. -/
 theorem existsUnique_transitiveGroupLabel {n : ℕ} (h1 : 1 ≤ n) (h5 : n ≤ 5)
     (G : Subgroup (Perm (Fin n))) [IsPretransitive G (Fin n)] :
     ∃! j, TransitiveGroupLabel j G := by

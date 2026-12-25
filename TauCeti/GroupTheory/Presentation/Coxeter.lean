@@ -10,69 +10,73 @@ public import Mathlib.GroupTheory.Coxeter.Basic
 public import Mathlib.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Data.List.Sym
 public import Mathlib.Order.Sym2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Auditable Coxeter relator lists
 
 A Coxeter presentation is normally published as a diagram: a set of involutions, one per node, with
 a braid relation on each edge and a commuting relation on each non-edge. Mathlib turns a
-`CoxeterMatrix` into a group through `CoxeterMatrix.relationsSet`, the *range* of
-`CoxeterMatrix.relation`, which is a set indexed by ordered pairs rather than an explicit list whose
-entries and length a reviewer can audit. This file produces that finite relator list, one relator
-per unordered pair of nodes, the diagonal included, so that the `n` involution relators `sᵢ ^ 2` are
-among them.
+{name}`CoxeterMatrix` into a group through {name}`CoxeterMatrix.relationsSet`, the _range_ of
+{name}`CoxeterMatrix.relation`, which is a set indexed by ordered pairs rather than an explicit list
+whose entries and length a reviewer can audit. This file produces that finite relator list, one
+relator per unordered pair of nodes, the diagonal included, so that the $`n` involution relators
+$`s_i^2` are among them.
 
-The count is the point. `TauCeti.length_coxeterRelators` says that a diagram on `n` nodes has
-`(n + 1).choose 2 = n * (n + 1) / 2` relators — the number of unordered pairs with repetition
-allowed, not `n.choose 2`.
+The count is the point. {forward}`TauCeti.length_coxeterRelators` says that a diagram on $`n` nodes
+has {forward_lean}`(n + 1).choose 2 = n * (n + 1) / 2` relators — the number of unordered pairs with
+repetition allowed, not {forward_lean}`Nat.choose n 2`.
 
 The ordered-pair set and the unordered-pair list need not agree: for distinct nodes,
-`(sᵢ sⱼ) ^ mᵢⱼ` and `(sⱼ sᵢ) ^ mᵢⱼ` can be distinct elements of the free group, so the list has to
-pick one of the two orders — here the one increasing in the node numbering. They are conjugate, so
-the two sets have the same normal closure, which is what
-`TauCeti.normalClosure_relatorSet_coxeterRelators` proves and what makes the presented groups the
-same.
+$`(s_i s_j)^m_{ij}` and $`(s_j s_i)^m_{ij}` can be distinct elements of the free group, so the list
+has to pick one of the two orders — here the one increasing in the node numbering. They are
+conjugate, so the two sets have the same normal closure, which is what
+{forward}`TauCeti.normalClosure_relatorSet_coxeterRelators` proves and what makes the presented
+groups the same.
 
 A published diagram is usually simply laced: every edge carries the label three and every non-edge
-the label two. `TauCeti.coxeterMatrixOfEdges` builds the `CoxeterMatrix` of such a diagram from the
-list of its edges, so that a transcribed row records the edges the source draws rather than a
-hand-built matrix. No presentation of a named group is asserted here.
+the label two. {forward}`TauCeti.coxeterMatrixOfEdges` builds the {name}`CoxeterMatrix` of such a
+diagram from the list of its edges, so that a transcribed row records the edges the source draws
+rather than a hand-built matrix. No presentation of a named group is asserted here.
 
 ## Main definitions
 
-* `TauCeti.coxeterMatrixOfEdges`: the Coxeter matrix of a simply laced diagram, from its edges.
-* `TauCeti.coxeterRelator`: the relator expression `(sᵢ sⱼ) ^ M i j`.
-* `TauCeti.coxeterRelatorsOfList` and `TauCeti.coxeterRelators`: one Coxeter relator per unordered
-  pair of nodes, the diagonal included.
+* {forward}`TauCeti.coxeterMatrixOfEdges`: the Coxeter matrix of a simply laced diagram, from its
+  edges.
+* {forward}`TauCeti.coxeterRelator`: the relator expression $`(s_i s_j)^M i j`.
+* {forward}`TauCeti.coxeterRelatorsOfList` and {forward}`TauCeti.coxeterRelators`: one Coxeter
+  relator per unordered pair of nodes, the diagonal included.
 
 ## Main results
 
-* `TauCeti.length_coxeterRelators`: the relator count of a diagram on `n` nodes.
-* `TauCeti.normalClosure_relatorSet_coxeterRelators`: the finite list and Mathlib's ordered-pair
-  set have the same normal closure.
-* `TauCeti.mulEquivCoxeterGroup`: the group presented by the Coxeter relator list of `M` is
-  `M.Group`.
-* `TauCeti.mulEquivPresentedGroupCoxeterAppend`: the group presented by that list followed by
-  further relators is the group defined by Mathlib's Coxeter relations together with those extra
+* {forward}`TauCeti.length_coxeterRelators`: the relator count of a diagram on $`n` nodes.
+* {forward}`TauCeti.normalClosure_relatorSet_coxeterRelators`: the finite list and Mathlib's
+  ordered-pair set have the same normal closure.
+* {forward}`TauCeti.mulEquivCoxeterGroup`: the group presented by the Coxeter relator list of $`M`
+  is {name}`CoxeterMatrix.Group` of $`M`.
+* {forward}`TauCeti.mulEquivPresentedGroupCoxeterAppend`: the group presented by that list followed
+  by further relators is the group defined by Mathlib's Coxeter relations together with those extra
   relations.
-* `TauCeti.of_mul_of_pow_coxeterRelators_append` and
-  `TauCeti.of_mul_of_self_coxeterRelators_append`: in the group presented by that list followed by
-  further relators, `(sᵢ sⱼ) ^ M i j = 1`, and every generator is an involution.
-* `TauCeti.GroupPresentation.mulEquivCoxeterGroup` and
-  `TauCeti.GroupPresentation.mulEquivPresentedGroupCoxeterAppend`: the same two conclusions for a
-  transcribed presentation row. Neither asks the row's relators to be the Coxeter relators, or the
-  Coxeter relators followed by the extras, on the nose: each takes as hypothesis only that the
+* {forward}`TauCeti.of_mul_of_pow_coxeterRelators_append` and
+  {forward}`TauCeti.of_mul_of_self_coxeterRelators_append`: in the group presented by that list
+  followed by further relators, $`(s_i s_j)^M i j = 1`, and every generator is an involution.
+* {forward}`TauCeti.GroupPresentation.mulEquivCoxeterGroup` and
+  {forward}`TauCeti.GroupPresentation.mulEquivPresentedGroupCoxeterAppend`: the same two conclusions
+  for a transcribed presentation row. Neither asks the row's relators to be the Coxeter relators, or
+  the Coxeter relators followed by the extras, on the nose: each takes as hypothesis only that the
   relation set of the transcription and the relation set of that list have the same normal closure,
   which is the datum the quotient depends on.
-  `TauCeti.Relator.relatorSet_eq_of_mem_map_toWord_iff` can supply such a hypothesis from
+  {name}`TauCeti.Relator.relatorSet_eq_of_mem_map_toWord_iff` can supply such a hypothesis from
   compiled-word membership.
 
 ## References
 
-`TauCeti.coxeterRelatorsOfList` is built from Mathlib's `List.sym2` in `Mathlib.Data.List.Sym`,
-whose `List.length_sym2` supplies the relator count, and from `Sym2.inf`/`Sym2.sup` in
-`Mathlib.Data.Sym.Sym2.Order`, which pick the canonical ordered representative of an unordered
-pair.
+{forward}`TauCeti.coxeterRelatorsOfList` is built from Mathlib's {name}`List.sym2` in
+{module}`Mathlib.Data.List.Sym`, whose {name}`List.length_sym2` supplies the relator count, and from
+{name}`Sym2.inf`/{name}`Sym2.sup` in {module -checked}`Mathlib.Data.Sym.Sym2.Order`, which pick the
+canonical ordered representative of an unordered pair.
 -/
 
 public section
@@ -117,8 +121,8 @@ theorem coxeterMatrixOfEdges_apply [DecidableEq B] (edges : List (B × B)) (i j 
       if i = j then 1 else if (i, j) ∈ edges ∨ (j, i) ∈ edges then 3 else 2 := by
   simp only [coxeterMatrixOfEdges, Matrix.of_apply]
 
-/-- The Coxeter relator `(sᵢ sⱼ) ^ M i j`, as an auditable relator expression. On the diagonal
-`M i i = 1`, so this is the involution relator `sᵢ ^ 2` written as `(sᵢ sᵢ) ^ 1`. -/
+/-- The Coxeter relator $`(s_i s_j)^M i j`, as an auditable relator expression. On the diagonal
+{lean}`M i i = 1`, so this is the involution relator $`s_i^2` written as $`(s_i s_i)^1`. -/
 def coxeterRelator (M : CoxeterMatrix B) (i j : B) : Relator B :=
   .pow (.mul (.gen i) (.gen j)) (M i j)
 
@@ -149,28 +153,29 @@ theorem toFreeGroup_coxeterRelator (M : CoxeterMatrix B) (i j : B) :
   simp only [coxeterRelator, Relator.toFreeGroup_pow, Relator.toFreeGroup_mul,
     Relator.toFreeGroup_gen, CoxeterMatrix.relation]
 
-/-- The Coxeter relators drawn from a list of nodes: one relator `(sᵢ sⱼ) ^ M i j` for each
+/-- The Coxeter relators drawn from a list of nodes: one relator $`(s_i s_j)^M i j` for each
 unordered pair of list entries, including pairs that use the same entry, so that the involution
 relators are among them. Duplicate entries can produce repeated relators. The pair is written in
 increasing order.
 
-The unordered pairs are Mathlib's `List.sym2`; `Sym2.inf` and `Sym2.sup` name the smaller and the
-larger node, which is the choice of order the free group forces on the transcription. -/
+The unordered pairs are Mathlib's {name}`List.sym2`; {name}`Sym2.inf` and {name}`Sym2.sup` name the
+smaller and the larger node, which is the choice of order the free group forces on the
+transcription. -/
 def coxeterRelatorsOfList [LinearOrder B] (M : CoxeterMatrix B) (l : List B) : List (Relator B) :=
   l.sym2.map fun z => coxeterRelator M z.inf z.sup
 
 /-- The Coxeter relator list is obtained by mapping the canonically ordered representative of
 each unordered pair of list positions to its Coxeter relator.
 
-This is the unfolding lemma for the sealed body, and like `TauCeti.GroupPresentation.relators_def`
-it is deliberately not `@[simp]`: it lets a concrete finite presentation audit the compiled words
-without the definition being exposed. -/
+This is the unfolding lemma for the sealed body, and like
+{name}`TauCeti.GroupPresentation.relators_def` it is deliberately not {attr}`@[simp]`: it lets a
+concrete finite presentation audit the compiled words without the definition being exposed. -/
 theorem coxeterRelatorsOfList_def [LinearOrder B] (M : CoxeterMatrix B) (l : List B) :
     coxeterRelatorsOfList M l = l.sym2.map fun z => coxeterRelator M z.inf z.sup := by
   rw [coxeterRelatorsOfList]
 
-/-- A list of length `n` yields `(n + 1).choose 2` Coxeter relators, the number of unordered pairs
-of list positions with repetition allowed. -/
+/-- A list of length $`n` yields {forward_lean}`(n + 1).choose 2` Coxeter relators, the number of
+unordered pairs of list positions with repetition allowed. -/
 @[simp]
 theorem length_coxeterRelatorsOfList [LinearOrder B] (M : CoxeterMatrix B) (l : List B) :
     (coxeterRelatorsOfList M l).length = (l.length + 1).choose 2 := by
@@ -207,18 +212,19 @@ private theorem coxeterRelator_mem_or_swap_mem [LinearOrder B] (M : CoxeterMatri
   · exact Or.inl (by simpa [inf_of_le_left h, sup_of_le_right h] using hmem)
   · exact Or.inr (by simpa [inf_of_le_right h, sup_of_le_left h] using hmem)
 
-/-- The Coxeter relators of a matrix indexed by `Fin n`, in the order of the Bourbaki-style node
-numbering `0, 1, …, n - 1`. -/
+/-- The Coxeter relators of a matrix indexed by {lean}`Fin n`, in the order of the Bourbaki-style
+node numbering $`0, 1, \ldots, n - 1`. -/
 def coxeterRelators {n : ℕ} (M : CoxeterMatrix (Fin n)) : List (Relator (Fin n)) :=
   coxeterRelatorsOfList M (List.finRange n)
 
-/-- The numbered Coxeter relator list uses the nodes `0, …, n - 1` in that order. This is the
-unfolding lemma for the sealed body, and like `coxeterRelatorsOfList_def` it is not `@[simp]`. -/
+/-- The numbered Coxeter relator list uses the nodes $`0, \ldots, n - 1` in that order. This is the
+unfolding lemma for the sealed body, and like {name}`coxeterRelatorsOfList_def` it is not
+{attr}`@[simp]`. -/
 theorem coxeterRelators_def {n : ℕ} (M : CoxeterMatrix (Fin n)) :
     coxeterRelators M = coxeterRelatorsOfList M (List.finRange n) := by
   rw [coxeterRelators]
 
-/-- Membership in the Coxeter relator list of a `Fin n`-indexed matrix: every pair of nodes
+/-- Membership in the Coxeter relator list of a {lean}`Fin n`-indexed matrix: every pair of nodes
 contributes, so the only condition is that the relator be the one of a pair, written in the
 canonical increasing order. -/
 @[simp]
@@ -228,22 +234,22 @@ theorem mem_coxeterRelators_iff {n : ℕ} {M : CoxeterMatrix (Fin n)} {t : Relat
   exact ⟨fun ⟨i, _, j, _, h⟩ => ⟨i, j, h⟩,
     fun ⟨i, j, h⟩ => ⟨i, List.mem_finRange i, j, List.mem_finRange j, h⟩⟩
 
-/-- A Coxeter diagram on `n` nodes has `(n + 1).choose 2` relators. -/
+/-- A Coxeter diagram on {lean}`n` nodes has {lean}`(n + 1).choose 2` relators. -/
 @[simp]
 theorem length_coxeterRelators {n : ℕ} (M : CoxeterMatrix (Fin n)) :
     (coxeterRelators M).length = (n + 1).choose 2 := by
   rw [coxeterRelators, length_coxeterRelatorsOfList, List.length_finRange]
 
-/-- If `(b * a) ^ m` lies in a normal subgroup `N`, then so does `(a * b) ^ m`, the two being
-conjugate by `a`. -/
+/-- If $`(b \cdot a)^m` lies in a normal subgroup {lean}`N`, then so does $`(a \cdot b)^m`, the two
+being conjugate by {lean}`a`. -/
 private theorem pow_mul_mem_of_pow_mul_swap_mem {G : Type*} [Group G] {N : Subgroup G}
     (hN : N.Normal) (a b : G) (m : ℕ) (h : (b * a) ^ m ∈ N) : (a * b) ^ m ∈ N := by
   have key : a * (b * a) ^ m * a⁻¹ = (a * b) ^ m := by rw [← mul_pow_mul, mul_inv_cancel_right]
   exact key ▸ hN.conj_mem _ h a
 
-/-- **The finite Coxeter relator list presents the same group as Mathlib's relation set.** The two
-sets of relations need not coincide: for distinct nodes, only one of `(sᵢ sⱼ) ^ mᵢⱼ` and
-`(sⱼ sᵢ) ^ mᵢⱼ` is transcribed. They are conjugate and so have the same normal closure. -/
+/-- *The finite Coxeter relator list presents the same group as Mathlib's relation set.* The two
+sets of relations need not coincide: for distinct nodes, only one of $`(s_i s_j)^m_{ij}` and
+$`(s_j s_i)^m_{ij}` is transcribed. They are conjugate and so have the same normal closure. -/
 theorem normalClosure_relatorSet_coxeterRelatorsOfList [LinearOrder B] (M : CoxeterMatrix B)
     {l : List B} (hl : ∀ i : B, i ∈ l) :
     Subgroup.normalClosure (Relator.relatorSet (coxeterRelatorsOfList M l)) =
@@ -279,14 +285,15 @@ theorem normalClosure_relatorSet_coxeterRelatorsOfList_append [LinearOrder B] (M
   rw [Relator.relatorSet_append, Subgroup.normalClosure_union, Subgroup.normalClosure_union,
     normalClosure_relatorSet_coxeterRelatorsOfList M hl]
 
-/-- The `Fin n`-indexed form of `TauCeti.normalClosure_relatorSet_coxeterRelatorsOfList`. -/
+/-- The {lean}`Fin n`-indexed form of
+{name}`TauCeti.normalClosure_relatorSet_coxeterRelatorsOfList`. -/
 theorem normalClosure_relatorSet_coxeterRelators {n : ℕ} (M : CoxeterMatrix (Fin n)) :
     Subgroup.normalClosure (Relator.relatorSet (coxeterRelators M)) =
       Subgroup.normalClosure M.relationsSet :=
   normalClosure_relatorSet_coxeterRelatorsOfList M fun _ => List.mem_finRange _
 
-/-- The `Fin n`-indexed form of
-`TauCeti.normalClosure_relatorSet_coxeterRelatorsOfList_append`. -/
+/-- The {lean}`Fin n`-indexed form of
+{name}`TauCeti.normalClosure_relatorSet_coxeterRelatorsOfList_append`. -/
 theorem normalClosure_relatorSet_coxeterRelators_append {n : ℕ} (M : CoxeterMatrix (Fin n))
     (extra : List (Relator (Fin n))) :
     Subgroup.normalClosure (Relator.relatorSet (coxeterRelators M ++ extra)) =
@@ -303,9 +310,9 @@ theorem mulEquivCoxeterGroup_apply_of {n : ℕ} (M : CoxeterMatrix (Fin n)) (i :
     mulEquivCoxeterGroup M (PresentedGroup.of i) = M.simple i :=
   QuotientGroup.quotientMulEquivOfEq_mk _ _
 
-/-- **The Coxeter relator list followed by further relators presents Mathlib's Coxeter relations
-together with those extra relations.** Taking `extra = []` recovers
-`TauCeti.mulEquivCoxeterGroup`. -/
+/-- *The Coxeter relator list followed by further relators presents Mathlib's Coxeter relations
+together with those extra relations.* Taking {lean}`extra = []` recovers
+{name}`TauCeti.mulEquivCoxeterGroup`. -/
 def mulEquivPresentedGroupCoxeterAppend {n : ℕ} (M : CoxeterMatrix (Fin n))
     (extra : List (Relator (Fin n))) :
     PresentedGroup (Relator.relatorSet (coxeterRelators M ++ extra)) ≃*
@@ -318,8 +325,8 @@ theorem mulEquivPresentedGroupCoxeterAppend_apply_of {n : ℕ} (M : CoxeterMatri
     mulEquivPresentedGroupCoxeterAppend M extra (PresentedGroup.of i) = PresentedGroup.of i :=
   QuotientGroup.quotientMulEquivOfEq_mk _ _
 
-/-- **Every Coxeter relation of `M` holds in a presented group whose relators are the Coxeter
-relators of `M` followed by any further relators**, in either order of the two generators. -/
+/-- *Every Coxeter relation of {lean}`M` holds in a presented group whose relators are the Coxeter
+relators of {lean}`M` followed by any further relators*, in either order of the two generators. -/
 @[simp]
 theorem of_mul_of_pow_coxeterRelators_append {n : ℕ} (M : CoxeterMatrix (Fin n))
     (extra : List (Relator (Fin n))) (i j : Fin n) :
@@ -333,8 +340,8 @@ theorem of_mul_of_pow_coxeterRelators_append {n : ℕ} (M : CoxeterMatrix (Fin n
   rw [CoxeterMatrix.relation, map_pow, map_mul] at key
   exact key
 
-/-- **Every generator is an involution in a presented group whose relators are the Coxeter
-relators of `M` followed by any further relators.** -/
+/-- *Every generator is an involution in a presented group whose relators are the Coxeter
+relators of {lean}`M` followed by any further relators.* -/
 @[simp]
 theorem of_mul_of_self_coxeterRelators_append {n : ℕ} (M : CoxeterMatrix (Fin n))
     (extra : List (Relator (Fin n))) (i : Fin n) :
@@ -342,12 +349,10 @@ theorem of_mul_of_self_coxeterRelators_append {n : ℕ} (M : CoxeterMatrix (Fin 
         PresentedGroup (Relator.relatorSet (coxeterRelators M ++ extra))) = 1 := by
   simpa [M.diagonal] using of_mul_of_pow_coxeterRelators_append M extra i i
 
-/-- **A transcription whose relations have the same normal closure as the Coxeter relators of `M`
-presents
-`M.Group`.**
-A presentation row that adds relators to the diagram — every published Y-diagram row does, its
-spider relator being the addition — is served by
-`TauCeti.GroupPresentation.mulEquivPresentedGroupCoxeterAppend` instead.
+/-- *A transcription whose relations have the same normal closure as the Coxeter relators of
+{lean}`M` presents {lean}`M.Group`.* A presentation row that adds relators to the diagram — every
+published Y-diagram row does, its spider relator being the addition — is served by
+{forward}`TauCeti.GroupPresentation.mulEquivPresentedGroupCoxeterAppend` instead.
 
 The hypothesis is stated at the normal-closure level, so it also applies when different relation
 sets generate the same normal subgroup. -/
@@ -379,12 +384,12 @@ theorem GroupPresentation.mulEquivCoxeterGroup_apply_of (P : GroupPresentation)
           (QuotientGroup.quotientMulEquivOfEq_mk _ (FreeGroup.of i))
       _ = _ := _root_.TauCeti.mulEquivCoxeterGroup_apply_of M i
 
-/-- **A transcription whose relations have the same normal closure as the Coxeter relators of `M`
-followed by further relators presents the Coxeter relations together with those extra relations.**
-This is the form an
-audited Y-diagram presentation row uses: the record supplies the generator names, the source, and
-the count checks, the diagram supplies the Coxeter relators, and the row's own relators — the spider
-relator, and for the Monster the relator `Z` as well — are the extras. -/
+/-- *A transcription whose relations have the same normal closure as the Coxeter relators of
+{lean}`M` followed by further relators presents the Coxeter relations together with those extra
+relations.* This is the form an audited Y-diagram presentation row uses: the record supplies the
+generator names, the source, and the count checks, the diagram supplies the Coxeter relators, and
+the row's own relators — the spider relator, and for the Monster the relator $`Z` as well — are the
+extras. -/
 def GroupPresentation.mulEquivPresentedGroupCoxeterAppend (P : GroupPresentation)
     (M : CoxeterMatrix (Fin P.generatorCount)) (extra : List (Relator (Fin P.generatorCount)))
     (h : Subgroup.normalClosure (Relator.relatorSet P.transcribed) =

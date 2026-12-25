@@ -9,37 +9,44 @@ public import TauCeti.GroupTheory.GroupAction.Primitive.Basic
 public import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 
 import Mathlib.Algebra.Group.Subgroup.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitivity of the two actions of a wreath product
 
-The permutation wreath product `D ≀ Sym(ι)` has two natural actions, with opposite behaviour.
+The permutation wreath product $`D \wr \operatorname{Sym}(\iota)` has two natural actions, with
+opposite behaviour.
 
-The imprimitive action on `ι × Λ` is never primitive once `ι` and `Λ` each have at least two
-points: every fibre `{i} × Λ` is a block, and such a fibre is neither a single point nor the whole
-space.  This is the block structure that gives the action its name.
+The imprimitive action on $`\iota \times \Lambda` is never primitive once $`\iota` and $`\Lambda`
+each have at least two points: every fibre $`\{i\} \times \Lambda` is a block, and such a fibre is
+neither a single point nor the whole space. This is the block structure that gives the action its
+name.
 
-For the product action on `ι → Λ`, let the group `D` act faithfully and primitively, but not
-regularly, on `Λ`.  When `ι` is finite, `D ≀ Sym(ι)` acts primitively on the
-function space `ι → Λ`.  The nonregularity hypothesis is essential.  It provides a nontrivial
-stabilizer of a base point; primitivity and faithfulness then say that this stabilizer moves every
-other point.  Applied in a single coordinate, such an element turns any nonsingleton block
-containing a constant function into a block containing a pair that differs in only one coordinate.
-Primitivity of the `D`-action then fills that coordinate, symmetry fills every coordinate, and the
-base group fills the whole function space.
+For the product action on $`\iota \to \Lambda`, let the group $`D` act faithfully and primitively,
+but not regularly, on $`\Lambda`. When $`\iota` is finite, $`D \wr \operatorname{Sym}(\iota)` acts
+primitively on the function space $`\iota \to \Lambda`. The nonregularity hypothesis is essential.
+It provides a nontrivial stabilizer of a base point; primitivity and faithfulness then say that this
+stabilizer moves every other point. Applied in a single coordinate, such an element turns any
+nonsingleton block containing a constant function into a block containing a pair that differs in
+only one coordinate. Primitivity of the $`D`-action then fills that coordinate, symmetry fills every
+coordinate, and the base group fills the whole function space.
 
 ## Main results
 
-* `TauCeti.WreathProduct.isBlock_fst_preimage_singleton`: each fibre `{i} × Λ` is a block for the
-  imprimitive action.
-* `TauCeti.WreathProduct.not_isPreprimitive_imprimitive`: the imprimitive action of `D ≀ Sym(ι)`
-  on `ι × Λ` is not primitive when `ι` and `Λ` are nontrivial.
-* `TauCeti.WreathProduct.isPreprimitive_product`: the product action of `D ≀ Sym(ι)` is
-  primitive when the action of `D` is faithful, primitive, and nonregular.
+* {forward}`TauCeti.WreathProduct.isBlock_fst_preimage_singleton`: each fibre
+  $`\{i\} \times \Lambda` is a block for the imprimitive action.
+* {forward}`TauCeti.WreathProduct.not_isPreprimitive_imprimitive`: the imprimitive action of
+  $`D \wr \operatorname{Sym}(\iota)` on $`\iota \times \Lambda` is not primitive when $`\iota` and
+  $`\Lambda` are nontrivial.
+* {forward}`TauCeti.WreathProduct.isPreprimitive_product`: the product action of
+  $`D \wr \operatorname{Sym}(\iota)` is primitive when the action of $`D` is faithful, primitive,
+  and nonregular.
 
 ## References
 
-* J. D. Dixon and B. Mortimer, *Permutation Groups*, Theorem 2.7A.
+* J. D. Dixon and B. Mortimer, _Permutation Groups_, Theorem 2.7A.
 -/
 
 public section
@@ -56,21 +63,23 @@ variable {D : Type u} {ι : Type v} {Λ : Type w} [Group D] [MulAction D Λ]
 
 /-! ### The imprimitive action -/
 
-/-- The first projection `ι × Λ → ι`, equivariant from the imprimitive action of `D ≀ Sym(ι)` to
-the action of the top group `Sym(ι)` along the projection `SemidirectProduct.rightHom`. -/
+/-- The first projection $`\iota \times \Lambda \to \iota`, equivariant from the imprimitive action
+of $`D \wr \operatorname{Sym}(\iota)` to the action of the top group $`\operatorname{Sym}(\iota)`
+along the projection {name}`SemidirectProduct.rightHom`. -/
 private def fstMulActionHom :
     ι × Λ →ₑ[(SemidirectProduct.rightHom : WreathProduct D ι →* Equiv.Perm ι)] ι where
   toFun := Prod.fst
   map_smul' _ _ := rfl
 
-/-- Each fibre `{i} × Λ` is a block for the imprimitive action of `D ≀ Sym(ι)` on `ι × Λ`. -/
+/-- Each fibre $`\{i\} \times \Lambda` is a block for the imprimitive action of
+$`D \wr \operatorname{Sym}(\iota)` on $`\iota \times \Lambda`. -/
 theorem isBlock_fst_preimage_singleton (i : ι) :
     IsBlock (WreathProduct D ι) (Prod.fst ⁻¹' {i} : Set (ι × Λ)) :=
   (IsTrivialBlock.isBlock (G := Equiv.Perm ι) (Or.inl Set.subsingleton_singleton)).preimage
     (fstMulActionHom (D := D) (Λ := Λ))
 
-/-- **The imprimitive action is not primitive.** When there are at least two fibres with at least
-two points each, a fibre `{i} × Λ` is a block that is neither a subsingleton nor the whole
+/-- *The imprimitive action is not primitive.* When there are at least two fibres with at least two
+points each, a fibre $`\{i\} \times \Lambda` is a block that is neither a subsingleton nor the whole
 space. -/
 theorem not_isPreprimitive_imprimitive [Nontrivial ι] [Nontrivial Λ] :
     ¬ IsPreprimitive (WreathProduct D ι) (ι × Λ) := by
@@ -90,9 +99,10 @@ theorem not_isPreprimitive_imprimitive [Nontrivial ι] [Nontrivial Λ] :
 
 /-! ### The product action -/
 
-/-- If a block of the product action contains the constant function `fun _ ↦ a` and a function
-differing from it in the single coordinate `i` (with value `b ≠ a`), then, by primitivity of the
-base action, it contains every function differing from the constant one in coordinate `i`. -/
+/-- If a block of the product action contains the constant function {lean}`fun _ ↦ a` and a function
+differing from it in the single coordinate {lean}`i` (with value $`b \ne a`), then, by primitivity
+of the base action, it contains every function differing from the constant one in coordinate
+{lean}`i`. -/
 private lemma update_mem_of_update_mem_ne [DecidableEq ι] [IsPreprimitive D Λ]
     {B : Set (ι → Λ)} (hB : IsBlock (WreathProduct D ι) B) {a b : Λ} (hba : b ≠ a)
     (hc : (fun _ : ι ↦ a) ∈ B) (i : ι) (hbB : Function.update (fun _ : ι ↦ a) i b ∈ B)
@@ -126,9 +136,9 @@ private lemma update_mem_of_update_mem_ne [DecidableEq ι] [IsPreprimitive D Λ]
   rw [Set.mem_preimage, hvary] at hz
   exact hz
 
-/-- If a block of the product action contains the constant function `fun _ ↦ a` and all its
-perturbations in the coordinate `i`, then it contains all its perturbations in any coordinate
-`j`: the transposition `(i j)` in the top group transports one to the other. -/
+/-- If a block of the product action contains the constant function {lean}`fun _ ↦ a` and all its
+perturbations in the coordinate {lean}`i`, then it contains all its perturbations in any coordinate
+{lean}`j`: the transposition $`(i\ j)` in the top group transports one to the other. -/
 private lemma update_mem_of_forall_update_mem [DecidableEq ι] {B : Set (ι → Λ)}
     (hB : IsBlock (WreathProduct D ι) B) {a : Λ} (hc : (fun _ : ι ↦ a) ∈ B) {i : ι}
     (hvary : ∀ z, Function.update (fun _ : ι ↦ a) i z ∈ B) (j : ι) (z : Λ) :
@@ -152,9 +162,9 @@ private lemma update_mem_of_forall_update_mem [DecidableEq ι] {B : Set (ι → 
   exact Set.smul_mem_smul_set (hvary z)
 
 /-- For a finite index type, a block of the product action containing the constant function
-`fun _ ↦ a` and all its single-coordinate perturbations is the whole space: the single-coordinate
-elements of the base group stabilize it and generate the base group, which is transitive on the
-function space. -/
+{lean}`fun _ ↦ a` and all its single-coordinate perturbations is the whole space: the
+single-coordinate elements of the base group stabilize it and generate the base group, which is
+transitive on the function space. -/
 private lemma eq_univ_of_forall_update_mem [Finite ι] [DecidableEq ι] [IsPretransitive D Λ]
     {B : Set (ι → Λ)} (hB : IsBlock (WreathProduct D ι) B) {a : Λ} (hc : (fun _ : ι ↦ a) ∈ B)
     (hvaryAt : ∀ (j : ι) (z : Λ), Function.update (fun _ : ι ↦ a) j z ∈ B) : B = Set.univ := by
@@ -182,10 +192,10 @@ private lemma eq_univ_of_forall_update_mem [Finite ι] [DecidableEq ι] [IsPretr
   rw [← huc, ← mem_stabilizer_iff.mp huB]
   exact Set.smul_mem_smul_set hc
 
-/-- A nonsingleton block of the product action through the constant function `fun _ ↦ a`
-contains a function differing from it in a single coordinate.  A nontrivial element of the
-stabilizer of `a` moves the exceptional coordinate of a block member without moving the constant
-tuple, and a base element then flattens the remaining coordinates. -/
+/-- A nonsingleton block of the product action through the constant function {lean}`fun _ ↦ a`
+contains a function differing from it in a single coordinate. A nontrivial element of the stabilizer
+of {lean}`a` moves the exceptional coordinate of a block member without moving the constant tuple,
+and a base element then flattens the remaining coordinates. -/
 private lemma exists_update_mem_ne [DecidableEq ι] [FaithfulSMul D Λ]
     [IsPreprimitive D Λ]
     {B : Set (ι → Λ)} (hB : IsBlock (WreathProduct D ι) B) {a : Λ} (ha : stabilizer D a ≠ ⊥)
@@ -240,10 +250,10 @@ private lemma exists_update_mem_ne [DecidableEq ι] [FaithfulSMul D Λ]
 /-- The product action of a full permutation wreath product is primitive when its base action is
 faithful and primitive but not regular.
 
-Here nonregularity is expressed as failure of `IsCancelSMul`: for a pretransitive action,
-`IsCancelSMul D Λ` says exactly that every point stabilizer is trivial.  The hypotheses imply the
-usual lower bound of three on the size of a finite `Λ`; stating the theorem this way also covers
-infinite primitive actions. -/
+Here nonregularity is expressed as failure of {name}`IsCancelSMul`: for a pretransitive action,
+{lean}`IsCancelSMul D Λ` says exactly that every point stabilizer is trivial. The hypotheses imply
+the usual lower bound of three on the size of a finite {lean}`Λ`; stating the theorem this way also
+covers infinite primitive actions. -/
 theorem isPreprimitive_product [Finite ι] [FaithfulSMul D Λ]
     [IsPreprimitive D Λ] (hnotRegular : ¬ IsCancelSMul D Λ) :
     IsPreprimitive (WreathProduct D ι) (ι → Λ) := by

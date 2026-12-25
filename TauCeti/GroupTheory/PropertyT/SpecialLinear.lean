@@ -26,12 +26,15 @@ import TauCeti.GroupTheory.HaagerupProperty.PropertyT
 import TauCeti.GroupTheory.PropertyT.Foelner
 import TauCeti.GroupTheory.SemidirectProduct
 import TauCeti.RepresentationTheory.Continuous.Unitary.SpectralMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative property (T) for `(ℤ² ⋊ G, ℤ²)` and Burger's criterion
 
 Let `G` be a group acting on `ℤ²` through an injective homomorphism `ι : G →* SL(2, ℤ)` and column
-multiplication `TauCeti.slTwoAction`. We prove **Burger's theorem**: the normal subgroup `ℤ²` inside
+multiplication `TauCeti.slTwoAction`. We prove *Burger's theorem*: the normal subgroup `ℤ²` inside
 `ℤ² ⋊ G` has relative property (T) whenever `G` is nonamenable (equivalently, lacks Følner sets).
 Conversely, when `G` has Følner sets, the semidirect product `ℤ² ⋊ ι.range` (which lives in
 `Type 0` and can be lifted into any universe `u`) is amenable and hence has Følner sets, so the
@@ -44,7 +47,7 @@ injective homomorphism `ι : G →* SL(2, ℤ)` and in particular for subgroups 
 (equivalently, is not amenable when discrete).
 
 Specializing to `G = SL(2, ℤ)` (which contains a rank-two free subgroup by Sanov's theorem and is
-therefore nonamenable) gives the **Kazhdan–Margulis theorem** that `(ℤ² ⋊ SL(2, ℤ), ℤ²)` has
+therefore nonamenable) gives the *Kazhdan–Margulis theorem* that `(ℤ² ⋊ SL(2, ℤ), ℤ²)` has
 relative property (T), hence `ℤ² ⋊ SL(2, ℤ)` fails the Haagerup property. Specializing to Sanov's
 free subgroup gives relative property (T) for `(ℤ² ⋊ F₂, ℤ²)`; specializing to a unipotent shear
 subgroup shows that `(ℤ² ⋊ ℤ, ℤ²)` does not have relative property (T).
@@ -69,7 +72,7 @@ Let `P` be the spectral projection-valued measure of `ρ|_{ℤ²}` on the compac
    identity concentrates `P.diag (ξ_(K, n))` arbitrarily close to `{1}` while assigning zero mass
    to `{1}`, and equivariance of `P.diag` under `ρ (inr g⁻¹)` shows that the pushed-forward
    probability measures on `OnePoint ℝ` are asymptotically `G`-invariant.
-4. By Prokhorov compactness of `ProbabilityMeasure (OnePoint ℝ)`, a weak-* cluster point of these
+4. By Prokhorov compactness of `ProbabilityMeasure (OnePoint ℝ)`, a weak-\* cluster point of these
    pushforwards is a `G`-invariant Borel probability measure on `OnePoint ℝ`. Furstenberg's
    projective-line concentration lemma (`TauCeti.hasFoelnerSets_of_injective_sl2z_of_map_smul_eq`)
    then forces `G` to have Følner sets, a contradiction.
@@ -101,13 +104,13 @@ Let `P` be the spectral projection-valued measure of `ρ|_{ℤ²}` on the compac
 
 * D. A. Kazhdan, *On the connection of the dual space of a group with the structure of its closed
   subgroups*, Funct. Anal. Appl. 1 (1967), 63–65.
-* G. A. Margulis, *Explicit constructions of expanders*, Problemy Peredači Informacii 9 (1973),
+* G. A. Margulis, _Explicit constructions of expanders_, Problemy Peredači Informacii 9 (1973),
   71–80.
-* M. Burger, *Kazhdan constants for `SL(3, ℤ)`*, J. Reine Angew. Math. 413 (1991), 36–67,
+* M. Burger, _Kazhdan constants for `SL(3, ℤ)`_, J. Reine Angew. Math. 413 (1991), 36–67,
   Proposition 3.
-* B. Bekka, P. de la Harpe and A. Valette, *Kazhdan's Property (T)*, Cambridge University Press,
+* B. Bekka, P. de la Harpe and A. Valette, _Kazhdan's Property (T)_, Cambridge University Press,
   2008, §4.2.
-* C. Anantharaman and S. Popa, *An Introduction to II₁ Factors*, Example 14.2.8.
+* C. Anantharaman and S. Popa, _An Introduction to II₁ Factors_, Example 14.2.8.
 -/
 
 noncomputable section
@@ -119,8 +122,8 @@ namespace TauCeti
 
 namespace BurgerProof
 
-/-- Fundamental-domain coordinate in `[-1/2, 1/2)` of a point on the unit-period circle
-`AddCircle (1 : ℝ)`. -/
+/-- Fundamental-domain coordinate in $`[-1/2, 1/2)` of a point on the unit-period circle
+{lean}`AddCircle (1 : ℝ)`. -/
 def torusAngle (x : AddCircle (1 : ℝ)) : ℝ :=
   (AddCircle.measurableEquivIco (1 : ℝ) (-1 / 2) x : ℝ)
 
@@ -156,7 +159,7 @@ theorem torusAngle_eq_zero_iff (x : AddCircle (1 : ℝ)) :
   · rintro rfl
     simpa using torusAngle_coe_of_mem (t := 0) (by constructor <;> norm_num)
 
-/-- Coordinates in `[-1/2, 1/2)²` of a character on `ℤ²`. -/
+/-- Coordinates in $`[-1/2, 1/2)^2` of a character on $`\mathbb{Z}^2`. -/
 def torusCoords (χ : PontryaginDual (Multiplicative (Fin 2 → ℤ))) (j : Fin 2) : ℝ :=
   torusAngle ((AddCircle.homeomorphCircle one_ne_zero).symm
     (χ (Multiplicative.ofAdd (Pi.single j 1))))
@@ -203,7 +206,8 @@ theorem torusCoords_eq_zero_iff (χ : PontryaginDual (Multiplicative (Fin 2 → 
     rw [Homeomorph.symm_apply_eq, AddCircle.homeomorphCircle_apply]
     exact AddCircle.toCircle_zero.symm
 
-/-- The dual torus endomorphism induced by `slTwoAction A` for `A ∈ SL(2, ℤ)`. -/
+/-- The dual torus endomorphism induced by {lean}`slTwoAction A` for
+$`A \in \operatorname{SL}(2, \mathbb{Z})`. -/
 def dualTorusMap (A : SL(2, ℤ)) :
     PontryaginDual (Multiplicative (Fin 2 → ℤ)) →ₜ*
       PontryaginDual (Multiplicative (Fin 2 → ℤ)) :=
@@ -243,8 +247,8 @@ theorem torusCoords_dualTorusMap_eq_mulVec (A : SL(2, ℤ))
     Homeomorph.symm_apply_apply]
   exact torusAngle_coe_of_mem (hsmall j)
 
-/-- On `{t : ℝ | δ ≤ |t| ∧ |t| ≤ 1/2}` (`0 < δ ≤ 1/2`), the squared chord distance
-`‖toCircle t - 1‖²` is bounded below by a strictly positive constant. -/
+/-- On {lean}`{t : ℝ | δ ≤ |t| ∧ |t| ≤ 1/2}` ($`0 < \delta \le 1/2`), the squared chord distance
+$`\|\operatorname{toCircle}(t) - 1\|^2` is bounded below by a strictly positive constant. -/
 theorem exists_pos_le_norm_toCircle_sub_one_sq {δ : ℝ} (hδ : 0 < δ) (hδ2 : δ ≤ 1 / 2) :
     ∃ c : ℝ, 0 < c ∧ ∀ t : ℝ, δ ≤ |t| → |t| ≤ 1 / 2 →
       c ≤ ‖(AddCircle.toCircle (t : AddCircle (1 : ℝ)) : ℂ) - 1‖ ^ 2 := by
@@ -291,8 +295,8 @@ theorem exists_pos_le_norm_toCircle_sub_one_sq {δ : ℝ} (hδ : 0 < δ) (hδ2 :
   · exact Or.inr ⟨by rwa [abs_of_nonneg hnonneg] at ht1, (abs_le.mp ht2).2⟩
   · exact Or.inl ⟨by linarith [(abs_le.mp ht2).1], by linarith [abs_of_neg hneg]⟩
 
-/-- Symplectic projection `v ↦ [-v 1 : v 0]` from `ℝ²` to `OnePoint ℝ`, sending lines with
-`v 0 = 0` to `∞` and `v 0 ≠ 0` to `-v 1 / v 0`. -/
+/-- Symplectic projection $`v \mapsto [-v 1 : v 0]` from $`\mathbb{R}^2` to {lean}`OnePoint ℝ`,
+sending lines with {lean}`v 0 = 0` to $`\infty` and {lean}`v 0 ≠ 0` to {lean}`-v 1 / v 0`. -/
 def symplecticProj (v : Fin 2 → ℝ) : OnePoint ℝ :=
   if v 0 = 0 then (∞ : OnePoint ℝ) else ((-v 1 / v 0 : ℝ) : OnePoint ℝ)
 
@@ -313,8 +317,9 @@ theorem measurable_symplecticProj {_ : MeasurableSpace (OnePoint ℝ)} [BorelSpa
   · exact OnePoint.continuous_coe.measurable.comp
       (((continuous_apply 1).neg.measurable).div (continuous_apply 0).measurable)
 
-/-- Because `J (g⁻¹)ᵀ = g J` for `J = !![0, -1; 1, 0]`, `symplecticProj` intertwines `(g⁻¹)ᵀ` on
-nonzero vectors in `ℝ²` with the Möbius action of `(g : PSL(2, ℝ))` on `OnePoint ℝ`. -/
+/-- Because $`J (g^{-1})^T = g J` for {forward_lean}`J = !![0, -1; 1, 0]`, {name}`symplecticProj`
+intertwines $`(g^{-1})^T` on nonzero vectors in $`\mathbb{R}^2` with the Möbius action of
+$`(g : \operatorname{PSL}(2, \mathbb{R}))` on {lean}`OnePoint ℝ`. -/
 theorem symplecticProj_mulVec_transpose_inv (g : SL(2, ℝ)) {v : Fin 2 → ℝ} (hv : v ≠ 0) :
     symplecticProj (((g⁻¹ : SL(2, ℝ)) : Matrix (Fin 2) (Fin 2) ℝ)ᵀ.mulVec v) =
       (g : PSL(2, ℝ)) • symplecticProj v := by
@@ -358,10 +363,11 @@ theorem symplecticProj_mulVec_transpose_inv (g : SL(2, ℝ)) {v : Fin 2 → ℝ}
       field_simp [hw0_ne]
       ring
 
-/-- For every `g ∈ SL(2, ℤ)` there is a small punctured box `(-δ, δ)² \ {0}` in torus coordinates
-on which `dualTorusMap g⁻¹` intertwines `symplecticProj ∘ torusCoords` with the Möbius action of
-`sl2zToPSL2R g`, together with a positive lower bound `c` on the squared chord distance outside
-`(-δ, δ)`. -/
+/-- For every $`g \in \operatorname{SL}(2, \mathbb{Z})` there is a small punctured box
+$`(-\delta, \delta)^2 \setminus \{0\}` in torus coordinates on which {lean}`dualTorusMap g⁻¹`
+intertwines {lean}`symplecticProj ∘ torusCoords` with the Möbius action of {lean}`sl2zToPSL2R g`,
+together with a positive lower bound $`c` on the squared chord distance outside
+$`(-\delta, \delta)`. -/
 theorem exists_small_box_symplecticProj_equiv (g : SL(2, ℤ)) :
     ∃ δ c : ℝ, 0 < c ∧
       (∀ t : ℝ, δ ≤ |t| → |t| ≤ 1 / 2 →
@@ -434,9 +440,10 @@ theorem exists_small_box_symplecticProj_equiv (g : SL(2, ℤ)) :
     (Matrix.SpecialLinearGroup.map (Int.castRingHom ℝ) g)
     (mt (torusCoords_eq_zero_iff χ).mp hχ1)
 
-/-- Concentration bound near the trivial character for the spectral measure of a unitary `ℤ²`
-representation: the `P.diag ξ`-mass outside `(-δ, δ)²` is controlled by the displacements of the
-two standard generators of `ℤ²`. -/
+/-- Concentration bound near the trivial character for the spectral measure of a unitary
+$`\mathbb{Z}^2` representation: the $`\operatorname{diag}_P(\xi)`-mass outside
+$`(-\delta, \delta)^2` is controlled by the displacements of the two standard generators of
+$`\mathbb{Z}^2`. -/
 theorem diag_outside_box_toReal_le
     {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {_ : MeasurableSpace (PontryaginDual (Multiplicative (Fin 2 → ℤ)))}
@@ -505,7 +512,7 @@ theorem diag_outside_box_toReal_le
   linarith [hcoord 0, hcoord 1, mul_le_mul_of_nonneg_left hmeas_le hc.le]
 
 /-- Quantitative almost-invariance estimate for the pushed-forward spectral measure on
-`OnePoint ℝ` under the Möbius action of `sl2zToPSL2R (ι g)`. -/
+{lean}`OnePoint ℝ` under the Möbius action of {lean}`sl2zToPSL2R (ι g)`. -/
 theorem abs_integral_map_symplecticProj_sub_le
     {G H : Type*} [Group G] [NormedAddCommGroup H] [InnerProductSpace ℂ H] [CompleteSpace H]
     {_ : MeasurableSpace (PontryaginDual (Multiplicative (Fin 2 → ℤ)))}
@@ -623,9 +630,10 @@ namespace TauCeti
 
 open BurgerProof
 
-/-- **Burger's theorem** (Følner form): if `G` embeds injectively into `SL(2, ℤ)` and does not have
-Følner sets, then the normal subgroup `ℤ²` inside `ℤ² ⋊ G` has relative property (T) in every
-Hilbert-space universe `u`. -/
+/-- *Burger's theorem* (Følner form): if {lean}`G` embeds injectively into
+$`\operatorname{SL}(2, \mathbb{Z})` and does not have Følner sets, then the normal subgroup
+$`\mathbb{Z}^2` inside $`\mathbb{Z}^2 \rtimes G` has relative property (T) in every Hilbert-space
+universe $`u`. -/
 theorem relativePropertyT_inl_of_injective_of_not_hasFoelnerSets.{u, v}
     {G : Type v} [Group G] {ι : G →* SL(2, ℤ)} (hι : Function.Injective ι)
     (hG : ¬ HasFoelnerSets G) :
@@ -711,9 +719,10 @@ theorem relativePropertyT_inl_of_injective_of_not_hasFoelnerSets.{u, v}
   exact hG (hasFoelnerSets_of_injective_sl2z_of_map_smul_eq hι
     (IsProbabilityMeasure.ne_zero (ν₀ : Measure (OnePoint ℝ))) hν₀_inv)
 
-/-- **Burger's theorem (necessity)**: if `G` embeds injectively into `SL(2, ℤ)` and has Følner
-sets, then the normal subgroup `ℤ²` inside `ℤ² ⋊ G` does not have relative property (T) in any
-Hilbert-space universe `u`. -/
+/-- *Burger's theorem (necessity)*: if {lean}`G` embeds injectively into
+$`\operatorname{SL}(2, \mathbb{Z})` and has Følner sets, then the normal subgroup $`\mathbb{Z}^2`
+inside $`\mathbb{Z}^2 \rtimes G` does not have relative property (T) in any Hilbert-space universe
+$`u`. -/
 theorem not_relativePropertyT_inl_of_injective_of_hasFoelnerSets.{u, v}
     {G : Type v} [Group G] {ι : G →* SL(2, ℤ)} (hι : Function.Injective ι)
     (hG : HasFoelnerSets G) :
@@ -749,9 +758,10 @@ theorem not_relativePropertyT_inl_of_injective_of_hasFoelnerSets.{u, v}
   intro hT
   exact Subgroup.not_relativePropertyT_of_hasFoelnerSets hFu (hT.map φ)
 
-/-- **Burger's theorem (Følner characterization)**: for any group `G` admitting an injective
-homomorphism `ι : G →* SL(2, ℤ)`, the normal subgroup `ℤ²` inside `ℤ² ⋊ G` has relative
-property (T) in universe `u` if and only if `G` does not have Følner sets. -/
+/-- *Burger's theorem (Følner characterization)*: for any group {lean}`G` admitting an injective
+homomorphism {lean}`ι : G →* SL(2, ℤ)`, the normal subgroup $`\mathbb{Z}^2` inside
+$`\mathbb{Z}^2 \rtimes G` has relative property (T) in universe $`u` if and only if {lean}`G` does
+not have Følner sets. -/
 theorem relativePropertyT_inl_iff_not_hasFoelnerSets_of_injective.{u, v}
     {G : Type v} [Group G] {ι : G →* SL(2, ℤ)} (hι : Function.Injective ι) :
     (SemidirectProduct.inl (G := G) (φ := slTwoAction.comp ι)).range.RelativePropertyT.{u} ↔
@@ -759,9 +769,9 @@ theorem relativePropertyT_inl_iff_not_hasFoelnerSets_of_injective.{u, v}
   ⟨fun hT hG ↦ not_relativePropertyT_inl_of_injective_of_hasFoelnerSets hι hG hT,
     relativePropertyT_inl_of_injective_of_not_hasFoelnerSets hι⟩
 
-/-- **Burger's theorem**: if a topological group `G` embeds injectively into `SL(2, ℤ)` and is not
-amenable, then the normal subgroup `ℤ²` inside `ℤ² ⋊ G` has relative property (T) in every
-Hilbert-space universe `u`. -/
+/-- *Burger's theorem*: if a topological group {lean}`G` embeds injectively into
+$`\operatorname{SL}(2, \mathbb{Z})` and is not amenable, then the normal subgroup $`\mathbb{Z}^2`
+inside $`\mathbb{Z}^2 \rtimes G` has relative property (T) in every Hilbert-space universe $`u`. -/
 theorem relativePropertyT_inl_of_injective_of_not_amenable.{u, v}
     {G : Type v} [Group G] [TopologicalSpace G] [IsTopologicalGroup G]
     {ι : G →* SL(2, ℤ)} (hι : Function.Injective ι) (hG : ¬ Amenable G) :
@@ -769,9 +779,10 @@ theorem relativePropertyT_inl_of_injective_of_not_amenable.{u, v}
   relativePropertyT_inl_of_injective_of_not_hasFoelnerSets hι
     (mt Amenable.of_hasFoelnerSets hG)
 
-/-- **Burger's theorem (amenability characterization)**: for any discrete group `G` admitting an
-injective homomorphism `ι : G →* SL(2, ℤ)`, the normal subgroup `ℤ²` inside `ℤ² ⋊ G` has
-relative property (T) in universe `u` if and only if `G` is not amenable. -/
+/-- *Burger's theorem (amenability characterization)*: for any discrete group {lean}`G` admitting an
+injective homomorphism {lean}`ι : G →* SL(2, ℤ)`, the normal subgroup $`\mathbb{Z}^2` inside
+$`\mathbb{Z}^2 \rtimes G` has relative property (T) in universe $`u` if and only if {lean}`G` is not
+amenable. -/
 theorem relativePropertyT_inl_iff_not_amenable_of_injective.{u, v}
     {G : Type v} [Group G] [TopologicalSpace G] [DiscreteTopology G]
     {ι : G →* SL(2, ℤ)} (hι : Function.Injective ι) :
@@ -779,49 +790,54 @@ theorem relativePropertyT_inl_iff_not_amenable_of_injective.{u, v}
       ¬ Amenable G := by
   rw [relativePropertyT_inl_iff_not_hasFoelnerSets_of_injective hι, amenable_iff_hasFoelnerSets]
 
-/-- **Burger's theorem** for subgroups `G ≤ SL(2, ℤ)` (Følner form): if `G` does not have Følner
-sets, then the pair `(ℤ² ⋊ G, ℤ²)` has relative property (T) in every Hilbert-space universe `u`. -/
+/-- *Burger's theorem* for subgroups $`G \le \operatorname{SL}(2, \mathbb{Z})` (Følner form): if
+{lean}`G` does not have Følner sets, then the pair $`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)` has
+relative property (T) in every Hilbert-space universe $`u`. -/
 theorem _root_.Subgroup.relativePropertyT_inl_of_not_hasFoelnerSets.{u}
     (G : Subgroup SL(2, ℤ)) (hG : ¬ HasFoelnerSets G) :
     (SemidirectProduct.inl (G := G)
       (φ := slTwoAction.comp G.subtype)).range.RelativePropertyT.{u} :=
   relativePropertyT_inl_of_injective_of_not_hasFoelnerSets G.subtype_injective hG
 
-/-- **Følner characterization of relative property (T) for `(ℤ² ⋊ G, ℤ²)`**: for any subgroup
-`G ≤ SL(2, ℤ)`, the pair `(ℤ² ⋊ G, ℤ²)` has relative property (T) in universe `u` if and only if
-`G` does not have Følner sets. -/
+/-- *Følner characterization of relative property (T) for
+$`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)`*: for any subgroup
+$`G \le \operatorname{SL}(2, \mathbb{Z})`, the pair $`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)` has
+relative property (T) in universe $`u` if and only if {lean}`G` does not have Følner sets. -/
 theorem _root_.Subgroup.relativePropertyT_inl_iff_not_hasFoelnerSets.{u} (G : Subgroup SL(2, ℤ)) :
     (SemidirectProduct.inl (G := G)
         (φ := slTwoAction.comp G.subtype)).range.RelativePropertyT.{u} ↔
       ¬ HasFoelnerSets G :=
   relativePropertyT_inl_iff_not_hasFoelnerSets_of_injective G.subtype_injective
 
-/-- **Burger's theorem** for subgroups `G ≤ SL(2, ℤ)`: if `G` is not amenable, then the pair
-`(ℤ² ⋊ G, ℤ²)` has relative property (T) in every Hilbert-space universe `u`. -/
+/-- *Burger's theorem* for subgroups $`G \le \operatorname{SL}(2, \mathbb{Z})`: if {lean}`G` is not
+amenable, then the pair $`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)` has relative property (T) in every
+Hilbert-space universe $`u`. -/
 theorem _root_.Subgroup.relativePropertyT_inl_of_not_amenable.{u}
     (G : Subgroup SL(2, ℤ)) (hG : ¬ Amenable G) :
     (SemidirectProduct.inl (G := G)
       (φ := slTwoAction.comp G.subtype)).range.RelativePropertyT.{u} :=
   relativePropertyT_inl_of_injective_of_not_amenable G.subtype_injective hG
 
-/-- **Amenability characterization of relative property (T) for `(ℤ² ⋊ G, ℤ²)`**: for any subgroup
-`G ≤ SL(2, ℤ)`, the pair `(ℤ² ⋊ G, ℤ²)` has relative property (T) in universe `u` if and only if
-`G` is not amenable. -/
+/-- *Amenability characterization of relative property (T) for
+$`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)`*: for any subgroup
+$`G \le \operatorname{SL}(2, \mathbb{Z})`, the pair $`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)` has
+relative property (T) in universe $`u` if and only if {lean}`G` is not amenable. -/
 theorem _root_.Subgroup.relativePropertyT_inl_iff_not_amenable.{u} (G : Subgroup SL(2, ℤ)) :
     (SemidirectProduct.inl (G := G)
         (φ := slTwoAction.comp G.subtype)).range.RelativePropertyT.{u} ↔
       ¬ Amenable G :=
   relativePropertyT_inl_iff_not_amenable_of_injective G.subtype_injective
 
-/-- **Kazhdan–Margulis theorem**: the pair `(ℤ² ⋊ SL(2, ℤ), ℤ²)` has relative property (T) in
-every Hilbert-space universe `u`. -/
+/-- *Kazhdan–Margulis theorem*: the pair
+$`(\mathbb{Z}^2 \rtimes \operatorname{SL}(2, \mathbb{Z}), \mathbb{Z}^2)` has relative property (T)
+in every Hilbert-space universe $`u`. -/
 theorem relativePropertyT_inl_slTwo.{u} :
     (SemidirectProduct.inl (G := SL(2, ℤ)) (φ := slTwoAction)).range.RelativePropertyT.{u} :=
   relativePropertyT_inl_of_injective_of_not_amenable (ι := MonoidHom.id SL(2, ℤ))
     Function.injective_id not_amenable_slTwo
 
-/-- For every nonamenable subgroup `G ≤ SL(2, ℤ)`, the semidirect product `ℤ² ⋊ G` does not have
-the Haagerup property. -/
+/-- For every nonamenable subgroup $`G \le \operatorname{SL}(2, \mathbb{Z})`, the semidirect product
+$`\mathbb{Z}^2 \rtimes G` does not have the Haagerup property. -/
 theorem not_hasHaagerupProperty_semidirectProduct_of_not_amenable
     (G : Subgroup SL(2, ℤ)) (hG : ¬ Amenable G) :
     ¬ HasHaagerupProperty (Multiplicative (Fin 2 → ℤ) ⋊[slTwoAction.comp G.subtype] G) := by
@@ -831,7 +847,8 @@ theorem not_hasHaagerupProperty_semidirectProduct_of_not_amenable
   exact not_hasHaagerupProperty_of_relativePropertyT.{0, 0}
     (G.relativePropertyT_inl_of_not_amenable.{0} hG)
 
-/-- The semidirect product `ℤ² ⋊ SL(2, ℤ)` does not have the Haagerup property. -/
+/-- The semidirect product $`\mathbb{Z}^2 \rtimes \operatorname{SL}(2, \mathbb{Z})` does not have
+the Haagerup property. -/
 theorem not_hasHaagerupProperty_semidirectProduct_slTwo :
     ¬ HasHaagerupProperty (Multiplicative (Fin 2 → ℤ) ⋊[slTwoAction] SL(2, ℤ)) := by
   have : Infinite (Multiplicative (Fin 2 → ℤ)) := infinite_multiplicative_fin_two_int
@@ -839,9 +856,10 @@ theorem not_hasHaagerupProperty_semidirectProduct_slTwo :
     SemidirectProduct.infinite_range_inl
   exact not_hasHaagerupProperty_of_relativePropertyT.{0, 0} relativePropertyT_inl_slTwo.{0}
 
-/-- For any injective linear action `ι : FreeGroup α →* SL(2, ℤ)` of a free group on at least two
-generators (for instance Sanov's embedding for `α = Fin 2`), the pair `(ℤ² ⋊ FreeGroup α, ℤ²)` has
-relative property (T) in every Hilbert-space universe `u`. -/
+/-- For any injective linear action {lean}`ι : FreeGroup α →* SL(2, ℤ)` of a free group on at least
+two generators (for instance Sanov's embedding for {forward_lean}`α = Fin 2`), the pair
+$`(\mathbb{Z}^2 \rtimes \operatorname{FreeGroup}(\alpha), \mathbb{Z}^2)` has relative property (T)
+in every Hilbert-space universe $`u`. -/
 theorem relativePropertyT_inl_freeGroup.{u} {α : Type*} [Nontrivial α]
     {ι : FreeGroup α →* SL(2, ℤ)} (hι : Function.Injective ι) :
     (SemidirectProduct.inl (G := FreeGroup α)
@@ -850,8 +868,10 @@ theorem relativePropertyT_inl_freeGroup.{u} {α : Type*} [Nontrivial α]
   have : DiscreteTopology (FreeGroup α) := ⟨rfl⟩
   exact relativePropertyT_inl_of_injective_of_not_amenable hι not_amenable_freeGroup
 
-/-- For a unipotent transvection subgroup `(Matrix.SpecialLinearGroup.transvectionHom hij).range`
-of `SL(2, ℤ)`, the pair `(ℤ² ⋊ G, ℤ²)` does not have relative property (T) in any universe `u`. -/
+/-- For a unipotent transvection subgroup
+{lean}`(Matrix.SpecialLinearGroup.transvectionHom (A := ℤ) hij).range` of
+$`\operatorname{SL}(2, \mathbb{Z})`, the pair $`(\mathbb{Z}^2 \rtimes G, \mathbb{Z}^2)` does not
+have relative property (T) in any universe $`u`. -/
 theorem not_relativePropertyT_inl_range_transvectionHom.{u} {i j : Fin 2} (hij : i ≠ j) :
     ¬ (SemidirectProduct.inl
         (G := (Matrix.SpecialLinearGroup.transvectionHom (A := ℤ) hij).range)

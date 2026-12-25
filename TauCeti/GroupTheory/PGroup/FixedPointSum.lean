@@ -11,26 +11,30 @@ public import Mathlib.Algebra.Ring.Defs
 public import Mathlib.GroupTheory.PGroup
 public import Mathlib.GroupTheory.Subgroup.Centralizer
 public import Mathlib.Algebra.Group.Subgroup.ZPowers.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Sums of invariant functions over a `p`-group set with `p`-torsion values
+# Sums of invariant functions over a $`p`-group set with $`p`-torsion values
 
-Let a `p`-group `P` act on a finite set `α`, and let `f : α → M` be constant on the `P`-orbits,
-with values in an additive monoid `M` killed by `p`. Then the sum of `f` over `α` equals its sum
-over the fixed points `α^P` (`IsPGroup.sum_eq_sum_fixedPoints_of_nsmul_eq_zero`): an orbit that is
-not a fixed point has `p`-power size `p^n` with `n ≥ 1`, so it contributes `p^n • f(a) = 0`. The
-case of a semiring `k` of characteristic `p` is `IsPGroup.sum_eq_sum_fixedPoints`. This is the
-weighted form of `IsPGroup.card_modEq_card_fixedPoints`, which is the case `f = 1`.
+Let a $`p`-group $`P` act on a finite set $`\alpha`, and let $`f : \alpha \to M` be constant on the
+$`P`-orbits, with values in an additive monoid $`M` killed by $`p`. Then the sum of $`f` over
+$`\alpha` equals its sum over the fixed points $`\alpha^P`
+({forward}`IsPGroup.sum_eq_sum_fixedPoints_of_nsmul_eq_zero`): an orbit that is not a fixed point
+has $`p`-power size $`p^n` with $`n \ge 1`, so it contributes $`p^n \cdot f(a) = 0`. The case of a
+semiring $`k` of characteristic $`p` is {forward}`IsPGroup.sum_eq_sum_fixedPoints`. This is the
+weighted form of {name}`IsPGroup.card_modEq_card_fixedPoints`, which is the case $`f = 1`.
 
-For a `p`-subgroup `P` of a finite group `G` acting by conjugation, the fixed points are the
-centralizer `C_G(P)`: the sum over `G` of a function invariant under conjugation by `P` is its sum
-over `C_G(P)` (`IsPGroup.sum_eq_sum_centralizer_of_nsmul_eq_zero`). For a single permutation `σ`
-with `σ ^ p ^ n = 1`, the fixed points are those of `σ`
-(`Equiv.Perm.sum_eq_sum_filter_apply_eq_self_of_pow_eq_one`).
+For a $`p`-subgroup $`P` of a finite group $`G` acting by conjugation, the fixed points are the
+centralizer $`C_G(P)`: the sum over $`G` of a function invariant under conjugation by $`P` is its
+sum over $`C_G(P)` ({forward}`IsPGroup.sum_eq_sum_centralizer_of_nsmul_eq_zero`). For a single
+permutation $`\sigma` with $`\sigma^{p^n} = 1`, the fixed points are those of $`\sigma`
+({forward}`Equiv.Perm.sum_eq_sum_filter_apply_eq_self_of_pow_eq_one`).
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, §12.5, p. 243, where the argument
+* P. Webb, _A Course in Finite Group Representation Theory_, §12.5, p. 243, where the argument
   proves that the Brauer homomorphism is multiplicative.
 -/
 
@@ -42,9 +46,10 @@ open MulAction
 
 variable {P α : Type*} [Group P] [MulAction P α] [Fintype α] {p : ℕ} [Fact p.Prime]
 
-/-- **Sums over a `p`-group set with `p`-torsion values.** If a `p`-group `P` acts on a finite
-set `α` and `f : α → M` is `P`-invariant, with `p • x = 0` for every `x : M`, the sum of `f` over
-`α` equals its sum over the fixed points of `P`. -/
+/-- *Sums over a {lean}`p`-group set with {lean}`p`-torsion values.* If a {lean}`p`-group {lean}`P`
+acts on a finite set {lean}`α` and $`f : \alpha \to M` is {lean}`P`-invariant, with $`p \cdot x = 0`
+for every $`x : M`, the sum of {lean}`f` over {lean}`α` equals its sum over the fixed points of
+{lean}`P`. -/
 theorem sum_eq_sum_fixedPoints_of_nsmul_eq_zero {M : Type*} [AddCommMonoid M] (hP : IsPGroup p P)
     [DecidablePred (· ∈ fixedPoints P α)] (hp : ∀ x : M, p • x = 0)
     (f : α → M) (hf : ∀ (g : P) (a : α), f (g • a) = f a) :
@@ -89,9 +94,10 @@ theorem sum_eq_sum_fixedPoints_of_nsmul_eq_zero {M : Type*} [AddCommMonoid M] (h
     obtain ⟨m, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hn0
     rw [hn, pow_succ, mul_nsmul, hp]
 
-/-- **Sums over a `p`-group set in characteristic `p`.** If a `p`-group `P` acts on a finite set
-`α` and `f : α → k` is `P`-invariant, with `k` of characteristic `p`, the sum of `f` over `α`
-equals its sum over the fixed points of `P`. -/
+/-- *Sums over a {lean}`p`-group set in characteristic {lean}`p`.* If a {lean}`p`-group {lean}`P`
+acts on a finite set {lean}`α` and $`f : \alpha \to k` is {lean}`P`-invariant, with {lean}`k` of
+characteristic {lean}`p`, the sum of {lean}`f` over {lean}`α` equals its sum over the fixed points
+of {lean}`P`. -/
 theorem sum_eq_sum_fixedPoints {k : Type*} [NonAssocSemiring k] [CharP k p] (hP : IsPGroup p P)
     [DecidablePred (· ∈ fixedPoints P α)] (f : α → k) (hf : ∀ (g : P) (a : α), f (g • a) = f a) :
     ∑ a, f a = ∑ a with a ∈ fixedPoints P α, f a :=
@@ -105,10 +111,10 @@ namespace IsPGroup
 variable {G M : Type*} [Group G] [Fintype G] [AddCommMonoid M] {p : ℕ} [Fact p.Prime]
   {P : Subgroup G}
 
-/-- **Sums of conjugation-invariant functions over a group.** If `P` is a `p`-subgroup of a finite
-group `G` and `f : G → M` is invariant under conjugation by `P`, with `p • x = 0` for every
-`x : M`, the sum of `f` over `G` equals its sum over the centralizer `C_G(P)`, the fixed points of
-conjugation by `P`. -/
+/-- *Sums of conjugation-invariant functions over a group.* If {lean}`P` is a {lean}`p`-subgroup of
+a finite group {lean}`G` and $`f : G \to M` is invariant under conjugation by {lean}`P`, with
+$`p \cdot x = 0` for every $`x : M`, the sum of {lean}`f` over {lean}`G` equals its sum over the
+centralizer $`C_G(P)`, the fixed points of conjugation by {lean}`P`. -/
 theorem sum_eq_sum_centralizer_of_nsmul_eq_zero (hP : IsPGroup p P)
     [DecidablePred (· ∈ Subgroup.centralizer (P : Set G))] (hp : ∀ x : M, p • x = 0)
     (f : G → M) (hf : ∀ g ∈ P, ∀ a : G, f (g * a * g⁻¹) = f a) :
@@ -140,9 +146,10 @@ namespace Equiv.Perm
 
 variable {X M : Type*} [Fintype X] [DecidableEq X] [AddCommMonoid M] {p : ℕ} [Fact p.Prime]
 
-/-- Let `σ` be a permutation of a finite type with `σ ^ p ^ n = 1`, for a prime `p`, and let `f` be
-a `σ`-invariant function into an additive monoid killed by `p`. Then the sum of `f` equals its sum
-over the fixed points of `σ`: the other points fall into `σ`-orbits of size divisible by `p`. -/
+/-- Let {lean}`σ` be a permutation of a finite type with $`\sigma^{p^n} = 1`, for a prime {lean}`p`,
+and let {lean}`f` be a {lean}`σ`-invariant function into an additive monoid killed by {lean}`p`.
+Then the sum of {lean}`f` equals its sum over the fixed points of {lean}`σ`: the other points fall
+into {lean}`σ`-orbits of size divisible by {lean}`p`. -/
 theorem sum_eq_sum_filter_apply_eq_self_of_pow_eq_one {n : ℕ} (σ : Perm X) (hσ : σ ^ p ^ n = 1)
     (hM : ∀ m : M, p • m = 0) (f : X → M) (hf : ∀ x, f (σ x) = f x) :
     ∑ x, f x = ∑ x with σ x = x, f x := by

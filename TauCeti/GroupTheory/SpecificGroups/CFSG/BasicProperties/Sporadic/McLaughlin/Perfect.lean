@@ -7,28 +7,33 @@ module
 
 public import TauCeti.GroupTheory.Presentation.Perfect
 public import TauCeti.GroupTheory.SpecificGroups.CFSG.Sporadic.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectness of the McLaughlin presentation
 
-The exact carrier `TauCeti.SporadicName.McL.Group`, presented by the transcribed McLaughlin
-presentation `TauCeti.Sporadic.mclPresentation`, is perfect, already from the first, second and
-fourth relations `a² = b⁵ = (ab)¹¹ = 1`, whose exponents are pairwise coprime
-(`TauCeti.GroupPresentation.isPerfect_of_coprime`). This does not assume finiteness or simplicity
-of the presented group, and does not use the permutation model.
+The exact carrier {lean}`TauCeti.SporadicName.McL.Group`, presented by the transcribed McLaughlin
+presentation {name}`TauCeti.Sporadic.mclPresentation`, is perfect, already from the first, second
+and fourth relations $`a^2 = b^5 = (ab)^{11} = 1`, whose exponents are pairwise coprime
+({name}`TauCeti.GroupPresentation.isPerfect_of_coprime`). This does not assume finiteness or
+simplicity of the presented group, and does not use the permutation model.
 
-The proof is that of `TauCeti.Sporadic.isPerfect_hsPresentation` in
-`TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Perfect`, whose presentation has relators
-of the same three orders.
+The proof is that of
+{name (scope := "TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Perfect")}`TauCeti.Sporadic.isPerfect_hsPresentation`
+in {module -checked}`TauCeti.GroupTheory.SpecificGroups.Sporadic.HigmanSims.Perfect`, whose
+presentation has relators of the same three orders.
 
 ## Main results
 
-* `TauCeti.Sporadic.isPerfect_group_McL`: the exact carrier attached to the name `McL` is perfect.
+* {forward}`TauCeti.Sporadic.isPerfect_group_McL`: the exact carrier attached to the name
+  {name}`TauCeti.SporadicName.McL` is perfect.
 
 ## References
 
-* J. N. Bray, ATLAS presentation `McLG1-P1`,
-  <https://brauer.maths.qmul.ac.uk/Atlas/v3/pres/McLG1-P1>.
+* J. N. Bray, ATLAS presentation McLG1-P1,
+  {url}`https://brauer.maths.qmul.ac.uk/Atlas/v3/pres/McLG1-P1`.
 -/
 
 public section

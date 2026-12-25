@@ -9,18 +9,21 @@ public import Mathlib.GroupTheory.Finiteness
 public import Mathlib.GroupTheory.PresentedGroup
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import TauCeti.GroupTheory.FreeGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Words and changes of relators in presented groups
 
-A signed word is a list of pairs `(x, b)`, with `true` denoting a generator and `false` its
-inverse. This file gives the product formula for the image of such a word under the quotient map
+A signed word is a list of pairs $`(x, b)`, with {name}`true` denoting a generator and {name}`false`
+its inverse. This file gives the product formula for the image of such a word under the quotient map
 to a presented group. The corresponding formulas for free groups are in
-`TauCeti.GroupTheory.FreeGroup.Basic`.
+{module}`TauCeti.GroupTheory.FreeGroup.Basic`.
 
 Equality of the normal closures of two relator sets gives a canonical isomorphism of the
-presented groups, preserving the image of every word. Imposing further relators `S` on the group
-presented by `R` is the quotient by the normal closure of their images.
+presented groups, preserving the image of every word. Imposing further relators $`S` on the group
+presented by $`R` is the quotient by the normal closure of their images.
 
 Generators that occur in no relator span a free factor of the presented group.
 
@@ -28,14 +31,14 @@ A group presented on finitely many generators is finitely generated.
 
 ## Main results
 
-* `PresentedGroup.mk_mk`: the class of a word is the product of its signed generators.
-* `PresentedGroup.fg`: a group presented on finitely many generators is finitely generated.
-* `PresentedGroup.unionEquivQuotient`: the group presented by `R ∪ S` is the quotient of the
-  group presented by `R` by the normal closure of the images of `S`.
-* `PresentedGroup.emptyEquivFreeGroup`: the group presented without relators is free.
-* `PresentedGroup.equivCoprodFreeGroup`: if the relators only involve the generators from a part
-  `α` of the generators `α ⊕ β`, the presented group is the free product of the group presented
-  on `α` and the free group on `β`.
+* {forward}`PresentedGroup.mk_mk`: the class of a word is the product of its signed generators.
+* {forward}`PresentedGroup.fg`: a group presented on finitely many generators is finitely generated.
+* {forward}`PresentedGroup.unionEquivQuotient`: the group presented by $`R \cup S` is the quotient
+  of the group presented by $`R` by the normal closure of the images of $`S`.
+* {forward}`PresentedGroup.emptyEquivFreeGroup`: the group presented without relators is free.
+* {forward}`PresentedGroup.equivCoprodFreeGroup`: if the relators only involve the generators from a
+  part $`\alpha` of the generators $`\alpha \oplus \beta`, the presented group is the free product
+  of the group presented on $`\alpha` and the free group on $`\beta`.
 -/
 
 public section
@@ -150,10 +153,10 @@ section Union
 
 variable {α : Type*} (R S : Set (FreeGroup α))
 
-/-- **Imposing further relators is passing to a quotient.** The group presented by the relators
-`R ∪ S` is the quotient of the group presented by `R` by the normal closure of the images of the
-relators `S`; every word is sent to the class of its image. It is an instance of Noether's third
-isomorphism theorem for the normal closures of `R` and of `R ∪ S`. -/
+/-- *Imposing further relators is passing to a quotient.* The group presented by the relators
+$`R \cup S` is the quotient of the group presented by {lean}`R` by the normal closure of the images
+of the relators {lean}`S`; every word is sent to the class of its image. It is an instance of
+Noether's third isomorphism theorem for the normal closures of {lean}`R` and of $`R \cup S`. -/
 def unionEquivQuotient :
     PresentedGroup (R ∪ S) ≃* PresentedGroup R ⧸ Subgroup.normalClosure (mk R '' S) :=
   (QuotientGroup.quotientQuotientEquivQuotient _ _
@@ -163,8 +166,8 @@ def unionEquivQuotient :
       rw [Subgroup.normalClosure_union, Subgroup.map_sup, QuotientGroup.map_mk'_self, bot_sup_eq,
         Subgroup.map_normalClosure _ _ (QuotientGroup.mk'_surjective _)]
 
-/-- The quotient description of `PresentedGroup (R ∪ S)` sends a word to the class of its
-image in `PresentedGroup R`. -/
+/-- The quotient description of {lean}`PresentedGroup (R ∪ S)` sends a word to the class of its
+image in {lean}`PresentedGroup R`. -/
 @[simp]
 theorem unionEquivQuotient_mk (w : FreeGroup α) :
     unionEquivQuotient R S (mk (R ∪ S) w) =
@@ -201,10 +204,11 @@ section CoprodFreeGroup
 
 variable {α β γ : Type*} (rels : Set (FreeGroup α)) (e : α ⊕ β ≃ γ)
 
-/-- Generators occurring in no relator span a free factor: if the generators `γ` split as
-`α ⊕ β` and the relators are words in the generators from `α`, then the presented group is the
-free product of the group presented by these relators on `α` and the free group on `β`. This is
-the free product of presentations `PresentedGroup.coprodPresentations`, with no relators on `β`. -/
+/-- Generators occurring in no relator span a free factor: if the generators {lean}`γ` split as
+$`\alpha \oplus \beta` and the relators are words in the generators from {lean}`α`, then the
+presented group is the free product of the group presented by these relators on {lean}`α` and the
+free group on {lean}`β`. This is the free product of presentations
+{name}`PresentedGroup.coprodPresentations`, with no relators on {lean}`β`. -/
 def equivCoprodFreeGroup :
     PresentedGroup (FreeGroup.map (e ∘ Sum.inl) '' rels) ≃*
       Monoid.Coprod (PresentedGroup rels) (FreeGroup β) :=
@@ -213,8 +217,8 @@ def equivCoprodFreeGroup :
     (equivPresentedGroup _ e).symm.trans <| (coprodPresentations rels ∅).trans <|
       MulEquiv.coprodCongr (.refl _) emptyEquivFreeGroup
 
-/-- The free-factor isomorphism sends a generator of `γ` to the generator of the factor it comes
-from. -/
+/-- The free-factor isomorphism sends a generator of {lean}`γ` to the generator of the factor it
+comes from. -/
 @[simp]
 theorem equivCoprodFreeGroup_of (c : γ) :
     equivCoprodFreeGroup rels e (of c) =
@@ -240,7 +244,7 @@ theorem equivCoprodFreeGroup_symm_inl_of (a : α) :
   simp [MulEquiv.symm_apply_eq]
 
 /-- The inverse of the free-factor isomorphism relabels a word of the presented factor along
-`e ∘ Sum.inl`. -/
+{lean}`e ∘ Sum.inl`. -/
 @[simp]
 theorem equivCoprodFreeGroup_symm_inl_mk (w : FreeGroup α) :
     (equivCoprodFreeGroup rels e).symm (Monoid.Coprod.inl (mk rels w)) =

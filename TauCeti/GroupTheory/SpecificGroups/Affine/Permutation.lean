@@ -10,24 +10,27 @@ public import TauCeti.GroupTheory.SpecificGroups.Affine.Basic
 public import TauCeti.GroupTheory.Subgroup.Centralizer
 import TauCeti.GroupTheory.Perm.Centralizer.Basic
 import TauCeti.GroupTheory.Perm.PermCongr
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centralizers and normalizers of affine permutations
 
-The faithful action of `AffineGroup F` realizes it as a subgroup of `Equiv.Perm F`.
-Over a prime field this subgroup is self-normalizing: conjugating translation by one
-gives another translation, which determines the conjugating permutation on the whole field.
-Over any ring without zero divisors and with a nonidentity unit, the centralizer of the
+The faithful action of {forward}`AffineGroup` over $`F` realizes it as a subgroup of
+{forward_lean}`Equiv.Perm F`. Over a prime field this subgroup is self-normalizing: conjugating
+translation by one gives another translation, which determines the conjugating permutation on the
+whole field. Over any ring without zero divisors and with a nonidentity unit, the centralizer of the
 affine subgroup is trivial.
 
 These facts identify permutation conjugacy with affine conjugacy for surjections onto the
 affine group, and ensure uniqueness of lifts of connected covers with affine monodromy.
-Conjugation on surjections is free by `MonoidHom.conj_eq_self_iff_of_surjective`
-applied to `center_eq_bot`.
+Conjugation on surjections is free by {name}`MonoidHom.conj_eq_self_iff_of_surjective`
+applied to {forward (full := TauCeti.AffineGroup.center_eq_bot)}`center_eq_bot`.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*,
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_,
   Invent. Math. 221 (2020), §8.2, footnote 5, and §8.2.1.
 -/
 
@@ -39,7 +42,7 @@ section Ring
 
 variable {F : Type*} [Ring F]
 
-/-- An affine permutation has the form `x ↦ b + a * x` for a unit `a`. -/
+/-- An affine permutation has the form $`x \mapsto b + a \cdot x` for a unit $`a`. -/
 theorem mem_range_toPermHom_iff {s : Equiv.Perm F} :
     s ∈ (MulAction.toPermHom (AffineGroup F) F).range ↔
       ∃ b : F, ∃ a : Fˣ, ∀ x, s x = b + (a : F) * x := by
@@ -137,7 +140,7 @@ private theorem affine_of_conj_translation (s : Equiv.Perm (ZMod p))
   exact mem_range_toPermHom_iff.mpr
     ⟨s 0, Units.mk0 _ hne, fun x ↦ hformula x⟩
 
-/-- The affine permutation group of a prime field is self-normalizing, including at `p = 2`. -/
+/-- The affine permutation group of a prime field is self-normalizing, including at $`p = 2`. -/
 @[simp]
 theorem normalizer_range_toPermHom_zmod_eq_self :
     Subgroup.normalizer (Set.range (MulAction.toPermHom (AffineGroup (ZMod p)) (ZMod p))) =
