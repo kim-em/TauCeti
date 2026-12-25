@@ -10,73 +10,85 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.AlgebraicK1
 
 import TauCeti.Data.Matrix.Composition
 import TauCeti.Logic.Equiv.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Morita invariance of `GL_∞` and of algebraic `K₁`
+# Morita invariance of $`\operatorname{GL}_{\infty}` and of algebraic $`K_1`
 
-An `m × m` matrix whose entries are `ι × ι` matrices over a ring `R` is the same as an
-`(m × ι) × (m × ι)` matrix over `R`: Mathlib's `Matrix.compRingEquiv` flattens the blocks. On
-invertible matrices this is the group isomorphism `TauCeti.compGL : GL m (Mι(R)) ≃* GL (m × ι) R`.
+An $`m \times m` matrix whose entries are $`\iota \times \iota` matrices over a ring $`R` is the
+same as an $`(m \times \iota) \times (m \times \iota)` matrix over $`R`: Mathlib's
+{name}`Matrix.compRingEquiv` flattens the blocks. On invertible matrices this is the group
+isomorphism {forward}`TauCeti.compGL`,
+$`\operatorname{GL}_m(M_\iota(R)) \simeq_{*} \operatorname{GL}_{m \times \iota}(R)`.
 
-Flattening identifies the elementary subgroups as soon as `m` has two distinct indices. An
-elementary matrix `eᵢⱼ(X)` over `Mι(R)` flattens to the product of the elementary matrices
-`e₍ᵢ,ₐ₎₍ⱼ,ᵦ₎(X a b)` over `R`. Conversely an elementary matrix of `R` between two different block
-rows `i ≠ j` is the flattening of `eᵢⱼ(r Eₐᵦ)`. One inside the block `i`, `e₍ᵢ,ₐ₎₍ᵢ,ᵦ₎(r)` with
-`a ≠ b`, is not of this form, but for a second block index `k` it is the flattening of the
-commutator `⁅eᵢₖ(r Eₐᵦ), eₖᵢ(Eᵦᵦ)⁆`, because `Eᵦᵦ · r Eₐᵦ = 0`. With a single block index there
-is no room for this commutator: for `R ≠ 0`, `E₁(M₂(R))` is trivial while `E₂(R)` is not.
+Flattening identifies the elementary subgroups as soon as $`m` has two distinct indices. An
+elementary matrix $`e_{ij}(X)` over $`M_\iota(R)` flattens to the product of the elementary matrices
+$`e_{(i,a)(j,b)}(X(a, b))` over $`R`. Conversely an elementary matrix of $`R` between two different
+block rows $`i \ne j` is the flattening of $`e_{ij}(r E_{ab})`. One inside the block $`i`,
+$`e_{(i,a)(i,b)}(r)` with $`a \ne b`, is not of this form, but for a second block index $`k` it is
+the flattening of the commutator $`[e_{ik}(r E_{ab}), e_{ki}(E_{bb})]`, because
+$`E_{bb} \cdot r E_{ab} = 0`. With a single block index there is no room for this commutator: for
+$`R \ne 0`, $`E_1(M_2(R))` is trivial while $`E_2(R)` is not.
 
-Flattening `k × k` block matrices to `Fin (k * n)`, where `n` is the number of elements of `ι`,
-is compatible with the stabilizations `u ↦ u ⊕ 1`, so it induces a homomorphism
-`GL_∞(Mι(R)) → GL_∞(R)` of stable general linear groups. For nonempty `ι` it is an isomorphism,
-because flattening is bijective at each finite size and every stage is dominated by a stage
-`k * n`. Passing to abelianizations gives the **Morita invariance of `K₁`**:
+Flattening $`k \times k` block matrices to {forward_lean}`Fin (k * n)`, where $`n` is the number of
+elements of $`\iota`, is compatible with the stabilizations $`u \mapsto u \oplus 1`, so it induces a
+homomorphism $`\operatorname{GL}_{\infty}(M_\iota(R)) \to \operatorname{GL}_{\infty}(R)` of stable
+general linear groups. For nonempty $`\iota` it is an isomorphism, because flattening is bijective
+at each finite size and every stage is dominated by a stage $`k \cdot n`. Passing to abelianizations
+gives the *Morita invariance of $`K_1`*:
 
-  `K₁(Mₙ(R)) ≃* K₁(R)` for `n ≥ 1`,
+  $`K_1(M_n(R)) \simeq_{*} K_1(R)` for $`n \ge 1`,
 
-`TauCeti.AlgebraicK1.matrixEquiv`, natural in ring homomorphisms `R →+* S`. It sends the class
-of an invertible block matrix indexed by any finite type to the class of its flattening. In
-particular, an invertible matrix `u` over `R` is a unit of `Mι(R)`, a `1 × 1` matrix, and the class
-of this unit goes to `[u]`. So a unit `a` of `R` corresponds to the matrix-ring unit
-`diag(a, 1, …, 1)`, while the scalar unit `a • 1` goes to `n [a]`. For `ι` empty,
-`Mι(R)` is the zero ring and the statement fails, as `K₁(ℤ) = {±1}` is not trivial. The
-isomorphism of `GL_∞` also gives the Morita invariance of the Steinberg group and of `K₂`
-(`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Morita`).
+{forward}`TauCeti.AlgebraicK1.matrixEquiv`, natural in ring homomorphisms from $`R` to $`S`. It
+sends the class of an invertible block matrix indexed by any finite type to the class of its
+flattening. In particular, an invertible matrix $`u` over $`R` is a unit of $`M_\iota(R)`, a
+$`1 \times 1` matrix, and the class of this unit goes to $`[u]`. So a unit $`a` of $`R` corresponds
+to the matrix-ring unit $`\operatorname{diag}(a, 1, \ldots, 1)`, while the scalar unit $`a \cdot 1`
+goes to $`n [a]`. For $`\iota` empty, $`M_\iota(R)` is the zero ring and the statement fails, as
+$`K_1(\mathbb{Z}) = \{\pm 1\}` is not trivial. The isomorphism of $`\operatorname{GL}_{\infty}` also
+gives the Morita invariance of the Steinberg group and of $`K_2`
+({module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Morita`).
 
 ## Main definitions
 
-* `TauCeti.compGL`: block flattening `GL m (Matrix ι ι R) ≃* GL (m × ι) R`.
-* `TauCeti.flattenGL`: block flattening `GL (Fin k) (Matrix ι ι R) ≃* GL (Fin (k * n)) R`,
-  with `n = Fintype.card ι`, compatible with stabilization.
-* `TauCeti.StableGeneralLinearGroup.matrixEquiv`: the Morita isomorphism
-  `GL_∞(Matrix ι ι R) ≃* GL_∞(R)` for nonempty `ι`.
-* `TauCeti.AlgebraicK1.matrixEquiv`: the Morita isomorphism `K₁(Matrix ι ι R) ≃* K₁(R)` for
-  nonempty `ι`.
+* {forward}`TauCeti.compGL`: block flattening
+  $`\operatorname{GL}_m(\operatorname{Matrix}(\iota, \iota, R)) \simeq_{*} \operatorname{GL}_{m \times \iota}(R)`.
+* {forward}`TauCeti.flattenGL`: block flattening
+  $`\operatorname{GL}_{\operatorname{Fin}(k)}(\operatorname{Matrix}(\iota, \iota, R)) \simeq_{*} \operatorname{GL}_{\operatorname{Fin}(k \cdot n)}(R)`,
+  with $`n = |\iota|` ({name}`Fintype.card`), compatible with stabilization.
+* {forward}`TauCeti.StableGeneralLinearGroup.matrixEquiv`: the Morita isomorphism
+  $`\operatorname{GL}_{\infty}(\operatorname{Matrix}(\iota, \iota, R)) \simeq_{*} \operatorname{GL}_{\infty}(R)`
+  for nonempty $`\iota`.
+* {forward}`TauCeti.AlgebraicK1.matrixEquiv`: the Morita isomorphism
+  $`K_1(\operatorname{Matrix}(\iota, \iota, R)) \simeq_{*} K_1(R)` for nonempty $`\iota`.
 
 ## Main results
 
-* `TauCeti.map_compGL_elementarySubgroup`: flattening maps `E m (Matrix ι ι R)` onto
-  `E (m × ι) R` when `m` has two distinct elements.
-* `TauCeti.flattenGL_stabilizeGL`: flattening commutes with stabilization.
-* `TauCeti.StableGeneralLinearGroup.matrixEquiv_of`,
-  `TauCeti.StableGeneralLinearGroup.matrixEquiv_symm_of`: the Morita isomorphism of `GL_∞` and its
-  inverse on images of invertible matrices.
-* `TauCeti.AlgebraicK1.matrixEquiv_mk`, `TauCeti.AlgebraicK1.matrixEquiv_symm_mk`: the Morita
-  isomorphism and its inverse on classes of invertible matrices.
-* `TauCeti.compGL_reindexGL`, `TauCeti.AlgebraicK1.matrixEquiv_mkOfFintype`,
-  `TauCeti.AlgebraicK1.matrixEquiv_symm_mkOfFintype`: flattening commutes with relabelling the
-  blocks, and the Morita isomorphism and its inverse on classes of block matrices indexed by an
+* {forward}`TauCeti.map_compGL_elementarySubgroup`: flattening maps
+  $`E(m, \operatorname{Matrix}(\iota, \iota, R))` onto $`E (m \times \iota) R` when $`m` has two
+  distinct elements.
+* {forward}`TauCeti.flattenGL_stabilizeGL`: flattening commutes with stabilization.
+* {forward}`TauCeti.StableGeneralLinearGroup.matrixEquiv_of`,
+  {forward}`TauCeti.StableGeneralLinearGroup.matrixEquiv_symm_of`: the Morita isomorphism of
+  $`\operatorname{GL}_{\infty}` and its inverse on images of invertible matrices.
+* {forward}`TauCeti.AlgebraicK1.matrixEquiv_mk`, {forward}`TauCeti.AlgebraicK1.matrixEquiv_symm_mk`:
+  the Morita isomorphism and its inverse on classes of invertible matrices.
+* {forward}`TauCeti.compGL_reindexGL`, {forward}`TauCeti.AlgebraicK1.matrixEquiv_mkOfFintype`,
+  {forward}`TauCeti.AlgebraicK1.matrixEquiv_symm_mkOfFintype`: flattening commutes with relabelling
+  the blocks, and the Morita isomorphism and its inverse on classes of block matrices indexed by an
   arbitrary finite type.
-* `TauCeti.AlgebraicK1.matrixEquiv_ofUnits`, `TauCeti.AlgebraicK1.matrixEquiv_symm_ofUnits`: the
-  Morita isomorphism on classes of units of the matrix ring, and its inverse on classes of units
-  of `R`.
-* `TauCeti.StableGeneralLinearGroup.map_matrixEquiv`, `TauCeti.AlgebraicK1.map_matrixEquiv`:
-  naturality in ring homomorphisms.
+* {forward}`TauCeti.AlgebraicK1.matrixEquiv_ofUnits`,
+  {forward}`TauCeti.AlgebraicK1.matrixEquiv_symm_ofUnits`: the Morita isomorphism on classes of
+  units of the matrix ring, and its inverse on classes of units of $`R`.
+* {forward}`TauCeti.StableGeneralLinearGroup.map_matrixEquiv`,
+  {forward}`TauCeti.AlgebraicK1.map_matrixEquiv`: naturality in ring homomorphisms.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
-  Mathematics 145 (2013), Chapter III, §1 (Morita invariance of `K₁`).
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
+  Mathematics 145 (2013), Chapter III, §1 (Morita invariance of $`K_1`).
 -/
 
 public section
@@ -95,29 +107,30 @@ section Flatten
 
 variable (m ι R : Type*) [Fintype m] [DecidableEq m] [Fintype ι] [DecidableEq ι] [Semiring R]
 
-/-- **Block flattening** of invertible matrices: an invertible `m × m` matrix with entries in the
-`ι × ι` matrices over `R` is an invertible `(m × ι) × (m × ι)` matrix over `R`, through
-`Matrix.compRingEquiv`. -/
+/-- *Block flattening* of invertible matrices: an invertible $`m \times m` matrix with entries in
+the $`\iota \times \iota` matrices over {lean}`R` is an invertible
+$`(m \times \iota) \times (m \times \iota)` matrix over {lean}`R`, through
+{name}`Matrix.compRingEquiv`. -/
 def compGL : GL m (Matrix ι ι R) ≃* GL (m × ι) R :=
   Units.mapEquiv (compRingEquiv m ι R).toMulEquiv
 
 variable {m ι R}
 
-/-- The flattening of an invertible block matrix is `Matrix.comp` of its underlying matrix. -/
+/-- The flattening of an invertible block matrix is {name}`Matrix.comp` of its underlying matrix. -/
 @[simp]
 theorem coe_compGL (u : GL m (Matrix ι ι R)) :
     (compGL m ι R u : Matrix (m × ι) (m × ι) R) = comp m m ι ι R u :=
   (rfl)
 
-/-- The inverse of flattening is `Matrix.comp` read backwards. -/
+/-- The inverse of flattening is {name}`Matrix.comp` read backwards. -/
 @[simp]
 theorem coe_compGL_symm (u : GL (m × ι) R) :
     ((compGL m ι R).symm u : Matrix m m (Matrix ι ι R)) = (comp m m ι ι R).symm u :=
   (rfl)
 
-/-- Flattening commutes with relabelling the blocks: relabelling the block indices of `u` along
-`e : m ≃ m'` and flattening gives the flattening of `u`, relabelled along `e` on the block
-coordinate. -/
+/-- Flattening commutes with relabelling the blocks: relabelling the block indices of {lean}`u`
+along $`e : m \simeq m'` and flattening gives the flattening of {lean}`u`, relabelled along
+{lean}`e` on the block coordinate. -/
 theorem compGL_reindexGL {m' : Type*} [Fintype m'] [DecidableEq m'] (e : m ≃ m')
     (u : GL m (Matrix ι ι R)) :
     compGL m' ι R (e.reindexGL _ u) =
@@ -126,17 +139,18 @@ theorem compGL_reindexGL {m' : Type*} [Fintype m'] [DecidableEq m'] (e : m ≃ m
   simp
 
 variable (ι R) in
-/-- **Block flattening at a finite stage**: an invertible `k × k` matrix with entries in the
-`ι × ι` matrices over `R` is an invertible matrix of size `k * n` over `R`, where `n` is the
-number of elements of `ι`. The block index `i` and the entry index `a` go to the index
-`e a + n * i`, for the enumeration `e = Fintype.equivFin ι`, so the first `k * n` indices of a
-larger stage are those of the first `k` blocks. -/
+/-- *Block flattening at a finite stage*: an invertible $`k \times k` matrix with entries in the
+$`\iota \times \iota` matrices over {lean}`R` is an invertible matrix of size $`k \cdot n` over
+{lean}`R`, where $`n` is the number of elements of {lean}`ι`. The block index $`i` and the entry
+index $`a` go to the index $`e(a) + n \cdot i`, for the enumeration $`e` =
+{lean}`Fintype.equivFin ι`, so the first $`k \cdot n` indices of a larger stage are those of the
+first {lean}`k` blocks. -/
 def flattenGL (k : ℕ) : GL (Fin k) (Matrix ι ι R) ≃* GL (Fin (k * Fintype.card ι)) R :=
   (compGL (Fin k) ι R).trans
     ((((Equiv.refl (Fin k)).prodCongr (Fintype.equivFin ι)).trans finProdFinEquiv).reindexGL R)
 
-/-- The entries of a flattened block matrix: the entry of the block `(i, j)` at `(a, b)` sits at
-the indices `e a + n * i` and `e b + n * j`. -/
+/-- The entries of a flattened block matrix: the entry of the block $`(i, j)` at $`(a, b)` sits at
+the indices $`e(a) + n \cdot i` and $`e(b) + n \cdot j`. -/
 @[simp]
 theorem flattenGL_apply_finProdFinEquiv {k : ℕ} (u : GL (Fin k) (Matrix ι ι R)) (i j : Fin k)
     (a b : ι) :
@@ -145,8 +159,8 @@ theorem flattenGL_apply_finProdFinEquiv {k : ℕ} (u : GL (Fin k) (Matrix ι ι 
       (u : Matrix (Fin k) (Fin k) (Matrix ι ι R)) i j a b := by
   simp [flattenGL]
 
-/-- The blocks of the inverse flattening: the entry at `(a, b)` of the block `(i, j)` is the entry
-at the indices `e a + n * i` and `e b + n * j`. -/
+/-- The blocks of the inverse flattening: the entry at $`(a, b)` of the block $`(i, j)` is the entry
+at the indices $`e(a) + n \cdot i` and $`e(b) + n \cdot j`. -/
 @[simp]
 theorem flattenGL_symm_apply {k : ℕ} (u : GL (Fin (k * Fintype.card ι)) R) (i j : Fin k)
     (a b : ι) :
@@ -172,8 +186,8 @@ section Elementary
 
 variable {m ι R : Type*} [Fintype m] [DecidableEq m] [Fintype ι] [DecidableEq ι] [Ring R]
 
-/-- The flattening of the elementary matrix `eᵢⱼ(r Eₐᵦ)` over `Matrix ι ι R` is the elementary
-matrix `e₍ᵢ,ₐ₎₍ⱼ,ᵦ₎(r)` over `R`. -/
+/-- The flattening of the elementary matrix $`e_{ij}(r E_{ab})` over {lean}`Matrix ι ι R` is the
+elementary matrix $`e_{(i,a)(j,b)}(r)` over {lean}`R`. -/
 @[simp]
 theorem compGL_transvectionUnit_single {i j : m} (hij : i ≠ j) (a b : ι) (r : R) :
     compGL m ι R (transvectionUnit hij (single a b r)) =
@@ -182,8 +196,9 @@ theorem compGL_transvectionUnit_single {i j : m} (hij : i ≠ j) (a b : ι) (r :
   rw [coe_compGL, coe_transvectionUnit_eq_one_add_single, coe_transvectionUnit_eq_one_add_single,
     Matrix.comp_one_add_single_single]
 
-/-- Flattening carries elementary matrices over `Matrix ι ι R` to elementary matrices over `R`:
-`eᵢⱼ(X)` flattens to the product of the elementary matrices `e₍ᵢ,ₐ₎₍ⱼ,ᵦ₎(X a b)`. -/
+/-- Flattening carries elementary matrices over {lean}`Matrix ι ι R` to elementary matrices over
+{lean}`R`: $`e_{ij}(X)` flattens to the product of the elementary matrices
+$`e_{(i,a)(j,b)}(X(a, b))`. -/
 theorem map_compGL_elementarySubgroup_le :
     (elementarySubgroup m (Matrix ι ι R)).map (compGL m ι R).toMonoidHom ≤
       elementarySubgroup (m × ι) R := by
@@ -197,8 +212,8 @@ theorem map_compGL_elementarySubgroup_le :
     rw [Subgroup.mem_comap, MulEquiv.coe_toMonoidHom, compGL_transvectionUnit_single]
     exact transvectionUnit_mem_elementarySubgroup _ _
 
-/-- With two distinct block indices, every elementary matrix over `R` of size `m × ι` is the
-flattening of an elementary matrix over `Matrix ι ι R`. -/
+/-- With two distinct block indices, every elementary matrix over {lean}`R` of size
+$`m \times \iota` is the flattening of an elementary matrix over {lean}`Matrix ι ι R`. -/
 theorem elementarySubgroup_le_map_compGL [Nontrivial m] :
     elementarySubgroup (m × ι) R ≤
       (elementarySubgroup m (Matrix ι ι R)).map (compGL m ι R).toMonoidHom := by
@@ -223,8 +238,8 @@ theorem elementarySubgroup_le_map_compGL [Nontrivial m] :
   · convert transvectionUnit_mem_elementarySubgroup hij (single a b r) using 1
     rw [MulEquiv.symm_apply_eq, compGL_transvectionUnit_single]
 
-/-- **Flattening identifies the elementary subgroups**: when `m` has two distinct elements, the
-flattening of `E m (Matrix ι ι R)` is `E (m × ι) R`. -/
+/-- *Flattening identifies the elementary subgroups*: when {lean}`m` has two distinct elements, the
+flattening of $`E(m, \operatorname{Matrix}(\iota, \iota, R))` is $`E (m \times \iota) R`. -/
 theorem map_compGL_elementarySubgroup [Nontrivial m] :
     (elementarySubgroup m (Matrix ι ι R)).map (compGL m ι R).toMonoidHom =
       elementarySubgroup (m × ι) R :=
@@ -247,8 +262,8 @@ theorem flattenGL_mem_elementarySubgroup_iff {k : ℕ} (hk : 2 ≤ k) {u : GL (F
   rw [flattenGL, MulEquiv.trans_apply, Equiv.reindexGL_mem_elementarySubgroup_iff,
     compGL_mem_elementarySubgroup_iff]
 
-/-- **Flattening commutes with stabilization**: flattening `u ⊕ 1` is stabilizing the
-flattening of `u`. -/
+/-- *Flattening commutes with stabilization*: flattening $`u \oplus 1` is stabilizing the
+flattening of {lean}`u`. -/
 theorem flattenGL_stabilizeGL {k l : ℕ} (h : k ≤ l) (u : GL (Fin k) (Matrix ι ι R)) :
     flattenGL ι R l (stabilizeGL (Matrix ι ι R) h u) =
       stabilizeGL R (Nat.mul_le_mul_right _ h) (flattenGL ι R k u) := by
@@ -272,14 +287,16 @@ theorem flattenGL_stabilizeGL {k l : ℕ} (h : k ≤ l) (u : GL (Fin k) (Matrix 
 
 end Elementary
 
-/-! ## Morita invariance of `GL_∞` -/
+/-! ## Morita invariance of $`\operatorname{GL}_{\infty}` -/
 
 namespace StableGeneralLinearGroup
 
 variable {R : Type*} [Ring R] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 variable (R ι) in
-/-- Flattening block matrices induces `GL_∞(Matrix ι ι R) →* GL_∞(R)`. -/
+/-- Flattening block matrices induces a homomorphism from
+$`\operatorname{GL}_{\infty}(\operatorname{Matrix}(\iota, \iota, R))` to
+$`\operatorname{GL}_{\infty}(R)`. -/
 private def flattenHom : StableGeneralLinearGroup (Matrix ι ι R) →* StableGeneralLinearGroup R :=
   lift (fun k ↦ (of R (k * Fintype.card ι)).comp (flattenGL ι R k).toMonoidHom)
     fun _ _ h u ↦ by
@@ -290,15 +307,17 @@ private theorem flattenHom_of (k : ℕ) (u : GL (Fin k) (Matrix ι ι R)) :
     flattenHom R ι (of _ k u) = of R (k * Fintype.card ι) (flattenGL ι R k u) :=
   lift_of ..
 
-/-- Flattening is injective on `GL_∞`, since it is injective at each finite stage. -/
+/-- Flattening is injective on $`\operatorname{GL}_{\infty}`, since it is injective at each finite
+stage. -/
 private theorem flattenHom_injective : Function.Injective (flattenHom R ι) := by
   refine (injective_iff_map_eq_one _).2 fun x hx ↦ ?_
   obtain ⟨k, u, rfl⟩ := exists_of x
   rw [flattenHom_of, (of_injective _).eq_iff' (map_one _), MulEquiv.map_eq_one_iff] at hx
   rw [hx, map_one]
 
-/-- Flattening is surjective on `GL_∞`: every element of `GL_∞(R)` is represented at a stage
-`k * n`, where flattening is bijective. -/
+/-- Flattening is surjective on $`\operatorname{GL}_{\infty}`: every element of
+$`\operatorname{GL}_{\infty}(R)` is represented at a stage $`k \cdot n`, where flattening is
+bijective. -/
 private theorem flattenHom_surjective [Nonempty ι] : Function.Surjective (flattenHom R ι) := by
   intro x
   obtain ⟨k, u, rfl⟩ := exists_of x
@@ -308,29 +327,33 @@ private theorem flattenHom_surjective [Nonempty ι] : Function.Surjective (flatt
 
 variable (R ι) [Nonempty ι]
 
-/-- **Morita invariance of the stable general linear group**: for a nonempty finite index type
-`ι`, flattening block matrices is an isomorphism `GL_∞(Matrix ι ι R) ≃* GL_∞(R)`. -/
+/-- *Morita invariance of the stable general linear group*: for a nonempty finite index type
+{lean}`ι`, flattening block matrices is an isomorphism
+$`\operatorname{GL}_{\infty}(\operatorname{Matrix}(\iota, \iota, R)) \simeq_{*} \operatorname{GL}_{\infty}(R)`.
+-/
 def matrixEquiv : StableGeneralLinearGroup (Matrix ι ι R) ≃* StableGeneralLinearGroup R :=
   MulEquiv.ofBijective (flattenHom R ι) ⟨flattenHom_injective, flattenHom_surjective⟩
 
 variable {R ι}
 
-/-- The Morita isomorphism of `GL_∞` sends the image of an invertible `k × k` block matrix to the
-image of its flattening, of size `k * n`. -/
+/-- The Morita isomorphism of $`\operatorname{GL}_{\infty}` sends the image of an invertible
+$`k \times k` block matrix to the image of its flattening, of size $`k \cdot n`. -/
 @[simp]
 theorem matrixEquiv_of (k : ℕ) (u : GL (Fin k) (Matrix ι ι R)) :
     matrixEquiv R ι (of _ k u) = of R (k * Fintype.card ι) (flattenGL ι R k u) :=
   flattenHom_of k u
 
-/-- The inverse Morita isomorphism of `GL_∞` sends the image of an invertible matrix of size
-`k * n` to the image of the `k × k` block matrix with the same entries. -/
+/-- The inverse Morita isomorphism of $`\operatorname{GL}_{\infty}` sends the image of an invertible
+matrix of size $`k \cdot n` to the image of the $`k \times k` block matrix with the same entries. -/
 @[simp]
 theorem matrixEquiv_symm_of (k : ℕ) (u : GL (Fin (k * Fintype.card ι)) R) :
     (matrixEquiv R ι).symm (of R (k * Fintype.card ι) u) = of _ k ((flattenGL ι R k).symm u) := by
   rw [MulEquiv.symm_apply_eq, matrixEquiv_of, MulEquiv.apply_symm_apply]
 
-/-- The Morita isomorphism of `GL_∞` is natural in ring homomorphisms `f : R →+* S`: it
-intertwines `GL_∞(f)` with `GL_∞` of `f` applied to the entries of `ι × ι` matrices. -/
+/-- The Morita isomorphism of $`\operatorname{GL}_{\infty}` is natural in ring homomorphisms
+{lean}`f : R →+* S`: it intertwines $`\operatorname{GL}_{\infty}(f)` with
+$`\operatorname{GL}_{\infty}` of {lean}`f` applied to the entries of $`\iota \times \iota` matrices.
+-/
 theorem map_matrixEquiv {S : Type*} [Ring S] (f : R →+* S)
     (x : StableGeneralLinearGroup (Matrix ι ι R)) :
     map f (matrixEquiv R ι x) = matrixEquiv S ι (map f.mapMatrix x) := by
@@ -339,37 +362,38 @@ theorem map_matrixEquiv {S : Type*} [Ring S] (f : R →+* S)
 
 end StableGeneralLinearGroup
 
-/-! ## Morita invariance of `K₁` -/
+/-! ## Morita invariance of $`K_1` -/
 
 namespace AlgebraicK1
 
 variable (R : Type*) [Ring R] (ι : Type*) [Fintype ι] [DecidableEq ι] [Nonempty ι]
 
-/-- **Morita invariance of algebraic `K₁`**: for a nonempty finite index type `ι`, flattening
-block matrices is an isomorphism `K₁(Matrix ι ι R) ≃* K₁(R)`. It is induced on abelianizations
-by the Morita isomorphism `TauCeti.StableGeneralLinearGroup.matrixEquiv` of `GL_∞`. -/
+/-- *Morita invariance of algebraic $`K_1`*: for a nonempty finite index type {lean}`ι`, flattening
+block matrices is an isomorphism $`K_1(\operatorname{Matrix}(\iota, \iota, R)) \simeq_{*} K_1(R)`.
+It is induced on abelianizations by the Morita isomorphism
+{name}`TauCeti.StableGeneralLinearGroup.matrixEquiv` of $`\operatorname{GL}_{\infty}`. -/
 def matrixEquiv : AlgebraicK1 (Matrix ι ι R) ≃* AlgebraicK1 R :=
   (StableGeneralLinearGroup.matrixEquiv R ι).abelianizationCongr
 
 variable {R ι}
 
-/-- The Morita isomorphism sends the class of an invertible `k × k` block matrix to the class of
-its flattening, of size `k * n`. -/
+/-- The Morita isomorphism sends the class of an invertible $`k \times k` block matrix to the class
+of its flattening, of size $`k \cdot n`. -/
 @[simp]
 theorem matrixEquiv_mk (k : ℕ) (u : GL (Fin k) (Matrix ι ι R)) :
     matrixEquiv R ι (mk _ k u) = mk R (k * Fintype.card ι) (flattenGL ι R k u) := by
   rw [mk_apply, mk_apply, matrixEquiv, Group.abelianizationCongr_of,
     StableGeneralLinearGroup.matrixEquiv_of]
 
-/-- The inverse Morita isomorphism sends the class of an invertible matrix of size `k * n` to the
-class of the `k × k` block matrix with the same entries. -/
+/-- The inverse Morita isomorphism sends the class of an invertible matrix of size $`k \cdot n` to
+the class of the $`k \times k` block matrix with the same entries. -/
 @[simp]
 theorem matrixEquiv_symm_mk (k : ℕ) (u : GL (Fin (k * Fintype.card ι)) R) :
     (matrixEquiv R ι).symm (mk R (k * Fintype.card ι) u) = mk _ k ((flattenGL ι R k).symm u) := by
   rw [MulEquiv.symm_apply_eq, matrixEquiv_mk, MulEquiv.apply_symm_apply]
 
 /-- The Morita isomorphism sends the class of an invertible block matrix indexed by an arbitrary
-finite type `m` to the class of its flattening, indexed by `m × ι`. -/
+finite type {lean}`m` to the class of its flattening, indexed by $`m \times \iota`. -/
 @[simp]
 theorem matrixEquiv_mkOfFintype {m : Type*} [Fintype m] [DecidableEq m]
     (u : GL m (Matrix ι ι R)) :
@@ -377,21 +401,24 @@ theorem matrixEquiv_mkOfFintype {m : Type*} [Fintype m] [DecidableEq m]
   rw [mkOfFintype_eq_mk_reindexGL (Fintype.equivFin m), matrixEquiv_mk, flattenGL,
     MulEquiv.trans_apply, mk_reindexGL_eq_mkOfFintype, compGL_reindexGL, mkOfFintype_reindexGL]
 
-/-- The inverse Morita isomorphism sends the class of an invertible matrix indexed by `m × ι`,
-for an arbitrary finite type `m`, to the class of the `m × m` block matrix with the same entries. -/
+/-- The inverse Morita isomorphism sends the class of an invertible matrix indexed by
+$`m \times \iota`, for an arbitrary finite type {lean}`m`, to the class of the $`m \times m` block
+matrix with the same entries. -/
 @[simp]
 theorem matrixEquiv_symm_mkOfFintype {m : Type*} [Fintype m] [DecidableEq m]
     (u : GL (m × ι) R) :
     (matrixEquiv R ι).symm (mkOfFintype R (m × ι) u) = mkOfFintype _ m ((compGL m ι R).symm u) := by
   rw [MulEquiv.symm_apply_eq, matrixEquiv_mkOfFintype, MulEquiv.apply_symm_apply]
 
-/-- **The size-one normalization of the Morita isomorphism**: an invertible matrix `u` over `R`
-indexed by `ι` is a unit of the matrix ring `Matrix ι ι R`, and the Morita isomorphism sends the
-class of this unit, as a `1 × 1` matrix over `Matrix ι ι R`, to the class of `u` over `R`.
+/-- *The size-one normalization of the Morita isomorphism*: an invertible matrix {lean}`u` over
+{lean}`R` indexed by {lean}`ι` is a unit of the matrix ring {lean}`Matrix ι ι R`, and the Morita
+isomorphism sends the class of this unit, as a $`1 \times 1` matrix over {lean}`Matrix ι ι R`, to
+the class of {lean}`u` over {lean}`R`.
 
-For instance, for a unit `a` of `R`, the unit `diag(a, 1, …, 1)` of `Matrix ι ι R` goes to `[a]`,
-while the scalar unit `a • 1` goes to `[a]ⁿ`, `n` the number of elements of `ι`, by
-`TauCeti.AlgebraicK1.mkOfFintype_diagGL` and `TauCeti.AlgebraicK1.mkOfFintype_scalar`. -/
+For instance, for a unit $`a` of {lean}`R`, the unit $`\operatorname{diag}(a, 1, \ldots, 1)` of
+{lean}`Matrix ι ι R` goes to $`[a]`, while the scalar unit $`a \cdot 1` goes to $`[a]^n`, $`n` the
+number of elements of {lean}`ι`, by {name}`TauCeti.AlgebraicK1.mkOfFintype_diagGL` and
+{name}`TauCeti.AlgebraicK1.mkOfFintype_scalar`. -/
 @[simp]
 theorem matrixEquiv_ofUnits (u : GL ι R) : matrixEquiv R ι (ofUnits _ u) = mkOfFintype R ι u := by
   have hscalar : ofUnits _ u = mkOfFintype _ Unit (GeneralLinearGroup.scalar Unit u) := by simp
@@ -402,17 +429,17 @@ theorem matrixEquiv_ofUnits (u : GL ι R) : matrixEquiv R ι (ofUnits _ u) = mkO
     simp
   rw [hscalar, matrixEquiv_mkOfFintype, hflat, mkOfFintype_reindexGL]
 
-/-- **The inverse size-one normalization**: the inverse Morita isomorphism sends the class of a
-unit `a` of `R` to the class of the unit `diag(1, …, a, …, 1)` of the matrix ring `Matrix ι ι R`,
-with `a` in any one diagonal position `i`. -/
+/-- *The inverse size-one normalization*: the inverse Morita isomorphism sends the class of a unit
+{lean}`a` of {lean}`R` to the class of the unit $`\operatorname{diag}(1, \ldots, a, \ldots, 1)` of
+the matrix ring {lean}`Matrix ι ι R`, with {lean}`a` in any one diagonal position {lean}`i`. -/
 theorem matrixEquiv_symm_ofUnits (i : ι) (a : Rˣ) :
     (matrixEquiv R ι).symm (ofUnits R a) = ofUnits _ (GeneralLinearGroup.diagonal (Pi.mulSingle
         i a)) := by
   rw [MulEquiv.symm_apply_eq, matrixEquiv_ofUnits, mkOfFintype_diagGL]
   simp [Pi.mulSingle_apply, apply_ite]
 
-/-- The Morita isomorphism is natural in ring homomorphisms `f : R →+* S`: it intertwines
-`K₁(f)` with `K₁` of `f` applied to the entries of `ι × ι` matrices. -/
+/-- The Morita isomorphism is natural in ring homomorphisms {lean}`f : R →+* S`: it intertwines
+$`K_1(f)` with $`K_1` of {lean}`f` applied to the entries of $`\iota \times \iota` matrices. -/
 theorem map_matrixEquiv {S : Type*} [Ring S] (f : R →+* S) (x : AlgebraicK1 (Matrix ι ι R)) :
     map f (matrixEquiv R ι x) = matrixEquiv S ι (map f.mapMatrix x) := by
   obtain ⟨k, u, rfl⟩ := exists_mk x

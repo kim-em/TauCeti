@@ -8,63 +8,75 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DeterminantK1
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable.Ideal.Units
 import TauCeti.Algebra.Group.Subgroup.SplitKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The relative determinant and `SK₁` of an ideal
+# The relative determinant and $`\operatorname{SK}_1` of an ideal
 
-Let `I` be an ideal of a commutative ring `R`, and `U(R, I)` the group of units `u ≡ 1 mod I`. The
-class in `K₁(R)` of an element of `GL_∞(R, I)` dies in `K₁(R ⧸ I)`, so its determinant reduces to
-`1` modulo `I`. The determinant of `K₁(R)` therefore restricts along `K₁(R, I) → K₁(R)` to the
-**relative determinant**
+Let $`I` be an ideal of a commutative ring $`R`, and $`U(R, I)` the group of units
+$`u \equiv 1 \bmod I`. The class in $`K_1(R)` of an element of $`\operatorname{GL}_{\infty}(R, I)`
+dies in $`K_1(R / I)`, so its determinant reduces to $`1` modulo $`I`. The determinant of $`K_1(R)`
+therefore restricts along $`K_1(R, I) \to K_1(R)` to the *relative determinant*
 
-  `det : K₁(R, I) →* U(R, I)`,
+  $`\det \colon K_1(R, I) \to U(R, I)` (a group homomorphism),
 
-which sends the class `[(u)]` of `u ∈ U(R, I)` to `u`. So the relative determinant is split
-surjective, and its kernel `SK₁(R, I)` is a direct factor:
+which sends the class $`[(u)]` of $`u \in U(R, I)` to $`u`. So the relative determinant is split
+surjective, and its kernel $`\operatorname{SK}_1(R, I)` is a direct factor:
 
-  `K₁(R, I) ≃* U(R, I) × SK₁(R, I)`, `x ↦ (det x, x · [(det x)⁻¹])`.
+  $`K_1(R, I) \simeq_{*} U(R, I) \times \operatorname{SK}_1(R, I)`,
+  $`x \mapsto (\det x, x \cdot [(\det x)^{-1}])`.
 
-`SK₁(R, I)` is the preimage of `SK₁(R)` under `K₁(R, I) → K₁(R)`. When `I` lies in the Jacobson
-radical of `R`, every class of `K₁(R, I)` is the class of a unit
-(`TauCeti.idealAlgebraicK1.ofUnits_surjective_of_le_jacobson`), so `SK₁(R, I)` is trivial, the
-relative determinant is an isomorphism `K₁(R, I) ≃* U(R, I)`, and `K₁(R, I) → K₁(R)` is injective.
+$`\operatorname{SK}_1(R, I)` is the preimage of $`\operatorname{SK}_1(R)` under
+$`K_1(R, I) \to K_1(R)`. When $`I` lies in the Jacobson radical of $`R`, every class of $`K_1(R, I)`
+is the class of a unit ({name}`TauCeti.idealAlgebraicK1.ofUnits_surjective_of_le_jacobson`), so
+$`\operatorname{SK}_1(R, I)` is trivial, the relative determinant is an isomorphism
+$`K_1(R, I) \simeq_{*} U(R, I)`, and $`K_1(R, I) \to K_1(R)` is injective.
 
 ## Main definitions
 
-* `TauCeti.idealAlgebraicK1.det`: the relative determinant `K₁(R, I) →* U(R, I)`.
-* `TauCeti.specialIdealAlgebraicK1`: the subgroup `SK₁(R, I)`, the kernel of the relative
-  determinant.
-* `TauCeti.idealAlgebraicK1.equivUnitsProdSpecial`: the splitting
-  `K₁(R, I) ≃* U(R, I) × SK₁(R, I)`.
-* `TauCeti.idealAlgebraicK1.detEquiv`: the isomorphism `K₁(R, I) ≃* U(R, I)` given by the relative
-  determinant when `SK₁(R, I)` is trivial, for instance when `I` lies in the Jacobson radical.
+* {forward}`TauCeti.idealAlgebraicK1.det`: the relative determinant homomorphism
+  $`K_1(R, I) \to U(R, I)`.
+* {forward}`TauCeti.specialIdealAlgebraicK1`: the subgroup $`\operatorname{SK}_1(R, I)`, the kernel
+  of the relative determinant.
+* {forward}`TauCeti.idealAlgebraicK1.equivUnitsProdSpecial`: the splitting
+  $`K_1(R, I) \simeq_{*} U(R, I) \times \operatorname{SK}_1(R, I)`.
+* {forward}`TauCeti.idealAlgebraicK1.detEquiv`: the isomorphism $`K_1(R, I) \simeq_{*} U(R, I)`
+  given by the relative determinant when $`\operatorname{SK}_1(R, I)` is trivial, for instance when
+  $`I` lies in the Jacobson radical.
 
 ## Main results
 
-* `TauCeti.idealAlgebraicK1.coe_det`: the relative determinant of `x` is the determinant of the
-  image of `x` in `K₁(R)`.
-* `TauCeti.idealAlgebraicK1.det_ofUnits`: the relative determinant is a retraction of
-  `u ↦ [(u)]`.
-* `TauCeti.idealAlgebraicK1.det_map`: the relative determinant is natural in morphisms of pairs.
-* `TauCeti.comap_toAlgebraicK1_specialAlgebraicK1`: `SK₁(R, I)` is the preimage of `SK₁(R)`.
-* `TauCeti.specialIdealAlgebraicK1_eq_bot_of_le_jacobson`: `SK₁(R, I)` is trivial when `I` lies
-  in the Jacobson radical.
-* `TauCeti.idealAlgebraicK1.toAlgebraicK1_injective_of_specialIdealAlgebraicK1_eq_bot`,
-  `TauCeti.idealAlgebraicK1.toAlgebraicK1_injective_of_le_jacobson`: `K₁(R, I) → K₁(R)` is
-  injective when `SK₁(R, I)` is trivial, in particular when `I` lies in the Jacobson radical.
+* {forward}`TauCeti.idealAlgebraicK1.coe_det`: the relative determinant of $`x` is the determinant
+  of the image of $`x` in $`K_1(R)`.
+* {forward}`TauCeti.idealAlgebraicK1.det_ofUnits`: the relative determinant is a retraction of
+  $`u \mapsto [(u)]`.
+* {forward}`TauCeti.idealAlgebraicK1.det_map`: the relative determinant is natural in morphisms of
+  pairs.
+* {forward}`TauCeti.comap_toAlgebraicK1_specialAlgebraicK1`: $`\operatorname{SK}_1(R, I)` is the
+  preimage of $`\operatorname{SK}_1(R)`.
+* {forward}`TauCeti.specialIdealAlgebraicK1_eq_bot_of_le_jacobson`: $`\operatorname{SK}_1(R, I)` is
+  trivial when $`I` lies in the Jacobson radical.
+* {forward}`TauCeti.idealAlgebraicK1.toAlgebraicK1_injective_of_specialIdealAlgebraicK1_eq_bot`,
+  {forward}`TauCeti.idealAlgebraicK1.toAlgebraicK1_injective_of_le_jacobson`:
+  $`K_1(R, I) \to K_1(R)` is injective when $`\operatorname{SK}_1(R, I)` is trivial, in particular
+  when $`I` lies in the Jacobson radical.
 
 ## Implementation notes
 
-The splitting `TauCeti.idealAlgebraicK1.equivUnitsProdSpecial` is the splitting
-`MonoidHom.mulEquivKerProdOfRightInverse` of the relative determinant along `u ↦ [(u)]`, with its
-factors swapped. It, its component lemmas and `TauCeti.idealAlgebraicK1.detEquiv` follow the
-absolute `TauCeti.AlgebraicK1.equivUnitsProdSpecial` and `TauCeti.AlgebraicK1.detEquiv` of
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/DeterminantK1.lean`, from `K₁(R)` to `K₁(R, I)`.
+The splitting {forward}`TauCeti.idealAlgebraicK1.equivUnitsProdSpecial` is the splitting
+{name}`MonoidHom.mulEquivKerProdOfRightInverse` of the relative determinant along
+$`u \mapsto [(u)]`, with its factors swapped. It, its component lemmas and
+{forward}`TauCeti.idealAlgebraicK1.detEquiv` follow the absolute
+{name}`TauCeti.AlgebraicK1.equivUnitsProdSpecial` and {name}`TauCeti.AlgebraicK1.detEquiv` of
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.DeterminantK1`, from $`K_1(R)` to
+$`K_1(R, I)`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
-  Mathematics 145 (2013), Chapter III, §2 (the relative group `SK₁(R, I)` and Lemma 2.4).
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in Mathematics
+  145 (2013), Chapter III, §2 (the relative group $`\operatorname{SK}_1(R, I)` and Lemma 2.4).
 -/
 
 public section
@@ -85,8 +97,8 @@ namespace idealAlgebraicK1
 
 variable (I : TwoSidedIdeal R)
 
-/-- The determinant of the image in `K₁(R)` of a class of `K₁(R, I)` is congruent to one modulo
-`I`. -/
+/-- The determinant of the image in $`K_1(R)` of a class of $`K_1(R, I)` is congruent to one modulo
+{lean}`I`. -/
 private theorem det_toAlgebraicK1_mem_principalUnitGroup (x : idealAlgebraicK1 I) :
     AlgebraicK1.det R (toAlgebraicK1 I x) ∈ I.asIdeal.principalUnitGroup := by
   -- The class dies in `K₁(R ⧸ I)`, so its determinant reduces to `1` modulo `I`.
@@ -95,15 +107,17 @@ private theorem det_toAlgebraicK1_mem_principalUnitGroup (x : idealAlgebraicK1 I
   rw [Ideal.mem_principalUnitGroup, mem_asIdeal, ← rel_iff, ← RingCon.eq]
   simpa using h.symm
 
-/-- The **relative determinant** `K₁(R, I) →* U(R, I)` of an ideal `I` of a commutative ring `R`:
-the determinant of the image in `K₁(R)`, a unit congruent to one modulo `I`. -/
+/-- The *relative determinant* homomorphism $`K_1(R, I) \to U(R, I)` of an ideal {lean}`I` of a
+commutative ring {lean}`R`: the determinant of the image in $`K_1(R)`, a unit congruent to one
+modulo {lean}`I`. -/
 def det : idealAlgebraicK1 I →* I.asIdeal.principalUnitGroup :=
   ((AlgebraicK1.det R).comp (toAlgebraicK1 I)).codRestrict _
     (det_toAlgebraicK1_mem_principalUnitGroup I)
 
 variable {I}
 
-/-- The relative determinant of `x` is the determinant of the image of `x` in `K₁(R)`. -/
+/-- The relative determinant of {lean}`x` is the determinant of the image of {lean}`x` in $`K_1(R)`.
+-/
 theorem coe_det (x : idealAlgebraicK1 I) :
     (det I x : Rˣ) = AlgebraicK1.det R (toAlgebraicK1 I x) :=
   (rfl)
@@ -115,25 +129,25 @@ theorem coe_det_mk_of {n : ℕ} {u : GL (Fin n) R} (hu : of R n u ∈ congruence
     (det I (mk I ⟨of R n u, hu⟩) : Rˣ) = Matrix.GeneralLinearGroup.det u := by
   rw [coe_det, toAlgebraicK1_mk, ← AlgebraicK1.mk_apply, AlgebraicK1.det_mk]
 
-/-- The relative determinant of the class `[(u)]` of `u ∈ U(R, I)` is `u`. -/
+/-- The relative determinant of the class $`[(u)]` of $`u \in U(R, I)` is {lean}`u`. -/
 @[simp]
 theorem det_ofUnits (u : I.asIdeal.principalUnitGroup) : det I (ofUnits I u) = u :=
   Subtype.ext (by rw [coe_det, toAlgebraicK1_ofUnits, AlgebraicK1.det_ofUnits])
 
-/-- The relative determinant is a retraction of `u ↦ [(u)]`. -/
+/-- The relative determinant is a retraction of $`u \mapsto [(u)]`. -/
 theorem det_comp_ofUnits : (det I).comp (ofUnits I) = MonoidHom.id _ :=
   MonoidHom.ext det_ofUnits
 
-/-- The relative determinant `K₁(R, I) →* U(R, I)` is surjective. -/
+/-- The relative determinant homomorphism $`K_1(R, I) \to U(R, I)` is surjective. -/
 theorem det_surjective : Function.Surjective (det I) :=
   fun u ↦ ⟨ofUnits I u, det_ofUnits u⟩
 
 /-- Over a commutative ring, distinct units congruent to one have distinct classes in
-`K₁(R, I)`. -/
+$`K_1(R, I)`. -/
 theorem ofUnits_injective : Function.Injective (ofUnits I) :=
   Function.LeftInverse.injective det_ofUnits
 
-/-- The relative determinant is natural in morphisms of pairs `(R, I) → (S, J)`. -/
+/-- The relative determinant is natural in morphisms of pairs $`(R, I) \to (S, J)`. -/
 @[simp]
 theorem det_map {J : TwoSidedIdeal S} (f : R →+* S) (h : I ≤ J.comap f)
     (x : idealAlgebraicK1 I) :
@@ -143,27 +157,28 @@ theorem det_map {J : TwoSidedIdeal S} (f : R →+* S) (h : I ≤ J.comap f)
 
 end idealAlgebraicK1
 
-/-! ### `SK₁` of an ideal and the splitting -/
+/-! ### $`\operatorname{SK}_1` of an ideal and the splitting -/
 
 open idealAlgebraicK1
 
 variable (I : TwoSidedIdeal R)
 
-/-- `SK₁(R, I)`, the kernel of the relative determinant `K₁(R, I) →* U(R, I)` of an ideal `I` of a
-commutative ring `R`. -/
+/-- $`\operatorname{SK}_1(R, I)`, the kernel of the relative determinant homomorphism
+$`K_1(R, I) \to U(R, I)` of an ideal {lean}`I` of a commutative ring {lean}`R`. -/
 def specialIdealAlgebraicK1 : Subgroup (idealAlgebraicK1 I) :=
   (det I).ker
 
 variable {I}
 
-/-- A class lies in `SK₁(R, I)` exactly when its relative determinant is one. -/
+/-- A class lies in $`\operatorname{SK}_1(R, I)` exactly when its relative determinant is one. -/
 @[simp]
 theorem mem_specialIdealAlgebraicK1_iff {x : idealAlgebraicK1 I} :
     x ∈ specialIdealAlgebraicK1 I ↔ det I x = 1 :=
   MonoidHom.mem_ker
 
 variable (I) in
-/-- `SK₁(R, I)` is the preimage of `SK₁(R)` under the forgetful map `K₁(R, I) → K₁(R)`. -/
+/-- $`\operatorname{SK}_1(R, I)` is the preimage of $`\operatorname{SK}_1(R)` under the forgetful
+map $`K_1(R, I) \to K_1(R)`. -/
 theorem comap_toAlgebraicK1_specialAlgebraicK1 :
     (specialAlgebraicK1 R).comap (toAlgebraicK1 I) = specialIdealAlgebraicK1 I := by
   ext x
@@ -173,13 +188,15 @@ theorem comap_toAlgebraicK1_specialAlgebraicK1 :
 namespace idealAlgebraicK1
 
 variable (I) in
-/-- The kernel of the relative determinant is `SK₁(R, I)`. -/
+/-- The kernel of the relative determinant is $`\operatorname{SK}_1(R, I)`. -/
 theorem ker_det : (det I).ker = specialIdealAlgebraicK1 I :=
   (rfl)
 
 variable (I) in
-/-- The **determinant splitting** `K₁(R, I) ≃* U(R, I) × SK₁(R, I)` of an ideal `I` of a
-commutative ring: a class `x` goes to its relative determinant and to `x · [(det x)⁻¹]`. -/
+/-- The *determinant splitting* $`K_1(R, I) \simeq_{*} U(R, I) \times \operatorname{SK}_1(R, I)` of
+an ideal {lean}`I` of a commutative ring: a class $`x` goes to its relative determinant and to
+$`x \cdot [(\det x)^{-1}]`.
+-/
 def equivUnitsProdSpecial :
     idealAlgebraicK1 I ≃* I.asIdeal.principalUnitGroup × specialIdealAlgebraicK1 I :=
   -- Split along the section `u ↦ [(u)]` of the relative determinant, whose kernel is `SK₁(R, I)`.
@@ -192,14 +209,14 @@ theorem equivUnitsProdSpecial_apply_fst (x : idealAlgebraicK1 I) :
     (equivUnitsProdSpecial I x).1 = det I x := by
   simp [equivUnitsProdSpecial, MulEquiv.prodCongr]
 
-/-- The second component of the determinant splitting of `x` is `x · [(det x)⁻¹]`. -/
+/-- The second component of the determinant splitting of {lean}`x` is $`x \cdot [(\det x)^{-1}]`. -/
 @[simp]
 theorem coe_equivUnitsProdSpecial_apply_snd (x : idealAlgebraicK1 I) :
     ((equivUnitsProdSpecial I x).2 : idealAlgebraicK1 I) = x * ofUnits I (det I x)⁻¹ := by
   simp [equivUnitsProdSpecial, MulEquiv.prodCongr]
 
 /-- The inverse of the determinant splitting multiplies the class of a unit with a class in
-`SK₁(R, I)`. -/
+$`\operatorname{SK}_1(R, I)`. -/
 @[simp]
 theorem equivUnitsProdSpecial_symm_apply
     (p : I.asIdeal.principalUnitGroup × specialIdealAlgebraicK1 I) :
@@ -207,30 +224,32 @@ theorem equivUnitsProdSpecial_symm_apply
   rw [mul_comm]
   simp [equivUnitsProdSpecial, MulEquiv.prodCongr]
 
-/-- The relative determinant is injective when `SK₁(R, I)` is trivial. -/
+/-- The relative determinant is injective when $`\operatorname{SK}_1(R, I)` is trivial. -/
 theorem det_injective_of_specialIdealAlgebraicK1_eq_bot (h : specialIdealAlgebraicK1 I = ⊥) :
     Function.Injective (det I) :=
   (MonoidHom.ker_eq_bot_iff _).1 h
 
-/-- When `SK₁(R, I)` is trivial, the relative determinant is an isomorphism
-`K₁(R, I) ≃* U(R, I)`. -/
+/-- When $`\operatorname{SK}_1(R, I)` is trivial, the relative determinant is an isomorphism
+$`K_1(R, I) \simeq_{*} U(R, I)`. -/
 def detEquiv (h : specialIdealAlgebraicK1 I = ⊥) :
     idealAlgebraicK1 I ≃* I.asIdeal.principalUnitGroup :=
   MulEquiv.ofBijective (det I) ⟨det_injective_of_specialIdealAlgebraicK1_eq_bot h, det_surjective⟩
 
-/-- The isomorphism `K₁(R, I) ≃* U(R, I)` is the relative determinant. -/
+/-- The isomorphism $`K_1(R, I) \simeq_{*} U(R, I)` is the relative determinant. -/
 @[simp]
 theorem detEquiv_apply (h : specialIdealAlgebraicK1 I = ⊥) (x : idealAlgebraicK1 I) :
     detEquiv h x = det I x :=
   (rfl)
 
-/-- The inverse of the isomorphism `K₁(R, I) ≃* U(R, I)` sends `u` to the class `[(u)]`. -/
+/-- The inverse of the isomorphism $`K_1(R, I) \simeq_{*} U(R, I)` sends {lean}`u` to the class
+$`[(u)]`. -/
 @[simp]
 theorem detEquiv_symm_apply (h : specialIdealAlgebraicK1 I = ⊥)
     (u : I.asIdeal.principalUnitGroup) : (detEquiv h).symm u = ofUnits I u :=
   (detEquiv h).symm_apply_eq.2 (det_ofUnits u).symm
 
-/-- When `SK₁(R, I)` is trivial, the forgetful map `K₁(R, I) → K₁(R)` is injective. -/
+/-- When $`\operatorname{SK}_1(R, I)` is trivial, the forgetful map $`K_1(R, I) \to K_1(R)` is
+injective. -/
 theorem toAlgebraicK1_injective_of_specialIdealAlgebraicK1_eq_bot
     (h : specialIdealAlgebraicK1 I = ⊥) : Function.Injective (toAlgebraicK1 I) := by
   refine (injective_iff_map_eq_one _).2 fun x hx ↦
@@ -241,7 +260,8 @@ end idealAlgebraicK1
 
 /-! ### Ideals in the Jacobson radical -/
 
-/-- **`SK₁(R, I)` vanishes for an ideal `I` in the Jacobson radical** of a commutative ring `R`. -/
+/-- *$`\operatorname{SK}_1(R, I)` vanishes for an ideal {lean}`I` in the Jacobson radical* of a
+commutative ring {lean}`R`. -/
 theorem specialIdealAlgebraicK1_eq_bot_of_le_jacobson (hI : I.asIdeal ≤ Ring.jacobson R) :
     specialIdealAlgebraicK1 I = ⊥ := by
   refine (Subgroup.eq_bot_iff_forall _).2 fun x hx ↦ ?_
@@ -249,8 +269,8 @@ theorem specialIdealAlgebraicK1_eq_bot_of_le_jacobson (hI : I.asIdeal ≤ Ring.j
   rw [mem_specialIdealAlgebraicK1_iff, det_ofUnits] at hx
   rw [hx, map_one]
 
-/-- For an ideal `I` in the Jacobson radical of a commutative ring `R`, the forgetful map
-`K₁(R, I) → K₁(R)` is injective. -/
+/-- For an ideal {lean}`I` in the Jacobson radical of a commutative ring {lean}`R`, the forgetful
+map $`K_1(R, I) \to K_1(R)` is injective. -/
 theorem idealAlgebraicK1.toAlgebraicK1_injective_of_le_jacobson
     (hI : I.asIdeal ≤ Ring.jacobson R) : Function.Injective (toAlgebraicK1 I) :=
   toAlgebraicK1_injective_of_specialIdealAlgebraicK1_eq_bot

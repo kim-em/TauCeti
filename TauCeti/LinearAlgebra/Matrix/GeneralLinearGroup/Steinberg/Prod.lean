@@ -7,50 +7,62 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.K2
 import Mathlib.GroupTheory.NoncommCoprod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Steinberg groups and `K₂` of a product of rings
+# Steinberg groups and $`K_2` of a product of rings
 
-For rings `R` and `S`, the Steinberg group of the product ring splits as a product,
-`St_ι(R × S) ≃* St_ι(R) × St_ι(S)`, as soon as every pair of distinct indices admits a third index
-distinct from both. The two components are induced by the projections `R × S → R` and
-`R × S → S`. The inverse sends `(y, z)` to `inl y * inr z`, where `inl` and `inr` send `x_{ij}(a)`
-to `x_{ij}(a, 0)` and `x_{ij}(b)` to `x_{ij}(0, b)`. The point is that these two images commute.
-For index pairs that are not opposite this is a defining relation, because `(a, 0) * (0, b) = 0`.
-For an opposite pair one writes `x_{ij}(a, 0) = ⁅x_{ik}(a, 0), x_{kj}(1, 0)⁆` with a third
-index `k` and reduces to the first case.
+For rings $`R` and $`S`, the Steinberg group of the product ring splits as a product,
+$`\operatorname{St}_{\iota}(R \times S) \simeq_{*} \operatorname{St}_{\iota}(R) \times \operatorname{St}_{\iota}(S)`,
+as soon as every pair of distinct indices admits a third index distinct from both. The two
+components are induced by the projections $`R \times S \to R` and $`R \times S \to S`. The inverse
+sends $`(y, z)` to $`\operatorname{inl}(y) \cdot \operatorname{inr}(z)`, where
+{forward (full := TauCeti.IndexedSteinbergGroup.inl)}`inl` and
+{forward (full := TauCeti.IndexedSteinbergGroup.inr)}`inr` send $`x_{ij}(a)` to $`x_{ij}(a, 0)` and
+$`x_{ij}(b)` to $`x_{ij}(0, b)`. The point is that these two images commute. For index pairs that
+are not opposite this is a defining relation, because $`(a, 0) \cdot (0, b) = 0`. For an opposite
+pair one writes $`x_{ij}(a, 0) = [x_{ik}(a, 0), x_{kj}(1, 0)]` with a third index $`k` and reduces
+to the first case.
 
-The third index is needed. `St₂(R)` is the free product of two copies of `(R, +)`
-(`TauCeti.IndexedSteinbergGroup.finTwoEquivCoprod`), so in `St₂(R × S)` the elements
-`x_{01}(a, 0)` and `x_{10}(0, b)` do not commute when `a` and `b` are nonzero, while their images
-in `St₂(R) × St₂(S)` do.
+The third index is needed. $`\operatorname{St}_2(R)` is the free product of two copies of $`(R, +)`
+({name}`TauCeti.IndexedSteinbergGroup.finTwoEquivCoprod`), so in $`\operatorname{St}_2(R \times S)`
+the elements $`x_{01}(a, 0)` and $`x_{10}(0, b)` do not commute when $`a` and $`b` are nonzero,
+while their images in $`\operatorname{St}_2(R) \times \operatorname{St}_2(S)` do.
 
-Restricting to the kernels of `St(R) →* GL_∞(R)` gives the product formula for Milnor's `K₂`:
-`K₂(R × S) ≃* K₂(R) × K₂(S)`, with components the maps induced by the two projections. The
-kernel is preserved because the projections are jointly injective on `GL_∞(R × S)`
-(`TauCeti.StableGeneralLinearGroup.ker_map_fst_inf_ker_map_snd`).
+Restricting to the kernels of the homomorphism from $`\operatorname{St}(R)` to
+$`\operatorname{GL}_{\infty}(R)` gives the product formula for Milnor's $`K_2`:
+$`K_2(R \times S) \simeq_{*} K_2(R) \times K_2(S)`, with components the maps induced by the two
+projections. The kernel is preserved because the projections are jointly injective on
+$`\operatorname{GL}_{\infty}(R \times S)`
+({name}`TauCeti.StableGeneralLinearGroup.ker_map_fst_inf_ker_map_snd`).
 
 ## Main definitions
 
-* `TauCeti.IndexedSteinbergGroup.inl`, `TauCeti.IndexedSteinbergGroup.inr`: the homomorphisms
-  `St_ι(R) →* St_ι(R × S)` and `St_ι(S) →* St_ι(R × S)` on the two factors.
-* `TauCeti.IndexedSteinbergGroup.prodEquiv`: `St_ι(R × S) ≃* St_ι(R) × St_ι(S)`, for index types
-  in which every pair of distinct indices has a third index distinct from both.
-* `TauCeti.AlgebraicK2.prodEquiv`: `K₂(R × S) ≃* K₂(R) × K₂(S)`.
+* {forward}`TauCeti.IndexedSteinbergGroup.inl`, {forward}`TauCeti.IndexedSteinbergGroup.inr`: the
+  homomorphisms from $`\operatorname{St}_{\iota}(R)` to $`\operatorname{St}_{\iota}(R \times S)` and
+  from $`\operatorname{St}_{\iota}(S)` to $`\operatorname{St}_{\iota}(R \times S)` on the two
+  factors.
+* {forward}`TauCeti.IndexedSteinbergGroup.prodEquiv`:
+  $`\operatorname{St}_{\iota}(R \times S) \simeq_{*} \operatorname{St}_{\iota}(R) \times \operatorname{St}_{\iota}(S)`,
+  for index types in which every pair of distinct indices has a third index distinct from both.
+* {forward}`TauCeti.AlgebraicK2.prodEquiv`: $`K_2(R \times S) \simeq_{*} K_2(R) \times K_2(S)`.
 
 ## Main results
 
-* `TauCeti.IndexedSteinbergGroup.commute_inl_inr`: the images of the two factors commute.
-* `TauCeti.IndexedSteinbergGroup.prodEquiv_apply`,
-  `TauCeti.IndexedSteinbergGroup.prodEquiv_symm_apply`: the components of `prodEquiv` are the
-  maps induced by the projections, and its inverse is `(y, z) ↦ inl y * inr z`.
-* `TauCeti.AlgebraicK2.prodEquiv_apply`, `TauCeti.AlgebraicK2.coe_prodEquiv_symm_apply`: the same
-  formulas for `K₂`.
+* {forward}`TauCeti.IndexedSteinbergGroup.commute_inl_inr`: the images of the two factors commute.
+* {forward}`TauCeti.IndexedSteinbergGroup.prodEquiv_apply`,
+  {forward}`TauCeti.IndexedSteinbergGroup.prodEquiv_symm_apply`: the components of
+  {forward_lean (ns := TauCeti.AlgebraicK2)}`prodEquiv` are the maps induced by the projections, and
+  its inverse is $`(y, z) \mapsto \operatorname{inl}(y) \cdot \operatorname{inr}(z)`.
+* {forward}`TauCeti.AlgebraicK2.prodEquiv_apply`,
+  {forward}`TauCeti.AlgebraicK2.coe_prodEquiv_symm_apply`: the same formulas for $`K_2`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §5.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §5.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, §5.
 -/
 
@@ -69,8 +81,9 @@ variable {ι R S : Type*} [Ring R] [Ring S]
 /-! ### The two factors of a product ring -/
 
 variable (ι R S) in
-/-- The homomorphism `St_ι(R) →* St_ι(R × S)` sending `x_{ij}(a)` to `x_{ij}(a, 0)`. It is induced
-by the multiplicative, but not unital, map `a ↦ (a, 0)`. -/
+/-- The homomorphism from $`\operatorname{St}_{\iota}(R)` to
+$`\operatorname{St}_{\iota}(R \times S)` sending $`x_{ij}(a)` to $`x_{ij}(a, 0)`. It is induced by
+the multiplicative, but not unital, map $`a \mapsto (a, 0)`. -/
 def inl : IndexedSteinbergGroup ι R →* IndexedSteinbergGroup ι (R × S) :=
   lift (fun _ _ hij a ↦ x hij (a, 0))
     (fun _ _ hij a b ↦ by rw [← x_add, Prod.mk_add_mk, add_zero])
@@ -78,63 +91,64 @@ def inl : IndexedSteinbergGroup ι R →* IndexedSteinbergGroup ι (R × S) :=
     (fun _ _ _ hij hjk hik a b ↦ by rw [commutatorElement_x hij hjk hik, Prod.mk_mul_mk, mul_zero])
 
 variable (ι R S) in
-/-- The homomorphism `St_ι(S) →* St_ι(R × S)` sending `x_{ij}(b)` to `x_{ij}(0, b)`. It is induced
-by the multiplicative, but not unital, map `b ↦ (0, b)`. -/
+/-- The homomorphism from $`\operatorname{St}_{\iota}(S)` to
+$`\operatorname{St}_{\iota}(R \times S)` sending $`x_{ij}(b)` to $`x_{ij}(0, b)`. It is induced by
+the multiplicative, but not unital, map $`b \mapsto (0, b)`. -/
 def inr : IndexedSteinbergGroup ι S →* IndexedSteinbergGroup ι (R × S) :=
   lift (fun _ _ hij b ↦ x hij (0, b))
     (fun _ _ hij a b ↦ by rw [← x_add, Prod.mk_add_mk, add_zero])
     (fun _ _ _ _ hij hkl hjk hli _ _ ↦ commute_x hij hkl hjk hli _ _)
     (fun _ _ _ hij hjk hik a b ↦ by rw [commutatorElement_x hij hjk hik, Prod.mk_mul_mk, mul_zero])
 
-/-- `inl` sends `x_{ij}(a)` to `x_{ij}(a, 0)`. -/
+/-- {name}`inl` sends $`x_{ij}(a)` to $`x_{ij}(a, 0)`. -/
 @[simp]
 theorem inl_x {i j : ι} (hij : i ≠ j) (a : R) : inl ι R S (x hij a) = x hij (a, 0) :=
   lift_x ..
 
-/-- `inr` sends `x_{ij}(b)` to `x_{ij}(0, b)`. -/
+/-- {name}`inr` sends $`x_{ij}(b)` to $`x_{ij}(0, b)`. -/
 @[simp]
 theorem inr_x {i j : ι} (hij : i ≠ j) (b : S) : inr ι R S (x hij b) = x hij (0, b) :=
   lift_x ..
 
-/-- The first projection undoes `inl`, as homomorphisms. -/
+/-- The first projection undoes {name}`inl`, as homomorphisms. -/
 theorem map_fst_comp_inl : (map (RingHom.fst R S)).comp (inl ι R S) = MonoidHom.id _ := by
   ext i j hij a
   simp
 
-/-- The second projection kills `inl`, as homomorphisms. -/
+/-- The second projection kills {name}`inl`, as homomorphisms. -/
 theorem map_snd_comp_inl : (map (RingHom.snd R S)).comp (inl ι R S) = 1 := by
   ext i j hij a
   simp
 
-/-- The first projection kills `inr`, as homomorphisms. -/
+/-- The first projection kills {name}`inr`, as homomorphisms. -/
 theorem map_fst_comp_inr : (map (RingHom.fst R S)).comp (inr ι R S) = 1 := by
   ext i j hij b
   simp
 
-/-- The second projection undoes `inr`, as homomorphisms. -/
+/-- The second projection undoes {name}`inr`, as homomorphisms. -/
 theorem map_snd_comp_inr : (map (RingHom.snd R S)).comp (inr ι R S) = MonoidHom.id _ := by
   ext i j hij b
   simp
 
-/-- The first projection undoes `inl`. -/
+/-- The first projection undoes {name}`inl`. -/
 @[simp]
 theorem map_fst_inl (y : IndexedSteinbergGroup ι R) :
     map (RingHom.fst R S) (inl ι R S y) = y :=
   DFunLike.congr_fun map_fst_comp_inl y
 
-/-- The second projection kills the image of `inl`. -/
+/-- The second projection kills the image of {name}`inl`. -/
 @[simp]
 theorem map_snd_inl (y : IndexedSteinbergGroup ι R) :
     map (RingHom.snd R S) (inl ι R S y) = 1 :=
   DFunLike.congr_fun map_snd_comp_inl y
 
-/-- The first projection kills the image of `inr`. -/
+/-- The first projection kills the image of {name}`inr`. -/
 @[simp]
 theorem map_fst_inr (z : IndexedSteinbergGroup ι S) :
     map (RingHom.fst R S) (inr ι R S z) = 1 :=
   DFunLike.congr_fun map_fst_comp_inr z
 
-/-- The second projection undoes `inr`. -/
+/-- The second projection undoes {name}`inr`. -/
 @[simp]
 theorem map_snd_inr (z : IndexedSteinbergGroup ι S) :
     map (RingHom.snd R S) (inr ι R S z) = z :=
@@ -143,7 +157,7 @@ theorem map_snd_inr (z : IndexedSteinbergGroup ι S) :
 /-! ### The images of the two factors commute -/
 
 /-- Generators with coefficients in the two factors commute unless their index pairs are opposite:
-the defining relations give this, because `(a, 0) * (0, b) = 0 = (0, b) * (a, 0)`. -/
+the defining relations give this, because $`(a, 0) \cdot (0, b) = 0 = (0, b) \cdot (a, 0)`. -/
 private theorem commute_x_x_of_not_opposite {i j k l : ι} (hij : i ≠ j) (hkl : k ≠ l)
     (h : ¬(j = k ∧ l = i)) (a : R) (b : S) :
     Commute (x hij ((a, 0) : R × S)) (x hkl ((0, b) : R × S)) := by
@@ -160,7 +174,7 @@ private theorem commute_x_x_of_not_opposite {i j k l : ι} (hij : i ≠ j) (hkl 
     · exact commute_x hij hkl hjk hli _ _
 
 /-- When every pair of distinct indices has a third index distinct from both, the generators
-`x_{ij}(a, 0)` and `x_{kl}(0, b)` commute for all index pairs. -/
+$`x_{ij}(a, 0)` and $`x_{kl}(0, b)` commute for all index pairs. -/
 private theorem commute_x_x (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k ≠ j) {i j k l : ι}
     (hij : i ≠ j) (hkl : k ≠ l) (a : R) (b : S) :
     Commute (x hij ((a, 0) : R × S)) (x hkl ((0, b) : R × S)) := by
@@ -179,7 +193,7 @@ private theorem commute_x_x (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k 
   · exact commute_x_x_of_not_opposite hij hkl hop a b
 
 /-- When every pair of distinct indices has a third index distinct from both, the images of
-`inl` and `inr` commute elementwise. -/
+{name}`inl` and {name}`inr` commute elementwise. -/
 theorem commute_inl_inr (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k ≠ j)
     (y : IndexedSteinbergGroup ι R) (z : IndexedSteinbergGroup ι S) :
     Commute (inl ι R S y) (inr ι R S z) := by
@@ -194,10 +208,11 @@ theorem commute_inl_inr (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k ≠ 
 
 /-! ### The Steinberg group of a product ring -/
 
-/-- **The Steinberg group of a product ring** is the product of the Steinberg groups:
-`St_ι(R × S) ≃* St_ι(R) × St_ι(S)`, with components induced by the two projections, whenever every
-pair of distinct indices in `ι` has a third index distinct from both. In `St₂` this fails, since
-`St₂(R)` is a free product. -/
+/-- *The Steinberg group of a product ring* is the product of the Steinberg groups:
+$`\operatorname{St}_{\iota}(R \times S) \simeq_{*} \operatorname{St}_{\iota}(R) \times \operatorname{St}_{\iota}(S)`,
+with components induced by the two projections, whenever every pair of distinct indices in {lean}`ι`
+has a third index distinct from both. In $`\operatorname{St}_2` this fails, since
+$`\operatorname{St}_2(R)` is a free product. -/
 def prodEquiv (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k ≠ j) :
     IndexedSteinbergGroup ι (R × S) ≃* IndexedSteinbergGroup ι R × IndexedSteinbergGroup ι S :=
   MonoidHom.toMulEquiv ((map (RingHom.fst R S)).prod (map (RingHom.snd R S)))
@@ -207,14 +222,15 @@ def prodEquiv (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k ≠ j) :
       simp [← x_add])
     (MonoidHom.ext fun p ↦ by simp)
 
-/-- The components of `prodEquiv` are the maps induced by the two projections. -/
+/-- The components of {name}`prodEquiv` are the maps induced by the two projections. -/
 @[simp]
 theorem prodEquiv_apply (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k ≠ j)
     (w : IndexedSteinbergGroup ι (R × S)) :
     prodEquiv h w = (map (RingHom.fst R S) w, map (RingHom.snd R S) w) :=
   (rfl)
 
-/-- The inverse of `prodEquiv` sends `(y, z)` to `inl y * inr z`. -/
+/-- The inverse of {name}`prodEquiv` sends $`(y, z)` to
+$`\operatorname{inl}(y) \cdot \operatorname{inr}(z)`. -/
 @[simp]
 theorem prodEquiv_symm_apply (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k ≠ j)
     (p : IndexedSteinbergGroup ι R × IndexedSteinbergGroup ι S) :
@@ -223,13 +239,13 @@ theorem prodEquiv_symm_apply (h : ∀ i j : ι, i ≠ j → ∃ k, k ≠ i ∧ k
 
 end IndexedSteinbergGroup
 
-/-! ### `K₂` of a product ring -/
+/-! ### $`K_2` of a product ring -/
 
 namespace AlgebraicK2
 
 variable (R S : Type*) [Ring R] [Ring S]
 
-/-- In `ℕ` every pair of distinct indices has a third index distinct from both. -/
+/-- In $`\mathbb{N}` every pair of distinct indices has a third index distinct from both. -/
 private theorem nat_exists_ne_ne (i j : ℕ) (_ : i ≠ j) : ∃ k, k ≠ i ∧ k ≠ j :=
   ⟨i + j + 1, by omega, by omega⟩
 
@@ -258,22 +274,23 @@ private theorem prod_map_fst_map_snd_surjective :
   simp only [MonoidHom.prod_apply, Prod.mk.injEq, Subtype.ext_iff, coe_map_apply]
   exact hw
 
-/-- **`K₂` of a product ring** is the product of the `K₂` groups: `K₂(R × S) ≃* K₂(R) × K₂(S)`,
-with components the maps induced by the two projections. -/
+/-- *$`K_2` of a product ring* is the product of the $`K_2` groups:
+$`K_2(R \times S) \simeq_{*} K_2(R) \times K_2(S)`, with components the maps induced by the two
+projections. -/
 def prodEquiv : AlgebraicK2 (R × S) ≃* AlgebraicK2 R × AlgebraicK2 S :=
   MulEquiv.ofBijective ((map (RingHom.fst R S)).prod (map (RingHom.snd R S)))
     ⟨prod_map_fst_map_snd_injective R S, prod_map_fst_map_snd_surjective R S⟩
 
 variable {R S}
 
-/-- The components of `AlgebraicK2.prodEquiv` are the maps induced by the two projections. -/
+/-- The components of {name}`AlgebraicK2.prodEquiv` are the maps induced by the two projections. -/
 @[simp]
 theorem prodEquiv_apply (w : AlgebraicK2 (R × S)) :
     prodEquiv R S w = (map (RingHom.fst R S) w, map (RingHom.snd R S) w) :=
   (rfl)
 
-/-- The inverse of `prodEquiv` sends `(y, z)` to `inl y * inr z` in the Steinberg group of
-`R × S`. -/
+/-- The inverse of {name}`prodEquiv` sends $`(y, z)` to
+$`\operatorname{inl}(y) \cdot \operatorname{inr}(z)` in the Steinberg group of $`R \times S`. -/
 @[simp]
 theorem coe_prodEquiv_symm_apply (p : AlgebraicK2 R × AlgebraicK2 S) :
     ((prodEquiv R S).symm p : SteinbergGroup (R × S)) =

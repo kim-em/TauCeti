@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Neat
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import Mathlib.LinearAlgebra.Eigenspace.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neat diagonal matrices
@@ -18,12 +21,11 @@ subgroup is torsion free.
 
 ## Main declarations
 
-* `TauCeti.eigenvalueSubgroup_toLin_diagGL`: the eigenvalue subgroup of
-  `Matrix.GeneralLinearGroup.diagonal t` is generated
-  by the entries of `t`.
-* `TauCeti.isNeat_toLin_diagGL_iff`: `Matrix.GeneralLinearGroup.diagonal t` is neat exactly when the
-  entries of `t` generate
-  a torsion-free subgroup.
+* {forward}`TauCeti.eigenvalueSubgroup_toLin_diagGL`: the eigenvalue subgroup of
+  {name}`Matrix.GeneralLinearGroup.diagonal` applied to $`t` is generated
+  by the entries of $`t`.
+* {forward}`TauCeti.isNeat_toLin_diagGL_iff`: {name}`Matrix.GeneralLinearGroup.diagonal` applied to
+  $`t` is neat exactly when the entries of $`t` generate a torsion-free subgroup.
 -/
 
 public section
@@ -48,7 +50,7 @@ theorem eigenvalueSubgroup_toLin_diagGL (t : ι → kˣ) :
   simp [Units.ext_iff]
 
 /-- An invertible diagonal matrix is neat exactly when its diagonal entries generate a
-torsion-free subgroup of `kˣ`. -/
+torsion-free subgroup of $`k^x`. -/
 theorem isNeat_toLin_diagGL_iff (t : ι → kˣ) :
     IsNeat (Matrix.GeneralLinearGroup.toLin (Matrix.GeneralLinearGroup.diagonal t)) ↔
       IsMulTorsionFree (Subgroup.closure (Set.range t)) := by

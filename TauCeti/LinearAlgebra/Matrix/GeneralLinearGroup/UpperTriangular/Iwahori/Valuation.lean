@@ -18,74 +18,87 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ValuationSubring
 import TauCeti.RingTheory.Valuation.Basic
 import TauCeti.RingTheory.Valuation.Integers
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Valuation characterization and normaliser of pro-`p` Iwahori subgroups
+# Valuation characterization and normaliser of pro-$`p` Iwahori subgroups
 
-Let `K` be a field with a valuation subring `A`, and let `I₁ ⊆ GL_m(K)` be the image of the
-pro-`p` Iwahori subgroup `TauCeti.iwahoriOne m A` of `GL_m(A)`. Call a diagonal matrix
-`GeneralLinearGroup.diagonal t`
-*dominant* when its entries have weakly increasing multiplicative valuations
-(`i ≤ j → A.valuation (t i) ≤ A.valuation (t j)`). This file characterizes membership in `I₁`
-through the valuation of `A` and establishes diagonal conjugation, splitting, normaliser, and
-transvection membership properties:
+Let $`K` be a field with a valuation subring $`A`, and let $`I_1 \subseteq \operatorname{GL}_m(K)`
+be the image of the pro-$`p` Iwahori subgroup {name}`TauCeti.iwahoriOne` applied to $`m` and $`A` of
+$`\operatorname{GL}_m(A)`. Call a diagonal matrix
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` _dominant_
+when its entries have weakly increasing multiplicative valuations
+($`i \le j \to v_A(t(i)) \le v_A(t(j))`). This file characterizes membership in $`I_1` through the
+valuation of $`A` and establishes diagonal conjugation, splitting, normaliser, and transvection
+membership properties:
 
-* `TauCeti.mem_map_iwahoriOne_iff`: membership in `I₁` via entrywise valuation bounds.
-* `TauCeti.mem_map_iwahoriOne_of_mem_map_parahoricSubgroup_toDual`: an element of the
-  `OrderDual.toDual`-parahoric subgroup with diagonal entries `≡ 1` mod `𝔪` lies in `I₁`.
-* `TauCeti.diagGL_mem_map_iwahoriOne_iff`: membership of a diagonal matrix in `I₁`.
-* `TauCeti.diagGL_mul_mul_inv_mem_map_iwahoriOne_of_isUpperTriangular`: for dominant
-  `GeneralLinearGroup.diagonal t`
-  and upper-triangular `u ∈ I₁`,
-  `GeneralLinearGroup.diagonal t * u * (GeneralLinearGroup.diagonal t)⁻¹ ∈ I₁`.
-* `TauCeti.diagGL_inv_mul_mul_mem_map_iwahoriOne_of_isLowerTriangular`: for dominant
-  `GeneralLinearGroup.diagonal t`
-  and lower-triangular `l ∈ I₁`,
-  `(GeneralLinearGroup.diagonal t)⁻¹ * l * GeneralLinearGroup.diagonal t ∈ I₁`.
-* `ValuationSubring.exists_mem_upperUnitriangularGroup_isLowerTriangular_inv_mul` and
-  `ValuationSubring.exists_map_iwahoriOne_split`: Iwahori factorization and uniform dominant
-  splitting of elements of `I₁`.
-* `TauCeti.valuation_diag_eq_one_of_mem_map_iwahoriOne` and
-  `TauCeti.valuation_eq_one_of_diagGL_mem_map_iwahoriOne`: every diagonal entry of `g ∈ I₁`
-  (in particular each entry `t i` of `GeneralLinearGroup.diagonal t ∈ I₁`) has valuation `1`.
-* `TauCeti.diagGL_mem_dominantDiagSubmonoid_of_mem_map_iwahoriOne`: every diagonal matrix in `I₁`
-  lies in `A.valuation.dominantDiagSubmonoid m`.
-* `TauCeti.transvectionUnit_mem_map_iwahoriOne_iff`: a transvection `1 + c E_{ij}`
-  (`i ≠ j`) lies in `I₁` iff `v(c) ≤ 1` when `i < j`, and `v(c) < 1` when `j < i`.
-* `TauCeti.transvectionUnit_mem_map_iwahoriOne`: the sufficient condition `v w < 1`, or
-  `v w ≤ 1` with `i < j`, for a transvection `x_{ij}(w)` to lie in `I₁`.
-* `TauCeti.monotone_valuation_of_diagGL_mem_normalizer_map_iwahoriOne` and
-  `TauCeti.diagGL_mem_normalizer_map_iwahoriOne_iff`: a diagonal matrix
-  `GeneralLinearGroup.diagonal t` normalising `I₁`
-  has weakly increasing entry valuations, and in fact normalises `I₁` iff all of its diagonal
-  entries share a common valuation.
-* `ValuationSubring.conj_addRight_inv_mul_diagGL_mem_map_iwahoriOne`: for a uniformizer `ϖ` and
-  `a : Fin N`, `permutationGL (Equiv.addRight a)⁻¹ * GeneralLinearGroup.diagonal s_a` conjugates
-  `I₁` into `I₁`.
-* `ValuationSubring.eventually_diagGL_pow_mul_mul_inv_mem_map_iwahoriOne`: over a field `K` with a
-  multiplicatively Archimedean valuation subring `A` and `s : m → Kˣ` with strictly increasing
-  entry valuations, conjugating an upper-triangular `u : GL m K` with diagonal entries congruent
-  to `1` modulo the maximal ideal by `GeneralLinearGroup.diagonal (s ^ k)` eventually lands in `I₁`.
-* `TauCeti.diagGL_mulSingle_neg_inv_mul_mulSingle_mem_normalizer_map_iwahoriOne`: unit two-entry
-  diagonal matrices `diag(-u⁻¹, u)` normalise `I₁`.
-* `TauCeti.exists_iwahoriOne_factor_upper_diag_lower`: Iwahori factorisation of `g ∈ I₁` into an
-  upper unitriangular matrix, a diagonal matrix in `I₁`, and a lower unitriangular matrix in `I₁`.
+* {forward}`TauCeti.mem_map_iwahoriOne_iff`: membership in $`I_1` via entrywise valuation bounds.
+* {forward}`TauCeti.mem_map_iwahoriOne_of_mem_map_parahoricSubgroup_toDual`: an element of the
+  {name}`OrderDual.toDual`-parahoric subgroup with diagonal entries $`\equiv 1` mod $`\mathfrak{m}`
+  lies in $`I_1`.
+* {forward}`TauCeti.diagGL_mem_map_iwahoriOne_iff`: membership of a diagonal matrix in $`I_1`.
+* {forward}`TauCeti.diagGL_mul_mul_inv_mem_map_iwahoriOne_of_isUpperTriangular`: for dominant
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t`
+  and upper-triangular $`u \in I_1`,
+  $`\operatorname{diag}(t) \cdot u \cdot \operatorname{diag}(t)^{-1} \in I_1`.
+* {forward}`TauCeti.diagGL_inv_mul_mul_mem_map_iwahoriOne_of_isLowerTriangular`: for dominant
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t`
+  and lower-triangular $`l \in I_1`,
+  $`\operatorname{diag}(t)^{-1} \cdot l \cdot \operatorname{diag}(t) \in I_1`.
+* {forward}`ValuationSubring.exists_mem_upperUnitriangularGroup_isLowerTriangular_inv_mul` and
+  {forward}`ValuationSubring.exists_map_iwahoriOne_split`: Iwahori factorization and uniform
+  dominant splitting of elements of $`I_1`.
+* {forward}`TauCeti.valuation_diag_eq_one_of_mem_map_iwahoriOne` and
+  {forward}`TauCeti.valuation_eq_one_of_diagGL_mem_map_iwahoriOne`: every diagonal entry of
+  $`g \in I_1` (in particular each entry $`t(i)` of $`\operatorname{diag}(t) \in I_1`) has
+  valuation $`1`.
+* {forward}`TauCeti.diagGL_mem_dominantDiagSubmonoid_of_mem_map_iwahoriOne`: every diagonal matrix
+  in $`I_1` lies in {name}`Valuation.dominantDiagSubmonoid` of {name}`ValuationSubring.valuation` of
+  $`A` and $`m`.
+* {forward}`TauCeti.transvectionUnit_mem_map_iwahoriOne_iff`: a transvection $`1 + c E_{ij}`
+  ($`i \ne j`) lies in $`I_1` iff $`v(c) \le 1` when $`i < j`, and $`v(c) < 1` when $`j < i`.
+* {forward}`TauCeti.transvectionUnit_mem_map_iwahoriOne`: the sufficient condition $`v(w) < 1`, or
+  $`v w \le 1` with $`i < j`, for a transvection $`x_{ij}(w)` to lie in $`I_1`.
+* {forward}`TauCeti.monotone_valuation_of_diagGL_mem_normalizer_map_iwahoriOne` and
+  {forward}`TauCeti.diagGL_mem_normalizer_map_iwahoriOne_iff`: a diagonal matrix
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` normalising
+  $`I_1` has weakly increasing entry valuations, and in fact normalises $`I_1` iff all of its
+  diagonal entries share a common valuation.
+* {forward}`ValuationSubring.conj_addRight_inv_mul_diagGL_mem_map_iwahoriOne`: for a uniformizer
+  $`\varpi` and $`a : \operatorname{Fin}(N)`,
+  $`\operatorname{permutationGL}(\operatorname{addRight}(a)^{-1}) \cdot \operatorname{diag}(s_a)`
+  conjugates $`I_1` into $`I_1`.
+* {forward}`ValuationSubring.eventually_diagGL_pow_mul_mul_inv_mem_map_iwahoriOne`: over a field
+  $`K` with a multiplicatively Archimedean valuation subring $`A` and $`s : m \to K^x` with strictly
+  increasing entry valuations, conjugating an upper-triangular $`u : \operatorname{GL}(m, K)` with
+  diagonal entries congruent to $`1` modulo the maximal ideal by
+  $`\operatorname{diag}(s^k)` eventually lands in $`I_1`.
+* {forward}`TauCeti.diagGL_mulSingle_neg_inv_mul_mulSingle_mem_normalizer_map_iwahoriOne`: unit
+  two-entry diagonal matrices $`\operatorname{diag}(-u^{-1}, u)` normalise $`I_1`.
+* {forward}`TauCeti.exists_iwahoriOne_factor_upper_diag_lower`: Iwahori factorisation of
+  $`g \in I_1` into an upper unitriangular matrix, a diagonal matrix in $`I_1`, and a lower
+  unitriangular matrix in $`I_1`.
 
 ## References
 
-* Adapted from `src/Lib/LocalGL/Iwahori/ParahoricStructure.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.v_diag_eq_one_of_mem_proIwahori`, `New.diagGL_conj_mem_proIwahori_of_v_eq_one`, and
-  `New.transvectionGL_mem_proIwahori`.
-* `ValuationSubring.conj_addRight_inv_mul_diagGL_mem_map_iwahoriOne` is adapted from
-  `src/Lib/LocalGL/Iwahori/QuadraticRelation.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.conj_finCycle_inv_mul_diagGL_mem_proIwahori`.
-* `ValuationSubring.eventually_diagGL_pow_mul_mul_inv_mem_map_iwahoriOne` is adapted from the
-  pro-`p` Iwahori contraction step of `New.IsExponent.eventually_apply_diagGL_pow_eq_zero` in
-  `src/Lib/LocalGL/Iwahori/SortedExponents.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), generalized to
-  `[MulArchimedean A.ValueGroupˣ]`.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/ParahoricStructure.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): its
+  lemma that diagonal entries of pro-Iwahori elements have valuation one, its lemma on conjugating
+  the pro-Iwahori subgroup by diagonal matrices with entries of valuation one, and its lemma on
+  transvections lying in the pro-Iwahori subgroup.
+* {forward}`ValuationSubring.conj_addRight_inv_mul_diagGL_mem_map_iwahoriOne` is adapted from
+  [src/Lib/LocalGL/Iwahori/QuadraticRelation.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): its
+  lemma on conjugating the pro-Iwahori subgroup by an inverse finite cycle times a diagonal matrix.
+* {forward}`ValuationSubring.eventually_diagGL_pow_mul_mul_inv_mem_map_iwahoriOne` is adapted from
+  the pro-$`p` Iwahori contraction step of its lemma that applying powers of a diagonal matrix
+  eventually gives zero, in
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+  generalized to a {name}`MulArchimedean` unit group of {name}`ValuationSubring.ValueGroup` of $`A`.
 -/
 
 public section
@@ -96,10 +109,11 @@ open Matrix
 
 variable {K : Type*} [Field K] (A : ValuationSubring K) {m : Type*} [Fintype m] [LinearOrder m]
 
-/-- **Membership in the pro-`p` Iwahori subgroup of `GL_m(K)`.** An invertible matrix over `K`
-comes from the pro-`p` Iwahori subgroup of `GL_m(𝒪)` exactly when all its entries are integral,
-its entries below the diagonal lie in the maximal ideal, and its diagonal entries are congruent
-to `1` modulo the maximal ideal, all measured by the valuation of `𝒪`. -/
+/-- *Membership in the pro-$`p` Iwahori subgroup of $`\operatorname{GL}_m(K)`.* An invertible matrix
+over {lean}`K` comes from the pro-$`p` Iwahori subgroup of $`\operatorname{GL}_m(\mathcal{O})`
+exactly when all its entries are integral, its entries below the diagonal lie in the maximal ideal,
+and its diagonal entries are congruent to $`1` modulo the maximal ideal, all measured by the
+valuation of $`\mathcal{O}`. -/
 theorem mem_map_iwahoriOne_iff {g : GL m K} :
     g ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)) ↔
       (∀ i j, A.valuation (g i j) ≤ 1) ∧ (∀ ⦃i j⦄, j < i → A.valuation (g i j) < 1) ∧
@@ -131,9 +145,10 @@ theorem mem_map_iwahoriOne_iff {g : GL m K} :
     ext i j
     rw [GeneralLinearGroup.map_apply, ValuationSubring.algebraMap_apply, hkM, hM]
 
-/-- Every element of `TauCeti.parahoricSubgroup OrderDual.toDual (IsLocalRing.maximalIdeal A)` in
-`GL m K` whose diagonal entries satisfy `A.valuation (g i i - 1) < 1` lies in the pro-`p` Iwahori
-subgroup `I₁`. -/
+/-- Every element of
+{lean}`TauCeti.parahoricSubgroup (fun i : m ↦ OrderDual.toDual i) (IsLocalRing.maximalIdeal A)` in
+{lean}`GL m K` whose diagonal entries satisfy {lean}`∀ i, A.valuation (g i i - 1) < 1` lies in the
+pro-$`p` Iwahori subgroup $`I_1`. -/
 theorem mem_map_iwahoriOne_of_mem_map_parahoricSubgroup_toDual {g : GL m K}
     (hg : g ∈ (parahoricSubgroup (fun i : m ↦ OrderDual.toDual i)
       (IsLocalRing.maximalIdeal A)).map (GeneralLinearGroup.map (algebraMap A K)))
@@ -143,8 +158,8 @@ theorem mem_map_iwahoriOne_of_mem_map_parahoricSubgroup_toDual {g : GL m K}
   exact (mem_map_iwahoriOne_iff A).mpr
     ⟨h1, fun i j hji ↦ hlow i j (OrderDual.toDual_lt_toDual.mpr hji), hdiag⟩
 
-/-- A diagonal matrix lies in the pro-`p` Iwahori subgroup of `GL m K` exactly when every diagonal
-entry satisfies `v (t i - 1) < 1`. -/
+/-- A diagonal matrix lies in the pro-$`p` Iwahori subgroup of {lean}`GL m K` exactly when every
+diagonal entry satisfies $`v(t(i) - 1) < 1`. -/
 theorem diagGL_mem_map_iwahoriOne_iff {t : m → Kˣ} :
     GeneralLinearGroup.diagonal t ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)) ↔
       ∀ i : m, A.valuation ((t i : K) - 1) < 1 := by
@@ -162,8 +177,8 @@ theorem diagGL_mem_map_iwahoriOne_iff {t : m → Kˣ} :
       · simp [hij]
     · simp [hji.ne']
 
-/-- Conjugating an upper-triangular element of `I₁` by a dominant diagonal matrix keeps it in
-`I₁`. -/
+/-- Conjugating an upper-triangular element of $`I_1` by a dominant diagonal matrix keeps it in
+$`I_1`. -/
 theorem diagGL_mul_mul_inv_mem_map_iwahoriOne_of_isUpperTriangular {t : m → Kˣ}
     (ht : Monotone fun i ↦ A.valuation (t i : K)) {u : GL m K}
     (hu : u ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)))
@@ -183,8 +198,8 @@ theorem diagGL_mul_mul_inv_mem_map_iwahoriOne_of_isUpperTriangular {t : m → K�
   · rw [diagGL_mul_mul_inv_apply_self]
     exact hdiag i
 
-/-- Conjugating a lower-triangular element of `I₁` by the inverse of a dominant diagonal matrix
-keeps it in `I₁`. -/
+/-- Conjugating a lower-triangular element of $`I_1` by the inverse of a dominant diagonal matrix
+keeps it in $`I_1`. -/
 theorem diagGL_inv_mul_mul_mem_map_iwahoriOne_of_isLowerTriangular {t : m → Kˣ}
     (ht : Monotone fun i ↦ A.valuation (t i : K)) {l : GL m K}
     (hl : l ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)))
@@ -214,9 +229,10 @@ theorem diagGL_inv_mul_mul_mem_map_iwahoriOne_of_isLowerTriangular {t : m → K�
   · rw [diagGL_mul_mul_inv_apply_self]
     exact hdiag i
 
-/-- **Iwahori factorization of `I₁` in `GL_m(K)`.** Every `g` in the image `I₁` of the pro-`p`
-Iwahori subgroup of `GL_m(𝒪)` admits an upper-unitriangular factor `u ∈ I₁` such that `u⁻¹ * g`
-is lower triangular (and lies in `I₁`). -/
+/-- *Iwahori factorization of $`I_1` in $`\operatorname{GL}_m(K)`.* Every {lean}`g` in the image
+$`I_1` of the pro-$`p` Iwahori subgroup of $`\operatorname{GL}_m(\mathcal{O})` admits an
+upper-unitriangular factor $`u \in I_1` such that $`u^{-1} \cdot g` is lower triangular (and lies in
+$`I_1`). -/
 theorem _root_.ValuationSubring.exists_mem_upperUnitriangularGroup_isLowerTriangular_inv_mul
     {g : GL m K} (hg : g ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))) :
     ∃ u ∈ upperUnitriangularGroup m K,
@@ -235,12 +251,12 @@ theorem _root_.ValuationSubring.exists_mem_upperUnitriangularGroup_isLowerTriang
   rw [← map_inv, ← map_mul]
   exact Matrix.BlockTriangular.map (algebraMap A K) hl
 
-/-- The pro-`p` Iwahori subgroup `I₁ ⊆ GL_m(K)` admits a uniform splitting along all dominant
-diagonal matrices: every `c ∈ I₁` factors as `c = a * b` with
-`GeneralLinearGroup.diagonal t * a * (GeneralLinearGroup.diagonal t)⁻¹ ∈ I₁`
-and `(GeneralLinearGroup.diagonal t')⁻¹ * b * GeneralLinearGroup.diagonal t' ∈ I₁` for every
-`t, t' : m → Kˣ` with weakly increasing
-multiplicative valuations (`i ≤ j → A.valuation (t i) ≤ A.valuation (t j)`). -/
+/-- The pro-$`p` Iwahori subgroup $`I_1 \subseteq \operatorname{GL}_m(K)` admits a uniform splitting
+along all dominant diagonal matrices: every $`c \in I_1` factors as $`c = a \cdot b` with
+$`\operatorname{diag}(t) \cdot a \cdot \operatorname{diag}(t)^{-1} \in I_1` and
+$`\operatorname{diag}(t')^{-1} \cdot b \cdot \operatorname{diag}(t') \in I_1` for every
+$`t, t' : m \to K^x` with weakly increasing multiplicative valuations
+($`i \le j \to v_A(t(i)) \le v_A(t(j))`). -/
 theorem _root_.ValuationSubring.exists_map_iwahoriOne_split {c : GL m K}
     (hc : c ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))) :
     ∃ a b : GL m K, c = a * b ∧
@@ -263,8 +279,8 @@ section
 
 variable {A : ValuationSubring K}
 
-/-- Every diagonal entry of an element of the pro-`p` Iwahori subgroup `I₁ ⊆ GL_m(K)` has
-valuation `1`. -/
+/-- Every diagonal entry of an element of the pro-$`p` Iwahori subgroup
+$`I_1 \subseteq \operatorname{GL}_m(K)` has valuation $`1`. -/
 @[simp]
 theorem valuation_diag_eq_one_of_mem_map_iwahoriOne {g : GL m K}
     (hg : g ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))) (i : m) :
@@ -272,9 +288,8 @@ theorem valuation_diag_eq_one_of_mem_map_iwahoriOne {g : GL m K}
   obtain ⟨-, -, hdiag⟩ := (mem_map_iwahoriOne_iff A).mp hg
   simpa [add_sub_cancel] using A.valuation.map_one_add_of_lt (hdiag i)
 
-/-- Every entry `t i` of a diagonal matrix `GeneralLinearGroup.diagonal t` in the pro-`p` Iwahori
-subgroup `I₁ ⊆ GL_m(K)`
-has valuation `1`. -/
+/-- Every entry {lean}`t i` of a diagonal matrix {lean}`GeneralLinearGroup.diagonal t` in the
+pro-$`p` Iwahori subgroup $`I_1 \subseteq \operatorname{GL}_m(K)` has valuation $`1`. -/
 theorem valuation_eq_one_of_diagGL_mem_map_iwahoriOne {t : m → Kˣ}
     (ht : GeneralLinearGroup.diagonal t ∈ (iwahoriOne m A).map (GeneralLinearGroup.map
         (algebraMap A K))) (i : m) :
@@ -282,8 +297,8 @@ theorem valuation_eq_one_of_diagGL_mem_map_iwahoriOne {t : m → Kˣ}
   simpa [GeneralLinearGroup.coe_diagonal_apply] using valuation_diag_eq_one_of_mem_map_iwahoriOne
       ht i
 
-/-- A diagonal matrix lying in the pro-`p` Iwahori subgroup `I₁ ⊆ GL_m(K)` is dominant, since all
-its diagonal entries have valuation `1`. -/
+/-- A diagonal matrix lying in the pro-$`p` Iwahori subgroup $`I_1 \subseteq \operatorname{GL}_m(K)`
+is dominant, since all its diagonal entries have valuation $`1`. -/
 theorem diagGL_mem_dominantDiagSubmonoid_of_mem_map_iwahoriOne {t : m → Kˣ}
     (ht : GeneralLinearGroup.diagonal t ∈ (iwahoriOne m A).map (GeneralLinearGroup.map
         (algebraMap A K))) :
@@ -292,8 +307,9 @@ theorem diagGL_mem_dominantDiagSubmonoid_of_mem_map_iwahoriOne {t : m → Kˣ}
     ((valuation_eq_one_of_diagGL_mem_map_iwahoriOne ht i).trans
       (valuation_eq_one_of_diagGL_mem_map_iwahoriOne ht j).symm).le
 
-/-- A transvection `1 + c E_{ij}` (`i ≠ j`) lies in the pro-`p` Iwahori subgroup `I₁ ⊆ GL_m(K)`
-iff `A.valuation c ≤ 1` when `i < j` and `A.valuation c < 1` when `j < i`. -/
+/-- A transvection $`1 + c E_{ij}` ($`i \ne j`) lies in the pro-$`p` Iwahori subgroup
+$`I_1 \subseteq \operatorname{GL}_m(K)` iff {lean}`A.valuation c ≤ 1` when $`i < j` and
+{lean}`A.valuation c < 1` when $`j < i`. -/
 theorem transvectionUnit_mem_map_iwahoriOne_iff {i j : m} (hij : i ≠ j)
     (c : K) :
     transvectionUnit hij c ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)) ↔
@@ -316,8 +332,9 @@ theorem transvectionUnit_mem_map_iwahoriOne_iff {i j : m} (hij : i ≠ j)
     · exact Or.inl hlt
     · exact Or.inr ((A.valuation_lt_one_iff a).mpr (by rw [ha_coe]; exact hlt))
 
-/-- A transvection `x_{ij}(w)` lies in the image of the pro-`p` Iwahori subgroup `iwahoriOne m A`
-inside `GL_m(K)` whenever either `A.valuation w < 1`, or `A.valuation w ≤ 1` and `i < j`. -/
+/-- A transvection $`x_{ij}(w)` lies in the image of the pro-$`p` Iwahori subgroup
+{lean}`iwahoriOne m A` inside $`\operatorname{GL}_m(K)` whenever either {lean}`A.valuation w < 1`,
+or {lean}`A.valuation w ≤ 1` and $`i < j`. -/
 theorem transvectionUnit_mem_map_iwahoriOne {i j : m} (hij : i ≠ j) {w : K}
     (hw : A.valuation w < 1 ∨ (A.valuation w ≤ 1 ∧ i < j)) :
     transvectionUnit hij w ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)) := by
@@ -326,9 +343,9 @@ theorem transvectionUnit_mem_map_iwahoriOne {i j : m} (hij : i ≠ j) {w : K}
   · exact (lt_or_gt_of_ne hij).imp (⟨·, hw.le⟩) (⟨·, hw⟩)
   · exact .inl ⟨hlt, hw⟩
 
-/-- If a diagonal matrix `GeneralLinearGroup.diagonal t` normalises the pro-`p` Iwahori subgroup
-`I₁ ⊆ GL_m(K)`,
-then its diagonal entries have weakly increasing multiplicative valuations. -/
+/-- If a diagonal matrix {lean}`GeneralLinearGroup.diagonal t` normalises the pro-$`p` Iwahori
+subgroup $`I_1 \subseteq \operatorname{GL}_m(K)`, then its diagonal entries have weakly increasing
+multiplicative valuations. -/
 theorem monotone_valuation_of_diagGL_mem_normalizer_map_iwahoriOne {t : m → Kˣ}
     (ht : GeneralLinearGroup.diagonal t ∈ Subgroup.normalizer
       ((iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)) : Set (GL m K))) :
@@ -345,8 +362,8 @@ theorem monotone_valuation_of_diagGL_mem_normalizer_map_iwahoriOne {t : m → K�
   have hpos : 0 < A.valuation (t b : K) := pos_iff_ne_zero.mpr (by simp)
   simpa [Units.val_inv_eq_inv_val, mul_inv_le_iff₀ hpos] using hval
 
-/-- A diagonal matrix normalises the pro-`p` Iwahori subgroup `I₁ ⊆ GL_m(K)` iff all of its
-diagonal entries have the same valuation. -/
+/-- A diagonal matrix normalises the pro-$`p` Iwahori subgroup
+$`I_1 \subseteq \operatorname{GL}_m(K)` iff all of its diagonal entries have the same valuation. -/
 theorem diagGL_mem_normalizer_map_iwahoriOne_iff {t : m → Kˣ} :
     GeneralLinearGroup.diagonal t ∈ Subgroup.normalizer
       ((iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)) : Set (GL m K)) ↔
@@ -377,9 +394,11 @@ theorem diagGL_mem_normalizer_map_iwahoriOne_iff {t : m → Kˣ} :
 
 end
 
-/-- For a uniformizer `ϖ : Kˣ` of a valuation subring `A` and any `a : Fin N`, the monomial matrix
-`n = permutationGL (Equiv.addRight a)⁻¹ * GeneralLinearGroup.diagonal d`, where
-`d i = if a ≤ i then ϖ⁻¹ else 1`, conjugates the pro-`p` Iwahori subgroup `I₁` into itself. -/
+/-- For a uniformizer $`\varpi : K^x` of a valuation subring {lean}`A` and any {lean}`a : Fin N`,
+the monomial matrix
+$`n = \operatorname{permutationGL}(\operatorname{addRight}(a)^{-1}) \cdot \operatorname{diag}(d)`,
+where $`d(i) = \varpi^{-1} \text{ if } a \le i \text{, else } 1`, conjugates the pro-$`p` Iwahori
+subgroup $`I_1` into itself. -/
 theorem _root_.ValuationSubring.conj_addRight_inv_mul_diagGL_mem_map_iwahoriOne
     {K : Type*} [Field K] (A : ValuationSubring K) {N : ℕ} [NeZero N] {ϖ : Kˣ}
     (hϖ : A.valuation (ϖ : K) < 1)
@@ -433,11 +452,10 @@ theorem _root_.ValuationSubring.conj_addRight_inv_mul_diagGL_mem_map_iwahoriOne
     · have hi : a ≤ i := by by_contra hi; exact hji.not_gt ((not_le.mp hi).trans_le (by tauto))
       exact hhi_nhj hi (fun hj ↦ h ⟨fun _ ↦ hj, fun _ ↦ hi⟩)
 
-/-- Conjugating an upper-triangular `u : GL m K` whose diagonal entries are congruent to `1` modulo
-the maximal ideal of a valuation subring `A` with `[MulArchimedean A.ValueGroupˣ]` by powers
-`GeneralLinearGroup.diagonal (s ^ k)` of a strictly dominant diagonal matrix eventually lands in the
-pro-`p` Iwahori
-subgroup `I₁`. -/
+/-- Conjugating an upper-triangular {lean}`u : GL m K` whose diagonal entries are congruent to $`1`
+modulo the maximal ideal of a valuation subring {lean}`A` with
+{lean}`[MulArchimedean A.ValueGroupˣ]` by powers $`\operatorname{diag}(s^k)` of a strictly
+dominant diagonal matrix eventually lands in the pro-$`p` Iwahori subgroup $`I_1`. -/
 theorem _root_.ValuationSubring.eventually_diagGL_pow_mul_mul_inv_mem_map_iwahoriOne
     [MulArchimedean A.ValueGroupˣ] {s : m → Kˣ}
     (hs : StrictMono fun i ↦ A.valuation (s i : K)) {u : GL m K}
@@ -463,9 +481,9 @@ theorem _root_.ValuationSubring.eventually_diagGL_pow_mul_mul_inv_mem_map_iwahor
     exact hu_diag i
 
 
-/-- A unit diagonal matrix `GeneralLinearGroup.diagonal (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u)`
-with
-`A.valuation u = 1` normalises the pro-`p` Iwahori subgroup `I₁`. -/
+/-- A unit diagonal matrix
+{lean}`GeneralLinearGroup.diagonal (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u)` with
+{lean}`A.valuation u = 1` normalises the pro-$`p` Iwahori subgroup $`I_1`. -/
 theorem diagGL_mulSingle_neg_inv_mul_mulSingle_mem_normalizer_map_iwahoriOne
     {A : ValuationSubring K} {a b : m} {u : Kˣ} (hu : A.valuation (u : K) = 1) :
     GeneralLinearGroup.diagonal (Pi.mulSingle a (-u⁻¹) * Pi.mulSingle b u) ∈
@@ -476,8 +494,8 @@ theorem diagGL_mulSingle_neg_inv_mul_mulSingle_mem_normalizer_map_iwahoriOne
   rw [A.valuation_mulSingle_neg_inv_mul_mulSingle_eq_one a b hu p,
     A.valuation_mulSingle_neg_inv_mul_mulSingle_eq_one a b hu q]
 
-/-- Every integral unit diagonal matrix `A.unitDiag d` normalises the pro-`p` Iwahori subgroup
-`I₁ ⊆ GL_m(K)`. -/
+/-- Every integral unit diagonal matrix {lean}`A.unitDiag d` normalises the pro-$`p` Iwahori
+subgroup $`I_1 \subseteq \operatorname{GL}_m(K)`. -/
 theorem _root_.ValuationSubring.unitDiag_mem_normalizer_map_iwahoriOne (d : m → Aˣ) :
     (A.unitDiag d : GL m K) ∈ Subgroup.normalizer
       ((iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)) : Set (GL m K)) := by
@@ -485,8 +503,8 @@ theorem _root_.ValuationSubring.unitDiag_mem_normalizer_map_iwahoriOne (d : m �
   intro i j
   simp
 
-/-- Iwahori factorization of an element `c ∈ I₁` into upper-unitriangular, diagonal, and
-lower-unitriangular factors all lying in `I₁`. -/
+/-- Iwahori factorization of an element $`c \in I_1` into upper-unitriangular, diagonal, and
+lower-unitriangular factors all lying in $`I_1`. -/
 theorem exists_iwahoriOne_factor_upper_diag_lower {A : ValuationSubring K} {c : GL m K}
     (hc : c ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))) :
     ∃ (u : GL m K) (δ : m → Kˣ) (l₀ : GL m K),

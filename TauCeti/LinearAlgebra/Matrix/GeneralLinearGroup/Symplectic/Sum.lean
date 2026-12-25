@@ -8,48 +8,59 @@ module
 public import Mathlib.LinearAlgebra.Matrix.PosDef
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 public import TauCeti.LinearAlgebra.Matrix.Realify
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Direct sums of symplectic matrices
 
-The standard symplectic form `Matrix.J` on coordinates indexed by `l ⊕ l` pairs the coordinate
-`inl i` with `inr i`. For two index types `n` and `m`, the coordinates `(n ⊕ m) ⊕ (n ⊕ m)` of
-`R^{2(n + m)}` regroup, by `Equiv.sumSumSumComm`, into the coordinates `(n ⊕ n) ⊕ (m ⊕ m)` of
-`R^{2n} × R^{2m}`, and through this regrouping `J (n ⊕ m)` is the block-diagonal matrix with
-blocks `J n` and `J m` (`Matrix.symplecticSum_J`).
+The standard symplectic form {name}`Matrix.J` on coordinates indexed by $`l \oplus l` pairs the
+coordinate {name}`Sum.inl` $`i` with {name}`Sum.inr` $`i`. For two index types $`n` and $`m`, the
+coordinates $`(n \oplus m) \oplus (n \oplus m)` of $`R^{2(n + m)}` regroup, by
+{name}`Equiv.sumSumSumComm`, into the coordinates $`(n \oplus n) \oplus (m \oplus m)` of
+$`R^{2n} \times R^{2m}`, and through this regrouping $`J (n \oplus m)` is the block-diagonal matrix
+with blocks {forward_lean (ns := Matrix.PosSemidef)}`J n` and
+{forward_lean (ns := Matrix.PosSemidef)}`J m` ({forward}`Matrix.symplecticSum_J`).
 
-The **symplectic direct sum** `Matrix.symplecticSum A B` of a matrix `A` indexed by `n ⊕ n` and a
-matrix `B` indexed by `m ⊕ m` is the block-diagonal matrix with blocks `A` and `B`, read in the
-coordinates `(n ⊕ m) ⊕ (n ⊕ m)`. It is multiplicative and compatible with transposes, so it
-carries symplectic matrices to symplectic matrices, orthogonal or unitary matrices to unitary
-matrices and positive semidefinite matrices to positive semidefinite matrices. It induces the
-group morphism `TauCeti.GLSymplectic.sum : Sp(2n, R) × Sp(2m, R) →* Sp(2(n + m), R)`. Realifying a
-block-diagonal complex matrix gives the symplectic direct sum of the realifications
-(`Matrix.realify_fromBlocks_zero`), which identifies the direct sum on the realified unitary
-groups with the block sum `U(n) × U(m) → U(n + m)`.
+The *symplectic direct sum* {forward_lean}`Matrix.symplecticSum A B` of a matrix $`A` indexed by
+$`n \oplus n` and
+a matrix $`B` indexed by $`m \oplus m` is the block-diagonal matrix with blocks $`A` and $`B`, read
+in the coordinates $`(n \oplus m) \oplus (n \oplus m)`. It is multiplicative and compatible with
+transposes, so it carries symplectic matrices to symplectic matrices, orthogonal or unitary matrices
+to unitary matrices and positive semidefinite matrices to positive semidefinite matrices. It induces
+the group morphism {forward}`TauCeti.GLSymplectic.sum`, a monoid homomorphism from
+$`\operatorname{Sp}(2n, R) \times \operatorname{Sp}(2m, R)` to $`\operatorname{Sp}(2(n + m), R)`.
+Realifying a block-diagonal complex matrix gives the symplectic direct sum of the realifications
+({forward}`Matrix.realify_fromBlocks_zero`), which identifies the direct sum on the realified
+unitary groups with the block sum $`U(n) \times U(m) \to U(n + m)`.
 
 This is the operation in the direct-sum axiom of the Maslov index of loops of symplectic
 matrices.
 
 ## Main definitions
 
-* `Matrix.symplecticSum`: the direct sum of matrices indexed by `n ⊕ n` and by `m ⊕ m`.
-* `TauCeti.GLSymplectic.sum`: the direct sum `Sp(2n, R) × Sp(2m, R) →* Sp(2(n + m), R)`.
+* {forward}`Matrix.symplecticSum`: the direct sum of matrices indexed by $`n \oplus n` and by
+  $`m \oplus m`.
+* {forward}`TauCeti.GLSymplectic.sum`: the direct sum (a monoid homomorphism) from
+  $`\operatorname{Sp}(2n, R) \times \operatorname{Sp}(2m, R)` to $`\operatorname{Sp}(2(n + m), R)`.
 
 ## Main results
 
-* `Matrix.symplecticSum_J`: the standard symplectic form is the direct sum of standard forms.
-* `Matrix.symplecticSum_mem_symplecticGroup`, `Matrix.symplecticSum_mem_unitaryGroup` and
-  `Matrix.PosSemidef.symplecticSum`: the direct sum preserves symplectic, unitary and positive
-  semidefinite matrices.
-* `Matrix.realify_fromBlocks_zero`: realification turns block-diagonal complex matrices into
-  symplectic direct sums.
-* `Matrix.det_symplecticSum` and `Matrix.symplecticSum_map`: the determinant of a direct sum is
-  the product of the determinants, and entrywise maps fixing `0` commute with direct sums.
+* {forward}`Matrix.symplecticSum_J`: the standard symplectic form is the direct sum of standard
+  forms.
+* {forward}`Matrix.symplecticSum_mem_symplecticGroup`,
+  {forward}`Matrix.symplecticSum_mem_unitaryGroup` and {forward}`Matrix.PosSemidef.symplecticSum`:
+  the direct sum preserves symplectic, unitary and positive semidefinite matrices.
+* {forward}`Matrix.realify_fromBlocks_zero`: realification turns block-diagonal complex matrices
+  into symplectic direct sums.
+* {forward}`Matrix.det_symplecticSum` and {forward}`Matrix.symplecticSum_map`: the determinant of a
+  direct sum is the product of the determinants, and entrywise maps fixing $`0` commute with direct
+  sums.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
   Graduate Texts in Mathematics 27, Oxford University Press, 2017, Section 2.2 (the direct sum of
   symplectic matrices in Theorem 2.2.12).
 -/
@@ -60,9 +71,10 @@ namespace Matrix
 
 variable {n m R : Type*}
 
-/-- The **symplectic direct sum** of a matrix `A` on the coordinates `n ⊕ n` and a matrix `B` on
-the coordinates `m ⊕ m`: the block-diagonal matrix with blocks `A` and `B`, read in the coordinates
-`(n ⊕ m) ⊕ (n ⊕ m)` through `Equiv.sumSumSumComm`, which pairs `inl i` with `inr i` in both
+/-- The *symplectic direct sum* of a matrix {lean}`A` on the coordinates $`n \oplus n` and a matrix
+{lean}`B` on the coordinates $`m \oplus m`: the block-diagonal matrix with blocks {lean}`A` and
+{lean}`B`, read in the coordinates $`(n \oplus m) \oplus (n \oplus m)` through
+{name}`Equiv.sumSumSumComm`, which pairs {name}`Sum.inl` $`i` with {name}`Sum.inr` $`i` in both
 summands. -/
 def symplecticSum [Zero R] (A : Matrix (n ⊕ n) (n ⊕ n) R) (B : Matrix (m ⊕ m) (m ⊕ m) R) :
     Matrix ((n ⊕ m) ⊕ (n ⊕ m)) ((n ⊕ m) ⊕ (n ⊕ m)) R :=
@@ -102,7 +114,7 @@ theorem symplecticSum_conjTranspose [AddMonoid R] [StarAddMonoid R]
     (symplecticSum A B)ᴴ = symplecticSum Aᴴ Bᴴ := by
   simp only [symplecticSum, conjTranspose_submatrix, fromBlocks_conjTranspose, conjTranspose_zero]
 
-/-- Applying an entrywise map that fixes `0` to a direct sum gives the direct sum of the mapped
+/-- Applying an entrywise map that fixes $`0` to a direct sum gives the direct sum of the mapped
 matrices. -/
 theorem symplecticSum_map {S : Type*} [Zero R] [Zero S] (f : R → S) (hf : f 0 = 0)
     (A : Matrix (n ⊕ n) (n ⊕ n) R) (B : Matrix (m ⊕ m) (m ⊕ m) R) :
@@ -117,8 +129,8 @@ theorem det_symplecticSum [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m
     (symplecticSum A B).det = A.det * B.det := by
   rw [symplecticSum, det_submatrix_equiv_self, det_fromBlocks_zero₂₁]
 
-/-- The standard symplectic form on `R^{2(n + m)}` is the direct sum of the standard symplectic
-forms on `R^{2n}` and `R^{2m}`. -/
+/-- The standard symplectic form on $`R^{2(n + m)}` is the direct sum of the standard symplectic
+forms on $`R^{2n}` and $`R^{2m}`. -/
 theorem symplecticSum_J [DecidableEq n] [DecidableEq m] [CommRing R] :
     symplecticSum (J n R) (J m R) = J (n ⊕ m) R := by
   ext i j
@@ -171,8 +183,9 @@ open Matrix
 
 variable {n m R : Type*} [Fintype n] [Fintype m] [DecidableEq n] [DecidableEq m] [CommRing R]
 
-/-- The direct sum `Sp(2n, R) × Sp(2m, R) →* Sp(2(n + m), R)` of symplectic matrices, by
-`Matrix.symplecticSum`. -/
+/-- The direct sum (a monoid homomorphism) from
+$`\operatorname{Sp}(2n, R) \times \operatorname{Sp}(2m, R)` to $`\operatorname{Sp}(2(n + m), R)` of
+symplectic matrices, by {name}`Matrix.symplecticSum`. -/
 def sum : GLSymplectic n R × GLSymplectic m R →* GLSymplectic (n ⊕ m) R where
   toFun p :=
     ⟨⟨symplecticSum (p.1 : GL (n ⊕ n) R) (p.2 : GL (m ⊕ m) R),

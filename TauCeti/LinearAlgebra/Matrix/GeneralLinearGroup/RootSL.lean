@@ -8,28 +8,35 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ColumnRowFixing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `SL₂` in two rows and columns of `GL_ι`
+# $`\operatorname{SL}_2` in two rows and columns of $`\operatorname{GL}_{\iota}`
 
-For indices `a` and `a'` of a finite type `ι`, `TauCeti.rootSL R a a'` is the copy of `SL₂(R)`
-inside `GL_ι(R)` acting on the coordinates `a` and `a'`: the invertible matrices of determinant
-`1` that agree with the identity matrix at `(i, j)` unless both `i` and `j` are among `a`, `a'`.
-It is built from `TauCeti.columnRowFixingSubgroup` and the kernel of the determinant.
+For indices $`a` and $`a'` of a finite type $`\iota`, {forward}`TauCeti.rootSL` applied to $`R`,
+$`a` and $`a'` (written TauCeti.rootSL R a a') is the copy of $`\operatorname{SL}_2(R)` inside
+$`\operatorname{GL}_{\iota}(R)` acting on the coordinates $`a` and $`a'`: the invertible matrices of
+determinant $`1` that agree with the identity matrix at $`(i, j)` unless both $`i` and $`j` are
+among $`a`, $`a'`. It is built from {name}`TauCeti.columnRowFixingSubgroup` and the kernel of the
+determinant.
 
 ## Main definitions
 
-* `TauCeti.rootSL R a a'`: the group `SL₂^{a,a'}(R)`.
+* {forward}`TauCeti.rootSL` applied to $`R`, $`a` and $`a'` (written TauCeti.rootSL R a a'): the
+  group $`\operatorname{SL}_2^{a,a'}(R)`.
 
 ## Main results
 
-* `TauCeti.rootSL_def`: `rootSL R a a'` as an intersection of subgroups.
-* `TauCeti.mem_rootSL_iff`: membership in terms of entries and the determinant.
-* `TauCeti.rootSL_le_leviSubgroup`: the root subgroup lies in the Levi when its two indices have
-  the same label.
+* {forward}`TauCeti.rootSL_def`: {forward}`TauCeti.rootSL` applied to $`R`, $`a` and $`a'` (written
+  rootSL R a a') as an intersection of subgroups.
+* {forward}`TauCeti.mem_rootSL_iff`: membership in terms of entries and the determinant.
+* {forward}`TauCeti.rootSL_le_leviSubgroup`: the root subgroup lies in the Levi when its two indices
+  have the same label.
 
-The definition is adapted from `New.rootSL` in the file
-`New/UpperBound/ElementaryDivisors/RootLemma.lean` of grh-lean
+The definition is adapted from the source's definition of the root subgroup (New.rootSL) in the file
+New/UpperBound/ElementaryDivisors/RootLemma.lean of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -41,23 +48,24 @@ namespace TauCeti
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι] (R : Type*) [CommRing R]
 
-/-- The group `SL₂(R)` placed in the rows and columns `a`, `a'` of `GL_ι(R)`: the matrices of
-determinant `1` that agree with the identity matrix at `(i, j)` unless both `i` and `j` are among
-`a`, `a'`. It is trivial for `a = a'`. -/
+/-- The group $`\operatorname{SL}_2(R)` placed in the rows and columns {lean}`a`, {lean}`a'` of
+$`\operatorname{GL}_{\iota}(R)`: the matrices of determinant $`1` that agree with the identity
+matrix at $`(i, j)` unless both $`i` and $`j` are among {lean}`a`, {lean}`a'`. It is trivial for
+$`a = a'`. -/
 def rootSL (a a' : ι) : Subgroup (GL ι R) :=
   columnRowFixingSubgroup R ({a, a'}ᶜ : Set ι) {a, a'}ᶜ ⊓ GeneralLinearGroup.det.ker
 
 variable {R}
 
-/-- `rootSL R a a'` is the intersection of the subgroup fixing the rows and columns other than
-`a`, `a'` with the kernel of the determinant. -/
+/-- {lean}`rootSL R a a'` is the intersection of the subgroup fixing the rows and columns other than
+{lean}`a`, {lean}`a'` with the kernel of the determinant. -/
 theorem rootSL_def (a a' : ι) :
     rootSL R a a' = columnRowFixingSubgroup R ({a, a'}ᶜ : Set ι) {a, a'}ᶜ ⊓
       GeneralLinearGroup.det.ker :=
   (rfl)
 
-/-- A matrix lies in `rootSL R a a'` if it has determinant `1` and agrees with the identity
-matrix at every entry outside the rows and columns `a`, `a'`. -/
+/-- A matrix lies in {lean}`rootSL R a a'` if it has determinant $`1` and agrees with the identity
+matrix at every entry outside the rows and columns {lean}`a`, {lean}`a'`. -/
 theorem mem_rootSL_iff {a a' : ι} {g : GL ι R} :
     g ∈ rootSL R a a' ↔
       (∀ i j, (i ≠ a ∧ i ≠ a') ∨ (j ≠ a ∧ j ≠ a') → (g : Matrix ι ι R) i j = (1 : Matrix ι ι R) i j)

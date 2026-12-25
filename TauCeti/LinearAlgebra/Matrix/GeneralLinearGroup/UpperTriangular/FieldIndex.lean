@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.LevelIndex
 
+set_option doc.verso true
+
 /-!
 # Block triangular level indices over finite fields
 
@@ -26,7 +28,8 @@ variable (N T : Type*) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T]
 variable (F : Type*) [Field F] [Finite F]
 
 /-- Divide the order of the initial general linear group times the two-block index by
-`q ^ (r * (r + t))` to obtain `∏_{i=t+1}^{t+r} (1 - q⁻ⁱ)`, where `r` and `t` are the block sizes. -/
+$`q^{r \cdot (r + t)}` to obtain $`\prod_{i=t+1}^{t+r} (1 - q^{-i})`, where $`r` and $`t` are the
+block sizes. -/
 theorem blockTriangularGroup_index_mul_natCard_GL_div_eq_qPochhammer :
     let q : ℚ := Nat.card F
     let r := Fintype.card N
@@ -62,9 +65,10 @@ theorem blockTriangularGroup_index_mul_natCard_GL_div_eq_qPochhammer :
       rw [hexp, pow_add, pow_add]
       ring
 
-/-- Normalize the last block level index by the row weights and the rectangular-matrix
-count for each first lift. The result is the `m`th power of the two-block product
-`∏_{i=t+1}^{t+r} (1 - q⁻ⁱ)` divided by the field order to the power `m.choose 2 * t²`. -/
+/-- Normalize the last block level index by the row weights and the rectangular-matrix count for
+each first lift. The result is the {lean}`m`th power of the two-block product
+$`\prod_{i=t+1}^{t+r} (1 - q^{-i})` divided by the field order to the power
+$`\binom{m}{2} \cdot t^2`. -/
 theorem blockTriangularGroup_index_ratio_eq_qPochhammer (m : ℕ) :
     let q : ℚ := Nat.card F
     let r := Fintype.card N

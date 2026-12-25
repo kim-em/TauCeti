@@ -21,76 +21,88 @@ import TauCeti.Analysis.Matrix.Triangular
 import TauCeti.LinearAlgebra.Matrix.Triangular
 import TauCeti.Topology.Algebra.UnitaryGroup
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.UpperTriangular.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Iwasawa decomposition of `GL n ℝ` and `GL n ℂ`
+# The Iwasawa decomposition of $`\operatorname{GL} n \mathbb{R}` and
+$`\operatorname{GL} n \mathbb{C}`
 
-Let `𝕜` be `ℝ` or `ℂ`, or more generally any `RCLike` field. Every invertible matrix `g` over `𝕜`
-factors uniquely as `g = k a u`, with `k` unitary, `a` diagonal with positive real diagonal
-entries, and `u` upper unitriangular, and the three factors depend continuously on `g`. This is
-the Iwasawa decomposition `G = K A N` of the real reductive group `G = GL n 𝕜`, with maximal
-compact subgroup `K = U(n)` (the orthogonal group `O(n)` when `𝕜 = ℝ`), `A` the positive real
-diagonal matrices, and `N` the unipotent radical of the upper triangular Borel subgroup. In matrix
-language it is the Gram-Schmidt process, or the `QR` factorization of an invertible matrix with
-the triangular factor `R = a u` normalized to have a positive diagonal.
+Let $`\mathbb{k}` be $`\mathbb{R}` or $`\mathbb{C}`, or more generally any {name}`RCLike` field.
+Every invertible matrix $`g` over $`\mathbb{k}` factors uniquely as $`g = k a u`, with $`k` unitary,
+$`a` diagonal with positive real diagonal entries, and $`u` upper unitriangular, and the three
+factors depend continuously on $`g`. This is the Iwasawa decomposition $`G = K A N` of the real
+reductive group $`G = \operatorname{GL} n \mathbb{k}`, with maximal compact subgroup $`K = U(n)`
+(the orthogonal group $`O(n)` when $`\mathbb{k} = \mathbb{R}`), $`A` the positive real diagonal
+matrices, and $`N` the unipotent radical of the upper triangular Borel subgroup. In matrix language
+it is the Gram-Schmidt process, or the $`QR` factorization of an invertible matrix with the
+triangular factor $`R = a u` normalized to have a positive diagonal.
 
-The three factors are the subgroups `unitarySubgroup (GL (Fin n) 𝕜)`,
-`TauCeti.posDiagonalSubgroup (Fin n) ℝ` and `TauCeti.upperUnitriangularGroup (Fin n) 𝕜`. The factor
-`A` consists of real matrices, which act on `𝕜ⁿ` through
-`Matrix.GeneralLinearGroup.map (algebraMap ℝ 𝕜)`; for `𝕜 = ℝ` this map is the identity. The
-homeomorphism `TauCeti.iwasawaHomeomorph 𝕜 n : K × A × N ≃ₜ GL n 𝕜` is given by multiplication. The
-statement here is topological; the real smooth diffeomorphism is supplied in
-`TauCeti/Geometry/Lie/Iwasawa.lean`.
+The three factors are the subgroups
+$`\operatorname{unitarySubgroup}(\operatorname{GL}(\operatorname{Fin} n, \mathbb{k}))`,
+{forward_lean}`TauCeti.posDiagonalSubgroup (Fin n) ℝ` and
+{name}`TauCeti.upperUnitriangularGroup` of $`\operatorname{Fin} n` over $`\mathbb{k}`. The factor
+$`A` consists of real matrices, which act on $`\mathbb{k}^n` through
+{name}`Matrix.GeneralLinearGroup.map` applied to {name}`algebraMap` from $`\mathbb{R}` to
+$`\mathbb{k}`; for $`\mathbb{k} = \mathbb{R}` this map is the identity. The homeomorphism
+$`\operatorname{iwasawaHomeomorph}(\mathbb{k}, n)`, from $`K \times A \times N` to
+$`\operatorname{GL} n \mathbb{k}`, is given by multiplication. The statement here is topological;
+the real smooth diffeomorphism is supplied in {module -checked}`TauCeti.Geometry.Lie.Iwasawa`.
 
 ## The construction
 
-* **Existence.** The Gram matrix `gᴴ g` is positive definite, so its Cholesky factorization
-  (`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq`, built from the LDL
-  decomposition) gives `b` upper triangular with positive diagonal and `bᴴ b = gᴴ g`. Then
-  `k = g b⁻¹` is unitary and `g = k b`.
-* **Uniqueness.** If `k b = k' b'` with `k, k'` unitary and `b, b'` upper triangular with positive
-  diagonal, then `k'⁻¹ k = b' b⁻¹` is unitary and upper triangular with positive diagonal, hence
-  the identity (`Matrix.IsUpperTriangular.eq_one_of_mem_unitaryGroup`). An upper triangular `b`
-  with positive diagonal is `a u` for exactly one pair: `a` is its diagonal.
-* **Continuity.** The unitary factor is a map into the compact group `K` whose graph is closed: `k`
-  is the unitary factor of `g` exactly when `k⁻¹ g` is upper triangular with nonnegative diagonal,
-  a closed condition. A map into a compact space with closed graph is continuous
-  (`continuous_of_isClosed_graph`). The other two factors are read off `k⁻¹ g` continuously.
+* *Existence.* The Gram matrix $`g^H g` is positive definite, so its Cholesky factorization
+  ({name}`Matrix.PosDef.exists_isUpperTriangular_conjTranspose_mul_self_eq`, built from the LDL
+  decomposition) gives $`b` upper triangular with positive diagonal and $`b^H b = g^H g`. Then
+  $`k = g b^{-1}` is unitary and $`g = k b`.
+* *Uniqueness.* If $`k b = k' b'` with $`k, k'` unitary and $`b, b'` upper triangular with positive
+  diagonal, then $`k'^{-1} k = b' b^{-1}` is unitary and upper triangular with positive diagonal,
+  hence the identity ({name}`Matrix.IsUpperTriangular.eq_one_of_mem_unitaryGroup`). An upper
+  triangular $`b` with positive diagonal is $`a u` for exactly one pair: $`a` is its diagonal.
+* *Continuity.* The unitary factor is a map into the compact group $`K` whose graph is closed: $`k`
+  is the unitary factor of $`g` exactly when $`k^{-1} g` is upper triangular with nonnegative
+  diagonal, a closed condition. A map into a compact space with closed graph is continuous
+  ({name}`continuous_of_isClosed_graph`). The other two factors are read off $`k^{-1} g`
+  continuously.
 
 ## Main definitions
 
-* `TauCeti.iwasawaHomeomorph 𝕜 n`: the Iwasawa decomposition, the homeomorphism
-  `U(n) × A × N ≃ₜ GL n 𝕜` sending `(k, a, u)` to `k a u`.
+* {forward}`TauCeti.iwasawaHomeomorph` (for $`\mathbb{k}` and $`n`): the Iwasawa decomposition,
+  the homeomorphism from $`U(n) \times A \times N` to $`\operatorname{GL} n \mathbb{k}`
+  sending $`(k, a, u)` to $`k a u`.
 
 ## Main results
 
-* `TauCeti.iwasawaHomeomorph_apply`: the decomposition multiplies the three factors.
-* `TauCeti.iwasawaHomeomorph_symm_unitary_eq_iff`: the unitary factor is characterized by the
-  positive upper-triangular remainder.
-* `Matrix.GeneralLinearGroup.iwasawaUnitaryFactor`: the unitary factor as an element of the
+* {forward}`TauCeti.iwasawaHomeomorph_apply`: the decomposition multiplies the three factors.
+* {forward}`TauCeti.iwasawaHomeomorph_symm_unitary_eq_iff`: the unitary factor is characterized by
+  the positive upper-triangular remainder.
+* {forward}`Matrix.GeneralLinearGroup.iwasawaUnitaryFactor`: the unitary factor as an element of the
   unitary group, continuous and equivariant for left multiplication by unitary matrices; it is the
-  identity on unitary matrices (`Matrix.GeneralLinearGroup.iwasawaUnitaryFactor_toUnits`).
-* `Matrix.GeneralLinearGroup.iwasawaUnitaryFactor_eq_iff`: the unitary factor is the unitary `U`
-  for which `star U * g` is upper triangular with positive diagonal
-  (`Matrix.GeneralLinearGroup.star_iwasawaUnitaryFactor_mul_isUpperTriangular`,
-  `Matrix.GeneralLinearGroup.star_iwasawaUnitaryFactor_mul_diag_pos`).
-* `Matrix.GeneralLinearGroup.iwasawaUnitaryFactor_eq_iwasawaUnitaryFactor_iff`: `g` and `h` have
-  the same unitary factor exactly when `h⁻¹ * g` is upper triangular with positive diagonal.
-* `Matrix.GeneralLinearGroup.col_zero_eq_smul_col_zero_iwasawaUnitaryFactor`,
-  `Matrix.GeneralLinearGroup.col_zero_iwasawaUnitaryFactor`: the first column of `g` is a positive
-  multiple of the first column of the unitary factor, and equal to it when it has Hermitian length
-  one, `star c ⬝ᵥ c = 1` (not length for the sup norm of the column type).
-* `TauCeti.coe_iwasawaHomeomorph_symm_diagonal`,
-  `TauCeti.coe_iwasawaHomeomorph_symm_unitriangular`: formulas for the other two factors.
-* `Matrix.GeneralLinearGroup.existsUnique_iwasawa`: every invertible matrix over `𝕜` is uniquely
-  `k a u`.
+  identity on unitary matrices ({forward}`Matrix.GeneralLinearGroup.iwasawaUnitaryFactor_toUnits`).
+* {forward}`Matrix.GeneralLinearGroup.iwasawaUnitaryFactor_eq_iff`: the unitary factor is the
+  unitary $`U` for which $`\operatorname{star}(U) \cdot g` is upper triangular with positive
+  diagonal ({forward}`Matrix.GeneralLinearGroup.star_iwasawaUnitaryFactor_mul_isUpperTriangular`,
+  {forward}`Matrix.GeneralLinearGroup.star_iwasawaUnitaryFactor_mul_diag_pos`).
+* {forward}`Matrix.GeneralLinearGroup.iwasawaUnitaryFactor_eq_iwasawaUnitaryFactor_iff`: $`g` and
+  $`h` have the same unitary factor exactly when $`h^{-1} \cdot g` is upper triangular with positive
+  diagonal.
+* {forward}`Matrix.GeneralLinearGroup.col_zero_eq_smul_col_zero_iwasawaUnitaryFactor`,
+  {forward}`Matrix.GeneralLinearGroup.col_zero_iwasawaUnitaryFactor`: the first column of $`g` is a
+  positive multiple of the first column of the unitary factor, and equal to it when it has Hermitian
+  length one, $`\operatorname{star}(c) \cdot c = 1` (not length for the sup norm of the column
+  type).
+* {forward}`TauCeti.coe_iwasawaHomeomorph_symm_diagonal`,
+  {forward}`TauCeti.coe_iwasawaHomeomorph_symm_unitriangular`: formulas for the other two factors.
+* {forward}`Matrix.GeneralLinearGroup.existsUnique_iwasawa`: every invertible matrix over
+  $`\mathbb{k}` is uniquely $`k a u`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Birkhäuser, 2002,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Birkhäuser, 2002,
   Section VI.4 (the Iwasawa decomposition).
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
-  2013, Section 2.1 (the `QR` factorization).
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
+  2013, Section 2.1 (the $`QR` factorization).
 -/
 
 public section
@@ -104,7 +116,7 @@ namespace TauCeti
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- The matrix of a positive real diagonal matrix, read over `𝕜`. -/
+/-- The matrix of a positive real diagonal matrix, read over {lean}`𝕜`. -/
 private theorem coe_map_of_mem_posDiagonalSubgroup {a : GL (Fin n) ℝ}
     {d : Fin n → ℝ} (ha : (a : Matrix (Fin n) (Fin n) ℝ) = diagonal d) :
     (GeneralLinearGroup.map (algebraMap ℝ 𝕜) a : Matrix (Fin n) (Fin n) 𝕜) =
@@ -120,8 +132,9 @@ private theorem map_mul_mem_posUpperTriangularGroup {a : GL (Fin n) ℝ} {u : GL
     (posDiagonalSubgroup_map_le_posUpperTriangularGroup (Subgroup.mem_map.mpr ⟨a, ha, rfl⟩))
     (upperUnitriangularGroup_le_posUpperTriangularGroup hu)
 
-/-- **`K ∩ A N = 1`, in the form of uniqueness of the unitary factor**: if `k b = k' b'` with `k`,
-`k'` unitary and `b`, `b'` upper triangular with positive diagonal, then `k = k'`. -/
+/-- *$`K \cap A N = 1`, in the form of uniqueness of the unitary factor*: if $`k b = k' b'` with
+{lean}`k`, {lean}`k'` unitary and {lean}`b`, {lean}`b'` upper triangular with positive diagonal,
+then $`k = k'`. -/
 private theorem eq_of_mul_eq_mul {k k' b b' : GL (Fin n) 𝕜}
     (hk : k ∈ unitarySubgroup (GL (Fin n) 𝕜)) (hk' : k' ∈ unitarySubgroup (GL (Fin n) 𝕜))
     (hb : b ∈ posUpperTriangularGroup (Fin n) 𝕜)
@@ -137,9 +150,9 @@ private theorem eq_of_mul_eq_mul {k k' b b' : GL (Fin n) 𝕜}
   exact (inv_mul_eq_one.1 (Units.ext ((hwT'.1.eq_one_of_mem_unitaryGroup hwU hwT'.2).trans
     Units.val_one.symm))).symm
 
-/-- **Existence of the Iwasawa decomposition**: every invertible matrix `g` is a unitary matrix
-times an upper triangular matrix `b` with positive diagonal. Here `b` is chosen with
-`bᴴ b = gᴴ g`, and then `g b⁻¹` is unitary. -/
+/-- *Existence of the Iwasawa decomposition*: every invertible matrix {lean}`g` is a unitary matrix
+times an upper triangular matrix $`b` with positive diagonal. Here $`b` is chosen with
+$`b^H b = g^H g`, and then $`g b^{-1}` is unitary. -/
 private theorem exists_mem_unitarySubgroup_mul_mem_posUpperTriangularGroup (g : GL (Fin n) 𝕜) :
     ∃ k ∈ unitarySubgroup (GL (Fin n) 𝕜),
       k⁻¹ * g ∈ posUpperTriangularGroup (Fin n) 𝕜 := by
@@ -166,7 +179,7 @@ private theorem exists_mem_unitarySubgroup_mul_mem_posUpperTriangularGroup (g : 
   · rw [_root_.mul_inv_rev, inv_inv, inv_mul_cancel_right]
     exact PosUpperTriangularGroup.mem_iff.mpr ⟨hBT, hBpos⟩
 
-/-- The unitary factor `k` of the Iwasawa decomposition `g = k a u`. -/
+/-- The unitary factor $`k` of the Iwasawa decomposition $`g = k a u`. -/
 private def iwasawaUnitary (g : GL (Fin n) 𝕜) : GL (Fin n) 𝕜 :=
   (exists_mem_unitarySubgroup_mul_mem_posUpperTriangularGroup g).choose
 
@@ -174,7 +187,7 @@ private theorem iwasawaUnitary_mem (g : GL (Fin n) 𝕜) :
     iwasawaUnitary g ∈ unitarySubgroup (GL (Fin n) 𝕜) :=
   (exists_mem_unitarySubgroup_mul_mem_posUpperTriangularGroup g).choose_spec.1
 
-/-- The triangular factor `a u = k⁻¹ g` of the Iwasawa decomposition `g = k a u`. -/
+/-- The triangular factor $`a u = k^{-1} g` of the Iwasawa decomposition $`g = k a u`. -/
 private def iwasawaTriangular (g : GL (Fin n) 𝕜) : GL (Fin n) 𝕜 :=
   (iwasawaUnitary g)⁻¹ * g
 
@@ -187,15 +200,15 @@ private theorem iwasawaTriangular_diag_pos (g : GL (Fin n) 𝕜) (i : Fin n) :
     0 < (iwasawaTriangular g : Matrix (Fin n) (Fin n) 𝕜) i i :=
   (PosUpperTriangularGroup.mem_iff.mp (iwasawaTriangular_mem g)).2 i
 
-/-- The unitary factor of `k b` is `k`, for `k` unitary and `b` upper triangular with positive
-diagonal. -/
+/-- The unitary factor of {lean}`k * b` is {lean}`k`, for {lean}`k` unitary and {lean}`b` upper
+triangular with positive diagonal. -/
 private theorem iwasawaUnitary_mul {k b : GL (Fin n) 𝕜} (hk : k ∈ unitarySubgroup (GL (Fin n) 𝕜))
     (hb : b ∈ posUpperTriangularGroup (Fin n) 𝕜) : iwasawaUnitary (k * b) = k :=
   eq_of_mul_eq_mul (iwasawaUnitary_mem _) hk (iwasawaTriangular_mem _) hb <| by
     rw [iwasawaTriangular, mul_inv_cancel_left]
 
-/-- The positive diagonal factor `a` of the Iwasawa decomposition `g = k a u`: the real parts of
-the diagonal entries of `k⁻¹ g`, which are positive reals. -/
+/-- The positive diagonal factor $`a` of the Iwasawa decomposition $`g = k a u`: the real parts of
+the diagonal entries of $`k^{-1} g`, which are positive reals. -/
 private def iwasawaDiagonal (g : GL (Fin n) 𝕜) : GL (Fin n) ℝ :=
   GeneralLinearGroup.diagonal fun i => Units.mk0 (RCLike.re ((iwasawaTriangular g : Matrix (Fin n)
       (Fin n) 𝕜) i i))
@@ -218,7 +231,8 @@ private theorem iwasawaDiagonal_mem (g : GL (Fin n) 𝕜) :
       (iwasawaTriangular_diag_pos g i)).1,
     coe_iwasawaDiagonal g⟩
 
-/-- Read over `𝕜`, the positive diagonal factor of `g` is the diagonal of `k⁻¹ g`. -/
+/-- Read over {lean}`𝕜`, the positive diagonal factor of {lean}`g` is the diagonal of $`k^{-1} g`.
+-/
 private theorem coe_map_iwasawaDiagonal (g : GL (Fin n) 𝕜) :
     (GeneralLinearGroup.map (algebraMap ℝ 𝕜) (iwasawaDiagonal g) : Matrix (Fin n) (Fin n) 𝕜) =
       diagonal fun i => (iwasawaTriangular g : Matrix (Fin n) (Fin n) 𝕜) i i := by
@@ -229,7 +243,7 @@ private theorem coe_map_iwasawaDiagonal (g : GL (Fin n) 𝕜) :
     (iwasawaTriangular_diag_pos g i)
   rw [← hx, RCLike.ofReal_re]
 
-/-- The upper unitriangular factor `a⁻¹ k⁻¹ g` of the Iwasawa decomposition `g = k a u`. -/
+/-- The upper unitriangular factor $`a^{-1} k^{-1} g` of the Iwasawa decomposition $`g = k a u`. -/
 private def iwasawaUnitriangular (g : GL (Fin n) 𝕜) : GL (Fin n) 𝕜 :=
   (GeneralLinearGroup.map (algebraMap ℝ 𝕜) (iwasawaDiagonal g))⁻¹ * iwasawaTriangular g
 
@@ -242,7 +256,7 @@ private theorem iwasawaUnitriangular_mem (g : GL (Fin n) 𝕜) :
   · rw [diagonal_mul, htri hji, mul_zero]
   · rw [diagonal_mul, Pi.inv_apply, inv_mul_cancel₀ (iwasawaTriangular_diag_pos g i).ne']
 
-/-- The Iwasawa factors of `k a u` are `k`, `a` and `u`. -/
+/-- The Iwasawa factors of $`k a u` are {lean}`k`, {lean}`a` and {lean}`u`. -/
 private theorem iwasawa_mul_mul {k : GL (Fin n) 𝕜} {a : GL (Fin n) ℝ} {u : GL (Fin n) 𝕜}
     (hk : k ∈ unitarySubgroup (GL (Fin n) 𝕜)) (ha : a ∈ posDiagonalSubgroup (Fin n) ℝ)
     (hu : u ∈ upperUnitriangularGroup (Fin n) 𝕜) :
@@ -266,9 +280,9 @@ private theorem iwasawa_mul_mul {k : GL (Fin n) 𝕜} {a : GL (Fin n) ℝ} {u : 
   refine ⟨hK, hA, ?_⟩
   rw [iwasawaUnitriangular, hA, hT, inv_mul_cancel_left]
 
-/-- **The unitary factor depends continuously on `g`.** Its graph is closed, since `k` is the
-unitary factor of `g` exactly when `k⁻¹ g` is upper triangular with nonnegative diagonal, and it
-takes values in the compact group `K`. -/
+/-- *The unitary factor depends continuously on $`g`.* Its graph is closed, since $`k` is the
+unitary factor of $`g` exactly when $`k^{-1} g` is upper triangular with nonnegative diagonal, and
+it takes values in the compact group $`K`. -/
 private theorem continuous_iwasawaUnitary : Continuous (iwasawaUnitary (𝕜 := 𝕜) (n := n)) := by
   have : CompactSpace (unitarySubgroup (GL (Fin n) 𝕜)) :=
     isCompact_iff_compactSpace.1 GeneralLinearGroup.isCompact_unitarySubgroup
@@ -293,10 +307,11 @@ private theorem continuous_iwasawaUnitary : Continuous (iwasawaUnitary (𝕜 := 
   exact continuous_subtypeVal.comp (continuous_of_isClosed_graph hclosed)
 
 variable (𝕜 n) in
-/-- **The Iwasawa decomposition of `GL n 𝕜`**, for `𝕜 = ℝ` or `ℂ`. Multiplication
-`(k, a, u) ↦ k a u` is a homeomorphism from the product of the unitary group (the orthogonal
-group when `𝕜 = ℝ`), the positive real diagonal subgroup and the upper unitriangular group onto
-`GL n 𝕜`. The real diagonal factor acts through `Matrix.GeneralLinearGroup.map (algebraMap ℝ 𝕜)`.
+/-- *The Iwasawa decomposition of $`\operatorname{GL} n \mathbb{k}`*, for $`\mathbb{k} = \mathbb{R}`
+or $`\mathbb{C}`. Multiplication $`(k, a, u) \mapsto k a u` is a homeomorphism from the product of
+the unitary group (the orthogonal group when $`\mathbb{k} = \mathbb{R}`), the positive real diagonal
+subgroup and the upper unitriangular group onto $`\operatorname{GL} n \mathbb{k}`. The real diagonal
+factor acts through {lean}`Matrix.GeneralLinearGroup.map (n := Fin n) (algebraMap ℝ 𝕜)`.
 -/
 def iwasawaHomeomorph :
     unitarySubgroup (GL (Fin n) 𝕜) × posDiagonalSubgroup (Fin n) ℝ ×
@@ -373,7 +388,7 @@ theorem iwasawaHomeomorph_symm_unitary_eq_iff (g k : GL (Fin n) 𝕜)
         (PosUpperTriangularGroup.mem_iff.mpr hb))
 
 /-- The unitary Iwasawa factor is equivariant for left multiplication by unitary matrices: the
-unitary factor of `k * g` is `k` times the unitary factor of `g`. -/
+unitary factor of $`k \cdot g` is {lean}`k` times the unitary factor of {lean}`g`. -/
 private theorem iwasawaHomeomorph_symm_mul_fst {k : GL (Fin n) 𝕜}
     (hk : k ∈ unitarySubgroup (GL (Fin n) 𝕜)) (g : GL (Fin n) 𝕜) :
     (((iwasawaHomeomorph 𝕜 n).symm (k * g)).1 : GL (Fin n) 𝕜) =
@@ -406,8 +421,9 @@ namespace Matrix.GeneralLinearGroup
 
 open TauCeti
 
-/-- **Every invertible matrix over `𝕜 = ℝ` or `ℂ` is uniquely `k a u`**, with `k` unitary, `a`
-real diagonal with positive diagonal entries and `u` upper unitriangular. -/
+/-- *Every invertible matrix over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` is uniquely $`k a u`*,
+with $`k` unitary, $`a` real diagonal with positive diagonal entries and $`u` upper unitriangular.
+-/
 theorem existsUnique_iwasawa {𝕜 : Type*} [RCLike 𝕜] {n : ℕ} (g : GL (Fin n) 𝕜) :
     ∃! x : unitarySubgroup (GL (Fin n) 𝕜) × posDiagonalSubgroup (Fin n) ℝ ×
         upperUnitriangularGroup (Fin n) 𝕜,
@@ -417,9 +433,10 @@ theorem existsUnique_iwasawa {𝕜 : Type*} [RCLike 𝕜] {n : ℕ} (g : GL (Fin
 
 variable {𝕜 : Type*} [RCLike 𝕜] {n : ℕ}
 
-/-- The **unitary Iwasawa factor** of an invertible matrix `g`, the first factor of
-`TauCeti.iwasawaHomeomorph`, as an element of the unitary group (the orthogonal group when
-`𝕜 = ℝ`). Its columns are the Gram–Schmidt orthonormalisation of the columns of `g`. -/
+/-- The *unitary Iwasawa factor* of an invertible matrix {lean}`g`, the first factor of
+{name}`TauCeti.iwasawaHomeomorph`, as an element of the unitary group (the orthogonal group when
+$`\mathbb{k} = \mathbb{R}`). Its columns are the Gram–Schmidt orthonormalisation of the columns of
+{lean}`g`. -/
 def iwasawaUnitaryFactor (g : GL (Fin n) 𝕜) : unitaryGroup (Fin n) 𝕜 :=
   unitarySubgroupUnitsEquiv ((iwasawaHomeomorph 𝕜 n).symm g).1
 
@@ -445,15 +462,16 @@ theorem iwasawaUnitaryFactor_toUnits_mul (g : GL (Fin n) 𝕜) (A : unitaryGroup
   rw [coe_iwasawaUnitaryFactor, iwasawaHomeomorph_symm_mul_fst hA, Units.val_mul,
     Unitary.val_toUnits_apply, Submonoid.coe_mul, coe_iwasawaUnitaryFactor]
 
-/-- Removing a unitary matrix `U` from `g` on the left gives the matrix `star U * g`. -/
+/-- Removing a unitary matrix {lean}`U` from {lean}`g` on the left gives the matrix
+$`\operatorname{star}(U) \cdot g`. -/
 private theorem coe_inv_toUnits_mul (U : unitaryGroup (Fin n) 𝕜) (g : GL (Fin n) 𝕜) :
     (((Unitary.toUnits U)⁻¹ * g : GL (Fin n) 𝕜) : Matrix (Fin n) (Fin n) 𝕜) =
       star (U : Matrix (Fin n) (Fin n) 𝕜) * g := by
   rw [Units.val_mul, Unitary.val_inv_toUnits_apply, ← Unitary.star_eq_inv, Unitary.coe_star]
 
-/-- **Characterization of the unitary Iwasawa factor.** The unitary Iwasawa factor of `g` is the
-unitary matrix `U` for which the remainder `star U * g` is upper triangular with positive
-diagonal. -/
+/-- *Characterization of the unitary Iwasawa factor.* The unitary Iwasawa factor of {lean}`g` is the
+unitary matrix {lean}`U` for which the remainder $`\operatorname{star}(U) \cdot g` is upper
+triangular with positive diagonal. -/
 theorem iwasawaUnitaryFactor_eq_iff (g : GL (Fin n) 𝕜) (U : unitaryGroup (Fin n) 𝕜) :
     g.iwasawaUnitaryFactor = U ↔
       (star (U : Matrix (Fin n) (Fin n) 𝕜) * g).IsUpperTriangular ∧
@@ -463,7 +481,7 @@ theorem iwasawaUnitaryFactor_eq_iff (g : GL (Fin n) 𝕜) (U : unitaryGroup (Fin
   rw [← coe_inv_toUnits_mul, ← iwasawaHomeomorph_symm_unitary_eq_iff _ _ hU, ← Units.val_inj,
     Unitary.val_toUnits_apply, ← coe_iwasawaUnitaryFactor, Subtype.coe_inj]
 
-/-- The unitary Iwasawa factor of the identity matrix is `1`. -/
+/-- The unitary Iwasawa factor of the identity matrix is $`1`. -/
 @[simp]
 theorem iwasawaUnitaryFactor_one : iwasawaUnitaryFactor (1 : GL (Fin n) 𝕜) = 1 := by
   rw [iwasawaUnitaryFactor_eq_iff, OneMemClass.coe_one, star_one, Units.val_one, Matrix.one_mul]
@@ -475,19 +493,20 @@ theorem iwasawaUnitaryFactor_toUnits (A : unitaryGroup (Fin n) 𝕜) :
     iwasawaUnitaryFactor (Unitary.toUnits A) = A := by
   simpa using iwasawaUnitaryFactor_toUnits_mul 1 A
 
-/-- The remainder `star U * g` of `g` after its unitary Iwasawa factor `U` is upper triangular. -/
+/-- The remainder $`\operatorname{star}(U) \cdot g` of {lean}`g` after its unitary Iwasawa factor
+$`U` is upper triangular. -/
 theorem star_iwasawaUnitaryFactor_mul_isUpperTriangular (g : GL (Fin n) 𝕜) :
     (star (g.iwasawaUnitaryFactor : Matrix (Fin n) (Fin n) 𝕜) * g).IsUpperTriangular :=
   ((iwasawaUnitaryFactor_eq_iff g _).mp rfl).1
 
-/-- The remainder `star U * g` of `g` after its unitary Iwasawa factor `U` has positive
-diagonal. -/
+/-- The remainder $`\operatorname{star}(U) \cdot g` of {lean}`g` after its unitary Iwasawa factor
+$`U` has positive diagonal. -/
 theorem star_iwasawaUnitaryFactor_mul_diag_pos (g : GL (Fin n) 𝕜) (i : Fin n) :
     0 < (star (g.iwasawaUnitaryFactor : Matrix (Fin n) (Fin n) 𝕜) * g) i i :=
   ((iwasawaUnitaryFactor_eq_iff g _).mp rfl).2 i
 
-/-- Two invertible matrices `g` and `h` have the same unitary Iwasawa factor exactly when `h⁻¹ * g`
-is upper triangular with positive diagonal. -/
+/-- Two invertible matrices {lean}`g` and {lean}`h` have the same unitary Iwasawa factor exactly
+when $`h^{-1} \cdot g` is upper triangular with positive diagonal. -/
 theorem iwasawaUnitaryFactor_eq_iwasawaUnitaryFactor_iff (g h : GL (Fin n) 𝕜) :
     g.iwasawaUnitaryFactor = h.iwasawaUnitaryFactor ↔
       h⁻¹ * g ∈ posUpperTriangularGroup (Fin n) 𝕜 := by
@@ -504,9 +523,10 @@ theorem iwasawaUnitaryFactor_eq_iwasawaUnitaryFactor_iff (g h : GL (Fin n) 𝕜)
     ← (posUpperTriangularGroup (Fin n) 𝕜).mul_mem_cancel_left (inv_mem hb), ← mul_assoc,
     _root_.mul_inv_rev, inv_inv, mul_inv_cancel_right]
 
-/-- The first column of an invertible matrix `g` is the first column of its unitary Iwasawa factor
-`U`, scaled by the top-left entry of the upper triangular remainder `star U * g`, which is positive
-(`star_iwasawaUnitaryFactor_mul_diag_pos`). -/
+/-- The first column of an invertible matrix {lean}`g` is the first column of its unitary Iwasawa
+factor $`U`, scaled by the top-left entry of the upper triangular remainder
+$`\operatorname{star}(U) \cdot g`, which is positive
+({name}`star_iwasawaUnitaryFactor_mul_diag_pos`). -/
 theorem col_zero_eq_smul_col_zero_iwasawaUnitaryFactor {n : ℕ} (g : GL (Fin (n + 1)) 𝕜) :
     (g : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜).col 0 =
       (star (g.iwasawaUnitaryFactor : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜) * g) 0 0 •
@@ -528,10 +548,11 @@ theorem col_zero_eq_smul_col_zero_iwasawaUnitaryFactor {n : ℕ} (g : GL (Fin (n
   conv_lhs => rw [hg]
   rw [col_mul_eq_mulVec_col, hcol, mulVec_smul, mulVec_single_one]
 
-/-- If the first column `c` of `g` has Hermitian length one, `star c ⬝ᵥ c = 1`, it is also the
-first column of the unitary Iwasawa factor of `g`. In general the first column of `g` is a
-positive multiple of that column, the first vector of the Gram–Schmidt process
-(`col_zero_eq_smul_col_zero_iwasawaUnitaryFactor`, `star_iwasawaUnitaryFactor_mul_diag_pos`). -/
+/-- If the first column $`c` of {lean}`g` has Hermitian length one,
+$`\operatorname{star}(c) \cdot c = 1`, it is also the first column of the unitary Iwasawa factor of
+{lean}`g`. In general the first column of {lean}`g` is a positive multiple of that column, the first
+vector of the Gram–Schmidt process ({name}`col_zero_eq_smul_col_zero_iwasawaUnitaryFactor`,
+{name}`star_iwasawaUnitaryFactor_mul_diag_pos`). -/
 theorem col_zero_iwasawaUnitaryFactor {n : ℕ} (g : GL (Fin (n + 1)) 𝕜)
     (hg : star ((g : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜).col 0) ⬝ᵥ
       (g : Matrix (Fin (n + 1)) (Fin (n + 1)) 𝕜).col 0 = 1) :

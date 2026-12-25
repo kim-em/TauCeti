@@ -8,6 +8,8 @@ module
 public import Mathlib.Basic.Real.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 
+set_option doc.verso true
+
 /-!
 # Counting scalar translates of general linear group tuples
 
@@ -16,10 +18,13 @@ that tuple and one scalar per component. This bounds the number of translates wi
 requiring the scalar tuples to give distinct translates. With a bound on the scalar
 cardinality in each block, this also bounds the sum of weights over the translates.
 
-These estimates correspond to `New.Filling.card_inScalarCoset_le` and
-`New.Filling.sum_secondMoment_inScalarCoset_le` in
-`grh/src/New/Spanning/Unfolding/MomentBounds.lean` of
-[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision `72fead1`.
+These estimates correspond to the source's cardinality bound for matrices in a scalar coset and
+the source's second-moment bound for sums over a scalar coset in
+[grh/src/New/Spanning/Unfolding/MomentBounds.lean][MomentBounds] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1].
+
+[MomentBounds]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -28,8 +33,8 @@ open Matrix
 
 namespace TauCeti
 
-/-- If each element of `s` is a componentwise scalar translate of an element of `t`, the
-cardinality of `s` is bounded by the number of scalar tuples times `t.card`. -/
+/-- If each element of {lean}`s` is a componentwise scalar translate of an element of {lean}`t`, the
+cardinality of {lean}`s` is bounded by the number of scalar tuples times {lean}`t.card`. -/
 theorem card_le_prod_card_mul_card_of_forall_exists_scalar_smul
     {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
     {R : ι → Type*} [∀ i, Semiring (R i)] [∀ i, Fintype (R i)]
@@ -50,13 +55,14 @@ theorem card_le_prod_card_mul_card_of_forall_exists_scalar_smul
   rw [← Finset.card_map e]
   exact (Finset.card_le_card hs).trans (by simpa using Finset.card_image₂_le f Finset.univ t)
 
-/-- Suppose the scalar cardinalities in block `i` are at most `p i`. Then the sum of
-weights bounded pointwise by `C ≥ 0` on scalar translates of `t` is at most the product of
-the block bounds `p i ^ Fintype.card (W i)` times `t.card * C`.
+/-- Suppose the scalar cardinalities in block $`i` are at most $`p(i)`. Then the sum of
+weights bounded pointwise by $`C \ge 0` on scalar translates of {lean}`t` is at most the product of
+the block bounds $`p(i)^{\operatorname{card}(W(i))}` times {lean}`t.card * C`.
 
-For two level primes with `f` places each, taking `C = 2 * D` gives
-`2 * (p 0 * p 1)^f * (t.card * D)`. In the Bessel application, `t.card * D` is the identity
-second moment and `t` enumerates the reduced Bessel subgroup. -/
+For two level primes with $`f` places each, taking $`C = 2 \cdot D` gives
+$`2 \cdot (p(0) \cdot p(1))^f \cdot (\operatorname{card}(t) \cdot D)`. In the Bessel application,
+$`\operatorname{card}(t) \cdot D` is the identity second moment and {lean}`t` enumerates the reduced
+Bessel subgroup. -/
 theorem sum_le_of_forall_exists_scalar_smul {ι n : Type*} [Fintype ι] [Fintype n] [DecidableEq n]
     {W : ι → Type*} [∀ i, Fintype (W i)]
     {F : (Σ i, W i) → Type*} [∀ w, Semiring (F w)] [∀ w, Fintype (F w)]

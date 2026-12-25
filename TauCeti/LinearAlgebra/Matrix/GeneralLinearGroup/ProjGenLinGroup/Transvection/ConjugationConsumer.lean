@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Transvection.Conjugation
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Transvection.Basic
 
+set_option doc.verso true
+
 /-! # Two-coordinate projective transvection conjugation
 
 Weyl and permutation-swap conjugation transport lower two-coordinate projective transvections

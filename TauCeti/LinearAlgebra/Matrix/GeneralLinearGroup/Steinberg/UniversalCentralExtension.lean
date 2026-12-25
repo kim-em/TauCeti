@@ -8,64 +8,77 @@ module
 public import TauCeti.GroupTheory.GroupExtension.UniversalCentralExtension
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Centrality
 import TauCeti.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Steinberg group as the universal central extension of `E(R)`
+# The Steinberg group as the universal central extension of $`E(R)`
 
-For an associative unital ring `R`, the canonical homomorphism
-`TauCeti.SteinbergGroup.toStableGL : St(R) →* GL_∞(R)` has image the stable elementary subgroup
-`E_∞(R)`, and `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Centrality` proves that
-its kernel `ker (toStableGL R)` is central in `St(R)`. This file proves the **universal central
-extension** half of the Kervaire–Steinberg theorem:
+For an associative unital ring $`R`, the canonical homomorphism $`\operatorname{toStableGL}`, from
+$`\operatorname{St}(R)` to $`\operatorname{GL}_{\infty}(R)`, has image the stable elementary
+subgroup $`E_{\infty}(R)`, and
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Centrality` proves that its
+kernel $`\ker(\operatorname{toStableGL}(R))` is central in $`\operatorname{St}(R)`. This file proves
+the *universal central extension* half of the Kervaire–Steinberg theorem:
 
-Given an index type `ι` in which any four indices admit a fifth distinct index (in particular
-`|ι| ≥ 5` or `Infinite ι`), a homomorphism `φ : St_ι(R) →* G`, and a homomorphism `q : E →* G`
-(with `E` in an arbitrary universe) satisfying `φ.range ≤ q.range` and `q.ker ≤ Z(E)`,
-commutators `⁅u, v⁆` in `E` depend only on `q(u)` and `q(v)`. Defining
-`ψ(x_{ij}(a)) = ⁅u_{im}(a), u_{mj}(1)⁆` using a chosen auxiliary index `m` and lifts `u` in `E`,
-the Hall–Witt commutator-associativity lemma `TauCeti.commutatorElement_assoc_of_commute` shows
-independence of `m` and establishes all three Steinberg relations in `E`. Since `St_ι(R)` is
-perfect, the resulting lift `ψ : St_ι(R) →* E` satisfying `q ∘ ψ = φ` is unique. In particular,
-every central extension out of `St_ι(R)`—including `MonoidHom.id (St_ι(R))` and
-`SteinbergGroup.toElementarySubgroup R : St(R) →* E_∞(R)`—is a universal central extension.
+Given an index type $`\iota` in which any four indices admit a fifth distinct index (in particular
+$`|\iota| \ge 5` or {forward_lean}`Infinite ι`), a homomorphism $`\varphi` from
+$`\operatorname{St}_{\iota}(R)` to $`G`, and a homomorphism $`q` from $`E` to $`G` (with $`E` in an
+arbitrary universe) satisfying $`\operatorname{range}(\varphi) \le \operatorname{range}(q)` and
+$`\ker(q) \le Z(E)`, commutators $`[u, v]` in $`E` depend only on $`q(u)` and $`q(v)`. Defining
+$`\psi(x_{ij}(a)) = [u_{im}(a), u_{mj}(1)]` using a chosen auxiliary index $`m` and lifts $`u` in
+$`E`, the Hall–Witt commutator-associativity lemma
+{name}`TauCeti.commutatorElement_assoc_of_commute` shows independence of $`m` and establishes all
+three Steinberg relations in $`E`. Since $`\operatorname{St}_{\iota}(R)` is perfect, the resulting
+lift $`\psi` from $`\operatorname{St}_{\iota}(R)` to $`E` satisfying $`q \circ \psi = \varphi` is
+unique. In particular, every central extension out of $`\operatorname{St}_{\iota}(R)`—including the
+identity homomorphism of $`\operatorname{St}_{\iota}(R)` and
+{name (full := TauCeti.SteinbergGroup.toElementarySubgroup)}`SteinbergGroup.toElementarySubgroup` of
+$`R`, from $`\operatorname{St}(R)` to $`E_{\infty}(R)`—is a universal central extension.
 
 ## Main definitions
 
-* `TauCeti.IndexedSteinbergGroup.liftCentralExtension`: the canonical lift `St_ι(R) →* E` of
-  `φ : St_ι(R) →* G` along any homomorphism `q : E →* G` with `φ.range ≤ q.range` and central
-  kernel, whenever any four indices in `ι` admit a fifth distinct index.
+* {forward}`TauCeti.IndexedSteinbergGroup.liftCentralExtension`: the canonical lift from
+  $`\operatorname{St}_{\iota}(R)` to $`E` of $`\varphi` from $`\operatorname{St}_{\iota}(R)` to $`G`
+  along any homomorphism $`q` from $`E` to $`G` with
+  $`\operatorname{range}(\varphi) \le \operatorname{range}(q)` and central kernel, whenever any four
+  indices in $`\iota` admit a fifth distinct index.
 
 ## Main results
 
-* `TauCeti.SteinbergGroup.isCentralExtension_toElementarySubgroup`: `toElementarySubgroup R` is a
-  central extension.
-* `TauCeti.IndexedSteinbergGroup.existsUnique_comp_eq_of_ker_le_center`,
-  `TauCeti.IndexedSteinbergGroup.existsUnique_comp_eq_of_five_le_card`,
-  `TauCeti.IndexedSteinbergGroup.existsUnique_comp_eq_of_infinite`: existence and uniqueness of
-  lifts from `St_ι(R)` into central extensions.
-* `TauCeti.IndexedSteinbergGroup.isUniversalCentralExtension_of_isCentralExtension`,
-  `TauCeti.IndexedSteinbergGroup.isUniversalCentralExtension_id_of_five_le_card`,
-  `TauCeti.IndexedSteinbergGroup.isUniversalCentralExtension_id_of_infinite`: `St_ι(R)` is
-  centrally closed when `|ι| ≥ 5` or `Infinite ι`.
-* `TauCeti.SteinbergGroup.existsUnique_comp_eq_toStableGL`: existence and uniqueness of lifts from
-  `St(R)` along any `q : E →* GL_∞(R)` with `E_∞(R) ≤ q.range` and central kernel.
-* `TauCeti.SteinbergGroup.existsUnique_toStableGL_comp_eq`: every homomorphism
-  `GL_∞(A) →* GL_∞(B)` lifts uniquely to `St(A) →* St(B)`.
-* `TauCeti.SteinbergGroup.isUniversalCentralExtension_toElementarySubgroup`:
-  `toElementarySubgroup R` satisfies `MonoidHom.IsUniversalCentralExtension`.
-* `TauCeti.steinberg_universalCentralExtension`: the packaged Kervaire–Steinberg universal central
-  extension theorem over `GL_∞(R)`.
+* {forward}`TauCeti.SteinbergGroup.isCentralExtension_toElementarySubgroup`:
+  $`\operatorname{toElementarySubgroup}(R)` is a central extension.
+* {forward}`TauCeti.IndexedSteinbergGroup.existsUnique_comp_eq_of_ker_le_center`,
+  {forward}`TauCeti.IndexedSteinbergGroup.existsUnique_comp_eq_of_five_le_card`,
+  {forward}`TauCeti.IndexedSteinbergGroup.existsUnique_comp_eq_of_infinite`: existence and
+  uniqueness of lifts from $`\operatorname{St}_{\iota}(R)` into central extensions.
+* {forward}`TauCeti.IndexedSteinbergGroup.isUniversalCentralExtension_of_isCentralExtension`,
+  {forward}`TauCeti.IndexedSteinbergGroup.isUniversalCentralExtension_id_of_five_le_card`,
+  {forward}`TauCeti.IndexedSteinbergGroup.isUniversalCentralExtension_id_of_infinite`:
+  $`\operatorname{St}_{\iota}(R)` is centrally closed when $`|\iota| \ge 5` or
+  {forward_lean}`Infinite ι`.
+* {forward}`TauCeti.SteinbergGroup.existsUnique_comp_eq_toStableGL`: existence and uniqueness of
+  lifts from $`\operatorname{St}(R)` along any $`q` from $`E` to $`\operatorname{GL}_{\infty}(R)`
+  with $`E_{\infty}(R) \le \operatorname{range}(q)` and central kernel.
+* {forward}`TauCeti.SteinbergGroup.existsUnique_toStableGL_comp_eq`: every homomorphism from
+  $`\operatorname{GL}_{\infty}(A)` to $`\operatorname{GL}_{\infty}(B)` lifts uniquely to
+  a homomorphism from $`\operatorname{St}(A)` to $`\operatorname{St}(B)`.
+* {forward}`TauCeti.SteinbergGroup.isUniversalCentralExtension_toElementarySubgroup`:
+  $`\operatorname{toElementarySubgroup}(R)` satisfies {name}`MonoidHom.IsUniversalCentralExtension`.
+* {forward}`TauCeti.steinberg_universalCentralExtension`: the packaged Kervaire–Steinberg universal
+  central extension theorem over $`\operatorname{GL}_{\infty}(R)`.
 
 ## References
 
-* R. Steinberg, *Générateurs, relations et revêtements de groupes algébriques*, in *Colloq.
+* R. Steinberg, _Générateurs, relations et revêtements de groupes algébriques_, in *Colloq.
   Théorie des Groupes Algébriques (Bruxelles, 1962)*, Librairie Universitaire, Louvain;
   Gauthier-Villars, Paris (1962), 113–127.
-* M. Kervaire, *Multiplicateurs de Schur et K-théorie*, in *Essays on Topology and Related
+* M. Kervaire, _Multiplicateurs de Schur et K-théorie_, in *Essays on Topology and Related
   Topics* (Mémoires dédiés à Georges de Rham), Springer (1970), 212–225.
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §5,
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §5,
   Theorems 5.1 and 5.10.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, §5, Theorem 5.2.1, Lemma 5.3.3, and Theorem 5.5.
 -/
 
@@ -110,7 +123,8 @@ private theorem forall_exists_ne_four_of_infinite [Infinite ι] :
   obtain ⟨m, hm⟩ := Infinite.exists_notMem_finset ({a, b, c, d} : Finset ι)
   exact ⟨m, by simpa [not_or] using hm⟩
 
-/-- Chosen lift in `E` of `φ (x hij a)` along `q : E →* G` when `φ.range ≤ q.range`. -/
+/-- Chosen lift in {lean}`E` of {lean}`φ (x hij a)` along {lean}`q : E →* G` when
+{lean}`φ.range ≤ q.range`. -/
 private def chooseLift {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
     (hq_range : φ.range ≤ q.range) {i j : ι} (hij : i ≠ j) (a : R) : E :=
   (hq_range ⟨x hij a, rfl⟩).choose
@@ -120,7 +134,8 @@ private theorem apply_chooseLift {φ : IndexedSteinbergGroup ι R →* G} {q : E
     q (chooseLift hq_range hij a) = φ (x hij a) :=
   (hq_range ⟨x hij a, rfl⟩).choose_spec
 
-/-- Any two elements of `E` lifting images of non-chaining Steinberg generators commute in `E`. -/
+/-- Any two elements of {lean}`E` lifting images of non-chaining Steinberg generators commute in
+{lean}`E`. -/
 private theorem commute_of_apply_eq
     (hι : ∀ a b c d : ι, ∃ m : ι, m ≠ a ∧ m ≠ b ∧ m ≠ c ∧ m ≠ d)
     {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
@@ -143,7 +158,7 @@ private theorem commute_of_apply_eq
       hcomm_uv.commutator_eq)
 
 /-- Four-index associativity of commutators of lifted Steinberg generators: for pairwise distinct
-indices `i, m₁, m₂, j`, `⁅u, ⁅v, w⁆⁆ = ⁅⁅u, v⁆, w⁆`. -/
+indices $`i, m_1, m_2, j`, {lean}`⁅u, ⁅v, w⁆⁆ = ⁅⁅u, v⁆, w⁆`. -/
 private theorem commutatorElement_assoc_of_apply_eq
     (hι : ∀ a b c d : ι, ∃ m : ι, m ≠ a ∧ m ≠ b ∧ m ≠ c ∧ m ≠ d)
     {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
@@ -167,9 +182,9 @@ private theorem commutatorElement_assoc_of_apply_eq
     (commute_of_apply_eq hι hq_range hq_ker hi_m2 hm1_j hm1_m2.symm hij.symm hq_uv hq_vw)
     (commute_of_apply_eq hι hq_range hq_ker hm1_j hij hij.symm hm1_j.symm hq_vw hq_uvw)
 
-/-- Canonical lift in `E` of the Steinberg generator `x_{ij}(a)`, defined as
-`⁅chooseLift (i, m) a, chooseLift (m, j) 1⁆` at a chosen auxiliary index `m` distinct from `i` and
-`j`. -/
+/-- Canonical lift in {lean}`E` of the Steinberg generator $`x_{ij}(a)`, defined as
+$`[\operatorname{chooseLift}((i, m), a), \operatorname{chooseLift}((m, j), 1)]` at a chosen
+auxiliary index $`m` distinct from {lean}`i` and {lean}`j`. -/
 private def liftGen
     (hι : ∀ a b c d : ι, ∃ m : ι, m ≠ a ∧ m ≠ b ∧ m ≠ c ∧ m ≠ d)
     {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
@@ -210,8 +225,9 @@ private theorem commutatorElement_eq_chooseLift_of_ne
         (by rw [map_commutatorElement, hu, apply_chooseLift, apply_chooseLift,
           ← map_commutatorElement, commutatorElement_x hik hkM hiM]) rfl
 
-/-- For **any** intermediate index `k` (`i ≠ k`, `k ≠ j`) and any lifts `u, v ∈ E` of
-`φ (x_{ik}(a))` and `φ (x_{kj}(b))`, their commutator in `E` equals `liftGen hij (a * b)`. -/
+/-- For *any* intermediate index {lean}`k` ($`i \ne k`, $`k \ne j`) and any lifts $`u, v \in E` of
+$`\varphi (x_{ik}(a))` and $`\varphi (x_{kj}(b))`, their commutator in {lean}`E` equals
+{lean}`liftGen hι hq_range hij (a * b)`. -/
 private theorem commutatorElement_eq_liftGen
     (hι : ∀ a b c d : ι, ∃ m : ι, m ≠ a ∧ m ≠ b ∧ m ≠ c ∧ m ≠ d)
     {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
@@ -259,9 +275,10 @@ private theorem liftGen_add
       (apply_liftGen hι hq_range hij b) (apply_liftGen hι hq_range hij a)
   rw [← h1, hcomm_im.eq, mul_inv_cancel_right, hcomm_ij.eq]
 
-/-- **Steinberg lift into a central extension.** Given an index type `ι` in which any four indices
-admit a fifth distinct index, a homomorphism `φ : St_ι(R) →* G`, and a homomorphism `q : E →* G`
-with `φ.range ≤ q.range` and central kernel, there is a canonical lift `St_ι(R) →* E` over `G`. -/
+/-- *Steinberg lift into a central extension.* Given an index type {lean}`ι` in which any four
+indices admit a fifth distinct index, a homomorphism $`\varphi` from $`\operatorname{St}_{\iota}(R)`
+to $`G`, and a homomorphism {lean}`q : E →* G` with {lean}`φ.range ≤ q.range` and central kernel,
+there is a canonical lift from $`\operatorname{St}_{\iota}(R)` to $`E` over {lean}`G`. -/
 def liftCentralExtension
     (hι : ∀ a b c d : ι, ∃ m : ι, m ≠ a ∧ m ≠ b ∧ m ≠ c ∧ m ≠ d)
     {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
@@ -294,9 +311,10 @@ theorem apply_liftCentralExtension
     q (liftCentralExtension hι hq_range hq_ker z) = φ z :=
   DFunLike.congr_fun (comp_liftCentralExtension hι hq_range hq_ker) z
 
-/-- **Universal central-extension lifting property of `St_ι(R)`.** When any four indices in `ι`
-admit a fifth distinct index, every homomorphism `φ : St_ι(R) →* G` lifts uniquely along any
-homomorphism `q : E →* G` with `φ.range ≤ q.range` and central kernel. -/
+/-- *Universal central-extension lifting property of $`\operatorname{St}_{\iota}(R)`.* When any four
+indices in {lean}`ι` admit a fifth distinct index, every homomorphism $`\varphi` from
+$`\operatorname{St}_{\iota}(R)` to $`G` lifts uniquely along any homomorphism {lean}`q : E →* G`
+with {lean}`φ.range ≤ q.range` and central kernel. -/
 theorem existsUnique_comp_eq_of_ker_le_center
     (hι : ∀ a b c d : ι, ∃ m : ι, m ≠ a ∧ m ≠ b ∧ m ≠ c ∧ m ≠ d)
     {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
@@ -310,24 +328,27 @@ theorem existsUnique_comp_eq_of_ker_le_center
     fun ψ hψ ↦ MonoidHom.eq_of_comp_eq_of_ker_le_center hq_ker
       (hψ.trans (comp_liftCentralExtension hι hq_range hq_ker).symm)⟩
 
-/-- For a finite index type of cardinality at least five, every homomorphism `φ : St_ι(R) →* G`
-lifts uniquely along any homomorphism `q : E →* G` with `φ.range ≤ q.range` and central kernel. -/
+/-- For a finite index type of cardinality at least five, every homomorphism $`\varphi` from
+$`\operatorname{St}_{\iota}(R)` to $`G` lifts uniquely along any homomorphism {lean}`q : E →* G`
+with {lean}`φ.range ≤ q.range` and central kernel. -/
 theorem existsUnique_comp_eq_of_five_le_card [Fintype ι] (h : 5 ≤ Fintype.card ι)
     {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
     (hq_range : φ.range ≤ q.range) (hq_ker : q.ker ≤ Subgroup.center E) :
     ∃! ψ : IndexedSteinbergGroup ι R →* E, q.comp ψ = φ :=
   existsUnique_comp_eq_of_ker_le_center (forall_exists_ne_four_of_five_le_card h) hq_range hq_ker
 
-/-- For an infinite index type `ι`, every homomorphism `φ : St_ι(R) →* G` lifts uniquely along
-any homomorphism `q : E →* G` with `φ.range ≤ q.range` and central kernel. -/
+/-- For an infinite index type {lean}`ι`, every homomorphism $`\varphi` from
+$`\operatorname{St}_{\iota}(R)` to $`G` lifts uniquely along any homomorphism {lean}`q : E →* G`
+with {lean}`φ.range ≤ q.range` and central kernel. -/
 theorem existsUnique_comp_eq_of_infinite [Infinite ι]
     {φ : IndexedSteinbergGroup ι R →* G} {q : E →* G}
     (hq_range : φ.range ≤ q.range) (hq_ker : q.ker ≤ Subgroup.center E) :
     ∃! ψ : IndexedSteinbergGroup ι R →* E, q.comp ψ = φ :=
   existsUnique_comp_eq_of_ker_le_center forall_exists_ne_four_of_infinite hq_range hq_ker
 
-/-- If any four indices in `ι` admit a fifth distinct index, every central extension
-`φ : St_ι(R) →* G` is automatically a universal central extension (in any universe `v`). -/
+/-- If any four indices in {lean}`ι` admit a fifth distinct index, every central extension
+$`\varphi` from $`\operatorname{St}_{\iota}(R)` to $`G` is automatically a universal central
+extension (in any universe $`v`). -/
 theorem isUniversalCentralExtension_of_isCentralExtension
     (hι : ∀ a b c d : ι, ∃ m : ι, m ≠ a ∧ m ≠ b ∧ m ≠ c ∧ m ≠ d)
     {φ : IndexedSteinbergGroup ι R →* G} (hφ : φ.IsCentralExtension) :
@@ -338,16 +359,18 @@ theorem isUniversalCentralExtension_of_isCentralExtension
       (MonoidHom.range_eq_top.mpr hq.surjective ▸ le_top) hq.ker_le_center
 
 variable (R) in
-/-- For a finite index type of cardinality at least five, `St_ι(R)` is centrally closed: the
-identity homomorphism on `St_ι(R)` is a universal central extension (in any universe `v`). -/
+/-- For a finite index type of cardinality at least five, $`\operatorname{St}_{\iota}(R)` is
+centrally closed: the identity homomorphism on $`\operatorname{St}_{\iota}(R)` is a universal
+central extension (in any universe $`v`). -/
 theorem isUniversalCentralExtension_id_of_five_le_card [Fintype ι] (h : 5 ≤ Fintype.card ι) :
     (MonoidHom.id (IndexedSteinbergGroup ι R)).IsUniversalCentralExtension.{v} :=
   isUniversalCentralExtension_of_isCentralExtension (forall_exists_ne_four_of_five_le_card h)
     ⟨Function.surjective_id, by simp⟩
 
 variable (ι R) in
-/-- For an infinite index type `ι`, `St_ι(R)` is centrally closed: the identity homomorphism on
-`St_ι(R)` is a universal central extension (in any universe `v`). -/
+/-- For an infinite index type {lean}`ι`, $`\operatorname{St}_{\iota}(R)` is centrally closed: the
+identity homomorphism on $`\operatorname{St}_{\iota}(R)` is a universal central extension (in any
+universe $`v`). -/
 theorem isUniversalCentralExtension_id_of_infinite [Infinite ι] :
     (MonoidHom.id (IndexedSteinbergGroup ι R)).IsUniversalCentralExtension.{v} :=
   isUniversalCentralExtension_of_isCentralExtension forall_exists_ne_four_of_infinite
@@ -363,15 +386,18 @@ section Universal
 
 variable {R : Type u} [Ring R] {E : Type v} [Group E]
 
-/-- The canonical projection `St(R) →* E_∞(R)` is a central extension. -/
+/-- The canonical projection from $`\operatorname{St}(R)` to $`E_{\infty}(R)` is a central
+extension. -/
 theorem isCentralExtension_toElementarySubgroup :
     (toElementarySubgroup R).IsCentralExtension where
   surjective := toElementarySubgroup_surjective
   ker_le_center := ker_toElementarySubgroup (R := R) ▸ ker_toStableGL_le_center
 
-/-- **Universal property of `St(R)` over `GL_∞(R)`**: for every group `E` (in any universe) and
-homomorphism `q : E →* GL_∞(R)` whose image contains `E_∞(R)` and whose kernel is central, there is
-a unique homomorphism `ψ : St(R) →* E` satisfying `q ∘ ψ = toStableGL R`. -/
+/-- *Universal property of $`\operatorname{St}(R)` over $`\operatorname{GL}_{\infty}(R)`*: for every
+group {lean}`E` (in any universe) and homomorphism $`q` from $`E` to
+$`\operatorname{GL}_{\infty}(R)` whose image contains $`E_{\infty}(R)` and whose kernel is central,
+there is a unique homomorphism $`\psi` from $`\operatorname{St}(R)` to $`E` satisfying
+$`q \circ \psi = \operatorname{toStableGL}(R)`. -/
 theorem existsUnique_comp_eq_toStableGL (q : E →* StableGeneralLinearGroup R)
     (hq_range : StableGeneralLinearGroup.elementarySubgroup R ≤ q.range)
     (hq_ker : q.ker ≤ Subgroup.center E) :
@@ -379,11 +405,13 @@ theorem existsUnique_comp_eq_toStableGL (q : E →* StableGeneralLinearGroup R)
   IndexedSteinbergGroup.existsUnique_comp_eq_of_infinite
     (range_toStableGL (R := R) ▸ hq_range) hq_ker
 
-/-- **Homomorphisms of `GL_∞` lift to Steinberg groups.** Every homomorphism
-`Ψ : GL_∞(A) →* GL_∞(B)` lifts uniquely to a homomorphism `ψ : St(A) →* St(B)` over it:
-`St(B) →* GL_∞(B)` after `ψ` is `Ψ` after `St(A) →* GL_∞(A)`. No compatibility with elementary
-matrices is assumed: `Ψ` carries the commutator subgroup `E_∞(A)` into the commutator subgroup
-`E_∞(B)`. -/
+/-- *Homomorphisms of $`\operatorname{GL}_{\infty}` lift to Steinberg groups.* Every homomorphism
+$`\Psi` from $`\operatorname{GL}_{\infty}(A)` to $`\operatorname{GL}_{\infty}(B)` lifts uniquely to
+a homomorphism $`\psi` from $`\operatorname{St}(A)` to $`\operatorname{St}(B)` over it: the
+projection from $`\operatorname{St}(B)` to $`\operatorname{GL}_{\infty}(B)` after $`\psi` is
+{lean}`Ψ` after the projection from $`\operatorname{St}(A)` to $`\operatorname{GL}_{\infty}(A)`. No
+compatibility with elementary matrices is assumed: {lean}`Ψ` carries the commutator subgroup
+$`E_{\infty}(A)` into the commutator subgroup $`E_{\infty}(B)`. -/
 theorem existsUnique_toStableGL_comp_eq {A B : Type*} [Ring A] [Ring B]
     (Ψ : StableGeneralLinearGroup A →* StableGeneralLinearGroup B) :
     ∃! ψ : SteinbergGroup A →* SteinbergGroup B, (toStableGL B).comp ψ = Ψ.comp (toStableGL A) := by
@@ -394,8 +422,9 @@ theorem existsUnique_toStableGL_comp_eq {A B : Type*} [Ring A] [Ring B]
   exact Subgroup.commutator_mono le_top le_top
 
 variable (R) in
-/-- **The projection `St(R) →* E_∞(R)` is a universal central extension** in the sense of
-`MonoidHom.IsUniversalCentralExtension`, with respect to central extensions in any universe `v`. -/
+/-- *The projection from $`\operatorname{St}(R)` to $`E_{\infty}(R)` is a universal central
+extension* in the sense of {name}`MonoidHom.IsUniversalCentralExtension`, with respect to central
+extensions in any universe $`v`. -/
 theorem isUniversalCentralExtension_toElementarySubgroup :
     (toElementarySubgroup R).IsUniversalCentralExtension.{v} :=
   IndexedSteinbergGroup.isUniversalCentralExtension_of_isCentralExtension
@@ -406,11 +435,14 @@ end Universal
 
 end SteinbergGroup
 
-/-- **Kervaire–Steinberg universal central extension theorem.** For every associative unital ring
-`R`, the homomorphism `φ = SteinbergGroup.toStableGL R : St(R) →* GL_∞(R)` sending each generator
-`x_{ij}(a)` to `stableTransvection ⟨(i, j), hij⟩ a` has image `E_∞(R)` and central kernel, and for
-every group `E` (in any universe) and homomorphism `q : E →* GL_∞(R)` with image `E_∞(R)` and
-central kernel there is a unique homomorphism `ψ : St(R) →* E` with `q ∘ ψ = φ`. -/
+/-- *Kervaire–Steinberg universal central extension theorem.* For every associative unital ring
+{lean}`R`, the homomorphism $`\varphi`, namely
+{name (full := TauCeti.SteinbergGroup.toStableGL)}`SteinbergGroup.toStableGL` of $`R` from
+$`\operatorname{St}(R)` to $`\operatorname{GL}_{\infty}(R)`, sending each generator $`x_{ij}(a)` to
+$`\operatorname{stableTransvection}((i, j), a)` has image $`E_{\infty}(R)` and central kernel, and
+for every group $`E` (in any universe) and homomorphism $`q` from $`E` to
+$`\operatorname{GL}_{\infty}(R)` with image $`E_{\infty}(R)` and central kernel there is a unique
+homomorphism $`\psi` from $`\operatorname{St}(R)` to $`E` with $`q \circ \psi = \varphi`. -/
 theorem steinberg_universalCentralExtension (R : Type u) [Ring R] :
     ∃ φ : SteinbergGroup R →* StableGeneralLinearGroup R,
       (∀ p a, φ (PresentedGroup.of (p, a)) = stableTransvection p a) ∧

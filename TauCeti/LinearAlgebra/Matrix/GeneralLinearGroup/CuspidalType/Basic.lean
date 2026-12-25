@@ -9,42 +9,48 @@ public import Mathlib.Algebra.Group.Idempotent
 public import Mathlib.Algebra.Group.Subgroup.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.RingTheory.Idempotents.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cuspidal types
 
-Let `R` be a commutative semiring, `K` an `R`-algebra, `J` a subgroup of `GL n R` and `χ` a
-character of `J`. For an idempotent `ε` of `M_n(K)`, the matrices `1 + ε * Y * (1 - ε)` form the
-unipotent radical of the parabolic subgroup of `GL n K` stabilising the column space `W` of `ε`:
-they are the invertible matrices acting trivially on `W` and on `Kⁿ / W`. The pair `(J, χ)` is a
-*cuspidal type* relative to `K` if `χ` is nontrivial on the part of each of these unipotent
-radicals that lies in `J`, for every idempotent `ε ≠ 0, 1`.
+Let $`R` be a commutative semiring, $`K` an $`R`-algebra, $`J` a subgroup of
+$`\operatorname{GL}(n, R)` and $`\chi` a character of $`J`. For an idempotent $`\varepsilon` of
+$`M_n(K)`, the matrices $`1 + \varepsilon \cdot Y \cdot (1 - \varepsilon)` form the unipotent
+radical of the parabolic subgroup of $`\operatorname{GL}(n, K)` stabilising the column space $`W` of
+$`\varepsilon`: they are the invertible matrices acting trivially on $`W` and on $`K^n / W`. The
+pair $`(J, \chi)` is a _cuspidal type_ relative to $`K` if $`\chi` is nontrivial on the part of each
+of these unipotent radicals that lies in $`J`, for every idempotent $`\varepsilon \ne 0, 1`.
 
-In the typical case `R` is the ring of integers of a nonarchimedean local field `K` and `J` is a
+In the typical case $`R` is the ring of integers of a nonarchimedean local field $`K` and $`J` is a
 compact open subgroup; cuspidal types are used there to make the contributions of proper
 parabolic subgroups to a trace formula vanish.
 
 ## Main definitions
 
-* `TauCeti.IsCuspidalType K χ`: the character `χ` of a subgroup `J ≤ GL n R` is a cuspidal type
-  relative to the `R`-algebra `K`.
+* {forward}`TauCeti.IsCuspidalType` $`K` $`\chi`: the character $`\chi` of a subgroup
+  $`J \le \operatorname{GL} n R` is a cuspidal type relative to the $`R`-algebra $`K`.
 
 ## Main results
 
-* `TauCeti.isCuspidalType_iff_mul_eq`: the unipotent radical of `ε` described by the equations
-  `ε * X = X` and `X * ε = 0` on `X = j - 1`.
-* `TauCeti.IsCuspidalType.of_comp`, `TauCeti.isCuspidalType_comp_iff`: composing `χ` with a
-  homomorphism, injective for the converse.
-* `TauCeti.IsCuspidalType.of_comp_inclusion`: a cuspidal type on a subgroup gives one on every
-  larger subgroup to which the character extends.
+* {forward}`TauCeti.isCuspidalType_iff_mul_eq`: the unipotent radical of $`\varepsilon` described by
+  the equations $`\varepsilon \cdot X = X` and $`X \cdot \varepsilon = 0` on $`X = j - 1`.
+* {forward}`TauCeti.IsCuspidalType.of_comp`, {forward}`TauCeti.isCuspidalType_comp_iff`: composing
+  $`\chi` with a homomorphism, injective for the converse.
+* {forward}`TauCeti.IsCuspidalType.of_comp_inclusion`: a cuspidal type on a subgroup gives one on
+  every larger subgroup to which the character extends.
 
 ## References
 
-* C. J. Bushnell and P. C. Kutzko, *The admissible dual of `GL(N)` via compact open subgroups*,
-  Annals of Mathematics Studies 129 (1993), for types of `GL(N)` over a local field.
+* C. J. Bushnell and P. C. Kutzko, _The admissible dual of $`\operatorname{GL}(N)` via compact open
+  subgroups_, Annals of Mathematics Studies 129 (1993), for types of $`\operatorname{GL}(N)` over a
+  local field.
 * L. Alpöge and L. Sernau, Lean formalization of the generalized Riemann hypothesis for Dirichlet
-  `L`-functions (`Lib/Shimura/HeckeTower/HeckeData.lean`, `New.Variety.IsCuspidalType`),
-  <https://github.com/lsernau/grh-lean> (Apache 2.0), for the notion of cuspidal type used here.
+  $`L`-functions (the file Lib/Shimura/HeckeTower/HeckeData.lean of that project, the source's
+  definition New.Variety.IsCuspidalType), {url}`https://github.com/lsernau/grh-lean` (Apache 2.0),
+  for the notion of cuspidal type used here.
 -/
 
 public section
@@ -56,10 +62,12 @@ namespace TauCeti
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommSemiring R] (K : Type*) [Ring K]
   [Algebra R K] {M N : Type*} [MulOneClass M] [MulOneClass N] {J : Subgroup (GL n R)}
 
-/-- A character `χ` of a subgroup `J ≤ GL n R` is a **cuspidal type** relative to an `R`-algebra
-`K` if for every idempotent `ε ≠ 0, 1` of `M_n(K)` some `j ∈ J` of the form `1 + ε * Y * (1 - ε)`,
-read over `K`, has `χ j ≠ 1`. That is, `χ` is nontrivial on the intersection of `J` with the
-unipotent radical of the parabolic subgroup of `GL n K` stabilising the column space of `ε`. -/
+/-- A character {lean}`χ` of a subgroup $`J \le \operatorname{GL} n R` is a *cuspidal type* relative
+to an {lean}`R`-algebra {lean}`K` if for every idempotent $`\varepsilon \ne 0, 1` of $`M_n(K)` some
+$`j \in J` of the form $`1 + \varepsilon \cdot Y \cdot (1 - \varepsilon)`, read over {lean}`K`, has
+$`\chi j \ne 1`. That is, {lean}`χ` is nontrivial on the intersection of {lean}`J` with the
+unipotent radical of the parabolic subgroup of {lean}`GL n K` stabilising the column space of
+$`\varepsilon`. -/
 def IsCuspidalType (χ : J →* M) : Prop :=
   ∀ ε : Matrix n n K, IsIdempotentElem ε → ε ≠ 0 → ε ≠ 1 →
     ∃ j : J, (∃ Y : Matrix n n K,
@@ -74,9 +82,10 @@ theorem isCuspidalType_iff {χ : J →* M} :
         ((j : GL n R) : Matrix n n R).map (algebraMap R K) = 1 + ε * Y * (1 - ε)) ∧ χ j ≠ 1 :=
   Iff.rfl
 
-/-- A cuspidal type in terms of `X = j - 1`: for an idempotent `ε`, the matrices
-`ε * Y * (1 - ε)` are those `X` with `ε * X = X` and `X * ε = 0` (`TauCeti.upperBlocks`), the
-endomorphisms with values in the column space of `ε` that vanish on it. -/
+/-- A cuspidal type in terms of $`X = j - 1`: for an idempotent $`\varepsilon`, the matrices
+$`\varepsilon \cdot Y \cdot (1 - \varepsilon)` are those $`X` with $`\varepsilon \cdot X = X` and
+$`X \cdot \varepsilon = 0` ({name}`TauCeti.upperBlocks`), the endomorphisms with values in the
+column space of $`\varepsilon` that vanish on it. -/
 theorem isCuspidalType_iff_mul_eq {χ : J →* M} :
     IsCuspidalType K χ ↔ ∀ ε : Matrix n n K, IsIdempotentElem ε → ε ≠ 0 → ε ≠ 1 →
       ∃ j : J, ε * (((j : GL n R) : Matrix n n R).map (algebraMap R K) - 1) =
@@ -94,7 +103,8 @@ theorem isCuspidalType_iff_mul_eq {χ : J →* M} :
   · rw [hε.coe_radicalHom, toAdd_ofAdd, hY]
   · rw [← hy, hε.coe_radicalHom]
 
-/-- If the composite of `χ` with a homomorphism `f` is a cuspidal type, so is `χ`. -/
+/-- If the composite of {lean}`χ` with a homomorphism {lean}`f` is a cuspidal type, so is {lean}`χ`.
+-/
 theorem IsCuspidalType.of_comp {χ : J →* M} {f : M →* N} (h : IsCuspidalType K (f.comp χ)) :
     IsCuspidalType K χ := fun ε hε h₀ h₁ ↦
   let ⟨j, hj, hχ⟩ := h ε hε h₀ h₁
@@ -109,8 +119,8 @@ theorem isCuspidalType_comp_iff {χ : J →* M} {f : M →* N} (hf : Function.In
     let ⟨j, hj, hχ⟩ := h ε hε h₀ h₁
     ⟨j, hj, fun h' ↦ hχ (hf (by rw [← MonoidHom.comp_apply, h', map_one]))⟩⟩
 
-/-- **Cuspidal types extend to larger subgroups.** If `J ≤ J'` and the restriction to `J` of a
-character `χ` of `J'` is a cuspidal type, then so is `χ`. -/
+/-- *Cuspidal types extend to larger subgroups.* If $`J \le J'` and the restriction to {lean}`J` of
+a character {lean}`χ` of {lean}`J'` is a cuspidal type, then so is {lean}`χ`. -/
 theorem IsCuspidalType.of_comp_inclusion {J' : Subgroup (GL n R)} (hJ : J ≤ J') {χ : J' →* M}
     (h : IsCuspidalType K (χ.comp (Subgroup.inclusion hJ))) : IsCuspidalType K χ :=
   fun ε hε h₀ h₁ ↦

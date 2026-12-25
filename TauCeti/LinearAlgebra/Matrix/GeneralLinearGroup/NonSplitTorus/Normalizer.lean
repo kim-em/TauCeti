@@ -10,41 +10,47 @@ public import TauCeti.LinearAlgebra.GeneralLinearGroup.FieldExtension
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonSplitTorus.Basic
 import Mathlib.FieldTheory.Finite.GaloisField
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The normalizer of the non-split torus of `GL₂`
+# The normalizer of the non-split torus of $`\operatorname{GL}_2`
 
-Let `E/F` be a field extension of degree `2`. The normalizer of the non-split torus
-`TauCeti.GL2NonSplitTorus F E ≅ Eˣ` of `GL₂(F)` consists of the `F`-linear automorphisms of `E` of
-the form `v ↦ c τ(v)` with `c ∈ Eˣ` and `τ` an `F`-algebra automorphism of `E`, read in the basis
-`TauCeti.nonSplitTorusBasis`. The pair `(c, τ)` is unique, so the normalizer is in bijection with
-`Eˣ × Gal(E/F)` (`TauCeti.GL2NonSplitTorus.normalizerEquiv`). Over a finite field with `q`
-elements it therefore has `2(q² - 1)` elements, the torus has index `2` in it, and its index in
-`GL₂(F)` is `q(q - 1) / 2` (`TauCeti.GL2NonSplitTorus.natCard_normalizer`,
-`TauCeti.GL2NonSplitTorus.relIndex_normalizer`,
-`TauCeti.GL2NonSplitTorus.two_mul_index_normalizer`). This is the subgroup `C_ns⁺(ℓ)` of the
-standard levels of modular curves.
+Let $`E/F` be a field extension of degree $`2`. The normalizer of the non-split torus
+$`\operatorname{GL2NonSplitTorus}(F, E) \cong E^x` of $`\operatorname{GL}_2(F)` consists of the
+$`F`-linear automorphisms of $`E` of the form $`v \mapsto c \tau(v)` with $`c \in E^x` and $`\tau`
+an $`F`-algebra automorphism of $`E`, read in the basis {name}`TauCeti.nonSplitTorusBasis`. The pair
+$`(c, \tau)` is unique, so the normalizer is in bijection with $`E^x \times \operatorname{Gal}(E/F)`
+({forward}`TauCeti.GL2NonSplitTorus.normalizerEquiv`). Over a finite field with $`q` elements it
+therefore has $`2(q^2 - 1)` elements, the torus has index $`2` in it, and its index in
+$`\operatorname{GL}_2(F)` is $`q(q - 1) / 2`
+({forward}`TauCeti.GL2NonSplitTorus.natCard_normalizer`,
+{forward}`TauCeti.GL2NonSplitTorus.relIndex_normalizer`,
+{forward}`TauCeti.GL2NonSplitTorus.two_mul_index_normalizer`). This is the subgroup
+$`C_{ns}^+(\ell)` of the standard levels of modular curves.
 
-The computation is made for the general linear group of `E` as an `F`-vector space, in
-`TauCeti/LinearAlgebra/GeneralLinearGroup/FieldExtension.lean`: the basis isomorphism carries the
-torus to the image `TauCeti.lmulUnitsRange F E` of `Eˣ` under left multiplication
-(`TauCeti.GL2NonSplitTorus.map_toLin'`), whose normalizer is described there.
+The computation is made for the general linear group of $`E` as an $`F`-vector space, in
+{module}`TauCeti.LinearAlgebra.GeneralLinearGroup.FieldExtension`: the basis isomorphism carries the
+torus to the image $`\operatorname{lmulUnitsRange}(F, E)` of $`E^x` under left multiplication
+({forward}`TauCeti.GL2NonSplitTorus.map_toLin'`), whose normalizer is described there.
 
 ## Main declarations
 
-* `TauCeti.GL2NonSplitTorus.mem_normalizer_iff`: the normalizer consists of the matrices of the
-  maps `v ↦ c τ(v)`.
-* `TauCeti.GL2NonSplitTorus.normalizerEquiv`, `TauCeti.GL2NonSplitTorus.natCard_normalizer`,
-  `TauCeti.GL2NonSplitTorus.relIndex_normalizer`,
-  `TauCeti.GL2NonSplitTorus.two_mul_index_normalizer`,
-  `TauCeti.GL2NonSplitTorus.neg_one_mem_normalizer`.
-* `TauCeti.GL2NonSplitTorus.map_det_normalizer`: over a finite field the determinant maps the
-  normalizer onto `Fˣ`.
+* {forward}`TauCeti.GL2NonSplitTorus.mem_normalizer_iff`: the normalizer consists of the matrices of
+  the maps $`v \mapsto c \tau(v)`.
+* {forward}`TauCeti.GL2NonSplitTorus.normalizerEquiv`,
+  {forward}`TauCeti.GL2NonSplitTorus.natCard_normalizer`,
+  {forward}`TauCeti.GL2NonSplitTorus.relIndex_normalizer`,
+  {forward}`TauCeti.GL2NonSplitTorus.two_mul_index_normalizer`,
+  {forward}`TauCeti.GL2NonSplitTorus.neg_one_mem_normalizer`.
+* {forward}`TauCeti.GL2NonSplitTorus.map_det_normalizer`: over a finite field the determinant maps
+  the normalizer onto $`F^x`.
 
 ## References
 
-* D. Zywina, *On the possible images of the mod `ℓ` representations associated to elliptic curves
-  over `ℚ`*, arXiv:1508.07660, §1 (Notation).
+* D. Zywina, *On the possible images of the mod $`\mathcal{l}` representations associated to
+  elliptic curves over $`\mathbb{Q}`*, arXiv:1508.07660, §1 (Notation).
 -/
 
 public section
@@ -59,8 +65,8 @@ namespace GL2NonSplitTorus
 
 variable [Algebra.IsQuadraticExtension F E]
 
-/-- The basis isomorphism `GL₂(F) ≃* GL_F(E)` carries the non-split torus to the units of `E`
-acting by multiplication. -/
+/-- The basis isomorphism $`\operatorname{GL}_2(F) \simeq_{*} \operatorname{GL}_F(E)` carries the
+non-split torus to the units of {lean}`E` acting by multiplication. -/
 theorem map_toLin' :
     (GL2NonSplitTorus F E).map
         (Matrix.GeneralLinearGroup.toLin' (nonSplitTorusBasis F E)).toMonoidHom =
@@ -82,8 +88,9 @@ theorem map_toLin' :
   · rintro ⟨x, rfl⟩
     exact ⟨_, mem_iff.2 ⟨x, rfl⟩, h x⟩
 
-/-- **The normalizer of the non-split torus** consists of the matrices, in the basis
-`TauCeti.nonSplitTorusBasis`, of the maps `v ↦ c τ(v)` with `c ∈ Eˣ` and `τ ∈ Gal(E/F)`. -/
+/-- *The normalizer of the non-split torus* consists of the matrices, in the basis
+{name}`TauCeti.nonSplitTorusBasis`, of the maps $`v \mapsto c \tau(v)` with $`c \in E^x` and
+$`\tau \in \operatorname{Gal}(E/F)`. -/
 theorem mem_normalizer_iff {g : GL (Fin 2) F} :
     g ∈ Subgroup.normalizer (GL2NonSplitTorus F E : Set (GL (Fin 2) F)) ↔
       ∃ c : Eˣ, ∃ τ : E ≃ₐ[F] E,
@@ -91,8 +98,9 @@ theorem mem_normalizer_iff {g : GL (Fin 2) F} :
   rw [← mem_normalizer_lmulUnitsRange_iff, ← map_toLin', ← Subgroup.map_equiv_normalizer_eq,
     Subgroup.mem_map_equiv, MulEquiv.symm_apply_apply]
 
-/-- **The normalizer of the non-split torus is in bijection with `Eˣ × Gal(E/F)`**, by sending
-`(c, τ)` to the matrix of `v ↦ c τ(v)` in the basis `TauCeti.nonSplitTorusBasis`. -/
+/-- *The normalizer of the non-split torus is in bijection with
+$`E^x \times \operatorname{Gal}(E/F)`*, by sending $`(c, \tau)` to the matrix of
+$`v \mapsto c \tau(v)` in the basis {name}`TauCeti.nonSplitTorusBasis`. -/
 noncomputable def normalizerEquiv :
     Eˣ × (E ≃ₐ[F] E) ≃ Subgroup.normalizer (GL2NonSplitTorus F E : Set (GL (Fin 2) F)) :=
   normalizerLmulUnitsRangeEquiv.trans
@@ -100,24 +108,24 @@ noncomputable def normalizerEquiv :
       (MulEquiv.subgroupCongr (by
         rw [← MulEquiv.toMonoidHom_eq_coe, Subgroup.map_equiv_normalizer_eq, map_toLin']))).symm
 
-/-- `TauCeti.GL2NonSplitTorus.normalizerEquiv` sends `(c, τ)` to the matrix of `v ↦ c τ(v)` in the
-basis `TauCeti.nonSplitTorusBasis`. -/
+/-- {name}`TauCeti.GL2NonSplitTorus.normalizerEquiv` sends $`(c, \tau)` to the matrix of
+$`v \mapsto c \tau(v)` in the basis {name}`TauCeti.nonSplitTorusBasis`. -/
 @[simp]
 theorem toLin'_normalizerEquiv_apply (p : Eˣ × (E ≃ₐ[F] E)) :
     Matrix.GeneralLinearGroup.toLin' (nonSplitTorusBasis F E) (normalizerEquiv p) =
       mulGalois p.1 p.2 := by
   simp [normalizerEquiv]
 
-/-- `TauCeti.GL2NonSplitTorus.normalizerEquiv` sends `(c, τ)` into the non-split torus exactly when
-`τ` is the identity. -/
+/-- {name}`TauCeti.GL2NonSplitTorus.normalizerEquiv` sends $`(c, \tau)` into the non-split torus
+exactly when $`\tau` is the identity. -/
 @[simp]
 theorem normalizerEquiv_mem_iff (p : Eˣ × (E ≃ₐ[F] E)) :
     (normalizerEquiv p : GL (Fin 2) F) ∈ GL2NonSplitTorus F E ↔ p.2 = 1 := by
   rw [← mulGalois_mem_lmulUnitsRange_iff (c := p.1), ← toLin'_normalizerEquiv_apply, ← map_toLin',
     Subgroup.mem_map_equiv, MulEquiv.symm_apply_apply]
 
-/-- **The order of the normalizer of the non-split torus**: over a field with `q` elements it has
-`2(q² - 1)` elements. -/
+/-- *The order of the normalizer of the non-split torus*: over a field with $`q` elements it has
+$`2(q^2 - 1)` elements. -/
 theorem natCard_normalizer [Finite F] :
     Nat.card (Subgroup.normalizer (GL2NonSplitTorus F E : Set (GL (Fin 2) F))) =
       2 * (Nat.card F ^ 2 - 1) := by
@@ -126,8 +134,8 @@ theorem natCard_normalizer [Finite F] :
     ← Nat.card_congr (unitsEquiv (F := F) (E := E)).toEquiv, IsGalois.card_aut_eq_finrank,
     Algebra.IsQuadraticExtension.finrank_eq_two, mul_comm]
 
-/-- **The index of the normalizer of the non-split torus**: over a field with `q` elements it is
-`q(q - 1) / 2`. -/
+/-- *The index of the normalizer of the non-split torus*: over a field with $`q` elements it is
+$`q(q - 1) / 2`. -/
 theorem two_mul_index_normalizer [Finite F] :
     2 * (Subgroup.normalizer (GL2NonSplitTorus F E : Set (GL (Fin 2) F))).index =
       Nat.card F * (Nat.card F - 1) := by
@@ -141,7 +149,7 @@ theorem two_mul_index_normalizer [Finite F] :
   rw [← h]
   ring
 
-/-- The non-split torus has index `2` in its normalizer, over a finite field. -/
+/-- The non-split torus has index $`2` in its normalizer, over a finite field. -/
 theorem relIndex_normalizer [Finite F] :
     (GL2NonSplitTorus F E).relIndex
       (Subgroup.normalizer (GL2NonSplitTorus F E : Set (GL (Fin 2) F))) = 2 := by
@@ -151,13 +159,13 @@ theorem relIndex_normalizer [Finite F] :
   rw [index_eq, ← two_mul_index_normalizer (E := E)] at h
   exact Nat.eq_of_mul_eq_mul_right hpos h
 
-/-- `-1` lies in the normalizer of the non-split torus. -/
+/-- $`-1` lies in the normalizer of the non-split torus. -/
 theorem neg_one_mem_normalizer :
     (-1 : GL (Fin 2) F) ∈ Subgroup.normalizer (GL2NonSplitTorus F E : Set (GL (Fin 2) F)) :=
   Subgroup.le_normalizer neg_one_mem
 
-/-- **The determinant is surjective on the normalizer of the non-split torus** over a finite
-field, since it is already surjective on the torus (`TauCeti.GL2NonSplitTorus.map_det`). -/
+/-- *The determinant is surjective on the normalizer of the non-split torus* over a finite
+field, since it is already surjective on the torus ({name}`TauCeti.GL2NonSplitTorus.map_det`). -/
 theorem map_det_normalizer [Finite F] :
     (Subgroup.normalizer (GL2NonSplitTorus F E : Set (GL (Fin 2) F))).map
       Matrix.GeneralLinearGroup.det = ⊤ :=

@@ -8,6 +8,9 @@ module
 public import TauCeti.Analysis.RCLike.Units
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Positive
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive upper-triangular group
@@ -19,19 +22,21 @@ nonnegative real part give an equivalent characterization inside the general lin
 
 ## Main definitions and results
 
-* `TauCeti.posUpperTriangularGroup`: the positive real diagonal upper-triangular subgroup.
-* `TauCeti.PosUpperTriangularGroup.mem_iff`: membership by triangularity and positive diagonal.
-* `TauCeti.PosUpperTriangularGroup.mem_iff_nonneg`: membership with nonnegative real diagonal.
-* `TauCeti.posUpperTriangularGroup_le_upperTriangularGroup`: inclusion in the upper-triangular
-  group.
-* `TauCeti.upperUnitriangularGroup_le_posUpperTriangularGroup`: inclusion of the unipotent
+* {forward}`TauCeti.posUpperTriangularGroup`: the positive real diagonal upper-triangular subgroup.
+* {forward}`TauCeti.PosUpperTriangularGroup.mem_iff`: membership by triangularity and positive
+  diagonal.
+* {forward}`TauCeti.PosUpperTriangularGroup.mem_iff_nonneg`: membership with nonnegative real
+  diagonal.
+* {forward}`TauCeti.posUpperTriangularGroup_le_upperTriangularGroup`: inclusion in the
+  upper-triangular group.
+* {forward}`TauCeti.upperUnitriangularGroup_le_posUpperTriangularGroup`: inclusion of the unipotent
   subgroup.
-* `TauCeti.posDiagonalSubgroup_map_le_posUpperTriangularGroup`: inclusion of positive real
+* {forward}`TauCeti.posDiagonalSubgroup_map_le_posUpperTriangularGroup`: inclusion of positive real
   diagonal matrices after scalar extension.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996), §VI.4,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996), §VI.4,
   Example, pp.311–312, for the positive upper-triangular factor in matrix Iwasawa decomposition.
 * Mathlib and Tau Ceti, the upper-triangular diagonal homomorphism and positive real units.
 -/

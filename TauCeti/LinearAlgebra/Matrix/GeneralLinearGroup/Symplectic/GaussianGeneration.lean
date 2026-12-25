@@ -8,47 +8,55 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Levi
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.UnipotentGeneration
 import TauCeti.LinearAlgebra.Matrix.Pivot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block Gaussian decomposition in the symplectic group
 
-Over any commutative ring `R`, a symplectic matrix `[A B; C D]` whose upper-left block `A` is
-invertible factors on this open cell by block Gaussian elimination as
+Over any commutative ring $`R`, a symplectic matrix $`\begin{pmatrix} A & B \\ C & D \end{pmatrix}`
+whose upper-left block $`A` is invertible factors on this open cell by block Gaussian elimination as
 
-```text
+```
 [A B; C D] = [1 0; C A⁻¹ 1] [A 0; 0 A⁻ᵀ] [1 A⁻¹B; 0 1].
 ```
 
-The two off-diagonal blocks `C A⁻¹` and `A⁻¹B` are symmetric by the symplectic equations, so the
-outer factors are symmetric unipotents and the middle factor is a general-linear Levi element.
+The two off-diagonal blocks $`C A^{-1}` and $`A^{-1}B` are symmetric by the symplectic equations, so
+the outer factors are symmetric unipotents and the middle factor is a general-linear Levi element.
 Consequently a subgroup containing the symmetric unipotents and the general-linear Levi subgroup
 contains every symplectic matrix on the open cell.
 
 Over a field, every symplectic matrix can be moved onto the open cell: the symmetric pivot of
-`TauCeti.LinearAlgebra.Matrix.Pivot` gives a symmetric `X` such that `[1 X; 0 1] g` has an
-invertible upper-left block. Thus the same two subgroup conditions suffice over a field.
+{module}`TauCeti.LinearAlgebra.Matrix.Pivot` gives a symmetric $`X` such that
+$`\begin{pmatrix} 1 & X \\ 0 & 1 \end{pmatrix} g` has an invertible upper-left block. Thus the same
+two subgroup conditions suffice over a field.
 
 ## Main results
 
-* `TauCeti.GLSymplecticFin.exists_gaussian_decomposition_of_isUnit_toBlocks₁₁` is the block
+* {forward}`TauCeti.GLSymplecticFin.exists_gaussian_decomposition_of_isUnit_toBlocks₁₁` is the block
   Gaussian decomposition on the open cell where the upper-left block is invertible.
-* `TauCeti.GLSymplecticFin.mem_of_isUnit_toBlocks₁₁`: a subgroup containing the symmetric
+* {forward}`TauCeti.GLSymplecticFin.mem_of_isUnit_toBlocks₁₁`: a subgroup containing the symmetric
   unipotents and the general-linear Levi subgroup contains every symplectic matrix whose
   upper-left block is invertible.
-* `TauCeti.GLSymplecticFin.exists_isSymm_isUnit_toBlocks₁₁_upperUnipotent_mul`: over a field, an
-  upper symmetric unipotent moves every symplectic matrix onto the open cell where the upper-left
-  block is invertible.
+* {forward}`TauCeti.GLSymplecticFin.exists_isSymm_isUnit_toBlocks₁₁_upperUnipotent_mul`: over a
+  field, an upper symmetric unipotent moves every symplectic matrix onto the open cell where the
+  upper-left block is invertible.
 
-The generation theorems themselves, `TauCeti.GLSymplecticFin.eq_top_of_root_subgroups` and
-`TauCeti.GLSymplecticFin.eq_top_of_adjacent_of_long`, are in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.EuclideanGeneration`. The module
-`Symplectic.TorusGeneration` shows that opposite long-root subgroups generate a subgroup
-containing the diagonal Levi subgroup.
+The generation theorems themselves,
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.EuclideanGeneration")}`TauCeti.GLSymplecticFin.eq_top_of_root_subgroups`
+and
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.EuclideanGeneration")}`TauCeti.GLSymplecticFin.eq_top_of_adjacent_of_long`,
+are in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.EuclideanGeneration`.
+The module
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.TorusGeneration` shows
+that opposite long-root subgroups generate a subgroup containing the diagonal Levi subgroup.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §5.2.
-* R. Steinberg, *Lectures on Chevalley Groups* (1968), §§3--4.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §5.2.
+* R. Steinberg, _Lectures on Chevalley Groups_ (1968), §§3--4.
 -/
 
 public section
@@ -139,9 +147,9 @@ section Field
 
 variable {K : Type u} [Field K]
 
-/-- **An upper symmetric unipotent moves every symplectic matrix over a field onto the open
-cell**: for every `g` there is a symmetric `X` such that the upper-left block of `[1 X; 0 1] g` is
-invertible. -/
+/-- *An upper symmetric unipotent moves every symplectic matrix over a field onto the open cell*:
+for every {lean}`g` there is a symmetric $`X` such that the upper-left block of
+$`\begin{pmatrix} 1 & X \\ 0 & 1 \end{pmatrix} g` is invertible. -/
 theorem exists_isSymm_isUnit_toBlocks₁₁_upperUnipotent_mul (g : GLSymplecticFin m K) :
     ∃ (X : Matrix (Fin m) (Fin m) K) (hX : X.IsSymm),
       IsUnit (((mulEquivGLSymplectic m K (upperUnipotent X hX * g) : GLSymplectic (Fin m) K) :

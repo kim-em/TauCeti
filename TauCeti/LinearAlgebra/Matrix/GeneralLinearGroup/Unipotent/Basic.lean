@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Unipotent
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.RingTheory.Nilpotent.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent matrix automorphisms
@@ -18,10 +21,10 @@ preserves and reflects unipotence in the standard representation.
 
 ## Main declarations
 
-* `LinearMap.GeneralLinearGroup.isUnipotent_toLin_iff` — a matrix acts unipotently exactly when
-  subtracting the identity from the matrix gives a nilpotent matrix.
-* `Matrix.GeneralLinearGroup.isUnipotent_toLin_map_iff` — extending scalars along an injective
-  ring homomorphism preserves and reflects unipotence.
+* {forward}`LinearMap.GeneralLinearGroup.isUnipotent_toLin_iff` — a matrix acts unipotently exactly
+  when subtracting the identity from the matrix gives a nilpotent matrix.
+* {forward}`Matrix.GeneralLinearGroup.isUnipotent_toLin_map_iff` — extending scalars along an
+  injective ring homomorphism preserves and reflects unipotence.
 -/
 
 public section

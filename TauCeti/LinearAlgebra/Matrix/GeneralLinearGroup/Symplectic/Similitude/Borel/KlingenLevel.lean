@@ -11,37 +11,47 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similit
 -- transitivity of the symplectic group on basis vectors.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MulVec
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Levi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Double cosets of the Borel subgroup and the Klingen level
 
-Let `f : R →+* F` be a local homomorphism from a commutative ring to a field, `B` the Borel subgroup
-of `GSp(l ⊕ l)` (`TauCeti.GSp.borel`) and `Π(f) ⊆ GSp(l ⊕ l, R)` the Klingen level at `i : l`
-(`TauCeti.GSp.klingenLevel`), the similitudes whose reduction along `f` stabilises the line of
-`e_i`. A double coset in `B(R) \ GSp(l ⊕ l, R) / Π(f)` is determined by the reduction of the `i`-th
-column of its elements: it records the last coordinate, in flag order, at which this reduction is
-nonzero (`TauCeti.GSp.mk_borel_klingenLevel_eq_iff`). So there are `2g` double cosets, `g` the
-number of elements of `l`, one for each standard basis vector, and `w` represents the one of `e_j`
-when `w e_i = e_j`.
+Let $`f : R \to F` be a local homomorphism from a commutative ring to a field, $`B` the Borel
+subgroup of $`\operatorname{GSp}(l \oplus l)` ({name}`TauCeti.GSp.borel`) and
+$`\Pi(f) \subseteq \operatorname{GSp}(l \oplus l, R)` the Klingen level at $`i : l`
+({name}`TauCeti.GSp.klingenLevel`), the similitudes whose reduction along $`f` stabilises the line
+of $`e_i`. A double coset in $`B(R) \backslash \operatorname{GSp}(l \oplus l, R) / \Pi(f)` is
+determined by the reduction of the $`i`-th column of its elements: it records the last coordinate,
+in flag order, at which this reduction is nonzero
+({forward}`TauCeti.GSp.mk_borel_klingenLevel_eq_iff`). So there are $`2g` double cosets, $`g` the
+number of elements of $`l`, one for each standard basis vector, and $`w` represents the one of
+$`e_j` when $`w e_i = e_j`.
 
-When `R = 𝒪` is a valuation ring with field of fractions `K`, the Iwasawa decomposition
-`GSp(K) = B(K) · GSp(𝒪)` gives the same representatives for `B(K) \ GSp(l ⊕ l, K) / Π(f)`. For
-`GSp₄(ℚ_p)` and the Klingen parahoric subgroup there are four double cosets.
+When $`R = \mathcal{O}` is a valuation ring with field of fractions $`K`, the Iwasawa decomposition
+$`\operatorname{GSp}(K) = B(K) \cdot \operatorname{GSp}(\mathcal{O})` gives the same representatives
+for $`B(K) \backslash \operatorname{GSp}(l \oplus l, K) / \Pi(f)`. For
+$`\operatorname{GSp}_4(\mathbb{Q}_p)` and the Klingen parahoric subgroup there are four double
+cosets.
 
 ## Main results
 
-* `TauCeti.GSp.mk_borel_klingenLevel_eq_iff`: the double coset of a similitude `γ` in terms of the
-  reduction of its `i`-th column.
-* `TauCeti.GSp.bijective_mk_borel_klingenLevel`: representatives of the double cosets over `R`.
-* `TauCeti.GSp.bijective_mk_borel_map_klingenLevel`: representatives of the double cosets over `K`,
-  and `TauCeti.GSp.exists_bijective_mk_borel_map_klingenLevel`: such representatives exist.
-* `TauCeti.GSp.natCard_doubleCosetQuotient_borel_map_klingenLevel`: over `K` there are `2g` double
-  cosets, and `TauCeti.GSp.finite_doubleCosetQuotient_range_borel_klingenLevel` records that they
-  are finitely many.
+* {forward}`TauCeti.GSp.mk_borel_klingenLevel_eq_iff`: the double coset of a similitude $`\gamma` in
+  terms of the reduction of its $`i`-th column.
+* {forward}`TauCeti.GSp.bijective_mk_borel_klingenLevel`: representatives of the double cosets over
+  $`R`.
+* {forward}`TauCeti.GSp.bijective_mk_borel_map_klingenLevel`: representatives of the double cosets
+  over $`K`, and {forward}`TauCeti.GSp.exists_bijective_mk_borel_map_klingenLevel`: such
+  representatives exist.
+* {forward}`TauCeti.GSp.natCard_doubleCosetQuotient_borel_map_klingenLevel`: over $`K` there are
+  $`2g` double cosets, and
+  {forward}`TauCeti.GSp.finite_doubleCosetQuotient_range_borel_klingenLevel` records that they are
+  finitely many.
 
 ## References
 
-* V. Pilloni, *Higher coherent cohomology and p-adic modular forms of singular weights*, Duke
+* V. Pilloni, _Higher coherent cohomology and p-adic modular forms of singular weights_, Duke
   Math. J. 169 (2020), no. 9, 1647–1807, §5.1.4 and Proposition 5.1.5.1.
 -/
 
@@ -59,10 +69,10 @@ section Integral
 
 variable {R F : Type*} [CommRing R] [Field F] {f : R →+* F} [IsLocalHom f] {i : l}
 
-/-- **The double cosets of the Borel subgroup and the Klingen level.** Let `f : R →+* F` be a local
-homomorphism to a field and let `w` carry `e_i` to `e_j`. A similitude `γ` lies in the double coset
-of `w` exactly when `j` is the last index, in flag order, at which the `i`-th column of `γ` has
-nonzero reduction along `f`. -/
+/-- *The double cosets of the Borel subgroup and the Klingen level.* Let {lean}`f : R →+* F` be a
+local homomorphism to a field and let {lean}`w` carry $`e_i` to $`e_j`. A similitude {lean}`γ` lies
+in the double coset of {lean}`w` exactly when {lean}`j` is the last index, in flag order, at which
+the {lean}`i`-th column of {lean}`γ` has nonzero reduction along {lean}`f`. -/
 theorem mk_borel_klingenLevel_eq_iff {j : l ⊕ l} {w γ : GSp l R}
     (hw : ((w : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) *ᵥ Pi.single (Sum.inl i) 1 =
       Pi.single j 1) :
@@ -114,8 +124,9 @@ theorem mk_borel_klingenLevel_eq_iff {j : l ⊕ l} {w γ : GSp l R}
           rw [← hbx, ← hbw, ← GeneralLinearGroup.coe_subgroup_mul_mulVec, inv_mul_cancel]
           simp [hm]
 
-/-- **Representatives of `B(R) \ GSp(l ⊕ l, R) / Π(f)`**, for a local homomorphism `f` from `R` to
-a field: matrices `w j` that carry `e_i` to the basis vectors `e_j`, one for each `j`. -/
+/-- *Representatives of $`B(R) \backslash \operatorname{GSp}(l \oplus l, R) / \Pi(f)`*, for a local
+homomorphism {lean}`f` from {lean}`R` to a field: matrices $`w(j)` that carry $`e_i` to the basis
+vectors $`e_j`, one for each $`j`. -/
 theorem bijective_mk_borel_klingenLevel {w : l ⊕ l → GSp l R}
     (hw : ∀ j, ((w j : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) *ᵥ Pi.single (Sum.inl i) 1 =
       Pi.single j 1) :
@@ -145,9 +156,10 @@ section ValuationRing
 variable {𝒪 K F : Type*} [CommRing 𝒪] [IsDomain 𝒪] [ValuationRing 𝒪] [Field K] [Algebra 𝒪 K]
   [IsFractionRing 𝒪 K] [Field F]
 
-/-- **Representatives of `B(K) \ GSp(l ⊕ l, K) / Π(f)`**, for a valuation ring `𝒪` with field of
-fractions `K` and a local homomorphism `f` from `𝒪` to a field: matrices `w j` over `𝒪` that carry
-`e_i` to the basis vectors `e_j`, one for each `j`. -/
+/-- *Representatives of $`B(K) \backslash \operatorname{GSp}(l \oplus l, K) / \Pi(f)`*, for a
+valuation ring {lean}`𝒪` with field of fractions {lean}`K` and a local homomorphism {lean}`f` from
+{lean}`𝒪` to a field: matrices $`w(j)` over {lean}`𝒪` that carry $`e_i` to the basis vectors $`e_j`,
+one for each $`j`. -/
 theorem bijective_mk_borel_map_klingenLevel (f : 𝒪 →+* F) [IsLocalHom f] {i : l}
     {w : l ⊕ l → GSp l 𝒪}
     (hw : ∀ j, ((w j : GL (l ⊕ l) 𝒪) : Matrix (l ⊕ l) (l ⊕ l) 𝒪) *ᵥ Pi.single (Sum.inl i) 1 =
@@ -165,9 +177,10 @@ theorem bijective_mk_borel_map_klingenLevel (f : 𝒪 →+* F) [IsLocalHom f] {i
   simpa only [Function.comp_def, DoubleCoset.quotientMap_apply_mk] using
     h.comp (bijective_mk_borel_klingenLevel hw)
 
-/-- There are similitudes `w j` over the valuation ring `𝒪`, one for each `j`, that carry `e_i` to
-`e_j`; for a local homomorphism `f` from `𝒪` to a field, they represent the double cosets
-`B(K) \ GSp(l ⊕ l, K) / Π(f)`, `K` the field of fractions of `𝒪`. -/
+/-- There are similitudes $`w(j)` over the valuation ring {lean}`𝒪`, one for each $`j`, that carry
+$`e_i` to $`e_j`; for a local homomorphism {lean}`f` from {lean}`𝒪` to a field, they represent the
+double cosets $`B(K) \backslash \operatorname{GSp}(l \oplus l, K) / \Pi(f)`, {lean}`K` the field of
+fractions of {lean}`𝒪`. -/
 theorem exists_bijective_mk_borel_map_klingenLevel (f : 𝒪 →+* F) [IsLocalHom f] (i : l) :
     ∃ w : l ⊕ l → GSp l 𝒪,
       (∀ j, ((w j : GL (l ⊕ l) 𝒪) : Matrix (l ⊕ l) (l ⊕ l) 𝒪) *ᵥ Pi.single (Sum.inl i) 1 =
@@ -179,9 +192,9 @@ theorem exists_bijective_mk_borel_map_klingenLevel (f : 𝒪 →+* F) [IsLocalHo
   exact ⟨fun j ↦ Subgroup.inclusion (GLSymplectic_le_GSp l 𝒪) (w j), hw,
     bijective_mk_borel_map_klingenLevel f hw⟩
 
-/-- `B(K) \ GSp(l ⊕ l, K) / Π(f)` has `2g` elements, where `g` is the number of elements of `l`,
-for a valuation ring `𝒪` with field of fractions `K` and a local homomorphism `f` from `𝒪` to a
-field. -/
+/-- $`B(K) \backslash \operatorname{GSp}(l \oplus l, K) / \Pi(f)` has $`2g` elements, where $`g` is
+the number of elements of {lean}`l`, for a valuation ring {lean}`𝒪` with field of fractions
+{lean}`K` and a local homomorphism {lean}`f` from {lean}`𝒪` to a field. -/
 theorem natCard_doubleCosetQuotient_borel_map_klingenLevel (f : 𝒪 →+* F) [IsLocalHom f] (i : l) :
     Nat.card (DoubleCoset.Quotient (borel l K : Set (GSp l K))
       ((klingenLevel l f i).map (map l (algebraMap 𝒪 K)))) = 2 * Fintype.card l := by
@@ -189,8 +202,8 @@ theorem natCard_doubleCosetQuotient_borel_map_klingenLevel (f : 𝒪 →+* F) [I
   rw [← Nat.card_congr (Equiv.ofBijective _ hw), Nat.card_eq_fintype_card, Fintype.card_sum,
     two_mul]
 
-/-- `B(K) \ GSp(l ⊕ l, K) / Π(f)` is finite, written with the Borel subgroup as the range of its
-inclusion. -/
+/-- $`B(K) \backslash \operatorname{GSp}(l \oplus l, K) / \Pi(f)` is finite, written with the Borel
+subgroup as the range of its inclusion. -/
 instance finite_doubleCosetQuotient_range_borel_klingenLevel {f : 𝒪 →+* F} [IsLocalHom f]
     (i : l) :
     Finite (DoubleCoset.Quotient (((borel l K).subtype.range : Subgroup (GSp l K)) : Set (GSp l K))

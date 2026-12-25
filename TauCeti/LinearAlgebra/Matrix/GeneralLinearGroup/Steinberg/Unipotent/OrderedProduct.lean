@@ -6,59 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Unipotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ordered coordinates on the upper unipotent subgroup of the Steinberg group
 
-Let `R` be a ring and `ι` a finite linearly ordered index type. Every element of the upper
-unipotent subgroup `T_ι(R)` of the Steinberg group `St_ι(R)`
-(`TauCeti.IndexedSteinbergGroup.upperUnipotentSubgroup`) is an **ordered product**
-`∏_{i < j} x_{ij}(a_{ij})`, with the factors in lexicographic order of `(i, j)`
-(`TauCeti.IndexedSteinbergGroup.orderedProd`), for a unique family `(a_{ij})`: the ordered
-coordinates of Milnor's Lemma 9.14 (`TauCeti.IndexedSteinbergGroup.upperUnipotentEquivFun`).
+Let $`R` be a ring and $`\iota` a finite linearly ordered index type. Every element of the upper
+unipotent subgroup $`T_{\iota}(R)` of the Steinberg group $`\operatorname{St}_{\iota}(R)`
+({name}`TauCeti.IndexedSteinbergGroup.upperUnipotentSubgroup`) is an *ordered product*
+$`\prod_{i < j} x_{ij}(a_{ij})`, with the factors in lexicographic order of $`(i, j)`
+({forward}`TauCeti.IndexedSteinbergGroup.orderedProd`), for a unique family $`(a_{ij})`: the ordered
+coordinates of Milnor's Lemma 9.14
+({forward}`TauCeti.IndexedSteinbergGroup.upperUnipotentEquivFun`).
 
-The key computation (`TauCeti.IndexedSteinbergGroup.toGL_orderedProd`) is that the inverse of
-`∏_{i < j} x_{ij}(a_{ij})` maps to the upper-unitriangular matrix with entries `-a_{ij}` above the
-diagonal. Indeed, this inverse is the product of the rows `∏_{j > i} x_{ij}(-a_{ij})` in decreasing
-order of `i`, and in that order the products of the matrices of two different rows vanish. So the
-projection `φ : St_ι(R) → GL ι R` determines the family `a`, and every upper-unitriangular matrix
-`u` is `φ` of the ordered product with `a_{ij} = -(u⁻¹)_{ij}`. As `φ` is injective on `T_ι(R)`
-(`TauCeti.IndexedSteinbergGroup.injOn_toGL_upperUnipotentSubgroup`), every element of `T_ι(R)` is
-the ordered product of the coordinates read off its matrix.
+The key computation ({forward}`TauCeti.IndexedSteinbergGroup.toGL_orderedProd`) is that the inverse
+of $`\prod_{i < j} x_{ij}(a_{ij})` maps to the upper-unitriangular matrix with entries $`-a_{ij}`
+above the diagonal. Indeed, this inverse is the product of the rows $`\prod_{j > i} x_{ij}(-a_{ij})`
+in decreasing order of $`i`, and in that order the products of the matrices of two different rows
+vanish. So the projection $`\varphi : \operatorname{St}_{\iota}(R) \to \operatorname{GL}_{\iota}(R)`
+determines the family $`a`, and every upper-unitriangular matrix $`u` is $`\varphi` of the ordered
+product with $`a_{ij} = -(u^{-1})_{ij}`. As $`\varphi` is injective on $`T_{\iota}(R)`
+({name}`TauCeti.IndexedSteinbergGroup.injOn_toGL_upperUnipotentSubgroup`), every element of
+$`T_{\iota}(R)` is the ordered product of the coordinates read off its matrix.
 
-For a covering pair `i ⋖ j`, such as `(i, i + 1)` in `Fin n`, the coordinate `a_{ij}` is the
-`(i, j)` entry of the matrix, and the factorization `t = x_{ij}(a) t′` with `t′ ∈ T′_{ij}`
-(`TauCeti.IndexedSteinbergGroup.exists_x_mul_eq_of_mem_upperUnipotentSubgroup`) has unique
+For a covering pair $`i \lessdot j`, such as $`(i, i + 1)` in {forward_lean}`Fin n`, the coordinate
+$`a_{ij}` is the $`(i, j)` entry of the matrix, and the factorization $`t = x_{ij}(a) t'` with
+$`t' \in T'_{ij}`
+({name}`TauCeti.IndexedSteinbergGroup.exists_x_mul_eq_of_mem_upperUnipotentSubgroup`) has unique
 factors.
 
-None of this needs `R` to be commutative.
+None of this needs $`R` to be commutative.
 
 ## Main definitions
 
-* `TauCeti.IndexedSteinbergGroup.orderedProd a`: the ordered product `∏_{i < j} x_{ij}(a_{ij})`.
-* `TauCeti.IndexedSteinbergGroup.upperUnipotentEquivFun`: the ordered coordinates on `T_ι(R)`.
+* {forward}`TauCeti.IndexedSteinbergGroup.orderedProd` $`a`: the ordered product
+  $`\prod_{i < j} x_{ij}(a_{ij})`.
+* {forward}`TauCeti.IndexedSteinbergGroup.upperUnipotentEquivFun`: the ordered coordinates on
+  $`T_{\iota}(R)`.
 
 ## Main results
 
-* `TauCeti.IndexedSteinbergGroup.orderedProd_def`: the ordered product as a product of row
-  elements `TauCeti.IndexedSteinbergGroup.rowHom`.
-* `TauCeti.IndexedSteinbergGroup.orderedProd_single`,
-  `TauCeti.IndexedSteinbergGroup.upperUnipotentEquivFun_x`: the generator `x_{ij}(r)` is the
-  ordered product of the family that is `r` at `(i, j)` and `0` elsewhere.
-* `TauCeti.IndexedSteinbergGroup.exists_orderedProd_eq`,
-  `TauCeti.IndexedSteinbergGroup.orderedProd_injective`: every element of `T_ι(R)` is an ordered
-  product, of a unique family.
-* `TauCeti.IndexedSteinbergGroup.toGL_orderedProd`: the matrix of an ordered product.
-* `TauCeti.IndexedSteinbergGroup.map_orderedProd`: ring homomorphisms map ordered coordinates to
-  their images.
-* `TauCeti.IndexedSteinbergGroup.toGL_orderedProd_apply_of_covBy`: for a covering pair `i ⋖ j`,
-  the coordinate `a_{ij}` is the `(i, j)` entry of the matrix.
-* `TauCeti.IndexedSteinbergGroup.eq_and_eq_of_x_mul_eq_x_mul`: for a covering pair `i ⋖ j`, the
-  factors of `t = x_{ij}(a) t′` with `t′ ∈ T′_{ij}` are unique.
+* {forward}`TauCeti.IndexedSteinbergGroup.orderedProd_def`: the ordered product as a product of row
+  elements {name}`TauCeti.IndexedSteinbergGroup.rowHom`.
+* {forward}`TauCeti.IndexedSteinbergGroup.orderedProd_single`,
+  {forward}`TauCeti.IndexedSteinbergGroup.upperUnipotentEquivFun_x`: the generator $`x_{ij}(r)` is
+  the ordered product of the family that is $`r` at $`(i, j)` and $`0` elsewhere.
+* {forward}`TauCeti.IndexedSteinbergGroup.exists_orderedProd_eq`,
+  {forward}`TauCeti.IndexedSteinbergGroup.orderedProd_injective`: every element of $`T_{\iota}(R)`
+  is an ordered product, of a unique family.
+* {forward}`TauCeti.IndexedSteinbergGroup.toGL_orderedProd`: the matrix of an ordered product.
+* {forward}`TauCeti.IndexedSteinbergGroup.map_orderedProd`: ring homomorphisms map ordered
+  coordinates to their images.
+* {forward}`TauCeti.IndexedSteinbergGroup.toGL_orderedProd_apply_of_covBy`: for a covering pair
+  $`i \lessdot j`, the coordinate $`a_{ij}` is the $`(i, j)` entry of the matrix.
+* {forward}`TauCeti.IndexedSteinbergGroup.eq_and_eq_of_x_mul_eq_x_mul`: for a covering pair
+  $`i \lessdot j`, the factors of $`t = x_{ij}(a) t'` with $`t' \in T'_{ij}` are unique.
 
 ## References
 
-* J. Milnor, *Introduction to algebraic K-theory*, Annals of Mathematics Studies 72, Princeton
+* J. Milnor, _Introduction to algebraic K-theory_, Annals of Mathematics Studies 72, Princeton
   University Press (1971), Lemma 9.14, pp. 78–79.
 -/
 
@@ -68,14 +76,14 @@ namespace TauCeti.IndexedSteinbergGroup
 
 variable {ι R S : Type*} [LinearOrder ι] [Ring R] [Ring S]
 
-/-! ### Rows of a family indexed by the pairs `i < j` -/
+/-! ### Rows of a family indexed by the pairs $`i < j` -/
 
-/-- The row `i` of a family indexed by the pairs `i < j`, as a vector on the indices `j ≠ i` that
-vanishes at the indices `j < i`. -/
+/-- The row {lean}`i` of a family indexed by the pairs $`i < j`, as a vector on the indices
+$`j \ne i` that vanishes at the indices $`j < i`. -/
 private def rowVec (a : {p : ι × ι // p.1 < p.2} → R) (i : ι) : {j : ι // j ≠ i} → R :=
   fun j ↦ if h : i < j then a ⟨(i, j), h⟩ else 0
 
-/-- A family of row vectors in which the row `i` vanishes at the indices `j < i`. -/
+/-- A family of row vectors in which the row $`i` vanishes at the indices $`j < i`. -/
 private def RowSupported (F : (i : ι) → {j : ι // j ≠ i} → R) : Prop :=
   ∀ i (j : {j : ι // j ≠ i}), ¬i < j → F i j = 0
 
@@ -93,8 +101,9 @@ private theorem rowVec_comp (f : R →+* S) (a : {p : ι × ι // p.1 < p.2} →
   funext j
   by_cases h : i < j <;> simp [rowVec, h]
 
-/-- A generator `x_{ij}(a_{ij})` of the row `i`, read off the row vector of `a`, lies in a subgroup
-containing the generators `x_{ij}(a_{ij})`, `i < j`; at the indices `j < i` it is `1`. -/
+/-- A generator $`x_{ij}(a_{ij})` of the row {lean}`i`, read off the row vector of {lean}`a`, lies
+in a subgroup containing the generators $`x_{ij}(a_{ij})`, $`i < j`; at the indices $`j < i` it is
+$`1`. -/
 private theorem x_rowVec_mem {H : Subgroup (IndexedSteinbergGroup ι R)}
     (a : {p : ι × ι // p.1 < p.2} → R) (i : ι) (j : {j : ι // j ≠ i})
     (h : ∀ hij : i < j, x hij.ne (a ⟨(i, j), hij⟩) ∈ H) : x j.property.symm (rowVec a i j) ∈ H := by
@@ -108,15 +117,15 @@ variable [Fintype ι]
 
 /-! ### Ordered products -/
 
-/-- A row element whose generators lie in a subgroup `H` lies in `H`. -/
+/-- A row element whose generators lie in a subgroup {lean}`H` lies in {lean}`H`. -/
 private theorem rowHom_mem {H : Subgroup (IndexedSteinbergGroup ι R)} {i : ι}
     {v : {j : ι // j ≠ i} → R} (h : ∀ j : {j : ι // j ≠ i}, x j.property.symm (v j) ∈ H) :
     rowHom i (.ofAdd v) ∈ H := by
   rw [rowHom_ofAdd_eq_noncommProd]
   exact Subgroup.noncommProd_mem _ _ fun j _ ↦ h j
 
-/-- The product of the row elements `rowHom i (F i)` over the indices `i` of a list `L`, in
-order. -/
+/-- The product of the row elements $`\operatorname{rowHom}(i, F(i))` over the indices $`i` of a
+list {lean}`L`, in order. -/
 private noncomputable def rowsProd (L : List ι) (F : (i : ι) → {j : ι // j ≠ i} → R) :
     IndexedSteinbergGroup ι R :=
   (L.map fun i ↦ rowHom i (.ofAdd (F i))).prod
@@ -125,16 +134,17 @@ private theorem rowsProd_cons (i : ι) (L : List ι) (F : (i : ι) → {j : ι /
     rowsProd (i :: L) F = rowHom i (.ofAdd (F i)) * rowsProd L F := by
   rw [rowsProd, rowsProd, List.map_cons, List.prod_cons]
 
-/-- The **ordered product** `∏_{i < j} x_{ij}(a_{ij})` of a family indexed by the pairs `i < j`: the
-product of the row elements `∏_{j > i} x_{ij}(a_{ij})` in increasing order of `i`. The factors of a
-row commute, so this is the product of the `x_{ij}(a_{ij})` in lexicographic order of `(i, j)`. -/
+/-- The *ordered product* $`\prod_{i < j} x_{ij}(a_{ij})` of a family indexed by the pairs $`i < j`:
+the product of the row elements $`\prod_{j > i} x_{ij}(a_{ij})` in increasing order of $`i`. The
+factors of a row commute, so this is the product of the $`x_{ij}(a_{ij})` in lexicographic order of
+$`(i, j)`. -/
 noncomputable def orderedProd (a : {p : ι × ι // p.1 < p.2} → R) : IndexedSteinbergGroup ι R :=
   rowsProd Finset.univ.sort (rowVec a)
 
-/-- The ordered product of `a` is the product, in increasing order of `i`, of the row elements
-`rowHom i v`, where the row vector `v` carries the coordinates `a_{ij}` at the indices `j > i` and
-vanishes at the indices `j < i`. Each row element is the product of its generators `x_{ij}(v j)`
-(`TauCeti.IndexedSteinbergGroup.rowHom_ofAdd_eq_noncommProd`). -/
+/-- The ordered product of {lean}`a` is the product, in increasing order of $`i`, of the row
+elements $`\operatorname{rowHom}(i, v)`, where the row vector $`v` carries the coordinates $`a_{ij}`
+at the indices $`j > i` and vanishes at the indices $`j < i`. Each row element is the product of its
+generators $`x_{ij}(v j)` ({name}`TauCeti.IndexedSteinbergGroup.rowHom_ofAdd_eq_noncommProd`). -/
 theorem orderedProd_def (a : {p : ι × ι // p.1 < p.2} → R) :
     orderedProd a = (Finset.univ.sort.map fun i ↦
       rowHom i (.ofAdd fun j ↦ if h : i < (j : ι) then a ⟨(i, j), h⟩ else 0)).prod := by
@@ -144,7 +154,7 @@ theorem orderedProd_def (a : {p : ι × ι // p.1 < p.2} → R) :
 private theorem pairwise_sort_univ : (Finset.univ.sort : List ι).Pairwise (· < ·) :=
   List.sortedLT_iff_pairwise.1 (Finset.sortedLT_sort _)
 
-/-- The ordered product of the zero family is `1`. -/
+/-- The ordered product of the zero family is $`1`. -/
 @[simp]
 theorem orderedProd_zero : orderedProd (0 : {p : ι × ι // p.1 < p.2} → R) = 1 := by
   rw [orderedProd, rowsProd]
@@ -155,7 +165,7 @@ theorem orderedProd_zero : orderedProd (0 : {p : ι × ι // p.1 < p.2} → R) =
     simp [rowVec]
   rw [h, ofAdd_zero, map_one]
 
-/-- An ordered product lies in every subgroup containing its factors `x_{ij}(a_{ij})`. -/
+/-- An ordered product lies in every subgroup containing its factors $`x_{ij}(a_{ij})`. -/
 theorem orderedProd_mem_of_x_mem {H : Subgroup (IndexedSteinbergGroup ι R)}
     {a : {p : ι × ι // p.1 < p.2} → R}
     (h : ∀ ⦃i j : ι⦄ (hij : i < j), x hij.ne (a ⟨(i, j), hij⟩) ∈ H) : orderedProd a ∈ H := by
@@ -170,8 +180,8 @@ theorem orderedProd_mem (a : {p : ι × ι // p.1 < p.2} → R) :
     orderedProd a ∈ upperUnipotentSubgroup ι R :=
   orderedProd_mem_of_x_mem fun _ _ hij ↦ x_mem_upperUnipotentSubgroup hij _
 
-/-- A ring homomorphism maps the ordered product of `a` to the ordered product of the image of
-`a`: it maps ordered coordinates to their images. -/
+/-- A ring homomorphism maps the ordered product of {lean}`a` to the ordered product of the image of
+{lean}`a`: it maps ordered coordinates to their images. -/
 @[simp]
 theorem map_orderedProd (f : R →+* S) (a : {p : ι × ι // p.1 < p.2} → R) :
     map f (orderedProd a) = orderedProd (f ∘ a) := by
@@ -182,9 +192,9 @@ theorem map_orderedProd (f : R →+* S) (a : {p : ι × ι // p.1 < p.2} → R) 
 
 /-! ### The matrix of an ordered product -/
 
-/-- The product of the matrices of the rows `i` and `r ≤ i` vanishes when the row `i` vanishes at
-the indices `j < i`: its entries lie in the columns `j > i ≥ r`, while those of the row `r` lie in
-the row `r`. -/
+/-- The product of the matrices of the rows {lean}`i` and $`r \le i` vanishes when the row {lean}`i`
+vanishes at the indices $`j < i`: its entries lie in the columns $`j > i \ge r`, while those of the
+row {lean}`r` lie in the row {lean}`r`. -/
 private theorem rowMatrix_mul_rowMatrix {i r : ι} (h : r ≤ i) {v : {j : ι // j ≠ i} → R}
     (hv : ∀ j : {j : ι // j ≠ i}, ¬i < j → v j = 0) (w : {j : ι // j ≠ r} → R) :
     (∑ j : {j : ι // j ≠ i}, Matrix.single i (j : ι) (v j)) *
@@ -195,8 +205,8 @@ private theorem rowMatrix_mul_rowMatrix {i r : ι} (h : r ≤ i) {v : {j : ι //
   · rw [hv j (by rw [hj]; exact h.not_gt), Matrix.single_zero, zero_mul]
   · exact Matrix.single_mul_single_of_ne (h := hj) ..
 
-/-- A product of rows over a strictly decreasing list, each row `i` vanishing at the indices
-`j < i`, has matrix `1` plus the sum of the matrices of the rows: the products of the matrices of
+/-- A product of rows over a strictly decreasing list, each row $`i` vanishing at the indices
+$`j < i`, has matrix $`1` plus the sum of the matrices of the rows: the products of the matrices of
 two different rows in this order vanish. -/
 private theorem coe_toGL_rowsProd {L : List ι} (hL : L.Pairwise (· > ·))
     {F : (i : ι) → {j : ι // j ≠ i} → R} (hF : RowSupported F) :
@@ -217,7 +227,7 @@ private theorem coe_toGL_rowsProd {L : List ι} (hL : L.Pairwise (· > ·))
     rw [one_add_mul, mul_one_add, h, add_zero]
     abel
 
-/-- The entry `(r, c)` of a sum of row matrices is the entry `c` of the row `r`. -/
+/-- The entry $`(r, c)` of a sum of row matrices is the entry {lean}`c` of the row {lean}`r`. -/
 private theorem sum_rowMatrix_apply (v : (i : ι) → {j : ι // j ≠ i} → R) (r c : ι) :
     (∑ i, ∑ j : {j : ι // j ≠ i}, Matrix.single i (j : ι) (v i j)) r c =
       if h : c = r then 0 else v r ⟨c, h⟩ := by
@@ -231,7 +241,7 @@ private theorem sum_rowMatrix_apply (v : (i : ι) → {j : ι // j ≠ i} → R)
   · rw [Matrix.sum_apply]
     exact Finset.sum_eq_zero fun j _ ↦ by simp [hi]
 
-/-- The inverse of an ordered product is the product of the rows of `-a` in decreasing order. -/
+/-- The inverse of an ordered product is the product of the rows of $`-a` in decreasing order. -/
 private theorem orderedProd_inv (a : {p : ι × ι // p.1 < p.2} → R) :
     (orderedProd a)⁻¹ = rowsProd Finset.univ.sort.reverse (rowVec (-a)) := by
   rw [orderedProd, rowsProd, rowsProd, List.prod_inv_reverse, List.map_map, List.map_reverse]
@@ -239,8 +249,8 @@ private theorem orderedProd_inv (a : {p : ι × ι // p.1 < p.2} → R) :
   refine List.map_congr_left fun i _ ↦ ?_
   rw [Function.comp_apply, ← map_inv, ← ofAdd_neg, rowVec_neg]
 
-/-- **The matrix of an ordered product.** `φ(∏_{i < j} x_{ij}(a_{ij}))` is the inverse of the
-upper-unitriangular matrix with entries `-a_{ij}` above the diagonal. -/
+/-- *The matrix of an ordered product.* $`\varphi(\prod_{i < j} x_{ij}(a_{ij}))` is the inverse of
+the upper-unitriangular matrix with entries $`-a_{ij}` above the diagonal. -/
 theorem toGL_orderedProd (a : {p : ι × ι // p.1 < p.2} → R) :
     toGL (orderedProd a) =
       ((upperUnitriangularOfEntries (-a) : upperUnitriangularGroup ι R) : GL ι R)⁻¹ := by
@@ -267,12 +277,12 @@ private theorem toGL_comp_orderedProd_injective :
   refine neg_injective (funext fun p ↦ ?_)
   simpa using congrFun (congrArg upperUnitriangularEntries (Subtype.ext h)) p
 
-/-- **Uniqueness of ordered coordinates**: the ordered product determines the family. -/
+/-- *Uniqueness of ordered coordinates*: the ordered product determines the family. -/
 theorem orderedProd_injective : Function.Injective (orderedProd (ι := ι) (R := R)) :=
   toGL_comp_orderedProd_injective.of_comp
 
-/-- Every upper-unitriangular matrix `u` is the matrix of the ordered product of the family
-`-(u⁻¹)_{ij}`. -/
+/-- Every upper-unitriangular matrix {lean}`u` is the matrix of the ordered product of the family
+$`-(u^{-1})_{ij}`. -/
 private theorem toGL_orderedProd_neg_upperUnitriangularEntries_inv
     (u : upperUnitriangularGroup ι R) :
     toGL (orderedProd (-upperUnitriangularEntries u⁻¹)) = u := by
@@ -281,9 +291,9 @@ private theorem toGL_orderedProd_neg_upperUnitriangularEntries_inv
 
 /-! ### Ordered coordinates -/
 
-/-- **Ordered coordinates** on the upper unipotent subgroup (Milnor, Lemma 9.14): every
-`t ∈ T_ι(R)` is the ordered product `∏_{i < j} x_{ij}(a_{ij})` of a unique family `a`, namely
-`a_{ij} = -(φ(t)⁻¹)_{ij}`. -/
+/-- *Ordered coordinates* on the upper unipotent subgroup (Milnor, Lemma 9.14): every
+$`t \in T_{\iota}(R)` is the ordered product $`\prod_{i < j} x_{ij}(a_{ij})` of a unique family
+$`a`, namely $`a_{ij} = -(\varphi(t)^{-1})_{ij}`. -/
 noncomputable def upperUnipotentEquivFun :
     upperUnipotentSubgroup ι R ≃ ({p : ι × ι // p.1 < p.2} → R) where
   toFun t := -upperUnitriangularEntries (upperUnipotentEquiv ι R t)⁻¹
@@ -297,12 +307,13 @@ noncomputable def upperUnipotentEquivFun :
     funext p
     simp [h]
 
-/-- The ordered coordinates of `t` are the negated entries above the diagonal of `φ(t)⁻¹`. -/
+/-- The ordered coordinates of {lean}`t` are the negated entries above the diagonal of
+$`\varphi(t)^{-1}`. -/
 theorem upperUnipotentEquivFun_apply (t : upperUnipotentSubgroup ι R) :
     upperUnipotentEquivFun t = -upperUnitriangularEntries (upperUnipotentEquiv ι R t)⁻¹ := by
   rw [upperUnipotentEquivFun, Equiv.coe_fn_mk]
 
-/-- The element with ordered coordinates `a` is the ordered product of `a`. -/
+/-- The element with ordered coordinates {lean}`a` is the ordered product of {lean}`a`. -/
 @[simp]
 theorem coe_upperUnipotentEquivFun_symm_apply (a : {p : ι × ι // p.1 < p.2} → R) :
     ((upperUnipotentEquivFun.symm a : upperUnipotentSubgroup ι R) : IndexedSteinbergGroup ι R) =
@@ -325,15 +336,15 @@ theorem orderedProd_upperUnipotentEquivFun (t : upperUnipotentSubgroup ι R) :
     orderedProd (upperUnipotentEquivFun t) = t := by
   rw [← coe_upperUnipotentEquivFun_symm_apply, Equiv.symm_apply_apply]
 
-/-- **Every element of the upper unipotent subgroup is an ordered product**
-`∏_{i < j} x_{ij}(a_{ij})`, of a unique family
-(`TauCeti.IndexedSteinbergGroup.orderedProd_injective`). -/
+/-- *Every element of the upper unipotent subgroup is an ordered product*
+$`\prod_{i < j} x_{ij}(a_{ij})`, of a unique family
+({name}`TauCeti.IndexedSteinbergGroup.orderedProd_injective`). -/
 theorem exists_orderedProd_eq {t : IndexedSteinbergGroup ι R}
     (ht : t ∈ upperUnipotentSubgroup ι R) : ∃ a, orderedProd a = t :=
   ⟨upperUnipotentEquivFun ⟨t, ht⟩, orderedProd_upperUnipotentEquivFun ⟨t, ht⟩⟩
 
-/-- The ordered coordinates of a generator `x_{ij}(r)`, `i < j`, are `r` at `(i, j)` and `0` at
-every other pair. -/
+/-- The ordered coordinates of a generator $`x_{ij}(r)`, $`i < j`, are {lean}`r` at $`(i, j)` and
+$`0` at every other pair. -/
 @[simp]
 theorem upperUnipotentEquivFun_x {i j : ι} (hij : i < j) (r : R) :
     upperUnipotentEquivFun ⟨x hij.ne r, x_mem_upperUnipotentSubgroup hij r⟩ =
@@ -350,8 +361,8 @@ theorem upperUnipotentEquivFun_x {i j : ι} (hij : i < j) (r : R) :
     rw [UpperUnitriangularGroup.coe_transvection_apply_of_ne hij _ h, Matrix.one_apply_ne hkl.ne,
       neg_zero, Pi.single_eq_of_ne hne]
 
-/-- The ordered product of the family that is `r` at `(i, j)` and `0` at every other pair is the
-generator `x_{ij}(r)`. -/
+/-- The ordered product of the family that is {lean}`r` at $`(i, j)` and $`0` at every other pair is
+the generator $`x_{ij}(r)`. -/
 @[simp]
 theorem orderedProd_single {i j : ι} (hij : i < j) (r : R) :
     orderedProd (Pi.single ⟨(i, j), hij⟩ r) = x hij.ne r := by
@@ -359,9 +370,9 @@ theorem orderedProd_single {i j : ι} (hij : i < j) (r : R) :
 
 /-! ### Covering pairs -/
 
-/-- For a covering pair `i ⋖ j`, the `(i, j)` entry of the matrix of the ordered product of `a` is
-the coordinate `a_{ij}`: it is the negative of the `(i, j)` entry of the inverse matrix, which is
-`-a_{ij}`. -/
+/-- For a covering pair {lean}`i ⋖ j`, the $`(i, j)` entry of the matrix of the ordered product of
+{lean}`a` is the coordinate $`a_{ij}`: it is the negative of the $`(i, j)` entry of the inverse
+matrix, which is $`-a_{ij}`. -/
 theorem toGL_orderedProd_apply_of_covBy {i j : ι} (hij : i ⋖ j)
     (a : {p : ι × ι // p.1 < p.2} → R) :
     (toGL (orderedProd a) : Matrix ι ι R) i j = a ⟨(i, j), hij.lt⟩ := by
@@ -375,10 +386,10 @@ section Finite
 
 variable [Finite ι]
 
-/-- For a covering pair `i ⋖ j`, the factorization `t = x_{ij}(a) t′` with `t′ ∈ T′_{ij}`
-(`TauCeti.IndexedSteinbergGroup.exists_x_mul_eq_of_mem_upperUnipotentSubgroup`) has unique
-factors: `a` is the `(i, j)` entry of the matrix
-(`TauCeti.IndexedSteinbergGroup.toGL_x_mul_apply_of_covBy`), and then `t′` is determined. -/
+/-- For a covering pair {lean}`i ⋖ j`, the factorization $`t = x_{ij}(a) t'` with $`t' \in T'_{ij}`
+({name}`TauCeti.IndexedSteinbergGroup.exists_x_mul_eq_of_mem_upperUnipotentSubgroup`) has unique
+factors: {lean}`a` is the $`(i, j)` entry of the matrix
+({name}`TauCeti.IndexedSteinbergGroup.toGL_x_mul_apply_of_covBy`), and then $`t'` is determined. -/
 theorem eq_and_eq_of_x_mul_eq_x_mul {i j : ι} (hij : i ⋖ j) {a b : R}
     {t s : IndexedSteinbergGroup ι R} (ht : t ∈ upperUnipotentSubgroupExcept R i j)
     (hs : s ∈ upperUnipotentSubgroupExcept R i j) (h : x hij.lt.ne a * t = x hij.lt.ne b * s) :

@@ -8,45 +8,47 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Levi
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus in the symplectic group
 
-For a family of units `t : Fin m → Rˣ`, the block-diagonal matrix
+For a family of units $`t : \operatorname{Fin}(m) \to R^\times`, the block-diagonal matrix
 
-```text
+```
 diag(t₀, …, tₘ₋₁, t₀⁻¹, …, tₘ₋₁⁻¹)
 ```
 
 preserves the standard alternating form. This file packages these matrices as the homomorphism
-`TauCeti.GLSymplecticFin.diagonal` into `Sp₂ₘ(R)` and computes conjugation on every standard
-symplectic root subgroup. A symplectic matrix belongs to this image exactly when its underlying
-matrix is diagonal.
+{forward}`TauCeti.GLSymplecticFin.diagonal` into $`\operatorname{Sp}_{2m}(R)` and computes
+conjugation on every standard symplectic root subgroup. A symplectic matrix belongs to this image
+exactly when its underlying matrix is diagonal.
 
-The five root characters are `tᵢ²`, `tᵢ⁻²`, `tᵢtⱼ⁻¹`, `tᵢtⱼ`, and
-`(tᵢtⱼ)⁻¹` for the roots `2eᵢ`, `-2eᵢ`, `eᵢ-eⱼ`, `eᵢ+eⱼ`, and
-`-eᵢ-eⱼ`, respectively. The uniform theorem
-`TauCeti.GLSymplecticFin.diagonal_mul_rootSubgroup_mul_inv` records the corresponding pinning
-equation.
+The five root characters are $`t_i^2`, $`t_i^{-2}`, $`t_it_j^{-1}`, $`t_it_j`, and $`(t_it_j)^{-1}`
+for the roots $`2e_i`, $`-2e_i`, $`e_i-e_j`, $`e_i+e_j`, and $`-e_i-e_j`, respectively. The uniform
+theorem {forward}`TauCeti.GLSymplecticFin.diagonal_mul_rootSubgroup_mul_inv` records the
+corresponding pinning equation.
 
 ## Main declarations
 
-* `TauCeti.GLSymplecticFin.diagonal`: the diagonal split-torus homomorphism into the symplectic
-  matrix group, the Levi embedding of the diagonal torus of `GL m`
-  (`TauCeti.GLSymplecticFin.leviHom_diagGL`).
-* `TauCeti.GLSymplecticFin.diagonalTorus`: the subgroup of paired diagonal matrices, with
-  membership characterized by `TauCeti.GLSymplecticFin.mem_diagonalTorus_iff`.
-* `TauCeti.GLSymplecticFin.RootSubgroupIndex.character`: the character of the diagonal torus
-  belonging to a root.
-* `TauCeti.GLSymplecticFin.diagonal_mul_rootSubgroup_mul_inv`: conjugation scales a root parameter
-  by its root character.
+* {forward}`TauCeti.GLSymplecticFin.diagonal`: the diagonal split-torus homomorphism into the
+  symplectic matrix group, the Levi embedding of the diagonal torus of $`\operatorname{GL} m`
+  ({forward}`TauCeti.GLSymplecticFin.leviHom_diagGL`).
+* {forward}`TauCeti.GLSymplecticFin.diagonalTorus`: the subgroup of paired diagonal matrices, with
+  membership characterized by {forward}`TauCeti.GLSymplecticFin.mem_diagonalTorus_iff`.
+* {forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.character`: the character of the diagonal
+  torus belonging to a root.
+* {forward}`TauCeti.GLSymplecticFin.diagonal_mul_rootSubgroup_mul_inv`: conjugation scales a root
+  parameter by its root character.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §23 and §24.6.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §23 and §24.6.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
 
-These conjugation calculations supply the root-action equations used in the standard type-`C`
+These conjugation calculations supply the root-action equations used in the standard type-$`C`
 pinning.
 -/
 
@@ -64,8 +66,8 @@ section Coordinates
 
 variable [Monoid R]
 
-/-- The diagonal entries of a standard symplectic torus element in `Fin (m + m)` coordinates:
-`t i` on the first block and `(t i)⁻¹` on the second. -/
+/-- The diagonal entries of a standard symplectic torus element in {lean}`Fin (m + m)` coordinates:
+$`t i` on the first block and $`(t i)^{-1}` on the second. -/
 def diagonalCoordinates (t : Fin m → Rˣ) (k : Fin (m + m)) : Rˣ :=
   Sum.elim t (fun i ↦ (t i)⁻¹) (finSumFinEquiv.symm k)
 
@@ -92,8 +94,8 @@ private theorem finSumFinEquiv_symm_addNat (i : Fin m) :
     finSumFinEquiv.symm (i.addNat m) = Sum.inr i := by
   rw [← Fin.natAdd_eq_addNat, finSumFinEquiv_symm_apply_natAdd]
 
-/-- **The diagonal split torus in the standard symplectic matrix group.** It sends `t` to the
-diagonal matrix with entries `t i` on the first block and `(t i)⁻¹` on the second. -/
+/-- *The diagonal split torus in the standard symplectic matrix group.* It sends $`t` to the
+diagonal matrix with entries $`t i` on the first block and $`(t i)^{-1}` on the second. -/
 noncomputable def diagonal : (Fin m → Rˣ) →* GLSymplecticFin m R :=
   leviHom.comp GeneralLinearGroup.diagonal
 
@@ -130,8 +132,8 @@ theorem coe_diagonal (t : Fin m → Rˣ) :
       · have hji : j ≠ i := Ne.symm hij
         simp [hij, hji]
 
-/-- **The symplectic diagonal torus is the diagonal torus of the Levi subgroup**: the paired
-diagonal matrix of `t` is the Levi embedding of the diagonal matrix of `t`. -/
+/-- *The symplectic diagonal torus is the diagonal torus of the Levi subgroup*: the paired
+diagonal matrix of {lean}`t` is the Levi embedding of the diagonal matrix of {lean}`t`. -/
 theorem leviHom_diagGL (t : Fin m → Rˣ) : leviHom (GeneralLinearGroup.diagonal t) = diagonal t :=
   (rfl)
 
@@ -165,7 +167,8 @@ theorem coe_diagonalTorusEquiv_apply (t : Fin m → Rˣ) :
     ((diagonalTorusEquiv R m t : diagonalTorus R m) : GLSymplecticFin m R) = diagonal t :=
   MonoidHom.ofInjective_apply diagonal_injective
 
-/-- The `i`-th coordinate of a torus element is its `i`-th diagonal entry in the first block. -/
+/-- The {lean}`i`-th coordinate of a torus element is its {lean}`i`-th diagonal entry in the first
+block. -/
 @[simp]
 theorem coe_diagonalTorusEquiv_symm_apply (g : diagonalTorus R m) (i : Fin m) :
     (((diagonalTorusEquiv R m).symm g i : Rˣ) : R) =
@@ -280,8 +283,8 @@ section Matrix
 
 variable [CommRing R]
 
-/-- **Conjugation by a diagonal symplectic matrix acts on each root subgroup through its root
-character.** -/
+/-- *Conjugation by a diagonal symplectic matrix acts on each root subgroup through its root
+character.* -/
 theorem diagonal_mul_rootSubgroup_mul_inv (root : RootSubgroupIndex m) (t : Fin m → Rˣ)
     (c : Multiplicative R) :
     diagonal t * root.hom c * (diagonal t)⁻¹ =

@@ -14,45 +14,57 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Indicator
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.Rank.Idempotent
 import TauCeti.LinearAlgebra.Matrix.SmithNormalForm.ValuationPair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa decomposition along an idempotent
 
-Let `ε` be an idempotent matrix over a commutative ring `k`, and `N` the range of
-`IsIdempotentElem.radicalHom` (for a full matrix algebra over a field, the unipotent radical of the
-parabolic subgroup stabilising the image of `ε`). For a subring `O` of `k` containing the entries
-of `ε`, write `K` for `GL_n(O)` (the range of `Matrix.GeneralLinearGroup.map O.subtype`). If `h`
-commutes with `ε` and `u ∈ N`, then `h u ∈ K` forces `h ∈ K`; so for `g ∈ K N` the product `g h`
-lies in `K N` exactly when `h ∈ K`.
+Let $`\varepsilon` be an idempotent matrix over a commutative ring $`k`, and $`N` the range of
+{name}`IsIdempotentElem.radicalHom` (for a full matrix algebra over a field, the unipotent radical
+of the parabolic subgroup stabilising the image of $`\varepsilon`). For a subring $`O` of $`k`
+containing the entries of $`\varepsilon`, write $`K` for $`\operatorname{GL}_n(O)` (the range of
+{name}`Matrix.GeneralLinearGroup.map` applied to {name}`Subring.subtype`). If $`h` commutes with
+$`\varepsilon` and $`u \in N`, then $`h u \in K` forces $`h \in K`; so for $`g \in K N` the
+product $`g h` lies in $`K N` exactly when $`h \in K`.
 
-For matrices over a field `F` with a subring `O` that is a valuation pair
-(`Subring.IsValuationPair`, for instance a valuation subring), let `p_T = diagonal (T.indicator 1)`
-be the coordinate projector of a set `T` of coordinates. The **Iwasawa decomposition** says that
-every idempotent of the rank of `p_T` is `g p_T g⁻¹` for some `g ∈ K N`
-(`Subring.IsValuationPair.exists_mem_mul_range_radicalHom_semiconjBy`), and that every invertible
-matrix lies in `K N H`, with `H = (Submonoid.centralizer {p_T}).units` the centralizer of `p_T`
-(`Subring.IsValuationPair.exists_mul_mem_mul_range_radicalHom`). The proof diagonalises the
-idempotent on both sides over `O`, permutes the coordinates
-(`TauCeti.exists_permutationGL_inv_mul_diagonal_indicator_mul`) and conjugates it by an element of
-`N` (`IsIdempotentElem.semiconjBy_radicalHom_sub`).
+For matrices over a field $`F` with a subring $`O` that is a valuation pair
+({name}`Subring.IsValuationPair`, for instance a valuation subring), let
+$`p_T = \operatorname{diagonal}(\operatorname{indicator}(T, 1))` be the coordinate projector of a
+set $`T` of coordinates. The *Iwasawa decomposition* says that every idempotent of the rank of
+$`p_T` is $`g p_T g^{-1}` for some $`g \in K N`
+({forward}`Subring.IsValuationPair.exists_mem_mul_range_radicalHom_semiconjBy`), and that every
+invertible matrix lies in $`K N H`, with $`H = \operatorname{centralizer}(\{p_T\})^\times` the
+centralizer of $`p_T` ({forward}`Subring.IsValuationPair.exists_mul_mem_mul_range_radicalHom`). The
+proof diagonalises the idempotent on both sides over $`O`, permutes the coordinates
+({name}`TauCeti.exists_permutationGL_inv_mul_diagonal_indicator_mul`) and conjugates it by an
+element of $`N` ({name}`IsIdempotentElem.semiconjBy_radicalHom_sub`).
 
 ## Main results
 
-* `IsIdempotentElem.mem_range_map_subtype_of_mul_mem`: for an idempotent `ε` with entries in `O`,
-  `h` commuting with `ε` and `u ∈ N`, if `h u` lies in `GL_n(O)` then so does `h`.
-* `IsIdempotentElem.mul_mem_mul_range_radicalHom_iff`: for an idempotent `ε` with entries in `O`,
-  `g ∈ K N` and `h` commuting with `ε`, `g h ∈ K N` exactly when `h ∈ K`.
-* `Subring.IsValuationPair.exists_mem_mul_range_radicalHom_semiconjBy` and
-  `Subring.IsValuationPair.exists_mul_mem_mul_range_radicalHom`: the Iwasawa decomposition.
+* {forward}`IsIdempotentElem.mem_range_map_subtype_of_mul_mem`: for an idempotent $`\varepsilon`
+  with entries in $`O`, $`h` commuting with $`\varepsilon` and $`u \in N`, if $`h u` lies in
+  $`\operatorname{GL}_n(O)` then so does $`h`.
+* {forward}`IsIdempotentElem.mul_mem_mul_range_radicalHom_iff`: for an idempotent $`\varepsilon`
+  with entries in $`O`, $`g \in K N` and $`h` commuting with $`\varepsilon`, $`g h \in K N` exactly
+  when $`h \in K`.
+* {forward}`Subring.IsValuationPair.exists_mem_mul_range_radicalHom_semiconjBy` and
+  {forward}`Subring.IsValuationPair.exists_mul_mem_mul_range_radicalHom`: the Iwasawa decomposition.
 
 ## References
 
-* The statements follow `New.mem_intGL_of_mul_radical`, `New.mul_mem_iwasawaSet_iff`,
-  `New.exists_mem_iwasawaSet_semiconjBy` and `New.exists_mul_mem_iwasawaSet` in
-  `src/Lib/Adelic/TraceFormula/CoprimeFactors.lean` of the community Riemann hypothesis repository
-  (https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`, Apache 2.0,
-  descended from grh-lean, https://github.com/lsernau/grh-lean). Here the integral conjugator comes
-  from a two-sided diagonalisation and a permutation of coordinates instead of column spaces.
+* The statements follow the source's integrality lemma for the radical factor, the source's
+  membership criterion for the Iwasawa set, the source's semiconjugation lemma for the Iwasawa set
+  and the source's Iwasawa decomposition lemma in
+  [src/Lib/Adelic/TraceFormula/CoprimeFactors.lean][CoprimeFactors] of the community Riemann
+  hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis at
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from grh-lean,
+  https://github.com/lsernau/grh-lean). Here the integral conjugator comes from a two-sided
+  diagonalisation and a permutation of coordinates instead of column spaces.
+
+[CoprimeFactors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -65,9 +77,10 @@ open TauCeti
 
 namespace IsIdempotentElem
 
-/-- **Integrality of the block diagonal factor.** Let `ε` be an idempotent matrix with entries in
-the subring `O`, `h` an invertible matrix commuting with `ε` and `u` in the range of
-`hε.radicalHom`. If `h u` lies in `GL_n(O)`, so does `h`. -/
+/-- *Integrality of the block diagonal factor.* Let {lean}`ε` be an idempotent matrix with entries
+in the subring {lean}`O`, {lean}`h` an invertible matrix commuting with {lean}`ε` and {lean}`u` in
+the range of {lean}`hε.radicalHom`. If $`h u` lies in $`\operatorname{GL}_n(O)`, so does {lean}`h`.
+-/
 theorem mem_range_map_subtype_of_mul_mem {k n : Type*} [CommRing k] [Fintype n] [DecidableEq n]
     {O : Subring k} {ε : Matrix n n k} (hε : IsIdempotentElem ε) (hεO : ε ∈ O.matrix)
     {h u : GL n k} (hh : h ∈ (Submonoid.centralizer {ε}).units) (hu : u ∈ hε.radicalHom.range)
@@ -85,9 +98,9 @@ theorem mem_range_map_subtype_of_mul_mem {k n : Type*} [CommRing k] [Fintype n] 
   exact (h_iff h).2 ⟨hε.val_mem_of_mul_mem hεO hh hu h_val,
     hε.val_mem_of_mul_mem hεO (inv_mem hh) hu' h_val_inv⟩
 
-/-- Let `ε` be an idempotent matrix with entries in `O`, `K = GL_n(O)` and `N` the range of
-`hε.radicalHom`. For `g ∈ K N` and `h` commuting with `ε`, the product `g h` lies in `K N` exactly
-when `h` lies in `K`. -/
+/-- Let {lean}`ε` be an idempotent matrix with entries in {lean}`O`, $`K = \operatorname{GL}_n(O)`
+and $`N` the range of {lean}`hε.radicalHom`. For $`g \in K N` and {lean}`h` commuting with
+{lean}`ε`, the product $`g h` lies in $`K N` exactly when {lean}`h` lies in $`K`. -/
 theorem mul_mem_mul_range_radicalHom_iff {k n : Type*} [CommRing k] [Fintype n] [DecidableEq n]
     {O : Subring k} {ε : Matrix n n k} (hε : IsIdempotentElem ε) (hεO : ε ∈ O.matrix)
     {g h : GL n k}
@@ -115,10 +128,12 @@ namespace Subring.IsValuationPair
 
 variable {F n : Type*} [Field F] [Fintype n] [DecidableEq n] {O : Subring F}
 
-/-- **Iwasawa decomposition, for idempotents.** Let `O` be a valuation pair in the field `F` (for
-instance a valuation subring), `T` a set of coordinates with coordinate projector
-`p_T = diagonal (T.indicator 1)`, and `e` an idempotent matrix of the same rank as `p_T`. Then
-`e = g p_T g⁻¹` for some `g` in `GL_n(O) N`, with `N` the range of the `radicalHom` of `p_T`. -/
+/-- *Iwasawa decomposition, for idempotents.* Let {lean}`O` be a valuation pair in the field
+{lean}`F` (for instance a valuation subring), {lean}`T` a set of coordinates with coordinate
+projector $`p_T = \operatorname{diagonal}(\operatorname{indicator}(T, 1))`, and {lean}`e` an
+idempotent matrix of the same rank as $`p_T`. Then $`e = g p_T g^{-1}` for some $`g` in
+$`\operatorname{GL}_n(O) N`, with $`N` the range of the {name}`IsIdempotentElem.radicalHom` of
+$`p_T`. -/
 theorem exists_mem_mul_range_radicalHom_semiconjBy (hO : O.IsValuationPair)
     {e : Matrix n n F} (he : IsIdempotentElem e) {T : Set n}
     (hT : (diagonal (T.indicator 1) : Matrix n n F).rank = e.rank) :
@@ -176,10 +191,11 @@ theorem exists_mem_mul_range_radicalHom_semiconjBy (hO : O.IsValuationPair)
   rw [Units.val_mul]
   exact h_conj.mul_left (hp.semiconjBy_radicalHom_sub hp_e₂ he₂_p)
 
-/-- **Iwasawa decomposition.** Let `O` be a valuation pair in the field `F` (for instance a
-valuation subring) and `T` a set of coordinates with coordinate projector `p_T`. Every invertible
-matrix `g` has `g h ∈ GL_n(O) N` for some `h` commuting with `p_T`, where `N` is the range of the
-`radicalHom` of `p_T`: that is, `GL_n(F) = GL_n(O) N H` with `H` the centralizer of `p_T`. -/
+/-- *Iwasawa decomposition.* Let {lean}`O` be a valuation pair in the field {lean}`F` (for instance
+a valuation subring) and {lean}`T` a set of coordinates with coordinate projector $`p_T`. Every
+invertible matrix {lean}`g` has $`g h \in \operatorname{GL}_n(O) N` for some $`h` commuting with
+$`p_T`, where $`N` is the range of the {name}`IsIdempotentElem.radicalHom` of $`p_T`: that is,
+$`\operatorname{GL}_n(F) = \operatorname{GL}_n(O) N H` with $`H` the centralizer of $`p_T`. -/
 theorem exists_mul_mem_mul_range_radicalHom (hO : O.IsValuationPair) (T : Set n) (g : GL n F) :
     ∃ h ∈ (Submonoid.centralizer {diagonal (T.indicator 1)}).units,
       g * h ∈ ((GeneralLinearGroup.map (n := n) O.subtype).range : Set (GL n F)) *

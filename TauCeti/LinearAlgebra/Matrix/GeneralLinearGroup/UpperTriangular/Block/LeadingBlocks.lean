@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Bl
 import TauCeti.Data.Matrix.Mul
 import TauCeti.LinearAlgebra.Matrix.Block
 
+set_option doc.verso true
+
 /-!
 # Leading blocks of invertible block triangular matrices
 
@@ -18,11 +20,12 @@ successive leading-block determinants. This computes products of determinant cha
 flag, even when the characters differ from one step to the next.
 
 The character calculation is the finite determinant calculation in
-`New.Data.lowerChain_mem_levelSpace` in [lsernau/grh-lean, `RowChain.lean`][row-chain]
+[New.Data.lowerChain_mem_levelSpace][RowChain-372] in [lsernau/grh-lean, `RowChain.lean`][row-chain]
 (Apache 2.0, Copyright 2026 Anthropic, PBC), and adapted from TauCetiProject/TauCeti#50549 by
 sqrt-of-2.
 
 [row-chain]: https://github.com/lsernau/grh-lean/blob/72fead1/grh/src/New/UpperBound/Objects/RowChain.lean
+[RowChain-372]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/RowChain.lean#L372
 -/
 
 public section
@@ -91,8 +94,9 @@ theorem leadingBlock_mul_inclusion (g : blockTriangularGroup R b) (p q : α → 
       simp only [B, e, coe_leadingBlock, toBlock_def, submatrix_submatrix, Subtype.val_comp_map,
         Function.id_comp]
 
-/-- The ratio of leading determinants at the closed and strict cuts at `a` is the determinant
-on block `a`. This is an identity of units, without a domain hypothesis on the coefficient ring. -/
+/-- The ratio of leading determinants at the closed and strict cuts at {lean}`a` is the determinant
+on block {lean}`a`. This is an identity of units, without a domain hypothesis on the coefficient
+ring. -/
 @[simp] theorem det_leadingBlock_le_div_lt (g : blockTriangularGroup R b) (a : α) :
     GeneralLinearGroup.det (leadingBlock (· ≤ a) (IsLowerSet.Iic a) g) /
       GeneralLinearGroup.det (leadingBlock (· < a) (IsLowerSet.Iio a) g) =
@@ -134,9 +138,9 @@ theorem det_leadingBlock_le_div_le_of_covBy (g : blockTriangularGroup R b) {a a'
     exact det_toBlock_congr rfl fun _ ↦ h.lt_iff_le_left.symm
   rw [hcut, det_leadingBlock_le_div_lt]
 
-/-- For a flag with blocks `0, …, m` and functions `χ j` (such as determinant characters), the
-product of `χ j` over the ratios of successive leading determinants equals the product of `χ j`
-over the determinants of the blocks `1, …, m`. -/
+/-- For a flag with blocks $`0, \ldots, m` and functions $`\chi j` (such as determinant characters),
+the product of $`\chi j` over the ratios of successive leading determinants equals the product of
+$`\chi j` over the determinants of the blocks $`1, \ldots, m`. -/
 theorem prod_apply_det_leadingBlock_div {m : ℕ} {b : ι → Fin (m + 1)}
     {C : Type*} [CommMonoid C] (g : blockTriangularGroup R b) (χ : Fin m → Rˣ → C) :
     (∏ j : Fin m, χ j

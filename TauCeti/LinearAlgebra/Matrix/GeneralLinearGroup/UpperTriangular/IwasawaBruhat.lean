@@ -14,81 +14,93 @@ public import TauCeti.LinearAlgebra.Matrix.Permutation
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Transvection
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Bruhat
 import TauCeti.LinearAlgebra.Matrix.Transvection.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Iwasawa–Bruhat decomposition of `GL_m` over a valued field
+# The Iwasawa–Bruhat decomposition of $`\operatorname{GL}_m` over a valued field
 
-Let `K` be a field with a valuation subring `𝒪` (for instance the ring of integers of a
-nonarchimedean local field), and let `I₁ ⊆ GL_m(K)` be the image of the pro-`p` Iwahori subgroup
-`TauCeti.iwahoriOne m 𝒪` of `GL_m(𝒪)`: the integral invertible matrices that are upper
-unitriangular modulo the maximal ideal. In terms of the valuation `v` of `𝒪`, a matrix `k ∈ GL_m(K)`
-lies in `I₁` exactly when all its entries have `v ≤ 1`, its entries below the diagonal have
-`v < 1`, and `v (k i i - 1) < 1` for every `i` (imported as `TauCeti.mem_map_iwahoriOne_iff` from
-`UpperTriangular.Iwahori.Valuation`).
+Let $`K` be a field with a valuation subring $`\mathcal{O}` (for instance the ring of integers of a
+nonarchimedean local field), and let $`I_1 \subseteq \operatorname{GL}_m(K)` be the image of the
+pro-$`p` Iwahori subgroup {name}`TauCeti.iwahoriOne` applied to $`m` and 𝒪 of
+$`\operatorname{GL}_m(\mathcal{O})`: the integral invertible matrices that are upper unitriangular
+modulo the maximal ideal. In terms of the valuation $`v` of $`\mathcal{O}`, a matrix
+$`k \in \operatorname{GL}_m(K)` lies in $`I_1` exactly when all its entries have $`v \le 1`, its
+entries below the diagonal have $`v < 1`, and $`v(k_{ii} - 1) < 1` for every $`i` (imported as
+{name}`TauCeti.mem_map_iwahoriOne_iff` from
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Valuation`).
 
-The **Iwasawa–Bruhat decomposition** says that every `g ∈ GL_m(K)` factors as
+The *Iwasawa–Bruhat decomposition* says that every $`g \in \operatorname{GL}_m(K)` factors as
 
-`g = u * t * σ * k`,
+$`g = u \cdot t \cdot \sigma \cdot k`,
 
-with `u` upper unitriangular over `K`, `t` diagonal, `σ` a permutation matrix and `k ∈ I₁`; and
-that for `g ∈ I₁` the factor `u` can be chosen in `I₁` with `u⁻¹ * g` lower triangular (the
-Iwahori factorization of `I₁`). It is a decomposition `GL_m(K) = U(K) · N · I₁` along the
-pro-`p` Iwahori subgroup, `N` the monomial matrices, without any Bruhat–Tits theory.
+with $`u` upper unitriangular over $`K`, $`t` diagonal, $`\sigma` a permutation matrix and
+$`k \in I_1`; and that for $`g \in I_1` the factor $`u` can be chosen in $`I_1` with
+$`u^{-1} \cdot g` lower triangular (the Iwahori factorization of $`I_1`). It is a decomposition
+$`\operatorname{GL}_m(K) = U(K) \cdot N \cdot I_1` along the pro-$`p` Iwahori subgroup, $`N` the
+monomial matrices, without any Bruhat–Tits theory.
 
 ## The construction
 
-Call `p` the *pivot* of a nonzero vector `x : m → K` if `p` is the first index at which `v ∘ x`
-takes its largest value. A row of `k ∈ I₁` has its pivot at the
-diagonal, and a row of `t * σ * k` is a nonzero multiple of a row of `k`. So `g = u * t * σ * k`
-says exactly that the rows of `u⁻¹ * g` have pairwise distinct pivots, and then `t`, `σ` and `k`
-are read off these rows. The rows are produced by elimination from the bottom up:
+Call $`p` the _pivot_ of a nonzero vector $`x : m \to K` if $`p` is the first index at which
+$`v \circ x` takes its largest value. A row of $`k \in I_1` has its pivot at the diagonal, and a row
+of $`t \cdot \sigma \cdot k` is a nonzero multiple of a row of $`k`. So
+$`g = u \cdot t \cdot \sigma \cdot k` says exactly that the rows of $`u^{-1} \cdot g` have pairwise
+distinct pivots, and then $`t`, $`\sigma` and $`k` are read off these rows. The rows are produced by
+elimination from the bottom up:
 
-* for a subspace `W` of `K^m`, vectors of `W` with pairwise distinct pivots are linearly
+* for a subspace $`W` of $`K^m`, vectors of $`W` with pairwise distinct pivots are linearly
   independent (an ultrametric argument at the first pivot of largest weight), while a nonzero
-  vector of `W` vanishing at all pivots of `W` is impossible; so the set `P(W)` of pivots of the
-  nonzero vectors of `W` has `dim W` elements and restriction to `P(W)` is an isomorphism
-  `W ≃ K^{P(W)}`;
-* for each row `g_i`, subtract the vector of `W_{i+1} = span (g_j)_{j > i}` that agrees with
-  `g_i` on `P(W_{i+1})`. The difference is nonzero and vanishes on `P(W_{i+1})`, so its pivot
-  lies in `P(W_i) \ P(W_{i+1})`; these sets are disjoint for distinct `i`.
+  vector of $`W` vanishing at all pivots of $`W` is impossible; so the set $`P(W)` of pivots of the
+  nonzero vectors of $`W` has $`\dim W` elements and restriction to $`P(W)` is an isomorphism
+  $`W \simeq K^{P(W)}`;
+* for each row $`g_i`, subtract the vector of $`W_{i+1} = \operatorname{span}(g_j)_{j > i}` that
+  agrees with $`g_i` on $`P(W_{i+1})`. The difference is nonzero and vanishes on $`P(W_{i+1})`, so
+  its pivot lies in $`P(W_i) \setminus P(W_{i+1})`; these sets are disjoint for distinct $`i`.
 
-For `g ∈ I₁` the Iwahori factorization
-`TauCeti.exists_mem_upperUnitriangularGroup_isLowerTriangular_inv_mul` over `𝒪` gives the
-factor `u`, with `t = σ = 1`.
+For $`g \in I_1` the Iwahori factorization
+{name}`TauCeti.exists_mem_upperUnitriangularGroup_isLowerTriangular_inv_mul` over $`\mathcal{O}`
+gives the factor $`u`, with $`t = \sigma = 1`.
 
-The file also establishes stability of `I₁` under conjugation by an adjacent transposition
-(after a right transvection adjustment), which feeds into the pro-`p` Iwahori–Hecke quadratic
+The file also establishes stability of $`I_1` under conjugation by an adjacent transposition
+(after a right transvection adjustment), which feeds into the pro-$`p` Iwahori–Hecke quadratic
 relation.
 
 ## Main results
 
-* `TauCeti.conj_swap_mem_map_iwahoriOne_of_valuation_lt_one`: conjugating `g ∈ I₁` by an adjacent
-  transposition `a ⋖ b` stays in `I₁` whenever `v (g a b) < 1`.
-* `TauCeti.exists_conj_swap_mul_transvectionUnit_mem_map_iwahoriOne`: every `g ∈ I₁` admits
-  `c ∈ 𝒪` such that conjugating `g * x_{ab}(c)` by an adjacent transposition stays in `I₁`.
-* `TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul`: the Iwasawa–Bruhat decomposition
-  `g = u * t * σ * k`.
-* `TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul_and_isLowerTriangular`: the same
-  decomposition, with `u ∈ I₁` and `u⁻¹ * g` lower triangular when `g ∈ I₁`.
-* `TauCeti.exists_contracting_decomposition_iwahoriOne`: when `[MulArchimedean 𝒪.ValueGroupˣ]` and
-  `s` is strictly dominant, every `g ∈ GL_m(K)` factors as `g = u * t * w * k` with
-  `w ∈ Set.range permutationGL`, `k ∈ I₁`, eventually
-  `GeneralLinearGroup.diagonal s ^ n * u * (GeneralLinearGroup.diagonal s ^ n)⁻¹ ∈ I₁`,
-  and eventually `GeneralLinearGroup.diagonal s ^ n * t ∈ T⁺`.
+* {forward}`TauCeti.conj_swap_mem_map_iwahoriOne_of_valuation_lt_one`: conjugating $`g \in I_1` by
+  an adjacent transposition $`a \lessdot b` stays in $`I_1` whenever $`v(g_{ab}) < 1`.
+* {forward}`TauCeti.exists_conj_swap_mul_transvectionUnit_mem_map_iwahoriOne`: every $`g \in I_1`
+  admits $`c \in \mathcal{O}` such that conjugating $`g \cdot x_{ab}(c)` by an adjacent
+  transposition stays in $`I_1`.
+* {forward}`TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul`: the Iwasawa–Bruhat decomposition
+  $`g = u \cdot t \cdot \sigma \cdot k`.
+* {forward}`TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul_and_isLowerTriangular`: the same
+  decomposition, with $`u \in I_1` and $`u^{-1} \cdot g` lower triangular when $`g \in I_1`.
+* {forward}`TauCeti.exists_contracting_decomposition_iwahoriOne`: when the instance
+  {name}`MulArchimedean` on the units of {name}`ValuationSubring.ValueGroup` of $`\mathcal{O}` and
+  $`s` is strictly dominant, every $`g \in \operatorname{GL}_m(K)` factors as
+  $`g = u \cdot t \cdot w \cdot k` with $`w` in the range of {name}`TauCeti.permutationGL`,
+  $`k \in I_1`, eventually
+  $`\operatorname{diagonal}(s)^n \cdot u \cdot (\operatorname{diagonal}(s)^n)^{-1} \in I_1`, and
+  eventually $`\operatorname{diagonal}(s)^n \cdot t \in T^+`.
 
 ## References
 
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
   of p-adic Chevalley groups*, Publ. Math. IHÉS 25 (1965), §2.
-* W. Casselman, *Introduction to admissible representations of p-adic groups: `GL_n`*, notes,
-  §13.
-* The Iwasawa–Bruhat proof route follows [grh-lean](https://github.com/lsernau/grh-lean)
-  (Apache 2.0), `grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean`
-  (`New.exists_row_reduction`, `New.exists_iwasawa_bruhat`), formalized independently here;
-  `TauCeti.conj_swap_mem_map_iwahoriOne_of_valuation_lt_one` and
-  `TauCeti.exists_conj_swap_mul_transvectionUnit_mem_map_iwahoriOne` are adapted from
-  `grh/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean` (`New.exists_swap_conj_mem_proIwahori`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC).
+* W. Casselman, _Introduction to admissible representations of p-adic groups:
+  $`\operatorname{GL}_n`_, notes, §13.
+* The Iwasawa–Bruhat proof route follows [grh-lean](https://github.com/lsernau/grh-lean) (Apache
+  2.0),
+  [grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean)
+  (the source's row-reduction lemma, the source's Iwasawa–Bruhat lemma), formalized independently
+  here; {forward}`TauCeti.conj_swap_mem_map_iwahoriOne_of_valuation_lt_one` and
+  {forward}`TauCeti.exists_conj_swap_mul_transvectionUnit_mem_map_iwahoriOne` are adapted from
+  [grh/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean)
+  (the source's swap-conjugation lemma for the pro-Iwahori subgroup, Apache 2.0, Copyright 2026
+  Anthropic, PBC).
 -/
 
 public section
@@ -99,11 +111,12 @@ open Matrix
 
 variable {K : Type*} [Field K] (A : ValuationSubring K) {m : Type*} [Fintype m] [LinearOrder m]
 
-/-! ### Adjacent transpositions in `I₁` -/
+/-! ### Adjacent transpositions in $`I_1` -/
 
-/-- For adjacent indices `a ⋖ b`, conjugating an element `g` of the image of `iwahoriOne m A`
-inside `GL_m(K)` by `permutationGL (Equiv.swap a b)` stays in that image whenever the `(a, b)`
-entry of `g` has valuation `< 1`. -/
+/-- For adjacent indices {lean}`a ⋖ b`, conjugating an element {lean}`g` of the image of
+{lean}`iwahoriOne m A` inside $`\operatorname{GL}_m(K)` by
+{lean}`(permutationGL (Equiv.swap a b) : GL m K)` stays in that image whenever the $`(a, b)` entry
+of {lean}`g` has valuation $`< 1`. -/
 theorem conj_swap_mem_map_iwahoriOne_of_valuation_lt_one {a b : m} (hab : a ⋖ b)
     {g : GL m K} (hg : g ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)))
     (hgab : A.valuation ((g : Matrix m m K) a b) < 1) :
@@ -134,9 +147,10 @@ theorem conj_swap_mem_map_iwahoriOne_of_valuation_lt_one {a b : m} (hab : a ⋖ 
       simpa [Equiv.symm_swap] using hgr_ut.apply_diag (Equiv.swap a b i)
   · simp [MulAut.conj_apply, map_permutationGL]
 
-/-- For adjacent indices `a ⋖ b` in a finite linear order `m` and `g` in the image of the pro-`p`
-Iwahori subgroup `iwahoriOne m A` inside `GL_m(K)`, there exists `c : A` such that conjugating
-`g * x_{ab}(c)` by the transposition `permutationGL (Equiv.swap a b)` stays in that image. -/
+/-- For adjacent indices {lean}`a ⋖ b` in a finite linear order {lean}`m` and {lean}`g` in the image
+of the pro-$`p` Iwahori subgroup {lean}`iwahoriOne m A` inside $`\operatorname{GL}_m(K)`, there
+exists $`c : A` such that conjugating $`g \cdot x_{ab}(c)` by the transposition
+{lean}`(permutationGL (Equiv.swap a b) : GL m K)` stays in that image. -/
 theorem exists_conj_swap_mul_transvectionUnit_mem_map_iwahoriOne {a b : m} (hab : a ⋖ b)
     {g : GL m K}
     (hg : g ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))) :
@@ -165,8 +179,8 @@ theorem exists_conj_swap_mul_transvectionUnit_mem_map_iwahoriOne {a b : m} (hab 
 
 /-! ### Pivots -/
 
-/-- `p` is the *pivot* of `x`: the entry `x p` is nonzero, and `p` is the first index at which
-the valuation of the entries of `x` is largest. -/
+/-- {lean}`p` is the _pivot_ of {lean}`x`: the entry {lean}`x p` is nonzero, and {lean}`p` is the
+first index at which the valuation of the entries of {lean}`x` is largest. -/
 private def IsPivot (x : m → K) (p : m) : Prop :=
   x p ≠ 0 ∧ (∀ j, A.valuation (x j) ≤ A.valuation (x p)) ∧
     ∀ j < p, A.valuation (x j) < A.valuation (x p)
@@ -246,7 +260,7 @@ private theorem linearIndependent_of_isPivot {ι : Type*} [Finite ι] {f : ι �
   exact hpos.ne this
 
 open Classical in
-/-- The set of pivots of the nonzero vectors of a subspace `W` of `K^m`. -/
+/-- The set of pivots of the nonzero vectors of a subspace {lean}`W` of $`K^m`. -/
 private noncomputable def pivotSet (W : Submodule K (m → K)) : Finset m :=
   Finset.univ.filter fun p ↦ ∃ w ∈ W, IsPivot A w p
 
@@ -255,8 +269,9 @@ private theorem mem_pivotSet {W : Submodule K (m → K)} {p : m} :
   classical
   simp [pivotSet]
 
-/-- Every vector agrees with some vector of `W` at the pivots of `W`: restriction to the pivots of
-`W` is injective on `W`, and the pivots of `W` are at most `dim W` in number. -/
+/-- Every vector agrees with some vector of {lean}`W` at the pivots of {lean}`W`: restriction to the
+pivots of {lean}`W` is injective on {lean}`W`, and the pivots of {lean}`W` are at most $`\dim W` in
+number. -/
 private theorem exists_mem_eqOn_pivotSet (W : Submodule K (m → K)) (x : m → K) :
     ∃ w ∈ W, ∀ p ∈ pivotSet A W, w p = x p := by
   let r : W →ₗ[K] (pivotSet A W → K) :=
@@ -283,8 +298,8 @@ private theorem pivotSet_mono {W W' : Submodule K (m → K)} (h : W ≤ W') :
   obtain ⟨w, hw, hwp⟩ := (mem_pivotSet A).mp hp
   exact (mem_pivotSet A).mpr ⟨w, h hw, hwp⟩
 
-/-- Elimination from the bottom up: some upper-unitriangular `U` makes the rows of `U * g` have
-pairwise distinct pivots. -/
+/-- Elimination from the bottom up: some upper-unitriangular $`U` makes the rows of $`U \cdot g`
+have pairwise distinct pivots. -/
 private theorem exists_isUpperUnitriangular_isPivot_mul (g : GL m K) :
     ∃ U : Matrix m m K, U.IsUpperUnitriangular ∧ ∃ q : m → m, Function.Injective q ∧
       ∀ i, IsPivot A ((U * (g : Matrix m m K)) i) (q i) := by
@@ -333,9 +348,11 @@ private theorem exists_isUpperUnitriangular_isPivot_mul (g : GL m K) :
 
 /-! ### The decomposition -/
 
-/-- **The Iwasawa–Bruhat decomposition of `GL_m(K)`.** For a valuation subring `𝒪` of `K`, every
-`g ∈ GL_m(K)` is `u * t * σ * k` with `u` upper unitriangular over `K`, `t` diagonal, `σ` a
-permutation matrix and `k` in the image of the pro-`p` Iwahori subgroup of `GL_m(𝒪)`. -/
+/-- *The Iwasawa–Bruhat decomposition of $`\operatorname{GL}_m(K)`.* For a valuation subring
+$`\mathcal{O}` of {lean}`K`, every $`g \in \operatorname{GL}_m(K)` is
+$`u \cdot t \cdot \sigma \cdot k` with $`u` upper unitriangular over {lean}`K`, $`t` diagonal,
+$`\sigma` a permutation matrix and $`k` in the image of the pro-$`p` Iwahori subgroup of
+$`\operatorname{GL}_m(\mathcal{O})`. -/
 theorem exists_eq_mul_diagGL_mul_permutationGL_mul (g : GL m K) :
     ∃ u ∈ upperUnitriangularGroup m K, ∃ (t : m → Kˣ) (σ : Equiv.Perm m),
       ∃ k ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)),
@@ -363,10 +380,11 @@ theorem exists_eq_mul_diagGL_mul_permutationGL_mul (g : GL m K) :
   · rw [hk, Equiv.ofBijective_apply, inv_mul_cancel₀ (hpiv i).1, sub_self, map_zero]
     exact zero_lt_one
 
-/-- **The Iwasawa–Bruhat decomposition with the Iwahori factorization.** Every `g ∈ GL_m(K)` is
-`u * t * σ * k` as in `TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul`, where moreover, if
-`g` lies in the image `I₁` of the pro-`p` Iwahori subgroup of `GL_m(𝒪)`, then so does `u`, and
-`u⁻¹ * g` is lower triangular. -/
+/-- *The Iwasawa–Bruhat decomposition with the Iwahori factorization.* Every
+$`g \in \operatorname{GL}_m(K)` is $`u \cdot t \cdot \sigma \cdot k` as in
+{name}`TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul`, where moreover, if {lean}`g` lies in the
+image $`I_1` of the pro-$`p` Iwahori subgroup of $`\operatorname{GL}_m(\mathcal{O})`, then so does
+$`u`, and $`u^{-1} \cdot g` is lower triangular. -/
 theorem exists_eq_mul_diagGL_mul_permutationGL_mul_and_isLowerTriangular (g : GL m K) :
     ∃ u ∈ upperUnitriangularGroup m K, ∃ (t : m → Kˣ) (σ : Equiv.Perm m),
       ∃ k ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)),
@@ -381,11 +399,12 @@ theorem exists_eq_mul_diagGL_mul_permutationGL_mul_and_isLowerTriangular (g : GL
   · obtain ⟨u, hu, t, σ, k, hk, h⟩ := exists_eq_mul_diagGL_mul_permutationGL_mul A g
     exact ⟨u, hu, t, σ, k, hk, h, fun h' ↦ absurd h' hg⟩
 
-/-- For a valuation subring `A` of `K` with `[MulArchimedean A.ValueGroupˣ]` and a strictly
-dominant diagonal `s : m → Kˣ`, every `g : GL m K` admits a contracting Iwasawa–Bruhat
-decomposition `g = u * t * w * k` with `w ∈ Set.range permutationGL`, `k ∈ I₁`, eventually
-`GeneralLinearGroup.diagonal s ^ n * u * (GeneralLinearGroup.diagonal s ^ n)⁻¹ ∈ I₁`, and eventually
-`GeneralLinearGroup.diagonal s ^ n * t ∈ T⁺`. -/
+/-- For a valuation subring {lean}`A` of {lean}`K` with {lean}`[MulArchimedean A.ValueGroupˣ]` and a
+strictly dominant diagonal $`s : m \to K^x`, every {lean}`g : GL m K` admits a contracting
+Iwasawa–Bruhat decomposition $`g = u \cdot t \cdot w \cdot k` with $`w` in the range of
+{name}`TauCeti.permutationGL`, $`k \in I_1`, eventually
+$`\operatorname{diagonal}(s)^n \cdot u \cdot (\operatorname{diagonal}(s)^n)^{-1} \in I_1`, and
+eventually $`\operatorname{diagonal}(s)^n \cdot t \in T^+`. -/
 theorem exists_contracting_decomposition_iwahoriOne [MulArchimedean A.ValueGroupˣ]
     {s : m → Kˣ} (hs : StrictMono fun i ↦ A.valuation (s i : K)) (g : GL m K) :
     ∃ u t : GL m K, ∃ w ∈ Set.range (fun σ : Equiv.Perm m ↦ (permutationGL σ : GL m K)),

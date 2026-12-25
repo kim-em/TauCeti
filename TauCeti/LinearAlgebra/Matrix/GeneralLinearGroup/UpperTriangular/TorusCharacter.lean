@@ -15,36 +15,45 @@ import Mathlib.Algebra.Group.Pi.Lemmas
 import Mathlib.Data.Fin.Rev
 import Mathlib.Order.Interval.Finset.Fin
 import Mathlib.Tactic.Abel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Modulus-normalized characters of the diagonal torus of `GL_m`
+# Modulus-normalized characters of the diagonal torus of $`\operatorname{GL}_m`
 
-For a finite preordered index type `m`, a commutative monoid `G`, a commutative group `A`, and a
-base character `δ : G →* A`, `TauCeti.normalizedTorusChar δ : (m → G →* A) ≃ ((m → G) →* A)` sends
-`θ` to `t ↦ ∏ i : m, θ i (t i) * δ (t i) ^ #(Finset.univ.filter (i < ·))`, matching the
-upper-triangular modulus shift for pro-`p` Iwahori exponents of `GL_m`.
+For a finite preordered index type $`m`, a commutative monoid $`G`, a commutative group $`A`, and a
+base character $`\delta`, a monoid homomorphism from $`G` to $`A`, the equivalence
+{forward}`TauCeti.normalizedTorusChar` $`\delta` from families $`m \to (G \to A)` of monoid
+homomorphisms to monoid homomorphisms $`(m \to G) \to A` sends $`\theta` to
+$`t \mapsto \prod_{i : m} \theta(i)(t(i)) \cdot \delta(t(i))^{\#\{j \mid i < j\}}`, matching the
+upper-triangular modulus shift for pro-$`p` Iwahori exponents of $`\operatorname{GL}_m`.
 
 ## Main definitions
 
-* `TauCeti.normalizedTorusChar`: `(m → G →* A) ≃ ((m → G) →* A)` twisted by
-  `i ↦ δ ^ #(Finset.univ.filter (i < ·))`.
+* {forward}`TauCeti.normalizedTorusChar`: an equivalence from $`m`-indexed families of monoid
+  homomorphisms $`G \to A` to monoid homomorphisms $`(m \to G) \to A` twisted by
+  $`i \mapsto \delta^{\#\{j \mid i < j\}}`.
 
 ## Main results
 
-* `TauCeti.normalizedTorusChar_apply`, `TauCeti.normalizedTorusChar_mulSingle`,
-  `TauCeti.normalizedTorusChar_symm_apply`, `TauCeti.normalizedTorusChar_mulSingle_fin`,
-  `TauCeti.normalizedTorusChar_comp_perm`, `TauCeti.normalizedTorusChar_comp_swap`,
-  `TauCeti.normalizedTorusChar_comp_swap_stepTorus`,
-  `TauCeti.normalizedTorusChar_comp_swap_stepTorus_ne`,
-  `TauCeti.normalizedTorusChar_stepTorus_comp_swap_ne`.
-* `TauCeti.normalizedTorusChar_powChar_eq_prod_of_valuation_eq_one`.
+* {forward}`TauCeti.normalizedTorusChar_apply`, {forward}`TauCeti.normalizedTorusChar_mulSingle`,
+  {forward}`TauCeti.normalizedTorusChar_symm_apply`,
+  {forward}`TauCeti.normalizedTorusChar_mulSingle_fin`,
+  {forward}`TauCeti.normalizedTorusChar_comp_perm`,
+  {forward}`TauCeti.normalizedTorusChar_comp_swap`,
+  {forward}`TauCeti.normalizedTorusChar_comp_swap_stepTorus`,
+  {forward}`TauCeti.normalizedTorusChar_comp_swap_stepTorus_ne`,
+  {forward}`TauCeti.normalizedTorusChar_stepTorus_comp_swap_ne`.
+* {forward}`TauCeti.normalizedTorusChar_powChar_eq_prod_of_valuation_eq_one`.
 
 ## Provenance
 
 Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-PBC): `New.torusChar`, `New.torusChar_mulSingle`
-(`src/Lib/LocalGL/Iwahori/ParahoricStructure.lean`) and `New.torusChar_comp_swap`
-(`src/Lib/LocalGL/Iwahori/SortedExponents.lean`).
+PBC): the source's torus character, its evaluation lemma on single-coordinate elements
+([src/Lib/LocalGL/Iwahori/ParahoricStructure.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean))
+and the source's lemma on composing the torus character with a swap
+([src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SortedExponents.lean)).
 -/
 
 public section
@@ -58,8 +67,8 @@ section NormalizedTorusChar
 variable {m G A : Type*} [Fintype m] [Preorder m] [DecidableEq m] [DecidableLT m]
   [CommMonoid G] [CommGroup A]
 
-/-- Bijection from coordinate character families `θ : m → G →* A` to characters of `m → G`,
-twisted by `i ↦ δ ^ #(Finset.univ.filter (i < ·))`. -/
+/-- Bijection from coordinate character families {lean}`m → G →* A` to characters of $`m \to G`,
+twisted by $`i \mapsto \delta^{\#\{j \mid i < j\}}`. -/
 def normalizedTorusChar (δ : G →* A) : (m → G →* A) ≃ ((m → G) →* A) :=
   (Equiv.mulRight fun i : m ↦ δ ^ #(Finset.univ.filter (i < ·))).trans
     (Pi.monoidHomMulEquiv (fun _ : m ↦ G) A).symm.toEquiv
@@ -83,8 +92,10 @@ theorem normalizedTorusChar_symm_apply (δ : G →* A) (ξ : (m → G) →* A) (
       ξ (Pi.mulSingle i x) / δ x ^ #(Finset.univ.filter (i < ·)) := by
   simp [normalizedTorusChar, Pi.monoidHomMulEquiv, div_eq_mul_inv]
 
-/-- Permuting `θ` by `σ : Equiv.Perm m` pulls back to `t ∘ σ.symm` up to the modulus coboundary
-`∏ a : m, δ (t a) ^ ((#(Finset.univ.filter (a < ·)) : ℤ) - #(Finset.univ.filter (σ a < ·)))`. -/
+/-- Permuting {lean}`θ` by {lean}`σ : Equiv.Perm m` pulls back to {lean}`t ∘ σ.symm` up to the
+modulus coboundary
+{lean}`∏ a : m, δ (t a) ^ ((#(Finset.univ.filter (a < ·)) : ℤ) - #(Finset.univ.filter (σ a < ·)))`.
+-/
 theorem normalizedTorusChar_comp_perm (δ : G →* A) (θ : m → G →* A) (σ : Equiv.Perm m)
     (t : m → G) :
     normalizedTorusChar δ (θ ∘ σ) t =
@@ -105,8 +116,9 @@ section AdjacentSwap
 
 variable {m G A : Type*} [Fintype m] [LinearOrder m] [CommMonoid G] [CommGroup A]
 
-/-- Swapping two adjacent indices `i ⋖ j` in a finite linear order `m` swaps the corresponding
-entries of `t` in `normalizedTorusChar` up to the ratio `δ (t i) / δ (t j)`. -/
+/-- Swapping two adjacent indices {lean}`i ⋖ j` in a finite linear order {lean}`m` swaps the
+corresponding entries of {lean}`t` in {name}`normalizedTorusChar` up to the ratio
+{lean}`δ (t i) / δ (t j)`. -/
 theorem normalizedTorusChar_comp_swap (δ : G →* A) (θ : m → G →* A) {i j : m} (hcov : i ⋖ j)
     (t : m → G) :
     normalizedTorusChar δ (θ ∘ Equiv.swap i j) t =
@@ -124,9 +136,9 @@ theorem normalizedTorusChar_comp_swap (δ : G →* A) (θ : m → G →* A) {i j
   · exact fun hi ↦ absurd (Finset.mem_univ i) hi
   · exact fun hj ↦ absurd (Finset.mem_univ j) hj
 
-/-- Evaluating `normalizedTorusChar δ (θ ∘ Equiv.swap i j)` at `stepTorus ϖ j` for a covering pair
-`i ⋖ j` multiplies `normalizedTorusChar δ θ (stepTorus ϖ j)` by `θ j ϖ / θ i ϖ` (written
-fraction-free). -/
+/-- Evaluating {lean}`normalizedTorusChar δ (θ ∘ Equiv.swap i j)` at {lean}`stepTorus ϖ j` for a
+covering pair {lean}`i ⋖ j` multiplies {lean}`normalizedTorusChar δ θ (stepTorus ϖ j)` by
+{lean}`θ j ϖ / θ i ϖ` (written fraction-free). -/
 theorem normalizedTorusChar_comp_swap_stepTorus {m G A : Type*} [Fintype m] [LinearOrder m]
     [CommGroup G] [CommGroup A] (δ : G →* A) (θ : m → G →* A) {i j : m} (hcov : i ⋖ j) (ϖ : G) :
     normalizedTorusChar δ (θ ∘ Equiv.swap i j) (stepTorus ϖ j) * θ i ϖ =
@@ -168,8 +180,8 @@ private theorem normalizedTorusChar_comp_swap_stepTorus_ne_mul {m G R : Type*} [
   exact hne (sub_eq_zero.mp
     ((normalizedTorusChar δ θ (stepTorus ϖ j)).isUnit.mul_right_eq_zero.mp h0))
 
-/-- If `(θ i ϖ : R) ≠ θ j ϖ` for a covering pair `i ⋖ j`, then the swapped normalized torus
-character differs from the original one at `stepTorus ϖ j`. -/
+/-- If {lean}`(θ i ϖ : R) ≠ θ j ϖ` for a covering pair {lean}`i ⋖ j`, then the swapped normalized
+torus character differs from the original one at {lean}`stepTorus ϖ j`. -/
 theorem normalizedTorusChar_comp_swap_stepTorus_ne {m G R : Type*} [Fintype m] [LinearOrder m]
     [CommGroup G] [CommRing R] (δ : G →* Rˣ) (θ : m → G →* Rˣ) {i j : m} (hcov : i ⋖ j) (ϖ : G)
     (hne : (θ i ϖ : R) ≠ θ j ϖ) :
@@ -178,9 +190,9 @@ theorem normalizedTorusChar_comp_swap_stepTorus_ne {m G R : Type*} [Fintype m] [
   simpa only [mul_one] using
     normalizedTorusChar_comp_swap_stepTorus_ne_mul δ θ hcov ϖ (c := 1) (by simpa only [mul_one])
 
-/-- If `q * (δ ϖ : R) = 1` and `(θ i ϖ : R) ≠ q * θ j ϖ` for a covering pair `i ⋖ j`, then
-`normalizedTorusChar δ θ` takes distinct values at `stepTorus ϖ j ∘ swap i j` and
-`stepTorus ϖ j`. -/
+/-- If {lean}`q * (δ ϖ : R) = 1` and {lean}`(θ i ϖ : R) ≠ q * θ j ϖ` for a covering pair
+{lean}`i ⋖ j`, then {lean}`normalizedTorusChar δ θ` takes distinct values at
+$`\operatorname{stepTorus}(\varpi, j) \circ \operatorname{swap}(i, j)` and {lean}`stepTorus ϖ j`. -/
 theorem normalizedTorusChar_stepTorus_comp_swap_ne {m G R : Type*} [Fintype m] [LinearOrder m]
     [CommGroup G] [CommRing R] (δ : G →* Rˣ) (θ : m → G →* Rˣ) {i j : m} (hcov : i ⋖ j)
     (ϖ : G) (q : R) (hδ : q * (δ ϖ : R) = 1) (hne : (θ i ϖ : R) ≠ q * θ j ϖ) :
@@ -195,7 +207,8 @@ theorem normalizedTorusChar_stepTorus_comp_swap_ne {m G R : Type*} [Fintype m] [
   refine normalizedTorusChar_comp_swap_stepTorus_ne_mul δ θ hcov ϖ (c := (δ ϖ : R)) (fun h2 ↦ ?_) h1
   exact hne (by linear_combination congrArg (q * ·) h2 - (θ i ϖ : R) * hδ)
 
-/-- On `Fin N`, the modulus exponent `#(Finset.univ.filter (i < ·))` at index `i` is `i.rev.val`. -/
+/-- On {lean}`Fin N`, the modulus exponent {lean}`#(Finset.univ.filter (i < ·))` at index {lean}`i`
+is {lean}`i.rev.val`. -/
 theorem normalizedTorusChar_mulSingle_fin {N : ℕ} (δ : G →* A) (θ : Fin N → G →* A)
     (i : Fin N) (x : G) :
     normalizedTorusChar δ θ (Pi.mulSingle i x) = θ i x * δ x ^ i.rev.val := by
@@ -205,7 +218,7 @@ theorem normalizedTorusChar_mulSingle_fin {N : ℕ} (δ : G →* A) (θ : Fin N 
 
 end AdjacentSwap
 
-/-- On a tuple `t : m → Rˣ` of valuation-`1` units, the modulus twist drops out. -/
+/-- On a tuple $`t : m \to R^x` of valuation-$`1` units, the modulus twist drops out. -/
 theorem normalizedTorusChar_powChar_eq_prod_of_valuation_eq_one {m R A : Type*}
     [Fintype m] [Preorder m] [DecidableEq m] [DecidableLT m] [CommRing R] [CommGroup A]
     (v : Valuation R (WithZero (Multiplicative ℤ))) (u : A) (θ : m → Rˣ →* A) {t : m → Rˣ}

@@ -14,25 +14,33 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 -- Non-public: `Matrix.GeneralLinearGroup.scalar_injective` identifies the centre with `Rˣ`, in the
 -- proofs only.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The order of the projective general linear group
 
-The projective general linear group `PGL(n, R)` is the quotient of `GL n R` by its centre, and for
-`n` nonempty that centre is a copy of the unit group `Rˣ`, embedded as the scalar matrices. So
-`|PGL(n, R)| · |Rˣ| = |GL n R|`, the projective counterpart of Mathlib's
-`Matrix.card_SL_mul_card_units`. Over a finite field `𝔽_q` this gives
-`|PGL(n, 𝔽_q)| = ∏ i, (qⁿ - qⁱ) / (q - 1)`, and in size two `|PGL(2, 𝔽_q)| = q³ - q`.
+The projective general linear group $`\operatorname{PGL}(n, R)` is the quotient of
+$`\operatorname{GL}(n, R)` by its centre, and for $`n` nonempty that centre is a copy of the unit
+group $`R^x`, embedded as the scalar matrices. So
+$`|\operatorname{PGL}(n, R)| \cdot |R^x| = |\operatorname{GL} n R|`, the projective counterpart of
+Mathlib's {name}`Matrix.card_SL_mul_card_units`. Over a finite field $`\mathbb{F}_q` this gives
+$`|\operatorname{PGL}(n, \mathbb{F}_q)| = \prod_i (q^n - q^i) / (q - 1)`, and in size two
+$`|\operatorname{PGL}(2, \mathbb{F}_q)| = q^3 - q`.
 
 ## Main results
 
-* `Matrix.ProjGenLinGroup.instFinite`: `PGL(n, R)` is finite when `R` is.
-* `Matrix.GeneralLinearGroup.card_center`: for nonempty `n` the centre of `GL n R` has order
-  `|Rˣ|`.
-* `Matrix.card_PGL_mul_card_units`: `|PGL(n, R)| · |Rˣ| = |GL n R|` for nonempty `n`.
-* `Matrix.card_PGL`: `|PGL(n, R)| = |GL n R| / |Rˣ|` when `R` has finitely many units.
-* `Matrix.card_PGL_field`: `|PGL(n, 𝔽_q)| = ∏ i, (qⁿ - qⁱ) / (q - 1)`.
-* `TauCeti.natCard_PGL_fin_two`: `|PGL(2, 𝔽_q)| = q³ - q`.
+* {forward}`Matrix.ProjGenLinGroup.instFinite`: $`\operatorname{PGL}(n, R)` is finite when $`R` is.
+* {forward}`Matrix.GeneralLinearGroup.card_center`: for nonempty $`n` the centre of
+  $`\operatorname{GL}(n, R)` has order $`|R^x|`.
+* {forward}`Matrix.card_PGL_mul_card_units`:
+  $`|\operatorname{PGL}(n, R)| \cdot |R^x| = |\operatorname{GL} n R|` for nonempty $`n`.
+* {forward}`Matrix.card_PGL`: $`|\operatorname{PGL}(n, R)| = |\operatorname{GL} n R| / |R^x|` when
+  $`R` has finitely many units.
+* {forward}`Matrix.card_PGL_field`:
+  $`|\operatorname{PGL}(n, \mathbb{F}_q)| = \prod_i (q^n - q^i) / (q - 1)`.
+* {forward}`TauCeti.natCard_PGL_fin_two`: $`|\operatorname{PGL}(2, \mathbb{F}_q)| = q^3 - q`.
 -/
 
 public section
@@ -51,8 +59,8 @@ instance ProjGenLinGroup.instFinite [Finite R] : Finite PGL(n, R) :=
 
 variable [Nonempty n]
 
-/-- For nonempty `n`, the centre of `GL n R` has as many elements as `Rˣ`: it is the image of the
-injective scalar embedding. -/
+/-- For nonempty {lean}`n`, the centre of {lean}`GL n R` has as many elements as $`R^x`: it is the
+image of the injective scalar embedding. -/
 theorem GeneralLinearGroup.card_center :
     Nat.card (Subgroup.center (GL n R)) = Nat.card Rˣ := by
   rw [GeneralLinearGroup.center_eq_range_scalar]
@@ -64,22 +72,22 @@ theorem ProjGenLinGroup.card_ker_mk_int :
   rw [ProjGenLinGroup.ker_mk, GeneralLinearGroup.card_center, Nat.card_eq_fintype_card,
     Fintype.card_units_int]
 
-/-- **The order of `PGL(n, R)` times the number of units is the order of `GL n R`**, for nonempty
-`n`. -/
+/-- *The order of $`\operatorname{PGL}(n, R)` times the number of units is the order of
+{lean}`GL n R`*, for nonempty {lean}`n`. -/
 theorem card_PGL_mul_card_units :
     Nat.card PGL(n, R) * Nat.card Rˣ = Nat.card (GL n R) := by
   rw [← GeneralLinearGroup.card_center (n := n)]
   exact (Subgroup.center (GL n R)).index_mul_card
 
-/-- **The order of the projective general linear group** over a commutative ring with finitely
+/-- *The order of the projective general linear group* over a commutative ring with finitely
 many units. -/
 theorem card_PGL [Finite Rˣ] : Nat.card PGL(n, R) = Nat.card (GL n R) / Nat.card Rˣ :=
   Nat.eq_div_of_mul_eq_left Nat.card_pos.ne' card_PGL_mul_card_units
 
 end CommRing
 
-/-- **The order of the projective general linear group over a finite field**:
-`|PGL(n, 𝔽_q)| = ∏ i, (qⁿ - qⁱ) / (q - 1)`. -/
+/-- *The order of the projective general linear group over a finite field*:
+$`|\operatorname{PGL}(n, \mathbb{F}_q)| = \prod_i (q^n - q^i) / (q - 1)`. -/
 theorem card_PGL_field {𝔽 : Type*} [Field 𝔽] [Fintype 𝔽] (n : ℕ) [NeZero n] :
     Nat.card PGL(n, 𝔽) =
       (∏ i : Fin n, (Fintype.card 𝔽 ^ n - Fintype.card 𝔽 ^ (i : ℕ))) / (Fintype.card 𝔽 - 1) := by
@@ -89,7 +97,7 @@ end Matrix
 
 namespace TauCeti
 
-/-- **The order of `PGL(2, 𝔽_q)` is `q³ - q`.** -/
+/-- *The order of $`\operatorname{PGL}(2, \mathbb{F}_q)` is $`q^3 - q`.* -/
 theorem natCard_PGL_fin_two (F : Type*) [Field F] [Fintype F] :
     Nat.card PGL(2, F) = Fintype.card F ^ 3 - Fintype.card F := by
   obtain ⟨m, hm⟩ : ∃ m, Fintype.card F = m + 2 :=

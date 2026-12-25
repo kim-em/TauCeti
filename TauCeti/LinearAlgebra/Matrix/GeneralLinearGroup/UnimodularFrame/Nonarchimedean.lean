@@ -10,6 +10,9 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Co
 import Mathlib.Analysis.Normed.Unbundled.RingSeminorm
 import TauCeti.Analysis.ExteriorPower.Nonarchimedean
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral representatives of frames over nonarchimedean fields
@@ -22,13 +25,14 @@ linear group.
 
 ## Main results
 
-* `TauCeti.exists_mul_eq_map_unimodularFrames`: local normalization by a maximal minor.
-* `TauCeti.existsUnique_unimodularFrames_coset`: the unique normalizing coset over a product.
+* {forward}`TauCeti.exists_mul_eq_map_unimodularFrames`: local normalization by a maximal minor.
+* {forward}`TauCeti.existsUnique_unimodularFrames_coset`: the unique normalizing coset over a
+  product.
 
 ## Formalization source
 
-The normalization is used by `New.exists_isCommonCosetRep` in the construction of
-`New.localSection` in [grh-lean][source].
+The normalization is used by the source's lemma on common coset representatives in the construction
+of the source's local section in [grh-lean][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean
 -/

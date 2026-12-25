@@ -7,42 +7,48 @@ module
 
 public import TauCeti.Data.List.TakeDrop
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Monomial.WeylQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Silvester's monotone word lemma
 
-Let `S_ι(ℤ) = TauCeti.WeylSteinbergGroup ι ℤ` be the Steinberg group with the Weyl relations over
-the integers, acting on integer row vectors from the right through
-`φ = TauCeti.WeylSteinbergGroup.toGL`, and let `W_ι(ℤ)` be its monomial subgroup. Milnor's
-computation `K₂(ℤ) = ℤ/2` rests on a lemma of Silvester: for a signed standard basis vector `β`,
-every element of `S_ι(ℤ)` is a word `x_{q₁} ⋯ x_{qᵣ}` in the signed unit roots `x_{kl}(±1)`
-followed by an element of `W_ι(ℤ)`, such that the `ℓ¹` norms of the row vectors
-`β φ(x_{q₁} ⋯ x_{qₙ})` never decrease. The equality holds in `S_ι(ℤ)` itself, not only after
-mapping to matrices. Applied to an element of the kernel of `φ`, with `β` the last basis vector, it
-is the key step in showing that this kernel lies in `W_ι(ℤ)` (Milnor, Lemma 10.7).
+Let $`S_{\iota}(\mathbb{Z})` = {name}`TauCeti.WeylSteinbergGroup` over $`\iota` and $`\mathbb{Z}` be
+the Steinberg group with the Weyl relations over the integers, acting on integer row vectors from
+the right through $`\varphi` = {name}`TauCeti.WeylSteinbergGroup.toGL`, and let
+$`W_{\iota}(\mathbb{Z})` be its monomial subgroup. Milnor's computation
+$`K_2(\mathbb{Z}) = \mathbb{Z}/2` rests on a lemma of Silvester: for a signed standard basis vector
+$`\beta`, every element of $`S_{\iota}(\mathbb{Z})` is a word $`x_{q_1} \cdots x_{q_r}` in the
+signed unit roots $`x_{kl}(\pm1)` followed by an element of $`W_{\iota}(\mathbb{Z})`, such that the
+$`\mathcal{l}^1` norms of the row vectors $`\beta \varphi(x_{q_1} \cdots x_{q_n})` never decrease.
+The equality holds in $`S_{\iota}(\mathbb{Z})` itself, not only after mapping to matrices. Applied
+to an element of the kernel of $`\varphi`, with $`\beta` the last basis vector, it is the key step
+in showing that this kernel lies in $`W_{\iota}(\mathbb{Z})` (Milnor, Lemma 10.7).
 
 ## Main results
 
-* `TauCeti.WeylSteinbergGroup.exists_monotone_list_prod_map_x_mul_eq`: Silvester's lemma, for every
-  integer multiple `β = a eᵢ` of a standard basis vector.
+* {forward}`TauCeti.WeylSteinbergGroup.exists_monotone_list_prod_map_x_mul_eq`: Silvester's lemma,
+  for every integer multiple $`\beta = a e_i` of a standard basis vector.
 
 ## Implementation notes
 
 The proof is peak reduction. A monotone word is extended one letter at a time. When the new letter
-lowers the norm right after a letter that did not, the two letters are replaced by an equal
-product of signed unit roots and an element of `W_ι(ℤ)`, whose intermediate vectors all have norm
-below the peak. The replacement depends on how the indices of the two letters meet; there are
+lowers the norm right after a letter that did not, the two letters are replaced by an equal product
+of signed unit roots and an element of $`W_{\iota}(\mathbb{Z})`, whose intermediate vectors all have
+norm below the peak. The replacement depends on how the indices of the two letters meet; there are
 seven configurations, each handled for arbitrary indices and signs, so no normalization by
 conjugation is needed. One of them uses the Weyl relation
-`x_{ij}(s) x_{ji}(-s) = x_{ji}(s) w_{ij}(s)`, which holds in `S_ι(ℤ)` but not in the two-index
-Steinberg group. The induction is on the height of the monotone word, then on its length: the
-first letter of a replacement is appended to a shorter monotone word of at most the same height,
-and each later one to a word of smaller height. Elements of `W_ι(ℤ)` preserve norms and conjugate
-signed unit roots to signed unit roots, so they can be moved past later letters.
+$`x_{ij}(s) x_{ji}(-s) = x_{ji}(s) w_{ij}(s)`, which holds in $`S_{\iota}(\mathbb{Z})` but not in
+the two-index Steinberg group. The induction is on the height of the monotone word, then on its
+length: the first letter of a replacement is appended to a shorter monotone word of at most the same
+height, and each later one to a word of smaller height. Elements of $`W_{\iota}(\mathbb{Z})`
+preserve norms and conjugate signed unit roots to signed unit roots, so they can be moved past later
+letters.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971),
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971),
   Lemma 10.6, pp. 85–90.
 -/
 
@@ -68,17 +74,17 @@ variable [Fintype ι] [DecidableEq ι]
 /-- A letter of a word in signed unit roots: a pair of distinct indices and a sign. -/
 private abbrev Letter (ι : Type*) : Type _ := {p : ι × ι // p.1 ≠ p.2} × ℤˣ
 
-/-- The signed unit root `x_{ij}(ε)` of a letter. -/
+/-- The signed unit root $`x_{ij}(\varepsilon)` of a letter. -/
 private abbrev letter (q : Letter ι) : WeylSteinbergGroup ι ℤ := x q.1.property (q.2 : ℤ)
 
-/-- The letter of `x_{ij}(ε)`. -/
+/-- The letter of $`x_{ij}(\varepsilon)`. -/
 private abbrev mkL {i j : ι} (hij : i ≠ j) (ε : ℤˣ) : Letter ι := (⟨(i, j), hij⟩, ε)
 
-/-- The row vector `v` acted on by the product of a word. -/
+/-- The row vector {lean}`v` acted on by the product of a word. -/
 private def act (v : ι → ℤ) (L : List (Letter ι)) : ι → ℤ :=
   v ᵥ* (toGL (L.map letter).prod : Matrix ι ι ℤ)
 
-/-- The `ℓ¹` norm of an integer row vector. -/
+/-- The $`\mathcal{l}^1` norm of an integer row vector. -/
 private def nrm (v : ι → ℤ) : ℤ := ∑ k, |v k|
 
 private theorem act_nil (v : ι → ℤ) : act v [] = v := by
@@ -106,15 +112,15 @@ omit [DecidableEq ι] in
 private theorem nrm_nonneg (v : ι → ℤ) : 0 ≤ nrm v :=
   Finset.sum_nonneg fun _ _ ↦ abs_nonneg _
 
-/-- The monomial subgroup preserves the `ℓ¹` norm. -/
+/-- The monomial subgroup preserves the $`\mathcal{l}^1` norm. -/
 private theorem nrm_act_eq {β : ι → ℤ} {L : List (Letter ι)} {g z : WeylSteinbergGroup ι ℤ}
     (hg : g ∈ monomialSubgroup ι ℤ) (hz : z = (L.map letter).prod * g) :
     nrm (β ᵥ* (toGL z : Matrix ι ι ℤ)) = nrm (act β L) := by
   rw [hz, map_mul, Units.val_mul, ← vecMul_vecMul]
   exact sum_abs_vecMul_toGL hg _
 
-/-- An element is *good* for `β` if it is a word in signed unit roots with nondecreasing heights
-from `β`, followed by an element of `W_ι(ℤ)`. -/
+/-- An element is _good_ for {lean}`β` if it is a word in signed unit roots with nondecreasing
+heights from {lean}`β`, followed by an element of $`W_{\iota}(\mathbb{Z})`. -/
 private def Good (β : ι → ℤ) (z : WeylSteinbergGroup ι ℤ) : Prop :=
   ∃ (L : List (Letter ι)) (g : WeylSteinbergGroup ι ℤ), g ∈ monomialSubgroup ι ℤ ∧
     z = (L.map letter).prod * g ∧ Monotone fun n ↦ nrm (act β (L.take n))
@@ -128,8 +134,8 @@ private theorem good_prod {β : ι → ℤ} {L : List (Letter ι)}
     (hL : Monotone fun n ↦ nrm (act β (L.take n))) : Good β (L.map letter).prod :=
   ⟨L, 1, one_mem _, (mul_one _).symm, hL⟩
 
-/-- Appending a letter to a good element whose height is below `c`, given the appending
-statement for monotone words of height below `c`. -/
+/-- Appending a letter to a good element whose height is below {lean}`c`, given the appending
+statement for monotone words of height below {lean}`c`. -/
 private theorem good_mul_letter {β : ι → ℤ} {c : ℤ}
     (ih : ∀ (L : List (Letter ι)) (q : Letter ι), (Monotone fun n ↦ nrm (act β (L.take n))) →
       nrm (act β L) < c → Good β ((L.map letter).prod * letter q))
@@ -146,8 +152,8 @@ private theorem good_mul_letter {β : ι → ℤ} {c : ℤ}
 
 /-! ### Replacing a peak -/
 
-/-- `y` is a word in signed unit roots followed by an element of `W_ι(ℤ)`, all of whose proper
-nonempty prefixes take `v` to vectors of norm below `c`. -/
+/-- {lean}`y` is a word in signed unit roots followed by an element of $`W_{\iota}(\mathbb{Z})`, all
+of whose proper nonempty prefixes take {lean}`v` to vectors of norm below {lean}`c`. -/
 private def IsReplacement (v : ι → ℤ) (c : ℤ) (y : WeylSteinbergGroup ι ℤ) : Prop :=
   ∃ (R : List (Letter ι)) (g : WeylSteinbergGroup ι ℤ), g ∈ monomialSubgroup ι ℤ ∧
     y = (R.map letter).prod * g ∧ ∀ n, 0 < n → n < R.length → nrm (act v (R.take n)) < c
@@ -192,8 +198,8 @@ private theorem isReplacement_four {v : ι → ℤ} {c : ℤ} (q₁ q₂ q₃ q�
   · simpa using h₂
   · simpa using h₃
 
-/-- The peak `x_{ij}(s)` followed by `x_{kl}(t)` with `k ≠ j` and `l ∉ {i, j}`: the two letters
-commute, and the new middle vector is below the vector before the peak. -/
+/-- The peak $`x_{ij}(s)` followed by $`x_{kl}(t)` with $`k \ne j` and $`l \notin \{i, j\}`: the two
+letters commute, and the new middle vector is below the vector before the peak. -/
 private theorem isReplacement_commute {v : ι → ℤ} {i j k l : ι} (hij : i ≠ j) (hkl : k ≠ l)
     (hkj : k ≠ j) (hli : l ≠ i) (hlj : l ≠ j) (s t : ℤˣ)
     (hp : nrm v ≤ nrm (act v [mkL hij s]))
@@ -208,7 +214,7 @@ private theorem isReplacement_commute {v : ι → ℤ} {i j k l : ι} (hij : i �
     ↓reduceIte] at hp hq ⊢
   linarith
 
-/-- The peak `x_{ij}(s)` followed by `x_{ij}(t)`: the descent forces `t = -s`,
+/-- The peak $`x_{ij}(s)` followed by $`x_{ij}(t)`: the descent forces $`t = -s`,
 and the two letters cancel. -/
 private theorem isReplacement_same {v : ι → ℤ} {i j : ι} (hij : i ≠ j) (s t : ℤˣ)
     (hp : nrm v ≤ nrm (act v [mkL hij s]))
@@ -227,8 +233,8 @@ private theorem isReplacement_same {v : ι → ℤ} {i j : ι} (hij : i ≠ j) (
     add_neg_cancel, IndexedSteinbergGroup.x_zero, QuotientGroup.mk_one]
   exact one_mem _
 
-/-- The peak `x_{ij}(s)` followed by `x_{ji}(t)`: the descent forces `t = -s`,
-and `x_{ij}(s) x_{ji}(-s) = x_{ji}(s) w_{ij}(s)` by the Weyl relation. -/
+/-- The peak $`x_{ij}(s)` followed by $`x_{ji}(t)`: the descent forces $`t = -s`,
+and $`x_{ij}(s) x_{ji}(-s) = x_{ji}(s) w_{ij}(s)` by the Weyl relation. -/
 private theorem isReplacement_swap {v : ι → ℤ} {i j : ι} (hij : i ≠ j) (s t : ℤˣ)
     (hp : nrm v ≤ nrm (act v [mkL hij s]))
     (hq : nrm (act v [mkL hij s, mkL hij.symm t]) < nrm (act v [mkL hij s])) :
@@ -252,8 +258,8 @@ private theorem isReplacement_swap {v : ι → ℤ} {i j : ι} (hij : i ≠ j) (
   rw [e]
   exact isReplacement_one _ (w_mem_monomialSubgroup hij s)
 
-/-- The peak `x_{ij}(s)` followed by `x_{mj}(t)` for `m ∉ {i, j}`: one of
-`x_{mj}(t) x_{ij}(s)`, `x_{im}(st) x_{mj}(t) x_{im}(-st)` and `x_{mi}(ts) x_{ij}(s) x_{mi}(-ts)`
+/-- The peak $`x_{ij}(s)` followed by $`x_{mj}(t)` for $`m \notin \{i, j\}`: one of
+$`x_{mj}(t) x_{ij}(s)`, $`x_{im}(st) x_{mj}(t) x_{im}(-st)` and $`x_{mi}(ts) x_{ij}(s) x_{mi}(-ts)`
 stays below the peak. -/
 private theorem isReplacement_col_j {v : ι → ℤ} {i j m : ι} (hij : i ≠ j) (hmi : m ≠ i)
     (hmj : m ≠ j) (s t : ℤˣ) (hp : nrm v ≤ nrm (act v [mkL hij s]))
@@ -290,9 +296,9 @@ private theorem isReplacement_col_j {v : ι → ℤ} {i j m : ι} (hij : i ≠ j
         at hp hq h₁ h₂ ⊢ <;>
       omega
 
-/-- The peak `x_{ij}(s)` followed by `x_{jm}(t)` for `m ∉ {i, j}`: one of
-`x_{im}(st) x_{jm}(t) x_{ij}(s)`, `x_{jm}(t) x_{im}(st) x_{ij}(s)` and
-`x_{ji}(s) x_{im}(st) x_{ij}(-s) w_{ij}(s)` stays below the peak. -/
+/-- The peak $`x_{ij}(s)` followed by $`x_{jm}(t)` for $`m \notin \{i, j\}`: one of
+$`x_{im}(st) x_{jm}(t) x_{ij}(s)`, $`x_{jm}(t) x_{im}(st) x_{ij}(s)` and
+$`x_{ji}(s) x_{im}(st) x_{ij}(-s) w_{ij}(s)` stays below the peak. -/
 private theorem isReplacement_row_j {v : ι → ℤ} {i j m : ι} (hij : i ≠ j) (him : i ≠ m)
     (hjm : j ≠ m) (s t : ℤˣ) (hp : nrm v ≤ nrm (act v [mkL hij s]))
     (hq : nrm (act v [mkL hij s, mkL hjm t]) < nrm (act v [mkL hij s])) :
@@ -345,8 +351,8 @@ private theorem isReplacement_row_j {v : ι → ℤ} {i j m : ι} (hij : i ≠ j
         at hp hq h₁ h₂ ⊢ <;>
       omega
 
-/-- The peak `x_{ij}(s)` followed by `x_{mi}(t)` for `m ∉ {i, j}`: one of
-`x_{mi}(t) x_{ij}(s) x_{mj}(-ts)` and `x_{mi}(t) x_{im}(-t) x_{mj}(-ts) x_{im}(t)` stays below
+/-- The peak $`x_{ij}(s)` followed by $`x_{mi}(t)` for $`m \notin \{i, j\}`: one of
+$`x_{mi}(t) x_{ij}(s) x_{mj}(-ts)` and $`x_{mi}(t) x_{im}(-t) x_{mj}(-ts) x_{im}(t)` stays below
 the peak. -/
 private theorem isReplacement_col_i {v : ι → ℤ} {i j m : ι} (hij : i ≠ j) (hmi : m ≠ i)
     (hmj : m ≠ j) (s t : ℤˣ) (hp : nrm v ≤ nrm (act v [mkL hij s]))
@@ -392,9 +398,9 @@ private theorem isReplacement_col_i {v : ι → ℤ} {i j m : ι} (hij : i ≠ j
         at hp hq h₁ ⊢ <;>
       omega
 
-/-- **Removing a peak.** If `x_{q}` raises the norm of `v` (or keeps it) and the next letter
-`x_{q'}` lowers it, then `x_q x_{q'}` is a word followed by an element of `W_ι(ℤ)` whose proper
-nonempty prefixes take `v` below the peak. -/
+/-- *Removing a peak.* If $`x_q` raises the norm of {lean}`v` (or keeps it) and the next letter
+$`x_{q'}` lowers it, then $`x_q x_{q'}` is a word followed by an element of $`W_{\iota}(\mathbb{Z})`
+whose proper nonempty prefixes take {lean}`v` below the peak. -/
 private theorem isReplacement_peak {v : ι → ℤ} (p q : Letter ι)
     (hp : nrm v ≤ nrm (act v [p])) (hq : nrm (act v [p, q]) < nrm (act v [p])) :
     IsReplacement v (nrm (act v [p])) (letter p * letter q) := by
@@ -415,8 +421,8 @@ private theorem isReplacement_peak {v : ι → ℤ} (p q : Letter ι)
 
 /-! ### Peak reduction -/
 
-/-- Appending a letter to a monotone word of height at most `c`. The induction is on the height,
-then on the length of the word. -/
+/-- Appending a letter to a monotone word of height at most {lean}`c`. The induction is on the
+height, then on the length of the word. -/
 private theorem good_mul_letter_of_monotone {β : ι → ℤ}
     (hβ : ∀ q : Letter ι, nrm β ≤ nrm (act β [q])) (c : ℕ) :
     ∀ (L : List (Letter ι)) (q : Letter ι), (Monotone fun n ↦ nrm (act β (L.take n))) →
@@ -482,12 +488,13 @@ private theorem good_of_forall_le {β : ι → ℤ} (hβ : ∀ q : Letter ι, nr
     rw [nrm_act_eq hg hz]
     exact lt_add_one _
 
-/-- **Silvester's monotone word lemma** (Milnor, Lemma 10.6). Let `β = a eᵢ` be an integer
-multiple of a standard basis vector, such as a signed standard basis vector. Every element `z` of
-`S_ι(ℤ)` is a product `x_{q₁} ⋯ x_{qᵣ} w` of signed unit roots `x_{q} = x_{kl}(±1)` followed by an
-element `w` of `W_ι(ℤ)`, such that the `ℓ¹` norms of the row vectors `β x_{q₁} ⋯ x_{qₙ}`,
-`n = 0, …, r`, are nondecreasing in `n`. The equality holds in `S_ι(ℤ)`, not only after mapping
-to matrices. -/
+/-- *Silvester's monotone word lemma* (Milnor, Lemma 10.6). Let $`\beta = a e_i` be an integer
+multiple of a standard basis vector, such as a signed standard basis vector. Every element {lean}`z`
+of $`S_{\iota}(\mathbb{Z})` is a product $`x_{q_1} \cdots x_{q_r} w` of signed unit roots
+$`x_q = x_{kl}(\pm1)` followed by an element {name}`w` of $`W_{\iota}(\mathbb{Z})`, such that the
+$`\mathcal{l}^1` norms of the row vectors $`\beta x_{q_1} \cdots x_{q_n}`, $`n = 0, \ldots, r`, are
+nondecreasing in $`n`. The equality holds in $`S_{\iota}(\mathbb{Z})`, not only after mapping to
+matrices. -/
 theorem exists_monotone_list_prod_map_x_mul_eq (i : ι) (a : ℤ)
     (z : WeylSteinbergGroup ι ℤ) :
     ∃ (l : List ({p : ι × ι // p.1 ≠ p.2} × ℤˣ)) (g : WeylSteinbergGroup ι ℤ),

@@ -8,40 +8,43 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Index
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.ChevalleyRelations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating the sum-root subgroups of the symplectic group
 
-The standard type-`C_m` root system has short roots `eᵢ - eⱼ`, `eᵢ + eⱼ`, and
-`-eᵢ - eⱼ`, together with the long roots `±2eᵢ`. This file uses the multiply-laced
+The standard type-$`C_m` root system has short roots $`e_i - e_j`, $`e_i + e_j`, and
+$`-e_i - e_j`, together with the long roots $`\pm2e_i`. This file uses the multiply-laced
 Chevalley relations to recover the two sum-root families from the difference-root and long-root
-families. For distinct `i` and `j`, specializing the positive relation at parameter one gives
+families. For distinct $`i` and $`j`, specializing the positive relation at parameter one gives
 
-```text
+```
 ⁅x_{eᵢ-eⱼ}(1), x_{2eⱼ}(c)⁆ = x_{eᵢ+eⱼ}(c) x_{2eᵢ}(c),
 ```
 
-and the negative relation at `-c` gives the corresponding formula for `-eᵢ-eⱼ`. Thus a
+and the negative relation at $`-c` gives the corresponding formula for $`-e_i-e_j`. Thus a
 subgroup containing every difference-root and long-root element contains every root element of
 the standard symplectic realization. The argument uses no division, so it works over every
 commutative ring, including characteristic two. This is the sum-root generation step needed to
-identify the explicit full-weight type-`C` carrier with the standard symplectic group on
+identify the explicit full-weight type-$`C` carrier with the standard symplectic group on
 field-valued points.
 
 ## Main results
 
-* `TauCeti.GLSymplecticFin.positiveSumShortRootUnit_mem_of_difference_long`: a positive sum-root
-  element belongs to a subgroup containing the three elements in the specialized commutator
+* {forward}`TauCeti.GLSymplecticFin.positiveSumShortRootUnit_mem_of_difference_long`: a positive
+  sum-root element belongs to a subgroup containing the three elements in the specialized commutator
   relation.
-* `TauCeti.GLSymplecticFin.negativeSumShortRootUnit_mem_of_difference_long`: the parallel negative
-  result.
-* `TauCeti.GLSymplecticFin.rootSubgroupHom_mem_of_difference_long`: difference-root and long-root
-  families generate every root family.
+* {forward}`TauCeti.GLSymplecticFin.negativeSumShortRootUnit_mem_of_difference_long`: the parallel
+  negative result.
+* {forward}`TauCeti.GLSymplecticFin.rootSubgroupHom_mem_of_difference_long`: difference-root and
+  long-root families generate every root family.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §5.2.
-* R. Steinberg, *Lectures on Chevalley Groups* (1968), §§3--4.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §5.2.
+* R. Steinberg, _Lectures on Chevalley Groups_ (1968), §§3--4.
 -/
 
 public section

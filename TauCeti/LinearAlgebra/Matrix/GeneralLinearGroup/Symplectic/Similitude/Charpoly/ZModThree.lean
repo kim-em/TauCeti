@@ -13,45 +13,55 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.ReduceModChar
 import TauCeti.Algebra.Polynomial.Coeff.Basic
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Characteristic polynomials of the similitudes of multiplier `-1` in `GSp₄(𝔽₃)`
+# Characteristic polynomials of the similitudes of multiplier $`-1` in
+$`\operatorname{GSp}_4(\mathbb{F}_3)`
 
-Over `𝔽₃` the units are `±1`, and the scalars `±1` are similitudes of multiplier `1`. So the
-multiplier `GSp₄(𝔽₃) → {±1}` descends to `PGSp₄(𝔽₃) = GSp₄(𝔽₃) / {±1}`, its kernel there is
-`PSp₄(𝔽₃)`, and the lifts of the elements of `PGSp₄(𝔽₃) ∖ PSp₄(𝔽₃)` are exactly the similitudes
-of multiplier `-1`. These are the possible values of Frobenius at `2` of an unramified mod-`3`
-representation `G_ℚ₂ → GSp₄(𝔽₃)` with cyclotomic-inverse multiplier, since `2 ≡ -1 [MOD 3]`.
+Over $`\mathbb{F}_3` the units are $`\pm1`, and the scalars $`\pm1` are similitudes of multiplier
+$`1`. So the multiplier $`\operatorname{GSp}_4(\mathbb{F}_3) \to \{\pm1\}` descends to
+$`\operatorname{PGSp}_4(\mathbb{F}_3) = \operatorname{GSp}_4(\mathbb{F}_3) / \{\pm1\}`, its kernel
+there is $`\operatorname{PSp}_4(\mathbb{F}_3)`, and the lifts of the elements of
+$`\operatorname{PGSp}_4(\mathbb{F}_3) \setminus \operatorname{PSp}_4(\mathbb{F}_3)` are exactly the
+similitudes of multiplier $`-1`. These are the possible values of Frobenius at $`2` of an unramified
+mod-$`3` representation $`G_{\mathbb{Q}_2} \to \operatorname{GSp}_4(\mathbb{F}_3)` with
+cyclotomic-inverse multiplier, since $`2 \equiv -1 \pmod{3}`.
 
 This file determines the characteristic polynomials of these similitudes. By the reciprocity of
-`TauCeti.GSp.charpoly_of_card_eq_two` at `c = -1`, together with Newton's identity
-`2 χ₂ = t² - tr (γ²)` for the coefficient `χ₂` of `X²`, a similitude `γ` of multiplier `-1` and
-trace `t` has characteristic polynomial
+{name}`TauCeti.GSp.charpoly_of_card_eq_two` at $`c = -1`, together with Newton's identity
+$`2 \chi_2 = t^2 - tr (\gamma^2)` for the coefficient $`\chi_2` of $`X^2`, a similitude $`\gamma` of
+multiplier $`-1` and trace $`t` has characteristic polynomial
 
-```text
+```
 X⁴ - t X³ + (tr (γ²) - t²) X² + t X + 1,
 ```
 
-so it is one of the nine polynomials `X⁴ + a X³ + b X² - a X + 1` with `a, b ∈ 𝔽₃`. Each of the
-nine occurs. Replacing a lift `γ` by the other lift `-γ` replaces `a` by `-a`
-(`Matrix.charpoly_neg`), so up to `X ↦ -X` there are six. These are the characteristic
-polynomials attached to the ten outer conjugacy classes of `PGSp₄(𝔽₃)` in [BCGP25, Lemma 9.1.3];
-for instance `X⁴ + 2 X² + 1 = (X² + 1)²` belongs to the three classes `2C`, `6G` and `6H`, so the
+so it is one of the nine polynomials $`X^4 + a X^3 + b X^2 - a X + 1` with $`a, b \in \mathbb{F}_3`.
+Each of the nine occurs. Replacing a lift $`\gamma` by the other lift $`-\gamma` replaces $`a` by
+$`-a` ({name (scope := "TauCeti.LinearAlgebra.Matrix.Charpoly.Neg")}`Matrix.charpoly_neg`), so up to
+$`X \mapsto -X` there are six. These are the characteristic polynomials attached to the ten outer
+conjugacy classes of $`\operatorname{PGSp}_4(\mathbb{F}_3)` in \[BCGP25, Lemma 9.1.3\]; for instance
+$`X^4 + 2 X^2 + 1 = (X^2 + 1)^2` belongs to the three classes $`2C`, $`6G` and $`6H`, so the
 characteristic polynomial of a lift does not determine its class.
 
 ## Main results
 
-* `TauCeti.GSp.charpoly_eq_of_multiplier_eq_neg_one`: the characteristic polynomial of a
-  similitude of multiplier `-1` in `GSp₄(𝔽₃)`, in terms of `tr γ` and `tr (γ²)`.
-* `TauCeti.GSp.exists_multiplier_eq_neg_one_charpoly_eq`: each `X⁴ + a X³ + b X² - a X + 1`
-  is the characteristic polynomial of a similitude of multiplier `-1`.
-* `TauCeti.GSp.setOf_charpoly_multiplier_eq_neg_one`: the characteristic polynomials of the
-  similitudes of multiplier `-1` are exactly these nine polynomials;
-  `TauCeti.GSp.ncard_setOf_charpoly_multiplier_eq_neg_one` counts them.
+* {forward}`TauCeti.GSp.charpoly_eq_of_multiplier_eq_neg_one`: the characteristic polynomial of a
+  similitude of multiplier $`-1` in $`\operatorname{GSp}_4(\mathbb{F}_3)`, in terms of $`tr \gamma`
+  and $`tr (\gamma^2)`.
+* {forward}`TauCeti.GSp.exists_multiplier_eq_neg_one_charpoly_eq`: each
+  $`X^4 + a X^3 + b X^2 - a X + 1` is the characteristic polynomial of a similitude of multiplier
+  $`-1`.
+* {forward}`TauCeti.GSp.setOf_charpoly_multiplier_eq_neg_one`: the characteristic polynomials of the
+  similitudes of multiplier $`-1` are exactly these nine polynomials;
+  {forward}`TauCeti.GSp.ncard_setOf_charpoly_multiplier_eq_neg_one` counts them.
 
 ## References
 
-* G. Boxer, F. Calegari, T. Gee, V. Pilloni, *Modularity theorems for abelian surfaces*,
+* G. Boxer, F. Calegari, T. Gee, V. Pilloni, _Modularity theorems for abelian surfaces_,
   arXiv:2502.20645 (2025), §9.1, Lemma 9.1.3 and the table after it.
 -/
 
@@ -63,9 +73,9 @@ namespace TauCeti
 
 namespace GSp
 
-/-- **The characteristic polynomial of a similitude of multiplier `-1` in `GSp₄(𝔽₃)`**: a
-similitude `γ` of multiplier `-1` and trace `t` has characteristic polynomial
-`X⁴ - t X³ + (tr (γ²) - t²) X² + t X + 1`. -/
+/-- *The characteristic polynomial of a similitude of multiplier $`-1` in
+$`\operatorname{GSp}_4(\mathbb{F}_3)`*: a similitude $`\gamma` of multiplier $`-1` and trace $`t`
+has characteristic polynomial $`X^4 - t X^3 + (tr (\gamma^2) - t^2) X^2 + t X + 1`. -/
 theorem charpoly_eq_of_multiplier_eq_neg_one {M : GSp (Fin 2) (ZMod 3)}
     (hM : multiplier (Fin 2) (ZMod 3) M = -1) :
     ((M : GL (Fin 2 ⊕ Fin 2) (ZMod 3)) : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) (ZMod 3)).charpoly =
@@ -96,8 +106,8 @@ theorem charpoly_eq_of_multiplier_eq_neg_one {M : GSp (Fin 2) (ZMod 3)}
   rw [h, hb, hM]
   simp
 
-/-- An explicit similitude of multiplier `-1` in `GSp₄(𝔽₃)`, written as a matrix with given trace
-and trace of its square. -/
+/-- An explicit similitude of multiplier $`-1` in $`\operatorname{GSp}_4(\mathbb{F}_3)`, written as
+a matrix with given trace and trace of its square. -/
 private lemma exists_mul_J_mul_transpose_eq_neg (a b : ZMod 3) :
     ∃ A : Matrix (Fin 2 ⊕ Fin 2) (Fin 2 ⊕ Fin 2) (ZMod 3),
       A * J (Fin 2) (ZMod 3) * Aᵀ = -J (Fin 2) (ZMod 3) ∧ A.trace = -a ∧
@@ -121,8 +131,8 @@ private lemma exists_mul_J_mul_transpose_eq_neg (a b : ZMod 3) :
   obtain ⟨B, -, hB⟩ := key a b
   exact ⟨_, hB⟩
 
-/-- **Every `X⁴ + a X³ + b X² - a X + 1` over `𝔽₃` is the characteristic polynomial of a
-similitude of multiplier `-1` in `GSp₄(𝔽₃)`.** -/
+/-- *Every $`X^4 + a X^3 + b X^2 - a X + 1` over $`\mathbb{F}_3` is the characteristic polynomial of
+a similitude of multiplier $`-1` in $`\operatorname{GSp}_4(\mathbb{F}_3)`.* -/
 theorem exists_multiplier_eq_neg_one_charpoly_eq (a b : ZMod 3) :
     ∃ M : GSp (Fin 2) (ZMod 3), multiplier (Fin 2) (ZMod 3) M = -1 ∧
       ((M : GL (Fin 2 ⊕ Fin 2) (ZMod 3)) :
@@ -136,8 +146,9 @@ theorem exists_multiplier_eq_neg_one_charpoly_eq (a b : ZMod 3) :
   rw [charpoly_eq_of_multiplier_eq_neg_one hM, coe_ofMatrix, ht, map_neg]
   ring
 
-/-- **The characteristic polynomials of the similitudes of multiplier `-1` in `GSp₄(𝔽₃)`** are
-exactly the nine polynomials `X⁴ + a X³ + b X² - a X + 1` with `a, b ∈ 𝔽₃`. -/
+/-- *The characteristic polynomials of the similitudes of multiplier $`-1` in
+$`\operatorname{GSp}_4(\mathbb{F}_3)`* are exactly the nine polynomials
+$`X^4 + a X^3 + b X^2 - a X + 1` with $`a, b \in \mathbb{F}_3`. -/
 theorem setOf_charpoly_multiplier_eq_neg_one :
     {f : (ZMod 3)[X] | ∃ M : GSp (Fin 2) (ZMod 3), multiplier (Fin 2) (ZMod 3) M = -1 ∧
       ((M : GL (Fin 2 ⊕ Fin 2) (ZMod 3)) :
@@ -155,8 +166,8 @@ theorem setOf_charpoly_multiplier_eq_neg_one :
   · rintro ⟨⟨a, b⟩, rfl⟩
     exact exists_multiplier_eq_neg_one_charpoly_eq a b
 
-/-- **There are nine characteristic polynomials of similitudes of multiplier `-1` in
-`GSp₄(𝔽₃)`.** -/
+/-- *There are nine characteristic polynomials of similitudes of multiplier $`-1` in
+$`\operatorname{GSp}_4(\mathbb{F}_3)`.* -/
 theorem ncard_setOf_charpoly_multiplier_eq_neg_one :
     {f : (ZMod 3)[X] | ∃ M : GSp (Fin 2) (ZMod 3), multiplier (Fin 2) (ZMod 3) M = -1 ∧
       ((M : GL (Fin 2 ⊕ Fin 2) (ZMod 3)) :

@@ -10,25 +10,28 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Co
 import TauCeti.Algebra.BigOperators.Pi
 import TauCeti.GroupTheory.QuotientGroup.KerEquiv
 import TauCeti.RingTheory.Ideal.PrincipalUnitGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective Iwahori quotient and its characters
 
-For an ideal `I` of a commutative ring `R`, take the images in `PGL_m(R)` of the upper
-triangular and upper unitriangular congruence subgroups. For the maximal ideal of the
-integers of a nonarchimedean local field these are the Iwahori and pro-residue-characteristic
-Iwahori subgroups. Only the first membership condition is unchanged by scalar multiplication.
+For an ideal $`I` of a commutative ring $`R`, take the images in $`\operatorname{PGL}_m(R)` of the
+upper triangular and upper unitriangular congruence subgroups. For the maximal ideal of the integers
+of a nonarchimedean local field these are the Iwahori and pro-residue-characteristic Iwahori
+subgroups. Only the first membership condition is unchanged by scalar multiplication.
 
-`TauCeti.ProjUpperTriangularCongruenceSubgroup.quotientEquiv` identifies their quotient with
-`((R ⧸ I)ˣ)ᵐ` modulo constant tuples when `I` lies in the Jacobson radical. The diagonal map
-of `TauCeti.UpperTriangularCongruenceSubgroup` descends as in the normalized determinant
-construction for `TauCeti.ProjLineCongruenceSubgroup`. Here we must also lift a common
-residue unit to remove it from all diagonal entries at once.
+{forward}`TauCeti.ProjUpperTriangularCongruenceSubgroup.quotientEquiv` identifies their quotient
+with $`((R / I)^x)^m` modulo constant tuples when $`I` lies in the Jacobson radical. The diagonal
+map of {forward}`TauCeti.UpperTriangularCongruenceSubgroup` descends as in the normalized
+determinant construction for {forward}`TauCeti.ProjLineCongruenceSubgroup`. Here we must also lift a
+common residue unit to remove it from all diagonal entries at once.
 
 When units lift, a tuple of characters gives a character of the projective level exactly when
 its product is trivial. This supplies the character for rank-one coefficients in
 F. Calegari and D. Geraghty,
-*Modularity lifting beyond the Taylor–Wiles method*, Invent. Math. 211 (2018), §9.1.
+_Modularity lifting beyond the Taylor–Wiles method_, Invent. Math. 211 (2018), §9.1.
 -/
 
 public section
@@ -39,12 +42,12 @@ open Matrix
 
 variable {m : Type*} [Fintype m] [LinearOrder m] {R : Type*} [CommRing R] {I : Ideal R}
 
-/-- The projective upper-triangular congruence subgroup modulo `I`. -/
+/-- The projective upper-triangular congruence subgroup modulo {lean}`I`. -/
 def projUpperTriangularCongruenceSubgroup (m : Type*) [Fintype m] [LinearOrder m] (I : Ideal R) :
     Subgroup (ProjGenLinGroup m R) :=
   (upperTriangularCongruenceSubgroup m I).map ProjGenLinGroup.mk
 
-/-- The projective upper-unitriangular congruence subgroup modulo `I`. -/
+/-- The projective upper-unitriangular congruence subgroup modulo {lean}`I`. -/
 def projUpperUnitriangularCongruenceSubgroup (m : Type*) [Fintype m] [LinearOrder m]
     (I : Ideal R) : Subgroup (ProjGenLinGroup m R) :=
   (upperUnitriangularCongruenceSubgroup m I).map ProjGenLinGroup.mk
@@ -59,7 +62,7 @@ theorem projUpperUnitriangularCongruenceSubgroup_def :
     projUpperUnitriangularCongruenceSubgroup m I =
       (upperUnitriangularCongruenceSubgroup m I).map ProjGenLinGroup.mk := (rfl)
 
-/-- Upper triangularity modulo `I` can be tested on any representative. -/
+/-- Upper triangularity modulo {lean}`I` can be tested on any representative. -/
 @[simp]
 theorem mk_mem_projUpperTriangularCongruenceSubgroup_iff {g : GL m R} :
     ProjGenLinGroup.mk g ∈ projUpperTriangularCongruenceSubgroup m I ↔
@@ -72,7 +75,7 @@ theorem mk_mem_projUpperTriangularCongruenceSubgroup_iff {g : GL m R} :
   exact scalar_mem_upperTriangularCongruenceSubgroup u
 
 /-- A projective triangular class belongs to the unitriangular level iff the diagonal of
-its representative reduces to a constant tuple coming from a single unit of `R`. -/
+its representative reduces to a constant tuple coming from a single unit of {lean}`R`. -/
 theorem mk_mem_projUpperUnitriangularCongruenceSubgroup_iff {g : GL m R}
     (hg : g ∈ upperTriangularCongruenceSubgroup m I) :
     ProjGenLinGroup.mk g ∈ projUpperUnitriangularCongruenceSubgroup m I ↔
@@ -104,7 +107,7 @@ instance normal_projUpperUnitriangularCongruenceSubgroup_subgroupOf :
 
 namespace ProjUpperTriangularCongruenceSubgroup
 
-/-- The diagonal modulo `I`, taken up to a common unit to remove the scalar ambiguity. -/
+/-- The diagonal modulo {lean}`I`, taken up to a common unit to remove the scalar ambiguity. -/
 noncomputable def diag (I : Ideal R) :
     projUpperTriangularCongruenceSubgroup m I →*
       (m → (R ⧸ I)ˣ) ⧸ (Pi.constMonoidHom m (R ⧸ I)ˣ).range :=
@@ -131,7 +134,7 @@ theorem diag_mk {g : GL m R}
     (⟨g, mk_mem_projUpperTriangularCongruenceSubgroup_iff.mp hg⟩ :
       upperTriangularCongruenceSubgroup m I)
 
-/-- For `I` in the Jacobson radical every residue diagonal class occurs. -/
+/-- For {lean}`I` in the Jacobson radical every residue diagonal class occurs. -/
 theorem diag_surjective (hI : I ≤ Ring.jacobson R) :
     Function.Surjective (diag (m := m) I) := by
   intro x
@@ -140,7 +143,7 @@ theorem diag_surjective (hI : I ≤ Ring.jacobson R) :
   exact ⟨_, diag_mk (mk_mem_projUpperTriangularCongruenceSubgroup_iff.mpr g.property)⟩
 
 /-- The projective diagonal is trivial on the unitriangular level, even when units
-need not lift modulo `I`. -/
+need not lift modulo {lean}`I`. -/
 theorem diag_eq_one_of_mem {x : projUpperTriangularCongruenceSubgroup m I}
     (hx : (x : ProjGenLinGroup m R) ∈ projUpperUnitriangularCongruenceSubgroup m I) :
     diag I x = 1 := by
@@ -154,7 +157,7 @@ theorem diag_eq_one_of_mem {x : projUpperTriangularCongruenceSubgroup m I}
   rw [diag_mk, hd, QuotientGroup.mk_one]
 
 /-- When units lift, the kernel consists precisely of the classes admitting an
-upper-unitriangular representative modulo `I`. -/
+upper-unitriangular representative modulo {lean}`I`. -/
 theorem ker_diag (hI : Function.Surjective (Units.map (Ideal.Quotient.mk I).toMonoidHom)) :
     (diag (m := m) I).ker = (projUpperUnitriangularCongruenceSubgroup m I).subgroupOf
       (projUpperTriangularCongruenceSubgroup m I) := by

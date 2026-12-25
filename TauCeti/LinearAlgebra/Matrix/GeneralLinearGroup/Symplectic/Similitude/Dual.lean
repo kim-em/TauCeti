@@ -9,20 +9,25 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similit
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 import Mathlib.GroupTheory.NoncommCoprod
 import TauCeti.LinearAlgebra.Matrix.SymplecticMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contragredients and scalar twists in the symplectic similitude group
 
-Inverse transpose restricts to an involutive automorphism of `GSp`, and inverts the full
-similitude multiplier. Scalar matrices form a central subgroup with multiplier `θ²`.
-Consequently the twist `θ r⁻ᵀ` has multiplier `μ⁻¹ θ²`. Applied pointwise to a representation
-and a unit-valued character, this computes the full multiplier of its twisted contragredient.
+Inverse transpose restricts to an involutive automorphism of
+{forward_lean (ns := TauCeti.GSp)}`GSp`, and inverts the full similitude multiplier. Scalar matrices
+form a central subgroup with multiplier $`\theta^2`. Consequently the twist $`\theta r^{-T}` has
+multiplier $`\mu^{-1} \theta^2`. Applied pointwise to a representation and a unit-valued character,
+this computes the full multiplier of its twisted contragredient.
 
-The inverse-form identity `TauCeti.transpose_smul_transpose_inv_mul_inv_mul_eq_smul` is proved in
-`TauCeti.LinearAlgebra.Matrix.Congruence`.
-For the standard alternating form, its inverse is its negative, so the contragredient remains
-in the same similitude group. The constructions here work in every characteristic and in rank zero.
-The multiplier formulas require `l` to be nonempty.
+The inverse-form identity
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Congruence")}`TauCeti.transpose_smul_transpose_inv_mul_inv_mul_eq_smul`
+is proved in {module}`TauCeti.LinearAlgebra.Matrix.Congruence`. For the standard alternating form,
+its inverse is its negative, so the contragredient remains in the same similitude group. The
+constructions here work in every characteristic and in rank zero. The multiplier formulas require
+$`l` to be nonempty.
 -/
 
 public section
@@ -85,8 +90,9 @@ theorem inverseTranspose_scalar (θ : Rˣ) :
   simp [GeneralLinearGroup.coe_inverseTranspose, ← map_inv,
     GeneralLinearGroup.coe_scalar, Matrix.scalar_apply]
 
-/-- The product homomorphism taking `(M, θ)` to the contragredient of `M` twisted by `θ`.
-For a representation `ρ` and a character `θ`, compose this with `ρ.prod θ`. -/
+/-- The product homomorphism taking $`(M, \theta)` to the contragredient of $`M` twisted by
+$`\theta`. For a representation $`\rho` and a character $`\theta`, compose this with
+$`(\rho, \theta)`. -/
 def dualTwist : GSp l R × Rˣ →* GSp l R :=
   inverseTranspose.toMonoidHom.noncommCoprod scalar fun M θ =>
     (scalar_commute θ (inverseTranspose M)).symm
@@ -96,7 +102,7 @@ theorem dualTwist_apply (M : GSp l R) (θ : Rˣ) :
     dualTwist (M, θ) = inverseTranspose M * scalar θ :=
   MonoidHom.noncommCoprod_apply ..
 
-/-- The underlying matrix of the twisted contragredient is `θ` times inverse transpose. -/
+/-- The underlying matrix of the twisted contragredient is {lean}`θ` times inverse transpose. -/
 @[simp]
 theorem coe_dualTwist (M : GSp l R) (θ : Rˣ) :
     (((dualTwist (M, θ) : GSp l R) : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) =
@@ -104,7 +110,7 @@ theorem coe_dualTwist (M : GSp l R) (θ : Rˣ) :
   simp [dualTwist_apply, GeneralLinearGroup.coe_scalar, Matrix.scalar_apply,
     ← Matrix.smul_one_eq_diagonal]
 
-/-- The twisted contragredient has full multiplier `μ⁻¹ θ²`. -/
+/-- The twisted contragredient has full multiplier $`\mu^{-1} \theta^2`. -/
 @[simp]
 theorem multiplier_dualTwist [Nonempty l] (M : GSp l R) (θ : Rˣ) :
     multiplier l R (dualTwist (M, θ)) = (multiplier l R M)⁻¹ * θ ^ 2 := by

@@ -10,69 +10,78 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary.Permuta
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.StandardForm
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Corner.Conjugation
 import TauCeti.LinearAlgebra.Matrix.IdealEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Left multipliers and conjugation stabilizer of the standard-form value
 
-Let `A` be a commutative ring, `I` an ideal of `A`, `n ≥ 1` and `κ : GL_n(A, I) → C` a
-homomorphism satisfying the hypotheses of `Ideal.StandardForm.value_eq_value`, so that the value
-function `f = Ideal.standardFormValue I κ` on `GL (n + 1) A` is computed by any standard form.
-Following Bass, Milnor and Serre, this file studies two subgroups attached to `f`:
+Let $`A` be a commutative ring, $`I` an ideal of $`A`, $`n \ge 1` and
+$`\kappa : \operatorname{GL}_n(A, I) \to C` a homomorphism satisfying the hypotheses of
+{name}`Ideal.StandardForm.value_eq_value`, so that the value function $`f`, given by
+{name}`Ideal.standardFormValue` applied to $`I` and $`\kappa`, on $`\operatorname{GL}(n + 1, A)` is
+computed by any standard form. Following Bass, Milnor and Serre, this file studies two subgroups
+attached to $`f`:
 
-* the conjugation stabilizer `N` of `f` in `GL (n + 1) A`, the matrices `g` with
-  `f (g x g⁻¹) = f x` for every `x`, that is `Function.conjStabilizer`;
-* when `C` is a group, the left multipliers `H` of `f` in `GL_{n+1}(A, I)`, the matrices `h` with
-  `f (h x) = f h * f x` for every `x`, that is `OneHom.leftMultipliers` of
-  `Ideal.standardFormValueOneHom`.
+* the conjugation stabilizer $`N` of $`f` in $`\operatorname{GL}(n + 1, A)`, the matrices $`g` with
+  $`f(g x g^{-1}) = f(x)` for every $`x`, that is {name}`Function.conjStabilizer`;
+* when $`C` is a group, the left multipliers $`H` of $`f` in $`\operatorname{GL}_{n+1}(A, I)`, the
+  matrices $`h` with $`f(h(x)) = f(h) \cdot f(x)` for every $`x`, that is
+  {name}`OneHom.leftMultipliers` of {forward}`Ideal.standardFormValueOneHom`.
 
-The first part of the file shows that, for `n ≥ 2`, `N` contains the elementary matrices
-`e_{i,j}(c)` off the first column and the last row, that is with `j ≠ 0` and `i ≠ n`, for any
-`c ∈ A`. These include the elementary generators used by Bass, Milnor and Serre in the proof of
-their Lemma 9.4; its diagonal generators are not treated here. Except at the corner `e_{0,n}(c)`,
+The first part of the file shows that, for $`n \ge 2`, $`N` contains the elementary matrices
+$`e_{i,j}(c)` off the first column and the last row, that is with $`j \ne 0` and $`i \ne n`, for any
+$`c \in A`. These include the elementary generators used by Bass, Milnor and Serre in the proof of
+their Lemma 9.4; its diagonal generators are not treated here. Except at the corner $`e_{0,n}(c)`,
 an explicit formula carries a standard form to a standard form of the conjugate with the same value.
 The corner is a commutator of two others, and its case follows by composing their conjugations. For
-the first-row and last-column elementary matrices the formulas use that `κ` kills the elementary
-matrices at level `I`, which follows from the hypotheses on `κ`
-(`Ideal.map_eq_one_of_coe_eq_transvectionUnit`).
+the first-row and last-column elementary matrices the formulas use that $`\kappa` kills the
+elementary matrices at level $`I`, which follows from the hypotheses on $`\kappa`
+({name}`Ideal.map_eq_one_of_coe_eq_transvectionUnit`).
 
-The second part concerns `H`. The value function is multiplicative on `GL_{n+1}(A, I)` exactly
-when `H` is the whole group. `N` normalizes `H`, and a left corner matrix `L(a, y)` of
-`GL_{n+1}(A, I)` lies in `H` when `κ a = 1`, and for every `a` when every matrix of
-`GL_{n+1}(A, I)` has a standard form. Suppose that `N` contains the signed cyclic permutation
-matrix `σ = TauCeti.signedCycleGL n`, for instance that `N` contains the elementary subgroup. Then
-`H` contains `e_{n,0}(t)`, which `σ⁻¹` conjugates to the left corner matrix `e_{0,1}(-t)`. If
-moreover every matrix of `GL_{n+1}(A, I)` has a standard form, `H` contains
-`R(b, p) = R(1, p b⁻¹) R(b, 0)`, where `R(1, p b⁻¹)` is a left corner matrix and `σ` conjugates
-`R(b, 0)` to `L(b, 0)`. Then the three factors of each standard form `L(a, y) e_{n,0}(t) R(b, p)`
-lie in `H`, so `H` is the whole group.
+The second part concerns $`H`. The value function is multiplicative on
+$`\operatorname{GL}_{n+1}(A, I)` exactly when $`H` is the whole group. $`N` normalizes $`H`, and a
+left corner matrix $`L(a, y)` of $`\operatorname{GL}_{n+1}(A, I)` lies in $`H` when $`\kappa a = 1`,
+and for every $`a` when every matrix of $`\operatorname{GL}_{n+1}(A, I)` has a standard form.
+Suppose that $`N` contains the signed cyclic permutation matrix $`\sigma`, that is
+{name}`TauCeti.signedCycleGL` of $`n`, for instance that $`N` contains the elementary subgroup. Then
+$`H` contains $`e_{n,0}(t)`, which $`\sigma^{-1}` conjugates to the left corner matrix
+$`e_{0,1}(-t)`. If moreover every matrix of $`\operatorname{GL}_{n+1}(A, I)` has a standard form,
+$`H` contains $`R(b, p) = R(1, p b^{-1}) R(b, 0)`, where $`R(1, p b^{-1})` is a left corner matrix
+and $`\sigma` conjugates $`R(b, 0)` to $`L(b, 0)`. Then the three factors of each standard form
+$`L(a, y) e_{n,0}(t) R(b, p)` lie in $`H`, so $`H` is the whole group.
 
 ## Main definitions
 
-* `Ideal.standardFormValueOneHom`: the value function on `GL_{n+1}(A, I)`, as a map preserving
-  `1`.
-* `Ideal.standardFormValueHom`: the value function on `GL_{n+1}(A, I)`, as a homomorphism, when
-  every matrix of `GL_{n+1}(A, I)` has a standard form and `N` contains the signed cyclic
-  permutation matrix (Corollary 9.3).
+* {forward}`Ideal.standardFormValueOneHom`: the value function on $`\operatorname{GL}_{n+1}(A, I)`,
+  as a map preserving $`1`.
+* {forward}`Ideal.standardFormValueHom`: the value function on $`\operatorname{GL}_{n+1}(A, I)`, as
+  a homomorphism, when every matrix of $`\operatorname{GL}_{n+1}(A, I)` has a standard form and $`N`
+  contains the signed cyclic permutation matrix (Corollary 9.3).
 
 ## Main results
 
-* `Ideal.transvectionUnit_mem_conjStabilizer`: for `n ≥ 2`, the elementary matrices off the first
-  column and the last row lie in `N` (cases of Lemma 9.4).
-* `Ideal.leftCornerGL_mem_leftMultipliers`, `Ideal.mem_leftMultipliers_of_forall_apply_last`,
-  `Ideal.leftCornerGL_mem_leftMultipliers_of_map_eq_one`: the left corner matrices at level `I`
-  are left multipliers (Lemma 9.1 a)), when every matrix of `GL_{n+1}(A, I)` has a standard form
-  (the first two), or, with no such assumption, when the corner `a` satisfies `κ a = 1` (the
-  third). The second gives the same for the matrices whose last row is the last standard row.
-* `Ideal.mul_mul_inv_mem_leftMultipliers`: `N` normalizes `H` (Lemma 9.1 b)), by
-  `OneHom.mul_mul_inv_mem_leftMultipliers_comp_subtype`.
-* `Ideal.leftMultipliers_standardFormValueOneHom_eq_top`: if every matrix of `GL_{n+1}(A, I)`
-  has a standard form and `N` contains the signed cyclic permutation matrix, then `H` is the whole
-  group (Lemma 9.2).
+* {forward}`Ideal.transvectionUnit_mem_conjStabilizer`: for $`n \ge 2`, the elementary matrices off
+  the first column and the last row lie in $`N` (cases of Lemma 9.4).
+* {forward}`Ideal.leftCornerGL_mem_leftMultipliers`,
+  {forward}`Ideal.mem_leftMultipliers_of_forall_apply_last`,
+  {forward}`Ideal.leftCornerGL_mem_leftMultipliers_of_map_eq_one`: the left corner matrices at level
+  $`I` are left multipliers (Lemma 9.1 a)), when every matrix of $`\operatorname{GL}_{n+1}(A, I)`
+  has a standard form (the first two), or, with no such assumption, when the corner $`a` satisfies
+  $`\kappa a = 1` (the third). The second gives the same for the matrices whose last row is the last
+  standard row.
+* {forward}`Ideal.mul_mul_inv_mem_leftMultipliers`: $`N` normalizes $`H` (Lemma 9.1 b)), by
+  {name}`OneHom.mul_mul_inv_mem_leftMultipliers_comp_subtype`.
+* {forward}`Ideal.leftMultipliers_standardFormValueOneHom_eq_top`: if every matrix of
+  $`\operatorname{GL}_{n+1}(A, I)` has a standard form and $`N` contains the signed cyclic
+  permutation matrix, then $`H` is the whole group (Lemma 9.2).
 
 ## References
 
-* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS **33** (1967), §9.
+* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  *33* (1967), §9.
 -/
 
 public section
@@ -98,8 +107,8 @@ variable {C : Type*} [MulOneClass C]
     ∀ x x' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker,
       (x' : GL (Fin n) A) = e * x * e⁻¹ → κ x' = κ x)
 
-/-- Under the hypotheses of `Ideal.StandardForm.value_eq_value`, the value function on
-`GL_{n+1}(A, I)`, as a map preserving `1`. -/
+/-- Under the hypotheses of {name}`Ideal.StandardForm.value_eq_value`, the value function on
+$`\operatorname{GL}_{n+1}(A, I)`, as a map preserving $`1`. -/
 noncomputable def standardFormValueOneHom :
     OneHom (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker C where
   toFun g := I.standardFormValue κ g
@@ -111,8 +120,8 @@ theorem standardFormValueOneHom_apply
     I.standardFormValueOneHom κ hrel hconj g = I.standardFormValue κ g :=
   (rfl)
 
-/-- The value function on `GL_{n+1}(A, I)` is the restriction of the value function on
-`GL_{n+1}(A)` to the subgroup. -/
+/-- The value function on $`\operatorname{GL}_{n+1}(A, I)` is the restriction of the value function
+on $`\operatorname{GL}_{n+1}(A)` to the subgroup. -/
 theorem standardFormValueOneHom_eq_comp :
     I.standardFormValueOneHom κ hrel hconj =
       (⟨I.standardFormValue κ, standardFormValue_one κ hrel hconj⟩ :
@@ -125,9 +134,9 @@ variable {I κ}
 /-! ### Matrices preserving the values -/
 
 include hrel hconj in
-/-- A subgroup of `GL_{n+1}(A)` lies in the conjugation stabilizer of the value function as soon as
-conjugation by each of its elements carries each standard form to a standard form with the same
-value. -/
+/-- A subgroup of $`\operatorname{GL}_{n+1}(A)` lies in the conjugation stabilizer of the value
+function as soon as conjugation by each of its elements carries each standard form to a standard
+form with the same value. -/
 theorem le_conjStabilizer_of_exists_value_eq {K : Subgroup (GL (Fin (n + 1)) A)}
     (h : ∀ g ∈ K, ∀ x (s : I.StandardForm x),
       ∃ s' : I.StandardForm (g * x * g⁻¹), s'.value κ = s.value κ) :
@@ -143,11 +152,12 @@ theorem le_conjStabilizer_of_exists_value_eq {K : Subgroup (GL (Fin (n + 1)) A)}
     rw [standardFormValue_eq_value κ hrel hconj s', standardFormValue_eq_value κ hrel hconj s, hs']
 
 include hconj in
-/-- Conjugation by an interior elementary matrix `e_{i,j}(r)`, whose two indices differ from `0` and
-from the last index, carries a standard form `L(a, y) e_{n,0}(t) R(b, p)` to a standard form with
-the same value: `e_{i,j}(r)` commutes with `e_{n,0}(t)` and is an elementary matrix inside each
-corner, so the conjugate is `L(e a e⁻¹, e y) e_{n,0}(t) R(e' b e'⁻¹, p e'⁻¹)` for elementary
-matrices `e` and `e'` of size `n`, and `κ` is invariant under conjugation by them. -/
+/-- Conjugation by an interior elementary matrix $`e_{i,j}(r)`, whose two indices differ from $`0`
+and from the last index, carries a standard form $`L(a, y) e_{n,0}(t) R(b, p)` to a standard form
+with the same value: $`e_{i,j}(r)` commutes with $`e_{n,0}(t)` and is an elementary matrix inside
+each corner, so the conjugate is $`L(e a e^{-1}, e y) e_{n,0}(t) R(e' b e'^{-1}, p e'^{-1})` for
+elementary matrices $`e` and $`e'` of size {lean}`n`, and {lean}`κ` is invariant under conjugation
+by them. -/
 theorem StandardForm.exists_value_eq_transvectionUnit_conj {i j : Fin (n + 1)} (hij : i ≠ j)
     (hi₀ : i ≠ 0) (hj₀ : j ≠ 0) (hi : i ≠ Fin.last n) (hj : j ≠ Fin.last n) (r : A)
     {x : GL (Fin (n + 1)) A} (s : I.StandardForm x) :
@@ -192,11 +202,11 @@ theorem StandardForm.exists_value_eq_transvectionUnit_conj {i j : Fin (n + 1)} (
       (hconj _ (transvectionUnit_mem_elementarySubgroup h₂ r) _ _ rfl)
 
 include hconj in
-/-- If `κ` kills the elementary matrices at level `I`, conjugation by the first-row elementary
-matrix `e_{0,j}(r)`, for an index `j` other than `0` and the last index and for any `r ∈ A`,
-carries a standard form `L(a, y) e_{n,0}(t) R(b, p)` to a standard form with the same value: the
-conjugate of `e_{n,0}(t)` is `e_{n,0}(t) e_{n,j}(-t r)`, and `e_{n,j}(-t r)` is absorbed into the
-right corner matrix. -/
+/-- If {lean}`κ` kills the elementary matrices at level {lean}`I`, conjugation by the first-row
+elementary matrix $`e_{0,j}(r)`, for an index {lean}`j` other than $`0` and the last index and for
+any $`r \in A`, carries a standard form $`L(a, y) e_{n,0}(t) R(b, p)` to a standard form with the
+same value: the conjugate of $`e_{n,0}(t)` is $`e_{n,0}(t) e_{n,j}(-t r)`, and $`e_{n,j}(-t r)` is
+absorbed into the right corner matrix. -/
 theorem StandardForm.exists_value_eq_transvectionUnit_zero_conj
     (hkill : ∀ {i j : Fin n} (hij : i ≠ j) {c : A}
       (x : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker),
@@ -253,11 +263,11 @@ theorem StandardForm.exists_value_eq_transvectionUnit_zero_conj
     exact congr_arg (· * κ s.b) (hconj _ (transvectionUnit_mem_elementarySubgroup h₁ r) _ _ rfl)
 
 include hconj in
-/-- If `κ` kills the elementary matrices at level `I`, conjugation by the last-column elementary
-matrix `e_{i,n}(r)`, for an index `i` other than `0` and the last index and for any `r ∈ A`,
-carries a standard form `L(a, y) e_{n,0}(t) R(b, p)` to a standard form with the same value: the
-conjugate of `e_{n,0}(t)` is `e_{i,0}(r t) e_{n,0}(t)`, and `e_{i,0}(r t)` is absorbed into the
-left corner matrix. -/
+/-- If {lean}`κ` kills the elementary matrices at level {lean}`I`, conjugation by the last-column
+elementary matrix $`e_{i,n}(r)`, for an index {lean}`i` other than $`0` and the last index and for
+any $`r \in A`, carries a standard form $`L(a, y) e_{n,0}(t) R(b, p)` to a standard form with the
+same value: the conjugate of $`e_{n,0}(t)` is $`e_{i,0}(r t) e_{n,0}(t)`, and $`e_{i,0}(r t)` is
+absorbed into the left corner matrix. -/
 theorem StandardForm.exists_value_eq_transvectionUnit_last_conj
     (hkill : ∀ {i j : Fin n} (hij : i ≠ j) {c : A}
       (x : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker),
@@ -311,12 +321,12 @@ theorem StandardForm.exists_value_eq_transvectionUnit_last_conj
     exact congr_arg (κ s.a * ·) (hconj _ (transvectionUnit_mem_elementarySubgroup h₂ r) _ _ rfl)
 
 include hrel hconj in
-/-- **Elementary matrices off the first column and the last row preserve the values**
-(Bass–Milnor–Serre, Lemma 9.4): for `n ≥ 2`, conjugation by `e_{i,j}(c)`, for `j ≠ 0`, `i ≠ n`
-and any `c ∈ A`, preserves the values of the value function. Except at the corner `e_{0,n}(c)`,
-an explicit formula carries each standard form to a standard form of the conjugate with the same
-value. The corner is the commutator of `e_{0,1}(c)` with `e_{1,n}(1)`, so its case follows by
-composing their conjugations. -/
+/-- *Elementary matrices off the first column and the last row preserve the values*
+(Bass–Milnor–Serre, Lemma 9.4): for $`n \ge 2`, conjugation by $`e_{i,j}(c)`, for $`j \ne 0`,
+$`i \ne n` and any $`c \in A`, preserves the values of the value function. Except at the corner
+$`e_{0,n}(c)`, an explicit formula carries each standard form to a standard form of the conjugate
+with the same value. The corner is the commutator of $`e_{0,1}(c)` with $`e_{1,n}(1)`, so its case
+follows by composing their conjugations. -/
 theorem transvectionUnit_mem_conjStabilizer (hn : 2 ≤ n) {i j : Fin (n + 1)} (hij : i ≠ j)
     (hj₀ : j ≠ 0) (hi : i ≠ Fin.last n) (c : A) :
     transvectionUnit hij c ∈ conjStabilizer (I.standardFormValue κ) := by
@@ -363,9 +373,9 @@ variable {I} {C : Type*} [Group C]
 
 /-! ### Left multipliers -/
 
-/-- **Left corner matrices are left multipliers** (Bass–Milnor–Serre, Lemma 9.1 a)): if every
-matrix of `GL_{n+1}(A, I)` has a standard form, the value function splits on the left at every
-left corner matrix at level `I`. -/
+/-- *Left corner matrices are left multipliers* (Bass–Milnor–Serre, Lemma 9.1 a)): if every matrix
+of $`\operatorname{GL}_{n+1}(A, I)` has a standard form, the value function splits on the left at
+every left corner matrix at level {lean}`I`. -/
 theorem leftCornerGL_mem_leftMultipliers
     (hex : ∀ g ∈ (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker,
       Nonempty (I.StandardForm g))
@@ -379,9 +389,10 @@ theorem leftCornerGL_mem_leftMultipliers
   rw [standardFormValue_leftCornerGL_mul κ hrel hconj a hy (hex x x.property),
     standardFormValue_leftCornerGL κ hrel hconj a hy]
 
-/-- A left corner matrix at level `I` whose corner is killed by `κ` is a left multiplier, whether or
-not every matrix of `GL_{n+1}(A, I)` has a standard form: multiplying on the left by it preserves
-and reflects the existence of a standard form, and does not change the value. -/
+/-- A left corner matrix at level {lean}`I` whose corner is killed by {lean}`κ` is a left
+multiplier, whether or not every matrix of $`\operatorname{GL}_{n+1}(A, I)` has a standard form:
+multiplying on the left by it preserves and reflects the existence of a standard form, and does not
+change the value. -/
 theorem leftCornerGL_mem_leftMultipliers_of_map_eq_one
     (a : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {y : Fin n → A}
     (hy : ∀ i, y i ∈ I) (ha : κ a = 1) :
@@ -397,8 +408,8 @@ theorem leftCornerGL_mem_leftMultipliers_of_map_eq_one
       ((nonempty_standardForm_leftCornerGL_mul_iff a hy).1 h)
   · rw [standardFormValue_leftCornerGL_mul κ hrel hconj a hy hx, ha, one_mul]
 
-/-- A matrix of `GL_{n+1}(A, I)` whose last row is the last standard row is a left multiplier,
-when every matrix of `GL_{n+1}(A, I)` has a standard form. -/
+/-- A matrix of $`\operatorname{GL}_{n+1}(A, I)` whose last row is the last standard row is a left
+multiplier, when every matrix of $`\operatorname{GL}_{n+1}(A, I)` has a standard form. -/
 theorem mem_leftMultipliers_of_forall_apply_last
     (hex : ∀ g ∈ (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker,
       Nonempty (I.StandardForm g))
@@ -417,11 +428,11 @@ theorem mem_leftMultipliers_of_forall_apply_last
   convert leftCornerGL_mem_leftMultipliers hrel hconj hex ⟨a, hk.1⟩ hk.2
   exact hay.symm
 
-/-- **The conjugation stabilizer normalizes the left multipliers** (Bass–Milnor–Serre,
-Lemma 9.1 b)): conjugating a left multiplier by a matrix of `GL_{n+1}(A)` that preserves every
+/-- *The conjugation stabilizer normalizes the left multipliers* (Bass–Milnor–Serre, Lemma 9.1 b)):
+conjugating a left multiplier by a matrix of $`\operatorname{GL}_{n+1}(A)` that preserves every
 value of the value function gives a left multiplier. This is
-`OneHom.mul_mul_inv_mem_leftMultipliers_comp_subtype` for the normal subgroup `GL_{n+1}(A, I)`,
-which every matrix normalizes. -/
+{name}`OneHom.mul_mul_inv_mem_leftMultipliers_comp_subtype` for the normal subgroup
+$`\operatorname{GL}_{n+1}(A, I)`, which every matrix normalizes. -/
 theorem mul_mul_inv_mem_leftMultipliers {g : GL (Fin (n + 1)) A}
     (hg : g ∈ conjStabilizer (I.standardFormValue κ))
     {h : (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker}
@@ -433,9 +444,10 @@ theorem mul_mul_inv_mem_leftMultipliers {g : GL (Fin (n + 1)) A}
     ⟨I.standardFormValue κ, standardFormValue_one κ hrel hconj⟩
     (Subgroup.le_normalizer_of_normal (Subgroup.mem_top g)) hg hh
 
-/-- If conjugation by the signed cyclic permutation matrix `σ` preserves the values of the value
-function, then a lower left elementary matrix `e_{n,0}(t)` of `GL_{n+1}(A, I)` is a left
-multiplier: `σ⁻¹` conjugates it to `e_{0,1}(-t)`, a left corner matrix whose corner `κ` kills. -/
+/-- If conjugation by the signed cyclic permutation matrix $`\sigma` preserves the values of the
+value function, then a lower left elementary matrix $`e_{n,0}(t)` of
+$`\operatorname{GL}_{n+1}(A, I)` is a left multiplier: $`\sigma^{-1}` conjugates it to
+$`e_{0,1}(-t)`, a left corner matrix whose corner {lean}`κ` kills. -/
 theorem transvectionUnit_mem_leftMultipliers
     (hσ : signedCycleGL n ∈ conjStabilizer (I.standardFormValue κ))
     {t : A} (ht : transvectionUnit Fin.last_pos'.ne' t ∈
@@ -474,10 +486,10 @@ theorem transvectionUnit_mem_leftMultipliers
   rw [← signedCycleGL_inv_mul_transvectionUnit_mul_signedCycleGL]
   group
 
-/-- If every matrix of `GL_{n+1}(A, I)` has a standard form and conjugation by the signed cyclic
-permutation matrix `σ` preserves the values of the value function, then the right corner matrices
-at level `I` are left multipliers: `R(b, p) = R(1, p b⁻¹) R(b, 0)`, where `R(1, p b⁻¹)` has
-standard last row and `σ` conjugates `R(b, 0)` to `L(b, 0)`. -/
+/-- If every matrix of $`\operatorname{GL}_{n+1}(A, I)` has a standard form and conjugation by the
+signed cyclic permutation matrix $`\sigma` preserves the values of the value function, then the
+right corner matrices at level {lean}`I` are left multipliers: $`R(b, p) = R(1, p b^{-1}) R(b, 0)`,
+where $`R(1, p b^{-1})` has standard last row and $`\sigma` conjugates $`R(b, 0)` to $`L(b, 0)`. -/
 theorem rightCornerGL_mem_leftMultipliers
     (hex : ∀ g ∈ (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker,
       Nonempty (I.StandardForm g))
@@ -513,10 +525,11 @@ theorem rightCornerGL_mem_leftMultipliers
   simp only [Subgroup.coe_mul, rightCornerGL_mul_rightCornerGL, one_mul, zero_add,
     Matrix.vecMul_vecMul, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.vecMul_one]
 
-/-- **Every matrix is a left multiplier** (the case of Bass–Milnor–Serre, Lemma 9.2, used for
-Corollary 9.3): if every matrix of `GL_{n+1}(A, I)` has a standard form and conjugation by the
-signed cyclic permutation matrix preserves the values of the value function, then every matrix of
-`GL_{n+1}(A, I)` is a left multiplier, since the three factors of its standard form are. -/
+/-- *Every matrix is a left multiplier* (the case of Bass–Milnor–Serre, Lemma 9.2, used for
+Corollary 9.3): if every matrix of $`\operatorname{GL}_{n+1}(A, I)` has a standard form and
+conjugation by the signed cyclic permutation matrix preserves the values of the value function, then
+every matrix of $`\operatorname{GL}_{n+1}(A, I)` is a left multiplier, since the three factors of
+its standard form are. -/
 theorem leftMultipliers_standardFormValueOneHom_eq_top
     (hex : ∀ g ∈ (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker,
       Nonempty (I.StandardForm g))
@@ -534,12 +547,13 @@ theorem leftMultipliers_standardFormValueOneHom_eq_top
   exact Subtype.ext s.mul_eq.symm
 
 variable (I κ) in
-/-- **The extended homomorphism** (Bass–Milnor–Serre, Corollary 9.3): if every matrix of
-`GL_{n+1}(A, I)` has a standard form and conjugation by the signed cyclic permutation matrix
-`TauCeti.signedCycleGL n` preserves the values of the value function, then the value function is a
-homomorphism on `GL_{n+1}(A, I)`. Bass, Milnor and Serre ask instead that conjugation by every
-matrix of `GE_{n+1}(A)` preserve the values; the signed cyclic permutation matrix is elementary
-(`TauCeti.signedCycleGL_mem_elementarySubgroup`). -/
+/-- *The extended homomorphism* (Bass–Milnor–Serre, Corollary 9.3): if every matrix of
+$`\operatorname{GL}_{n+1}(A, I)` has a standard form and conjugation by the signed cyclic
+permutation matrix {lean}`(TauCeti.signedCycleGL n : GL (Fin (n + 1)) A)` preserves the values of
+the value function, then the value function is a homomorphism on $`\operatorname{GL}_{n+1}(A, I)`.
+Bass, Milnor and Serre ask instead that conjugation by every matrix of $`\operatorname{GE}_{n+1}(A)`
+preserve the values; the signed cyclic permutation matrix is elementary
+({name}`TauCeti.signedCycleGL_mem_elementarySubgroup`). -/
 noncomputable def standardFormValueHom
     (hex : ∀ g ∈ (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker,
       Nonempty (I.StandardForm g))

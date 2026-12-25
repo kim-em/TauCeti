@@ -6,53 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.K2
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Steinberg groups and `K₂` commute with directed colimits of rings
+# Steinberg groups and $`K_2` commute with directed colimits of rings
 
-Let `(Gᵢ, fᵢⱼ)` be a directed system of associative unital rings over a nonempty directed
-preorder `ι`, with colimit Mathlib's generic `DirectLimit G f` and canonical maps
-`DirectLimit.Ring.of G f i : Gᵢ →+* DirectLimit G f`.
+Let $`(G_i, f_{ij})` be a directed system of associative unital rings over a nonempty directed
+preorder $`\iota`, with colimit Mathlib's generic $`\operatorname{DirectLimit}(G, f)` and canonical
+ring homomorphisms {name}`DirectLimit.Ring.of` $`G_i \to \operatorname{DirectLimit}(G, f)`.
 
-The Steinberg group commutes with this colimit, for every index type `κ`
-(`TauCeti.IndexedSteinbergGroup.directLimitEquiv`): the canonical comparison from the direct
-limit of the groups `St_κ(Gᵢ)` to `St_κ(DirectLimit G f)` is an isomorphism. Its inverse sends a
-generator `x_{pq}(a)` to the class of `x_{pq}(a')` for any `a'` in a stage `Gᵢ` representing `a`;
-this respects the Steinberg relations because any two elements of the colimit, together with
+The Steinberg group commutes with this colimit, for every index type $`\kappa`
+({forward}`TauCeti.IndexedSteinbergGroup.directLimitEquiv`): the canonical comparison from the
+direct limit of the groups $`\operatorname{St}_{\kappa}(G_i)` to
+$`\operatorname{St}_{\kappa}(\operatorname{DirectLimit}(G, f))` is an isomorphism. Its inverse sends
+a generator $`x_{pq}(a)` to the class of $`x_{pq}(a')` for any $`a'` in a stage $`G_i` representing
+$`a`; this respects the Steinberg relations because any two elements of the colimit, together with
 their sum and their product, are represented in a single stage.
 
-Algebraic `K₂` commutes with the colimit too (`TauCeti.AlgebraicK2.directLimitEquiv`): the direct
-limit of the groups `K₂(Gᵢ)` is `K₂(DirectLimit G f)`. Surjectivity uses the Steinberg
-isomorphism to represent an element of `K₂` of the colimit by an element `w` of some `St(Gᵢ)`.
-The image of `w` in `GL_∞(Gᵢ)` becomes trivial in the colimit, hence already at some later stage
-`Gⱼ` (`TauCeti.StableGeneralLinearGroup.exists_map_eq_one_of_map_ringOf_eq_one`), where `w`
-therefore lies in `K₂(Gⱼ)`. Injectivity is the corresponding statement for the Steinberg group,
-read off from its isomorphism. Both finite-stage statements are recorded separately: every
-element of `K₂(DirectLimit G f)` comes from some `K₂(Gᵢ)`
-(`TauCeti.AlgebraicK2.exists_map_ringOf_eq`), and an element of `K₂(Gᵢ)` with trivial image in
-the colimit is already trivial in some `K₂(Gⱼ)`
-(`TauCeti.AlgebraicK2.exists_map_eq_one_of_map_ringOf_eq_one`).
+Algebraic $`K_2` commutes with the colimit too ({forward}`TauCeti.AlgebraicK2.directLimitEquiv`):
+the direct limit of the groups $`K_2(G_i)` is $`K_2(\operatorname{DirectLimit}(G, f))`. Surjectivity
+uses the Steinberg isomorphism to represent an element of $`K_2` of the colimit by an element $`w`
+of some $`\operatorname{St}(G_i)`. The image of $`w` in $`\operatorname{GL}_{\infty}(G_i)` becomes
+trivial in the colimit, hence already at some later stage $`G_j`
+({name}`TauCeti.StableGeneralLinearGroup.exists_map_eq_one_of_map_ringOf_eq_one`), where $`w`
+therefore lies in $`K_2(G_j)`. Injectivity is the corresponding statement for the Steinberg group,
+read off from its isomorphism. Both finite-stage statements are recorded separately: every element
+of $`K_2(\operatorname{DirectLimit}(G, f))` comes from some $`K_2(G_i)`
+({forward}`TauCeti.AlgebraicK2.exists_map_ringOf_eq`), and an element of $`K_2(G_i)` with trivial
+image in the colimit is already trivial in some $`K_2(G_j)`
+({forward}`TauCeti.AlgebraicK2.exists_map_eq_one_of_map_ringOf_eq_one`).
 
 ## Main definitions
 
-* `TauCeti.IndexedSteinbergGroup.directLimitEquiv`: `St_κ` commutes with directed colimits of
-  rings.
-* `TauCeti.AlgebraicK2.directLimitEquiv`: `K₂` commutes with directed colimits of rings.
+* {forward}`TauCeti.IndexedSteinbergGroup.directLimitEquiv`: $`\operatorname{St}_{\kappa}` commutes
+  with directed colimits of rings.
+* {forward}`TauCeti.AlgebraicK2.directLimitEquiv`: $`K_2` commutes with directed colimits of rings.
 
 ## Main results
 
-* `TauCeti.IndexedSteinbergGroup.exists_map_ringOf_eq`,
-  `TauCeti.IndexedSteinbergGroup.exists_map_eq_one_of_map_ringOf_eq_one`: every element of
-  `St_κ(DirectLimit G f)` comes from a stage, and an element of a stage with trivial image in the
-  colimit is trivial at a later stage.
-* `TauCeti.AlgebraicK2.exists_map_ringOf_eq`,
-  `TauCeti.AlgebraicK2.exists_map_eq_one_of_map_ringOf_eq_one`: the same two statements for `K₂`.
+* {forward}`TauCeti.IndexedSteinbergGroup.exists_map_ringOf_eq`,
+  {forward}`TauCeti.IndexedSteinbergGroup.exists_map_eq_one_of_map_ringOf_eq_one`: every element of
+  $`\operatorname{St}_{\kappa}(\operatorname{DirectLimit}(G, f))` comes from a stage, and an element
+  of a stage with trivial image in the colimit is trivial at a later stage.
+* {forward}`TauCeti.AlgebraicK2.exists_map_ringOf_eq`,
+  {forward}`TauCeti.AlgebraicK2.exists_map_eq_one_of_map_ringOf_eq_one`: the same two statements for
+  $`K_2`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §5,
-  for the Steinberg group and `K₂`.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §5,
+  for the Steinberg group and $`K_2`.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, §5, Definitions 5.1 and 5.2.
 -/
 
@@ -100,8 +106,9 @@ local notation "StLim" => _root_.DirectLimit (fun i ↦ IndexedSteinbergGroup κ
 local notation "ofLim" => DirectLimit.Monoid.of (fun i ↦ IndexedSteinbergGroup κ (G i))
   (fun i j h ↦ map (f i j h))
 
-/-- The image in the direct limit of the groups `St_κ(Gᵢ)` of the generator `x_{pq}(a)`, for `a`
-in the direct limit of the rings, computed from any representative of `a` in a stage. -/
+/-- The image in the direct limit of the groups $`\operatorname{St}_{\kappa}(G_i)` of the generator
+$`x_{pq}(a)`, for {lean}`a` in the direct limit of the rings, computed from any representative of
+{lean}`a` in a stage. -/
 private def genLim {p q : κ} (hpq : p ≠ q) (a : _root_.DirectLimit G f) : StLim :=
   _root_.DirectLimit.lift f (fun i b ↦ ofLim i (x hpq b))
     (fun i j h b ↦ by rw [← DirectLimit.Monoid.of_f h, map_x]) a
@@ -110,7 +117,8 @@ private theorem genLim_ringOf {p q : κ} (hpq : p ≠ q) (i : ι) (a : G i) :
     genLim G f hpq (Ring.of G f i a) = ofLim i (x hpq a) := by
   rw [Ring.of_apply, genLim, DirectLimit.lift_def]
 
-/-- The inverse of the comparison `directLimitEquiv`, defined on generators by `genLim`. -/
+/-- The inverse of the comparison {forward}`directLimitEquiv`, defined on generators by
+{name}`genLim`. -/
 private def toLim : IndexedSteinbergGroup κ (_root_.DirectLimit G f) →* StLim :=
   lift (fun _ _ hpq a ↦ genLim G f hpq a)
     (fun _ _ hpq a b ↦ by
@@ -130,10 +138,12 @@ private theorem toLim_x_ringOf {p q : κ} (hpq : p ≠ q) (i : ι) (a : G i) :
   lift_x _ _ _ _ hpq _
 
 variable (κ) in
-/-- **The Steinberg group commutes with directed colimits of rings.** For a directed system of
-rings `Gᵢ` and any index type `κ`, the homomorphisms `St_κ(Gᵢ) →* St_κ(DirectLimit G f)` induced
-by the canonical maps `Gᵢ →+* DirectLimit G f` identify the direct limit of the groups `St_κ(Gᵢ)`
-with `St_κ(DirectLimit G f)`. -/
+/-- *The Steinberg group commutes with directed colimits of rings.* For a directed system of rings
+$`G_i` and any index type {lean}`κ`, the homomorphisms from $`\operatorname{St}_{\kappa}(G_i)` to
+$`\operatorname{St}_{\kappa}(\operatorname{DirectLimit}(G, f))` induced by the canonical maps from
+$`G_i` to $`\operatorname{DirectLimit}(G, f)` identify the direct limit of the groups
+$`\operatorname{St}_{\kappa}(G_i)` with
+$`\operatorname{St}_{\kappa}(\operatorname{DirectLimit}(G, f))`. -/
 def directLimitEquiv : StLim ≃* IndexedSteinbergGroup κ (_root_.DirectLimit G f) :=
   MonoidHom.toMulEquiv
     (DirectLimit.Monoid.lift _ _ (fun i ↦ map (Ring.of G f i))
@@ -149,29 +159,32 @@ def directLimitEquiv : StLim ≃* IndexedSteinbergGroup κ (_root_.DirectLimit G
 
 variable {G f}
 
-/-- `directLimitEquiv` sends the class of an element of `St_κ(Gᵢ)` to its image under the
-homomorphism induced by the canonical map `Gᵢ →+* DirectLimit G f`. -/
+/-- {name}`directLimitEquiv` sends the class of an element of $`\operatorname{St}_{\kappa}(G_i)` to
+its image under the homomorphism induced by the canonical map from $`G_i` to
+$`\operatorname{DirectLimit}(G, f)`. -/
 theorem directLimitEquiv_of (i : ι) (z : IndexedSteinbergGroup κ (G i)) :
     directLimitEquiv G f κ (ofLim i z) = map (Ring.of G f i) z := by
   rw [directLimitEquiv, MonoidHom.toMulEquiv_apply, DirectLimit.Monoid.lift_of]
 
-/-- `directLimitEquiv` sends the class `⟦⟨i, z⟩⟧` of `z ∈ St_κ(Gᵢ)` to its image under the
-homomorphism induced by the canonical map `Gᵢ →+* DirectLimit G f`. -/
+/-- {name}`directLimitEquiv` sends the class
+{lean}`(⟦⟨i, z⟩⟧ : _root_.DirectLimit (fun i ↦ IndexedSteinbergGroup κ (G i)) (fun i j h ↦ map (f i j h)))`
+of $`z \in \operatorname{St}_{\kappa}(G_i)` to its image under the homomorphism induced by the
+canonical map from $`G_i` to $`\operatorname{DirectLimit}(G, f)`. -/
 @[simp]
 theorem directLimitEquiv_mk (i : ι) (z : IndexedSteinbergGroup κ (G i)) :
     directLimitEquiv G f κ ⟦⟨i, z⟩⟧ = map (Ring.of G f i) z := by
   rw [← DirectLimit.Monoid.of_apply, directLimitEquiv_of]
 
-/-- The inverse of `directLimitEquiv` sends the image of an element of `St_κ(Gᵢ)` to its class in
-the direct limit. -/
+/-- The inverse of {name}`directLimitEquiv` sends the image of an element of
+$`\operatorname{St}_{\kappa}(G_i)` to its class in the direct limit. -/
 @[simp]
 theorem directLimitEquiv_symm_map (i : ι) (z : IndexedSteinbergGroup κ (G i)) :
     (directLimitEquiv G f κ).symm (map (Ring.of G f i) z) = ⟦⟨i, z⟩⟧ := by
   rw [MulEquiv.symm_apply_eq, directLimitEquiv_mk]
 
-/-- The inverse of `directLimitEquiv` sends the generator `x_{pq}(⟦⟨i, a⟩⟧)`, for the class
-`⟦⟨i, a⟩⟧` of an element `a` of the stage `Gᵢ`, to the class of the generator `x_{pq}(a)` of
-`St_κ(Gᵢ)`. -/
+/-- The inverse of {name}`directLimitEquiv` sends the generator $`x_{pq}([\langle i, a\rangle])`,
+for the class {lean}`(⟦⟨i, a⟩⟧ : _root_.DirectLimit G f)` of an element {lean}`a` of the stage
+$`G_i`, to the class of the generator $`x_{pq}(a)` of $`\operatorname{St}_{\kappa}(G_i)`. -/
 @[simp]
 theorem directLimitEquiv_symm_x {p q : κ} (hpq : p ≠ q) (i : ι) (a : G i) :
     (directLimitEquiv G f κ).symm (x hpq ⟦⟨i, a⟩⟧) = ⟦⟨i, x hpq a⟩⟧ := by
@@ -198,7 +211,7 @@ namespace AlgebraicK2
 
 variable {G f}
 
-/-- Every element of `K₂` of a directed colimit of rings comes from `K₂` of some stage. -/
+/-- Every element of $`K_2` of a directed colimit of rings comes from $`K_2` of some stage. -/
 theorem exists_map_ringOf_eq (z : AlgebraicK2 (_root_.DirectLimit G f)) :
     ∃ i, ∃ y : AlgebraicK2 (G i), map (Ring.of G f i) y = z := by
   obtain ⟨i, w, hw⟩ := IndexedSteinbergGroup.exists_map_ringOf_eq z.val
@@ -209,8 +222,8 @@ theorem exists_map_ringOf_eq (z : AlgebraicK2 (_root_.DirectLimit G f)) :
   · rw [MonoidHom.mem_ker, SteinbergGroup.toStableGL_map, hj]
   · rw [coe_map_apply, IndexedSteinbergGroup.map_map, DirectLimit.Ring.of_comp_f, hw]
 
-/-- An element of `K₂` of a stage whose image in `K₂` of the directed colimit is trivial is
-already trivial in `K₂` of some later stage. -/
+/-- An element of $`K_2` of a stage whose image in $`K_2` of the directed colimit is trivial is
+already trivial in $`K_2` of some later stage. -/
 theorem exists_map_eq_one_of_map_ringOf_eq_one {i : ι} {y : AlgebraicK2 (G i)}
     (hy : map (Ring.of G f i) y = 1) : ∃ j, ∃ hij : i ≤ j, map (f i j hij) y = 1 := by
   rw [Subtype.ext_iff, coe_map_apply, OneMemClass.coe_one] at hy
@@ -220,14 +233,15 @@ theorem exists_map_eq_one_of_map_ringOf_eq_one {i : ι} {y : AlgebraicK2 (G i)}
 variable (G f)
 
 omit [IsDirectedOrder ι] [Nonempty ι] in
-/-- The groups `K₂(Gᵢ)` of a directed system of rings, along the induced homomorphisms, form a
+/-- The groups $`K_2(G_i)` of a directed system of rings, along the induced homomorphisms, form a
 directed system of groups. -/
 instance : DirectedSystem (fun i ↦ AlgebraicK2 (G i)) (fun i j h ↦ map (f i j h)) where
   map_self i y := by rw [DirectedSystem.ringHom_self f, map_id, MonoidHom.id_apply]
   map_map k j i hij hjk y := by rw [map_map, DirectedSystem.ringHom_comp]
 
-/-- The comparison homomorphism from the direct limit of the groups `K₂(Gᵢ)` to
-`K₂(DirectLimit G f)`, induced by the canonical maps `Gᵢ →+* DirectLimit G f`. -/
+/-- The comparison homomorphism from the direct limit of the groups $`K_2(G_i)` to
+$`K_2(\operatorname{DirectLimit}(G, f))`, induced by the canonical maps from $`G_i` to
+$`\operatorname{DirectLimit}(G, f)`. -/
 private def toDirectLimit :
     _root_.DirectLimit (fun i ↦ AlgebraicK2 (G i)) (fun i j h ↦ map (f i j h)) →*
       AlgebraicK2 (_root_.DirectLimit G f) :=
@@ -243,30 +257,32 @@ private theorem toDirectLimit_bijective : Function.Bijective (toDirectLimit G f)
   · obtain ⟨i, y, rfl⟩ := exists_map_ringOf_eq z
     exact ⟨DirectLimit.Monoid.of _ _ i y, by rw [toDirectLimit, DirectLimit.Monoid.lift_of]⟩
 
-/-- **Algebraic `K₂` commutes with directed colimits of rings.** For a directed system of rings
-`Gᵢ`, the homomorphisms `K₂(Gᵢ) →* K₂(DirectLimit G f)` induced by the canonical maps
-`Gᵢ →+* DirectLimit G f` identify the direct limit of the groups `K₂(Gᵢ)` with
-`K₂(DirectLimit G f)`. -/
+/-- *Algebraic $`K_2` commutes with directed colimits of rings.* For a directed system of rings
+$`G_i`, the homomorphisms from $`K_2(G_i)` to $`K_2(\operatorname{DirectLimit}(G, f))` induced by
+the canonical maps from $`G_i` to $`\operatorname{DirectLimit}(G, f)` identify the direct limit of
+the groups $`K_2(G_i)` with $`K_2(\operatorname{DirectLimit}(G, f))`. -/
 def directLimitEquiv :
     _root_.DirectLimit (fun i ↦ AlgebraicK2 (G i)) (fun i j h ↦ map (f i j h)) ≃*
       AlgebraicK2 (_root_.DirectLimit G f) :=
   MulEquiv.ofBijective (toDirectLimit G f) (toDirectLimit_bijective G f)
 
-/-- `directLimitEquiv` sends the class of an element of `K₂(Gᵢ)` to its image under the
-homomorphism induced by the canonical map `Gᵢ →+* DirectLimit G f`. -/
+/-- {name}`directLimitEquiv` sends the class of an element of $`K_2(G_i)` to its image under the
+homomorphism induced by the canonical map from $`G_i` to $`\operatorname{DirectLimit}(G, f)`. -/
 theorem directLimitEquiv_of (i : ι) (y : AlgebraicK2 (G i)) :
     directLimitEquiv G f (DirectLimit.Monoid.of _ _ i y) = map (Ring.of G f i) y := by
   rw [directLimitEquiv, MulEquiv.ofBijective_apply, toDirectLimit, DirectLimit.Monoid.lift_of]
 
-/-- `directLimitEquiv` sends the class `⟦⟨i, y⟩⟧` of `y ∈ K₂(Gᵢ)` to its image under the
-homomorphism induced by the canonical map `Gᵢ →+* DirectLimit G f`. -/
+/-- {name}`directLimitEquiv` sends the class
+{lean}`(⟦⟨i, y⟩⟧ : _root_.DirectLimit (fun i ↦ AlgebraicK2 (G i)) (fun i j h ↦ map (f i j h)))` of
+$`y \in K_2(G_i)` to its image under the homomorphism induced by the canonical map from $`G_i` to
+$`\operatorname{DirectLimit}(G, f)`. -/
 @[simp]
 theorem directLimitEquiv_mk (i : ι) (y : AlgebraicK2 (G i)) :
     directLimitEquiv G f ⟦⟨i, y⟩⟧ = map (Ring.of G f i) y := by
   rw [← DirectLimit.Monoid.of_apply, directLimitEquiv_of]
 
-/-- The inverse of `directLimitEquiv` sends the image of an element of `K₂(Gᵢ)` to its class in
-the direct limit. -/
+/-- The inverse of {name}`directLimitEquiv` sends the image of an element of $`K_2(G_i)` to its
+class in the direct limit. -/
 @[simp]
 theorem directLimitEquiv_symm_map (i : ι) (y : AlgebraicK2 (G i)) :
     (directLimitEquiv G f).symm (map (Ring.of G f i) y) = ⟦⟨i, y⟩⟧ := by

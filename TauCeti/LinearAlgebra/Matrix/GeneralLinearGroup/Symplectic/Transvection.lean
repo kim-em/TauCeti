@@ -8,53 +8,59 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.EuclideanGeneration
 public import TauCeti.LinearAlgebra.Matrix.UnitaryTransvection
 import TauCeti.Data.Matrix.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic transvections
 
-Let `ω(x, y) = xᵀ J y` be the standard alternating form on `Fin (m + m) → R`, where `J` is the
-transported form `TauCeti.JFin`. For a vector `v` and a scalar `c`, the **symplectic transvection**
+Let $`\omega(x, y) = x^T J y` be the standard alternating form on {forward_lean}`Fin (m + m) → R`,
+where $`J` is the transported form {name}`TauCeti.JFin`. For a vector $`v` and a scalar $`c`, the
+*symplectic transvection*
 
-```text
+```
 τ_{v,c} : x ↦ x + c ω(v, x) v,        τ_{v,c} = 1 + c v (vᵀ J)
 ```
 
-preserves `ω`, because `ω(v, v) = 0`. This file constructs `τ_{v,c}` in the standard symplectic
-group `TauCeti.GLSymplecticFin m R` over an arbitrary commutative ring and proves its basic laws:
-`τ_{v,a} τ_{v,b} = τ_{v,a+b}`, `τ_{a v,c} = τ_{v,a²c}`, and `g τ_{v,c} g⁻¹ = τ_{g v,c}` for a
-symplectic `g`. Its matrix is the transvection
-`Matrix.unitaryTransvection (JFin m R) (RingHom.id R) v c` of the alternating form, so these
-matrix laws specialize the general ones of `Matrix.unitaryTransvection` with `σ = id` and
-`ε = -1`.
+preserves $`\omega`, because $`\omega(v, v) = 0`. This file constructs $`\tau_{v,c}` in the standard
+symplectic group {name}`TauCeti.GLSymplecticFin` $`m` $`R` over an arbitrary commutative ring and
+proves its basic laws: $`\tau_{v,a} \tau_{v,b} = \tau_{v,a+b}`, $`\tau_{a v,c} = \tau_{v,a^2c}`, and
+$`g \tau_{v,c} g^{-1} = \tau_{g v,c}` for a symplectic $`g`. Its matrix is the transvection
+$`\operatorname{unitaryTransvection}(J, \operatorname{id}_R, v, c)` of the alternating form, so
+these matrix laws specialize the general ones of {name}`Matrix.unitaryTransvection` with
+$`\sigma = id` and $`\varepsilon = -1`.
 
-The standard root elements are products of symplectic transvections. A long-root element is a
-single transvection along a coordinate vector. For a short root, if `u` and `w` span a totally
-isotropic plane then `τ_{u+w,c} τ_{u,-c} τ_{w,-c} = 1 + c (u (wᵀ J) + w (uᵀ J))`, and the three
+The standard root elements are products of symplectic transvections. A long-root element is a single
+transvection along a coordinate vector. For a short root, if $`u` and $`w` span a totally isotropic
+plane then $`\tau_{u+w,c} \tau_{u,-c} \tau_{w,-c} = 1 + c (u (w^T J) + w (u^T J))`, and the three
 short-root families are of this form for suitable coordinate vectors. Since the root subgroups
-generate the symplectic group over a Euclidean domain, so do the symplectic transvections.
-Over a field, together with the conjugation law, this makes the
-symplectic transvections along the points of projective space an Iwasawa structure, the input of
-Iwasawa's simplicity criterion for the projective symplectic groups.
+generate the symplectic group over a Euclidean domain, so do the symplectic transvections. Over a
+field, together with the conjugation law, this makes the symplectic transvections along the points
+of projective space an Iwasawa structure, the input of Iwasawa's simplicity criterion for the
+projective symplectic groups.
 
 ## Main declarations
 
-* `TauCeti.GLSymplecticFin.symplecticTransvection`: the transvection `τ_{v,c}`, with its matrix
-  `TauCeti.GLSymplecticFin.coe_symplecticTransvection` and its action on vectors
-  `TauCeti.GLSymplecticFin.coe_symplecticTransvection_mulVec`; as a linear map it is Mathlib's
-  `LinearMap.transvection` (`TauCeti.GLSymplecticFin.toLin'_symplecticTransvection`).
-* `TauCeti.GLSymplecticFin.symplecticTransvectionHom`: the one-parameter subgroup `c ↦ τ_{v,c}`.
-* `TauCeti.GLSymplecticFin.symplecticTransvection_smul`: rescaling the vector.
-* `TauCeti.GLSymplecticFin.mul_symplecticTransvection_mul_inv`: the conjugation law.
-* `TauCeti.GLSymplecticFin.positiveLongRootTransvectionUnit_eq_symplecticTransvection`,
-  `TauCeti.GLSymplecticFin.differenceShortRootUnit_eq_symplecticTransvection` and their siblings:
-  every root element is a product of at most three symplectic transvections.
-* `TauCeti.GLSymplecticFin.eq_top_of_symplecticTransvection_mem`: over a Euclidean domain, the
-  transvections generate the symplectic group.
+* {forward}`TauCeti.GLSymplecticFin.symplecticTransvection`: the transvection $`\tau_{v,c}`, with
+  its matrix {forward}`TauCeti.GLSymplecticFin.coe_symplecticTransvection` and its action on vectors
+  {forward}`TauCeti.GLSymplecticFin.coe_symplecticTransvection_mulVec`; as a linear map it is
+  Mathlib's {name}`LinearMap.transvection`
+  ({forward}`TauCeti.GLSymplecticFin.toLin'_symplecticTransvection`).
+* {forward}`TauCeti.GLSymplecticFin.symplecticTransvectionHom`: the one-parameter subgroup
+  $`c \mapsto \tau_{v,c}`.
+* {forward}`TauCeti.GLSymplecticFin.symplecticTransvection_smul`: rescaling the vector.
+* {forward}`TauCeti.GLSymplecticFin.mul_symplecticTransvection_mul_inv`: the conjugation law.
+* {forward}`TauCeti.GLSymplecticFin.positiveLongRootTransvectionUnit_eq_symplecticTransvection`,
+  {forward}`TauCeti.GLSymplecticFin.differenceShortRootUnit_eq_symplecticTransvection` and their
+  siblings: every root element is a product of at most three symplectic transvections.
+* {forward}`TauCeti.GLSymplecticFin.eq_top_of_symplecticTransvection_mem`: over a Euclidean domain,
+  the transvections generate the symplectic group.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, §§4--5.
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 8.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, §§4--5.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 8.
 -/
 
 public section
@@ -67,21 +73,21 @@ universe u
 
 variable {R : Type u} [CommRing R] {m : ℕ}
 
-/-- A rank-one matrix of the shape `a (bᵀ J)` kills another one `c (dᵀ J)` from the left when
-`ω(b, c) = 0`. -/
+/-- A rank-one matrix of the shape $`a (b^T J)` kills another one $`c (d^T J)` from the left when
+$`\omega(b, c) = 0`. -/
 private theorem vecMulVec_mul_vecMulVec_JFin {a b c d : Fin (m + m) → R}
     (h : b ⬝ᵥ (JFin m R *ᵥ c) = 0) :
     vecMulVec a (b ᵥ* JFin m R) * vecMulVec c (d ᵥ* JFin m R) = 0 := by
   rw [vecMulVec_mul_vecMulVec, ← dotProduct_mulVec, h, zero_smul, vecMulVec_zero]
 
-/-- The self-pairing of the rank-one matrix `(-c) v (vᵀ J)` vanishes, so `1 - (-c) v (vᵀ J)` is
-invertible (`TauCeti.oneSubVecMulVecGL` with the unit `-1`). -/
+/-- The self-pairing of the rank-one matrix $`(-c) v (v^T J)` vanishes, so $`1 - (-c) v (v^T J)` is
+invertible ({name}`TauCeti.oneSubVecMulVecGL` with the unit $`-1`). -/
 private theorem vecMul_JFin_dotProduct_neg_smul (v : Fin (m + m) → R) (c : R) :
     (v ᵥ* JFin m R) ⬝ᵥ ((-c) • v) = ((-1 : Rˣ) : R) + 1 := by
   rw [dotProduct_smul, ← dotProduct_mulVec, dotProduct_JFin_mulVec_self, smul_zero, Units.val_neg,
     Units.val_one, neg_add_cancel]
 
-/-- The matrix `1 + c v (vᵀ J)` preserves the standard alternating form. -/
+/-- The matrix $`1 + c v (v^T J)` preserves the standard alternating form. -/
 private theorem one_add_smul_vecMulVec_JFin_mem (v : Fin (m + m) → R) (c : R) :
     (1 + c • vecMulVec v (v ᵥ* JFin m R))ᵀ * JFin m R * (1 + c • vecMulVec v (v ᵥ* JFin m R)) =
       JFin m R := by
@@ -92,24 +98,25 @@ private theorem one_add_smul_vecMulVec_JFin_mem (v : Fin (m + m) → R) (c : R) 
   rwa [RingHom.coe_id, Matrix.map_id, unitaryTransvection_def, RingHom.coe_id,
     Function.id_comp] at h
 
-/-- **The symplectic transvection** `τ_{v,c} : x ↦ x + c ω(v, x) v` along the vector `v`, where
-`ω(x, y) = xᵀ J y` is the standard alternating form. Its matrix is `1 + c v (vᵀ J)`
-(`TauCeti.GLSymplecticFin.coe_symplecticTransvection`), built as the rank-one perturbation
-`TauCeti.oneSubVecMulVecGL` of the identity by `(-c) v (vᵀ J)`. -/
+/-- *The symplectic transvection* $`\tau_{v,c} : x \mapsto x + c \omega(v, x) v` along the vector
+{lean}`v`, where $`\omega(x, y) = x^T J y` is the standard alternating form. Its matrix is
+$`1 + c v (v^T J)` ({forward}`TauCeti.GLSymplecticFin.coe_symplecticTransvection`), built as the
+rank-one perturbation {name}`TauCeti.oneSubVecMulVecGL` of the identity by $`(-c) v (v^T J)`. -/
 def symplecticTransvection (v : Fin (m + m) → R) (c : R) : GLSymplecticFin m R :=
   ⟨oneSubVecMulVecGL (-1) ((-c) • v) (v ᵥ* JFin m R) (vecMul_JFin_dotProduct_neg_smul v c),
     mem_iff'.mpr (by
       rw [coe_oneSubVecMulVecGL, smul_vecMulVec, neg_smul, sub_neg_eq_add]
       exact one_add_smul_vecMulVec_JFin_mem v c)⟩
 
-/-- The matrix of `τ_{v,c}` in the form `1 - (-c) v (vᵀ J)` of `TauCeti.oneSubVecMulVecGL`. -/
+/-- The matrix of $`\tau_{v,c}` in the form $`1 - (-c) v (v^T J)` of
+{name}`TauCeti.oneSubVecMulVecGL`. -/
 private theorem coe_symplecticTransvection_eq_one_sub (v : Fin (m + m) → R) (c : R) :
     (((symplecticTransvection v c : GLSymplecticFin m R) : GL (Fin (m + m)) R) :
         Matrix (Fin (m + m)) (Fin (m + m)) R) =
       1 - vecMulVec ((-c) • v) (v ᵥ* JFin m R) :=
   coe_oneSubVecMulVecGL _ _ _ _
 
-/-- The matrix of the symplectic transvection `τ_{v,c}` is `1 + c v (vᵀ J)`. -/
+/-- The matrix of the symplectic transvection $`\tau_{v,c}` is $`1 + c v (v^T J)`. -/
 @[simp]
 theorem coe_symplecticTransvection (v : Fin (m + m) → R) (c : R) :
     (((symplecticTransvection v c : GLSymplecticFin m R) : GL (Fin (m + m)) R) :
@@ -131,15 +138,15 @@ theorem map_symplecticTransvection {S : Type*} [CommRing S] (f : R →+* S)
     smul_eq_mul, vecMulVec_apply, map_add, map_mul, apply_ite f, map_one, map_zero,
     RingHom.map_vecMul, JFin_map, Function.comp_apply]
 
-/-- The matrix of `τ_{v,c}` is the transvection `Matrix.unitaryTransvection` of the alternating
-form, read as a sesquilinear form for the identity ring homomorphism. -/
+/-- The matrix of $`\tau_{v,c}` is the transvection {name}`Matrix.unitaryTransvection` of the
+alternating form, read as a sesquilinear form for the identity ring homomorphism. -/
 private theorem coe_symplecticTransvection_eq_unitaryTransvection (v : Fin (m + m) → R) (c : R) :
     (((symplecticTransvection v c : GLSymplecticFin m R) : GL (Fin (m + m)) R) :
         Matrix (Fin (m + m)) (Fin (m + m)) R) =
       (JFin m R).unitaryTransvection (RingHom.id R) v c := by
   rw [coe_symplecticTransvection, unitaryTransvection_def, RingHom.coe_id, Function.id_comp]
 
-/-- The symplectic transvection `τ_{v,c}` sends `x` to `x + c ω(v, x) v`. -/
+/-- The symplectic transvection $`\tau_{v,c}` sends {lean}`x` to $`x + c \omega(v, x) v`. -/
 theorem coe_symplecticTransvection_mulVec (v : Fin (m + m) → R) (c : R)
     (x : Fin (m + m) → R) :
     (((symplecticTransvection v c : GLSymplecticFin m R) : GL (Fin (m + m)) R) :
@@ -148,8 +155,8 @@ theorem coe_symplecticTransvection_mulVec (v : Fin (m + m) → R) (c : R)
   rw [coe_symplecticTransvection_eq_unitaryTransvection, unitaryTransvection_mulVec,
     RingHom.coe_id, Function.id_comp]
 
-/-- As a linear map, the symplectic transvection `τ_{v,c}` is Mathlib's transvection
-`x ↦ x + f x • v` for the linear form `f = c ω(v, ·)`. -/
+/-- As a linear map, the symplectic transvection $`\tau_{v,c}` is Mathlib's transvection
+$`x \mapsto x + f x \cdot v` for the linear form $`f = c \omega(v, \cdot)`. -/
 theorem toLin'_symplecticTransvection (v : Fin (m + m) → R) (c : R) :
     toLin' (((symplecticTransvection v c : GLSymplecticFin m R) : GL (Fin (m + m)) R) :
         Matrix (Fin (m + m)) (Fin (m + m)) R) =
@@ -187,8 +194,8 @@ theorem symplecticTransvection_inv (v : Fin (m + m) → R) (c : R) :
   rw [inv_eq_iff_mul_eq_one, ← symplecticTransvection_add, add_neg_cancel,
     symplecticTransvection_zero_right]
 
-/-- **Rescaling the vector of a transvection** multiplies the parameter by the square of the
-scalar: `τ_{a v,c} = τ_{v,a²c}`. -/
+/-- *Rescaling the vector of a transvection* multiplies the parameter by the square of the
+scalar: $`\tau_{a v,c} = \tau_{v,a^2c}`. -/
 theorem symplecticTransvection_smul (a : R) (v : Fin (m + m) → R) (c : R) :
     symplecticTransvection (a • v) c = symplecticTransvection v (a ^ 2 * c) := by
   refine Subtype.ext (Units.ext ?_)
@@ -202,7 +209,7 @@ def symplecticTransvectionHom (v : Fin (m + m) → R) : Multiplicative R →* GL
   map_one' := symplecticTransvection_zero_right v
   map_mul' a b := symplecticTransvection_add v a.toAdd b.toAdd
 
-/-- The one-parameter subgroup of transvections along `v` sends `c` to `τ_{v,c}`. -/
+/-- The one-parameter subgroup of transvections along {lean}`v` sends {lean}`c` to $`\tau_{v,c}`. -/
 @[simp]
 theorem symplecticTransvectionHom_apply (v : Fin (m + m) → R) (c : Multiplicative R) :
     symplecticTransvectionHom v c = symplecticTransvection v c.toAdd :=
@@ -234,8 +241,8 @@ theorem range_symplecticTransvectionHom_smul {K : Type u} [Field K] {a : K} (ha 
     refine ⟨Multiplicative.ofAdd ((a ^ 2)⁻¹ * c.toAdd), ?_⟩
     rw [toAdd_ofAdd, ← mul_assoc, mul_inv_cancel₀ (pow_ne_zero 2 ha), one_mul]
 
-/-- **Conjugating a symplectic transvection** by a symplectic matrix `g` moves its vector by `g`:
-`g τ_{v,c} g⁻¹ = τ_{g v,c}`. -/
+/-- *Conjugating a symplectic transvection* by a symplectic matrix {lean}`g` moves its vector by
+{lean}`g`: $`g \tau_{v,c} g^{-1} = \tau_{g v,c}`. -/
 theorem mul_symplecticTransvection_mul_inv (g : GLSymplecticFin m R) (v : Fin (m + m) → R)
     (c : R) :
     g * symplecticTransvection v c * g⁻¹ =
@@ -253,8 +260,8 @@ theorem mul_symplecticTransvection_mul_inv (g : GLSymplecticFin m R) (v : Fin (m
 
 /-! ### Root elements as products of transvections -/
 
-/-- The positive long-root element `x_{2eᵢ}(c)` is the transvection along the `i`-th upper
-coordinate vector with parameter `-c`. -/
+/-- The positive long-root element $`x_{2e_i}(c)` is the transvection along the {lean}`i`-th upper
+coordinate vector with parameter $`-c`. -/
 theorem positiveLongRootTransvectionUnit_eq_symplecticTransvection (i : Fin m) (c : R) :
     positiveLongRootTransvectionUnit i c =
       symplecticTransvection (Pi.single (finSumFinEquiv (Sum.inl i)) 1) (-c) := by
@@ -263,8 +270,8 @@ theorem positiveLongRootTransvectionUnit_eq_symplecticTransvection (i : Fin m) (
     coe_symplecticTransvection, single_inl_vecMul_JFin, vecMulVec_neg, smul_neg, neg_smul,
     neg_neg, smul_vecMulVec_single_single]
 
-/-- The negative long-root element `x_{-2eᵢ}(c)` is the transvection along the `i`-th lower
-coordinate vector with parameter `c`. -/
+/-- The negative long-root element $`x_{-2e_i}(c)` is the transvection along the {lean}`i`-th lower
+coordinate vector with parameter {lean}`c`. -/
 theorem negativeLongRootTransvectionUnit_eq_symplecticTransvection (i : Fin m) (c : R) :
     negativeLongRootTransvectionUnit i c =
       symplecticTransvection (Pi.single (finSumFinEquiv (Sum.inr i)) 1) c := by
@@ -272,8 +279,8 @@ theorem negativeLongRootTransvectionUnit_eq_symplecticTransvection (i : Fin m) (
   simp only [coe_negativeLongRootTransvectionUnit, coe_transvectionUnit_eq_one_add_single,
     coe_symplecticTransvection, single_inr_vecMul_JFin, smul_vecMulVec_single_single]
 
-/-- **Three transvections along a totally isotropic plane.** If `ω(u, w) = 0`, then
-`τ_{u+w,c} τ_{u,-c} τ_{w,-c} = 1 + c (u (wᵀ J) + w (uᵀ J))`. -/
+/-- *Three transvections along a totally isotropic plane.* If $`\omega(u, w) = 0`, then
+$`\tau_{u+w,c} \tau_{u,-c} \tau_{w,-c} = 1 + c (u (w^T J) + w (u^T J))`. -/
 theorem coe_symplecticTransvection_add_mul_mul {u w : Fin (m + m) → R}
     (huw : u ⬝ᵥ (JFin m R *ᵥ w) = 0) (c : R) :
     (((symplecticTransvection (u + w) c * symplecticTransvection u (-c) *
@@ -311,8 +318,8 @@ theorem coe_symplecticTransvection_add_mul_mul {u w : Fin (m + m) → R}
   simp only [Subgroup.coe_mul, Units.val_mul, coe_symplecticTransvection, hsum]
   exact (congrArg (· * (1 + (-c) • Q)) h1).trans h2
 
-/-- The difference short-root element `x_{eᵢ-eⱼ}(c)` is a product of three transvections, along
-the `i`-th upper and `j`-th lower coordinate vectors and their sum. -/
+/-- The difference short-root element $`x_{e_i-e_j}(c)` is a product of three transvections, along
+the {lean}`i`-th upper and {lean}`j`-th lower coordinate vectors and their sum. -/
 theorem differenceShortRootUnit_eq_symplecticTransvection {i j : Fin m} (hij : i ≠ j) (c : R) :
     differenceShortRootUnit hij c =
       symplecticTransvection (Pi.single (finSumFinEquiv (Sum.inl i)) 1 +
@@ -329,8 +336,8 @@ theorem differenceShortRootUnit_eq_symplecticTransvection {i j : Fin m} (hij : i
     smul_vecMulVec_single_single]
   abel
 
-/-- The positive-sum short-root element `x_{eᵢ+eⱼ}(c)` is a product of three transvections, along
-the `i`-th and `j`-th upper coordinate vectors and their sum. -/
+/-- The positive-sum short-root element $`x_{e_i+e_j}(c)` is a product of three transvections, along
+the {lean}`i`-th and {lean}`j`-th upper coordinate vectors and their sum. -/
 theorem positiveSumShortRootUnit_eq_symplecticTransvection {i j : Fin m} (hij : i ≠ j) (c : R) :
     positiveSumShortRootUnit hij c =
       symplecticTransvection (Pi.single (finSumFinEquiv (Sum.inl i)) 1 +
@@ -352,8 +359,8 @@ theorem positiveSumShortRootUnit_eq_symplecticTransvection {i j : Fin m} (hij : 
     smul_vecMulVec_single_single]
   abel
 
-/-- The negative-sum short-root element `x_{-eᵢ-eⱼ}(c)` is a product of three transvections, along
-the `i`-th and `j`-th lower coordinate vectors and their sum. -/
+/-- The negative-sum short-root element $`x_{-e_i-e_j}(c)` is a product of three transvections,
+along the {lean}`i`-th and {lean}`j`-th lower coordinate vectors and their sum. -/
 theorem negativeSumShortRootUnit_eq_symplecticTransvection {i j : Fin m} (hij : i ≠ j) (c : R) :
     negativeSumShortRootUnit hij c =
       symplecticTransvection (Pi.single (finSumFinEquiv (Sum.inr i)) 1 +

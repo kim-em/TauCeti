@@ -12,18 +12,23 @@ import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.SetTheory.Cardinal.NatCard
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Card
 
+set_option doc.verso true
+
 /-!
 # Complete flag indices
 
-Over a finite field of order `q`, the index of the triangular subgroup of `GLₙ` is the
-q-factorial `[n]_q!`, the product of `1 + q + ⋯ + q^i` for `i < n`. The factors count
-lines in the successive quotients of a complete flag. The relative index of the
-unitriangular subgroup is computed first, using the diagonal projection.
+Over a finite field of order $`q`, the index of the triangular subgroup of $`\operatorname{GL}_n` is
+the q-factorial $`[n]_q!`, the product of $`1 + q + \cdots + q^i` for $`i < n`. The factors count
+lines in the successive quotients of a complete flag. The relative index of the unitriangular
+subgroup is computed first, using the diagonal projection.
 
-The comparison with the Pieri volume uses the flag factor in `New.index_borel_le`,
-`New/UpperBound/ElementaryDivisors/DefectCount.lean` of [lsernau/grh-lean][short-proof].
+The comparison with the Pieri volume uses the flag factor in the source's lemma on the index of the
+Borel subgroup, [New/UpperBound/ElementaryDivisors/DefectCount.lean][DefectCount] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean
+
+[DefectCount]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/ElementaryDivisors/DefectCount.lean
 -/
 
 public section
@@ -42,7 +47,7 @@ theorem UpperTriangularGroup.relIndex_upperUnitriangularGroup
     MonoidHom.range_eq_top.mpr diag_surjective, Subgroup.card_top, Nat.card_fun,
     Nat.card_eq_fintype_card (α := m)]
 
-/-- The index of the upper-triangular subgroup over a finite field of size `q` is the
+/-- The index of the upper-triangular subgroup over a finite field of size $`q` is the
 q-factorial of the matrix size, counting complete flags. -/
 theorem index_upperTriangularGroup_eq_qFactorial (m : Type*) [Fintype m] [LinearOrder m]
     (F : Type*) [Field F] [Finite F] :

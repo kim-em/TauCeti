@@ -20,49 +20,62 @@ import TauCeti.GroupTheory.QuotientGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Bruhat
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Level.Index.Local
 import TauCeti.RingTheory.IntegralClosure.IntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Cartan decomposition of `PGL₂` over a discretely valued field
+# The Cartan decomposition of $`\operatorname{PGL}_2` over a discretely valued field
 
-Let `R` be a discrete valuation ring with fraction field `K`, `ϖ` a uniformizer of `R` and `π` its
-image in `Kˣ`. Write `Γ ≤ PGL₂(K)` for the image of `GL₂(R)`, stated as the projective image
-`MonoidHom.projectiveImage` of `GL₂(R) →* GL₂(K)`. Passing the Cartan decomposition of `GL₂(K)`
-(`TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`) to the quotient by the scalars
+Let $`R` be a discrete valuation ring with fraction field $`K`, $`\varpi` a uniformizer of $`R` and
+$`\pi` its image in $`K^x`. Write $`\Gamma \le \operatorname{PGL}_2(K)` for the image of
+$`\operatorname{GL}_2(R)`, stated as the projective image {name}`MonoidHom.projectiveImage` of the
+monoid homomorphism from $`\operatorname{GL}_2(R)` to $`\operatorname{GL}_2(K)`. Passing the Cartan
+decomposition of $`\operatorname{GL}_2(K)`
+({name}`TauCeti.existsUnique_monotone_mem_doubleCoset_diagGL_zpow`) to the quotient by the scalars
 gives
 
-```text
+```
 PGL₂(K) = ⊔_{k ≥ 0} Γ · diag(1, πᵏ) · Γ,
 ```
 
-a disjoint union, whose `k = 0` term is `Γ` itself. So every element of `PGL₂(K)` outside `Γ` lies
-in the double coset of `diag(1, πᵏ)` for exactly one `k ≥ 1`. For `K = ℚ_p` these are the
-double cosets `PGL₂(ℤ_p) diag(1, pᵏ) PGL₂(ℤ_p)`.
+a disjoint union, whose $`k = 0` term is $`\Gamma` itself. So every element of
+$`\operatorname{PGL}_2(K)` outside $`\Gamma` lies in the double coset of
+$`\operatorname{diag}(1, \pi^k)` for exactly one $`k \ge 1`. For $`K = \mathbb{Q}_p` these are the
+double cosets
+$`\operatorname{PGL}_2(\mathbb{Z}_p) \operatorname{diag}(1, p^k) \operatorname{PGL}_2(\mathbb{Z}_p)`.
 
-When the residue field of `R` is finite with `q` elements, the double coset of `diag(1, πᵏ)` with
-`k ≥ 1` is a union of `qᵏ⁻¹ (q + 1)` left cosets `gΓ`, and of as many right cosets `Γg`. The left
-cosets are the orbit of `diag(1, πᵏ) Γ` under `Γ`, whose stabilizer is the image of the congruence
-level `K₀(𝔭ᵏ)` (`TauCeti.GL2K0`), of index `qᵏ⁻¹ (q + 1)` in `GL₂(R)`. Inversion exchanges left and
-right cosets and preserves each of these double cosets, since `diag(1, πᵏ)⁻¹` is conjugate under
-the Weyl element of `GL₂(R)` to a scalar multiple of `diag(1, πᵏ)`.
+When the residue field of $`R` is finite with $`q` elements, the double coset of
+$`\operatorname{diag}(1, \pi^k)` with $`k \ge 1` is a union of $`q^{k-1} (q + 1)` left cosets
+$`g\Gamma`, and of as many right cosets $`\Gamma g`. The left cosets are the orbit of
+$`\operatorname{diag}(1, \pi^k) \Gamma` under $`\Gamma`, whose stabilizer is the image of the
+congruence level $`K_0(\mathfrak{p}^k)` ({name}`TauCeti.GL2K0`), of index $`q^{k-1} (q + 1)` in
+$`\operatorname{GL}_2(R)`. Inversion exchanges left and right cosets and preserves each of these
+double cosets, since $`\operatorname{diag}(1, \pi^k)^{-1}` is conjugate under the Weyl element of
+$`\operatorname{GL}_2(R)` to a scalar multiple of $`\operatorname{diag}(1, \pi^k)`.
 
 ## Main results
 
-* `TauCeti.existsUnique_mem_doubleCoset_mk_diagGL_pow`: every element of `PGL₂(K)` lies in the
-  double coset of `diag(1, πᵏ)` for exactly one `k : ℕ`; its halves are
-  `TauCeti.exists_mem_doubleCoset_mk_diagGL_pow` and `TauCeti.eq_of_mem_doubleCoset_mk_diagGL_pow`.
-* `TauCeti.doubleCoset_mk_diagGL_pow_zero`: the double coset for `k = 0` is `Γ`.
-* `TauCeti.comap_conj_smul_projectiveImage_eq_GL2K0`: the stabilizer in `GL₂(R)` of the coset
-  `diag(1, πᵏ) Γ` is the congruence level `K₀(𝔭ᵏ)`.
-* `TauCeti.natCard_image_mk_doubleCoset_mk_diagGL_pow`: for `k ≥ 1` the double coset contains
-  `qᵏ⁻¹ (q + 1)` left cosets of `Γ`.
-* `TauCeti.natCard_image_mk_rightRel_doubleCoset_mk_diagGL_pow`: it contains as many right cosets.
-* `TauCeti.finite_image_mk_rightRel_doubleCoset_mk_diagGL_pow`: the right cosets in each double
-  coset form a finite set, including at `k = 0`.
+* {forward}`TauCeti.existsUnique_mem_doubleCoset_mk_diagGL_pow`: every element of
+  $`\operatorname{PGL}_2(K)` lies in the double coset of $`\operatorname{diag}(1, \pi^k)` for
+  exactly one $`k : \mathbb{N}`; its halves are
+  {forward}`TauCeti.exists_mem_doubleCoset_mk_diagGL_pow` and
+  {forward}`TauCeti.eq_of_mem_doubleCoset_mk_diagGL_pow`.
+* {forward}`TauCeti.doubleCoset_mk_diagGL_pow_zero`: the double coset for $`k = 0` is $`\Gamma`.
+* {forward}`TauCeti.comap_conj_smul_projectiveImage_eq_GL2K0`: the stabilizer in
+  $`\operatorname{GL}_2(R)` of the coset $`\operatorname{diag}(1, \pi^k) \Gamma` is the congruence
+  level $`K_0(\mathfrak{p}^k)`.
+* {forward}`TauCeti.natCard_image_mk_doubleCoset_mk_diagGL_pow`: for $`k \ge 1` the double coset
+  contains $`q^{k-1} (q + 1)` left cosets of $`\Gamma`.
+* {forward}`TauCeti.natCard_image_mk_rightRel_doubleCoset_mk_diagGL_pow`: it contains as many right
+  cosets.
+* {forward}`TauCeti.finite_image_mk_rightRel_doubleCoset_mk_diagGL_pow`: the right cosets in each
+  double coset form a finite set, including at $`k = 0`.
 
 ## References
 
-* J.-P. Serre, *Trees*, Springer (1980), Chapter II, §1.
-* I. G. Macdonald, *Spherical Functions on a Group of p-adic Type*, Ramanujan Institute (1971),
+* J.-P. Serre, _Trees_, Springer (1980), Chapter II, §1.
+* I. G. Macdonald, _Spherical Functions on a Group of p-adic Type_, Ramanujan Institute (1971),
   Chapter II, §2.6, and Chapter III, §3.2.
 -/
 
@@ -76,8 +89,9 @@ namespace TauCeti
 variable {R : Type*} [CommRing R] [IsDomain R] [IsDiscreteValuationRing R]
   {K : Type*} [Field K] [Algebra R K] [IsFractionRing R K] {ϖ : R} {π : Kˣ}
 
-/-- An element of `GL₂(K)` whose class lies in the image of `GL₂(R)` in `PGL₂(K)`, and whose
-determinant is the image of a unit of `R`, lies in the image of `GL₂(R)` in `GL₂(K)`. -/
+/-- An element of $`\operatorname{GL}_2(K)` whose class lies in the image of
+$`\operatorname{GL}_2(R)` in $`\operatorname{PGL}_2(K)`, and whose determinant is the image of a
+unit of {lean}`R`, lies in the image of $`\operatorname{GL}_2(R)` in $`\operatorname{GL}_2(K)`. -/
 private theorem mem_range_map_of_mk_mem {M : GL (Fin 2) K}
     (hM : ProjGenLinGroup.mk M ∈
       (GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).projectiveImage)
@@ -100,9 +114,12 @@ private theorem mem_range_map_of_mk_mem {M : GL (Fin 2) K}
   congr 2
   exact Units.ext hv
 
-/-- **The stabilizer of a Cartan coset.** In `PGL₂(K)`, conjugating the class of `x ∈ GL₂(R)` by
-`diag(1, πᵏ)⁻¹` stays in the image `Γ` of `GL₂(R)` exactly when `x` lies in the congruence level
-`K₀(𝔭ᵏ)`: the preimage of `Γ ∩ diag(1, πᵏ) Γ diag(1, πᵏ)⁻¹` in `GL₂(R)` is `K₀(𝔭ᵏ)`. -/
+/-- *The stabilizer of a Cartan coset.* In $`\operatorname{PGL}_2(K)`, conjugating the class of
+$`x \in \operatorname{GL}_2(R)` by $`\operatorname{diag}(1, \pi^k)^{-1}` stays in the image
+$`\Gamma` of $`\operatorname{GL}_2(R)` exactly when $`x` lies in the congruence level
+$`K_0(\mathfrak{p}^k)`: the preimage of
+$`\Gamma \cap \operatorname{diag}(1, \pi^k) \Gamma \operatorname{diag}(1, \pi^k)^{-1}` in
+$`\operatorname{GL}_2(R)` is $`K_0(\mathfrak{p}^k)`. -/
 theorem comap_conj_smul_projectiveImage_eq_GL2K0 (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     (k : ℕ) :
     (MulAut.conj (ProjGenLinGroup.mk (GeneralLinearGroup.diagonal ![1, π ^ k])) •
@@ -156,7 +173,8 @@ theorem comap_conj_smul_projectiveImage_eq_GL2K0 (hϖ : Irreducible ϖ) (hπ : a
       field_simp
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-/-- `diag(1, πᵏ)`, as a diagonal matrix of powers of `π` with exponents `(0, k)`. -/
+/-- $`\operatorname{diag}(1, \pi^k)`, as a diagonal matrix of powers of {lean}`π` with exponents
+$`(0, k)`. -/
 private theorem diagGL_pow_eq_diagGL_zpow (k : ℕ) :
     GeneralLinearGroup.diagonal ![1, π ^ k] = GeneralLinearGroup.diagonal fun i ↦ π ^ (![0,
         (k : ℤ)] i) := by
@@ -165,8 +183,8 @@ private theorem diagGL_pow_eq_diagGL_zpow (k : ℕ) :
   fin_cases i <;> simp
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-/-- A diagonal matrix `diag(π^c, π^(c + k))` of powers of `π` is the scalar `π^c` times
-`diag(1, πᵏ)`. -/
+/-- A diagonal matrix $`\operatorname{diag}(\pi^c, \pi^{c + k})` of powers of {lean}`π` is the
+scalar $`\pi^c` times $`\operatorname{diag}(1, \pi^k)`. -/
 private theorem diagGL_zpow_eq_scalar_mul_diagGL_pow {a : Fin 2 → ℤ} {c : ℤ} {k : ℕ}
     (h0 : a 0 = c) (h1 : a 1 = c + k) :
     (GeneralLinearGroup.diagonal fun i ↦ π ^ a i) = GeneralLinearGroup.scalar (Fin 2) (π ^ c) *
@@ -177,7 +195,7 @@ private theorem diagGL_zpow_eq_scalar_mul_diagGL_pow {a : Fin 2 → ℤ} {c : �
   fin_cases i <;> simp [h0, h1, ← zpow_natCast, ← _root_.zpow_add]
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-/-- The double coset of `diag(1, π⁰) = 1` is `Γ` itself. -/
+/-- The double coset of $`\operatorname{diag}(1, \pi^0) = 1` is $`\Gamma` itself. -/
 theorem doubleCoset_mk_diagGL_pow_zero :
     doubleCoset (ProjGenLinGroup.mk (GeneralLinearGroup.diagonal ![1, π ^ 0]))
         (GeneralLinearGroup.map (n := Fin 2) (algebraMap R K)).projectiveImage
@@ -190,8 +208,9 @@ theorem doubleCoset_mk_diagGL_pow_zero :
     fin_cases i <;> simp
   rw [h1, map_one, doubleCoset_one_self]
 
-/-- **Existence in the Cartan decomposition of `PGL₂(K)`.** Every element of `PGL₂(K)` lies in the
-double coset `Γ diag(1, πᵏ) Γ` for some `k : ℕ`, where `Γ` is the image of `GL₂(R)`. -/
+/-- *Existence in the Cartan decomposition of $`\operatorname{PGL}_2(K)`.* Every element of
+$`\operatorname{PGL}_2(K)` lies in the double coset $`\Gamma \operatorname{diag}(1, \pi^k) \Gamma`
+for some $`k : \mathbb{N}`, where $`\Gamma` is the image of $`\operatorname{GL}_2(R)`. -/
 theorem exists_mem_doubleCoset_mk_diagGL_pow (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     (g : PGL(2, K)) :
     ∃ k : ℕ, g ∈ doubleCoset (ProjGenLinGroup.mk (GeneralLinearGroup.diagonal ![1, π ^ k]))
@@ -218,8 +237,9 @@ theorem exists_mem_doubleCoset_mk_diagGL_pow (hϖ : Irreducible ϖ) (hπ : algeb
   have h := Set.mem_image_of_mem ProjGenLinGroup.mk hM
   rwa [DoubleCoset.image_doubleCoset, himage, hmk] at h
 
-/-- **Uniqueness in the Cartan decomposition of `PGL₂(K)`.** The double cosets `Γ diag(1, πᵏ) Γ`
-of `PGL₂(K)` for distinct `k : ℕ` are disjoint, where `Γ` is the image of `GL₂(R)`. -/
+/-- *Uniqueness in the Cartan decomposition of $`\operatorname{PGL}_2(K)`.* The double cosets
+$`\Gamma \operatorname{diag}(1, \pi^k) \Gamma` of $`\operatorname{PGL}_2(K)` for distinct
+$`k : \mathbb{N}` are disjoint, where $`\Gamma` is the image of $`\operatorname{GL}_2(R)`. -/
 theorem eq_of_mem_doubleCoset_mk_diagGL_pow (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π)
     {g : PGL(2, K)} {k l : ℕ}
     (hk : g ∈ doubleCoset (ProjGenLinGroup.mk (GeneralLinearGroup.diagonal ![1, π ^ k]))
@@ -267,10 +287,12 @@ theorem eq_of_mem_doubleCoset_mk_diagGL_pow (hϖ : Irreducible ϖ) (hπ : algebr
   simp only [Matrix.cons_val_zero, Matrix.cons_val_one] at h0 h1
   omega
 
-/-- **The Cartan decomposition of `PGL₂(K)`.** Every element of `PGL₂(K)` lies in the double coset
-`Γ diag(1, πᵏ) Γ` for exactly one `k : ℕ`, where `Γ` is the image of `GL₂(R)` and `π` the image of
-a uniformizer of the discrete valuation ring `R` in its fraction field `K`. By
-`TauCeti.doubleCoset_mk_diagGL_pow_zero`, `k = 0` exactly for the elements of `Γ`. -/
+/-- *The Cartan decomposition of $`\operatorname{PGL}_2(K)`.* Every element of
+$`\operatorname{PGL}_2(K)` lies in the double coset $`\Gamma \operatorname{diag}(1, \pi^k) \Gamma`
+for exactly one $`k : \mathbb{N}`, where $`\Gamma` is the image of $`\operatorname{GL}_2(R)` and
+{lean}`π` the image of a uniformizer of the discrete valuation ring {lean}`R` in its fraction field
+{lean}`K`. By {name}`TauCeti.doubleCoset_mk_diagGL_pow_zero`, $`k = 0` exactly for the elements of
+$`\Gamma`. -/
 theorem existsUnique_mem_doubleCoset_mk_diagGL_pow (hϖ : Irreducible ϖ)
     (hπ : algebraMap R K ϖ = π) (g : PGL(2, K)) :
     ∃! k : ℕ, g ∈ doubleCoset (ProjGenLinGroup.mk (GeneralLinearGroup.diagonal ![1, π ^ k]))
@@ -280,8 +302,9 @@ theorem existsUnique_mem_doubleCoset_mk_diagGL_pow (hϖ : Irreducible ϖ)
   ⟨k, hk, fun _ hl ↦ (eq_of_mem_doubleCoset_mk_diagGL_pow hϖ hπ hk hl).symm⟩
 
 omit [IsDomain R] [IsDiscreteValuationRing R] [IsFractionRing R K] in
-/-- `diag(1, πᵏ)⁻¹` lies in the double coset of `diag(1, πᵏ)`: up to a scalar, it is the conjugate
-of `diag(1, πᵏ)` by the Weyl element. -/
+/-- $`\operatorname{diag}(1, \pi^k)^{-1}` lies in the double coset of
+$`\operatorname{diag}(1, \pi^k)`: up to a scalar, it is the conjugate of
+$`\operatorname{diag}(1, \pi^k)` by the Weyl element. -/
 private theorem inv_mem_doubleCoset_mk_diagGL_pow (k : ℕ) :
     (ProjGenLinGroup.mk (GeneralLinearGroup.diagonal ![1, π ^ k]))⁻¹ ∈
       doubleCoset (ProjGenLinGroup.mk (GeneralLinearGroup.diagonal ![1, π ^ k]))
@@ -299,9 +322,10 @@ private theorem inv_mem_doubleCoset_mk_diagGL_pow (k : ℕ) :
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, -Units.val_pow_eq_pow_val]
 
-/-- **The coset counts of the Cartan double cosets of `PGL₂`, for left cosets.** If the residue
-field of `R` has `q` elements and `k ≥ 1`, the double coset `Γ diag(1, πᵏ) Γ` in `PGL₂(K)`, where
-`Γ` is the image of `GL₂(R)`, is the union of `qᵏ⁻¹ (q + 1)` left cosets `gΓ`. -/
+/-- *The coset counts of the Cartan double cosets of $`\operatorname{PGL}_2`, for left cosets.* If
+the residue field of {lean}`R` has $`q` elements and $`k \ge 1`, the double coset
+$`\Gamma \operatorname{diag}(1, \pi^k) \Gamma` in $`\operatorname{PGL}_2(K)`, where $`\Gamma` is the
+image of $`\operatorname{GL}_2(R)`, is the union of $`q^{k-1} (q + 1)` left cosets $`g\Gamma`. -/
 theorem natCard_image_mk_doubleCoset_mk_diagGL_pow [Finite (ResidueField R)]
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) {k : ℕ} (hk : k ≠ 0) :
     Nat.card ((QuotientGroup.mk :
@@ -326,9 +350,10 @@ theorem natCard_image_mk_doubleCoset_mk_diagGL_pow [Finite (ResidueField R)]
     _ = _ := by
         rw [comap_conj_smul_projectiveImage_eq_GL2K0 hϖ hπ, GL2K0.index_maximalIdeal_pow hk]
 
-/-- **The coset counts of the Cartan double cosets of `PGL₂`, for right cosets.** If the residue
-field of `R` has `q` elements and `k ≥ 1`, the double coset `Γ diag(1, πᵏ) Γ` in `PGL₂(K)`, where
-`Γ` is the image of `GL₂(R)`, is the union of `qᵏ⁻¹ (q + 1)` right cosets `Γg`. -/
+/-- *The coset counts of the Cartan double cosets of $`\operatorname{PGL}_2`, for right cosets.* If
+the residue field of {lean}`R` has $`q` elements and $`k \ge 1`, the double coset
+$`\Gamma \operatorname{diag}(1, \pi^k) \Gamma` in $`\operatorname{PGL}_2(K)`, where $`\Gamma` is the
+image of $`\operatorname{GL}_2(R)`, is the union of $`q^{k-1} (q + 1)` right cosets $`\Gamma g`. -/
 theorem natCard_image_mk_rightRel_doubleCoset_mk_diagGL_pow [Finite (ResidueField R)]
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) {k : ℕ} (hk : k ≠ 0) :
     Nat.card (Quotient.mk (QuotientGroup.rightRel
@@ -352,8 +377,8 @@ theorem natCard_image_mk_rightRel_doubleCoset_mk_diagGL_pow [Finite (ResidueFiel
   rw [← Nat.card_image_of_injective (Equiv.injective _), himage,
     natCard_image_mk_doubleCoset_mk_diagGL_pow hϖ hπ hk]
 
-/-- With finite residue field, each Cartan double coset in `PGL₂(K)` contains only finitely
-many right cosets of the image of `GL₂(R)`. -/
+/-- With finite residue field, each Cartan double coset in $`\operatorname{PGL}_2(K)` contains only
+finitely many right cosets of the image of $`\operatorname{GL}_2(R)`. -/
 theorem finite_image_mk_rightRel_doubleCoset_mk_diagGL_pow [Finite (ResidueField R)]
     (hϖ : Irreducible ϖ) (hπ : algebraMap R K ϖ = π) (k : ℕ) :
     (Quotient.mk (QuotientGroup.rightRel

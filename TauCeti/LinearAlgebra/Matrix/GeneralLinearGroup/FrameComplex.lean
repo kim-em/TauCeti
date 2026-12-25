@@ -16,79 +16,90 @@ public import TauCeti.RepresentationTheory.Rep.OfMulAction
 public import TauCeti.RepresentationTheory.Rep.TensorShortExact
 public import TauCeti.RingTheory.StableRange
 import TauCeti.Algebra.Homology.ChainComplex.Exact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The complexes of unimodular frames
 
-A unimodular `p`-frame of `Rᵐ` is an `m × p` matrix with a left inverse: its columns form a basis
-of a free direct summand of the module `Rᵐ` of columns. Deleting a column of a frame leaves a
-frame, so a family of frames closed under deleting columns is a semi-simplicial set, whose
-`(p - 1)`-simplices are its frames with `p` columns and whose `i`-th face deletes column `i`. Its
-augmented chain complex is the free module on the frames, with the alternating sum of the faces as
-differential. When a group acts on the family through `GL m R`, this is a complex of permutation
-representations. These complexes are those through which van der Kallen proves homology stability
-for the general linear groups: the group acts on a highly acyclic complex of frames, and the
-spectral sequence of the action is built from the homology of the stabilisers of frames.
+A unimodular $`p`-frame of $`R^m` is an $`m \times p` matrix with a left inverse: its columns form a
+basis of a free direct summand of the module $`R^m` of columns. Deleting a column of a frame leaves
+a frame, so a family of frames closed under deleting columns is a semi-simplicial set, whose
+$`(p - 1)`-simplices are its frames with $`p` columns and whose $`i`-th face deletes column $`i`.
+Its augmented chain complex is the free module on the frames, with the alternating sum of the faces
+as differential. When a group acts on the family through $`\operatorname{GL}(m, R)`, this is a
+complex of permutation representations. These complexes are those through which van der Kallen
+proves homology stability for the general linear groups: the group acts on a highly acyclic complex
+of frames, and the spectral sequence of the action is built from the homology of the stabilisers of
+frames.
 
-This file works with a `TauCeti.ColumnSystem φ`: a family of `m × p` matrices, one set for each
-`p`, closed under deleting a column and under left multiplication by the image of
-`φ : G →* GL m R`. Its augmented chain complex `TauCeti.ColumnSystem.chainComplex` is a complex of
-representations of `G`, the free module on the members with `p` columns in degree `p`. The
-complex is indexed by the number of columns: its degree `p` is the degree `p - 1` of the usual
-augmented complex of the semi-simplicial set, and the chains on the single `m × 0` matrix, in
-degree `0`, are the augmentation term. Thus exactness in degree `p` here is the vanishing of the
-reduced homology of the frame complex in degree `p - 1`; exactness in degree `0` says that the
-complex is nonempty, and exactness in degree `1` that it is connected.
+This file works with a {forward_lean}`TauCeti.ColumnSystem φ`: a family of $`m \times p` matrices,
+one set for each $`p`, closed under deleting a column and under left multiplication by the image of
+$`\varphi`, a monoid homomorphism from $`G` to $`\operatorname{GL}(m, R)`. Its augmented chain
+complex {forward}`TauCeti.ColumnSystem.chainComplex` is a complex of representations of $`G`, the
+free module on the members with $`p` columns in degree $`p`. The complex is indexed by the number of
+columns: its degree $`p` is the degree $`p - 1` of the usual augmented complex of the
+semi-simplicial set, and the chains on the single $`m \times 0` matrix, in degree $`0`, are the
+augmentation term. Thus exactness in degree $`p` here is the vanishing of the reduced homology of
+the frame complex in degree $`p - 1`; exactness in degree $`0` says that the complex is nonempty,
+and exactness in degree $`1` that it is connected.
 
-The two families of frames are those of van der Kallen's complexes `F_n^0` and `F_n^1`:
+The two families of frames are those of van der Kallen's complexes $`F_n^0` and $`F_n^1`:
 
-* `TauCeti.frameSystem R m`: all unimodular frames of `Rᵐ`, with `GL m R` acting by left
-  multiplication;
-* `TauCeti.affineFrameSystem R m`: the unimodular frames of `Rᵐ ⊕ R` whose vectors lie in the
-  affine hyperplane `Rᵐ + e_*`, their last coordinate being `1`, with `g : GL m R` acting through
-  `diag(g, 1)`.
+* {forward}`TauCeti.frameSystem` of $`R` and $`m`: all unimodular frames of $`R^m`, with
+  $`\operatorname{GL}(m, R)` acting by left multiplication;
+* {forward}`TauCeti.affineFrameSystem` of $`R` and $`m`: the unimodular frames of $`R^m \oplus R`
+  whose vectors lie in the affine hyperplane $`R^m + e_*`, their last coordinate being $`1`, with
+  $`g : \operatorname{GL}(m, R)` acting through $`\operatorname{diag}(g, 1)`.
 
 The low-degree exactness of these complexes is proved here: both are nonempty, the affine one is
-connected once `m` has two elements, and the linear one is connected under Bass's stable range
-condition `HasStableRangeLE R s` once `s + 1 ≤ card m`, which is van der Kallen's bound
-`n ≥ sdim + 2` for `SR_(sdim+2)`. The connectivity proofs join every vertex to a standard one by
-explicit paths of two or three edges, the linear case after shortening the vector by the stable
-range condition.
+connected once $`m` has two elements, and the linear one is connected under Bass's stable range
+condition {name}`TauCeti.HasStableRangeLE` for $`R` and $`s` once
+$`s + 1 \le \operatorname{card} m`, which is van der Kallen's bound $`n \ge \operatorname{sdim} + 2`
+for $`\operatorname{SR}_{\operatorname{sdim}+2}`. The connectivity proofs join every vertex to a
+standard one by explicit paths of two or three edges, the linear case after shortening the vector by
+the stable range condition.
 
 ## Main definitions
 
-* `TauCeti.ColumnSystem`: a family of `m × p` matrices closed under deleting columns and under the
-  action of `G` through `φ : G →* GL m R`.
-* `TauCeti.ColumnSystem.face`: the `i`-th face, deleting column `i`.
-* `TauCeti.ColumnSystem.d`: the alternating sum of the faces, a morphism of permutation
+* {forward}`TauCeti.ColumnSystem`: a family of $`m \times p` matrices closed under deleting columns
+  and under the action of $`G` through $`\varphi`, a monoid homomorphism from $`G` to
+  $`\operatorname{GL}(m, R)`.
+* {forward}`TauCeti.ColumnSystem.face`: the $`i`-th face, deleting column $`i`.
+* {forward}`TauCeti.ColumnSystem.d`: the alternating sum of the faces, a morphism of permutation
   representations.
-* `TauCeti.ColumnSystem.chainComplex`: the augmented chain complex, in `Rep k G`.
-* `TauCeti.ColumnSystem.Adjacent`: two members with one column are the faces of a member with two.
-* `TauCeti.frameSystem`, `TauCeti.affineFrameSystem`: the complexes `F_n^0` and `F_n^1`.
-* `TauCeti.standardUnimodularFrame`: the standard frame `(e₁, …, e_p)` of `Rⁿ`, and
-  `TauCeti.stabilizerStandardUnimodularFrameEquivAffineGroup`: its stabiliser is the affine group
-  `A_{n-p,p}(R)`.
+* {forward}`TauCeti.ColumnSystem.chainComplex`: the augmented chain complex, in {name}`Rep` of $`k`
+  and $`G`.
+* {forward}`TauCeti.ColumnSystem.Adjacent`: two members with one column are the faces of a member
+  with two.
+* {forward}`TauCeti.frameSystem`, {forward}`TauCeti.affineFrameSystem`: the complexes $`F_n^0` and
+  $`F_n^1`.
+* {forward}`TauCeti.standardUnimodularFrame`: the standard frame $`(e_1, \ldots, e_p)` of $`R^n`,
+  and {forward}`TauCeti.stabilizerStandardUnimodularFrameEquivAffineGroup`: its stabiliser is the
+  affine group $`A_{n-p,p}(R)`.
 
 ## Main results
 
-* `TauCeti.ColumnSystem.face_face`: the semi-simplicial identities, and
-  `TauCeti.ColumnSystem.d_comp_d`: `d ∘ d = 0`.
-* `TauCeti.ColumnSystem.chainComplex_exactAt_zero`: exactness in degree `0` when some member has one
-  column.
-* `TauCeti.ColumnSystem.chainComplex_exactAt_one`: exactness in degree `1` when adjacency
+* {forward}`TauCeti.ColumnSystem.face_face`: the semi-simplicial identities, and
+  {forward}`TauCeti.ColumnSystem.d_comp_d`: $`d \circ d = 0`.
+* {forward}`TauCeti.ColumnSystem.chainComplex_exactAt_zero`: exactness in degree $`0` when some
+  member has one column.
+* {forward}`TauCeti.ColumnSystem.chainComplex_exactAt_one`: exactness in degree $`1` when adjacency
   connects all members with one column.
-* `TauCeti.ColumnSystem.chainComplex_exactAt_of_exists_vecCons_mem`: exactness in degree `p` when
-  every finite set of members with `p` columns has a vector prepending to each of them as a member,
-  the cone on that vector contracting the cycles supported there.
-* `TauCeti.frameSystem_chainComplex_exactAt_one`: the frames of `Rᵐ` form a connected complex under
-  `HasStableRangeLE R s` and `s + 1 ≤ card m`.
-* `TauCeti.affineFrameSystem_chainComplex_exactAt_one`: the frames in `Rᵐ + e_*` form a connected
-  complex once `1 < card m`.
+* {forward}`TauCeti.ColumnSystem.chainComplex_exactAt_of_exists_vecCons_mem`: exactness in degree
+  $`p` when every finite set of members with $`p` columns has a vector prepending to each of them as
+  a member, the cone on that vector contracting the cycles supported there.
+* {forward}`TauCeti.frameSystem_chainComplex_exactAt_one`: the frames of $`R^m` form a connected
+  complex under {name}`TauCeti.HasStableRangeLE` for $`R` and $`s` and
+  $`s + 1 \le \operatorname{card} m`.
+* {forward}`TauCeti.affineFrameSystem_chainComplex_exactAt_one`: the frames in $`R^m + e_*` form a
+  connected complex once $`1 < \operatorname{card} m`.
 
 ## References
 
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
-  §2 (unimodular sequences, the complexes `O(X)`, Convention 2.2 and Theorem 2.6) and the proof of
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
+  §2 (unimodular sequences, the complexes $`O(X)`, Convention 2.2 and Theorem 2.6) and the proof of
   Proposition 3.7 (the augmented chain complexes of frames).
 -/
 
@@ -104,18 +115,18 @@ universe u u' v w
 
 variable {R : Type u} [Ring R] {m : Type u'} [Fintype m] [DecidableEq m] {G : Type v} [Monoid G]
 
-/-- A family of matrices with rows indexed by `m`, one set of `m × p` matrices for each number `p`
-of columns, closed under deleting a column and under left multiplication by the image of
-`φ : G →* GL m R`. Its members with `p` columns are the `(p - 1)`-simplices of a semi-simplicial
-`G`-set, the faces deleting one column. -/
+/-- A family of matrices with rows indexed by {lean}`m`, one set of $`m \times p` matrices for each
+number $`p` of columns, closed under deleting a column and under left multiplication by the image of
+{lean}`φ : G →* GL m R`. Its members with $`p` columns are the $`(p - 1)`-simplices of a
+semi-simplicial {lean}`G`-set, the faces deleting one column. -/
 @[ext]
 structure ColumnSystem (φ : G →* GL m R) where
-  /-- The members with `p` columns. -/
+  /-- The members with {lean}`p` columns. -/
   carrier (p : ℕ) : Set (Matrix m (Fin p) R)
   /-- Deleting a column of a member gives a member. -/
   submatrix_succAbove_mem {p : ℕ} {A : Matrix m (Fin (p + 1)) R} (i : Fin (p + 1)) :
     A ∈ carrier (p + 1) → A.submatrix id i.succAbove ∈ carrier p
-  /-- Members are stable under left multiplication by the image of `φ`. -/
+  /-- Members are stable under left multiplication by the image of {lean}`φ`. -/
   mul_mem {p : ℕ} (g : G) {A : Matrix m (Fin p) R} :
     A ∈ carrier p → (φ g : Matrix m m R) * A ∈ carrier p
 
@@ -123,7 +134,8 @@ namespace ColumnSystem
 
 variable {φ : G →* GL m R} (F : ColumnSystem φ)
 
-/-- `G` acts on the members with `p` columns by left multiplication through `φ`. -/
+/-- {lean}`G` acts on the members with {lean}`p` columns by left multiplication through {lean}`φ`.
+-/
 instance (p : ℕ) : MulAction G (F.carrier p) where
   smul g A := ⟨(φ g : Matrix m m R) * (A : Matrix m (Fin p) R), F.mul_mem g A.property⟩
   -- the action is being defined here, so the goals are stated through its formula
@@ -141,7 +153,7 @@ theorem coe_smul {p : ℕ} (g : G) (A : F.carrier p) :
       (φ g : Matrix m m R) * (A : Matrix m (Fin p) R) :=
   (rfl)
 
-/-- The `i`-th face of a member with `p + 1` columns: delete its column `i`. -/
+/-- The {lean}`i`-th face of a member with $`p + 1` columns: delete its column {lean}`i`. -/
 def face {p : ℕ} (i : Fin (p + 1)) (A : F.carrier (p + 1)) : F.carrier p :=
   ⟨(A : Matrix m (Fin (p + 1)) R).submatrix id i.succAbove,
     F.submatrix_succAbove_mem i A.property⟩
@@ -157,7 +169,7 @@ theorem face_smul {p : ℕ} (i : Fin (p + 1)) (g : G) (A : F.carrier (p + 1)) :
   ext a b
   simp [Matrix.mul_apply]
 
-/-- The semi-simplicial identity `dᵢ ∘ dⱼ₊₁ = dⱼ ∘ dᵢ` for `i ≤ j`. -/
+/-- The semi-simplicial identity $`d_i \circ d_{j+1} = d_j \circ d_i` for $`i \le j`. -/
 theorem face_face {p : ℕ} {i j : Fin (p + 1)} (hij : i ≤ j) (A : F.carrier (p + 2)) :
     F.face i (F.face j.succ A) = F.face j (F.face i.castSucc A) := by
   have hlt : i.castSucc < j.succ := Fin.castSucc_lt_succ_iff.mpr hij
@@ -170,7 +182,7 @@ theorem face_face {p : ℕ} {i j : Fin (p + 1)} (hij : i ≤ j) (A : F.carrier (
 
 variable (k : Type w) [Ring k]
 
-/-- The `i`-th face as a morphism of permutation representations. -/
+/-- The {lean}`i`-th face as a morphism of permutation representations. -/
 def faceHom {p : ℕ} (i : Fin (p + 1)) :
     Rep.ofMulAction k G (F.carrier (p + 1)) ⟶ Rep.ofMulAction k G (F.carrier p) :=
   (⟨F.face i, F.face_smul i⟩ : F.carrier (p + 1) →ₑ[MonoidHom.id G] F.carrier p).toRepRes
@@ -189,7 +201,7 @@ theorem faceHom_comp_faceHom {p : ℕ} {i j : Fin (p + 1)} (hij : i ≤ j) :
   ext A
   simp [F.face_face hij]
 
-/-- The differential, the alternating sum `∑ᵢ (-1)ⁱ dᵢ` of the faces. -/
+/-- The differential, the alternating sum $`\sum_i (-1)^i d_i` of the faces. -/
 def d (p : ℕ) : Rep.ofMulAction k G (F.carrier (p + 1)) ⟶ Rep.ofMulAction k G (F.carrier p) :=
   ∑ i : Fin (p + 1), (-1 : ℤ) ^ (i : ℕ) • F.faceHom k i
 
@@ -209,10 +221,10 @@ theorem d_hom_single {p : ℕ} (A : F.carrier (p + 1)) (r : k) :
       ∑ i : Fin (p + 1), (-1 : ℤ) ^ (i : ℕ) • MonoidAlgebra.single (F.face i A) r := by
   simp [d, Rep.sum_hom, Rep.zsmul_hom, Representation.IntertwiningMap.sum_apply]
 
-/-- The augmented chain complex of a column system: the permutation representation on the
-members with `p` columns in degree `p`, with the alternating sum of the faces as differential. Its
-degree `0` holds the chains on the empty `m × 0` matrix, when it is a member, and the differential
-out of degree `1` is the augmentation. -/
+/-- The augmented chain complex of a column system: the permutation representation on the members
+with $`p` columns in degree $`p`, with the alternating sum of the faces as differential. Its degree
+$`0` holds the chains on the empty $`m \times 0` matrix, when it is a member, and the differential
+out of degree $`1` is the augmentation. -/
 def chainComplex : ChainComplex (Rep.{max w u u'} k G) ℕ :=
   ChainComplex.of (fun p => Rep.ofMulAction k G (F.carrier p)) (F.d k) (F.d_comp_d k)
 
@@ -220,18 +232,19 @@ theorem chainComplex_X (p : ℕ) :
     (F.chainComplex k).X p = Rep.ofMulAction k G (F.carrier p) :=
   (rfl)
 
-/-- The object of the augmented chain complex in degree `p` is the permutation representation on
-the members with `p` columns. -/
+/-- The object of the augmented chain complex in degree {lean}`p` is the permutation representation
+on the members with {lean}`p` columns. -/
 def chainComplexXIso (p : ℕ) : (F.chainComplex k).X p ≅ Rep.ofMulAction k G (F.carrier p) :=
   Iso.refl _
 
-/-- The identification `chainComplexXIso` is the isomorphism of the equality `chainComplex_X`. -/
+/-- The identification {name}`chainComplexXIso` is the isomorphism of the equality
+{name}`chainComplex_X`. -/
 theorem chainComplexXIso_eq (p : ℕ) :
     F.chainComplexXIso k p = eqToIso (F.chainComplex_X k p) :=
   (rfl)
 
 /-- The differential of the augmented chain complex is the alternating sum of the faces, through
-the identifications `chainComplexXIso` of its objects. -/
+the identifications {name}`chainComplexXIso` of its objects. -/
 @[simp]
 theorem chainComplex_d (p : ℕ) :
     (F.chainComplex k).d (p + 1) p =
@@ -241,18 +254,19 @@ theorem chainComplex_d (p : ℕ) :
   rw [Category.id_comp, Category.comp_id]
   exact ChainComplex.of_d (fun p => Rep.ofMulAction k G (F.carrier p)) (F.d k) p
 
-/-- Two members with one column are **adjacent** when they are the two faces of a member with two
-columns: `x` is its first column and `y` its second, `x = face 1 e` and `y = face 0 e`. -/
+/-- Two members with one column are *adjacent* when they are the two faces of a member with two
+columns: {lean}`x` is its first column and {lean}`y` its second, $`x = \operatorname{face}(1, e)`
+and $`y = \operatorname{face}(0, e)`. -/
 def Adjacent (x y : F.carrier 1) : Prop :=
   ∃ e : F.carrier 2, F.face 1 e = x ∧ F.face 0 e = y
 
-/-- Unfolding adjacency: `x` and `y` are the faces `face 1 e` and `face 0 e` of a member `e` with
-two columns. -/
+/-- Unfolding adjacency: {lean}`x` and {lean}`y` are the faces $`\operatorname{face}(1, e)` and
+$`\operatorname{face}(0, e)` of a member $`e` with two columns. -/
 theorem adjacent_iff {x y : F.carrier 1} :
     F.Adjacent x y ↔ ∃ e : F.carrier 2, F.face 1 e = x ∧ F.face 0 e = y :=
   Iff.rfl
 
-/-- The augmented chain complex is exact in degree `0` when its augmentation is onto. -/
+/-- The augmented chain complex is exact in degree $`0` when its augmentation is onto. -/
 private theorem chainComplex_exactAt_zero_of_surjective
     (hsurj : Function.Surjective (F.d k 0).hom) : (F.chainComplex k).ExactAt 0 := by
   rw [HomologicalComplex.exactAt_iff' _ 1 0 0 (by simp) (by simp), Rep.exact_iff_function_exact]
@@ -265,7 +279,7 @@ private theorem chainComplex_exactAt_zero_of_surjective
   -- identities by definition, and composing with them leaves the underlying map unchanged.
   exact ⟨fun _ => hsurj x, fun _ => rfl⟩
 
-/-- The augmented chain complex is exact in degree `0`, its augmentation onto the chains on the
+/-- The augmented chain complex is exact in degree $`0`, its augmentation onto the chains on the
 empty member is onto, as soon as some member has one column. -/
 theorem chainComplex_exactAt_zero (h : (F.carrier 1).Nonempty) :
     (F.chainComplex k).ExactAt 0 := by
@@ -288,8 +302,9 @@ theorem d_hom_d_hom_apply {p : ℕ} (y : Rep.ofMulAction k G (F.carrier (p + 2))
   have h := congrArg (fun f => f.hom y) (F.d_comp_d k p)
   simpa [Representation.IntertwiningMap.comp_apply] using h
 
-/-- The `1`-cycles are the `1`-boundaries when the `1`-skeleton is connected: every member with
-one column is related to a fixed one `x₀` by the equivalence relation generated by adjacency. -/
+/-- The $`1`-cycles are the $`1`-boundaries when the $`1`-skeleton is connected: every member with
+one column is related to a fixed one {lean}`x₀` by the equivalence relation generated by adjacency.
+-/
 private theorem exact_d_one_d_zero (x₀ : F.carrier 1) (h : ∀ x, Relation.EqvGen F.Adjacent x₀ x) :
     Function.Exact (F.d k 1).hom (F.d k 0).hom := by
   set S := LinearMap.range (F.d k 1).hom.toLinearMap
@@ -327,8 +342,8 @@ private theorem exact_d_one_d_zero (x₀ : F.carrier 1) (h : ∀ x, Relation.Eqv
   · rintro ⟨y, rfl⟩
     exact F.d_hom_d_hom_apply k y
 
-/-- The augmented chain complex is exact in degree `1` when its `1`-skeleton is connected: every
-member with one column is related to a fixed one `x₀` by the equivalence relation generated by
+/-- The augmented chain complex is exact in degree $`1` when its $`1`-skeleton is connected: every
+member with one column is related to a fixed one {lean}`x₀` by the equivalence relation generated by
 adjacency. -/
 theorem chainComplex_exactAt_one (x₀ : F.carrier 1)
     (h : ∀ x, Relation.EqvGen F.Adjacent x₀ x) : (F.chainComplex k).ExactAt 1 := by
@@ -344,8 +359,8 @@ theorem chainComplex_exactAt_one (x₀ : F.carrier 1)
 
 variable {k} in
 open scoped Classical in
-/-- The cone on a column `v`: it sends a member `A` to the matrix `(v, A)`, with first column `v`,
-when this is a member, and to `0` otherwise. -/
+/-- The cone on a column {lean}`v`: it sends a member $`A` to the matrix $`(v, A)`, with first
+column {lean}`v`, when this is a member, and to $`0` otherwise. -/
 private def cone (v : m → R) (p : ℕ) :
     MonoidAlgebra k (F.carrier p) →ₗ[k] MonoidAlgebra k (F.carrier (p + 1)) :=
   Finsupp.linearCombination k (fun A : F.carrier p ↦
@@ -361,16 +376,16 @@ private theorem cone_single {v : m → R} {p : ℕ} {A : F.carrier p}
     Finsupp.linearCombination_single]
   simp only [h, ↓reduceDIte, MonoidAlgebra.smul_single', mul_one]
 
-/-- On a member with no columns which `v` prepends to a member, the cone on `v` is a section of
-the augmentation. -/
+/-- On a member with no columns which {lean}`v` prepends to a member, the cone on {lean}`v` is a
+section of the augmentation. -/
 private theorem d_cone_of_mem {v : m → R} {A : F.carrier 0}
     (h : (of fun r ↦ vecCons (v r) ((A : Matrix m (Fin 0) R) r)) ∈ F.carrier 1) (r : k) :
     (F.d k 0).hom (F.cone v 0 (MonoidAlgebra.single A r)) = MonoidAlgebra.single A r := by
   rw [F.cone_single k h]
   simp [d_hom_single, Subsingleton.elim (F.face 0 ⟨_, h⟩) A]
 
-/-- On a member `A` which `v` prepends to a member, the cone on `v` contracts:
-`d (v, A) + (v, d A) = A`. -/
+/-- On a member {lean}`A` which {lean}`v` prepends to a member, the cone on {lean}`v` contracts:
+$`d(v, A) + (v, d(A)) = A`. -/
 private theorem d_cone_add_cone_d_of_mem {v : m → R} {p : ℕ} {A : F.carrier (p + 1)}
     (h : (of fun r ↦ vecCons (v r) ((A : Matrix m (Fin (p + 1)) R) r)) ∈ F.carrier (p + 2))
     (r : k) :
@@ -389,12 +404,12 @@ private theorem d_cone_add_cone_d_of_mem {v : m → R} {p : ℕ} {A : F.carrier 
     Fin.val_succ, pow_succ, mul_neg_one, neg_smul, Finset.sum_neg_distrib]
   abel
 
-/-- The members which `v` prepends to members. -/
+/-- The members which {lean}`v` prepends to members. -/
 private abbrev coneDomain (v : m → R) (p : ℕ) : Set (F.carrier p) :=
   {A | (of fun r ↦ vecCons (v r) ((A : Matrix m (Fin p) R) r)) ∈ F.carrier (p + 1)}
 
-/-- On the chains supported where `v` prepends to members, the cone on `v` is a section of the
-augmentation. -/
+/-- On the chains supported where {lean}`v` prepends to members, the cone on {lean}`v` is a section
+of the augmentation. -/
 private theorem d_cone_of_mem_supported {v : m → R} {z : MonoidAlgebra k (F.carrier 0)}
     (hz : z ∈ MonoidAlgebra.supported k k (F.coneDomain v 0)) :
     (F.d k 0).hom (F.cone v 0 z) = z := by
@@ -407,8 +422,8 @@ private theorem d_cone_of_mem_supported {v : m → R} {z : MonoidAlgebra k (F.ca
   | add a b _ _ ha hb => rw [map_add, map_add, ha, hb]
   | smul r a _ ha => rw [map_smul, map_smul, ha]
 
-/-- On the chains supported where `v` prepends to members, the cone on `v` contracts:
-`d (v, z) + (v, d z) = z`. -/
+/-- On the chains supported where {lean}`v` prepends to members, the cone on {lean}`v` contracts:
+$`d(v, z) + (v, d(z)) = z`. -/
 private theorem d_cone_add_cone_d_of_mem_supported {v : m → R} {p : ℕ}
     {z : MonoidAlgebra k (F.carrier (p + 1))}
     (hz : z ∈ MonoidAlgebra.supported k k (F.coneDomain v (p + 1))) :
@@ -422,11 +437,11 @@ private theorem d_cone_add_cone_d_of_mem_supported {v : m → R} {p : ℕ}
   | add a b _ _ ha hb => rw [map_add, map_add, map_add, map_add, add_add_add_comm, ha, hb]
   | smul r a _ ha => rw [map_smul, map_smul, map_smul, map_smul, ← smul_add, ha]
 
-/-- **Coning off cycles.** If every finite set of members with `p` columns has a column `v` which
-prepends to each of them as a member, then the augmented chain complex is exact in degree `p`:
-a cycle `z` is the boundary of its cone `(v, z)`, by `d (v, A) + (v, d A) = A`. This is how
-acyclicity is proved when vectors in general position exist, for instance over an infinite field
-or a semilocal ring with infinite residue fields. -/
+/-- *Coning off cycles.* If every finite set of members with {lean}`p` columns has a column $`v`
+which prepends to each of them as a member, then the augmented chain complex is exact in degree
+{lean}`p`: a cycle $`z` is the boundary of its cone $`(v, z)`, by $`d(v, A) + (v, d(A)) = A`. This
+is how acyclicity is proved when vectors in general position exist, for instance over an infinite
+field or a semilocal ring with infinite residue fields. -/
 theorem chainComplex_exactAt_of_exists_vecCons_mem {p : ℕ}
     (h : ∀ s : Finset (F.carrier p), ∃ v : m → R,
       ∀ A ∈ s, (of fun r ↦ vecCons (v r) ((A : Matrix m (Fin p) R) r)) ∈ F.carrier (p + 1)) :
@@ -459,7 +474,7 @@ end ColumnSystem
 section Frames
 
 variable (R m) in
-/-- The unimodular frames of `Rᵐ`, with `GL m R` acting by left multiplication. -/
+/-- The unimodular frames of $`R^m`, with {lean}`GL m R` acting by left multiplication. -/
 def frameSystem : ColumnSystem (MonoidHom.id (GL m R)) where
   carrier p := unimodularFrames R m (Fin p)
   submatrix_succAbove_mem _ hA := submatrix_mem_unimodularFrames hA Fin.succAbove_right_injective
@@ -470,16 +485,16 @@ theorem frameSystem_carrier (p : ℕ) :
     (frameSystem R m).carrier p = unimodularFrames R m (Fin p) :=
   (rfl)
 
-/-- The stabiliser of a frame in `GL m S` is that of its underlying matrix, on which `GL m S`
-acts by left multiplication. -/
+/-- The stabiliser of a frame in {lean}`GL m S` is that of its underlying matrix, on which
+{lean}`GL m S` acts by left multiplication. -/
 theorem stabilizer_frameSystem {S : Type*} [CommRing S] {p : ℕ}
     (A : (frameSystem S m).carrier p) :
     MulAction.stabilizer (GL m S) A = MulAction.stabilizer (GL m S) (A : Matrix m (Fin p) S) := by
   ext g
   simp [MulAction.mem_stabilizer_iff, Subtype.ext_iff]
 
-/-- The **standard frame** `(e₁, …, e_p)` of `Sⁿ`, `p ≤ n`: the first `p` columns of the identity
-matrix, as a frame of the complex of unimodular frames. -/
+/-- The *standard frame* $`(e_1, \ldots, e_p)` of $`S^n`, $`p \le n`: the first {lean}`p` columns of
+the identity matrix, as a frame of the complex of unimodular frames. -/
 def standardUnimodularFrame (S : Type*) [CommRing S] {p n : ℕ} (h : p ≤ n) :
     (frameSystem S (Fin n)).carrier p :=
   ⟨(1 : Matrix (Fin n) (Fin n) S).submatrix id (Fin.castLE h), by
@@ -491,9 +506,10 @@ theorem coe_standardUnimodularFrame (S : Type*) [CommRing S] {p n : ℕ} (h : p 
       (1 : Matrix (Fin n) (Fin n) S).submatrix id (Fin.castLE h) :=
   (rfl)
 
-/-- The stabiliser in `GL_n(S)` of the standard frame `(e₁, …, e_p)` is isomorphic to the affine
-group `A_{n-p,p}(S)` of the block matrices `(g 0; u 1)`, by reindexing along
-`Fin n ≃ Fin (n - p) ⊕ Fin p`. -/
+/-- The stabiliser in $`\operatorname{GL}_n(S)` of the standard frame $`(e_1, \ldots, e_p)` is
+isomorphic to the affine group $`A_{n-p,p}(S)` of the block matrices
+$`\begin{pmatrix} g & 0 \\ u & 1 \end{pmatrix}`, by reindexing along
+{lean}`Fin n ≃ Fin (n - p) ⊕ Fin p`. -/
 def stabilizerStandardUnimodularFrameEquivAffineGroup (S : Type*) [CommRing S] {p n : ℕ}
     (h : p ≤ n) :
     MulAction.stabilizer (GL (Fin n) S) (standardUnimodularFrame S h) ≃*
@@ -517,8 +533,9 @@ theorem coe_stabilizerStandardUnimodularFrameEquivAffineGroup_symm_apply (S : Ty
   coe_stabilizerCastLEEquivAffineGroup_symm_apply h M
 
 variable (R m) in
-/-- The unimodular frames of `Rᵐ ⊕ R` whose vectors lie in the affine hyperplane `Rᵐ + e_*`, the
-last coordinate of each being `1`, with `g : GL m R` acting through `diag(g, 1)`. -/
+/-- The unimodular frames of $`R^m \oplus R` whose vectors lie in the affine hyperplane
+$`R^m + e_*`, the last coordinate of each being $`1`, with $`g : \operatorname{GL}(m, R)` acting
+through $`\operatorname{diag}(g, 1)`. -/
 def affineFrameSystem : ColumnSystem (fromBlocksGL.comp (MonoidHom.inl (GL m R) (GL Unit R))) where
   carrier p := {A | A ∈ unimodularFrames R (m ⊕ Unit) (Fin p) ∧ ∀ j, A (.inr ()) j = 1}
   submatrix_succAbove_mem _ hA :=
@@ -535,7 +552,8 @@ theorem mem_affineFrameSystem_carrier_iff {p : ℕ} {A : Matrix (m ⊕ Unit) (Fi
 /-! ### Exactness in low degrees -/
 
 omit [DecidableEq m] in
-/-- A vector `v` with `b ⬝ᵥ v = 1` for some functional `b` is a unimodular `1`-frame. -/
+/-- A vector {lean}`v` with {lean}`b ⬝ᵥ v = 1` for some functional {lean}`b` is a unimodular
+$`1`-frame. -/
 theorem transpose_of_cons_mem_unimodularFrames {v : m → R} (b : m → R)
     (hb : b ⬝ᵥ v = 1) : (of ![v])ᵀ ∈ unimodularFrames R m (Fin 1) :=
   ⟨of ![b], by
@@ -545,7 +563,8 @@ theorem transpose_of_cons_mem_unimodularFrames {v : m → R} (b : m → R)
       dotProduct] using hb⟩
 
 omit [DecidableEq m] in
-/-- A vector `v` is a unimodular `1`-frame exactly when `b ⬝ᵥ v = 1` for some functional `b`. -/
+/-- A vector {lean}`v` is a unimodular $`1`-frame exactly when $`b \cdot v = 1` for some functional
+$`b`. -/
 theorem transpose_of_cons_mem_unimodularFrames_iff {v : m → R} :
     (of ![v])ᵀ ∈ unimodularFrames R m (Fin 1) ↔ ∃ b : m → R, b ⬝ᵥ v = 1 := by
   refine ⟨fun ⟨B, hB⟩ => ⟨fun r => B 0 r, ?_⟩,
@@ -555,7 +574,7 @@ theorem transpose_of_cons_mem_unimodularFrames_iff {v : m → R} :
     dotProduct] using h
 
 omit [DecidableEq m] in
-/-- Two vectors `v, w` with a dual pair of functionals `r₁, r₂` form a unimodular `2`-frame. -/
+/-- Two vectors $`v, w` with a dual pair of functionals $`r_1, r_2` form a unimodular $`2`-frame. -/
 theorem transpose_of_cons_cons_mem_unimodularFrames {v w : m → R} (r₁ r₂ : m → R)
     (h₁₁ : r₁ ⬝ᵥ v = 1) (h₁₂ : r₁ ⬝ᵥ w = 0) (h₂₁ : r₂ ⬝ᵥ v = 0) (h₂₂ : r₂ ⬝ᵥ w = 1) :
     (of ![v, w])ᵀ ∈ unimodularFrames R m (Fin 2) :=
@@ -568,8 +587,8 @@ theorem transpose_of_cons_cons_mem_unimodularFrames {v w : m → R} (r₁ r₂ :
         cons_val_zero, cons_val_one, cons_val', empty_val', cons_val_fin_one]
     exacts [h₁₁, h₁₂, h₂₁, h₂₂]⟩
 
-/-- Two columns `v` and `w` are adjacent in a column system containing the matrix with columns
-`v, w`. -/
+/-- Two columns {lean}`v` and {lean}`w` are adjacent in a column system containing the matrix with
+columns $`v, w`. -/
 theorem ColumnSystem.adjacent_of_mem {φ : G →* GL m R} (F : ColumnSystem φ)
     {v w : m → R} (hv : (of ![v])ᵀ ∈ F.carrier 1) (hw : (of ![w])ᵀ ∈ F.carrier 1)
     (h : (of ![v, w])ᵀ ∈ F.carrier 2) : F.Adjacent ⟨_, hv⟩ ⟨_, hw⟩ :=
@@ -578,24 +597,24 @@ theorem ColumnSystem.adjacent_of_mem {φ : G →* GL m R} (F : ColumnSystem φ)
 
 variable (k : Type w) [Ring k]
 
-/-- The complex of unimodular frames of `Rᵐ` is exact in degree `0`, the frame complex being
-nonempty, as soon as `m` is nonempty. -/
+/-- The complex of unimodular frames of $`R^m` is exact in degree $`0`, the frame complex being
+nonempty, as soon as {lean}`m` is nonempty. -/
 theorem frameSystem_chainComplex_exactAt_zero [Nonempty m] :
     ((frameSystem R m).chainComplex k).ExactAt 0 :=
   (frameSystem R m).chainComplex_exactAt_zero k
     ⟨_, submatrix_one_mem_unimodularFrames (f := fun _ : Fin 1 => Classical.arbitrary m)
       (Function.injective_of_subsingleton _)⟩
 
-/-- The complex of unimodular frames in the affine hyperplane `Rᵐ + e_*` is exact in degree `0`:
-`e_*` is such a frame. -/
+/-- The complex of unimodular frames in the affine hyperplane $`R^m + e_*` is exact in degree $`0`:
+$`e_*` is such a frame. -/
 theorem affineFrameSystem_chainComplex_exactAt_zero :
     ((affineFrameSystem R m).chainComplex k).ExactAt 0 :=
   (affineFrameSystem R m).chainComplex_exactAt_zero k
     ⟨_, submatrix_one_mem_unimodularFrames (f := fun _ : Fin 1 => (.inr () : m ⊕ Unit))
       (Function.injective_of_subsingleton _), fun _ => by rw [submatrix_apply, id, one_apply_eq]⟩
 
-/-- The complex of unimodular frames in the affine hyperplane `Rᵐ + e_*` is exact in degree `1`,
-its `1`-skeleton being connected, as soon as `m` has at least two elements. No stable range
+/-- The complex of unimodular frames in the affine hyperplane $`R^m + e_*` is exact in degree $`1`,
+its $`1`-skeleton being connected, as soon as {lean}`m` has at least two elements. No stable range
 condition is needed. -/
 theorem affineFrameSystem_chainComplex_exactAt_one (hm : 1 < Fintype.card m) :
     ((affineFrameSystem R m).chainComplex k).ExactAt 1 := by
@@ -631,9 +650,9 @@ theorem affineFrameSystem_chainComplex_exactAt_one (hm : 1 < Fintype.card m) :
       (Pi.single (.inl i₁) 1 - (u i₁ - 1) • Pi.single (.inr ()) 1)
       (by simp [ha₁]) (by simp) (by simp [ha₁]) (by simp)
 
-/-- Under Bass's stable range condition `HasStableRangeLE R s` (van der Kallen's `SR_(s+1)`), the
-complex of unimodular frames of `Rᵐ` is exact in degree `1`, its `1`-skeleton being connected, as
-soon as `s + 1 ≤ card m`. -/
+/-- Under Bass's stable range condition {lean}`HasStableRangeLE R s` (van der Kallen's
+$`\operatorname{SR}_{s+1}`), the complex of unimodular frames of $`R^m` is exact in degree $`1`, its
+$`1`-skeleton being connected, as soon as $`s + 1 \le \operatorname{card} m`. -/
 theorem frameSystem_chainComplex_exactAt_one {s : ℕ}
     (hR : HasStableRangeLE R s) (hm : s + 1 ≤ Fintype.card m) :
     ((frameSystem R m).chainComplex k).ExactAt 1 := by

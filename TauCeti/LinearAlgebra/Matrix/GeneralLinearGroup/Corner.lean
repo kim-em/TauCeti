@@ -6,77 +6,85 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ColumnRowFixing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The overlapping corner matrices of `GL (n + 1)`
+# The overlapping corner matrices of $`\operatorname{GL} (n + 1)`
 
-For a possibly noncommutative ring `A`, an invertible matrix `a` of size `n`, a column `y` and a
-row `p` of length `n`, the **corner matrices** of size `n + 1` are
+For a possibly noncommutative ring $`A`, an invertible matrix $`a` of size $`n`, a column $`y` and a
+row $`p` of length $`n`, the *corner matrices* of size $`n + 1` are
 
-  `L(a, y) = [[a, y], [0, 1]]` and `R(b, p) = [[1, p], [0, b]]`.
+  $`L(a, y) = [[a, y], [0, 1]]` and $`R(b, p) = [[1, p], [0, b]]`.
 
-The block `a` of `L(a, y)` occupies the first `n` coordinates, with `y` in the last column, while
-the block `b` of `R(b, p)` occupies the last `n` coordinates, with `p` in the first row; for
-`n ≥ 2` the two corners overlap. They multiply by
+The block $`a` of $`L(a, y)` occupies the first $`n` coordinates, with $`y` in the last column,
+while the block $`b` of $`R(b, p)` occupies the last $`n` coordinates, with $`p` in the first row;
+for $`n \ge 2` the two corners overlap. They multiply by
 
-  `L(a, y) L(b, z) = L(a b, a z + y)` and `R(a, p) R(b, q) = R(a b, q + p b)`,
+  $`L(a, y) L(b, z) = L(a b, a z + y)` and $`R(a, p) R(b, q) = R(a b, q + p b)`,
 
-and each family is a subgroup of `GL (n + 1) A`: the matrices `L(a, y)` are exactly the
-invertible matrices whose last row is the last standard row, and the matrices `R(b, p)` exactly
+and each family is a subgroup of $`\operatorname{GL}(n + 1, A)`: the matrices $`L(a, y)` are exactly
+the invertible matrices whose last row is the last standard row, and the matrices $`R(b, p)` exactly
 those whose first column is the first standard column.
 
-These matrices are the building blocks of the standard forms `L(a, y) e_{n,0}(t) R(b, p)` of
-Bass, Milnor and Serre, through which a homomorphism on `GL n` satisfying their extension
-conditions is extended to `GL (n + 1)`, one size at a time. The lower left entry of a standard
-form is the parameter `t` of its elementary factor.
+These matrices are the building blocks of the standard forms $`L(a, y) e_{n,0}(t) R(b, p)` of Bass,
+Milnor and Serre, through which a homomorphism on $`\operatorname{GL} n` satisfying their extension
+conditions is extended to $`\operatorname{GL} (n + 1)`, one size at a time. The lower left entry of
+a standard form is the parameter $`t` of its elementary factor.
 
-Applying a ring homomorphism `f` entrywise sends `L(a, y)` to `L(f a, f y)` and `R(b, p)` to
-`R(f b, f p)`, so `L(a, y)` is congruent to the identity modulo an ideal `I` exactly when `a` is
-and `y` has entries in `I` (`TauCeti.unitsMap_mapMatrix_leftCornerGL_eq_one_iff`).
+Applying a ring homomorphism $`f` entrywise sends $`L(a, y)` to $`L(f(a), f(y))` and $`R(b, p)` to
+$`R(f(b), f(p))`, so $`L(a, y)` is congruent to the identity modulo an ideal $`I` exactly when $`a`
+is and $`y` has entries in $`I` ({forward}`TauCeti.unitsMap_mapMatrix_leftCornerGL_eq_one_iff`).
 
 ## Main definitions
 
-* `TauCeti.leftCornerGL a y`: the matrix `L(a, y) = [[a, y], [0, 1]]`.
-* `TauCeti.rightCornerGL b p`: the matrix `R(b, p) = [[1, p], [0, b]]`.
+* {forward}`TauCeti.leftCornerGL` applied to $`a` and $`y`: the matrix
+  $`L(a, y) = [[a, y], [0, 1]]`.
+* {forward}`TauCeti.rightCornerGL` applied to $`b` and $`p`: the matrix
+  $`R(b, p) = [[1, p], [0, b]]`.
 
 ## Main results
 
-* `TauCeti.leftCornerGL_mul_leftCornerGL`, `TauCeti.rightCornerGL_mul_rightCornerGL`: the product
-  formulas, and `TauCeti.leftCornerGL_inv`, `TauCeti.rightCornerGL_inv`: the inverse formulas.
-* `TauCeti.leftCornerGL_inj`, `TauCeti.rightCornerGL_inj`: the blocks are determined by the
-  matrix.
-* `TauCeti.range_uncurry_leftCornerGL`, `TauCeti.range_uncurry_rightCornerGL`: the corner matrices
-  are the invertible matrices fixing the last standard row, respectively the first standard
-  column.
-* `TauCeti.inv_mul_mem_range_uncurry_rightCornerGL_iff`: `M⁻¹ g` is a right corner matrix exactly
-  when `M` and `g` have the same first column.
-* `TauCeti.leftCornerGL_zero`: `L(a, 0)` is the stabilization `a ⊕ 1`.
-* `TauCeti.transvectionUnit_succ_eq_rightCornerGL`,
-  `TauCeti.transvectionUnit_castSucc_last_eq_leftCornerGL`,
-  `TauCeti.transvectionUnit_zero_succ_eq_rightCornerGL`: an elementary matrix whose two indices
-  avoid `0` is `R(e, 0)` for an elementary matrix `e` of size `n`, one of the last column is
-  `L(1, y)`, and one of the first row is `R(1, p)`.
-* `TauCeti.leftCornerGL_mem_elementarySubgroup`, `TauCeti.rightCornerGL_mem_elementarySubgroup`:
-  corner matrices with an elementary block are elementary.
-* `TauCeti.leftCornerGL_map`, `TauCeti.rightCornerGL_map`: compatibility with ring
-  homomorphisms, and `TauCeti.unitsMap_mapMatrix_leftCornerGL_eq_one_iff`,
-  `TauCeti.unitsMap_mapMatrix_rightCornerGL_eq_one_iff`,
-  `TauCeti.unitsMap_mapMatrix_leftCornerGL_mul_transvectionUnit_eq_one_iff`: the congruence
-  conditions, and `TauCeti.leftCornerGL_mem_ker_map_quotientMk_iff`,
-  `TauCeti.rightCornerGL_mem_ker_map_quotientMk_iff`,
-  `TauCeti.leftCornerGL_mul_transvectionUnit_mem_ker_map_quotientMk_iff`: the same conditions
-  modulo an ideal.
-* `TauCeti.det_leftCornerGL`, `TauCeti.det_rightCornerGL`: over a commutative ring the
-  determinant of a corner matrix is that of its block.
-* `TauCeti.coe_leftCornerGL_mul_transvectionUnit_mul_rightCornerGL_last_zero`: the lower left
-  entry of `L(a, y) e_{n,0}(t) R(b, p)` is `t`, and
-  `TauCeti.coe_leftCornerGL_mul_transvectionUnit_castSucc_zero`: the other entries of the first
-  column of `L(a, y) e_{n,0}(t)`.
+* {forward}`TauCeti.leftCornerGL_mul_leftCornerGL`,
+  {forward}`TauCeti.rightCornerGL_mul_rightCornerGL`: the product formulas, and
+  {forward}`TauCeti.leftCornerGL_inv`, {forward}`TauCeti.rightCornerGL_inv`: the inverse formulas.
+* {forward}`TauCeti.leftCornerGL_inj`, {forward}`TauCeti.rightCornerGL_inj`: the blocks are
+  determined by the matrix.
+* {forward}`TauCeti.range_uncurry_leftCornerGL`, {forward}`TauCeti.range_uncurry_rightCornerGL`: the
+  corner matrices are the invertible matrices fixing the last standard row, respectively the first
+  standard column.
+* {forward}`TauCeti.inv_mul_mem_range_uncurry_rightCornerGL_iff`: $`M^{-1} g` is a right corner
+  matrix exactly when $`M` and $`g` have the same first column.
+* {forward}`TauCeti.leftCornerGL_zero`: $`L(a, 0)` is the stabilization $`a \oplus 1`.
+* {forward}`TauCeti.transvectionUnit_succ_eq_rightCornerGL`,
+  {forward}`TauCeti.transvectionUnit_castSucc_last_eq_leftCornerGL`,
+  {forward}`TauCeti.transvectionUnit_zero_succ_eq_rightCornerGL`: an elementary matrix whose two
+  indices avoid $`0` is $`R(e, 0)` for an elementary matrix $`e` of size $`n`, one of the last
+  column is $`L(1, y)`, and one of the first row is $`R(1, p)`.
+* {forward}`TauCeti.leftCornerGL_mem_elementarySubgroup`,
+  {forward}`TauCeti.rightCornerGL_mem_elementarySubgroup`: corner matrices with an elementary block
+  are elementary.
+* {forward}`TauCeti.leftCornerGL_map`, {forward}`TauCeti.rightCornerGL_map`: compatibility with ring
+  homomorphisms, and {forward}`TauCeti.unitsMap_mapMatrix_leftCornerGL_eq_one_iff`,
+  {forward}`TauCeti.unitsMap_mapMatrix_rightCornerGL_eq_one_iff`,
+  {forward}`TauCeti.unitsMap_mapMatrix_leftCornerGL_mul_transvectionUnit_eq_one_iff`: the congruence
+  conditions, and {forward}`TauCeti.leftCornerGL_mem_ker_map_quotientMk_iff`,
+  {forward}`TauCeti.rightCornerGL_mem_ker_map_quotientMk_iff`,
+  {forward}`TauCeti.leftCornerGL_mul_transvectionUnit_mem_ker_map_quotientMk_iff`: the same
+  conditions modulo an ideal.
+* {forward}`TauCeti.det_leftCornerGL`, {forward}`TauCeti.det_rightCornerGL`: over a commutative ring
+  the determinant of a corner matrix is that of its block.
+* {forward}`TauCeti.coe_leftCornerGL_mul_transvectionUnit_mul_rightCornerGL_last_zero`: the lower
+  left entry of $`L(a, y) e_{n,0}(t) R(b, p)` is $`t`, and
+  {forward}`TauCeti.coe_leftCornerGL_mul_transvectionUnit_castSucc_zero`: the other entries of the
+  first column of $`L(a, y) e_{n,0}(t)`.
 
 ## References
 
-* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS **33** (1967), §8, Lemma 8.9.
+* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  *33* (1967), §8, Lemma 8.9.
 -/
 
 public section
@@ -87,23 +95,23 @@ namespace TauCeti
 
 variable {A : Type*} [Ring A] {n : ℕ}
 
-/-- `Fin (n + 1) ≃ Fin n ⊕ Unit`, sending the last index to the `Unit` summand. -/
+/-- {lean}`Fin (n + 1) ≃ Fin n ⊕ Unit`, sending the last index to the {name}`Unit` summand. -/
 private abbrev lastSplit (n : ℕ) : Fin (n + 1) ≃ Fin n ⊕ Unit :=
   finSuccEquivLast.trans (Equiv.optionEquivSumPUnit (Fin n))
 
-/-- `Fin (n + 1) ≃ Fin n ⊕ Unit`, sending the first index to the `Unit` summand. -/
+/-- {lean}`Fin (n + 1) ≃ Fin n ⊕ Unit`, sending the first index to the {name}`Unit` summand. -/
 private abbrev firstSplit (n : ℕ) : Fin (n + 1) ≃ Fin n ⊕ Unit :=
   (finSuccEquiv n).trans (Equiv.optionEquivSumPUnit (Fin n))
 
-/-! ## The left corner matrices `L(a, y)` -/
+/-! ## The left corner matrices $`L(a, y)` -/
 
-/-- The **left corner matrix** `L(a, y) = [[a, y], [0, 1]]` of size `n + 1`: the invertible
-matrix `a` occupies the first `n` rows and columns, the column `y` the first `n` entries of the
-last column, and the last row is the last standard row. -/
+/-- The *left corner matrix* $`L(a, y) = [[a, y], [0, 1]]` of size $`n + 1`: the invertible matrix
+{lean}`a` occupies the first {lean}`n` rows and columns, the column {lean}`y` the first {lean}`n`
+entries of the last column, and the last row is the last standard row. -/
 def leftCornerGL (a : GL (Fin n) A) (y : Fin n → A) : GL (Fin (n + 1)) A :=
   (lastSplit n).symm.reindexGL A (upperBlockGL (replicateCol Unit y) * fromBlocksGL (a, 1))
 
-/-- The matrix underlying `L(a, y)`, as the block matrix `[[a, y], [0, 1]]` along the splitting
+/-- The matrix underlying $`L(a, y)`, as the block matrix $`[[a, y], [0, 1]]` along the splitting
 of the last index. -/
 private theorem coe_leftCornerGL (a : GL (Fin n) A) (y : Fin n → A) :
     (leftCornerGL a y : Matrix (Fin (n + 1)) (Fin (n + 1)) A) =
@@ -113,37 +121,37 @@ private theorem coe_leftCornerGL (a : GL (Fin n) A) (y : Fin n → A) :
     fromBlocks_multiply]
   simp
 
-/-- The upper left `n × n` block of `L(a, y)` is `a`. -/
+/-- The upper left $`n \times n` block of $`L(a, y)` is {lean}`a`. -/
 @[simp]
 theorem coe_leftCornerGL_castSucc_castSucc (a : GL (Fin n) A) (y : Fin n → A) (i j : Fin n) :
     (leftCornerGL a y : Matrix (Fin (n + 1)) (Fin (n + 1)) A) i.castSucc j.castSucc =
       (a : Matrix (Fin n) (Fin n) A) i j := by
   simp [coe_leftCornerGL]
 
-/-- The last column of `L(a, y)` starts with `y`. -/
+/-- The last column of $`L(a, y)` starts with {lean}`y`. -/
 @[simp]
 theorem coe_leftCornerGL_castSucc_last (a : GL (Fin n) A) (y : Fin n → A) (i : Fin n) :
     (leftCornerGL a y : Matrix (Fin (n + 1)) (Fin (n + 1)) A) i.castSucc (Fin.last n) = y i := by
   simp [coe_leftCornerGL]
 
-/-- The last row of `L(a, y)` vanishes off the diagonal. -/
+/-- The last row of $`L(a, y)` vanishes off the diagonal. -/
 @[simp]
 theorem coe_leftCornerGL_last_castSucc (a : GL (Fin n) A) (y : Fin n → A) (j : Fin n) :
     (leftCornerGL a y : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (Fin.last n) j.castSucc = 0 := by
   simp [coe_leftCornerGL]
 
-/-- The last diagonal entry of `L(a, y)` is `1`. -/
+/-- The last diagonal entry of $`L(a, y)` is $`1`. -/
 @[simp]
 theorem coe_leftCornerGL_last_last (a : GL (Fin n) A) (y : Fin n → A) :
     (leftCornerGL a y : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (Fin.last n) (Fin.last n) = 1 := by
   simp [coe_leftCornerGL]
 
-/-- The identity is the left corner matrix `L(1, 0)`. -/
+/-- The identity is the left corner matrix $`L(1, 0)`. -/
 @[simp]
 theorem leftCornerGL_one_zero : leftCornerGL (1 : GL (Fin n) A) 0 = 1 := by
   simp [leftCornerGL, Prod.mk_one_one]
 
-/-- **Product of left corner matrices:** `L(a, y) L(b, z) = L(a b, a z + y)`. -/
+/-- *Product of left corner matrices:* $`L(a, y) L(b, z) = L(a b, a z + y)`. -/
 @[simp]
 theorem leftCornerGL_mul_leftCornerGL (a b : GL (Fin n) A) (y z : Fin n → A) :
     leftCornerGL a y * leftCornerGL b z =
@@ -153,7 +161,7 @@ theorem leftCornerGL_mul_leftCornerGL (a b : GL (Fin n) A) (y z : Fin n → A) :
   ext : 1
   simp [fromBlocks_multiply, replicateCol_mulVec, replicateCol_add, add_comm]
 
-/-- **Inverse of a left corner matrix:** `L(a, y)⁻¹ = L(a⁻¹, -a⁻¹ y)`. -/
+/-- *Inverse of a left corner matrix:* $`L(a, y)^{-1} = L(a^{-1}, -a^{-1} y)`. -/
 @[simp]
 theorem leftCornerGL_inv (a : GL (Fin n) A) (y : Fin n → A) :
     (leftCornerGL a y)⁻¹ =
@@ -171,7 +179,7 @@ theorem leftCornerGL_inj {a b : GL (Fin n) A} {y z : Fin n → A} :
   · ext i
     simpa using congr(($h : Matrix (Fin (n + 1)) (Fin (n + 1)) A) i.castSucc (Fin.last n))
 
-/-- The left corner matrix `L(a, 0)` is the stabilization `a ⊕ 1`. -/
+/-- The left corner matrix $`L(a, 0)` is the stabilization $`a \oplus 1`. -/
 theorem leftCornerGL_zero (a : GL (Fin n) A) :
     leftCornerGL a 0 = stabilizeGL A (Nat.le_succ n) a := by
   ext i j
@@ -210,15 +218,15 @@ theorem range_uncurry_leftCornerGL :
     induction i using Fin.lastCases <;> induction j using Fin.lastCases <;>
       simp [g', toBlocks₁₁, hg, (Fin.castSucc_ne_last _).symm]
 
-/-! ## The right corner matrices `R(b, p)` -/
+/-! ## The right corner matrices $`R(b, p)` -/
 
-/-- The **right corner matrix** `R(b, p) = [[1, p], [0, b]]` of size `n + 1`: the invertible
-matrix `b` occupies the last `n` rows and columns, the row `p` the last `n` entries of the first
-row, and the first column is the first standard column. -/
+/-- The *right corner matrix* $`R(b, p) = [[1, p], [0, b]]` of size $`n + 1`: the invertible matrix
+{lean}`b` occupies the last {lean}`n` rows and columns, the row {lean}`p` the last {lean}`n` entries
+of the first row, and the first column is the first standard column. -/
 def rightCornerGL (b : GL (Fin n) A) (p : Fin n → A) : GL (Fin (n + 1)) A :=
   (firstSplit n).symm.reindexGL A (fromBlocksGL (b, 1) * lowerBlockGL (replicateRow Unit p))
 
-/-- The matrix underlying `R(b, p)`, as a block matrix along the splitting of the first index. -/
+/-- The matrix underlying $`R(b, p)`, as a block matrix along the splitting of the first index. -/
 private theorem coe_rightCornerGL (b : GL (Fin n) A) (p : Fin n → A) :
     (rightCornerGL b p : Matrix (Fin (n + 1)) (Fin (n + 1)) A) =
       (fromBlocks (b : Matrix (Fin n) (Fin n) A) 0 (replicateRow Unit p) 1).submatrix
@@ -227,37 +235,37 @@ private theorem coe_rightCornerGL (b : GL (Fin n) A) (p : Fin n → A) :
     fromBlocks_multiply]
   simp
 
-/-- The first diagonal entry of `R(b, p)` is `1`. -/
+/-- The first diagonal entry of $`R(b, p)` is $`1`. -/
 @[simp]
 theorem coe_rightCornerGL_zero_zero (b : GL (Fin n) A) (p : Fin n → A) :
     (rightCornerGL b p : Matrix (Fin (n + 1)) (Fin (n + 1)) A) 0 0 = 1 := by
   simp [coe_rightCornerGL]
 
-/-- The first row of `R(b, p)` ends with `p`. -/
+/-- The first row of $`R(b, p)` ends with {lean}`p`. -/
 @[simp]
 theorem coe_rightCornerGL_zero_succ (b : GL (Fin n) A) (p : Fin n → A) (j : Fin n) :
     (rightCornerGL b p : Matrix (Fin (n + 1)) (Fin (n + 1)) A) 0 j.succ = p j := by
   simp [coe_rightCornerGL]
 
-/-- The first column of `R(b, p)` vanishes off the diagonal. -/
+/-- The first column of $`R(b, p)` vanishes off the diagonal. -/
 @[simp]
 theorem coe_rightCornerGL_succ_zero (b : GL (Fin n) A) (p : Fin n → A) (i : Fin n) :
     (rightCornerGL b p : Matrix (Fin (n + 1)) (Fin (n + 1)) A) i.succ 0 = 0 := by
   simp [coe_rightCornerGL]
 
-/-- The lower right `n × n` block of `R(b, p)` is `b`. -/
+/-- The lower right $`n \times n` block of $`R(b, p)` is {lean}`b`. -/
 @[simp]
 theorem coe_rightCornerGL_succ_succ (b : GL (Fin n) A) (p : Fin n → A) (i j : Fin n) :
     (rightCornerGL b p : Matrix (Fin (n + 1)) (Fin (n + 1)) A) i.succ j.succ =
       (b : Matrix (Fin n) (Fin n) A) i j := by
   simp [coe_rightCornerGL]
 
-/-- The identity is the right corner matrix `R(1, 0)`. -/
+/-- The identity is the right corner matrix $`R(1, 0)`. -/
 @[simp]
 theorem rightCornerGL_one_zero : rightCornerGL (1 : GL (Fin n) A) 0 = 1 := by
   simp [rightCornerGL, Prod.mk_one_one]
 
-/-- **Product of right corner matrices:** `R(a, p) R(b, q) = R(a b, q + p b)`. -/
+/-- *Product of right corner matrices:* $`R(a, p) R(b, q) = R(a b, q + p b)`. -/
 @[simp]
 theorem rightCornerGL_mul_rightCornerGL (a b : GL (Fin n) A) (p q : Fin n → A) :
     rightCornerGL a p * rightCornerGL b q =
@@ -267,7 +275,7 @@ theorem rightCornerGL_mul_rightCornerGL (a b : GL (Fin n) A) (p q : Fin n → A)
   ext : 1
   simp [fromBlocks_multiply, replicateRow_vecMul, replicateRow_add, add_comm]
 
-/-- **Inverse of a right corner matrix:** `R(b, p)⁻¹ = R(b⁻¹, -p b⁻¹)`. -/
+/-- *Inverse of a right corner matrix:* $`R(b, p)^{-1} = R(b^{-1}, -p b^{-1})`. -/
 @[simp]
 theorem rightCornerGL_inv (b : GL (Fin n) A) (p : Fin n → A) :
     (rightCornerGL b p)⁻¹ =
@@ -316,7 +324,8 @@ theorem range_uncurry_rightCornerGL :
     induction i using Fin.cases <;> induction j using Fin.cases <;>
       simp [g', toBlocks₁₁, hg, Fin.succ_ne_zero]
 
-/-- `M⁻¹ g` is a right corner matrix exactly when `M` and `g` have the same first column. -/
+/-- $`M^{-1} g` is a right corner matrix exactly when {lean}`M` and {lean}`g` have the same first
+column. -/
 theorem inv_mul_mem_range_uncurry_rightCornerGL_iff {M g : GL (Fin (n + 1)) A} :
     M⁻¹ * g ∈ Set.range (Function.uncurry (rightCornerGL : GL (Fin n) A → (Fin n → A) → _)) ↔
       ∀ i, (M : Matrix (Fin (n + 1)) (Fin (n + 1)) A) i 0 =
@@ -335,8 +344,8 @@ theorem inv_mul_mem_range_uncurry_rightCornerGL_iff {M g : GL (Fin (n + 1)) A} :
 
 /-! ## Elementary matrices as corner matrices -/
 
-/-- An elementary matrix at two of the last `n` indices is the right corner matrix of the
-elementary matrix of size `n` at those indices. -/
+/-- An elementary matrix at two of the last {lean}`n` indices is the right corner matrix of the
+elementary matrix of size {lean}`n` at those indices. -/
 theorem transvectionUnit_succ_eq_rightCornerGL {i j : Fin n} (hij : i ≠ j) (t : A) :
     transvectionUnit (Fin.succ_injective n |>.ne hij) t =
       rightCornerGL (transvectionUnit hij t) 0 := by
@@ -378,7 +387,7 @@ theorem coe_mul_rightCornerGL_apply_zero (M : Matrix (Fin (n + 1)) (Fin (n + 1))
     (M * (rightCornerGL b p : Matrix (Fin (n + 1)) (Fin (n + 1)) A)) i 0 = M i 0 := by
   simp [Matrix.mul_apply, Fin.sum_univ_succ]
 
-/-- Above its last entry, the first column of `L(a, y) e_{n,0}(t)` is `a e₀ + y t`. -/
+/-- Above its last entry, the first column of $`L(a, y) e_{n,0}(t)` is $`a e_0 + y t`. -/
 theorem coe_leftCornerGL_mul_transvectionUnit_castSucc_zero [NeZero n] (a : GL (Fin n) A)
     (y : Fin n → A) (t : A) (k : Fin n) :
     ((leftCornerGL a y * transvectionUnit Fin.last_pos'.ne' t : GL (Fin (n + 1)) A) :
@@ -388,7 +397,7 @@ theorem coe_leftCornerGL_mul_transvectionUnit_castSucc_zero [NeZero n] (a : GL (
   simpa only [Fin.castSucc_zero] using
     congrArg (· + y k * t) (coe_leftCornerGL_castSucc_castSucc a y k 0)
 
-/-- The lower left entry of the standard form `L(a, y) e_{n,0}(t) R(b, p)` is `t`. -/
+/-- The lower left entry of the standard form $`L(a, y) e_{n,0}(t) R(b, p)` is {lean}`t`. -/
 theorem coe_leftCornerGL_mul_transvectionUnit_mul_rightCornerGL_last_zero (a : GL (Fin n) A)
     (y : Fin n → A) (hn : Fin.last n ≠ 0) (t : A) (b : GL (Fin n) A) (p : Fin n → A) :
     ((leftCornerGL a y * transvectionUnit hn t * rightCornerGL b p : GL (Fin (n + 1)) A) :
@@ -403,23 +412,24 @@ section Map
 
 variable {B : Type*} [Ring B]
 
-/-- Applying a ring homomorphism to the entries of `L(a, y)` gives `L(f a, f y)`. -/
+/-- Applying a ring homomorphism to the entries of $`L(a, y)` gives $`L(f(a), f(y))`. -/
 theorem leftCornerGL_map (f : A →+* B) (a : GL (Fin n) A) (y : Fin n → A) :
     leftCornerGL (Units.map (f.mapMatrix (m := Fin n)).toMonoidHom a) (f ∘ y) =
       Units.map (f.mapMatrix (m := Fin (n + 1))).toMonoidHom (leftCornerGL a y) := by
   ext i j
   induction i using Fin.lastCases <;> induction j using Fin.lastCases <;> simp
 
-/-- Applying a ring homomorphism to the entries of `R(b, p)` gives `R(f b, f p)`. -/
+/-- Applying a ring homomorphism to the entries of $`R(b, p)` gives $`R(f(b), f(p))`. -/
 theorem rightCornerGL_map (f : A →+* B) (b : GL (Fin n) A) (p : Fin n → A) :
     rightCornerGL (Units.map (f.mapMatrix (m := Fin n)).toMonoidHom b) (f ∘ p) =
       Units.map (f.mapMatrix (m := Fin (n + 1))).toMonoidHom (rightCornerGL b p) := by
   ext i j
   induction i using Fin.cases <;> induction j using Fin.cases <;> simp
 
-/-- `L(a, y)` is sent to the identity by a ring homomorphism `f` exactly when `a` is and `f`
-kills the entries of `y`. For the quotient map by an ideal `I`, this says that `L(a, y)` is
-congruent to the identity modulo `I` exactly when `a` is and `y` has entries in `I`. -/
+/-- $`L(a, y)` is sent to the identity by a ring homomorphism {lean}`f` exactly when {lean}`a` is
+and {lean}`f` kills the entries of {lean}`y`. For the quotient map by an ideal $`I`, this says that
+$`L(a, y)` is congruent to the identity modulo $`I` exactly when {lean}`a` is and {lean}`y` has
+entries in $`I`. -/
 theorem unitsMap_mapMatrix_leftCornerGL_eq_one_iff (f : A →+* B) (a : GL (Fin n) A)
     (y : Fin n → A) :
     Units.map (f.mapMatrix (m := Fin (n + 1))).toMonoidHom (leftCornerGL a y) = 1 ↔
@@ -427,10 +437,10 @@ theorem unitsMap_mapMatrix_leftCornerGL_eq_one_iff (f : A →+* B) (a : GL (Fin 
   rw [← leftCornerGL_map, ← leftCornerGL_one_zero, leftCornerGL_inj, funext_iff]
   simp only [Function.comp_apply, Pi.zero_apply]
 
-/-- `L(a, y) e_{n,0}(t)` is sent to the identity by a ring homomorphism `f` exactly when `a` is
-and `f` kills `t` and the entries of `y`. For the quotient map by an ideal `I`, this says that
-`L(a, y) e_{n,0}(t)` is congruent to the identity modulo `I` exactly when `a` is and `y` and `t`
-have entries in `I`. -/
+/-- $`L(a, y) e_{n,0}(t)` is sent to the identity by a ring homomorphism {lean}`f` exactly when
+{lean}`a` is and {lean}`f` kills {lean}`t` and the entries of {lean}`y`. For the quotient map by an
+ideal $`I`, this says that $`L(a, y) e_{n,0}(t)` is congruent to the identity modulo $`I` exactly
+when {lean}`a` is and {lean}`y` and {lean}`t` have entries in $`I`. -/
 theorem unitsMap_mapMatrix_leftCornerGL_mul_transvectionUnit_eq_one_iff (f : A →+* B)
     (a : GL (Fin n) A) (y : Fin n → A) (hn : Fin.last n ≠ 0) (t : A) :
     Units.map (f.mapMatrix (m := Fin (n + 1))).toMonoidHom
@@ -448,9 +458,10 @@ theorem unitsMap_mapMatrix_leftCornerGL_mul_transvectionUnit_eq_one_iff (f : A �
   · rw [(unitsMap_mapMatrix_leftCornerGL_eq_one_iff f a y).2 ⟨ha, hy⟩, ht, transvectionUnit_zero,
       one_mul]
 
-/-- `R(b, p)` is sent to the identity by a ring homomorphism `f` exactly when `b` is and `f`
-kills the entries of `p`. For the quotient map by an ideal `I`, this says that `R(b, p)` is
-congruent to the identity modulo `I` exactly when `b` is and `p` has entries in `I`. -/
+/-- $`R(b, p)` is sent to the identity by a ring homomorphism {lean}`f` exactly when {lean}`b` is
+and {lean}`f` kills the entries of {lean}`p`. For the quotient map by an ideal $`I`, this says that
+$`R(b, p)` is congruent to the identity modulo $`I` exactly when {lean}`b` is and {lean}`p` has
+entries in $`I`. -/
 theorem unitsMap_mapMatrix_rightCornerGL_eq_one_iff (f : A →+* B) (b : GL (Fin n) A)
     (p : Fin n → A) :
     Units.map (f.mapMatrix (m := Fin (n + 1))).toMonoidHom (rightCornerGL b p) = 1 ↔
@@ -466,7 +477,7 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The determinant of `L(a, y)` is the determinant of `a`. -/
+/-- The determinant of $`L(a, y)` is the determinant of {lean}`a`. -/
 @[simp]
 theorem det_leftCornerGL (a : GL (Fin n) R) (y : Fin n → R) :
     GeneralLinearGroup.det (leftCornerGL a y) = GeneralLinearGroup.det a := by
@@ -475,7 +486,7 @@ theorem det_leftCornerGL (a : GL (Fin n) R) (y : Fin n → R) :
     det_submatrix_equiv_self, det_fromBlocks_zero₂₁]
   simp
 
-/-- The determinant of `R(b, p)` is the determinant of `b`. -/
+/-- The determinant of $`R(b, p)` is the determinant of {lean}`b`. -/
 @[simp]
 theorem det_rightCornerGL (b : GL (Fin n) R) (p : Fin n → R) :
     GeneralLinearGroup.det (rightCornerGL b p) = GeneralLinearGroup.det b := by
@@ -492,16 +503,16 @@ section Congruence
 
 variable {R : Type*} [CommRing R] (I : Ideal R)
 
-/-- `L(a, y)` is congruent to the identity modulo `I` exactly when `a` is and `y` has entries in
-`I`. -/
+/-- $`L(a, y)` is congruent to the identity modulo {lean}`I` exactly when {lean}`a` is and {lean}`y`
+has entries in {lean}`I`. -/
 theorem leftCornerGL_mem_ker_map_quotientMk_iff (a : GL (Fin n) R) (y : Fin n → R) :
     leftCornerGL a y ∈ (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker ↔
       a ∈ (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker ∧ ∀ i, y i ∈ I := by
   simp only [MonoidHom.mem_ker, GeneralLinearGroup.map, unitsMap_mapMatrix_leftCornerGL_eq_one_iff,
     Ideal.Quotient.eq_zero_iff_mem]
 
-/-- `L(a, y) e_{n,0}(t)` is congruent to the identity modulo `I` exactly when `a` is and `y` and
-`t` have entries in `I`. -/
+/-- $`L(a, y) e_{n,0}(t)` is congruent to the identity modulo {lean}`I` exactly when {lean}`a` is
+and {lean}`y` and {lean}`t` have entries in {lean}`I`. -/
 theorem leftCornerGL_mul_transvectionUnit_mem_ker_map_quotientMk_iff (a : GL (Fin n) R)
     (y : Fin n → R) (hn : Fin.last n ≠ 0) (t : R) :
     leftCornerGL a y * transvectionUnit hn t ∈
@@ -512,8 +523,8 @@ theorem leftCornerGL_mul_transvectionUnit_mem_ker_map_quotientMk_iff (a : GL (Fi
     unitsMap_mapMatrix_leftCornerGL_mul_transvectionUnit_eq_one_iff,
     Ideal.Quotient.eq_zero_iff_mem]
 
-/-- `R(b, p)` is congruent to the identity modulo `I` exactly when `b` is and `p` has entries in
-`I`. -/
+/-- $`R(b, p)` is congruent to the identity modulo {lean}`I` exactly when {lean}`b` is and {lean}`p`
+has entries in {lean}`I`. -/
 theorem rightCornerGL_mem_ker_map_quotientMk_iff (b : GL (Fin n) R) (p : Fin n → R) :
     rightCornerGL b p ∈ (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker ↔
       b ∈ (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker ∧ ∀ j, p j ∈ I := by

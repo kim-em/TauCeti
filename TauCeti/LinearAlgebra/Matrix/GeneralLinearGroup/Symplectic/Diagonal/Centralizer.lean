@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
 
+set_option doc.verso true
+
 /-!
 # The centralizer of the symplectic diagonal torus
 
@@ -23,8 +25,8 @@ weights on each symplectic plane; it cannot simply be omitted over small finite 
 ## References
 
 * The general-linear centralizer formalization in
-  `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic`.
-* J. E. Humphreys, *Linear Algebraic Groups*, §16.1 and §26.3.
+  {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic`.
+* J. E. Humphreys, _Linear Algebraic Groups_, §16.1 and §26.3.
 -/
 
 public section

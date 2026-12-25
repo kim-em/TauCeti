@@ -8,55 +8,60 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The monomial subgroup of `GLₙ`
+# The monomial subgroup of $`\operatorname{GL}_n`
 
-The *monomial subgroup* `TauCeti.monomialGL k n` of `GLₙ(k)` consists of the products
-`GeneralLinearGroup.diagonal d * permutationGL σ` of a diagonal matrix of units and a permutation
-matrix: the invertible
-matrices with exactly one nonzero entry, a unit, in every row and column. It contains the diagonal
-torus and always normalizes it (`TauCeti.monomialGL_le_normalizer`). When `kˣ` is nontrivial (and
-`k` is commutative without zero divisors) it is the normalizer of the diagonal torus
-(`TauCeti.normalizer_diagonalTorus_eq_monomialGL`), but over `𝔽₂` the diagonal torus is trivial
-and its normalizer is all of `GLₙ(𝔽₂)`, while the monomial subgroup is the group of permutation
-matrices.
+The _monomial subgroup_ {forward_lean}`TauCeti.monomialGL k n` of $`\operatorname{GL}_n(k)`
+consists of the products $`\operatorname{diagonal}(d) \cdot \operatorname{permutationGL}(\sigma)`
+of a diagonal matrix of units and a permutation matrix: the invertible matrices with exactly one
+nonzero entry, a unit, in every row and column. It contains the diagonal torus and always
+normalizes it ({forward}`TauCeti.monomialGL_le_normalizer`). When $`k^x` is nontrivial (and $`k`
+is commutative without zero divisors) it is the normalizer of the diagonal torus
+({forward}`TauCeti.normalizer_diagonalTorus_eq_monomialGL`), but over $`\mathbb{F}_2` the diagonal
+torus is trivial and its normalizer is all of $`\operatorname{GL}_n(\mathbb{F}_2)`, while the
+monomial subgroup is the group of permutation matrices.
 
-Over a nontrivial semiring the factorization `g = GeneralLinearGroup.diagonal d * permutationGL σ`
-is unique
-(`TauCeti.diagGL_mul_permutationGL_injective`), so over a division semiring with `q` elements the
-monomial subgroup has `n! (q - 1)ⁿ` elements (`TauCeti.natCard_monomialGL`) and contains the
-diagonal torus with index `n!` (`TauCeti.relIndex_diagonalTorus_monomialGL`).
+Over a nontrivial semiring the factorization
+$`g = \operatorname{diagonal}(d) \cdot \operatorname{permutationGL}(\sigma)` is unique
+({name}`TauCeti.diagGL_mul_permutationGL_injective`), so over a division semiring with $`q` elements
+the monomial subgroup has $`n! (q - 1)^n` elements ({forward}`TauCeti.natCard_monomialGL`) and
+contains the diagonal torus with index $`n!` ({forward}`TauCeti.relIndex_diagonalTorus_monomialGL`).
 
-In rank two the diagonal torus is the split Cartan subgroup `C_s` of `GL₂(𝔽_q)` and the monomial
-subgroup, the matrices that are diagonal or antidiagonal, is the subgroup `C_s⁺` stabilizing the
-pair of coordinate lines. They have indices `q(q + 1)` and `q(q + 1) / 2`
-(`TauCeti.index_diagonalTorus_two`, `TauCeti.two_mul_index_monomialGL_two`), both contain `-1`,
-and the determinant is surjective on both (`TauCeti.map_det_diagonalTorus`,
-`TauCeti.map_det_monomialGL`).
+In rank two the diagonal torus is the split Cartan subgroup $`C_s` of
+$`\operatorname{GL}_2(\mathbb{F}_q)` and the monomial subgroup, the matrices that are diagonal or
+antidiagonal, is the subgroup $`C_s^+` stabilizing the pair of coordinate lines. They have indices
+$`q(q + 1)` and $`q(q + 1) / 2` ({forward}`TauCeti.index_diagonalTorus_two`,
+{forward}`TauCeti.two_mul_index_monomialGL_two`), both contain $`-1`, and the determinant is
+surjective on both ({name}`TauCeti.map_det_diagonalTorus`, {forward}`TauCeti.map_det_monomialGL`).
 
 ## Main declarations
 
-* `TauCeti.monomialGL k n`: the monomial subgroup, with `TauCeti.mem_monomialGL_iff` and the
-  entrywise criterion `TauCeti.mem_monomialGL_iff_exists_perm`.
-* `TauCeti.diagonalTorus_le_monomialGL`, `TauCeti.permutationGL_mem_monomialGL`,
-  `TauCeti.monomialGL_le_normalizer`, `TauCeti.normalizer_diagonalTorus_eq_monomialGL`.
-* `TauCeti.permutationMonomialGL`, `TauCeti.monomialGLQuotientMulEquivPerm`: permutation matrices
-  as elements of the monomial subgroup, and the identification of the monomial subgroup modulo the
-  diagonal torus with the symmetric group over a nontrivial semiring.
-* `TauCeti.natCard_monomialGL`, `TauCeti.relIndex_diagonalTorus_monomialGL`.
-* `TauCeti.index_diagonalTorus_two`, `TauCeti.two_mul_index_monomialGL_two`,
-  `TauCeti.neg_one_mem_monomialGL`,
-  `TauCeti.map_det_monomialGL`.
-* `TauCeti.transvectionUnit_notMem_monomialGL`, `TauCeti.monomialGL_ne_top`: a nontrivial
-  transvection is not monomial, so the monomial subgroup is proper for `n ≥ 2`.
-* `TauCeti.map_mem_monomialGL_iff`: being monomial is detected after an injective change of
+* {forward}`TauCeti.monomialGL` of $`k` and $`n`: the monomial subgroup, with
+  {forward}`TauCeti.mem_monomialGL_iff` and the entrywise criterion
+  {forward}`TauCeti.mem_monomialGL_iff_exists_perm`.
+* {forward}`TauCeti.diagonalTorus_le_monomialGL`, {forward}`TauCeti.permutationGL_mem_monomialGL`,
+  {forward}`TauCeti.monomialGL_le_normalizer`,
+  {forward}`TauCeti.normalizer_diagonalTorus_eq_monomialGL`.
+* {forward}`TauCeti.permutationMonomialGL`, {forward}`TauCeti.monomialGLQuotientMulEquivPerm`:
+  permutation matrices as elements of the monomial subgroup, and the identification of the monomial
+  subgroup modulo the diagonal torus with the symmetric group over a nontrivial semiring.
+* {forward}`TauCeti.natCard_monomialGL`, {forward}`TauCeti.relIndex_diagonalTorus_monomialGL`.
+* {forward}`TauCeti.index_diagonalTorus_two`, {forward}`TauCeti.two_mul_index_monomialGL_two`,
+  {forward}`TauCeti.neg_one_mem_monomialGL`,
+  {forward}`TauCeti.map_det_monomialGL`.
+* {forward}`TauCeti.transvectionUnit_notMem_monomialGL`, {forward}`TauCeti.monomialGL_ne_top`: a
+  nontrivial transvection is not monomial, so the monomial subgroup is proper for $`n \ge 2`.
+* {forward}`TauCeti.map_mem_monomialGL_iff`: being monomial is detected after an injective change of
   coefficients.
 
 ## References
 
-* D. Zywina, *On the possible images of the mod `ℓ` representations associated to elliptic curves
-  over `ℚ`*, arXiv:1508.07660, §1 (Notation) and §3.2.
+* D. Zywina, *On the possible images of the mod $`\mathcal{l}` representations associated to
+  elliptic curves over $`\mathbb{Q}`*, arXiv:1508.07660, §1 (Notation) and §3.2.
 -/
 
 public section
@@ -76,8 +81,8 @@ section Semiring
 variable [Semiring k]
 
 variable (k n) in
-/-- **The monomial subgroup** of `GLₙ(k)`: the products
-`GeneralLinearGroup.diagonal d * permutationGL σ` of a diagonal
+/-- *The monomial subgroup* of $`\operatorname{GL}_n(k)`: the products
+$`\operatorname{diagonal}(d) \cdot \operatorname{permutationGL}(\sigma)` of a diagonal
 matrix of units and a permutation matrix. -/
 def monomialGL : Subgroup (GL (Fin n) k) where
   carrier := {g | ∃ d : Fin n → kˣ, ∃ σ : Equiv.Perm (Fin n),
@@ -129,8 +134,8 @@ theorem monomialGL_le_normalizer :
   exact mul_mem (Subgroup.le_normalizer (mem_diagonalTorus_iff_exists_diagGL.2 ⟨d, rfl⟩))
     (permutationGL_mem_normalizer σ)
 
-/-- **The entrywise membership criterion**: an invertible matrix is monomial exactly when, for
-some permutation `σ`, its `(i, j)` entry vanishes unless `i = σ j`. -/
+/-- *The entrywise membership criterion*: an invertible matrix is monomial exactly when, for
+some permutation $`\sigma`, its $`(i, j)` entry vanishes unless $`i = \sigma j`. -/
 theorem mem_monomialGL_iff_exists_perm {g : GL (Fin n) k} :
     g ∈ monomialGL k n ↔
       ∃ σ : Equiv.Perm (Fin n), ∀ i j, i ≠ σ j → (g : Matrix (Fin n) (Fin n) k) i j = 0 := by
@@ -152,7 +157,8 @@ variable (k n) [Semiring k]
 def permutationMonomialGL : Equiv.Perm (Fin n) →* monomialGL k n :=
   (permutationGL (k := k)).codRestrict _ permutationGL_mem_monomialGL
 
-/-- The underlying matrix of `permutationMonomialGL k n σ` is the permutation matrix of `σ`. -/
+/-- The underlying matrix of {lean}`permutationMonomialGL k n σ` is the permutation matrix of
+{lean}`σ`. -/
 @[simp]
 theorem coe_permutationMonomialGL (σ : Equiv.Perm (Fin n)) :
     (permutationMonomialGL k n σ : GL (Fin n) k) = permutationGL (k := k) σ :=
@@ -164,8 +170,8 @@ instance normal_diagonalTorus_subgroupOf_monomialGL :
   Subgroup.normal_subgroupOf_of_le_normalizer monomialGL_le_normalizer
 
 variable {k n} in
-/-- A monomial matrix, the product of a diagonal matrix and the permutation matrix of `σ`, lies in
-the class of that permutation matrix modulo the diagonal torus. -/
+/-- A monomial matrix, the product of a diagonal matrix and the permutation matrix of {lean}`σ`,
+lies in the class of that permutation matrix modulo the diagonal torus. -/
 theorem mk_eq_mk_permutationMonomialGL_of_eq_diagGL_mul_permutationGL
     (g : monomialGL k n) {d : Fin n → kˣ} {σ : Equiv.Perm (Fin n)}
     (hg : (g : GL (Fin n) k) = GeneralLinearGroup.diagonal d * permutationGL (k := k) σ) :
@@ -190,9 +196,9 @@ private theorem mk_permutationMonomialGL_bijective [Nontrivial k] :
     rw [MonoidHom.comp_apply, QuotientGroup.mk'_apply, QuotientGroup.mk'_apply,
       mk_eq_mk_permutationMonomialGL_of_eq_diagGL_mul_permutationGL g hg]
 
-/-- **The monomial subgroup modulo the diagonal torus is the symmetric group**, over a nontrivial
+/-- *The monomial subgroup modulo the diagonal torus is the symmetric group*, over a nontrivial
 semiring: a permutation corresponds to the class of its permutation matrix. No units other than
-`1` are needed, unlike for `TauCeti.diagonalNormalizerQuotientMulEquivPerm`. -/
+$`1` are needed, unlike for {name}`TauCeti.diagonalNormalizerQuotientMulEquivPerm`. -/
 def monomialGLQuotientMulEquivPerm [Nontrivial k] :
     monomialGL k n ⧸ (diagonalTorus k n).subgroupOf (monomialGL k n) ≃* Equiv.Perm (Fin n) :=
   (MulEquiv.ofBijective _ (mk_permutationMonomialGL_bijective k n)).symm
@@ -214,7 +220,7 @@ theorem monomialGLQuotientMulEquivPerm_mk_permutationMonomialGL [Nontrivial k]
   rw [← monomialGLQuotientMulEquivPerm_symm_apply, MulEquiv.apply_symm_apply]
 
 /-- The quotient equivalence sends the class of a monomial matrix, the product of a diagonal
-matrix and the permutation matrix of `σ`, to the permutation `σ`. -/
+matrix and the permutation matrix of {lean}`σ`, to the permutation {lean}`σ`. -/
 theorem monomialGLQuotientMulEquivPerm_mk_eq_of_eq_diagGL_mul_permutationGL [Nontrivial k]
     (g : monomialGL k n) {d : Fin n → kˣ} {σ : Equiv.Perm (Fin n)}
     (hg : (g : GL (Fin n) k) = GeneralLinearGroup.diagonal d * permutationGL (k := k) σ) :
@@ -228,8 +234,8 @@ section Normalizer
 
 variable [CommSemiring k] [IsCancelMulZero k] [Nontrivial kˣ]
 
-/-- **The normalizer of the diagonal torus is the monomial subgroup** when `kˣ` is nontrivial. Over
-`𝔽₂` this fails for `n ≥ 2`: the diagonal torus is trivial. -/
+/-- *The normalizer of the diagonal torus is the monomial subgroup* when $`k^x` is nontrivial. Over
+$`\mathbb{F}_2` this fails for $`n \ge 2`: the diagonal torus is trivial. -/
 theorem normalizer_diagonalTorus_eq_monomialGL :
     Subgroup.normalizer (diagonalTorus k n : Set (GL (Fin n) k)) = monomialGL k n := by
   ext g
@@ -241,8 +247,8 @@ section DivisionSemiring
 
 variable (k n) [DivisionSemiring k]
 
-/-- **The order of the monomial subgroup**: over a division semiring with `q` elements it has
-`n! (q - 1)ⁿ` elements. -/
+/-- *The order of the monomial subgroup*: over a division semiring with $`q` elements it has
+$`n! (q - 1)^n` elements. -/
 theorem natCard_monomialGL :
     Nat.card (monomialGL k n) = n.factorial * (Nat.card k - 1) ^ n := by
   let e : (Fin n → kˣ) × Equiv.Perm (Fin n) ≃ monomialGL k n :=
@@ -253,7 +259,7 @@ theorem natCard_monomialGL :
     Nat.card_fin]
   exact mul_comm _ _
 
-/-- **The index of the diagonal torus in the monomial subgroup** is `n!`, the number of
+/-- *The index of the diagonal torus in the monomial subgroup* is $`n!`, the number of
 permutation matrices, over a finite division semiring. -/
 theorem relIndex_diagonalTorus_monomialGL [Finite k] :
     (diagonalTorus k n).relIndex (monomialGL k n) = n.factorial := by
@@ -268,9 +274,10 @@ section Field
 
 variable (k) [Field k]
 
-/-! ### Rank two: the split Cartan subgroups `C_s` and `C_s⁺` -/
+/-! ### Rank two: the split Cartan subgroups $`C_s` and $`C_s^+` -/
 
-/-- **The index of the split Cartan subgroup** `C_s` of `GL₂(𝔽_q)` is `q(q + 1)`. -/
+/-- *The index of the split Cartan subgroup* $`C_s` of $`\operatorname{GL}_2(\mathbb{F}_q)` is
+$`q(q + 1)`. -/
 theorem index_diagonalTorus_two [Finite k] :
     (diagonalTorus k 2).index = Nat.card k * (Nat.card k + 1) := by
   have hq : 0 < (Nat.card k - 1) ^ 2 := pow_pos (Nat.sub_pos_of_lt Finite.one_lt_card) 2
@@ -278,7 +285,8 @@ theorem index_diagonalTorus_two [Finite k] :
   rw [natCard_diagonalTorus, natCard_GL_fin_two] at h
   exact Nat.eq_of_mul_eq_mul_left hq h
 
-/-- **The index of the monomial subgroup** `C_s⁺` of `GL₂(𝔽_q)` is `q(q + 1) / 2`. -/
+/-- *The index of the monomial subgroup* $`C_s^+` of $`\operatorname{GL}_2(\mathbb{F}_q)` is
+$`q(q + 1) / 2`. -/
 theorem two_mul_index_monomialGL_two [Finite k] :
     2 * (monomialGL k 2).index = Nat.card k * (Nat.card k + 1) := by
   rw [← index_diagonalTorus_two, ← Subgroup.relIndex_mul_index diagonalTorus_le_monomialGL,
@@ -290,13 +298,13 @@ section Ring
 
 variable [Ring k]
 
-/-- `-1` lies in the monomial subgroup. -/
+/-- $`-1` lies in the monomial subgroup. -/
 @[simp]
 theorem neg_one_mem_monomialGL : (-1 : GL (Fin n) k) ∈ monomialGL k n :=
   diagonalTorus_le_monomialGL neg_one_mem_diagonalTorus
 
-/-- A nontrivial transvection `1 + c Eᵢⱼ` is not monomial: its `i`-th row has the two nonzero
-entries `1` and `c`. -/
+/-- A nontrivial transvection $`1 + c E_{ij}` is not monomial: its {lean}`i`-th row has the two
+nonzero entries $`1` and {lean}`c`. -/
 theorem transvectionUnit_notMem_monomialGL {i j : Fin n} (hij : i ≠ j) {c : k} (hc : c ≠ 0) :
     transvectionUnit hij c ∉ monomialGL k n := by
   have : Nontrivial k := nontrivial_of_ne c 0 hc
@@ -311,7 +319,8 @@ theorem transvectionUnit_notMem_monomialGL {i j : Fin n} (hij : i ≠ j) {c : k}
       simpa [coe_transvectionUnit_eq_one_add_single, Matrix.single_apply, hij] using hσ i j h)
   exact hij (σ.injective (hi.symm.trans hj))
 
-/-- The monomial subgroup of `GLₙ` over a nontrivial ring is proper for `n ≥ 2`. -/
+/-- The monomial subgroup of $`\operatorname{GL}_n` over a nontrivial ring is proper for $`n \ge 2`.
+-/
 theorem monomialGL_ne_top [Nontrivial k] (hn : 2 ≤ n) : monomialGL k n ≠ ⊤ := fun h ↦
   transvectionUnit_notMem_monomialGL (i := ⟨0, by lia⟩) (j := ⟨1, by lia⟩)
     (by simp [Fin.ext_iff]) (one_ne_zero (α := k)) (h ▸ Subgroup.mem_top _)
@@ -322,16 +331,17 @@ section CommRing
 
 variable [CommRing k]
 
-/-- **Being monomial is detected after an injective change of coefficients**: a matrix in
-`GLₙ(k)` is monomial exactly when its image in `GLₙ(S)` is, for an injective ring homomorphism
-`k → S`. -/
+/-- *Being monomial is detected after an injective change of coefficients*: a matrix in
+$`\operatorname{GL}_n(k)` is monomial exactly when its image in $`\operatorname{GL}_n(S)` is, for an
+injective ring homomorphism $`k \to S`. -/
 theorem map_mem_monomialGL_iff {S : Type*} [CommRing S] {f : k →+* S}
     (hf : Function.Injective f) {g : GL (Fin n) k} :
     Matrix.GeneralLinearGroup.map f g ∈ monomialGL S n ↔ g ∈ monomialGL k n := by
   simp only [mem_monomialGL_iff_exists_perm, Matrix.GeneralLinearGroup.map_apply,
     map_eq_zero_iff f hf]
 
-/-- **The determinant is surjective on the monomial subgroup** of `GLₙ` for `n ≥ 1`. -/
+/-- *The determinant is surjective on the monomial subgroup* of $`\operatorname{GL}_n` for
+$`n \ge 1`. -/
 theorem map_det_monomialGL [NeZero n] :
     (monomialGL k n).map Matrix.GeneralLinearGroup.det = ⊤ :=
   eq_top_iff.2 ((map_det_diagonalTorus (k := k) (n := n)).ge.trans

@@ -7,52 +7,58 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unipotent.Basic
 public import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-unitriangular matrix groups
 
-For a ring `R`, the upper-unitriangular group `Uₙ(R)` consists of the invertible
-upper-triangular matrices whose diagonal entries are all one. This file packages these matrices
-as a subgroup of `GLₙ(R)`, proves functoriality for commutative coefficient rings, and verifies
-that their natural linear action is unipotent in the commutative case.
+For a ring $`R`, the upper-unitriangular group $`U_n(R)` consists of the invertible upper-triangular
+matrices whose diagonal entries are all one. This file packages these matrices as a subgroup of
+$`\operatorname{GL}_n(R)`, proves functoriality for commutative coefficient rings, and verifies that
+their natural linear action is unipotent in the commutative case.
 
-The nilpotence calculation is valid over every ring: if `N` is a strictly upper-triangular
-`n × n` matrix, then `N ^ n = 0`. Applying it to `g - 1` proves that every element of `Uₙ(R)`
-is unipotent. This is the matrix-group input for the upper-unitriangular embedding
+The nilpotence calculation is valid over every ring: if $`N` is a strictly upper-triangular
+$`n \times n` matrix, then $`N^n = 0`. Applying it to $`g - 1` proves that every element of
+$`U_n(R)` is unipotent. This is the matrix-group input for the upper-unitriangular embedding
 characterization of unipotent groups.
 
 The group also carries coordinates: an upper-unitriangular matrix is determined by its entries
-strictly above the diagonal, so `Uₙ(R)` is in bijection with the functions on the pairs `i < j`.
+strictly above the diagonal, so $`U_n(R)` is in bijection with the functions on the pairs $`i < j`.
 These coordinates, and those on the Bruhat subgroups of
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.BruhatCell`, are instances of
-`TauCeti.unitriangularGroupEquivFunOfSupported`, the coordinates of a group of upper-unitriangular
-matrices whose entries above the diagonal are supported on a prescribed set of pairs.
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.BruhatCell`,
+are instances of {forward}`TauCeti.unitriangularGroupEquivFunOfSupported`, the coordinates of a
+group of upper-unitriangular matrices whose entries above the diagonal are supported on a prescribed
+set of pairs.
 
 ## Main declarations
 
-* `TauCeti.upperUnitriangularGroup`: the subgroup `Uₙ(R)` of `GLₙ(R)`.
-* `TauCeti.UpperUnitriangularGroup.ext`: upper-unitriangular group elements are determined
+* {forward}`TauCeti.upperUnitriangularGroup`: the subgroup $`U_n(R)` of $`\operatorname{GL}_n(R)`.
+* {forward}`TauCeti.UpperUnitriangularGroup.ext`: upper-unitriangular group elements are determined
   by their entries strictly above the diagonal.
-* `TauCeti.UpperUnitriangularGroup.mul_apply_of_lt`: the entries strictly above the diagonal of
-  a product.
-* `TauCeti.UpperUnitriangularGroup.mul_apply_of_covBy`: for a covering pair `i ⋖ j`, the
-  `(i, j)` entry of a product is the sum of the entries of the factors;
-  `TauCeti.UpperUnitriangularGroup.inv_apply_of_covBy` is the corresponding inverse entry.
-* `TauCeti.UpperUnitriangularGroup.map`: base change along a ring homomorphism.
-* `OrderIso.reindexUpperUnitriangularGroup`: order-preserving reindexing as a group isomorphism.
-* `TauCeti.UpperUnitriangularGroup.isUnipotent_toLin`: the natural representation of every
-  element of `Uₙ(R)` is unipotent.
-* `TauCeti.unitriangularGroupEquivFunOfSupported`: the coordinates of a group of
-  upper-unitriangular matrices supported on a set of pairs `i < j`.
-* `TauCeti.upperUnitriangularGroupEquivFun`: `Uₙ(R)` in bijection with the functions on the pairs
-  `i < j`, through `TauCeti.upperUnitriangularEntries` and `TauCeti.upperUnitriangularOfEntries`.
-* `TauCeti.exists_mem_upperUnitriangularGroup_mul_row_bot_eq_zero`: clearing the `⊥`-row of
-  `u * g` off `(⊥, ⊥)` by some `u ∈ Uₙ(R)` when `g⁻¹ ⊥ ⊥` is a unit.
+* {forward}`TauCeti.UpperUnitriangularGroup.mul_apply_of_lt`: the entries strictly above the
+  diagonal of a product.
+* {forward}`TauCeti.UpperUnitriangularGroup.mul_apply_of_covBy`: for a covering pair `i ⋖ j`, the
+  $`(i, j)` entry of a product is the sum of the entries of the factors;
+  {forward}`TauCeti.UpperUnitriangularGroup.inv_apply_of_covBy` is the corresponding inverse entry.
+* {forward}`TauCeti.UpperUnitriangularGroup.map`: base change along a ring homomorphism.
+* {forward}`OrderIso.reindexUpperUnitriangularGroup`: order-preserving reindexing as a group
+  isomorphism.
+* {forward}`TauCeti.UpperUnitriangularGroup.isUnipotent_toLin`: the natural representation of every
+  element of $`U_n(R)` is unipotent.
+* {forward}`TauCeti.unitriangularGroupEquivFunOfSupported`: the coordinates of a group of
+  upper-unitriangular matrices supported on a set of pairs $`i < j`.
+* {forward}`TauCeti.upperUnitriangularGroupEquivFun`: $`U_n(R)` in bijection with the functions on
+  the pairs $`i < j`, through {forward}`TauCeti.upperUnitriangularEntries` and
+  {forward}`TauCeti.upperUnitriangularOfEntries`.
+* {forward}`TauCeti.exists_mem_upperUnitriangularGroup_mul_row_bot_eq_zero`: clearing the `⊥`-row of
+  $`u \cdot g` off `(⊥, ⊥)` by some $`u \in U_n(R)` when $`g^{-1} \bot \bot` is a unit.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -72,7 +78,7 @@ noncomputable def IsUpperUnitriangular.toGL {M : Matrix m m R} (hM : M.IsUpperUn
     simpa only [sub_add_cancel] using hM.isNilpotent_sub_one.isUnit_add_one
   exact hMunit.unit
 
-/-- The matrix underlying `IsUpperUnitriangular.toGL` is the original matrix. -/
+/-- The matrix underlying {name}`IsUpperUnitriangular.toGL` is the original matrix. -/
 @[simp]
 theorem IsUpperUnitriangular.coe_toGL {M : Matrix m m R} (hM : M.IsUpperUnitriangular) :
     (hM.toGL : Matrix m m R) = M := by
@@ -122,7 +128,8 @@ section Ring
 
 variable [Ring R]
 
-/-- The upper-unitriangular subgroup of `GLₘ(R)` for a finite linearly ordered index type `m`. -/
+/-- The upper-unitriangular subgroup of $`\operatorname{GL}_m(R)` for a finite linearly ordered
+index type {lean}`m`. -/
 def upperUnitriangularGroup : Subgroup (GL m R) where
   carrier := {g | (g : Matrix m m R).IsUpperUnitriangular}
   one_mem' := Matrix.isUpperUnitriangular_one
@@ -150,7 +157,7 @@ theorem mem_iff {g : GL m R} :
     g ∈ upperUnitriangularGroup m R ↔ (g : Matrix m m R).IsUpperUnitriangular :=
   Iff.rfl
 
-/-- The underlying matrix of an element of `Uₙ(R)` is upper unitriangular. -/
+/-- The underlying matrix of an element of $`U_n(R)` is upper unitriangular. -/
 theorem isUpperUnitriangular (g : upperUnitriangularGroup m R) :
     ((g : GL m R) : Matrix m m R).IsUpperUnitriangular :=
   g.property
@@ -179,31 +186,31 @@ theorem ext {g h : upperUnitriangularGroup m R}
   exact congrFun (congrFun
     ((isUpperUnitriangular g).ext (isUpperUnitriangular h) heq) i) j
 
-/-- Packaging an upper-unitriangular matrix as an element of `GLₘ(R)` lands in the
+/-- Packaging an upper-unitriangular matrix as an element of $`\operatorname{GL}_m(R)` lands in the
 upper-unitriangular subgroup. -/
 theorem toGL_mem_upperUnitriangularGroup {M : Matrix m m R}
     (hM : M.IsUpperUnitriangular) : hM.toGL ∈ upperUnitriangularGroup m R := by
   simpa only [mem_iff, hM.coe_toGL] using hM
 
-/-- The matrix of a product in `Uₙ(R)` is the product of the matrices. -/
+/-- The matrix of a product in $`U_n(R)` is the product of the matrices. -/
 theorem coe_mul (g h : upperUnitriangularGroup m R) :
     (((g * h : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) =
       ((g : GL m R) : Matrix m m R) * ((h : GL m R) : Matrix m m R) := by
   rw [Subgroup.coe_mul, Units.val_mul]
 
-/-- The matrices of `g` and `g⁻¹` in `Uₙ(R)` multiply to the identity. -/
+/-- The matrices of {lean}`g` and $`g^{-1}` in $`U_n(R)` multiply to the identity. -/
 theorem coe_mul_coe_inv (g : upperUnitriangularGroup m R) :
     ((g : GL m R) : Matrix m m R) *
         (((g⁻¹ : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) = 1 := by
   rw [Subgroup.coe_inv, Units.mul_inv]
 
-/-- The matrices of `g⁻¹` and `g` in `Uₙ(R)` multiply to the identity. -/
+/-- The matrices of $`g^{-1}` and {lean}`g` in $`U_n(R)` multiply to the identity. -/
 theorem coe_inv_mul_coe (g : upperUnitriangularGroup m R) :
     (((g⁻¹ : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) *
         ((g : GL m R) : Matrix m m R) = 1 := by
   rw [Subgroup.coe_inv, Units.inv_mul]
 
-/-- An entry strictly above the diagonal of a product in `Uₙ(R)` is the sum of the two entries and
+/-- An entry strictly above the diagonal of a product in $`U_n(R)` is the sum of the two entries and
 of the products through the intermediate indices:
 `(g * h) i j = g i j + h i j + ∑_{i < k < j} g i k * h k j`. -/
 theorem mul_apply_of_lt [LocallyFiniteOrder m] (g h : upperUnitriangularGroup m R) {i j : m}
@@ -214,8 +221,9 @@ theorem mul_apply_of_lt [LocallyFiniteOrder m] (g h : upperUnitriangularGroup m 
           ((g : GL m R) : Matrix m m R) i k * ((h : GL m R) : Matrix m m R) k j := by
   rw [coe_mul, (isUpperUnitriangular g).mul_apply_of_lt (isUpperUnitriangular h) hij]
 
-/-- For a covering pair `i ⋖ j`, the `(i, j)` entry of a product in `Uₙ(R)` is the sum of the
-`(i, j)` entries of the factors, since no index lies strictly between `i` and `j`. -/
+/-- For a covering pair {lean}`i ⋖ j`, the $`(i, j)` entry of a product in $`U_n(R)` is the sum of
+the $`(i, j)` entries of the factors, since no index lies strictly between {lean}`i` and {lean}`j`.
+-/
 theorem mul_apply_of_covBy (g h : upperUnitriangularGroup m R) {i j : m} (hij : i ⋖ j) :
     (((g * h : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) i j =
       ((g : GL m R) : Matrix m m R) i j + ((h : GL m R) : Matrix m m R) i j := by
@@ -224,8 +232,8 @@ theorem mul_apply_of_covBy (g h : upperUnitriangularGroup m R) {i j : m} (hij : 
     Finset.coe_eq_empty.1 (by rw [Finset.coe_Ioo]; exact hij.Ioo_eq)
   rw [mul_apply_of_lt g h hij.lt, hIoo, Finset.sum_empty, add_zero]
 
-/-- For a covering pair `i ⋖ j`, the `(i, j)` entry of the inverse of an element of `Uₙ(R)` is the
-negative of its `(i, j)` entry. -/
+/-- For a covering pair {lean}`i ⋖ j`, the $`(i, j)` entry of the inverse of an element of $`U_n(R)`
+is the negative of its $`(i, j)` entry. -/
 theorem inv_apply_of_covBy (g : upperUnitriangularGroup m R) {i j : m} (hij : i ⋖ j) :
     (((g⁻¹ : upperUnitriangularGroup m R) : GL m R) : Matrix m m R) i j =
       -((g : GL m R) : Matrix m m R) i j := by
@@ -233,21 +241,21 @@ theorem inv_apply_of_covBy (g : upperUnitriangularGroup m R) {i j : m} (hij : i 
   rw [mul_inv_cancel, OneMemClass.coe_one, Units.val_one, Matrix.one_apply_ne hij.lt.ne] at h
   exact eq_neg_of_add_eq_zero_right h.symm
 
-/-- `TauCeti.UpperUnitriangularGroup.mul_apply_of_covBy` for upper-unitriangular elements of
-`GL m R`. -/
+/-- {name}`TauCeti.UpperUnitriangularGroup.mul_apply_of_covBy` for upper-unitriangular elements of
+{lean}`GL m R`. -/
 theorem mul_apply_of_covBy_of_mem {g h : GL m R} (hg : g ∈ upperUnitriangularGroup m R)
     (hh : h ∈ upperUnitriangularGroup m R) {i j : m} (hij : i ⋖ j) :
     ((g * h : GL m R) : Matrix m m R) i j = (g : Matrix m m R) i j + (h : Matrix m m R) i j :=
   mul_apply_of_covBy ⟨g, hg⟩ ⟨h, hh⟩ hij
 
-/-- `TauCeti.UpperUnitriangularGroup.inv_apply_of_covBy` for upper-unitriangular elements of
-`GL m R`. -/
+/-- {name}`TauCeti.UpperUnitriangularGroup.inv_apply_of_covBy` for upper-unitriangular elements of
+{lean}`GL m R`. -/
 theorem inv_apply_of_covBy_of_mem {g : GL m R} (hg : g ∈ upperUnitriangularGroup m R) {i j : m}
     (hij : i ⋖ j) : ((g⁻¹ : GL m R) : Matrix m m R) i j = -(g : Matrix m m R) i j :=
   inv_apply_of_covBy ⟨g, hg⟩ hij
 
-/-- Column `i` of an element of `Uₙ(R)` at a least index `i` is that of the identity, so
-multiplying a row vector by it keeps the entry at `i`. -/
+/-- Column {lean}`i` of an element of $`U_n(R)` at a least index {lean}`i` is that of the identity,
+so multiplying a row vector by it keeps the entry at {lean}`i`. -/
 theorem vecMul_coe_apply_of_isBot (g : upperUnitriangularGroup m R) (u : m → R) {i : m}
     (hi : IsBot i) : (u ᵥ* ((g : GL m R) : Matrix m m R)) i = u i := by
   conv_rhs => rw [← Matrix.vecMul_one u]
@@ -257,8 +265,8 @@ theorem vecMul_coe_apply_of_isBot (g : upperUnitriangularGroup m R) (u : m → R
   · rw [apply_diag, Matrix.one_apply_eq]
   · rw [isUpperTriangular g ((hi k).lt_of_ne hk.symm), Matrix.one_apply_ne hk]
 
-/-- Row `j` of an element of `Uₙ(R)` at a greatest index `j` is that of the identity, so
-multiplying a column vector by it keeps the entry at `j`. -/
+/-- Row {lean}`j` of an element of $`U_n(R)` at a greatest index {lean}`j` is that of the identity,
+so multiplying a column vector by it keeps the entry at {lean}`j`. -/
 theorem coe_mulVec_apply_of_isTop (g : upperUnitriangularGroup m R) (v : m → R) {j : m}
     (hj : IsTop j) : (((g : GL m R) : Matrix m m R) *ᵥ v) j = v j := by
   conv_rhs => rw [← Matrix.one_mulVec v]
@@ -281,7 +289,7 @@ def map {S : Type*} [CommRing S] (f : R →+* S) :
   ((Matrix.GeneralLinearGroup.map f).domRestrict (upperUnitriangularGroup m R)).codRestrict
     (upperUnitriangularGroup m S) fun g ↦ (isUpperUnitriangular g).map f
 
-/-- The underlying `GLₘ` element of base change is Mathlib's base change map. -/
+/-- The underlying $`\operatorname{GL}_m` element of base change is Mathlib's base change map. -/
 @[simp]
 theorem coe_map {S : Type*} [CommRing S] (f : R →+* S)
     (g : upperUnitriangularGroup m R) :
@@ -327,12 +335,13 @@ section Coordinates
 
 variable {ι : Type*} [Fintype ι] [LinearOrder ι] {R : Type*} [Ring R]
 
-/-- **Coordinates on a group of upper-unitriangular matrices supported on a set of pairs.**
-Let `P` be a predicate on pairs of indices, satisfied only by pairs `i < j`, and `H` a subgroup of
-`GL ι R` whose elements are exactly the upper-unitriangular matrices whose entries at the pairs
-`i < j` not satisfying `P` vanish. Then an element of `H` is determined by its entries at the
-pairs satisfying `P`, and these entries are arbitrary: the map sending `g` to its entries at the
-pairs satisfying `P` is a bijection from `H` onto the functions `{p : ι × ι // P p} → R`. -/
+/-- *Coordinates on a group of upper-unitriangular matrices supported on a set of pairs.* Let
+{lean}`P` be a predicate on pairs of indices, satisfied only by pairs $`i < j`, and {lean}`H` a
+subgroup of {lean}`GL ι R` whose elements are exactly the upper-unitriangular matrices whose entries
+at the pairs $`i < j` not satisfying {lean}`P` vanish. Then an element of {lean}`H` is determined by
+its entries at the pairs satisfying {lean}`P`, and these entries are arbitrary: the map sending $`g`
+to its entries at the pairs satisfying {lean}`P` is a bijection from {lean}`H` onto the functions
+{lean}`{p : ι × ι // P p} → R`. -/
 noncomputable def unitriangularGroupEquivFunOfSupported (H : Subgroup (GL ι R)) (P : ι × ι → Prop)
     (hP : ∀ p, P p → p.1 < p.2)
     (hH : ∀ g : GL ι R, g ∈ H ↔ (g : Matrix ι ι R).IsUpperUnitriangular ∧
@@ -365,7 +374,7 @@ noncomputable def unitriangularGroupEquivFunOfSupported (H : Subgroup (GL ι R))
     simp only [IsUpperUnitriangular.coe_toGL,
       unitDiagonalMatrixOfEntries_apply_of_mem P _ (ne_of_lt (hP _ p.property)) p.property]
 
-/-- The coordinates of `g` are its entries at the pairs satisfying `P`. -/
+/-- The coordinates of {lean}`g` are its entries at the pairs satisfying {lean}`P`. -/
 @[simp]
 theorem unitriangularGroupEquivFunOfSupported_apply (H : Subgroup (GL ι R)) (P : ι × ι → Prop)
     (hP : ∀ p, P p → p.1 < p.2)
@@ -376,8 +385,8 @@ theorem unitriangularGroupEquivFunOfSupported_apply (H : Subgroup (GL ι R)) (P 
       ((g : GL ι R) : Matrix ι ι R) p.val.1 p.val.2 :=
   (rfl)
 
-/-- The entries of the element with coordinates `c` are those of the matrix
-`TauCeti.unitDiagonalMatrixOfEntries P c`. -/
+/-- The entries of the element with coordinates {lean}`c` are those of the matrix
+{lean}`TauCeti.unitDiagonalMatrixOfEntries P c`. -/
 @[simp]
 theorem unitriangularGroupEquivFunOfSupported_symm_apply_coe (H : Subgroup (GL ι R))
     (P : ι × ι → Prop) (hP : ∀ p, P p → p.1 < p.2)
@@ -390,9 +399,10 @@ theorem unitriangularGroupEquivFunOfSupported_symm_apply_coe (H : Subgroup (GL �
       (isUpperUnitriangular_unitDiagonalMatrixOfEntries P hP c).toGL := (rfl)
   rw [h, IsUpperUnitriangular.coe_toGL]
 
-/-- `Uₙ(R)` is in bijection with the functions on the pairs `i < j` of indices: an
+/-- $`U_n(R)` is in bijection with the functions on the pairs $`i < j` of indices: an
 upper-unitriangular matrix is determined by its entries strictly above the diagonal, which are
-arbitrary (`TauCeti.upperUnitriangularEntries` and `TauCeti.upperUnitriangularOfEntries`). -/
+arbitrary ({forward}`TauCeti.upperUnitriangularEntries` and
+{forward}`TauCeti.upperUnitriangularOfEntries`). -/
 noncomputable def upperUnitriangularGroupEquivFun (ι : Type*) [Fintype ι] [LinearOrder ι]
     (R : Type*) [Ring R] :
     upperUnitriangularGroup ι R ≃ ({p : ι × ι // p.1 < p.2} → R) :=
@@ -405,7 +415,7 @@ noncomputable def upperUnitriangularEntries (g : upperUnitriangularGroup ι R) :
     {p : ι × ι // p.1 < p.2} → R :=
   upperUnitriangularGroupEquivFun ι R g
 
-/-- The element of `Uₙ(R)` with prescribed entries strictly above the diagonal. -/
+/-- The element of $`U_n(R)` with prescribed entries strictly above the diagonal. -/
 noncomputable def upperUnitriangularOfEntries (f : {p : ι × ι // p.1 < p.2} → R) :
     upperUnitriangularGroup ι R :=
   (upperUnitriangularGroupEquivFun ι R).symm f
@@ -419,14 +429,15 @@ theorem upperUnitriangularGroupEquivFun_symm_apply (f : {p : ι × ι // p.1 < p
     (upperUnitriangularGroupEquivFun ι R).symm f = upperUnitriangularOfEntries f := (rfl)
 
 /-- The entries above the diagonal of an upper-unitriangular matrix, read off the matrix. This is
-deliberately not a `simp` lemma: on `upperUnitriangularOfEntries f`, `simp` evaluates
-`upperUnitriangularEntries` with `upperUnitriangularEntries_upperUnitriangularOfEntries`. -/
+deliberately not a {tactic}`simp` lemma: on `upperUnitriangularOfEntries f`, {tactic}`simp`
+evaluates {name}`upperUnitriangularEntries` with
+{forward}`upperUnitriangularEntries_upperUnitriangularOfEntries`. -/
 theorem upperUnitriangularEntries_apply (g : upperUnitriangularGroup ι R)
     (p : {p : ι × ι // p.1 < p.2}) :
     upperUnitriangularEntries g p = ((g : GL ι R) : Matrix ι ι R) p.val.1 p.val.2 := (rfl)
 
-/-- The matrix of `upperUnitriangularOfEntries f` is
-`TauCeti.unitDiagonalMatrixOfEntries` of `f`. -/
+/-- The matrix of {lean}`upperUnitriangularOfEntries f` is
+{name}`TauCeti.unitDiagonalMatrixOfEntries` of {lean}`f`. -/
 @[simp]
 theorem coe_upperUnitriangularOfEntries_apply (f : {p : ι × ι // p.1 < p.2} → R) (i j : ι) :
     ((upperUnitriangularOfEntries f : GL ι R) : Matrix ι ι R) i j =
@@ -434,7 +445,7 @@ theorem coe_upperUnitriangularOfEntries_apply (f : {p : ι × ι // p.1 < p.2} �
   rw [upperUnitriangularOfEntries, upperUnitriangularGroupEquivFun,
     unitriangularGroupEquivFunOfSupported_symm_apply_coe]
 
-/-- The entries above the diagonal of `upperUnitriangularOfEntries f` are `f`. -/
+/-- The entries above the diagonal of {lean}`upperUnitriangularOfEntries f` are {lean}`f`. -/
 @[simp]
 theorem upperUnitriangularEntries_upperUnitriangularOfEntries
     (f : {p : ι × ι // p.1 < p.2} → R) (p : {p : ι × ι // p.1 < p.2}) :
@@ -513,9 +524,10 @@ end OrderIso
 
 namespace TauCeti
 
-/-- **Clearing the `⊥`-row by an upper-unitriangular matrix.** Over a commutative ring `R`, if
-`g : GL m R` has a unit `(⊥, ⊥)`-entry in `g⁻¹`, then there exists `u ∈ upperUnitriangularGroup m R`
-such that the `⊥`-row of `u * g` vanishes off `(⊥, ⊥)`.
+/-- *Clearing the `⊥`-row by an upper-unitriangular matrix.* Over a commutative ring {lean}`R`, if
+{lean}`g : GL m R` has a unit `(⊥, ⊥)`-entry in $`g^{-1}`, then there exists
+$`u \in \operatorname{upperUnitriangularGroup}(m, R)` such that the `⊥`-row of $`u \cdot g` vanishes
+off `(⊥, ⊥)`.
 
 Adapted from `New.Patching.exists_clear_first_row` in
 `src/Lib/LocalGL/Iwahori/SphericalExponents.lean` of grh-lean

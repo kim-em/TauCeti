@@ -19,58 +19,69 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary.Permutation
 -- Non-public: `TauCeti.single_mul_diagonal` and `TauCeti.diagonal_mul_single` are used only in
 -- proofs.
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The oriented relation of Bass–Milnor–Serre
 
-Let `A` be a commutative ring, `I` an ideal, `i₀` a distinguished index and `t ∈ A`. Write
-`D = diag(1, …, t, …, 1)` for the diagonal matrix scaling the `i₀`-th coordinate by `t`. Two
-square matrices `g` and `h` are in **oriented relation** `I.OrientedRel i₀ t g h` when
+Let $`A` be a commutative ring, $`I` an ideal, $`i_0` a distinguished index and $`t \in A`. Write
+$`D = \operatorname{diag}(1, \ldots, t, \ldots, 1)` for the diagonal matrix scaling the $`i_0`-th
+coordinate by $`t`. Two square matrices $`g` and $`h` are in *oriented relation*
+$`\operatorname{OrientedRel}_I(i_0, t, g, h)` when
 
-`g = 1 + U D` and `h = 1 + D U`
+$`g = 1 + U D` and $`h = 1 + D U`
 
-for a matrix `U` whose `(i₀, i₀)` entry lies in `I`. Entrywise (`Ideal.orientedRel_iff`), `g`
-and `h` have the same diagonal entry `1 + t s` at `i₀`, with `s ∈ I`, and the same entries off
-the `i₀`-th row and column, while the off-diagonal entries of the `i₀`-th column of `g` are `t`
-times those of `h`, and the off-diagonal entries of the `i₀`-th row of `h` are `t` times those of
-`g`. Thus the factor `t` moves from the column to the row; for `t = 1` the relation is equality
-together with the congruence `g i₀ i₀ ≡ 1 (mod I)` (`Ideal.orientedRel_one_iff`), and for `t = 0`
-it is neither reflexive nor symmetric.
+for a matrix $`U` whose $`(i_0, i_0)` entry lies in $`I`. Entrywise
+({forward}`Ideal.orientedRel_iff`), $`g` and $`h` have the same diagonal entry $`1 + t s` at $`i_0`,
+with $`s \in I`, and the same entries off the $`i_0`-th row and column, while the off-diagonal
+entries of the $`i_0`-th column of $`g` are $`t` times those of $`h`, and the off-diagonal entries
+of the $`i_0`-th row of $`h` are $`t` times those of $`g`. Thus the factor $`t` moves from the
+column to the row; for $`t = 1` the relation is equality together with the congruence
+$`g(i_0, i_0) \equiv 1 (\operatorname{mod}(I))` ({forward}`Ideal.orientedRel_one_iff`), and for
+$`t = 0` it is neither reflexive nor symmetric.
 
 This is the relation by which Bass, Milnor and Serre formulate the hypotheses of their extension
-theorem for homomorphisms `κ : GLₙ(A, I) → C`: `κ g = κ h` whenever `g` and `h` are in oriented
-relation with `t ∈ I`. The results here are the properties of the relation used there:
+theorem for homomorphisms $`\kappa : \operatorname{GL}_n(A, I) \to C`: $`\kappa g = \kappa h`
+whenever $`g` and $`h` are in oriented relation with $`t \in I`. The results here are the properties
+of the relation used there:
 
-* `Ideal.OrientedRel.det_eq`: related matrices have the same determinant, by
-  `det (1 + U D) = det (1 + D U)`.
-* `Ideal.OrientedRel.mul`: the relation is preserved by products, provided the first matrix has
-  its `i₀`-th row congruent to the standard row modulo `I` off the diagonal.
-* `Ideal.OrientedRel.fromBlocksGL_inv_mul_mem_commutator`: if `g` and `h` are invertible and
-  congruent to `1` modulo `I`, then after one stabilization `g⁻¹ h` lies in the commutator
-  `⁅E_{n+1}(A), GL_{n+1}(A, I)⁆` of the elementary subgroup with the principal congruence
-  subgroup. Hence `g` and `h` have the same class in every quotient of `GL_{n+1}(A, I)` by a
-  subgroup containing this commutator, and in particular in relative `K₁`.
-* `Ideal.map_eq_one_of_coe_eq_transvectionUnit`: a homomorphism `κ : GL(A, I) → C` that takes
-  equal values on matrices in oriented relation at `i₀` with `t ∈ I`, and is invariant under
-  conjugation by elementary matrices, kills the elementary matrices at level `I`. For `t = 0` the
-  relation links the elementary matrices of the `i₀`-th row and column with the identity
-  (`Ideal.map_eq_one_of_coe_eq_transvectionUnit_row` and
-  `Ideal.map_eq_one_of_coe_eq_transvectionUnit_col`), and every other elementary matrix
-  `e_{i,j}(c)` is the commutator of `e_{i,i₀}(c)` with `e_{i₀,j}(1)`.
+* {forward}`Ideal.OrientedRel.det_eq`: related matrices have the same determinant, by
+  $`\det(1 + U(D)) = \det(1 + D(U))`.
+* {forward}`Ideal.OrientedRel.mul`: the relation is preserved by products, provided the first matrix
+  has its $`i_0`-th row congruent to the standard row modulo $`I` off the diagonal.
+* {forward}`Ideal.OrientedRel.fromBlocksGL_inv_mul_mem_commutator`: if $`g` and $`h` are invertible
+  and congruent to $`1` modulo $`I`, then after one stabilization $`g^{-1} h` lies in the commutator
+  $`[E_{n+1}(A), \operatorname{GL}_{n+1}(A, I)]` of the elementary subgroup with the principal
+  congruence subgroup. Hence $`g` and $`h` have the same class in every quotient of
+  $`\operatorname{GL}_{n+1}(A, I)` by a subgroup containing this commutator, and in particular in
+  relative $`K_1`.
+* {forward}`Ideal.map_eq_one_of_coe_eq_transvectionUnit`: a homomorphism
+  $`\kappa : \operatorname{GL}(A, I) \to C` that takes equal values on matrices in oriented relation
+  at $`i_0` with $`t \in I`, and is invariant under conjugation by elementary matrices, kills the
+  elementary matrices at level $`I`. For $`t = 0` the relation links the elementary matrices of the
+  $`i_0`-th row and column with the identity
+  ({forward}`Ideal.map_eq_one_of_coe_eq_transvectionUnit_row` and
+  {forward}`Ideal.map_eq_one_of_coe_eq_transvectionUnit_col`), and every other elementary matrix
+  $`e_{i,j}(c)` is the commutator of $`e_{i,i_0}(c)` with $`e_{i_0,j}(1)`.
 
-The stabilization statement rests on the explicit identity, in `GL (ι ⊕ Unit) A`,
-`h ⊕ 1 = w x₋(t) u (g ⊕ 1) x₋(t)⁻¹ x₊(s)⁻¹ w⁻¹ v`, where `s = U i₀ i₀`, `x₊` and `x₋` are the
-elementary matrices between `i₀` and the new coordinate, `w` is the Weyl element they generate,
-`u` is the block unipotent matrix carrying the `i₀`-th column of `U` into the new column, and `v`
-the one carrying the off-diagonal part of the `i₀`-th row of `U` into the new row. Neither `t ∈ I`
-nor a stable range hypothesis is needed. The factors `u` and `v` lie in `⁅E(A), GL(A, I)⁆` by
-`Matrix.upperBlockGL_mem_commutator_elementarySubgroup_ker` and its lower analogue, and `x₊(s)` by
-`TauCeti.transvectionUnit_mem_commutator_elementarySubgroup_ker`.
+The stabilization statement rests on the explicit identity, in
+$`\operatorname{GL}(\iota \oplus \operatorname{Unit}, A)`,
+$`h \oplus 1 = w x_-(t) u (g \oplus 1) x_-(t)^{-1} x_+(s)^{-1} w^{-1} v`, where $`s = U i_0 i_0`,
+$`x_+` and $`x_-` are the elementary matrices between $`i_0` and the new coordinate, $`w` is the
+Weyl element they generate, $`u` is the block unipotent matrix carrying the $`i_0`-th column of $`U`
+into the new column, and $`v` the one carrying the off-diagonal part of the $`i_0`-th row of $`U`
+into the new row. Neither $`t \in I` nor a stable range hypothesis is needed. The factors $`u` and
+$`v` lie in $`[E(A), \operatorname{GL}(A, I)]` by
+{name}`Matrix.upperBlockGL_mem_commutator_elementarySubgroup_ker` and its lower analogue, and
+$`x_+(s)` by {name}`TauCeti.transvectionUnit_mem_commutator_elementarySubgroup_ker`.
 
 ## References
 
-* H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS 33 (1967), §8, condition (8.4) and Lemma 8.8.
+* H. Bass, J. Milnor and J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  33 (1967), §8, condition (8.4) and Lemma 8.8.
 -/
 
 public section
@@ -86,10 +97,10 @@ namespace Ideal
 variable {ι A : Type*} [Fintype ι] [DecidableEq ι] [CommRing A] {I : Ideal A} {i₀ : ι} {t : A}
   {g h g' h' : Matrix ι ι A}
 
-/-- The **oriented relation** of Bass, Milnor and Serre: `g = 1 + U D` and `h = 1 + D U` for a
-matrix `U` with `U i₀ i₀ ∈ I`, where `D` is the diagonal matrix scaling the `i₀`-th coordinate by
-`t`. Thus `g` carries the factor `t` in its `i₀`-th column and `h` in its `i₀`-th row
-(`Ideal.orientedRel_iff`). -/
+/-- The *oriented relation* of Bass, Milnor and Serre: $`g = 1 + U D` and $`h = 1 + D U` for a
+matrix $`U` with $`U i_0 i_0 \in I`, where $`D` is the diagonal matrix scaling the {lean}`i₀`-th
+coordinate by {lean}`t`. Thus {lean}`g` carries the factor {lean}`t` in its {lean}`i₀`-th column and
+{lean}`h` in its {lean}`i₀`-th row ({forward}`Ideal.orientedRel_iff`). -/
 def OrientedRel (I : Ideal A) (i₀ : ι) (t : A) (g h : Matrix ι ι A) : Prop :=
   ∃ U : Matrix ι ι A, U i₀ i₀ ∈ I ∧ 1 + U * diagonal (Pi.mulSingle i₀ t) = g ∧
     1 + diagonal (Pi.mulSingle i₀ t) * U = h
@@ -100,29 +111,30 @@ theorem orientedRel_def :
       1 + U * diagonal (Pi.mulSingle i₀ t) = g ∧ 1 + diagonal (Pi.mulSingle i₀ t) * U = h :=
   Iff.rfl
 
-/-- The witness constructor: `1 + U D` and `1 + D U` are in oriented relation as soon as
-`U i₀ i₀ ∈ I`. -/
+/-- The witness constructor: $`1 + U D` and $`1 + D U` are in oriented relation as soon as
+{lean}`U i₀ i₀ ∈ I`. -/
 theorem orientedRel_one_add_mul {U : Matrix ι ι A} (hU : U i₀ i₀ ∈ I) :
     I.OrientedRel i₀ t (1 + U * diagonal (Pi.mulSingle i₀ t))
       (1 + diagonal (Pi.mulSingle i₀ t) * U) :=
   ⟨U, hU, rfl, rfl⟩
 
-/-- The entries of `1 + U D`. -/
+/-- The entries of $`1 + U D`. -/
 private theorem one_add_mul_diagonal_apply (U : Matrix ι ι A) (i j : ι) :
     (1 + U * diagonal (Pi.mulSingle i₀ t)) i j =
       (1 : Matrix ι ι A) i j + U i j * if j = i₀ then t else 1 := by
   simp [Pi.mulSingle_apply]
 
-/-- The entries of `1 + D U`. -/
+/-- The entries of $`1 + D U`. -/
 private theorem one_add_diagonal_mul_apply (U : Matrix ι ι A) (i j : ι) :
     (1 + diagonal (Pi.mulSingle i₀ t) * U) i j =
       (1 : Matrix ι ι A) i j + (if i = i₀ then t else 1) * U i j := by
   simp [Pi.mulSingle_apply]
 
-/-- **Entrywise form of the oriented relation.** The matrices `g` and `h` are in oriented relation
-exactly when they have the same entry `1 + t s` at `(i₀, i₀)` for some `s ∈ I`, the `i₀`-th column
-of `g` is `t` times that of `h` off the diagonal, the `i₀`-th row of `h` is `t` times that of `g`
-off the diagonal, and `g` and `h` agree away from the `i₀`-th row and column. -/
+/-- *Entrywise form of the oriented relation.* The matrices {lean}`g` and {lean}`h` are in oriented
+relation exactly when they have the same entry $`1 + t s` at $`(i_0, i_0)` for some $`s \in I`, the
+{lean}`i₀`-th column of {lean}`g` is {lean}`t` times that of {lean}`h` off the diagonal, the
+{lean}`i₀`-th row of {lean}`h` is {lean}`t` times that of {lean}`g` off the diagonal, and {lean}`g`
+and {lean}`h` agree away from the {lean}`i₀`-th row and column. -/
 theorem orientedRel_iff :
     I.OrientedRel i₀ t g h ↔ (∃ s ∈ I, g i₀ i₀ = 1 + t * s ∧ h i₀ i₀ = 1 + t * s) ∧
       (∀ i, i ≠ i₀ → g i i₀ = t * h i i₀) ∧ (∀ j, j ≠ i₀ → h i₀ j = t * g i₀ j) ∧
@@ -144,8 +156,8 @@ theorem orientedRel_iff :
       by_cases hi : i = i₀ <;> by_cases hj : j = i₀ <;>
         simp_all [Matrix.one_apply, mul_comm, eq_comm]
 
-/-- For `t = 1` the oriented relation is equality, together with the congruence of the
-`(i₀, i₀)` entry to `1`. -/
+/-- For $`t = 1` the oriented relation is equality, together with the congruence of the
+$`(i_0, i_0)` entry to $`1`. -/
 @[simp]
 theorem orientedRel_one_iff : I.OrientedRel i₀ 1 g h ↔ g = h ∧ g i₀ i₀ - 1 ∈ I := by
   constructor
@@ -156,14 +168,14 @@ theorem orientedRel_one_iff : I.OrientedRel i₀ 1 g h ↔ g = h ∧ g i₀ i₀
 
 namespace OrientedRel
 
-/-- **Related matrices have the same determinant**: `det (1 + U D) = det (1 + D U)`. -/
+/-- *Related matrices have the same determinant*: $`\det(1 + U(D)) = \det(1 + D(U))`. -/
 theorem det_eq (hR : I.OrientedRel i₀ t g h) : g.det = h.det := by
   obtain ⟨U, -, rfl, rfl⟩ := hR
   exact det_one_add_mul_comm U _
 
-/-- **The oriented relation is preserved by products**, provided the off-diagonal entries of the
-`i₀`-th row of the left factor `g` lie in `I`: then `1 + U D` times `1 + U' D` is
-`1 + (U + U' + U D U') D`, and `1 + D U` times `1 + D U'` is `1 + D (U + U' + U D U')`. -/
+/-- *The oriented relation is preserved by products*, provided the off-diagonal entries of the
+{lean}`i₀`-th row of the left factor {lean}`g` lie in {lean}`I`: then $`1 + U D` times $`1 + U' D`
+is $`1 + (U + U' + U D U') D`, and $`1 + D U` times $`1 + D U'` is $`1 + D (U + U' + U D U')`. -/
 theorem mul (hR : I.OrientedRel i₀ t g h) (hR' : I.OrientedRel i₀ t g' h')
     (hg : ∀ j, j ≠ i₀ → g i₀ j ∈ I) : I.OrientedRel i₀ t (g * g') (h * h') := by
   obtain ⟨U, hU, rfl, rfl⟩ := hR
@@ -188,9 +200,9 @@ end OrientedRel
 
 section Stabilization
 
-/-- The matrix of `w x₋(t)`, where `w` is the Weyl element exchanging the `i₀`-th coordinate with
-the new last one and `x₋(t)` adds `t` times the `i₀`-th coordinate to the new last one: the scaling
-by `t` at `i₀`, bordered by the Weyl element. -/
+/-- The matrix of $`w x_-(t)`, where $`w` is the Weyl element exchanging the {lean}`i₀`-th
+coordinate with the new last one and $`x_-(t)` adds {lean}`t` times the {lean}`i₀`-th coordinate to
+the new last one: the scaling by {lean}`t` at {lean}`i₀`, bordered by the Weyl element. -/
 private theorem coe_transvectionWeylElement_mul_transvectionUnit (i₀ : ι) (t : A) :
     ((transvectionWeylElement (Sum.inl_ne_inr (a := i₀) (b := ())) *
         transvectionUnit (Sum.inr_ne_inl (a := i₀) (b := ())) t : GL (ι ⊕ Unit) A) :
@@ -202,8 +214,8 @@ private theorem coe_transvectionWeylElement_mul_transvectionUnit (i₀ : ι) (t 
     simp [Matrix.mul_apply, single_apply, Pi.mulSingle_apply, Matrix.one_apply, diagonal_apply] <;>
     grind
 
-/-- The matrix of `x₋(t)⁻¹ x₊(s)⁻¹`, where `x₊(s)` adds `s` times the new last coordinate to the
-`i₀`-th one. -/
+/-- The matrix of $`x_-(t)^{-1} x_+(s)^{-1}`, where $`x_+(s)` adds {lean}`s` times the new last
+coordinate to the {lean}`i₀`-th one. -/
 private theorem coe_transvectionUnit_inv_mul_transvectionUnit_inv (i₀ : ι) (s t : A) :
     (((transvectionUnit (Sum.inr_ne_inl (a := i₀) (b := ())) t)⁻¹ *
         (transvectionUnit (Sum.inl_ne_inr (a := i₀) (b := ())) s)⁻¹ : GL (ι ⊕ Unit) A) :
@@ -213,7 +225,7 @@ private theorem coe_transvectionUnit_inv_mul_transvectionUnit_inv (i₀ : ι) (s
     Units.val_mul, coe_upperBlockGL, coe_lowerBlockGL, fromBlocks_multiply]
   congr 1 <;> ext i j <;> simp [single_apply, add_comm] <;> split_ifs <;> simp
 
-/-- The matrix of `w⁻¹`. -/
+/-- The matrix of $`w^{-1}`. -/
 private theorem coe_transvectionWeylElement_inv (i₀ : ι) :
     (((transvectionWeylElement (Sum.inl_ne_inr (a := i₀) (b := ())))⁻¹ : GL (ι ⊕ Unit) A) :
         Matrix (ι ⊕ Unit) (ι ⊕ Unit) A) =
@@ -221,8 +233,8 @@ private theorem coe_transvectionWeylElement_inv (i₀ : ι) :
   rw [transvectionWeylElement_inv, coe_transvectionWeylElement]
   ext (i | i) (j | j) <;> simp [single_apply, Matrix.one_apply, neg_ite]
 
-/-- The explicit factorization behind the stabilization theorem: with `s = U i₀ i₀`,
-`(1 + D U) ⊕ 1 = w x₋(t) u ((1 + U D) ⊕ 1) x₋(t)⁻¹ x₊(s)⁻¹ w⁻¹ v`. -/
+/-- The explicit factorization behind the stabilization theorem: with $`s = U i_0 i_0`,
+$`(1 + D U) \oplus 1 = w x_-(t) u ((1 + U D) \oplus 1) x_-(t)^{-1} x_+(s)^{-1} w^{-1} v`. -/
 private theorem fromBlocks_one_add_diagonal_mul_eq (U : Matrix ι ι A) :
     fromBlocks (1 + diagonal (Pi.mulSingle i₀ t) * U) 0 0 (1 : Matrix Unit Unit A) =
       fromBlocks (diagonal (Pi.mulSingle i₀ t)) (single i₀ () 1) (single () i₀ (-1)) 0 *
@@ -238,9 +250,10 @@ private theorem fromBlocks_one_add_diagonal_mul_eq (U : Matrix ι ι A) :
       Finset.sum_add_distrib, add_mul, mul_add, mul_sub, Finset.sum_sub_distrib, ite_and] <;>
     grind
 
-/-- The group-theoretic step of the stabilization theorem: if `h = w l u g l⁻¹ x⁻¹ w⁻¹ v` with
-`g ∈ K`, `w, l ∈ E` and `u, x, v ∈ ⁅E, K⁆`, then `g⁻¹ h ∈ ⁅E, K⁆`, because
-`g⁻¹ h = ⁅g⁻¹, w l⁆ · (w l) (g⁻¹ u g) (w l)⁻¹ · w x⁻¹ w⁻¹ · v`. -/
+/-- The group-theoretic step of the stabilization theorem: if $`h = w l u g l^{-1} x^{-1} w^{-1} v`
+with $`g \in K`, $`w, l \in E` and {lean}`u ∈ ⁅E, K⁆ ∧ x ∈ ⁅E, K⁆ ∧ v ∈ ⁅E, K⁆`, then
+{lean}`g⁻¹ * h ∈ ⁅E, K⁆`, because
+{lean}`g⁻¹ * h = ⁅g⁻¹, w * l⁆ * ((w * l) * (g⁻¹ * u * g) * (w * l)⁻¹) * (w * x⁻¹ * w⁻¹) * v`. -/
 private theorem inv_mul_mem_commutator_of_eq {G : Type*} [Group G] {E K : Subgroup G}
     {g h w l u x v : G} (hg : g ∈ K) (hw : w ∈ E) (hl : l ∈ E) (hu : u ∈ ⁅E, K⁆)
     (hx : x ∈ ⁅E, K⁆) (hv : v ∈ ⁅E, K⁆) (hh : h = w * l * u * g * (l⁻¹ * x⁻¹) * w⁻¹ * v) :
@@ -259,8 +272,8 @@ private theorem inv_mul_mem_commutator_of_eq {G : Type*} [Group G] {E K : Subgro
     simpa using (Subgroup.mem_normalizer_iff.1 (hK (inv_mem hg)) _).1 hu
   · exact (Subgroup.mem_normalizer_iff.1 (hE hw) _).1 (inv_mem hx)
 
-/-- The factorization `h ⊕ 1 = w x₋(t) u (g ⊕ 1) x₋(t)⁻¹ x₊(s)⁻¹ w⁻¹ v` in `GL (ι ⊕ Unit) A`, for
-`g = 1 + U D`, `h = 1 + D U` and `s = U i₀ i₀`. -/
+/-- The factorization $`h \oplus 1 = w x_-(t) u (g \oplus 1) x_-(t)^{-1} x_+(s)^{-1} w^{-1} v` in
+{lean}`GL (ι ⊕ Unit) A`, for $`g = 1 + U D`, $`h = 1 + D U` and $`s = U i_0 i_0`. -/
 private theorem fromBlocksGL_eq_mul {g h : GL ι A} {U : Matrix ι ι A}
     (hgU : 1 + U * diagonal (Pi.mulSingle i₀ t) = g)
     (hhU : 1 + diagonal (Pi.mulSingle i₀ t) * U = h) :
@@ -282,10 +295,10 @@ private theorem fromBlocksGL_eq_mul {g h : GL ι A} {U : Matrix ι ι A}
 
 namespace OrientedRel
 
-/-- **After one stabilization, related matrices differ by an element of the commutator subgroup
-`⁅E(A), GL(A, I)⁆`.** If `g` and `h` are invertible, congruent to `1` modulo `I` and in
-oriented relation, then `(g⁻¹ h) ⊕ 1` lies in `⁅E_{n+1}(A), GL_{n+1}(A, I)⁆`. No hypothesis on
-`t` is needed. -/
+/-- *After one stabilization, related matrices differ by an element of the commutator subgroup
+$`[E(A), \operatorname{GL}(A, I)]`.* If {lean}`g` and {lean}`h` are invertible, congruent to $`1`
+modulo {lean}`I` and in oriented relation, then $`(g^{-1} h) \oplus 1` lies in
+$`[E_{n+1}(A), \operatorname{GL}_{n+1}(A, I)]`. No hypothesis on {lean}`t` is needed. -/
 theorem fromBlocksGL_inv_mul_mem_commutator {g h : GL ι A}
     (hR : I.OrientedRel i₀ t g h)
     (hg : g ∈ (Matrix.GeneralLinearGroup.map (Ideal.Quotient.mk I)).ker)
@@ -335,7 +348,7 @@ end OrientedRel
 
 end Stabilization
 
-/-! ## Elementary matrices at level `I` -/
+/-! ## Elementary matrices at level $`I` -/
 
 section Elementary
 
@@ -348,8 +361,8 @@ variable {C : Type*} [MulOneClass C]
       (x' : GL ι A) = e * x * e⁻¹ → κ x' = κ x)
 
 include hrel in
-/-- `κ` kills the elementary matrices of the `i₀`-th row at level `I`: for `t = 0` the oriented
-relation at `i₀` relates `e_{i₀,j}(c)` to the identity. -/
+/-- {lean}`κ` kills the elementary matrices of the {lean}`i₀`-th row at level {lean}`I`: for
+$`t = 0` the oriented relation at {lean}`i₀` relates $`e_{i_0,j}(c)` to the identity. -/
 theorem map_eq_one_of_coe_eq_transvectionUnit_row {j : ι} (hj : i₀ ≠ j) {c : A}
     (x : (GeneralLinearGroup.map (n := ι) (Ideal.Quotient.mk I)).ker)
     (hx : (x : GL ι A) = transvectionUnit hj c) : κ x = 1 := by
@@ -361,8 +374,8 @@ theorem map_eq_one_of_coe_eq_transvectionUnit_row {j : ι} (hj : i₀ ≠ j) {c 
       OneMemClass.coe_one, Units.val_one]
 
 include hrel in
-/-- `κ` kills the elementary matrices of the `i₀`-th column at level `I`: for `t = 0` the oriented
-relation at `i₀` relates the identity to `e_{i,i₀}(c)`. -/
+/-- {lean}`κ` kills the elementary matrices of the {lean}`i₀`-th column at level {lean}`I`: for
+$`t = 0` the oriented relation at {lean}`i₀` relates the identity to $`e_{i,i_0}(c)`. -/
 theorem map_eq_one_of_coe_eq_transvectionUnit_col {i : ι} (hi : i ≠ i₀) {c : A}
     (x : (GeneralLinearGroup.map (n := ι) (Ideal.Quotient.mk I)).ker)
     (hx : (x : GL ι A) = transvectionUnit hi c) : κ x = 1 := by
@@ -374,11 +387,11 @@ theorem map_eq_one_of_coe_eq_transvectionUnit_col {i : ι} (hi : i ≠ i₀) {c 
       Pi.mulSingle_eq_of_ne hi, one_mul]
 
 include hrel hconj in
-/-- **`κ` kills the elementary matrices at level `I`.** The elementary matrices of the `i₀`-th
-row and column are killed by `Ideal.map_eq_one_of_coe_eq_transvectionUnit_row` and
-`Ideal.map_eq_one_of_coe_eq_transvectionUnit_col`, and every other elementary matrix
-`e_{i,j}(c)` is the commutator of `e_{i,i₀}(c)` with `e_{i₀,j}(1)`, on which `κ` is trivial by its
-invariance under conjugation. -/
+/-- *{lean}`κ` kills the elementary matrices at level {lean}`I`.* The elementary matrices of the
+{lean}`i₀`-th row and column are killed by {name}`Ideal.map_eq_one_of_coe_eq_transvectionUnit_row`
+and {name}`Ideal.map_eq_one_of_coe_eq_transvectionUnit_col`, and every other elementary matrix
+$`e_{i,j}(c)` is the commutator of $`e_{i,i_0}(c)` with $`e_{i_0,j}(1)`, on which {lean}`κ` is
+trivial by its invariance under conjugation. -/
 theorem map_eq_one_of_coe_eq_transvectionUnit {i j : ι} (hij : i ≠ j) {c : A}
     (x : (GeneralLinearGroup.map (n := ι) (Ideal.Quotient.mk I)).ker)
     (hx : (x : GL ι A) = transvectionUnit hij c) : κ x = 1 := by

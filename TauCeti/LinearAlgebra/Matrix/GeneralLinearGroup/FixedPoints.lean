@@ -25,47 +25,54 @@ import Mathlib.Algebra.QuadraticDiscriminant
 import Mathlib.Analysis.Real.Sqrt
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fixed points of the Möbius action on the projective line
 
-An invertible `2 × 2` matrix acts on the projective line `ℙ¹(K)`, modelled by `OnePoint K`, by the
-Möbius transformation `t ↦ (a t + b) / (c t + d)`. Its fixed points in the affine part are the
-roots of Mathlib's `Matrix.GeneralLinearGroup.fixpointPolynomial`, which is
-`c X² + (d − a) X − b`, of degree at most two, and `∞` is fixed exactly when `c = 0`. The
-polynomial vanishes identically exactly for a scalar matrix, which fixes everything.
+An invertible $`2 \times 2` matrix acts on the projective line $`\mathbb{P}^1(K)`, modelled by
+{forward_lean}`OnePoint K`, by the Möbius transformation $`t \mapsto (a t + b) / (c t + d)`. Its
+fixed points in the affine part are the roots of Mathlib's
+{name}`Matrix.GeneralLinearGroup.fixpointPolynomial`, which is $`c X^2 + (d - a) X - b`, of degree
+at most two, and $`\infty` is fixed exactly when $`c = 0`. The polynomial vanishes identically
+exactly for a scalar matrix, which fixes everything.
 
-So a matrix that is not scalar fixes **at most two** points of `ℙ¹(K)`: if it fixes `∞` the
-polynomial has degree at most one, so it contributes at most one more point, and otherwise all the
-fixed points are among its at most two roots. Contrapositively, a matrix fixing three distinct
-points of `ℙ¹(K)` is scalar, so an element of `PGL₂(K)` fixing three distinct points is trivial,
-and two elements agreeing on three distinct points are equal. This **three-point rigidity** is what
-makes a subgroup of `PGL₂(K)` embed into the permutations of any invariant set of at least three
-points of `ℙ¹(K)`.
+So a matrix that is not scalar fixes *at most two* points of $`\mathbb{P}^1(K)`: if it fixes
+$`\infty` the polynomial has degree at most one, so it contributes at most one more point, and
+otherwise all the fixed points are among its at most two roots. Contrapositively, a matrix fixing
+three distinct points of $`\mathbb{P}^1(K)` is scalar, so an element of $`\operatorname{PGL}_2(K)`
+fixing three distinct points is trivial, and two elements agreeing on three distinct points are
+equal. This *three-point rigidity* is what makes a subgroup of $`\operatorname{PGL}_2(K)` embed into
+the permutations of any invariant set of at least three points of $`\mathbb{P}^1(K)`.
 
-Over `ℝ`, the class in `PSL(2, ℝ)` of a matrix whose trace has absolute value greater than `2`, a
-hyperbolic element, attains this bound: its fixed-point polynomial has positive discriminant
-`tr² - 4`, so it fixes exactly two distinct points of `ℙ¹(ℝ)`.
+Over $`\mathbb{R}`, the class in $`\operatorname{PSL}(2, \mathbb{R})` of a matrix whose trace has
+absolute value greater than $`2`, a hyperbolic element, attains this bound: its fixed-point
+polynomial has positive discriminant $`tr^2 - 4`, so it fixes exactly two distinct points of
+$`\mathbb{P}^1(\mathbb{R})`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.encard_fixedBy_le_two`, with the `Set.ncard` form
-  `Matrix.GeneralLinearGroup.ncard_fixedBy_le_two`: a matrix that is not scalar fixes at most two
-  points of the projective line.
-* `Matrix.GeneralLinearGroup.mem_center_of_forall_smul_eq`: a matrix fixing a set of at least three
-  points of the projective line is scalar, hence central.  The hypothesis is on `Set.encard`, which
-  measures an infinite set of fixed points correctly.
-* `Matrix.ProjGenLinGroup.eq_one_of_forall_smul_eq` and
-  `Matrix.ProjGenLinGroup.eq_of_forall_smul_eq`: **three-point rigidity in `PGL₂(K)`**, and the
-  uniqueness form — two elements acting the same way on a set of at least three points of the
-  projective line are equal.  For a matrix `g`, `OnePoint.pglMk_smul` turns a hypothesis about the
-  Möbius action of `g` into one about the action of its class.
-* `Matrix.ProjectiveSpecialLinearGroup.exists_ne_smul_eq_self_of_two_lt_abs_trace`: a hyperbolic
-  element of `PSL(2, ℝ)` fixes two distinct points of the projective line.
+* {forward}`Matrix.GeneralLinearGroup.encard_fixedBy_le_two`, with the {name}`Set.ncard` form
+  {forward}`Matrix.GeneralLinearGroup.ncard_fixedBy_le_two`: a matrix that is not scalar fixes at
+  most two points of the projective line.
+* {forward}`Matrix.GeneralLinearGroup.mem_center_of_forall_smul_eq`: a matrix fixing a set of at
+  least three points of the projective line is scalar, hence central. The hypothesis is on
+  {name}`Set.encard`, which measures an infinite set of fixed points correctly.
+* {forward}`Matrix.ProjGenLinGroup.eq_one_of_forall_smul_eq` and
+  {forward}`Matrix.ProjGenLinGroup.eq_of_forall_smul_eq`: *three-point rigidity in
+  $`\operatorname{PGL}_2(K)`*, and the uniqueness form — two elements acting the same way on a set
+  of at least three points of the projective line are equal. For a matrix $`g`,
+  {name}`OnePoint.pglMk_smul` turns a hypothesis about the Möbius action of $`g` into one about the
+  action of its class.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.exists_ne_smul_eq_self_of_two_lt_abs_trace`: a
+  hyperbolic element of $`\operatorname{PSL}(2, \mathbb{R})` fixes two distinct points of the
+  projective line.
 
 ## References
 
-* H. Stichtenoth, *Algebraic Function Fields and Codes*, 2nd ed., GTM 254, Springer, 2009,
+* H. Stichtenoth, _Algebraic Function Fields and Codes_, 2nd ed., GTM 254, Springer, 2009,
   Exercise 1.2.
 -/
 
@@ -82,7 +89,7 @@ section Field
 variable {K : Type*} [Field K] [DecidableEq K] {g : GL (Fin 2) K}
 
 /-- The fixed points of a matrix that is not scalar are contained in a set of at most two points of
-the projective line: the roots of its fixed-point polynomial, together with `∞` when that is
+the projective line: the roots of its fixed-point polynomial, together with $`\infty` when that is
 fixed. -/
 private theorem exists_finset_fixedBy_subset (hg : g ∉ Subgroup.center (GL (Fin 2) K)) :
     ∃ s : Finset (OnePoint K), s.card ≤ 2 ∧ MulAction.fixedBy (OnePoint K) g ⊆ ↑s := by
@@ -126,9 +133,9 @@ theorem finite_fixedBy_of_notMem_center (hg : g ∉ Subgroup.center (GL (Fin 2) 
   obtain ⟨s, -, hsub⟩ := exists_finset_fixedBy_subset hg
   exact s.finite_toSet.subset hsub
 
-/-- **A matrix that is not scalar fixes at most two points of the projective line**: its fixed
-points are among the at most two roots of its fixed-point polynomial, and `∞` is fixed only when
-that polynomial has degree at most one. -/
+/-- *A matrix that is not scalar fixes at most two points of the projective line*: its fixed points
+are among the at most two roots of its fixed-point polynomial, and $`\infty` is fixed only when that
+polynomial has degree at most one. -/
 theorem encard_fixedBy_le_two (hg : g ∉ Subgroup.center (GL (Fin 2) K)) :
     (MulAction.fixedBy (OnePoint K) g).encard ≤ 2 := by
   obtain ⟨s, hcard, hsub⟩ := exists_finset_fixedBy_subset hg
@@ -136,8 +143,8 @@ theorem encard_fixedBy_le_two (hg : g ∉ Subgroup.center (GL (Fin 2) K)) :
   rw [Set.encard_coe_eq_coe_finsetCard]
   exact_mod_cast hcard
 
-/-- The `Set.ncard` form of `Matrix.GeneralLinearGroup.encard_fixedBy_le_two`, for counting
-arguments on the finite fixed-point set of a matrix that is not scalar. -/
+/-- The {name}`Set.ncard` form of {name}`Matrix.GeneralLinearGroup.encard_fixedBy_le_two`, for
+counting arguments on the finite fixed-point set of a matrix that is not scalar. -/
 theorem ncard_fixedBy_le_two (hg : g ∉ Subgroup.center (GL (Fin 2) K)) :
     (MulAction.fixedBy (OnePoint K) g).ncard ≤ 2 := by
   obtain ⟨s, hcard, hsub⟩ := exists_finset_fixedBy_subset hg
@@ -145,14 +152,14 @@ theorem ncard_fixedBy_le_two (hg : g ∉ Subgroup.center (GL (Fin 2) K)) :
   rwa [Set.ncard_coe_finset]
 
 /-- A matrix fixing at least three points of the projective line is central.  The count is
-`Set.encard`, so an infinite fixed-point set satisfies the hypothesis. -/
+{name}`Set.encard`, so an infinite fixed-point set satisfies the hypothesis. -/
 theorem mem_center_of_three_le_encard_fixedBy
     (h : 3 ≤ (MulAction.fixedBy (OnePoint K) g).encard) : g ∈ Subgroup.center (GL (Fin 2) K) := by
   by_contra hg
   exact absurd (h.trans (encard_fixedBy_le_two hg)) (by norm_num)
 
-/-- **Three-point rigidity**: a matrix fixing a set of at least three points of the projective line
-is scalar, hence central in `GL₂(K)`. -/
+/-- *Three-point rigidity*: a matrix fixing a set of at least three points of the projective line
+is scalar, hence central in $`\operatorname{GL}_2(K)`. -/
 theorem mem_center_of_forall_smul_eq {S : Set (OnePoint K)} (hS : ∀ c ∈ S, g • c = c)
     (hcard : 3 ≤ S.encard) : g ∈ Subgroup.center (GL (Fin 2) K) :=
   mem_center_of_three_le_encard_fixedBy
@@ -166,16 +173,17 @@ namespace Matrix.ProjGenLinGroup
 
 variable {K : Type*} [Field K] [DecidableEq K]
 
-/-- **Three-point rigidity in `PGL₂(K)`**: an element of `PGL₂(K)` fixing a set of at least three
-points of the projective line is the identity. -/
+/-- *Three-point rigidity in $`\operatorname{PGL}_2(K)`*: an element of $`\operatorname{PGL}_2(K)`
+fixing a set of at least three points of the projective line is the identity. -/
 theorem eq_one_of_forall_smul_eq {x : PGL(2, K)} {S : Set (OnePoint K)} (hS : ∀ c ∈ S, x • c = c)
     (hcard : 3 ≤ S.encard) : x = 1 := by
   obtain ⟨g, rfl⟩ := mk_surjective x
   exact mk_eq_one.mpr (GeneralLinearGroup.mem_center_of_forall_smul_eq
     (fun c hc ↦ by simpa using hS c hc) hcard)
 
-/-- **A Möbius transformation is determined by three points**: two elements of `PGL₂(K)` acting the
-same way on a set of at least three points of the projective line are equal. -/
+/-- *A Möbius transformation is determined by three points*: two elements of
+$`\operatorname{PGL}_2(K)` acting the same way on a set of at least three points of the projective
+line are equal. -/
 theorem eq_of_forall_smul_eq {x y : PGL(2, K)} {S : Set (OnePoint K)} (hS : ∀ c ∈ S, x • c = y • c)
     (hcard : 3 ≤ S.encard) : x = y := by
   have key : ∀ c ∈ S, (y⁻¹ * x) • c = c := fun c hc ↦ by
@@ -188,10 +196,10 @@ end Matrix.ProjGenLinGroup
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-- The class of a matrix `A = !![a, b; c, d]` of `SL(2, ℝ)` whose trace has absolute value greater
-than `2` has two distinct fixed ideal points. When `c ≠ 0` they are the two real roots of its
-fixed-point polynomial; when `c = 0` they are `∞` and the single real root `b / (d - a)` of the
-then linear polynomial. -/
+/-- The class of a matrix {forward_lean}`A = !![a, b; c, d]` of $`\operatorname{SL}(2, \mathbb{R})`
+whose trace has absolute value greater than $`2` has two distinct fixed ideal points. When
+$`c \ne 0` they are the two real roots of its fixed-point polynomial; when $`c = 0` they are
+$`\infty` and the single real root $`b / (d - a)` of the then linear polynomial. -/
 theorem exists_ne_smul_eq_self_of_two_lt_abs_trace {A : SL(2, ℝ)}
     (h : 2 < |(A : Matrix (Fin 2) (Fin 2) ℝ).trace|) :
     ∃ ξ η : OnePoint ℝ, ξ ≠ η ∧ (A : PSL(2, ℝ)) • ξ = ξ ∧ (A : PSL(2, ℝ)) • η = η := by

@@ -6,19 +6,23 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Elementary generation over a Euclidean domain
 
-The Euclidean algorithm applied to pairs of coordinates gives elementary row operations taking
-any vector to a multiple of a chosen standard basis vector
-(`TauCeti.exists_mem_elementarySubgroup_mulVec_eq_single`). Applying this reduction to successive
-columns of an invertible matrix gives `TauCeti.elementarySubgroup_eq_ker_det_of_euclideanDomain`:
-in every finite size the elementary subgroup consists exactly of the matrices of determinant one.
+The Euclidean algorithm applied to pairs of coordinates gives elementary row operations taking any
+vector to a multiple of a chosen standard basis vector
+({forward}`TauCeti.exists_mem_elementarySubgroup_mulVec_eq_single`). Applying this reduction to
+successive columns of an invertible matrix gives
+{forward}`TauCeti.elementarySubgroup_eq_ker_det_of_euclideanDomain`: in every finite size the
+elementary subgroup consists exactly of the matrices of determinant one.
 
 ## References
 
-* C. A. Weibel, *The K-book*, Chapter III, Exercise 1.5.
+* C. A. Weibel, _The K-book_, Chapter III, Exercise 1.5.
 -/
 
 public section
@@ -33,10 +37,10 @@ section Column
 
 variable {n : Type*} [DecidableEq n] [Fintype n]
 
-/-- One run of the Euclidean algorithm on the coordinates `i` and `j` of a vector whose `j`-th
-coordinate is `x`: elementary row operations at `i` and `j` make one of these two coordinates
-vanish and leave all other coordinates unchanged. The induction is on `x` for the well-founded
-relation of the Euclidean domain. -/
+/-- One run of the Euclidean algorithm on the coordinates {lean}`i` and {lean}`j` of a vector whose
+{lean}`j`-th coordinate is {lean}`x`: elementary row operations at {lean}`i` and {lean}`j` make one
+of these two coordinates vanish and leave all other coordinates unchanged. The induction is on
+{lean}`x` for the well-founded relation of the Euclidean domain. -/
 private theorem exists_mem_elementarySubgroup_mulVec_eq_zero_or (x : R) :
     ∀ {i j : n}, i ≠ j → ∀ v : n → R, v j = x →
       ∃ e ∈ elementarySubgroup n R,
@@ -62,8 +66,9 @@ private theorem exists_mem_elementarySubgroup_mulVec_eq_zero_or (x : R) :
     exact hzero.symm
   · rw [Units.val_mul, ← mulVec_mulVec, ht, hfix k hkj hki, Function.update_of_ne hki]
 
-/-- Elementary row operations at `i` and `j` make the `j`-th coordinate of a vector over a
-Euclidean domain vanish and leave all coordinates other than the `i`-th and `j`-th unchanged. -/
+/-- Elementary row operations at {lean}`i` and {lean}`j` make the {lean}`j`-th coordinate of a
+vector over a Euclidean domain vanish and leave all coordinates other than the {lean}`i`-th and
+{lean}`j`-th unchanged. -/
 private theorem exists_mem_elementarySubgroup_mulVec_eq_zero {i j : n} (hij : i ≠ j)
     (v : n → R) :
     ∃ e ∈ elementarySubgroup n R, ((e : Matrix n n R) *ᵥ v) j = 0 ∧
@@ -80,7 +85,7 @@ private theorem exists_mem_elementarySubgroup_mulVec_eq_zero {i j : n} (hij : i 
       simp [hki, hkj, hfix k hki hkj]
   · exact ⟨e, he, hzero, hfix⟩
 
-/-- **Column reduction over a Euclidean domain.** An elementary matrix carries any vector over a
+/-- *Column reduction over a Euclidean domain.* An elementary matrix carries any vector over a
 Euclidean domain to a multiple of any chosen standard basis vector. -/
 theorem exists_mem_elementarySubgroup_mulVec_eq_single (v : n → R) (p : n) :
     ∃ e ∈ elementarySubgroup n R, ∃ d : R, (e : Matrix n n R) *ᵥ v = Pi.single p d := by
@@ -106,8 +111,8 @@ theorem exists_mem_elementarySubgroup_mulVec_eq_single (v : n → R) (p : n) :
     · exact hj
     · rw [hfix k (fun h ↦ hp.2 (h ▸ hk)) (fun h ↦ hjs (h ▸ hk)), hs k hk]
 
-/-- Over a Euclidean domain, as soon as there is a second index `q`, elementary row operations
-reduce the `p`-th column of an invertible matrix to the `p`-th standard basis vector. -/
+/-- Over a Euclidean domain, as soon as there is a second index {lean}`q`, elementary row operations
+reduce the {lean}`p`-th column of an invertible matrix to the {lean}`p`-th standard basis vector. -/
 private theorem exists_mem_elementarySubgroup_mul_col_eq_single {p q : n} (hqp : q ≠ p)
     (g : GL n R) :
     ∃ e ∈ elementarySubgroup n R,
@@ -131,9 +136,9 @@ private theorem exists_mem_elementarySubgroup_mul_col_eq_single {p q : n} (hqp :
 end Column
 
 /-- The inductive step of elementary generation: if every determinant-one matrix indexed by a
-type `m` is elementary, so is every determinant-one matrix indexed by `m ⊕ Fin 1`. The
+type {lean}`m` is elementary, so is every determinant-one matrix indexed by {lean}`m ⊕ Fin 1`. The
 last column is cleared to a basis vector by row operations, the last row is then cleared by a
-lower block unipotent matrix, and what remains is a determinant-one block `a ⊕ 1`. -/
+lower block unipotent matrix, and what remains is a determinant-one block $`a \oplus 1`. -/
 private theorem mem_elementarySubgroup_sum_of_det_eq_one {m : Type*} [DecidableEq m] [Fintype m]
     (hm : ∀ g : GL m R, GeneralLinearGroup.det g = 1 → g ∈ elementarySubgroup m R)
     {g : GL (m ⊕ Fin 1) R} (hg : GeneralLinearGroup.det g = 1) :
@@ -183,7 +188,7 @@ private theorem mem_elementarySubgroup_sum_of_det_eq_one {m : Type*} [DecidableE
   rw [hg', hblock]
   exact mul_mem (mul_mem (inv_mem he) hblock_mem) (inv_mem hL)
 
-/-- Elementary generation in the standard sizes `Fin m`, by induction on `m`. -/
+/-- Elementary generation in the standard sizes {lean}`Fin m`, by induction on {lean}`m`. -/
 private theorem mem_elementarySubgroup_fin_of_det_eq_one :
     ∀ (m : ℕ) {g : GL (Fin m) R}, GeneralLinearGroup.det g = 1 →
       g ∈ elementarySubgroup (Fin m) R
@@ -199,9 +204,10 @@ private theorem mem_elementarySubgroup_fin_of_det_eq_one :
 
 variable {n : Type*} [DecidableEq n] [Fintype n]
 
-/-- **Elementary generation over a Euclidean domain.** Over a Euclidean domain, an invertible
-matrix is a product of elementary matrices exactly when its determinant is one, in every finite
-size: `E n R = SL n R`. In particular this holds over `ℤ` and over every field. -/
+/-- *Elementary generation over a Euclidean domain.* Over a Euclidean domain, an invertible matrix
+is a product of elementary matrices exactly when its determinant is one, in every finite size:
+$`E(n, R) = \operatorname{SL}(n, R)`. In particular this holds over $`\mathbb{Z}` and over every
+field. -/
 theorem elementarySubgroup_eq_ker_det_of_euclideanDomain :
     elementarySubgroup n R = GeneralLinearGroup.det.ker := by
   refine le_antisymm elementarySubgroup_le_ker_det fun g hg ↦ ?_

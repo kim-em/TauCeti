@@ -13,12 +13,14 @@ public import TauCeti.LinearAlgebra.Matrix.SkewAdjoint
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short
 
+set_option doc.verso true
+
 /-!
 # The center of the symplectic group
 
-Over any commutative ring, a matrix commuting with every symplectic matrix is scalar.
-Consequently the center of `Sp₂ₘ` in positive rank consists of scalar matrices whose
-scalar squares to one. This description retains the infinitesimal center in characteristic two.
+Over any commutative ring, a matrix commuting with every symplectic matrix is scalar. Consequently
+the center of $`\operatorname{Sp}_{2m}` in positive rank consists of scalar matrices whose scalar
+squares to one. This description retains the infinitesimal center in characteristic two.
 
 The scalar homomorphism realizes square roots of one as central symplectic matrices,
 providing the pointwise description used for the center of the symplectic group scheme.
@@ -27,11 +29,11 @@ Over a field, a unipotent symplectic matrix is central precisely when it is the 
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), Chapter 21, the classical semisimple groups.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapter 21, the classical semisimple groups.
 
 The elementary matrices are those of
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long` and
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short`.
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long` and
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short`.
 -/
 
 public section
@@ -117,7 +119,7 @@ theorem mem_center_of_val_eq_scalar {g : GLSymplecticFin m R} {c : R}
 
 /-- The center of the symplectic group consists exactly of scalar matrices whose scalar squares to
 one. No reducedness or characteristic assumption is needed, and in rank zero the group is trivial
-and the scalar can be chosen to be `1`. -/
+and the scalar can be chosen to be $`1`. -/
 theorem mem_center_iff (g : GLSymplecticFin m R) :
     g ∈ Subgroup.center (GLSymplecticFin m R) ↔
       ∃ c : R, (g.val : Matrix _ _ R) = Matrix.scalar (Fin (m + m)) c ∧ c ^ 2 = 1 := by

@@ -8,86 +8,95 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short
 public import TauCeti.LinearAlgebra.Matrix.Minor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The special isogeny of `Sp₄` in characteristic two
+# The special isogeny of $`\operatorname{Sp}_4` in characteristic two
 
-Over a field of characteristic two the pinned group of type `B₂ = C₂` admits an endomorphism `τ`
-that exchanges the two root lengths, raising the parameter of a short simple root subgroup to the
-defining characteristic and leaving that of a long one alone. It is the *special isogeny*, and the
-finite Suzuki groups are cut out by the fixed points of its odd powers. This file constructs `τ`
-on `TauCeti.GLSymplecticFin 2 R` for every commutative ring `R` of characteristic two, and proves
-its action on the two simple root subgroups.
+Over a field of characteristic two the pinned group of type $`B_2 = C_2` admits an endomorphism
+$`\tau` that exchanges the two root lengths, raising the parameter of a short simple root subgroup
+to the defining characteristic and leaving that of a long one alone. It is the _special isogeny_,
+and the finite Suzuki groups are cut out by the fixed points of its odd powers. This file constructs
+$`\tau` on {name}`TauCeti.GLSymplecticFin` at $`2` over $`R` for every commutative ring $`R` of
+characteristic two, and proves its action on the two simple root subgroups.
 
 ## The construction
 
-`Sp₄` acts on `Λ² R⁴`, which is free of rank six. The alternating form gives a linear functional
-`φ` on that module, and the form read as a bivector gives an invariant element `ω`. In
-characteristic two, and only there, `φ ω = 2 = 0`, so `ω` lies in the rank-five kernel `W = ker φ`
-and the quotient `W ⧸ ⟨ω⟩` is free of rank four, carries the induced alternating form, and is
-acted on by `Sp₄`. Composing gives `Sp₄ → Sp₄`, and that composite is the special isogeny.
+$`\operatorname{Sp}_4` acts on $`\Lambda^2 R^4`, which is free of rank six. The alternating form
+gives a linear functional $`\varphi` on that module, and the form read as a bivector gives an
+invariant element $`\omega`. In characteristic two, and only there, $`\varphi \omega = 2 = 0`, so
+$`\omega` lies in the rank-five kernel $`W = \ker \varphi` and the quotient
+$`W / \langle\omega\rangle` is free of rank four, carries the induced alternating form, and is acted
+on by $`\operatorname{Sp}_4`. Composing gives $`\operatorname{Sp}_4 \to \operatorname{Sp}_4`, and
+that composite is the special isogeny.
 
-The four bivectors `e₀∧e₁`, `e₀∧e₃`, `e₂∧e₃`, `e₁∧e₂` are a basis of a complement of `⟨ω⟩` in `W`,
-because they are exactly the coordinate bivectors on which the form vanishes, `ω` being supported
-on the other two. So no correction term is needed when passing to the quotient, and the matrix of
-the composite in that basis is simply the matrix of `2 × 2` minors of `g` on those four index
-pairs. That matrix is `Matrix.symplecticSpecialIsogeny`. The exterior square is the reason for
-the construction but is not itself used below, so no exterior power appears.
+The four bivectors $`e_0\land e_1`, $`e_0\land e_3`, $`e_2\land e_3`, $`e_1\land e_2` are a basis of
+a complement of $`\langle\omega\rangle` in $`W`, because they are exactly the coordinate bivectors
+on which the form vanishes, $`\omega` being supported on the other two. So no correction term is
+needed when passing to the quotient, and the matrix of the composite in that basis is simply the
+matrix of $`2 \times 2` minors of $`g` on those four index pairs. That matrix is
+{forward}`Matrix.symplecticSpecialIsogeny`. The exterior square is the reason for the construction
+but is not itself used below, so no exterior power appears.
 
 The order of the four pairs is chosen so that the induced form is again the standard one: the
 first pairs with the third and the second with the fourth, matching
-`TauCeti.JFin 2 R`.
+{name}`TauCeti.JFin` at $`2` over $`R`.
 
 ## Where characteristic two enters
 
 Multiplicativity fails in odd characteristic. Expanding a minor of a product over the six index
 pairs, four terms assemble the product of the two minor matrices and the two carried by the pairs
-`(0,2)` and `(1,3)` leave `2` times a product of minors. Characteristic two is what kills that
+$`(0,2)` and $`(1,3)` leave $`2` times a product of minors. Characteristic two is what kills that
 remainder, which is why the construction has no counterpart in odd characteristic. It is used
 again in each of the results that follow: that the isogeny commutes with the symplectic adjoint,
 that it carries a symplectic matrix to a symplectic one, and the square relation.
 
-Nothing here concerns fixed points, finiteness or simplicity, and the odd powers `τ ^ (2m+1)` that
-cut out the Suzuki groups are not taken. Two properties of `τ` are recorded independently of each
-other: its action on the simple root subgroups, raising the parameter of a short one to the second
-power and leaving that of a long one alone, and the square relation `τ ^ 2 = Frob₂`. Neither is
-derived from the other, and nothing below shows that the action on root subgroups determines an
-endomorphism over an arbitrary commutative ring.
+Nothing here concerns fixed points, finiteness or simplicity, and the odd powers $`\tau^{2m+1}` that
+cut out the Suzuki groups are not taken. Two properties of $`\tau` are recorded independently of
+each other: its action on the simple root subgroups, raising the parameter of a short one to the
+second power and leaving that of a long one alone, and the square relation
+$`\tau^2 = \operatorname{Frob}_2`. Neither is derived from the other, and nothing below shows that
+the action on root subgroups determines an endomorphism over an arbitrary commutative ring.
 
 ## Main definitions
 
-* `Matrix.symplecticSpecialIsogeny`: the matrix of `2 × 2` minors on the four form-free index
-  pairs.
-* `TauCeti.specialIsogeny`: the resulting endomorphism of `TauCeti.GLSymplecticFin 2 R` in
-  characteristic two.
+* {forward}`Matrix.symplecticSpecialIsogeny`: the matrix of $`2 \times 2` minors on the four
+  form-free index pairs.
+* {forward}`TauCeti.specialIsogeny`: the resulting endomorphism of {name}`TauCeti.GLSymplecticFin`
+  at $`2` over $`R` in characteristic two.
 
 ## Main results
 
-* `TauCeti.pairMinor_row_add_eq_neg_jFin` and
-  `TauCeti.pairMinor_column_add_eq_neg_jFin`: the symplectic condition read on minors, along rows
-  and along columns.
-* `Matrix.symplecticSpecialIsogeny_mul`: multiplicativity on symplectic matrices in characteristic
-  two.
-* `Matrix.symplecticSpecialIsogeny_mul_jFin_mul_transpose`: the image of a symplectic matrix is
-  symplectic.
-* `TauCeti.specialIsogeny_differenceShortRootUnit` and
-  `TauCeti.specialIsogeny_positiveLongRootTransvectionUnit`: the pinning equations
-  `τ (x_{e₀-e₁}(t)) = x_{2e₁}(t²)` and `τ (x_{2e₁}(t)) = x_{e₀-e₁}(t)`, which exchange the two
-  root lengths with exponent two on the short root and one on the long root, together with
-  `TauCeti.specialIsogeny_differenceShortRootUnit_one_zero` and
-  `TauCeti.specialIsogeny_negativeLongRootTransvectionUnit` on the two negative simple roots.
-* `Matrix.symplecticSpecialIsogeny_symplecticSpecialIsogeny` and
-  `TauCeti.specialIsogeny_specialIsogeny`: the square relation `τ ^ 2 = Frob₂`, on matrices
-  and on the group, with `TauCeti.specialIsogeny_comp_specialIsogeny` for the composite of the
-  endomorphism with itself.
+* {forward}`TauCeti.pairMinor_row_add_eq_neg_jFin` and
+  {forward}`TauCeti.pairMinor_column_add_eq_neg_jFin`: the symplectic condition read on minors,
+  along rows and along columns.
+* {forward}`Matrix.symplecticSpecialIsogeny_mul`: multiplicativity on symplectic matrices in
+  characteristic two.
+* {forward}`Matrix.symplecticSpecialIsogeny_mul_jFin_mul_transpose`: the image of a symplectic
+  matrix is symplectic.
+* {forward}`TauCeti.specialIsogeny_differenceShortRootUnit` and
+  {forward}`TauCeti.specialIsogeny_positiveLongRootTransvectionUnit`: the pinning equations
+  $`\tau (x_{e_0-e_1}(t)) = x_{2e_1}(t^2)` and $`\tau (x_{2e_1}(t)) = x_{e_0-e_1}(t)`, which
+  exchange the two root lengths with exponent two on the short root and one on the long root,
+  together with {forward}`TauCeti.specialIsogeny_differenceShortRootUnit_one_zero` and
+  {forward}`TauCeti.specialIsogeny_negativeLongRootTransvectionUnit` on the two negative simple
+  roots.
+* {forward}`Matrix.symplecticSpecialIsogeny_symplecticSpecialIsogeny` and
+  {forward}`TauCeti.specialIsogeny_specialIsogeny`: the square relation
+  $`\tau^2 = \operatorname{Frob}_2`, on matrices and on the group, with
+  {forward}`TauCeti.specialIsogeny_comp_specialIsogeny` for the composite of the endomorphism with
+  itself.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §12.3 and §13.4, for the exceptional isogenies and
+* R. W. Carter, _Simple Groups of Lie Type_, §12.3 and §13.4, for the exceptional isogenies and
   the groups their odd powers cut out.
-* R. Steinberg, *Endomorphisms of linear algebraic groups*, Memoirs AMS **80** (1968), §11.
-* *On the cohomology of the Ree groups and kernels of exceptional isogenies*,
-  [arXiv:2108.06291](https://arxiv.org/abs/2108.06291), for the formulation `τ ² = Frob_p`.
+* R. Steinberg, _Endomorphisms of linear algebraic groups_, Memoirs AMS *80* (1968), §11.
+* _On the cohomology of the Ree groups and kernels of exceptional isogenies_,
+  [arXiv:2108.06291](https://arxiv.org/abs/2108.06291), for the formulation
+  $`\tau^2 = \operatorname{Frob}_p`.
 -/
 public section
 
@@ -101,7 +110,7 @@ variable {R : Type u} [CommRing R]
 
 variable {g : Matrix (Fin 4) (Fin 4) R}
 
-/-- **The symplectic condition, read on minors.** The two minors supported by the form on a fixed
+/-- *The symplectic condition, read on minors.* The two minors supported by the form on a fixed
 row pair sum to the corresponding entry of the form. -/
 theorem pairMinor_row_add_eq_neg_jFin (hg : g * JFin 2 R * gᵀ = JFin 2 R) (p : Fin 4 × Fin 4) :
     pairMinor g p (0, 2) + pairMinor g p (1, 3) = -JFin 2 R p.1 p.2 := by
@@ -110,7 +119,7 @@ theorem pairMinor_row_add_eq_neg_jFin (hg : g * JFin 2 R * gᵀ = JFin 2 R) (p :
     pairMinor_eq] at h ⊢
   linear_combination -h
 
-/-- **The symplectic condition, read on minors along columns.** The two minors supported by the
+/-- *The symplectic condition, read on minors along columns.* The two minors supported by the
 form on a fixed column pair sum to the corresponding entry of the form. -/
 theorem pairMinor_column_add_eq_neg_jFin (hg : g * JFin 2 R * gᵀ = JFin 2 R) (q : Fin 4 × Fin 4) :
     pairMinor g (0, 2) q + pairMinor g (1, 3) q = -JFin 2 R q.1 q.2 := by
@@ -121,7 +130,7 @@ theorem pairMinor_column_add_eq_neg_jFin (hg : g * JFin 2 R * gᵀ = JFin 2 R) (
 
 /-! ### The special isogeny on matrices -/
 
-/-- The four coordinate pairs whose `2 × 2` minors carry the special isogeny. -/
+/-- The four coordinate pairs whose $`2 \times 2` minors carry the special isogeny. -/
 def specialIsogenyPair : Fin 4 → Fin 4 × Fin 4 := ![(0, 1), (0, 3), (2, 3), (1, 2)]
 
 @[simp] theorem specialIsogenyPair_zero : specialIsogenyPair 0 = (0, 1) := by
@@ -136,7 +145,7 @@ def specialIsogenyPair : Fin 4 → Fin 4 × Fin 4 := ![(0, 1), (0, 3), (2, 3), (
 @[simp] theorem specialIsogenyPair_three : specialIsogenyPair 3 = (1, 2) := by
   rw [specialIsogenyPair]; rfl
 
-/-- The `J`-supported pairs are exactly the two omitted ones. -/
+/-- The {name}`J`-supported pairs are exactly the two omitted ones. -/
 @[simp]
 theorem jFin_specialIsogenyPair_eq_zero (i : Fin 4) :
     JFin 2 R (specialIsogenyPair i).1 (specialIsogenyPair i).2 = 0 := by
@@ -150,7 +159,7 @@ open TauCeti
 
 variable {R : Type u} [CommRing R] {g : Matrix (Fin 4) (Fin 4) R}
 
-/-- The symplectic adjoint `-(J Mᵀ J)`, written out. -/
+/-- The symplectic adjoint $`-(J M^T J)`, written out. -/
 private theorem neg_jFin_mul_transpose_mul_jFin_eq (M : Matrix (Fin 4) (Fin 4) R) :
     -(JFin 2 R * Mᵀ * JFin 2 R) =
       !![M 2 2, M 3 2, -M 0 2, -M 1 2;
@@ -161,7 +170,7 @@ private theorem neg_jFin_mul_transpose_mul_jFin_eq (M : Matrix (Fin 4) (Fin 4) R
   ext i j
   fin_cases i <;> fin_cases j <;> simp [Matrix.mul_apply, Fin.sum_univ_four, -Matrix.cons_mul]
 
-/-- The matrix of `2 × 2` minors on the four pairs. -/
+/-- The matrix of $`2 \times 2` minors on the four pairs. -/
 def symplecticSpecialIsogeny (g : Matrix (Fin 4) (Fin 4) R) : Matrix (Fin 4) (Fin 4) R :=
   Matrix.of fun i j => pairMinor g (specialIsogenyPair i) (specialIsogenyPair j)
 
@@ -262,7 +271,7 @@ theorem symplecticSpecialIsogeny_map {S : Type*} [CommRing S] (f : R →+* S)
 
 /-! ### The square of the special isogeny -/
 
-/-- **The square of the special isogeny is the Frobenius.** -/
+/-- *The square of the special isogeny is the Frobenius.* -/
 @[simp]
 theorem symplecticSpecialIsogeny_symplecticSpecialIsogeny [CharP R 2]
     (hg : g * JFin 2 R * gᵀ = JFin 2 R) :
@@ -289,13 +298,14 @@ namespace TauCeti
 
 variable {R : Type u} [CommRing R]
 
-/-! ### The special isogeny as an endomorphism of `Sp₄` -/
+/-! ### The special isogeny as an endomorphism of $`\operatorname{Sp}_4` -/
 
 section CharTwo
 
 variable [CharP R 2]
 
-/-- The special isogeny of `Sp₄`, as a monoid homomorphism into the matrix monoid. -/
+/-- The special isogeny of $`\operatorname{Sp}_4`, as a monoid homomorphism into the matrix monoid.
+-/
 private def specialIsogenyToMatrix :
     GLSymplecticFin 2 R →* Matrix (Fin (2 + 2)) (Fin (2 + 2)) R where
   toFun M := symplecticSpecialIsogeny ((M : GL (Fin (2 + 2)) R) :
@@ -313,7 +323,7 @@ private theorem specialIsogenyToMatrix_apply (M : GLSymplecticFin 2 R) :
   rw [specialIsogenyToMatrix]
   rfl
 
-/-- **The special isogeny of `Sp₄` in characteristic two.** -/
+/-- *The special isogeny of $`\operatorname{Sp}_4` in characteristic two.* -/
 def specialIsogeny : GLSymplecticFin 2 R →* GLSymplecticFin 2 R :=
   MonoidHom.codRestrict (specialIsogenyToMatrix (R := R)).toHomUnits (GLSymplecticFin 2 R)
     fun M => by
@@ -321,7 +331,7 @@ def specialIsogeny : GLSymplecticFin 2 R →* GLSymplecticFin 2 R :=
       simpa using symplecticSpecialIsogeny_mul_jFin_mul_transpose
         (GLSymplecticFin.mem_iff.mp M.property)
 
-/-- The matrix underlying the special isogeny is the matrix of `2 × 2` minors. -/
+/-- The matrix underlying the special isogeny is the matrix of $`2 \times 2` minors. -/
 @[simp]
 theorem coe_specialIsogeny (M : GLSymplecticFin 2 R) :
     (((specialIsogeny M : GLSymplecticFin 2 R) : GL (Fin (2 + 2)) R) :
@@ -333,7 +343,7 @@ theorem coe_specialIsogeny (M : GLSymplecticFin 2 R) :
 
 end CharTwo
 
-/-- **The special isogeny is natural in the value ring**, so a consumer can transport it along a
+/-- *The special isogeny is natural in the value ring*, so a consumer can transport it along a
 morphism of characteristic-two rings without unfolding the minor construction. -/
 @[simp]
 theorem map_specialIsogeny [CharP R 2] {S : Type*} [CommRing S] [CharP S 2] (f : R →+* S)
@@ -356,7 +366,7 @@ private theorem fse_inl_one : finSumFinEquiv (Sum.inl (1 : Fin 2)) = (1 : Fin (2
 private theorem fse_inr_zero : finSumFinEquiv (Sum.inr (0 : Fin 2)) = (2 : Fin (2 + 2)) := rfl
 private theorem fse_inr_one : finSumFinEquiv (Sum.inr (1 : Fin 2)) = (3 : Fin (2 + 2)) := rfl
 
-/-- The short simple root element `x_{e₀-e₁}(t)` of `Sp₄`, written out. -/
+/-- The short simple root element $`x_{e_0-e_1}(t)` of $`\operatorname{Sp}_4`, written out. -/
 private theorem coe_differenceShortRootUnit_zero_one (t : R) :
     (((GLSymplecticFin.differenceShortRootUnit (show (0 : Fin 2) ≠ 1 by decide) t :
           GLSymplecticFin 2 R) : GL (Fin (2 + 2)) R) :
@@ -367,7 +377,7 @@ private theorem coe_differenceShortRootUnit_zero_one (t : R) :
   fin_cases a <;> fin_cases b <;>
     simp [Matrix.single, fse_inl_zero, fse_inl_one, fse_inr_zero, fse_inr_one]
 
-/-- The long simple root element `x_{2e₁}(t)` of `Sp₄`, written out. -/
+/-- The long simple root element $`x_{2e_1}(t)` of $`\operatorname{Sp}_4`, written out. -/
 private theorem coe_positiveLongRootTransvectionUnit_one (t : R) :
     (((GLSymplecticFin.positiveLongRootTransvectionUnit (1 : Fin 2) t : GLSymplecticFin 2 R) :
         GL (Fin (2 + 2)) R) : Matrix (Fin (2 + 2)) (Fin (2 + 2)) R) =
@@ -378,7 +388,7 @@ private theorem coe_positiveLongRootTransvectionUnit_one (t : R) :
     simp [Matrix.transvection, Matrix.single, fse_inl_one, fse_inr_one]
 
 /-- The special isogeny carries the short simple root subgroup to the long one and squares the
-parameter: `τ (x_{e₀-e₁}(t)) = x_{2e₁}(t²)`. -/
+parameter: $`\tau (x_{e_0-e_1}(t)) = x_{2e_1}(t^2)`. -/
 @[simp]
 theorem specialIsogeny_differenceShortRootUnit [CharP R 2] (t : R) :
     specialIsogeny
@@ -397,7 +407,7 @@ theorem specialIsogeny_differenceShortRootUnit [CharP R 2] (t : R) :
     (first | ring1 | (rw [CharTwo.neg_eq]; ring1))
 
 /-- The special isogeny carries the long simple root subgroup to the short one and keeps the
-parameter: `τ (x_{2e₁}(t)) = x_{e₀-e₁}(t)`. -/
+parameter: $`\tau (x_{2e_1}(t)) = x_{e_0-e_1}(t)`. -/
 @[simp]
 theorem specialIsogeny_positiveLongRootTransvectionUnit [CharP R 2] (t : R) :
     specialIsogeny (GLSymplecticFin.positiveLongRootTransvectionUnit 1 t) =
@@ -413,7 +423,7 @@ theorem specialIsogeny_positiveLongRootTransvectionUnit [CharP R 2] (t : R) :
       cons_val, cons_val_zero, cons_val_one, cons_val_fin_one, Fin.isValue, Fin.zero_eta,
       Fin.mk_one, Fin.reduceFinMk] <;> ring1
 
-/-- The short simple root element `x_{e₁-e₀}(t)` of `Sp₄`, written out. -/
+/-- The short simple root element $`x_{e_1-e_0}(t)` of $`\operatorname{Sp}_4`, written out. -/
 private theorem coe_differenceShortRootUnit_one_zero (t : R) :
     (((GLSymplecticFin.differenceShortRootUnit (show (1 : Fin 2) ≠ 0 by decide) t :
           GLSymplecticFin 2 R) : GL (Fin (2 + 2)) R) :
@@ -424,7 +434,7 @@ private theorem coe_differenceShortRootUnit_one_zero (t : R) :
   fin_cases a <;> fin_cases b <;>
     simp [Matrix.single, fse_inl_zero, fse_inl_one, fse_inr_zero, fse_inr_one]
 
-/-- The long simple root element `x_{-2e₁}(t)` of `Sp₄`, written out. -/
+/-- The long simple root element $`x_{-2e_1}(t)` of $`\operatorname{Sp}_4`, written out. -/
 private theorem coe_negativeLongRootTransvectionUnit_one (t : R) :
     (((GLSymplecticFin.negativeLongRootTransvectionUnit (1 : Fin 2) t : GLSymplecticFin 2 R) :
         GL (Fin (2 + 2)) R) : Matrix (Fin (2 + 2)) (Fin (2 + 2)) R) =
@@ -435,7 +445,7 @@ private theorem coe_negativeLongRootTransvectionUnit_one (t : R) :
     simp [Matrix.transvection, Matrix.single, fse_inl_one, fse_inr_one]
 
 /-- The special isogeny on the negative short simple root subgroup:
-`τ (x_{e₁-e₀}(t)) = x_{-2e₁}(t²)`. -/
+$`\tau (x_{e_1-e_0}(t)) = x_{-2e_1}(t^2)`. -/
 @[simp]
 theorem specialIsogeny_differenceShortRootUnit_one_zero [CharP R 2] (t : R) :
     specialIsogeny
@@ -454,7 +464,7 @@ theorem specialIsogeny_differenceShortRootUnit_one_zero [CharP R 2] (t : R) :
     (first | ring1 | (rw [CharTwo.neg_eq]; ring1))
 
 /-- The special isogeny on the negative long simple root subgroup:
-`τ (x_{-2e₁}(t)) = x_{e₁-e₀}(t)`. -/
+$`\tau (x_{-2e_1}(t)) = x_{e_1-e_0}(t)`. -/
 @[simp]
 theorem specialIsogeny_negativeLongRootTransvectionUnit [CharP R 2] (t : R) :
     specialIsogeny (GLSymplecticFin.negativeLongRootTransvectionUnit 1 t) =
@@ -470,7 +480,7 @@ theorem specialIsogeny_negativeLongRootTransvectionUnit [CharP R 2] (t : R) :
       cons_val, cons_val_zero, cons_val_one, cons_val_fin_one, Fin.isValue, Fin.zero_eta,
       Fin.mk_one, Fin.reduceFinMk] <;> ring1
 
-/-- **The square of the special isogeny is the Frobenius**, on the symplectic group. -/
+/-- *The square of the special isogeny is the Frobenius*, on the symplectic group. -/
 @[simp]
 theorem specialIsogeny_specialIsogeny [CharP R 2] (M : GLSymplecticFin 2 R) :
     specialIsogeny (specialIsogeny M) = GLSymplecticFin.map 2 R (frobenius R 2) M := by
@@ -482,7 +492,7 @@ theorem specialIsogeny_specialIsogeny [CharP R 2] (M : GLSymplecticFin 2 R) :
   ext i j
   simp [frobenius_def]
 
-/-- **The square of the special isogeny is the Frobenius**, as an identity of monoid
+/-- *The square of the special isogeny is the Frobenius*, as an identity of monoid
 homomorphisms, so a consumer can rewrite the composite itself rather than each of its values. -/
 @[simp]
 theorem specialIsogeny_comp_specialIsogeny [CharP R 2] :

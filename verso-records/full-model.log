@@ -3998,3 +3998,5 @@
 2026-12-25 03:41:30 chunk 164: 500 files from TauCeti/LinearAlgebra/End/FamilyInvariant.lean to TauCeti/LinearAlgebra/IntegralLattice/RootLattice/TypeD/Plus/Basic.lean
 2026-12-25 04:15:22 chunk 164 done in 2032s: 500 files, chunk cost $30.63, escalated 106, errors 0; total 49551 files, $3192.25
 2026-12-25 04:15:25 chunk 165: 500 files from TauCeti/LinearAlgebra/IntegralLattice/RootLattice/TypeD/Plus/Isometry.lean to TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Conjugation.lean
+2026-12-25 04:54:50 chunk 165 done in 2365s: 500 files, chunk cost $34.38, escalated 109, errors 0; total 50051 files, $3226.64
+2026-12-25 04:54:53 chunk 166: 500 files from TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Coprime.lean to TauCeti/LinearAlgebra/Matrix/Kronecker/ShortGenerators.lean

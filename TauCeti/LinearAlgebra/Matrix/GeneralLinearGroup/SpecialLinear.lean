@@ -8,40 +8,47 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjAct
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Scalar multiples of determinant-one matrices and `SL` versus `GL` conjugacy
+# Scalar multiples of determinant-one matrices and $`\operatorname{SL}` versus $`\operatorname{GL}`
+conjugacy
 
 Over an algebraically closed field, every invertible matrix is a determinant-one matrix
 times a scalar matrix. Consequently, a subspace stable under the special linear group
 and scalar matrices is stable under the general linear group.
 
-The factorization uses Mathlib's `ProjectiveSpecialLinearGroup.toPGL_surj_of_roots`
-when units have roots, and `ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed` over
-algebraically closed fields.
-The empty matrix index is included.
+The factorization uses Mathlib's
+{name (full := Matrix.ProjectiveSpecialLinearGroup.toPGL_surj_of_roots)}`ProjectiveSpecialLinearGroup.toPGL_surj_of_roots`
+when units have roots, and
+{name (full := Matrix.ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed)}`ProjectiveSpecialLinearGroup.isoPSLOfAlgClosed`
+over algebraically closed fields. The empty matrix index is included.
 
 The file also compares conjugacy of matrices under the two groups. By
-`Matrix.GeneralLinearGroup.toConjAct_smul_mem_orbit_specialLinearGroup_iff`, a `GL(n, K)`-conjugate
-of `X` is an `SL(n, K)`-conjugate exactly when the determinant of the conjugator is corrected by an
-invertible matrix in the centralizer of `X`. Scalar matrices commute with everything, so they
-supply this correction whenever the determinant of the conjugator is the determinant of a scalar
-matrix: when every unit has a root of degree the matrix size, and, through the factorization above,
-over an algebraically closed field. In both cases the conjugation orbits of `SL(n, K)` and
-`GL(n, K)` on `Matrix n n K` agree; over an algebraically closed field this holds for every index
+{name}`Matrix.GeneralLinearGroup.toConjAct_smul_mem_orbit_specialLinearGroup_iff`, a
+$`\operatorname{GL}(n, K)`-conjugate of $`X` is an $`\operatorname{SL}(n, K)`-conjugate exactly when
+the determinant of the conjugator is corrected by an invertible matrix in the centralizer of $`X`.
+Scalar matrices commute with everything, so they supply this correction whenever the determinant of
+the conjugator is the determinant of a scalar matrix: when every unit has a root of degree the
+matrix size, and, through the factorization above, over an algebraically closed field. In both cases
+the conjugation orbits of $`\operatorname{SL}(n, K)` and $`\operatorname{GL}(n, K)` on
+{forward_lean}`Matrix n n K` agree; over an algebraically closed field this holds for every index
 type, including the empty and the one-element ones.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.exists_toGL_mul_scalar_eq`: over an algebraically closed field, an
-  invertible matrix is a determinant-one matrix times a scalar matrix.
-* `Matrix.GeneralLinearGroup.orbit_conjAct_specialLinearGroup_eq_of_roots` and
-  `Matrix.GeneralLinearGroup.orbit_conjAct_specialLinearGroup_eq`: when units have roots of degree
-  the matrix size, and over an algebraically closed field, the `SL(n, K)`- and
-  `GL(n, K)`-conjugacy classes of a matrix agree.
-* `Matrix.ProjectiveSpecialLinearGroup.bijective_toPGL_subgroupComap_of_roots`: when units have
-  roots of degree the matrix size, the inclusion `PSL(n, K) → PGL(n, K)` identifies the preimage
-  of a subgroup of `PGL(n, K)` with that subgroup.
+* {forward}`Matrix.GeneralLinearGroup.exists_toGL_mul_scalar_eq`: over an algebraically closed
+  field, an invertible matrix is a determinant-one matrix times a scalar matrix.
+* {forward}`Matrix.GeneralLinearGroup.orbit_conjAct_specialLinearGroup_eq_of_roots` and
+  {forward}`Matrix.GeneralLinearGroup.orbit_conjAct_specialLinearGroup_eq`: when units have roots of
+  degree the matrix size, and over an algebraically closed field, the $`\operatorname{SL}(n, K)`-
+  and $`\operatorname{GL}(n, K)`-conjugacy classes of a matrix agree.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.bijective_toPGL_subgroupComap_of_roots`: when units
+  have roots of degree the matrix size, the inclusion
+  $`\operatorname{PSL}(n, K) \to \operatorname{PGL}(n, K)` identifies the preimage of a subgroup of
+  $`\operatorname{PGL}(n, K)` with that subgroup.
 -/
 
 public section
@@ -62,7 +69,8 @@ theorem exists_toGL_mul_scalar_eq_of_roots [CommRing K] (g : GL ι K)
     obtain ⟨z, hz⟩ := ProjGenLinGroup.mk_eq_mk_iff.mp hs
     exact ⟨s, z, hz⟩
 
-/-- A scalar matrix with the determinant of `g` corrects `g` to a determinant-one conjugator. -/
+/-- A scalar matrix with the determinant of {lean}`g` corrects {lean}`g` to a determinant-one
+conjugator. -/
 private theorem toConjAct_smul_mem_orbit_specialLinearGroup_of_det_scalar [CommRing K]
     (g : GL ι K) (z : Kˣ) (hz : det (scalar ι z) = det g) (X : Matrix ι ι K) :
     ConjAct.toConjAct g • X ∈ MulAction.orbit (ConjAct (SpecialLinearGroup ι K)) X := by
@@ -71,8 +79,8 @@ private theorem toConjAct_smul_mem_orbit_specialLinearGroup_of_det_scalar [CommR
   exact Matrix.scalar_commute _ (Commute.all _) X
 
 /-- If every unit has a root of degree equal to the matrix size, the conjugation orbit of a square
-matrix under `SL(n, K)` is its conjugation orbit under `GL(n, K)`: a scalar matrix with the
-determinant of the conjugator corrects it. -/
+matrix under $`\operatorname{SL}(n, K)` is its conjugation orbit under $`\operatorname{GL}(n, K)`: a
+scalar matrix with the determinant of the conjugator corrects it. -/
 theorem orbit_conjAct_specialLinearGroup_eq_of_roots [CommRing K]
     (hK : ∀ r : Kˣ, ∃ z : Kˣ, z ^ Fintype.card ι = r) (X : Matrix ι ι K) :
     MulAction.orbit (ConjAct (SpecialLinearGroup ι K)) X =
@@ -100,10 +108,11 @@ theorem exists_toGL_mul_scalar_eq (g : GL ι K) :
     obtain ⟨z, hz⟩ := ProjGenLinGroup.mk_eq_mk_iff.mp hs'
     exact ⟨s, z, hz⟩
 
-/-- **`SL` and `GL` conjugacy agree over an algebraically closed field.** The conjugation orbit of
-a square matrix under `SL(n, K)` is its conjugation orbit under `GL(n, K)`: a conjugator `g` is a
-determinant-one matrix times a scalar matrix, and the scalar matrix commutes with everything.
-This includes the empty and the one-element index types. -/
+/-- *$`\operatorname{SL}` and $`\operatorname{GL}` conjugacy agree over an algebraically closed
+field.* The conjugation orbit of a square matrix under $`\operatorname{SL}(n, K)` is its conjugation
+orbit under $`\operatorname{GL}(n, K)`: a conjugator $`g` is a determinant-one matrix times a scalar
+matrix, and the scalar matrix commutes with everything. This includes the empty and the one-element
+index types. -/
 theorem orbit_conjAct_specialLinearGroup_eq (X : Matrix ι ι K) :
     MulAction.orbit (ConjAct (SpecialLinearGroup ι K)) X =
       MulAction.orbit (ConjAct (GL ι K)) X := by
@@ -121,7 +130,8 @@ namespace Matrix.ProjectiveSpecialLinearGroup
 variable {ι K : Type*} [Fintype ι] [DecidableEq ι] [CommRing K]
 
 /-- If every unit has a root of degree equal to the matrix size, the inclusion
-`PSL(n, K) → PGL(n, K)` identifies the preimage of a subgroup of `PGL(n, K)` with that subgroup. -/
+$`\operatorname{PSL}(n, K) \to \operatorname{PGL}(n, K)` identifies the preimage of a subgroup of
+$`\operatorname{PGL}(n, K)` with that subgroup. -/
 theorem bijective_toPGL_subgroupComap_of_roots
     (hK : ∀ r : Kˣ, ∃ z : Kˣ, z ^ Fintype.card ι = r) (H : Subgroup (ProjGenLinGroup ι K)) :
     Function.Bijective ((toPGL (n := ι) (R := K)).subgroupComap H) :=

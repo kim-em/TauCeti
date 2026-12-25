@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.RingTheory.LocalRing.RingHom.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting invertible matrices
@@ -15,19 +18,22 @@ An invertible matrix lifts along a surjective ring homomorphism that reflects un
 quotient map by an ideal contained in the Jacobson radical: lift its entries arbitrarily, and the
 determinant of the lift is a unit because its image is one.
 
-This is the general-linear counterpart of `Matrix.SpecialLinearGroup.map_surjective`. It makes
-reduction `GL_n(O) → GL_n(O ⧸ I)` surjective over a local ring `O`, so that indices of
-congruence subgroups of `GL_n(O)` can be computed over `O ⧸ I`.
+This is the general-linear counterpart of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift")}`Matrix.SpecialLinearGroup.map_surjective`.
+It makes reduction $`\operatorname{GL}_n(O) \to \operatorname{GL}_n(O / I)` surjective over a local
+ring $`O`, so that indices of congruence subgroups of $`\operatorname{GL}_n(O)` can be computed over
+$`O / I`.
 
 ## Main declarations
 
-* `Matrix.GeneralLinearGroup.map_surjective`: a surjective ring homomorphism that reflects units
-  is surjective on general linear groups.
-* `Matrix.GeneralLinearGroup.exists_isUnit_inv_apply_and_apply`: in `GL_n(R)` over a commutative
-  local ring `R`, every column `i` has a row `r` where both `g⁻¹ i r` and `g r i` are units
-  (adapted from `New.exists_v_entry_eq_one_of_mem_intGL` in
-  `src/Lib/LocalGL/Iwahori/SphericalExponents.lean` of grh-lean,
-  https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
+* {forward}`Matrix.GeneralLinearGroup.map_surjective`: a surjective ring homomorphism that reflects
+  units is surjective on general linear groups.
+* {forward}`Matrix.GeneralLinearGroup.exists_isUnit_inv_apply_and_apply`: in
+  $`\operatorname{GL}_n(R)` over a commutative local ring $`R`, every column $`i` has a row $`r`
+  where both $`g^{-1} i r` and $`g r i` are units (adapted from the source's lemma that an integral
+  invertible matrix has an entry equal to one in
+  [src/Lib/LocalGL/Iwahori/SphericalExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SphericalExponents.lean)
+  of grh-lean, https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
 -/
 
 public section
@@ -49,8 +55,8 @@ theorem map_surjective (φ : R →+* S) [IsLocalHom φ] (hφ : Function.Surjecti
   refine ⟨mk'' (Matrix.of a) hunit, ext fun i j ↦ ?_⟩
   simp [ha]
 
-/-- For an invertible matrix `g : GL n R` over a commutative local ring `R` and any index `i : n`,
-there is an index `r : n` such that both `(g⁻¹) i r` and `g r i` are units. -/
+/-- For an invertible matrix {lean}`g : GL n R` over a commutative local ring {lean}`R` and any
+index $`i : n`, there is an index $`r : n` such that both $`(g^{-1}) i r` and $`g r i` are units. -/
 theorem exists_isUnit_inv_apply_and_apply [IsLocalRing R] (g : GL n R) (i : n) :
     ∃ r : n, IsUnit (((g⁻¹ : GL n R) : Matrix n n R) i r) ∧ IsUnit ((g : Matrix n n R) r i) := by
   have h1 : ∑ r : n, ((g⁻¹ : GL n R) : Matrix n n R) i r * (g : Matrix n n R) r i = 1 := by

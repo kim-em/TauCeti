@@ -9,57 +9,69 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similit
 import TauCeti.Data.Matrix.Block
 -- Used in the body of `TauCeti.GSp.blockUpperTriangularOf`: the Levi element `diag(A, (A⁻¹)ᵀ)`.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Levi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Siegel parabolic subgroup of the symplectic similitude group
 
-Write a similitude `γ ∈ GSp(l ⊕ l, R)` in `l × l` blocks as `γ = (A B; C D)`, with multiplier
-`c(γ)`. Reading the defining identity `γ J γᵀ = c(γ) • J` block by block gives
-`A Dᵀ - B Cᵀ = c(γ) • 1` (`TauCeti.GSp.toBlocks₁₁_mul_transpose_toBlocks₂₂_sub`).
+Write a similitude $`\gamma \in \operatorname{GSp}(l \oplus l, R)` in $`l \times l` blocks as
+$`\gamma = \begin{pmatrix} A & B \\ C & D \end{pmatrix}`, with multiplier $`c(\gamma)`. Reading the
+defining identity $`\gamma J \gamma^T = c(\gamma) \cdot J` block by block gives
+$`A D^T - B C^T = c(\gamma) \cdot 1`
+({forward}`TauCeti.GSp.toBlocks₁₁_mul_transpose_toBlocks₂₂_sub`).
 
-The block upper-triangular similitudes, those with `C = 0`, form the **Siegel parabolic subgroup**
-(`TauCeti.GSp.siegelParabolic`). On it `A Dᵀ = c(γ) • 1`, and the upper-left block `A` is a group
-morphism to `GL l R` (`TauCeti.GSp.upperLeftHom`): the lower-left block vanishes, so
-`(γδ)₁₁ = A_γ A_δ`.
+The block upper-triangular similitudes, those with $`C = 0`, form the *Siegel parabolic subgroup*
+({forward}`TauCeti.GSp.siegelParabolic`). On it $`A D^T = c(\gamma) \cdot 1`, and the upper-left
+block $`A` is a group morphism to $`\operatorname{GL}(l, R)` ({forward}`TauCeti.GSp.upperLeftHom`):
+the lower-left block vanishes, so $`(\gamma\delta)_{11} = A_\gamma A_\delta`.
 
-The block upper-triangular similitudes **of multiplier one**
-(`TauCeti.GSp.siegelParabolicSimilitudeOne`) are the symplectic matrices among them: the Siegel
-parabolic subgroup of the symplectic group, read inside the similitude group. Read block by block,
-the symplectic condition determines such a similitude `γ = (A B; 0 D)` by its upper-left block `A`
-and a symmetric matrix `S`, namely `γ = (A, A S; 0, (A⁻¹)ᵀ)`. The parametrization
-`TauCeti.GSp.blockUpperTriangularOf` exhausts the group
-(`TauCeti.GSp.exists_eq_blockUpperTriangularOf`) and is injective
-(`TauCeti.GSp.blockUpperTriangularOf_inj`). A ring morphism `R →+* T` carries this similitude to
-the one attached to the entrywise images of `A` and `S` over `T`
-(`TauCeti.GSp.map_blockUpperTriangularOf`).
+The block upper-triangular similitudes *of multiplier one*
+({forward}`TauCeti.GSp.siegelParabolicSimilitudeOne`) are the symplectic matrices among them: the
+Siegel parabolic subgroup of the symplectic group, read inside the similitude group. Read block by
+block, the symplectic condition determines such a similitude
+$`\gamma = \begin{pmatrix} A & B \\ 0 & D \end{pmatrix}` by its upper-left block $`A` and a
+symmetric matrix $`S`, namely $`\gamma = \begin{pmatrix} A & A S \\ 0 & (A^{-1})^T \end{pmatrix}`.
+The parametrization {forward}`TauCeti.GSp.blockUpperTriangularOf` exhausts the group
+({forward}`TauCeti.GSp.exists_eq_blockUpperTriangularOf`) and is injective
+({forward}`TauCeti.GSp.blockUpperTriangularOf_inj`). A ring morphism from $`R` to $`T` carries this
+similitude to the one attached to the entrywise images of $`A` and $`S` over $`T`
+({forward}`TauCeti.GSp.map_blockUpperTriangularOf`).
 
 ## Main definitions
 
-* `TauCeti.GSp.siegelParabolic`: the similitudes with vanishing lower-left block.
-* `TauCeti.GSp.upperLeftHom`: the upper-left block, a morphism from the Siegel parabolic to `GL`.
-* `TauCeti.GSp.siegelParabolicSimilitudeOne`: the block upper-triangular similitudes of multiplier
-  one.
-* `TauCeti.GSp.blockUpperTriangularOf`: the similitude `(A, A S; 0, (A⁻¹)ᵀ)`, for `A ∈ GL l R` and
-  a symmetric `S`.
+* {forward}`TauCeti.GSp.siegelParabolic`: the similitudes with vanishing lower-left block.
+* {forward}`TauCeti.GSp.upperLeftHom`: the upper-left block, a morphism from the Siegel parabolic to
+  $`\operatorname{GL}`.
+* {forward}`TauCeti.GSp.siegelParabolicSimilitudeOne`: the block upper-triangular similitudes of
+  multiplier one.
+* {forward}`TauCeti.GSp.blockUpperTriangularOf`: the similitude
+  $`\begin{pmatrix} A & A S \\ 0 & (A^{-1})^T \end{pmatrix}`, for $`A \in \operatorname{GL} l R` and
+  a symmetric $`S`.
 
 ## Main results
 
-* `TauCeti.GSp.toBlocks₁₁_mul_transpose_toBlocks₂₂_sub`: `A Dᵀ - B Cᵀ = c(γ) • 1`.
-* `TauCeti.GSp.toBlocks₁₁_mul_transpose_toBlocks₂₂_of_toBlocks₂₁_eq_zero`: `A Dᵀ = c(γ) • 1` when
-  `C = 0`.
-* `TauCeti.GSp.mem_siegelParabolicSimilitudeOne_iff`: the membership condition.
-* `TauCeti.GSp.coe_blockUpperTriangularOf`, `TauCeti.GSp.blockUpperTriangularOf_inj`,
-  `TauCeti.GSp.blockUpperTriangularOf_mem_GLSymplectic`,
-  `TauCeti.GSp.multiplier_blockUpperTriangularOf` and `TauCeti.GSp.map_blockUpperTriangularOf`:
-  the API of `blockUpperTriangularOf`, which is symplectic and block upper-triangular of
-  multiplier one (`TauCeti.GSp.blockUpperTriangularOf_mem_siegelParabolicSimilitudeOne`).
-* `TauCeti.GSp.exists_eq_blockUpperTriangularOf`: the block form of every block upper-triangular
-  similitude of multiplier one.
+* {forward}`TauCeti.GSp.toBlocks₁₁_mul_transpose_toBlocks₂₂_sub`:
+  $`A D^T - B C^T = c(\gamma) \cdot 1`.
+* {forward}`TauCeti.GSp.toBlocks₁₁_mul_transpose_toBlocks₂₂_of_toBlocks₂₁_eq_zero`:
+  $`A D^T = c(\gamma) \cdot 1` when $`C = 0`.
+* {forward}`TauCeti.GSp.mem_siegelParabolicSimilitudeOne_iff`: the membership condition.
+* {forward}`TauCeti.GSp.coe_blockUpperTriangularOf`,
+  {forward}`TauCeti.GSp.blockUpperTriangularOf_inj`,
+  {forward}`TauCeti.GSp.blockUpperTriangularOf_mem_GLSymplectic`,
+  {forward}`TauCeti.GSp.multiplier_blockUpperTriangularOf` and
+  {forward}`TauCeti.GSp.map_blockUpperTriangularOf`: the API of
+  {forward (full := TauCeti.GSp.blockUpperTriangularOf)}`blockUpperTriangularOf`, which is
+  symplectic and block upper-triangular of multiplier one
+  ({forward}`TauCeti.GSp.blockUpperTriangularOf_mem_siegelParabolicSimilitudeOne`).
+* {forward}`TauCeti.GSp.exists_eq_blockUpperTriangularOf`: the block form of every block
+  upper-triangular similitude of multiplier one.
 
 ## References
 
-* P. Scholze, *On torsion in the cohomology of locally symmetric varieties*, Ann. of Math. 182
-  (2015), §3.1: the block upper-triangular condition defining `Γ₀(pᵐ)`.
+* P. Scholze, _On torsion in the cohomology of locally symmetric varieties_, Ann. of Math. 182
+  (2015), §3.1: the block upper-triangular condition defining $`\Gamma_0(p^m)`.
 -/
 
 public section
@@ -76,8 +88,9 @@ variable {l : Type*} [DecidableEq l] [Fintype l] {R : Type u} [CommRing R] [None
 
 /-! ### The block form of the similitude condition -/
 
-/-- **The block form of the similitude condition**: for a similitude `γ = (A B; C D)` with
-multiplier `c`, `A Dᵀ - B Cᵀ = c • 1`. -/
+/-- *The block form of the similitude condition*: for a similitude
+$`\gamma = \begin{pmatrix} A & B \\ C & D \end{pmatrix}` with multiplier $`c`,
+$`A D^T - B C^T = c \cdot 1`. -/
 theorem toBlocks₁₁_mul_transpose_toBlocks₂₂_sub (M : GSp l R) :
     ((M : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).toBlocks₁₁ *
         ((M : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).toBlocks₂₂ᵀ -
@@ -92,8 +105,8 @@ theorem toBlocks₁₁_mul_transpose_toBlocks₂₂_sub (M : GSp l R) :
   rw [← neg_inj, ← h]
   abel
 
-/-- For a block upper-triangular similitude `γ = (A B; 0 D)` with multiplier `c`,
-`A Dᵀ = c • 1`. -/
+/-- For a block upper-triangular similitude $`\gamma = \begin{pmatrix} A & B \\ 0 & D \end{pmatrix}`
+with multiplier $`c`, $`A D^T = c \cdot 1`. -/
 theorem toBlocks₁₁_mul_transpose_toBlocks₂₂_of_toBlocks₂₁_eq_zero {M : GSp l R}
     (hM : ((M : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).toBlocks₂₁ = 0) :
     ((M : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).toBlocks₁₁ *
@@ -104,8 +117,8 @@ theorem toBlocks₁₁_mul_transpose_toBlocks₂₂_of_toBlocks₂₁_eq_zero {M
 /-! ### The Siegel parabolic and its upper-left block -/
 
 variable (l R) in
-/-- The **Siegel parabolic subgroup**: the similitudes `(A B; 0 D)` with vanishing lower-left
-block. -/
+/-- The *Siegel parabolic subgroup*: the similitudes $`\begin{pmatrix} A & B \\ 0 & D \end{pmatrix}`
+with vanishing lower-left block. -/
 def siegelParabolic : Subgroup (GSp l R) where
   carrier := {M | ((M : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).toBlocks₂₁ = 0}
   mul_mem' {M N} hM hN := by
@@ -136,8 +149,8 @@ private theorem toBlocks₁₁_mul_toBlocks₁₁_inv (M : siegelParabolic l R) 
   exact toBlocks₁₁_one
 
 variable (l R) in
-/-- The **upper-left block** `A` of an element `(A B; 0 D)` of the Siegel parabolic, as a group
-morphism to `GL l R`. -/
+/-- The *upper-left block* $`A` of an element $`\begin{pmatrix} A & B \\ 0 & D \end{pmatrix}` of the
+Siegel parabolic, as a group morphism to {lean}`GL l R`. -/
 def upperLeftHom : siegelParabolic l R →* GL l R where
   toFun M := ⟨((M : GSp l R) : GL (l ⊕ l) R).val.toBlocks₁₁,
     ((M⁻¹ : siegelParabolic l R) : GSp l R).val.val.toBlocks₁₁,
@@ -161,14 +174,15 @@ theorem coe_upperLeftHom (M : siegelParabolic l R) :
 section SiegelParabolicSimilitudeOne
 
 variable (l R) in
-/-- The **block upper-triangular similitudes of multiplier one**: the elements of the Siegel
-parabolic whose similitude multiplier is `1`. These are the symplectic similitudes `γ = (A B; 0 D)`,
-that is, the Siegel parabolic subgroup of the symplectic group, read inside the similitude group. -/
+/-- The *block upper-triangular similitudes of multiplier one*: the elements of the Siegel parabolic
+whose similitude multiplier is $`1`. These are the symplectic similitudes
+$`\gamma = \begin{pmatrix} A & B \\ 0 & D \end{pmatrix}`, that is, the Siegel parabolic subgroup of
+the symplectic group, read inside the similitude group. -/
 noncomputable def siegelParabolicSimilitudeOne : Subgroup (GSp l R) :=
   siegelParabolic l R ⊓ (multiplier l R).ker
 
 /-- Membership in the block upper-triangular similitudes of multiplier one: the lower-left block
-vanishes and the multiplier is `1`. -/
+vanishes and the multiplier is $`1`. -/
 @[simp]
 theorem mem_siegelParabolicSimilitudeOne_iff {M : GSp l R} :
     M ∈ siegelParabolicSimilitudeOne l R ↔
@@ -185,18 +199,21 @@ variable {T : Type v} [CommRing T]
 omit [Nonempty l]
 
 variable (l R) in
-/-- The **block upper-triangular similitude** `(A, A S; 0, (A⁻¹)ᵀ)`, attached to an invertible
-matrix `A` and a symmetric matrix `S`: the product of the Levi element `diag(A, (A⁻¹)ᵀ)`
-(`TauCeti.GLSymplectic.leviHom`) and of the upper unipotent element `(1 S; 0 1)`
-(`TauCeti.GLSymplectic.upperUnipotent`). It is symplectic
-(`TauCeti.GSp.blockUpperTriangularOf_mem_GLSymplectic`), hence of multiplier one
-(`TauCeti.GSp.multiplier_blockUpperTriangularOf`). -/
+/-- The *block upper-triangular similitude*
+$`\begin{pmatrix} A & A S \\ 0 & (A^{-1})^T \end{pmatrix}`, attached to an invertible matrix
+{lean}`A` and a symmetric matrix {lean}`S`: the product of the Levi element
+$`\operatorname{diag}(A, (A^{-1})^T)` ({name}`TauCeti.GLSymplectic.leviHom`) and of the upper
+unipotent element $`\begin{pmatrix} 1 & S \\ 0 & 1 \end{pmatrix}`
+({name}`TauCeti.GLSymplectic.upperUnipotent`). It is symplectic
+({forward}`TauCeti.GSp.blockUpperTriangularOf_mem_GLSymplectic`), hence of multiplier one
+({forward}`TauCeti.GSp.multiplier_blockUpperTriangularOf`). -/
 noncomputable def blockUpperTriangularOf (A : GL l R) (S : Matrix l l R) (hS : S.IsSymm) :
     GSp l R :=
   Subgroup.inclusion (GLSymplectic_le_GSp l R)
     (GLSymplectic.leviHom A * GLSymplectic.upperUnipotent S hS)
 
-/-- The matrix underlying the similitude `blockUpperTriangularOf A S` is `(A, A S; 0, (A⁻¹)ᵀ)`. -/
+/-- The matrix underlying the similitude {name}`blockUpperTriangularOf` applied to $`A` and $`S` is
+$`\begin{pmatrix} A & A S \\ 0 & (A^{-1})^T \end{pmatrix}`. -/
 @[simp]
 theorem coe_blockUpperTriangularOf (A : GL l R) (S : Matrix l l R) (hS : S.IsSymm) :
     ((blockUpperTriangularOf l R A S hS : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) =
@@ -204,9 +221,9 @@ theorem coe_blockUpperTriangularOf (A : GL l R) (S : Matrix l l R) (hS : S.IsSym
         (((A⁻¹ : GL l R) : Matrix l l R)ᵀ) := by
   simp [blockUpperTriangularOf, fromBlocks_multiply]
 
-/-- `blockUpperTriangularOf` is injective in its blocks: the similitudes
-`blockUpperTriangularOf A S` and `blockUpperTriangularOf A' S'` coincide only when `A = A'` and
-`S = S'`. -/
+/-- {name}`blockUpperTriangularOf` is injective in its blocks: the similitudes
+{lean}`blockUpperTriangularOf l R A S hS` and {lean}`blockUpperTriangularOf l R A' S' hS'`
+coincide only when $`A = A'` and $`S = S'`. -/
 @[simp]
 theorem blockUpperTriangularOf_inj {A A' : GL l R} {S S' : Matrix l l R}
     (hS : S.IsSymm) (hS' : S'.IsSymm) :
@@ -222,7 +239,7 @@ theorem blockUpperTriangularOf_inj {A A' : GL l R} {S S' : Matrix l l R}
   -- Cancel the invertible block `A`.
   exact ⟨rfl, Matrix.mul_right_injective_of_inv ((A⁻¹ : GL l R) : Matrix l l R) _ (by simp) h₂⟩
 
-/-- The similitude `blockUpperTriangularOf A S` is symplectic. -/
+/-- The similitude {name}`blockUpperTriangularOf` applied to $`A` and $`S` is symplectic. -/
 theorem blockUpperTriangularOf_mem_GLSymplectic (A : GL l R) (S : Matrix l l R)
     (hS : S.IsSymm) :
     (blockUpperTriangularOf l R A S hS : GL (l ⊕ l) R) ∈ GLSymplectic l R := by
@@ -230,8 +247,9 @@ theorem blockUpperTriangularOf_mem_GLSymplectic (A : GL l R) (S : Matrix l l R)
   exact Subgroup.mul_mem _ (GLSymplectic.leviHom A).property
     (GLSymplectic.upperUnipotent S hS).property
 
-/-- Reduction along a ring morphism carries `(A, A S; 0, (A⁻¹)ᵀ)` to the block upper-triangular
-similitude attached to the entrywise images of `A` and `S`. -/
+/-- Reduction along a ring morphism carries
+$`\begin{pmatrix} A & A S \\ 0 & (A^{-1})^T \end{pmatrix}` to the block upper-triangular similitude
+attached to the entrywise images of {lean}`A` and {lean}`S`. -/
 @[simp]
 theorem map_blockUpperTriangularOf (f : R →+* T) (A : GL l R) (S : Matrix l l R) (hS : S.IsSymm) :
     map l f (blockUpperTriangularOf l R A S hS) =
@@ -243,23 +261,25 @@ theorem map_blockUpperTriangularOf (f : R →+* T) (A : GL l R) (S : Matrix l l 
 
 end
 
-/-- The multiplier of `blockUpperTriangularOf A S` is `1`. -/
+/-- The multiplier of {name}`blockUpperTriangularOf` applied to $`A` and $`S` is $`1`. -/
 @[simp]
 theorem multiplier_blockUpperTriangularOf (A : GL l R) (S : Matrix l l R) (hS : S.IsSymm) :
     multiplier l R (blockUpperTriangularOf l R A S hS) = 1 :=
   (mem_GLSymplectic_iff _).1 (blockUpperTriangularOf_mem_GLSymplectic A S hS)
 
-/-- `blockUpperTriangularOf A S` is block upper-triangular of multiplier one. -/
+/-- {name}`blockUpperTriangularOf` applied to $`A` and $`S` is block upper-triangular of multiplier
+one. -/
 theorem blockUpperTriangularOf_mem_siegelParabolicSimilitudeOne (A : GL l R) (S : Matrix l l R)
     (hS : S.IsSymm) : blockUpperTriangularOf l R A S hS ∈ siegelParabolicSimilitudeOne l R := by
   simp only [mem_siegelParabolicSimilitudeOne_iff, coe_blockUpperTriangularOf,
     toBlocks_fromBlocks₂₁, multiplier_blockUpperTriangularOf, and_self]
 
-/-- **The block form of a block upper-triangular similitude of multiplier one.** Such a similitude
-is the product of a Levi element `diag(A, (A⁻¹)ᵀ)` and of an upper unipotent element `(1 S; 0 1)`
-with `S` symmetric: it is `blockUpperTriangularOf A S` for an invertible matrix `A` and a symmetric
-matrix `S`. By `TauCeti.GSp.coe_blockUpperTriangularOf`, `A` is then its upper-left block and
-`A S` its upper-right block. -/
+/-- *The block form of a block upper-triangular similitude of multiplier one.* Such a similitude is
+the product of a Levi element $`\operatorname{diag}(A, (A^{-1})^T)` and of an upper unipotent
+element $`\begin{pmatrix} 1 & S \\ 0 & 1 \end{pmatrix}` with $`S` symmetric: it is
+{name}`blockUpperTriangularOf` applied to $`A` and $`S` for an invertible matrix $`A` and a
+symmetric matrix $`S`. By {name}`TauCeti.GSp.coe_blockUpperTriangularOf`, $`A` is then its
+upper-left block and $`A S` its upper-right block. -/
 theorem exists_eq_blockUpperTriangularOf {M : GSp l R}
     (hM : M ∈ siegelParabolicSimilitudeOne l R) :
     ∃ (A : GL l R) (S : Matrix l l R) (hS : S.IsSymm), M = blockUpperTriangularOf l R A S hS := by

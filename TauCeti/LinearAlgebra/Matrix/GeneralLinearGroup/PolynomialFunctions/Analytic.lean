@@ -11,24 +11,28 @@ public import Mathlib.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 import Mathlib.Analysis.Analytic.Polynomial
 import Mathlib.Geometry.Manifold.Algebra.Structures
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analyticity of rational functions on the general linear group
 
-A rational function on `GLₙ(𝕜)` over a complete nontrivially normed field, expressed as a
-polynomial in matrix entries divided by a power of the determinant, is analytic in the native
-open-submanifold structure.
+A rational function on $`\operatorname{GL}_n(\mathbb{k})` over a complete nontrivially normed field,
+expressed as a polynomial in matrix entries divided by a power of the determinant, is analytic in
+the native open-submanifold structure.
 
 ## Main results
 
-* `TauCeti.Matrix.GeneralLinearGroup.contMDiff_of_mem_rationalFunctions`: analyticity of every
-  rational function on `GL n 𝕜`.
+* {forward}`TauCeti.Matrix.GeneralLinearGroup.contMDiff_of_mem_rationalFunctions`: analyticity of
+  every rational function on $`\operatorname{GL} n \mathbb{k}`.
 
 ## References
 
-* `Mathlib.Analysis.Analytic.Polynomial`, for polynomial analyticity over complete normed fields.
+* {module}`Mathlib.Analysis.Analytic.Polynomial`, for polynomial analyticity over complete normed
+  fields.
 
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III, §8, Proposition (8.6), pp.154–155: algebraic matrix coefficients are holomorphic.
 -/
 

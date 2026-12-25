@@ -24,66 +24,73 @@ public import TauCeti.GroupTheory.QuotientGroup.Basic
 public import Mathlib.Topology.Compactification.OnePoint.ProjectiveLine
 -- `Set.ncard` occurs in the statements below.
 public import Mathlib.Data.Set.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cosets of the Borel subgroup of `GL₂` are the projective line
+# The cosets of the Borel subgroup of $`\operatorname{GL}_2` are the projective line
 
-The coset space `GL₂(F) ⧸ B` of the Borel subgroup of invertible upper-triangular matrices is the
-**projective line** over `F`: a coset `g B` remembers exactly the line spanned by the first column
-of `g`, because right multiplication by an upper-triangular matrix rescales that column. Mathlib
-already models the projective line as `OnePoint F`, with the Möbius action of `GL (Fin 2) F` on it
-(`OnePoint.instGLAction`), and this file supplies the missing bridge: the Borel subgroup is the
-stabilizer of the point at infinity (`TauCeti.GL2Borel.stabilizer_infty`), and the action is
-transitive, so translating `∞` identifies the two
-(`TauCeti.GL2Borel.quotientEquivOnePoint`), equivariantly.
+The coset space $`\operatorname{GL}_2(F) / B` of the Borel subgroup of invertible upper-triangular
+matrices is the *projective line* over $`F`: a coset $`g B` remembers exactly the line spanned by
+the first column of $`g`, because right multiplication by an upper-triangular matrix rescales that
+column. Mathlib already models the projective line as {forward_lean}`OnePoint F`, with the Möbius
+action of $`\operatorname{GL}(\operatorname{Fin} 2, F)` on it ({name}`OnePoint.instGLAction`), and
+this file supplies the missing bridge: the Borel subgroup is the stabilizer of the point at infinity
+({forward}`TauCeti.GL2Borel.stabilizer_infty`), and the action is transitive, so translating
+$`\infty` identifies the two ({forward}`TauCeti.GL2Borel.quotientEquivOnePoint`), equivariantly.
 
-The point of the identification is the **fixed-coset count**, which the bridge turns into a
-fixed-point count on `OnePoint F`, where Mathlib's `OnePoint.smul_infty_eq_self_iff` and
-`Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff` compute it. For an element
-`!![a, b; 0, d]` of the Borel subgroup itself, `∞` is fixed and the fixed affine points are the
-roots of the linear equation `(d - a) t = b`; so there are two fixed points when `a ≠ d`, and one
-when `a = d` and `b ≠ 0`. A scalar matrix is central, so it fixes every coset, and an element with
-no upper-triangular conjugate fixes none.
+The point of the identification is the *fixed-coset count*, which the bridge turns into a
+fixed-point count on {forward_lean}`OnePoint F`, where Mathlib's
+{name}`OnePoint.smul_infty_eq_self_iff` and
+{name}`Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff` compute it. For an element
+{forward_lean}`!![a, b; 0, d]` of the Borel subgroup itself, $`\infty` is fixed and the fixed affine
+points are the roots of the linear equation $`(d - a) t = b`; so there are two fixed points when
+$`a \ne d`, and one when $`a = d` and $`b \ne 0`. A scalar matrix is central, so it fixes every
+coset, and an element with no upper-triangular conjugate fixes none.
 
-Those four statements are read off for the four families of conjugacy classes of `GL₂(𝔽_q)`: a
-scalar matrix fixes all `q + 1` cosets, a diagonal matrix with distinct entries `2`, a Jordan block
-`1`, and an element of the non-split torus that does not come from `F` fixes `0`. Those four
-numbers, less one, are the character values of the Steinberg representation.
+Those four statements are read off for the four families of conjugacy classes of
+$`\operatorname{GL}_2(\mathbb{F}_q)`: a scalar matrix fixes all $`q + 1` cosets, a diagonal matrix
+with distinct entries $`2`, a Jordan block $`1`, and an element of the non-split torus that does not
+come from $`F` fixes $`0`. Those four numbers, less one, are the character values of the Steinberg
+representation.
 
-Only the scalar count needs `F` to be finite, and only because it is the one whose value is the
+Only the scalar count needs $`F` to be finite, and only because it is the one whose value is the
 number of points; the other three are the same over any field, and the two general Borel counts
 hold there too.
 
 ## Main definitions
 
-* `TauCeti.GL2Borel.quotientEquivOnePoint`: the identification `GL₂(F) ⧸ B ≃ OnePoint F` of the
-  coset space with Mathlib's model of the projective line, by translating the point at infinity.
+* {forward}`TauCeti.GL2Borel.quotientEquivOnePoint`: the identification
+  $`\operatorname{GL}_2(F) / B \simeq \operatorname{OnePoint}(F)` of the coset space with Mathlib's
+  model of the projective line, by translating the point at infinity.
 
 ## Main results
 
-* `TauCeti.GL2Borel.stabilizer_infty`: the Borel subgroup is the stabilizer of `∞` for the Möbius
-  action of `GL₂(F)` on `OnePoint F`.
-* `TauCeti.GL2Borel.stabilizer_mk_infty`: equivalently, it is the stabilizer of `[1 : 0]` in the
-  projectivization `ℙ F (Fin 2 → F)`.
-* `TauCeti.GL2Borel.quotientEquivOnePoint_smul`: that identification is equivariant, whence
-  `TauCeti.GL2Borel.natCard_fixedCosets_eq_ncard`, the fixed cosets of `g` are counted by its fixed
-  points on `OnePoint F`.
-* `TauCeti.GL2Borel.natCard_fixedCosets_of_mem_of_diagonal_ne` and
-  `TauCeti.GL2Borel.natCard_fixedCosets_of_mem_of_diagonal_eq_of_upperRight_ne_zero`: an
-  upper-triangular element fixes exactly `2` cosets when its diagonal entries differ, and exactly
-  `1` when they agree and it is not diagonal.
-* `TauCeti.GL2Borel.scalar_smul_quotient_eq_self` and
-  `TauCeti.GL2Borel.natCard_fixedCosets_eq_zero`: a scalar matrix fixes every coset, and an element
-  with no upper-triangular conjugate fixes none.
-* `TauCeti.GL2Borel.natCard_fixedCosets_scalar`, `TauCeti.GL2Borel.natCard_fixedCosets_diagGL`,
-  `TauCeti.GL2Borel.natCard_fixedCosets_jordanGL` and
-  `TauCeti.GL2Borel.natCard_fixedCosets_gl2NonSplitTorusHom`: the counts `q + 1`, `2`, `1` and `0`
-  for the four families of conjugacy classes of `GL₂(𝔽_q)`.
+* {forward}`TauCeti.GL2Borel.stabilizer_infty`: the Borel subgroup is the stabilizer of $`\infty`
+  for the Möbius action of $`\operatorname{GL}_2(F)` on {forward_lean}`OnePoint F`.
+* {forward}`TauCeti.GL2Borel.stabilizer_mk_infty`: equivalently, it is the stabilizer of $`[1 : 0]`
+  in the projectivization $`\mathbb{P}(F, \operatorname{Fin} 2 \to F)`.
+* {forward}`TauCeti.GL2Borel.quotientEquivOnePoint_smul`: that identification is equivariant, whence
+  {forward}`TauCeti.GL2Borel.natCard_fixedCosets_eq_ncard`, the fixed cosets of $`g` are counted by
+  its fixed points on {forward_lean}`OnePoint F`.
+* {forward}`TauCeti.GL2Borel.natCard_fixedCosets_of_mem_of_diagonal_ne` and
+  {forward}`TauCeti.GL2Borel.natCard_fixedCosets_of_mem_of_diagonal_eq_of_upperRight_ne_zero`: an
+  upper-triangular element fixes exactly $`2` cosets when its diagonal entries differ, and exactly
+  $`1` when they agree and it is not diagonal.
+* {forward}`TauCeti.GL2Borel.scalar_smul_quotient_eq_self` and
+  {forward}`TauCeti.GL2Borel.natCard_fixedCosets_eq_zero`: a scalar matrix fixes every coset, and an
+  element with no upper-triangular conjugate fixes none.
+* {forward}`TauCeti.GL2Borel.natCard_fixedCosets_scalar`,
+  {forward}`TauCeti.GL2Borel.natCard_fixedCosets_diagGL`,
+  {forward}`TauCeti.GL2Borel.natCard_fixedCosets_jordanGL` and
+  {forward}`TauCeti.GL2Borel.natCard_fixedCosets_gl2NonSplitTorusHom`: the counts $`q + 1`, $`2`,
+  $`1` and $`0` for the four families of conjugacy classes of $`\operatorname{GL}_2(\mathbb{F}_q)`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 1.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 1.
 -/
 
 public section
@@ -101,7 +108,7 @@ section CommRing
 
 variable {R : Type u} [CommRing R]
 
-/-- **A scalar matrix fixes every coset** of the Borel subgroup: scalar matrices are central, so a
+/-- *A scalar matrix fixes every coset* of the Borel subgroup: scalar matrices are central, so a
 conjugate of one is itself, and they are upper triangular. -/
 @[simp]
 theorem scalar_smul_quotient_eq_self (u : Rˣ) (c : GL (Fin 2) R ⧸ GL2Borel R) :
@@ -111,7 +118,7 @@ theorem scalar_smul_quotient_eq_self (u : Rˣ) (c : GL (Fin 2) R ⧸ GL2Borel R)
     rw [MulAction.Quotient.smul_coe, smul_eq_mul, Matrix.GeneralLinearGroup.scalar_commute]
     exact QuotientGroup.mk_mul_of_mem y (scalar_mem R u)
 
-/-- **An element with no upper-triangular conjugate fixes no coset at all.** A fixed coset would
+/-- *An element with no upper-triangular conjugate fixes no coset at all.* A fixed coset would
 exhibit such a conjugate. Over a field this is the elliptic case: the matrix has no eigenline. -/
 theorem natCard_fixedCosets_eq_zero {g : GL (Fin 2) R}
     (h : ∀ y : GL (Fin 2) R, y * g * y⁻¹ ∉ GL2Borel R) :
@@ -135,25 +142,25 @@ section OnePointModel
 
 variable (F : Type u) [Field F] [DecidableEq F]
 
-/-- **The Borel subgroup is the stabilizer of the point at infinity** for the Möbius action of
-`GL₂(F)` on Mathlib's model `OnePoint F` of the projective line: the coset `B` is the line spanned
-by the first basis vector. -/
+/-- *The Borel subgroup is the stabilizer of the point at infinity* for the Möbius action of
+$`\operatorname{GL}_2(F)` on Mathlib's model {lean}`OnePoint F` of the projective line: the coset
+$`B` is the line spanned by the first basis vector. -/
 theorem stabilizer_infty :
     MulAction.stabilizer (GL (Fin 2) F) (∞ : OnePoint F) = GL2Borel F :=
   Subgroup.ext fun _ =>
     MulAction.mem_stabilizer_iff.trans (OnePoint.smul_infty_eq_self_iff.trans mem_iff.symm)
 
-/-- The matrix `!![t, 1; 1, 0]` carries `∞` to the affine point `t`. -/
+/-- The matrix {lean}`!![t, 1; 1, 0]` carries $`\infty` to the affine point {lean}`t`. -/
 private theorem upperRightHom_mul_gl2WeylElement_smul_infty (t : F) :
     (Matrix.GeneralLinearGroup.upperRightHom t * GL2WeylElement F) • (∞ : OnePoint F) =
       (t : OnePoint F) := by
   rw [OnePoint.smul_infty_eq_ite]
   simp [Matrix.GeneralLinearGroup.upperRightHom, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- **The cosets of the Borel subgroup are the points of the projective line**: translating the
-point at infinity identifies `GL₂(F) ⧸ B` with Mathlib's model `OnePoint F`. It is a bijection
-because `TauCeti.GL2Borel.stabilizer_infty` identifies the stabilizer of `∞` with `B`, and because
-the action is transitive. -/
+/-- *The cosets of the Borel subgroup are the points of the projective line*: translating the point
+at infinity identifies $`\operatorname{GL}_2(F) / B` with Mathlib's model {lean}`OnePoint F`. It is
+a bijection because {name}`TauCeti.GL2Borel.stabilizer_infty` identifies the stabilizer of $`\infty`
+with $`B`, and because the action is transitive. -/
 noncomputable def quotientEquivOnePoint : GL (Fin 2) F ⧸ GL2Borel F ≃ OnePoint F :=
   (Subgroup.quotientEquivOfEq (stabilizer_infty F).symm).trans <|
     Equiv.ofBijective (MulAction.ofQuotientStabilizer (GL (Fin 2) F) (∞ : OnePoint F))
@@ -164,14 +171,14 @@ noncomputable def quotientEquivOnePoint : GL (Fin 2) F ⧸ GL2Borel F ≃ OnePoi
           exact ⟨QuotientGroup.mk (Matrix.GeneralLinearGroup.upperRightHom t * GL2WeylElement F),
             upperRightHom_mul_gl2WeylElement_smul_infty F t⟩⟩
 
-/-- The point of the projective line attached to the coset of `g` is `g • ∞`, the line spanned by
-the first column of `g`. -/
+/-- The point of the projective line attached to the coset of {lean}`g` is $`g \cdot \infty`, the
+line spanned by the first column of {lean}`g`. -/
 @[simp]
 theorem quotientEquivOnePoint_mk (g : GL (Fin 2) F) :
     quotientEquivOnePoint F (QuotientGroup.mk g) = g • (∞ : OnePoint F) :=
   (rfl)
 
-/-- **The identification is equivariant**, so it matches fixed cosets with fixed points. -/
+/-- *The identification is equivariant*, so it matches fixed cosets with fixed points. -/
 @[simp]
 theorem quotientEquivOnePoint_smul (g : GL (Fin 2) F) (c : GL (Fin 2) F ⧸ GL2Borel F) :
     quotientEquivOnePoint F (g • c) = g • quotientEquivOnePoint F c := by
@@ -179,14 +186,14 @@ theorem quotientEquivOnePoint_smul (g : GL (Fin 2) F) (c : GL (Fin 2) F ⧸ GL2B
   | H y => rw [MulAction.Quotient.smul_mk, quotientEquivOnePoint_mk, quotientEquivOnePoint_mk,
       smul_eq_mul, mul_smul]
 
-/-- The coset carried to `∞` is the Borel subgroup itself. -/
+/-- The coset carried to $`\infty` is the Borel subgroup itself. -/
 @[simp]
 theorem quotientEquivOnePoint_symm_infty :
     (quotientEquivOnePoint F).symm ∞ = QuotientGroup.mk 1 := by
   rw [Equiv.symm_apply_eq, quotientEquivOnePoint_mk, one_smul]
 
-/-- The coset carried to the affine point `t` is that of `!![t, 1; 1, 0]`, whose first column spans
-the line through `(t, 1)`. -/
+/-- The coset carried to the affine point {lean}`t` is that of {lean}`!![t, 1; 1, 0]`, whose first
+column spans the line through $`(t, 1)`. -/
 @[simp]
 theorem quotientEquivOnePoint_symm_coe (t : F) :
     (quotientEquivOnePoint F).symm (t : OnePoint F) =
@@ -196,8 +203,8 @@ theorem quotientEquivOnePoint_symm_coe (t : F) :
 
 variable {F}
 
-/-- **The fixed-coset count is a fixed-point count on the projective line**, by the equivariant
-identification `TauCeti.GL2Borel.quotientEquivOnePoint`. -/
+/-- *The fixed-coset count is a fixed-point count on the projective line*, by the equivariant
+identification {name}`TauCeti.GL2Borel.quotientEquivOnePoint`. -/
 theorem natCard_fixedCosets_eq_ncard (g : GL (Fin 2) F) :
     Nat.card {c : GL (Fin 2) F ⧸ GL2Borel F // g • c = c} =
       {x : OnePoint F | g • x = x}.ncard :=
@@ -205,10 +212,10 @@ theorem natCard_fixedCosets_eq_ncard (g : GL (Fin 2) F) :
     rw [Set.mem_ofPred_eq, ← quotientEquivOnePoint_smul]
     exact (Equiv.apply_eq_iff_eq _).symm
 
-/-- The affine points fixed by an upper-triangular `!![a, b; 0, d]` are the roots of the linear
-equation `(d - a) t = b`. This is Mathlib's
-`Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff` with the quadratic term struck
-out. -/
+/-- The affine points fixed by an upper-triangular {forward_lean}`!![a, b; 0, d]` are the roots of
+the linear equation $`(d - a) t = b`. This is Mathlib's
+{name}`Matrix.GeneralLinearGroup.fixpointPolynomial_aeval_eq_zero_iff` with the quadratic term
+struck out. -/
 private theorem smul_coe_eq_self_iff_of_mem {g : GL (Fin 2) F} (hg : g ∈ GL2Borel F) (t : F) :
     g • (t : OnePoint F) = t ↔
       ((g : Matrix (Fin 2) (Fin 2) F) 1 1 - (g : Matrix (Fin 2) (Fin 2) F) 0 0) * t =
@@ -223,9 +230,10 @@ section Field
 variable {F : Type u} [Field F]
 
 variable (F) in
-/-- **The Borel subgroup is the stabilizer of `[1 : 0]`** for the action of `GL₂(F)` on the
-projectivization `ℙ F (Fin 2 → F)`: this is `TauCeti.GL2Borel.stabilizer_infty` transported along
-`OnePoint.equivProjectivization`, which sends `∞` to `[1 : 0]`. -/
+/-- *The Borel subgroup is the stabilizer of $`[1 : 0]`* for the action of $`\operatorname{GL}_2(F)`
+on the projectivization $`\mathbb{P}(F, \operatorname{Fin} 2 \to F)`: this is
+{name}`TauCeti.GL2Borel.stabilizer_infty` transported along {name}`OnePoint.equivProjectivization`,
+which sends $`\infty` to $`[1 : 0]`. -/
 theorem stabilizer_mk_infty :
     MulAction.stabilizer (GL (Fin 2) F) (Projectivization.mk F ![(1 : F), 0] (by simp)) =
       GL2Borel F := by
@@ -235,7 +243,7 @@ theorem stabilizer_mk_infty :
     ← OnePoint.equivProjectivization_smul, Equiv.apply_eq_iff_eq, ← MulAction.mem_stabilizer_iff,
     stabilizer_infty]
 
-/-- **An upper-triangular element with distinct diagonal entries fixes exactly two cosets**: the
+/-- *An upper-triangular element with distinct diagonal entries fixes exactly two cosets*: the
 Borel subgroup itself, and the line spanned by the second eigenvector. -/
 theorem natCard_fixedCosets_of_mem_of_diagonal_ne {g : GL (Fin 2) F} (hg : g ∈ GL2Borel F)
     (h : (g : Matrix (Fin 2) (Fin 2) F) 0 0 ≠ (g : Matrix (Fin 2) (Fin 2) F) 1 1) :
@@ -255,8 +263,8 @@ theorem natCard_fixedCosets_of_mem_of_diagonal_ne {g : GL (Fin 2) F} (hg : g ∈
       simp [eq_div_iff hne, mul_comm]
   rw [natCard_fixedCosets_eq_ncard, hset, Set.ncard_pair (by simp)]
 
-/-- **An upper-triangular element with equal diagonal entries but a nonzero upper-right entry fixes
-exactly one coset**: the Borel subgroup itself, the line of its single eigenvector. -/
+/-- *An upper-triangular element with equal diagonal entries but a nonzero upper-right entry fixes
+exactly one coset*: the Borel subgroup itself, the line of its single eigenvector. -/
 theorem natCard_fixedCosets_of_mem_of_diagonal_eq_of_upperRight_ne_zero {g : GL (Fin 2) F}
     (hg : g ∈ GL2Borel F)
     (h : (g : Matrix (Fin 2) (Fin 2) F) 0 0 = (g : Matrix (Fin 2) (Fin 2) F) 1 1)
@@ -272,7 +280,7 @@ theorem natCard_fixedCosets_of_mem_of_diagonal_eq_of_upperRight_ne_zero {g : GL 
       simp [← h, Ne.symm hb]
   rw [natCard_fixedCosets_eq_ncard, hset, Set.ncard_singleton]
 
-/-- **A diagonal matrix with distinct entries fixes exactly two cosets**, the two coordinate
+/-- *A diagonal matrix with distinct entries fixes exactly two cosets*, the two coordinate
 axes. -/
 @[simp]
 theorem natCard_fixedCosets_diagGL {a b : Fˣ} (hab : a ≠ b) :
@@ -281,7 +289,7 @@ theorem natCard_fixedCosets_diagGL {a b : Fˣ} (hab : a ≠ b) :
   natCard_fixedCosets_of_mem_of_diagonal_ne (mem_iff.2 (by simp))
     (by simpa using fun h => hab (Units.ext h))
 
-/-- **A Jordan block fixes exactly one coset**, the line of its single eigenvector. -/
+/-- *A Jordan block fixes exactly one coset*, the line of its single eigenvector. -/
 @[simp]
 theorem natCard_fixedCosets_jordanGL (a : Fˣ) {b : F} (hb : b ≠ 0) :
     Nat.card {c : GL (Fin 2) F ⧸ GL2Borel F // jordanGL a b • c = c} = 1 :=
@@ -292,10 +300,10 @@ section NonSplit
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- **An element of the non-split torus outside `F` fixes no coset at all.** A fixed coset would
+/-- *An element of the non-split torus outside {lean}`F` fixes no coset at all.* A fixed coset would
 exhibit an upper-triangular conjugate, which is exactly what
-`TauCeti.GL2NonSplitTorus.conj_notMem_gl2Borel` forbids. This is the elliptic case: no eigenvalue of
-such a matrix lies in `F`, so it has no eigenline over `F`. -/
+{name}`TauCeti.GL2NonSplitTorus.conj_notMem_gl2Borel` forbids. This is the elliptic case: no
+eigenvalue of such a matrix lies in {lean}`F`, so it has no eigenline over {lean}`F`. -/
 @[simp]
 theorem natCard_fixedCosets_gl2NonSplitTorusHom {x : Eˣ}
     (hx : (x : E) ∉ Set.range (algebraMap F E)) :
@@ -310,11 +318,11 @@ section FiniteField
 
 variable {F : Type u} [Field F] [Fintype F]
 
-/-- **A scalar matrix fixes every coset**, so it fixes all `q + 1` points of the projective line.
+/-- *A scalar matrix fixes every coset*, so it fixes all $`q + 1` points of the projective line.
 
-Unlike its three companions this is deliberately not a `simp` lemma: over a finite field the fixed
-cosets form a `Fintype`, so `simp` rewrites the left-hand side by `Nat.card_eq_fintype_card` and it
-is not in `simp`-normal form. -/
+Unlike its three companions this is deliberately not a {tactic}`simp` lemma: over a finite field the
+fixed cosets form a {name}`Fintype`, so {tactic}`simp` rewrites the left-hand side by
+{name}`Nat.card_eq_fintype_card` and it is not in {tactic}`simp`-normal form. -/
 theorem natCard_fixedCosets_scalar (u : Fˣ) :
     Nat.card {c : GL (Fin 2) F ⧸ GL2Borel F //
         Matrix.GeneralLinearGroup.scalar (Fin 2) u • c = c} = Fintype.card F + 1 := by

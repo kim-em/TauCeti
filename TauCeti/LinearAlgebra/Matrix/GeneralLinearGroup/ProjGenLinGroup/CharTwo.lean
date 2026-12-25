@@ -15,60 +15,68 @@ import Mathlib.LinearAlgebra.Matrix.CharP
 import TauCeti.LinearAlgebra.Matrix.Commute
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.KleinFour
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `2`-subgroups of `PGL(2, K)` in characteristic two
+# $`2`-subgroups of $`\operatorname{PGL}(2, K)` in characteristic two
 
-Let `K` be a field of characteristic two. By Cayley–Hamilton a `2 × 2` matrix `A` satisfies
-`A ^ 2 = (trace A) • A + (det A) • 1`. So if `trace A = 0` then `A ^ 2` is scalar, while if
-`trace A ≠ 0` then `A` is scalar as soon as `A ^ 2` is, and `A ^ 2` has trace `(trace A) ^ 2 ≠ 0`;
-by induction, `A` is scalar as soon as some power `A ^ 2 ^ n` is. Hence
-**every element of `PGL(2, K)` whose order is a power of two has order at most two**: `PGL(2, K)`
-has no element of order four, so no subgroup isomorphic to the symmetric group `S₄`, and every
-`2`-subgroup is an elementary abelian `2`-group. In characteristic two the classes of two
-invertible matrices commute only if the matrices do, since a scalar `u` with `u ^ 2 = 1` is `1`.
+Let $`K` be a field of characteristic two. By Cayley–Hamilton a $`2 \times 2` matrix $`A` satisfies
+$`A^2 = (\operatorname{trace}(A)) \cdot A + (\det A) \cdot 1`. So if {tactic}`trace A = 0` then
+$`A^2` is scalar, while if {tactic}`trace A ≠ 0` then $`A` is scalar as soon as $`A^2` is, and
+$`A^2` has trace $`(\operatorname{trace}(A))^2 \ne 0`; by induction, $`A` is scalar as soon as some
+power $`A^{2^n}` is. Hence *every element of $`\operatorname{PGL}(2, K)` whose order is a power of
+two has order at most two*: $`\operatorname{PGL}(2, K)` has no element of order four, so no subgroup
+isomorphic to the symmetric group $`S_4`, and every $`2`-subgroup is an elementary abelian
+$`2`-group. In characteristic two the classes of two invertible matrices commute only if the
+matrices do, since a scalar $`u` with $`u^2 = 1` is $`1`.
 
-Over a perfect field the square roots needed to normalise determinants exist. A nontrivial
-element of order two of `PGL(2, K)` then lifts to `μ • 1 + N` with `N ≠ 0` and `N ^ 2 = 0`, and
-the kernel of `N` is the unique line it fixes. If the projective image of a representation
-`ρ : G →* GL(2, K)` normalises a nontrivial `2`-subgroup `Q` of `PGL(2, K)`, the lifts of the
-elements of `Q` commute with one such `N`, so they fix its kernel, and conjugating by `ρ g` shows
-that every `ρ g` preserves that line. So **the projective image of a two-dimensional
-representation without an invariant line has no nontrivial normal `2`-subgroup**. In particular
-it is not isomorphic to the alternating group `A₄`, whose Klein four subgroup is normal, nor to a
-dihedral group of order `2 n` with `n` even, whose rotation of order two is central.
+Over a perfect field the square roots needed to normalise determinants exist. A nontrivial element
+of order two of $`\operatorname{PGL}(2, K)` then lifts to $`\mu \cdot 1 + N` with $`N \ne 0` and
+$`N^2 = 0`, and the kernel of $`N` is the unique line it fixes. If the projective image of a
+representation $`\rho : G \to \operatorname{GL}(2, K)` (a monoid homomorphism) normalises a
+nontrivial $`2`-subgroup $`Q` of $`\operatorname{PGL}(2, K)`, the lifts of the elements of $`Q`
+commute with one such $`N`, so they fix its kernel, and conjugating by $`\rho g` shows that every
+$`\rho g` preserves that line. So *the projective image of a two-dimensional representation without
+an invariant line has no nontrivial normal $`2`-subgroup*. In particular it is not isomorphic to the
+alternating group $`A_4`, whose Klein four subgroup is normal, nor to a dihedral group of order
+$`2 n` with $`n` even, whose rotation of order two is central.
 
-These are the characteristic-two exclusions used in the proof of Khare and Wintenberger's
-Lemma 6.1, which combines them with Dickson's classification of the finite subgroups of
-`PGL(2, k)`, for `k` an algebraic closure of `𝔽₂`, and with the reducibility of representations
-with abelian projective image. Perfectness is needed for the second part: over `K = 𝔽₂(s)` the
-representation of `ℤ` sending `1` to `!![0, s; 1, 0]`, whose square is the scalar `s`, has
-projective image of order two but no invariant line, since `s` has no square root in `K`.
+These are the characteristic-two exclusions used in the proof of Khare and Wintenberger's Lemma 6.1,
+which combines them with Dickson's classification of the finite subgroups of
+$`\operatorname{PGL}(2, k)`, for $`k` an algebraic closure of $`\mathbb{F}_2`, and with the
+reducibility of representations with abelian projective image. Perfectness is needed for the second
+part: over $`K = \mathbb{F}_2(s)` the representation of $`\mathbb{Z}` sending $`1` to
+{forward_lean}`!![0, s; 1, 0]`, whose square is the scalar $`s`, has projective image of order two
+but no invariant line, since $`s` has no square root in $`K`.
 
 ## Main results
 
-* `Matrix.ProjGenLinGroup.sq_eq_one_of_pow_two_pow_eq_one`: elements of `PGL(2, K)` of
-  `2`-power order have order at most two, so `2`-subgroups have exponent two
-  (`Matrix.ProjGenLinGroup.sq_eq_one_of_isPGroup`) and are commutative
-  (`Matrix.ProjGenLinGroup.commute_of_isPGroup`); `Matrix.ProjGenLinGroup.orderOf_ne_four` and
-  `Matrix.ProjGenLinGroup.isEmpty_mulEquiv_perm_fin_four` exclude elements of order four and
-  subgroups isomorphic to `S₄`.
-* `Matrix.ProjGenLinGroup.commute_of_commute_mk`: lifts of commuting elements of `PGL(2, R)`
-  commute, and `Matrix.ProjGenLinGroup.exists_sub_scalar_sq_eq_zero_of_mk_sq_eq_one`: over a
-  perfect ring, a lift of an element of order at most two is a scalar plus a square-zero matrix.
-* `MonoidHom.hasInvariantLine_of_le_normalizer`: over a perfect field of characteristic two, a
-  representation whose projective image normalises a nontrivial `2`-subgroup of `PGL(2, K)` has
-  an invariant line.
-* `MonoidHom.eq_bot_of_isPGroup_of_not_hasInvariantLine`,
-  `MonoidHom.isEmpty_mulEquiv_of_isPGroup`,
-  `MonoidHom.isEmpty_mulEquiv_alternatingGroup_fin_four`,
-  `MonoidHom.isEmpty_mulEquiv_dihedralGroup`: the projective image of a representation without an
-  invariant line has no nontrivial normal `2`-subgroup, so it is neither `A₄` nor dihedral of
-  order `2 n` with `n ≠ 0` even.
+* {forward}`Matrix.ProjGenLinGroup.sq_eq_one_of_pow_two_pow_eq_one`: elements of
+  $`\operatorname{PGL}(2, K)` of $`2`-power order have order at most two, so $`2`-subgroups have
+  exponent two ({forward}`Matrix.ProjGenLinGroup.sq_eq_one_of_isPGroup`) and are commutative
+  ({forward}`Matrix.ProjGenLinGroup.commute_of_isPGroup`);
+  {forward}`Matrix.ProjGenLinGroup.orderOf_ne_four` and
+  {forward}`Matrix.ProjGenLinGroup.isEmpty_mulEquiv_perm_fin_four` exclude elements of order four
+  and subgroups isomorphic to $`S_4`.
+* {forward}`Matrix.ProjGenLinGroup.commute_of_commute_mk`: lifts of commuting elements of
+  $`\operatorname{PGL}(2, R)` commute, and
+  {forward}`Matrix.ProjGenLinGroup.exists_sub_scalar_sq_eq_zero_of_mk_sq_eq_one`: over a perfect
+  ring, a lift of an element of order at most two is a scalar plus a square-zero matrix.
+* {forward}`MonoidHom.hasInvariantLine_of_le_normalizer`: over a perfect field of characteristic
+  two, a representation whose projective image normalises a nontrivial $`2`-subgroup of
+  $`\operatorname{PGL}(2, K)` has an invariant line.
+* {forward}`MonoidHom.eq_bot_of_isPGroup_of_not_hasInvariantLine`,
+  {forward}`MonoidHom.isEmpty_mulEquiv_of_isPGroup`,
+  {forward}`MonoidHom.isEmpty_mulEquiv_alternatingGroup_fin_four`,
+  {forward}`MonoidHom.isEmpty_mulEquiv_dihedralGroup`: the projective image of a representation
+  without an invariant line has no nontrivial normal $`2`-subgroup, so it is neither $`A_4` nor
+  dihedral of order $`2 n` with $`n \ne 0` even.
 
 ## References
 
-* C. Khare and J.-P. Wintenberger, *Serre's modularity conjecture (I)*, Invent. Math. 178
+* C. Khare and J.-P. Wintenberger, _Serre's modularity conjecture (I)_, Invent. Math. 178
   (2009), Lemma 6.1 and its proof.
 -/
 
@@ -82,8 +90,8 @@ namespace Matrix.ProjGenLinGroup
 
 variable {K : Type*} [Field K] [CharP K 2]
 
-/-- **In characteristic two, an element of `PGL(2, K)` of `2`-power order has order at most
-two.** -/
+/-- *In characteristic two, an element of $`\operatorname{PGL}(2, K)` of $`2`-power order has order
+at most two.* -/
 theorem sq_eq_one_of_pow_two_pow_eq_one {x : PGL(2, K)} {n : ℕ} (hx : x ^ 2 ^ n = 1) :
     x ^ 2 = 1 := by
   -- A traceless lift squares to a scalar; a lift with nonzero trace is itself scalar.
@@ -95,38 +103,39 @@ theorem sq_eq_one_of_pow_two_pow_eq_one {x : PGL(2, K)} {n : ℕ} (hx : x ^ 2 ^ 
     rw [mk_eq_one.2 (GeneralLinearGroup.mem_center_iff_val_mem_range_scalar.2
       (mem_range_scalar_of_pow_two_pow_mem_range_scalar_fin_two htr hx)), one_pow]
 
-/-- In characteristic two, every element of a `2`-subgroup of `PGL(2, K)` has order at most two,
-so a `2`-subgroup of `PGL(2, K)` is an elementary abelian `2`-group. -/
+/-- In characteristic two, every element of a $`2`-subgroup of $`\operatorname{PGL}(2, K)` has order
+at most two, so a $`2`-subgroup of $`\operatorname{PGL}(2, K)` is an elementary abelian $`2`-group.
+-/
 theorem sq_eq_one_of_isPGroup {Q : Subgroup PGL(2, K)} (hQ : IsPGroup 2 Q) {x : PGL(2, K)}
     (hx : x ∈ Q) : x ^ 2 = 1 := by
   obtain ⟨n, hn⟩ := hQ ⟨x, hx⟩
   exact sq_eq_one_of_pow_two_pow_eq_one (n := n) (by simpa using congrArg Subtype.val hn)
 
-/-- In characteristic two, any two elements of a `2`-subgroup of `PGL(2, K)` commute: they are
-their own inverses. -/
+/-- In characteristic two, any two elements of a $`2`-subgroup of $`\operatorname{PGL}(2, K)`
+commute: they are their own inverses. -/
 theorem commute_of_isPGroup {Q : Subgroup PGL(2, K)} (hQ : IsPGroup 2 Q) {x y : PGL(2, K)}
     (hx : x ∈ Q) (hy : y ∈ Q) : Commute x y := by
   have h2 (q : Q) : orderOf q ∣ 2 :=
     orderOf_dvd_of_pow_eq_one (Subtype.ext (by simpa using sq_eq_one_of_isPGroup hQ q.property))
   exact (Commute.of_orderOf_dvd_two h2 ⟨x, hx⟩ ⟨y, hy⟩).map Q.subtype
 
-/-- In characteristic two, `PGL(2, K)` has no element of order four. -/
+/-- In characteristic two, $`\operatorname{PGL}(2, K)` has no element of order four. -/
 theorem orderOf_ne_four (x : PGL(2, K)) : orderOf x ≠ 4 := fun h ↦ by
   have h2 := orderOf_dvd_of_pow_eq_one (sq_eq_one_of_pow_two_pow_eq_one (n := 2)
     (by rw [show 2 ^ 2 = 4 by norm_num, ← h, pow_orderOf_eq_one]))
   rw [h] at h2
   norm_num at h2
 
-/-- In characteristic two, no subgroup of `PGL(2, K)` is isomorphic to the symmetric group `S₄`,
-which has an element of order four. -/
+/-- In characteristic two, no subgroup of $`\operatorname{PGL}(2, K)` is isomorphic to the symmetric
+group $`S_4`, which has an element of order four. -/
 theorem isEmpty_mulEquiv_perm_fin_four (H : Subgroup PGL(2, K)) :
     IsEmpty (H ≃* Equiv.Perm (Fin 4)) := by
   refine ⟨fun e ↦ orderOf_ne_four ((e.symm (finRotate 4) : H) : PGL(2, K)) ?_⟩
   rw [Subgroup.orderOf_coe, MulEquiv.orderOf_eq, ← Equiv.Perm.lcm_cycleType]
   simp [cycleType_finRotate]
 
-/-- Over a reduced ring of characteristic two, two invertible `2 × 2` matrices whose classes in
-`PGL(2, R)` commute already commute. -/
+/-- Over a reduced ring of characteristic two, two invertible $`2 \times 2` matrices whose classes
+in $`\operatorname{PGL}(2, R)` commute already commute. -/
 theorem commute_of_commute_mk {R : Type*} [CommRing R] [IsReduced R] [CharP R 2]
     {a b : GL (Fin 2) R} (h : Commute (mk a) (mk b)) : Commute a b := by
   -- `b * a * u = a * b` for a scalar `u`; taking determinants, `u ^ 2 = 1`, so `u = 1`.
@@ -143,8 +152,9 @@ theorem commute_of_commute_mk {R : Type*} [CommRing R] [IsReduced R] [CharP R 2]
   rw [hu1, map_one, mul_one] at hu
   exact hu.symm
 
-/-- Over a perfect ring of characteristic two, a lift `a` of an element of `PGL(2, R)` of order
-at most two is a scalar `μ • 1` plus a matrix of square zero. -/
+/-- Over a perfect ring of characteristic two, a lift {lean}`a` of an element of
+$`\operatorname{PGL}(2, R)` of order at most two is a scalar $`\mu \cdot 1` plus a matrix of square
+zero. -/
 theorem exists_sub_scalar_sq_eq_zero_of_mk_sq_eq_one {R : Type*} [CommRing R] [CharP R 2]
     [PerfectRing R 2] {a : GL (Fin 2) R} (h : mk a ^ 2 = 1) :
     ∃ μ : R, ((a : Matrix (Fin 2) (Fin 2) R) - scalar (Fin 2) μ) ^ 2 = 0 := by
@@ -163,9 +173,9 @@ namespace MonoidHom
 variable {G : Type*} [Group G] {K : Type*} [Field K] [CharP K 2] [PerfectRing K 2]
   {ρ : G →* GL (Fin 2) K}
 
-/-- **A representation whose projective image normalises a nontrivial `2`-subgroup of
-`PGL(2, K)` has an invariant line**, over a perfect field `K` of characteristic two. The line is
-the unique line fixed by the lifts of any nontrivial element of the subgroup. -/
+/-- *A representation whose projective image normalises a nontrivial $`2`-subgroup of
+$`\operatorname{PGL}(2, K)` has an invariant line*, over a perfect field {lean}`K` of characteristic
+two. The line is the unique line fixed by the lifts of any nontrivial element of the subgroup. -/
 theorem hasInvariantLine_of_le_normalizer {Q : Subgroup PGL(2, K)} (hQ : IsPGroup 2 Q)
     (hQ₁ : Q ≠ ⊥) (hρ : ρ.projectiveImage ≤ Subgroup.normalizer Q) : ρ.HasInvariantLine := by
   obtain ⟨⟨x, hxQ⟩, hx₁⟩ := Subgroup.ne_bot_iff_exists_ne_one.1 hQ₁
@@ -208,8 +218,8 @@ theorem hasInvariantLine_of_le_normalizer {Q : Subgroup PGL(2, K)} (hQ : IsPGrou
   rw [mulVec_mulVec, ← hPM, ← mulVec_mulVec,
     mulVec_eq_zero_of_commute_of_sq_eq_zero_fin_two hN0 hM2 hNM hNv, mulVec_zero]
 
-/-- **The projective image of a two-dimensional representation without an invariant line has no
-nontrivial normal `2`-subgroup**, over a perfect field of characteristic two. -/
+/-- *The projective image of a two-dimensional representation without an invariant line has no
+nontrivial normal $`2`-subgroup*, over a perfect field of characteristic two. -/
 theorem eq_bot_of_isPGroup_of_not_hasInvariantLine (hρ : ¬ ρ.HasInvariantLine)
     (N : Subgroup ρ.projectiveImage) [N.Normal] (hN : IsPGroup 2 N) : N = ⊥ := by
   by_contra hN₁
@@ -221,7 +231,7 @@ theorem eq_bot_of_isPGroup_of_not_hasInvariantLine (hρ : ¬ ρ.HasInvariantLine
 
 /-- Over a perfect field of characteristic two, the projective image of a two-dimensional
 representation without an invariant line is not isomorphic to any group with a nontrivial normal
-`2`-subgroup. -/
+$`2`-subgroup. -/
 theorem isEmpty_mulEquiv_of_isPGroup (hρ : ¬ ρ.HasInvariantLine) {H : Type*} [Group H]
     {N : Subgroup H} [N.Normal] (hN : IsPGroup 2 N) (hN₁ : N ≠ ⊥) :
     IsEmpty (ρ.projectiveImage ≃* H) := by
@@ -231,8 +241,8 @@ theorem isEmpty_mulEquiv_of_isPGroup (hρ : ¬ ρ.HasInvariantLine) {H : Type*} 
       (hN.comap_of_injective _ e.injective), Subgroup.map_bot]
 
 /-- Over a perfect field of characteristic two, the projective image of a two-dimensional
-representation without an invariant line is not isomorphic to the alternating group `A₄`: the
-Klein four subgroup of `A₄` is a nontrivial normal `2`-subgroup. -/
+representation without an invariant line is not isomorphic to the alternating group $`A_4`: the
+Klein four subgroup of $`A_4` is a nontrivial normal $`2`-subgroup. -/
 theorem isEmpty_mulEquiv_alternatingGroup_fin_four (hρ : ¬ ρ.HasInvariantLine) :
     IsEmpty (ρ.projectiveImage ≃* alternatingGroup (Fin 4)) := by
   have h4 : Nat.card (Fin 4) = 4 := Nat.card_fin 4
@@ -244,8 +254,8 @@ theorem isEmpty_mulEquiv_alternatingGroup_fin_four (hρ : ¬ ρ.HasInvariantLine
   norm_num at hcard
 
 /-- Over a perfect field of characteristic two, the projective image of a two-dimensional
-representation without an invariant line is not isomorphic to a dihedral group of order `2 n`
-with `n ≠ 0` even: the rotation by a half turn generates a central subgroup of order two. -/
+representation without an invariant line is not isomorphic to a dihedral group of order $`2 n`
+with $`n \ne 0` even: the rotation by a half turn generates a central subgroup of order two. -/
 theorem isEmpty_mulEquiv_dihedralGroup (hρ : ¬ ρ.HasInvariantLine) {n : ℕ} (hn : Even n)
     (hn₀ : n ≠ 0) : IsEmpty (ρ.projectiveImage ≃* DihedralGroup n) := by
   obtain ⟨m, rfl⟩ := hn

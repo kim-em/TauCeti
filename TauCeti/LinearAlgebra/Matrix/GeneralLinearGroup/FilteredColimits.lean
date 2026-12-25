@@ -7,21 +7,25 @@ module
 
 public import TauCeti.Algebra.Category.Ring.FilteredColimits
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Functor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Descent of invertible matrices through filtered colimits
 
-An invertible matrix over a filtered colimit of semirings descends at its original size.
-Both the matrix and its inverse descend to a common stage, and the two inverse identities
-hold at a later stage. Equality of two invertible matrices is likewise detected at a later
-stage. These are the finite-matrix descent statements used to compare stable general linear
-groups with filtered colimits of rings; neither injectivity of the transition maps nor
-commutativity is required. Consequently the general linear group functor preserves filtered
-colimits. This follows by applying Mathlib's `Types.FilteredColimit.isColimitOf'` to the
-underlying cocone of groups and reflecting its universal property with `forget GrpCat`.
+An invertible matrix over a filtered colimit of semirings descends at its original size. Both the
+matrix and its inverse descend to a common stage, and the two inverse identities hold at a later
+stage. Equality of two invertible matrices is likewise detected at a later stage. These are the
+finite-matrix descent statements used to compare stable general linear groups with filtered colimits
+of rings; neither injectivity of the transition maps nor commutativity is required. Consequently the
+general linear group functor preserves filtered colimits. This follows by applying Mathlib's
+{name (full := CategoryTheory.Limits.Types.FilteredColimit.isColimitOf')}`Types.FilteredColimit.isColimitOf'`
+to the underlying cocone of groups and reflecting its universal property with
+{forward_lean (ns := CategoryTheory.Limits.IsColimit)}`forget GrpCat`.
 
 The finite-rank descent argument is adapted from the closed Tau Ceti PR #55719,
-<https://github.com/TauCetiProject/TauCeti/pull/55719>.
+{url}`https://github.com/TauCetiProject/TauCeti/pull/55719`.
 -/
 
 public section

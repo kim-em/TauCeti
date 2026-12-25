@@ -8,17 +8,22 @@ module
 public import Mathlib.Algebra.Category.Grp.Basic
 public import Mathlib.Algebra.Category.Ring.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # General linear groups as a functor of semirings
 
-For a finite index type `ι`, entrywise application of a semiring homomorphism gives a group
-homomorphism on `GL ι`. This defines `TauCeti.generalLinearGroupFunctor`. The object isomorphisms
-`TauCeti.generalLinearGroupFunctorObjIso` identify its values with the usual matrix groups, and
-`TauCeti.generalLinearGroupFunctor_map_objIso_hom` describes its maps under these identifications.
+For a finite index type $`\iota`, entrywise application of a semiring homomorphism gives a group
+homomorphism on $`\operatorname{GL} \iota`. This defines
+{forward}`TauCeti.generalLinearGroupFunctor`. The object isomorphisms
+{forward}`TauCeti.generalLinearGroupFunctorObjIso` identify its values with the usual matrix groups,
+and {forward}`TauCeti.generalLinearGroupFunctor_map_objIso_hom` describes its maps under these
+identifications.
 
-The construction uses `Units.map` applied to `RingHom.mapMatrix`, so it works for arbitrary
-semirings, including noncommutative and subsingleton ones.
+The construction uses {name}`Units.map` applied to {name}`RingHom.mapMatrix`, so it works for
+arbitrary semirings, including noncommutative and subsingleton ones.
 -/
 
 public section
@@ -29,8 +34,8 @@ universe w u
 
 namespace TauCeti
 
-/-- The functor sending a semiring `R` to `GL ι R` and a semiring homomorphism to entrywise
-application on invertible matrices. -/
+/-- The functor sending a semiring $`R` to $`\operatorname{GL} \iota R` and a semiring homomorphism
+to entrywise application on invertible matrices. -/
 def generalLinearGroupFunctor (ι : Type w) [Fintype ι] [DecidableEq ι] :
     SemiRingCat.{u} ⥤ GrpCat.{max w u} where
   obj R := GrpCat.of (GL ι R)

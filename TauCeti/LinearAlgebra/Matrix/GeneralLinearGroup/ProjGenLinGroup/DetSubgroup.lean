@@ -13,47 +13,59 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unique
 public import Mathlib.GroupTheory.Divisible
 public import Mathlib.GroupTheory.GroupExtension.Defs
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Matrices with determinant in a subgroup, as a central extension of `PGL`
+# Matrices with determinant in a subgroup, as a central extension of $`\operatorname{PGL}`
 
-For a commutative ring `R`, a finite index type `ι` with `r = |ι|` and a subgroup `D ⊆ Rˣ`, let
-`G_D = {A ∈ GL_ι(R) | det A ∈ D}` (`TauCeti.detSubgroup ι D`). The projection
-`G_D → PGL_ι(R)` (`TauCeti.detSubgroupToPGL`) has kernel the scalar matrices `ζ` with
-`ζ ^ r ∈ D`, the group `μ_D` (`TauCeti.detSubgroupKernel ι D`), and `μ_D` is central in `G_D`.
-Two lifts of a homomorphism `G →* PGL_ι(R)` to `G_D` therefore differ by multiplication by a
-unique homomorphism `G →* μ_D` (`TauCeti.existsUnique_monoidHom_of_lifts_detSubgroupToPGL`).
-When every unit of `R` has an `r`-th root the projection is surjective, since every matrix can be
-rescaled to determinant one. So, when every unit has an `n`-th root for each `n ≠ 0`
-(`IsRootableBy Rˣ ℕ`, for instance over an algebraically closed field) and `ι` is nonempty,
-`1 → μ_D → G_D → PGL_ι(R) → 1` is a central extension (`TauCeti.detSubgroupExtension ι D`).
-When `R` is a domain (for instance a field such as `ℂ`) and `D` is finite, the kernel `μ_D` is
-finite, since each `ζ ^ r = d` has at most `r` solutions, so this is a finite central isogeny onto
-`PGL_ι(R)`.
+For a commutative ring $`R`, a finite index type $`\iota` with $`r = |\iota|` and a subgroup
+$`D \subseteq R^x`, let $`G_D = \{A \in \operatorname{GL}_{\iota}(R) \mid \det A \in D\}`
+({forward}`TauCeti.detSubgroup` applied to ι and D). The projection
+$`G_D \to \operatorname{PGL}_{\iota}(R)` ({forward}`TauCeti.detSubgroupToPGL`) has kernel the scalar
+matrices $`\zeta` with $`\zeta^r \in D`, the group $`\mu_D`
+({forward}`TauCeti.detSubgroupKernel` applied to ι and D), and $`\mu_D` is central in $`G_D`. Two
+lifts of a homomorphism $`G \to \operatorname{PGL}_{\iota}(R)` to $`G_D` therefore differ by
+multiplication by a unique homomorphism from $`G` to $`\mu_D`
+({forward}`TauCeti.existsUnique_monoidHom_of_lifts_detSubgroupToPGL`). When every unit of $`R` has
+an $`r`-th root the projection is surjective, since every matrix can be rescaled to determinant one.
+So, when every unit has an $`n`-th root for each $`n \ne 0` ({name}`IsRootableBy` applied to Rˣ and
+ℕ, for instance over an algebraically closed field) and $`\iota` is nonempty,
+$`1 \to \mu_D \to G_D \to \operatorname{PGL}_{\iota}(R) \to 1` is a central extension
+({forward}`TauCeti.detSubgroupExtension` applied to ι and D). When $`R` is a domain (for instance a
+field such as $`\mathbb{C}`) and $`D` is finite, the kernel $`\mu_D` is finite, since each
+$`\zeta^r = d` has at most $`r` solutions, so this is a finite central isogeny onto
+$`\operatorname{PGL}_{\iota}(R)`.
 
-In rank one `μ_D = D` (`TauCeti.detSubgroupKernel_eq_of_card_eq_one`), the determinant identifies
-`G_D` with `D` (`TauCeti.detSubgroupEquivOfUnique`), and since `PGL` is trivial the lifts of any
-`q : G →* PGL_ι(R)` to `G_D` are the homomorphisms `G →* D`
-(`TauCeti.detSubgroupToPGLLiftsEquivOfUnique`).
+In rank one $`\mu_D = D` ({forward}`TauCeti.detSubgroupKernel_eq_of_card_eq_one`), the determinant
+identifies $`G_D` with $`D` ({forward}`TauCeti.detSubgroupEquivOfUnique`), and since
+$`\operatorname{PGL}` is trivial the lifts of any homomorphism
+$`q : G \to \operatorname{PGL}_{\iota}(R)` to $`G_D` are the homomorphisms from $`G` to $`D`
+({forward}`TauCeti.detSubgroupToPGLLiftsEquivOfUnique`).
 
 ## Main definitions
 
-* `TauCeti.detSubgroup ι D`: the matrices whose determinant lies in `D`.
-* `TauCeti.detSubgroupKernel ι D`: the units `ζ` with `ζ ^ |ι| ∈ D`.
-* `TauCeti.detSubgroupToPGL ι D`: the projection `G_D →* PGL_ι(R)`.
-* `TauCeti.detSubgroupExtension ι D`: the central extension `1 → μ_D → G_D → PGL_ι(R) → 1`.
-* `TauCeti.detSubgroupEquivOfUnique ι D`: in rank one, `G_D ≃* D` by the determinant.
-* `TauCeti.detSubgroupToPGLLiftsEquivOfUnique ι D q`: in rank one, the lifts of `q` to `G_D` are
-  the homomorphisms `G →* D`.
+* {forward}`TauCeti.detSubgroup` applied to ι and D: the matrices whose determinant lies in $`D`.
+* {forward}`TauCeti.detSubgroupKernel` applied to ι and D: the units $`\zeta` with
+  $`\zeta^{|\iota|} \in D`.
+* {forward}`TauCeti.detSubgroupToPGL` applied to ι and D: the projection homomorphism from $`G_D` to
+  $`\operatorname{PGL}_{\iota}(R)`.
+* {forward}`TauCeti.detSubgroupExtension` applied to ι and D: the central extension
+  $`1 \to \mu_D \to G_D \to \operatorname{PGL}_{\iota}(R) \to 1`.
+* {forward}`TauCeti.detSubgroupEquivOfUnique` applied to ι and D: in rank one, $`G_D` is isomorphic
+  as a group to $`D` by the determinant.
+* {forward}`TauCeti.detSubgroupToPGLLiftsEquivOfUnique` applied to ι, D and q: in rank one, the
+  lifts of $`q` to $`G_D` are the homomorphisms from $`G` to $`D`.
 
 ## Main results
 
-* `TauCeti.detSubgroupToPGL_surjective`: the projection is surjective when the units of `R` have
-  `|ι|`-th roots.
-* `TauCeti.ker_detSubgroupToPGL`: its kernel consists of the scalar matrices in `μ_D`.
-* `TauCeti.existsUnique_monoidHom_of_lifts_detSubgroupToPGL`: two lifts differ by a unique
-  homomorphism to `μ_D`.
-* `TauCeti.detSubgroupKernel_eq_of_card_eq_one`: in rank one `μ_D = D`.
+* {forward}`TauCeti.detSubgroupToPGL_surjective`: the projection is surjective when the units of
+  $`R` have $`|\iota|`-th roots.
+* {forward}`TauCeti.ker_detSubgroupToPGL`: its kernel consists of the scalar matrices in $`\mu_D`.
+* {forward}`TauCeti.existsUnique_monoidHom_of_lifts_detSubgroupToPGL`: two lifts differ by a unique
+  homomorphism to $`\mu_D`.
+* {forward}`TauCeti.detSubgroupKernel_eq_of_card_eq_one`: in rank one $`\mu_D = D`.
 -/
 
 public section
@@ -67,7 +79,7 @@ section Subgroups
 
 variable (ι : Type*) [Fintype ι] [DecidableEq ι] {R : Type*} [CommRing R] (D : Subgroup Rˣ)
 
-/-- The group `G_D` of invertible matrices whose determinant lies in `D`. -/
+/-- The group $`G_D` of invertible matrices whose determinant lies in {lean}`D`. -/
 def detSubgroup : Subgroup (GL ι R) :=
   D.comap GeneralLinearGroup.det
 
@@ -75,7 +87,8 @@ def detSubgroup : Subgroup (GL ι R) :=
 theorem mem_detSubgroup {A : GL ι R} : A ∈ detSubgroup ι D ↔ GeneralLinearGroup.det A ∈ D :=
   Iff.rfl
 
-/-- The group `μ_D` of units `ζ` with `ζ ^ |ι| ∈ D`: the scalars in `detSubgroup ι D`. -/
+/-- The group $`\mu_D` of units $`\zeta` with $`\zeta^{|\iota|} \in D`: the scalars in
+{name}`TauCeti.detSubgroup` applied to ι and D. -/
 def detSubgroupKernel : Subgroup Rˣ :=
   D.comap (powMonoidHom (Fintype.card ι))
 
@@ -84,7 +97,7 @@ omit [DecidableEq ι] in
 theorem mem_detSubgroupKernel {ζ : Rˣ} : ζ ∈ detSubgroupKernel ι D ↔ ζ ^ Fintype.card ι ∈ D :=
   Iff.rfl
 
-/-- The inclusion of `μ_D` into `G_D` as scalar matrices. -/
+/-- The inclusion of $`\mu_D` into $`G_D` as scalar matrices. -/
 def detSubgroupKernelToDetSubgroup : detSubgroupKernel ι D →* detSubgroup ι D :=
   ((GeneralLinearGroup.scalar ι).comp (detSubgroupKernel ι D).subtype).codRestrict _ fun ζ => by
     rw [MonoidHom.comp_apply, mem_detSubgroup, GeneralLinearGroup.det_scalar]
@@ -100,7 +113,7 @@ theorem detSubgroupKernelToDetSubgroup_injective [Nonempty ι] :
   Subtype.ext (GeneralLinearGroup.scalar_injective
     (congrArg (fun A : detSubgroup ι D => (A : GL ι R)) h))
 
-/-- The projection `G_D →* PGL_ι(R)`. -/
+/-- The projection homomorphism from $`G_D` to $`\operatorname{PGL}_{\iota}(R)`. -/
 def detSubgroupToPGL : detSubgroup ι D →* PGL(ι, R) :=
   ProjGenLinGroup.mk.comp (detSubgroup ι D).subtype
 
@@ -109,7 +122,8 @@ theorem detSubgroupToPGL_apply (A : detSubgroup ι D) :
     detSubgroupToPGL ι D A = ProjGenLinGroup.mk (A : GL ι R) :=
   (rfl)
 
-/-- **The kernel of `G_D → PGL_ι(R)` is `μ_D`**, embedded as scalar matrices. -/
+/-- *The kernel of $`G_D \to \operatorname{PGL}_{\iota}(R)` is $`\mu_D`*, embedded as scalar
+matrices. -/
 theorem ker_detSubgroupToPGL :
     (detSubgroupToPGL ι D).ker = (detSubgroupKernelToDetSubgroup ι D).range := by
   ext A
@@ -123,15 +137,16 @@ theorem ker_detSubgroupToPGL :
   · rintro ⟨ζ, rfl⟩
     exact ⟨ζ, rfl⟩
 
-/-- `μ_D` is central in `G_D`. -/
+/-- $`\mu_D` is central in $`G_D`. -/
 theorem range_detSubgroupKernelToDetSubgroup_le_center :
     (detSubgroupKernelToDetSubgroup ι D).range ≤ Subgroup.center (detSubgroup ι D) := by
   rintro _ ⟨ζ, rfl⟩
   refine Subgroup.mem_center_iff.2 fun A => Subtype.ext ?_
   exact (GeneralLinearGroup.scalar_commute (ζ : Rˣ) (A : GL ι R)).symm
 
-/-- **Two lifts of `q : G →* PGL_ι(R)` to `G_D` differ by a unique homomorphism to `μ_D`**: if
-`ρ₁` and `ρ₂` both lift `q`, there is exactly one `χ : G →* μ_D` with `ρ₂ g = χ g · ρ₁ g`. -/
+/-- *Two lifts of {lean}`(q : G →* PGL(ι, R))` to $`G_D` differ by a unique homomorphism to
+$`\mu_D`*: if {lean}`ρ₁` and {lean}`ρ₂` both lift {lean}`q`, there is exactly one homomorphism
+$`\chi` from $`G` to $`\mu_D` with $`\rho_2 g = \chi g \cdot \rho_1 g`. -/
 theorem existsUnique_monoidHom_of_lifts_detSubgroupToPGL [Nonempty ι] {G : Type*} [Group G]
     {q : G →* PGL(ι, R)} {ρ₁ ρ₂ : G →* detSubgroup ι D}
     (h₁ : (detSubgroupToPGL ι D).comp ρ₁ = q) (h₂ : (detSubgroupToPGL ι D).comp ρ₂ = q) :
@@ -144,9 +159,9 @@ theorem existsUnique_monoidHom_of_lifts_detSubgroupToPGL [Nonempty ι] {G : Type
   refine ⟨χ, fun g => congrArg Subtype.val (hχ g), fun χ' hχ' => huniq χ' fun g => ?_⟩
   exact Subtype.ext (hχ' g)
 
-/-- **The projection `G_D → PGL_ι(R)` is surjective** when every unit of `R` has a `|ι|`-th
-root, for instance over an algebraically closed field: every class in `PGL_ι(R)` has a
-representative of determinant one. -/
+/-- *The projection $`G_D \to \operatorname{PGL}_{\iota}(R)` is surjective* when every unit of
+{lean}`R` has a $`|\iota|`-th root, for instance over an algebraically closed field: every class in
+$`\operatorname{PGL}_{\iota}(R)` has a representative of determinant one. -/
 theorem detSubgroupToPGL_surjective (hR : ∀ r : Rˣ, ∃ k : Rˣ, k ^ Fintype.card ι = r) :
     Function.Surjective (detSubgroupToPGL ι D) := by
   intro x
@@ -162,9 +177,9 @@ section Rootable
 variable (ι : Type*) [Fintype ι] [DecidableEq ι] {R : Type*} [CommRing R] [IsRootableBy Rˣ ℕ]
   (D : Subgroup Rˣ)
 
-/-- **The central extension `1 → μ_D → G_D → PGL_ι(R) → 1`**, when every unit of `R` has all
-roots and `ι` is nonempty. When `R` is a domain and `D` is finite it is a finite central
-isogeny. -/
+/-- *The central extension $`1 \to \mu_D \to G_D \to \operatorname{PGL}_{\iota}(R) \to 1`*, when
+every unit of {lean}`R` has all roots and {lean}`ι` is nonempty. When {lean}`R` is a domain and
+{lean}`D` is finite it is a finite central isogeny. -/
 noncomputable def detSubgroupExtension [Nonempty ι] :
     GroupExtension (detSubgroupKernel ι D) (detSubgroup ι D) PGL(ι, R) where
   inl := detSubgroupKernelToDetSubgroup ι D
@@ -192,14 +207,15 @@ end Rootable
 
 /-! ### Rank one
 
-In rank one `PGL₁` is trivial and `μ_D = D`, the determinant identifies `G_D` with `D`, and the
-lifts of any `q : G →* PGL_ι(R)` to `G_D` are the homomorphisms `G →* D`. -/
+In rank one $`\operatorname{PGL}_1` is trivial and $`\mu_D = D`, the determinant identifies $`G_D`
+with $`D`, and the lifts of any homomorphism $`q : G \to \operatorname{PGL}_{\iota}(R)` to $`G_D`
+are the homomorphisms from $`G` to $`D`. -/
 
 section RankOne
 
 variable (ι : Type*) [Fintype ι] {R : Type*} [CommRing R] (D : Subgroup Rˣ)
 
-/-- **In rank one `μ_D = D`.** -/
+/-- *In rank one $`\mu_D = D`.* -/
 theorem detSubgroupKernel_eq_of_card_eq_one (h : Fintype.card ι = 1) :
     detSubgroupKernel ι D = D := by
   ext ζ
@@ -207,8 +223,8 @@ theorem detSubgroupKernel_eq_of_card_eq_one (h : Fintype.card ι = 1) :
 
 variable [DecidableEq ι] [Unique ι]
 
-/-- **In rank one the determinant identifies `G_D` with `D`**: every invertible `1 × 1` matrix is
-the scalar matrix of its determinant. -/
+/-- *In rank one the determinant identifies $`G_D` with {lean}`D`*: every invertible $`1 \times 1`
+matrix is the scalar matrix of its determinant. -/
 def detSubgroupEquivOfUnique : detSubgroup ι D ≃* D where
   toFun A := ⟨GeneralLinearGroup.det (A : GL ι R), (mem_detSubgroup ι D).1 A.property⟩
   invFun d := ⟨GeneralLinearGroup.scalar ι (d : Rˣ), by
@@ -228,9 +244,9 @@ theorem coe_detSubgroupEquivOfUnique_symm_apply (d : D) :
     ((detSubgroupEquivOfUnique ι D).symm d : GL ι R) = GeneralLinearGroup.scalar ι (d : Rˣ) :=
   (rfl)
 
-/-- **In rank one the lifts of `q` to `G_D` are the homomorphisms `G →* D`.** Since `PGL₁` is
-trivial, every homomorphism `G →* G_D` lifts `q`, and the determinant identifies these with the
-homomorphisms `G →* D`. -/
+/-- *In rank one the lifts of {lean}`q` to $`G_D` are the homomorphisms {lean}`G →* D`.* Since
+$`\operatorname{PGL}_1` is trivial, every homomorphism from $`G` to $`G_D` lifts {lean}`q`, and the
+determinant identifies these with the homomorphisms {lean}`G →* D`. -/
 def detSubgroupToPGLLiftsEquivOfUnique {G : Type*} [Group G] (q : G →* PGL(ι, R)) :
     {ρ : G →* detSubgroup ι D // (detSubgroupToPGL ι D).comp ρ = q} ≃ (G →* D) :=
   (Equiv.subtypeUnivEquiv fun _ => MonoidHom.ext fun _ => Subsingleton.elim _ _).trans

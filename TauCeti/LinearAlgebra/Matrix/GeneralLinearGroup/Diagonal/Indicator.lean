@@ -7,23 +7,33 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 import Mathlib.Logic.Equiv.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugating coordinate projectors by permutation matrices
 
-For a set `s` of coordinates, `diagonal (s.indicator 1)` is the coordinate projector onto `s`, over
-any semiring. Two coordinate projectors onto sets of the same cardinality are conjugate by a
-permutation matrix `permutationGL σ`
-(`TauCeti.exists_permutationGL_inv_mul_diagonal_indicator_mul`). Over a field the cardinality of
-`s` is the rank of its projector (`Matrix.rank_diagonal`), so this applies to projectors of equal
-rank.
+For a set $`s` of coordinates,
+{forward_lean (ns := Matrix)}`diagonal (Set.indicator (s : Set ℕ) 1 : ℕ → ℕ)` is the coordinate
+projector onto $`s`, over any semiring. Two coordinate projectors onto sets of the same cardinality
+are conjugate by a permutation matrix $`\operatorname{permutationGL}(\sigma)`
+({forward}`TauCeti.exists_permutationGL_inv_mul_diagonal_indicator_mul`). Over a field the
+cardinality of $`s` is the rank of its projector
+({name (scope := "Mathlib.LinearAlgebra.Matrix.Rank")}`Matrix.rank_diagonal`), so this applies to
+projectors of equal rank.
 
 ## References
 
-* This follows the conjugation of coordinate projectors in `New.exists_mem_iwasawaSet_semiconjBy`
-  in `src/Lib/Adelic/TraceFormula/CoprimeFactors.lean` of the community Riemann hypothesis
-  repository (https://github.com/leanprover-community/riemann-hypothesis at `bc0e48a9c6`,
-  Apache 2.0, descended from grh-lean, https://github.com/lsernau/grh-lean).
+* This follows the conjugation of coordinate projectors in the source's lemma on the semiconjugacy
+  of Iwasawa-set elements in [src/Lib/Adelic/TraceFormula/CoprimeFactors.lean][CoprimeFactors] of
+  the community Riemann hypothesis repository
+  (https://github.com/leanprover-community/riemann-hypothesis at
+  [bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descended from grh-lean,
+  https://github.com/lsernau/grh-lean).
+
+[CoprimeFactors]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Adelic/TraceFormula/CoprimeFactors.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -35,8 +45,9 @@ namespace TauCeti
 variable {k n : Type*} [Semiring k] [Fintype n] [DecidableEq n]
 
 /-- Two coordinate projectors onto sets of coordinates of the same cardinality are conjugate by a
-permutation matrix: `P⁻¹ (diagonal (s.indicator 1)) P = diagonal (T.indicator 1)` for some
-`P = permutationGL σ`. -/
+permutation matrix:
+$`P^{-1} \operatorname{diagonal}(\operatorname{indicator}(s, 1)) P = \operatorname{diagonal}(\operatorname{indicator}(T, 1))`
+for some $`P = \operatorname{permutationGL}(\sigma)`. -/
 theorem exists_permutationGL_inv_mul_diagonal_indicator_mul {s T : Set n}
     (h : Nat.card s = Nat.card T) :
     ∃ σ : Equiv.Perm n, (((permutationGL σ)⁻¹ : GL n k) : Matrix n n k) *

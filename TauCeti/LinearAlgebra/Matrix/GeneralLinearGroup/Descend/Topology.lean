@@ -15,31 +15,35 @@ import Mathlib.Topology.Algebra.OpenSubgroup
 import Mathlib.Topology.Baire.LocallyCompactRegular
 import TauCeti.Data.Matrix.Basic
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Baire descent of coefficient fields
 
-Let `L / K` be an algebraic extension of topological fields whose finite intermediate fields are
-countably many and closed in `L`. If `ρ : Γ →* GL ι L` is continuous on a compact Baire group, or
-just has compact image, then `entryField K ρ` is finite over `K`.
+Let $`L / K` be an algebraic extension of topological fields whose finite intermediate fields are
+countably many and closed in $`L`. If $`\rho` a monoid homomorphism from $`\Gamma` to
+$`\operatorname{GL}(\iota, L)` is continuous on a compact Baire group, or just has compact image,
+then $`\operatorname{entryField}(K, \rho)` is finite over $`K`.
 
-The finite intermediate fields `E` give closed subgroups `H_E` of the `g` for which `ρ g` lies in
-the units of `E.matrix`, and they form a countable closed cover of `Γ`. By Baire category one
-`H_{E₀}` has nonempty interior, so it is open, hence of finite index as `Γ` is compact.
-Adjoining to `E₀` the finitely many entries of `ρ` at coset representatives gives a finite
-extension of `K` containing all entries.
+The finite intermediate fields $`E` give closed subgroups $`H_E` of the $`g` for which $`\rho g`
+lies in the units of the matrices with entries in $`E`, and they form a countable closed cover of
+$`\Gamma`. By Baire category one $`H_{E_0}` has nonempty interior, so it is open, hence of finite
+index as $`\Gamma` is compact. Adjoining to $`E_0` the finitely many entries of $`\rho` at coset
+representatives gives a finite extension of $`K` containing all entries.
 
 ## Main results
 
-* `TauCeti.CoefficientDescent.finiteDimensional_entryField_of_countable`: the case of a compact
-  Baire group `Γ` with separately continuous multiplication and `ρ` continuous.
-* `TauCeti.CoefficientDescent.finiteDimensional_entryField_of_isCompact`: the case of `ρ` with
-  compact image, for `L` a topological ring.
+* {forward}`TauCeti.CoefficientDescent.finiteDimensional_entryField_of_countable`: the case of a
+  compact Baire group $`\Gamma` with separately continuous multiplication and $`\rho` continuous.
+* {forward}`TauCeti.CoefficientDescent.finiteDimensional_entryField_of_isCompact`: the case of
+  $`\rho` with compact image, for $`L` a topological ring.
 
 ## Attribution
 
-Ported from the `baire_descent` part of TauCetiProject/TauCeti#43004 by chrisflav
-(`TauCeti/RepresentationTheory/Continuous/BaireDescent.lean` there).
+Ported from the Baire descent part of TauCetiProject/TauCeti#43004 by chrisflav
+({module -checked}`TauCeti.RepresentationTheory.Continuous.BaireDescent` there).
 -/
 
 public section
@@ -51,10 +55,10 @@ namespace TauCeti.CoefficientDescent
 variable {ι L K : Type*} [Fintype ι] [DecidableEq ι] [Field L] [TopologicalSpace L]
   [Field K] [Algebra K L] [Algebra.IsAlgebraic K L] {Γ : Type*} [Group Γ]
 
-/-- **Baire-category coefficient-field descent.** Let `Γ` be a compact Baire group with separately
-continuous multiplication and `L / K` an algebraic extension whose finite intermediate fields are
-countably many and closed in `L`. The entries of a continuous `ρ : Γ →* GL ι L` generate a finite
-extension of `K`. -/
+/-- *Baire-category coefficient-field descent.* Let {lean}`Γ` be a compact Baire group with
+separately continuous multiplication and $`L / K` an algebraic extension whose finite intermediate
+fields are countably many and closed in {lean}`L`. The entries of a continuous
+{lean}`ρ : Γ →* GL ι L` generate a finite extension of {lean}`K`. -/
 theorem finiteDimensional_entryField_of_countable [TopologicalSpace Γ] [CompactSpace Γ]
     [SeparatelyContinuousMul Γ] [BaireSpace Γ]
     (hcount : {E : IntermediateField K L | FiniteDimensional K E}.Countable)
@@ -108,9 +112,10 @@ theorem finiteDimensional_entryField_of_countable [TopologicalSpace Γ] [Compact
   exact FiniteDimensional.of_injective (IntermediateField.inclusion hle).toLinearMap
     (IntermediateField.inclusion_injective hle)
 
-/-- **Coefficient-field descent for compact image.** Let `L / K` be an algebraic extension, with `L`
-a topological ring, whose finite intermediate fields are countably many and closed in `L`.
-The entries of a `ρ : Γ →* GL ι L` with compact image generate a finite extension of `K`. -/
+/-- *Coefficient-field descent for compact image.* Let $`L / K` be an algebraic extension, with
+{lean}`L` a topological ring, whose finite intermediate fields are countably many and closed in
+{lean}`L`. The entries of a {lean}`ρ : Γ →* GL ι L` with compact image generate a finite extension
+of {lean}`K`. -/
 theorem finiteDimensional_entryField_of_isCompact [IsTopologicalRing L]
     (hcount : {E : IntermediateField K L | FiniteDimensional K E}.Countable)
     (hclosed : ∀ E : IntermediateField K L, FiniteDimensional K E → IsClosed (E : Set L))

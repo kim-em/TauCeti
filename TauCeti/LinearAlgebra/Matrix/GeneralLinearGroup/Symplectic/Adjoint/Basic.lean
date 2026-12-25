@@ -10,78 +10,92 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Orthogonal.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Cartan
 public import TauCeti.LinearAlgebra.Matrix.SkewAdjoint
 public import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint action of the symplectic group and its compact part
 
-The symplectic group `Sp(2n, R) = TauCeti.GLSymplectic l R` acts on its Lie algebra
-`sp l R = LieAlgebra.Symplectic.sp l R` by conjugation, `Ad(A) X = A X A⁻¹`
-(`TauCeti.GLSymplectic.adjointAction`). This file computes the kernel of this action and, over an
-ordered field, the elements whose adjoint action is orthogonal for the Cartan metric.
+The symplectic group $`\operatorname{Sp}(2n, R)`, which is {name}`TauCeti.GLSymplectic` of $`l` and
+$`R` acts on its Lie algebra $`\operatorname{sp}(l, R)`, which is {name}`LieAlgebra.Symplectic.sp`
+of $`l` and $`R` by conjugation, $`\operatorname{Ad}(A) X = A X A^{-1}`
+({forward}`TauCeti.GLSymplectic.adjointAction`). This file computes the kernel of this action and,
+over an ordered field, the elements whose adjoint action is orthogonal for the Cartan metric.
 
-A matrix commuting with every element of `sp l R` is scalar
-(`Matrix.mem_range_scalar_of_commute_sp`), over every commutative ring. So the kernel of `Ad` is
-the scalar symplectic matrices, `c • 1` with `c ^ 2 = 1`
-(`TauCeti.GLSymplectic.mem_ker_adjointAction_iff`), which over a ring without zero divisors is
-the central subgroup `{±1}`.
+A matrix commuting with every element of $`\operatorname{sp}(l, R)` is scalar
+({name}`Matrix.mem_range_scalar_of_commute_sp`), over every commutative ring. So the kernel of
+$`\operatorname{Ad}` is the scalar symplectic matrices, $`c \cdot 1` with $`c^2 = 1`
+({forward}`TauCeti.GLSymplectic.mem_ker_adjointAction_iff`), which over a ring without zero divisors
+is the central subgroup $`\{\pm 1\}`.
 
-The Cartan involution `θ X = -Xᵀ` of `sp l R` is intertwined by `Ad` with the group Cartan
-involution `θ A = (Aᵀ)⁻¹` (`TauCeti.GLSymplectic.adjointAction_cartanInvolution_apply`). Since the
-Killing form `κ` is invariant under the Lie automorphism `Ad(A)`, the form `κ(X, θ Y)` pulled
-back by `Ad(A)` becomes `κ(X, θ (Ad(Aᵀ A) Y))`, where `Aᵀ A = (θ A)⁻¹ A`
-(`TauCeti.GLSymplectic.killingForm_adjointAction_cartanInvolution_adjointAction`).
-By cyclicity of the trace, the adjoint of `Ad(A)` for the Cartan metric `-κ(X, θ Y)`, which is
-`(2 n + 2) trace (X Yᵀ)`, is `Ad(Aᵀ)` (`TauCeti.GLSymplectic.isAdjointPair_adjointAction`).
+The Cartan involution $`\theta X = -X^T` of $`\operatorname{sp}(l, R)` is intertwined by
+$`\operatorname{Ad}` with the group Cartan involution $`\theta A = (A^T)^{-1}`
+({forward}`TauCeti.GLSymplectic.adjointAction_cartanInvolution_apply`). Since the Killing form
+$`\kappa` is invariant under the Lie automorphism $`\operatorname{Ad}(A)`, the form
+$`\kappa(X, \theta Y)` pulled back by $`\operatorname{Ad}(A)` becomes
+$`\kappa(X, \theta(\operatorname{Ad}(A^T A) Y))`, where $`A^T A = (\theta A)^{-1} A`
+({forward}`TauCeti.GLSymplectic.killingForm_adjointAction_cartanInvolution_adjointAction`). By
+cyclicity of the trace, the adjoint of $`\operatorname{Ad}(A)` for the Cartan metric
+$`-\kappa(X, \theta Y)`, which is $`(2n + 2) \operatorname{trace}(X Y^T)`, is
+$`\operatorname{Ad}(A^T)` ({forward}`TauCeti.GLSymplectic.isAdjointPair_adjointAction`).
 
-Over an ordered field the *Cartan metric* `-κ(X, θ Y)` is positive definite
-(`LieAlgebra.Symplectic.killingForm_cartanInvolution_self_neg`), so `Ad(A)` is orthogonal for it
-exactly when `Ad(Aᵀ A) = 1`. Then `Aᵀ A = c • 1` with `c ^ 2 = 1`, and `c ≥ 0` because the
-diagonal entries of `Aᵀ A` are sums of squares, so `Aᵀ A = 1`. Hence `Ad(A)` is orthogonal for the
-Cartan metric exactly when `A` is an orthogonal matrix
-(`TauCeti.GLSymplectic.forall_killingForm_adjointAction_cartanInvolution_adjointAction_eq_iff`).
+Over an ordered field the _Cartan metric_ $`-\kappa(X, \theta Y)` is positive definite
+({name}`LieAlgebra.Symplectic.killingForm_cartanInvolution_self_neg`), so $`\operatorname{Ad}(A)` is
+orthogonal for it exactly when $`\operatorname{Ad}(A^T A) = 1`. Then $`A^T A = c \cdot 1` with
+$`c^2 = 1`, and $`c \ge 0` because the diagonal entries of $`A^T A` are sums of squares, so
+$`A^T A = 1`. Hence $`\operatorname{Ad}(A)` is orthogonal for the Cartan metric exactly when $`A` is
+an orthogonal matrix
+({forward}`TauCeti.GLSymplectic.forall_killingForm_adjointAction_cartanInvolution_adjointAction_eq_iff`).
 
-Over `ℝ`, the orthogonal symplectic matrices form the realified unitary group `U(n)`
-(`TauCeti.GLSymplectic.inf_unitarySubgroup`), a maximal compact subgroup of `Sp(2n, ℝ)`
-(`TauCeti.GLSymplectic.maximal_isCompact_unitarySubgroup`). So the elements of `Ad(Sp(2n, ℝ))`
-that are orthogonal for the Cartan metric are exactly those of `Ad(U(n))`
-(`TauCeti.GLSymplectic.adjointAction_mem_map_GLOrthogonal_subgroupOf_iff`). Over every
-commutative ring the kernel `{c • 1 | c ^ 2 = 1}` of `Ad` consists of orthogonal matrices, so
-`Ad⁻¹(Ad(Sp ∩ O)) = Sp ∩ O`
-(`TauCeti.GLSymplectic.comap_map_adjointAction_GLOrthogonal_subgroupOf`); over `ℝ` this is
-`Ad⁻¹(Ad(U(n))) = U(n)`.
+Over $`\mathbb{R}`, the orthogonal symplectic matrices form the realified unitary group $`U(n)`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Unitary")}`TauCeti.GLSymplectic.inf_unitarySubgroup`),
+a maximal compact subgroup of $`\operatorname{Sp}(2n, \mathbb{R})`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.MaximalCompact")}`TauCeti.GLSymplectic.maximal_isCompact_unitarySubgroup`).
+So the elements of $`\operatorname{Ad}(\operatorname{Sp}(2n, \mathbb{R}))` that are orthogonal for
+the Cartan metric are exactly those of $`\operatorname{Ad}(U(n))`
+({forward}`TauCeti.GLSymplectic.adjointAction_mem_map_GLOrthogonal_subgroupOf_iff`). Over every
+commutative ring the kernel $`\{c \cdot 1 \mid c^2 = 1\}` of $`\operatorname{Ad}` consists of
+orthogonal matrices, so
+$`\operatorname{Ad}^{-1}(\operatorname{Ad}(\operatorname{Sp} \cap O)) = \operatorname{Sp} \cap O`
+({forward}`TauCeti.GLSymplectic.comap_map_adjointAction_GLOrthogonal_subgroupOf`); over
+$`\mathbb{R}` this is $`\operatorname{Ad}^{-1}(\operatorname{Ad}(U(n))) = U(n)`.
 
 ## Main definitions
 
-* `TauCeti.GLSymplectic.adjointAction`: the adjoint action `Ad(A) X = A X A⁻¹` of the symplectic
-  group on its Lie algebra.
+* {forward}`TauCeti.GLSymplectic.adjointAction`: the adjoint action
+  $`\operatorname{Ad}(A) X = A X A^{-1}` of the symplectic group on its Lie algebra.
 
 ## Main results
 
-* `TauCeti.GLSymplectic.mem_ker_adjointAction_iff`: the kernel of `Ad` consists of the scalar
-  matrices `c • 1` with `c ^ 2 = 1`;
-  `TauCeti.GLSymplectic.mem_ker_adjointAction_iff_eq_one_or_eq_neg_one`: over a ring without zero
-  divisors it is `{±1}`.
-* `TauCeti.GLSymplectic.comap_map_adjointAction_GLOrthogonal_subgroupOf`:
-  `Ad⁻¹(Ad(Sp(2n, R) ∩ O(2n))) = Sp(2n, R) ∩ O(2n)`.
-* `TauCeti.GLSymplectic.adjointAction_cartanInvolution_apply`: `Ad(θ A) (θ X) = θ (Ad(A) X)`.
-* `TauCeti.GLSymplectic.mul_transpose_eq_adjointAction_J_mul`: `A Aᵀ = Ad(A)(J) Jᵀ` for the
-  standard alternating matrix `J ∈ sp l R`.
-* `TauCeti.GLSymplectic.isAdjointPair_adjointAction`: over a field, the adjoint of `Ad(A)` for the
-  Cartan metric `-κ(X, θ Y)` is `Ad(Aᵀ)`, where `Aᵀ = (θ A)⁻¹`.
-* `TauCeti.GLSymplectic.killingForm_adjointAction_cartanInvolution_adjointAction`: the pulled-back
-  form `κ(Ad(A) X, θ (Ad(A) Y)) = κ(X, θ (Ad(Aᵀ A) Y))`.
-* `TauCeti.GLSymplectic.forall_killingForm_adjointAction_cartanInvolution_adjointAction_eq_iff`:
-  `Ad(A)` is orthogonal for the Cartan metric exactly when `A` is orthogonal.
-* `TauCeti.GLSymplectic.adjointAction_mem_map_GLOrthogonal_subgroupOf_iff`: the elements of
-  `Ad(Sp(2n, K))` orthogonal for the Cartan metric are the adjoint actions of the orthogonal
-  symplectic matrices.
+* {forward}`TauCeti.GLSymplectic.mem_ker_adjointAction_iff`: the kernel of $`\operatorname{Ad}`
+  consists of the scalar matrices $`c \cdot 1` with $`c^2 = 1`;
+  {forward}`TauCeti.GLSymplectic.mem_ker_adjointAction_iff_eq_one_or_eq_neg_one`: over a ring
+  without zero divisors it is $`\{\pm 1\}`.
+* {forward}`TauCeti.GLSymplectic.comap_map_adjointAction_GLOrthogonal_subgroupOf`:
+  $`\operatorname{Ad}^{-1}(\operatorname{Ad}(\operatorname{Sp}(2n, R) \cap O(2n))) = \operatorname{Sp}(2n, R) \cap O(2n)`.
+* {forward}`TauCeti.GLSymplectic.adjointAction_cartanInvolution_apply`:
+  $`\operatorname{Ad}(\theta A)(\theta X) = \theta(\operatorname{Ad}(A) X)`.
+* {forward}`TauCeti.GLSymplectic.mul_transpose_eq_adjointAction_J_mul`:
+  $`A A^T = \operatorname{Ad}(A)(J) J^T` for the standard alternating matrix $`J \in sp l R`.
+* {forward}`TauCeti.GLSymplectic.isAdjointPair_adjointAction`: over a field, the adjoint of
+  $`\operatorname{Ad}(A)` for the Cartan metric $`-\kappa(X, \theta Y)` is
+  $`\operatorname{Ad}(A^T)`, where $`A^T = (\theta A)^{-1}`.
+* {forward}`TauCeti.GLSymplectic.killingForm_adjointAction_cartanInvolution_adjointAction`: the
+  pulled-back form
+  $`\kappa(\operatorname{Ad}(A) X, \theta(\operatorname{Ad}(A) Y)) = \kappa(X, \theta(\operatorname{Ad}(A^T A) Y))`.
+* {forward}`TauCeti.GLSymplectic.forall_killingForm_adjointAction_cartanInvolution_adjointAction_eq_iff`:
+  $`\operatorname{Ad}(A)` is orthogonal for the Cartan metric exactly when $`A` is orthogonal.
+* {forward}`TauCeti.GLSymplectic.adjointAction_mem_map_GLOrthogonal_subgroupOf_iff`: the elements of
+  $`\operatorname{Ad}(\operatorname{Sp}(2n, K))` orthogonal for the Cartan metric are the adjoint
+  actions of the orthogonal symplectic matrices.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Progress in Mathematics 140,
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Progress in Mathematics 140,
   Birkhäuser, 2002, Chapter VI, Sections 1 and 2 (the Cartan metric and the compact subgroup
-  `K` of the adjoint group).
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Graduate Texts in
+  $`K` of the adjoint group).
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Graduate Texts in
   Mathematics 222, Springer, 2015, Sections 1.2 and 3.7.
 -/
 
@@ -99,16 +113,17 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- The conjugation `X ↦ A X A⁻¹` of `sp l R` by a symplectic matrix, as a Lie automorphism:
-Mathlib's `skewAdjointMatricesLieSubalgebraEquiv` for `P = A⁻¹`, using `(A⁻¹)ᵀ J A⁻¹ = J`.
-Here `sp l R` is by definition `skewAdjointMatricesLieSubalgebra (J l R)`. -/
+/-- The conjugation $`X \mapsto A X A^{-1}` of {lean}`sp l R` by a symplectic matrix, as a Lie
+automorphism: Mathlib's {name}`skewAdjointMatricesLieSubalgebraEquiv` for $`P = A^{-1}`, using
+$`(A^{-1})^T J A^{-1} = J`. Here {lean}`sp l R` is by definition
+{lean}`skewAdjointMatricesLieSubalgebra (J l R)`. -/
 private def adjointAux (A : GLSymplectic l R) : sp l R ≃ₗ⁅R⁆ sp l R :=
   (skewAdjointMatricesLieSubalgebraEquiv (J l R)
     (((A⁻¹ : GLSymplectic l R) : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R)
     (Units.invertible _)).trans
     (LieEquiv.ofEq _ _ (by rw [mem_iff'.mp (A⁻¹).property, sp]))
 
-/-- The matrix of `adjointAux A X` is `A X A⁻¹`. -/
+/-- The matrix of {lean}`adjointAux A X` is $`A X A^{-1}`. -/
 private theorem coe_adjointAux_apply (A : GLSymplectic l R) (X : sp l R) :
     (adjointAux A X : Matrix (l ⊕ l) (l ⊕ l) R) =
       ((A : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) * X *
@@ -118,8 +133,9 @@ private theorem coe_adjointAux_apply (A : GLSymplectic l R) (X : sp l R) :
   simp [coe_units_inv]
 
 variable (l R) in
-/-- **The adjoint action** `Ad(A) X = A X A⁻¹` of the symplectic group on its Lie algebra
-`sp l R`. Each `Ad(A)` is a Lie automorphism (`TauCeti.GLSymplectic.adjointAction_lie`). -/
+/-- *The adjoint action* $`\operatorname{Ad}(A) X = A X A^{-1}` of the symplectic group on its Lie
+algebra {lean}`sp l R`. Each $`\operatorname{Ad}(A)` is a Lie automorphism
+({forward}`TauCeti.GLSymplectic.adjointAction_lie`). -/
 def adjointAction : GLSymplectic l R →* (sp l R ≃ₗ[R] sp l R) where
   toFun A := (adjointAux A).toLinearEquiv
   map_one' := by ext X : 2; simp [coe_adjointAux_apply]
@@ -127,7 +143,7 @@ def adjointAction : GLSymplectic l R →* (sp l R ≃ₗ[R] sp l R) where
     ext X : 2
     simp [coe_adjointAux_apply, Matrix.mul_assoc]
 
-/-- The matrix of `Ad(A) X` is `A X A⁻¹`. -/
+/-- The matrix of $`\operatorname{Ad}(A) X` is $`A X A^{-1}`. -/
 @[simp]
 theorem coe_adjointAction_apply (A : GLSymplectic l R) (X : sp l R) :
     (adjointAction l R A X : Matrix (l ⊕ l) (l ⊕ l) R) =
@@ -135,14 +151,15 @@ theorem coe_adjointAction_apply (A : GLSymplectic l R) (X : sp l R) :
         ((A⁻¹ : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) :=
   coe_adjointAux_apply A X
 
-/-- Each `Ad(A)` preserves the Lie bracket. -/
+/-- Each $`\operatorname{Ad}(A)` preserves the Lie bracket. -/
 @[simp]
 theorem adjointAction_lie (A : GLSymplectic l R) (X Y : sp l R) :
     adjointAction l R A ⁅X, Y⁆ = ⁅adjointAction l R A X, adjointAction l R A Y⁆ :=
   (adjointAux A).map_lie X Y
 
-/-- `Ad` intertwines the Cartan involutions of the group and of the Lie algebra:
-`θ (Ad(A) X) = Ad(θ A) (θ X)`, where `θ A = (Aᵀ)⁻¹` and `θ X = -Xᵀ`. -/
+/-- $`\operatorname{Ad}` intertwines the Cartan involutions of the group and of the Lie algebra:
+$`\theta(\operatorname{Ad}(A) X) = \operatorname{Ad}(\theta A)(\theta X)`, where
+$`\theta A = (A^T)^{-1}` and $`\theta X = -X^T`. -/
 theorem adjointAction_cartanInvolution_apply (A : GLSymplectic l R) (X : sp l R) :
     adjointAction l R (GLSymplectic.cartanInvolution A)
         (LieAlgebra.Symplectic.cartanInvolution l R X) =
@@ -153,8 +170,8 @@ theorem adjointAction_cartanInvolution_apply (A : GLSymplectic l R) (X : sp l R)
   simp only [coe_cartanInvolution, Matrix.GeneralLinearGroup.coe_inverseTranspose, transpose_mul,
     Matrix.mul_neg, Matrix.neg_mul, Matrix.mul_assoc]
 
-/-- `A Aᵀ = Ad(A)(J) Jᵀ` for a symplectic matrix `A`, where `J ∈ sp l R` is the standard
-alternating matrix: `A J A⁻¹ Jᵀ = A J (-J Aᵀ J) (-J) = A Aᵀ`. -/
+/-- $`A A^T = \operatorname{Ad}(A)(J) J^T` for a symplectic matrix {lean}`A`, where $`J \in sp l R`
+is the standard alternating matrix: $`A J A^{-1} J^T = A J (-J A^T J)(-J) = A A^T`. -/
 theorem mul_transpose_eq_adjointAction_J_mul (A : GLSymplectic l R) :
     ((A : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) * ((A : GL (l ⊕ l) R) : Matrix _ _ R)ᵀ =
       (adjointAction l R A ⟨J l R, J_mem_sp⟩ : Matrix (l ⊕ l) (l ⊕ l) R) * (J l R)ᵀ := by
@@ -162,8 +179,8 @@ theorem mul_transpose_eq_adjointAction_J_mul (A : GLSymplectic l R) :
     SymplecticGroup.inv_eq_symplectic_inv _ (mem_iff_mem_symplecticGroup.mp A.property)]
   simp [J_transpose, Matrix.mul_assoc, ← Matrix.mul_assoc (J l R) (J l R), J_squared]
 
-/-- **The kernel of the adjoint action** consists of the scalar matrices `c • 1` with
-`c ^ 2 = 1`. -/
+/-- *The kernel of the adjoint action* consists of the scalar matrices $`c \cdot 1` with
+$`c^2 = 1`. -/
 theorem mem_ker_adjointAction_iff (A : GLSymplectic l R) :
     A ∈ (adjointAction l R).ker ↔
       ∃ c : R, ((A : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) = scalar (l ⊕ l) c ∧
@@ -196,7 +213,7 @@ theorem mem_ker_adjointAction_iff (A : GLSymplectic l R) :
       Matrix.mul_assoc, ← hc, Units.mul_inv, Matrix.mul_one]
 
 /-- Over a ring without zero divisors, the kernel of the adjoint action is the central subgroup
-`{±1}`. -/
+$`\{\pm 1\}`. -/
 theorem mem_ker_adjointAction_iff_eq_one_or_eq_neg_one [NoZeroDivisors R]
     (A : GLSymplectic l R) :
     A ∈ (adjointAction l R).ker ↔
@@ -221,9 +238,9 @@ theorem ker_adjointAction_le_GLOrthogonal_subgroupOf :
   rw [Subgroup.mem_subgroupOf, GLOrthogonal.mem_iff, hc]
   simp only [scalar_apply, diagonal_transpose, diagonal_mul_diagonal, hcc, diagonal_one]
 
-/-- **`Ad⁻¹(Ad(U(n))) = U(n)`**: an element of the symplectic group whose adjoint action is that
-of an orthogonal symplectic matrix is itself orthogonal. Over `ℝ` the orthogonal symplectic
-matrices are the realified unitary group `U(n)`. -/
+/-- *$`\operatorname{Ad}^{-1}(\operatorname{Ad}(U(n))) = U(n)`*: an element of the symplectic group
+whose adjoint action is that of an orthogonal symplectic matrix is itself orthogonal. Over
+$`\mathbb{R}` the orthogonal symplectic matrices are the realified unitary group $`U(n)`. -/
 theorem comap_map_adjointAction_GLOrthogonal_subgroupOf :
     (((GLOrthogonal (l ⊕ l) R).subgroupOf (GLSymplectic l R)).map (adjointAction l R)).comap
         (adjointAction l R) =
@@ -231,10 +248,11 @@ theorem comap_map_adjointAction_GLOrthogonal_subgroupOf :
   rw [Subgroup.comap_map_eq, sup_eq_left]
   exact ker_adjointAction_le_GLOrthogonal_subgroupOf
 
-/-- **The Cartan metric pulled back by the adjoint action.** For `A` in the symplectic group,
-`κ(Ad(A) X, θ (Ad(A) Y)) = κ(X, θ (Ad(Aᵀ A) Y))`, where `κ` is the Killing form of `sp l R`,
-`θ` is its Cartan involution and `Aᵀ A = (θ A)⁻¹ A`. This follows from the invariance of `κ`
-under the Lie automorphism `Ad(A)`. -/
+/-- *The Cartan metric pulled back by the adjoint action.* For {lean}`A` in the symplectic group,
+$`\kappa(\operatorname{Ad}(A) X, \theta(\operatorname{Ad}(A) Y)) = \kappa(X, \theta(\operatorname{Ad}(A^T A) Y))`,
+where $`\kappa` is the Killing form of {lean}`sp l R`, $`\theta` is its Cartan involution and
+$`A^T A = (\theta A)^{-1} A`. This follows from the invariance of $`\kappa` under the Lie
+automorphism $`\operatorname{Ad}(A)`. -/
 theorem killingForm_adjointAction_cartanInvolution_adjointAction (A : GLSymplectic l R)
     (X Y : sp l R) :
     killingForm R (sp l R) (adjointAction l R A X)
@@ -254,9 +272,13 @@ section Field
 
 variable {K : Type*} [Field K] [NeZero (2 : K)]
 
-/-- **The Cartan-adjoint of `Ad(A)` is `Ad(Aᵀ)`**, where `Aᵀ = (θ A)⁻¹`:
-`⟪Ad(A) X, Y⟫ = ⟪X, Ad(Aᵀ) Y⟫` for the Cartan metric `⟪X, Y⟫ = -κ(X, θ Y)`, which is
-`(2 n + 2) trace (X Yᵀ)` (`LieAlgebra.Symplectic.twistedKillingForm_cartanInvolution_apply`). -/
+/-- *The Cartan-adjoint of $`\operatorname{Ad}(A)` is $`\operatorname{Ad}(A^T)`*, where
+$`A^T = (\theta A)^{-1}`:
+$`\langle \operatorname{Ad}(A) X, Y \rangle = \langle X, \operatorname{Ad}(A^T) Y \rangle` for the
+Cartan metric $`\langle X, Y \rangle = -\kappa(X, \theta Y)`, which is
+$`(2n + 2) \operatorname{trace}(X Y^T)`
+({name}`LieAlgebra.Symplectic.twistedKillingForm_cartanInvolution_apply`).
+-/
 theorem isAdjointPair_adjointAction (A : GLSymplectic l K) :
     LinearMap.IsAdjointPair (LieAlgebra.Symplectic.cartanInvolution l K).twistedKillingForm
       (LieAlgebra.Symplectic.cartanInvolution l K).twistedKillingForm
@@ -277,8 +299,9 @@ section OrderedField
 
 variable {K : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K]
 
-/-- Over an ordered field, `Ad(Aᵀ A)` is the identity exactly when `A` is orthogonal. Indeed
-`Aᵀ A` is then a scalar `c` with `c ^ 2 = 1` whose diagonal entries are sums of squares. -/
+/-- Over an ordered field, $`\operatorname{Ad}(A^T A)` is the identity exactly when {lean}`A` is
+orthogonal. Indeed $`A^T A` is then a scalar $`c` with $`c^2 = 1` whose diagonal entries are sums of
+squares. -/
 theorem cartanInvolution_inv_mul_mem_ker_adjointAction_iff (A : GLSymplectic l K) :
     (GLSymplectic.cartanInvolution A)⁻¹ * A ∈ (adjointAction l K).ker ↔
       (A : GL (l ⊕ l) K) ∈ GLOrthogonal (l ⊕ l) K := by
@@ -306,10 +329,11 @@ theorem cartanInvolution_inv_mul_mem_ker_adjointAction_iff (A : GLSymplectic l K
     rw [hθ, inv_mul_cancel]
     exact one_mem _
 
-/-- **The adjoint action is orthogonal for the Cartan metric exactly on orthogonal matrices.**
-For `A` in the symplectic group over an ordered field, `Ad(A)` preserves the Cartan metric
-`(X, Y) ↦ -κ(X, θ Y)` of `sp l K`, built from the Killing form `κ` and the Cartan involution
-`θ X = -Xᵀ`, exactly when `A` is an orthogonal matrix. -/
+/-- *The adjoint action is orthogonal for the Cartan metric exactly on orthogonal matrices.* For
+{lean}`A` in the symplectic group over an ordered field, $`\operatorname{Ad}(A)` preserves the
+Cartan metric $`(X, Y) \mapsto -\kappa(X, \theta Y)` of {lean}`sp l K`, built from the Killing form
+$`\kappa` and the Cartan involution $`\theta X = -X^T`, exactly when {lean}`A` is an orthogonal
+matrix. -/
 theorem forall_killingForm_adjointAction_cartanInvolution_adjointAction_eq_iff
     (A : GLSymplectic l K) :
     (∀ X Y : sp l K, killingForm K (sp l K) (adjointAction l K A X)
@@ -331,10 +355,10 @@ theorem forall_killingForm_adjointAction_cartanInvolution_adjointAction_eq_iff
   · intro h X Y
     rw [h, one_apply_eq_self]
 
-/-- **The compact part of the adjoint group.** For `A` in the symplectic group over an ordered
-field, `Ad(A)` is orthogonal for the Cartan metric `-κ(X, θ Y)` exactly when it is the adjoint
-action of an orthogonal symplectic matrix. Over `ℝ` these are the adjoint actions of the
-realified unitary group `U(n)`. -/
+/-- *The compact part of the adjoint group.* For {lean}`A` in the symplectic group over an ordered
+field, $`\operatorname{Ad}(A)` is orthogonal for the Cartan metric $`-\kappa(X, \theta Y)` exactly
+when it is the adjoint action of an orthogonal symplectic matrix. Over $`\mathbb{R}` these are the
+adjoint actions of the realified unitary group $`U(n)`. -/
 theorem adjointAction_mem_map_GLOrthogonal_subgroupOf_iff (A : GLSymplectic l K) :
     adjointAction l K A ∈
         ((GLOrthogonal (l ⊕ l) K).subgroupOf (GLSymplectic l K)).map (adjointAction l K) ↔

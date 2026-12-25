@@ -8,30 +8,38 @@ module
 public import Mathlib.RingTheory.Valuation.Basic
 
 import TauCeti.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dominant diagonal torus submonoid for a valuation
 
-Given a valuation `v : Valuation R Γ₀` and a preordered index type `m`, the dominant diagonal
-torus `TauCeti.dominantTorus m v` is the submonoid of `m → Rˣ` consisting of diagonal tuples `t`
-whose entry valuations are monotone (`i ≤ j → v (t i) ≤ v (t j)`). This submonoid `T⁺` is the
-domain of the multiplicative `U_t` operator homomorphism on pro-`p` Iwahori invariants.
+Given a valuation $`v \colon \operatorname{Valuation}(R, \Gamma_0)` and a preordered index type
+$`m`, the dominant diagonal torus {forward}`TauCeti.dominantTorus` applied to $`m` and $`v` is the
+submonoid of $`m \to R^x` consisting of diagonal tuples $`t` whose entry valuations are monotone
+($`i \le j \to v(t(i)) \le v(t(j))`). This submonoid $`T^+` is the domain of the multiplicative
+$`U_t` operator homomorphism on pro-$`p` Iwahori invariants.
 
-* `TauCeti.dominantTorus`: the submonoid `{t : m → Rˣ | Monotone fun i ↦ v (t i : R)}`.
-* `TauCeti.mem_dominantTorus_iff`: membership characterization.
-* `TauCeti.comp_swap_mem_dominantTorus_of_valuation_eq`: invariance under swapping equal-valuation
-  entries.
-* `Valuation.IsEquiv.map_mem_dominantTorus_iff`: invariance of `dominantTorus` under equivalent
-  valuations.
+* {forward}`TauCeti.dominantTorus`: the submonoid
+  $`\{t : m \to R^\times \mid \operatorname{Monotone}(i \mapsto v(t(i)))\}`.
+* {forward}`TauCeti.mem_dominantTorus_iff`: membership characterization.
+* {forward}`TauCeti.comp_swap_mem_dominantTorus_of_valuation_eq`: invariance under swapping
+  equal-valuation entries.
+* {forward}`Valuation.IsEquiv.map_mem_dominantTorus_iff`: invariance of
+  {forward (full := TauCeti.dominantTorus)}`dominantTorus` under equivalent valuations.
 
 ## References
 
-* W. Casselman, *Introduction to admissible representations of p-adic groups: `GL_n`*, notes.
+* W. Casselman, _Introduction to admissible representations of p-adic groups:
+  $`\operatorname{GL}_n`_, notes.
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-  PBC), file `src/Lib/LocalGL/Iwahori/ParahoricStructure.lean` (`New.dominantTorus`).
+  PBC), file
+  [src/Lib/LocalGL/Iwahori/ParahoricStructure.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean)
+  (the source's definition of the dominant torus).
 -/
 
 public section
@@ -43,8 +51,8 @@ section
 variable (m : Type*) [Preorder m] {R Γ₀ : Type*} [Ring R]
   [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation R Γ₀)
 
-/-- The submonoid of diagonal tuples `t : m → Rˣ` whose valuations are monotone in the index:
-`i ≤ j → v (t i : R) ≤ v (t j : R)`. -/
+/-- The submonoid of diagonal tuples $`t : m \to R^x` whose valuations are monotone in the index:
+{lean}`∀ (t : m → Rˣ) (i j : m), i ≤ j → v (t i : R) ≤ v (t j : R)`. -/
 def dominantTorus : Submonoid (m → Rˣ) where
   carrier := {t | Monotone fun i ↦ v (t i : R)}
   one_mem' _ _ _ := le_rfl
@@ -58,7 +66,7 @@ theorem mem_dominantTorus_iff {t : m → Rˣ} :
 
 end
 
-/-- Swapping two equal-valuation entries preserves membership in `dominantTorus m v`. -/
+/-- Swapping two equal-valuation entries preserves membership in {lean}`dominantTorus m v`. -/
 theorem comp_swap_mem_dominantTorus_of_valuation_eq {m R Γ₀ : Type*} [Preorder m] [DecidableEq m]
     [Ring R] [LinearOrderedCommMonoidWithZero Γ₀] {v : Valuation R Γ₀} {t : m → Rˣ}
     (ht : t ∈ dominantTorus m v) {i j : m} (hv : v (t i : R) = v (t j : R)) :
@@ -80,8 +88,8 @@ variable {R S Γ₀ Γ₀' m : Type*} [Ring R] [Ring S]
   [LinearOrderedCommMonoidWithZero Γ₀] [LinearOrderedCommMonoidWithZero Γ₀'] [Preorder m]
   {v : Valuation R Γ₀} {w : Valuation S Γ₀'} {ι : R →+* S}
 
-/-- Under `ι : R →+* S` with `(w.comap ι).IsEquiv v`, `t : m → Rˣ` maps into
-`TauCeti.dominantTorus m w` iff `t ∈ TauCeti.dominantTorus m v`. -/
+/-- Under {lean}`ι : R →+* S` with {lean}`(w.comap ι).IsEquiv v`, $`t : m \to R^x` maps into
+{lean}`TauCeti.dominantTorus m w` iff {lean}`t ∈ TauCeti.dominantTorus m v`. -/
 theorem map_mem_dominantTorus_iff (hι : (w.comap ι).IsEquiv v) {t : m → Rˣ} :
     (fun i ↦ Units.map ι.toMonoidHom (t i)) ∈ TauCeti.dominantTorus m w ↔
       t ∈ TauCeti.dominantTorus m v := by

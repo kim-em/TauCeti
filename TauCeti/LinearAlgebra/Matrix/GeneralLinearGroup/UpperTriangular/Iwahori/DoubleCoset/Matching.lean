@@ -21,20 +21,27 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.TwistedCo
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
 import TauCeti.RingTheory.Valuation.Basic
 
+set_option doc.verso true
+
 /-!
-# Pro-`p` Iwahori double-coset matching polynomials
+# Pro-$`p` Iwahori double-coset matching polynomials
 
-For valued fields `K, K'` with compact valuation subrings and rank-one value groups, a
-valuation-preserving endomorphism `σ : K →+* K` with `σ ^ p = 1` (`p > 0`), and a
-valuation-compatible `ι : K' →+* K` whose range contains the `σ`-fixed elements and satisfies norm
-surjectivity on `1`-units, we construct a matching polynomial `z : K[X]` relating
-`I₁' · diag(s) · I₁'` and `I₁ · diag(t) · I₁` whenever `ι(diag(s)) = N_σ(diag(t))` and `t` has
-strictly increasing valuations.
+For valued fields $`K, K'` with compact valuation subrings and rank-one value groups, a
+valuation-preserving endomorphism $`\sigma`, a ring homomorphism from $`K` to $`K`, with
+$`\sigma^p = 1` ($`p > 0`), and a valuation-compatible ring homomorphism $`\iota` from $`K'` to $`K`
+whose range contains the $`\sigma`-fixed elements and satisfies norm surjectivity on $`1`-units, we
+construct a matching polynomial $`z : K[X]` relating $`I_1' \cdot \operatorname{diag}(s) \cdot I_1'`
+and $`I_1 \cdot \operatorname{diag}(t) \cdot I_1` whenever
+$`\iota(\operatorname{diag}(s)) = N_{\sigma}(\operatorname{diag}(t))` and $`t` has strictly
+increasing valuations.
 
-Adapted from `New.IsIwahoriMatchingPolynomial` and `New.proIwahori_doubleCoset_match` in
-`Lib/GaloisRep/BaseChange/IwahoriEigenforms.lean` of [grh-lean](https://github.com/lsernau/grh-lean)
-(commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized to arbitrary finite linearly ordered index types and rank-one valued fields.
+Adapted from the source's matching-polynomial structure IsIwahoriMatchingPolynomial and the source's
+pro-Iwahori double-coset matching lemma in
+[Lib/GaloisRep/BaseChange/IwahoriEigenforms.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/Lib/GaloisRep/BaseChange/IwahoriEigenforms.lean)
+of [grh-lean](https://github.com/lsernau/grh-lean) (commit
+[647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/tree/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe),
+Apache 2.0, Copyright 2026 Anthropic, PBC), generalized
+to arbitrary finite linearly ordered index types and rank-one valued fields.
 -/
 
 public section
@@ -48,14 +55,15 @@ section Matching
 variable {K K' Γ₀ Γ₀' m : Type*} [Field K] [Field K'] [LinearOrderedCommGroupWithZero Γ₀]
   [Valued K Γ₀] [LinearOrderedCommGroupWithZero Γ₀'] [Valued K' Γ₀'] [Fintype m] [LinearOrder m]
 
-/-- A polynomial `z : K[X]` matches `I₁' · diag(s) · I₁'` and `I₁ · diag(t) · I₁` at `P : K[X]`. -/
+/-- A polynomial $`z : K[X]` matches $`I_1' \cdot \operatorname{diag}(s) \cdot I_1'` and
+$`I_1 \cdot \operatorname{diag}(t) \cdot I_1` at $`P : K[X]`. -/
 structure IsIwahoriMatchingPolynomial (σ : K →+* K) (p : ℕ) (ι : K' →+* K) (s : m → K'ˣ)
     (t : m → Kˣ) (P z : K[X]) : Prop where
-  /-- The twisted norm `N_σ(z)` is congruent to `X` modulo `P`. -/
+  /-- The twisted norm $`N_{\sigma}(z)` is congruent to {name}`X` modulo {lean}`P`. -/
   dvd_twistedNorm_sub_X :
     P ∣ MonoidHom.twistedNorm (Polynomial.mapRingHom σ : K[X] →* K[X]) p z - X
-  /-- For `γ = ι(x) = N_σ(a)` with `γ.charpoly = P` and `a = z(γ)`, double-coset membership
-  matches. -/
+  /-- For $`\gamma = \iota(x) = N_{\sigma}(a)` with $`\operatorname{charpoly}(\gamma) = P` and
+  $`a = z(\gamma)`, double-coset membership matches. -/
   mem_doubleCoset_iff : ∀ γ a : GL m K, (γ : Matrix m m K).charpoly = P →
     (a : Matrix m m K) = aeval (γ : Matrix m m K) z →
     ∀ x : GL m K', GeneralLinearGroup.map ι x = γ →
@@ -70,7 +78,8 @@ structure IsIwahoriMatchingPolynomial (σ : K →+* K) (p : ℕ) (ι : K' →+* 
           (GeneralLinearGroup.map (algebraMap _ K)))
         ((iwahoriOne m (Valued.v (R := K)).valuationSubring).map
           (GeneralLinearGroup.map (algebraMap _ K))))
-  /-- Every `δ ∈ I₁ · diag(t) · I₁` with twisted norm `γ` satisfies `a⁻¹ * δ ∈ I₁`. -/
+  /-- Every $`\delta \in I_1 \cdot \operatorname{diag}(t) \cdot I_1` with twisted norm {lean}`γ`
+  satisfies $`a^{-1} \cdot \delta \in I_1`. -/
   inv_mul_mem_map_iwahoriOne : ∀ γ a : GL m K, (γ : Matrix m m K).charpoly = P →
     (a : Matrix m m K) = aeval (γ : Matrix m m K) z →
     ∀ δ ∈ doubleCoset (GeneralLinearGroup.diagonal t) ((iwahoriOne m (Valued.v
@@ -82,8 +91,9 @@ structure IsIwahoriMatchingPolynomial (σ : K →+* K) (p : ℕ) (ι : K' →+* 
       a⁻¹ * δ ∈ (iwahoriOne m (Valued.v (R := K)).valuationSubring).map
         (GeneralLinearGroup.map (algebraMap _ K))
 
-/-- Any `x ∈ I₁' · diag(s) · I₁'` is mapped by `ι` to an `I₁`-conjugate of `N_σ(diag(t * d))` for
-some `diag(d) ∈ I₁`. -/
+/-- Any $`x \in I_1' \cdot \operatorname{diag}(s) \cdot I_1'` is mapped by {lean}`ι` to an
+$`I_1`-conjugate of $`N_{\sigma}(\operatorname{diag}(t \cdot d))` for some
+$`\operatorname{diag}(d) \in I_1`. -/
 theorem exists_conj_map_eq_twistedNorm_diagGL_of_mem_doubleCoset [MulArchimedean Γ₀'ˣ]
     [CompactSpace (Valued.v (R := K')).valuationSubring] {σ : K →+* K} {p : ℕ} {ι : K' →+* K}
     (h_val : (Valued.v.comap ι).IsEquiv Valued.v)
@@ -156,9 +166,10 @@ private theorem eq_of_prod_pow_apply_diagGL_eq {σ : K →+* K} {p : ℕ}
   · exact (pow_lt_pow_left₀ (ht_mono hlt) zero_le hp.ne').ne hpow
   · exact (pow_lt_pow_left₀ (ht_mono hgt) zero_le hp.ne').ne hpow.symm
 
-/-- **Matching polynomials for pro-`p` Iwahori double cosets.** Every characteristic polynomial `P`
-arising from `ι(I₁' · diag(s) · I₁')` or `N_σ(I₁ · diag(t) · I₁)` admits a matching polynomial
-`z : K[X]`. -/
+/-- *Matching polynomials for pro-{lean}`p` Iwahori double cosets.* Every characteristic polynomial
+{lean}`P` arising from $`\iota(I_1' \cdot \operatorname{diag}(s) \cdot I_1')` or
+$`N_{\sigma}(I_1 \cdot \operatorname{diag}(t) \cdot I_1)` admits a matching polynomial $`z : K[X]`.
+-/
 theorem exists_iwahoriMatchingPolynomial [MulArchimedean Γ₀ˣ]
     [CompactSpace (Valued.v (R := K)).valuationSubring] [MulArchimedean Γ₀'ˣ]
     [CompactSpace (Valued.v (R := K')).valuationSubring] {σ : K →+* K} {p : ℕ}

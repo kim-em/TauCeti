@@ -9,30 +9,36 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagona
 public import TauCeti.LinearAlgebra.Matrix.RationalEigenspace
 import TauCeti.LinearAlgebra.BilinearForm.SymplecticBasis
 import TauCeti.RepresentationTheory.ClassicalGroups.Symplectic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonalizing symplectic matrices by symplectic matrices
 
-Let `k` be a field and `Q` a commutative `k`-algebra. Suppose a symplectic matrix `M` over `Q` is
-diagonalized by an invertible matrix `P₀` over `k`, with unit eigenvalues: `M P₀ = P₀ diag(t)`.
-Then `M` is already diagonalized by a *symplectic* matrix `P` over `k`, and the eigenvalues can be
-taken paired, `M P = P diag(u₁, …, uₘ, u₁⁻¹, …, uₘ⁻¹)`: a conjugate of `M` by a rational symplectic
-matrix lies in the paired diagonal torus.
+Let $`k` be a field and $`Q` a commutative $`k`-algebra. Suppose a symplectic matrix $`M` over $`Q`
+is diagonalized by an invertible matrix $`P_0` over $`k`, with unit eigenvalues:
+$`M P_0 = P_0 \operatorname{diag}(t)`. Then $`M` is already diagonalized by a _symplectic_ matrix
+$`P` over $`k`, and the eigenvalues can be taken paired,
+$`M P = P \operatorname{diag}(u_1, \ldots, u_m, u_1^{-1}, \ldots, u_m^{-1})`: a conjugate of $`M` by
+a rational symplectic matrix lies in the paired diagonal torus.
 
 This diagonalization supplies the linear algebra for conjugating a diagonalizable subgroup of
-`Sp₂ₘ` into the paired diagonal torus, with `Q` the coordinate ring of the subgroup.
+$`\operatorname{Sp}_{2m}` into the paired diagonal torus, with $`Q` the coordinate ring of the
+subgroup.
 
 ## Main declarations
 
-* `Matrix.exists_mem_symplecticGroup_mul_map_eq_map_mul_diagonal`: the statement in Mathlib's
-  `Fin m ⊕ Fin m` coordinates.
-* `TauCeti.GLSymplecticFin.exists_mul_map_eq_map_mul_diagonal`: the statement for
-  `TauCeti.GLSymplecticFin`, with the paired diagonal matrix `TauCeti.GLSymplecticFin.diagonal`.
+* {forward}`Matrix.exists_mem_symplecticGroup_mul_map_eq_map_mul_diagonal`: the statement in
+  Mathlib's {forward_lean}`Fin m ⊕ Fin m` coordinates.
+* {forward}`TauCeti.GLSymplecticFin.exists_mul_map_eq_map_mul_diagonal`: the statement for
+  {name}`TauCeti.GLSymplecticFin`, with the paired diagonal matrix
+  {name}`TauCeti.GLSymplecticFin.diagonal`.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Theorem 3.7, for symplectic bases; the graded form used
-  here is `LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top`.
+* E. Artin, _Geometric Algebra_ (1957), Theorem 3.7, for symplectic bases; the graded form used
+  here is {name}`LinearMap.BilinForm.IsAlt.exists_basis_toMatrix_eq_J_of_iSup_eq_top`.
 -/
 
 public section
@@ -78,11 +84,13 @@ private theorem stdSymplecticBilinForm_eq_zero_of_mem_rationalEigenspace
     exact hunit.mul_right_cancel (by rw [one_mul]; exact key.symm)
   exact hsr (eq_inv_of_mul_eq_one_right hone)
 
-/-- **A symplectic matrix diagonalized by a rational matrix is diagonalized by a rational
-symplectic matrix**, in Mathlib's `Fin m ⊕ Fin m` coordinates.
+/-- *A symplectic matrix diagonalized by a rational matrix is diagonalized by a rational
+symplectic matrix*, in Mathlib's {lean}`Fin m ⊕ Fin m` coordinates.
 
-If `M ∈ Sp₂ₘ(Q)` satisfies `M P₀ = P₀ diag(t)` for an invertible `P₀` over `k` and units `t` of
-`Q`, then `M P = P diag(u, u⁻¹)` for some symplectic `P` over `k` and units `u` of `Q`. -/
+If $`M \in \operatorname{Sp}_{2m}(Q)` satisfies $`M P_0 = P_0 \operatorname{diag}(t)` for an
+invertible {lean}`P₀` over {lean}`k` and units {lean}`t` of {lean}`Q`, then
+$`M P = P \operatorname{diag}(u, u^{-1})` for some symplectic $`P` over {lean}`k` and units $`u` of
+{lean}`Q`. -/
 theorem exists_mem_symplecticGroup_mul_map_eq_map_mul_diagonal
     {M : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) Q} (hM : M ∈ symplecticGroup (Fin m) Q)
     {P₀ : Matrix (Fin m ⊕ Fin m) (Fin m ⊕ Fin m) k} (hP₀ : IsUnit P₀)
@@ -143,12 +151,13 @@ namespace TauCeti.GLSymplecticFin
 
 variable {k Q : Type*} [Field k] [CommRing Q] [Algebra k Q] {m : ℕ}
 
-/-- **A symplectic matrix diagonalized by a rational matrix is diagonalized by a rational
-symplectic matrix.**
+/-- *A symplectic matrix diagonalized by a rational matrix is diagonalized by a rational
+symplectic matrix.*
 
-If `M ∈ Sp₂ₘ(Q)` satisfies `M P₀ = P₀ diag(t)` for some `P₀ ∈ GL₂ₘ(k)` and units `t` of `Q`, then
-some rational symplectic matrix `P` conjugates `M` into the paired diagonal torus:
-`M P = P diag(u₁, …, uₘ, u₁⁻¹, …, uₘ⁻¹)`. -/
+If $`M \in \operatorname{Sp}_{2m}(Q)` satisfies $`M P_0 = P_0 \operatorname{diag}(t)` for some
+$`P_0 \in \operatorname{GL}_{2m}(k)` and units {lean}`t` of {lean}`Q`, then some rational symplectic
+matrix $`P` conjugates {lean}`M` into the paired diagonal torus:
+$`M P = P \operatorname{diag}(u_1, \ldots, u_m, u_1^{-1}, \ldots, u_m^{-1})`. -/
 theorem exists_mul_map_eq_map_mul_diagonal (M : GLSymplecticFin m Q)
     {P₀ : GL (Fin (m + m)) k} {t : Fin (m + m) → Qˣ}
     (h : (M : GL (Fin (m + m)) Q) * GeneralLinearGroup.map (algebraMap k Q) P₀ =

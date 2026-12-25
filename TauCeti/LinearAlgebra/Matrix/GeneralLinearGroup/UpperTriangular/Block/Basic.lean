@@ -15,62 +15,75 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import Mathlib.GroupTheory.Coset.Card
 import Mathlib.GroupTheory.QuotientGroup.Basic
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Groups of invertible block triangular matrices and their orders
 
-For a ranking `b : m → α` of the indices of a square matrix by a linear order, the invertible
-matrices that are block upper triangular for `b` (`Matrix.BlockTriangular`) form the subgroup
-`TauCeti.blockTriangularGroup R b` of `GL m R`, the standard parabolic subgroup with the blocks
-`{i | b i = a}`. Reading off the diagonal blocks is a surjective homomorphism onto the Levi
-factor `∏ₐ GL {i // b i = a} R`, whose kernel, the unipotent radical, is in bijection with the
-entries strictly above the diagonal blocks. Over any commutative ring `R` this gives
+For a ranking $`b : m \to \alpha` of the indices of a square matrix by a linear order, the
+invertible matrices that are block upper triangular for $`b` ({name}`Matrix.BlockTriangular`) form
+the subgroup $`\operatorname{blockTriangularGroup}(R, b)` of $`\operatorname{GL}(m, R)`, the
+standard parabolic subgroup with the blocks $`\{i \mid b(i) = a\}`. Reading off the diagonal blocks
+is a surjective homomorphism onto the Levi factor
+$`\prod_a \operatorname{GL}(\{i \mid b(i) = a\}, R)`, whose kernel, the unipotent radical, is in
+bijection with the entries strictly above the diagonal blocks. Over any commutative ring $`R` this
+gives
 
-`#P = ∏ₐ #GL {i // b i = a} R · #R ^ #{(i, j) | b i < b j}`
+$`\#P = \prod_a \#\operatorname{GL}(\{i \mid b(i) = a\}, R) \cdot \#R^{\#\{(i, j) \mid b(i) < b(j)\}}`
 
-(`TauCeti.natCard_blockTriangularGroup`). It is stated with `Nat.card`, so that it needs no
-finiteness assumption on `R`.
+({forward}`TauCeti.natCard_blockTriangularGroup`). It is stated with {name}`Nat.card`, so that it
+needs no finiteness assumption on $`R`.
 
-The case of one block indexed by `N` followed by `j` blocks indexed by `T`
-(`TauCeti.natCard_blockTriangularGroup_sum`) is the order
-`#GL N R · #GL T R ^ j · #R ^ e`, where `e = #N · j · #T + (j.choose 2) · #T²`.
-These are the block sizes of the level groups of a chain of theta lifts.
+The case of one block indexed by $`N` followed by $`j` blocks indexed by $`T`
+({forward}`TauCeti.natCard_blockTriangularGroup_sum`) is the order
+$`\#\operatorname{GL}(N, R) \cdot \#\operatorname{GL}(T, R)^j \cdot \#R^e`, where
+$`e = \#N \cdot j \cdot \#T + \binom{j}{2} \cdot \#T^2`. These are the block sizes of the level
+groups of a chain of theta lifts.
 
-When a group `G` acts on `R` by ring automorphisms, `TauCeti.glMapMulAut` preserves
-`blockTriangularGroup R b`, giving the semidirect parabolic subgroup
-`TauCeti.semidirectBlockTriangularGroup` inside `GL n R ⋊ G` and its diagonal-block projections
-`TauCeti.semidirectDiagBlock`, used for parabolic induction in Shintani descent.
+When a group $`G` acts on $`R` by ring automorphisms, {name}`TauCeti.glMapMulAut` preserves
+$`\operatorname{blockTriangularGroup}(R, b)`, giving the semidirect parabolic subgroup
+{forward}`TauCeti.semidirectBlockTriangularGroup` inside $`\operatorname{GL} n R \rtimes G` and its
+diagonal-block projections {forward}`TauCeti.semidirectDiagBlock`, used for parabolic induction in
+Shintani descent.
 
 ## Main declarations
 
-* `TauCeti.BlockTriangularGroup.diagBlocks`: the homomorphism to the product of the general
-  linear groups of the diagonal blocks, with `TauCeti.BlockTriangularGroup.diagBlocks_surjective`
-  and `TauCeti.BlockTriangularGroup.mem_ker_diagBlocks_iff`.
-* `TauCeti.BlockTriangularGroup.reindexDiagBlock`: the diagonal block `a`, numbered by an
-  embedding `e` onto `{i | b i = a}`.
-* `TauCeti.BlockTriangularGroup.kerDiagBlocksEquiv`: its kernel is in bijection with the families
-  of entries `(i, j)` with `b i < b j`, through the unit diagonal matrices
-  `TauCeti.BlockTriangularGroup.blockUnipotentGL`.
-* `TauCeti.sumIsRightLeviEquiv`: for the two blocks of `m ⊕ n` ranked by `Sum.isRight`, the Levi
-  factor is `GL m R × GL n R`.
-* `TauCeti.BlockTriangularGroup.val_det_diagBlock_isLeft_true`: for the two blocks of `ι ⊕ κ`
-  ranked by `Sum.isLeft`, the diagonal block at `true` has the determinant of the upper-left block.
-* `TauCeti.blockUpperGL`: the invertible two-block upper-triangular matrix `fromBlocks a M 0 b` in
-  `GL (m ⊕ n) S`.
-* `TauCeti.natCard_blockTriangularGroup`: the order of the group.
-* `TauCeti.BlockTriangularGroup.ker_diagBlocks`: the kernel is the block upper unitriangular
-  subgroup viewed inside the block triangular group.
-* `TauCeti.natCard_unitriangularSubgroup`: the order of the block upper unitriangular subgroup.
-* `TauCeti.natCard_blockTriangularGroup_sum`: the order for the blocks `N, T, …, T`.
-* `TauCeti.semidirectBlockTriangularGroup` and `TauCeti.semidirectDiagBlock`: the parabolic
-  subgroup `blockTriangularGroup R b ⋊ G` of `GL n R ⋊ G` and its Levi projection to each
-  diagonal block, used for induction in Shintani descent.
+* {forward}`TauCeti.BlockTriangularGroup.diagBlocks`: the homomorphism to the product of the general
+  linear groups of the diagonal blocks, with
+  {forward}`TauCeti.BlockTriangularGroup.diagBlocks_surjective` and
+  {forward}`TauCeti.BlockTriangularGroup.mem_ker_diagBlocks_iff`.
+* {forward}`TauCeti.BlockTriangularGroup.reindexDiagBlock`: the diagonal block $`a`, numbered by an
+  embedding $`e` onto $`\{i \mid b(i) = a\}`.
+* {forward}`TauCeti.BlockTriangularGroup.kerDiagBlocksEquiv`: its kernel is in bijection with the
+  families of entries $`(i, j)` with $`b(i) < b(j)`, through the unit diagonal matrices
+  {forward}`TauCeti.BlockTriangularGroup.blockUnipotentGL`.
+* {forward}`TauCeti.sumIsRightLeviEquiv`: for the two blocks of $`m \oplus n` ranked by
+  {name}`Sum.isRight`, the Levi factor is $`\operatorname{GL} m R \times \operatorname{GL} n R`.
+* {forward}`TauCeti.BlockTriangularGroup.val_det_diagBlock_isLeft_true`: for the two blocks of
+  $`\iota \oplus \kappa` ranked by {name}`Sum.isLeft`, the diagonal block at {name}`true` has the
+  determinant of the upper-left block.
+* {forward}`TauCeti.blockUpperGL`: the invertible two-block upper-triangular matrix
+  $`\operatorname{fromBlocks}(a, M, 0, b)` in $`\operatorname{GL} (m \oplus n) S`.
+* {forward}`TauCeti.natCard_blockTriangularGroup`: the order of the group.
+* {forward}`TauCeti.BlockTriangularGroup.ker_diagBlocks`: the kernel is the block upper
+  unitriangular subgroup viewed inside the block triangular group.
+* {forward}`TauCeti.natCard_unitriangularSubgroup`: the order of the block upper unitriangular
+  subgroup.
+* {forward}`TauCeti.natCard_blockTriangularGroup_sum`: the order for the blocks $`N, T, \ldots, T`.
+* {forward}`TauCeti.semidirectBlockTriangularGroup` and {forward}`TauCeti.semidirectDiagBlock`: the
+  parabolic subgroup $`\operatorname{blockTriangularGroup}(R, b) \rtimes G` of
+  $`\operatorname{GL} n R \rtimes G` and its Levi projection to each diagonal block, used for
+  induction in Shintani descent.
 
 ## References
 
-* The case of the blocks `N, T, …, T` is adapted from grh-lean (https://github.com/lsernau/grh-lean,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), `src/New/Determinant/Chain/TriangleNorms.lean`,
-  `New.exists_card_parabolic_blockNumber_eq`, which proves it by induction on `j`.
+* The case of the blocks $`N, T, \ldots, T` is adapted from grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC),
+  [src/New/Determinant/Chain/TriangleNorms.lean](https://github.com/lsernau/grh-lean/blob/main/src/New/Determinant/Chain/TriangleNorms.lean),
+  the source's lemma on the order of the parabolic subgroup by block number, which proves it by
+  induction on $`j`.
 -/
 
 public section
@@ -87,8 +100,8 @@ variable {m α : Type*} [Fintype m] [DecidableEq m] [LinearOrder α] {R : Type*}
 namespace BlockTriangularGroup
 
 variable (b) in
-/-- The diagonal block `a` of an invertible block triangular matrix, as an invertible matrix:
-a homomorphism `P →* GL {i // b i = a} R`. -/
+/-- The diagonal block {lean}`a` of an invertible block triangular matrix, as an invertible matrix:
+a homomorphism {lean}`blockTriangularGroup R b →* GL {i // b i = a} R`. -/
 def diagBlock (a : α) : blockTriangularGroup R b →* GL {i // b i = a} R where
   toFun g :=
     { val := ((g : GL m R) : Matrix m m R).toSquareBlock b a
@@ -106,14 +119,14 @@ def diagBlock (a : α) : blockTriangularGroup R b →* GL {i // b i = a} R where
   map_mul' g h := Units.ext <| BlockTriangular.toSquareBlock_mul
     (mem_blockTriangularGroup_iff.mp g.property) (mem_blockTriangularGroup_iff.mp h.property) a
 
-/-- The matrix of `diagBlock b a g` is the diagonal block `a` of `g`. -/
+/-- The matrix of {lean}`diagBlock b a g` is the diagonal block {lean}`a` of {lean}`g`. -/
 @[simp]
 theorem coe_diagBlock (a : α) (g : blockTriangularGroup R b) :
     (diagBlock b a g : Matrix {i // b i = a} {i // b i = a} R) =
       ((g : GL m R) : Matrix m m R).toSquareBlock b a := by
   simp [diagBlock]
 
-/-- The invertible diagonal block of a Levi matrix at the label `a`. -/
+/-- The invertible diagonal block of a Levi matrix at the label {lean}`a`. -/
 def leviDiagBlock {C : GL m R} (hC : C ∈ leviSubgroup b R) (a : α) : GL {i // b i = a} R :=
   diagBlock b a ⟨C, leviSubgroup_le_blockTriangularGroup hC⟩
 
@@ -129,14 +142,14 @@ theorem leviDiagBlock_val_apply {C : GL m R} (hC : C ∈ leviSubgroup b R) (a : 
     (i j : {i // b i = a}) : (leviDiagBlock hC a).val i j = C.val i.val j.val := by
   rw [coe_leviDiagBlock, Matrix.toSquareBlock_def, Matrix.toBlock_apply]
 
-/-- The diagonal block `a` of an invertible block triangular matrix, with its indices numbered
-by `e`. -/
+/-- The diagonal block {lean}`a` of an invertible block triangular matrix, with its indices numbered
+by {lean}`e`. -/
 def reindexDiagBlock {r : Type*} [Fintype r] [DecidableEq r] {e : r ↪ m} {a : α}
     (he : ∀ i, b i = a ↔ i ∈ Set.range e) : blockTriangularGroup R b →* GL r R :=
   (((Equiv.subtypeEquivRight he).trans e.toEquivRange.symm).reindexGL R).toMonoidHom.comp
     (diagBlock b a)
 
-/-- The diagonal block `a`, numbered by `e`, is the submatrix along `e`. -/
+/-- The diagonal block {lean}`a`, numbered by {lean}`e`, is the submatrix along {lean}`e`. -/
 @[simp]
 theorem coe_reindexDiagBlock {r : Type*} [Fintype r] [DecidableEq r] {e : r ↪ m} {a : α}
     (he : ∀ i, b i = a ↔ i ∈ Set.range e) (g : blockTriangularGroup R b) :
@@ -144,8 +157,8 @@ theorem coe_reindexDiagBlock {r : Type*} [Fintype r] [DecidableEq r] {e : r ↪ 
   ext i j
   simp [reindexDiagBlock, toSquareBlock_def]
 
-/-- For the two blocks of `ι ⊕ κ` ranked by `Sum.isLeft`, the diagonal block at `true` has the
-determinant of the upper-left block. -/
+/-- For the two blocks of $`\iota \oplus \kappa` ranked by {name}`Sum.isLeft`, the diagonal block at
+{name}`true` has the determinant of the upper-left block. -/
 theorem val_det_diagBlock_isLeft_true {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] (g : blockTriangularGroup R (Sum.isLeft : ι ⊕ κ → Bool)) :
     (GeneralLinearGroup.det (diagBlock Sum.isLeft true g) : R) =
@@ -153,12 +166,13 @@ theorem val_det_diagBlock_isLeft_true {ι κ : Type*} [Fintype ι] [Fintype κ]
   rw [GeneralLinearGroup.val_det_apply, coe_diagBlock, det_toSquareBlock_isLeft_true]
 
 variable (R b) in
-/-- The diagonal blocks of an invertible block triangular matrix: the projection
-`P →* ∏ₐ GL {i // b i = a} R` of the parabolic subgroup onto its Levi factor. -/
+/-- The diagonal blocks of an invertible block triangular matrix: the projection a monoid
+homomorphism from $`P` to $`\prod_a \operatorname{GL}(\{i \mid b(i) = a\}, R)` of the parabolic
+subgroup onto its Levi factor. -/
 def diagBlocks : blockTriangularGroup R b →* ((a : α) → GL {i // b i = a} R) :=
   MonoidHom.pi (diagBlock b)
 
-/-- The component `a` of `diagBlocks R b g` is `diagBlock b a g`. -/
+/-- The component {lean}`a` of {lean}`diagBlocks R b g` is {lean}`diagBlock b a g`. -/
 @[simp]
 theorem diagBlocks_apply (g : blockTriangularGroup R b) (a : α) :
     diagBlocks R b g a = diagBlock b a g := by
@@ -169,16 +183,17 @@ section Section
 variable [Fintype α]
 
 variable (R b) in
-/-- The block diagonal embedding of the Levi factor `∏ₐ GL {i // b i = a} R` in the parabolic
-subgroup, a section of `diagBlocks`: `blockDiagonal'` reindexed along `Equiv.sigmaFiberEquiv b`. -/
+/-- The block diagonal embedding of the Levi factor
+$`\prod_a \operatorname{GL}(\{i \mid b(i) = a\}, R)` in the parabolic subgroup, a section of
+{name}`diagBlocks`: {name}`blockDiagonal'` reindexed along {lean}`Equiv.sigmaFiberEquiv b`. -/
 noncomputable def blockDiagonalHom : ((a : α) → GL {i // b i = a} R) →* blockTriangularGroup R b :=
   ((Units.map ((reindexRingEquiv R (Equiv.sigmaFiberEquiv b)).toMonoidHom.comp
       (blockDiagonal'RingHom (fun a => {i // b i = a}) R).toMonoidHom)).comp
     MulEquiv.piUnits.symm.toMonoidHom).codRestrict _ fun g =>
       mem_blockTriangularGroup_iff.mpr <| blockTriangular_reindex_blockDiagonal' fun a => (g a).val
 
-/-- The matrix of `blockDiagonalHom R b g` is the block diagonal matrix with the diagonal blocks
-`g a`, reindexed along `Equiv.sigmaFiberEquiv b`. -/
+/-- The matrix of {lean}`blockDiagonalHom R b g` is the block diagonal matrix with the diagonal
+blocks $`g(a)`, reindexed along {lean}`Equiv.sigmaFiberEquiv b`. -/
 @[simp]
 theorem coe_blockDiagonalHom (g : (a : α) → GL {i // b i = a} R) :
     ((blockDiagonalHom R b g : GL m R) : Matrix m m R) =
@@ -202,7 +217,7 @@ theorem diagBlocks_surjective [Finite α] : Function.Surjective (diagBlocks R b)
   have := Fintype.ofFinite α
   exact fun g => ⟨blockDiagonalHom R b g, diagBlocks_blockDiagonalHom g⟩
 
-/-- An invertible block triangular matrix lies in the kernel of `diagBlocks`, the unipotent
+/-- An invertible block triangular matrix lies in the kernel of {name}`diagBlocks`, the unipotent
 radical, exactly when its diagonal blocks are identity matrices. -/
 theorem mem_ker_diagBlocks_iff {g : blockTriangularGroup R b} :
     g ∈ (diagBlocks R b).ker ↔
@@ -220,14 +235,15 @@ theorem mem_ker_diagBlocks_iff {g : blockTriangularGroup R b} :
     ext ⟨i, hi⟩ ⟨j, hj⟩
     exact hg i j (hi.trans hj.symm)
 
-/-- The unit diagonal matrix with the entries `N` above the diagonal blocks, as an element of
-`GL m R`. -/
+/-- The unit diagonal matrix with the entries {lean}`N` above the diagonal blocks, as an element of
+{lean}`GL m R`. -/
 noncomputable def blockUnipotentGL (N : {p : m × m // b p.1 < b p.2} → R) : GL m R :=
   ((isUnit_iff_isUnit_det _).mpr
       (blockUnitriangular_unitDiagonalMatrixOfEntries (fun _ h => h) N).isUnit_det :
     IsUnit (unitDiagonalMatrixOfEntries (fun p : m × m => b p.1 < b p.2) N)).unit
 
-/-- The matrix of `blockUnipotentGL N` is the unit diagonal matrix with the entries `N`. -/
+/-- The matrix of {lean}`blockUnipotentGL N` is the unit diagonal matrix with the entries {lean}`N`.
+-/
 @[simp]
 theorem coe_blockUnipotentGL (N : {p : m × m // b p.1 < b p.2} → R) :
     (blockUnipotentGL N : Matrix m m R) =
@@ -235,8 +251,8 @@ theorem coe_blockUnipotentGL (N : {p : m × m // b p.1 < b p.2} → R) :
   simp [blockUnipotentGL]
 
 variable (R b) in
-/-- The unipotent radical, the kernel of `diagBlocks`, is in bijection with the families of
-entries at the positions `(i, j)` with `b i < b j`. -/
+/-- The unipotent radical, the kernel of {name}`diagBlocks`, is in bijection with the families of
+entries at the positions $`(i, j)` with $`b(i) < b(j)`. -/
 noncomputable def kerDiagBlocksEquiv :
     (diagBlocks R b).ker ≃ ({p : m × m // b p.1 < b p.2} → R) where
   toFun g p := (((g : blockTriangularGroup R b) : GL m R) : Matrix m m R) p.val.1 p.val.2
@@ -265,15 +281,16 @@ noncomputable def kerDiagBlocksEquiv :
     exact unitDiagonalMatrixOfEntries_apply_of_mem _ N (ne_of_apply_ne b p.property.ne)
       p.property
 
-/-- `kerDiagBlocksEquiv R b g` is the family of the entries of `g` above the diagonal blocks. -/
+/-- {lean}`kerDiagBlocksEquiv R b g` is the family of the entries of {lean}`g` above the diagonal
+blocks. -/
 @[simp]
 theorem kerDiagBlocksEquiv_apply (g : (diagBlocks R b).ker) (p : {p : m × m // b p.1 < b p.2}) :
     kerDiagBlocksEquiv R b g p =
       (((g : blockTriangularGroup R b) : GL m R) : Matrix m m R) p.val.1 p.val.2 := by
   rfl
 
-/-- The element of the unipotent radical with the entries `N` above the diagonal blocks is
-`blockUnipotentGL N`. -/
+/-- The element of the unipotent radical with the entries {lean}`N` above the diagonal blocks is
+{lean}`blockUnipotentGL N`. -/
 @[simp]
 theorem coe_kerDiagBlocksEquiv_symm_apply (N : {p : m × m // b p.1 < b p.2} → R) :
     ((((kerDiagBlocksEquiv R b).symm N : (diagBlocks R b).ker) : blockTriangularGroup R b) :
@@ -287,8 +304,9 @@ section SumIsRight
 variable {m n S : Type*} [Fintype m] [DecidableEq m] [Fintype n] [DecidableEq n] [CommRing S]
 
 variable (m n S) in
-/-- The Levi factor of the ranking `Sum.isRight` of `m ⊕ n` is `GL_m × GL_n`: the diagonal block of
-`false` is indexed by the left summand and that of `true` by the right summand. -/
+/-- The Levi factor of the ranking {name}`Sum.isRight` of $`m \oplus n` is
+$`\operatorname{GL}_m \times \operatorname{GL}_n`: the diagonal block of {name}`false` is indexed by
+the left summand and that of {name}`true` by the right summand. -/
 def sumIsRightLeviEquiv :
     ((a : Bool) → GL {i : m ⊕ n // i.isRight = a} S) ≃* GL m S × GL n S where
   toFun h :=
@@ -305,19 +323,22 @@ def sumIsRightLeviEquiv :
   right_inv _ := Prod.ext (MulEquiv.apply_symm_apply _ _) (MulEquiv.apply_symm_apply _ _)
   map_mul' _ _ := Prod.ext (map_mul _ _ _) (map_mul _ _ _)
 
-/-- The first component of `sumIsRightLeviEquiv` reindexes the `false` block along `Sum.inl`. -/
+/-- The first component of {name}`sumIsRightLeviEquiv` reindexes the {name}`false` block along
+{name}`Sum.inl`. -/
 theorem sumIsRightLeviEquiv_apply_fst (h : (a : Bool) → GL {i : m ⊕ n // i.isRight = a} S) :
     (sumIsRightLeviEquiv m n S h).1 =
       GeneralLinearGroup.reindex S
         ((Equiv.subtypeEquivRight fun _ ↦ Sum.isRight_eq_false).trans Equiv.sumIsLeft) (h false) :=
   (rfl)
 
-/-- The second component of `sumIsRightLeviEquiv` reindexes the `true` block along `Sum.inr`. -/
+/-- The second component of {name}`sumIsRightLeviEquiv` reindexes the {name}`true` block along
+{name}`Sum.inr`. -/
 theorem sumIsRightLeviEquiv_apply_snd (h : (a : Bool) → GL {i : m ⊕ n // i.isRight = a} S) :
     (sumIsRightLeviEquiv m n S h).2 = GeneralLinearGroup.reindex S Equiv.sumIsRight (h true) :=
   (rfl)
 
-/-- The first component of `sumIsRightLeviEquiv` is the block of `false`, indexed by `m`. -/
+/-- The first component of {name}`sumIsRightLeviEquiv` is the block of {name}`false`, indexed by
+{lean}`m`. -/
 @[simp]
 theorem coe_sumIsRightLeviEquiv_apply_fst (h : (a : Bool) → GL {i : m ⊕ n // i.isRight = a} S)
     (i j : m) :
@@ -327,7 +348,8 @@ theorem coe_sumIsRightLeviEquiv_apply_fst (h : (a : Bool) → GL {i : m ⊕ n //
         ⟨Sum.inl i, rfl⟩ ⟨Sum.inl j, rfl⟩ :=
   (rfl)
 
-/-- The second component of `sumIsRightLeviEquiv` is the block of `true`, indexed by `n`. -/
+/-- The second component of {name}`sumIsRightLeviEquiv` is the block of {name}`true`, indexed by
+{lean}`n`. -/
 @[simp]
 theorem coe_sumIsRightLeviEquiv_apply_snd (h : (a : Bool) → GL {i : m ⊕ n // i.isRight = a} S)
     (i j : n) :
@@ -337,7 +359,8 @@ theorem coe_sumIsRightLeviEquiv_apply_snd (h : (a : Bool) → GL {i : m ⊕ n //
         ⟨Sum.inr i, rfl⟩ ⟨Sum.inr j, rfl⟩ :=
   (rfl)
 
-/-- The inverse of `sumIsRightLeviEquiv` puts the first component in the block of `false`. -/
+/-- The inverse of {name}`sumIsRightLeviEquiv` puts the first component in the block of
+{name}`false`. -/
 @[simp]
 theorem coe_sumIsRightLeviEquiv_symm_apply_false (p : GL m S × GL n S) (i j : m) :
     (((sumIsRightLeviEquiv m n S).symm p false : GL {i : m ⊕ n // i.isRight = false} S) :
@@ -346,7 +369,8 @@ theorem coe_sumIsRightLeviEquiv_symm_apply_false (p : GL m S × GL n S) (i j : m
       (p.1 : Matrix m m S) i j :=
   (rfl)
 
-/-- The inverse of `sumIsRightLeviEquiv` puts the second component in the block of `true`. -/
+/-- The inverse of {name}`sumIsRightLeviEquiv` puts the second component in the block of
+{name}`true`. -/
 @[simp]
 theorem coe_sumIsRightLeviEquiv_symm_apply_true (p : GL m S × GL n S) (i j : n) :
     (((sumIsRightLeviEquiv m n S).symm p true : GL {i : m ⊕ n // i.isRight = true} S) :
@@ -355,13 +379,14 @@ theorem coe_sumIsRightLeviEquiv_symm_apply_true (p : GL m S × GL n S) (i j : n)
       (p.2 : Matrix n n S) i j :=
   (rfl)
 
-/-- The invertible block upper-triangular matrix `fromBlocks a M 0 b` as an element of
-`GL (m ⊕ n) S`. -/
+/-- The invertible block upper-triangular matrix $`\operatorname{fromBlocks}(a, M, 0, b)` as an
+element of {lean}`GL (m ⊕ n) S`. -/
 noncomputable def blockUpperGL (a : GL m S) (M : Matrix m n S) (b : GL n S) : GL (m ⊕ n) S :=
   (isUnit_fromBlocks_zero₂₁ (A := (a : Matrix m m S)) (B := M)
     (D := (b : Matrix n n S)).mpr ⟨a.isUnit, b.isUnit⟩).unit
 
-/-- The underlying matrix of `blockUpperGL a M b` is `fromBlocks a M 0 b`. -/
+/-- The underlying matrix of {lean}`blockUpperGL a M b` is $`\operatorname{fromBlocks}(a, M, 0, b)`.
+-/
 @[simp]
 theorem coe_blockUpperGL (a : GL m S) (M : Matrix m n S) (b : GL n S) :
     (blockUpperGL a M b : Matrix (m ⊕ n) (m ⊕ n) S) =
@@ -372,9 +397,9 @@ end SumIsRight
 
 open BlockTriangularGroup
 
-/-- **The order of a block triangular group.** The invertible matrices that are block upper
-triangular for a ranking `b : m → α` by a finite linear order form a group of order
-`∏ₐ #GL {i // b i = a} R · #R ^ #{(i, j) | b i < b j}`. -/
+/-- *The order of a block triangular group.* The invertible matrices that are block upper
+triangular for a ranking $`b : m \to \alpha` by a finite linear order form a group of order
+$`\prod_a \#\operatorname{GL}(\{i \mid b(i) = a\}, R) \cdot \#R^{\#\{(i, j) \mid b(i) < b(j)\}}`. -/
 theorem natCard_blockTriangularGroup [Fintype α] (b : m → α) :
     Nat.card (blockTriangularGroup R b) =
       (∏ a, Nat.card (GL {i // b i = a} R)) *
@@ -393,10 +418,13 @@ theorem BlockTriangularGroup.ker_diagBlocks (b : m → α) :
 
 /-- The order of the block upper unitriangular subgroup: each entry strictly above the
 block diagonal is free. This count does not need the type of block labels to be finite.
-For an infinite ring, `Nat.card` is zero unless there are no free entries.
+For an infinite ring, {name}`Nat.card` is zero unless there are no free entries.
 
-This is the analogue of `New.card_unitriangular` in
-[grh-lean, `ReducedGroups.lean`](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean). -/
+This is the analogue of [New.card\_unitriangular][ReducedGroups-91] in
+[grh-lean, ReducedGroups.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean).
+
+[ReducedGroups-91]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/ReducedGroups.lean#L91
+-/
 theorem natCard_unitriangularSubgroup (b : m → α) :
     Nat.card (unitriangularSubgroup b R) = Nat.card R ^ Nat.card {p : m × m // b p.1 < b p.2} := by
   rw [← Nat.card_congr (Subgroup.subgroupOfEquivOfLe
@@ -407,7 +435,8 @@ section Sum
 
 variable {N T : Type*} {j : ℕ}
 
-/-- The block `0` of `N ⊕ Fin j × T`, ranked by `Sum.elim 0 (·.1.succ)`, is `N`. -/
+/-- The block $`0` of {lean}`N ⊕ Fin j × T`, ranked by
+{lean}`(Sum.elim (fun _ => 0) (·.1.succ) : N ⊕ Fin j × T → Fin (j + 1))`, is {lean}`N`. -/
 private def sumBlockZeroEquiv :
     {i : N ⊕ Fin j × T // Sum.elim (fun _ => 0) (fun p => p.1.succ) i = (0 : Fin (j + 1))} ≃ N where
   toFun i := match i with
@@ -419,8 +448,9 @@ private def sumBlockZeroEquiv :
     · rfl
     · exact absurd h (Fin.succ_ne_zero _)
 
-/-- The block `k + 1` of `N ⊕ Fin j × T`, ranked by `Sum.elim 0 (·.1.succ)`, is the `k`-th copy
-of `T`. -/
+/-- The block $`k + 1` of {lean}`N ⊕ Fin j × T`, ranked by
+{lean}`(Sum.elim (fun _ => 0) (·.1.succ) : N ⊕ Fin j × T → Fin (j + 1))`, is the {lean}`k`-th copy
+of {lean}`T`. -/
 private def sumBlockSuccEquiv (k : Fin j) :
     {i : N ⊕ Fin j × T // Sum.elim (fun _ => 0) (fun p => p.1.succ) i = k.succ} ≃ T where
   toFun i := match i with
@@ -458,9 +488,9 @@ private def sumBlockUpperEquiv :
 
 end Sum
 
-/-- **The order of the block triangular group with blocks `N, T, …, T`.** Rank the indices
-`N ⊕ Fin j × T` by sending `N` to block `0` and the `k`-th copy of `T` to block `k + 1`.
-The unipotent exponent is `#N · j · #T + (j.choose 2) · #T²`. -/
+/-- *The order of the block triangular group with blocks $`N, T, \ldots, T`.* Rank the indices
+{lean}`N ⊕ Fin j × T` by sending {lean}`N` to block $`0` and the $`k`-th copy of {lean}`T` to block
+$`k + 1`. The unipotent exponent is $`\#N \cdot j \cdot \#T + \binom{j}{2} \cdot \#T^2`. -/
 theorem natCard_blockTriangularGroup_sum (N T : Type*) [Fintype N] [DecidableEq N]
     [Fintype T] [DecidableEq T] (j : ℕ) (R : Type u) [CommRing R] :
     Nat.card (blockTriangularGroup R
@@ -482,28 +512,30 @@ open SemidirectProduct
 variable {n R G α : Type*} [Fintype n] [DecidableEq n] [CommRing R] [Group G]
   [MulSemiringAction G R] [LinearOrder α]
 
-/-- The entrywise action `glMapMulAut n R G g` preserves `blockTriangularGroup R b`. -/
+/-- The entrywise action {lean}`glMapMulAut n R G g` preserves {lean}`blockTriangularGroup R b`. -/
 theorem glMapMulAut_mem_blockTriangularGroup (b : n → α) (g : G) {x : GL n R}
     (hx : x ∈ blockTriangularGroup R b) :
     glMapMulAut n R G g x ∈ blockTriangularGroup R b :=
   mem_blockTriangularGroup_iff.mpr fun _ _ hij ↦ by
     rw [coe_glMapMulAut_apply, mem_blockTriangularGroup_iff.mp hx hij, smul_zero]
 
-/-- The parabolic subgroup `blockTriangularGroup R b ⋊ G` of `GL n R ⋊[glMapMulAut n R G] G`. -/
+/-- The parabolic subgroup $`\operatorname{blockTriangularGroup}(R, b) \rtimes G` of
+{lean}`GL n R ⋊[glMapMulAut n R G] G`. -/
 def semidirectBlockTriangularGroup (b : n → α) :
     Subgroup (GL n R ⋊[glMapMulAut n R G] G) :=
   SemidirectProduct.leftSubgroup (glMapMulAut n R G) (blockTriangularGroup R b)
     fun g _ hx ↦ glMapMulAut_mem_blockTriangularGroup b g hx
 
-/-- Membership criterion for `semidirectBlockTriangularGroup`. -/
+/-- Membership criterion for {name}`semidirectBlockTriangularGroup`. -/
 @[simp]
 theorem mem_semidirectBlockTriangularGroup_iff (b : n → α)
     (s : GL n R ⋊[glMapMulAut n R G] G) :
     s ∈ semidirectBlockTriangularGroup b ↔ s.left ∈ blockTriangularGroup R b :=
   SemidirectProduct.mem_leftSubgroup _ _ _ s
 
-/-- Projection from `semidirectBlockTriangularGroup b` to the `a`-th diagonal block semidirect
-product `GL {i // b i = a} R ⋊ G`. -/
+/-- Projection from {lean}`semidirectBlockTriangularGroup (R := R) (G := G) b` to the {lean}`a`-th
+diagonal block semidirect product {lean}`GL {i // b i = a} R ⋊[glMapMulAut {i // b i = a} R G] G`.
+-/
 def semidirectDiagBlock (b : n → α) (a : α) :
     semidirectBlockTriangularGroup (R := R) (G := G) b →*
       GL {i // b i = a} R ⋊[glMapMulAut {i // b i = a} R G] G :=
@@ -525,7 +557,7 @@ def semidirectDiagBlock (b : n → α) (a : α) :
       ext i j
       simpa [BlockTriangularGroup.coe_diagBlock, hblock] using congrFun (congrFun hmul i) j) rfl
 
-/-- The matrix component of `semidirectDiagBlock b a s`. -/
+/-- The matrix component of {lean}`semidirectDiagBlock b a s`. -/
 @[simp]
 theorem semidirectDiagBlock_apply_left (b : n → α) (a : α)
     (s : semidirectBlockTriangularGroup (R := R) (G := G) b) :
@@ -534,15 +566,16 @@ theorem semidirectDiagBlock_apply_left (b : n → α) (a : α)
         ⟨s.val.left, (mem_semidirectBlockTriangularGroup_iff b s.val).mp s.property⟩ := by
   rfl
 
-/-- The group component of `semidirectDiagBlock b a s`. -/
+/-- The group component of {lean}`semidirectDiagBlock b a s`. -/
 @[simp]
 theorem semidirectDiagBlock_apply_right (b : n → α) (a : α)
     (s : semidirectBlockTriangularGroup (R := R) (G := G) b) :
     (semidirectDiagBlock b a s).right = s.val.right := by
   rfl
 
-/-- Powers in `semidirectBlockTriangularGroup b` that land in `inl (γ.map f)` project to the
-corresponding diagonal block of `γ` under `semidirectDiagBlock b a`. -/
+/-- Powers in {lean}`semidirectBlockTriangularGroup (R := R) (G := G) b` that land in
+{lean}`(inl ((γ : GL n R₀).map f) : GL n R ⋊[glMapMulAut n R G] G)` project to the corresponding
+diagonal block of {lean}`γ` under {lean}`semidirectDiagBlock (R := R) (G := G) b a`. -/
 theorem semidirectDiagBlock_pow_eq_inl {R₀ : Type*} [CommRing R₀] (f : R₀ →+* R) (b : n → α)
     (a : α) {g : semidirectBlockTriangularGroup (R := R) (G := G) b}
     {γ : blockTriangularGroup R₀ b} {d : ℕ}

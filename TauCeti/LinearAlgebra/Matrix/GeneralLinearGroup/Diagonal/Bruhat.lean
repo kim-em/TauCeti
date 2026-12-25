@@ -13,62 +13,67 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Tr
 import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.Matrix.Transvection.Basic
 import TauCeti.LinearAlgebra.Matrix.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The diagonal normalizer and the Bruhat data of `GL₂`
+# The diagonal normalizer and the Bruhat data of $`\operatorname{GL}_2`
 
-This file aligns upper-triangular Bruhat data with the monomial subgroup `Nₙ` of `GLₙ` and with
-the diagonal normalizer. An upper-triangular monomial matrix is diagonal, so over every
-commutative ring
+This file aligns upper-triangular Bruhat data with the monomial subgroup $`N_n` of
+$`\operatorname{GL}_n` and with the diagonal normalizer. An upper-triangular monomial matrix is
+diagonal, so over every commutative ring
 
-`Bₙ ⊓ Nₙ = Tₙ`,
+$`B_n \sqcap N_n = T_n`,
 
-and hence `Bₙ ⊓ N(Tₙ) = Tₙ` over a domain with at least two units, where the monomial subgroup
-is the normalizer `N(Tₙ)` of the diagonal torus.
+and hence $`B_n \sqcap N(T_n) = T_n` over a domain with at least two units, where the monomial
+subgroup is the normalizer $`N(T_n)` of the diagonal torus.
 
-Specializing to `GL₂`, the Weyl element used in the Bruhat decomposition is the permutation
-matrix of the transposition, so it lies in `N(T)` and induces the nontrivial element of its
-permutation quotient. In particular,
+Specializing to $`\operatorname{GL}_2`, the Weyl element used in the Bruhat decomposition is the
+permutation matrix of the transposition, so it lies in $`N(T)` and induces the nontrivial element of
+its permutation quotient. In particular,
 
-`B ⊓ N(T) = T`,
+$`B \sqcap N(T) = T`,
 
-where `B` is the standard Borel subgroup. This is the kernel identification in the
-rank-one `(B, N)`-pair: the already-established quotient `N(T) / T ≃ S₂` can equivalently be
-written with `B ⊓ N(T)` as its denominator.
+where $`B` is the standard Borel subgroup. This is the kernel identification in the
+rank-one $`(B, N)`-pair: the already-established quotient $`N(T) / T \simeq S_2` can equivalently be
+written with $`B \sqcap N(T)` as its denominator.
 
-The assumption that there are at least two units is necessary in the intersection theorem for
-the full group-theoretic normalizer. For example, over `𝔽₂` the diagonal torus of `GL₂` is
-trivial, so its normalizer is all of `GL₂` and the displayed rank-one intersection would instead
-be `B`. The intersection with the monomial subgroup needs no such assumption.
+The assumption that there are at least two units is necessary in the intersection theorem for the
+full group-theoretic normalizer. For example, over $`\mathbb{F}_2` the diagonal torus of
+$`\operatorname{GL}_2` is trivial, so its normalizer is all of $`\operatorname{GL}_2` and the
+displayed rank-one intersection would instead be $`B`. The intersection with the monomial subgroup
+needs no such assumption.
 
 ## Main results
 
-* `TauCeti.gl2WeylElement_eq_permutationGL_swap`: the Bruhat Weyl element is the permutation
-  matrix of the transposition.
-* `TauCeti.gl2WeylElement_mem_normalizer_diagonalTorus`: the Weyl element normalizes the diagonal
-  torus.
-* `TauCeti.diagonalNormalizerPerm_gl2WeylElement`: the Weyl element induces the transposition on
-  the coordinate lines.
-* `TauCeti.UpperTriangularGroup.inf_monomialGL_eq`: in every dimension, the intersection of the
-  upper-triangular subgroup with the monomial subgroup is the diagonal torus.
-* `TauCeti.UpperTriangularGroup.inf_normalizer_diagonalTorus_eq`: in every dimension, the
+* {forward}`TauCeti.gl2WeylElement_eq_permutationGL_swap`: the Bruhat Weyl element is the
+  permutation matrix of the transposition.
+* {forward}`TauCeti.gl2WeylElement_mem_normalizer_diagonalTorus`: the Weyl element normalizes the
+  diagonal torus.
+* {forward}`TauCeti.diagonalNormalizerPerm_gl2WeylElement`: the Weyl element induces the
+  transposition on the coordinate lines.
+* {forward}`TauCeti.UpperTriangularGroup.inf_monomialGL_eq`: in every dimension, the intersection of
+  the upper-triangular subgroup with the monomial subgroup is the diagonal torus.
+* {forward}`TauCeti.UpperTriangularGroup.inf_normalizer_diagonalTorus_eq`: in every dimension, the
   intersection of the upper-triangular subgroup with the diagonal normalizer is the diagonal
   torus.
-* `TauCeti.UpperTriangularGroup.permutationGL_inv_mul_mul_permutationGL_mem_iff`: when a
+* {forward}`TauCeti.UpperTriangularGroup.permutationGL_inv_mul_mul_permutationGL_mem_iff`: when a
   conjugate by a permutation matrix is upper triangular.
-* `TauCeti.UpperTriangularGroup.conj_swap_mem_of_apply_eq_zero`: conjugation by an adjacent
-  transposition `a ⋖ b` preserves upper triangularity when the `(a, b)` entry vanishes.
-* `TauCeti.isLowerTriangular_permutationGL_inv_mul_mul_iff`: when the conjugate of an
+* {forward}`TauCeti.UpperTriangularGroup.conj_swap_mem_of_apply_eq_zero`: conjugation by an adjacent
+  transposition $`a \lessdot b` preserves upper triangularity when the $`(a, b)` entry vanishes.
+* {forward}`TauCeti.isLowerTriangular_permutationGL_inv_mul_mul_iff`: when the conjugate of an
   upper-triangular matrix by a permutation matrix is lower triangular.
-* `TauCeti.closure_upperTriangularGroup_union_range_permutationGL`: the upper-triangular
-  subgroup and permutation matrices generate `GLₘ(k)`.
-* `TauCeti.exists_mem_doubleCoset_permutationGL`: the Bruhat decomposition of `GLₘ(k)` over any
-  field, every element lies in `B τ B` for a permutation `τ`.
+* {forward}`TauCeti.closure_upperTriangularGroup_union_range_permutationGL`: the upper-triangular
+  subgroup and permutation matrices generate $`\operatorname{GL}_m(k)`.
+* {forward}`TauCeti.exists_mem_doubleCoset_permutationGL`: the Bruhat decomposition of
+  $`\operatorname{GL}_m(k)` over any field, every element lies in $`B \tau B` for a permutation
+  $`\tau`.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Sections 26.2–26.3 and 28.1.
-* T. A. Springer, *Linear Algebraic Groups*, second edition (1998), Sections 8.3–8.4.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Sections 26.2–26.3 and 28.1.
+* T. A. Springer, _Linear Algebraic Groups_, second edition (1998), Sections 8.3–8.4.
 -/
 
 public section
@@ -85,8 +90,8 @@ section WeylElement
 
 variable (R : Type u) [Semiring R]
 
-/-- The Weyl element in the Bruhat decomposition of `GL₂` is the permutation matrix of the
-transposition of the two coordinate lines. -/
+/-- The Weyl element in the Bruhat decomposition of $`\operatorname{GL}_2` is the permutation matrix
+of the transposition of the two coordinate lines. -/
 theorem gl2WeylElement_eq_permutationGL_swap :
     GL2WeylElement R = permutationGL (k := R) (Equiv.swap 0 1) := by
   apply Units.ext
@@ -136,8 +141,8 @@ theorem diagonalTorus_le :
   obtain ⟨d, rfl⟩ := mem_diagonalTorus_iff_exists_diagGL.mp hg
   exact diagGL_mem_upperTriangularGroup d
 
-/-- Conjugating by the permutation matrix of `σ` gives an upper-triangular matrix exactly when
-the entries of `g` at `(σ i, σ j)` vanish for all `j < i`. -/
+/-- Conjugating by the permutation matrix of {lean}`σ` gives an upper-triangular matrix exactly when
+the entries of {lean}`g` at $`(\sigma i, \sigma j)` vanish for all $`j < i`. -/
 theorem permutationGL_inv_mul_mul_permutationGL_mem_iff {ι : Type*} [Fintype ι]
     [LinearOrder ι] (σ : Equiv.Perm ι) (g : GL ι R) :
     (permutationGL (k := R) σ)⁻¹ * g * permutationGL (k := R) σ ∈ upperTriangularGroup ι R ↔
@@ -147,8 +152,9 @@ theorem permutationGL_inv_mul_mul_permutationGL_mem_iff {ι : Type*} [Fintype ι
 
 end UpperTriangularGroup
 
-/-- An upper-triangular `g` has lower-triangular conjugate `P_w⁻¹ g P_w` by the permutation
-matrix of `w` exactly when its entries vanish at the pairs `i < j` that `w⁻¹` keeps in order. -/
+/-- An upper-triangular {lean}`g` has lower-triangular conjugate $`P_w^{-1} g P_w` by the
+permutation matrix of {lean}`w` exactly when its entries vanish at the pairs $`i < j` that $`w^{-1}`
+keeps in order. -/
 theorem isLowerTriangular_permutationGL_inv_mul_mul_iff {ι : Type*} [Fintype ι] [LinearOrder ι]
     {w : Equiv.Perm ι} {g : GL ι R} (hg : (g : Matrix ι ι R).IsUpperTriangular) :
     (((permutationGL (k := R) w)⁻¹ * g * permutationGL (k := R) w : GL ι R) :
@@ -216,15 +222,15 @@ theorem mem_diagonalTorus_of_mem_monomialGL {g : GL (Fin n) R}
   rw [hσ, map_one, mul_one] at hfactor
   exact mem_diagonalTorus_iff_exists_diagGL.mpr ⟨d, hfactor.symm⟩
 
-/-- The intersection of the upper-triangular subgroup of `GLₙ` with the monomial subgroup is
-exactly the diagonal torus, over every commutative ring. -/
+/-- The intersection of the upper-triangular subgroup of $`\operatorname{GL}_n` with the monomial
+subgroup is exactly the diagonal torus, over every commutative ring. -/
 theorem inf_monomialGL_eq :
     upperTriangularGroup (Fin n) R ⊓ monomialGL R n = diagonalTorus R n :=
   le_antisymm (fun _ hg ↦ mem_diagonalTorus_of_mem_monomialGL hg.1 hg.2)
     (le_inf diagonalTorus_le diagonalTorus_le_monomialGL)
 
 /-- Over a domain with at least two units, the intersection of the upper-triangular subgroup of
-`GLₙ` with the normalizer of the diagonal torus is exactly the diagonal torus. -/
+$`\operatorname{GL}_n` with the normalizer of the diagonal torus is exactly the diagonal torus. -/
 theorem inf_normalizer_diagonalTorus_eq [IsDomain R] [Nontrivial Rˣ] :
     upperTriangularGroup (Fin n) R ⊓
         Subgroup.normalizer (diagonalTorus R n : Set (GL (Fin n) R)) =
@@ -254,8 +260,8 @@ section Adjacent
 
 variable {k : Type u} [Field k]
 
-/-- An upper-triangular matrix is a product of one whose `(a, b)` entry vanishes and a
-transvection at `(a, b)`. -/
+/-- An upper-triangular matrix is a product of one whose $`(a, b)` entry vanishes and a
+transvection at $`(a, b)`. -/
 private theorem exists_mul_transvectionUnit {ι : Type*} [Fintype ι] [LinearOrder ι] {a b : ι}
     (hab : a < b) {x : GL ι k} (hx : x ∈ upperTriangularGroup ι k) :
     ∃ y ∈ upperTriangularGroup ι k, (y : Matrix ι ι k) a b = 0 ∧
@@ -269,8 +275,8 @@ private theorem exists_mul_transvectionUnit {ι : Type*} [Fintype ι] [LinearOrd
     exact Matrix.mul_one_add_single_neg_inv_mul_apply_eq_zero (x : Matrix ι ι k) ht.symm
   · rw [mul_assoc, ← transvectionUnit_add, neg_add_cancel, transvectionUnit_zero, mul_one]
 
-/-- The rank-one Bruhat factorization: for `c ≠ 0`, the lower transvection `x_{ba}(c)` lies in
-`B s x_{ab}(c⁻¹)`, where `s` is the transposition of `a` and `b`. -/
+/-- The rank-one Bruhat factorization: for $`c \ne 0`, the lower transvection $`x_{ba}(c)` lies in
+$`B s x_{ab}(c^{-1})`, where $`s` is the transposition of {lean}`a` and {lean}`b`. -/
 private theorem transvectionUnit_mul_transvectionUnit_mul_permutationGL_mem {ι : Type*} [Fintype ι]
     [LinearOrder ι] {a b : ι} (hab : a < b) {c : k} (hc : c ≠ 0) :
     transvectionUnit hab.ne.symm c * transvectionUnit hab.ne (-c⁻¹) *
@@ -287,8 +293,8 @@ private theorem transvectionUnit_mul_transvectionUnit_mul_permutationGL_mem {ι 
   simpa only [_root_.mul_inv_rev, transvectionUnit_inv, neg_neg, permutationGL_swap_inv,
     mul_assoc, u, inv_inv, Units.val_inv_eq_inv_val, Units.val_mk0] using hinv
 
-/-- The Tits multiplication step for an adjacent transposition `s`: for `x ∈ B` and a
-permutation `τ`, the product `s x τ` lies in `B s τ B ∪ B τ B`. -/
+/-- The Tits multiplication step for an adjacent transposition $`s`: for $`x \in B` and a
+permutation {lean}`τ`, the product $`s x \tau` lies in $`B s \tau B \cup B \tau B`. -/
 theorem permutationGL_swap_mul_mul_permutationGL_mem {ι : Type*} [Fintype ι] [LinearOrder ι]
     {a b : ι} (hab : a ⋖ b) {x : GL ι k} (hx : x ∈ upperTriangularGroup ι k) (τ : Equiv.Perm ι) :
     permutationGL (k := k) (Equiv.swap a b) * x * permutationGL (k := k) τ ∈
@@ -333,7 +339,8 @@ theorem permutationGL_swap_mul_mul_permutationGL_mem {ι : Type*} [Fintype ι] [
       simp only [_root_.mul_inv_rev, hsinv, mul_assoc, hss, mul_inv_cancel_left,
         inv_mul_cancel_left]
 
-/-- The upper-triangular subgroup and the permutation matrices generate `GLₘ(k)`. -/
+/-- The upper-triangular subgroup and the permutation matrices generate $`\operatorname{GL}_m(k)`.
+-/
 theorem closure_upperTriangularGroup_union_range_permutationGL (k : Type u) [Field k]
     (m : ℕ) :
     Subgroup.closure ((upperTriangularGroup (Fin m) k : Set (GL (Fin m) k)) ∪
@@ -369,7 +376,7 @@ theorem closure_upperTriangularGroup_union_range_permutationGL (k : Type u) [Fie
       exact ⟨x * y, mul_mem hx hy, rfl⟩
   rwa [← Units.ext hh]
 
-/-- Each element of a Bruhat cell `B τ B`, after left multiplication by an adjacent
+/-- Each element of a Bruhat cell $`B \tau B`, after left multiplication by an adjacent
 transposition, belongs to a permutation double coset. -/
 private theorem exists_permutationGL_swap_mul_mem_doubleCoset {m : ℕ} {a b : Fin m}
     (hab : a.val + 1 = b.val)
@@ -394,8 +401,9 @@ private theorem exists_permutationGL_swap_mul_mem_doubleCoset {m : ℕ} {a b : F
     rw [← DoubleCoset.doubleCoset_eq_of_mem h]
     exact hmem
 
-/-- **Bruhat decomposition** of `GLₘ(k)` over any field: every invertible matrix lies in a
-double coset `B τ B` of the upper-triangular subgroup represented by a permutation matrix. -/
+/-- *Bruhat decomposition* of $`\operatorname{GL}_m(k)` over any field: every invertible matrix lies
+in a double coset $`B \tau B` of the upper-triangular subgroup represented by a permutation matrix.
+-/
 theorem exists_mem_doubleCoset_permutationGL (g : GL (Fin m) k) :
     ∃ τ : Equiv.Perm (Fin m), g ∈ DoubleCoset.doubleCoset (permutationGL (k := k) τ)
       (upperTriangularGroup (Fin m) k) (upperTriangularGroup (Fin m) k) := by

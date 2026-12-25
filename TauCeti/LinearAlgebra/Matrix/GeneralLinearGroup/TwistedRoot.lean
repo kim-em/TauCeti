@@ -17,53 +17,73 @@ import TauCeti.GroupTheory.GroupAction.Effective
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Hilbert90.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisted roots for the entrywise action on `GL_n` of a finite field
+# Twisted roots for the entrywise action on $`\operatorname{GL}_n` of a finite field
 
-Let a group `G` act on a finite field `L` by ring automorphisms, and let `G` act on `GL n L`
-entrywise (`TauCeti.glMapMulAut`). Let `σ : G` act on `L` by a permutation of order `orderOf σ`
-(for instance, `G` acts faithfully). Then there is a twisted root function for `σ`
-(`MonoidHom.IsTwistedRoot`): a map `ρ` from the matrices with entries fixed by `σ` to `GL n L`,
-compatible with conjugation, such that `ρ γ * σ (ρ γ) * ⋯ * σ^(d - 1) (ρ γ) = γ`, where
-`d = orderOf σ`. Moreover `ρ γ` is a polynomial in `γ`. In `GL n L ⋊ G` the elements
-`inl (ρ γ) * inr σ` are then the roots of Shintani descent: by `MonoidHom.IsTwistedRoot`, they are
-`d`-th roots of the `inl γ`, compatible with conjugation by matrices with entries in the fixed field
-of `σ`, and every element over `σ` is conjugate by a matrix to one of them.
+Let a group $`G` act on a finite field $`L` by ring automorphisms, and let $`G` act on
+$`\operatorname{GL}(n, L)` entrywise ({name}`TauCeti.glMapMulAut`). Let $`\sigma : G` act on $`L` by
+a permutation of order $`\operatorname{orderOf}(\sigma)` (for instance, $`G` acts faithfully). Then
+there is a twisted root function for $`\sigma` ({name}`MonoidHom.IsTwistedRoot`): a map $`\rho` from
+the matrices with entries fixed by $`\sigma` to $`\operatorname{GL}(n, L)`, compatible with
+conjugation, such that
+$`\rho(\gamma) \cdot \sigma(\rho(\gamma)) \cdots \sigma^{d-1}(\rho(\gamma)) = \gamma`, where
+$`d = \operatorname{orderOf}(\sigma)`. Moreover $`\rho \gamma` is a polynomial in $`\gamma`. In
+$`\operatorname{GL} n L \rtimes G` the elements
+$`\operatorname{inl}(\rho(\gamma)) \cdot \operatorname{inr}(\sigma)` are then the roots of Shintani
+descent: by {name}`MonoidHom.IsTwistedRoot`, they are $`d`-th roots of the
+$`\operatorname{inl}(\gamma)`, compatible with conjugation by matrices with entries in the fixed
+field of $`\sigma`, and every element over $`\sigma` is conjugate by a matrix to one of them.
 
-For `L = k'` and `G = Gal(k'/k)`, the matrices fixed by `σ` form `GL_n(k₀)`, `k₀` the fixed field
-of `σ`, and `GL n L ⋊ G` is the group `GL_n(k') ⋊ Gal(k'/k)` of Shintani descent.
+For $`L = k'` and $`G = \operatorname{Gal}(k'/k)`, the matrices fixed by $`\sigma` form
+$`\operatorname{GL}_n(k_0)`, $`k_0` the fixed field of $`\sigma`, and
+$`\operatorname{GL} n L \rtimes G` is the group
+$`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)` of Shintani descent.
 
 ## Implementation notes
 
-All the roots come from one unit. Let `N` be the order of `GL n L` and `R = L[X]/(X ^ N - 1)`,
-with `σ` acting on coefficients. The class `c` of `X` is a unit of `R` fixed by `σ`, and the action
-of `σ` on `R` is tame (`TauCeti.TameHilbert90.isTameAtLevel_adjoinRootMap`), so by Hilbert's
-Theorem 90 for the finite ring `R`
-(`TauCeti.TameHilbert90.IsTameAtLevel.exists_prod_range_pow_eq_of_finite`) `c` is the twisted norm
-`z * σ z * ⋯ * σ^(d - 1) z` of a unit `z`. The root function sends `γ` to the image of `z` under
-evaluation at `γ`, which is defined since `γ ^ N = 1`.
+All the roots come from one unit. Let $`N` be the order of $`\operatorname{GL}(n, L)` and
+$`R = L[X]/(X^N - 1)`, with $`\sigma` acting on coefficients. The class $`c` of $`X` is a unit of
+$`R` fixed by $`\sigma`, and the action of $`\sigma` on $`R` is tame
+({name}`TauCeti.TameHilbert90.isTameAtLevel_adjoinRootMap`), so by Hilbert's Theorem 90 for the
+finite ring $`R` ({name}`TauCeti.TameHilbert90.IsTameAtLevel.exists_prod_range_pow_eq_of_finite`)
+$`c` is the twisted norm $`z \cdot \sigma(z) \cdots \sigma^{d-1}(z)` of a unit $`z`. The root
+function sends $`\gamma` to the image of $`z` under evaluation at $`\gamma`, which is defined since
+$`\gamma^N = 1`.
 
 ## Main results
 
-* `TauCeti.exists_isTwistedRoot_glMapMulAut`: a twisted root function exists for `σ`, and it can
-  be chosen with `ρ γ ∈ Algebra.adjoin L {γ}` for every `γ`.
-* `TauCeti.fixedSubgroup_glMapMulAut_eq_range_map_of_prime_finrank`: for a prime-degree Galois
-  extension `k'/k`, every non-identity `σ ∈ Gal(k'/k)` fixes precisely the image of `GL_n(k)`.
-* `TauCeti.fixedSubgroupGlMapMulAutEquiv`: when `σ : G` has fixed field `k₀`, the entrywise map
-  identifies `GL n k₀` with the fixed subgroup of `glMapMulAut n L G σ`.
-* `AlgEquiv.exists_conj_pow_orderOf_eq_map`, `AlgEquiv.exists_isConj_map_shintaniNorm`: every
-  element over `σ ∈ Gal(k'/k)` in `GL_n(k') ⋊ Gal(k'/k)` is `GL_n(k')`-conjugate to one whose
-  `orderOf σ`-th power lies in `GL_n(k₀)`; in particular `σ.shintaniNorm δ` is conjugate in
-  `GL_n(k')` to an element of `GL_n(k₀)`.
+* {forward}`TauCeti.exists_isTwistedRoot_glMapMulAut`: a twisted root function exists for $`\sigma`,
+  and it can be chosen with $`\rho(\gamma)` in {name}`Algebra.adjoin` of $`L` and $`\{\gamma\}` for
+  every $`\gamma`.
+* {forward}`TauCeti.fixedSubgroup_glMapMulAut_eq_range_map_of_prime_finrank`: for a prime-degree
+  Galois extension $`k'/k`, every non-identity $`\sigma \in \operatorname{Gal}(k'/k)` fixes
+  precisely the image of $`\operatorname{GL}_n(k)`.
+* {forward}`TauCeti.fixedSubgroupGlMapMulAutEquiv`: when $`\sigma : G` has fixed field $`k_0`, the
+  entrywise map identifies $`\operatorname{GL} n k_0` with the fixed subgroup of
+  $`\operatorname{glMapMulAut}(n, L, G, \sigma)`.
+* {forward}`AlgEquiv.exists_conj_pow_orderOf_eq_map`,
+  {forward}`AlgEquiv.exists_isConj_map_shintaniNorm`: every element over
+  $`\sigma \in \operatorname{Gal}(k'/k)` in
+  $`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)` is
+  $`\operatorname{GL}_n(k')`-conjugate to one whose $`\operatorname{orderOf}(\sigma)`-th power lies
+  in $`\operatorname{GL}_n(k_0)`; in particular $`\operatorname{shintaniNorm}_{\sigma}(\delta)` is
+  conjugate in $`\operatorname{GL}_n(k')` to an element of $`\operatorname{GL}_n(k_0)`.
 
 ## References
 
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
   J. Math. Soc. Japan 28 (1976), 396–414.
-* The construction follows `New.exists_isRootChoice` and `New.exists_isRootChoice_GL` in
-  `src/Lib/LocalGL/Shintani/CosetRootChoice.lean` and `src/Lib/LocalGL/Shintani/CosetDescent.lean`
-  of https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+* The construction follows the source's root-choice existence lemma and its version for
+  $`\operatorname{GL}` in [src/Lib/LocalGL/Shintani/CosetRootChoice.lean][CosetRootChoice] and
+  [src/Lib/LocalGL/Shintani/CosetDescent.lean][CosetDescent] of https://github.com/lsernau/grh-lean
+  at commit 72fead102f663d5c7a407964a13dc0cf9d977207.
+
+[CosetRootChoice]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetRootChoice.lean
+[CosetDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetDescent.lean
 -/
 
 public section
@@ -75,7 +95,8 @@ namespace TauCeti
 variable {n L G : Type*} [Fintype n] [DecidableEq n] [Field L] [Group G] [MulSemiringAction G L]
 
 variable (n L) in
-/-- The polynomial `X ^ N - 1`, `N` the order of `GL n L`, which kills every invertible matrix. -/
+/-- The polynomial $`X^N - 1`, $`N` the order of {lean}`GL n L`, which kills every invertible
+matrix. -/
 private noncomputable def cyclePoly : L[X] := X ^ Nat.card (GL n L) - 1
 
 private theorem aeval_cyclePoly (g : GL n L) :
@@ -85,7 +106,7 @@ private theorem aeval_cyclePoly (g : GL n L) :
 private theorem map_cyclePoly (f : L →+* L) : (cyclePoly n L).map f = cyclePoly n L := by
   simp [cyclePoly]
 
-/-- Evaluation at an invertible matrix `g`, from `L[X]/(X ^ N - 1)` to `Matrix n n L`. -/
+/-- Evaluation at an invertible matrix {lean}`g`, from $`L[X]/(X^N - 1)` to {lean}`Matrix n n L`. -/
 private noncomputable def evalAt (g : GL n L) :
     AdjoinRoot (cyclePoly n L) →ₐ[L] Matrix n n L :=
   (AdjoinRoot.algHomEquiv _ _).symm ⟨g, aeval_cyclePoly g⟩
@@ -94,7 +115,7 @@ private theorem evalAt_root (g : GL n L) :
     evalAt g (AdjoinRoot.root (cyclePoly n L)) = g :=
   AdjoinRoot.algHomEquiv_symm_apply_root _
 
-/-- Evaluation at `g` takes values in the polynomials in `g`. -/
+/-- Evaluation at {lean}`g` takes values in the polynomials in {lean}`g`. -/
 private theorem evalAt_mem_adjoin (g : GL n L) (w : AdjoinRoot (cyclePoly n L)) :
     evalAt g w ∈ Algebra.adjoin L {(g : Matrix n n L)} := by
   induction w using AdjoinRoot.induction_on with
@@ -103,12 +124,12 @@ private theorem evalAt_mem_adjoin (g : GL n L) (w : AdjoinRoot (cyclePoly n L)) 
     exact aeval_mem_adjoin_singleton L _
 
 variable (n) in
-/-- The action of `σ` on the coefficients of `L[X]/(X ^ N - 1)`. -/
+/-- The action of {lean}`σ` on the coefficients of $`L[X]/(X^N - 1)`. -/
 private noncomputable def coeffMap (σ : G) :
     AdjoinRoot (cyclePoly n L) →+* AdjoinRoot (cyclePoly n L) :=
   AdjoinRoot.map (MulSemiringAction.toRingHom G L σ) _ _ (dvd_of_eq (map_cyclePoly _).symm)
 
-/-- Evaluation commutes with conjugation: `evalAt (x * g * x⁻¹) w = x * evalAt g w * x⁻¹`. -/
+/-- Evaluation commutes with conjugation: {lean}`evalAt (x * g * x⁻¹) w = x * evalAt g w * x⁻¹`. -/
 private theorem evalAt_mul_mul_inv (x g : GL n L) (w : AdjoinRoot (cyclePoly n L)) :
     evalAt (x * g * x⁻¹) w = (x : Matrix n n L) * evalAt g w * (x⁻¹ : GL n L) := by
   have h : evalAt (x * g * x⁻¹) = (GeneralLinearGroup.innerAut x).toAlgHom.comp (evalAt g) :=
@@ -117,7 +138,8 @@ private theorem evalAt_mul_mul_inv (x g : GL n L) (w : AdjoinRoot (cyclePoly n L
         GeneralLinearGroup.innerAut_apply, Units.val_mul])
   simp only [h, AlgHom.comp_apply, AlgEquiv.coe_toAlgHom, GeneralLinearGroup.innerAut_apply]
 
-/-- For `γ` with entries fixed by `σ`, evaluation at `γ` intertwines the actions of `σ`. -/
+/-- For {lean}`γ` with entries fixed by {lean}`σ`, evaluation at {lean}`γ` intertwines the actions
+of {lean}`σ`. -/
 private theorem evalAt_coeffMap {σ : G} {γ : GL n L} (hγ : glMapMulAut n L G σ γ = γ)
     (w : AdjoinRoot (cyclePoly n L)) :
     evalAt γ (coeffMap n σ w) = (evalAt γ w).map (MulSemiringAction.toRingHom G L σ) := by
@@ -135,11 +157,12 @@ private theorem evalAt_coeffMap {σ : G} {γ : GL n L} (hγ : glMapMulAut n L G 
       rw [← coe_glMapMulAut_apply, hγ]
   simpa using RingHom.congr_fun h w
 
-/-- **Existence of twisted roots.** Let a group `G` act on a finite field `L` by ring
-automorphisms, and let `σ : G` act on `L` by a permutation of order `orderOf σ`. Then there is a
-twisted root function `ρ` for `σ` acting entrywise on `GL n L`: a map from the matrices fixed by
-`σ` to `GL n L`, compatible with conjugation, whose twisted norm over the order of `σ` is the
-identity. Moreover `ρ γ` can be chosen in the subalgebra generated by `γ`. -/
+/-- *Existence of twisted roots.* Let a group {lean}`G` act on a finite field {lean}`L` by ring
+automorphisms, and let $`\sigma : G` act on {lean}`L` by a permutation of order {lean}`orderOf σ`.
+Then there is a twisted root function $`\rho` for {lean}`σ` acting entrywise on {lean}`GL n L`: a
+map from the matrices fixed by {lean}`σ` to {lean}`GL n L`, compatible with conjugation, whose
+twisted norm over the order of {lean}`σ` is the identity. Moreover $`\rho \gamma` can be chosen in
+the subalgebra generated by $`\gamma`. -/
 theorem exists_isTwistedRoot_glMapMulAut [Finite L] (σ : G)
     (hσ : orderOf (MulAction.toPermHom G L σ) = orderOf σ) :
     ∃ ρ : fixedSubgroup (glMapMulAut n L G σ).toMonoidHom → GL n L,
@@ -184,8 +207,9 @@ theorem exists_isTwistedRoot_glMapMulAut [Finite L] (σ : G)
     simp [ψ, hc, evalAt_root]
   · simpa using evalAt_mem_adjoin _ _
 
-/-- In a prime-degree Galois extension `k'/k`, the fixed subgroup of `glMapMulAut n k' Gal(k'/k) σ`
-for any non-identity `σ ∈ Gal(k'/k)` is the range of scalar extension `GL_n(k) → GL_n(k')`. -/
+/-- In a prime-degree Galois extension $`k'/k`, the fixed subgroup of
+{lean}`glMapMulAut n k' Gal(k'/k) σ` for any non-identity $`\sigma \in \operatorname{Gal}(k'/k)` is
+the range of scalar extension $`\operatorname{GL}_n(k) \to \operatorname{GL}_n(k')`. -/
 theorem fixedSubgroup_glMapMulAut_eq_range_map_of_prime_finrank {k k' n : Type*} [Field k]
     [Field k'] [Algebra k k'] [FiniteDimensional k k'] [IsGalois k k'] [Fintype n] [DecidableEq n]
     (hp : Nat.Prime (Module.finrank k k')) {σ : k' ≃ₐ[k] k'} (hσ : σ ≠ 1) :
@@ -205,8 +229,9 @@ theorem fixedSubgroup_glMapMulAut_eq_range_map_of_prime_finrank {k k' n : Type*}
   · obtain ⟨a, ha⟩ := h i j
     simp [← ha]
 
-/-- When `σ : G` acts on `L` with fixed field `k₀`, the map `GL n k₀ → GL n L` identifies
-`GL n k₀` with the fixed subgroup of `glMapMulAut n L G σ`. -/
+/-- When $`\sigma : G` acts on {lean}`L` with fixed field {lean}`k₀`, the map
+{lean}`GL n k₀ → GL n L` identifies {lean}`GL n k₀` with the fixed subgroup of
+{lean}`glMapMulAut n L G σ`. -/
 noncomputable def fixedSubgroupGlMapMulAutEquiv {k₀ : Type*} [Field k₀] [Algebra k₀ L]
     {σ : G} (hσ : Set.range (algebraMap k₀ L) = Function.fixedPoints (σ • ·)) :
     GL n k₀ ≃* fixedSubgroup (glMapMulAut n L G σ : GL n L →* GL n L) :=
@@ -228,7 +253,7 @@ noncomputable def fixedSubgroupGlMapMulAutEquiv {k₀ : Type*} [Field k₀] [Alg
         exact ⟨g, Subtype.ext hg⟩⟩
   MulEquiv.ofBijective _ hbij
 
-/-- Evaluation of `fixedSubgroupGlMapMulAutEquiv` on `g : GL n k₀`. -/
+/-- Evaluation of {name}`fixedSubgroupGlMapMulAutEquiv` on {lean}`g : GL n k₀`. -/
 @[simp]
 theorem coe_fixedSubgroupGlMapMulAutEquiv_apply {k₀ : Type*} [Field k₀] [Algebra k₀ L]
     {σ : G} (hσ : Set.range (algebraMap k₀ L) = Function.fixedPoints (σ • ·)) (g : GL n k₀) :
@@ -241,10 +266,15 @@ namespace AlgEquiv
 
 open Matrix TauCeti
 
-/-- Every element `inl δ * inr σ` over `σ ∈ Gal(k'/k)` in `GL_n(k') ⋊ Gal(k'/k)` is conjugate by
-some `g : GL n k'` to an element `s₀` over `σ` whose `orderOf σ`-th power equals
-`inl (γ.map (algebraMap k₀ k'))` for some `γ : GL n k₀`; in particular `γ.map (algebraMap k₀ k')`
-is conjugate in `GL_n(k')` to `σ.shintaniNorm δ`. -/
+/-- Every element
+{lean}`(SemidirectProduct.inl δ * SemidirectProduct.inr σ : GL n k' ⋊[glMapMulAut n k' (k' ≃ₐ[k] k')] (k' ≃ₐ[k] k'))`
+over $`\sigma \in \operatorname{Gal}(k'/k)` in
+$`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)` is conjugate by some
+$`g : \operatorname{GL}(n, k')` to an element $`s_0` over {lean}`σ` whose {lean}`orderOf σ`-th power
+equals $`\operatorname{inl}` of $`\gamma` mapped entrywise by {lean}`algebraMap k₀ k'` for some
+$`\gamma : \operatorname{GL} n k_0`; in particular $`\gamma` mapped entrywise by
+{lean}`algebraMap k₀ k'` is conjugate in $`\operatorname{GL}_n(k')` to {lean}`σ.shintaniNorm δ`.
+-/
 theorem exists_conj_pow_orderOf_eq_map {k k' k₀ n : Type*} [Field k] [Field k'] [Field k₀]
     [Algebra k k'] [Algebra k₀ k'] [Fintype n] [DecidableEq n] [Finite k'] (σ : k' ≃ₐ[k] k')
     (hσ : Set.range (algebraMap k₀ k') = Function.fixedPoints σ) (δ : GL n k') :
@@ -274,8 +304,10 @@ theorem exists_conj_pow_orderOf_eq_map {k k' k₀ n : Type*} [Field k] [Field k'
     exact isConj_iff.mpr ⟨g, SemidirectProduct.inl_injective hpow'⟩
   exact ⟨g, SemidirectProduct.inl (ρ γ₀) * SemidirectProduct.inr σ, γ, hg, by simp, hpow, hconj⟩
 
-/-- **Existence of Shintani norm classes.** For `σ ∈ Gal(k'/k)` with fixed field `k₀`, the Shintani
-norm `Nm_σ(δ)` of every `δ ∈ GL_n(k')` is conjugate in `GL_n(k')` to an element of `GL_n(k₀)`. -/
+/-- *Existence of Shintani norm classes.* For $`\sigma \in \operatorname{Gal}(k'/k)` with fixed
+field {lean}`k₀`, the Shintani norm $`\operatorname{Nm}_{\sigma}(\delta)` of every
+$`\delta \in \operatorname{GL}_n(k')` is conjugate in $`\operatorname{GL}_n(k')` to an element of
+$`\operatorname{GL}_n(k_0)`. -/
 theorem exists_isConj_map_shintaniNorm {k k' k₀ n : Type*} [Field k] [Field k'] [Field k₀]
     [Algebra k k'] [Algebra k₀ k'] [Fintype n] [DecidableEq n] [Finite k'] (σ : k' ≃ₐ[k] k')
     (hσ : Set.range (algebraMap k₀ k') = Function.fixedPoints σ) (δ : GL n k') :

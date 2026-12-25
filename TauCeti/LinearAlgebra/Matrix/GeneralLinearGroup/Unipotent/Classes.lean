@@ -14,35 +14,43 @@ import TauCeti.LinearAlgebra.End.JordanChain.Shift
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.RingTheory.Nilpotent.GeomSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unipotent conjugacy classes in the general linear group
 
-Let `K` be a field. An invertible matrix `u` is unipotent if `u - 1` is nilpotent. The Jordan
-partition of `u - 1` is a complete invariant of the conjugacy class of `u`. This file draws three
+Let $`K` be a field. An invertible matrix $`u` is unipotent if $`u - 1` is nilpotent. The Jordan
+partition of $`u - 1` is a complete invariant of the conjugacy class of $`u`. This file draws three
 conclusions.
 
 * There are finitely many unipotent conjugacy classes, over each field and in each characteristic.
-* If the natural number `q` is not zero in `K`, then `u` is conjugate to `u ^ q`. Indeed
-  `u ^ q - 1 = (u - 1) * s`, where `s = 1 + u + ⋯ + u ^ (q - 1)` is the sum of `q` and a nilpotent
-  matrix, hence invertible. So each unipotent matrix is the image of the tame generator `τ` under a
-  representation of the group with the relation `F * τ * F⁻¹ = τ ^ q`.
-* A unipotent matrix over a field extension of `K` is conjugate to a unipotent matrix with entries
-  in `K`. So the unipotent classes over an algebraically closed field have rational representatives.
+* If the natural number $`q` is not zero in $`K`, then $`u` is conjugate to $`u^q`. Indeed
+  $`u^q - 1 = (u - 1) \cdot s`, where $`s = 1 + u + \cdots + u^{q - 1}` is the sum of $`q` and a
+  nilpotent matrix, hence invertible. So each unipotent matrix is the image of the tame generator
+  $`\tau` under a representation of the group with the relation
+  $`F \cdot \tau \cdot F^{-1} = \tau^q`.
+* A unipotent matrix over a field extension of $`K` is conjugate to a unipotent matrix with entries
+  in $`K`. So the unipotent classes over an algebraically closed field have rational
+  representatives.
 
 These are the properties of unipotent classes that the proof of Fargues and Scholze uses for the
 dimension of the space of Langlands parameters, in the case of the general linear group.
 
 ## Main declarations
 
-* `Matrix.GeneralLinearGroup.isConj_iff_finrank_ker_pow_eq`: the criterion for conjugacy.
-* `Matrix.GeneralLinearGroup.finite_setOf_unipotent_conjClasses`: there are finitely many classes.
-* `Matrix.GeneralLinearGroup.isConj_pow_of_isNilpotent_sub_one`: `u` is conjugate to `u ^ q`.
-* `Matrix.GeneralLinearGroup.exists_isConj_map_of_isNilpotent_sub_one`: rational representatives.
+* {forward}`Matrix.GeneralLinearGroup.isConj_iff_finrank_ker_pow_eq`: the criterion for conjugacy.
+* {forward}`Matrix.GeneralLinearGroup.finite_setOf_unipotent_conjClasses`: there are finitely many
+  classes.
+* {forward}`Matrix.GeneralLinearGroup.isConj_pow_of_isNilpotent_sub_one`: $`u` is conjugate to
+  $`u^q`.
+* {forward}`Matrix.GeneralLinearGroup.exists_isConj_map_of_isNilpotent_sub_one`: rational
+  representatives.
 
 ## References
 
-* L. Fargues and P. Scholze, *Geometrization of the local Langlands correspondence*,
+* L. Fargues and P. Scholze, _Geometrization of the local Langlands correspondence_,
   Lemma VIII.1.4.
 -/
 
@@ -54,8 +62,8 @@ namespace Matrix.GeneralLinearGroup
 
 variable {ι K : Type*} [Fintype ι] [DecidableEq ι] [Field K]
 
-/-- **Unipotent matrices are conjugate exactly when the kernels of the powers of `u - 1` and `v - 1`
-have the same dimensions.** -/
+/-- *Unipotent matrices are conjugate exactly when the kernels of the powers of $`u - 1` and
+$`v - 1` have the same dimensions.* -/
 theorem isConj_iff_finrank_ker_pow_eq {u v : GL ι K} (hu : IsNilpotent (u.val - 1))
     (hv : IsNilpotent (v.val - 1)) :
     IsConj u v ↔ ∀ k, finrank K (LinearMap.ker ((u.val - 1) ^ k).mulVecLin) =
@@ -66,7 +74,7 @@ theorem isConj_iff_finrank_ker_pow_eq {u v : GL ι K} (hu : IsNilpotent (u.val -
   refine forall_congr' fun k ↦ ?_
   rw [mulVecLin_pow, mulVecLin_pow]
 
-/-- **There are finitely many unipotent conjugacy classes** in the general linear group of a field,
+/-- *There are finitely many unipotent conjugacy classes* in the general linear group of a field,
 in each characteristic. -/
 theorem finite_setOf_unipotent_conjClasses (ι K : Type*) [Fintype ι] [DecidableEq ι] [Field K] :
     {c : ConjClasses (GL ι K) | ∃ u : GL ι K, IsNilpotent (u.val - 1) ∧
@@ -88,7 +96,8 @@ theorem finite_setOf_unipotent_conjClasses (ι K : Type*) [Fintype ι] [Decidabl
   rintro _ ⟨u, hu, rfl⟩
   exact ⟨p ⟨u, hu⟩, hf.extend_apply _ ⟨u, hu⟩⟩
 
-/-- **A unipotent matrix is conjugate to its `q`-th power** if `q` is not zero in the field. -/
+/-- *A unipotent matrix is conjugate to its {lean}`q`-th power* if {lean}`q` is not zero in the
+field. -/
 theorem isConj_pow_of_isNilpotent_sub_one {u : GL ι K} (hu : IsNilpotent (u.val - 1)) {q : ℕ}
     (hq : (q : K) ≠ 0) : IsConj u (u ^ q) := by
   let s : Matrix ι ι K := ∑ i ∈ Finset.range q, u.val ^ i
@@ -110,8 +119,8 @@ section Extension
 
 variable {L : Type*} [Field L]
 
-/-- **Unipotent classes have rational representatives**: a unipotent matrix over an extension of `K`
-is conjugate to the image of a unipotent matrix over `K`. -/
+/-- *Unipotent classes have rational representatives*: a unipotent matrix over an extension of
+{lean}`K` is conjugate to the image of a unipotent matrix over {lean}`K`. -/
 theorem exists_isConj_map_of_isNilpotent_sub_one (f : K →+* L) {u : GL ι L}
     (hu : IsNilpotent (u.val - 1)) :
     ∃ v : GL ι K, IsNilpotent (v.val - 1) ∧ IsConj (GeneralLinearGroup.map f v) u := by

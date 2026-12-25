@@ -14,56 +14,61 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 public import Mathlib.LinearAlgebra.Matrix.IsDiag
 import Mathlib.LinearAlgebra.Eigenspace.Triangularizable
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant lines of matrix representations
 
-A matrix representation `ρ : G →* GL(n, K)` over a field *has an invariant line* when some
-one-dimensional subspace of `n → K` is invariant, in the sense of `Module.End.invtSubmodule`, under
-every `ρ g`. For `n = 2` this is
-reducibility of `ρ`; applied to the restriction of `ρ` to the kernel of `det ∘ ρ`, it is the
+A matrix representation a monoid homomorphism $`\rho` from $`G` to $`\operatorname{GL}(n, K)` over a
+field _has an invariant line_ when some one-dimensional subspace of $`n \to K` is invariant, in the
+sense of {name}`Module.End.invtSubmodule`, under every $`\rho g`. For $`n = 2` this is reducibility
+of $`\rho`; applied to the restriction of $`\rho` to the kernel of $`\det \circ \rho`, it is the
 conclusion of reducibility criteria for residual two-dimensional Galois representations whose
 determinant has nontrivial image, such as Caraiani–Newton, Lemma 5.6.5.
 
 The predicate is characterized through a nonzero vector whose span is preserved, equivalently a
-common eigenvector of all `ρ g`. It passes to every precomposition `ρ ∘ f`, in particular to the
-restriction to a subgroup, so a line invariant under the whole group is invariant under the
-determinant kernel. It survives extension of scalars to a larger field, and it is unchanged by
-conjugating `ρ` by an invertible matrix (a change of basis). Two invertible values of `ρ` that
-anticommute, `ρ g * ρ h = -(ρ h * ρ g)`, rule out an invariant line when `2 ≠ 0`, as for the
-quaternion matrices `i` and `j`.
+common eigenvector of all $`\rho g`. It passes to every precomposition $`\rho \circ f`, in
+particular to the restriction to a subgroup, so a line invariant under the whole group is invariant
+under the determinant kernel. It survives extension of scalars to a larger field, and it is
+unchanged by conjugating $`\rho` by an invertible matrix (a change of basis). Two invertible values
+of $`\rho` that anticommute, $`\rho(g) \cdot \rho(h) = -(\rho(h) \cdot \rho(g))`, rule out an
+invariant line when $`2 \ne 0`, as for the quaternion matrices $`i` and $`j`.
 
 ## Main declarations
 
-* `MonoidHom.HasInvariantLine`: some line of `n → K` is invariant under every `ρ g`.
-* `MonoidHom.hasInvariantLine_iff`: the definition, with invariance unfolded to
-  `∀ v ∈ W, ρ g *ᵥ v ∈ W`.
-* `MonoidHom.hasInvariantLine_iff_exists_mulVec_mem_span`,
-  `MonoidHom.hasInvariantLine_iff_exists_mulVec_eq_smul`: the line is spanned by a nonzero
-  vector, a common eigenvector of all `ρ g`.
-* `MonoidHom.HasInvariantLine.comp`: an invariant line of `ρ` is invariant under `ρ ∘ f`.
-* `MonoidHom.HasInvariantLine.map`: an invariant line survives extension of scalars along a
+* {forward}`MonoidHom.HasInvariantLine`: some line of $`n \to K` is invariant under every $`\rho g`.
+* {forward}`MonoidHom.hasInvariantLine_iff`: the definition, with invariance unfolded to
+  $`\forall v \in W,\ \rho(g) v \in W`.
+* {forward}`MonoidHom.hasInvariantLine_iff_exists_mulVec_mem_span`,
+  {forward}`MonoidHom.hasInvariantLine_iff_exists_mulVec_eq_smul`: the line is spanned by a nonzero
+  vector, a common eigenvector of all $`\rho g`.
+* {forward}`MonoidHom.HasInvariantLine.comp`: an invariant line of $`\rho` is invariant under
+  $`\rho \circ f`.
+* {forward}`MonoidHom.HasInvariantLine.map`: an invariant line survives extension of scalars along a
   homomorphism of fields.
-* `MonoidHom.hasInvariantLine_comp_ker_det_subtype_iff`: the restriction of `ρ` to the kernel of
-  its determinant has an invariant line exactly when some line is invariant under every `ρ g` of
-  determinant one.
-* `MonoidHom.hasInvariantLine_comp_ker_det_subtype_iff_exists_mulVec_mem_span`: equivalently, some
-  nonzero vector has its span preserved by every `ρ g` of determinant one.
-* `MonoidHom.hasInvariantLine_conj_iff`: invariance under change of basis.
-* `MonoidHom.hasInvariantLine_of_forall_isDiag`: a representation by diagonal matrices has an
-  invariant line.
-* `MonoidHom.hasInvariantLine_one`: the trivial representation has an invariant line.
-* `MonoidHom.not_hasInvariantLine_of_mul_eq_neg_mul`: anticommuting values exclude an invariant
-  line away from characteristic `2`.
-* `MonoidHom.hasInvariantLine_of_forall_apply_one_one_eq`: over an algebraically closed field, a
-  representation by `2 × 2` matrices with equal diagonal entries has an invariant line.
-* `MonoidHom.exists_mk_ne_one_of_not_hasInvariantLine`: over an algebraically closed field, a
-  representation by `2 × 2` matrices without invariant line has two distinct nontrivial classes
-  in `PGL(2, K)`.
+* {forward}`MonoidHom.hasInvariantLine_comp_ker_det_subtype_iff`: the restriction of $`\rho` to the
+  kernel of its determinant has an invariant line exactly when some line is invariant under every
+  $`\rho g` of determinant one.
+* {forward}`MonoidHom.hasInvariantLine_comp_ker_det_subtype_iff_exists_mulVec_mem_span`:
+  equivalently, some nonzero vector has its span preserved by every $`\rho g` of determinant one.
+* {forward}`MonoidHom.hasInvariantLine_conj_iff`: invariance under change of basis.
+* {forward}`MonoidHom.hasInvariantLine_of_forall_isDiag`: a representation by diagonal matrices has
+  an invariant line.
+* {forward}`MonoidHom.hasInvariantLine_one`: the trivial representation has an invariant line.
+* {forward}`MonoidHom.not_hasInvariantLine_of_mul_eq_neg_mul`: anticommuting values exclude an
+  invariant line away from characteristic $`2`.
+* {forward}`MonoidHom.hasInvariantLine_of_forall_apply_one_one_eq`: over an algebraically closed
+  field, a representation by $`2 \times 2` matrices with equal diagonal entries has an invariant
+  line.
+* {forward}`MonoidHom.exists_mk_ne_one_of_not_hasInvariantLine`: over an algebraically closed field,
+  a representation by $`2 \times 2` matrices without invariant line has two distinct nontrivial
+  classes in $`\operatorname{PGL}(2, K)`.
 
 ## References
 
-* A. Caraiani, J. Newton, *On the modularity of elliptic curves over imaginary quadratic fields*,
+* A. Caraiani, J. Newton, _On the modularity of elliptic curves over imaginary quadratic fields_,
   Lemma 5.6.5, pp. 85–86.
 -/
 
@@ -78,24 +83,25 @@ section Monoid
 variable {G : Type*} [Monoid G] {n : Type*} [Fintype n] [DecidableEq n] {K : Type*} [Field K]
   (ρ : G →* GL n K)
 
-/-- A matrix representation `ρ : G →* GL(n, K)` over a field *has an invariant line* if some
-one-dimensional subspace of `n → K` is an invariant submodule of every `ρ g`. -/
+/-- A matrix representation a monoid homomorphism $`\rho` from $`G` to $`\operatorname{GL}(n, K)`
+over a field _has an invariant line_ if some one-dimensional subspace of $`n \to K` is an invariant
+submodule of every $`\rho g`. -/
 def HasInvariantLine : Prop :=
   ∃ W : Submodule K (n → K), finrank K W = 1 ∧
     ∀ g, W ∈ End.invtSubmodule (toLin' (ρ g : Matrix n n K))
 
 variable {ρ}
 
-/-- `ρ` has an invariant line exactly when some one-dimensional subspace `W` of `n → K` is carried
-into itself by every `ρ g`. -/
+/-- {lean}`ρ` has an invariant line exactly when some one-dimensional subspace $`W` of $`n \to K` is
+carried into itself by every $`\rho g`. -/
 theorem hasInvariantLine_iff :
     ρ.HasInvariantLine ↔ ∃ W : Submodule K (n → K), finrank K W = 1 ∧
       ∀ g, ∀ v ∈ W, (ρ g : Matrix n n K) *ᵥ v ∈ W := by
   simp only [HasInvariantLine, End.mem_invtSubmodule_iff_forall_mem_of_mem, Matrix.toLin'_apply',
     mulVecLin_apply]
 
-/-- `ρ` has an invariant line exactly when some nonzero vector `v` has its span `K ∙ v` preserved
-by every `ρ g`. -/
+/-- {lean}`ρ` has an invariant line exactly when some nonzero vector $`v` has its span $`K \cdot v`
+preserved by every $`\rho g`. -/
 theorem hasInvariantLine_iff_exists_mulVec_mem_span :
     ρ.HasInvariantLine ↔ ∃ v ≠ 0, ∀ g, (ρ g : Matrix n n K) *ᵥ v ∈ K ∙ v := by
   rw [hasInvariantLine_iff]
@@ -111,20 +117,20 @@ theorem hasInvariantLine_iff_exists_mulVec_mem_span :
     rw [mulVec_smul]
     exact Submodule.smul_mem _ a (hρ g)
 
-/-- `ρ` has an invariant line exactly when all `ρ g` have a common eigenvector. -/
+/-- {lean}`ρ` has an invariant line exactly when all $`\rho g` have a common eigenvector. -/
 theorem hasInvariantLine_iff_exists_mulVec_eq_smul :
     ρ.HasInvariantLine ↔ ∃ v ≠ 0, ∀ g, ∃ c : K, (ρ g : Matrix n n K) *ᵥ v = c • v := by
   simp only [hasInvariantLine_iff_exists_mulVec_mem_span, Submodule.mem_span_singleton, eq_comm]
 
-/-- An invariant line of `ρ` is invariant under every precomposition `ρ ∘ f`; in particular a line
-invariant under the whole group is invariant under each of its subgroups. -/
+/-- An invariant line of {lean}`ρ` is invariant under every precomposition $`\rho \circ f`; in
+particular a line invariant under the whole group is invariant under each of its subgroups. -/
 theorem HasInvariantLine.comp (h : ρ.HasInvariantLine) {H : Type*} [Monoid H] (f : H →* G) :
     (ρ.comp f).HasInvariantLine := by
   obtain ⟨W, hW, hρ⟩ := hasInvariantLine_iff.1 h
   exact hasInvariantLine_iff.2 ⟨W, hW, fun g ↦ hρ (f g)⟩
 
-/-- **An invariant line survives extension of scalars.** If `ρ` has an invariant line, then so does
-its extension of scalars along any ring homomorphism `f : K →+* L` of fields. -/
+/-- *An invariant line survives extension of scalars.* If {lean}`ρ` has an invariant line, then so
+does its extension of scalars along any ring homomorphism {lean}`f : K →+* L` of fields. -/
 theorem HasInvariantLine.map {L : Type*} [Field L] (h : ρ.HasInvariantLine) (f : K →+* L) :
     ((GeneralLinearGroup.map f).comp ρ).HasInvariantLine := by
   obtain ⟨v, hv, hρ⟩ := hasInvariantLine_iff_exists_mulVec_eq_smul.1 h
@@ -136,7 +142,7 @@ theorem HasInvariantLine.map {L : Type*} [Field L] (h : ρ.HasInvariantLine) (f 
     rw [comp_apply, GeneralLinearGroup.val_map_apply, ← RingHom.map_mulVec, hc]
     simp
 
-/-- A representation by diagonal matrices has an invariant line, as soon as `n → K` is nonzero:
+/-- A representation by diagonal matrices has an invariant line, as soon as $`n \to K` is nonzero:
 every coordinate line is invariant. -/
 theorem hasInvariantLine_of_forall_isDiag [Nonempty n] (hρ : ∀ g, (ρ g : Matrix n n K).IsDiag) :
     ρ.HasInvariantLine := by
@@ -147,13 +153,13 @@ theorem hasInvariantLine_of_forall_isDiag [Nonempty n] (hρ : ∀ g, (ρ g : Mat
   rw [← (hρ g).diagonal_diag, mulVec_diagonal]
   rcases eq_or_ne j i with rfl | hj <;> simp [*]
 
-/-- The trivial representation has an invariant line, as soon as `n → K` is nonzero. -/
+/-- The trivial representation has an invariant line, as soon as $`n \to K` is nonzero. -/
 theorem hasInvariantLine_one [Nonempty n] : (1 : G →* GL n K).HasInvariantLine :=
   hasInvariantLine_of_forall_isDiag fun _ ↦ by simp [isDiag_one]
 
-/-- Two values of `ρ` that anticommute leave no line invariant, when `2 ≠ 0` in `K`: on a common
-eigenvector their product would act by a scalar equal to its own negative, which is impossible
-for invertible matrices. -/
+/-- Two values of {lean}`ρ` that anticommute leave no line invariant, when $`2 \ne 0` in {lean}`K`:
+on a common eigenvector their product would act by a scalar equal to its own negative, which is
+impossible for invertible matrices. -/
 theorem not_hasInvariantLine_of_mul_eq_neg_mul (h2 : (2 : K) ≠ 0) {g h : G}
     (hgh : (ρ g : Matrix n n K) * ρ h = -((ρ h : Matrix n n K) * ρ g)) :
     ¬ ρ.HasInvariantLine := by
@@ -186,8 +192,8 @@ section Group
 variable {G : Type*} [Group G] {n : Type*} [Fintype n] [DecidableEq n] {K : Type*} [Field K]
   {ρ : G →* GL n K}
 
-/-- The restriction of `ρ` to the kernel of its determinant has an invariant line exactly when some
-line is carried into itself by every `ρ g` of determinant one. -/
+/-- The restriction of {lean}`ρ` to the kernel of its determinant has an invariant line exactly when
+some line is carried into itself by every $`\rho g` of determinant one. -/
 theorem hasInvariantLine_comp_ker_det_subtype_iff :
     (ρ.comp (GeneralLinearGroup.det.comp ρ).ker.subtype).HasInvariantLine ↔
       ∃ W : Submodule K (n → K), finrank K W = 1 ∧
@@ -197,8 +203,9 @@ theorem hasInvariantLine_comp_ker_det_subtype_iff :
   rintro h ⟨g, hg⟩
   exact h g hg
 
-/-- The restriction of `ρ` to the kernel of its determinant has an invariant line exactly when some
-nonzero vector `v` has its span `K ∙ v` preserved by every `ρ g` of determinant one. -/
+/-- The restriction of {lean}`ρ` to the kernel of its determinant has an invariant line exactly when
+some nonzero vector $`v` has its span $`K \cdot v` preserved by every $`\rho g` of determinant one.
+-/
 theorem hasInvariantLine_comp_ker_det_subtype_iff_exists_mulVec_mem_span :
     (ρ.comp (GeneralLinearGroup.det.comp ρ).ker.subtype).HasInvariantLine ↔
       ∃ v ≠ 0, ∀ g, GeneralLinearGroup.det (ρ g) = 1 → (ρ g : Matrix n n K) *ᵥ v ∈ K ∙ v := by
@@ -214,8 +221,9 @@ section Conj
 variable {G : Type*} [Monoid G] {n : Type*} [Fintype n] [DecidableEq n] {K : Type*} [Field K]
   {ρ : G →* GL n K}
 
-/-- Conjugating `ρ` by an invertible matrix `P` carries an invariant line `W` to its image under
-`P`: the linear map of `P * ρ g * P⁻¹` is the conjugate of that of `ρ g` by `P`. -/
+/-- Conjugating {lean}`ρ` by an invertible matrix {lean}`P` carries an invariant line $`W` to its
+image under {lean}`P`: the linear map of $`P \cdot \rho(g) \cdot P^{-1}` is the conjugate of that of
+$`\rho g` by {lean}`P`. -/
 theorem HasInvariantLine.conj (h : ρ.HasInvariantLine) (P : GL n K) :
     ((MulAut.conj P : GL n K →* GL n K).comp ρ).HasInvariantLine := by
   obtain ⟨W, hW, hρ⟩ := h
@@ -231,8 +239,8 @@ theorem HasInvariantLine.conj (h : ρ.HasInvariantLine) (P : GL n K) :
   rw [hconj, LinearEquiv.map_mem_invtSubmodule_conj_iff]
   exact hρ g
 
-/-- Having an invariant line is unchanged by conjugating `ρ` by an invertible matrix, that is, by
-a change of basis of `n → K`. -/
+/-- Having an invariant line is unchanged by conjugating {lean}`ρ` by an invertible matrix, that is,
+by a change of basis of $`n \to K`. -/
 @[simp]
 theorem hasInvariantLine_conj_iff (P : GL n K) :
     ((MulAut.conj P : GL n K →* GL n K).comp ρ).HasInvariantLine ↔ ρ.HasInvariantLine := by
@@ -250,8 +258,9 @@ section FinTwo
 
 variable {G : Type*} [Monoid G] {K : Type*} [Field K] [IsAlgClosed K]
 
-/-- **Equal diagonal entries give an invariant line.** Over an algebraically closed field, if
-every `ρ g` is a `2 × 2` matrix with equal diagonal entries, then `ρ` has an invariant line. -/
+/-- *Equal diagonal entries give an invariant line.* Over an algebraically closed field, if every
+$`\rho g` is a $`2 \times 2` matrix with equal diagonal entries, then {lean}`ρ` has an invariant
+line. -/
 theorem hasInvariantLine_of_forall_apply_one_one_eq {ρ : G →* GL (Fin 2) K}
     (hρ : ∀ g, (ρ g : Matrix (Fin 2) (Fin 2) K) 1 1 = (ρ g) 0 0) :
     ρ.HasInvariantLine := by
@@ -284,9 +293,9 @@ theorem hasInvariantLine_of_forall_apply_one_one_eq {ρ : G →* GL (Fin 2) K}
       Matrix.cons_val_zero, Pi.smul_apply, smul_eq_mul, hρ g, hc]
     ring
 
-/-- **Two nontrivial projective classes.** Over an algebraically closed field, a representation
-`ρ` by `2 × 2` matrices with no invariant line has values `ρ g₁`, `ρ g₂` whose classes in
-`PGL(2, K)` are distinct and nontrivial. -/
+/-- *Two nontrivial projective classes.* Over an algebraically closed field, a representation
+{lean}`ρ` by $`2 \times 2` matrices with no invariant line has values $`\rho g_1`, $`\rho g_2` whose
+classes in $`\operatorname{PGL}(2, K)` are distinct and nontrivial. -/
 theorem exists_mk_ne_one_of_not_hasInvariantLine {ρ : G →* GL (Fin 2) K}
     (hρ : ¬ ρ.HasInvariantLine) :
     ∃ g₁ g₂ : G, ProjGenLinGroup.mk (ρ g₁) ≠ 1 ∧ ProjGenLinGroup.mk (ρ g₂) ≠ 1 ∧

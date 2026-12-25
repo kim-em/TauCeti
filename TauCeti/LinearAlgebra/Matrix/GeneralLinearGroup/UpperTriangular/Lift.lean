@@ -7,6 +7,8 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 
+set_option doc.verso true
+
 /-!
 # Lifting upper-triangular invertible matrices
 
@@ -16,8 +18,8 @@ on and above the diagonal, then reflect invertibility of the determinant along t
 homomorphism.
 
 The entrywise construction follows
-`Matrix.SpecialLinearGroup.exists_isUpperTriangular_map_eq` in
-`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift`.
+{name (scope := "TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift")}`Matrix.SpecialLinearGroup.exists_isUpperTriangular_map_eq`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Lift`.
 -/
 
 public section

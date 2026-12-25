@@ -7,21 +7,26 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.PolynomialFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial and rational functions under the block inclusion
 
-The block inclusion `TauCeti.glBlockSucc : GL (Fin n) k →* GL (Fin (n + 1)) k` replaces a
-matrix `g` by `diag(g, 1)`.  Substitution of this block matrix into a polynomial in the entries of
-an `(n + 1)`-square matrix again gives a polynomial in the entries of `g`.  Moreover the block
-inclusion preserves determinants.  Consequently polynomial and rational functions pull back along
-the inclusion.
+The block inclusion {forward}`TauCeti.glBlockSucc`, a monoid homomorphism from
+$`\operatorname{GL}(\operatorname{Fin}(n), k)` to
+$`\operatorname{GL}(\operatorname{Fin}(n + 1), k)`, replaces a matrix $`g` by
+$`\operatorname{diag}(g, 1)`. Substitution of this block matrix into a polynomial in the entries of
+an $`(n + 1)`-square matrix again gives a polynomial in the entries of $`g`. Moreover the block
+inclusion preserves determinants. Consequently polynomial and rational functions pull back along the
+inclusion.
 
 ## Main results
 
-* `TauCeti.Matrix.GeneralLinearGroup.comp_glBlockSucc_mem_polynomialFunctions` and
-  `TauCeti.Matrix.GeneralLinearGroup.comp_glBlockSucc_mem_rationalFunctions`: polynomial and
-  rational functions pull back along the block inclusion.
+* {forward}`TauCeti.Matrix.GeneralLinearGroup.comp_glBlockSucc_mem_polynomialFunctions` and
+  {forward}`TauCeti.Matrix.GeneralLinearGroup.comp_glBlockSucc_mem_rationalFunctions`: polynomial
+  and rational functions pull back along the block inclusion.
 -/
 
 public section
@@ -36,8 +41,8 @@ section BlockSuccPolynomial
 
 variable {k : Type u} [CommSemiring k] {n : ℕ}
 
-/-- Substitute the generic block matrix `diag(X, 1)` into a polynomial in the entries of an
-`(n + 1)`-square matrix. -/
+/-- Substitute the generic block matrix $`\operatorname{diag}(X, 1)` into a polynomial in the
+entries of an $`(n + 1)`-square matrix. -/
 private noncomputable def blockSuccPolynomial
     (P : MvPolynomial (Fin (n + 1) × Fin (n + 1)) k) :
     MvPolynomial (Fin n × Fin n) k :=
@@ -73,7 +78,7 @@ section CommSemiring
 
 variable {k : Type u} [CommSemiring k] {n : ℕ}
 
-/-- **A polynomial function pulls back to a polynomial function along the block inclusion.** -/
+/-- *A polynomial function pulls back to a polynomial function along the block inclusion.* -/
 theorem comp_glBlockSucc_mem_polynomialFunctions
     {f : GL (Fin (n + 1)) k → k} (hf : f ∈ polynomialFunctions k (n + 1)) :
     (fun g => f (glBlockSucc k n g)) ∈ polynomialFunctions k n := by
@@ -87,8 +92,9 @@ section CommRing
 
 variable {k : Type u} [CommRing k] {n : ℕ}
 
-/-- **A rational function pulls back to a rational function along the block inclusion.**  The
-denominator remains the same power because `diag(g, 1)` has determinant `det g`. -/
+/-- *A rational function pulls back to a rational function along the block inclusion.* The
+denominator remains the same power because $`\operatorname{diag}(g, 1)` has determinant $`\det g`.
+-/
 theorem comp_glBlockSucc_mem_rationalFunctions
     {f : GL (Fin (n + 1)) k → k} (hf : f ∈ rationalFunctions k (n + 1)) :
     (fun g => f (glBlockSucc k n g)) ∈ rationalFunctions k n := by

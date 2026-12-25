@@ -13,52 +13,59 @@ import TauCeti.Data.Fintype.Card.FilterOrder
 import TauCeti.GroupTheory.GroupAction.ConjAct
 import TauCeti.RingTheory.Valuation.Basic
 import TauCeti.RingTheory.Valuation.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The number of cosets in a dominant pro-`p` Iwahori double coset
+# The number of cosets in a dominant pro-$`p` Iwahori double coset
 
-Let `K` be a field with a valuation subring `𝒪` and valuation `v`, and let `I₁ ⊆ GL_m(K)` be the
-image of the pro-`p` Iwahori subgroup `TauCeti.iwahoriOne m 𝒪`. For a diagonal matrix `t` that
-is *dominant*, `v (t i) ≤ v (t j)` for `i ≤ j`, the cosets `h I₁` contained in `I₁ t I₁` are in
-bijection with `I₁ ⧸ (I₁ ∩ t I₁ t⁻¹)`, and this file counts them:
+Let $`K` be a field with a valuation subring $`\mathcal{O}` and valuation $`v`, and let
+$`I_1 \subseteq \operatorname{GL}_m(K)` be the image of the pro-$`p` Iwahori subgroup
+{name}`TauCeti.iwahoriOne` of $`m` and 𝒪. For a diagonal matrix $`t` that is _dominant_,
+$`v(t(i)) \le v(t(j))` for $`i \le j`, the cosets $`h I_1` contained in $`I_1 t I_1` are in
+bijection with $`I_1 / (I_1 \cap t I_1 t^{-1})`, and this file counts them:
 
-`[I₁ : I₁ ∩ t I₁ t⁻¹] = ∏_{i < j} [𝒪 : {x | v x ≤ v (t i / t j)}]`
+$`[I_1 : I_1 \cap t I_1 t^{-1}] = \prod_{i < j} [\mathcal{O} : \{x \mid v(x) \le v(t(i) / t(j))\}]`
 
-(`TauCeti.relIndex_toConjAct_diagGL_smul_map_iwahoriOne`). This number is the degree of `t`: on
-`I₁`-fixed vectors of a smooth representation the operator of `I₁ t I₁` is the degree times
-`U_t = e_{I₁} ∘ ρ(t)`
-(`Representation.doubleCosetOperator_diagGL_apply_eq_prod_relIndex_smul_uOperator`). For the ring
-of integers of a nonarchimedean local field with residue field of `q` elements, the factor at
-`(i, j)` is classically `q ^ (ord (t i) - ord (t j)) = |t j / t i|`; the indices are not
+({forward}`TauCeti.relIndex_toConjAct_diagGL_smul_map_iwahoriOne`). This number is the degree of
+$`t`: on $`I_1`-fixed vectors of a smooth representation the operator of $`I_1 t I_1` is the degree
+times $`U_t = e_{I_1} \circ \rho(t)`
+({name (scope := "TauCeti.RepresentationTheory.Smooth.UOperator.Iwahori")}`Representation.doubleCosetOperator_diagGL_apply_eq_prod_relIndex_smul_uOperator`).
+For the ring of integers of a nonarchimedean local field with residue field of $`q` elements, the
+factor at $`(i, j)` is classically
+$`q^{\operatorname{ord}(t(i)) - \operatorname{ord}(t(j))} = |t j / t i|`; the indices are not
 converted to absolute values here.
 
 ## The count
 
-By the Iwahori factorisation every `k ∈ I₁` is `u * l` with `u ∈ I₁` upper unitriangular and `l`
-lower triangular; conjugation by the dominant `t⁻¹` keeps `l` in `I₁`, so `k` and `u` have the
-same coset modulo `I₁ ∩ t I₁ t⁻¹`. An upper-unitriangular `w` lies in `t I₁ t⁻¹` exactly when
-`v (w i j) ≤ v (t i / t j)` for `i < j`
-(`TauCeti.diagGL_inv_mul_mul_mem_map_iwahoriOne_iff`). For a family `c` of classes
-`c (i, j) ∈ 𝒪 ⧸ {x | v x ≤ v (t i / t j)}` let `r c ∈ I₁` be the upper-unitriangular matrix with
-chosen representatives as entries. Then `c ↦ r c` is injective modulo `I₁ ∩ t I₁ t⁻¹`: the
-entries of `u⁻¹ * r c` determine `c`, column by column from the bottom up, since multiplying by
-the upper-unitriangular `u⁻¹` changes an entry only by entries below it. When there are finitely
-many families, this injectivity for a fixed `u` makes the families of classes of the entries of
-`u⁻¹ * r c` exhaust all families, so some `r c` has the coset of `u`; otherwise both sides of the
-count are infinite, and both indices are `0`.
+By the Iwahori factorisation every $`k \in I_1` is $`u \cdot l` with $`u \in I_1` upper
+unitriangular and $`l` lower triangular; conjugation by the dominant $`t^{-1}` keeps $`l` in $`I_1`,
+so $`k` and $`u` have the same coset modulo $`I_1 \cap t I_1 t^{-1}`. An upper-unitriangular $`w`
+lies in $`t I_1 t^{-1}` exactly when $`v(w(i, j)) \le v(t(i) / t(j))` for $`i < j`
+({forward}`TauCeti.diagGL_inv_mul_mul_mem_map_iwahoriOne_iff`). For a family $`c` of classes
+$`c(i, j) \in \mathcal{O} / \{x \mid v(x) \le v(t(i) / t(j))\}` let $`r c \in I_1` be the
+upper-unitriangular matrix with chosen representatives as entries. Then $`c \mapsto r c` is
+injective modulo $`I_1 \cap t I_1 t^{-1}`: the entries of $`u^{-1} \cdot r(c)` determine $`c`,
+column by column from the bottom up, since multiplying by the upper-unitriangular $`u^{-1}` changes
+an entry only by entries below it. When there are finitely many families, this injectivity for a
+fixed $`u` makes the families of classes of the entries of $`u^{-1} \cdot r(c)` exhaust all
+families, so some $`r(c)` has the coset of $`u`; otherwise both sides of the count are infinite, and
+both indices are $`0`.
 
 ## References
 
 * N. Iwahori and H. Matsumoto, *On some Bruhat decomposition and the structure of the Hecke rings
   of p-adic Chevalley groups*, Publ. Math. IHÉS 25 (1965), §2.
 * The count by upper-unitriangular representatives follows grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
-  `grh/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean` (`New.iwahoriDegree`,
-  `New.heckeFun_iwahoriDoubleCoset_eq_iwahoriDegree_smul`, `New.heckeCoset_mulSingle_zero_eq`);
-  here it is stated as an index for an arbitrary valuation subring, the infinite case included,
-  and evaluated explicitly for minuscule uniformizer coweights
-  (`ValuationSubring.relIndex_toConjAct_diagGL_ite_smul_map_iwahoriOne`,
-  `ValuationSubring.relIndex_toConjAct_diagGL_mulSingle_bot_smul_map_iwahoriOne`).
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), the file
+  grh/src/Lib/LocalGL/Iwahori/HeckeDegrees.lean (the source's definition New.iwahoriDegree, the
+  source's lemma expressing the Hecke operator of an Iwahori double coset as the Iwahori degree
+  times a scalar, the source's lemma on the Hecke coset of a single-entry diagonal matrix); here it
+  is stated as an index for an arbitrary valuation subring, the infinite case included, and
+  evaluated explicitly for minuscule uniformizer coweights
+  ({forward}`ValuationSubring.relIndex_toConjAct_diagGL_ite_smul_map_iwahoriOne`,
+  {forward}`ValuationSubring.relIndex_toConjAct_diagGL_mulSingle_bot_smul_map_iwahoriOne`).
 -/
 
 public section
@@ -70,10 +77,11 @@ open scoped Pointwise
 
 variable {K : Type*} [Field K] (A : ValuationSubring K) {m : Type*} [Fintype m] [LinearOrder m]
 
-/-- **Conjugating an upper-unitriangular matrix into `I₁`.** For an upper-unitriangular `u` and a
-diagonal `t`, the conjugate `(diag t)⁻¹ * u * diag t` lies in the pro-`p` Iwahori subgroup `I₁`
-exactly when `v (u i j) ≤ v (t i / t j)` for all `i < j`; equivalently, `u` lies in
-`diag t * I₁ * (diag t)⁻¹`. -/
+/-- *Conjugating an upper-unitriangular matrix into $`I_1`.* For an upper-unitriangular {lean}`u`
+and a diagonal {lean}`t`, the conjugate $`\operatorname{diag}(t)^{-1} u \operatorname{diag}(t)` lies
+in the pro-$`p` Iwahori subgroup $`I_1` exactly when $`v(u(i, j)) \le v(t(i) / t(j))` for all
+$`i < j`; equivalently, {lean}`u` lies in $`\operatorname{diag}(t) I_1 \operatorname{diag}(t)^{-1}`.
+-/
 theorem diagGL_inv_mul_mul_mem_map_iwahoriOne_iff {t : m → Kˣ} {u : GL m K}
     (hu : u ∈ upperUnitriangularGroup m K) :
     (GeneralLinearGroup.diagonal t)⁻¹ * u * GeneralLinearGroup.diagonal t ∈
@@ -105,7 +113,8 @@ section Representatives
 
 variable {A} (t : m → Kˣ)
 
-/-- The families of classes `c (i, j) ∈ 𝒪 ⧸ {x | v x ≤ v (t i / t j)}` over the pairs `i < j`. -/
+/-- The families of classes $`c(i, j) \in \mathcal{O} / \{x \mid v(x) \le v(t(i) / t(j))\}` over the
+pairs $`i < j`. -/
 private abbrev Classes : Type _ :=
   ∀ p : {p : m × m // p.1 < p.2}, A.toSubring.toAddSubgroup ⧸
     (A.valuation.leAddSubgroup (A.valuation ((t p.val.1 : K) / t p.val.2))).addSubgroupOf
@@ -118,7 +127,8 @@ of a family of classes. -/
 private noncomputable def classRep (c : Classes (A := A) t) : upperUnitriangularGroup m K :=
   upperUnitriangularOfEntries fun p ↦ ((Quotient.out (c p) : A.toSubring.toAddSubgroup) : K)
 
-/-- The entries of `classRep c`: `1` on the diagonal, the representatives above it, `0` below. -/
+/-- The entries of {lean}`classRep c`: $`1` on the diagonal, the representatives above it, $`0`
+below. -/
 private theorem classRep_apply (c : Classes (A := A) t) (i j : m) :
     ((classRep c : GL m K) : Matrix m m K) i j =
       if i = j then 1 else if h : i < j then
@@ -130,7 +140,7 @@ private theorem classRep_apply (c : Classes (A := A) t) (i j : m) :
   · exact unitDiagonalMatrixOfEntries_apply_of_mem _ _ h1 h2
   · exact unitDiagonalMatrixOfEntries_apply_of_notMem _ _ h1 h2
 
-/-- The representative `classRep c` lies in the pro-`p` Iwahori subgroup `I₁`. -/
+/-- The representative {lean}`classRep c` lies in the pro-$`p` Iwahori subgroup $`I_1`. -/
 private theorem classRep_mem_map_iwahoriOne (c : Classes (A := A) t) :
     (classRep c : GL m K) ∈ (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K)) := by
   rw [mem_map_iwahoriOne_iff]
@@ -143,10 +153,11 @@ private theorem classRep_mem_map_iwahoriOne (c : Classes (A := A) t) :
   · simp [classRep_apply, hji.ne', hji.not_gt]
   · simp
 
-/-- Two families of classes agree when, for one upper-unitriangular `u`, the entries of
-`u⁻¹ * classRep c` and `u⁻¹ * classRep d` are congruent modulo `{x | v x ≤ v (t i / t j)}`. The
-entries are compared column by column, from the bottom up: multiplying on the left by `u⁻¹`
-changes an entry only by multiples of the entries below it. -/
+/-- Two families of classes agree when, for one upper-unitriangular {lean}`u`, the entries of
+{lean}`u⁻¹ * classRep c` and {lean}`u⁻¹ * classRep d` are congruent modulo
+$`\{x \mid v(x) \le v(t(i) / t(j))\}`. The entries are compared column by column, from the bottom
+up: multiplying on the left by $`u^{-1}` changes an entry only by multiples of the entries below it.
+-/
 private theorem eq_of_valuation_inv_mul_classRep_sub_le {u : GL m K}
     (hu : u ∈ upperUnitriangularGroup m K) {c d : Classes (A := A) t}
     (h : ∀ p : {p : m × m // p.1 < p.2},
@@ -183,9 +194,10 @@ private theorem eq_of_valuation_inv_mul_classRep_sub_le {u : GL m K}
     Valuation.quotientMk_eq_iff_map_sub_le]
   exact hv
 
-/-- Let `u` be upper unitriangular with `u⁻¹ * k ∈ t I₁ t⁻¹` for some `k ∈ I₁`. Then
-`classRep c` has the coset of `k` modulo `I₁ ∩ t I₁ t⁻¹` exactly when the entries of
-`u⁻¹ * classRep c` satisfy the valuation bounds `v (·) ≤ v (t i / t j)`. -/
+/-- Let {lean}`u` be upper unitriangular with $`u^{-1} \cdot k \in t(I_1, t^{-1})` for some
+$`k \in I_1`. Then {lean}`classRep c` has the coset of {lean}`k` modulo $`I_1 \cap t I_1 t^{-1}`
+exactly when the entries of {lean}`u⁻¹ * classRep c` satisfy the valuation bounds
+$`v(\cdot) \le v(t(i) / t(j))`. -/
 private theorem mk_classRep_eq_mk_iff {k : (iwahoriOne m A).map
       (GeneralLinearGroup.map (algebraMap A K))} {u : GL m K}
     (hu : u ∈ upperUnitriangularGroup m K)
@@ -213,8 +225,8 @@ private theorem mk_classRep_eq_mk_iff {k : (iwahoriOne m A).map
     diagGL_inv_mul_mul_mem_map_iwahoriOne_iff A (mul_mem (inv_mem hu) (classRep c).property)]
   exact ⟨fun h p ↦ h p.property, fun h i j hij ↦ h ⟨(i, j), hij⟩⟩
 
-/-- With finitely many families of classes, for a dominant `t` every coset of
-`I₁ ∩ t I₁ t⁻¹` in `I₁` is that of a representative `classRep c`. -/
+/-- With finitely many families of classes, for a dominant {lean}`t` every coset of
+$`I_1 \cap t I_1 t^{-1}` in $`I_1` is that of a representative {name}`classRep` $`c`. -/
 private theorem exists_mk_classRep_eq_mk [Finite (Classes (A := A) t)]
     (ht : Monotone fun i ↦ A.valuation (t i : K))
     (k : (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))) :
@@ -249,10 +261,10 @@ private theorem exists_mk_classRep_eq_mk [Finite (Classes (A := A) t)]
 
 end Representatives
 
-/-- **The number of cosets in a dominant pro-`p` Iwahori double coset.** For a diagonal `t` with
-weakly increasing valuations along `m`, the index of `I₁ ∩ t I₁ t⁻¹` in the pro-`p` Iwahori
-subgroup `I₁` (the number of cosets `h I₁` in `I₁ t I₁`) is the product over the pairs `i < j` of
-the indices `[𝒪 : {x | v x ≤ v (t i / t j)}]`. -/
+/-- *The number of cosets in a dominant pro-$`p` Iwahori double coset.* For a diagonal {lean}`t`
+with weakly increasing valuations along {lean}`m`, the index of $`I_1 \cap t I_1 t^{-1}` in the
+pro-$`p` Iwahori subgroup $`I_1` (the number of cosets $`h I_1` in $`I_1 t I_1`) is the product over
+the pairs $`i < j` of the indices $`[\mathcal{O} : \{x \mid v(x) \le v(t(i) / t(j))\}]`. -/
 theorem relIndex_toConjAct_diagGL_smul_map_iwahoriOne {t : m → Kˣ}
     (ht : Monotone fun i ↦ A.valuation (t i : K)) :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal t) •
@@ -301,9 +313,11 @@ variable {K : Type*} [Field K] (A : ValuationSubring K) {m : Type*} [Fintype m] 
   (hϖ_max : ∀ x : K, A.valuation x < 1 → A.valuation x ≤ A.valuation (ϖ : K))
 include hϖ_lt hϖ_max
 
-/-- For a uniformizer `ϖ : Kˣ` of `A` and a downward-closed predicate `P : m → Prop`, the pro-`p`
-Iwahori double-coset index of `i ↦ if P i then ϖ else 1` is
-`q ^ (card {i // P i} * card {i // ¬P i})`, where `q = Nat.card (IsLocalRing.ResidueField A)`. -/
+/-- For a uniformizer $`\varpi : K^x` of {lean}`A` and a downward-closed predicate
+{lean}`P : m → Prop`, the pro-$`p` Iwahori double-coset index of
+{lean}`fun i : m ↦ if P i then ϖ else 1` is
+$`q^{\operatorname{card}\{i \mid P(i)\} \cdot \operatorname{card}\{i \mid \neg P(i)\}}`, where $`q`
+= {lean}`Nat.card (IsLocalRing.ResidueField A)`. -/
 theorem relIndex_toConjAct_diagGL_ite_smul_map_iwahoriOne (P : m → Prop) [DecidablePred P]
     (hP : ∀ ⦃a b : m⦄, a ≤ b → P b → P a) :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal fun i : m ↦ if P i then ϖ else 1) •
@@ -334,8 +348,9 @@ theorem relIndex_toConjAct_diagGL_ite_smul_map_iwahoriOne (P : m → Prop) [Deci
   rw [← Fintype.card_subtype]
   exact card_subtype_lt_and_not hP
 
-/-- For a uniformizer `ϖ : Kˣ` of `A` and `[OrderBot m]`, the pro-`p` Iwahori double-coset index
-of `GeneralLinearGroup.diagonal (Pi.mulSingle ⊥ ϖ)` is `q ^ (Fintype.card m - 1)`. -/
+/-- For a uniformizer $`\varpi : K^x` of {lean}`A` and {lean}`[OrderBot m]`, the pro-$`p` Iwahori
+double-coset index of {lean}`GeneralLinearGroup.diagonal (Pi.mulSingle (⊥ : m) ϖ)` is
+$`q^{\operatorname{card}(m) - 1}`. -/
 theorem relIndex_toConjAct_diagGL_mulSingle_bot_smul_map_iwahoriOne [OrderBot m] :
     (ConjAct.toConjAct (GeneralLinearGroup.diagonal (Pi.mulSingle (⊥ : m) ϖ)) •
           (iwahoriOne m A).map (GeneralLinearGroup.map (algebraMap A K))).relIndex

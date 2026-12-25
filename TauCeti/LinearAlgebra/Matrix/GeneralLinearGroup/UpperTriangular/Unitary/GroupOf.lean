@@ -8,32 +8,42 @@ module
 public import Mathlib.Analysis.Complex.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Triangular elements of the unitary group of a diagonal form
 
-Let `o : n → α` be an injective order and `B = TauCeti.blockTriangularGroup ℂ o` the group of
-invertible matrices upper triangular for `o`. For `w : n → ℂ` with nonzero entries, an element of
-`Matrix.unitaryGroupOf (diagonal w)` that lies in `B` is diagonal with entries of norm one. Hence
-a factorisation `g * b` of an invertible complex matrix, with `g` in `unitaryGroupOf (diagonal w)`
-and `b` in `B` with positive diagonal entries, has a unique first factor.
+Let $`o : n \to \alpha` be an injective order and $`B`, given by
+{name}`TauCeti.blockTriangularGroup` over $`\mathbb{C}` for $`o`, the group of invertible matrices
+upper triangular for $`o`. For $`w : n \to \mathbb{C}` with nonzero entries, an element of
+$`\operatorname{unitaryGroupOf}(\operatorname{diagonal}(w))` that lies in $`B` is diagonal with
+entries of norm one. Hence a factorisation $`g \cdot b` of an invertible complex matrix, with $`g`
+in $`\operatorname{unitaryGroupOf}(\operatorname{diagonal}(w))` and $`b` in $`B` with positive
+diagonal entries, has a unique first factor.
 
 ## Main results
 
-* `TauCeti.apply_eq_zero_of_mem_unitaryGroupOf_of_mem_blockTriangularGroup`: an element of
-  `unitaryGroupOf (diagonal w) ⊓ B` is diagonal.
-* `TauCeti.norm_apply_self_eq_one_of_mem_unitaryGroupOf_of_mem_blockTriangularGroup`: its
+* {forward}`TauCeti.apply_eq_zero_of_mem_unitaryGroupOf_of_mem_blockTriangularGroup`: an element of
+  $`\operatorname{unitaryGroupOf}(\operatorname{diagonal}(w)) \sqcap B` is diagonal.
+* {forward}`TauCeti.norm_apply_self_eq_one_of_mem_unitaryGroupOf_of_mem_blockTriangularGroup`: its
   diagonal entries have norm one.
-* `TauCeti.unitaryFactor_eq_of_mul_eq_mul_of_posDiag`: uniqueness of the factor `g` in `g * b`
-  with `b` of positive diagonal.
+* {forward}`TauCeti.unitaryFactor_eq_of_mul_eq_mul_of_posDiag`: uniqueness of the factor $`g` in
+  $`g \cdot b` with $`b` of positive diagonal.
 
 ## Provenance
 
-Ported from leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+Ported from leanprover-community/riemann-hypothesis at [bc0e48a9c6][riemannhypothesis-bc0e48a]
 (https://github.com/leanprover-community/riemann-hypothesis, Apache 2.0, descended from
-lsernau/grh-lean), file `src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean`:
-`New.IsBorelMatrix.unitary_eq_of_mul_eq`, stated there for `New.USign ε` and matrices satisfying
-`New.IsBorelMatrix`, here for `unitaryGroupOf (diagonal w)` and `blockTriangularGroup ℂ o`.
+lsernau/grh-lean), file [src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean][FlagDensities]:
+the source's lemma that the unitary factor of such a product is unique, stated there for
+`New.USign ε` and matrices satisfying the source's Borel-matrix predicate, here for
+$`\operatorname{unitaryGroupOf}(\operatorname{diagonal}(w))` and
+$`\operatorname{blockTriangularGroup}(\mathbb{C}, o)`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[FlagDensities]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/DiscreteSeries/FlenstedJensen/FlagDensities.lean
 -/
 
 public section
@@ -45,8 +55,8 @@ namespace TauCeti
 
 variable {n α : Type*} [Fintype n] [DecidableEq n] [LinearOrder α] {o : n → α} {w : n → ℂ}
 
-/-- For an injective order `o` and `w` with nonzero entries, an element of
-`unitaryGroupOf (diagonal w)` that is upper triangular for `o` is diagonal. -/
+/-- For an injective order {lean}`o` and {lean}`w` with nonzero entries, an element of
+{lean}`unitaryGroupOf (diagonal w)` that is upper triangular for {lean}`o` is diagonal. -/
 theorem apply_eq_zero_of_mem_unitaryGroupOf_of_mem_blockTriangularGroup (hw : ∀ i, w i ≠ 0)
     (ho : o.Injective) {g : GL n ℂ} (hg : g ∈ unitaryGroupOf (diagonal w))
     (hb : g ∈ blockTriangularGroup ℂ o) {i j : n} (hij : i ≠ j) : (g : Matrix n n ℂ) i j = 0 := by
@@ -61,8 +71,9 @@ theorem apply_eq_zero_of_mem_unitaryGroupOf_of_mem_blockTriangularGroup (hw : �
     simpa [star_eq_conjTranspose, diagonal_mul, mul_diagonal, hw, hw_inv] using h_inv
   · exact mem_blockTriangularGroup_iff.1 hb h
 
-/-- For an injective order `o` and `w` with nonzero entries, the diagonal entries of an element of
-`unitaryGroupOf (diagonal w)` that is upper triangular for `o` have norm one. -/
+/-- For an injective order {lean}`o` and {lean}`w` with nonzero entries, the diagonal entries of an
+element of {lean}`unitaryGroupOf (diagonal w)` that is upper triangular for {lean}`o` have norm one.
+-/
 theorem norm_apply_self_eq_one_of_mem_unitaryGroupOf_of_mem_blockTriangularGroup
     (hw : ∀ i, w i ≠ 0) (ho : o.Injective) {g : GL n ℂ} (hg : g ∈ unitaryGroupOf (diagonal w))
     (hb : g ∈ blockTriangularGroup ℂ o) (i : n) : ‖(g : Matrix n n ℂ) i i‖ = 1 := by
@@ -77,9 +88,10 @@ theorem norm_apply_self_eq_one_of_mem_unitaryGroupOf_of_mem_blockTriangularGroup
     exact mul_right_cancel₀ (hw i) (by linear_combination h)
   exact (pow_eq_one_iff_of_nonneg (norm_nonneg _) two_ne_zero).1 (by exact_mod_cast h_sq)
 
-/-- **Uniqueness of the unitary factor.** Let `o` be injective and `w` have nonzero entries. If
-`g * b = g' * c` with `g`, `g'` in `unitaryGroupOf (diagonal w)` and `b`, `c` invertible, upper
-triangular for `o` and with positive diagonal entries, then `g = g'`. -/
+/-- *Uniqueness of the unitary factor.* Let {lean}`o` be injective and {lean}`w` have nonzero
+entries. If $`g \cdot b = g' \cdot c` with {lean}`g`, {lean}`g'` in
+{lean}`unitaryGroupOf (diagonal w)` and {lean}`b`, {lean}`c` invertible, upper triangular for
+{lean}`o` and with positive diagonal entries, then $`g = g'`. -/
 theorem unitaryFactor_eq_of_mul_eq_mul_of_posDiag (hw : ∀ i, w i ≠ 0) (ho : o.Injective)
     {g g' b c : GL n ℂ} (hg : g ∈ unitaryGroupOf (diagonal w))
     (hg' : g' ∈ unitaryGroupOf (diagonal w)) (hb : b ∈ blockTriangularGroup ℂ o)

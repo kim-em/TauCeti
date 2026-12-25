@@ -10,43 +10,49 @@ public import TauCeti.LinearAlgebra.Unimodular
 import Mathlib.LinearAlgebra.Matrix.Rank
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodular frames and their faces
 
-A unimodular `k`-frame of `Rⁿ` is an `n × k` matrix `A` with a left inverse `B * A = 1`: its
-columns form a basis of a free direct summand of `Rⁿ` (van der Kallen's unimodular sequences of
-length `p` are the `Fin p`-frames). The general linear group `GL n R` acts on the `n × k` matrices
-by left multiplication and, over a commutative ring, preserves frames, `B * g⁻¹` being a left
-inverse of `g • A`; it thus acts on the set `TauCeti.unimodularFrames R n k` of frames. A frame
-with a single column is a unimodular vector in the sense of `Module.IsUnimodular`
-(`TauCeti.mem_unimodularFrames_iff_isUnimodular`). Deleting the `i`-th column of a `(p + 1)`-frame
-gives a `p`-frame (`TauCeti.frameFace`), equivariantly, and these faces satisfy the
-semi-simplicial identities (`TauCeti.frameFace_comp_frameFace`).
+A unimodular $`k`-frame of $`R^n` is an $`n \times k` matrix $`A` with a left inverse
+$`B \cdot A = 1`: its columns form a basis of a free direct summand of $`R^n` (van der Kallen's
+unimodular sequences of length $`p` are the {forward_lean}`Fin p`-frames). The general linear group
+$`\operatorname{GL}(n, R)` acts on the $`n \times k` matrices by left multiplication and, over a
+commutative ring, preserves frames, $`B \cdot g^{-1}` being a left inverse of $`g \cdot A`; it thus
+acts on the set {forward}`TauCeti.unimodularFrames` $`R`, $`n`, $`k` of frames. A frame with a
+single column is a unimodular vector in the sense of {name}`Module.IsUnimodular`
+({forward}`TauCeti.mem_unimodularFrames_iff_isUnimodular`). Deleting the $`i`-th column of a
+$`(p + 1)`-frame gives a $`p`-frame ({forward}`TauCeti.frameFace`), equivariantly, and these faces
+satisfy the semi-simplicial identities ({forward}`TauCeti.frameFace_comp_frameFace`).
 
 ## Main definitions
 
-* `TauCeti.unimodularFrames R n k`: the unimodular `k`-frames of `Rⁿ`, a set of `n × k` matrices
-  on which `GL n R` acts by left multiplication.
-* `TauCeti.frameFace R n i`: the equivariant map deleting the `i`-th column of a frame.
+* {forward}`TauCeti.unimodularFrames` $`R`, $`n`, $`k`: the unimodular $`k`-frames of $`R^n`, a set
+  of $`n \times k` matrices on which $`\operatorname{GL}(n, R)` acts by left multiplication.
+* {forward}`TauCeti.frameFace` $`R`, $`n`, $`i`: the equivariant map deleting the $`i`-th column of
+  a frame.
 
 ## Main results
 
-* `TauCeti.submatrix_one_mem_unimodularFrames`: the standard frame of an injective `f : k → n`
-  is a frame.
-* `TauCeti.mul_units_mem_unimodularFrames`: frames are stable under changes of column basis.
-* `TauCeti.isEmpty_unimodularFrames_of_card_lt`: over a nontrivial commutative ring, no frame has
-  more columns than rows.
-* `TauCeti.mem_unimodularFrames_iff_isUnimodular`: the frames with one column are the unimodular
-  vectors.
-* `TauCeti.of_vecCons_mem_unimodularFrames_iff`: a vector `v` prepends to a frame `A` as a frame
-  exactly when some functional vanishing on the columns of `A` takes the value `1` at `v`; the
-  introduction form is `TauCeti.of_vecCons_mem_unimodularFrames`.
-* `TauCeti.frameFace_comp_frameFace`: the semi-simplicial identities between the faces.
+* {forward}`TauCeti.submatrix_one_mem_unimodularFrames`: the standard frame of an injective
+  $`f : k \to n` is a frame.
+* {forward}`TauCeti.mul_units_mem_unimodularFrames`: frames are stable under changes of column
+  basis.
+* {forward}`TauCeti.isEmpty_unimodularFrames_of_card_lt`: over a nontrivial commutative ring, no
+  frame has more columns than rows.
+* {forward}`TauCeti.mem_unimodularFrames_iff_isUnimodular`: the frames with one column are the
+  unimodular vectors.
+* {forward}`TauCeti.of_vecCons_mem_unimodularFrames_iff`: a vector $`v` prepends to a frame $`A` as
+  a frame exactly when some functional vanishing on the columns of $`A` takes the value $`1` at
+  $`v`; the introduction form is {forward}`TauCeti.of_vecCons_mem_unimodularFrames`.
+* {forward}`TauCeti.frameFace_comp_frameFace`: the semi-simplicial identities between the faces.
 
 ## References
 
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   2.4 (unimodular sequences).
 -/
 
@@ -62,9 +68,10 @@ section Ring
 
 variable (R : Type*) [Ring R] (n : Type*) [Fintype n]
 
-/-- The unimodular `k`-frames of `Rⁿ`: the `n × k` matrices `A` with a left inverse `B * A = 1`,
-whose columns form a basis of a free direct summand of `Rⁿ`. Over a commutative ring they form a
-sub-`GL n R`-set of the `n × k` matrices, `B * g⁻¹` being a left inverse of `g • A`. -/
+/-- The unimodular {lean}`k`-frames of $`R^n`: the $`n \times k` matrices $`A` with a left inverse
+$`B \cdot A = 1`, whose columns form a basis of a free direct summand of $`R^n`. Over a commutative
+ring they form a sub-$`\operatorname{GL}(n, R)`-set of the $`n \times k` matrices, $`B \cdot g^{-1}`
+being a left inverse of $`g \cdot A`. -/
 @[expose] def unimodularFrames (k : Type*) [DecidableEq k] : Set (Matrix n k R) :=
   {A | ∃ B : Matrix k n R, B * A = 1}
 
@@ -81,10 +88,10 @@ theorem submatrix_mem_unimodularFrames {A : Matrix n k R} (hA : A ∈ unimodular
   exact ⟨B.submatrix f id, by
     rw [← submatrix_mul _ _ _ _ _ Function.bijective_id, hB, submatrix_one _ hf]⟩
 
-/-- **Prepending a vector to a frame.** If `B * A = 1` and a functional `f` vanishes on the columns
-of `A` and takes the value `1` at `v`, then the matrix `(v, A)`, with first column `v` followed by
-the columns of `A`, is a frame: a left inverse has first row `f`, followed by the rows of
-`B - (B v) f`. -/
+/-- *Prepending a vector to a frame.* If $`B \cdot A = 1` and a functional {lean}`f` vanishes on the
+columns of {lean}`A` and takes the value $`1` at {lean}`v`, then the matrix $`(v, A)`, with first
+column {lean}`v` followed by the columns of {lean}`A`, is a frame: a left inverse has first row
+{lean}`f`, followed by the rows of $`B - (B v) f`. -/
 theorem of_vecCons_mem_unimodularFrames {p : ℕ} {A : Matrix n (Fin p) R}
     {B : Matrix (Fin p) n R} (hBA : B * A = 1) {v f : n → R} (hfA : f ᵥ* A = 0)
     (hfv : f ⬝ᵥ v = 1) :
@@ -100,9 +107,9 @@ theorem of_vecCons_mem_unimodularFrames {p : ℕ} {A : Matrix n (Fin p) R}
       ← Finset.mul_sum, hfv, hfA', hBA', mulVec, dotProduct, Matrix.one_apply, Fin.succ_inj,
       eq_comm (a := (0 : Fin _))]
 
-/-- The matrix `(v, A)`, with first column `v` followed by the columns of `A`, is a frame exactly
-when `A` is a frame and some functional vanishes on the columns of `A` and takes the value `1` at
-`v`, as the first row of a left inverse does. -/
+/-- The matrix $`(v, A)`, with first column {lean}`v` followed by the columns of {lean}`A`, is a
+frame exactly when {lean}`A` is a frame and some functional vanishes on the columns of {lean}`A` and
+takes the value $`1` at {lean}`v`, as the first row of a left inverse does. -/
 theorem of_vecCons_mem_unimodularFrames_iff {p : ℕ} {A : Matrix n (Fin p) R} {v : n → R} :
     (of fun r ↦ vecCons (v r) (A r)) ∈ unimodularFrames R n (Fin (p + 1)) ↔
       A ∈ unimodularFrames R n (Fin p) ∧ ∃ f : n → R, f ᵥ* A = 0 ∧ f ⬝ᵥ v = 1 := by
@@ -125,8 +132,8 @@ theorem mul_units_mem_unimodularFrames [Fintype k] {A : Matrix n k R}
 
 variable [DecidableEq n]
 
-/-- The standard frame `(e_(f a))_a` of an injective `f : k → n`, the columns `f` of the identity
-matrix, is a unimodular frame. -/
+/-- The standard frame $`(e_{f a})_a` of an injective $`f : k \to n`, the columns {lean}`f` of the
+identity matrix, is a unimodular frame. -/
 theorem submatrix_one_mem_unimodularFrames {f : k → n} (hf : Function.Injective f) :
     (1 : Matrix n n R).submatrix id f ∈ unimodularFrames R n k :=
   ⟨(1 : Matrix n n R).submatrix f id, submatrix_one_mul_submatrix_one ⟨f, hf⟩⟩
@@ -166,8 +173,9 @@ variable {R : Type*} [CommRing R] {n : Type*} [Fintype n] [DecidableEq n]
   {k : Type*} [DecidableEq k]
 
 omit [DecidableEq n] in
-/-- Over a nontrivial commutative ring there are no unimodular frames with more columns than rows:
-a left inverse `B * A = 1` of an `n × k` matrix forces `card k ≤ card n`. -/
+/-- Over a nontrivial commutative ring there are no unimodular frames with more columns than rows: a
+left inverse $`B \cdot A = 1` of an $`n \times k` matrix forces
+$`\operatorname{card} k \le \operatorname{card} n`. -/
 theorem isEmpty_unimodularFrames_of_card_lt [Nontrivial R] [Fintype k]
     (h : Fintype.card n < Fintype.card k) : IsEmpty (unimodularFrames R n k) :=
   ⟨fun ⟨A, B, hB⟩ ↦ by
@@ -180,7 +188,7 @@ theorem smul_mem_unimodularFrames (g : GL n R) {A : Matrix n k R}
     (hA : A ∈ unimodularFrames R n k) : g • A ∈ unimodularFrames R n k :=
   mul_mem_unimodularFrames g hA
 
-/-- `GL n R` acts on the unimodular `k`-frames of `Rⁿ` by left multiplication. -/
+/-- {lean}`GL n R` acts on the unimodular {lean}`k`-frames of $`R^n` by left multiplication. -/
 instance : MulAction (GL n R) (unimodularFrames R n k) where
   smul g A := ⟨g • (A : Matrix n k R), smul_mem_unimodularFrames g A.property⟩
   one_smul A := Subtype.ext (one_smul _ (A : Matrix n k R))
@@ -192,8 +200,8 @@ theorem coe_smul_unimodularFrames (g : GL n R) (A : unimodularFrames R n k) :
   (rfl)
 
 omit [DecidableEq n] in
-/-- A frame with a single column is a unimodular vector: an `n × 1` matrix has a left inverse if
-and only if its entries generate the unit ideal, which `TauCeti.Module.isUnimodular_pi_iff`
+/-- A frame with a single column is a unimodular vector: an $`n \times 1` matrix has a left inverse
+if and only if its entries generate the unit ideal, which {name}`TauCeti.Module.isUnimodular_pi_iff`
 identifies with unimodularity of its column. -/
 theorem mem_unimodularFrames_iff_isUnimodular [Unique k] {A : Matrix n k R} :
     A ∈ unimodularFrames R n k ↔ Module.IsUnimodular R fun i ↦ A i default := by
@@ -205,8 +213,9 @@ theorem mem_unimodularFrames_iff_isUnimodular [Unique k] {A : Matrix n k R} :
     simp [Matrix.mul_apply, mul_comm]
 
 variable (R n) in
-/-- The `i`-th face of a `(p + 1)`-frame: the `p`-frame obtained by deleting its `i`-th column.
-It is equivariant for `GL n R`, which acts on frames by left multiplication. -/
+/-- The {lean}`i`-th face of a $`(p + 1)`-frame: the {lean}`p`-frame obtained by deleting its
+{lean}`i`-th column. It is equivariant for {lean}`GL n R`, which acts on frames by left
+multiplication. -/
 def frameFace {p : ℕ} (i : Fin (p + 1)) :
     unimodularFrames R n (Fin (p + 1)) →[GL n R] unimodularFrames R n (Fin p) where
   toFun A := ⟨(A : Matrix n (Fin (p + 1)) R).submatrix id i.succAbove,
@@ -221,8 +230,8 @@ theorem coe_frameFace_apply {p : ℕ} (i : Fin (p + 1)) (A : unimodularFrames R 
       (A : Matrix n (Fin (p + 1)) R).submatrix id i.succAbove :=
   (rfl)
 
-/-- The semi-simplicial identities: for `i ≤ j`, deleting the column `j + 1` and then the
-column `i` is the same as deleting the column `i` and then the column `j`. -/
+/-- The semi-simplicial identities: for $`i \le j`, deleting the column $`j + 1` and then the
+column {lean}`i` is the same as deleting the column {lean}`i` and then the column {lean}`j`. -/
 theorem frameFace_comp_frameFace {p : ℕ} {i j : Fin (p + 1)} (hij : i ≤ j)
     (A : unimodularFrames R n (Fin (p + 2))) :
     frameFace R n i (frameFace R n j.succ A) = frameFace R n j (frameFace R n i.castSucc A) := by

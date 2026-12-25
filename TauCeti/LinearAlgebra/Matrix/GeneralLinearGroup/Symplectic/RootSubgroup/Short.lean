@@ -11,37 +11,48 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 
 -- Supplies `GLSymplecticFin.reindexGL_transvectionUnit` for the symplectic-membership proofs.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Short-root one-parameter subgroups of the symplectic group
 
-For an arbitrary commutative ring `R` (including the zero ring, with no nontriviality, rank, or
-characteristic hypothesis) and `m : ℕ`, this file constructs the elementary one-parameter
-subgroups belonging to the short roots `eᵢ - eⱼ`, `eᵢ + eⱼ`, and `-eᵢ - eⱼ` in `Fin (m + m)`
-coordinates inside `TauCeti.GLSymplecticFin m R`, together with the paired homomorphisms defined
-for arbitrary index pairs and the `ShortRootFamily` index.
+For an arbitrary commutative ring $`R` (including the zero ring, with no nontriviality, rank, or
+characteristic hypothesis) and $`m : \mathbb{N}`, this file constructs the elementary one-parameter
+subgroups belonging to the short roots $`e_i - e_j`, $`e_i + e_j`, and $`-e_i - e_j` in
+{forward_lean}`Fin (m + m)` coordinates inside {forward}`TauCeti.GLSymplecticFin` of $`m` and $`R`,
+together with the paired homomorphisms defined for arbitrary index pairs and the
+{forward (full := TauCeti.GLSymplecticFin.ShortRootFamily)}`ShortRootFamily` index.
 
 The long-root one-parameter subgroups live in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long`, the uniform index
-for all five root families lives in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Index`, and the
-scheme-level root-subgroup morphisms live in
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic`.
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long`, the uniform
+index for all five root families lives in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Index`,
+and the scheme-level root-subgroup morphisms live in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic`.
 
 ## Main declarations
 
-* `TauCeti.GLSymplecticFin.differenceShortRootHom`, `positiveSumShortRootHom`, and
-  `negativeSumShortRootHom`: the three families of short-root one-parameter subgroups.
-* `TauCeti.GLSymplecticFin.differenceShortRootUnit`, `positiveSumShortRootUnit`, and
-  `negativeSumShortRootUnit`: the corresponding symplectic short-root elements.
-* `TauCeti.GLSymplecticFin.positiveSumPairedHom` and `negativeSumPairedHom`: the paired
+* {forward}`TauCeti.GLSymplecticFin.differenceShortRootHom`,
+  {forward (full := TauCeti.GLSymplecticFin.positiveSumShortRootHom)}`positiveSumShortRootHom`, and
+  {forward (full := TauCeti.GLSymplecticFin.negativeSumShortRootHom)}`negativeSumShortRootHom`: the
+  three families of short-root one-parameter subgroups.
+* {forward}`TauCeti.GLSymplecticFin.differenceShortRootUnit`,
+  {forward (full := TauCeti.GLSymplecticFin.positiveSumShortRootUnit)}`positiveSumShortRootUnit`,
+  and
+  {forward (full := TauCeti.GLSymplecticFin.negativeSumShortRootUnit)}`negativeSumShortRootUnit`:
+  the corresponding symplectic short-root elements.
+* {forward}`TauCeti.GLSymplecticFin.positiveSumPairedHom` and
+  {forward (full := TauCeti.GLSymplecticFin.negativeSumPairedHom)}`negativeSumPairedHom`: the paired
   one-parameter subgroups for any index pair; off the diagonal, the sum short-root subgroups.
-* `TauCeti.GLSymplecticFin.ShortRootFamily`: a uniform index for the three short-root families.
+* {forward}`TauCeti.GLSymplecticFin.ShortRootFamily`: a uniform index for the three short-root
+  families.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 2.10(c), where `Sp₂ₙ` is introduced as the subgroup
-  of `GL₂ₙ` preserving a nondegenerate alternating form.
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10(c), where $`\operatorname{Sp}_{2n}` is introduced as
+  the subgroup of $`\operatorname{GL}_{2n}` preserving a nondegenerate alternating form.
 -/
 
 public section
@@ -54,14 +65,14 @@ universe u v
 
 variable {m : ℕ} {R : Type u} [CommRing R]
 
-/-- The two indices of the first transvection defining `x_{eᵢ-eⱼ}` are distinct. -/
+/-- The two indices of the first transvection defining $`x_{e_i-e_j}` are distinct. -/
 theorem differenceShortRoot_first_indices_ne {i j : Fin m} (hij : i ≠ j) :
     (finSumFinEquiv : Fin m ⊕ Fin m ≃ Fin (m + m)) (Sum.inl i) ≠
       finSumFinEquiv (Sum.inl j) :=
   (finSumFinEquiv : Fin m ⊕ Fin m ≃ Fin (m + m)).injective.ne
     (Sum.inl_injective.ne hij)
 
-/-- The two indices of the second transvection defining `x_{eᵢ-eⱼ}` are distinct. -/
+/-- The two indices of the second transvection defining $`x_{e_i-e_j}` are distinct. -/
 theorem differenceShortRoot_second_indices_ne {i j : Fin m} (hij : i ≠ j) :
     (finSumFinEquiv : Fin m ⊕ Fin m ≃ Fin (m + m)) (Sum.inr j) ≠
       finSumFinEquiv (Sum.inr i) :=
@@ -152,7 +163,7 @@ private theorem negativeSumShortRoot_mem {i j : Fin m} (c : R) :
   exact SymplecticGroup.fromBlocks_lower_mem_iff.mpr
     (by simp [Matrix.transpose_add, Matrix.transpose_single, add_comm])
 
-/-- The one-parameter subgroup attached to the short root `eᵢ-eⱼ`. -/
+/-- The one-parameter subgroup attached to the short root $`e_i-e_j`. -/
 def differenceShortRootHom {i j : Fin m} (hij : i ≠ j) :
     Multiplicative R →* GLSymplecticFin m R :=
   MonoidHom.codRestrict
@@ -166,9 +177,9 @@ def differenceShortRootHom {i j : Fin m} (hij : i ≠ j) :
         differenceShortRoot_mem hij c.toAdd)
 
 /-- The paired one-parameter subgroup
-`c ↦ (1 + c E_{i,m+j})(1 + c E_{j,m+i})`.
+$`c \mapsto (1 + c E_{i,m+j})(1 + c E_{j,m+i})`.
 
-When `i ≠ j`, this is the short-root subgroup for `eᵢ+eⱼ`; on the diagonal it is the
+When $`i \ne j`, this is the short-root subgroup for $`e_i+e_j`; on the diagonal it is the
 corresponding doubled long-root parametrization. -/
 def positiveSumPairedHom (i j : Fin m) :
     Multiplicative R →* GLSymplecticFin m R :=
@@ -182,9 +193,9 @@ def positiveSumPairedHom (i j : Fin m) :
         positiveSumShortRoot_mem c.toAdd)
 
 /-- The paired one-parameter subgroup
-`c ↦ (1 + c E_{m+i,j})(1 + c E_{m+j,i})`.
+$`c \mapsto (1 + c E_{m+i,j})(1 + c E_{m+j,i})`.
 
-When `i ≠ j`, this is the short-root subgroup for `-eᵢ-eⱼ`; on the diagonal it is the
+When $`i \ne j`, this is the short-root subgroup for $`-e_i-e_j`; on the diagonal it is the
 corresponding doubled long-root parametrization. -/
 def negativeSumPairedHom (i j : Fin m) :
     Multiplicative R →* GLSymplecticFin m R :=
@@ -197,29 +208,29 @@ def negativeSumPairedHom (i j : Fin m) :
       simpa only [commutingTransvectionPairHom_apply, MonoidHom.id_apply] using
         negativeSumShortRoot_mem c.toAdd)
 
-/-- The one-parameter subgroup attached to the short root `eᵢ+eⱼ`. -/
+/-- The one-parameter subgroup attached to the short root $`e_i+e_j`. -/
 def positiveSumShortRootHom {i j : Fin m} (_hij : i ≠ j) :
     Multiplicative R →* GLSymplecticFin m R :=
   positiveSumPairedHom i j
 
-/-- The one-parameter subgroup attached to the short root `-eᵢ-eⱼ`. -/
+/-- The one-parameter subgroup attached to the short root $`-e_i-e_j`. -/
 def negativeSumShortRootHom {i j : Fin m} (_hij : i ≠ j) :
     Multiplicative R →* GLSymplecticFin m R :=
   negativeSumPairedHom i j
 
-/-- The symplectic short-root element `x_{eᵢ-eⱼ}(c) = (1 + c E_{i,j})(1 - c E_{m+j,m+i})`. -/
+/-- The symplectic short-root element $`x_{e_i-e_j}(c) = (1 + c E_{i,j})(1 - c E_{m+j,m+i})`. -/
 def differenceShortRootUnit {i j : Fin m} (hij : i ≠ j) (c : R) :
     GLSymplecticFin m R :=
   differenceShortRootHom hij (Multiplicative.ofAdd c)
 
 /-- The paired symplectic element
-`(1 + c E_{i,m+j})(1 + c E_{j,m+i})`, which is `x_{eᵢ+eⱼ}(c)` when `i ≠ j`. -/
+$`(1 + c E_{i,m+j})(1 + c E_{j,m+i})`, which is $`x_{e_i+e_j}(c)` when $`i \ne j`. -/
 def positiveSumShortRootUnit {i j : Fin m} (hij : i ≠ j) (c : R) :
     GLSymplecticFin m R :=
   positiveSumShortRootHom hij (Multiplicative.ofAdd c)
 
 /-- The paired symplectic element
-`(1 + c E_{m+i,j})(1 + c E_{m+j,i})`, which is `x_{-eᵢ-eⱼ}(c)` when `i ≠ j`. -/
+$`(1 + c E_{m+i,j})(1 + c E_{m+j,i})`, which is $`x_{-e_i-e_j}(c)` when $`i \ne j`. -/
 def negativeSumShortRootUnit {i j : Fin m} (hij : i ≠ j) (c : R) :
     GLSymplecticFin m R :=
   negativeSumShortRootHom hij (Multiplicative.ofAdd c)
@@ -247,7 +258,7 @@ theorem negativeSumShortRootHom_apply {i j : Fin m} (hij : i ≠ j) (c : Multipl
   rw [negativeSumShortRootUnit, ofAdd_toAdd]
 
 /-- The general-linear matrix underlying the paired element
-`(1 + c E_{i,m+j})(1 + c E_{j,m+i})`, for an arbitrary index pair. -/
+$`(1 + c E_{i,m+j})(1 + c E_{j,m+i})`, for an arbitrary index pair. -/
 theorem coe_positiveSumPairedHom_apply (i j : Fin m) (c : Multiplicative R) :
     ((positiveSumPairedHom i j c : GLSymplecticFin m R) : GL (Fin (m + m)) R) =
       transvectionUnit (Fin.finSumFinEquiv_inl_ne_inr i j) c.toAdd *
@@ -255,7 +266,7 @@ theorem coe_positiveSumPairedHom_apply (i j : Fin m) (c : Multiplicative R) :
   simp [positiveSumPairedHom, commutingTransvectionPairHom_apply]
 
 /-- The general-linear matrix underlying the paired element
-`(1 + c E_{m+i,j})(1 + c E_{m+j,i})`, for an arbitrary index pair. -/
+$`(1 + c E_{m+i,j})(1 + c E_{m+j,i})`, for an arbitrary index pair. -/
 theorem coe_negativeSumPairedHom_apply (i j : Fin m) (c : Multiplicative R) :
     ((negativeSumPairedHom i j c : GLSymplecticFin m R) : GL (Fin (m + m)) R) =
       transvectionUnit (Fin.finSumFinEquiv_inr_ne_inl i j) c.toAdd *
@@ -272,7 +283,7 @@ theorem negativeSumPairedHom_apply_of_ne {i j : Fin m} (hij : i ≠ j) (c : Mult
     negativeSumPairedHom i j c = negativeSumShortRootUnit hij c.toAdd :=
   negativeSumShortRootHom_apply hij c
 
-/-- The difference short-root element with parameter `0` is the identity. -/
+/-- The difference short-root element with parameter $`0` is the identity. -/
 @[simp]
 theorem differenceShortRootUnit_zero {i j : Fin m} (hij : i ≠ j) :
     differenceShortRootUnit (R := R) hij 0 = 1 := by
@@ -294,8 +305,8 @@ theorem differenceShortRootUnit_neg {i j : Fin m} (hij : i ≠ j) (c : R) :
   simpa only [differenceShortRootHom_apply, toAdd_inv, toAdd_ofAdd] using
     map_inv (differenceShortRootHom hij) (Multiplicative.ofAdd c)
 
-/-- The positive-sum short-root element with parameter `0` is the identity: the off-diagonal case
-of `map_one` for `positiveSumPairedHom`. -/
+/-- The positive-sum short-root element with parameter $`0` is the identity: the off-diagonal case
+of {name}`map_one` for {name}`positiveSumPairedHom`. -/
 @[simp]
 theorem positiveSumShortRootUnit_zero {i j : Fin m} (hij : i ≠ j) :
     positiveSumShortRootUnit (R := R) hij 0 = 1 := by
@@ -303,7 +314,7 @@ theorem positiveSumShortRootUnit_zero {i j : Fin m} (hij : i ≠ j) :
     map_one (positiveSumPairedHom (R := R) i j)
 
 /-- Adding parameters multiplies positive-sum short-root elements: the off-diagonal case of
-`map_mul` for `positiveSumPairedHom`. -/
+{name}`map_mul` for {name}`positiveSumPairedHom`. -/
 @[simp]
 theorem positiveSumShortRootUnit_add {i j : Fin m} (hij : i ≠ j) (c d : R) :
     positiveSumShortRootUnit hij (c + d) =
@@ -312,15 +323,15 @@ theorem positiveSumShortRootUnit_add {i j : Fin m} (hij : i ≠ j) (c d : R) :
     map_mul (positiveSumPairedHom (R := R) i j) (Multiplicative.ofAdd c) (Multiplicative.ofAdd d)
 
 /-- Negating the parameter of a positive-sum short-root element inverts it: the off-diagonal case
-of `map_inv` for `positiveSumPairedHom`. -/
+of {name}`map_inv` for {name}`positiveSumPairedHom`. -/
 @[simp]
 theorem positiveSumShortRootUnit_neg {i j : Fin m} (hij : i ≠ j) (c : R) :
     positiveSumShortRootUnit hij (-c) = (positiveSumShortRootUnit hij c)⁻¹ := by
   simpa only [positiveSumPairedHom_apply_of_ne hij, toAdd_inv, toAdd_ofAdd] using
     map_inv (positiveSumPairedHom (R := R) i j) (Multiplicative.ofAdd c)
 
-/-- The negative-sum short-root element with parameter `0` is the identity: the off-diagonal case
-of `map_one` for `negativeSumPairedHom`. -/
+/-- The negative-sum short-root element with parameter $`0` is the identity: the off-diagonal case
+of {name}`map_one` for {name}`negativeSumPairedHom`. -/
 @[simp]
 theorem negativeSumShortRootUnit_zero {i j : Fin m} (hij : i ≠ j) :
     negativeSumShortRootUnit (R := R) hij 0 = 1 := by
@@ -328,7 +339,7 @@ theorem negativeSumShortRootUnit_zero {i j : Fin m} (hij : i ≠ j) :
     map_one (negativeSumPairedHom (R := R) i j)
 
 /-- Adding parameters multiplies negative-sum short-root elements: the off-diagonal case of
-`map_mul` for `negativeSumPairedHom`. -/
+{name}`map_mul` for {name}`negativeSumPairedHom`. -/
 @[simp]
 theorem negativeSumShortRootUnit_add {i j : Fin m} (hij : i ≠ j) (c d : R) :
     negativeSumShortRootUnit hij (c + d) =
@@ -337,14 +348,14 @@ theorem negativeSumShortRootUnit_add {i j : Fin m} (hij : i ≠ j) (c d : R) :
     map_mul (negativeSumPairedHom (R := R) i j) (Multiplicative.ofAdd c) (Multiplicative.ofAdd d)
 
 /-- Negating the parameter of a negative-sum short-root element inverts it: the off-diagonal case
-of `map_inv` for `negativeSumPairedHom`. -/
+of {name}`map_inv` for {name}`negativeSumPairedHom`. -/
 @[simp]
 theorem negativeSumShortRootUnit_neg {i j : Fin m} (hij : i ≠ j) (c : R) :
     negativeSumShortRootUnit hij (-c) = (negativeSumShortRootUnit hij c)⁻¹ := by
   simpa only [negativeSumPairedHom_apply_of_ne hij, toAdd_inv, toAdd_ofAdd] using
     map_inv (negativeSumPairedHom (R := R) i j) (Multiplicative.ofAdd c)
 
-/-- **For a fixed parameter, the difference short-root element depends only on its index pair.**
+/-- *For a fixed parameter, the difference short-root element depends only on its index pair.*
 Two proofs that the indices differ, and two spellings of the same indices, give the same element. -/
 theorem differenceShortRootUnit_congr {i j i' j' : Fin m} (hij : i ≠ j) (hij' : i' ≠ j')
     (hi : i = i') (hj : j = j') (c : R) :
@@ -353,10 +364,10 @@ theorem differenceShortRootUnit_congr {i j i' j' : Fin m} (hij : i ≠ j) (hij' 
   subst hj
   rfl
 
-/-- The general-linear matrix underlying `x_{eᵢ-eⱼ}(c)` is its two-transvection formula. Not
-`@[simp]`: simp keeps short-root elements in the subgroup, using `differenceShortRootUnit_add` and
-`differenceShortRootUnit_neg` there, and rewriting the coercion to the transvection product as well
-would give two normal forms for the same matrix. -/
+/-- The general-linear matrix underlying $`x_{e_i-e_j}(c)` is its two-transvection formula. Not
+{attr}`@[simp]`: simp keeps short-root elements in the subgroup, using
+{name}`differenceShortRootUnit_add` and {name}`differenceShortRootUnit_neg` there, and rewriting the
+coercion to the transvection product as well would give two normal forms for the same matrix. -/
 theorem coe_differenceShortRootUnit {i j : Fin m} (hij : i ≠ j) (c : R) :
     ((differenceShortRootUnit hij c : GLSymplecticFin m R) : GL (Fin (m + m)) R) =
       transvectionUnit (differenceShortRoot_first_indices_ne hij) c *
@@ -364,7 +375,7 @@ theorem coe_differenceShortRootUnit {i j : Fin m} (hij : i ≠ j) (c : R) :
   simp [differenceShortRootUnit, differenceShortRootHom,
     commutingTransvectionPairHom_apply]
 
-/-- The matrix underlying `x_{eᵢ-eⱼ}(c)`, as the identity plus two matrix units. -/
+/-- The matrix underlying $`x_{e_i-e_j}(c)`, as the identity plus two matrix units. -/
 -- Not `@[simp]`, for the same reason as `coe_differenceShortRootUnit`.
 theorem coe_differenceShortRootUnit_eq_one_add_single_sub_single {i j : Fin m} (hij : i ≠ j)
     (c : R) :
@@ -383,8 +394,8 @@ theorem coe_differenceShortRootUnit_eq_one_add_single_sub_single {i j : Fin m} (
     ← Matrix.single_neg]
   abel
 
-/-- The general-linear matrix underlying `x_{eᵢ+eⱼ}(c)` is its two-transvection formula. Not
-`@[simp]`, for the same reason as `coe_differenceShortRootUnit`. -/
+/-- The general-linear matrix underlying $`x_{e_i+e_j}(c)` is its two-transvection formula. Not
+{attr}`@[simp]`, for the same reason as {name}`coe_differenceShortRootUnit`. -/
 theorem coe_positiveSumShortRootUnit {i j : Fin m} (hij : i ≠ j) (c : R) :
     ((positiveSumShortRootUnit hij c : GLSymplecticFin m R) : GL (Fin (m + m)) R) =
       transvectionUnit (Fin.finSumFinEquiv_inl_ne_inr i j) c *
@@ -392,8 +403,8 @@ theorem coe_positiveSumShortRootUnit {i j : Fin m} (hij : i ≠ j) (c : R) :
   simpa only [positiveSumPairedHom_apply_of_ne hij, toAdd_ofAdd] using
     coe_positiveSumPairedHom_apply (R := R) i j (Multiplicative.ofAdd c)
 
-/-- The general-linear matrix underlying `x_{-eᵢ-eⱼ}(c)` is its two-transvection formula. Not
-`@[simp]`, for the same reason as `coe_differenceShortRootUnit`. -/
+/-- The general-linear matrix underlying $`x_{-e_i-e_j}(c)` is its two-transvection formula. Not
+{attr}`@[simp]`, for the same reason as {name}`coe_differenceShortRootUnit`. -/
 theorem coe_negativeSumShortRootUnit {i j : Fin m} (hij : i ≠ j) (c : R) :
     ((negativeSumShortRootUnit hij c : GLSymplecticFin m R) : GL (Fin (m + m)) R) =
       transvectionUnit (Fin.finSumFinEquiv_inr_ne_inl i j) c *
@@ -480,7 +491,7 @@ theorem map_negativeSumShortRootUnit {S : Type*} [CommRing S]
     coe_negativeSumShortRootUnit, map_mul, map_transvectionUnit,
     map_transvectionUnit]
 
-/-- The `(i,j)` entry recovers the parameter of a difference short-root element. -/
+/-- The $`(i,j)` entry recovers the parameter of a difference short-root element. -/
 theorem differenceShortRootUnit_apply_inl_inl {i j : Fin m} (hij : i ≠ j) (c : R) :
     (((differenceShortRootUnit hij c : GLSymplecticFin m R) :
         GL (Fin (m + m)) R) : Matrix (Fin (m + m)) (Fin (m + m)) R)
@@ -491,7 +502,7 @@ theorem differenceShortRootUnit_apply_inl_inl {i j : Fin m} (hij : i ≠ j) (c :
     (hb := Fin.finSumFinEquiv_inl_ne_inr j i)]
   simp [Matrix.transvection, Matrix.single, hij]
 
-/-- The `(i,m+j)` entry recovers the parameter of a positive-sum short-root element. -/
+/-- The $`(i,m+j)` entry recovers the parameter of a positive-sum short-root element. -/
 theorem positiveSumShortRootUnit_apply_inl_inr {i j : Fin m} (hij : i ≠ j) (c : R) :
     (((positiveSumShortRootUnit hij c : GLSymplecticFin m R) :
         GL (Fin (m + m)) R) : Matrix (Fin (m + m)) (Fin (m + m)) R)
@@ -506,7 +517,7 @@ theorem positiveSumShortRootUnit_apply_inl_inr {i j : Fin m} (hij : i ≠ j) (c 
       Fin.finSumFinEquiv_inl_ne_inr i j
   simp [Matrix.transvection, Matrix.single, hcross]
 
-/-- The `(m+i,j)` entry recovers the parameter of a negative-sum short-root element. -/
+/-- The $`(m+i,j)` entry recovers the parameter of a negative-sum short-root element. -/
 theorem negativeSumShortRootUnit_apply_inr_inl {i j : Fin m} (hij : i ≠ j) (c : R) :
     (((negativeSumShortRootUnit hij c : GLSymplecticFin m R) :
         GL (Fin (m + m)) R) : Matrix (Fin (m + m)) (Fin (m + m)) R)
@@ -548,10 +559,10 @@ theorem negativeSumShortRootUnit_injective {i j : Fin m} (hij : i ≠ j) :
       (((g : GL (Fin (m + m)) R) : Matrix (Fin (m + m)) (Fin (m + m)) R)
         (finSumFinEquiv (Sum.inr i)) (finSumFinEquiv (Sum.inl j)))) h
 
-/-- The three uniform families of short roots in the standard type-`Cₘ` realization.
+/-- The three uniform families of short roots in the standard type-$`C_m` realization.
 
-The difference family is ordered: swapping `i` and `j` changes `eᵢ-eⱼ` to its negative. The two
-sum families are symmetric in `i` and `j`. -/
+The difference family is ordered: swapping $`i` and $`j` changes $`e_i-e_j` to its negative. The two
+sum families are symmetric in $`i` and $`j`. -/
 inductive ShortRootFamily
   | difference
   | positiveSum

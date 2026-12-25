@@ -7,37 +7,42 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform index for symplectic root one-parameter subgroups
 
-For an arbitrary commutative ring `R` (including the zero ring, with no nontriviality, rank, or
-characteristic hypothesis) and `m : ℕ`, this file defines
-`TauCeti.GLSymplecticFin.RootSubgroupIndex`, an extensional index unifying all five families of
-long- and short-root one-parameter subgroups of `TauCeti.GLSymplecticFin m R`.
+For an arbitrary commutative ring $`R` (including the zero ring, with no nontriviality, rank, or
+characteristic hypothesis) and $`m : \mathbb{N}`, this file defines
+{forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex`, an extensional index unifying all five
+families of long- and short-root one-parameter subgroups of {name}`TauCeti.GLSymplecticFin` applied
+to $`m` and $`R`.
 
 The long- and short-root one-parameter subgroups are constructed in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long` and
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short`; the scheme-level
-root-subgroup morphisms live in `TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic`.
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long` and
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short`; the
+scheme-level root-subgroup morphisms live in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic`.
 
 ## Main declarations
 
-* `TauCeti.GLSymplecticFin.RootSubgroupIndex`: a uniform index for all long- and short-root
+* {forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex`: a uniform index for all long- and short-root
   one-parameter subgroups.
-* `TauCeti.GLSymplecticFin.RootSubgroupIndex.short`: the canonical root index for a short-root
-  family and two distinct indices.
-* `TauCeti.GLSymplecticFin.RootSubgroupIndex.hom`: the matrix one-parameter subgroup selected by a
-  symplectic root index.
-* `TauCeti.GLSymplecticFin.RootSubgroupIndex.map_hom_apply`: naturality of root one-parameter
-  subgroups under change of coefficients.
-* `TauCeti.GLSymplecticFin.RootSubgroupIndex.hom_injective`: every symplectic root one-parameter
-  subgroup is injective.
+* {forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.short`: the canonical root index for a
+  short-root family and two distinct indices.
+* {forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.hom`: the matrix one-parameter subgroup
+  selected by a symplectic root index.
+* {forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.map_hom_apply`: naturality of root
+  one-parameter subgroups under change of coefficients.
+* {forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.hom_injective`: every symplectic root
+  one-parameter subgroup is injective.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 2.10(c), where `Sp₂ₙ` is introduced as the subgroup
-  of `GL₂ₙ` preserving a nondegenerate alternating form.
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10(c), where $`\operatorname{Sp}_{2n}` is introduced as
+  the subgroup of $`\operatorname{GL}_{2n}` preserving a nondegenerate alternating form.
 -/
 
 public section
@@ -57,7 +62,7 @@ inductive RootSubgroupIndex (m : ℕ)
   | positiveSum (i j : Fin m) (hij : i < j)
   | negativeSum (i j : Fin m) (hij : i < j)
 
-/-- There are no root subgroups for `m = 0`. -/
+/-- There are no root subgroups for $`m = 0`. -/
 instance instIsEmptyRootSubgroupIndexZero : IsEmpty (RootSubgroupIndex 0) :=
   ⟨fun i => by cases i <;> exact Fin.elim0 ‹_›⟩
 

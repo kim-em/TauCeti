@@ -11,45 +11,53 @@ public import TauCeti.LinearAlgebra.Matrix.Nondegenerate
 public import TauCeti.LinearAlgebra.Projectivization.Basic
 import TauCeti.Algebra.Group.Submonoid.Defs
 import TauCeti.LinearAlgebra.Projectivization.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic group acts primitively on projective space
 
-Let `ω(x, y) = xᵀ J y` be the standard alternating form on `V = Fin (m + m) → K` over a field `K`.
-The standard symplectic group `Sp_{2m}(K)` (`TauCeti.GLSymplecticFin m K`) acts on the projective
-space `ℙ K V`. This file proves that the action is primitive; transitivity is the instance in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transitivity`.
+Let $`\omega(x, y) = x^T J y` be the standard alternating form on
+{forward_lean}`V = Fin (m + m) → K` over a field $`K`. The standard symplectic group
+$`\operatorname{Sp}_{2m}(K)` ({name}`TauCeti.GLSymplecticFin` applied to $`m` and $`K`) acts on the
+projective space $`\mathbb{P} K V`. This file proves that the action is primitive; transitivity is
+the instance in {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transitivity`.
 
-Unlike the special linear group, `Sp_{2m}(K)` is not doubly transitive on `ℙ K V` once `m ≥ 2`: it
-preserves the relation `ω(x, y) = 0` between points. The stabilizer of a point `⟨u⟩` has two orbits
-on the other points, the points `⟨x⟩ ≠ ⟨u⟩` with `ω(u, x) = 0` and those with `ω(u, x) ≠ 0`. Both
-orbits are reached by symplectic transvections fixing `u`: if `ω(u, x) = ω(u, y)` and
-`ω(y, x) ≠ 0`, then the transvection along `y - x` with parameter `ω(y, x)⁻¹` fixes `u` and sends
-`x` to `y`, and two such steps connect any two vectors `x, y` off the line of `u` with
-`ω(u, x) = ω(u, y)`
-(`TauCeti.GLSymplecticFin.exists_smul_eq_self_and_smul_eq_of_dotProduct_JFin_mulVec_eq`).
+Unlike the special linear group, $`\operatorname{Sp}_{2m}(K)` is not doubly transitive on
+$`\mathbb{P} K V` once $`m \ge 2`: it preserves the relation $`\omega(x, y) = 0` between points. The
+stabilizer of a point $`\langle u\rangle` has two orbits on the other points, the points
+$`\langle x\rangle \ne \langle u\rangle` with $`\omega(u, x) = 0` and those with
+$`\omega(u, x) \ne 0`. Both orbits are reached by symplectic transvections fixing $`u`: if
+$`\omega(u, x) = \omega(u, y)` and $`\omega(y, x) \ne 0`, then the transvection along $`y - x` with
+parameter $`\omega(y, x)^{-1}` fixes $`u` and sends $`x` to $`y`, and two such steps connect any two
+vectors $`x, y` off the line of $`u` with $`\omega(u, x) = \omega(u, y)`
+({forward}`TauCeti.GLSymplecticFin.exists_smul_eq_self_and_smul_eq_of_dotProduct_JFin_mulVec_eq`).
 
-A block containing `⟨u⟩` and another point is therefore a union of `⟨u⟩` with whole orbits of the
-stabilizer. If it contains the points not orthogonal to `⟨u⟩`, it also contains a point orthogonal
-to `⟨u⟩` but not to one of those, and conversely; either way it contains both orbits, so it is the
-whole space. The argument covers every rank, including `m = 1`, where no point other than `⟨u⟩` is
-orthogonal to it.
+A block containing $`\langle u\rangle` and another point is therefore a union of $`\langle u\rangle`
+with whole orbits of the stabilizer. If it contains the points not orthogonal to
+$`\langle u\rangle`, it also contains a point orthogonal to $`\langle u\rangle` but not to one of
+those, and conversely; either way it contains both orbits, so it is the whole space. The argument
+covers every rank, including $`m = 1`, where no point other than $`\langle u\rangle` is orthogonal
+to it.
 
-Primitivity, through `MulAction.IsPreprimitive.isQuasiPreprimitive`, is the quasiprimitivity input
-of Iwasawa's simplicity criterion `MulAction.IwasawaStructure.isSimpleGroup` for the projective
-symplectic group.
+Primitivity, through {name}`MulAction.IsPreprimitive.isQuasiPreprimitive`, is the quasiprimitivity
+input of Iwasawa's simplicity criterion
+{name (scope := "Mathlib.GroupTheory.GroupAction.Iwasawa")}`MulAction.IwasawaStructure.isSimpleGroup`
+for the projective symplectic group.
 
 ## Main results
 
-* `TauCeti.GLSymplecticFin.exists_smul_eq_self_and_smul_eq_of_dotProduct_JFin_mulVec_eq`: the
-  stabilizer of a vector `u` moves `x` to `y` whenever both lie off the line of `u` and
-  `ω(u, x) = ω(u, y)`.
-* `TauCeti.GLSymplecticFin.isPreprimitive`: `Sp_{2m}(K)` acts primitively on `ℙ K V`.
+* {forward}`TauCeti.GLSymplecticFin.exists_smul_eq_self_and_smul_eq_of_dotProduct_JFin_mulVec_eq`:
+  the stabilizer of a vector $`u` moves $`x` to $`y` whenever both lie off the line of $`u` and
+  $`\omega(u, x) = \omega(u, y)`.
+* {forward}`TauCeti.GLSymplecticFin.isPreprimitive`: $`\operatorname{Sp}_{2m}(K)` acts primitively
+  on $`\mathbb{P} K V`.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, §§4--6.
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 8.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, §§4--6.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 8.
 -/
 
 public section
@@ -63,8 +71,9 @@ universe u
 
 variable {K : Type u} [Field K] {m : ℕ}
 
-/-- **One transvection step.** If `ω(y, x) ≠ 0` and `ω(u, x) = ω(u, y)`, the transvection along
-`y - x` with parameter `ω(y, x)⁻¹` fixes `u` and sends `x` to `y`. -/
+/-- *One transvection step.* If $`\omega(y, x) \ne 0` and $`\omega(u, x) = \omega(u, y)`, the
+transvection along $`y - x` with parameter $`\omega(y, x)^{-1}` fixes {lean}`u` and sends {lean}`x`
+to {lean}`y`. -/
 private theorem exists_smul_eq_self_and_smul_eq_of_ne_zero {u x y : Fin (m + m) → K}
     (h : u ⬝ᵥ (JFin m K *ᵥ x) = u ⬝ᵥ (JFin m K *ᵥ y)) (hyx : y ⬝ᵥ (JFin m K *ᵥ x) ≠ 0) :
     ∃ g : GLSymplecticFin m K, g • u = u ∧ g • x = y := by
@@ -74,10 +83,11 @@ private theorem exists_smul_eq_self_and_smul_eq_of_ne_zero {u x y : Fin (m + m) 
     simp [sub_dotProduct, dotProduct_JFin_mulVec_eq_neg u x, dotProduct_JFin_mulVec_eq_neg u y, h]
   · exact coe_symplecticTransvection_sub_mulVec hyx
 
-/-- **The stabilizer of a vector `u` is transitive on each level set of `ω(u, ·)` off the line of
-`u`.** If neither `x` nor `y` is a multiple of `u` and `ω(u, x) = ω(u, y)`, a product of at most
-two symplectic transvections fixes `u` and sends `x` to `y`. For `u = 0` this is the transitivity
-of `Sp_{2m}(K)` on nonzero vectors. -/
+/-- *The stabilizer of a vector {lean}`u` is transitive on each level set of $`\omega(u, \cdot)` off
+the line of {lean}`u`.* If neither {lean}`x` nor {lean}`y` is a multiple of {lean}`u` and
+$`\omega(u, x) = \omega(u, y)`, a product of at most two symplectic transvections fixes {lean}`u`
+and sends {lean}`x` to {lean}`y`. For $`u = 0` this is the transitivity of
+$`\operatorname{Sp}_{2m}(K)` on nonzero vectors. -/
 theorem exists_smul_eq_self_and_smul_eq_of_dotProduct_JFin_mulVec_eq {u x y : Fin (m + m) → K}
     (hx : x ∉ K ∙ u) (hy : y ∉ K ∙ u) (h : u ⬝ᵥ (JFin m K *ᵥ x) = u ⬝ᵥ (JFin m K *ᵥ y)) :
     ∃ g : GLSymplecticFin m K, g • u = u ∧ g • x = y := by
@@ -94,9 +104,10 @@ theorem exists_smul_eq_self_and_smul_eq_of_dotProduct_JFin_mulVec_eq {u x y : Fi
     simpa [mulVec_add, hyx] using hwy)
   exact ⟨g₂ * g₁, by rw [mul_smul, hg₁u, hg₂u], by rw [mul_smul, hg₁x, hg₂z]⟩
 
-/-- **A block contains each orbit of a point stabilizer that it meets.** If a block contains `⟨u⟩`
-and another point `⟨x⟩`, it contains every point `⟨y⟩ ≠ ⟨u⟩` with `ω(u, y)` vanishing exactly when
-`ω(u, x)` does. -/
+/-- *A block contains each orbit of a point stabilizer that it meets.* If a block contains
+$`\langle u\rangle` and another point $`\langle x\rangle`, it contains every point
+$`\langle y\rangle \ne \langle u\rangle` with $`\omega(u, y)` vanishing exactly when $`\omega(u, x)`
+does. -/
 private theorem mk_mem_of_isBlock {B : Set (ℙ K (Fin (m + m) → K))}
     (hB : IsBlock (GLSymplecticFin m K) B) {u x y : Fin (m + m) → K} (hu : u ≠ 0)
     (hx : x ∉ K ∙ u) (hy : y ∉ K ∙ u) (huB : Projectivization.mk K u hu ∈ B)
@@ -121,9 +132,10 @@ private theorem mk_mem_of_isBlock {B : Set (ℙ K (Fin (m + m) → K))}
   rw [hmk, ← hgB]
   exact Set.smul_mem_smul_set hxB
 
-/-- **The symplectic group acts primitively on projective space.** A block containing two points
-`⟨u⟩ ≠ ⟨x⟩` contains a point orthogonal to `⟨u⟩` and a point not orthogonal to it, hence both
-orbits of the stabilizer of `⟨u⟩` on the other points, hence everything. -/
+/-- *The symplectic group acts primitively on projective space.* A block containing two points
+$`\langle u\rangle \ne \langle x\rangle` contains a point orthogonal to $`\langle u\rangle` and a
+point not orthogonal to it, hence both orbits of the stabilizer of $`\langle u\rangle` on the other
+points, hence everything. -/
 instance isPreprimitive : IsPreprimitive (GLSymplecticFin m K) (ℙ K (Fin (m + m) → K)) where
   isTrivialBlock_of_isBlock {B} hB := by
     rcases B.subsingleton_or_nontrivial with hB₁ | ⟨p, hp, q, hq, hpq⟩

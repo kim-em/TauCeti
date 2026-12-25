@@ -8,39 +8,43 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Lift
 public import TauCeti.RingTheory.AdicCompletion.Pi
 import TauCeti.LinearAlgebra.SModEq.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting symplectic matrices along an adically complete quotient
 
-Let `R` be a commutative ring which is `I`-adically complete. Every symplectic matrix over `R ⧸ I`
-lifts to a symplectic matrix over `R`
-(`TauCeti.GLSymplectic.map_quotient_mk_surjective_of_isAdicComplete`). In every characteristic:
-`2` need not be invertible.
+Let $`R` be a commutative ring which is $`I`-adically complete. Every symplectic matrix over
+$`R / I` lifts to a symplectic matrix over $`R`
+({forward}`TauCeti.GLSymplectic.map_quotient_mk_surjective_of_isAdicComplete`). In every
+characteristic: $`2` need not be invertible.
 
-The proof is Newton's method. A matrix `M` whose symplectic defect `M * J * Mᵀ - J` has entries in
-`I ^ k` is corrected to `(1 + X) * M`, where `X` has entries in `I ^ k` and solves the linearized
-equation `E + X * J + J * Xᵀ = 0`
-(`Matrix.exists_entries_mem_add_mul_J_add_J_mul_transpose_eq_zero`, which needs no division by two);
-the new defect is quadratic in `X` and `E` (`Matrix.one_add_mul_mul_J_mul_transpose_sub_J`), so
-lies in `I ^ (2 k) ⊆ I ^ (k + 1)`. The corrections converge `I`-adically
-(`TauCeti.exists_forall_sub_mem_pow`), and the limit has defect in every `I ^ n`, hence zero. This
-is the square-zero lifting of `TauCeti.GLSymplectic.map_quotient_mk_surjective_of_sq_eq_bot`,
-iterated.
+The proof is Newton's method. A matrix $`M` whose symplectic defect $`M \cdot J \cdot M^T - J` has
+entries in $`I^k` is corrected to $`(1 + X) \cdot M`, where $`X` has entries in $`I^k` and solves
+the linearized equation $`E + X \cdot J + J \cdot X^T = 0`
+({name}`Matrix.exists_entries_mem_add_mul_J_add_J_mul_transpose_eq_zero`, which needs no division by
+two); the new defect is quadratic in $`X` and $`E`
+({name}`Matrix.one_add_mul_mul_J_mul_transpose_sub_J`), so lies in $`I^{2 k} \subseteq I^{k + 1}`.
+The corrections converge $`I`-adically ({name}`TauCeti.exists_forall_sub_mem_pow`), and the limit
+has defect in every $`I^n`, hence zero. This is the square-zero lifting of
+{name}`TauCeti.GLSymplectic.map_quotient_mk_surjective_of_sq_eq_bot`, iterated.
 
-If moreover `I ≤ 𝔫`, a matrix congruent to `1` modulo the image of `𝔫` lifts to one congruent to
-`1` modulo `𝔫` (`TauCeti.GLSymplectic.exists_map_eq_and_sub_one_mem`). For a local ring that is
-`I`-adically complete and `𝔫` its maximal ideal `𝔪`, a reduction congruent to `1` modulo `𝔪 / I`
-lifts to `g ≡ 1 mod 𝔪`.
+If moreover $`I \le \mathfrak{n}`, a matrix congruent to $`1` modulo the image of $`\mathfrak{n}`
+lifts to one congruent to $`1` modulo $`\mathfrak{n}`
+({forward}`TauCeti.GLSymplectic.exists_map_eq_and_sub_one_mem`). For a local ring that is
+$`I`-adically complete and $`\mathfrak{n}` its maximal ideal $`\mathfrak{m}`, a reduction congruent
+to $`1` modulo $`\mathfrak{m} / I` lifts to a matrix $`g` with $`g \equiv 1 \pmod{\mathfrak{m}}`.
 
 ## Main results
 
-* `TauCeti.GLSymplectic.exists_sub_mem_pow_and_mul_J_mul_transpose_sub_J_mem_pow_succ`: the
+* {forward}`TauCeti.GLSymplectic.exists_sub_mem_pow_and_mul_J_mul_transpose_sub_J_mem_pow_succ`: the
   Newton step.
-* `TauCeti.GLSymplectic.exists_mem_symplecticGroup_sub_mem`: a matrix that is symplectic modulo
-  `I` is congruent modulo `I` to a symplectic matrix.
-* `TauCeti.GLSymplectic.map_quotient_mk_surjective_of_isAdicComplete`: reduction modulo `I` is
-  surjective on symplectic groups.
-* `TauCeti.GLSymplectic.exists_map_eq_and_sub_one_mem`: lifts congruent to `1`.
+* {forward}`TauCeti.GLSymplectic.exists_mem_symplecticGroup_sub_mem`: a matrix that is symplectic
+  modulo $`I` is congruent modulo $`I` to a symplectic matrix.
+* {forward}`TauCeti.GLSymplectic.map_quotient_mk_surjective_of_isAdicComplete`: reduction modulo
+  $`I` is surjective on symplectic groups.
+* {forward}`TauCeti.GLSymplectic.exists_map_eq_and_sub_one_mem`: lifts congruent to $`1`.
 -/
 
 public section
@@ -54,9 +58,9 @@ noncomputable section
 variable {l : Type*} [DecidableEq l] [Fintype l]
 variable {R : Type*} [CommRing R]
 
-/-- **The Newton step.** If the symplectic defect `M * J * Mᵀ - J` of `M` has entries in `I ^ k`,
-then there is a matrix `M'` congruent to `M` modulo `I ^ k` whose defect has entries in
-`I ^ (k + 1)`. -/
+/-- *The Newton step.* If the symplectic defect $`M \cdot J \cdot M^T - J` of {lean}`M` has entries
+in $`I^k`, then there is a matrix $`M'` congruent to {lean}`M` modulo $`I^k` whose defect has
+entries in $`I^{k + 1}`. -/
 theorem exists_sub_mem_pow_and_mul_J_mul_transpose_sub_J_mem_pow_succ (I : Ideal R) {k : ℕ}
     (M : Matrix (l ⊕ l) (l ⊕ l) R) (hM : ∀ i j, (M * J l R * Mᵀ - J l R) i j ∈ I ^ k) :
     ∃ M' : Matrix (l ⊕ l) (l ⊕ l) R, (∀ i j, (M' - M) i j ∈ I ^ k) ∧
@@ -82,8 +86,8 @@ theorem exists_sub_mem_pow_and_mul_J_mul_transpose_sub_J_mem_pow_succ (I : Ideal
   · exact hle (mul_apply_mem_mul (mul_apply_mem_right hX_mem (J l R)) hXt i j)
   · exact hle (mul_apply_mem_mul (mul_apply_mem_right hX_mem E) hXt i j)
 
-/-- A matrix over an `I`-adically complete ring that is symplectic modulo `I` is congruent modulo
-`I` to a symplectic matrix. -/
+/-- A matrix over an {lean}`I`-adically complete ring that is symplectic modulo {lean}`I` is
+congruent modulo {lean}`I` to a symplectic matrix. -/
 theorem exists_mem_symplecticGroup_sub_mem (I : Ideal R) [IsAdicComplete I R]
     (M : Matrix (l ⊕ l) (l ⊕ l) R) (hM : ∀ i j, (M * J l R * Mᵀ - J l R) i j ∈ I) :
     ∃ L ∈ symplecticGroup l R, ∀ i j, (L - M) i j ∈ I := by
@@ -113,17 +117,18 @@ theorem exists_mem_symplecticGroup_sub_mem (I : Ideal R) [IsAdicComplete I R]
     have := Ideal.add_mem _ (hLn 1 i j) (by simpa using hsucc 0 i j)
     simpa [h0] using this
 
-/-- **Symplectic matrices lift along an adically complete quotient.** If `R` is `I`-adically
-complete, reduction modulo `I` is surjective on symplectic groups. -/
+/-- *Symplectic matrices lift along an adically complete quotient.* If {lean}`R` is
+{lean}`I`-adically complete, reduction modulo {lean}`I` is surjective on symplectic groups. -/
 theorem map_quotient_mk_surjective_of_isAdicComplete (I : Ideal R) [IsAdicComplete I R] :
     Function.Surjective (GLSymplectic.map l (Ideal.Quotient.mk I)) :=
   map_quotient_mk_surjective_of_exists_mem_symplecticGroup_sub_mem I
     (exists_mem_symplecticGroup_sub_mem I)
 
-/-- **Lifts congruent to the identity.** If `R` is `I`-adically complete and `I ≤ 𝔫`, a symplectic
-matrix over `R ⧸ I` congruent to `1` modulo the image of `𝔫` lifts to a symplectic matrix over `R`
-congruent to `1` modulo `𝔫`. For an `I`-adically complete local ring and `𝔫` its maximal ideal
-`𝔪`, a lift of a matrix that is `1` modulo `𝔪 / I` is `1` modulo `𝔪`. -/
+/-- *Lifts congruent to the identity.* If {lean}`R` is {lean}`I`-adically complete and
+$`I \le \mathfrak{n}`, a symplectic matrix over $`R / I` congruent to $`1` modulo the image of
+{lean}`𝔫` lifts to a symplectic matrix over {lean}`R` congruent to $`1` modulo {lean}`𝔫`. For an
+{lean}`I`-adically complete local ring and {lean}`𝔫` its maximal ideal $`\mathfrak{m}`, a lift of a
+matrix that is $`1` modulo $`\mathfrak{m} / I` is $`1` modulo $`\mathfrak{m}`. -/
 theorem exists_map_eq_and_sub_one_mem (I : Ideal R) [IsAdicComplete I R] {𝔫 : Ideal R}
     (hI : I ≤ 𝔫) (g : GLSymplectic l (R ⧸ I))
     (hg : ∀ i j, (((g : GL (l ⊕ l) (R ⧸ I)) : Matrix (l ⊕ l) (l ⊕ l) (R ⧸ I)) - 1) i j ∈

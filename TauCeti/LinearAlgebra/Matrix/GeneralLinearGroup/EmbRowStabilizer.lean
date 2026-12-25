@@ -6,37 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ColumnRowFixing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The row stabiliser of an embedding
 
-Let `φ : R →+* S` be a ring homomorphism, `e : r ↪ n` an embedding of index types with `n`
-finite and `w` a matrix over `S` with columns indexed by `n`. The subgroup
-`embRowStabilizer φ w e` of `GL n R` consists of the invertible matrices `A` whose columns off
-`Set.range e` are those of the identity matrix (that is,
-`A ∈ TauCeti.columnRowFixingSubgroup R (Set.range e)ᶜ ∅`) and which fix `w` after base change
-along `φ`: `w * A.map φ = w`.
+Let $`\varphi` from $`R` to $`S` be a ring homomorphism, $`e : r \hookrightarrow n` an embedding of
+index types with $`n` finite and $`w` a matrix over $`S` with columns indexed by $`n`. The subgroup
+$`\operatorname{embRowStabilizer}(\varphi, w, e)` of $`\operatorname{GL}(n, R)` consists of the
+invertible matrices $`A` whose columns off {forward_lean}`Set.range e` are those of the identity
+matrix (that is,
+$`A \in \operatorname{columnRowFixingSubgroup}(R, (\operatorname{range} e)^c, \emptyset)`) and which
+fix $`w` after base change along $`\varphi`: $`w \cdot \operatorname{map}(A, \varphi) = w`.
 
-For such `A`, the condition `w * A.map φ = w` holds automatically on the columns off `e`, so
-membership only depends on the columns `e` of `A`.
+For such $`A`, the condition $`w \cdot \operatorname{map}(A, \varphi) = w` holds automatically on
+the columns off $`e`, so membership only depends on the columns $`e` of $`A`.
 
 This subgroup is unrelated to the finite adelic row stabiliser of a lattice,
-`finiteAdelicRowStabilizer`.
+the separate finite adelic row stabiliser definition.
 
 ## Main definitions
 
-* `TauCeti.embRowStabilizer φ w e`: the row stabiliser `H(φ, w, e)`.
+* $`\operatorname{embRowStabilizer}(\varphi, w, e)`: the row stabiliser $`H(\varphi, w, e)`.
 
 ## Main results
 
-* `TauCeti.mem_embRowStabilizer_iff_of_mem_columnRowFixingSubgroup`: for `z` with standard
-  columns off `e`, membership in the row stabiliser depends only on the columns `e` of `z`.
+* {forward}`TauCeti.mem_embRowStabilizer_iff_of_mem_columnRowFixingSubgroup`: for $`z` with standard
+  columns off $`e`, membership in the row stabiliser depends only on the columns $`e` of $`z`.
 
 ## References
 
-The definition follows the formal proof in the folder `grh` of
-https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
-`New/OneLift/ComparisonOperator/OneExchange.lean` (`New.Rows.rowStabilizer`).
+The definition follows the formal proof in the folder grh of https://github.com/lsernau/grh-lean at
+commit 72fead102f663d5c7a407964a13dc0cf9d977207, file
+[New/OneLift/ComparisonOperator/OneExchange.lean][OneExchange] (the source's row stabiliser
+definition).
+
+[OneExchange]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/OneLift/ComparisonOperator/OneExchange.lean
 -/
 
 public section
@@ -47,8 +54,9 @@ namespace TauCeti
 
 variable {n r m R S : Type*} [Fintype n] [DecidableEq n] [Semiring R] [Semiring S]
 
-/-- The row stabiliser `H(φ, w, e)`: the invertible matrices `A` over `R` whose columns off the
-image of `e` are those of the identity matrix and with `w * A.map φ = w`. -/
+/-- The row stabiliser $`H(\varphi, w, e)`: the invertible matrices $`A` over {lean}`R` whose
+columns off the image of {lean}`e` are those of the identity matrix and with
+$`w \cdot \operatorname{map}(A, \varphi) = w`. -/
 def embRowStabilizer (φ : R →+* S) (w : Matrix m n S) (e : r ↪ n) : Subgroup (GL n R) where
   carrier := {A | A ∈ columnRowFixingSubgroup R (Set.range e)ᶜ ∅ ∧
     w * (A : Matrix n n R).map φ = w}
@@ -62,15 +70,16 @@ def embRowStabilizer (φ : R →+* S) (w : Matrix m n S) (e : r ↪ n) : Subgrou
 
 variable {φ : R →+* S} {w : Matrix m n S} {e : r ↪ n}
 
-/-- Membership in the row stabiliser: standard columns off the image of `e`, and
-`w * A.map φ = w`. -/
+/-- Membership in the row stabiliser: standard columns off the image of {lean}`e`, and
+{lean}`w * (A : Matrix n n R).map φ = w`. -/
 theorem mem_embRowStabilizer_iff {A : GL n R} :
     A ∈ embRowStabilizer φ w e ↔
       A ∈ columnRowFixingSubgroup R (Set.range e)ᶜ ∅ ∧ w * (A : Matrix n n R).map φ = w :=
   Iff.rfl
 
-/-- For `z` whose columns off the image of `e` are those of the identity matrix, `z` lies in the
-row stabiliser exactly when `w` times the columns `e` of `z.map φ` are the columns `e` of `w`. -/
+/-- For {lean}`z` whose columns off the image of {lean}`e` are those of the identity matrix,
+{lean}`z` lies in the row stabiliser exactly when {lean}`w` times the columns {lean}`e` of
+{lean}`(z : Matrix n n R).map φ` are the columns {lean}`e` of {lean}`w`. -/
 @[simp]
 theorem mem_embRowStabilizer_iff_of_mem_columnRowFixingSubgroup {z : GL n R}
     (hz : z ∈ columnRowFixingSubgroup R (Set.range e)ᶜ ∅) :
@@ -92,7 +101,7 @@ theorem mem_embRowStabilizer_iff_of_mem_columnRowFixingSubgroup {z : GL n R}
       simp only [Matrix.mul_apply, hk']
       rw [← Matrix.mul_apply, Matrix.mul_one]
 
-/-- A scalar matrix fixes the coordinate row at `i` exactly when its scalar is one. -/
+/-- A scalar matrix fixes the coordinate row at {lean}`i` exactly when its scalar is one. -/
 @[simp]
 theorem scalar_mem_embRowStabilizer_iff (i : n) (u : Rˣ) :
     GeneralLinearGroup.scalar n u ∈ embRowStabilizer (RingHom.id R)

@@ -8,12 +8,14 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Centralizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 
+set_option doc.verso true
+
 /-!
 # The symplectic diagonal normalizer acts faithfully modulo the torus
 
 Over a domain with a unit different from its inverse, the normalizer of the paired diagonal
 torus consists exactly of the symplectic monomial matrices. Its permutation action on the
-`2m` coordinate lines has kernel the diagonal torus, and therefore induces an injective
+$`2m` coordinate lines has kernel the diagonal torus, and therefore induces an injective
 homomorphism from the normalizer quotient to the symmetric group. In rank zero the
 normalizer quotient is trivial over every commutative ring.
 
@@ -24,12 +26,12 @@ but cannot be dropped for rational points over small finite fields.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups*, Sections 16.1 and 26.3.
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2.
+* J. E. Humphreys, _Linear Algebraic Groups_, Sections 16.1 and 26.3.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2.
 
 The reduction to monomial matrices and the permutation construction follow
-`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Normalizer`, using the existing
-general-linear normalizer API and the symplectic coordinate-separation theorem.
+{module -checked}`TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Diagonal.Normalizer`, using the
+existing general-linear normalizer API and the symplectic coordinate-separation theorem.
 -/
 
 public section
@@ -113,7 +115,7 @@ private theorem coe_diagonalNormalizerToGL
       ((g : GLSymplecticFin m k) : GL (Fin (m + m)) k) :=
   (rfl)
 
-/-- The permutation of the `2m` coordinate lines induced by a symplectic matrix normalizing
+/-- The permutation of the $`2m` coordinate lines induced by a symplectic matrix normalizing
 the paired diagonal torus. -/
 def diagonalNormalizerPerm :
     Subgroup.normalizer (diagonalTorus k m : Set (GLSymplecticFin m k)) →*

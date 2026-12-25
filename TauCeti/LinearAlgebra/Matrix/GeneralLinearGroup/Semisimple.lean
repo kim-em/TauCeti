@@ -8,13 +8,16 @@ module
 public import TauCeti.LinearAlgebra.GeneralLinearGroup.Semisimple
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 import TauCeti.LinearAlgebra.Matrix.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple matrix automorphisms
 
-The natural action of an invertible matrix is semisimple exactly when its action on column
-vectors is semisimple. The theorem `Matrix.GeneralLinearGroup.isSemisimple_inverseTranspose`
-shows that inverse transpose preserves semisimplicity.
+The natural action of an invertible matrix is semisimple exactly when its action on column vectors
+is semisimple. The theorem {forward}`Matrix.GeneralLinearGroup.isSemisimple_inverseTranspose` shows
+that inverse transpose preserves semisimplicity.
 -/
 
 public section

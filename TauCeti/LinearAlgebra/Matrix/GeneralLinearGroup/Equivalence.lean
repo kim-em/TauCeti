@@ -8,23 +8,26 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Bilinear
 public import Mathlib.LinearAlgebra.Matrix.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-sided invertible equivalence of matrices
 
-Matrices related by `L * A * R` with `L` and `R` invertible. Rows and columns are transformed
-independently, so the two index types are separate, and nothing here needs more than a
+Matrices related by $`L \cdot A \cdot R` with $`L` and $`R` invertible. Rows and columns are
+transformed independently, so the two index types are separate, and nothing here needs more than a
 semiring.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.inv_mul_mul_inv_eq_iff_mul_mul_eq`: inverting a two-sided
+* {forward}`Matrix.GeneralLinearGroup.inv_mul_mul_inv_eq_iff_mul_mul_eq`: inverting a two-sided
   invertible transformation.
-* `Matrix.exists_mul_eq_one_units_mul_units_iff`: a two-sided invertible transformation
+* {forward}`Matrix.exists_mul_eq_one_units_mul_units_iff`: a two-sided invertible transformation
   preserves the existence of a left inverse.
-* `Equiv.reindexGL`: reindexing the rows and columns of a general linear group along an
-  equivalence of index types, with identity, inverse, and composition laws, membership in the
-  image of a subgroup (`Equiv.mem_map_reindexGL_iff`), and invariance of the determinant over a
+* {forward}`Equiv.reindexGL`: reindexing the rows and columns of a general linear group along an
+  equivalence of index types, with identity, inverse, and composition laws, membership in the image
+  of a subgroup ({forward}`Equiv.mem_map_reindexGL_iff`), and invariance of the determinant over a
   commutative ring.
 -/
 
@@ -34,9 +37,9 @@ variable {ι κ : Type*} [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq
 
 public section
 
-/-- **Inverting a two-sided invertible transformation.** `L⁻¹ * B * R⁻¹ = A` exactly when
-`L * A * R = B`. The rows and columns are transformed independently, so they need not share an
-index type. -/
+/-- *Inverting a two-sided invertible transformation.* $`L^{-1} \cdot B \cdot R^{-1} = A` exactly
+when $`L \cdot A \cdot R = B`. The rows and columns are transformed independently, so they need not
+share an index type. -/
 theorem inv_mul_mul_inv_eq_iff_mul_mul_eq {S : Type*} [Semiring S]
     {A B : Matrix ι κ S} (L : GeneralLinearGroup ι S) (R : GeneralLinearGroup κ S) :
     (↑L⁻¹ : Matrix ι ι S) * B * (↑R⁻¹ : Matrix κ κ S) = A ↔

@@ -13,38 +13,44 @@ public import TauCeti.RingTheory.Valuation.Pair
 import Mathlib.RingTheory.Valuation.ValuationRing
 import TauCeti.LinearAlgebra.Matrix.HermiteNormalForm.Valuation.Primitive
 import TauCeti.LinearAlgebra.SymplecticGroup.LagrangianFrame
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa decomposition of the symplectic similitude group
 
-Let `𝒪` be a valuation ring with field of fractions `K`, and `B` the Borel subgroup of
-`G = GSp(l ⊕ l)` (`TauCeti.GSp.borel`). The **Iwasawa decomposition** is the equality
-`G(K) = B(K) · G(𝒪)` (`TauCeti.GSp.borel_mul_range_map_algebraMap_eq_univ`). Here `G(𝒪)` can be
-replaced by its subgroup of symplectic matrices, and `𝒪 ⊆ K` by any valuation pair `R ⊆ A`, such as
-the integral adeles in the finite adeles (`TauCeti.GSp.exists_mem_borel_eq_mul_map`). No topology
-and no discreteness is used.
+Let $`\mathcal{O}` be a valuation ring with field of fractions $`K`, and $`B` the Borel subgroup of
+$`G = \operatorname{GSp}(l \oplus l)` ({name}`TauCeti.GSp.borel`). The *Iwasawa decomposition* is
+the equality $`G(K) = B(K) \cdot G(\mathcal{O})`
+({forward}`TauCeti.GSp.borel_mul_range_map_algebraMap_eq_univ`). Here $`G(\mathcal{O})` can be
+replaced by its subgroup of symplectic matrices, and $`\mathcal{O} \subseteq K` by any valuation
+pair $`R \subseteq A`, such as the integral adeles in the finite adeles
+({forward}`TauCeti.GSp.exists_mem_borel_eq_mul_map`). No topology and no discreteness is used.
 
-The two factors are determined up to the intersection of `B(K)` with `G(𝒪)`, which is `B(𝒪)`
-(`TauCeti.GSp.comap_borel`).
+The two factors are determined up to the intersection of $`B(K)` with $`G(\mathcal{O})`, which is
+$`B(\mathcal{O})` ({name}`TauCeti.GSp.comap_borel`).
 
 ## Main results
 
-* `TauCeti.GSp.exists_mem_borel_eq_mul_map`: for a valuation pair `R ⊆ A`, every similitude over `A`
-  is the product of an element of the Borel subgroup and a symplectic matrix over `R`.
-* `TauCeti.GSp.borel_mul_range_map_algebraMap_eq_univ`: `G(K) = B(K) · G(𝒪)`.
+* {forward}`TauCeti.GSp.exists_mem_borel_eq_mul_map`: for a valuation pair $`R \subseteq A`, every
+  similitude over $`A` is the product of an element of the Borel subgroup and a symplectic matrix
+  over $`R`.
+* {forward}`TauCeti.GSp.borel_mul_range_map_algebraMap_eq_univ`:
+  $`G(K) = B(K) \cdot G(\mathcal{O})`.
 
 ## Method
 
-Let `X` be the left half of `g⁻¹`. It has a left inverse, so there is an invertible upper triangular
-`c` for which `Y = X c` is a matrix over `R` with a left inverse over `R`
-(`Subring.IsValuationPair.exists_blockTriangular_mul_eq_map`). Also `Xᵀ J X = 0`
-(`Matrix.transpose_mul_J_mul_eq_zero_of_fromCols`), hence `Yᵀ J Y = 0`, and `Y` is the left half of
-a symplectic matrix `k` over `R` (`SymplecticGroup.exists_fromCols_mem_iff`). The left half of `g k`
-is `g X c`, that is `c` above `0`, so `g k` lies in the Borel subgroup.
+Let $`X` be the left half of $`g^{-1}`. It has a left inverse, so there is an invertible upper
+triangular $`c` for which $`Y = X c` is a matrix over $`R` with a left inverse over $`R`
+({name}`Subring.IsValuationPair.exists_blockTriangular_mul_eq_map`). Also $`X^T J X = 0`
+({name}`Matrix.transpose_mul_J_mul_eq_zero_of_fromCols`), hence $`Y^T J Y = 0`, and $`Y` is the left
+half of a symplectic matrix $`k` over $`R` ({name}`SymplecticGroup.exists_fromCols_mem_iff`). The
+left half of $`g k` is $`g X c`, that is $`c` above $`0`, so $`g k` lies in the Borel subgroup.
 
 ## References
 
-* J. Tits, *Reductive groups over local fields*, Proc. Sympos. Pure Math. 33 (1979), part 1,
+* J. Tits, _Reductive groups over local fields_, Proc. Sympos. Pure Math. 33 (1979), part 1,
   §3.3.2.
 -/
 
@@ -59,9 +65,9 @@ namespace GSp
 
 variable {l : Type*} [Fintype l] [LinearOrder l]
 
-/-- **The Iwasawa decomposition of `GSp` over a valuation pair.** Let the subring `R` of `A` be a
-valuation pair. Every similitude over `A` is the product of an element of the Borel subgroup and a
-symplectic matrix over `R`. -/
+/-- *The Iwasawa decomposition of {name}`GSp` over a valuation pair.* Let the subring {lean}`R` of
+{lean}`A` be a valuation pair. Every similitude over {lean}`A` is the product of an element of the
+Borel subgroup and a symplectic matrix over {lean}`R`. -/
 theorem exists_mem_borel_eq_mul_map {A : Type*} [CommRing A] {R : Subring A}
     (hR : R.IsValuationPair) (g : GSp l A) :
     ∃ b ∈ borel l A, ∃ k : symplecticGroup l R,
@@ -110,8 +116,8 @@ theorem exists_mem_borel_eq_mul_map {A : Type*} [CommRing A] {R : Subring A}
   rw [hk, toBlocks_fromBlocks₁₁, toBlocks_fromBlocks₂₁]
   exact ⟨hc, rfl⟩
 
-/-- **The Iwasawa decomposition of `GSp`**: `G(K) = B(K) · G(𝒪)` for a valuation ring `𝒪` with
-field of fractions `K`. -/
+/-- *The Iwasawa decomposition of {name}`GSp`*: $`G(K) = B(K) \cdot G(\mathcal{O})` for a valuation
+ring {lean}`𝒪` with field of fractions {lean}`K`. -/
 theorem borel_mul_range_map_algebraMap_eq_univ (l 𝒪 K : Type*) [Fintype l] [LinearOrder l]
     [CommRing 𝒪] [IsDomain 𝒪] [ValuationRing 𝒪] [Field K] [Algebra 𝒪 K] [IsFractionRing 𝒪 K] :
     (borel l K : Set (GSp l K)) * ((map l (algebraMap 𝒪 K)).range : Set (GSp l K)) = Set.univ := by

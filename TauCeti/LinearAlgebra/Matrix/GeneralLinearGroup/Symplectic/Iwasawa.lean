@@ -8,46 +8,54 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transvection
 public import Mathlib.GroupTheory.GroupAction.Iwasawa
 public import Mathlib.LinearAlgebra.Projectivization.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Iwasawa structure of the symplectic group on projective space
 
-Over a field `K`, the standard symplectic group `Sp_{2m}(K)` (`TauCeti.GLSymplecticFin m K`) acts on
-the projective space `ℙ K (Fin (m + m) → K)` through its action on vectors. To a point `p` of
-projective space attach the group of symplectic transvections along `p`,
+Over a field $`K`, the standard symplectic group $`\operatorname{Sp}_{2m}(K)`
+({name}`TauCeti.GLSymplecticFin` applied to $`m` and $`K`) acts on the projective space
+$`\mathbb{P}_K(\operatorname{Fin}(m + m) \to K)` through its action on vectors. To a point $`p` of
+projective space attach the group of symplectic transvections along $`p`,
 
-```text
+```
 T(p) = { τ_{v,c} : c ∈ K },        v a nonzero vector on the line p.
 ```
 
-It does not depend on the choice of `v`, because `τ_{a v,c} = τ_{v,a²c}` and `a² ≠ 0`. Each `T(p)`
-is abelian, being the image of the additive group of `K`; conjugation by `g` carries `T(p)` to
-`T(g p)`, because `g τ_{v,c} g⁻¹ = τ_{g v,c}`; and the `T(p)` generate the symplectic group, because
-the symplectic transvections do. These are exactly the axioms of Mathlib's
-`MulAction.IwasawaStructure`, the data of Iwasawa's simplicity criterion
-`MulAction.IwasawaStructure.isSimpleGroup`. This file packages them as
-`TauCeti.GLSymplecticFin.iwasawaStructure`.
+It does not depend on the choice of $`v`, because $`\tau_{a v,c} = \tau_{v,a^2c}` and $`a^2 \ne 0`.
+Each $`T(p)` is abelian, being the image of the additive group of $`K`; conjugation by $`g` carries
+$`T(p)` to $`T(g p)`, because $`g \tau_{v,c} g^{-1} = \tau_{g v,c}`; and the $`T(p)` generate the
+symplectic group, because the symplectic transvections do. These are exactly the axioms of Mathlib's
+{name}`MulAction.IwasawaStructure`, the data of Iwasawa's simplicity criterion
+{name}`MulAction.IwasawaStructure.isSimpleGroup`. This file packages them as
+{forward}`TauCeti.GLSymplecticFin.iwasawaStructure`.
 
-Applying the criterion to the projective symplectic group needs three further inputs: perfectness
-of `Sp_{2m}(K)` (`TauCeti.GLSymplecticFin.commutator_eq_top` gives it when `K` has an element
-`a ≠ 0` with `a² ≠ 1`), quasiprimitivity of the action on projective space, and the identification
-of the kernel of that action with the centre `{±1}`. The last two are proved in
-`Symplectic/Primitive` and `Symplectic/Projective`, and `Symplectic/Simple` assembles the criterion.
+Applying the criterion to the projective symplectic group needs three further inputs: perfectness of
+$`\operatorname{Sp}_{2m}(K)`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Perfect")}`TauCeti.GLSymplecticFin.commutator_eq_top`
+gives it when $`K` has an element $`a \ne 0` with $`a^2 \ne 1`), quasiprimitivity of the action on
+projective space, and the identification of the kernel of that action with the centre $`\{\pm 1\}`.
+The last two are proved in Symplectic/Primitive and Symplectic/Projective, and Symplectic/Simple
+assembles the criterion.
 
 ## Main declarations
 
-* `TauCeti.GLSymplecticFin.transvectionSubgroup`: the subgroup `T(p)` of transvections along `p`,
-  with `TauCeti.GLSymplecticFin.transvectionSubgroup_mk` computing it from any representative.
-* `TauCeti.GLSymplecticFin.transvectionSubgroup_smul`: `T(g p) = g T(p) g⁻¹`.
-* `TauCeti.GLSymplecticFin.iSup_transvectionSubgroup`: the `T(p)` generate `Sp_{2m}(K)`.
-* `TauCeti.GLSymplecticFin.iwasawaStructure`: the resulting Iwasawa structure.
+* {forward}`TauCeti.GLSymplecticFin.transvectionSubgroup`: the subgroup $`T(p)` of transvections
+  along $`p`, with {forward}`TauCeti.GLSymplecticFin.transvectionSubgroup_mk` computing it from any
+  representative.
+* {forward}`TauCeti.GLSymplecticFin.transvectionSubgroup_smul`: $`T(g p) = g T(p) g^{-1}`.
+* {forward}`TauCeti.GLSymplecticFin.iSup_transvectionSubgroup`: the $`T(p)` generate
+  $`\operatorname{Sp}_{2m}(K)`.
+* {forward}`TauCeti.GLSymplecticFin.iwasawaStructure`: the resulting Iwasawa structure.
 
 ## References
 
-* K. Iwasawa, *Über die Einfachheit der speziellen projektiven Gruppen*, Proc. Imp. Acad. Tokyo
-  **17** (1941), 57--59.
-* E. Artin, *Geometric Algebra* (1957), Chapter III, §§4--5, and Chapter IV, §1.
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 8.
+* K. Iwasawa, _Über die Einfachheit der speziellen projektiven Gruppen_, Proc. Imp. Acad. Tokyo
+  *17* (1941), 57--59.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, §§4--5, and Chapter IV, §1.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 8.
 -/
 
 public section
@@ -61,15 +69,15 @@ universe u
 
 variable {K : Type u} [Field K] {m : ℕ}
 
-/-- **The symplectic transvections along a point `p` of projective space**: the group of
-transvections `τ_{v,c}` along a nonzero vector `v` on the line `p`. It does not depend on the
-choice of `v` (`TauCeti.GLSymplecticFin.transvectionSubgroup_mk`). -/
+/-- *The symplectic transvections along a point {lean}`p` of projective space*: the group of
+transvections $`\tau_{v,c}` along a nonzero vector $`v` on the line {lean}`p`. It does not depend on
+the choice of $`v` ({forward}`TauCeti.GLSymplecticFin.transvectionSubgroup_mk`). -/
 noncomputable def transvectionSubgroup (p : ℙ K (Fin (m + m) → K)) :
     Subgroup (GLSymplecticFin m K) :=
   (symplecticTransvectionHom p.rep).range
 
-/-- The transvection group along the point of a nonzero vector `v` consists of the transvections
-along `v`. -/
+/-- The transvection group along the point of a nonzero vector {lean}`v` consists of the
+transvections along {lean}`v`. -/
 theorem transvectionSubgroup_mk {v : Fin (m + m) → K} (hv : v ≠ 0) :
     transvectionSubgroup (Projectivization.mk K v hv) = (symplecticTransvectionHom v).range := by
   obtain ⟨a, ha⟩ := (Projectivization.mk_eq_mk_iff' K _ v (Projectivization.rep_ne_zero _) hv).mp
@@ -79,8 +87,8 @@ theorem transvectionSubgroup_mk {v : Fin (m + m) → K} (hv : v ≠ 0) :
     exact Projectivization.rep_ne_zero (Projectivization.mk K v hv) (by rw [← ha, zero_smul])
   rw [transvectionSubgroup, ← ha, range_symplecticTransvectionHom_smul ha0]
 
-/-- An element lies in the transvection group along the point of a nonzero vector `v` exactly when
-it is a transvection along `v`. -/
+/-- An element lies in the transvection group along the point of a nonzero vector {lean}`v` exactly
+when it is a transvection along {lean}`v`. -/
 @[simp]
 theorem mem_transvectionSubgroup_mk {v : Fin (m + m) → K} (hv : v ≠ 0)
     {g : GLSymplecticFin m K} :
@@ -94,7 +102,7 @@ theorem mem_transvectionSubgroup_mk {v : Fin (m + m) → K} (hv : v ≠ 0)
 instance (p : ℙ K (Fin (m + m) → K)) : IsMulCommutative (transvectionSubgroup p) :=
   inferInstanceAs (IsMulCommutative (symplecticTransvectionHom p.rep).range)
 
-/-- **Conjugation moves transvection groups along the action**: `T(g p) = g T(p) g⁻¹`. -/
+/-- *Conjugation moves transvection groups along the action*: $`T(g p) = g T(p) g^{-1}`. -/
 theorem transvectionSubgroup_smul (g : GLSymplecticFin m K) (p : ℙ K (Fin (m + m) → K)) :
     transvectionSubgroup (g • p) = MulAut.conj g • transvectionSubgroup p := by
   induction p using Projectivization.ind with
@@ -105,7 +113,7 @@ theorem transvectionSubgroup_smul (g : GLSymplecticFin m K) (p : ℙ K (Fin (m +
   simp only [mem_transvectionSubgroup_mk, MulAut.smul_def, MulAut.conj_apply, exists_exists_eq_and,
     mul_symplecticTransvection_mul_inv, Units.smul_def, Matrix.smul_eq_mulVec]
 
-/-- **The transvection groups generate the symplectic group over a field.** -/
+/-- *The transvection groups generate the symplectic group over a field.* -/
 theorem iSup_transvectionSubgroup :
     ⨆ p : ℙ K (Fin (m + m) → K), transvectionSubgroup p = ⊤ := by
   refine eq_top_of_symplecticTransvection_mem _ fun v c ↦ ?_
@@ -115,9 +123,9 @@ theorem iSup_transvectionSubgroup :
   · exact Subgroup.mem_iSup_of_mem (Projectivization.mk K v hv)
       ((mem_transvectionSubgroup_mk hv).mpr ⟨c, rfl⟩)
 
-/-- **The Iwasawa structure of the symplectic group on projective space**: the groups of
-symplectic transvections along the points of `ℙ K (Fin (m + m) → K)` are abelian, permuted by
-conjugation compatibly with the action, and generate `Sp_{2m}(K)`. -/
+/-- *The Iwasawa structure of the symplectic group on projective space*: the groups of
+symplectic transvections along the points of {lean}`ℙ K (Fin (m + m) → K)` are abelian, permuted by
+conjugation compatibly with the action, and generate $`\operatorname{Sp}_{2m}(K)`. -/
 noncomputable def iwasawaStructure :
     MulAction.IwasawaStructure (GLSymplecticFin m K) (ℙ K (Fin (m + m) → K)) where
   T := transvectionSubgroup

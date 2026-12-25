@@ -15,52 +15,66 @@ import Mathlib.Algebra.BigOperators.Group.Finset.Piecewise
 import Mathlib.Algebra.Group.Pi.Lemmas
 import Mathlib.Data.Finset.NoncommProd
 import Mathlib.Data.Fintype.BigOperators
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shifted torus characters for `GL_m`
+# Shifted torus characters for $`\operatorname{GL}_m`
 
-For a finite index type `m` with a strict order `<`, a monoid `G`, a commutative monoid `H`, and a
-base character `ν : G →* H`, `TauCeti.shiftedTorusChar ν θ` is the character `(m → G) →* H`
-sending `t` to `∏ i : m, θ i (t i) * ν (t i) ^ #{k | i < k}`. When `H` is a commutative group,
-`TauCeti.shiftedTorusCharEquiv ν` packages `shiftedTorusChar ν` as a bijection
-`(m → G →* H) ≃ ((m → G) →* H)`. For `m = Fin N`, `#{k : Fin N | i < k} = N - 1 - i`, recovering
-the unnormalized principal-series torus character `ξ_θ(t) = ∏ i, θ_i(t_i) · |t_i|^{N - 1 - i}`
-for `GL_N`.
+For a finite index type $`m` with a strict order $`<`, a monoid $`G`, a commutative monoid $`H`, and
+a base character $`\nu`, a monoid homomorphism from $`G` to $`H`, `TauCeti.shiftedTorusChar ν θ` is
+the character (a monoid homomorphism from $`m \to G` to $`H`) sending $`t` to
+$`\prod_{i : m} \theta(i)(t(i)) \cdot \nu(t(i))^{\#\{k \mid i < k\}}`. When $`H` is a commutative
+group, `TauCeti.shiftedTorusCharEquiv ν` packages `shiftedTorusChar ν` as a bijection between
+$`m`-indexed families of monoid homomorphisms from $`G` to $`H` and monoid homomorphisms from
+$`m \to G` to $`H`. For {forward_lean}`m = Fin N`,
+$`\#\{k : \operatorname{Fin}(N) \mid i < k\} = N - 1 - i`, recovering the unnormalized
+principal-series torus character $`\xi_\theta(t) = \prod_i \theta_i(t_i) \cdot |t_i|^{N - 1 - i}`
+for $`\operatorname{GL}_N`.
 
-For a valuation `v` on a ring `R` and a preorder on `m`, `Valuation.dominantDiagChar` restricts any
-character `χ : (m → Rˣ) →* H` of the torus along `Matrix.GeneralLinearGroup.diagonal` to the
-dominant diagonal
-submonoid `v.dominantDiagSubmonoid m` of `GL_m(R)`; for instance `v.dominantDiagChar
-(shiftedTorusChar ν θ)` is the shifted torus character on dominant diagonal matrices.
+For a valuation $`v` on a ring $`R` and a preorder on $`m`, {forward}`Valuation.dominantDiagChar`
+restricts any character $`\chi`, a monoid homomorphism from $`m \to R^\times` to $`H` of the torus
+along {name}`Matrix.GeneralLinearGroup.diagonal` to the dominant diagonal submonoid
+$`\operatorname{dominantDiagSubmonoid}(v, m)` of $`\operatorname{GL}_m(R)`; for instance
+`v.dominantDiagChar (shiftedTorusChar ν θ)` is the shifted torus character on dominant diagonal
+matrices.
 
 ## Main definitions and results
 
-* `TauCeti.shiftedTorusChar`, `TauCeti.shiftedTorusChar_apply`,
-  `TauCeti.shiftedTorusChar_mulSingle`, `TauCeti.shiftedTorusChar_eq_prod_of_map_eq_one`: the
-  shifted torus character and its basic evaluation lemmas.
-* `TauCeti.shiftedTorusCharEquiv`, `TauCeti.shiftedTorusCharEquiv_apply`,
-  `TauCeti.shiftedTorusCharEquiv_symm_apply`: the bijection `(m → G →* H) ≃ ((m → G) →* H)` when
-  `H` is a commutative group.
-* `TauCeti.shiftedTorusChar_comp_equiv`, `TauCeti.shiftedTorusChar_comp_swap`: permutation and
-  adjacent-swap (`i ⋖ j`) transformation laws.
-* `Valuation.dominantDiagChar`, `Valuation.dominantDiagChar_diagGL`: the restriction of a torus
-  character to `v.dominantDiagSubmonoid m`.
+* {forward}`TauCeti.shiftedTorusChar`, {forward}`TauCeti.shiftedTorusChar_apply`,
+  {forward}`TauCeti.shiftedTorusChar_mulSingle`,
+  {forward}`TauCeti.shiftedTorusChar_eq_prod_of_map_eq_one`: the shifted torus character and its
+  basic evaluation lemmas.
+* {forward}`TauCeti.shiftedTorusCharEquiv`, {forward}`TauCeti.shiftedTorusCharEquiv_apply`,
+  {forward}`TauCeti.shiftedTorusCharEquiv_symm_apply`: the bijection between $`m`-indexed families
+  of monoid homomorphisms from $`G` to $`H` and monoid homomorphisms from $`m \to G` to $`H` when
+  $`H` is a commutative group.
+* {forward}`TauCeti.shiftedTorusChar_comp_equiv`, {forward}`TauCeti.shiftedTorusChar_comp_swap`:
+  permutation and adjacent-swap ($`i \lessdot j`) transformation laws.
+* {forward}`Valuation.dominantDiagChar`, {forward}`Valuation.dominantDiagChar_diagGL`: the
+  restriction of a torus character to {name}`Valuation.dominantDiagSubmonoid` of $`v` and $`m`.
 
 ## References
 
-* W. Casselman, *The unramified principal series of p-adic groups I*, Compositio Math. 40 (1980),
+* W. Casselman, _The unramified principal series of p-adic groups I_, Compositio Math. 40 (1980),
   387–406.
-* T. J. Haines, R. E. Kottwitz, and A. Prasad, *Iwahori–Hecke algebras*, J. Ramanujan Math. Soc.
+* T. J. Haines, R. E. Kottwitz, and A. Prasad, _Iwahori–Hecke algebras_, J. Ramanujan Math. Soc.
   25 (2010), 113–145.
 
 ## Provenance
 
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-  `src/Lib/LocalGL/Iwahori/ParahoricStructure.lean` (`New.torusChar`, `New.torusChar_mulSingle`)
-  and `src/Lib/LocalGL/Iwahori/SortedExponents.lean` (`New.torusChar_comp_swap`), generalized to
-  arbitrary monoids `G`, commutative monoids/groups `H`, characters `ν : G →* H`, and finite
-  ordered `m`.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), files [src/Lib/LocalGL/Iwahori/ParahoricStructure.lean][ParahoricStructure] (the source's
+  torus character, its single-coordinate evaluation lemma) and
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's adjacent-swap lemma for the torus character), generalized to arbitrary monoids $`G`,
+  commutative monoids/groups $`H`, characters $`\nu`, a monoid homomorphism from $`G` to $`H`, and
+  finite ordered $`m`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ParahoricStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean
 -/
 
 public section
@@ -73,27 +87,27 @@ section Monoid
 
 variable {m G H : Type*} [Fintype m] [LT m] [DecidableLT m] [Monoid G] [CommMonoid H]
 
-/-- The shifted torus character `(m → G) →* H` twisting each coordinate character `θ i` by
-`ν ^ #{k : m | i < k}` before taking the product over `i : m`. -/
+/-- The shifted torus character {lean}`(m → G) →* H` twisting each coordinate character $`\theta i`
+by $`\nu^{\#\{k : m \mid i < k\}}` before taking the product over $`i : m`. -/
 def shiftedTorusChar (ν : G →* H) (θ : m → G →* H) : (m → G) →* H where
   toFun t := ∏ i : m, θ i (t i) * ν (t i) ^ #{k : m | i < k}
   map_one' := by simp
   map_mul' t₁ t₂ := by
     simp only [Pi.mul_apply, map_mul, mul_pow, prod_mul_distrib]; ac_rfl
 
-/-- Explicit product formula for `shiftedTorusChar ν θ t`. -/
+/-- Explicit product formula for {lean}`shiftedTorusChar ν θ t`. -/
 theorem shiftedTorusChar_apply (ν : G →* H) (θ : m → G →* H) (t : m → G) :
     shiftedTorusChar ν θ t = ∏ i : m, θ i (t i) * ν (t i) ^ #{k : m | i < k} := by rfl
 
-/-- Evaluation of `shiftedTorusChar ν θ` on a single-coordinate tuple `Pi.mulSingle i x`. -/
+/-- Evaluation of {lean}`shiftedTorusChar ν θ` on a single-coordinate tuple `Pi.mulSingle i x`. -/
 @[simp]
 theorem shiftedTorusChar_mulSingle [DecidableEq m] (ν : G →* H) (θ : m → G →* H) (i : m) (x : G) :
     shiftedTorusChar ν θ (Pi.mulSingle i x) = θ i x * ν x ^ #{k : m | i < k} := by
   rw [shiftedTorusChar_apply,
     prod_eq_single i (fun j _ hji ↦ by simp [Pi.mulSingle_eq_of_ne hji]) (by simp)]; simp
 
-/-- If every entry of `t` lies in the kernel of `ν`, then `shiftedTorusChar ν θ t` reduces to
-`∏ i, θ i (t i)`. -/
+/-- If every entry of {lean}`t` lies in the kernel of {lean}`ν`, then {lean}`shiftedTorusChar ν θ t`
+reduces to {lean}`∏ i, θ i (t i)`. -/
 theorem shiftedTorusChar_eq_prod_of_map_eq_one (ν : G →* H) (θ : m → G →* H) {t : m → G}
     (ht : ∀ i : m, ν (t i) = 1) :
     shiftedTorusChar ν θ t = ∏ i : m, θ i (t i) := by
@@ -105,7 +119,7 @@ section CommGroup
 
 variable {m G H : Type*} [Fintype m] [LT m] [DecidableLT m] [Monoid G] [CommGroup H]
 
-/-- The bijection `(m → G →* H) ≃ ((m → G) →* H)` induced by `shiftedTorusChar ν`. -/
+/-- The bijection {lean}`(m → G →* H) ≃ ((m → G) →* H)` induced by `shiftedTorusChar ν`. -/
 def shiftedTorusCharEquiv [DecidableEq m] (ν : G →* H) : (m → G →* H) ≃ ((m → G) →* H) where
   toFun := shiftedTorusChar ν
   invFun ξ i :=
@@ -131,8 +145,9 @@ theorem shiftedTorusCharEquiv_symm_apply [DecidableEq m] (ν : G →* H) (ξ : (
     (i : m) (x : G) :
     (shiftedTorusCharEquiv ν).symm ξ i x = ξ (Pi.mulSingle i x) / ν x ^ #{k : m | i < k} := by rfl
 
-/-- Permuting `θ` by `σ : Equiv.Perm m` corresponds to permuting `t` by `σ.symm` up to the modulus
-discrepancy `∏ i, ν (t i) ^ ((#{k : m | i < k} : ℤ) - #{k : m | σ i < k})`. -/
+/-- Permuting {lean}`θ` by {lean}`σ : Equiv.Perm m` corresponds to permuting {lean}`t` by
+{lean}`σ.symm` up to the modulus discrepancy
+{lean}`∏ i, ν (t i) ^ ((#{k : m | i < k} : ℤ) - #{k : m | σ i < k})`. -/
 theorem shiftedTorusChar_comp_equiv (ν : G →* H) (θ : m → G →* H) (σ : Equiv.Perm m) (t : m → G) :
     shiftedTorusChar ν (θ ∘ σ) t =
       shiftedTorusChar ν θ (t ∘ σ.symm) *
@@ -151,8 +166,9 @@ section LinearOrder
 
 variable {m G H : Type*} [Fintype m] [LinearOrder m] [Monoid G] [CommGroup H]
 
-/-- Exchanging two adjacent coordinate characters (`i ⋖ j`) in `shiftedTorusChar ν θ` amounts to
-exchanging the corresponding entries of `t`, up to the factor `ν (t i) / ν (t j)`. -/
+/-- Exchanging two adjacent coordinate characters ({lean}`i ⋖ j`) in {lean}`shiftedTorusChar ν θ`
+amounts to exchanging the corresponding entries of {lean}`t`, up to the factor
+{lean}`ν (t i) / ν (t j)`. -/
 theorem shiftedTorusChar_comp_swap (ν : G →* H) (θ : m → G →* H) {i j : m} (hcov : i ⋖ j)
     (t : m → G) :
     shiftedTorusChar ν (θ ∘ Equiv.swap i j) t =
@@ -184,8 +200,9 @@ namespace Valuation
 variable {R Γ₀ m H : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀]
   [Fintype m] [DecidableEq m] [Preorder m] [MulOneClass H] (v : Valuation R Γ₀)
 
-/-- The restriction of a character `χ` of the torus `m → Rˣ` to the dominant diagonal submonoid
-`v.dominantDiagSubmonoid m` of `GL_m(R)`, along `Matrix.GeneralLinearGroup.diagonal`. -/
+/-- The restriction of a character {lean}`χ` of the torus $`m \to R^x` to the dominant diagonal
+submonoid {lean}`v.dominantDiagSubmonoid m` of $`\operatorname{GL}_m(R)`, along
+{name}`Matrix.GeneralLinearGroup.diagonal`. -/
 noncomputable def dominantDiagChar (χ : (m → Rˣ) →* H) : v.dominantDiagSubmonoid m →* H :=
   (χ.comp (MonoidHom.ofInjective
       Matrix.GeneralLinearGroup.diagonal_injective).symm.toMonoidHom).comp
@@ -193,8 +210,8 @@ noncomputable def dominantDiagChar (χ : (m → Rˣ) →* H) : v.dominantDiagSub
       let ⟨t, _, ht⟩ := v.mem_dominantDiagSubmonoid_iff.mp hg
       ⟨t, ht⟩))
 
-/-- On a dominant diagonal matrix `Matrix.GeneralLinearGroup.diagonal t`, `v.dominantDiagChar χ`
-takes the value `χ t`. -/
+/-- On a dominant diagonal matrix {lean}`Matrix.GeneralLinearGroup.diagonal t`,
+{lean}`v.dominantDiagChar χ` takes the value {lean}`χ t`. -/
 @[simp]
 theorem dominantDiagChar_diagGL (χ : (m → Rˣ) →* H) {t : m → Rˣ}
     (ht : Matrix.GeneralLinearGroup.diagonal t ∈ v.dominantDiagSubmonoid m) :

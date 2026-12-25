@@ -9,6 +9,8 @@ public import TauCeti.GroupTheory.NormalSubgroup.Perfect.Product
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Simple
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RankOne
 
+set_option doc.verso true
+
 /-!
 # Subdirect products of symplectic groups
 
@@ -22,7 +24,7 @@ Zariski-closedness assumption.
 
 ## References
 
-* B. Lawrence and A. Venkatesh, *Diophantine problems and p-adic period mappings*, Invent. Math.
+* B. Lawrence and A. Venkatesh, _Diophantine problems and p-adic period mappings_, Invent. Math.
   221 (2020), §2.7, Lemma 2.12.
 -/
 
@@ -47,7 +49,7 @@ theorem surjective_pi_of_injective_comap_center {m : ι → ℕ} {a : K}
   apply MonoidHom.surjective_pi_of_injective_comap_center hf _ hsep
   exact fun _ N _ hN ↦ le_center_of_normal_of_ne_top (commutator_eq_top ha ha') N hN
 
-/-- **The symplectic plane case of Lawrence–Venkatesh, Lemma 2.12, on points.**
+/-- *The symplectic plane case of Lawrence–Venkatesh, Lemma 2.12, on points.*
 Surjections onto copies of the symplectic group of a plane are jointly surjective if
 every pair of factors admits unipotent images with unequal fixed-space dimensions.
 The witnessing element can have arbitrary images in all other factors. -/

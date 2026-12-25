@@ -12,6 +12,9 @@ public import Mathlib.SetTheory.Cardinal.Finite
 import Mathlib.GroupTheory.GroupAction.Transitive
 import TauCeti.GroupTheory.GroupAction.SubMulAction
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indices of simultaneous nonzero-vector stabilizers
@@ -23,12 +26,16 @@ its open subgroup cut out by the point stabilizer conditions at split places.
 
 ## Provenance
 
-The index formula and the power bound are adapted from `New.Filling.index_comap_vectorFixer`
-and the `h_pow_le` argument in `New.Filling.IsFillingData.massIntegral_mul_le_of_relIndex_eq`,
-respectively, in
+The index formula and the power bound are adapted from the source's lemma on the index of the comap
+of the vector fixer and the [power-bound step][grhlean-FixedLines-337] in the source's mass-integral
+bound for filling data with equal relative index, respectively, in
 [FixedLines.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FixedLines.lean)
-of `grh-lean` (at commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026
-Anthropic, PBC). The surjective division-ring forms are new.
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). The surjective division-ring forms are new.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[grhlean-FixedLines-337]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/FixedLines.lean#L337
 -/
 
 public section
@@ -40,11 +47,11 @@ namespace MonoidHom
 variable {G ι : Type*} [Group G] [Fintype ι] {n R : ι → Type*}
   [∀ i, Fintype (n i)] [∀ i, DecidableEq (n i)] [∀ i, Semiring (R i)]
 
-/-- Suppose the orbit of a specified tuple of nonzero vectors under `ρ` contains every such tuple.
-The subgroup fixing the vectors (not just their lines) has index the product of the `Nat.card`s
-of the nonzero-vector types. The index is zero if any of these types is infinite. Over division
-rings, surjectivity of `ρ` suffices; see
-`index_comap_pi_stabilizer_generalLinearGroup_of_surjective`. -/
+/-- Suppose the orbit of a specified tuple of nonzero vectors under {lean}`ρ` contains every such
+tuple. The subgroup fixing the vectors (not just their lines) has index the product of the
+{name}`Nat.card`s of the nonzero-vector types. The index is zero if any of these types is infinite.
+Over division rings, surjectivity of {lean}`ρ` suffices; see
+{forward}`index_comap_pi_stabilizer_generalLinearGroup_of_surjective`. -/
 theorem index_comap_pi_stabilizer_generalLinearGroup
     (ρ : G →* (∀ i, GL (n i) (R i))) {v : ∀ i, n i → R i} (hv : ∀ i, v i ≠ 0)
     (horbit : ∀ w : (∀ i, n i → R i), (∀ i, w i ≠ 0) → ∃ g : G, ∀ i, ρ g i • v i = w i) :
@@ -70,10 +77,10 @@ theorem index_comap_pi_stabilizer_generalLinearGroup
   rw [← hstab, index_stabilizer_of_transitive, Nat.card_pi]
   exact Finset.prod_congr rfl fun i _ ↦ by rw [Units.natCard_nonZeroSubMul, Nat.card_fun]
 
-/-- Over finite semirings, for a tuple of nonzero vectors whose orbit under `ρ` contains all such
-tuples, the simultaneous point stabilizer index is at least the product of the residue sizes
+/-- Over finite semirings, for a tuple of nonzero vectors whose orbit under {lean}`ρ` contains all
+such tuples, the simultaneous point stabilizer index is at least the product of the residue sizes
 raised to the prescribed exponents, provided each exponent is strictly below the dimension
-`Nat.card (n i)`. -/
+$`|n(i)|`. -/
 theorem prod_pow_le_index_comap_pi_stabilizer_generalLinearGroup [∀ i, Finite (R i)]
     (ρ : G →* (∀ i, GL (n i) (R i))) {v : ∀ i, n i → R i} (hv : ∀ i, v i ≠ 0)
     (horbit : ∀ w : (∀ i, n i → R i), (∀ i, w i ≠ 0) → ∃ g : G, ∀ i, ρ g i • v i = w i)
@@ -91,8 +98,9 @@ section DivisionRing
 variable {D : ι → Type*} [∀ i, DivisionRing (D i)]
 
 omit [Fintype ι] in
-/-- Over division rings, a surjective `ρ` carries any tuple of nonzero vectors to any other,
-since `GL (n i) (D i)` acts transitively on the nonzero vectors in each coordinate. -/
+/-- Over division rings, a surjective {lean}`ρ` carries any tuple of nonzero vectors to any other,
+since $`\operatorname{GL}(n(i), D(i))` acts transitively on the nonzero vectors in each coordinate.
+-/
 theorem exists_forall_generalLinearGroup_smul_eq_of_surjective
     (ρ : G →* (∀ i, GL (n i) (D i))) (hρ : Function.Surjective ρ) {v w : ∀ i, n i → D i}
     (hv : ∀ i, v i ≠ 0) (hw : ∀ i, w i ≠ 0) :
@@ -102,7 +110,7 @@ theorem exists_forall_generalLinearGroup_smul_eq_of_surjective
   exact ⟨g, fun i ↦ hg ▸ hh i⟩
 
 /-- Over division rings, the simultaneous point stabilizer of a tuple of nonzero vectors under a
-surjective `ρ` has index the product of the nonzero-vector counts. -/
+surjective {lean}`ρ` has index the product of the nonzero-vector counts. -/
 theorem index_comap_pi_stabilizer_generalLinearGroup_of_surjective
     (ρ : G →* (∀ i, GL (n i) (D i))) (hρ : Function.Surjective ρ) {v : ∀ i, n i → D i}
     (hv : ∀ i, v i ≠ 0) :
@@ -112,8 +120,8 @@ theorem index_comap_pi_stabilizer_generalLinearGroup_of_surjective
     ρ.exists_forall_generalLinearGroup_smul_eq_of_surjective hρ hv hw
 
 /-- Over finite division rings, the simultaneous point stabilizer index of a tuple of nonzero
-vectors under a surjective `ρ` is at least `∏ i, Nat.card (D i) ^ e i` when each exponent is
-strictly below the dimension `Nat.card (n i)`. -/
+vectors under a surjective {lean}`ρ` is at least {lean}`∏ i, Nat.card (D i) ^ e i` when each
+exponent is strictly below the dimension $`|n(i)|`. -/
 theorem prod_pow_le_index_comap_pi_stabilizer_generalLinearGroup_of_surjective
     [∀ i, Finite (D i)] (ρ : G →* (∀ i, GL (n i) (D i))) (hρ : Function.Surjective ρ)
     {v : ∀ i, n i → D i} (hv : ∀ i, v i ≠ 0) {e : ι → ℕ} (he : ∀ i, e i < Nat.card (n i)) :

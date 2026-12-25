@@ -13,74 +13,88 @@ import TauCeti.Data.Fin.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary.Permutation
 import TauCeti.LinearAlgebra.Matrix.IdealEntries
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard forms of matrices congruent to the identity
 
-Let `A` be a commutative ring, `I` an ideal of `A` and `n ≥ 1`. Following Bass, Milnor and
-Serre, a **standard form** at level `I` of `g ∈ GL (n + 1) A` is a factorization
-`g = L(a, y) e_{n,0}(t) R(b, p)` into a left corner matrix `L(a, y) = [[a, y], [0, 1]]`, the lower
-left elementary matrix `e_{n,0}(t)` and a right corner matrix `R(b, p) = [[1, p], [0, b]]`, with
-`a, b ∈ GL n A` congruent to the identity modulo `I` and the entries of `y`, `t` and `p` in `I`.
-The parameter `t` is the lower left entry of `g`; the other data are not determined by `g`.
+Let $`A` be a commutative ring, $`I` an ideal of $`A` and $`n \ge 1`. Following Bass, Milnor and
+Serre, a *standard form* at level $`I` of $`g \in \operatorname{GL} (n + 1) A` is a factorization
+$`g = L(a, y) e_{n,0}(t) R(b, p)` into a left corner matrix $`L(a, y) = [[a, y], [0, 1]]`, the lower
+left elementary matrix $`e_{n,0}(t)` and a right corner matrix $`R(b, p) = [[1, p], [0, b]]`, with
+$`a, b \in \operatorname{GL} n A` congruent to the identity modulo $`I` and the entries of
+{forward (full := Ideal.StandardForm.y)}`y`, {forward (full := Ideal.StandardForm.t)}`t` and
+{forward (full := Ideal.StandardForm.p)}`p` in $`I`. The parameter
+{forward (full := Ideal.StandardForm.t)}`t` is the lower left entry of $`g`; the other data are not
+determined by $`g`.
 
-The value of a standard form under a monoid homomorphism `κ : GL_n(A, I) → C` is `κ(a) κ(b)`,
-in this order. Two standard forms of the same matrix have the same value as soon as `κ` takes
-equal values at matrices in oriented relation `Rel I t` at the first index with `t ∈ I` and is
-invariant under conjugation by elementary matrices. Indeed, comparing two forms gives an identity
-`L(α, z) e_{n,0}(t) = e_{n,0}(t) R(β, q)`, which puts `α` in oriented relation with the conjugate
-of `β` by the elementary signed cyclic permutation matrix `TauCeti.signedCycleGL`; this
-conjugation shifts the indices of `β` cyclically by one.
+The value of a standard form under a monoid homomorphism $`\kappa : \operatorname{GL}_n(A, I) \to C`
+is $`\kappa(a) \kappa(b)`, in this order. Two standard forms of the same matrix have the same value
+as soon as $`\kappa` takes equal values at matrices in oriented relation {forward_lean}`Rel I t` at
+the first index with $`t \in I` and is invariant under conjugation by elementary matrices. Indeed,
+comparing two forms gives an identity $`L(\alpha, z) e_{n,0}(t) = e_{n,0}(t) R(\beta, q)`, which
+puts $`\alpha` in oriented relation with the conjugate of $`\beta` by the elementary signed cyclic
+permutation matrix {name}`TauCeti.signedCycleGL`; this conjugation shifts the indices of $`\beta`
+cyclically by one.
 
-Every matrix congruent to the identity modulo `I` has a standard form when `A` has stable range
-at most `n` and every unimodular column of length `n` congruent to the first standard column is
-the first column of a matrix of `GL_n(A, I)`: shorten the first column of the matrix with
-coefficients in `I`, then complete the shortened column. For `n = 2` the completion exists over
-every commutative ring, so stable range at most two suffices.
+Every matrix congruent to the identity modulo $`I` has a standard form when $`A` has stable range at
+most $`n` and every unimodular column of length $`n` congruent to the first standard column is the
+first column of a matrix of $`\operatorname{GL}_n(A, I)`: shorten the first column of the matrix
+with coefficients in $`I`, then complete the shortened column. For $`n = 2` the completion exists
+over every commutative ring, so stable range at most two suffices.
 
-Choosing a standard form gives the value function `Ideal.standardFormValue`, defined on all of
-`GL (n + 1) A`, with value `1` at the matrices without a standard form.
+Choosing a standard form gives the value function {forward}`Ideal.standardFormValue`, defined on all
+of $`\operatorname{GL}(n + 1, A)`, with value $`1` at the matrices without a standard form.
 
 ## Main definitions
 
-* `Ideal.StandardForm I g`: the standard forms of `g` at level `I`.
-* `Ideal.StandardForm.value κ s`: the value `κ(a) κ(b)` of a standard form `s`.
-* `Ideal.standardFormValue I κ g`: the value of a chosen standard form of `g`.
+* {forward}`Ideal.StandardForm` applied to $`I` and $`g`: the standard forms of $`g` at level $`I`.
+* {forward_lean}`Ideal.StandardForm.value κ s`: the value $`\kappa(a) \kappa(b)` of a standard form
+  $`s`.
+* {forward_lean}`Ideal.standardFormValue I κ g`: the value of a chosen standard form of $`g`.
 
 ## Main results
 
-* `Ideal.StandardForm.apply_last_zero`: the parameter `t` is the lower left entry.
-* `Ideal.StandardForm.value_eq_value`: any two standard forms of a matrix have the same value.
-* `TauCeti.HasStableRangeLE.nonempty_standardForm`: existence of standard forms under the stable
-  range and completion hypotheses, and `TauCeti.HasStableRangeLE.nonempty_standardForm_fin_three`:
-  existence in `GL 3` over a ring of stable range at most two.
-* `Ideal.standardFormValue_eq_value`, `Ideal.standardFormValue_one`,
-  `Ideal.standardFormValue_leftCornerGL`, `Ideal.standardFormValue_rightCornerGL`: under the
-  hypotheses of `Ideal.StandardForm.value_eq_value`, the value function is computed by any
-  standard form, is `1` at the identity and restricts to `κ` on both corners.
-* `Ideal.standardFormValue_leftCornerGL_mul`, `Ideal.standardFormValue_mul_rightCornerGL`: under
-  the hypotheses of `Ideal.StandardForm.value_eq_value`, covariance under left corner matrices on
-  the left and right corner matrices on the right.
-* `Ideal.standardFormValue_comp`, `Ideal.standardFormValue_ofLE`: naturality under
-  postcomposition and, under the hypotheses of `Ideal.StandardForm.value_eq_value` at the larger
-  level, under enlarging the ideal.
-* `Ideal.standardFormValue_mem_mrange`, `Ideal.standardFormValue_mem_range`: the value function
-  lands in the image of `κ`.
-* `Ideal.nonempty_standardForm_leftCornerGL_mul_iff`,
-  `Ideal.nonempty_standardForm_mul_rightCornerGL_iff`: multiplying by a corner matrix at level `I`
-  preserves and reflects the existence of a standard form.
+* {forward}`Ideal.StandardForm.apply_last_zero`: the parameter
+  {forward (full := Ideal.StandardForm.t)}`t` is the lower left entry.
+* {forward}`Ideal.StandardForm.value_eq_value`: any two standard forms of a matrix have the same
+  value.
+* {forward}`TauCeti.HasStableRangeLE.nonempty_standardForm`: existence of standard forms under the
+  stable range and completion hypotheses, and
+  {forward}`TauCeti.HasStableRangeLE.nonempty_standardForm_fin_three`: existence in
+  $`\operatorname{GL} 3` over a ring of stable range at most two.
+* {forward}`Ideal.standardFormValue_eq_value`, {forward}`Ideal.standardFormValue_one`,
+  {forward}`Ideal.standardFormValue_leftCornerGL`, {forward}`Ideal.standardFormValue_rightCornerGL`:
+  under the hypotheses of {forward}`Ideal.StandardForm.value_eq_value`, the value function is
+  computed by any standard form, is $`1` at the identity and restricts to $`\kappa` on both corners.
+* {forward}`Ideal.standardFormValue_leftCornerGL_mul`,
+  {forward}`Ideal.standardFormValue_mul_rightCornerGL`: under the hypotheses of
+  {forward}`Ideal.StandardForm.value_eq_value`, covariance under left corner matrices on the left
+  and right corner matrices on the right.
+* {forward}`Ideal.standardFormValue_comp`, {forward}`Ideal.standardFormValue_ofLE`: naturality under
+  postcomposition and, under the hypotheses of {forward}`Ideal.StandardForm.value_eq_value` at the
+  larger level, under enlarging the ideal.
+* {forward}`Ideal.standardFormValue_mem_mrange`, {forward}`Ideal.standardFormValue_mem_range`: the
+  value function lands in the image of $`\kappa`.
+* {forward}`Ideal.nonempty_standardForm_leftCornerGL_mul_iff`,
+  {forward}`Ideal.nonempty_standardForm_mul_rightCornerGL_iff`: multiplying by a corner matrix at
+  level $`I` preserves and reflects the existence of a standard form.
 
 ## Implementation notes
 
-The lemmas on `Ideal.standardFormValue` that assume the hypotheses of
-`Ideal.StandardForm.value_eq_value` are not simp lemmas: these hypotheses quantify over
-`GL_n(A, I)` and are not in simp normal form, so the default discharger of `simp` cannot prove
-them, even when they are passed to `simp` as facts. Rewrite with these lemmas instead.
+The lemmas on {forward}`Ideal.standardFormValue` that assume the hypotheses of
+{forward}`Ideal.StandardForm.value_eq_value` are not simp lemmas: these hypotheses quantify over
+$`\operatorname{GL}_n(A, I)` and are not in simp normal form, so the default discharger of
+{tactic}`simp` cannot prove them, even when they are passed to {tactic}`simp` as facts. Rewrite with
+these lemmas instead.
 
 ## References
 
-* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS **33** (1967), §8.
+* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  *33* (1967), §8.
 -/
 public section
 
@@ -96,8 +110,8 @@ section Compare
 
 variable {m : ℕ} {α β : GL (Fin (m + 1)) A} {z q : Fin (m + 1) → A} {t : A}
 
-/-- The entries of an identity `L(α, z) e_{m+1,0}(t) = e_{m+1,0}(t) R(β, q)`: the row `0`, the
-rows `1, …, m` and the last row. -/
+/-- The entries of an identity $`L(\alpha, z) e_{m+1,0}(t) = e_{m+1,0}(t) R(\beta, q)`: the row
+$`0`, the rows $`1, \ldots, m` and the last row. -/
 private theorem entries_of_leftCornerGL_mul_eq
     (h : leftCornerGL α z * transvectionUnit Fin.last_pos'.ne' t =
       transvectionUnit Fin.last_pos'.ne' t * rightCornerGL β q) :
@@ -133,9 +147,9 @@ private theorem entries_of_leftCornerGL_mul_eq
   · simpa [hR₃, hR₄] using eLR
   · simpa [hR₂] using eR l.succ
 
-/-- Comparing two standard forms: if `L(α, z) e_{m+1,0}(t) = e_{m+1,0}(t) R(β, q)` and `z 0 ∈ I`,
-then `α` is in oriented relation `Rel I t` at the first index with the conjugate of `β` by
-`signedCycleGL m`. -/
+/-- Comparing two standard forms: if $`L(\alpha, z) e_{m+1,0}(t) = e_{m+1,0}(t) R(\beta, q)` and
+{lean}`z 0 ∈ I`, then {lean}`α` is in oriented relation {forward_lean}`Rel I t` at the first index
+with the conjugate of {lean}`β` by $`\operatorname{signedCycleGL}(m)`. -/
 private theorem orientedRel_signedCycleGL {I : Ideal A}
     (h : leftCornerGL α z * transvectionUnit Fin.last_pos'.ne' t =
       transvectionUnit Fin.last_pos'.ne' t * rightCornerGL β q) (hz : z 0 ∈ I) :
@@ -178,11 +192,13 @@ open TauCeti
 
 variable {n : ℕ} [NeZero n] (I : Ideal A)
 
-/-- A **standard form** at level `I` of a matrix `g ∈ GL (n + 1) A`: a factorization
-`g = L(a, y) e_{n,0}(t) R(b, p)` into the left corner matrix `L(a, y) = [[a, y], [0, 1]]`, the
-lower left elementary matrix `e_{n,0}(t)` and the right corner matrix `R(b, p) = [[1, p], [0, b]]`,
-where `a, b ∈ GL n A` are congruent to the identity modulo `I` and the entries of `y`, `t` and `p`
-lie in `I`. Only `t` is determined by `g`. -/
+/-- A *standard form* at level {lean}`I` of a matrix $`g \in \operatorname{GL} (n + 1) A`: a
+factorization $`g = L(a, y) e_{n,0}(t) R(b, p)` into the left corner matrix
+$`L(a, y) = [[a, y], [0, 1]]`, the lower left elementary matrix $`e_{n,0}(t)` and the right corner
+matrix $`R(b, p) = [[1, p], [0, b]]`, where $`a, b \in \operatorname{GL} n A` are congruent to the
+identity modulo {lean}`I` and the entries of {forward (full := Ideal.StandardForm.y)}`y`,
+{forward (full := Ideal.StandardForm.t)}`t` and {forward (full := Ideal.StandardForm.p)}`p` lie in
+{lean}`I`. Only {forward (full := Ideal.StandardForm.t)}`t` is determined by {lean}`g`. -/
 structure StandardForm (g : GL (Fin (n + 1)) A) where
   /-- The upper left block of the left corner matrix. -/
   a : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker
@@ -194,13 +210,13 @@ structure StandardForm (g : GL (Fin (n + 1)) A) where
   b : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker
   /-- The first row of the right corner matrix after its first entry. -/
   p : Fin n → A
-  /-- The entries of `y` lie in `I`. -/
+  /-- The entries of {name (full := Ideal.StandardForm.y)}`y` lie in {lean}`I`. -/
   y_mem (i : Fin n) : y i ∈ I
-  /-- The parameter `t` lies in `I`. -/
+  /-- The parameter {name (full := Ideal.StandardForm.t)}`t` lies in {lean}`I`. -/
   t_mem : t ∈ I
-  /-- The entries of `p` lie in `I`. -/
+  /-- The entries of {name (full := Ideal.StandardForm.p)}`p` lie in {lean}`I`. -/
   p_mem (j : Fin n) : p j ∈ I
-  /-- The factorization `g = L(a, y) e_{n,0}(t) R(b, p)`. -/
+  /-- The factorization $`g = L(a, y) e_{n,0}(t) R(b, p)`. -/
   mul_eq : leftCornerGL (a : GL (Fin n) A) y * transvectionUnit Fin.last_pos'.ne' t *
     rightCornerGL (b : GL (Fin n) A) p = g
 
@@ -208,16 +224,16 @@ namespace StandardForm
 
 variable {I} {g : GL (Fin (n + 1)) A}
 
-/-- The parameter `t` of a standard form is the lower left entry of the matrix. -/
+/-- The parameter {name}`t` of a standard form is the lower left entry of the matrix. -/
 theorem apply_last_zero (s : I.StandardForm g) :
     (g : Matrix (Fin (n + 1)) (Fin (n + 1)) A) (Fin.last n) 0 = s.t := by
   have h := coe_leftCornerGL_mul_transvectionUnit_mul_rightCornerGL_last_zero (s.a : GL (Fin n) A)
     s.y Fin.last_pos'.ne' s.t s.b s.p
   rwa [s.mul_eq] at h
 
-/-- Two standard forms of a matrix are equal as soon as their left corner matrices `L(a, y)`
-agree: the parameter `t` of both is the lower left entry of the matrix, and then
-`R(b, p) = (L(a, y) e_{n,0}(t))⁻¹ g`. -/
+/-- Two standard forms of a matrix are equal as soon as their left corner matrices $`L(a, y)`
+agree: the parameter {name}`t` of both is the lower left entry of the matrix, and then
+$`R(b, p) = (L(a, y) e_{n,0}(t))^{-1} g`. -/
 @[ext]
 theorem ext {s s' : I.StandardForm g} (ha : s.a = s'.a) (hy : s.y = s'.y) : s = s' := by
   have ht : s.t = s'.t := s.apply_last_zero.symm.trans s'.apply_last_zero
@@ -231,7 +247,8 @@ theorem ext {s s' : I.StandardForm g} (ha : s.a = s'.a) (hy : s.y = s'.y) : s = 
   rw [mk.injEq]
   exact ⟨ha, hy, ht, hb, hp⟩
 
-/-- A matrix with a standard form at level `I` is congruent to the identity modulo `I`. -/
+/-- A matrix with a standard form at level {lean}`I` is congruent to the identity modulo {lean}`I`.
+-/
 theorem mem_ker (s : I.StandardForm g) :
     g ∈ (GeneralLinearGroup.map (n := Fin (n + 1)) (Ideal.Quotient.mk I)).ker := by
   rw [← s.mul_eq]
@@ -241,7 +258,7 @@ theorem mem_ker (s : I.StandardForm g) :
     ((rightCornerGL_mem_ker_map_quotientMk_iff I _ _).2 ⟨s.b.property, s.p_mem⟩)
 
 variable (I) in
-/-- The standard form `1 = L(1, 0) e_{n,0}(0) R(1, 0)` of the identity matrix. -/
+/-- The standard form $`1 = L(1, 0) e_{n,0}(0) R(1, 0)` of the identity matrix. -/
 def one : I.StandardForm (1 : GL (Fin (n + 1)) A) where
   a := 1
   y := 0
@@ -253,7 +270,7 @@ def one : I.StandardForm (1 : GL (Fin (n + 1)) A) where
   p_mem _ := I.zero_mem
   mul_eq := by simp
 
-/-- The standard form `L(a, y) = L(a, y) e_{n,0}(0) R(1, 0)` of a left corner matrix. -/
+/-- The standard form $`L(a, y) = L(a, y) e_{n,0}(0) R(1, 0)` of a left corner matrix. -/
 def leftCorner (a : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
     {y : Fin n → A} (hy : ∀ i, y i ∈ I) : I.StandardForm (leftCornerGL (a : GL (Fin n) A) y) where
   a := a
@@ -266,7 +283,7 @@ def leftCorner (a : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).
   p_mem _ := I.zero_mem
   mul_eq := by simp
 
-/-- The standard form `R(b, p) = L(1, 0) e_{n,0}(0) R(b, p)` of a right corner matrix. -/
+/-- The standard form $`R(b, p) = L(1, 0) e_{n,0}(0) R(b, p)` of a right corner matrix. -/
 def rightCorner (b : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
     {p : Fin n → A} (hp : ∀ j, p j ∈ I) : I.StandardForm (rightCornerGL (b : GL (Fin n) A) p) where
   a := 1
@@ -279,8 +296,8 @@ def rightCorner (b : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I))
   p_mem := hp
   mul_eq := by simp
 
-/-- Multiplying a standard form on the left by a left corner matrix at level `I`:
-`L(a', y') L(a, y) e_{n,0}(t) R(b, p) = L(a' a, a' y + y') e_{n,0}(t) R(b, p)`. -/
+/-- Multiplying a standard form on the left by a left corner matrix at level {lean}`I`:
+$`L(a', y') L(a, y) e_{n,0}(t) R(b, p) = L(a' a, a' y + y') e_{n,0}(t) R(b, p)`. -/
 def leftCornerGLMul (a' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
     {y' : Fin n → A} (hy' : ∀ i, y' i ∈ I) (s : I.StandardForm g) :
     I.StandardForm (leftCornerGL (a' : GL (Fin n) A) y' * g) where
@@ -298,8 +315,8 @@ def leftCornerGLMul (a' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.m
     conv_rhs => rw [← s.mul_eq]
     simp only [← mul_assoc, leftCornerGL_mul_leftCornerGL, Subgroup.coe_mul]
 
-/-- Multiplying a standard form on the right by a right corner matrix at level `I`:
-`L(a, y) e_{n,0}(t) R(b, p) R(b', p') = L(a, y) e_{n,0}(t) R(b b', p' + p b')`. -/
+/-- Multiplying a standard form on the right by a right corner matrix at level {lean}`I`:
+$`L(a, y) e_{n,0}(t) R(b, p) R(b', p') = L(a, y) e_{n,0}(t) R(b b', p' + p b')`. -/
 def mulRightCornerGL (s : I.StandardForm g)
     (b' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
     {p' : Fin n → A} (hp' : ∀ j, p' j ∈ I) :
@@ -318,7 +335,7 @@ def mulRightCornerGL (s : I.StandardForm g)
     conv_rhs => rw [← s.mul_eq]
     simp only [mul_assoc, rightCornerGL_mul_rightCornerGL, Subgroup.coe_mul]
 
-/-- A standard form at level `I` is a standard form at every level `J ≥ I`. -/
+/-- A standard form at level {lean}`I` is a standard form at every level $`J \ge I`. -/
 def ofLE {J : Ideal A} (hIJ : I ≤ J) (s : I.StandardForm g) : J.StandardForm g where
   a := Subgroup.inclusion (GeneralLinearGroup.ker_map_quotientMk_mono hIJ) s.a
   y := s.y
@@ -332,23 +349,23 @@ def ofLE {J : Ideal A} (hIJ : I ≤ J) (s : I.StandardForm g) : J.StandardForm g
 
 /-! ### Fields of the standard forms constructed above -/
 
-/-- The `a`-field of the standard form `one I` of the identity is `1`. -/
+/-- The {name}`a`-field of the standard form {lean}`one (n := n) I` of the identity is $`1`. -/
 @[simp]
 theorem one_a : (one (n := n) I).a = 1 := (rfl)
 
-/-- The `y`-field of the standard form `one I` of the identity is `0`. -/
+/-- The {name}`y`-field of the standard form {lean}`one (n := n) I` of the identity is $`0`. -/
 @[simp]
 theorem one_y : (one (n := n) I).y = 0 := (rfl)
 
-/-- The `t`-field of the standard form `one I` of the identity is `0`. -/
+/-- The {name}`t`-field of the standard form {lean}`one (n := n) I` of the identity is $`0`. -/
 @[simp]
 theorem one_t : (one (n := n) I).t = 0 := (rfl)
 
-/-- The `b`-field of the standard form `one I` of the identity is `1`. -/
+/-- The {name}`b`-field of the standard form {lean}`one (n := n) I` of the identity is $`1`. -/
 @[simp]
 theorem one_b : (one (n := n) I).b = 1 := (rfl)
 
-/-- The `p`-field of the standard form `one I` of the identity is `0`. -/
+/-- The {name}`p`-field of the standard form {lean}`one (n := n) I` of the identity is $`0`. -/
 @[simp]
 theorem one_p : (one (n := n) I).p = 0 := (rfl)
 
@@ -357,23 +374,23 @@ section LeftCorner
 variable (a : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
   {y : Fin n → A} (hy : ∀ i, y i ∈ I)
 
-/-- The `a`-field of the standard form `leftCorner a hy` of `L(a, y)` is `a`. -/
+/-- The {name}`a`-field of the standard form {lean}`leftCorner a hy` of $`L(a, y)` is {name}`a`. -/
 @[simp]
 theorem leftCorner_a : (leftCorner a hy).a = a := (rfl)
 
-/-- The `y`-field of the standard form `leftCorner a hy` of `L(a, y)` is `y`. -/
+/-- The {name}`y`-field of the standard form {lean}`leftCorner a hy` of $`L(a, y)` is {name}`y`. -/
 @[simp]
 theorem leftCorner_y : (leftCorner a hy).y = y := (rfl)
 
-/-- The `t`-field of the standard form `leftCorner a hy` of `L(a, y)` is `0`. -/
+/-- The {name}`t`-field of the standard form {lean}`leftCorner a hy` of $`L(a, y)` is $`0`. -/
 @[simp]
 theorem leftCorner_t : (leftCorner a hy).t = 0 := (rfl)
 
-/-- The `b`-field of the standard form `leftCorner a hy` of `L(a, y)` is `1`. -/
+/-- The {name}`b`-field of the standard form {lean}`leftCorner a hy` of $`L(a, y)` is $`1`. -/
 @[simp]
 theorem leftCorner_b : (leftCorner a hy).b = 1 := (rfl)
 
-/-- The `p`-field of the standard form `leftCorner a hy` of `L(a, y)` is `0`. -/
+/-- The {name}`p`-field of the standard form {lean}`leftCorner a hy` of $`L(a, y)` is $`0`. -/
 @[simp]
 theorem leftCorner_p : (leftCorner a hy).p = 0 := (rfl)
 
@@ -384,23 +401,23 @@ section RightCorner
 variable (b : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
   {p : Fin n → A} (hp : ∀ j, p j ∈ I)
 
-/-- The `a`-field of the standard form `rightCorner b hp` of `R(b, p)` is `1`. -/
+/-- The {name}`a`-field of the standard form {lean}`rightCorner b hp` of $`R(b, p)` is $`1`. -/
 @[simp]
 theorem rightCorner_a : (rightCorner b hp).a = 1 := (rfl)
 
-/-- The `y`-field of the standard form `rightCorner b hp` of `R(b, p)` is `0`. -/
+/-- The {name}`y`-field of the standard form {lean}`rightCorner b hp` of $`R(b, p)` is $`0`. -/
 @[simp]
 theorem rightCorner_y : (rightCorner b hp).y = 0 := (rfl)
 
-/-- The `t`-field of the standard form `rightCorner b hp` of `R(b, p)` is `0`. -/
+/-- The {name}`t`-field of the standard form {lean}`rightCorner b hp` of $`R(b, p)` is $`0`. -/
 @[simp]
 theorem rightCorner_t : (rightCorner b hp).t = 0 := (rfl)
 
-/-- The `b`-field of the standard form `rightCorner b hp` of `R(b, p)` is `b`. -/
+/-- The {name}`b`-field of the standard form {lean}`rightCorner b hp` of $`R(b, p)` is {name}`b`. -/
 @[simp]
 theorem rightCorner_b : (rightCorner b hp).b = b := (rfl)
 
-/-- The `p`-field of the standard form `rightCorner b hp` of `R(b, p)` is `p`. -/
+/-- The {name}`p`-field of the standard form {lean}`rightCorner b hp` of $`R(b, p)` is {name}`p`. -/
 @[simp]
 theorem rightCorner_p : (rightCorner b hp).p = p := (rfl)
 
@@ -411,25 +428,26 @@ section LeftCornerGLMul
 variable (a' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
   {y' : Fin n → A} (hy' : ∀ i, y' i ∈ I) (s : I.StandardForm g)
 
-/-- The `a`-field of `s.leftCornerGLMul a' hy'` is `a' s.a`. -/
+/-- The {name}`a`-field of {lean}`s.leftCornerGLMul a' hy'` is {lean}`a' * s.a`. -/
 @[simp]
 theorem leftCornerGLMul_a : (s.leftCornerGLMul a' hy').a = a' * s.a := (rfl)
 
-/-- The `y`-field of `s.leftCornerGLMul a' hy'` is `a' s.y + y'`. -/
+/-- The {name}`y`-field of {lean}`s.leftCornerGLMul a' hy'` is
+{lean}`((a' : GL (Fin n) A) : Matrix (Fin n) (Fin n) A) *ᵥ s.y + y'`. -/
 @[simp]
 theorem leftCornerGLMul_y :
     (s.leftCornerGLMul a' hy').y = ((a' : GL (Fin n) A) : Matrix (Fin n) (Fin n) A) *ᵥ s.y + y' :=
   (rfl)
 
-/-- The `t`-field of `s.leftCornerGLMul a' hy'` is `s.t`. -/
+/-- The {name}`t`-field of {lean}`s.leftCornerGLMul a' hy'` is {lean}`s.t`. -/
 @[simp]
 theorem leftCornerGLMul_t : (s.leftCornerGLMul a' hy').t = s.t := (rfl)
 
-/-- The `b`-field of `s.leftCornerGLMul a' hy'` is `s.b`. -/
+/-- The {name}`b`-field of {lean}`s.leftCornerGLMul a' hy'` is {lean}`s.b`. -/
 @[simp]
 theorem leftCornerGLMul_b : (s.leftCornerGLMul a' hy').b = s.b := (rfl)
 
-/-- The `p`-field of `s.leftCornerGLMul a' hy'` is `s.p`. -/
+/-- The {name}`p`-field of {lean}`s.leftCornerGLMul a' hy'` is {lean}`s.p`. -/
 @[simp]
 theorem leftCornerGLMul_p : (s.leftCornerGLMul a' hy').p = s.p := (rfl)
 
@@ -441,23 +459,24 @@ variable (s : I.StandardForm g)
   (b' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
   {p' : Fin n → A} (hp' : ∀ j, p' j ∈ I)
 
-/-- The `a`-field of `s.mulRightCornerGL b' hp'` is `s.a`. -/
+/-- The {name}`a`-field of {lean}`s.mulRightCornerGL b' hp'` is {lean}`s.a`. -/
 @[simp]
 theorem mulRightCornerGL_a : (s.mulRightCornerGL b' hp').a = s.a := (rfl)
 
-/-- The `y`-field of `s.mulRightCornerGL b' hp'` is `s.y`. -/
+/-- The {name}`y`-field of {lean}`s.mulRightCornerGL b' hp'` is {lean}`s.y`. -/
 @[simp]
 theorem mulRightCornerGL_y : (s.mulRightCornerGL b' hp').y = s.y := (rfl)
 
-/-- The `t`-field of `s.mulRightCornerGL b' hp'` is `s.t`. -/
+/-- The {name}`t`-field of {lean}`s.mulRightCornerGL b' hp'` is {lean}`s.t`. -/
 @[simp]
 theorem mulRightCornerGL_t : (s.mulRightCornerGL b' hp').t = s.t := (rfl)
 
-/-- The `b`-field of `s.mulRightCornerGL b' hp'` is `s.b b'`. -/
+/-- The {name}`b`-field of {lean}`s.mulRightCornerGL b' hp'` is {lean}`s.b * b'`. -/
 @[simp]
 theorem mulRightCornerGL_b : (s.mulRightCornerGL b' hp').b = s.b * b' := (rfl)
 
-/-- The `p`-field of `s.mulRightCornerGL b' hp'` is `p' + s.p b'`. -/
+/-- The {name}`p`-field of {lean}`s.mulRightCornerGL b' hp'` is
+{lean}`p' + s.p ᵥ* ((b' : GL (Fin n) A) : Matrix (Fin n) (Fin n) A)`. -/
 @[simp]
 theorem mulRightCornerGL_p :
     (s.mulRightCornerGL b' hp').p = p' + s.p ᵥ* ((b' : GL (Fin n) A) : Matrix (Fin n) (Fin n) A) :=
@@ -469,27 +488,29 @@ section OfLE
 
 variable {J : Ideal A} (hIJ : I ≤ J) (s : I.StandardForm g)
 
-/-- The `a`-field of `s.ofLE hIJ` is the image of `s.a` in `GL_n(A, J)`. -/
+/-- The {name}`a`-field of {lean}`s.ofLE hIJ` is the image of {lean}`s.a` in
+$`\operatorname{GL}_n(A, J)`. -/
 @[simp]
 theorem ofLE_a :
     (s.ofLE hIJ).a = Subgroup.inclusion (GeneralLinearGroup.ker_map_quotientMk_mono hIJ) s.a :=
   (rfl)
 
-/-- The `y`-field of `s.ofLE hIJ` is `s.y`. -/
+/-- The {name}`y`-field of {lean}`s.ofLE hIJ` is {lean}`s.y`. -/
 @[simp]
 theorem ofLE_y : (s.ofLE hIJ).y = s.y := (rfl)
 
-/-- The `t`-field of `s.ofLE hIJ` is `s.t`. -/
+/-- The {name}`t`-field of {lean}`s.ofLE hIJ` is {lean}`s.t`. -/
 @[simp]
 theorem ofLE_t : (s.ofLE hIJ).t = s.t := (rfl)
 
-/-- The `b`-field of `s.ofLE hIJ` is the image of `s.b` in `GL_n(A, J)`. -/
+/-- The {name}`b`-field of {lean}`s.ofLE hIJ` is the image of {lean}`s.b` in
+$`\operatorname{GL}_n(A, J)`. -/
 @[simp]
 theorem ofLE_b :
     (s.ofLE hIJ).b = Subgroup.inclusion (GeneralLinearGroup.ker_map_quotientMk_mono hIJ) s.b :=
   (rfl)
 
-/-- The `p`-field of `s.ofLE hIJ` is `s.p`. -/
+/-- The {name}`p`-field of {lean}`s.ofLE hIJ` is {lean}`s.p`. -/
 @[simp]
 theorem ofLE_p : (s.ofLE hIJ).p = s.p := (rfl)
 
@@ -499,41 +520,41 @@ end OfLE
 
 variable {C : Type*} [MulOneClass C]
 
-/-- The value `κ(a) κ(b)` of a standard form `g = L(a, y) e_{n,0}(t) R(b, p)` under
-`κ : GL_n(A, I) → C`. -/
+/-- The value $`\kappa(a) \kappa(b)` of a standard form $`g = L(a, y) e_{n,0}(t) R(b, p)` under
+$`\kappa : \operatorname{GL}_n(A, I) \to C`. -/
 def value (κ : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker →* C)
     (s : I.StandardForm g) : C :=
   κ s.a * κ s.b
 
 variable (κ : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker →* C)
 
-/-- The value of a standard form `g = L(a, y) e_{n,0}(t) R(b, p)` is `κ(a) κ(b)`. -/
+/-- The value of a standard form $`g = L(a, y) e_{n,0}(t) R(b, p)` is $`\kappa(a) \kappa(b)`. -/
 theorem value_def (s : I.StandardForm g) : s.value κ = κ s.a * κ s.b := (rfl)
 
-/-- The value of a standard form lies in the image of `κ`. -/
+/-- The value of a standard form lies in the image of {lean}`κ`. -/
 theorem value_mem_mrange (s : I.StandardForm g) : s.value κ ∈ MonoidHom.mrange κ := by
   rw [value_def, ← map_mul]
   exact MonoidHom.mem_mrange.2 ⟨_, rfl⟩
 
-/-- The value of the standard form `L(1, 0) e_{n,0}(0) R(1, 0)` of the identity is `1`. -/
+/-- The value of the standard form $`L(1, 0) e_{n,0}(0) R(1, 0)` of the identity is $`1`. -/
 @[simp]
 theorem value_one : (one I).value κ = 1 := by
   simp [value_def]
 
-/-- The value of the standard form `L(a, y) e_{n,0}(0) R(1, 0)` of `L(a, y)` is `κ(a)`. -/
+/-- The value of the standard form $`L(a, y) e_{n,0}(0) R(1, 0)` of $`L(a, y)` is $`\kappa(a)`. -/
 @[simp]
 theorem value_leftCorner (a : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
     {y : Fin n → A} (hy : ∀ i, y i ∈ I) : (leftCorner a hy).value κ = κ a := by
   simp [value_def]
 
-/-- The value of the standard form `L(1, 0) e_{n,0}(0) R(b, p)` of `R(b, p)` is `κ(b)`. -/
+/-- The value of the standard form $`L(1, 0) e_{n,0}(0) R(b, p)` of $`R(b, p)` is $`\kappa(b)`. -/
 @[simp]
 theorem value_rightCorner (b : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker)
     {p : Fin n → A} (hp : ∀ j, p j ∈ I) : (rightCorner b hp).value κ = κ b := by
   simp [value_def]
 
-/-- Multiplying a standard form on the left by `L(a', y')` multiplies its value on the left by
-`κ(a')`. -/
+/-- Multiplying a standard form on the left by $`L(a', y')` multiplies its value on the left by
+$`\kappa(a')`. -/
 @[simp]
 theorem value_leftCornerGLMul
     (a' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {y' : Fin n → A}
@@ -541,8 +562,8 @@ theorem value_leftCornerGLMul
     (s.leftCornerGLMul a' hy').value κ = κ a' * s.value κ := by
   simp only [value_def, leftCornerGLMul_a, leftCornerGLMul_b, ← map_mul, mul_assoc]
 
-/-- Multiplying a standard form on the right by `R(b', p')` multiplies its value on the right by
-`κ(b')`. -/
+/-- Multiplying a standard form on the right by $`R(b', p')` multiplies its value on the right by
+$`\kappa(b')`. -/
 @[simp]
 theorem value_mulRightCornerGL (s : I.StandardForm g)
     (b' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {p' : Fin n → A}
@@ -564,9 +585,10 @@ theorem value_ofLE {J : Ideal A} (hIJ : I ≤ J)
       s.value (κ.comp (Subgroup.inclusion (GeneralLinearGroup.ker_map_quotientMk_mono hIJ))) := by
   simp only [value_def, ofLE_a, ofLE_b, MonoidHom.coe_comp, Function.comp_apply]
 
-/-- **Independence of the standard form** (Bass–Milnor–Serre, §8): if `κ` takes equal values at
-matrices in oriented relation `Rel I t` at the first index with `t ∈ I`, and is invariant under
-conjugation by elementary matrices, then any two standard forms of a matrix have the same value. -/
+/-- *Independence of the standard form* (Bass–Milnor–Serre, §8): if {lean}`κ` takes equal values at
+matrices in oriented relation {forward_lean (ns := Ideal)}`Rel I t` at the first index with
+$`t \in I`, and is invariant under conjugation by elementary matrices, then any two standard forms
+of a matrix have the same value. -/
 theorem value_eq_value
     (hrel : ∀ t ∈ I, ∀ x x' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker,
       I.OrientedRel 0 t ((x : GL (Fin n) A) : Matrix (Fin n) (Fin n) A)
@@ -617,8 +639,8 @@ section CornerMul
 
 variable {I} {g : GL (Fin (n + 1)) A}
 
-/-- Multiplying on the left by a left corner matrix `L(a', y')` at level `I` preserves and reflects
-the existence of a standard form at level `I`. -/
+/-- Multiplying on the left by a left corner matrix $`L(a', y')` at level {lean}`I` preserves and
+reflects the existence of a standard form at level {lean}`I`. -/
 theorem nonempty_standardForm_leftCornerGL_mul_iff
     (a' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {y' : Fin n → A}
     (hy' : ∀ i, y' i ∈ I) :
@@ -637,8 +659,8 @@ theorem nonempty_standardForm_leftCornerGL_mul_iff
   rw [hg]
   exact ⟨s.leftCornerGLMul a'⁻¹ hy''⟩
 
-/-- Multiplying on the right by a right corner matrix `R(b', p')` at level `I` preserves and
-reflects the existence of a standard form at level `I`. -/
+/-- Multiplying on the right by a right corner matrix $`R(b', p')` at level {lean}`I` preserves and
+reflects the existence of a standard form at level {lean}`I`. -/
 theorem nonempty_standardForm_mul_rightCornerGL_iff
     (b' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {p' : Fin n → A}
     (hp' : ∀ j, p' j ∈ I) :
@@ -667,14 +689,14 @@ variable {C : Type*} [MulOneClass C]
   (κ : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker →* C)
 
 open Classical in
-/-- The value under `κ : GL_n(A, I) → C` of a chosen standard form of `g` at level `I`, and `1`
-when `g` has no standard form. -/
+/-- The value under $`\kappa : \operatorname{GL}_n(A, I) \to C` of a chosen standard form of
+{lean}`g` at level {lean}`I`, and $`1` when {lean}`g` has no standard form. -/
 noncomputable def standardFormValue (g : GL (Fin (n + 1)) A) : C :=
   if h : Nonempty (I.StandardForm g) then h.some.value κ else 1
 
 variable {I} {g : GL (Fin (n + 1)) A}
 
-/-- The value function is `1` at the matrices without a standard form. -/
+/-- The value function is $`1` at the matrices without a standard form. -/
 @[simp]
 theorem standardFormValue_of_isEmpty (h : IsEmpty (I.StandardForm g)) :
     I.standardFormValue κ g = 1 := by
@@ -689,7 +711,7 @@ theorem standardFormValue_comp {D : Type*} [MulOneClass D] (φ : C →* D) (g : 
   split_ifs
   exacts [StandardForm.value_comp κ φ _, (map_one φ).symm]
 
-/-- The value function lands in the image of `κ`. -/
+/-- The value function lands in the image of {lean}`κ`. -/
 theorem standardFormValue_mem_mrange (g : GL (Fin (n + 1)) A) :
     I.standardFormValue κ g ∈ MonoidHom.mrange κ := by
   rw [standardFormValue]
@@ -702,9 +724,9 @@ theorem standardFormValue_mem_range {G : Type*} [Group G]
     (g : GL (Fin (n + 1)) A) : I.standardFormValue κ g ∈ κ.range :=
   κ.mem_range.2 (MonoidHom.mem_mrange.1 (I.standardFormValue_mem_mrange κ g))
 
-/-- Under the hypotheses of `Ideal.StandardForm.value_eq_value` at a larger level `J ≥ I`, the
-value function at level `J` agrees with the value function at level `I` for the restriction of
-`κ`, at the matrices with a standard form at level `I`. -/
+/-- Under the hypotheses of {name}`Ideal.StandardForm.value_eq_value` at a larger level $`J \ge I`,
+the value function at level {lean}`J` agrees with the value function at level {lean}`I` for the
+restriction of {lean}`κ`, at the matrices with a standard form at level {lean}`I`. -/
 theorem standardFormValue_ofLE {J : Ideal A} (hIJ : I ≤ J)
     {κ : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk J)).ker →* C}
     (hrel : ∀ t ∈ J, ∀ x x' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk J)).ker,
@@ -729,37 +751,37 @@ variable
       (x' : GL (Fin n) A) = e * x * e⁻¹ → κ x' = κ x)
 include hrel hconj
 
-/-- Under the hypotheses of `Ideal.StandardForm.value_eq_value`, the value function is computed by
-any standard form. -/
+/-- Under the hypotheses of {name}`Ideal.StandardForm.value_eq_value`, the value function is
+computed by any standard form. -/
 theorem standardFormValue_eq_value (s : I.StandardForm g) :
     I.standardFormValue κ g = s.value κ := by
   rw [standardFormValue, dite_eq_left ⟨s⟩]
   exact StandardForm.value_eq_value κ hrel hconj _ _
 
-/-- Under the hypotheses of `Ideal.StandardForm.value_eq_value`, the value function is `1` at the
-identity matrix. -/
+/-- Under the hypotheses of {name}`Ideal.StandardForm.value_eq_value`, the value function is $`1` at
+the identity matrix. -/
 theorem standardFormValue_one : I.standardFormValue κ (1 : GL (Fin (n + 1)) A) = 1 := by
   rw [standardFormValue_eq_value κ hrel hconj (StandardForm.one I), StandardForm.value_one]
 
-/-- Under the hypotheses of `Ideal.StandardForm.value_eq_value`, the value function restricts to
-`κ` on the left corner matrices at level `I`. -/
+/-- Under the hypotheses of {name}`Ideal.StandardForm.value_eq_value`, the value function restricts
+to {lean}`κ` on the left corner matrices at level {lean}`I`. -/
 theorem standardFormValue_leftCornerGL
     (a : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {y : Fin n → A}
     (hy : ∀ i, y i ∈ I) : I.standardFormValue κ (leftCornerGL (a : GL (Fin n) A) y) = κ a := by
   rw [standardFormValue_eq_value κ hrel hconj (StandardForm.leftCorner a hy),
     StandardForm.value_leftCorner]
 
-/-- Under the hypotheses of `Ideal.StandardForm.value_eq_value`, the value function restricts to
-`κ` on the right corner matrices at level `I`. -/
+/-- Under the hypotheses of {name}`Ideal.StandardForm.value_eq_value`, the value function restricts
+to {lean}`κ` on the right corner matrices at level {lean}`I`. -/
 theorem standardFormValue_rightCornerGL
     (b : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {p : Fin n → A}
     (hp : ∀ j, p j ∈ I) : I.standardFormValue κ (rightCornerGL (b : GL (Fin n) A) p) = κ b := by
   rw [standardFormValue_eq_value κ hrel hconj (StandardForm.rightCorner b hp),
     StandardForm.value_rightCorner]
 
-/-- **Left covariance.** Under the hypotheses of `Ideal.StandardForm.value_eq_value`, at a matrix
-`g` with a standard form, multiplying on the left by a left corner matrix `L(a', y')` at level `I`
-multiplies the value on the left by `κ(a')`. -/
+/-- *Left covariance.* Under the hypotheses of {name}`Ideal.StandardForm.value_eq_value`, at a
+matrix {lean}`g` with a standard form, multiplying on the left by a left corner matrix $`L(a', y')`
+at level {lean}`I` multiplies the value on the left by $`\kappa(a')`. -/
 theorem standardFormValue_leftCornerGL_mul
     (a' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {y' : Fin n → A}
     (hy' : ∀ i, y' i ∈ I) (hg : Nonempty (I.StandardForm g)) :
@@ -769,9 +791,9 @@ theorem standardFormValue_leftCornerGL_mul
   rw [standardFormValue_eq_value κ hrel hconj (s.leftCornerGLMul a' hy'),
     StandardForm.value_leftCornerGLMul, standardFormValue_eq_value κ hrel hconj s]
 
-/-- **Right covariance.** Under the hypotheses of `Ideal.StandardForm.value_eq_value`, at a matrix
-`g` with a standard form, multiplying on the right by a right corner matrix `R(b', p')` at level
-`I` multiplies the value on the right by `κ(b')`. -/
+/-- *Right covariance.* Under the hypotheses of {name}`Ideal.StandardForm.value_eq_value`, at a
+matrix {lean}`g` with a standard form, multiplying on the right by a right corner matrix
+$`R(b', p')` at level {lean}`I` multiplies the value on the right by $`\kappa(b')`. -/
 theorem standardFormValue_mul_rightCornerGL
     (b' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker) {p' : Fin n → A}
     (hp' : ∀ j, p' j ∈ I) (hg : Nonempty (I.StandardForm g)) :
@@ -791,9 +813,10 @@ namespace TauCeti
 
 variable {n : ℕ} [NeZero n] {I : Ideal A}
 
-/-- **Existence of standard forms** (Bass–Milnor–Serre Lemma 8.9): if `A` has stable range at most
-`n` and every vector of `Um(A, I)` of length `n` is the first column of a matrix of `GL_n(A, I)`,
-then every matrix of `GL_{n+1}(A, I)` has a standard form at level `I`. -/
+/-- *Existence of standard forms* (Bass–Milnor–Serre Lemma 8.9): if {lean}`A` has stable range at
+most {lean}`n` and every vector of $`\operatorname{Um}(A, I)` of length {lean}`n` is the first
+column of a matrix of $`\operatorname{GL}_n(A, I)`, then every matrix of
+$`\operatorname{GL}_{n+1}(A, I)` has a standard form at level {lean}`I`. -/
 theorem HasStableRangeLE.nonempty_standardForm (hA : HasStableRangeLE A n)
     (htrans : ∀ v ∈ I.relUnimodular (0 : Fin n),
       ∃ a ∈ (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker,
@@ -842,9 +865,10 @@ theorem HasStableRangeLE.nonempty_standardForm (hA : HasStableRangeLE A n)
   refine ⟨⟨⟨a, ha⟩, -c, t, ⟨b, hb⟩, p, hcI', htI, hp, ?_⟩⟩
   rw [Subgroup.coe_mk, Subgroup.coe_mk, hbp, mul_inv_cancel_left]
 
-/-- **Existence of standard forms in rank three**: over a commutative ring of stable range at most
-two, every matrix of `GL_3(A, I)` has a standard form at level `I`. The transitivity hypothesis of
-`TauCeti.HasStableRangeLE.nonempty_standardForm` holds in rank two by Bézout completion. -/
+/-- *Existence of standard forms in rank three*: over a commutative ring of stable range at most
+two, every matrix of $`\operatorname{GL}_3(A, I)` has a standard form at level {lean}`I`. The
+transitivity hypothesis of {name}`TauCeti.HasStableRangeLE.nonempty_standardForm` holds in rank two
+by Bézout completion. -/
 theorem HasStableRangeLE.nonempty_standardForm_fin_three (hA : HasStableRangeLE A 2)
     {g : GL (Fin 3) A} (hg : g ∈ (GeneralLinearGroup.map (n := Fin 3) (Ideal.Quotient.mk I)).ker) :
     Nonempty (I.StandardForm g) := by

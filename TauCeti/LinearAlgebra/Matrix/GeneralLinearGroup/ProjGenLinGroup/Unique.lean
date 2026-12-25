@@ -7,16 +7,20 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The projective general linear group in rank one
 
-For a singleton index type `n` (`[Unique n]`) every invertible matrix is scalar
-(`Matrix.GeneralLinearGroup.eq_scalar_det`), so `PGL(n, R)` is trivial.
+For a singleton index type $`n` ({forward_lean}`[Unique n]`) every invertible matrix is scalar
+({name}`Matrix.GeneralLinearGroup.eq_scalar_det`), so $`\operatorname{PGL}(n, R)` is trivial.
 
 ## Main results
 
-* `Matrix.ProjGenLinGroup.instSubsingletonOfUnique`: `PGL(n, R)` is a subsingleton for `[Unique n]`.
+* {forward}`Matrix.ProjGenLinGroup.instSubsingletonOfUnique`: $`\operatorname{PGL}(n, R)` is a
+  subsingleton for {forward_lean}`[Unique n]`.
 -/
 
 public section

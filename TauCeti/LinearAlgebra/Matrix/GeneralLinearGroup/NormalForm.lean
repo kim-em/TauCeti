@@ -26,94 +26,103 @@ import TauCeti.RingTheory.Norm.Quadratic
 -- Non-public: `Matrix.GeneralLinearGroup.center_eq_range_scalar` turns a scalar element of `GL₂`
 -- into the scalar matrix of a unit, in a proof only.
 import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The four conjugacy normal forms of `GL₂` over a finite field
+# The four conjugacy normal forms of $`\operatorname{GL}_2` over a finite field
 
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Conjugacy/Classes.lean` classifies the conjugacy
-classes of `GL₂(F)` by trace and determinant, with the companion matrix of the characteristic
-polynomial as the representative of each non-scalar class. That representative is uniform but
-anonymous. This file replaces it, over a finite field, by the four **named** normal forms the
-character theory of `GL₂(𝔽_q)` is written against:
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes` classifies the conjugacy
+classes of $`\operatorname{GL}_2(F)` by trace and determinant, with the companion matrix of the
+characteristic polynomial as the representative of each non-scalar class. That representative is
+uniform but anonymous. This file replaces it, over a finite field, by the four *named* normal forms
+the character theory of $`\operatorname{GL}_2(\mathbb{F}_q)` is written against:
 
-* a **central** scalar matrix `a • 1`;
-* a **split semisimple** `GeneralLinearGroup.diagonal ![a, b]` with `a ≠ b`;
-* a **non-semisimple** Jordan block `TauCeti.jordanGL a 1`;
-* an **elliptic** `TauCeti.GL2NonSplitTorusHom F E x`, multiplication by an element of a
-  degree-`2` extension `E/F` that does not lie in `F`.
+* a *central* scalar matrix $`a \cdot 1`;
+* a *split semisimple* {name}`Matrix.GeneralLinearGroup.diagonal` of the vector $`(a, b)` with
+  $`a \ne b`;
+* a *non-semisimple* Jordan block {name}`TauCeti.jordanGL` applied to $`a` and $`1`;
+* an *elliptic* {name}`TauCeti.GL2NonSplitTorusHom` for $`E/F`, applied to $`x`, multiplication by
+  an element of a degree-$`2` extension $`E/F` that does not lie in $`F`.
 
-`TauCeti.exists_isConj_normalForm` is the resulting statement that every element of `GL₂(F)` is
-conjugate to one of the four. It is what turns the four character values computed at these normal
-forms in `TauCeti/RepresentationTheory/CharacterTable/GL2/CharacterValues.lean` into a full row of
-the character table of `GL₂(𝔽_q)`: a character is a class function, so a row is determined once the
-normal forms exhaust the classes.
+{forward}`TauCeti.exists_isConj_normalForm` is the resulting statement that every element of
+$`\operatorname{GL}_2(F)` is conjugate to one of the four. It is what turns the four character
+values computed at these normal forms in
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.GL2.CharacterValues` into a full row
+of the character table of $`\operatorname{GL}_2(\mathbb{F}_q)`: a character is a class function, so
+a row is determined once the normal forms exhaust the classes.
 
-The two non-central split forms need no finiteness and no extension. Each is the same check
-against `TauCeti.isConj_iff_of_notMem_range_scalar`: the normal form is not scalar, and its trace
-and determinant are the prescribed ones. What the roots of `X² - t X + d` are is the only thing
-that distinguishes them — two distinct roots give `Matrix.GeneralLinearGroup.diagonal`, a repeated
-root gives `jordanGL` —
-and only in the repeated-root case need non-scalarness be assumed: a scalar matrix has a repeated
-root, so prescribing two distinct roots, or a root outside `F`, already rules it out.
+The two non-central split forms need no finiteness and no extension. Each is the same check against
+{name}`TauCeti.isConj_iff_of_notMem_range_scalar`: the normal form is not scalar, and its trace and
+determinant are the prescribed ones. What the roots of $`X^2 - t X + d` are is the only thing that
+distinguishes them — two distinct roots give {name}`Matrix.GeneralLinearGroup.diagonal`, a repeated
+root gives {name (full := TauCeti.jordanGL)}`jordanGL` — and only in the repeated-root case need
+non-scalarness be assumed: a scalar matrix has a repeated root, so prescribing two distinct roots,
+or a root outside $`F`, already rules it out.
 
 The elliptic case is the one that needs a quadratic extension, and it is where the finiteness of
-`F` enters. Multiplication by `x : E` has trace `Tr_{E/F} x` and determinant `N_{E/F} x`
-(`TauCeti.GL2NonSplitTorus.trace_gl2NonSplitTorusHom` and
-`TauCeti.GL2NonSplitTorus.val_det_gl2NonSplitTorusHom`), so the normal form is pinned by the
-quadratic-algebra lemmas of `TauCeti/RingTheory/Norm/Quadratic.lean`:
-`Algebra.IsQuadraticExtension.trace_eq_neg_of_sq_add_mul_add_eq_zero` and
-`TauCeti.Algebra.norm_eq_of_mul_self_eq` identify those with `t` and `d` for an `x` outside `F`
-satisfying `x² = t x - d`, and
-`TauCeti.exists_mul_self_eq_of_finite` from `TauCeti/FieldTheory/Quadratic.lean` supplies such an
-`x` over a finite field.
+$`F` enters. Multiplication by $`x : E` has trace $`\operatorname{Tr}_{E/F} x` and determinant
+$`N_{E/F} x` ({name}`TauCeti.GL2NonSplitTorus.trace_gl2NonSplitTorusHom` and
+{name}`TauCeti.GL2NonSplitTorus.val_det_gl2NonSplitTorusHom`), so the normal form is pinned by the
+quadratic-algebra lemmas of {module}`TauCeti.RingTheory.Norm.Quadratic`:
+{name}`Algebra.IsQuadraticExtension.trace_eq_neg_of_sq_add_mul_add_eq_zero` and
+{name}`TauCeti.Algebra.norm_eq_of_mul_self_eq` identify those with $`t` and $`d` for an $`x` outside
+$`F` satisfying $`x^2 = t x - d`, and {name}`TauCeti.exists_mul_self_eq_of_finite` from
+{module}`TauCeti.FieldTheory.Quadratic` supplies such an $`x` over a finite field.
 
 Uniqueness — that the four families are pairwise disjoint and that the parameters are determined up
-to the evident symmetries `(a, b) ↦ (b, a)` and `x ↦ x^q` — is the second half of the file, and it
-runs on the same classification. Being scalar is a conjugacy invariant on its own
-(`TauCeti.not_isConj_of_mem_range_scalar`), which separates the central family from the other
+to the evident symmetries $`(a, b) \mapsto (b, a)` and $`x \mapsto x^q` — is the second half of the
+file, and it runs on the same classification. Being scalar is a conjugacy invariant on its own
+({name}`TauCeti.not_isConj_of_mem_range_scalar`), which separates the central family from the other
 three; that is the one separation trace and determinant do not make, a scalar and a Jordan block
 with the same eigenvalue having the same characteristic polynomial. Among the three non-central
-families the characteristic polynomial does all the work, and what separates them is how it
-factors: two distinct roots in `F` for `Matrix.GeneralLinearGroup.diagonal`, a repeated root for
-`jordanGL`, and no root in `F`
-for the elliptic form. Reading that off is one equation per pair, and in the elliptic case it needs
-the torus parameter `x` to satisfy the quadratic built from its own trace and norm,
-`Algebra.IsQuadraticExtension.sq_eq_trace_smul_sub_norm`: an eigenvalue of a split or a Jordan form
-lies in `F`, and `x` does not.
+families the characteristic polynomial does all the work, and what separates them is how it factors:
+two distinct roots in $`F` for {name}`Matrix.GeneralLinearGroup.diagonal`, a repeated root for
+{name (full := TauCeti.jordanGL)}`jordanGL`, and no root in $`F` for the elliptic form. Reading that
+off is one equation per pair, and in the elliptic case it needs the torus parameter $`x` to satisfy
+the quadratic built from its own trace and norm,
+{name}`Algebra.IsQuadraticExtension.sq_eq_trace_smul_sub_norm`: an eigenvalue of a split or a Jordan
+form lies in $`F`, and $`x` does not.
 
-None of those statements needs `F` finite, and the split and non-semisimple ones need no extension
-at all. What does need finiteness is the symmetry `x ↦ x^q` of the elliptic parameter, which is
-`TauCeti.GL2NonSplitTorus.isConj_gl2NonSplitTorusHom_iff` in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Conjugacy/Classes.lean`. Together with the results
-here it says that the four families, with their parameters read up to the two symmetries, index the
-conjugacy classes of `GL₂(𝔽_q)` without repetition — the description by named data of the indexing
-that `TauCeti.conjClassesGLFinTwoEquiv` supplies anonymously.
+None of those statements needs $`F` finite, and the split and non-semisimple ones need no extension
+at all. What does need finiteness is the symmetry $`x \mapsto x^q` of the elliptic parameter, which
+is {name}`TauCeti.GL2NonSplitTorus.isConj_gl2NonSplitTorusHom_iff` in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes`. Together with the
+results here it says that the four families, with their parameters read up to the two symmetries,
+index the conjugacy classes of $`\operatorname{GL}_2(\mathbb{F}_q)` without repetition — the
+description by named data of the indexing that {name}`TauCeti.conjClassesGLFinTwoEquiv` supplies
+anonymously.
 
 ## Main results
 
-* `TauCeti.isConj_diagGL_of_trace_of_det`, `TauCeti.isConj_jordanGL_one_of_trace_of_det` and
-  `TauCeti.isConj_gl2NonSplitTorusHom_of_trace_of_det`: **the three non-central normal forms**, each
-  characterized by the roots of its characteristic polynomial, read off the trace and the
-  determinant.
-* `TauCeti.exists_isConj_diagGL_or_jordanGL_one`: over an algebraically closed field, every
-  non-scalar element of `GL₂(F)` is conjugate to one of the two non-central split normal forms.
-* `TauCeti.exists_isConj_normalForm`: **every element of `GL₂(F)`, for `F` finite with a degree-`2`
-  extension `E`, is conjugate to one of the four normal forms.**
-* `TauCeti.not_isConj_scalar_diagGL`, `TauCeti.not_isConj_scalar_jordanGL_one`,
-  `TauCeti.not_isConj_scalar_gl2NonSplitTorusHom`, `TauCeti.not_isConj_diagGL_jordanGL_one`,
-  `TauCeti.not_isConj_diagGL_gl2NonSplitTorusHom` and
-  `TauCeti.not_isConj_jordanGL_one_gl2NonSplitTorusHom`: **the four families are pairwise
-  disjoint.**
-* `TauCeti.isConj_diagGL_iff` and `TauCeti.isConj_jordanGL_one_iff`: **the parameters inside a
-  family are determined**, the split family up to the transposition of its two eigenvalues and the
-  non-semisimple family outright. For the central family this is `TauCeti.isConj_scalar_iff`, which
-  needs nothing about `GL₂` and lives with the other scalar invariants in
-  `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Conjugacy/Classes.lean`.
+* {forward}`TauCeti.isConj_diagGL_of_trace_of_det`,
+  {forward}`TauCeti.isConj_jordanGL_one_of_trace_of_det` and
+  {forward}`TauCeti.isConj_gl2NonSplitTorusHom_of_trace_of_det`: *the three non-central normal
+  forms*, each characterized by the roots of its characteristic polynomial, read off the trace and
+  the determinant.
+* {forward}`TauCeti.exists_isConj_diagGL_or_jordanGL_one`: over an algebraically closed field, every
+  non-scalar element of $`\operatorname{GL}_2(F)` is conjugate to one of the two non-central split
+  normal forms.
+* {forward}`TauCeti.exists_isConj_normalForm`: *every element of $`\operatorname{GL}_2(F)`, for $`F`
+  finite with a degree-$`2` extension $`E`, is conjugate to one of the four normal forms.*
+* {forward}`TauCeti.not_isConj_scalar_diagGL`, {forward}`TauCeti.not_isConj_scalar_jordanGL_one`,
+  {forward}`TauCeti.not_isConj_scalar_gl2NonSplitTorusHom`,
+  {forward}`TauCeti.not_isConj_diagGL_jordanGL_one`,
+  {forward}`TauCeti.not_isConj_diagGL_gl2NonSplitTorusHom` and
+  {forward}`TauCeti.not_isConj_jordanGL_one_gl2NonSplitTorusHom`: *the four families are pairwise
+  disjoint.*
+* {forward}`TauCeti.isConj_diagGL_iff` and {forward}`TauCeti.isConj_jordanGL_one_iff`: *the
+  parameters inside a family are determined*, the split family up to the transposition of its two
+  eigenvalues and the non-semisimple family outright. For the central family this is
+  {name}`TauCeti.isConj_scalar_iff`, which needs nothing about $`\operatorname{GL}_2` and lives with
+  the other scalar invariants in
+  {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes`.
 
 ## References
 
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 1.
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §5.2.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 1.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §5.2.
 -/
 
 public section
@@ -126,17 +135,17 @@ variable {F : Type*} [Field F]
 
 /-! ### Shape adapters for the two split normal forms
 
-The normal forms below are written against the pair `![a, b]` and the Jordan parameter `1`, while
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Diagonal/Basic.lean` and
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ScalarUnipotent.lean` state non-scalarity, the
-trace and the determinant for a general family and a general off-diagonal entry. These six private
-lemmas do that adaptation once, so that no proof below recomputes the trace, the determinant or the
-non-scalarity of a normal form from its matrix entries. -/
+The normal forms below are written against the pair {forward_lean}`![a, b]` and the Jordan parameter
+$`1`, while {Lean.Doc.module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic` and
+{Lean.Doc.module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ScalarUnipotent` state
+non-scalarity, the trace and the determinant for a general family and a general off-diagonal entry.
+These six private lemmas do that adaptation once, so that no proof below recomputes the trace, the
+determinant or the non-scalarity of a normal form from its matrix entries. -/
 
 /-- The split normal form attached to a repeated eigenvalue is the central one. This is
-`TauCeti.diagGL_const` with the family spelled as the pair the normal forms are written against. It
-is what lets the three split statements below whose conclusion survives a repeated eigenvalue carry
-no hypothesis on their two parameters. -/
+{name}`TauCeti.diagGL_const` with the family spelled as the pair the normal forms are written
+against. It is what lets the three split statements below whose conclusion survives a repeated
+eigenvalue carry no hypothesis on their two parameters. -/
 private theorem diagGL_pair_eq_scalar {a b : Fˣ} (hab : a = b) :
     GeneralLinearGroup.diagonal ![a, b] = Matrix.GeneralLinearGroup.scalar (Fin 2) a := by
   have h : ![a, b] = fun _ : Fin 2 => a := by
@@ -145,30 +154,31 @@ private theorem diagGL_pair_eq_scalar {a b : Fˣ} (hab : a = b) :
     fin_cases i <;> rfl
   rw [h, diagGL_const]
 
-/-- `TauCeti.notMem_range_scalar_diagGL` for the pair the normal forms are written against. -/
+/-- {name}`TauCeti.notMem_range_scalar_diagGL` for the pair the normal forms are written against. -/
 private theorem notMem_range_scalar_diagGL_pair {a b : Fˣ} (hab : a ≠ b) :
     (GeneralLinearGroup.diagonal ![a, b] : Matrix (Fin 2) (Fin 2) F) ∉ Set.range
         (Matrix.scalar (Fin 2)) :=
   notMem_range_scalar_diagGL (t := ![a, b]) (i := 0) (j := 1) (by simpa using hab)
 
-/-- `TauCeti.notMem_range_scalar_jordanGL` for the off-diagonal entry `1`. -/
+/-- {name}`TauCeti.notMem_range_scalar_jordanGL` for the off-diagonal entry $`1`. -/
 private theorem notMem_range_scalar_jordanGL_one (a : Fˣ) :
     (jordanGL a (1 : F) : Matrix (Fin 2) (Fin 2) F) ∉ Set.range (Matrix.scalar (Fin 2)) :=
   notMem_range_scalar_jordanGL (one_ne_zero (α := F))
 
-/-- The trace of the split normal form, read off the general `TauCeti.trace_diagGL`. -/
+/-- The trace of the split normal form, read off the general {name}`TauCeti.trace_diagGL`. -/
 private theorem trace_diagGL_pair (a b : Fˣ) :
     (GeneralLinearGroup.diagonal ![a, b] : Matrix (Fin 2) (Fin 2) F).trace = (a : F) + b := by
   rw [trace_diagGL, Fin.sum_univ_two]
   simp
 
-/-- The determinant of the split normal form, read off the unit-level `TauCeti.det_diagGL`. -/
+/-- The determinant of the split normal form, read off the unit-level {name}`TauCeti.det_diagGL`. -/
 private theorem det_diagGL_pair (a b : Fˣ) :
     (GeneralLinearGroup.diagonal ![a, b] : Matrix (Fin 2) (Fin 2) F).det = (a : F) * b := by
   rw [← Matrix.GeneralLinearGroup.val_det_apply, det_diagGL, Fin.prod_univ_two]
   simp
 
-/-- The determinant of the Jordan normal form, read off the unit-level `TauCeti.det_jordanGL`. -/
+/-- The determinant of the Jordan normal form, read off the unit-level {name}`TauCeti.det_jordanGL`.
+-/
 private theorem det_jordanGL_one (a : Fˣ) :
     (jordanGL a (1 : F) : Matrix (Fin 2) (Fin 2) F).det = (a : F) * a := by
   rw [← Matrix.GeneralLinearGroup.val_det_apply, det_jordanGL, Units.val_pow_eq_pow_val]
@@ -176,10 +186,10 @@ private theorem det_jordanGL_one (a : Fˣ) :
 
 /-! ### The two split normal forms -/
 
-/-- **The split semisimple normal form.** An element of `GL₂(F)` whose characteristic polynomial
-has the two *distinct* roots `a` and `b` is conjugate to `GeneralLinearGroup.diagonal ![a, b]`.
-Distinct roots already
-force the element to be non-scalar. -/
+/-- *The split semisimple normal form.* An element of $`\operatorname{GL}_2(F)` whose characteristic
+polynomial has the two _distinct_ roots {lean}`a` and {lean}`b` is conjugate to
+{lean}`GeneralLinearGroup.diagonal ![a, b]`. Distinct roots already force the element to be
+non-scalar. -/
 theorem isConj_diagGL_of_trace_of_det {g : GL (Fin 2) F} {a b : Fˣ} (hab : a ≠ b)
     (htrace : (g : Matrix (Fin 2) (Fin 2) F).trace = (a : F) + b)
     (hdet : (g : Matrix (Fin 2) (Fin 2) F).det = (a : F) * b) :
@@ -197,8 +207,8 @@ theorem isConj_diagGL_of_trace_of_det {g : GL (Fin 2) F} {a b : Fˣ} (hab : a �
   · rw [htrace, trace_diagGL_pair]
   · rw [hdet, det_diagGL_pair]
 
-/-- **The non-semisimple normal form.** A non-scalar element of `GL₂(F)` whose characteristic
-polynomial is `(X - a)²` is conjugate to the Jordan block `jordanGL a 1`. -/
+/-- *The non-semisimple normal form.* A non-scalar element of $`\operatorname{GL}_2(F)` whose
+characteristic polynomial is $`(X - a)^2` is conjugate to the Jordan block {lean}`jordanGL a 1`. -/
 theorem isConj_jordanGL_one_of_trace_of_det {g : GL (Fin 2) F}
     (hg : (g : Matrix (Fin 2) (Fin 2) F) ∉ Set.range (Matrix.scalar (Fin 2))) {a : Fˣ}
     (htrace : (g : Matrix (Fin 2) (Fin 2) F).trace = 2 * (a : F))
@@ -209,11 +219,11 @@ theorem isConj_jordanGL_one_of_trace_of_det {g : GL (Fin 2) F}
   · rw [hdet, det_jordanGL_one]
 
 open Polynomial in
-/-- **The split normal forms over an algebraically closed field.** Over an algebraically closed
-field, a non-scalar element of `GL₂(F)` is conjugate to `GeneralLinearGroup.diagonal ![a, b]` with
-`a ≠ b`, or to the
-Jordan block `jordanGL a 1`, according as its characteristic polynomial has two distinct roots or a
-repeated one. -/
+/-- *The split normal forms over an algebraically closed field.* Over an algebraically closed field,
+a non-scalar element of $`\operatorname{GL}_2(F)` is conjugate to
+{name}`Matrix.GeneralLinearGroup.diagonal` of the vector $`(a, b)` with $`a \ne b`, or to the Jordan
+block $`\operatorname{jordanGL}(a, 1)`, according as its characteristic polynomial has two distinct
+roots or a repeated one. -/
 theorem exists_isConj_diagGL_or_jordanGL_one [IsAlgClosed F] {g : GL (Fin 2) F}
     (hg : (g : Matrix (Fin 2) (Fin 2) F) ∉ Set.range (Matrix.scalar (Fin 2))) :
     (∃ a b : Fˣ, a ≠ b ∧ IsConj g (GeneralLinearGroup.diagonal ![a, b])) ∨ ∃ a : Fˣ,
@@ -246,10 +256,10 @@ section Elliptic
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- **The elliptic normal form.** An element of `GL₂(F)` whose characteristic polynomial
-`X² - t X + d` is satisfied by an element `x` of a degree-`2` extension `E/F` lying outside `F` is
-conjugate to the element `x` of the non-split torus. A root outside `F` already forces the element
-to be non-scalar. -/
+/-- *The elliptic normal form.* An element of $`\operatorname{GL}_2(F)` whose characteristic
+polynomial $`X^2 - t X + d` is satisfied by an element {lean}`x` of a degree-$`2` extension $`E/F`
+lying outside {lean}`F` is conjugate to the element {lean}`x` of the non-split torus. A root outside
+{lean}`F` already forces the element to be non-scalar. -/
 theorem isConj_gl2NonSplitTorusHom_of_trace_of_det {g : GL (Fin 2) F} {x : Eˣ}
     (hx : (x : E) ∉ Set.range (algebraMap F E)) {t d : F}
     (hx2 : (x : E) * x = algebraMap F E t * x - algebraMap F E d)
@@ -283,14 +293,14 @@ end Elliptic
 
 /-! ### The classification -/
 
-/-- **Every element of `GL₂(F)` is conjugate to one of the four normal forms**, for `F` a finite
-field with a supplied degree-`2` extension `E`: a central scalar, a split semisimple
-`GeneralLinearGroup.diagonal ![a, b]` with `a ≠ b`, a non-semisimple Jordan block `jordanGL a 1`, or
-an elliptic
-element `GL2NonSplitTorusHom F E x` with `x` outside `F`.
+/-- *Every element of $`\operatorname{GL}_2(F)` is conjugate to one of the four normal forms*, for
+{lean}`F` a finite field with a supplied degree-$`2` extension {lean}`E`: a central scalar, a split
+semisimple {name}`Matrix.GeneralLinearGroup.diagonal` of the vector $`(a, b)` with $`a \ne b`, a
+non-semisimple Jordan block $`\operatorname{jordanGL}(a, 1)`, or an elliptic element
+{lean}`GL2NonSplitTorusHom F E` applied to $`x` with $`x` outside {lean}`F`.
 
 This is what turns a computation of a character at these four normal forms into a full row of the
-character table of `GL₂(𝔽_q)`. -/
+character table of $`\operatorname{GL}_2(\mathbb{F}_q)`. -/
 theorem exists_isConj_normalForm [Finite F] (E : Type*) [Field E] [Algebra F E]
     [Algebra.IsQuadraticExtension F E] (g : GL (Fin 2) F) :
     (∃ a : Fˣ, Matrix.GeneralLinearGroup.scalar (Fin 2) a = g) ∨
@@ -352,24 +362,24 @@ theorem exists_isConj_normalForm [Finite F] (E : Type*) [Field E] [Algebra F E]
 
 The four families are pairwise non-conjugate, and inside each family the parameters are determined
 up to the evident symmetry.  Only the order shown is proved; the reverse order follows from
-`IsConj.symm`. -/
+{name}`IsConj.symm`. -/
 
-/-- **A scalar is not conjugate to a split semisimple normal form.** The hypothesis `b ≠ c` is
-needed: `GeneralLinearGroup.diagonal ![b, b]` is the scalar `b`. -/
+/-- *A scalar is not conjugate to a split semisimple normal form.* The hypothesis $`b \ne c` is
+needed: {lean}`GeneralLinearGroup.diagonal ![b, b]` is the scalar {lean}`b`. -/
 theorem not_isConj_scalar_diagGL (a : Fˣ) {b c : Fˣ} (hbc : b ≠ c) :
     ¬ IsConj (Matrix.GeneralLinearGroup.scalar (Fin 2) a) (GeneralLinearGroup.diagonal ![b, c]) :=
   not_isConj_of_mem_range_scalar ⟨(a : F), rfl⟩ (notMem_range_scalar_diagGL_pair hbc)
 
-/-- **A scalar is not conjugate to a Jordan block.** The two have the same characteristic
-polynomial `(X - a)²` when their eigenvalues agree, so this is exactly where trace and determinant
-fail to separate the conjugacy classes of `GL₂(F)`. -/
+/-- *A scalar is not conjugate to a Jordan block.* The two have the same characteristic
+polynomial $`(X - a)^2` when their eigenvalues agree, so this is exactly where trace and determinant
+fail to separate the conjugacy classes of $`\operatorname{GL}_2(F)`. -/
 theorem not_isConj_scalar_jordanGL_one (a b : Fˣ) :
     ¬ IsConj (Matrix.GeneralLinearGroup.scalar (Fin 2) a) (jordanGL b (1 : F)) :=
   not_isConj_of_mem_range_scalar ⟨(a : F), rfl⟩ (notMem_range_scalar_jordanGL_one b)
 
-/-- **A split semisimple normal form is not conjugate to a Jordan block.** For distinct `a` and `b`
-equal traces and determinants would force `(a - b)² = 0`; for `a = b` the left-hand side is a
-scalar, which is not conjugate to a Jordan block either. -/
+/-- *A split semisimple normal form is not conjugate to a Jordan block.* For distinct {lean}`a` and
+{lean}`b` equal traces and determinants would force $`(a - b)^2 = 0`; for $`a = b` the left-hand
+side is a scalar, which is not conjugate to a Jordan block either. -/
 theorem not_isConj_diagGL_jordanGL_one (a b c : Fˣ) :
     ¬ IsConj (GeneralLinearGroup.diagonal ![a, b]) (jordanGL c (1 : F)) := by
   by_cases hab : a = b
@@ -383,11 +393,11 @@ theorem not_isConj_diagGL_jordanGL_one (a b c : Fˣ) :
   refine hab (Units.ext (sub_eq_zero.1 (sq_eq_zero_iff.1 ?_)))
   linear_combination ((a : F) + (b : F) + 2 * (c : F)) * htrace - 4 * hdet
 
-/-- **Two split semisimple normal forms are conjugate exactly when their eigenvalue pairs agree up
-to order.** The transposition `(a, b) ↦ (b, a)` is the Weyl group of the split torus acting on the
-torus by permuting the diagonal entries, and it is the only identification among these normal forms.
-No distinctness is asked of either pair: when a pair repeats, its normal form is the corresponding
-scalar, and the statement specializes to `TauCeti.isConj_scalar_iff`. -/
+/-- *Two split semisimple normal forms are conjugate exactly when their eigenvalue pairs agree up to
+order.* The transposition $`(a, b) \mapsto (b, a)` is the Weyl group of the split torus acting on
+the torus by permuting the diagonal entries, and it is the only identification among these normal
+forms. No distinctness is asked of either pair: when a pair repeats, its normal form is the
+corresponding scalar, and the statement specializes to {name}`TauCeti.isConj_scalar_iff`. -/
 theorem isConj_diagGL_iff (a b c d : Fˣ) :
     IsConj (GeneralLinearGroup.diagonal ![a, b]) (GeneralLinearGroup.diagonal ![c,
         d]) ↔ (a = c ∧ b = d) ∨ (a = d ∧ b = c) := by
@@ -421,7 +431,7 @@ theorem isConj_diagGL_iff (a b c d : Fˣ) :
         · exact ⟨rfl, rfl⟩
         · exact ⟨add_comm _ _, mul_comm _ _⟩
 
-/-- **Two Jordan blocks are conjugate exactly when their eigenvalues agree**: the non-semisimple
+/-- *Two Jordan blocks are conjugate exactly when their eigenvalues agree*: the non-semisimple
 family carries no symmetry at all. -/
 theorem isConj_jordanGL_one_iff (a b : Fˣ) :
     IsConj (jordanGL a (1 : F)) (jordanGL b (1 : F)) ↔ a = b := by
@@ -437,16 +447,16 @@ section EllipticUniqueness
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- **A scalar is not conjugate to an elliptic normal form.** -/
+/-- *A scalar is not conjugate to an elliptic normal form.* -/
 theorem not_isConj_scalar_gl2NonSplitTorusHom (a : Fˣ) {x : Eˣ}
     (hx : (x : E) ∉ Set.range (algebraMap F E)) :
     ¬ IsConj (Matrix.GeneralLinearGroup.scalar (Fin 2) a) (GL2NonSplitTorusHom F E x) :=
   not_isConj_of_mem_range_scalar ⟨(a : F), rfl⟩
     (GL2NonSplitTorus.notMem_range_scalar_gl2NonSplitTorusHom hx)
 
-/-- **A split semisimple normal form is not conjugate to an elliptic one.** Equal traces and
-determinants make `x` a root of `(X - a) (X - b)`, so `x` would be `a` or `b`, and both lie in
-`F`. -/
+/-- *A split semisimple normal form is not conjugate to an elliptic one.* Equal traces and
+determinants make {lean}`x` a root of $`(X - a)(X - b)`, so {lean}`x` would be {lean}`a` or
+{lean}`b`, and both lie in {lean}`F`. -/
 theorem not_isConj_diagGL_gl2NonSplitTorusHom (a b : Fˣ) {x : Eˣ}
     (hx : (x : E) ∉ Set.range (algebraMap F E)) :
     ¬ IsConj (GeneralLinearGroup.diagonal ![a, b]) (GL2NonSplitTorusHom F E x) := by
@@ -468,10 +478,10 @@ theorem not_isConj_diagGL_gl2NonSplitTorusHom (a b : Fˣ) {x : Eˣ}
   · exact hx ⟨(a : F), (sub_eq_zero.1 hroot).symm⟩
   · exact hx ⟨(b : F), (sub_eq_zero.1 hroot).symm⟩
 
-/-- **A Jordan block is not conjugate to an elliptic normal form.** Equal traces and determinants
-make `x` a double root of `(X - a)²`, so `x` would be `a`, which lies in `F`. No hypothesis is
-needed on `x`: a torus parameter inside `F` gives the corresponding scalar, which is not conjugate
-to a Jordan block either. -/
+/-- *A Jordan block is not conjugate to an elliptic normal form.* Equal traces and determinants make
+{lean}`x` a double root of $`(X - a)^2`, so {lean}`x` would be {lean}`a`, which lies in {lean}`F`.
+No hypothesis is needed on {lean}`x`: a torus parameter inside {lean}`F` gives the corresponding
+scalar, which is not conjugate to a Jordan block either. -/
 theorem not_isConj_jordanGL_one_gl2NonSplitTorusHom (a : Fˣ)
     (x : Eˣ) :
     ¬ IsConj (jordanGL a (1 : F)) (GL2NonSplitTorusHom F E x) := by

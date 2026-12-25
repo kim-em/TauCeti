@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Tr
 public import TauCeti.RingTheory.PowerSeries.Hensel
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.SpecialLinear
 
+set_option doc.verso true
+
 /-!
 # Projective transvections over formal power series
 

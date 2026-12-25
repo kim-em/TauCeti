@@ -9,16 +9,20 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.FiniteQuotient
 import TauCeti.Algebra.Group.Hom.Lift
 
+set_option doc.verso true
+
 /-!
 # Finite quotients of general linear groups factor through the determinant
 
-Over a characteristic-zero field, every homomorphism from `GL n F` to a finite group
-annihilates the determinant kernel. The same holds for maps to a monoid with finitely many
-units. In positive rank it therefore factors uniquely through `det : GL n F →* Fˣ`. The target
-need not be commutative: commutativity of the image is a consequence of the factorisation.
+Over a characteristic-zero field, every homomorphism from $`\operatorname{GL}(n, F)` to a finite
+group annihilates the determinant kernel. The same holds for maps to a monoid with finitely many
+units. In positive rank it therefore factors uniquely through the determinant
+{name (full := Matrix.GeneralLinearGroup.det)}`det`, a monoid homomorphism
+$`\operatorname{GL}(n, F) \to F^\times`. The target need not be commutative: commutativity of the
+image is a consequence of the factorisation.
 
 For finite-dimensional representations over finite fields this reduces the action to the
-abelian group `Fˣ`, the first step in finding a character subrepresentation after extending
+abelian group $`F^x`, the first step in finding a character subrepresentation after extending
 coefficients.
 
 ## References
@@ -36,8 +40,8 @@ open Matrix Matrix.GeneralLinearGroup
 variable {F ι H : Type*} [Field F] [CharZero F] [Fintype ι] [DecidableEq ι]
   [Monoid H] [Finite Hˣ]
 
-/-- A homomorphism from `GL n F` to a monoid with finitely many units kills every
-determinant-one matrix when `F` has characteristic zero. -/
+/-- A homomorphism from $`\operatorname{GL}(n, F)` to a monoid with finitely many units kills every
+determinant-one matrix when {lean}`F` has characteristic zero. -/
 theorem ker_det_le_ker_of_finite (f : GL ι F →* H) : det.ker ≤ f.ker := by
   rw [← SpecialLinearGroup.range_toGL_eq_ker_det]
   exact (MonoidHom.range_le_ker_iff _ f).2

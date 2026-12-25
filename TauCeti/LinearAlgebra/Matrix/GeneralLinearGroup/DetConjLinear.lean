@@ -9,6 +9,8 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Algebra.Algebra.Unipotent
 import TauCeti.LinearAlgebra.Matrix.Adjugate.Basic
 
+set_option doc.verso true
+
 /-!
 # Scaled adjoint action of the general linear group
 
@@ -36,7 +38,7 @@ noncomputable def detConjLinear : GeneralLinearGroup ι K →* End K (Matrix ι 
 theorem detConjLinear_eq_det_smul (g : GeneralLinearGroup ι K) :
     detConjLinear g = g.val.det • Units.conjLinear K g := (rfl)
 
-/-- The scaled adjoint action sends `A` to `g * A * adjugate g`. -/
+/-- The scaled adjoint action sends {lean}`A` to $`g \cdot A \cdot \operatorname{adjugate}(g)`. -/
 @[simp] theorem detConjLinear_apply (g : GeneralLinearGroup ι K) (A : Matrix ι ι K) :
     detConjLinear g A = g.val * A * g.val.adjugate := by
   rw [detConjLinear_eq_det_smul, LinearMap.smul_apply, Units.conjLinear_apply,

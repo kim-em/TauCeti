@@ -8,20 +8,23 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Center
 public import TauCeti.LinearAlgebra.Projectivization.Action
 
+set_option doc.verso true
+
 /-!
 # The faithful projective action of the symplectic group
 
-The kernel of the action of `Sp₂ₘ(K)` on projective points is precisely its center. Thus the
-quotient by the center acts faithfully on the same projective space, in every characteristic.
-This supplies the faithful action used in simplicity criteria for projective symplectic groups;
-primitivity and perfectness are separate requirements.
+The kernel of the action of $`\operatorname{Sp}_{2m}(K)` on projective points is precisely its
+center. Thus the quotient by the center acts faithfully on the same projective space, in every
+characteristic. This supplies the faithful action used in simplicity criteria for projective
+symplectic groups; primitivity and perfectness are separate requirements.
 
-The quotient action follows Mathlib's `Projectivization.PSLAction.toPermHom` construction for
-the special linear group. The center calculation is the one in `Symplectic/Center`.
+The quotient action follows Mathlib's {name}`Projectivization.PSLAction.toPermHom` construction for
+the special linear group. The center calculation is the one in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Center`.
 
 ## References
 
-* D. E. Taylor, *The Geometry of the Classical Groups*, Chapter 8.
+* D. E. Taylor, _The Geometry of the Classical Groups_, Chapter 8.
 -/
 
 public section

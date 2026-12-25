@@ -7,49 +7,63 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Block.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant-product characters on block upper-triangular subgroups
 
-For a ranking `b : m → α` of a finite index set `m` by a finite linear order `α`, a commutative
-ring `R`, and a family `χ : α → Rˣ →* A` into a commutative monoid `A`, the parabolic subgroup
-`TauCeti.blockTriangularGroup R b` carries the determinant-product character
-`g ↦ ∏ a : α, χ a (diagBlock b a g).det` (`TauCeti.BlockTriangularGroup.detProdChar`).
+For a ranking $`b : m \to \alpha` of a finite index set $`m` by a finite linear order $`\alpha`, a
+commutative ring $`R`, and a family $`\chi` (for each $`a : \alpha`, a monoid homomorphism
+$`\chi(a)` from $`R^\times` to $`A`) into a commutative monoid $`A`, the parabolic subgroup
+$`\operatorname{blockTriangularGroup}(R, b)` carries the determinant-product character
+$`g \mapsto \prod_{a : \alpha} \chi(a)(\det(\operatorname{diagBlock}(b, a, g)))`
+({forward}`TauCeti.BlockTriangularGroup.detProdChar`).
 
-Evaluating `detProdChar b χ` on upper-triangular, upper-unitriangular, diagonal, and
-block-preserving permutation matrices provides the algebraic input for reducing parabolic-character
-vectors to pro-`p` Iwahori-fixed vectors with a prescribed torus weight via the residue map: a
-vector transforming by `detProdChar b χ` is fixed by the unipotent part, transforms by
-`∏ i, χ (b i) (t i)` on the torus, and picks up block permutation signs on Levi Weyl elements.
+Evaluating $`\operatorname{detProdChar}(b, \chi)` on upper-triangular, upper-unitriangular,
+diagonal, and block-preserving permutation matrices provides the algebraic input for reducing
+parabolic-character vectors to pro-$`p` Iwahori-fixed vectors with a prescribed torus weight via the
+residue map: a vector transforming by $`\operatorname{detProdChar}(b, \chi)` is fixed by the
+unipotent part, transforms by $`\prod_i \chi(b(i))(t(i))` on the torus, and picks up block
+permutation signs on Levi Weyl elements.
 
 ## Main declarations
 
-* `TauCeti.permutationGL_mem_leviSubgroup`: block-preserving permutation matrices lie in
-  `leviSubgroup b R`.
-* `TauCeti.BlockTriangularGroup.detProdCharOn`: the determinant-product character using only a
-  specified finite set of blocks.
-* `TauCeti.BlockTriangularGroup.detProdChar`: the determinant-product character on
-  `blockTriangularGroup R b` attached to `χ : α → Rˣ →* A`.
-* `TauCeti.BlockTriangularGroup.detProdChar_of_mem_upperTriangularGroup`: for monotone `b`,
-  `detProdChar b χ` evaluates on `upperTriangularGroup m R` to
-  `∏ i, χ (b i) (UpperTriangularGroup.diag ⟨g, hg⟩ i)`.
-* `TauCeti.BlockTriangularGroup.detProdChar_eq_one_of_mem_upperUnitriangularGroup`: for monotone
-  `b`, `detProdChar b χ` is trivial on `upperUnitriangularGroup m R`.
-* `TauCeti.BlockTriangularGroup.detProdChar_diagGL`: on `GeneralLinearGroup.diagonal t`,
-  `detProdChar b χ` evaluates to
-  `∏ i, χ (b i) (t i)`.
-* `TauCeti.BlockTriangularGroup.detProdChar_permutationGL`: on a block-preserving permutation
-  matrix `permutationGL σ`, `detProdChar b χ` evaluates to the product of `χ a` at the signs of
-  the restricted permutations on the fibres `{i // b i = a}`.
+* {forward}`TauCeti.permutationGL_mem_leviSubgroup`: block-preserving permutation matrices lie in
+  $`\operatorname{leviSubgroup}(b, R)`.
+* {forward}`TauCeti.BlockTriangularGroup.detProdCharOn`: the determinant-product character using
+  only a specified finite set of blocks.
+* {forward}`TauCeti.BlockTriangularGroup.detProdChar`: the determinant-product character on
+  $`\operatorname{blockTriangularGroup}(R, b)` attached to a family of monoid
+  homomorphisms $`\chi : \alpha \to (R^\times \to A)`.
+* {forward}`TauCeti.BlockTriangularGroup.detProdChar_of_mem_upperTriangularGroup`: for monotone
+  $`b`, $`\operatorname{detProdChar}(b, \chi)` evaluates on
+  $`\operatorname{upperTriangularGroup}(m, R)` to
+  $`\prod_i \chi(b(i))(\operatorname{UpperTriangularGroup.diag}(g)(i))`.
+* {forward}`TauCeti.BlockTriangularGroup.detProdChar_eq_one_of_mem_upperUnitriangularGroup`: for
+  monotone $`b`, $`\operatorname{detProdChar}(b, \chi)` is trivial on
+  $`\operatorname{upperUnitriangularGroup}(m, R)`.
+* {forward}`TauCeti.BlockTriangularGroup.detProdChar_diagGL`: on
+  {forward_lean (ns := TauCeti)}`Matrix.GeneralLinearGroup.diagonal t`,
+  $`\operatorname{detProdChar}(b, \chi)` evaluates to
+  $`\prod_i \chi(b(i))(t(i))`.
+* {forward}`TauCeti.BlockTriangularGroup.detProdChar_permutationGL`: on a block-preserving
+  permutation matrix $`\operatorname{permutationGL}(\sigma)`, $`\operatorname{detProdChar}(b, \chi)`
+  evaluates to the product of $`\chi a` at the signs of the restricted permutations on the fibres
+  $`\{i \mid b(i) = a\}`.
 
 ## References
 
-* Adapted from grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC), `src/Lib/LocalGL/Iwahori/SortedExponents.lean`
-  (`New.reindexGL_apply_eq_prod_smul_of_blockTriangular`,
-  `New.mem_levelSpace_proIwahori_of_forall_apply_eq_prod_smul`,
-  `New.apply_eq_prod_smul_of_valuation_lt_one`).
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC),
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  (the source's lemma on reindexing block-triangular elements of GL, the source's lemma on
+  membership in the pro-Iwahori level space, the source's lemma for elements of valuation less than
+  one).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -60,8 +74,8 @@ namespace TauCeti
 
 variable {m α R : Type*} [Fintype m] [CommRing R]
 
-/-- A permutation matrix whose permutation preserves every fibre of `b` lies in
-`leviSubgroup b R`. -/
+/-- A permutation matrix whose permutation preserves every fibre of {lean}`b` lies in
+{lean}`leviSubgroup b R`. -/
 theorem permutationGL_mem_leviSubgroup [DecidableEq m] {b : m → α} {σ : Equiv.Perm m}
     (hσ : ∀ i, b (σ i) = b i) : permutationGL (k := R) σ ∈ leviSubgroup b R := by
   refine (mem_leviSubgroup b).mpr fun i j hij ↦ ?_
@@ -74,7 +88,7 @@ section SelectedBlocks
 
 variable [LinearOrder α] {A : Type*} [CommMonoid A]
 
-/-- The determinant-product character that uses only the blocks with labels in `s`. -/
+/-- The determinant-product character that uses only the blocks with labels in {lean}`s`. -/
 def detProdCharOn [DecidableEq m] (b : m → α) (s : Finset α) (χ : s → Rˣ →* A) :
     blockTriangularGroup R b →* A :=
   ∏ a : s, (χ a).comp (GeneralLinearGroup.det.comp (diagBlock b a.val))
@@ -94,8 +108,9 @@ end SelectedBlocks
 
 variable [Fintype α] [LinearOrder α] {A : Type*} [CommMonoid A]
 
-/-- The determinant-product character on `blockTriangularGroup R b` attached to `χ : α → Rˣ →* A`,
-sending `g` to `∏ a, χ a (diagBlock b a g).det`. -/
+/-- The determinant-product character on {lean}`blockTriangularGroup R b` attached to
+{lean}`χ : α → Rˣ →* A`, sending $`g` to
+$`\prod_a \chi(a)(\det(\operatorname{diagBlock}(b, a, g)))`. -/
 def detProdChar [DecidableEq m] (b : m → α) (χ : α → Rˣ →* A) :
     blockTriangularGroup R b →* A :=
   detProdCharOn b Finset.univ fun a ↦ χ a.val
@@ -107,8 +122,9 @@ theorem detProdChar_apply [DecidableEq m] (b : m → α) (χ : α → Rˣ →* A
   rw [detProdChar, detProdCharOn_apply]
   exact Finset.prod_coe_sort Finset.univ (fun a ↦ χ a (diagBlock b a g).det)
 
-/-- For monotone `b`, `detProdChar b χ` restricts on `upperTriangularGroup m R` to the product of
-`χ (b i)` at the diagonal unit entries `UpperTriangularGroup.diag ⟨g, hg⟩ i`. -/
+/-- For monotone {lean}`b`, {lean}`detProdChar b χ` restricts on {lean}`upperTriangularGroup m R` to
+the product of $`\chi(b(i))` at the diagonal unit entries
+{lean}`fun i ↦ UpperTriangularGroup.diag ⟨g, hg⟩ i`. -/
 theorem detProdChar_of_mem_upperTriangularGroup [LinearOrder m] {b : m → α} (hb : Monotone b)
     (χ : α → Rˣ →* A) {g : GL m R} (hg : g ∈ upperTriangularGroup m R) :
     detProdChar b χ ⟨g, upperTriangularGroup_le_blockTriangularGroup hb hg⟩ =
@@ -124,7 +140,8 @@ theorem detProdChar_of_mem_upperTriangularGroup [LinearOrder m] {b : m → α} (
   rw [hdet, map_prod]
   exact Finset.prod_congr rfl fun i _ ↦ by rw [i.property]
 
-/-- For monotone `b`, `detProdChar b χ` is trivial on `upperUnitriangularGroup m R`. -/
+/-- For monotone {lean}`b`, {lean}`detProdChar b χ` is trivial on
+{lean}`upperUnitriangularGroup m R`. -/
 theorem detProdChar_eq_one_of_mem_upperUnitriangularGroup [LinearOrder m] {b : m → α}
     (hb : Monotone b) (χ : α → Rˣ →* A) {g : GL m R} (hg : g ∈ upperUnitriangularGroup m R) :
     detProdChar b χ ⟨g, upperTriangularGroup_le_blockTriangularGroup hb
@@ -136,7 +153,8 @@ theorem detProdChar_eq_one_of_mem_upperUnitriangularGroup [LinearOrder m] {b : m
     UpperTriangularGroup.diag_eq_one_iff.mpr hg
   simp [hdiag]
 
-/-- On `GeneralLinearGroup.diagonal t`, `detProdChar b χ` evaluates to `∏ i, χ (b i) (t i)`. -/
+/-- On {lean}`GeneralLinearGroup.diagonal t`, {lean}`detProdChar b χ` evaluates to
+{lean}`∏ i, χ (b i) (t i)`. -/
 @[simp]
 theorem detProdChar_diagGL [DecidableEq m] (b : m → α) (χ : α → Rˣ →* A) (t : m → Rˣ) :
     detProdChar b χ ⟨GeneralLinearGroup.diagonal t, leviSubgroup_le_blockTriangularGroup
@@ -156,8 +174,9 @@ theorem detProdChar_diagGL [DecidableEq m] (b : m → α) (χ : α → Rˣ →* 
   rw [hdet, map_prod]
   exact Finset.prod_congr rfl fun i _ ↦ by rw [i.property]
 
-/-- On a block-preserving permutation matrix `permutationGL σ`, `detProdChar b χ` evaluates to the
-product of `χ a` at the signs of the restricted permutations on the fibres `{i // b i = a}`. -/
+/-- On a block-preserving permutation matrix $`\operatorname{permutationGL}(\sigma)`,
+{lean}`detProdChar b χ` evaluates to the product of $`\chi a` at the signs of the restricted
+permutations on the fibres $`\{i \mid b(i) = a\}`. -/
 @[simp]
 theorem detProdChar_permutationGL [DecidableEq m] {b : m → α} (χ : α → Rˣ →* A) {σ : Equiv.Perm m}
     (hσ : ∀ i, b (σ i) = b i) :

@@ -8,13 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import Mathlib.Tactic.NormNum.IsSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The determinant obstruction to lifting a projective matrix to SL
 
 The determinant of a projective matrix is well defined modulo nth powers of units, where n
 is the matrix size. Its kernel is precisely the image of SL, which is also the image of PSL
-(`Matrix.ProjectiveSpecialLinearGroup.range_toPGL`). For nonempty matrices the resulting
+({forward}`Matrix.ProjectiveSpecialLinearGroup.range_toPGL`). For nonempty matrices the resulting
 map is surjective, and identifies the quotient of PGL by that image with units modulo nth powers.
 All these statements hold over a commutative ring, for the pointwise quotient defining PGL.
 
@@ -23,14 +26,14 @@ simply connected torus: the class of diag(a,1) lifts to SL exactly when a is a s
 In particular diag(2,1) over the rationals does not lift. Thus a group-scheme central quotient
 need not be a surjection on rational points.
 
-The construction uses Mathlib's `Matrix.ProjGenLinGroup.lift`, the scalar criterion
-`Matrix.ProjGenLinGroup.mk_eq_mk_iff`, and the first isomorphism theorem.
+The construction uses Mathlib's {name}`Matrix.ProjGenLinGroup.lift`, the scalar criterion
+{name}`Matrix.ProjGenLinGroup.mk_eq_mk_iff`, and the first isomorphism theorem.
 
 ## References
 
-* R. Steinberg, *Lectures on Chevalley Groups*, Chapter 3, Lemma 28(c) and
+* R. Steinberg, _Lectures on Chevalley Groups_, Chapter 3, Lemma 28(c) and
   Corollary 5 to Theorem 4′.
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
 -/
 
 public section
@@ -132,7 +135,8 @@ namespace Matrix.ProjectiveSpecialLinearGroup
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- The image of `PSL` in `PGL` is the image of `SL`: the quotient map `SL → PSL` is onto. -/
+/-- The image of $`\operatorname{PSL}` in $`\operatorname{PGL}` is the image of
+$`\operatorname{SL}`: the quotient map $`\operatorname{SL} \to \operatorname{PSL}` is onto. -/
 theorem range_toPGL :
     (toPGL (n := n) (R := R)).range = (SpecialLinearGroup.toPGL (n := n) (R := R)).range := by
   have h : toPGL.comp (QuotientGroup.mk' (Subgroup.center (SpecialLinearGroup n R))) =
@@ -140,7 +144,7 @@ theorem range_toPGL :
     MonoidHom.ext toPGL_mk
   rw [← h, MonoidHom.range_comp, QuotientGroup.range_mk', Subgroup.map_top]
 
-/-- The image of `PSL` is a normal subgroup of `PGL`. -/
+/-- The image of $`\operatorname{PSL}` is a normal subgroup of $`\operatorname{PGL}`. -/
 instance normal_range_toPGL : (toPGL (n := n) (R := R)).range.Normal := by
   rw [range_toPGL]
   infer_instance

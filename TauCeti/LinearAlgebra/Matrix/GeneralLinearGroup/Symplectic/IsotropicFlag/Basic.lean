@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Solvable
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic isotropic flag matrix subgroup
@@ -17,11 +20,11 @@ The subgroup of symplectic matrices upper triangular in this order has an upper-
 upper-left block, a lower-triangular lower-right block, and a zero lower-left block.
 It is solvable over every commutative ring, by its inclusion in the upper-triangular general
 linear group. Its representing Hopf algebra is constructed in
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Basic`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.IsotropicFlag.Basic`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6 (symplectic groups and isotropic flags).
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6 (symplectic groups and isotropic flags).
 -/
 
 public section
@@ -32,8 +35,8 @@ namespace TauCeti.GLSymplecticFin.IsotropicFlag
 
 variable (m : ℕ) {A : Type*} [CommRing A]
 
-/-- The basis permutation giving the self-dual flag order: fix the `e` block and reverse
-the `f` block. -/
+/-- The basis permutation giving the self-dual flag order: fix the $`e` block and reverse
+the $`f` block. -/
 def flagOrder : Equiv.Perm (Fin (m + m)) :=
   finSumFinEquiv.symm.trans ((Equiv.refl (Fin m)).sumCongr Fin.revPerm) |>.trans
     finSumFinEquiv
@@ -86,7 +89,7 @@ theorem flagOrder_flagOrder (i : Fin (m + m)) : flagOrder m (flagOrder m i) = i 
   rwa [flagOrder_symm] at this
 
 /-- The subgroup of symplectic matrices that become upper triangular after reindexing by
-`flagOrder m`. Its paired-block form is recorded in `mem_matrixSubgroup_iff`. -/
+{lean}`flagOrder m`. Its paired-block form is recorded in {forward}`mem_matrixSubgroup_iff`. -/
 def matrixSubgroup : Subgroup (GLSymplecticFin m A) :=
   (upperTriangularGroup (Fin (m + m)) A).comap
     (((flagOrder m).reindexGL A).toMonoidHom.comp (GLSymplecticFin m A).subtype)
@@ -138,8 +141,8 @@ theorem mem_matrixSubgroup_iff (g : GLSymplecticFin m A) :
       simp only [Fin.natAdd_eq_addNat] at hij ⊢
       exact hlower i j ((flagOrder_addNat_lt_addNat_iff m i j).mp hij)
 
-/-- **A symplectic matrix preserving the isotropic half of the standard flag preserves the whole
-flag.** It suffices that the upper-left block is upper triangular and the lower-left block
+/-- *A symplectic matrix preserving the isotropic half of the standard flag preserves the whole
+flag.* It suffices that the upper-left block is upper triangular and the lower-left block
 vanishes: the symplectic equations then make the lower-right block the inverse transpose of the
 upper-left one, hence lower triangular. -/
 @[simp]

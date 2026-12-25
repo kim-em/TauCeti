@@ -12,54 +12,60 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Transvection
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MulVec
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard general-linear subgroup of the symplectic group
 
-For a commutative ring `R`, an invertible matrix `A` acts on a free module and contragrediently
+For a commutative ring $`R`, an invertible matrix $`A` acts on a free module and contragrediently
 on its dual.  On the direct sum this gives the symplectic matrix
 
-```text
+```
              [ A       0    ]
 levi(A)  =   [              ].
              [ 0   (A⁻¹)ᵀ ]
 ```
 
 This file packages that construction as the injective homomorphism
-`TauCeti.GLSymplectic.leviHom : GL l R →* GLSymplectic l R`, transports it to the
-`Fin (m + m)` coordinates used by the symplectic group scheme, and identifies the images of
-elementary transvections with the difference-root subgroups. It follows that over a field the
-image of `SL_m` under the Levi embedding belongs to every subgroup containing all difference-root
-elements, and that the full Levi image belongs once the diagonal Levi subgroup is also included.
+{forward}`TauCeti.GLSymplectic.leviHom` from {name}`Matrix.GeneralLinearGroup` to
+{name}`TauCeti.GLSymplectic`, transports it to the
+{forward_lean}`Fin (m + m)` coordinates used by the symplectic group scheme, and identifies the
+images of elementary transvections with the difference-root subgroups. It follows that over a field
+the image of $`\operatorname{SL}_m` under the Levi embedding belongs to every subgroup containing
+all difference-root elements, and that the full Levi image belongs once the diagonal Levi subgroup
+is also included.
 
 The full-Levi result supplies the diagonal-block factor in symplectic Gaussian decomposition,
 alongside the upper- and lower-unipotent factors.
 
 ## Main definitions
 
-* `TauCeti.GLSymplectic.leviHom`: the general-linear Levi embedding in sum coordinates.
-* `TauCeti.GLSymplecticFin.leviHom`: the same embedding in `Fin (m + m)` coordinates.
+* {forward}`TauCeti.GLSymplectic.leviHom`: the general-linear Levi embedding in sum coordinates.
+* {forward}`TauCeti.GLSymplecticFin.leviHom`: the same embedding in {forward_lean}`Fin (m + m)`
+  coordinates.
 
 ## Main results
 
-* `TauCeti.GLSymplectic.exists_leviHom_eq_of_toBlocks₁₂_eq_zero_of_toBlocks₂₁_eq_zero`: a
+* {forward}`TauCeti.GLSymplectic.exists_leviHom_eq_of_toBlocks₁₂_eq_zero_of_toBlocks₂₁_eq_zero`: a
   symplectic matrix with vanishing off-diagonal blocks lies in the image of the Levi embedding.
-* `TauCeti.GLSymplectic.exists_mulVec_single_eq_single`: the symplectic group is transitive on the
-  standard basis vectors; `TauCeti.GLSymplectic.leviHom_swap_mulVec_single_inl`: the Levi
-  embedding of a transposition permutes the `e_a`.
-* `TauCeti.GLSymplectic.leviHom_injective` and
-  `TauCeti.GLSymplecticFin.leviHom_injective`: both presentations are embeddings.
-* `TauCeti.GLSymplecticFin.leviHom_transvection`: an elementary transvection maps to the
+* {forward}`TauCeti.GLSymplectic.exists_mulVec_single_eq_single`: the symplectic group is transitive
+  on the standard basis vectors; {forward}`TauCeti.GLSymplectic.leviHom_swap_mulVec_single_inl`: the
+  Levi embedding of a transposition permutes the $`e_a`.
+* {forward}`TauCeti.GLSymplectic.leviHom_injective` and
+  {forward}`TauCeti.GLSymplecticFin.leviHom_injective`: both presentations are embeddings.
+* {forward}`TauCeti.GLSymplecticFin.leviHom_transvection`: an elementary transvection maps to the
   corresponding difference-root element.
-* `TauCeti.GLSymplecticFin.leviHom_toGL_mem_of_difference`: over a field, every element of the
-  determinant-one Levi subgroup lies in any subgroup containing the difference-root elements.
-* `TauCeti.GLSymplecticFin.leviHom_mem_of_difference_of_diagonal`: adding the diagonal Levi
+* {forward}`TauCeti.GLSymplecticFin.leviHom_toGL_mem_of_difference`: over a field, every element of
+  the determinant-one Levi subgroup lies in any subgroup containing the difference-root elements.
+* {forward}`TauCeti.GLSymplecticFin.leviHom_mem_of_difference_of_diagonal`: adding the diagonal Levi
   subgroup gives every general-linear Levi element.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type*, §§4.4 and 5.2.
-* T. A. Springer, *Linear Algebraic Groups*, 2nd ed., §8.1.
+* R. W. Carter, _Simple Groups of Lie Type_, §§4.4 and 5.2.
+* T. A. Springer, _Linear Algebraic Groups_, 2nd ed., §8.1.
 -/
 
 public section
@@ -75,7 +81,7 @@ namespace GLSymplectic
 variable {l : Type*} [DecidableEq l] [Fintype l]
 variable {R : Type u} [CommRing R]
 
-/-- The block-diagonal matrix `diag(A, (A⁻¹)ᵀ)` is symplectic. -/
+/-- The block-diagonal matrix $`\operatorname{diag}(A, (A^{-1})^{T})` is symplectic. -/
 private theorem leviMatrix_mem (A : GL l R) :
     Matrix.fromBlocks (A : Matrix l l R) 0 0
         ((A⁻¹ : GL l R) : Matrix l l R)ᵀ ∈ Matrix.symplecticGroup l R := by
@@ -99,7 +105,7 @@ private theorem coe_leviElement (A : GL l R) :
   exact coe_ofSymplecticGroup l R _
 
 /-- The general-linear group embedded as the standard Levi subgroup of the symplectic group:
-`A ↦ diag(A, (A⁻¹)ᵀ)`. -/
+$`A \mapsto \operatorname{diag}(A, (A^{-1})^{T})`. -/
 noncomputable def leviHom : GL l R →* GLSymplectic l R where
   toFun := leviElement
   map_one' := by
@@ -116,7 +122,7 @@ noncomputable def leviHom : GL l R →* GLSymplectic l R where
     simp only [Matrix.mul_zero, Matrix.zero_mul, add_zero, zero_add, Units.val_mul]
     rw [_root_.mul_inv_rev, Units.val_mul, Matrix.transpose_mul]
 
-/-- The matrix underlying the Levi embedding is `diag(A, (A⁻¹)ᵀ)`. -/
+/-- The matrix underlying the Levi embedding is $`\operatorname{diag}(A, (A^{-1})^{T})`. -/
 @[simp]
 theorem coe_leviHom (A : GL l R) :
     (((leviHom A : GLSymplectic l R) : GL (l ⊕ l) R) :
@@ -126,8 +132,8 @@ theorem coe_leviHom (A : GL l R) :
   rw [leviHom]
   exact coe_leviElement A
 
-/-- **The image of the Levi embedding.** A symplectic matrix with vanishing off-diagonal blocks is
-`diag(A, (A⁻¹)ᵀ)` for its upper left block `A`. -/
+/-- *The image of the Levi embedding.* A symplectic matrix with vanishing off-diagonal blocks is
+$`\operatorname{diag}(A, (A^{-1})^{T})` for its upper left block $`A`. -/
 theorem exists_leviHom_eq_of_toBlocks₁₂_eq_zero_of_toBlocks₂₁_eq_zero {M : GLSymplectic l R}
     (h₁₂ : ((M : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).toBlocks₁₂ = 0)
     (h₂₁ : ((M : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).toBlocks₂₁ = 0) :
@@ -176,7 +182,8 @@ theorem map_leviHom {S : Type*} [CommRing S] (f : R →+* S) (A : GL l R) :
       | inr j =>
           simpa only [Matrix.fromBlocks_apply₂₂] using hinv_apply i j
 
-/-- The Levi embedding of the permutation matrix exchanging `a` and `b` sends `e_a` to `e_b`. -/
+/-- The Levi embedding of the permutation matrix exchanging {lean}`a` and {lean}`b` sends $`e_a` to
+$`e_b`. -/
 theorem leviHom_swap_mulVec_single_inl (a b : l) :
     ((leviHom (GeneralLinearGroup.swap R a b) : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) *ᵥ
       Pi.single (Sum.inl a) 1 = Pi.single (Sum.inl b) 1 := by
@@ -185,7 +192,7 @@ theorem leviHom_swap_mulVec_single_inl (a b : l) :
   · simp [GeneralLinearGroup.swap, Matrix.swap, Pi.single_apply, Equiv.swap_apply_eq_iff]
   · simp
 
-/-- **The symplectic group is transitive on the standard basis vectors**, over every commutative
+/-- *The symplectic group is transitive on the standard basis vectors*, over every commutative
 ring. -/
 theorem exists_mulVec_single_eq_single (i j : l ⊕ l) :
     ∃ w : GLSymplectic l R,
@@ -210,21 +217,21 @@ namespace GLSymplecticFin
 
 variable {m : ℕ} {R : Type u} [CommRing R]
 
-/-- The standard general-linear Levi embedding in the `Fin (m + m)` coordinates used by the
+/-- The standard general-linear Levi embedding in the {lean}`Fin (m + m)` coordinates used by the
 symplectic group scheme. -/
 noncomputable def leviHom : GL (Fin m) R →* GLSymplecticFin m R :=
   (mulEquivGLSymplectic m R).symm.toMonoidHom.comp GLSymplectic.leviHom
 
-/-- Transporting the `Fin`-indexed Levi embedding to sum coordinates recovers
-`TauCeti.GLSymplectic.leviHom`. -/
+/-- Transporting the {name}`Fin`-indexed Levi embedding to sum coordinates recovers
+{name}`TauCeti.GLSymplectic.leviHom`. -/
 @[simp]
 theorem mulEquivGLSymplectic_leviHom (A : GL (Fin m) R) :
     mulEquivGLSymplectic m R (leviHom A) = GLSymplectic.leviHom A := by
   rw [leviHom]
   simp
 
-/-- The matrix underlying the `Fin`-indexed Levi embedding is the block-diagonal Levi matrix,
-transported from sum coordinates along `finSumFinEquiv`. -/
+/-- The matrix underlying the {name}`Fin`-indexed Levi embedding is the block-diagonal Levi matrix,
+transported from sum coordinates along {name}`finSumFinEquiv`. -/
 @[simp]
 theorem coe_leviHom (A : GL (Fin m) R) :
     (((leviHom A : GLSymplecticFin m R) : GL (Fin (m + m)) R) :
@@ -241,7 +248,7 @@ theorem coe_leviHom (A : GL (Fin m) R) :
   simpa only [coe_mulEquivGLSymplectic, Equiv.coe_reindexGL, Equiv.symm_symm,
     Matrix.submatrix_apply, Equiv.apply_symm_apply, GLSymplectic.coe_leviHom] using h
 
-/-- The `Fin`-indexed Levi embedding commutes with extension of the value ring. -/
+/-- The {name}`Fin`-indexed Levi embedding commutes with extension of the value ring. -/
 @[simp]
 theorem map_leviHom {S : Type*} [CommRing S] (f : R →+* S) (A : GL (Fin m) R) :
     GLSymplecticFin.map m R f (leviHom A) =
@@ -250,7 +257,7 @@ theorem map_leviHom {S : Type*} [CommRing S] (f : R →+* S) (A : GL (Fin m) R) 
   rw [mulEquivGLSymplectic_map, mulEquivGLSymplectic_leviHom, GLSymplectic.map_leviHom,
     mulEquivGLSymplectic_leviHom]
 
-/-- The `Fin`-indexed Levi homomorphism is injective. -/
+/-- The {name}`Fin`-indexed Levi homomorphism is injective. -/
 theorem leviHom_injective : Function.Injective (leviHom : GL (Fin m) R → GLSymplecticFin m R) :=
   (mulEquivGLSymplectic m R).symm.injective.comp GLSymplectic.leviHom_injective
 

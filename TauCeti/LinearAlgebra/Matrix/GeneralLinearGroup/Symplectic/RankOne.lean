@@ -13,31 +13,40 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Reindex
 import TauCeti.LinearAlgebra.Matrix.SymplecticMultiplier
 import TauCeti.LinearAlgebra.Matrix.Trace.Basic
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rank-one symplectic group `Sp(2, R) = SL(2, R)`
+# The rank-one symplectic group $`\operatorname{Sp}(2, R) = \operatorname{SL}(2, R)`
 
-In rank one the transported alternating form is `JFin 1 R = [[0, -1], [1, 0]]`, and a `2 × 2`
-matrix `M` satisfies `M J Mᵀ = det(M) J`. So every matrix of determinant one is symplectic;
-together with `TauCeti.GLSymplecticFin.det_eq_one`, this identifies `Sp(2, R)` with `SL(2, R)`
-inside `GL(2, R)`.
+In rank one the transported alternating form is
+$`\operatorname{JFin}(1, R) = \begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}`, and a $`2 \times 2`
+matrix $`M` satisfies $`M J M^T = \det(M) J`. So every matrix of determinant one is symplectic;
+together with {name}`TauCeti.GLSymplecticFin.det_eq_one`, this identifies $`\operatorname{Sp}(2, R)`
+with $`\operatorname{SL}(2, R)` inside $`\operatorname{GL}(2, R)`.
 
 ## Main declarations
 
-* `TauCeti.JFin_one_eq`: the alternating form `JFin 1` written out.
-* `TauCeti.commute_JFin_one_iff`: the matrices commuting with `JFin 1` are those of the form
-  `!![a, -b; b, a]`.
-* `TauCeti.submatrix_mul_JFin_mul_transpose`: reindexing `M J Mᵀ` along `finSumFinEquiv` gives the
-  same product with Mathlib's `Matrix.J`.
-* `Matrix.mul_JFin_one_mul_transpose_eq_det_smul`: a `2 × 2` matrix `M` satisfies
-  `M J Mᵀ = det(M) J`.
-* `Matrix.SpecialLinearGroup.toGL_mem_GLSymplecticFin`: `SL(2, R)` lies in `Sp(2, R)`.
-* `TauCeti.GLSymplecticFin.one_eq_ker_det`: `Sp(2, R)` is the kernel of the determinant.
-* `TauCeti.GLSymplecticFin.mulEquivSpecialLinearGroup`: the multiplicative equivalence with
-  `SL(2, R)`, via `Matrix.SpecialLinearGroup.toGLKerEquiv`.
-* `TauCeti.GLSymplectic.det_one_sub_eq_two_sub_trace`: a symplectic `2 × 2` matrix `A`, indexed by
-  `ι ⊕ ι` for a one-element type `ι`, satisfies `det (1 - A) = 2 - trace A`.
-* `TauCeti.GLSymplecticFin.finrank_fixedSubmodule_eq_one_of_isUnipotent`: a nonidentity
+* {forward}`TauCeti.JFin_one_eq`: the alternating form
+  {forward_lean (ns := TauCeti.GLSymplecticFin)}`JFin 1` written out.
+* {forward}`TauCeti.commute_JFin_one_iff`: the matrices commuting with
+  {forward_lean (ns := TauCeti.GLSymplecticFin)}`JFin 1` are those of the form
+  {forward_lean}`!![a, -b; b, a]`.
+* {forward}`TauCeti.submatrix_mul_JFin_mul_transpose`: reindexing $`M J M^T` along
+  {name}`finSumFinEquiv` gives the same product with Mathlib's {name}`Matrix.J`.
+* {forward}`Matrix.mul_JFin_one_mul_transpose_eq_det_smul`: a $`2 \times 2` matrix $`M` satisfies
+  $`M J M^T = \det(M) J`.
+* {forward}`Matrix.SpecialLinearGroup.toGL_mem_GLSymplecticFin`: $`\operatorname{SL}(2, R)` lies in
+  $`\operatorname{Sp}(2, R)`.
+* {forward}`TauCeti.GLSymplecticFin.one_eq_ker_det`: $`\operatorname{Sp}(2, R)` is the kernel of the
+  determinant.
+* {forward}`TauCeti.GLSymplecticFin.mulEquivSpecialLinearGroup`: the multiplicative equivalence with
+  $`\operatorname{SL}(2, R)`, via {name}`Matrix.SpecialLinearGroup.toGLKerEquiv`.
+* {forward}`TauCeti.GLSymplectic.det_one_sub_eq_two_sub_trace`: a symplectic $`2 \times 2` matrix
+  $`A`, indexed by $`\iota \oplus \iota` for a one-element type $`\iota`, satisfies
+  $`\det(1 - A) = 2 - \operatorname{trace}(A)`.
+* {forward}`TauCeti.GLSymplecticFin.finrank_fixedSubmodule_eq_one_of_isUnipotent`: a nonidentity
   unipotent symplectic matrix over a field fixes exactly one line.
 -/
 
@@ -51,7 +60,7 @@ universe u
 
 variable (R : Type u) [CommRing R]
 
-/-- The transported alternating form of `Sp₂`, written out. -/
+/-- The transported alternating form of $`\operatorname{Sp}_2`, written out. -/
 theorem JFin_one_eq : JFin 1 R = !![0, -1; 1, 0] := by
   rw [JFin_eq_submatrix]
   ext i j
@@ -59,8 +68,8 @@ theorem JFin_one_eq : JFin 1 R = !![0, -1; 1, 0] := by
     simp [Matrix.J, finSumFinEquiv, Fin.addCases, Matrix.fromBlocks]
 
 variable {R} in
-/-- **A `2 × 2` matrix commutes with `JFin 1 R = !![0, -1; 1, 0]` exactly when it has the form
-`!![a, -b; b, a]`.** -/
+/-- *A $`2 \times 2` matrix commutes with {lean}`JFin 1 R = !![0, -1; 1, 0]` exactly when it has the
+form {forward_lean}`!![a, -b; b, a]`.* -/
 theorem commute_JFin_one_iff {A : Matrix (Fin 2) (Fin 2) R} :
     Commute A (JFin 1 R) ↔ A 0 1 = -A 1 0 ∧ A 0 0 = A 1 1 := by
   rw [JFin_one_eq, eta_fin_two A, Commute, SemiconjBy, mul_fin_two, mul_fin_two,
@@ -72,16 +81,16 @@ section JFin
 
 variable {R}
 
-/-- Reindexing `M J Mᵀ` along `finSumFinEquiv` gives the same product for the reindexed `M` and
-Mathlib's `Matrix.J`. -/
+/-- Reindexing $`M J M^T` along {name}`finSumFinEquiv` gives the same product for the reindexed
+{lean}`M` and Mathlib's {name}`Matrix.J`. -/
 theorem submatrix_mul_JFin_mul_transpose {m : ℕ} (M : Matrix (Fin (m + m)) (Fin (m + m)) R) :
     (M * JFin m R * Mᵀ).submatrix finSumFinEquiv finSumFinEquiv =
       M.submatrix finSumFinEquiv finSumFinEquiv * J (Fin m) R *
         Mᵀ.submatrix finSumFinEquiv finSumFinEquiv := by
   rw [← JFin_submatrix, submatrix_mul_equiv, submatrix_mul_equiv]
 
-/-- A `2 × 2` matrix scales the transported alternating form by its determinant:
-`M J Mᵀ = det(M) J`. This is `Matrix.transpose_mul_J_mul_eq_det_smul` read through the
+/-- A $`2 \times 2` matrix scales the transported alternating form by its determinant:
+$`M J M^T = \det(M) J`. This is {name}`Matrix.transpose_mul_J_mul_eq_det_smul` read through the
 reindexing. -/
 theorem _root_.Matrix.mul_JFin_one_mul_transpose_eq_det_smul
     (M : Matrix (Fin (1 + 1)) (Fin (1 + 1)) R) :
@@ -98,9 +107,9 @@ theorem _root_.Matrix.mul_JFin_one_mul_transpose_eq_det_smul
 end JFin
 
 variable {R} in
-/-- **`SL(2, R)` lies in `Sp(2, R)`**: a `2 × 2` matrix of determinant one preserves the
-alternating form, since `M J Mᵀ = det M • J` in rank two. This is the converse of
-`TauCeti.GLSymplecticFin.det_eq_one` for `m = 1`. -/
+/-- *$`\operatorname{SL}(2, R)` lies in $`\operatorname{Sp}(2, R)`*: a $`2 \times 2` matrix of
+determinant one preserves the alternating form, since $`M J M^T = \det M \cdot J` in rank two. This
+is the converse of {name}`TauCeti.GLSymplecticFin.det_eq_one` for $`m = 1`. -/
 theorem _root_.Matrix.SpecialLinearGroup.toGL_mem_GLSymplecticFin
     (g : Matrix.SpecialLinearGroup (Fin 2) R) :
     Matrix.SpecialLinearGroup.toGL g ∈ GLSymplecticFin 1 R := by
@@ -109,7 +118,8 @@ theorem _root_.Matrix.SpecialLinearGroup.toGL_mem_GLSymplecticFin
 
 namespace GLSymplecticFin
 
-/-- Inside `GL(2, R)`, the rank-one symplectic subgroup is the kernel of the determinant. -/
+/-- Inside $`\operatorname{GL}(2, R)`, the rank-one symplectic subgroup is the kernel of the
+determinant. -/
 theorem one_eq_ker_det :
     GLSymplecticFin 1 R = (GeneralLinearGroup.det : GL (Fin 2) R →* Rˣ).ker := by
   apply le_antisymm
@@ -120,21 +130,21 @@ theorem one_eq_ker_det :
     obtain ⟨g, rfl⟩ := MonoidHom.mem_range.mp hM
     exact g.toGL_mem_GLSymplecticFin
 
-/-- The rank-one symplectic group in `Fin 2` coordinates is `SL(2, R)`, with the same
-underlying invertible matrices in both groups. -/
+/-- The rank-one symplectic group in {lean}`Fin 2` coordinates is $`\operatorname{SL}(2, R)`, with
+the same underlying invertible matrices in both groups. -/
 def mulEquivSpecialLinearGroup : GLSymplecticFin 1 R ≃* SpecialLinearGroup (Fin 2) R :=
   (MulEquiv.subgroupCongr (one_eq_ker_det R)).trans SpecialLinearGroup.toGLKerEquiv.symm
 
 variable {R}
 
-/-- The comparison with `SL(2, R)` preserves the underlying invertible matrix. -/
+/-- The comparison with $`\operatorname{SL}(2, R)` preserves the underlying invertible matrix. -/
 @[simp]
 theorem mulEquivSpecialLinearGroup_apply_toGL (g : GLSymplecticFin 1 R) :
     SpecialLinearGroup.toGL (mulEquivSpecialLinearGroup R g) = (g : GL (Fin 2) R) := by
   rw [← SpecialLinearGroup.toGLKerEquiv_apply_coe, mulEquivSpecialLinearGroup,
     MulEquiv.trans_apply, MulEquiv.apply_symm_apply, MulEquiv.subgroupCongr_apply]
 
-/-- The comparison with `SL(2, R)` preserves the underlying matrix. -/
+/-- The comparison with $`\operatorname{SL}(2, R)` preserves the underlying matrix. -/
 @[simp]
 theorem coe_mulEquivSpecialLinearGroup_apply (g : GLSymplecticFin 1 R) :
     (↑(mulEquivSpecialLinearGroup R g) : Matrix (Fin 2) (Fin 2) R) =
@@ -142,7 +152,8 @@ theorem coe_mulEquivSpecialLinearGroup_apply (g : GLSymplecticFin 1 R) :
   simpa only [SpecialLinearGroup.coe_GL_coe_matrix] using
     congrArg Units.val (mulEquivSpecialLinearGroup_apply_toGL g)
 
-/-- The inverse comparison with `SL(2, R)` recovers the underlying invertible matrix. -/
+/-- The inverse comparison with $`\operatorname{SL}(2, R)` recovers the underlying invertible
+matrix. -/
 @[simp]
 theorem _root_.Matrix.SpecialLinearGroup.coe_GLSymplecticFin_mulEquivSpecialLinearGroup_symm_apply
     (g : SpecialLinearGroup (Fin 2) R) :
@@ -154,8 +165,8 @@ theorem _root_.Matrix.SpecialLinearGroup.coe_GLSymplecticFin_mulEquivSpecialLine
 end GLSymplecticFin
 
 variable {R} in
-/-- For a symplectic `2 × 2` matrix `A`, read in the coordinates `ι ⊕ ι` for a one-element type
-`ι`, `det (1 - A) = 2 - trace A`. -/
+/-- For a symplectic $`2 \times 2` matrix {lean}`A`, read in the coordinates $`\iota \oplus \iota`
+for a one-element type {lean}`ι`, $`\det(1 - A) = 2 - \operatorname{trace}(A)`. -/
 theorem GLSymplectic.det_one_sub_eq_two_sub_trace {ι : Type*} [Fintype ι] [DecidableEq ι]
     [Unique ι] (A : GLSymplectic ι R) :
     (1 - ((A : GL (ι ⊕ ι) R) : Matrix (ι ⊕ ι) (ι ⊕ ι) R)).det =

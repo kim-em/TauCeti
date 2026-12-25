@@ -18,73 +18,80 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SubspaceOrbit
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.LinearAlgebra.Span.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stabilizers of a coordinate line and of a coordinate hyperplane
 
-Let `K` be a field and `n` a finite index type. In `GL n K`, acting on `n → K` by
-`Matrix.mulVec`, consider the stabilizer `P` of the coordinate line `K ∙ eᵢ` and the stabilizer
-`Q` of the coordinate hyperplane `{v | v i = 0}`. In matrix entries, `P` consists of the invertible
-matrices whose column `i` vanishes off the diagonal, and `Q` of those whose row `i` does. When `n`
-has at least two elements, these are the maximal parabolic subgroups of `GLₙ` of block shapes
-`(1, n - 1)` and `(n - 1, 1)`, and both contain the block-diagonal subgroup `GL₁ × GLₙ₋₁` as a
-common Levi factor. When `n` has one element, both are the whole group.
+Let $`K` be a field and $`n` a finite index type. In $`\operatorname{GL}(n, K)`, acting on
+$`n \to K` by {name}`Matrix.mulVec`, consider the stabilizer $`P` of the coordinate line
+$`K \cdot e_i` and the stabilizer $`Q` of the coordinate hyperplane $`\{v \mid v(i) = 0\}`. In
+matrix entries, $`P` consists of the invertible matrices whose column $`i` vanishes off the
+diagonal, and $`Q` of those whose row $`i` does. When $`n` has at least two elements, these are the
+maximal parabolic subgroups of $`\operatorname{GL}_n` of block shapes $`(1, n - 1)` and
+$`(n - 1, 1)`, and both contain the block-diagonal subgroup
+$`\operatorname{GL}_1 \times \operatorname{GL}_{n-1}` as a common Levi factor. When $`n` has one
+element, both are the whole group.
 
-Inverse transpose `g ↦ (g⁻¹)ᵀ` is an automorphism of `GL n K` carrying `P` onto `Q`. Over a finite
-field the two subgroups are **almost conjugate**: they meet every conjugacy class in the same
-number of elements. Indeed, `x⁻¹ g x ∈ P` exactly when `x eᵢ` is an eigenvector of `g`, so the
-number of such `x` is the number of eigenvectors of `g` times the order of the stabilizer of `eᵢ`.
-Transport along inverse transpose replaces `g` by `(g⁻¹)ᵀ`, which has as many eigenvectors as
-`g`: for each scalar `c` the eigenspaces of `g` and `gᵀ` have the same dimension, because a matrix
-and its transpose have the same rank.
+Inverse transpose $`g \mapsto (g^{-1})^T` is an automorphism of $`\operatorname{GL}(n, K)` carrying
+$`P` onto $`Q`. Over a finite field the two subgroups are *almost conjugate*: they meet every
+conjugacy class in the same number of elements. Indeed, $`x^{-1} g x \in P` exactly when $`x e_i` is
+an eigenvector of $`g`, so the number of such $`x` is the number of eigenvectors of $`g` times the
+order of the stabilizer of $`e_i`. Transport along inverse transpose replaces $`g` by $`(g^{-1})^T`,
+which has as many eigenvectors as $`g`: for each scalar $`c` the eigenspaces of $`g` and $`g^T` have
+the same dimension, because a matrix and its transpose have the same rank.
 
-When `n` has at least three elements the two subgroups are nevertheless **not conjugate**. Every
-conjugate of `P` stabilizes a line, while `Q` stabilizes no line at all: a line outside the
-hyperplane is moved by a transvection fixing the hyperplane pointwise, and a line inside it is
-moved by a transvection of the hyperplane itself. For `n = 3` this is the classical pair of a
-point stabilizer and a line stabilizer in `GL₃(𝔽_q)`, an almost-conjugate but non-conjugate pair
-of parabolic subgroups with a common Levi factor, for every prime power `q`, including `q = 2`.
-For `n = 2` both subgroups are line stabilizers and they are conjugate.
+When $`n` has at least three elements the two subgroups are nevertheless *not conjugate*. Every
+conjugate of $`P` stabilizes a line, while $`Q` stabilizes no line at all: a line outside the
+hyperplane is moved by a transvection fixing the hyperplane pointwise, and a line inside it is moved
+by a transvection of the hyperplane itself. For $`n = 3` this is the classical pair of a point
+stabilizer and a line stabilizer in $`\operatorname{GL}_3(\mathbb{F}_q)`, an almost-conjugate but
+non-conjugate pair of parabolic subgroups with a common Levi factor, for every prime power $`q`,
+including $`q = 2`. For $`n = 2` both subgroups are line stabilizers and they are conjugate.
 
 ## Main definitions
 
-* `TauCeti.lineStabilizer K i`: the stabilizer of the coordinate line `K ∙ eᵢ`.
-* `TauCeti.hyperplaneStabilizer K i`: the stabilizer of the coordinate hyperplane `{v | v i = 0}`.
+* {forward}`TauCeti.lineStabilizer` $`K` $`i`: the stabilizer of the coordinate line $`K \cdot e_i`.
+* {forward}`TauCeti.hyperplaneStabilizer` $`K` $`i`: the stabilizer of the coordinate hyperplane
+  $`\{v \mid v(i) = 0\}`.
 
 ## Main results
 
-* `TauCeti.lineStabilizer_def` and `TauCeti.hyperplaneStabilizer_def`: the defining
-  stabilizer equations.
-* `TauCeti.mem_lineStabilizer_iff` and `TauCeti.mem_hyperplaneStabilizer_iff`: membership in
-  terms of matrix entries.
-* `TauCeti.coe_mul_apply_of_mem_lineStabilizer`: right multiplication by an element of the line
-  stabilizer scales column `i` by its diagonal entry.
-* `TauCeti.apply_self_ne_zero_of_mem_lineStabilizer`,
-  `TauCeti.apply_self_ne_zero_of_mem_hyperplaneStabilizer`: the diagonal entry `gᵢᵢ` of an element
-  of either stabilizer is nonzero; `TauCeti.single_vecMul_eq_of_mem_hyperplaneStabilizer`: row `i`
-  of an element of the hyperplane stabilizer is `gᵢᵢ eᵢ`;
-  `TauCeti.mul_apply_self_ne_zero_of_mem_hyperplaneStabilizer`: a product of an element of the
-  hyperplane stabilizer and one of the line stabilizer has nonzero entry `(i, i)`.
-* `TauCeti.exists_mem_hyperplaneStabilizer_inv_mul_mem`: an invertible matrix with nonzero entry
-  `(i, i)` is the product of an element of the hyperplane stabilizer and one of the line
+* {forward}`TauCeti.lineStabilizer_def` and {forward}`TauCeti.hyperplaneStabilizer_def`: the
+  defining stabilizer equations.
+* {forward}`TauCeti.mem_lineStabilizer_iff` and {forward}`TauCeti.mem_hyperplaneStabilizer_iff`:
+  membership in terms of matrix entries.
+* {forward}`TauCeti.coe_mul_apply_of_mem_lineStabilizer`: right multiplication by an element of the
+  line stabilizer scales column $`i` by its diagonal entry.
+* {forward}`TauCeti.apply_self_ne_zero_of_mem_lineStabilizer`,
+  {forward}`TauCeti.apply_self_ne_zero_of_mem_hyperplaneStabilizer`: the diagonal entry $`g_{ii}` of
+  an element of either stabilizer is nonzero;
+  {forward}`TauCeti.single_vecMul_eq_of_mem_hyperplaneStabilizer`: row $`i` of an element of the
+  hyperplane stabilizer is $`g_{ii} e_i`;
+  {forward}`TauCeti.mul_apply_self_ne_zero_of_mem_hyperplaneStabilizer`: a product of an element of
+  the hyperplane stabilizer and one of the line stabilizer has nonzero entry $`(i, i)`.
+* {forward}`TauCeti.exists_mem_hyperplaneStabilizer_inv_mul_mem`: an invertible matrix with nonzero
+  entry $`(i, i)` is the product of an element of the hyperplane stabilizer and one of the line
   stabilizer.
-* `TauCeti.map_inverseTranspose_lineStabilizer`: inverse transpose carries the line stabilizer
-  onto the hyperplane stabilizer.
-* `TauCeti.index_lineStabilizer_mul`: over a field with `q` elements the line stabilizer has index
-  the number `(qⁿ - 1) / (q - 1)` of lines.
-* `TauCeti.exists_conj_notMem_lineStabilizer`: a representation with no proper stable subspace
-  has no conjugate in a line stabilizer.
-* `TauCeti.exists_mem_hyperplaneStabilizer_smul_ne`: if `n` has at least three elements, the
-  hyperplane stabilizer stabilizes no line.
-* `TauCeti.conj_smul_lineStabilizer_ne_hyperplaneStabilizer`: if `n` has at least three elements,
-  no conjugate of a line stabilizer is a hyperplane stabilizer.
-* `TauCeti.almostConjugate_lineStabilizer_hyperplaneStabilizer`: over a finite field, the line and
-  hyperplane stabilizers are almost conjugate.
+* {forward}`TauCeti.map_inverseTranspose_lineStabilizer`: inverse transpose carries the line
+  stabilizer onto the hyperplane stabilizer.
+* {forward}`TauCeti.index_lineStabilizer_mul`: over a field with $`q` elements the line stabilizer
+  has index the number $`(q^n - 1) / (q - 1)` of lines.
+* {forward}`TauCeti.exists_conj_notMem_lineStabilizer`: a representation with no proper stable
+  subspace has no conjugate in a line stabilizer.
+* {forward}`TauCeti.exists_mem_hyperplaneStabilizer_smul_ne`: if $`n` has at least three elements,
+  the hyperplane stabilizer stabilizes no line.
+* {forward}`TauCeti.conj_smul_lineStabilizer_ne_hyperplaneStabilizer`: if $`n` has at least three
+  elements, no conjugate of a line stabilizer is a hyperplane stabilizer.
+* {forward}`TauCeti.almostConjugate_lineStabilizer_hyperplaneStabilizer`: over a finite field, the
+  line and hyperplane stabilizers are almost conjugate.
 
 ## References
 
-* R. Perlis, *On the equation `ζ_K(s) = ζ_K'(s)`*, J. Number Theory 9 (1977), 342–360, where
-  the points and hyperplanes of a projective space give Gassmann triples.
+* R. Perlis, _On the equation $`\zeta_K(s) = \zeta_K'(s)`_, J. Number Theory 9 (1977), 342–360,
+  where the points and hyperplanes of a projective space give Gassmann triples.
 -/
 
 public section
@@ -95,24 +102,24 @@ namespace TauCeti
 
 variable (K : Type*) [Field K] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The stabilizer in `GL n K` of the coordinate line `K ∙ eᵢ`, for the action of invertible
-matrices on `n → K` by `Matrix.mulVec`. -/
+/-- The stabilizer in {lean}`GL n K` of the coordinate line $`K \cdot e_i`, for the action of
+invertible matrices on $`n \to K` by {name}`Matrix.mulVec`. -/
 def lineStabilizer (i : n) : Subgroup (GL n K) :=
   stabilizer (GL n K) (K ∙ (Pi.single i 1 : n → K))
 
-/-- The stabilizer in `GL n K` of the coordinate hyperplane `{v | v i = 0}`, for the action of
-invertible matrices on `n → K` by `Matrix.mulVec`. -/
+/-- The stabilizer in {lean}`GL n K` of the coordinate hyperplane $`\{v \mid v(i) = 0\}`, for the
+action of invertible matrices on $`n \to K` by {name}`Matrix.mulVec`. -/
 def hyperplaneStabilizer (i : n) : Subgroup (GL n K) :=
   stabilizer (GL n K) (LinearMap.ker (LinearMap.proj i : (n → K) →ₗ[K] K))
 
-/-- The line stabilizer is the stabilizer of the coordinate line `K ∙ eᵢ` for the action of
-`GL n K` on submodules of `n → K`. -/
+/-- The line stabilizer is the stabilizer of the coordinate line $`K \cdot e_i` for the action of
+{lean}`GL n K` on submodules of $`n \to K`. -/
 theorem lineStabilizer_def (i : n) :
     lineStabilizer K i = stabilizer (GL n K) (K ∙ (Pi.single i 1 : n → K)) :=
   (rfl)
 
-/-- The hyperplane stabilizer is the stabilizer of the coordinate hyperplane `{v | v i = 0}` for
-the action of `GL n K` on submodules of `n → K`. -/
+/-- The hyperplane stabilizer is the stabilizer of the coordinate hyperplane $`\{v \mid v(i) = 0\}`
+for the action of {lean}`GL n K` on submodules of $`n \to K`. -/
 theorem hyperplaneStabilizer_def (i : n) :
     hyperplaneStabilizer K i =
       stabilizer (GL n K) (LinearMap.ker (LinearMap.proj i : (n → K) →ₗ[K] K)) :=
@@ -120,8 +127,8 @@ theorem hyperplaneStabilizer_def (i : n) :
 
 variable {K}
 
-/-- **Membership in the line stabilizer**: an invertible matrix stabilizes the line `K ∙ eᵢ`
-exactly when its column `i` vanishes off the diagonal. -/
+/-- *Membership in the line stabilizer*: an invertible matrix stabilizes the line $`K \cdot e_i`
+exactly when its column {lean}`i` vanishes off the diagonal. -/
 @[simp]
 theorem mem_lineStabilizer_iff {g : GL n K} {i : n} :
     g ∈ lineStabilizer K i ↔ ∀ j ≠ i, g j i = 0 := by
@@ -141,16 +148,16 @@ theorem mem_lineStabilizer_iff {g : GL n K} {i : n} :
       simp
     · simp [h j hj, hj]
 
-/-- If `p` stabilizes the coordinate line `K ∙ eᵢ`, then column `i` of `h p` is column `i` of `h`
-times the entry `p i i`. -/
+/-- If {lean}`p` stabilizes the coordinate line $`K \cdot e_i`, then column {lean}`i` of
+{lean}`h * p` is column {lean}`i` of {lean}`h` times the entry {lean}`p i i`. -/
 theorem coe_mul_apply_of_mem_lineStabilizer (h : GL n K) {p : GL n K} {i : n}
     (hp : p ∈ lineStabilizer K i) (j : n) : (h * p) j i = h j i * p i i :=
   calc (h * p) j i = ∑ k : n, h j k * p k i := Matrix.mul_apply
     _ = h j i * p i i := Fintype.sum_eq_single i fun k hk ↦ by
         rw [mem_lineStabilizer_iff.1 hp k hk, mul_zero]
 
-/-- **Membership in the hyperplane stabilizer**: an invertible matrix stabilizes the coordinate
-hyperplane `{v | v i = 0}` exactly when its row `i` vanishes off the diagonal. -/
+/-- *Membership in the hyperplane stabilizer*: an invertible matrix stabilizes the coordinate
+hyperplane $`\{v \mid v(i) = 0\}` exactly when its row {lean}`i` vanishes off the diagonal. -/
 @[simp]
 theorem mem_hyperplaneStabilizer_iff {g : GL n K} {i : n} :
     g ∈ hyperplaneStabilizer K i ↔ ∀ j ≠ i, g i j = 0 := by
@@ -185,13 +192,15 @@ theorem mem_hyperplaneStabilizer_iff {g : GL n K} {i : n} :
 
 /-! ### Diagonal entries -/
 
-/-- An element of the stabilizer of the line `K ∙ eᵢ` has a nonzero `(i, i)` entry: the `(i, i)`
-entry `1` of `g⁻¹ g` is `(g⁻¹)ᵢᵢ gᵢᵢ` (`TauCeti.coe_mul_apply_of_mem_lineStabilizer`). -/
+/-- An element of the stabilizer of the line $`K \cdot e_i` has a nonzero $`(i, i)` entry: the
+$`(i, i)` entry $`1` of $`g^{-1} g` is $`(g^{-1})_{ii} g_{ii}`
+({name}`TauCeti.coe_mul_apply_of_mem_lineStabilizer`). -/
 theorem apply_self_ne_zero_of_mem_lineStabilizer {g : GL n K} {i : n}
     (hg : g ∈ lineStabilizer K i) : (g : Matrix n n K) i i ≠ 0 := fun h ↦ by
   simpa [h] using coe_mul_apply_of_mem_lineStabilizer g⁻¹ hg i
 
-/-- The `i`th row of a matrix stabilizing the hyperplane `{v | v i = 0}` is a multiple of `eᵢ`. -/
+/-- The {lean}`i`th row of a matrix stabilizing the hyperplane $`\{v \mid v(i) = 0\}` is a multiple
+of $`e_i`. -/
 theorem single_vecMul_eq_of_mem_hyperplaneStabilizer {g : GL n K} {i : n}
     (hg : g ∈ hyperplaneStabilizer K i) :
     Pi.single i 1 ᵥ* (g : Matrix n n K) = (g : Matrix n n K) i i • Pi.single i 1 := by
@@ -202,10 +211,11 @@ theorem single_vecMul_eq_of_mem_hyperplaneStabilizer {g : GL n K} {i : n}
     simp
   · rw [mem_hyperplaneStabilizer_iff.mp hg b hb, Pi.single_eq_of_ne hb, mul_zero]
 
-/-- For `ξ` with `ξᵢᵢ ≠ 0` there is `p'` stabilizing the hyperplane `{v | v i = 0}` with `p'⁻¹ ξ`
-stabilizing the line `K ∙ eᵢ`: split `ξ⁻¹ = α β` with column `i` of `α` and row `i` of `β`
-vanishing off the diagonal (`Matrix.GeneralLinearGroup.exists_eq_mul_of_isUnit_inv_apply`) and take
-`p' = β⁻¹`, so that `p'⁻¹ ξ = α⁻¹`. -/
+/-- For {lean}`ξ` with $`\xi_{ii} \ne 0` there is $`p'` stabilizing the hyperplane
+$`\{v \mid v(i) = 0\}` with $`p'^{-1} \xi` stabilizing the line $`K \cdot e_i`: split
+$`\xi^{-1} = \alpha \beta` with column {lean}`i` of $`\alpha` and row {lean}`i` of $`\beta`
+vanishing off the diagonal ({name}`Matrix.GeneralLinearGroup.exists_eq_mul_of_isUnit_inv_apply`) and
+take $`p' = \beta^{-1}`, so that $`p'^{-1} \xi = \alpha^{-1}`. -/
 theorem exists_mem_hyperplaneStabilizer_inv_mul_mem {ξ : GL n K} {i : n}
     (hξ : (ξ : Matrix n n K) i i ≠ 0) :
     ∃ p' ∈ hyperplaneStabilizer K i, p'⁻¹ * ξ ∈ lineStabilizer K i := by
@@ -215,9 +225,9 @@ theorem exists_mem_hyperplaneStabilizer_inv_mul_mem {ξ : GL n K} {i : n}
   rw [inv_inv, ← inv_inv ξ, h, _root_.mul_inv_rev, mul_inv_cancel_left]
   exact inv_mem (mem_lineStabilizer_iff.mpr hα)
 
-/-- **Inverse transpose exchanges the two stabilizers**: the automorphism `g ↦ (g⁻¹)ᵀ` of
-`GL n K` carries the stabilizer of the line `K ∙ eᵢ` onto the stabilizer of the hyperplane
-`{v | v i = 0}`. -/
+/-- *Inverse transpose exchanges the two stabilizers*: the automorphism $`g \mapsto (g^{-1})^T` of
+{lean}`GL n K` carries the stabilizer of the line $`K \cdot e_i` onto the stabilizer of the
+hyperplane $`\{v \mid v(i) = 0\}`. -/
 theorem map_inverseTranspose_lineStabilizer (i : n) :
     (lineStabilizer K i).map GeneralLinearGroup.inverseTranspose.toMonoidHom =
       hyperplaneStabilizer K i := by
@@ -226,8 +236,9 @@ theorem map_inverseTranspose_lineStabilizer (i : n) :
     ← Subgroup.inv_mem_iff, mem_hyperplaneStabilizer_iff]
   simp [GeneralLinearGroup.coe_inverseTranspose]
 
-/-- An element of the stabilizer of the hyperplane `{v | v i = 0}` has a nonzero `(i, i)` entry:
-its transpose `(g⁻¹)⁻¹ᵀ`, the inverse transpose of `g⁻¹`, stabilizes the line `K ∙ eᵢ`. -/
+/-- An element of the stabilizer of the hyperplane $`\{v \mid v(i) = 0\}` has a nonzero $`(i, i)`
+entry: its transpose $`(g^{-1})^{-1T}`, the inverse transpose of $`g^{-1}`, stabilizes the line
+$`K \cdot e_i`. -/
 theorem apply_self_ne_zero_of_mem_hyperplaneStabilizer {g : GL n K} {i : n}
     (hg : g ∈ hyperplaneStabilizer K i) : (g : Matrix n n K) i i ≠ 0 := by
   rw [← map_inverseTranspose_lineStabilizer, Subgroup.mem_map_equiv,
@@ -235,8 +246,8 @@ theorem apply_self_ne_zero_of_mem_hyperplaneStabilizer {g : GL n K} {i : n}
   have h := apply_self_ne_zero_of_mem_lineStabilizer (inv_mem hg)
   rwa [← map_inv, GeneralLinearGroup.coe_inverseTranspose, inv_inv, transpose_apply] at h
 
-/-- A product `p' p` of a matrix stabilizing the hyperplane `{v | v i = 0}` and one stabilizing
-the line `K ∙ eᵢ` has nonzero `(i, i)` entry `p'ᵢᵢ pᵢᵢ`. -/
+/-- A product {lean}`p' * p` of a matrix stabilizing the hyperplane $`\{v \mid v(i) = 0\}` and one
+stabilizing the line $`K \cdot e_i` has nonzero $`(i, i)` entry $`p'_{ii} p_{ii}`. -/
 theorem mul_apply_self_ne_zero_of_mem_hyperplaneStabilizer {p p' : GL n K} {i : n}
     (hp' : p' ∈ hyperplaneStabilizer K i) (hp : p ∈ lineStabilizer K i) :
     ((p' * p : GL n K) : Matrix n n K) i i ≠ 0 := by
@@ -244,9 +255,10 @@ theorem mul_apply_self_ne_zero_of_mem_hyperplaneStabilizer {p p' : GL n K} {i : 
   exact mul_ne_zero (apply_self_ne_zero_of_mem_hyperplaneStabilizer hp')
     (apply_self_ne_zero_of_mem_lineStabilizer hp)
 
-/-- **The index of the line stabilizer.** Over a field with `q` elements the stabilizer of the
-line `K ∙ eᵢ` has index the number `(qⁿ - 1) / (q - 1)` of lines in `Kⁿ`, stated without division:
-`[GL n K : lineStabilizer K i] (q - 1) = qⁿ - 1`. For an infinite field both sides are `0`. -/
+/-- *The index of the line stabilizer.* Over a field with $`q` elements the stabilizer of the line
+$`K \cdot e_i` has index the number $`(q^n - 1) / (q - 1)` of lines in $`K^n`, stated without
+division: $`[\operatorname{GL}(n, K) : \operatorname{lineStabilizer}(K, i)] (q - 1) = q^n - 1`. For
+an infinite field both sides are $`0`. -/
 theorem index_lineStabilizer_mul (i : n) :
     (lineStabilizer K i).index * (Nat.card K - 1) = Nat.card K ^ Fintype.card n - 1 := by
   -- the index is the number of lines, the points of the projective space of `Kⁿ`
@@ -256,10 +268,11 @@ theorem index_lineStabilizer_mul (i : n) :
 
 /-! ### Representations without stable lines -/
 
-/-- **A representation with no proper stable subspace has no conjugate in a line stabilizer**:
-if `ρ : G →* GL n K` stabilizes no subspace other than `⊥` and `⊤`, and `n` has at least two
-elements, then for every `Q : GL n K` some `Q⁻¹ * ρ g * Q` moves the line `K ∙ eᵢ`. Otherwise the
-line `K ∙ Q eᵢ` would be stable under `ρ`. -/
+/-- *A representation with no proper stable subspace has no conjugate in a line stabilizer*: if
+{lean}`ρ : G →* GL n K` stabilizes no subspace other than {lean}`(⊥ : Submodule K (n → K))` and
+{lean}`(⊤ : Submodule K (n → K))`, and {lean}`n` has at least two elements, then for every
+{lean}`Q : GL n K` some $`Q^{-1} \cdot \rho(g) \cdot Q` moves the line $`K \cdot e_i`. Otherwise the
+line $`K \cdot Q e_i` would be stable under {lean}`ρ`. -/
 theorem exists_conj_notMem_lineStabilizer [Nontrivial n] {G : Type*} [Monoid G]
     (ρ : G →* GL n K)
     (hirr : ∀ W : Submodule K (n → K),
@@ -297,9 +310,9 @@ theorem exists_conj_notMem_lineStabilizer [Nontrivial n] {G : Type*} [Monoid G]
 
 /-! ### The hyperplane stabilizer fixes no line -/
 
-/-- **The hyperplane stabilizer stabilizes no line** when `n` has at least three elements: for
-every nonzero `v`, some invertible matrix stabilizing the hyperplane `{w | w i = 0}` moves the
-line `K ∙ v`. -/
+/-- *The hyperplane stabilizer stabilizes no line* when {lean}`n` has at least three elements: for
+every nonzero {lean}`v`, some invertible matrix stabilizing the hyperplane $`\{w \mid w(i) = 0\}`
+moves the line $`K \cdot v`. -/
 theorem exists_mem_hyperplaneStabilizer_smul_ne (hn : 3 ≤ Fintype.card n) (i : n)
     {v : n → K} (hv : v ≠ 0) :
     ∃ g ∈ hyperplaneStabilizer K i, g • (K ∙ v) ≠ K ∙ v := by
@@ -321,7 +334,7 @@ theorem exists_mem_hyperplaneStabilizer_smul_ne (hn : 3 ≤ Fintype.card n) (i :
   have hc1 : c = 1 := (mul_eq_right₀ hk).mp (by simpa [Ne.symm hm.2] using (hcoord k).symm)
   exact hk (by simpa [hc1] using hcoord m)
 
-/-- **Line and hyperplane stabilizers are not conjugate** when `n` has at least three elements:
+/-- *Line and hyperplane stabilizers are not conjugate* when {lean}`n` has at least three elements:
 no conjugate of the stabilizer of a coordinate line is the stabilizer of a coordinate hyperplane.
 Every conjugate of a line stabilizer stabilizes a line, while a hyperplane stabilizer stabilizes
 none. -/
@@ -342,9 +355,9 @@ theorem conj_smul_lineStabilizer_ne_hyperplaneStabilizer (hn : 3 ≤ Fintype.car
 
 /-! ### Almost conjugacy over a finite field -/
 
-/-- The elements `x` with `x⁻¹ h x` in the stabilizer of the line `K ∙ eᵢ` are those sending `eᵢ`
-to an eigenvector of `h`; they number the eigenvectors of `h` times the order of the stabilizer of
-`eᵢ`. -/
+/-- The elements $`x` with $`x^{-1} h x` in the stabilizer of the line $`K \cdot e_i` are those
+sending $`e_i` to an eigenvector of {lean}`h`; they number the eigenvectors of {lean}`h` times the
+order of the stabilizer of $`e_i`. -/
 private theorem natCard_conj_mem_lineStabilizer (i : n) (h : GL n K) :
     Nat.card {x : GL n K // x⁻¹ * h * x ∈ lineStabilizer K i} =
       Nat.card (eigenvectors (h : Matrix n n K)) *
@@ -361,10 +374,10 @@ private theorem natCard_conj_mem_lineStabilizer (i : n) (h : GL n K) :
     GeneralLinearGroup.mem_eigenvectors_iff]
   exact Submodule.smul_span_singleton_eq_iff.trans (and_iff_right hx).symm
 
-/-- **Line and hyperplane stabilizers are almost conjugate over a finite field**: they meet every
-conjugacy class of `GL n K` in the same number of elements. Equivalently, every element fixes as
-many lines as hyperplanes, so the permutation representations on lines and on hyperplanes have the
-same character. -/
+/-- *Line and hyperplane stabilizers are almost conjugate over a finite field*: they meet every
+conjugacy class of {lean}`GL n K` in the same number of elements. Equivalently, every element fixes
+as many lines as hyperplanes, so the permutation representations on lines and on hyperplanes have
+the same character. -/
 theorem almostConjugate_lineStabilizer_hyperplaneStabilizer [Finite K] (i : n) :
     (lineStabilizer K i).AlmostConjugate (hyperplaneStabilizer K i) := by
   set θ := (GeneralLinearGroup.inverseTranspose : GL n K ≃* GL n K)

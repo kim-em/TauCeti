@@ -8,23 +8,30 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Algebra.Group.Hom.TwistedNorm.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisted norms in general linear groups
 
-For a ring endomorphism `σ : R →+* R` and `c : GL n R`, the iterates of the twisted
-multiplication `v ↦ c * σ(v)` on `Matrix n n R` are given by the partial twisted norms
-`N_i(c) = c * σ(c) * ⋯ * σ^(i-1)(c)` of `c` under `GeneralLinearGroup.map σ`:
-`(v ↦ c * σ(v))^[i] v = N_i(c) * σ^i(v)`. This is the computation behind the classical proof of
-Hilbert's Theorem 90 for `GL n`; it is the matrix case of
-`MonoidHom.iterate_mul_map_eq_twistedNorm_mul`.
+For a ring endomorphism $`\sigma`, a ring homomorphism from $`R` to $`R`, and
+$`c : \operatorname{GL}(n, R)`, the iterates of the twisted multiplication
+$`v \mapsto c \cdot \sigma(v)` on {forward_lean}`Matrix n n R` are given by the partial twisted
+norms $`N_i(c) = c \cdot \sigma(c) \cdot \cdots \cdot \sigma^{i-1}(c)` of $`c`
+under {name}`Matrix.GeneralLinearGroup.map` $`\sigma`:
+$`(v \mapsto c \cdot \sigma(v))^{[i]}(v) = N_i(c) \cdot \sigma^i(v)`.
+This is the computation behind the classical proof of Hilbert's Theorem 90 for
+$`\operatorname{GL} n`; it is the matrix case of
+{name}`MonoidHom.iterate_mul_map_eq_twistedNorm_mul`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.iterate_mul_map_eq_twistedNorm_mul_map`: the iterates of
-  `v ↦ c * σ(v)` are `v ↦ N_i(c) * σ^i(v)`.
-* `Matrix.GeneralLinearGroup.twistedNorm_diagGL_val`: the twisted norm of a diagonal matrix
-  `Matrix.GeneralLinearGroup.diagonal u` has diagonal entries `∏ l ∈ Finset.range p, (σ ^ l) (u i)`.
+* {forward}`Matrix.GeneralLinearGroup.iterate_mul_map_eq_twistedNorm_mul_map`: the iterates of
+  $`v \mapsto c \cdot \sigma(v)` are $`v \mapsto N_i(c) \cdot \sigma^i(v)`.
+* {forward}`Matrix.GeneralLinearGroup.twistedNorm_diagGL_val`: the twisted norm of a diagonal matrix
+  {name}`Matrix.GeneralLinearGroup.diagonal` $`u` has diagonal entries
+  $`\prod_{l \in \operatorname{range}(p)} \sigma^l(u(i))`.
 -/
 
 public section
@@ -33,9 +40,10 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- The `i`-th iterate of the twisted multiplication `v ↦ c * σ(v)` on `Matrix n n R` is
-`v ↦ N_i(c) * σ^i(v)`, where `N_i(c) = c * σ(c) * ⋯ * σ^(i-1)(c)` is the `i`-th twisted norm of
-`c` under `GeneralLinearGroup.map σ`. -/
+/-- The {lean}`i`-th iterate of the twisted multiplication $`v \mapsto c \cdot \sigma(v)` on
+{lean}`Matrix n n R` is $`v \mapsto N_i(c) \cdot \sigma^i(v)`, where
+$`N_i(c) = c \cdot \sigma(c) \cdot \cdots \cdot \sigma^{i-1}(c)` is the {lean}`i`-th twisted norm of
+{lean}`c` under {lean}`GeneralLinearGroup.map (n := n) σ`. -/
 theorem iterate_mul_map_eq_twistedNorm_mul_map (c : GL n R) (σ : R →+* R) (i : ℕ)
     (v : Matrix n n R) :
     (fun w : Matrix n n R ↦ (c : Matrix n n R) * w.map σ)^[i] v =
@@ -57,9 +65,9 @@ theorem iterate_mul_map_eq_twistedNorm_mul_map (c : GL n R) (σ : R →+* R) (i 
     funext fun w ↦ by rw [hτ]
   rw [hf, τ.iterate_mul_map_eq_twistedNorm_mul, hN, hτi]
 
-/-- The twisted norm of a diagonal matrix `Matrix.GeneralLinearGroup.diagonal u` under
-`GeneralLinearGroup.map σ` has
-diagonal entries `∏ l ∈ Finset.range p, (σ ^ l) (u i)`. -/
+/-- The twisted norm of a diagonal matrix {lean}`Matrix.GeneralLinearGroup.diagonal u` under
+{lean}`GeneralLinearGroup.map (n := n) σ` has
+diagonal entries $`\prod_{l \in \operatorname{range}(p)} \sigma^l(u(i))`. -/
 @[simp]
 theorem twistedNorm_diagGL_val (σ : R →+* R) (p : ℕ) (u : n → Rˣ) :
     ((MonoidHom.twistedNorm (map σ) p (Matrix.GeneralLinearGroup.diagonal u) : GL n R) : Matrix

@@ -7,37 +7,46 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.UnitaryGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The special unitary subgroup of the general linear group
 
-Mathlib's `Matrix.specialUnitaryGroup n 𝕜` is a `Submonoid (Matrix n n 𝕜)`: the unitary matrices
-of determinant one, carrying its own `Group` structure because a unitary matrix is inverted by its
-adjoint.  The constructions that see a matrix group as a group of *units* — the general linear Lie
-group and its Lie algebra above all — need the same object as a `Subgroup (GL n 𝕜)` instead, and
-that is `TauCeti.GLSpecialUnitary n 𝕜`.
+Mathlib's {name}`Matrix.specialUnitaryGroup` of $`n` and $`𝕜` is a
+{forward_lean}`Submonoid (Matrix n n 𝕜)`: the unitary matrices of determinant one, carrying its own
+{name}`Group` structure because a unitary matrix is inverted by its adjoint. The constructions that
+see a matrix group as a group of _units_ — the general linear Lie group and its Lie algebra above
+all — need the same object as a {forward_lean}`Subgroup (GL n 𝕜)` instead, and that is
+{forward}`TauCeti.GLSpecialUnitary` of $`n` and $`𝕜`.
 
-It is defined as the intersection of two subgroups already present: `unitarySubgroup (GL n 𝕜)`,
-Mathlib's unitary elements of a group with involution, and the kernel of the determinant
-`Matrix.GeneralLinearGroup.det`.  Defining it this way rather than by transporting the submonoid
-is what makes it usable: a property of the special unitary group that is the conjunction of a
-unitary and a determinant property can be proved one factor at a time, each factor being a group
-whose theory is already available.  `TauCeti.GLSpecialUnitary.mem_iff_mem_specialUnitaryGroup`
-identifies the carrier with Mathlib's submonoid, so nothing is lost.
+It is defined as the intersection of two subgroups already present:
+$`\operatorname{unitarySubgroup}(\operatorname{GL}(n, \mathbb{k}))`, Mathlib's unitary elements of a
+group with involution, and the kernel of the determinant {name}`Matrix.GeneralLinearGroup.det`.
+Defining it this way rather than by transporting the submonoid is what makes it usable: a property
+of the special unitary group that is the conjunction of a unitary and a determinant property can be
+proved one factor at a time, each factor being a group whose theory is already available.
+{forward}`TauCeti.GLSpecialUnitary.mem_iff_mem_specialUnitaryGroup` identifies the carrier with
+Mathlib's submonoid, so nothing is lost.
 
-This mirrors `TauCeti.GLSymplectic`, the units-level avatar of `Matrix.symplecticGroup`.
+This mirrors
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic")}`TauCeti.GLSymplectic`,
+the units-level avatar of
+{name (scope := "Mathlib.LinearAlgebra.SymplecticGroup")}`Matrix.symplecticGroup`.
 
 ## Main definitions
 
-* `TauCeti.GLSpecialUnitary`: the special unitary group as a subgroup of `GL n 𝕜`.
+* {forward}`TauCeti.GLSpecialUnitary`: the special unitary group as a subgroup of
+  $`\operatorname{GL} n \mathbb{k}`.
 
 ## Main results
 
-* `TauCeti.GLSpecialUnitary.eq_unitarySubgroup_inf_ker_det`: the defining decomposition into a
-  unitary and a determinant condition.
-* `TauCeti.GLSpecialUnitary.mem_iff_mem_specialUnitaryGroup`: its elements are the units whose
-  matrix is special unitary.
-* `TauCeti.GLSpecialUnitary.le_unitarySubgroup`: it is contained in the unitary subgroup.
+* {forward}`TauCeti.GLSpecialUnitary.eq_unitarySubgroup_inf_ker_det`: the defining decomposition
+  into a unitary and a determinant condition.
+* {forward}`TauCeti.GLSpecialUnitary.mem_iff_mem_specialUnitaryGroup`: its elements are the units
+  whose matrix is special unitary.
+* {forward}`TauCeti.GLSpecialUnitary.le_unitarySubgroup`: it is contained in the unitary subgroup.
 -/
 
 public section
@@ -46,10 +55,10 @@ namespace TauCeti
 
 variable (n : Type*) [Fintype n] [DecidableEq n] (𝕜 : Type*) [CommRing 𝕜] [StarRing 𝕜]
 
-/-- **The special unitary subgroup of the general linear group**: the invertible matrices that are
-unitary and have determinant one, as a subgroup of `GL n 𝕜`.  It is `Matrix.specialUnitaryGroup`
-read on units, and is presented as the intersection of the unitary subgroup with the kernel of the
-determinant. -/
+/-- *The special unitary subgroup of the general linear group*: the invertible matrices that are
+unitary and have determinant one, as a subgroup of {lean}`GL n 𝕜`. It is
+{name}`Matrix.specialUnitaryGroup` read on units, and is presented as the intersection of the
+unitary subgroup with the kernel of the determinant. -/
 def GLSpecialUnitary : Subgroup (GL n 𝕜) :=
   unitarySubgroup (GL n 𝕜) ⊓ MonoidHom.ker Matrix.GeneralLinearGroup.det
 
@@ -65,7 +74,7 @@ theorem eq_unitarySubgroup_inf_ker_det :
 variable {n 𝕜}
 
 /-- An invertible matrix lies in the special unitary subgroup exactly when its underlying matrix
-lies in Mathlib's `Matrix.specialUnitaryGroup`. -/
+lies in Mathlib's {name}`Matrix.specialUnitaryGroup`. -/
 @[simp]
 theorem mem_iff_mem_specialUnitaryGroup {M : GL n 𝕜} :
     M ∈ GLSpecialUnitary n 𝕜 ↔ (M : Matrix n n 𝕜) ∈ Matrix.specialUnitaryGroup n 𝕜 := by

@@ -9,57 +9,67 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Symbol
 import TauCeti.GroupTheory.Commutator.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.UniversalCentralExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The star product of commuting elementary matrices
 
-For an associative unital ring `R`, the projection `St(R) →* E_∞(R)` from the Steinberg group onto
-the stable elementary subgroup is surjective with central kernel `K₂(R)`. If `A, B ∈ E_∞(R)`
-commute, the commutator `⁅a, b⁆` of lifts `a, b ∈ St(R)` maps to `⁅A, B⁆ = 1`, so it lies in
-`K₂(R)`, and it does not depend on the lifts, since two lifts of the same matrix differ by a central
-element. This element `A ⋆ B ∈ K₂(R)` is the **star product** of `A` and `B`.
+For an associative unital ring $`R`, the projection
+$`\operatorname{St}(R) \to_{*} E_{\infty}(R)` from the Steinberg group onto the stable elementary
+subgroup is surjective with central kernel $`K_2(R)`. If
+$`A, B \in E_{\infty}(R)` commute, the commutator $`[a, b]` of lifts
+$`a, b \in \operatorname{St}(R)` maps to $`[A, B] = 1`, so it lies in $`K_2(R)`, and it does not
+depend on the lifts, since two lifts of the same matrix differ by a central element. This element
+$`A \star B \in K_2(R)` is the *star product* of $`A` and $`B`.
 
-The star product satisfies `A ⋆ A = 1` and is skew-symmetric, multiplicative in each variable as
-long as each factor commutes with the other variable, invariant under simultaneous conjugation
-by any element of `GL_∞(R)`, and natural in ring homomorphisms. Conjugation invariance comes from
-Whitehead's lemma: on a finite stage, conjugation by an element of `GL_∞(R)` agrees with conjugation
-by an elementary matrix, which lifts to `St(R)` and fixes the central commutator.
+The star product satisfies $`A \star A = 1` and is skew-symmetric, multiplicative in each variable
+as long as each factor commutes with the other variable, invariant under simultaneous conjugation by
+any element of $`\operatorname{GL}_{\infty}(R)`, and natural in ring homomorphisms. Conjugation
+invariance comes from Whitehead's lemma: on a finite stage, conjugation by an element of
+$`\operatorname{GL}_{\infty}(R)` agrees with conjugation by an elementary matrix, which lifts to
+$`\operatorname{St}(R)` and fixes the central commutator.
 
-The Steinberg symbol `{u, v}` of commuting units is the star product of `diag(u, u⁻¹, 1)` and
-`diag(v, 1, v⁻¹)`. The star product calculus therefore makes the Steinberg symbol bimultiplicative
-for pairwise commuting units and skew-symmetric, the latter by conjugating with the permutation
-matrix exchanging the last two coordinates. Conjugating by a permutation matrix moving `(i, j, k)`
-to `(0, 1, 2)` likewise identifies the commutator `⁅h_{ij}(u), h_{ik}(v)⁆` at any pairwise distinct
-indices with `{u, v}`.
+The Steinberg symbol $`\{u, v\}` of commuting units is the star product of
+$`\operatorname{diag}(u, u^{-1}, 1)` and $`\operatorname{diag}(v, 1, v^{-1})`. The star product
+calculus therefore makes the Steinberg symbol bimultiplicative for pairwise commuting units and
+skew-symmetric, the latter by conjugating with the permutation matrix exchanging the last two
+coordinates. Conjugating by a permutation matrix moving $`(i, j, k)` to $`(0, 1, 2)` likewise
+identifies the commutator $`[h_{ij}(u), h_{ik}(v)]` at any pairwise distinct indices with
+$`\{u, v\}`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicK2.starProduct`: the star product `A ⋆ B ∈ K₂(R)` of commuting elements of
-  `E_∞(R)`.
+* {forward}`TauCeti.AlgebraicK2.starProduct`: the star product $`A \star B \in K_2(R)` of commuting
+  elements of $`E_{\infty}(R)`.
 
 ## Main results
 
-* `TauCeti.AlgebraicK2.coe_starProduct_eq_commutatorElement`: `A ⋆ B` is the commutator of any
-  lifts of `A` and `B` to `St(R)`.
-* `TauCeti.AlgebraicK2.starProduct_self`, `TauCeti.AlgebraicK2.starProduct_inv`: `A ⋆ A = 1` and
-  `(A ⋆ B)⁻¹ = B ⋆ A`.
-* `TauCeti.AlgebraicK2.starProduct_mul_left`, `TauCeti.AlgebraicK2.starProduct_mul_right`:
-  `(A₁ A₂) ⋆ B = (A₁ ⋆ B)(A₂ ⋆ B)` when `A₁` and `A₂` each commute with `B`, and dually.
-* `TauCeti.AlgebraicK2.starProduct_conjNormal`: `(g A g⁻¹) ⋆ (g B g⁻¹) = A ⋆ B` for every
-  `g ∈ GL_∞(R)`.
-* `TauCeti.AlgebraicK2.map_starProduct`: the star product is natural in ring homomorphisms.
-* `TauCeti.steinbergSymbol_eq_starProduct`: `{u, v} = diag(u, u⁻¹, 1) ⋆ diag(v, 1, v⁻¹)`.
-* `TauCeti.steinbergSymbol_mul_left`, `TauCeti.steinbergSymbol_mul_right`,
-  `TauCeti.steinbergSymbol_inv`: the Steinberg symbol is bimultiplicative for pairwise commuting
-  units, and `{u, v}⁻¹ = {v, u}`.
-* `TauCeti.SteinbergGroup.commutatorElement_h_h_eq_steinbergSymbol`: for pairwise distinct
-  `i, j, k` and commuting units `u` and `v`, `⁅h_{ij}(u), h_{ik}(v)⁆ = {u, v}`.
+* {forward}`TauCeti.AlgebraicK2.coe_starProduct_eq_commutatorElement`: $`A \star B` is the
+  commutator of any lifts of $`A` and $`B` to $`\operatorname{St}(R)`.
+* {forward}`TauCeti.AlgebraicK2.starProduct_self`, {forward}`TauCeti.AlgebraicK2.starProduct_inv`:
+  $`A \star A = 1` and $`(A \star B)^{-1} = B \star A`.
+* {forward}`TauCeti.AlgebraicK2.starProduct_mul_left`,
+  {forward}`TauCeti.AlgebraicK2.starProduct_mul_right`:
+  $`(A_1 A_2) \star B = (A_1 \star B)(A_2 \star B)` when $`A_1` and $`A_2` each commute with $`B`,
+  and dually.
+* {forward}`TauCeti.AlgebraicK2.starProduct_conjNormal`:
+  $`(g A g^{-1}) \star (g B g^{-1}) = A \star B` for every $`g \in \operatorname{GL}_{\infty}(R)`.
+* {forward}`TauCeti.AlgebraicK2.map_starProduct`: the star product is natural in ring homomorphisms.
+* {forward}`TauCeti.steinbergSymbol_eq_starProduct`:
+  $`\{u, v\} = \operatorname{diag}(u, u^{-1}, 1) \star \operatorname{diag}(v, 1, v^{-1})`.
+* {forward}`TauCeti.steinbergSymbol_mul_left`, {forward}`TauCeti.steinbergSymbol_mul_right`,
+  {forward}`TauCeti.steinbergSymbol_inv`: the Steinberg symbol is bimultiplicative for pairwise
+  commuting units, and $`\{u, v\}^{-1} = \{v, u\}`.
+* {forward}`TauCeti.SteinbergGroup.commutatorElement_h_h_eq_steinbergSymbol`: for pairwise distinct
+  $`i, j, k` and commuting units $`u` and $`v`, $`[h_{ij}(u), h_{ik}(v)] = \{u, v\}`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §8,
-  the product `A ⋆ B` and Lemma 8.2.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §8,
+  the product $`A \star B` and Lemma 8.2.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, §5, Steinberg symbols (p. 225).
 -/
 
@@ -81,7 +91,8 @@ namespace AlgebraicK2
 
 section StarProduct
 
-/-- The commutator of two elements of `St(R)` whose images in `E_∞(R)` commute lies in `K₂(R)`. -/
+/-- The commutator of two elements of $`\operatorname{St}(R)` whose images in $`E_{\infty}(R)`
+commute lies in $`K_2(R)`. -/
 private theorem commutatorElement_mem_ker {a b : SteinbergGroup R}
     (h : Commute (SteinbergGroup.toElementarySubgroup R a)
       (SteinbergGroup.toElementarySubgroup R b)) :
@@ -89,14 +100,16 @@ private theorem commutatorElement_mem_ker {a b : SteinbergGroup R}
   rw [← SteinbergGroup.ker_toElementarySubgroup]
   exact (MonoidHom.commutatorElement_mem_ker_iff _).2 h
 
-/-- The commutator of two elements of `St(R)` whose images in `E_∞(R)` commute is central. -/
+/-- The commutator of two elements of $`\operatorname{St}(R)` whose images in $`E_{\infty}(R)`
+commute is central.
+-/
 private theorem commutatorElement_mem_center {a b : SteinbergGroup R}
     (h : Commute (SteinbergGroup.toElementarySubgroup R a)
       (SteinbergGroup.toElementarySubgroup R b)) :
     ⁅a, b⁆ ∈ Subgroup.center (SteinbergGroup R) :=
   SteinbergGroup.ker_toStableGL_le_center (commutatorElement_mem_ker h)
 
-/-- A chosen lift to `St(R)` of an element of `E_∞(R)`. -/
+/-- A chosen lift to $`\operatorname{St}(R)` of an element of $`E_{\infty}(R)`. -/
 private def lift (A : StableGeneralLinearGroup.elementarySubgroup R) : SteinbergGroup R :=
   Function.surjInv SteinbergGroup.toElementarySubgroup_surjective A
 
@@ -104,9 +117,10 @@ private theorem toElementarySubgroup_lift (A : StableGeneralLinearGroup.elementa
     SteinbergGroup.toElementarySubgroup R (lift A) = A :=
   Function.surjInv_eq SteinbergGroup.toElementarySubgroup_surjective A
 
-/-- The **star product** `A ⋆ B ∈ K₂(R)` of commuting elements `A` and `B` of the stable elementary
-subgroup `E_∞(R)`: the commutator of lifts of `A` and `B` to the Steinberg group `St(R)`. It does
-not depend on the lifts (`TauCeti.AlgebraicK2.coe_starProduct_eq_commutatorElement`). -/
+/-- The *star product* $`A \star B \in K_2(R)` of commuting elements {lean}`A` and {lean}`B` of the
+stable elementary subgroup $`E_{\infty}(R)`: the commutator of lifts of {lean}`A` and {lean}`B` to
+the Steinberg group $`\operatorname{St}(R)`. It does not depend on the lifts
+({forward}`TauCeti.AlgebraicK2.coe_starProduct_eq_commutatorElement`). -/
 def starProduct (A B : StableGeneralLinearGroup.elementarySubgroup R) (h : Commute A B) :
     AlgebraicK2 R :=
   ⟨⁅lift A, lift B⁆, commutatorElement_mem_ker <| by
@@ -114,8 +128,10 @@ def starProduct (A B : StableGeneralLinearGroup.elementarySubgroup R) (h : Commu
 
 variable {A B : StableGeneralLinearGroup.elementarySubgroup R}
 
-/-- **The star product is independent of the lifts**: for any lifts `a` and `b` to `St(R)` of
-commuting `A, B ∈ E_∞(R)`, the star product `A ⋆ B` is the commutator `⁅a, b⁆`. -/
+/-- *The star product is independent of the lifts*: for any lifts {lean}`a` and {lean}`b` to
+$`\operatorname{St}(R)` of commuting $`A, B \in E_{\infty}(R)`, the star product $`A \star B` is the
+commutator {lean}`⁅a, b⁆`.
+-/
 theorem coe_starProduct_eq_commutatorElement (h : Commute A B) {a b : SteinbergGroup R}
     (ha : SteinbergGroup.toElementarySubgroup R a = A)
     (hb : SteinbergGroup.toElementarySubgroup R b = B) :
@@ -124,7 +140,8 @@ theorem coe_starProduct_eq_commutatorElement (h : Commute A B) {a b : SteinbergG
     SteinbergGroup.isCentralExtension_toElementarySubgroup.ker_le_center
     ((toElementarySubgroup_lift A).trans ha.symm) ((toElementarySubgroup_lift B).trans hb.symm)
 
-/-- The star product of the images of `a, b ∈ St(R)` in `E_∞(R)` is the commutator `⁅a, b⁆`. -/
+/-- The star product of the images of $`a, b \in \operatorname{St}(R)` in $`E_{\infty}(R)` is the
+commutator {lean}`⁅a, b⁆`. -/
 @[simp]
 theorem coe_starProduct_toElementarySubgroup {a b : SteinbergGroup R}
     (h : Commute (SteinbergGroup.toElementarySubgroup R a)
@@ -132,7 +149,7 @@ theorem coe_starProduct_toElementarySubgroup {a b : SteinbergGroup R}
     (starProduct _ _ h : SteinbergGroup R) = ⁅a, b⁆ :=
   coe_starProduct_eq_commutatorElement h rfl rfl
 
-/-- The star product of an element of `E_∞(R)` with itself is trivial. -/
+/-- The star product of an element of $`E_{\infty}(R)` with itself is trivial. -/
 @[simp]
 theorem starProduct_self (A : StableGeneralLinearGroup.elementarySubgroup R) :
     starProduct A A (Commute.refl A) = 1 := by
@@ -140,7 +157,7 @@ theorem starProduct_self (A : StableGeneralLinearGroup.elementarySubgroup R) :
   exact Subtype.ext <| by
     rw [coe_starProduct_toElementarySubgroup, commutatorElement_self, Subgroup.coe_one]
 
-/-- The star product with `1` on the left is trivial. -/
+/-- The star product with $`1` on the left is trivial. -/
 @[simp]
 theorem starProduct_one_left (B : StableGeneralLinearGroup.elementarySubgroup R) :
     starProduct 1 B (Commute.one_left B) = 1 := by
@@ -149,7 +166,7 @@ theorem starProduct_one_left (B : StableGeneralLinearGroup.elementarySubgroup R)
     rw [coe_starProduct_eq_commutatorElement _ (map_one _) rfl, commutatorElement_one_left,
       Subgroup.coe_one]
 
-/-- The star product with `1` on the right is trivial. -/
+/-- The star product with $`1` on the right is trivial. -/
 @[simp]
 theorem starProduct_one_right (A : StableGeneralLinearGroup.elementarySubgroup R) :
     starProduct A 1 (Commute.one_right A) = 1 := by
@@ -158,7 +175,7 @@ theorem starProduct_one_right (A : StableGeneralLinearGroup.elementarySubgroup R
     rw [coe_starProduct_eq_commutatorElement _ rfl (map_one _), commutatorElement_one_right,
       Subgroup.coe_one]
 
-/-- **The star product is skew-symmetric**: `(A ⋆ B)⁻¹ = B ⋆ A`. -/
+/-- *The star product is skew-symmetric*: $`(A \star B)^{-1} = B \star A`. -/
 @[simp]
 theorem starProduct_inv (h : Commute A B) : (starProduct A B h)⁻¹ = starProduct B A h.symm := by
   obtain ⟨a, rfl⟩ := SteinbergGroup.toElementarySubgroup_surjective A
@@ -167,9 +184,9 @@ theorem starProduct_inv (h : Commute A B) : (starProduct A B h)⁻¹ = starProdu
   rw [Subgroup.coe_inv, coe_starProduct_toElementarySubgroup,
     coe_starProduct_toElementarySubgroup, commutatorElement_inv]
 
-/-- **The star product is multiplicative in its first variable**: if `A₁` and `A₂` each commute
-with `B`, then `(A₁ * A₂) ⋆ B = (A₁ ⋆ B) * (A₂ ⋆ B)`. The factors `A₁` and `A₂` need not commute
-with each other. -/
+/-- *The star product is multiplicative in its first variable*: if {lean}`A₁` and {lean}`A₂` each
+commute with {lean}`B`, then $`(A_1 \cdot A_2) \star B = (A_1 \star B) \cdot (A_2 \star B)`. The
+factors {lean}`A₁` and {lean}`A₂` need not commute with each other. -/
 theorem starProduct_mul_left {A₁ A₂ : StableGeneralLinearGroup.elementarySubgroup R}
     (h₁ : Commute A₁ B) (h₂ : Commute A₂ B) :
     starProduct (A₁ * A₂) B (h₁.mul_left h₂) = starProduct A₁ B h₁ * starProduct A₂ B h₂ := by
@@ -184,17 +201,18 @@ theorem starProduct_mul_left {A₁ A₂ : StableGeneralLinearGroup.elementarySub
     commutatorElement_mul_left_eq_conj_mul, Subgroup.mem_center_iff.1 hc a₁, mul_inv_cancel_right,
     Subgroup.mem_center_iff.1 hc]
 
-/-- **The star product is multiplicative in its second variable**: if `B₁` and `B₂` each commute
-with `A`, then `A ⋆ (B₁ * B₂) = (A ⋆ B₁) * (A ⋆ B₂)`. The factors `B₁` and `B₂` need not commute
-with each other. -/
+/-- *The star product is multiplicative in its second variable*: if {lean}`B₁` and {lean}`B₂` each
+commute with {lean}`A`, then $`A \star (B_1 \cdot B_2) = (A \star B_1) \cdot (A \star B_2)`. The
+factors {lean}`B₁` and {lean}`B₂` need not commute with each other. -/
 theorem starProduct_mul_right {B₁ B₂ : StableGeneralLinearGroup.elementarySubgroup R}
     (h₁ : Commute A B₁) (h₂ : Commute A B₂) :
     starProduct A (B₁ * B₂) (h₁.mul_right h₂) = starProduct A B₁ h₁ * starProduct A B₂ h₂ := by
   rw [← inv_inv (starProduct A (B₁ * B₂) _), starProduct_inv,
     starProduct_mul_left h₁.symm h₂.symm, mul_inv, starProduct_inv, starProduct_inv]
 
-/-- **The star product is invariant under simultaneous conjugation by `GL_∞(R)`**: for every
-`g ∈ GL_∞(R)`, `(g A g⁻¹) ⋆ (g B g⁻¹) = A ⋆ B`. -/
+/-- *The star product is invariant under simultaneous conjugation by
+$`\operatorname{GL}_{\infty}(R)`*: for every $`g \in \operatorname{GL}_{\infty}(R)`,
+$`(g A g^{-1}) \star (g B g^{-1}) = A \star B`. -/
 @[simp]
 theorem starProduct_conjNormal (g : StableGeneralLinearGroup R) (h : Commute A B) :
     starProduct (MulAut.conjNormal g A) (MulAut.conjNormal g B) (h.map (MulAut.conjNormal g)) =
@@ -224,8 +242,8 @@ theorem starProduct_conjNormal (g : StableGeneralLinearGroup R) (h : Commute A B
     ← map_commutatorElement, MulAut.conj_apply, Subgroup.mem_center_iff.1 hc s,
     mul_inv_cancel_right]
 
-/-- **The star product is natural**: the homomorphism of `K₂` induced by a ring homomorphism `f`
-sends `A ⋆ B` to `f(A) ⋆ f(B)`. -/
+/-- *The star product is natural*: the homomorphism of $`K_2` induced by a ring homomorphism
+{lean}`f` sends $`A \star B` to $`f(A) \star f(B)`. -/
 @[simp]
 theorem map_starProduct {S : Type*} [Ring S] (f : R →+* S) (h : Commute A B) :
     map f (starProduct A B h) =
@@ -246,17 +264,17 @@ end AlgebraicK2
 
 section SteinbergSymbol
 
-/-- The stably elementary matrix `diag(u, u⁻¹, 1)`. -/
+/-- The stably elementary matrix $`\operatorname{diag}(u, u^{-1}, 1)`. -/
 private def diagInvOne (u : Rˣ) : StableGeneralLinearGroup.elementarySubgroup R :=
   ⟨StableGeneralLinearGroup.of R 3 (Matrix.GeneralLinearGroup.diagonal ![u, u⁻¹, 1]),
     StableGeneralLinearGroup.of_mem_elementarySubgroup (diagGL_inv_one_mem_elementarySubgroup u)⟩
 
-/-- The stably elementary matrix `diag(v, 1, v⁻¹)`. -/
+/-- The stably elementary matrix $`\operatorname{diag}(v, 1, v^{-1})`. -/
 private def diagOneInv (v : Rˣ) : StableGeneralLinearGroup.elementarySubgroup R :=
   ⟨StableGeneralLinearGroup.of R 3 (Matrix.GeneralLinearGroup.diagonal ![v, 1, v⁻¹]),
     StableGeneralLinearGroup.of_mem_elementarySubgroup (diagGL_one_inv_mem_elementarySubgroup v)⟩
 
-/-- Diagonal matrices with entrywise commuting entries commute in `E_∞(R)`. -/
+/-- Diagonal matrices with entrywise commuting entries commute in $`E_{\infty}(R)`. -/
 private theorem commute_of_diagGL {A B : StableGeneralLinearGroup.elementarySubgroup R}
     {s t : Fin 3 → Rˣ} (hA : (A : StableGeneralLinearGroup R) =
       StableGeneralLinearGroup.of R 3 (Matrix.GeneralLinearGroup.diagonal s))
@@ -272,8 +290,9 @@ private theorem commute_diagInvOne_diagOneInv {u v : Rˣ} (h : Commute u v) :
     Commute (diagInvOne u) (diagOneInv v) :=
   commute_of_diagGL rfl rfl fun i ↦ by fin_cases i <;> simp [h]
 
-/-- **The Steinberg symbol is a star product**: for commuting units `u` and `v`, `{u, v}` is the
-star product of `diag(u, u⁻¹, 1)` and `diag(v, 1, v⁻¹)` in `E_∞(R)`. -/
+/-- *The Steinberg symbol is a star product*: for commuting units {lean}`u` and {lean}`v`,
+$`\{u, v\}` is the star product of $`\operatorname{diag}(u, u^{-1}, 1)` and
+$`\operatorname{diag}(v, 1, v^{-1})` in $`E_{\infty}(R)`. -/
 theorem steinbergSymbol_eq_starProduct {u v : Rˣ} (h : Commute u v)
     {A B : StableGeneralLinearGroup.elementarySubgroup R}
     (hA : (A : StableGeneralLinearGroup R) = StableGeneralLinearGroup.of R 3
@@ -295,8 +314,8 @@ private theorem steinbergSymbol_eq_starProduct_diag {u v : Rˣ} (h : Commute u v
       AlgebraicK2.starProduct (diagInvOne u) (diagOneInv v) (commute_diagInvOne_diagOneInv h) :=
   steinbergSymbol_eq_starProduct h rfl rfl _
 
-/-- **The Steinberg symbol is skew-symmetric**: for commuting units `u` and `v`,
-`{u, v}⁻¹ = {v, u}`. -/
+/-- *The Steinberg symbol is skew-symmetric*: for commuting units {lean}`u` and {lean}`v`,
+$`\{u, v\}^{-1} = \{v, u\}`. -/
 @[simp]
 theorem steinbergSymbol_inv {u v : Rˣ} (h : Commute u v) :
     (steinbergSymbol u v h)⁻¹ = steinbergSymbol v u h.symm := by
@@ -318,8 +337,8 @@ theorem steinbergSymbol_inv {u v : Rˣ} (h : Commute u v) :
   · rw [MulAut.conjNormal_apply]
     exact (hswap _).trans (by simp)
 
-/-- **The Steinberg symbol is multiplicative in its first variable**: for pairwise commuting units
-`u₁`, `u₂` and `v`, `{u₁ u₂, v} = {u₁, v} {u₂, v}`. -/
+/-- *The Steinberg symbol is multiplicative in its first variable*: for pairwise commuting units
+{lean}`u₁`, {lean}`u₂` and {lean}`v`, $`\{u_1 u_2, v\} = \{u_1, v\} \{u_2, v\}`. -/
 theorem steinbergSymbol_mul_left {u₁ u₂ v : Rˣ} (h₁₂ : Commute u₁ u₂) (h₁ : Commute u₁ v)
     (h₂ : Commute u₂ v) :
     steinbergSymbol (u₁ * u₂) v (h₁.mul_left h₂) =
@@ -334,8 +353,8 @@ theorem steinbergSymbol_mul_left {u₁ u₂ v : Rˣ} (h₁₂ : Commute u₁ u�
     steinbergSymbol_eq_starProduct_diag, ← AlgebraicK2.starProduct_mul_left]
   simp only [hmul]
 
-/-- **The Steinberg symbol is multiplicative in its second variable**: for pairwise commuting units
-`u`, `v₁` and `v₂`, `{u, v₁ v₂} = {u, v₁} {u, v₂}`. -/
+/-- *The Steinberg symbol is multiplicative in its second variable*: for pairwise commuting units
+{lean}`u`, {lean}`v₁` and {lean}`v₂`, $`\{u, v_1 v_2\} = \{u, v_1\} \{u, v_2\}`. -/
 theorem steinbergSymbol_mul_right {u v₁ v₂ : Rˣ} (h₁₂ : Commute v₁ v₂) (h₁ : Commute u v₁)
     (h₂ : Commute u v₂) :
     steinbergSymbol u (v₁ * v₂) (h₁.mul_right h₂) =
@@ -351,9 +370,9 @@ namespace SteinbergGroup
 
 open IndexedSteinbergGroup
 
-/-- **Symbols at arbitrary indices.** For pairwise distinct `i, j, k` and commuting units `u` and
-`v`, the commutator of the diagonal elements `h_{ij}(u)` and `h_{ik}(v)` is the Steinberg symbol
-`{u, v}`. -/
+/-- *Symbols at arbitrary indices.* For pairwise distinct $`i, j, k` and commuting units {lean}`u`
+and {lean}`v`, the commutator of the diagonal elements $`h_{ij}(u)` and $`h_{ik}(v)` is the
+Steinberg symbol $`\{u, v\}`. -/
 theorem commutatorElement_h_h_eq_steinbergSymbol {i j k : ℕ} (hij : i ≠ j) (hik : i ≠ k)
     (hjk : j ≠ k) {u v : Rˣ} (huv : Commute u v) :
     ⁅h hij u, h hik v⁆ = (steinbergSymbol u v huv : SteinbergGroup R) := by

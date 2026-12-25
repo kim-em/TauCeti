@@ -14,31 +14,36 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NormalForm
 import Mathlib.Data.Fin.VecNotation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classes of homomorphisms from `ℤ/2` to `GL₂`
+# Classes of homomorphisms from $`\mathbb{Z}/2` to $`\operatorname{GL}_2`
 
-A homomorphism from `ℤ/2` to a group `H` is the same as an element `h` with `h² = 1`
-(`TauCeti.zmodMonoidHomEquiv`), and two homomorphisms from `ℤ/Nℤ` are conjugate exactly when their
-values at the generator are conjugate (`MonoidHom.conjugacyClass_eq_iff_isConj_mzmod`).
+A homomorphism from $`\mathbb{Z}/2` to a group $`H` is the same as an element $`h` with $`h^2 = 1`
+({name}`TauCeti.zmodMonoidHomEquiv`), and two homomorphisms from $`\mathbb{Z}/N\mathbb{Z}` are
+conjugate exactly when their values at the generator are conjugate
+({name}`MonoidHom.conjugacyClass_eq_iff_isConj_mzmod`).
 
-Over a field `F` in which `2 ≠ 0`, an involution of `GL₂(F)` of determinant `1` is `1` or `-1`
-(`Matrix.det_eq_one_iff_of_mul_self_eq_one_fin_two`). One of determinant `-1` has trace `0`
-(`Matrix.trace_eq_zero_of_mul_self_eq_one_of_det_eq_neg_one_fin_two`), so it has the distinct
-eigenvalues `1` and `-1` and is conjugate to `diag(1, -1)`
-(`TauCeti.isConj_diagGL_of_trace_of_det`).
-The scalars `1` and `-1` and the non-scalar `diag(1, -1)` are pairwise non-conjugate
-(`TauCeti.isConj_scalar_iff` and `TauCeti.not_isConj_scalar_diagGL`), so the classes of
-homomorphisms `ℤ/2 → GL₂(F)` are the three classes of `1`, `-1` and `diag(1, -1)`
-(`TauCeti.natCard_conjugacyClass_mzmod_two_GL_fin_two`).
+Over a field $`F` in which $`2 \ne 0`, an involution of $`\operatorname{GL}_2(F)` of determinant
+$`1` is $`1` or $`-1` ({name}`Matrix.det_eq_one_iff_of_mul_self_eq_one_fin_two`). One of determinant
+$`-1` has trace $`0` ({name}`Matrix.trace_eq_zero_of_mul_self_eq_one_of_det_eq_neg_one_fin_two`), so
+it has the distinct eigenvalues $`1` and $`-1` and is conjugate to $`\operatorname{diag}(1, -1)`
+({name}`TauCeti.isConj_diagGL_of_trace_of_det`). The scalars $`1` and $`-1` and the non-scalar
+$`\operatorname{diag}(1, -1)` are pairwise non-conjugate ({name}`TauCeti.isConj_scalar_iff` and
+{name}`TauCeti.not_isConj_scalar_diagGL`), so the classes of homomorphisms
+$`\mathbb{Z}/2 \to \operatorname{GL}_2(F)` are the three classes of $`1`, $`-1` and
+$`\operatorname{diag}(1, -1)` ({forward}`TauCeti.natCard_conjugacyClass_mzmod_two_GL_fin_two`).
 
 ## Main results
 
-* `TauCeti.diagGL_one_neg_one_sq`: `diag(1, -1)` is an involution.
-* `TauCeti.eq_one_or_eq_neg_one_or_isConj_diagGL_of_sq_eq_one`: when `2 ≠ 0`, an involution of
-  `GL₂(F)` is `1`, `-1` or conjugate to `diag(1, -1)`.
-* `TauCeti.natCard_conjugacyClass_mzmod_two_GL_fin_two`: there are three classes of homomorphisms
-  from `ℤ/2` to `GL₂(F)` when `2 ≠ 0` in `F`.
+* {forward}`TauCeti.diagGL_one_neg_one_sq`: $`\operatorname{diag}(1, -1)` is an involution.
+* {forward}`TauCeti.eq_one_or_eq_neg_one_or_isConj_diagGL_of_sq_eq_one`: when $`2 \ne 0`, an
+  involution of $`\operatorname{GL}_2(F)` is $`1`, $`-1` or conjugate to
+  $`\operatorname{diag}(1, -1)`.
+* {forward}`TauCeti.natCard_conjugacyClass_mzmod_two_GL_fin_two`: there are three classes of
+  homomorphisms from $`\mathbb{Z}/2` to $`\operatorname{GL}_2(F)` when $`2 \ne 0` in $`F`.
 -/
 
 public section
@@ -47,7 +52,7 @@ open Matrix
 
 namespace TauCeti
 
-/-- `diag(1, -1)` is an involution of `GL₂(R)`. -/
+/-- $`\operatorname{diag}(1, -1)` is an involution of $`\operatorname{GL}_2(R)`. -/
 theorem diagGL_one_neg_one_sq {R : Type*} [Ring R] : GeneralLinearGroup.diagonal ![(1 : Rˣ),
     -1] ^ 2 = 1 := by
   rw [← map_pow, ← map_one GeneralLinearGroup.diagonal]
@@ -58,7 +63,8 @@ theorem diagGL_one_neg_one_sq {R : Type*} [Ring R] : GeneralLinearGroup.diagonal
 variable {F : Type*} [Field F] (hF : (2 : F) ≠ 0)
 include hF
 
-/-- When `2 ≠ 0`, every involution of `GL₂(F)` is `1`, `-1` or conjugate to `diag(1, -1)`. -/
+/-- When $`2 \ne 0`, every involution of $`\operatorname{GL}_2(F)` is $`1`, $`-1` or conjugate to
+$`\operatorname{diag}(1, -1)`. -/
 theorem eq_one_or_eq_neg_one_or_isConj_diagGL_of_sq_eq_one {g : GL (Fin 2) F} (hg : g ^ 2 = 1) :
     g = 1 ∨ g = -1 ∨ IsConj g (GeneralLinearGroup.diagonal ![1, -1]) := by
   have hM : (g : Matrix (Fin 2) (Fin 2) F) * g = 1 := by
@@ -75,8 +81,9 @@ theorem eq_one_or_eq_neg_one_or_isConj_diagGL_of_sq_eq_one {g : GL (Fin 2) F} (h
     · rw [hdet]
       simp
 
-/-- **Three classes of homomorphisms `ℤ/2 → GL₂(F)`** when `2 ≠ 0` in `F`: those of the
-homomorphisms sending the generator to `1`, to `-1` and to `diag(1, -1)`. -/
+/-- *Three classes of homomorphisms $`\mathbb{Z}/2 \to \operatorname{GL}_2(F)`* when $`2 \ne 0` in
+{lean}`F`: those of the homomorphisms sending the generator to $`1`, to $`-1` and to
+$`\operatorname{diag}(1, -1)`. -/
 theorem natCard_conjugacyClass_mzmod_two_GL_fin_two :
     Nat.card (MonoidHom.ConjugacyClass (Multiplicative (ZMod 2)) (GL (Fin 2) F)) = 3 := by
   have h1 := Units.ne_neg_self_of_two_ne_zero hF 1

@@ -7,34 +7,48 @@ module
 
 public import Mathlib.Analysis.SpecialFunctions.Pow.Real
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaling a real matrix of positive determinant to determinant one
 
-A real matrix `g` of positive determinant and positive size `n` is a positive multiple of the
-matrix `((det g) ^ (1 / n))⁻¹ • g`, and that matrix has determinant one. The empty matrix already
-has determinant one; in Lean the same formula covers it, since `(0 : ℝ)⁻¹ = 0` makes the scalar `1`.
-Positive scalars are central and `x ↦ x ^ (1 / n)` is multiplicative on positive reals, so this
-normalization is a monoid homomorphism `Matrix.GLPos.toSL : GLPos n ℝ →* SpecialLinearGroup n ℝ`.
-It is a retraction of the inclusion of `SL(n, ℝ)` (`Matrix.SpecialLinearGroup.toSL_toGLPos`). Its
-projectivization `Matrix.GLPos.toPSL` to `PSL(n, ℝ)` lifts the projection of `GLPos n ℝ` to
-`PGL(n, ℝ)` along the inclusion `PSL(n, ℝ) → PGL(n, ℝ)` (`Matrix.GLPos.toPGL_toPSL`).
+A real matrix $`g` of positive determinant and positive size $`n` is a positive multiple of the
+matrix $`((\det g)^{1 / n})^{-1} \cdot g`, and that matrix has determinant one. The empty matrix
+already has determinant one; in Lean the same formula covers it, since $`(0 : \mathbb{R})^{-1} = 0`
+makes the scalar $`1`. Positive scalars are central and $`x \mapsto x^{1 / n}` is multiplicative on
+positive reals, so this normalization is a monoid homomorphism {forward}`Matrix.GLPos.toSL` from
+{forward_lean (ns := Matrix)}`GLPos n ℝ` to {forward_lean (ns := Matrix)}`SpecialLinearGroup n ℝ`.
+It is a retraction of the inclusion of $`\operatorname{SL}(n, \mathbb{R})`
+({forward}`Matrix.SpecialLinearGroup.toSL_toGLPos`). Its projectivization
+{forward}`Matrix.GLPos.toPSL` to $`\operatorname{PSL}(n, \mathbb{R})` lifts the projection of
+$`\operatorname{GLPos}(n, \mathbb{R})` to $`\operatorname{PGL}(n, \mathbb{R})` along the inclusion
+$`\operatorname{PSL}(n, \mathbb{R}) \to \operatorname{PGL}(n, \mathbb{R})`
+({forward}`Matrix.GLPos.toPGL_toPSL`).
 
 ## Main definitions
 
-* `Matrix.GLPos.toSL`: the determinant-one rescaling `GLPos n ℝ →* SpecialLinearGroup n ℝ`.
-* `Matrix.GLPos.toPSL`: its projectivization `GLPos n ℝ →* ProjectiveSpecialLinearGroup n ℝ`.
+* {forward}`Matrix.GLPos.toSL`: the determinant-one rescaling a monoid homomorphism from
+  $`\operatorname{GLPos}(n, \mathbb{R})` to $`\operatorname{SpecialLinearGroup}(n, \mathbb{R})`.
+* {forward}`Matrix.GLPos.toPSL`: its projectivization a monoid homomorphism from
+  $`\operatorname{GLPos}(n, \mathbb{R})` to
+  $`\operatorname{ProjectiveSpecialLinearGroup}(n, \mathbb{R})`.
 
 ## Main results
 
-* `Matrix.GLPos.toSL_coe_matrix`: the matrix of `toSL g` is `((det g) ^ (1 / n))⁻¹ • g`.
-* `Matrix.SpecialLinearGroup.toSL_toGLPos`: a matrix of determinant one is its own rescaling, so
-  `toSL` and `toPSL` are onto (`Matrix.GLPos.toSL_surjective`, `Matrix.GLPos.toPSL_surjective`).
-* `Matrix.GLPos.toPGL_toPSL`: the class of `toPSL g` in `PGL(n, ℝ)` is the class of `g`.
+* {forward}`Matrix.GLPos.toSL_coe_matrix`: the matrix of {forward (full := Matrix.GLPos.toSL)}`toSL`
+  $`g` is $`((\det g)^{1 / n})^{-1} \cdot g`.
+* {forward}`Matrix.SpecialLinearGroup.toSL_toGLPos`: a matrix of determinant one is its own
+  rescaling, so {forward (full := Matrix.GLPos.toSL)}`toSL` and
+  {forward (full := Matrix.GLPos.toPSL)}`toPSL` are onto ({forward}`Matrix.GLPos.toSL_surjective`,
+  {forward}`Matrix.GLPos.toPSL_surjective`).
+* {forward}`Matrix.GLPos.toPGL_toPSL`: the class of {forward (full := Matrix.GLPos.toPSL)}`toPSL`
+  $`g` in $`\operatorname{PGL}(n, \mathbb{R})` is the class of $`g`.
 
-The dimension-two case, where the rescaling is `(√ det g)⁻¹ • g`, is split out of the AINTLIB
-`LeanModularForms` port (`LeanModularForms/Modularforms/PSL2Action.lean`,
-<https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms>).
+The dimension-two case, where the rescaling is $`(\sqrt{\det g})^{-1} \cdot g`, is split out of the
+AINTLIB LeanModularForms port (file LeanModularForms/Modularforms/PSL2Action.lean,
+{url}`https://github.com/CBirkbeck/AINTLIB/tree/main/projects/LeanModularForms`).
 -/
 
 public section
@@ -47,11 +61,12 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 
 namespace GLPos
 
-/-- The determinant-one rescaling `((det g) ^ (1 / n))⁻¹ • g` of a real matrix `g` of positive
-determinant and size `n`, as a monoid homomorphism `GLPos n ℝ →* SpecialLinearGroup n ℝ`. It is
-multiplicative because positive scalars are central and `x ↦ x ^ (1 / n)` is multiplicative on
-positive reals. For `n = 0` the exponent `(0 : ℝ)⁻¹` is `0`, so the empty matrix is left unchanged,
-as it already has determinant one. -/
+/-- The determinant-one rescaling $`((\det g)^{1 / n})^{-1} \cdot g` of a real matrix $`g` of
+positive determinant and size {lean}`n`, as a monoid homomorphism
+{lean}`GLPos n ℝ →* SpecialLinearGroup n ℝ`. It is multiplicative because positive scalars are
+central and $`x \mapsto x^{1 / n}` is multiplicative on positive reals. For $`n = 0` the exponent
+$`(0 : \mathbb{R})^{-1}` is $`0`, so the empty matrix is left unchanged, as it already has
+determinant one. -/
 def toSL : GLPos n ℝ →* SpecialLinearGroup n ℝ where
   toFun g :=
     ⟨(((g : GL n ℝ).det : ℝ) ^ (Fintype.card n : ℝ)⁻¹)⁻¹ • ((g : GL n ℝ) : Matrix n n ℝ), by
@@ -67,7 +82,7 @@ def toSL : GLPos n ℝ →* SpecialLinearGroup n ℝ where
     simp only [Subgroup.coe_mul, map_mul, Units.val_mul, Real.mul_rpow hg.le hh.le, mul_inv]
     exact (smul_mul_smul_comm _ _ _ _).symm
 
-/-- The matrix of `toSL g` is `((det g) ^ (1 / n))⁻¹ • g`. -/
+/-- The matrix of {lean}`toSL g` is $`((\det g)^{1 / n})^{-1} \cdot g`. -/
 @[simp]
 theorem toSL_coe_matrix (g : GLPos n ℝ) :
     ((toSL g : SpecialLinearGroup n ℝ) : Matrix n n ℝ) =
@@ -88,13 +103,14 @@ namespace GLPos
 theorem toSL_surjective : Function.Surjective (toSL (n := n)) :=
   fun s ↦ ⟨SpecialLinearGroup.toGLPos s, SpecialLinearGroup.toSL_toGLPos s⟩
 
-/-- The class in `PSL(n, ℝ)` of the determinant-one rescaling of a real matrix of positive
-determinant, as a monoid homomorphism. -/
+/-- The class in $`\operatorname{PSL}(n, \mathbb{R})` of the determinant-one rescaling of a real
+matrix of positive determinant, as a monoid homomorphism. -/
 def toPSL : GLPos n ℝ →* ProjectiveSpecialLinearGroup n ℝ :=
   (QuotientGroup.mk' (Subgroup.center (SpecialLinearGroup n ℝ))).comp toSL
 
-/-- `toPSL g` is the class of the determinant-one rescaling of `g`. Not `@[simp]`: `simp` should
-keep `toPSL g` and simplify its projection to `PGL(n, ℝ)` with `toPGL_toPSL` instead. -/
+/-- {lean}`toPSL g` is the class of the determinant-one rescaling of {lean}`g`. Not {attr}`@[simp]`:
+{tactic}`simp` should keep {lean}`toPSL g` and simplify its projection to
+$`\operatorname{PGL}(n, \mathbb{R})` with {forward}`toPGL_toPSL` instead. -/
 theorem toPSL_apply (g : GLPos n ℝ) :
     toPSL g = (↑(toSL g) : ProjectiveSpecialLinearGroup n ℝ) :=
   (rfl)
@@ -103,8 +119,8 @@ theorem toPSL_apply (g : GLPos n ℝ) :
 theorem toPSL_surjective : Function.Surjective (toPSL (n := n)) :=
   (QuotientGroup.mk'_surjective _).comp toSL_surjective
 
-/-- The class in `PGL(n, ℝ)` of `toPSL g` is the class of `g`: the rescaling only multiplies `g` by
-a nonzero scalar. -/
+/-- The class in $`\operatorname{PGL}(n, \mathbb{R})` of {lean}`toPSL g` is the class of {lean}`g`:
+the rescaling only multiplies {lean}`g` by a nonzero scalar. -/
 @[simp]
 theorem toPGL_toPSL (g : GLPos n ℝ) :
     ProjectiveSpecialLinearGroup.toPGL (toPSL g) = ProjGenLinGroup.mk (g : GL n ℝ) := by

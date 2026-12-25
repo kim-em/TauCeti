@@ -7,42 +7,49 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable.Ideal
 import TauCeti.Algebra.Group.Subgroup.SplitKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relative `K₁` of a split surjection
+# Relative $`K_1` of a split surjection
 
-Let `f : R →+* S` be a ring homomorphism with a section `s : S →+* R`, so `f ∘ s = id`, and let
-`I = ker f`; for example the evaluation `R[X] → R` at zero, split by the constants. Two ring
-homomorphisms which agree modulo an ideal `J` agree on `E_∞` modulo `E_∞(·, J)`
-(`TauCeti.StableGeneralLinearGroup.inv_map_mul_map_mem_relativeElementarySubgroup`). Applied to the
-identity of `R` and to `s ∘ f`, which agree modulo `I`, this shows that `x ≡ s(f(x))` modulo
-`E_∞(R, I)` for every `x ∈ E_∞(R)`; when moreover `x ∈ GL_∞(R, I)`, then `f(x) = 1`, so
+Let $`f \colon R \to S` be a ring homomorphism with a section $`s \colon S \to R`, so
+$`f \circ s = id`, and let $`I = \ker f`; for example the evaluation $`R[X] \to R` at zero, split by
+the constants. Two ring homomorphisms which agree modulo an ideal $`J` agree on $`E_{\infty}` modulo
+$`E_{\infty}(\cdot, J)`
+({name}`TauCeti.StableGeneralLinearGroup.inv_map_mul_map_mem_relativeElementarySubgroup`). Applied
+to the identity of $`R` and to $`s \circ f`, which agree modulo $`I`, this shows that
+$`x \equiv s(f(x))` modulo $`E_{\infty}(R, I)` for every $`x \in E_{\infty}(R)`; when moreover
+$`x \in \operatorname{GL}_{\infty}(R, I)`, then $`f(x) = 1`, so
 
-  `E_∞(R) ∩ GL_∞(R, I) = E_∞(R, I)`,
+  $`E_{\infty}(R) \cap \operatorname{GL}_{\infty}(R, I) = E_{\infty}(R, I)`,
 
-that is, the forgetful map `K₁(R, I) → K₁(R)` is injective. Together with the exactness of
-`K₁(R, I) → K₁(R) → K₁(S)` and the section `K₁(S) → K₁(R)` induced by `s`, this splits `K₁(R)`:
+that is, the forgetful map $`K_1(R, I) \to K_1(R)` is injective. Together with the exactness of
+$`K_1(R, I) \to K_1(R) \to K_1(S)` and the section $`K_1(S) \to K_1(R)` induced by $`s`, this splits
+$`K_1(R)`:
 
-  `K₁(R) ≃* K₁(S) × K₁(R, I)`, with inverse `(y, z) ↦ s(y) · z`.
+  $`K_1(R) \simeq_{*} K_1(S) \times K_1(R, I)`, with inverse $`(y, z) \mapsto s(y) \cdot z`.
 
-This applies to the reduction `R → R ⧸ I` modulo a two-sided ideal `I` when it has a ring
-section; its kernel is `I` (`TwoSidedIdeal.ker_ringCon_mk'`).
+This applies to the reduction $`R \to R / I` modulo a two-sided ideal $`I` when it has a ring
+section; its kernel is $`I` ({name}`TwoSidedIdeal.ker_ringCon_mk'`).
 
 ## Main definitions
 
-* `TauCeti.AlgebraicK1.equivProdIdealAlgebraicK1`: for a ring homomorphism `f` with a section `s`,
-  the splitting `K₁(R) ≃* K₁(S) × K₁(R, ker f)`.
+* {forward}`TauCeti.AlgebraicK1.equivProdIdealAlgebraicK1`: for a ring homomorphism $`f` with a
+  section $`s`, the splitting $`K_1(R) \simeq_{*} K_1(S) \times K_1(R, \ker f)`.
 
 ## Main results
 
-* `TauCeti.StableGeneralLinearGroup.elementarySubgroup_inf_congruenceSubgroup_ker`:
-  `E_∞(R) ∩ GL_∞(R, ker f) = E_∞(R, ker f)` for a ring homomorphism `f` with a section.
-* `TauCeti.idealAlgebraicK1.toAlgebraicK1_injective_of_comp_eq_id`: then the forgetful map
-  `K₁(R, ker f) → K₁(R)` is injective.
+* {forward}`TauCeti.StableGeneralLinearGroup.elementarySubgroup_inf_congruenceSubgroup_ker`:
+  $`E_{\infty}(R) \cap \operatorname{GL}_{\infty}(R, \ker f) = E_{\infty}(R, \ker f)` for a ring
+  homomorphism $`f` with a section.
+* {forward}`TauCeti.idealAlgebraicK1.toAlgebraicK1_injective_of_comp_eq_id`: then the forgetful map
+  $`K_1(R, \ker f) \to K_1(R)` is injective.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Exercise 2.7.
 -/
 
@@ -62,8 +69,9 @@ namespace StableGeneralLinearGroup
 
 variable {f : R →+* S} {s : S →+* R}
 
-/-- For a ring homomorphism `f` with a section `s`, a stably elementary matrix congruent to the
-identity modulo `ker f` is relative elementary: `E_∞(R) ∩ GL_∞(R, ker f) = E_∞(R, ker f)`. -/
+/-- For a ring homomorphism {lean}`f` with a section {lean}`s`, a stably elementary matrix congruent
+to the identity modulo {lean}`ker f` is relative elementary:
+$`E_{\infty}(R) \cap \operatorname{GL}_{\infty}(R, \ker f) = E_{\infty}(R, \ker f)`. -/
 theorem elementarySubgroup_inf_congruenceSubgroup_ker (hs : f.comp s = RingHom.id S) :
     elementarySubgroup R ⊓ congruenceSubgroup (ker f) = relativeElementarySubgroup (ker f) := by
   refine le_antisymm (fun x hx ↦ ?_) (le_inf relativeElementarySubgroup_le_elementarySubgroup
@@ -82,8 +90,8 @@ namespace idealAlgebraicK1
 
 variable {f : R →+* S} {s : S →+* R}
 
-/-- For a ring homomorphism `f` with a section `s`, the forgetful map `K₁(R, ker f) → K₁(R)` is
-injective. -/
+/-- For a ring homomorphism {lean}`f` with a section {lean}`s`, the forgetful map
+$`K_1(R, \ker f) \to K_1(R)` is injective. -/
 theorem toAlgebraicK1_injective_of_comp_eq_id (hs : f.comp s = RingHom.id S) :
     Function.Injective (toAlgebraicK1 (ker f)) := by
   refine (injective_iff_map_eq_one _).2 fun x hx ↦ ?_
@@ -98,9 +106,9 @@ namespace AlgebraicK1
 
 variable {f : R →+* S} {s : S →+* R} (hs : f.comp s = RingHom.id S)
 
-/-- **The split exact sequence of relative `K₁`.** For a ring homomorphism `f : R →+* S` with a
-section `s`, `K₁(R)` is the product of `K₁(S)` and `K₁(R, ker f)`: the inverse sends `(y, z)` to
-`s(y) · z`. -/
+/-- *The split exact sequence of relative $`K_1`.* For a ring homomorphism {lean}`f : R →+* S` with
+a section {lean}`s`, $`K_1(R)` is the product of $`K_1(S)` and $`K_1(R, \ker f)`: the inverse sends
+$`(y, z)` to $`s(y) \cdot z`. -/
 def equivProdIdealAlgebraicK1 : AlgebraicK1 R ≃* AlgebraicK1 S × idealAlgebraicK1 (ker f) :=
   -- Split along the section `map s` of `map f`, then identify the kernel of `map f` with
   -- `K₁(R, ker f)`: the forgetful map is injective, and its image is that kernel by exactness.
@@ -110,7 +118,7 @@ def equivProdIdealAlgebraicK1 : AlgebraicK1 R ≃* AlgebraicK1 S × idealAlgebra
         (Function.LeftInverse.surjective (f := f) (RingHom.congr_fun hs))).monoidHom_ker_eq).trans
         (MonoidHom.ofInjective (idealAlgebraicK1.toAlgebraicK1_injective_of_comp_eq_id hs)).symm
 
-/-- The inverse of the splitting sends `(y, z)` to `s(y) · z`. -/
+/-- The inverse of the splitting sends $`(y, z)` to $`s(y) \cdot z`. -/
 @[simp]
 theorem equivProdIdealAlgebraicK1_symm_apply (p : AlgebraicK1 S × idealAlgebraicK1 (ker f)) :
     (equivProdIdealAlgebraicK1 hs).symm p =
@@ -118,13 +126,14 @@ theorem equivProdIdealAlgebraicK1_symm_apply (p : AlgebraicK1 S × idealAlgebrai
   rw [mul_comm]
   simp [equivProdIdealAlgebraicK1, MulEquiv.prodCongr, MonoidHom.ofInjective_apply]
 
-/-- The first component of the splitting is the map `K₁(R) → K₁(S)` induced by `f`. -/
+/-- The first component of the splitting is the map $`K_1(R) \to K_1(S)` induced by {lean}`f`. -/
 @[simp]
 theorem equivProdIdealAlgebraicK1_apply_fst (x : AlgebraicK1 R) :
     (equivProdIdealAlgebraicK1 hs x).1 = map f x := by
   simp [equivProdIdealAlgebraicK1, MulEquiv.prodCongr]
 
-/-- The second component of the splitting of `x` maps to `x · s(f(x))⁻¹` in `K₁(R)`. -/
+/-- The second component of the splitting of {lean}`x` maps to $`x \cdot s(f(x))^{-1}` in $`K_1(R)`.
+-/
 @[simp]
 theorem toAlgebraicK1_equivProdIdealAlgebraicK1_apply_snd (x : AlgebraicK1 R) :
     idealAlgebraicK1.toAlgebraicK1 (ker f) (equivProdIdealAlgebraicK1 hs x).2 =

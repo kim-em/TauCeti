@@ -8,38 +8,48 @@ module
 public import Mathlib.RingTheory.Valuation.ValuationSubring
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.DominantTorus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Dominant diagonal matrices in `GL_m(R)` for a valuation
+# Dominant diagonal matrices in $`\operatorname{GL}_m(R)` for a valuation
 
-Given a valuation `v : Valuation R Γ₀` on a ring `R` and a finite preordered index type `m`, a
-diagonal matrix `GeneralLinearGroup.diagonal t` (`t : m → Rˣ`) is *dominant* if its diagonal entries
-have weakly
-increasing multiplicative valuations (`i ≤ j → v (t i) ≤ v (t j)`).
+Given a valuation $`v : \operatorname{Valuation}(R, \Gamma_0)` on a ring $`R` and a finite
+preordered index type $`m`, a diagonal matrix
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t`
+($`t : m \to R^x`) is _dominant_ if its diagonal entries have weakly increasing multiplicative
+valuations ($`i \le j \to v(t(i)) \le v(t(j))`).
 
-This file packages these matrices as the submonoid `Valuation.dominantDiagSubmonoid v m` of
-`GL m R`, defined as the image of `TauCeti.dominantTorus m v` under
-`Matrix.GeneralLinearGroup.diagonal`:
+This file packages these matrices as the submonoid {forward}`Valuation.dominantDiagSubmonoid` for
+$`v` and $`m` of $`\operatorname{GL}(m, R)`, defined as the image of {name}`TauCeti.dominantTorus`
+for $`m` and $`v` under {name}`Matrix.GeneralLinearGroup.diagonal`:
 
-* `Valuation.dominantDiagSubmonoid`: the submonoid `T⁺ ⊆ GL_m(R)` of dominant diagonal matrices.
-* `Valuation.mem_dominantDiagSubmonoid_iff`: existential membership characterization.
-* `Valuation.diagGL_mem_dominantDiagSubmonoid_iff`:
-  `GeneralLinearGroup.diagonal t ∈ v.dominantDiagSubmonoid m` iff
-  `i ↦ v (t i)` is monotone.
-* `Valuation.diagGL_ite_inv_mem_dominantDiagSubmonoid`: if `v (ϖ : R) ≤ 1`, then
-  `GeneralLinearGroup.diagonal (fun i ↦ if a ≤ i then ϖ⁻¹ else 1)` lies in
-  `v.dominantDiagSubmonoid m`.
-* `Valuation.dominantDiagSubmonoid_mul_comm`: elements of `v.dominantDiagSubmonoid m` commute
-  when `R` is commutative.
-* `ValuationSubring.unitDiag`: the monoid homomorphism embedding integral unit diagonal matrices
-  `d : m → Aˣ` into `A.valuation.dominantDiagSubmonoid m`.
-* `ValuationSubring.unitDiag_mul_permutationGL`: commuting `A.unitDiag d` past
-  `permutationGL σ` permutes its entries to `d ∘ ⇑σ`.
-* `ValuationSubring.unitDiag_mulSingle_coe`,
-  `ValuationSubring.unitDiag_mulSingle_mul_permutationGL`: evaluation of `A.unitDiag` on
-  `Pi.mulSingle` and its commutation with `permutationGL σ`.
-* `Valuation.IsEquiv.map_diagGL_mem_dominantDiagSubmonoid_iff`: invariance of
-  `dominantDiagSubmonoid` under equivalent valuations.
+* {forward}`Valuation.dominantDiagSubmonoid`: the submonoid $`T^+ \subseteq \operatorname{GL}_m(R)`
+  of dominant diagonal matrices.
+* {forward}`Valuation.mem_dominantDiagSubmonoid_iff`: existential membership characterization.
+* {forward}`Valuation.diagGL_mem_dominantDiagSubmonoid_iff`:
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` lies in
+  {forward}`Valuation.dominantDiagSubmonoid` for $`v` and $`m` iff $`i \mapsto v(t(i))` is monotone.
+* {forward}`Valuation.diagGL_ite_inv_mem_dominantDiagSubmonoid`: if $`v (\varpi : R) \le 1`, then
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` of
+  $`i \mapsto (\text{if } a \le i \text{ then } \varpi^{-1} \text{ else } 1)` lies in
+  {forward}`Valuation.dominantDiagSubmonoid` for $`v` and $`m`.
+* {forward}`Valuation.dominantDiagSubmonoid_mul_comm`: elements of
+  {forward}`Valuation.dominantDiagSubmonoid` for $`v` and $`m` commute when $`R` is commutative.
+* {forward}`ValuationSubring.unitDiag`: the monoid homomorphism embedding integral unit diagonal
+  matrices $`d : m \to A^x` into {forward}`Valuation.dominantDiagSubmonoid` for
+  {name}`ValuationSubring.valuation` of $`A` and $`m`.
+* {forward}`ValuationSubring.unitDiag_mul_permutationGL`: commuting
+  {forward}`ValuationSubring.unitDiag` of $`A` applied to $`d` past
+  $`\operatorname{permutationGL}(\sigma)` permutes its entries to $`d \circ \sigma`.
+* {forward}`ValuationSubring.unitDiag_mulSingle_coe`,
+  {forward}`ValuationSubring.unitDiag_mulSingle_mul_permutationGL`: evaluation of
+  {forward}`ValuationSubring.unitDiag` of $`A` on {name}`Pi.mulSingle` and its commutation with
+  $`\operatorname{permutationGL}(\sigma)`.
+* {forward}`Valuation.IsEquiv.map_diagGL_mem_dominantDiagSubmonoid_iff`: invariance of
+  {forward (full := Valuation.dominantDiagSubmonoid)}`dominantDiagSubmonoid` under equivalent
+  valuations.
 -/
 
 public section
@@ -51,24 +61,25 @@ namespace Valuation
 variable {R Γ₀ : Type*} [Ring R] [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation R Γ₀)
   {m : Type*} [Fintype m] [DecidableEq m] [Preorder m]
 
-/-- The submonoid of `GL_m(R)` consisting of dominant diagonal matrices
-`GeneralLinearGroup.diagonal t`, where
-`t : m → Rˣ` has weakly increasing multiplicative valuations (`i ≤ j → v (t i) ≤ v (t j)`). -/
+/-- The submonoid of $`\operatorname{GL}_m(R)` consisting of dominant diagonal matrices
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t`, where
+$`t : m \to R^x` has weakly increasing multiplicative valuations
+($`i \le j \to v(t(i)) \le v(t(j))`). -/
 def dominantDiagSubmonoid (m : Type*) [Fintype m] [DecidableEq m] [Preorder m] :
     Submonoid (GL m R) :=
   (dominantTorus m v).map GeneralLinearGroup.diagonal
 
-/-- A matrix lies in `v.dominantDiagSubmonoid m` iff it is `GeneralLinearGroup.diagonal t` for some
-`t : m → Rˣ` with
-weakly increasing multiplicative valuations. -/
+/-- A matrix lies in {lean}`v.dominantDiagSubmonoid m` iff it is
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` for some
+$`t : m \to R^x` with weakly increasing multiplicative valuations. -/
 theorem mem_dominantDiagSubmonoid_iff {g : GL m R} :
     g ∈ v.dominantDiagSubmonoid m ↔
       ∃ t : m → Rˣ, (Monotone fun i ↦ v (t i : R)) ∧ GeneralLinearGroup.diagonal t = g := by
   simp [dominantDiagSubmonoid]
 
-/-- A diagonal matrix `GeneralLinearGroup.diagonal t` lies in `v.dominantDiagSubmonoid m` iff its
-diagonal entries have
-weakly increasing multiplicative valuations. -/
+/-- A diagonal matrix {lean}`GeneralLinearGroup.diagonal t` lies in
+{lean}`v.dominantDiagSubmonoid m` iff its diagonal entries have weakly increasing multiplicative
+valuations. -/
 @[simp]
 theorem diagGL_mem_dominantDiagSubmonoid_iff {t : m → Rˣ} :
     GeneralLinearGroup.diagonal t ∈ v.dominantDiagSubmonoid m ↔ Monotone fun i ↦ v (t i : R) := by
@@ -76,9 +87,9 @@ theorem diagGL_mem_dominantDiagSubmonoid_iff {t : m → Rˣ} :
     (Submonoid.mem_map_iff_mem GeneralLinearGroup.diagonal_injective (S := dominantTorus m v)
         (x := t))
 
-/-- If `v (ϖ : R) ≤ 1`, then the step diagonal matrix
-`GeneralLinearGroup.diagonal (fun i ↦ if a ≤ i then ϖ⁻¹ else 1)` lies in
-`v.dominantDiagSubmonoid m`. -/
+/-- If {lean}`v (ϖ : R) ≤ 1`, then the step diagonal matrix
+{lean}`GeneralLinearGroup.diagonal (fun i ↦ if a ≤ i then ϖ⁻¹ else 1)` lies in
+{lean}`v.dominantDiagSubmonoid m`. -/
 theorem diagGL_ite_inv_mem_dominantDiagSubmonoid {R Γ₀ : Type*} [Ring R]
     [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation R Γ₀) {m : Type*} [Fintype m]
     [DecidableEq m] [Preorder m] [DecidableLE m] {ϖ : Rˣ} (hϖ : v (ϖ : R) ≤ 1) (a : m) :
@@ -92,7 +103,7 @@ theorem diagGL_ite_inv_mem_dominantDiagSubmonoid {R Γ₀ : Type*} [Ring R]
   · simp [hi, hi.trans hij]
   · by_cases hj : a ≤ j <;> simp [hi, hj, h1]
 
-/-- Elements of `v.dominantDiagSubmonoid m` commute when `R` is a commutative ring. -/
+/-- Elements of {lean}`v.dominantDiagSubmonoid m` commute when {lean}`R` is a commutative ring. -/
 theorem dominantDiagSubmonoid_mul_comm {R Γ₀ : Type*} [CommRing R]
     [LinearOrderedCommMonoidWithZero Γ₀] (v : Valuation R Γ₀)
     {m : Type*} [Fintype m] [DecidableEq m] [Preorder m]
@@ -111,8 +122,9 @@ variable {K : Type*} [Field K] (A : ValuationSubring K) {m : Type*} [Fintype m] 
   [Preorder m]
 
 /-- The monoid homomorphism embedding integral unit diagonal matrices
-`GeneralLinearGroup.diagonal d` (`d : m → Aˣ`)
-into the dominant diagonal submonoid `A.valuation.dominantDiagSubmonoid m` of `GL_m(K)`. -/
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`d`
+($`d : m \to A^x`) into the dominant diagonal submonoid {lean}`A.valuation.dominantDiagSubmonoid m`
+of $`\operatorname{GL}_m(K)`. -/
 def unitDiag : (m → Aˣ) →* A.valuation.dominantDiagSubmonoid m where
   toFun d :=
     ⟨GeneralLinearGroup.diagonal fun i ↦ Units.map (algebraMap A K : A →* K) (d i),
@@ -122,24 +134,25 @@ def unitDiag : (m → Aˣ) →* A.valuation.dominantDiagSubmonoid m where
     simp only [Submonoid.coe_mul, ← map_mul]
     rfl
 
-/-- The underlying element of `GL_m(K)` of `A.unitDiag d` is `Matrix.GeneralLinearGroup.diagonal` of
-the mapped units. -/
+/-- The underlying element of $`\operatorname{GL}_m(K)` of {lean}`A.unitDiag d` is
+{name}`Matrix.GeneralLinearGroup.diagonal` of the mapped units. -/
 @[simp]
 theorem unitDiag_coe (d : m → Aˣ) :
     (A.unitDiag d : GL m K) = GeneralLinearGroup.diagonal fun i ↦
         Units.map (algebraMap A K : A →* K) (d i) := by
   rfl
 
-/-- Moving an integral unit diagonal matrix `A.unitDiag d` past `permutationGL σ` permutes its
-diagonal entries to `d ∘ ⇑σ`. -/
+/-- Moving an integral unit diagonal matrix {lean}`A.unitDiag d` past
+$`\operatorname{permutationGL}(\sigma)` permutes its diagonal entries to {lean}`d ∘ ⇑σ`. -/
 theorem unitDiag_mul_permutationGL (d : m → Aˣ) (σ : Equiv.Perm m) :
     (A.unitDiag d : GL m K) * permutationGL σ =
       permutationGL σ * (A.unitDiag (d ∘ ⇑σ) : GL m K) := by
   rw [unitDiag_coe, unitDiag_coe]
   exact diagGL_mul_permutationGL (k := K) σ (fun i ↦ Units.map (algebraMap A K : A →* K) (d i))
 
-/-- On a single-coordinate unit diagonal `Pi.mulSingle i ε`, `A.unitDiag` maps to the
-single-coordinate diagonal matrix in `GL_m(K)`. -/
+/-- On a single-coordinate unit diagonal {lean}`(Pi.mulSingle i ε : m → Aˣ)`,
+{forward}`ValuationSubring.unitDiag` of $`A` maps to the single-coordinate
+diagonal matrix in $`\operatorname{GL}_m(K)`. -/
 theorem unitDiag_mulSingle_coe (i : m) (ε : Aˣ) :
     (A.unitDiag (Pi.mulSingle i ε) : GL m K) =
       GeneralLinearGroup.diagonal (Pi.mulSingle i (Units.map (algebraMap A K : A →* K) ε)) := by
@@ -148,8 +161,8 @@ theorem unitDiag_mulSingle_coe (i : m) (ε : Aˣ) :
   exact funext fun j ↦ Pi.apply_mulSingle
     (fun _ : m ↦ (Units.map (algebraMap A K : A →* K) : Aˣ → Kˣ)) (fun _ ↦ map_one _) i ε j
 
-/-- Moving a single-coordinate integral unit diagonal past `permutationGL σ` shifts its active
-index between `i` and `σ i`. -/
+/-- Moving a single-coordinate integral unit diagonal past $`\operatorname{permutationGL}(\sigma)`
+shifts its active index between {lean}`i` and {lean}`σ i`. -/
 theorem unitDiag_mulSingle_mul_permutationGL (σ : Equiv.Perm m) (i : m) (ε : Aˣ) :
     (A.unitDiag (Pi.mulSingle (σ i) ε) : GL m K) * permutationGL σ =
       permutationGL σ * (A.unitDiag (Pi.mulSingle i ε) : GL m K) := by
@@ -165,9 +178,10 @@ variable {R S Γ₀ Γ₀' m : Type*} [CommRing R] [CommRing S]
   [Fintype m] [DecidableEq m] [Preorder m]
   {v : Valuation R Γ₀} {w : Valuation S Γ₀'} {ι : R →+* S}
 
-/-- Under `ι : R →+* S` with `(w.comap ι).IsEquiv v`,
-`GeneralLinearGroup.map ι (GeneralLinearGroup.diagonal t)` lies
-in `w.dominantDiagSubmonoid m` iff `GeneralLinearGroup.diagonal t ∈ v.dominantDiagSubmonoid m`. -/
+/-- Under {lean}`ι : R →+* S` with {lean}`(w.comap ι).IsEquiv v`,
+{lean}`GeneralLinearGroup.map ι (GeneralLinearGroup.diagonal t)` lies in
+{lean}`w.dominantDiagSubmonoid m` iff
+{lean}`GeneralLinearGroup.diagonal t ∈ v.dominantDiagSubmonoid m`. -/
 theorem map_diagGL_mem_dominantDiagSubmonoid_iff (hι : (w.comap ι).IsEquiv v) {t : m → Rˣ} :
     Matrix.GeneralLinearGroup.map ι (GeneralLinearGroup.diagonal t) ∈ w.dominantDiagSubmonoid m ↔
       GeneralLinearGroup.diagonal t ∈ v.dominantDiagSubmonoid m := by

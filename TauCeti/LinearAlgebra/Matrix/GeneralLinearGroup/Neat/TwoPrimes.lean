@@ -14,49 +14,55 @@ import TauCeti.LinearAlgebra.Eigenspace.Matrix
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Congruence
 import TauCeti.LinearAlgebra.Matrix.UnitriangularP
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Neatness from congruences at two primes
 
-Let `A` be a subring of a field `K` and `g ∈ GLₙ(A)`. Suppose that `g` reduces to an element of
-`q`-power order in a ring of characteristic `q`, and to an element of `q'`-power order in a ring of
-characteristic `q'`, for distinct primes `q` and `q'`. Then `g` is neat in `GLₙ(K)`: its
-eigenvalues in `K` generate a torsion-free subgroup of `Kˣ`.
+Let $`A` be a subring of a field $`K` and $`g \in \operatorname{GL}_n(A)`. Suppose that $`g` reduces
+to an element of $`q`-power order in a ring of characteristic $`q`, and to an element of $`q'`-power
+order in a ring of characteristic $`q'`, for distinct primes $`q` and $`q'`. Then $`g` is neat in
+$`\operatorname{GL}_n(K)`: its eigenvalues in $`K` generate a torsion-free subgroup of $`K^x`.
 
-The eigenvalues of `g` and their inverses are integral over `A`
-(`Matrix.isIntegral_of_hasEigenvalue_map`). Choose a prime `P` of the integral closure `C` of `A`
-in `K` lying over a maximal ideal of `A` that contains the kernel of the reduction of
-characteristic `q`. With `N = q ^ a` and `g ^ N ≡ 1`, the characteristic
-polynomial of `g ^ N` is `(X - 1) ^ n` modulo `P`, so every eigenvalue `λ` satisfies
-`λ ^ N ≡ 1 (mod P)` (`Matrix.sub_one_mem_of_aeval_charpoly_eq_zero`), and hence so does every
-element of the group they generate. A root of unity of `C` congruent to `1` modulo `P` has
-`q`-power order, since `q ∈ P` and `C` is a domain
-(`TauCeti.exists_pow_prime_pow_eq_one_of_sub_one_mem`). So a root of unity in the eigenvalue
-group has both `q`-power and `q'`-power order, and is `1`.
+The eigenvalues of $`g` and their inverses are integral over $`A`
+({name}`Matrix.isIntegral_of_hasEigenvalue_map`). Choose a prime $`P` of the integral closure $`C`
+of $`A` in $`K` lying over a maximal ideal of $`A` that contains the kernel of the reduction of
+characteristic $`q`. With $`N = q^a` and $`g^N \equiv 1`, the characteristic polynomial of $`g^N` is
+$`(X - 1)^n` modulo $`P`, so every eigenvalue $`\lambda` satisfies $`\lambda^N \equiv 1 \pmod{P}`
+({name}`Matrix.sub_one_mem_of_aeval_charpoly_eq_zero`), and hence so does every element of the group
+they generate. A root of unity of $`C` congruent to $`1` modulo $`P` has $`q`-power order, since
+$`q \in P` and $`C` is a domain ({name}`TauCeti.exists_pow_prime_pow_eq_one_of_sub_one_mem`). So a
+root of unity in the eigenvalue group has both $`q`-power and $`q'`-power order, and is $`1`.
 
-This is the elementwise criterion behind the neatness of a compact open level `K = ∏_v K_v` of
-an adelic group two of whose factors `K_v`, `K_{v'}` are pro-`q` and pro-`q'` groups for distinct
-residue characteristics `q ≠ q'`, for instance pro-`v` Iwahori subgroups. Applying it to an element
-of an arithmetic intersection `G(F) ∩ x K x⁻¹` takes a further step, not carried out here: the
-element must first be conjugated into `GLₙ` of a ring that is integral at `v` and at `v'`, whose
-reductions at `v` and `v'` then have `q`-power and `q'`-power order. A single such factor does not
-suffice: `(1, 1; -3, -2) ∈ GL₂(ℤ)` is upper unitriangular modulo `3` and has order `3`.
+This is the elementwise criterion behind the neatness of a compact open level $`K = \prod_v K_v` of
+an adelic group two of whose factors $`K_v`, $`K_{v'}` are pro-$`q` and pro-$`q'` groups for
+distinct residue characteristics $`q \ne q'`, for instance pro-$`v` Iwahori subgroups. Applying it
+to an element of an arithmetic intersection $`G(F) \cap x K x^{-1}` takes a further step, not
+carried out here: the element must first be conjugated into $`\operatorname{GL}_n` of a ring that is
+integral at $`v` and at $`v'`, whose reductions at $`v` and $`v'` then have $`q`-power and
+$`q'`-power order. A single such factor does not suffice:
+$`\begin{pmatrix} 1 & 1 \\ -3 & -2 \end{pmatrix} \in \operatorname{GL}_2(\mathbb{Z})` is upper
+unitriangular modulo $`3` and has order $`3`.
 
 ## Main results
 
-* `TauCeti.isNeat_toLin_map_of_pow_eq_one`: an element of `GLₙ(A)` whose reductions in
-  characteristics `q ≠ q'` have `q`-power and `q'`-power order is neat in `GLₙ(K)`.
-* `TauCeti.isNeat_toLin_map_of_isPGroup`: the same for every element of a subgroup of `GLₙ(A)`
-  whose two reductions are a `q`-group and a `q'`-group.
-* `TauCeti.isNeat_toLin_map_of_mem_upperUnitriangularCongruenceSubgroup`: an element of `GLₙ(A)`
-  that is upper unitriangular modulo two ideals of residue characteristics `q ≠ q'` is neat.
+* {forward}`TauCeti.isNeat_toLin_map_of_pow_eq_one`: an element of $`\operatorname{GL}_n(A)` whose
+  reductions in characteristics $`q \ne q'` have $`q`-power and $`q'`-power order is neat in
+  $`\operatorname{GL}_n(K)`.
+* {forward}`TauCeti.isNeat_toLin_map_of_isPGroup`: the same for every element of a subgroup of
+  $`\operatorname{GL}_n(A)` whose two reductions are a $`q`-group and a $`q'`-group.
+* {forward}`TauCeti.isNeat_toLin_map_of_mem_upperUnitriangularCongruenceSubgroup`: an element of
+  $`\operatorname{GL}_n(A)` that is upper unitriangular modulo two ideals of residue characteristics
+  $`q \ne q'` is neat.
 
 ## References
 
 * P. Allen, F. Calegari, A. Caraiani, T. Gee, D. Helm, B. Le Hung, J. Newton, P. Scholze,
-  R. Taylor and J. Thorne, *Potential automorphy over CM fields*, Ann. of Math. 197 (2023),
+  R. Taylor and J. Thorne, _Potential automorphy over CM fields_, Ann. of Math. 197 (2023),
   §6.5.1, Lemma 6.5.2 and its proof.
-* J. S. Milne, *Introduction to Shimura varieties*, §3, p. 34.
+* J. S. Milne, _Introduction to Shimura varieties_, §3, p. 34.
 -/
 
 public section
@@ -69,16 +75,16 @@ section Neat
 
 variable {n A K : Type*} [Fintype n] [DecidableEq n] [CommRing A] [Field K] [Algebra A K]
 
-/-- The units of the integral closure `C` of `A` in `K` whose `N`-th power is congruent to `1`
-modulo the ideal `P` of `C`, as a subgroup of `Kˣ`. -/
+/-- The units of the integral closure {name}`C` of {lean}`A` in {lean}`K` whose {lean}`N`-th power
+is congruent to $`1` modulo the ideal {lean}`P` of {name}`C`, as a subgroup of $`K^x`. -/
 private noncomputable def congruenceUnits (P : Ideal (integralClosure A K)) (N : ℕ) :
     Subgroup Kˣ :=
   ((rootsOfUnity N (integralClosure A K ⧸ P)).comap
     (Units.map (Ideal.Quotient.mk P).toMonoidHom)).map
       (Units.map (integralClosure A K).val.toMonoidHom)
 
-/-- An element of `Kˣ` lies in `congruenceUnits P N` exactly when it is a unit `u` of the integral
-closure with `u ^ N ≡ 1` modulo `P`. -/
+/-- An element of $`K^x` lies in {lean}`congruenceUnits P N` exactly when it is a unit $`u` of the
+integral closure with $`u^N \equiv 1` modulo {lean}`P`. -/
 private theorem mem_congruenceUnits_iff {P : Ideal (integralClosure A K)} {N : ℕ} {z : Kˣ} :
     z ∈ congruenceUnits P N ↔ ∃ u : (integralClosure A K)ˣ,
       (u : integralClosure A K) ^ N - 1 ∈ P ∧
@@ -87,8 +93,9 @@ private theorem mem_congruenceUnits_iff {P : Ideal (integralClosure A K)} {N : �
   refine exists_congr fun u ↦ and_congr_left' ?_
   simp [mem_rootsOfUnity, Units.ext_iff, ← Ideal.Quotient.eq]
 
-/-- If `g` reduces under `f` to an element killed by `N`, then its eigenvalue group lies in the
-units of the integral closure whose `N`-th power is `1` modulo any prime `P` over `ker f`. -/
+/-- If {lean}`g` reduces under {lean}`f` to an element killed by {lean}`N`, then its eigenvalue
+group lies in the units of the integral closure whose {lean}`N`-th power is $`1` modulo any prime
+{lean}`P` over $`\ker f`. -/
 private theorem eigenvalueSubgroup_le_congruenceUnits {B : Type*} [CommRing B] {f : A →+* B}
     {g : GL n A} {N : ℕ} (hg : map f g ^ N = 1) {P : Ideal (integralClosure A K)} [P.IsPrime]
     (hP : RingHom.ker f ≤ P.under A) :
@@ -130,8 +137,8 @@ private theorem eigenvalueSubgroup_le_congruenceUnits {B : Type*} [CommRing B] {
   rw [← Units.val_pow_eq_pow_val]
   exact Matrix.sub_one_mem_of_aeval_charpoly_eq_zero hM hP hroot
 
-/-- An element of finite order of `congruenceUnits P N`, for a proper ideal `P` containing a
-prime `q`, has order dividing `N * q ^ k` for some `k`. -/
+/-- An element of finite order of {lean}`congruenceUnits P N`, for a proper ideal {lean}`P`
+containing a prime {lean}`q`, has order dividing $`N \cdot q^k` for some $`k`. -/
 private theorem exists_pow_mul_prime_pow_eq_one {P : Ideal (integralClosure A K)} (hP : P ≠ ⊤)
     {q : ℕ} (hq : q.Prime) (hqP : (q : integralClosure A K) ∈ P) {N : ℕ} {z : Kˣ}
     (hz : z ∈ congruenceUnits P N) (hfin : IsOfFinOrder z) : ∃ k, z ^ (N * q ^ k) = 1 := by
@@ -149,10 +156,11 @@ private theorem exists_pow_mul_prime_pow_eq_one {P : Ideal (integralClosure A K)
 
 variable [FaithfulSMul A K]
 
-/-- **Neatness from congruences at two primes.** Let `A` be a subring of a field `K` and
-`g ∈ GLₙ(A)`. If `g` reduces under `f` to an element of `q`-power order in a ring of
-characteristic `q`, and under `f'` to an element of `q'`-power order in a ring of characteristic
-`q'`, for distinct primes `q ≠ q'`, then `g` is neat in `GLₙ(K)`. -/
+/-- *Neatness from congruences at two primes.* Let {lean}`A` be a subring of a field {lean}`K` and
+$`g \in \operatorname{GL}_n(A)`. If {lean}`g` reduces under {lean}`f` to an element of
+{lean}`q`-power order in a ring of characteristic {lean}`q`, and under {lean}`f'` to an element of
+{lean}`q'`-power order in a ring of characteristic {lean}`q'`, for distinct primes $`q \ne q'`, then
+{lean}`g` is neat in $`\operatorname{GL}_n(K)`. -/
 theorem isNeat_toLin_map_of_pow_eq_one {B B' : Type*} [CommRing B] [CommRing B'] {q q' : ℕ}
     [hq : Fact q.Prime] [hq' : Fact q'.Prime] (hqq' : q ≠ q') [CharP B q] [CharP B' q']
     {f : A →+* B} {f' : A →+* B'} {g : GL n A} {a a' : ℕ} (hg : map f g ^ q ^ a = 1)
@@ -187,10 +195,11 @@ theorem isNeat_toLin_map_of_pow_eq_one {B B' : Type*} [CommRing B] [CommRing B']
   exact orderOf_eq_one_iff.mp (Nat.Coprime.eq_one_of_dvd
     (hcop.coprime_dvd_left (orderOf_dvd_of_pow_eq_one hk)) (orderOf_dvd_of_pow_eq_one hk'))
 
-/-- **Neatness from two pro-`p` reductions.** Let `A` be a subring of a field `K` and `Γ` a
-subgroup of `GLₙ(A)` whose reduction under `f`, into a ring of characteristic `q`, is a `q`-group,
-and whose reduction under `f'`, into a ring of characteristic `q'`, is a `q'`-group, for distinct
-primes `q ≠ q'`. Then every element of `Γ` is neat in `GLₙ(K)`. -/
+/-- *Neatness from two pro-$`p` reductions.* Let {lean}`A` be a subring of a field {lean}`K` and
+{lean}`Γ` a subgroup of $`\operatorname{GL}_n(A)` whose reduction under {lean}`f`, into a ring of
+characteristic {lean}`q`, is a {lean}`q`-group, and whose reduction under {lean}`f'`, into a ring of
+characteristic {lean}`q'`, is a {lean}`q'`-group, for distinct primes $`q \ne q'`. Then every
+element of {lean}`Γ` is neat in $`\operatorname{GL}_n(K)`. -/
 theorem isNeat_toLin_map_of_isPGroup {B B' : Type*} [CommRing B] [CommRing B'] {q q' : ℕ}
     [Fact q.Prime] [Fact q'.Prime] (hqq' : q ≠ q') [CharP B q] [CharP B' q'] {f : A →+* B}
     {f' : A →+* B'} {Γ : Subgroup (GL n A)} (hΓ : IsPGroup q (Γ.map (map f)))
@@ -207,9 +216,10 @@ section UpperUnitriangular
 variable {n A K : Type*} [Fintype n] [LinearOrder n] [CommRing A] [Field K] [Algebra A K]
   [FaithfulSMul A K]
 
-/-- **Two pro-`p` Iwahori congruences force neatness.** Let `A` be a subring of a field `K`, and
-`I`, `I'` ideals of `A` whose quotients have distinct prime characteristics `q ≠ q'`. An element
-of `GLₙ(A)` that is upper unitriangular modulo `I` and modulo `I'` is neat in `GLₙ(K)`. -/
+/-- *Two pro-$`p` Iwahori congruences force neatness.* Let {lean}`A` be a subring of a field
+{lean}`K`, and {lean}`I`, {lean}`I'` ideals of {lean}`A` whose quotients have distinct prime
+characteristics $`q \ne q'`. An element of $`\operatorname{GL}_n(A)` that is upper unitriangular
+modulo {lean}`I` and modulo {lean}`I'` is neat in $`\operatorname{GL}_n(K)`. -/
 theorem isNeat_toLin_map_of_mem_upperUnitriangularCongruenceSubgroup {q q' : ℕ} [Fact q.Prime]
     [Fact q'.Prime] (hqq' : q ≠ q') {I I' : Ideal A} [CharP (A ⧸ I) q] [CharP (A ⧸ I') q']
     {g : GL n A} (hg : g ∈ upperUnitriangularCongruenceSubgroup n I)

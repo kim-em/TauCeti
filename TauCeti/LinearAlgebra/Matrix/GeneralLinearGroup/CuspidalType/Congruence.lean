@@ -9,38 +9,42 @@ public import Mathlib.Basic.Complex.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Congruence.Trace
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.CuspidalType.Basic
 import Mathlib.Analysis.Fourier.FiniteAbelian.PontryaginDuality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cuspidal types of principal congruence subgroups
 
-Let `O` be a valuation subring of a field `K`, `I` an ideal of `O` and
-`K(I) = ker(GL N O → GL N (O ⧸ I))` the principal congruence subgroup of level `I`. When
-`O ⧸ I ^ 2` is finite and `I ^ 2 < I`, the group `K(I)` has a cuspidal type relative to `K`
-(`TauCeti.IsCuspidalType`) with values in `ℂˣ` that is trivial on `K(I ^ 2)`. For the ring of
-integers `𝒪` of a nonarchimedean local field, with uniformizer `ϖ`, and `I = (ϖ)`, this is a
-cuspidal type of `1 + ϖ M_N(𝒪)` trivial on `1 + ϖ ^ 2 M_N(𝒪)`.
+Let $`O` be a valuation subring of a field $`K`, $`I` an ideal of $`O` and
+$`K(I) = \ker(\operatorname{GL} N O \to \operatorname{GL} N (O / I))` the principal congruence
+subgroup of level $`I`. When $`O / I^2` is finite and $`I^2 < I`, the group $`K(I)` has a cuspidal
+type relative to $`K` ({name}`TauCeti.IsCuspidalType`) with values in $`\mathbb{C}^x` that is
+trivial on $`K(I^2)`. For the ring of integers $`\mathcal{O}` of a nonarchimedean local field, with
+uniformizer $`\varpi`, and $`I = (\varpi)`, this is a cuspidal type of
+$`1 + \varpi M_N(\mathcal{O})` trivial on $`1 + \varpi^2 M_N(\mathcal{O})`.
 
-The character is `k ↦ ψ (tr (b * (k - 1)))`, for a matrix `b` whose reduction modulo the maximal
-ideal of `O` has irreducible characteristic polynomial and a character `ψ` of the finite group
-`O ⧸ I ^ 2` that is nontrivial at some `a ∈ I \ I ^ 2`. By
-`ValuationSubring.exists_cuspidal_congruence_hom` it is nontrivial on the elements
-`1 + ε * Y * (1 - ε)` of `K(I)` for every nonzero singular matrix `ε`, in particular for every
-idempotent `ε ≠ 0, 1`.
+The character is $`k \mapsto \psi(\operatorname{tr}(b \cdot (k - 1)))`, for a matrix $`b` whose
+reduction modulo the maximal ideal of $`O` has irreducible characteristic polynomial and a character
+$`\psi` of the finite group $`O / I^2` that is nontrivial at some $`a \in I \setminus I^2`. By
+{name}`ValuationSubring.exists_cuspidal_congruence_hom` it is nontrivial on the elements
+$`1 + \varepsilon \cdot Y \cdot (1 - \varepsilon)` of $`K(I)` for every nonzero singular matrix
+$`\varepsilon`, in particular for every idempotent $`\varepsilon \ne 0, 1`.
 
 ## Main results
 
-* `ValuationSubring.exists_isCuspidalType`: for a valuation subring `O` and an ideal `I` with
-  `I ^ 2 < I` and `O ⧸ I ^ 2` finite, `K(I)` has a cuspidal type with values in `ℂˣ` that is
-  trivial on `K(I ^ 2)`.
+* {forward}`ValuationSubring.exists_isCuspidalType`: for a valuation subring $`O` and an ideal $`I`
+  with $`I^2 < I` and $`O / I^2` finite, $`K(I)` has a cuspidal type with values in $`\mathbb{C}^x`
+  that is trivial on $`K(I^2)`.
 
 ## References
 
-* C. J. Bushnell and P. C. Kutzko, *The admissible dual of `GL(N)` via compact open subgroups*,
-  Annals of Mathematics Studies 129 (1993), Chapter 1, for the characters `ψ_b` of congruence
-  subgroups attached to strata.
+* C. J. Bushnell and P. C. Kutzko, _The admissible dual of $`\operatorname{GL}(N)` via compact open
+  subgroups_, Annals of Mathematics Studies 129 (1993), Chapter 1, for the characters $`\psi_b` of
+  congruence subgroups attached to strata.
 * L. Alpöge and L. Sernau, Lean formalization of the generalized Riemann hypothesis for Dirichlet
-  `L`-functions (`Lib/GaloisRep/Main/CuspidalTypes.lean`, `New.Variety.exists_isCuspidalType`),
-  <https://github.com/lsernau/grh-lean> (Apache 2.0), for the statement.
+  $`L`-functions (the source file Lib/GaloisRep/Main/CuspidalTypes.lean, the source's main theorem
+  on cuspidal types), {url}`https://github.com/lsernau/grh-lean` (Apache 2.0), for the statement.
 -/
 
 public section
@@ -49,10 +53,11 @@ open Matrix
 
 namespace ValuationSubring
 
-/-- **Existence of cuspidal types.** Let `O` be a valuation subring of a field `K` and `I` an
-ideal of `O` with `I ^ 2 < I` and `O ⧸ I ^ 2` finite. The principal congruence subgroup
-`ker(GL N O → GL N (O ⧸ I))` has a cuspidal type relative to `K` with values in `ℂˣ` that is
-trivial on the principal congruence subgroup of level `I ^ 2`. -/
+/-- *Existence of cuspidal types.* Let {lean}`O` be a valuation subring of a field {lean}`K` and
+{lean}`I` an ideal of {lean}`O` with $`I^2 < I` and $`O / I^2` finite. The principal congruence
+subgroup $`\ker(\operatorname{GL} N O \to \operatorname{GL} N (O / I))` has a cuspidal type relative
+to {lean}`K` with values in $`\mathbb{C}^x` that is trivial on the principal congruence subgroup of
+level $`I^2`. -/
 theorem exists_isCuspidalType {K : Type*} [Field K] (O : ValuationSubring K) {I : Ideal O}
     [Finite (O ⧸ I ^ 2)] (hI : I ^ 2 < I) (N : ℕ) :
     ∃ θ : (GeneralLinearGroup.map (n := Fin N) (Ideal.Quotient.mk I)).ker →* ℂˣ,

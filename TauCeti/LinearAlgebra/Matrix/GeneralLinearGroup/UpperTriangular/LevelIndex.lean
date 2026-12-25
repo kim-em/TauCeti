@@ -10,17 +10,23 @@ public import Mathlib.Data.Rat.Defs
 public import Mathlib.GroupTheory.Index
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Index normalization for a chain of block triangular levels
 
-Over a finite commutative ring, compare the flag with blocks `N, T, …, T` with the
-flag with blocks `N, T`. Weight the indices by the appropriate general linear group
+Over a finite commutative ring, compare the flag with blocks $`N, T, \ldots, T` with the
+flag with blocks $`N, T`. Weight the indices by the appropriate general linear group
 orders. The remaining power of the ring cardinality counts the entries between pairs
-of *later* blocks: the entries from `N` to a later block cancel.
+of _later_ blocks: the entries from $`N` to a later block cancel.
 
 This is the finite-ring calculation used at the twist places in
-`New.Data.exists_stdLevelIndex_lastLevel_eq` in `grh/src/New/Determinant/Chain/ChainNorms.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean) (revision `72fead1`).
+the source's lemma on the existence of a standard level index with prescribed last level in
+[grh/src/New/Determinant/Chain/ChainNorms.lean][ChainNorms] of
+[grh-lean](https://github.com/lsernau/grh-lean) (revision [72fead1][grhlean-72fead1]).
+
+[ChainNorms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,8 +35,8 @@ open Matrix
 
 namespace TauCeti
 
-/-- The index of the block upper triangular group with one initial block `N` and `j`
-later blocks `T`, multiplied by the diagonal group orders and the upper-block entry count,
+/-- The index of the block upper triangular group with one initial block {lean}`N` and {lean}`j`
+later blocks {lean}`T`, multiplied by the diagonal group orders and the upper-block entry count,
 is the order of the full general linear group. -/
 theorem blockTriangularGroup_index_mul_natCard_GL (N T : Type*) [Fintype N] [DecidableEq N]
     [Fintype T] [DecidableEq T] (j : ℕ) (R : Type*) [CommRing R] :
@@ -41,10 +47,12 @@ theorem blockTriangularGroup_index_mul_natCard_GL (N T : Type*) [Fintype N] [Dec
       Nat.card (GL (N ⊕ Fin j × T) R) := by
   rw [← natCard_blockTriangularGroup_sum N T j R, Subgroup.index_mul_card]
 
-/-- For a flag with one initial block `N` and `m` copies of `T`, write `I_j` for the index of
-its first `j + 1` blocks' upper triangular group in the full general linear group of order `G_j`.
-Then `I_m G₀ G₁^m / G_m = (I₁ G₀)^m / (#R ^ (m.choose 2 * #T²))`. The exponent counts
-matrix positions between distinct later blocks, with the row block before the column block. -/
+/-- For a flag with one initial block {lean}`N` and {lean}`m` copies of {lean}`T`, write $`I_j` for
+the index of its first $`j + 1` blocks' upper triangular group in the full general linear group of
+order $`G_j`. Then
+$`I_m G_0 G_1^m / G_m = (I_1 G_0)^m / \left(\#R^{\binom{m}{2} \cdot \#T^2}\right)`. The exponent
+counts matrix positions between distinct later blocks, with the row block before the column block.
+-/
 theorem blockTriangularGroup_index_ratio (N T : Type*) [Fintype N] [DecidableEq N]
     [Fintype T] [DecidableEq T] (m : ℕ) (R : Type*) [CommRing R] [Finite R] :
     let G (j : ℕ) := (Nat.card (GL (N ⊕ Fin j × T) R) : ℚ)

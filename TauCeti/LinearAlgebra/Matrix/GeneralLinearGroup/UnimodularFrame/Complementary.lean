@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.Determinant.RowCompletion
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 
+set_option doc.verso true
+
 /-!
 # Complementary split frames
 
@@ -27,7 +29,7 @@ variable {R b a : Type*} [Fintype b] [Fintype a] [DecidableEq b] [DecidableEq a]
 variable [CommRing R]
 
 /-- A split column frame and a split row frame that annihilates it have a common invertible
-completion: they are the first columns of `g` and the last rows of `g⁻¹`, respectively. -/
+completion: they are the first columns of $`g` and the last rows of $`g^{-1}`, respectively. -/
 theorem exists_toCols₁_eq_and_toRows₂_inv_eq (Y : Matrix (b ⊕ a) b R)
     (X : Matrix a (b ⊕ a) R) {L : Matrix b (b ⊕ a) R} {B : Matrix (b ⊕ a) a R}
     (hL : L * Y = 1) (hB : X * B = 1) (hXY : X * Y = 0) :

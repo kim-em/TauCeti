@@ -10,50 +10,60 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Triangular
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ValuationSubring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Valuation characterization and monomial conjugation for parahoric subgroups of `GL_m(K)`
+# Valuation characterization and monomial conjugation for parahoric subgroups of
+$`\operatorname{GL}_m(K)`
 
-Over a field `K` with valuation subring `A` and maximal ideal `𝔪 = IsLocalRing.maximalIdeal A`,
-combining the integral-lifting criterion between `GL m A` and `GL m K` with the entry formula
-`TauCeti.coe_permutationGL_mul_diagGL_inv_mul_mul_apply` yields the valuation criterion for
-membership in the image of `TauCeti.parahoricSubgroup τ 𝔪`, a general valuation criterion for
-monomial conjugation into a parahoric subgroup, a uniformizer criterion between two parahoric
-subgroups, and diagonal conjugations by `GeneralLinearGroup.diagonal (Pi.mulSingle i ϖ⁻¹)` and
-`GeneralLinearGroup.diagonal (Pi.mulSingle b ϖ)`.
+Over a field $`K` with valuation subring $`A` and maximal ideal $`\mathfrak{m}` =
+{name}`IsLocalRing.maximalIdeal` $`A`, combining the integral-lifting criterion between
+$`\operatorname{GL}(m, A)` and $`\operatorname{GL}(m, K)` with the entry formula
+{name}`TauCeti.coe_permutationGL_mul_diagGL_inv_mul_mul_apply` yields the valuation criterion for
+membership in the image of $`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})`, a general
+valuation criterion for monomial conjugation into a parahoric subgroup, a uniformizer criterion
+between two parahoric subgroups, and diagonal conjugations by
+$`\operatorname{diagonal}(\operatorname{mulSingle}(i, \varpi^{-1}))` and
+$`\operatorname{diagonal}(\operatorname{mulSingle}(b, \varpi))`.
 
 ## Main declarations
 
-* `TauCeti.mem_map_parahoricSubgroup_iff`: valuation criterion for membership in the image of
-  `TauCeti.parahoricSubgroup τ 𝔪` in `GL_m(K)`.
-* `ValuationSubring.permutationGL_mul_diagGL_inv_mul_mul_mem_map_parahoricSubgroup`: valuation
-  criterion for conjugation by `permutationGL σ * GeneralLinearGroup.diagonal t` into the image of
-  `TauCeti.parahoricSubgroup τ 𝔪`.
-* `ValuationSubring.permutationGL_mul_diagGL_inv_mul_mul_mem_map_parahoricSubgroup_of_uniformizer`:
-  uniformizer criterion for conjugation by `permutationGL σ * GeneralLinearGroup.diagonal t` between
-  two parahoric
+* {forward}`TauCeti.mem_map_parahoricSubgroup_iff`: valuation criterion for membership in the image
+  of $`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})` in $`\operatorname{GL}_m(K)`.
+* {forward}`ValuationSubring.permutationGL_mul_diagGL_inv_mul_mul_mem_map_parahoricSubgroup`:
+  valuation criterion for conjugation by
+  $`\operatorname{permutationGL}(\sigma) \cdot \operatorname{diagonal}(t)` into the image of
+  $`\operatorname{parahoricSubgroup}(\tau, \mathfrak{m})`.
+* {forward}`ValuationSubring.permutationGL_mul_diagGL_inv_mul_mul_mem_map_parahoricSubgroup_of_uniformizer`:
+  uniformizer criterion for conjugation by
+  $`\operatorname{permutationGL}(\sigma) \cdot \operatorname{diagonal}(t)` between two parahoric
   subgroups.
-* `ValuationSubring.conj_diagGL_mulSingle_inv_mem_map_parahoricSubgroup`: conjugation by
-  `GeneralLinearGroup.diagonal (Pi.mulSingle i ϖ⁻¹)` sends elements of the parahoric subgroup for
-  `OrderDual.toDual (min · i)` with off-diagonal `i`-th column in `𝔪` into the parahoric subgroup
-  obtained from it by moving index `i` to the bottom of the order (off-diagonal `i`-th row in `𝔪`,
-  `i`-th column unconstrained, and remaining entries keeping the `OrderDual.toDual (min · i)`
-  conditions).
-* `ValuationSubring.conj_diagGL_mulSingle_mem_map_parahoricSubgroup`: conjugating an element of the
-  line-stabilizer parahoric subgroup at an index `b` whose `b`-row vanishes off `(b, b)` by
-  `GeneralLinearGroup.diagonal (Pi.mulSingle b ϖ)` (`v ϖ ≤ 1`) keeps it in the line-stabilizer
-  parahoric subgroup.
+* {forward}`ValuationSubring.conj_diagGL_mulSingle_inv_mem_map_parahoricSubgroup`: conjugation by
+  $`\operatorname{diagonal}(\operatorname{mulSingle}(i, \varpi^{-1}))` sends elements of the
+  parahoric subgroup for {name}`OrderDual.toDual` applied to {name}`min` $`(\cdot, i)` with
+  off-diagonal $`i`-th column in $`\mathfrak{m}` into the parahoric subgroup obtained from it by
+  moving index $`i` to the bottom of the order (off-diagonal $`i`-th row in $`\mathfrak{m}`, $`i`-th
+  column unconstrained, and remaining entries keeping the {name}`OrderDual.toDual` applied to
+  {name}`min` $`(\cdot, i)` conditions).
+* {forward}`ValuationSubring.conj_diagGL_mulSingle_mem_map_parahoricSubgroup`: conjugating an
+  element of the line-stabilizer parahoric subgroup at an index $`b` whose $`b`-row vanishes off
+  $`(b, b)` by $`\operatorname{diagonal}(\operatorname{mulSingle}(b, \varpi))` ($`v \varpi \le 1`)
+  keeps it in the line-stabilizer parahoric subgroup.
 
 ## References
 
-* Adapted from `New.conj_monomial_mem_blockParahoric_of_mem` and `New.conj_monomial_apply_self_mem`
-  in `src/Lib/LocalGL/Iwahori/QuadraticRelation.lean` and
-  `New.conj_diagGL_mulSingle_mem_blockParahoric` and
-  `New.Patching.conj_diagGL_mulSingle_zero_mem_blockParahoric` in
-  `src/Lib/LocalGL/Iwahori/SphericalExponents.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), generalized from
-  `GL_N` over a `ℤᵐ⁰`-valued field with `log` bounds to an arbitrary field `K`, valuation subring
-  `A`, finite index type `m`, and linear-order labellings.
+* Adapted from the source's lemma on monomial conjugation into a block parahoric and the source's
+  lemma on diagonal entries of a monomial conjugate in
+  [src/Lib/LocalGL/Iwahori/QuadraticRelation.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/QuadraticRelation.lean)
+  and the source's lemma on diagonal conjugation into a block parahoric and its patching variant at
+  a zero index in
+  [src/Lib/LocalGL/Iwahori/SphericalExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SphericalExponents.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+  generalized from $`\operatorname{GL}_N` over a $`\mathbb{Z}^{m0}`-valued field with $`\log` bounds
+  to an arbitrary field $`K`, valuation subring $`A`, finite index type $`m`, and linear-order
+  labellings.
 -/
 
 public section
@@ -66,10 +76,11 @@ open TauCeti
 
 variable {K : Type*} [Field K] (A : ValuationSubring K)
 
-/-- **Valuation criterion for membership in a parahoric subgroup of `GL_m(K)`.** An invertible
-matrix `g : GL m K` lies in the image of `parahoricSubgroup τ (maximalIdeal A)` if and only if all
-of its entries have valuation at most `1`, its entries `(i, j)` with `τ i < τ j` have valuation
-strictly less than `1`, and its determinant has valuation `1`. -/
+/-- *Valuation criterion for membership in a parahoric subgroup of $`\operatorname{GL}_m(K)`.* An
+invertible matrix {lean}`g : GL m K` lies in the image of
+$`\operatorname{parahoricSubgroup}(\tau, \operatorname{maximalIdeal}(A))` if and only if all of its
+entries have valuation at most $`1`, its entries $`(i, j)` with $`\tau i < \tau j` have valuation
+strictly less than $`1`, and its determinant has valuation $`1`. -/
 theorem _root_.TauCeti.mem_map_parahoricSubgroup_iff {m α : Type*} [Fintype m] [DecidableEq m]
     [LinearOrder α] {τ : m → α} {g : GL m K} :
     g ∈ (parahoricSubgroup τ (IsLocalRing.maximalIdeal A)).map
@@ -90,10 +101,9 @@ theorem _root_.TauCeti.mem_map_parahoricSubgroup_iff {m α : Type*} [Fintype m] 
     exact hlow i j hij
 
 /-- Valuation criterion for a monomial conjugate
-`(permutationGL σ * GeneralLinearGroup.diagonal t)⁻¹ * g *
-(permutationGL σ * GeneralLinearGroup.diagonal t)` to lie in the image of `TauCeti.parahoricSubgroup
-τ (maximalIdeal A)`
-in `GL m K`. -/
+{lean}`(permutationGL σ * GeneralLinearGroup.diagonal t)⁻¹ * g * (permutationGL σ * GeneralLinearGroup.diagonal t)`
+to lie in the image of {lean}`TauCeti.parahoricSubgroup τ (IsLocalRing.maximalIdeal A)` in
+{lean}`GL m K`. -/
 theorem permutationGL_mul_diagGL_inv_mul_mul_mem_map_parahoricSubgroup {m α : Type*} [Fintype m]
     [DecidableEq m] [LinearOrder α] (τ : m → α) (σ : Equiv.Perm m) (t : m → Kˣ) {g : GL m K}
     (hdet : A.valuation (g : Matrix m m K).det = 1)
@@ -125,12 +135,14 @@ theorem permutationGL_mul_diagGL_inv_mul_mul_mem_map_parahoricSubgroup {m α : T
             GeneralLinearGroup.diagonal t) (g : Matrix m m K)
     rw [hcdet, hdet]
 
-/-- **Uniformizer criterion for monomial conjugation between parahoric subgroups.** Given a
-uniformizer `ϖ : Kˣ` of `A` and `g` in the image of `parahoricSubgroup τ₂ (maximalIdeal A)`, the
-conjugate `p⁻¹ * g * p` by the monomial matrix
-`p = permutationGL σ * GeneralLinearGroup.diagonal t` lies in the image of
-`parahoricSubgroup τ₁ (maximalIdeal A)` whenever every nonzero entry `g (σ a) (σ b)` satisfies the
-valuation-step inequality between `τ₂` and `τ₁`. -/
+/-- *Uniformizer criterion for monomial conjugation between parahoric subgroups.* Given a
+uniformizer $`\varpi : K^x` of {lean}`A` and {lean}`g` in the image of
+$`\operatorname{parahoricSubgroup}(\tau_2, \operatorname{maximalIdeal}(A))`, the conjugate
+$`p^{-1} \cdot g \cdot p` by the monomial matrix $`p` =
+{lean}`permutationGL σ * GeneralLinearGroup.diagonal t` lies in the image of
+$`\operatorname{parahoricSubgroup}(\tau_1, \operatorname{maximalIdeal}(A))` whenever every nonzero
+entry $`g(\sigma(a), \sigma(b))` satisfies the valuation-step inequality between {lean}`τ₂` and
+{lean}`τ₁`. -/
 theorem permutationGL_mul_diagGL_inv_mul_mul_mem_map_parahoricSubgroup_of_uniformizer
     {m α β : Type*} [Fintype m] [DecidableEq m] [LinearOrder α] [LinearOrder β]
     (τ₁ : m → α) (τ₂ : m → β) (σ : Equiv.Perm m) (t : m → Kˣ) {ϖ : Kˣ}
@@ -176,13 +188,14 @@ theorem permutationGL_mul_diagGL_inv_mul_mul_mem_map_parahoricSubgroup_of_unifor
     · exact ((hstep a b hle).trans_eq (by simp only [hab, ↓reduceIte])).trans_lt
         (mul_lt_of_lt_one_right (pos_iff_ne_zero.mpr (by simp)) hϖ)
 
-/-- Conjugating an element `p` of the parahoric subgroup for `OrderDual.toDual (min · i)` whose
-off-diagonal entries in column `i` lie in `maximalIdeal A` by
-`GeneralLinearGroup.diagonal (Pi.mulSingle i ϖ⁻¹)` (for a
-uniformizer `ϖ`) lands in the parahoric subgroup obtained from it by moving index `i` to the bottom
-of the order (`Function.update (fun a ↦ OrderDual.toDual (min a i : WithTop m)) i`
-`(OrderDual.toDual ⊤)`): its off-diagonal entries in row `i` lie in `maximalIdeal A`, its column
-`i` is unconstrained, and all other entries keep the `OrderDual.toDual (min · i)` conditions. -/
+/-- Conjugating an element {lean}`p` of the parahoric subgroup for
+{lean}`OrderDual.toDual (min · i)` whose off-diagonal entries in column {lean}`i` lie in
+$`\operatorname{maximalIdeal}(A)` by {lean}`GeneralLinearGroup.diagonal (Pi.mulSingle i ϖ⁻¹)` (for a
+uniformizer {lean}`ϖ`) lands in the parahoric subgroup obtained from it by moving index {lean}`i` to
+the bottom of the order ({lean}`Function.update (fun a ↦ OrderDual.toDual (min a i : WithTop m)) i`
+{lean}`(OrderDual.toDual (⊤ : WithTop m))`): its off-diagonal entries in row {lean}`i` lie in
+$`\operatorname{maximalIdeal}(A)`, its column {lean}`i` is unconstrained, and all other entries keep
+the {lean}`OrderDual.toDual (min · i)` conditions. -/
 theorem conj_diagGL_mulSingle_inv_mem_map_parahoricSubgroup
     {m : Type*} [Fintype m] [LinearOrder m] (i : m) {ϖ : Kˣ}
     (hϖ : A.valuation (ϖ : K) < 1)
@@ -233,12 +246,13 @@ theorem conj_diagGL_mulSingle_inv_mem_map_parahoricSubgroup
         · have hiff : τ₂ a < τ₂ b ↔ τ₁ a < τ₁ b := by simp [τ₁, τ₂, ha, hb]
           simp [ha, hb, hiff]
 
-/-- **Conjugation in the line-stabilizer parahoric.** Let `A` be a valuation subring of `K`, `m` a
-finite index type with decidable equality, `b : m`, and `ϖ : Kˣ` with `A.valuation ϖ ≤ 1`. If `g`
-lies in the image in `GL m K` of the line-stabilizer parahoric subgroup
-`parahoricSubgroup (fun i ↦ decide (i = b)) (maximalIdeal A)` and its `b`-row vanishes off `(b, b)`,
-then `d⁻¹ * g * d` again lies in that parahoric subgroup, where
-`d = GeneralLinearGroup.diagonal (Pi.mulSingle b ϖ)`. -/
+/-- *Conjugation in the line-stabilizer parahoric.* Let {lean}`A` be a valuation subring of
+{lean}`K`, {lean}`m` a finite index type with decidable equality, $`b : m`, and $`\varpi : K^x` with
+{lean}`A.valuation ϖ ≤ 1`. If {lean}`g` lies in the image in {lean}`GL m K` of the line-stabilizer
+parahoric subgroup
+{lean}`parahoricSubgroup (fun i : m ↦ decide (i = b)) (IsLocalRing.maximalIdeal A)` and its
+{lean}`b`-row vanishes off $`(b, b)`, then $`d^{-1} \cdot g \cdot d` again lies in that parahoric
+subgroup, where $`d` = {lean}`GeneralLinearGroup.diagonal (Pi.mulSingle b ϖ)`. -/
 theorem conj_diagGL_mulSingle_mem_map_parahoricSubgroup
     {m : Type*} [Fintype m] [DecidableEq m] (b : m)
     {ϖ : Kˣ} (hϖ : A.valuation (ϖ : K) ≤ 1) {g : GL m K}

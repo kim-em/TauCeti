@@ -9,73 +9,88 @@ public import Mathlib.Algebra.Exact.Basic
 public import Mathlib.RingTheory.TwoSidedIdeal.Kernel
 public import Mathlib.RingTheory.TwoSidedIdeal.Operations
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable.BlockSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Relative algebraic `K₁` of a two-sided ideal
+# Relative algebraic $`K_1` of a two-sided ideal
 
-Let `I` be a two-sided ideal of an associative unital ring `R`. The **congruence subgroup**
-`GL_∞(R, I)` is the kernel of reduction `GL_∞(R) → GL_∞(R ⧸ I)`: the invertible matrices congruent
-to the identity modulo `I`. The **relative elementary subgroup** `E_∞(R, I)` is the normal closure
-of the elementary matrices `e_{ij}(a) = 1 + a E_{ij}` with `a ∈ I`; taking the normal closure in
-`GL_∞(R)` or in `E_∞(R)` gives the same subgroup. It lies in `E_∞(R) ∩ GL_∞(R, I)`.
+Let $`I` be a two-sided ideal of an associative unital ring $`R`. The *congruence subgroup*
+$`\operatorname{GL}_{\infty}(R, I)` is the kernel of reduction
+$`\operatorname{GL}_{\infty}(R) \to \operatorname{GL}_{\infty}(R / I)`: the invertible matrices
+congruent to the identity modulo $`I`. The *relative elementary subgroup* $`E_{\infty}(R, I)` is the
+normal closure of the elementary matrices $`e_{ij}(a) = 1 + a E_{ij}` with $`a \in I`; taking the
+normal closure in $`\operatorname{GL}_{\infty}(R)` or in $`E_{\infty}(R)` gives the same subgroup.
+It lies in $`E_{\infty}(R) \cap \operatorname{GL}_{\infty}(R, I)`.
 
-The **relative Whitehead lemma** identifies `E_∞(R, I)` with the commutator subgroup
-`⁅GL_∞(R, I), GL_∞(R)⁆`. If `u ≡ 1` modulo `I`, every factor of Whitehead's factorization
-`u ⊕ u⁻¹ = U(u) L(-u⁻¹) U(u) U(-1) L(1) U(-1)` into block unipotent matrices agrees modulo
-`E_∞(R, I)` with the corresponding factor for `u = 1`, so `u ⊕ u⁻¹ ∈ E_∞(R, I)`; the commutator of
-`u` with `v` is then the commutator of `u ⊕ u⁻¹` with `v ⊕ 1`. Conversely
-`e_{ij}(a) = ⁅e_{ik}(a), e_{kj}(1)⁆` for a third index `k`.
+The *relative Whitehead lemma* identifies $`E_{\infty}(R, I)` with the commutator subgroup
+$`[\operatorname{GL}_{\infty}(R, I), \operatorname{GL}_{\infty}(R)]`. If $`u \equiv 1` modulo $`I`,
+every factor of Whitehead's factorization $`u \oplus u^{-1} = U(u) L(-u^{-1}) U(u) U(-1) L(1) U(-1)`
+into block unipotent matrices agrees modulo $`E_{\infty}(R, I)` with the corresponding factor for
+$`u = 1`, so $`u \oplus u^{-1} \in E_{\infty}(R, I)`; the commutator of $`u` with $`v` is then the
+commutator of $`u \oplus u^{-1}` with $`v \oplus 1`. Conversely
+$`e_{ij}(a) = [e_{ik}(a), e_{kj}(1)]` for a third index $`k`.
 
-Consequently the **relative `K₁`**, `K₁(R, I) = GL_∞(R, I) / E_∞(R, I)`, is an abelian group, and
-conjugation in `GL_∞(R)` fixes its classes: relabelling the indices does not change a class, and
-the class of a block sum `u ⊞ v` is the product of the classes of `u` and `v`. It
-is functorial in morphisms of pairs `(R, I) → (S, J)`, that is ring homomorphisms `f` with
-`f(I) ⊆ J`, and maps to `K₁(R)`. The sequence `K₁(R, I) → K₁(R) → K₁(R ⧸ I)` is exact at `K₁(R)`:
-a class killed in `K₁(R ⧸ I)` has an elementary image, which lifts to an elementary matrix over
-`R`, and correcting by that lift gives a representative congruent to `1`. The map
-`K₁(R, I) → K₁(R)` need not be injective, so `K₁(R, I)` is not defined as the kernel. For `I = R`
-it is an isomorphism, and `K₁(R, 0)` is trivial.
+Consequently the *relative $`K_1`*,
+$`K_1(R, I) = \operatorname{GL}_{\infty}(R, I) / E_{\infty}(R, I)`, is an abelian group, and
+conjugation in $`\operatorname{GL}_{\infty}(R)` fixes its classes: relabelling the indices does not
+change a class, and the class of a block sum $`u \boxplus v` is the product of the classes of $`u`
+and $`v`. It is functorial in morphisms of pairs $`(R, I) \to (S, J)`, that is ring homomorphisms
+$`f` with $`f(I) \subseteq J`, and maps to $`K_1(R)`. The sequence
+$`K_1(R, I) \to K_1(R) \to K_1(R / I)` is exact at $`K_1(R)`: a class killed in $`K_1(R / I)` has an
+elementary image, which lifts to an elementary matrix over $`R`, and correcting by that lift gives a
+representative congruent to $`1`. The map $`K_1(R, I) \to K_1(R)` need not be injective, so
+$`K_1(R, I)` is not defined as the kernel. For $`I = R` it is an isomorphism, and $`K_1(R, 0)` is
+trivial.
 
 ## Main definitions
 
-* `TauCeti.StableGeneralLinearGroup.congruenceSubgroup`: the congruence subgroup `GL_∞(R, I)`.
-* `TauCeti.StableGeneralLinearGroup.relativeElementarySubgroup`: the relative elementary subgroup
-  `E_∞(R, I)`.
-* `TauCeti.idealAlgebraicK1`: the relative `K₁(R, I) = GL_∞(R, I) / E_∞(R, I)`, a commutative
-  group.
-* `TauCeti.idealAlgebraicK1.mk`: the class in `K₁(R, I)` of a matrix congruent to `1`.
-* `TauCeti.idealAlgebraicK1.lift`: a homomorphism out of `GL_∞(R, I)` trivial on `E_∞(R, I)`
-  descends to `K₁(R, I)`.
-* `TauCeti.idealAlgebraicK1.toAlgebraicK1`: the forgetful map `K₁(R, I) → K₁(R)`.
-* `TauCeti.idealAlgebraicK1.map`: functoriality in morphisms of pairs.
+* {forward}`TauCeti.StableGeneralLinearGroup.congruenceSubgroup`: the congruence subgroup
+  $`\operatorname{GL}_{\infty}(R, I)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.relativeElementarySubgroup`: the relative elementary
+  subgroup $`E_{\infty}(R, I)`.
+* {forward}`TauCeti.idealAlgebraicK1`: the relative
+  $`K_1(R, I) = \operatorname{GL}_{\infty}(R, I) / E_{\infty}(R, I)`, a commutative group.
+* {forward}`TauCeti.idealAlgebraicK1.mk`: the class in $`K_1(R, I)` of a matrix congruent to $`1`.
+* {forward}`TauCeti.idealAlgebraicK1.lift`: a homomorphism out of
+  $`\operatorname{GL}_{\infty}(R, I)` trivial on $`E_{\infty}(R, I)` descends to $`K_1(R, I)`.
+* {forward}`TauCeti.idealAlgebraicK1.toAlgebraicK1`: the forgetful map $`K_1(R, I) \to K_1(R)`.
+* {forward}`TauCeti.idealAlgebraicK1.map`: functoriality in morphisms of pairs.
 
 ## Main results
 
-* `TauCeti.StableGeneralLinearGroup.of_mem_congruenceSubgroup_iff`: an invertible matrix lies in
-  `GL_∞(R, I)` exactly when it is entrywise congruent to the identity modulo `I`.
-* `TauCeti.StableGeneralLinearGroup.ker_map`: the kernel of `GL_∞(R) → GL_∞(S)` along any ring
-  homomorphism `f` is `GL_∞(R, ker f)`.
-* `TauCeti.StableGeneralLinearGroup.inv_map_mul_map_mem_relativeElementarySubgroup`: ring
-  homomorphisms which agree modulo `J` agree on `E_∞` modulo `E_∞(·, J)`.
-* `TauCeti.StableGeneralLinearGroup.relativeElementarySubgroup_eq_map_normalClosure`: `E_∞(R, I)`
-  is also the normal closure in `E_∞(R)`.
-* `StableGeneralLinearGroup.commutator_congruenceSubgroup_top_eq_relativeElementarySubgroup`:
-  the relative Whitehead lemma `⁅GL_∞(R, I), GL_∞(R)⁆ = E_∞(R, I)`.
-* `TauCeti.idealAlgebraicK1.mk_mul_mul_inv`, `TauCeti.idealAlgebraicK1.mk_reindexGL`,
-  `TauCeti.idealAlgebraicK1.mk_blockSumGL`: conjugation and relabelling fix the classes of
-  `K₁(R, I)`, and block sum is multiplication.
-* `TauCeti.idealAlgebraicK1.mulExact_toAlgebraicK1_map`: exactness of
-  `K₁(R, ker f) → K₁(R) → K₁(S)` at `K₁(R)` for a surjective ring homomorphism `f`, and
-  `TauCeti.idealAlgebraicK1.mulExact_toAlgebraicK1_map_mk'` for the quotient map `R → R ⧸ I`.
-* `TauCeti.idealAlgebraicK1.toAlgebraicK1_bijective_top`,
-  `TauCeti.idealAlgebraicK1.instSubsingletonBot`: `K₁(R, R) ≅ K₁(R)` and `K₁(R, 0) = 0`.
+* {forward}`TauCeti.StableGeneralLinearGroup.of_mem_congruenceSubgroup_iff`: an invertible matrix
+  lies in $`\operatorname{GL}_{\infty}(R, I)` exactly when it is entrywise congruent to the identity
+  modulo $`I`.
+* {forward}`TauCeti.StableGeneralLinearGroup.ker_map`: the kernel of
+  $`\operatorname{GL}_{\infty}(R) \to \operatorname{GL}_{\infty}(S)` along any ring homomorphism
+  $`f` is $`\operatorname{GL}_{\infty}(R, \ker f)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.inv_map_mul_map_mem_relativeElementarySubgroup`: ring
+  homomorphisms which agree modulo $`J` agree on $`E_{\infty}` modulo $`E_{\infty}(\cdot, J)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.relativeElementarySubgroup_eq_map_normalClosure`:
+  $`E_{\infty}(R, I)` is also the normal closure in $`E_{\infty}(R)`.
+* {forward (full := TauCeti.StableGeneralLinearGroup.commutator_congruenceSubgroup_top_eq_relativeElementarySubgroup)}`StableGeneralLinearGroup.commutator_congruenceSubgroup_top_eq_relativeElementarySubgroup`:
+  the relative Whitehead lemma
+  $`[\operatorname{GL}_{\infty}(R, I), \operatorname{GL}_{\infty}(R)] = E_{\infty}(R, I)`.
+* {forward}`TauCeti.idealAlgebraicK1.mk_mul_mul_inv`,
+  {forward}`TauCeti.idealAlgebraicK1.mk_reindexGL`,
+  {forward}`TauCeti.idealAlgebraicK1.mk_blockSumGL`: conjugation and relabelling fix the classes of
+  $`K_1(R, I)`, and block sum is multiplication.
+* {forward}`TauCeti.idealAlgebraicK1.mulExact_toAlgebraicK1_map`: exactness of
+  $`K_1(R, \ker f) \to K_1(R) \to K_1(S)` at $`K_1(R)` for a surjective ring homomorphism $`f`, and
+  {forward}`TauCeti.idealAlgebraicK1.mulExact_toAlgebraicK1_map_mk'` for the quotient map
+  $`R \to R / I`.
+* {forward}`TauCeti.idealAlgebraicK1.toAlgebraicK1_bijective_top`,
+  {forward}`TauCeti.idealAlgebraicK1.instSubsingletonBot`: $`K_1(R, R) \cong K_1(R)` and
+  $`K_1(R, 0) = 0`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Relative Whitehead Lemma 2.1, Definition 2.2 and
   Proposition 2.3.
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §4.
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §4.
 -/
 
 public section
@@ -94,9 +109,9 @@ namespace StableGeneralLinearGroup
 
 /-! ### The congruence subgroup -/
 
-/-- The image in `GL_∞(R)` of an invertible matrix lies in the kernel of the homomorphism induced
-by a ring homomorphism `f` exactly when the matrix is entrywise congruent to the identity modulo
-the kernel of `f`. -/
+/-- The image in $`\operatorname{GL}_{\infty}(R)` of an invertible matrix lies in the kernel of the
+homomorphism induced by a ring homomorphism {lean}`f` exactly when the matrix is entrywise congruent
+to the identity modulo the kernel of {lean}`f`. -/
 theorem of_mem_ker_map_iff (f : R →+* S) {n : ℕ} {u : GL (Fin n) R} :
     of R n u ∈ (map f).ker ↔
       ∀ i j, (u : Matrix (Fin n) (Fin n) R) i j - (1 : Matrix (Fin n) (Fin n) R) i j ∈ ker f := by
@@ -104,15 +119,16 @@ theorem of_mem_ker_map_iff (f : R →+* S) {n : ℕ} {u : GL (Fin n) R} :
     ← Matrix.ext_iff]
   simp [mem_ker, sub_eq_zero, Matrix.one_apply, apply_ite f]
 
-/-- The **congruence subgroup** `GL_∞(R, I)` of a two-sided ideal `I`: the kernel of the reduction
-`GL_∞(R) → GL_∞(R ⧸ I)`. -/
+/-- The *congruence subgroup* $`\operatorname{GL}_{\infty}(R, I)` of a two-sided ideal {lean}`I`:
+the kernel of the reduction $`\operatorname{GL}_{\infty}(R) \to \operatorname{GL}_{\infty}(R / I)`.
+-/
 def congruenceSubgroup (I : TwoSidedIdeal R) : Subgroup (StableGeneralLinearGroup R) :=
   (map I.ringCon.mk').ker
 
 variable {I J : TwoSidedIdeal R}
 
-/-- An element of `GL_∞(R)` lies in `GL_∞(R, I)` exactly when it reduces to the identity modulo
-`I`. -/
+/-- An element of $`\operatorname{GL}_{\infty}(R)` lies in $`\operatorname{GL}_{\infty}(R, I)`
+exactly when it reduces to the identity modulo {lean}`I`. -/
 @[simp]
 theorem mem_congruenceSubgroup_iff {x : StableGeneralLinearGroup R} :
     x ∈ congruenceSubgroup I ↔ map I.ringCon.mk' x = 1 :=
@@ -121,15 +137,16 @@ theorem mem_congruenceSubgroup_iff {x : StableGeneralLinearGroup R} :
 instance (I : TwoSidedIdeal R) : (congruenceSubgroup I).Normal :=
   MonoidHom.normal_ker _
 
-/-- An invertible matrix lies in `GL_∞(R, I)` exactly when it is entrywise congruent to the
-identity modulo `I`. -/
+/-- An invertible matrix lies in $`\operatorname{GL}_{\infty}(R, I)` exactly when it is entrywise
+congruent to the identity modulo {lean}`I`. -/
 theorem of_mem_congruenceSubgroup_iff {n : ℕ} {u : GL (Fin n) R} :
     of R n u ∈ congruenceSubgroup I ↔
       ∀ i j, (u : Matrix (Fin n) (Fin n) R) i j - (1 : Matrix (Fin n) (Fin n) R) i j ∈ I := by
   rw [congruenceSubgroup, of_mem_ker_map_iff, ker_ringCon_mk']
 
-/-- An invertible matrix indexed by a finite type, enumerated along `e`, lies in `GL_∞(R, I)`
-exactly when it is entrywise congruent to the identity modulo `I`. -/
+/-- An invertible matrix indexed by a finite type, enumerated along {lean}`e`, lies in
+$`\operatorname{GL}_{\infty}(R, I)` exactly when it is entrywise congruent to the identity modulo
+{lean}`I`. -/
 theorem ofEquiv_mem_congruenceSubgroup_iff {ι : Type*} [Fintype ι] [DecidableEq ι] {k : ℕ}
     (e : ι ≃ Fin k) {u : GL ι R} :
     ofEquiv R e u ∈ congruenceSubgroup I ↔
@@ -138,23 +155,24 @@ theorem ofEquiv_mem_congruenceSubgroup_iff {ι : Type*} [Fintype ι] [DecidableE
   exact ⟨fun h i j ↦ by simpa [Matrix.one_apply] using h (e i) (e j),
     fun h i j ↦ by simpa [Matrix.one_apply] using h (e.symm i) (e.symm j)⟩
 
-/-- Relabelling the indices along `e : Fin m ≃ Fin n` does not change whether an invertible
-matrix lies in `GL_∞(R, I)`. -/
+/-- Relabelling the indices along {lean}`e : Fin m ≃ Fin n` does not change whether an invertible
+matrix lies in $`\operatorname{GL}_{\infty}(R, I)`. -/
 theorem of_reindexGL_mem_congruenceSubgroup_iff {m n : ℕ} (e : Fin m ≃ Fin n)
     {u : GL (Fin m) R} :
     of R n (e.reindexGL R u) ∈ congruenceSubgroup I ↔ of R m u ∈ congruenceSubgroup I := by
   rw [← ofEquiv_apply, ofEquiv_mem_congruenceSubgroup_iff, of_mem_congruenceSubgroup_iff]
 
-/-- The block sum `u ⊞ v` of invertible matrices congruent to the identity modulo `I` lies in
-`GL_∞(R, I)`. -/
+/-- The block sum $`u \boxplus v` of invertible matrices congruent to the identity modulo {lean}`I`
+lies in $`\operatorname{GL}_{\infty}(R, I)`. -/
 theorem of_blockSumGL_mem_congruenceSubgroup {m n : ℕ} {u : GL (Fin m) R} {v : GL (Fin n) R}
     (hu : of R m u ∈ congruenceSubgroup I) (hv : of R n v ∈ congruenceSubgroup I) :
     of R (m + n) (blockSumGL R (u, v)) ∈ congruenceSubgroup I := by
   rw [of_blockSumGL]
   exact mul_mem hu ((of_reindexGL_mem_congruenceSubgroup_iff _).2 (by rwa [of_stabilizeGL]))
 
-/-- The kernel of the homomorphism `GL_∞(R) → GL_∞(S)` induced by a ring homomorphism `f` is the
-congruence subgroup of the kernel of `f`. -/
+/-- The kernel of the homomorphism
+$`\operatorname{GL}_{\infty}(R) \to \operatorname{GL}_{\infty}(S)` induced by a ring homomorphism
+{lean}`f` is the congruence subgroup of the kernel of {lean}`f`. -/
 theorem ker_map (f : R →+* S) : (map f).ker = congruenceSubgroup (ker f) := by
   ext x
   obtain ⟨n, u, rfl⟩ := exists_of x
@@ -183,7 +201,8 @@ theorem congruenceSubgroup_top : congruenceSubgroup (⊤ : TwoSidedIdeal R) = �
   obtain ⟨n, u, rfl⟩ := exists_of x
   exact of_mem_congruenceSubgroup_iff.2 fun _ _ ↦ trivial
 
-/-- A morphism of pairs `(R, I) → (S, J)` carries `GL_∞(R, I)` into `GL_∞(S, J)`. -/
+/-- A morphism of pairs $`(R, I) \to (S, J)` carries $`\operatorname{GL}_{\infty}(R, I)` into
+$`\operatorname{GL}_{\infty}(S, J)`. -/
 theorem map_congruenceSubgroup_le {J : TwoSidedIdeal S} (f : R →+* S) (h : I ≤ J.comap f) :
     (congruenceSubgroup I).map (map f) ≤ congruenceSubgroup J := by
   refine Subgroup.map_le_iff_le_comap.2 fun x hx ↦ ?_
@@ -195,15 +214,15 @@ theorem map_congruenceSubgroup_le {J : TwoSidedIdeal S} (f : R →+* S) (h : I �
 
 /-! ### The relative elementary subgroup -/
 
-/-- The **relative elementary subgroup** `E_∞(R, I)`: the normal closure in `GL_∞(R)` of the
-elementary matrices `e_{ij}(a)` with `a ∈ I`. By
-`TauCeti.StableGeneralLinearGroup.relativeElementarySubgroup_eq_map_normalClosure` it is also the
-normal closure in `E_∞(R)`. -/
+/-- The *relative elementary subgroup* $`E_{\infty}(R, I)`: the normal closure in
+$`\operatorname{GL}_{\infty}(R)` of the elementary matrices $`e_{ij}(a)` with $`a \in I`. By
+{forward}`TauCeti.StableGeneralLinearGroup.relativeElementarySubgroup_eq_map_normalClosure` it is
+also the normal closure in $`E_{\infty}(R)`. -/
 def relativeElementarySubgroup (I : TwoSidedIdeal R) : Subgroup (StableGeneralLinearGroup R) :=
   Subgroup.normalClosure {g | ∃ p, ∃ a ∈ I, stableTransvection p a = g}
 
 /-- The relative elementary subgroup is the normal closure of the elementary matrices with
-parameters in `I`. -/
+parameters in {lean}`I`. -/
 theorem relativeElementarySubgroup_def :
     relativeElementarySubgroup I =
       Subgroup.normalClosure {g | ∃ p, ∃ a ∈ I, stableTransvection p a = g} :=
@@ -212,8 +231,8 @@ theorem relativeElementarySubgroup_def :
 instance (I : TwoSidedIdeal R) : (relativeElementarySubgroup I).Normal :=
   Subgroup.normalClosure_normal
 
-/-- `E_∞(R, I)` is contained in a normal subgroup exactly when every elementary matrix with
-parameter in `I` is. -/
+/-- $`E_{\infty}(R, I)` is contained in a normal subgroup exactly when every elementary matrix with
+parameter in {lean}`I` is. -/
 theorem relativeElementarySubgroup_le_iff {H : Subgroup (StableGeneralLinearGroup R)} [H.Normal] :
     relativeElementarySubgroup I ≤ H ↔ ∀ p, ∀ a ∈ I, stableTransvection p a ∈ H := by
   rw [relativeElementarySubgroup, ← Subgroup.normalClosure_subset_iff]
@@ -222,12 +241,12 @@ theorem relativeElementarySubgroup_le_iff {H : Subgroup (StableGeneralLinearGrou
   · rintro h _ ⟨p, a, ha, rfl⟩
     exact h p a ha
 
-/-- An elementary matrix `e_{ij}(a)` with `a ∈ I` lies in `E_∞(R, I)`. -/
+/-- An elementary matrix $`e_{ij}(a)` with $`a \in I` lies in $`E_{\infty}(R, I)`. -/
 theorem stableTransvection_mem_relativeElementarySubgroup (p : {p : ℕ × ℕ // p.1 ≠ p.2})
     {a : R} (ha : a ∈ I) : stableTransvection p a ∈ relativeElementarySubgroup I :=
   Subgroup.subset_normalClosure ⟨p, a, ha, rfl⟩
 
-/-- An elementary matrix of finite size with parameter in `I` lies in `E_∞(R, I)`. -/
+/-- An elementary matrix of finite size with parameter in {lean}`I` lies in $`E_{\infty}(R, I)`. -/
 theorem of_transvectionUnit_mem_relativeElementarySubgroup {n : ℕ} {i j : Fin n} (hij : i ≠ j)
     {a : R} (ha : a ∈ I) : of R n (transvectionUnit hij a) ∈ relativeElementarySubgroup I := by
   rw [← stableTransvection_eq_of ⟨(i, j), Fin.val_injective.ne hij⟩ a i.isLt j.isLt]
@@ -268,7 +287,8 @@ theorem relativeElementarySubgroup_top :
     (H := (relativeElementarySubgroup ⊤).comap (of R n))).2 (fun i j hij a ↦ ?_) hu
   exact of_transvectionUnit_mem_relativeElementarySubgroup hij trivial
 
-/-- A morphism of pairs `(R, I) → (S, J)` carries `E_∞(R, I)` into `E_∞(S, J)`. -/
+/-- A morphism of pairs $`(R, I) \to (S, J)` carries $`E_{\infty}(R, I)` into $`E_{\infty}(S, J)`.
+-/
 theorem map_relativeElementarySubgroup_le {J : TwoSidedIdeal S} (f : R →+* S)
     (h : I ≤ J.comap f) :
     (relativeElementarySubgroup I).map (map f) ≤ relativeElementarySubgroup J := by
@@ -276,9 +296,9 @@ theorem map_relativeElementarySubgroup_le {J : TwoSidedIdeal S} (f : R →+* S)
   rw [Subgroup.mem_comap, map_stableTransvection]
   exact stableTransvection_mem_relativeElementarySubgroup p ((mem_comap f).1 (h ha))
 
-/-- **Ring homomorphisms which agree modulo an ideal agree on `E_∞` modulo the relative elementary
-subgroup.** If `φ a - ψ a ∈ J` for every `a`, then for every stably elementary `x`, the quotient
-`φ(x)⁻¹ ψ(x)` lies in `E_∞(S, J)`. -/
+/-- *Ring homomorphisms which agree modulo an ideal agree on $`E_{\infty}` modulo the relative
+elementary subgroup.* If $`\varphi a - \psi a \in J` for every $`a`, then for every stably
+elementary {lean}`x`, the quotient $`\varphi(x)^{-1} \psi(x)` lies in $`E_{\infty}(S, J)`. -/
 theorem inv_map_mul_map_mem_relativeElementarySubgroup {φ ψ : R →+* S} {J : TwoSidedIdeal S}
     (h : ∀ a, φ a - ψ a ∈ J) {x : StableGeneralLinearGroup R} (hx : x ∈ elementarySubgroup R) :
     (map φ x)⁻¹ * map ψ x ∈ relativeElementarySubgroup J := by
@@ -299,9 +319,9 @@ theorem inv_map_mul_map_mem_relativeElementarySubgroup {φ ψ : R →+* S} {J : 
   exact stableTransvection_mem_relativeElementarySubgroup _
     (by rw [neg_add_eq_sub, ← neg_sub]; exact neg_mem (h a))
 
-/-- The normal closure defining `E_∞(R, I)` may be taken in `E_∞(R)` instead of `GL_∞(R)`: on
-each finite stage, conjugation by an element of `GL_∞(R)` is conjugation by an element of
-`E_∞(R)`. -/
+/-- The normal closure defining $`E_{\infty}(R, I)` may be taken in $`E_{\infty}(R)` instead of
+$`\operatorname{GL}_{\infty}(R)`: on each finite stage, conjugation by an element of
+$`\operatorname{GL}_{\infty}(R)` is conjugation by an element of $`E_{\infty}(R)`. -/
 theorem relativeElementarySubgroup_eq_map_normalClosure :
     relativeElementarySubgroup I =
       (Subgroup.normalClosure ((elementarySubgroup R).subtype ⁻¹'
@@ -325,14 +345,14 @@ theorem relativeElementarySubgroup_eq_map_normalClosure :
 
 /-! ### The relative Whitehead lemma -/
 
-/-- A reindexed elementary matrix with parameter in `I` lies in `E_∞(R, I)`. -/
+/-- A reindexed elementary matrix with parameter in {lean}`I` lies in $`E_{\infty}(R, I)`. -/
 private theorem ofEquiv_transvectionUnit_mem_relativeElementarySubgroup {m : Type*} [Fintype m]
     [DecidableEq m] {n : ℕ} (e : m ≃ Fin n) {a b : m} (hab : a ≠ b) {c : R} (hc : c ∈ I) :
     ofEquiv R e (transvectionUnit hab c) ∈ relativeElementarySubgroup I := by
   rw [ofEquiv_apply, Equiv.reindexGL_transvectionUnit]
   exact of_transvectionUnit_mem_relativeElementarySubgroup _ hc
 
-/-- An upper block unipotent matrix whose block has entries in `I` is relative elementary
+/-- An upper block unipotent matrix whose block has entries in {lean}`I` is relative elementary
 after reindexing and stabilization. -/
 theorem ofEquiv_upperBlockGL_mem_relativeElementarySubgroup {m k : Type*} [Fintype m]
     [DecidableEq m] [Fintype k] [DecidableEq k] {n : ℕ} (e : m ⊕ k ≃ Fin n)
@@ -343,7 +363,7 @@ theorem ofEquiv_upperBlockGL_mem_relativeElementarySubgroup {m k : Type*} [Finty
   rw [upperBlockGL_single]
   exact ofEquiv_transvectionUnit_mem_relativeElementarySubgroup e _ (hX a b)
 
-/-- A lower block unipotent matrix whose block has entries in `I` is relative elementary
+/-- A lower block unipotent matrix whose block has entries in {lean}`I` is relative elementary
 after reindexing and stabilization. -/
 theorem ofEquiv_lowerBlockGL_mem_relativeElementarySubgroup {m k : Type*} [Fintype m]
     [DecidableEq m] [Fintype k] [DecidableEq k] {n : ℕ} (e : m ⊕ k ≃ Fin n)
@@ -354,8 +374,8 @@ theorem ofEquiv_lowerBlockGL_mem_relativeElementarySubgroup {m k : Type*} [Finty
   rw [lowerBlockGL_single]
   exact ofEquiv_transvectionUnit_mem_relativeElementarySubgroup e _ (hX a b)
 
-/-- **Whitehead's matrix of a congruence matrix is relative elementary.** If `u` is congruent to
-the identity modulo `I`, then `u ⊕ u⁻¹` lies in `E_∞(R, I)`. -/
+/-- *Whitehead's matrix of a congruence matrix is relative elementary.* If {lean}`u` is congruent to
+the identity modulo {lean}`I`, then $`u \oplus u^{-1}` lies in $`E_{\infty}(R, I)`. -/
 theorem ofEquiv_fromBlocksGL_inv_mem_relativeElementarySubgroup {n : ℕ} {u : GL (Fin n) R}
     (hu : of R n u ∈ congruenceSubgroup I) :
     ofEquiv R finSumFinEquiv (fromBlocksGL (u, u⁻¹)) ∈ relativeElementarySubgroup I := by
@@ -393,8 +413,8 @@ theorem ofEquiv_fromBlocksGL_inv_mem_relativeElementarySubgroup {n : ℕ} {u : G
     simp only [← map_mul, ← h1, map_one]
   exact (QuotientGroup.eq_one_iff _).1 hq1
 
-/-- **Relative Whitehead lemma.** The commutator of an element of `GL_∞(R, I)` with any element of
-`GL_∞(R)` lies in `E_∞(R, I)`. -/
+/-- *Relative Whitehead lemma.* The commutator of an element of $`\operatorname{GL}_{\infty}(R, I)`
+with any element of $`\operatorname{GL}_{\infty}(R)` lies in $`E_{\infty}(R, I)`. -/
 theorem commutatorElement_mem_relativeElementarySubgroup {g : StableGeneralLinearGroup R}
     (hg : g ∈ congruenceSubgroup I) (h : StableGeneralLinearGroup R) :
     ⁅g, h⁆ ∈ relativeElementarySubgroup I := by
@@ -411,8 +431,9 @@ theorem commutatorElement_mem_relativeElementarySubgroup {g : StableGeneralLinea
   rw [← map_commutatorElement, hblock, ← hc, map_commutatorElement]
   exact Subgroup.commutator_le_left _ ⊤ (Subgroup.commutator_mem_commutator hu (Subgroup.mem_top _))
 
-/-- **Relative Whitehead lemma** (Weibel III.2.1). The relative elementary subgroup `E_∞(R, I)` is
-the commutator subgroup `⁅GL_∞(R, I), GL_∞(R)⁆`. -/
+/-- *Relative Whitehead lemma* (Weibel III.2.1). The relative elementary subgroup
+$`E_{\infty}(R, I)` is the commutator subgroup
+$`[\operatorname{GL}_{\infty}(R, I), \operatorname{GL}_{\infty}(R)]`. -/
 theorem commutator_congruenceSubgroup_top_eq_relativeElementarySubgroup :
     ⁅congruenceSubgroup I, ⊤⁆ = relativeElementarySubgroup I := by
   refine le_antisymm (Subgroup.commutator_le.2 fun g hg h _ ↦
@@ -426,7 +447,7 @@ theorem commutator_congruenceSubgroup_top_eq_relativeElementarySubgroup :
     (relativeElementarySubgroup_le_congruenceSubgroup
       (stableTransvection_mem_relativeElementarySubgroup _ ha)) (Subgroup.mem_top _)
 
-/-- The commutator subgroup of `GL_∞(R, I)` lies in `E_∞(R, I)`. -/
+/-- The commutator subgroup of $`\operatorname{GL}_{\infty}(R, I)` lies in $`E_{\infty}(R, I)`. -/
 theorem commutator_congruenceSubgroup_le_relativeElementarySubgroup :
     ⁅congruenceSubgroup I, congruenceSubgroup I⁆ ≤ relativeElementarySubgroup I :=
   (Subgroup.commutator_mono le_rfl le_top).trans
@@ -434,65 +455,69 @@ theorem commutator_congruenceSubgroup_le_relativeElementarySubgroup :
 
 end StableGeneralLinearGroup
 
-/-! ### Relative `K₁` -/
+/-! ### Relative $`K_1` -/
 
 open StableGeneralLinearGroup
 
 variable (I : TwoSidedIdeal R)
 
-/-- The **relative algebraic `K₁`** of a two-sided ideal `I`: the quotient
-`K₁(R, I) = GL_∞(R, I) / E_∞(R, I)` of the congruence subgroup by the relative elementary
-subgroup. It is a commutative group by the relative Whitehead lemma. -/
+/-- The *relative algebraic $`K_1`* of a two-sided ideal {lean}`I`: the quotient
+$`K_1(R, I) = \operatorname{GL}_{\infty}(R, I) / E_{\infty}(R, I)` of the congruence subgroup by the
+relative elementary subgroup. It is a commutative group by the relative Whitehead lemma. -/
 abbrev idealAlgebraicK1 : Type _ :=
   congruenceSubgroup I ⧸ (relativeElementarySubgroup I).subgroupOf (congruenceSubgroup I)
 
 namespace idealAlgebraicK1
 
-/-- `K₁(R, I)` is commutative: the commutator subgroup of `GL_∞(R, I)` lies in `E_∞(R, I)`. -/
+/-- $`K_1(R, I)` is commutative: the commutator subgroup of $`\operatorname{GL}_{\infty}(R, I)` lies
+in $`E_{\infty}(R, I)`. -/
 instance instCommGroup : CommGroup (idealAlgebraicK1 I) where
   __ := QuotientGroup.Quotient.group _
   mul_comm := (Subgroup.Normal.quotient_commutative_iff_commutator_le.2
     (Subgroup.map_le_iff_le_comap.1 ((congruenceSubgroup I).map_subtype_commutator.trans_le
       commutator_congruenceSubgroup_le_relativeElementarySubgroup))).is_comm.comm
 
-/-- The class in `K₁(R, I)` of an element of `GL_∞(R, I)`. -/
+/-- The class in $`K_1(R, I)` of an element of $`\operatorname{GL}_{\infty}(R, I)`. -/
 def mk : congruenceSubgroup I →* idealAlgebraicK1 I :=
   QuotientGroup.mk' _
 
-/-- The coercion of `GL_∞(R, I)` into the quotient `K₁(R, I)` is the quotient map `mk`. -/
+/-- The coercion of $`\operatorname{GL}_{\infty}(R, I)` into the quotient $`K_1(R, I)` is the
+quotient map {name}`mk`. -/
 @[simp]
 theorem coe_eq_mk (g : congruenceSubgroup I) : (g : idealAlgebraicK1 I) = mk I g :=
   (rfl)
 
 variable {I}
 
-/-- Every class in `K₁(R, I)` is the class of an element of `GL_∞(R, I)`. -/
+/-- Every class in $`K_1(R, I)` is the class of an element of $`\operatorname{GL}_{\infty}(R, I)`.
+-/
 theorem mk_surjective : Function.Surjective (mk I) :=
   QuotientGroup.mk'_surjective _
 
-/-- The class of an element of `GL_∞(R, I)` is trivial exactly when it is relative elementary. -/
+/-- The class of an element of $`\operatorname{GL}_{\infty}(R, I)` is trivial exactly when it is
+relative elementary. -/
 @[simp]
 theorem mk_eq_one_iff {g : congruenceSubgroup I} :
     mk I g = 1 ↔ (g : StableGeneralLinearGroup R) ∈ relativeElementarySubgroup I :=
   (QuotientGroup.eq_one_iff g).trans Subgroup.mem_subgroupOf
 
-/-- Two elements of `GL_∞(R, I)` have the same class in `K₁(R, I)` exactly when they differ by a
-relative elementary matrix. -/
+/-- Two elements of $`\operatorname{GL}_{\infty}(R, I)` have the same class in $`K_1(R, I)` exactly
+when they differ by a relative elementary matrix. -/
 theorem mk_eq_mk_iff {g h : congruenceSubgroup I} :
     mk I g = mk I h ↔
       (g : StableGeneralLinearGroup R)⁻¹ * h ∈ relativeElementarySubgroup I :=
   QuotientGroup.eq.trans Subgroup.mem_subgroupOf
 
-/-- Every class in `K₁(R, I)` is the class of an invertible matrix of finite size which is
-congruent to the identity modulo `I`. -/
+/-- Every class in $`K_1(R, I)` is the class of an invertible matrix of finite size which is
+congruent to the identity modulo {lean}`I`. -/
 theorem exists_mk_of (x : idealAlgebraicK1 I) :
     ∃ (n : ℕ) (u : GL (Fin n) R) (hu : of R n u ∈ congruenceSubgroup I), mk I ⟨_, hu⟩ = x := by
   obtain ⟨⟨g, hg⟩, rfl⟩ := mk_surjective x
   obtain ⟨n, u, rfl⟩ := exists_of g
   exact ⟨n, u, hg, rfl⟩
 
-/-- **Conjugation invariance**: conjugation in `GL_∞(R)` does not change the class in `K₁(R, I)`
-of an element of `GL_∞(R, I)`. -/
+/-- *Conjugation invariance*: conjugation in $`\operatorname{GL}_{\infty}(R)` does not change the
+class in $`K_1(R, I)` of an element of $`\operatorname{GL}_{\infty}(R, I)`. -/
 theorem mk_mul_mul_inv {g : StableGeneralLinearGroup R} (hg : g ∈ congruenceSubgroup I)
     (h : StableGeneralLinearGroup R) :
     mk I ⟨h * g * h⁻¹, (inferInstance : (congruenceSubgroup I).Normal).conj_mem g hg h⟩ =
@@ -502,8 +527,9 @@ theorem mk_mul_mul_inv {g : StableGeneralLinearGroup R} (hg : g ∈ congruenceSu
   simpa only [commutatorElement_def, _root_.mul_inv_rev, inv_inv, mul_assoc] using
     inv_mem (commutatorElement_mem_relativeElementarySubgroup (inv_mem hg) h)
 
-/-- **Relabelling the indices does not change the class in `K₁(R, I)`**: for `e : Fin m ≃ Fin n`,
-the reindexed matrix is conjugate to the original one by a permutation matrix. -/
+/-- *Relabelling the indices does not change the class in $`K_1(R, I)`*: for
+{lean}`e : Fin m ≃ Fin n`, the reindexed matrix is conjugate to the original one by a permutation
+matrix. -/
 theorem mk_reindexGL {m n : ℕ} (e : Fin m ≃ Fin n) {u : GL (Fin m) R}
     (hu : of R m u ∈ congruenceSubgroup I) :
     mk I ⟨of R n (e.reindexGL R u), (of_reindexGL_mem_congruenceSubgroup_iff e).2 hu⟩ =
@@ -513,8 +539,8 @@ theorem mk_reindexGL {m n : ℕ} (e : Fin m ≃ Fin n) {u : GL (Fin m) R}
   congr 2
   rw [← map_inv, ← map_mul, ← map_mul, permutationGL_mul_mul_inv]
 
-/-- **Block sum is multiplication in `K₁(R, I)`**: the class of `u ⊞ v` is the product of the
-classes of `u` and `v`. -/
+/-- *Block sum is multiplication in $`K_1(R, I)`*: the class of $`u \boxplus v` is the product of
+the classes of {lean}`u` and {lean}`v`. -/
 @[simp]
 theorem mk_blockSumGL {m n : ℕ} {u : GL (Fin m) R} {v : GL (Fin n) R}
     (hu : of R m u ∈ congruenceSubgroup I) (hv : of R n v ∈ congruenceSubgroup I) :
@@ -525,20 +551,22 @@ theorem mk_blockSumGL {m n : ℕ} {u : GL (Fin m) R} {v : GL (Fin n) R}
   rw [← mk_reindexGL (finAddFlip : Fin (n + m) ≃ Fin (m + n)), ← map_mul]
   exact congrArg (mk I) (Subtype.ext (of_blockSumGL u v))
 
-/-- Two homomorphisms out of `K₁(R, I)` agree when they agree on the classes of `GL_∞(R, I)`. -/
+/-- Two homomorphisms out of $`K_1(R, I)` agree when they agree on the classes of
+$`\operatorname{GL}_{\infty}(R, I)`. -/
 @[ext 1200]
 theorem hom_ext {G : Type*} [Monoid G] {φ ψ : idealAlgebraicK1 I →* G}
     (h : φ.comp (mk I) = ψ.comp (mk I)) : φ = ψ :=
   QuotientGroup.monoidHom_ext _ h
 
-/-- A homomorphism out of `GL_∞(R, I)` which is trivial on `E_∞(R, I)` descends to `K₁(R, I)`. -/
+/-- A homomorphism out of $`\operatorname{GL}_{\infty}(R, I)` which is trivial on
+$`E_{\infty}(R, I)` descends to $`K_1(R, I)`. -/
 def lift {G : Type*} [Monoid G] (φ : congruenceSubgroup I →* G)
     (hφ : ∀ g : congruenceSubgroup I,
       (g : StableGeneralLinearGroup R) ∈ relativeElementarySubgroup I → φ g = 1) :
     idealAlgebraicK1 I →* G :=
   QuotientGroup.lift _ φ fun g hg ↦ MonoidHom.mem_ker.2 (hφ g (Subgroup.mem_subgroupOf.1 hg))
 
-/-- The descended homomorphism sends the class of `g` to `φ g`. -/
+/-- The descended homomorphism sends the class of {lean}`g` to {lean}`φ g`. -/
 @[simp]
 theorem lift_mk {G : Type*} [Monoid G] (φ : congruenceSubgroup I →* G)
     (hφ : ∀ g : congruenceSubgroup I,
@@ -547,26 +575,29 @@ theorem lift_mk {G : Type*} [Monoid G] (φ : congruenceSubgroup I →* G)
   (rfl)
 
 variable (I) in
-/-- The forgetful homomorphism `K₁(R, I) → K₁(R)`, induced by the inclusion
-`GL_∞(R, I) ⊆ GL_∞(R)`. -/
+/-- The forgetful homomorphism $`K_1(R, I) \to K_1(R)`, induced by the inclusion
+$`\operatorname{GL}_{\infty}(R, I) \subseteq \operatorname{GL}_{\infty}(R)`. -/
 def toAlgebraicK1 : idealAlgebraicK1 I →* AlgebraicK1 R :=
   lift (Group.Abelianization.of.comp (congruenceSubgroup I).subtype) fun _ hg ↦
     AlgebraicK1.of_eq_one_iff.2 (relativeElementarySubgroup_le_elementarySubgroup hg)
 
-/-- The forgetful map sends the class of `g ∈ GL_∞(R, I)` to the class of `g` in `K₁(R)`. -/
+/-- The forgetful map sends the class of $`g \in \operatorname{GL}_{\infty}(R, I)` to the class of
+{lean}`g` in $`K_1(R)`. -/
 @[simp]
 theorem toAlgebraicK1_mk (g : congruenceSubgroup I) :
     toAlgebraicK1 I (mk I g) = Group.Abelianization.of (g : StableGeneralLinearGroup R) :=
   (rfl)
 
-/-- The class of `g ∈ GL_∞(R, I)` dies in `K₁(R)` exactly when `g` is stably elementary. -/
+/-- The class of $`g \in \operatorname{GL}_{\infty}(R, I)` dies in $`K_1(R)` exactly when {lean}`g`
+is stably elementary. -/
 theorem toAlgebraicK1_mk_eq_one_iff {g : congruenceSubgroup I} :
     toAlgebraicK1 I (mk I g) = 1 ↔
       (g : StableGeneralLinearGroup R) ∈ StableGeneralLinearGroup.elementarySubgroup R := by
   rw [toAlgebraicK1_mk, AlgebraicK1.of_eq_one_iff]
 
-/-- **Exactness of `K₁(R, I) → K₁(R) → K₁(S)` at `K₁(R)`** for a surjective ring homomorphism
-`f` with kernel `I`: a class of `K₁(R)` dies in `K₁(S)` exactly when it comes from `K₁(R, I)`. -/
+/-- *Exactness of $`K_1(R, I) \to K_1(R) \to K_1(S)` at $`K_1(R)`* for a surjective ring
+homomorphism {lean}`f` with kernel $`I`: a class of $`K_1(R)` dies in $`K_1(S)` exactly when it
+comes from $`K_1(R, I)`. -/
 theorem mulExact_toAlgebraicK1_map {f : R →+* S} (hf : Function.Surjective f) :
     Function.MulExact (toAlgebraicK1 (ker f)) (AlgebraicK1.map f) := by
   intro y
@@ -586,13 +617,13 @@ theorem mulExact_toAlgebraicK1_map {f : R →+* S} (hf : Function.Surjective f) 
     rw [← ker_map, MonoidHom.mem_ker] at hg
     simp [hg]
 
-/-- **Exactness of `K₁(R, I) → K₁(R) → K₁(R ⧸ I)` at `K₁(R)`.** -/
+/-- *Exactness of $`K_1(R, I) \to K_1(R) \to K_1(R / I)` at $`K_1(R)`.* -/
 theorem mulExact_toAlgebraicK1_map_mk' :
     Function.MulExact (toAlgebraicK1 I) (AlgebraicK1.map I.ringCon.mk') := by
   have h := mulExact_toAlgebraicK1_map I.ringCon.mk'_surjective
   rwa [ker_ringCon_mk'] at h
 
-/-- `K₁(R, 0)` is trivial. -/
+/-- $`K_1(R, 0)` is trivial. -/
 instance instSubsingletonBot : Subsingleton (idealAlgebraicK1 (⊥ : TwoSidedIdeal R)) := by
   refine ⟨fun x y ↦ ?_⟩
   obtain ⟨⟨g, hg⟩, rfl⟩ := mk_surjective x
@@ -601,7 +632,7 @@ instance instSubsingletonBot : Subsingleton (idealAlgebraicK1 (⊥ : TwoSidedIde
   subst hg hh
   rfl
 
-/-- For the unit ideal, the forgetful map `K₁(R, R) → K₁(R)` is an isomorphism. -/
+/-- For the unit ideal, the forgetful map $`K_1(R, R) \to K_1(R)` is an isomorphism. -/
 theorem toAlgebraicK1_bijective_top :
     Function.Bijective (toAlgebraicK1 (⊤ : TwoSidedIdeal R)) := by
   refine ⟨(injective_iff_map_eq_one _).2 fun x hx ↦ ?_, fun y ↦ ?_⟩
@@ -615,36 +646,37 @@ theorem toAlgebraicK1_bijective_top :
 
 variable {J : TwoSidedIdeal S} {K : TwoSidedIdeal T}
 
-/-- The homomorphism `K₁(R, I) → K₁(S, J)` induced by a morphism of pairs, a ring homomorphism
-`f` with `f(I) ⊆ J`. -/
+/-- The homomorphism $`K_1(R, I) \to K_1(S, J)` induced by a morphism of pairs, a ring homomorphism
+{lean}`f` with $`f(I) \subseteq J`. -/
 def map (f : R →+* S) (h : I ≤ J.comap f) : idealAlgebraicK1 I →* idealAlgebraicK1 J :=
   QuotientGroup.map _ _
     (((StableGeneralLinearGroup.map f).comp (congruenceSubgroup I).subtype).codRestrict _
       fun g ↦ map_congruenceSubgroup_le f h ⟨g, g.property, rfl⟩)
     fun g hg ↦ map_relativeElementarySubgroup_le f h ⟨g, Subgroup.mem_subgroupOf.1 hg, rfl⟩
 
-/-- The induced map sends the class of `g` to the class of its image in `GL_∞(S, J)`. -/
+/-- The induced map sends the class of {lean}`g` to the class of its image in
+$`\operatorname{GL}_{\infty}(S, J)`. -/
 @[simp]
 theorem map_mk (f : R →+* S) (h : I ≤ J.comap f) (g : congruenceSubgroup I) :
     map f h (mk I g) = mk J ⟨StableGeneralLinearGroup.map f g,
       map_congruenceSubgroup_le f h ⟨g, g.property, rfl⟩⟩ :=
   (rfl)
 
-/-- The identity ring homomorphism induces the identity of `K₁(R, I)`. -/
+/-- The identity ring homomorphism induces the identity of $`K_1(R, I)`. -/
 @[simp]
 theorem map_id : map (RingHom.id R) (fun _ hx ↦ (mem_comap _).2 hx) =
     MonoidHom.id (idealAlgebraicK1 I) := by
   refine hom_ext (MonoidHom.ext fun g ↦ ?_)
   simp
 
-/-- The induced maps on relative `K₁` compose according to the ring homomorphisms. -/
+/-- The induced maps on relative $`K_1` compose according to the ring homomorphisms. -/
 theorem map_comp (f : R →+* S) (g : S →+* T) (hf : I ≤ J.comap f) (hg : J ≤ K.comap g) :
     map (g.comp f) (fun _ hx ↦ (mem_comap _).2 ((mem_comap g).1 (hg ((mem_comap f).1 (hf hx))))) =
       (map g hg).comp (map f hf) := by
   refine hom_ext (MonoidHom.ext fun x ↦ ?_)
   simp
 
-/-- The forgetful map to `K₁` is natural in morphisms of pairs. -/
+/-- The forgetful map to $`K_1` is natural in morphisms of pairs. -/
 @[simp]
 theorem toAlgebraicK1_map (f : R →+* S) (h : I ≤ J.comap f) (x : idealAlgebraicK1 I) :
     toAlgebraicK1 J (map f h x) = AlgebraicK1.map f (toAlgebraicK1 I x) := by

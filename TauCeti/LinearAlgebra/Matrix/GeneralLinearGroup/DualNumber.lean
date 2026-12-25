@@ -9,29 +9,41 @@ public import Mathlib.LinearAlgebra.Matrix.Charpoly.Coeff
 public import Mathlib.LinearAlgebra.Matrix.DualNumber
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Algebra.DualNumber.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible matrices over the dual numbers
 
-Let `A` be a commutative ring and `A[ε] = A[X]/(X²)` its ring of dual numbers. Every invertible
-matrix over `A[ε]` whose reduction modulo `ε` is `P` can be written uniquely as `(1 + εQ) P` for a
-matrix `Q` over `A`. This file sets up this description of `GL n A[ε]`.
+Let $`A` be a commutative ring and $`A[\varepsilon] = A[X]/(X^2)` its ring of dual numbers. Every
+invertible matrix over $`A[\varepsilon]` whose reduction modulo $`\varepsilon` is $`P` can be
+written uniquely as $`(1 + \varepsilon Q) P` for a matrix $`Q` over $`A`. This file sets up this
+description of $`\operatorname{GL} n A[\varepsilon]`.
 
 ## Main definitions
 
-* `TauCeti.glDualNumberReduction n A`: the reduction `GL n A[ε] →* GL n A` modulo `ε`.
-* `TauCeti.glDualNumberKernel n A`: its kernel, the matrices congruent to `1` modulo `ε`.
-* `TauCeti.dualNumberMatrix P Q`: the matrix with entries `P i j + ε Q i j`.
-* `TauCeti.firstOrderMatrix P Q`: the invertible matrix `(1 + εQ) P`, for `P ∈ GL n A`.
+* {forward}`TauCeti.glDualNumberReduction` $`n` $`A`: the reduction a monoid homomorphism from
+  $`\operatorname{GL} n A[\varepsilon]` to $`\operatorname{GL} n A` modulo $`\varepsilon`.
+* {forward}`TauCeti.glDualNumberKernel` $`n` $`A`: its kernel, the matrices congruent to $`1` modulo
+  $`\varepsilon`.
+* {forward}`TauCeti.dualNumberMatrix` $`P` $`Q`: the matrix with entries
+  $`P i j + \varepsilon Q i j`.
+* {forward}`TauCeti.firstOrderMatrix` $`P` $`Q`: the invertible matrix $`(1 + \varepsilon Q) P`, for
+  $`P \in \operatorname{GL} n A`.
 
 ## Main results
 
-* `TauCeti.firstOrderMatrix_mul`: the multiplication rule for the matrices `(1 + εQ) P`.
-* `TauCeti.eq_firstOrderMatrix`: every invertible matrix over `A[ε]` is of the form `(1 + εQ) P`.
-* `TauCeti.mem_glDualNumberKernel_iff`: the kernel of the reduction consists of the `1 + εY`.
-* `TauCeti.det_firstOrderMatrix`: `det((1 + εQ) P) = det P + ε tr(Q) det P`.
-* `TauCeti.snd_det_eq_trace_of_fst_eq_one`: the first-order part of the determinant of a matrix
-  congruent to `1` modulo `ε` is the trace of its first-order part.
+* {forward}`TauCeti.firstOrderMatrix_mul`: the multiplication rule for the matrices
+  $`(1 + \varepsilon Q) P`.
+* {forward}`TauCeti.eq_firstOrderMatrix`: every invertible matrix over $`A[\varepsilon]` is of the
+  form $`(1 + \varepsilon Q) P`.
+* {forward}`TauCeti.mem_glDualNumberKernel_iff`: the kernel of the reduction consists of the
+  $`1 + \varepsilon Y`.
+* {forward}`TauCeti.det_firstOrderMatrix`:
+  $`\det((1 + \varepsilon Q) P) = \det P + \varepsilon \operatorname{tr}(Q) \det P`.
+* {forward}`TauCeti.snd_det_eq_trace_of_fst_eq_one`: the first-order part of the determinant of a
+  matrix congruent to $`1` modulo $`\varepsilon` is the trace of its first-order part.
 -/
 
 public section
@@ -43,18 +55,18 @@ namespace TauCeti
 
 variable {A n : Type*} [CommRing A] [Fintype n] [DecidableEq n]
 
-/-- The reduction `GL n A[ε] →* GL n A` modulo `ε`. -/
+/-- The reduction {lean}`GL n A[ε] →* GL n A` modulo $`\varepsilon`. -/
 abbrev glDualNumberReduction (n A : Type*) [CommRing A] [Fintype n] [DecidableEq n] :
     GL n (DualNumber A) →* GL n A :=
   GeneralLinearGroup.map (fstHom A A A).toRingHom
 
-/-- The kernel of the reduction `GL n A[ε] →* GL n A`: the invertible matrices congruent to the
-identity modulo `ε`. -/
+/-- The kernel of the reduction {lean}`GL n A[ε] →* GL n A`: the invertible matrices congruent to
+the identity modulo $`\varepsilon`. -/
 abbrev glDualNumberKernel (n A : Type*) [CommRing A] [Fintype n] [DecidableEq n] :
     Subgroup (GL n (DualNumber A)) :=
   (glDualNumberReduction n A).ker
 
-/-- The matrix with entries `P i j + ε Q i j` over the dual numbers. -/
+/-- The matrix with entries $`P i j + \varepsilon Q i j` over the dual numbers. -/
 def dualNumberMatrix (P Q : Matrix n n A) : Matrix n n (DualNumber A) :=
   dualNumberEquiv.symm (inl P + inr Q)
 
@@ -84,9 +96,10 @@ theorem dualNumberMatrix_mul (P Q P' Q' : Matrix n n A) :
     dualNumberEquiv_dualNumberMatrix]
   ext1 <;> simp
 
-/-- The invertible matrix `(1 + εQ) P` over the dual numbers, for `P ∈ GL n A`: the unit
-`1 + εQ` of the dual numbers over `Matrix n n A` (`TauCeti.dualNumberUnit Q`), transported to
-`A[ε]`-valued matrices along `Matrix.dualNumberEquiv.symm`, times `P`. -/
+/-- The invertible matrix $`(1 + \varepsilon Q) P` over the dual numbers, for
+$`P \in \operatorname{GL} n A`: the unit $`1 + \varepsilon Q` of the dual numbers over
+{lean}`Matrix n n A` ({lean}`TauCeti.dualNumberUnit Q`), transported to $`A[\varepsilon]`-valued
+matrices along the inverse of {name}`Matrix.dualNumberEquiv`, times {lean}`P`. -/
 def firstOrderMatrix (P : GL n A) (Q : Matrix n n A) : GL n (DualNumber A) :=
   Units.map (dualNumberEquiv (R := A) (n := n)).symm.toMonoidHom (dualNumberUnit Q) *
     GeneralLinearGroup.map (inlHom A A) P
@@ -111,7 +124,8 @@ theorem dualNumberEquiv_firstOrderMatrix (P : GL n A) (Q : Matrix n n A) :
       inl (P : Matrix n n A) + inr (Q * P) := by
   rw [coe_firstOrderMatrix, dualNumberEquiv_dualNumberMatrix]
 
-/-- The product `(1 + εQ) P · (1 + εQ') P'` is `(1 + ε(Q + P Q' P⁻¹)) P P'`. -/
+/-- The product $`(1 + \varepsilon Q) P \cdot (1 + \varepsilon Q') P'` is
+$`(1 + \varepsilon(Q + P Q' P^{-1})) P P'`. -/
 theorem firstOrderMatrix_mul (P P' : GL n A) (Q Q' : Matrix n n A) :
     firstOrderMatrix P Q * firstOrderMatrix P' Q' =
       firstOrderMatrix (P * P') (Q + (P : Matrix n n A) * Q' * (P⁻¹ : GL n A)) := by
@@ -144,7 +158,7 @@ theorem glDualNumberReduction_firstOrderMatrix (P : GL n A) (Q : Matrix n n A) :
   ext i j
   simp [GeneralLinearGroup.map_apply]
 
-/-- The matrix `Q` in `(1 + εQ) P` is unique. -/
+/-- The matrix $`Q` in $`(1 + \varepsilon Q) P` is unique. -/
 theorem firstOrderMatrix_injective (P : GL n A) :
     Function.Injective (firstOrderMatrix P) := by
   intro Q Q' h
@@ -153,7 +167,8 @@ theorem firstOrderMatrix_injective (P : GL n A) :
   simp only [dualNumberEquiv_firstOrderMatrix, snd_add, snd_inl, snd_inr, zero_add] at this
   exact P.isUnit.mul_right_cancel this
 
-/-- Every invertible matrix over `A[ε]` is `(1 + εQ) P`, where `P` is its reduction. -/
+/-- Every invertible matrix over $`A[\varepsilon]` is $`(1 + \varepsilon Q) P`, where $`P` is its
+reduction. -/
 theorem eq_firstOrderMatrix (M : GL n (DualNumber A)) :
     M = firstOrderMatrix (glDualNumberReduction n A M)
       ((dualNumberEquiv (M : Matrix n n (DualNumber A))).snd *
@@ -170,7 +185,8 @@ theorem firstOrderMatrix_one_mem_glDualNumberKernel (Y : Matrix n n A) :
     firstOrderMatrix 1 Y ∈ glDualNumberKernel n A :=
   MonoidHom.mem_ker.2 (glDualNumberReduction_firstOrderMatrix 1 Y)
 
-/-- The kernel of the reduction modulo `ε` consists exactly of the matrices `1 + εY`. -/
+/-- The kernel of the reduction modulo $`\varepsilon` consists exactly of the matrices
+$`1 + \varepsilon Y`. -/
 theorem mem_glDualNumberKernel_iff (β : GL n (DualNumber A)) :
     β ∈ glDualNumberKernel n A ↔ ∃ Y : Matrix n n A, β = firstOrderMatrix 1 Y := by
   constructor
@@ -181,7 +197,7 @@ theorem mem_glDualNumberKernel_iff (β : GL n (DualNumber A)) :
   · rintro ⟨Y, rfl⟩
     exact firstOrderMatrix_one_mem_glDualNumberKernel Y
 
-/-- The determinant of `(1 + εQ) P` is `det P + ε tr(Q) det P`. -/
+/-- The determinant of $`(1 + \varepsilon Q) P` is $`\det P + \varepsilon tr(Q) \det P`. -/
 theorem det_firstOrderMatrix (P : GL n A) (Q : Matrix n n A) :
     det (firstOrderMatrix P Q : Matrix n n (DualNumber A)) =
       inl (det (P : Matrix n n A)) + inr (trace Q * det (P : Matrix n n A)) := by

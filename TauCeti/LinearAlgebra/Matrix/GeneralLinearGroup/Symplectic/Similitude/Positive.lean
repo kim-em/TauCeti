@@ -8,53 +8,63 @@ module
 public import Mathlib.Algebra.Order.Ring.Units
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similitude.Basic
 import TauCeti.LinearAlgebra.Matrix.SymplecticMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symplectic similitudes with positive multiplier
 
-For a linearly ordered commutative ring `R`, the group `GSp⁺(l ⊕ l, R)` of **positive symplectic
-similitudes** (`TauCeti.GSpPos l R`) is the subgroup of `GL (l ⊕ l) R` of the invertible matrices
-`γ` scaling the standard alternating form `J = Matrix.J l R` by a positive unit:
+For a linearly ordered commutative ring $`R`, the group $`\operatorname{GSp}^+(l \oplus l, R)` of
+*positive symplectic similitudes* ({forward}`TauCeti.GSpPos` $`l` $`R`) is the subgroup of
+$`\operatorname{GL} (l \oplus l) R` of the invertible matrices $`\gamma` scaling the standard
+alternating form $`J` $`=` {name}`Matrix.J` $`l` $`R` by a positive unit:
 
-```text
+```
 γ J γᵀ = c • J      for some unit c > 0.
 ```
 
-It is the subgroup of the similitude group `TauCeti.GSp l R` on which the multiplier is positive
-(`TauCeti.GSpPos.mem_iff_multiplier_pos`), and it contains the symplectic group. Over `ℝ` it is
-the group acting on the Siegel upper half space by fractional linear transformations: a similitude
-with negative multiplier exchanges the upper and the lower half spaces. The condition is on the
-multiplier and not on the determinant: since `det γ = c(γ) ^ g`
-(`TauCeti.GSp.det_eq_multiplier_pow`), the determinant of `diag(1, -1)` is positive in even genus
-although its multiplier is `-1`. In genus one the multiplier is the determinant, and
-`GSp⁺(2, R)` is Mathlib's `Matrix.GLPos` (`TauCeti.GSpPos.eq_GLPos`).
+It is the subgroup of the similitude group {name}`TauCeti.GSp` $`l` $`R` on which the multiplier is
+positive ({forward}`TauCeti.GSpPos.mem_iff_multiplier_pos`), and it contains the symplectic group.
+Over $`\mathbb{R}` it is the group acting on the Siegel upper half space by fractional linear
+transformations: a similitude with negative multiplier exchanges the upper and the lower half
+spaces. The condition is on the multiplier and not on the determinant: since
+$`\det \gamma = c(\gamma)^g` ({name}`TauCeti.GSp.det_eq_multiplier_pow`), the determinant of
+$`\operatorname{diag}(1, -1)` is positive in even genus although its multiplier is $`-1`. In genus
+one the multiplier is the determinant, and $`\operatorname{GSp}^+(2, R)` is Mathlib's
+{name}`Matrix.GLPos` ({forward}`TauCeti.GSpPos.eq_GLPos`).
 
 ## Main definitions
 
-* `TauCeti.GSpPos l R`: the positive similitudes, as a subgroup of `GL (l ⊕ l) R`.
-* `TauCeti.GSpPos.multiplier l R : GSpPos l R →* Rˣ`: the multiplier `μ`, with
-  `γ J γᵀ = μ(γ) • J`.
+* {forward}`TauCeti.GSpPos` $`l` $`R`: the positive similitudes, as a subgroup of
+  $`\operatorname{GL} (l \oplus l) R`.
+* {forward}`TauCeti.GSpPos.multiplier` $`l` $`R`, a group homomorphism from
+  {forward}`TauCeti.GSpPos` $`l` $`R` to $`R^\times`: the multiplier $`\mu`, with
+  $`\gamma J \gamma^T = \mu(\gamma) \cdot J`.
 
 ## Main results
 
-* `TauCeti.GSpPos.le_GSp` and `TauCeti.GSpPos.mem_iff_multiplier_pos`: a positive similitude is a
-  similitude, and a similitude is positive exactly when its multiplier is.
-* `TauCeti.GSpPos.mem_iff'`: membership in the transposed form `γᵀ J γ = c • J` with `c > 0`,
-  from which the block relations `Aᵀ C = Cᵀ A`, `Bᵀ D = Dᵀ B`, `Aᵀ D - Cᵀ B = c` are read off.
-* `TauCeti.GSpPos.GLSymplectic_le_GSpPos`: symplectic matrices are positive similitudes.
-* `TauCeti.GSpPos.siegelCocharacter_mem_iff`: `diag(1, c)` is a positive similitude exactly when
-  `c > 0`.
-* `TauCeti.GSpPos.eq_GLPos`: in genus one, `GSp⁺(2, R) = GL⁺(2, R)`.
-* `TauCeti.GSpPos.multiplier_pos` and `TauCeti.GSpPos.ker_multiplier`: the multiplier is
-  positive, and its kernel is the symplectic group.
-* `TauCeti.GSpPos.multiplier_eq_det_reindex` and `TauCeti.GSpPos.det_reindex_pos`: in genus one
-  the multiplier of `γ ∈ GSp⁺(2, R)` is the determinant of `γ` read as a `2 × 2` matrix, which is
-  therefore positive.
+* {forward}`TauCeti.GSpPos.le_GSp` and {forward}`TauCeti.GSpPos.mem_iff_multiplier_pos`: a positive
+  similitude is a similitude, and a similitude is positive exactly when its multiplier is.
+* {forward}`TauCeti.GSpPos.mem_iff'`: membership in the transposed form
+  $`\gamma^T J \gamma = c \cdot J` with $`c > 0`, from which the block relations $`A^T C = C^T A`,
+  $`B^T D = D^T B`, $`A^T D - C^T B = c` are read off.
+* {forward}`TauCeti.GSpPos.GLSymplectic_le_GSpPos`: symplectic matrices are positive similitudes.
+* {forward}`TauCeti.GSpPos.siegelCocharacter_mem_iff`: $`\operatorname{diag}(1, c)` is a positive
+  similitude exactly when $`c > 0`.
+* {forward}`TauCeti.GSpPos.eq_GLPos`: in genus one,
+  $`\operatorname{GSp}^+(2, R) = \operatorname{GL}^+(2, R)`.
+* {forward}`TauCeti.GSpPos.multiplier_pos` and {forward}`TauCeti.GSpPos.ker_multiplier`: the
+  multiplier is positive, and its kernel is the symplectic group.
+* {forward}`TauCeti.GSpPos.multiplier_eq_det_reindex` and {forward}`TauCeti.GSpPos.det_reindex_pos`:
+  in genus one the multiplier of $`\gamma \in \operatorname{GSp}^+(2, R)` is the determinant of
+  $`\gamma` read as a $`2 \times 2` matrix, which is therefore positive.
 
 ## References
 
-* G. van der Geer, *Siegel modular forms and their applications*, in *The 1-2-3 of modular
-  forms*, Springer (2008), §1: the group `GSp⁺_{2g}(ℝ)` acting on the Siegel upper half space.
+* G. van der Geer, _Siegel modular forms and their applications_, in *The 1-2-3 of modular forms*,
+  Springer (2008), §1: the group $`\operatorname{GSp}^+_{2g}(\mathbb{R})` acting on the Siegel upper
+  half space.
 -/
 
 public section
@@ -66,8 +76,9 @@ namespace TauCeti
 variable (l : Type*) [DecidableEq l] [Fintype l] (R : Type*) [CommRing R] [LinearOrder R]
   [IsStrictOrderedRing R]
 
-/-- The group `GSp⁺(l ⊕ l, R)` of **positive symplectic similitudes**: the invertible matrices `γ`
-with `γ J γᵀ = c • J` for some positive unit `c`, where `J = Matrix.J l R`. -/
+/-- The group $`\operatorname{GSp}^+(l \oplus l, R)` of *positive symplectic similitudes*: the
+invertible matrices $`\gamma` with $`\gamma J \gamma^T = c \cdot J` for some positive unit $`c`,
+where $`J` $`=` {name}`Matrix.J` $`l` $`R`. -/
 def GSpPos : Subgroup (GL (l ⊕ l) R) where
   carrier := {M | ∃ c : Rˣ, 0 < (c : R) ∧
     (M : Matrix (l ⊕ l) (l ⊕ l) R) * J l R * (M : Matrix (l ⊕ l) (l ⊕ l) R)ᵀ = (c : R) • J l R}
@@ -85,14 +96,16 @@ namespace GSpPos
 
 variable {l R}
 
-/-- Membership in `GSp⁺`, in the form `γ J γᵀ = c • J` with `c > 0`. -/
+/-- Membership in $`\operatorname{GSp}^+`, in the form $`\gamma J \gamma^T = c \cdot J` with
+$`c > 0`. -/
 theorem mem_iff {M : GL (l ⊕ l) R} :
     M ∈ GSpPos l R ↔ ∃ c : Rˣ, 0 < (c : R) ∧
       (M : Matrix (l ⊕ l) (l ⊕ l) R) * J l R * (M : Matrix (l ⊕ l) (l ⊕ l) R)ᵀ =
         (c : R) • J l R :=
   Iff.rfl
 
-/-- Membership in `GSp⁺`, in the transposed form `γᵀ J γ = c • J` with `c > 0`. -/
+/-- Membership in $`\operatorname{GSp}^+`, in the transposed form $`\gamma^T J \gamma = c \cdot J`
+with $`c > 0`. -/
 theorem mem_iff' {M : GL (l ⊕ l) R} :
     M ∈ GSpPos l R ↔ ∃ c : Rˣ, 0 < (c : R) ∧
       (M : Matrix (l ⊕ l) (l ⊕ l) R)ᵀ * J l R * (M : Matrix (l ⊕ l) (l ⊕ l) R) =
@@ -104,19 +117,19 @@ variable (l R) in
 theorem le_GSp : GSpPos l R ≤ GSp l R :=
   fun _ ⟨c, _, hc⟩ ↦ GSp.mem_iff.2 ⟨c, hc⟩
 
-/-- **A similitude is positive exactly when its multiplier is positive.** -/
+/-- *A similitude is positive exactly when its multiplier is positive.* -/
 theorem mem_iff_multiplier_pos [Nonempty l] {M : GSp l R} :
     (M : GL (l ⊕ l) R) ∈ GSpPos l R ↔ 0 < (GSp.multiplier l R M : R) := by
   refine ⟨fun ⟨c, hc, hMc⟩ ↦ ?_, fun h ↦ ⟨_, h, GSp.mul_J_mul_transpose M⟩⟩
   rwa [GSp.multiplier_eq_iff.2 hMc]
 
-/-- The diagonal similitude `diag(1, c)` is positive exactly when `c` is. -/
+/-- The diagonal similitude $`\operatorname{diag}(1, c)` is positive exactly when {lean}`c` is. -/
 theorem siegelCocharacter_mem_iff [Nonempty l] {c : Rˣ} :
     ((GSp.siegelCocharacter l R c : GSp l R) : GL (l ⊕ l) R) ∈ GSpPos l R ↔ 0 < (c : R) := by
   rw [mem_iff_multiplier_pos, GSp.multiplier_siegelCocharacter]
 
-/-- **In genus one, `GSp⁺(2, R)` is `GL⁺(2, R)`**: every invertible matrix is a similitude with
-multiplier its determinant. -/
+/-- *In genus one, $`\operatorname{GSp}^+(2, R)` is $`\operatorname{GL}^+(2, R)`*: every invertible
+matrix is a similitude with multiplier its determinant. -/
 theorem eq_GLPos [Unique l] : GSpPos l R = GLPos (l ⊕ l) R := by
   ext M
   rw [mem_glpos, mem_iff']
@@ -128,7 +141,7 @@ theorem eq_GLPos [Unique l] : GSpPos l R = GLPos (l ⊕ l) R := by
       rw [GeneralLinearGroup.val_det_apply, Matrix.transpose_mul_J_mul_eq_det_smul]⟩
 
 variable (l R) in
-/-- Symplectic matrices are positive similitudes, with multiplier `1`. -/
+/-- Symplectic matrices are positive similitudes, with multiplier $`1`. -/
 theorem GLSymplectic_le_GSpPos : GLSymplectic l R ≤ GSpPos l R :=
   fun _ hM ↦ ⟨1, one_pos, by rw [Units.val_one, one_smul]; exact GLSymplectic.mem_iff.1 hM⟩
 
@@ -137,11 +150,12 @@ section Multiplier
 variable [Nonempty l]
 
 variable (l R) in
-/-- The **multiplier** `μ : GSp⁺ →* Rˣ` of a positive similitude, characterized by
-`γ J γᵀ = μ(γ) • J` (`TauCeti.GSpPos.mul_J_mul_transpose`); it is the similitude multiplier
-`TauCeti.GSp.multiplier` restricted to `GSp⁺`, so it is positive
-(`TauCeti.GSpPos.multiplier_pos`), and its kernel is the symplectic group
-(`TauCeti.GSpPos.ker_multiplier`). -/
+/-- The *multiplier* $`\mu`, a monoid homomorphism from $`\operatorname{GSp}^+` to $`R^\times`, of a
+positive similitude, characterized by $`\gamma J \gamma^T = \mu(\gamma) \cdot J`
+({forward}`TauCeti.GSpPos.mul_J_mul_transpose`); it is the similitude multiplier
+{name}`TauCeti.GSp.multiplier` restricted to $`\operatorname{GSp}^+`, so it is positive
+({forward}`TauCeti.GSpPos.multiplier_pos`), and its kernel is the symplectic group
+({forward}`TauCeti.GSpPos.ker_multiplier`). -/
 noncomputable def multiplier : GSpPos l R →* Rˣ :=
   (GSp.multiplier l R).comp (Subgroup.inclusion (le_GSp l R))
 
@@ -150,30 +164,30 @@ theorem multiplier_apply (γ : GSpPos l R) :
     multiplier l R γ = GSp.multiplier l R (Subgroup.inclusion (le_GSp l R) γ) :=
   (rfl)
 
-/-- **The defining identity of the multiplier**: `γ J γᵀ = μ(γ) • J`. -/
+/-- *The defining identity of the multiplier*: $`\gamma J \gamma^T = \mu(\gamma) \cdot J`. -/
 theorem mul_J_mul_transpose (γ : GSpPos l R) :
     ((γ : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) * J l R *
         ((γ : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R)ᵀ =
       (multiplier l R γ : R) • J l R :=
   GSp.mul_J_mul_transpose (Subgroup.inclusion (le_GSp l R) γ)
 
-/-- **The multiplier of a positive similitude is positive.** -/
+/-- *The multiplier of a positive similitude is positive.* -/
 theorem multiplier_pos (γ : GSpPos l R) : 0 < (multiplier l R γ : R) :=
   mem_iff_multiplier_pos.1 γ.property
 
-/-- A positive similitude is symplectic exactly when its multiplier is `1`. -/
+/-- A positive similitude is symplectic exactly when its multiplier is $`1`. -/
 theorem mem_GLSymplectic_iff (γ : GSpPos l R) :
     (γ : GL (l ⊕ l) R) ∈ GLSymplectic l R ↔ multiplier l R γ = 1 :=
   GSp.mem_GLSymplectic_iff (Subgroup.inclusion (le_GSp l R) γ)
 
 variable (l R) in
-/-- **The kernel of the multiplier on `GSp⁺` is the symplectic group.** -/
+/-- *The kernel of the multiplier on $`\operatorname{GSp}^+` is the symplectic group.* -/
 theorem ker_multiplier :
     (multiplier l R).ker = (GLSymplectic l R).subgroupOf (GSpPos l R) := by
   ext γ
   rw [MonoidHom.mem_ker, Subgroup.mem_subgroupOf, mem_GLSymplectic_iff]
 
-/-- A symplectic matrix, read as a positive similitude, has multiplier `1`. -/
+/-- A symplectic matrix, read as a positive similitude, has multiplier $`1`. -/
 @[simp]
 theorem multiplier_inclusion (γ : GLSymplectic l R) :
     multiplier l R (Subgroup.inclusion (GLSymplectic_le_GSpPos l R) γ) = 1 :=
@@ -181,8 +195,9 @@ theorem multiplier_inclusion (γ : GLSymplectic l R) :
 
 end Multiplier
 
-/-- **In genus one the multiplier is the determinant**: the multiplier `μ(γ)` of
-`γ ∈ GSp⁺(2, R)` is the determinant of `γ` read as a `2 × 2` matrix. -/
+/-- *In genus one the multiplier is the determinant*: the multiplier $`\mu(\gamma)` of
+$`\gamma \in \operatorname{GSp}^+(2, R)` is the determinant of {lean}`γ` read as a $`2 \times 2`
+matrix. -/
 theorem multiplier_eq_det_reindex (γ : GSpPos (Fin 1) R) :
     (multiplier (Fin 1) R γ : R) =
       (GeneralLinearGroup.reindex (n := Fin 2) R finSumFinEquiv (γ : GL (Fin 1 ⊕ Fin 1) R) :
@@ -190,7 +205,8 @@ theorem multiplier_eq_det_reindex (γ : GSpPos (Fin 1) R) :
   rw [multiplier_apply, GSp.multiplier_eq_det, GeneralLinearGroup.val_det_apply]
   simp
 
-/-- **In genus one a positive similitude has positive determinant**, read as a `2 × 2` matrix. -/
+/-- *In genus one a positive similitude has positive determinant*, read as a $`2 \times 2` matrix.
+-/
 theorem det_reindex_pos (γ : GSpPos (Fin 1) R) :
     0 < (GeneralLinearGroup.reindex (n := Fin 2) R finSumFinEquiv (γ : GL (Fin 1 ⊕ Fin 1) R) :
       Matrix (Fin 2) (Fin 2) R).det :=

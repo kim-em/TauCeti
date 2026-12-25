@@ -12,44 +12,49 @@ public import Mathlib.LinearAlgebra.Matrix.MvPolynomial
 -- The `GL` notation, the coercion of an element of `GL n k` to a matrix,
 -- `Matrix.GeneralLinearGroup.det` and `Matrix.GeneralLinearGroup.det_ne_zero`.
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomial and rational functions on the general linear group
 
-Two subalgebras of the `k`-valued functions on `GL n k`: the functions given by a polynomial in the
-matrix entries, and those given by such a polynomial divided by a power of the determinant.  They
-are the coordinate-level bookkeeping behind the polynomial and rational representations of
-`GL n ℂ`, where a representation is polynomial or rational exactly when all of its matrix
-coefficients lie in one of them.
+Two subalgebras of the $`k`-valued functions on $`\operatorname{GL}(n, k)`: the functions given by a
+polynomial in the matrix entries, and those given by such a polynomial divided by a power of the
+determinant. They are the coordinate-level bookkeeping behind the polynomial and rational
+representations of $`\operatorname{GL} n \mathbb{C}`, where a representation is polynomial or
+rational exactly when all of its matrix coefficients lie in one of them.
 
-The rational condition is stated multiplicatively, as `det ^ m * f` being polynomial, so that no
+The rational condition is stated multiplicatively, as $`\det^m \cdot f` being polynomial, so that no
 inverse is taken and it lives over an arbitrary commutative ring, as the polynomial condition does
 over an arbitrary commutative semiring;
-`TauCeti.Matrix.GeneralLinearGroup.mem_rationalFunctions_iff_inv` is the equivalent `(det ^ m)⁻¹`
-form over a field.
+{forward}`TauCeti.Matrix.GeneralLinearGroup.mem_rationalFunctions_iff_inv` is the equivalent
+$`(\det^m)^{-1}` form over a field.
 
-Over a finite field every function on the finite set `GL n k` is the evaluation of a polynomial in
-the matrix entries, so `TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions k n` is then the whole
-function algebra and the distinction between the two collapses.  Consumers for which the distinction
-is the point work over an infinite field.
+Over a finite field every function on the finite set $`\operatorname{GL}(n, k)` is the evaluation of
+a polynomial in the matrix entries, so
+{forward}`TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions` applied to $`k` and $`n` is then
+the whole function algebra and the distinction between the two collapses. Consumers for which the
+distinction is the point work over an infinite field.
 
 ## Main definitions
 
-* `TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions`,
-  `TauCeti.Matrix.GeneralLinearGroup.rationalFunctions`: the two subalgebras of `GL (Fin n) k → k`.
+* {forward}`TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions`,
+  {forward}`TauCeti.Matrix.GeneralLinearGroup.rationalFunctions`: the two subalgebras of
+  $`\operatorname{GL}(\operatorname{Fin}(n), k) \to k`.
 
 ## Main results
 
-* `TauCeti.Matrix.GeneralLinearGroup.det_zpow_mem_rationalFunctions`: every integral power of the
-  determinant is a rational function.
-* `TauCeti.Matrix.GeneralLinearGroup.entry_inv_mem_rationalFunctions`: so is every entry of the
-  inverse matrix.
-* `TauCeti.Matrix.GeneralLinearGroup.comp_inv_mem_rationalFunctions`: the rational functions are
-  stable under inversion `g ↦ g⁻¹`.
-* `TauCeti.Matrix.GeneralLinearGroup.exists_forall_det_pow_mul_eq_of_forall_mem_rationalFunctions`
+* {forward}`TauCeti.Matrix.GeneralLinearGroup.det_zpow_mem_rationalFunctions`: every integral power
+  of the determinant is a rational function.
+* {forward}`TauCeti.Matrix.GeneralLinearGroup.entry_inv_mem_rationalFunctions`: so is every entry of
+  the inverse matrix.
+* {forward}`TauCeti.Matrix.GeneralLinearGroup.comp_inv_mem_rationalFunctions`: the rational
+  functions are stable under inversion $`g \mapsto g^{-1}`.
+* {forward}`TauCeti.Matrix.GeneralLinearGroup.exists_forall_det_pow_mul_eq_of_forall_mem_rationalFunctions`
   and its field form
-  `TauCeti.Matrix.GeneralLinearGroup.exists_forall_eq_inv_mul_of_forall_mem_rationalFunctions`: a
-  finite family of rational functions admits a common denominator.
+  {forward}`TauCeti.Matrix.GeneralLinearGroup.exists_forall_eq_inv_mul_of_forall_mem_rationalFunctions`:
+  a finite family of rational functions admits a common denominator.
 -/
 
 public section
@@ -67,15 +72,15 @@ section CommSemiring
 variable {k : Type u} [CommSemiring k] {n : ℕ}
 
 variable (k n) in
-/-- **The polynomial functions on `GL n k`**: those `f : GL (Fin n) k → k` obtained by evaluating a
-polynomial in the matrix entries, that is, the range of the algebra map sending the variable indexed
-by `(i, j)` to the `(i, j)` entry. -/
+/-- *The polynomial functions on $`\operatorname{GL}(n, k)`*: those $`f` of type
+{lean}`GL (Fin n) k → k` obtained by evaluating a polynomial in the matrix entries, that is, the
+range of the algebra map sending the variable indexed by $`(i, j)` to the $`(i, j)` entry. -/
 noncomputable def polynomialFunctions : Subalgebra k (GL (Fin n) k → k) :=
   (MvPolynomial.aeval fun p : Fin n × Fin n =>
     fun g : GL (Fin n) k => (g : Matrix (Fin n) (Fin n) k) p.1 p.2).range
 
-/-- Evaluating the generator of `TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions` at a group
-element is evaluation of the polynomial at the entries of that element. -/
+/-- Evaluating the generator of {name}`TauCeti.Matrix.GeneralLinearGroup.polynomialFunctions` at a
+group element is evaluation of the polynomial at the entries of that element. -/
 private theorem aeval_entry_apply (P : MvPolynomial (Fin n × Fin n) k) (g : GL (Fin n) k) :
     (MvPolynomial.aeval fun p : Fin n × Fin n =>
         fun h : GL (Fin n) k => (h : Matrix (Fin n) (Fin n) k) p.1 p.2) P g
@@ -84,8 +89,8 @@ private theorem aeval_entry_apply (P : MvPolynomial (Fin n × Fin n) k) (g : GL 
     (fun p : Fin n × Fin n => fun h : GL (Fin n) k => (h : Matrix (Fin n) (Fin n) k) p.1 p.2)
     (Pi.evalAlgHom k (fun _ : GL (Fin n) k => k) g) P
 
-/-- **Membership in the polynomial functions**: `f` is polynomial exactly when some polynomial in
-the matrix entries evaluates to `f g` at every `g`. -/
+/-- *Membership in the polynomial functions*: {lean}`f` is polynomial exactly when some polynomial
+in the matrix entries evaluates to $`f(g)` at every $`g`. -/
 theorem mem_polynomialFunctions {f : GL (Fin n) k → k} :
     f ∈ polynomialFunctions k n ↔ ∃ P : MvPolynomial (Fin n × Fin n) k, ∀ g : GL (Fin n) k,
       f g = MvPolynomial.eval (fun p => (g : Matrix (Fin n) (Fin n) k) p.1 p.2) P := by
@@ -109,11 +114,12 @@ variable {k : Type u} [CommRing k] {n : ℕ}
 
 variable (k n)
 
-/-- **The rational functions on `GL n k`**: those `f : GL (Fin n) k → k` some determinant power of
-which is polynomial in the matrix entries.  Stated multiplicatively, as `det ^ m * f` being
-polynomial, so that no inverse is taken and the definition makes sense over a commutative ring;
-`TauCeti.Matrix.GeneralLinearGroup.mem_rationalFunctions_iff_inv` is the form with `(det ^ m)⁻¹`
-over a field. -/
+/-- *The rational functions on $`\operatorname{GL}(n, k)`*: those $`f` of type
+{lean}`GL (Fin n) k → k` some determinant power of which is polynomial in the matrix entries. Stated
+multiplicatively, as $`\det^m \cdot f` being polynomial, so that no inverse is taken and the
+definition makes sense over a commutative ring;
+{forward}`TauCeti.Matrix.GeneralLinearGroup.mem_rationalFunctions_iff_inv` is the form with
+$`(\det^m)^{-1}` over a field. -/
 noncomputable def rationalFunctions : Subalgebra k (GL (Fin n) k → k) where
   carrier := {f | ∃ (P : MvPolynomial (Fin n × Fin n) k) (m : ℕ), ∀ g : GL (Fin n) k,
     (g : Matrix (Fin n) (Fin n) k).det ^ m * f g
@@ -136,8 +142,8 @@ noncomputable def rationalFunctions : Subalgebra k (GL (Fin n) k → k) where
 
 variable {k n}
 
-/-- **Membership in the rational functions**: `f` is rational exactly when some determinant power
-`det ^ m` makes `det ^ m * f` the evaluation of a polynomial in the matrix entries. -/
+/-- *Membership in the rational functions*: {lean}`f` is rational exactly when some determinant
+power $`\det^m` makes $`\det^m \cdot f` the evaluation of a polynomial in the matrix entries. -/
 theorem mem_rationalFunctions {f : GL (Fin n) k → k} :
     f ∈ rationalFunctions k n ↔ ∃ (P : MvPolynomial (Fin n × Fin n) k) (m : ℕ),
       ∀ g : GL (Fin n) k, (g : Matrix (Fin n) (Fin n) k).det ^ m * f g
@@ -158,8 +164,8 @@ theorem det_mem_polynomialFunctions :
   mem_polynomialFunctions.mpr ⟨(_root_.Matrix.mvPolynomialX (Fin n) (Fin n) k).det, fun g => by
     rw [RingHom.map_det, _root_.Matrix.mvPolynomialX_mapMatrix_eval]⟩
 
-/-- **Every integral determinant power is a rational function.**  For `0 ≤ m` it is even a
-polynomial function, by `TauCeti.Matrix.GeneralLinearGroup.det_mem_polynomialFunctions`. -/
+/-- *Every integral determinant power is a rational function.*  For $`0 \le m` it is even a
+polynomial function, by {name}`TauCeti.Matrix.GeneralLinearGroup.det_mem_polynomialFunctions`. -/
 @[simp]
 theorem det_zpow_mem_rationalFunctions (m : ℤ) :
     (fun g : GL (Fin n) k => ((_root_.Matrix.GeneralLinearGroup.det g ^ m : kˣ) : k))
@@ -175,8 +181,9 @@ theorem det_zpow_mem_rationalFunctions (m : ℤ) :
   rw [map_pow, RingHom.map_det, _root_.Matrix.mvPolynomialX_mapMatrix_eval]
   simpa [Units.val_pow_eq_pow_val] using congrArg Units.val h
 
-/-- **The entries of the inverse matrix are rational functions**: `det g` times an entry of `g⁻¹`
-is the corresponding entry of the adjugate of `g`, a polynomial in the entries of `g`. -/
+/-- *The entries of the inverse matrix are rational functions*: $`\det g` times an entry of
+$`g^{-1}` is the corresponding entry of the adjugate of $`g`, a polynomial in the entries of $`g`.
+-/
 theorem entry_inv_mem_rationalFunctions (i j : Fin n) :
     (fun g : GL (Fin n) k => ((g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) i j)
       ∈ rationalFunctions k n := by
@@ -190,7 +197,7 @@ theorem entry_inv_mem_rationalFunctions (i j : Fin n) :
   simp [← hadj, _root_.Matrix.coe_units_inv, _root_.Matrix.inv_def, ← mul_assoc,
     Ring.mul_inverse_cancel _ (_root_.Matrix.isUnits_det_units g)]
 
-/-- **A finite family of rational functions has a common denominator**: a single determinant power
+/-- *A finite family of rational functions has a common denominator*: a single determinant power
 and a family of numerator polynomials express every member of the family. -/
 theorem exists_forall_det_pow_mul_eq_of_forall_mem_rationalFunctions {ι : Type w} [Finite ι]
     {f : ι → GL (Fin n) k → k} (hf : ∀ i, f i ∈ rationalFunctions k n) :
@@ -205,8 +212,8 @@ theorem exists_forall_det_pow_mul_eq_of_forall_mem_rationalFunctions {ι : Type 
   rw [map_mul, map_pow, RingHom.map_det, _root_.Matrix.mvPolynomialX_mapMatrix_eval]
   simp [← hPm i g, ← mul_assoc, ← pow_add, Nat.sub_add_cancel hle]
 
-/-- A polynomial in the entries of `g⁻¹` is a rational function of `g`, since the entries of `g⁻¹`
-are (`TauCeti.Matrix.GeneralLinearGroup.entry_inv_mem_rationalFunctions`). -/
+/-- A polynomial in the entries of $`g^{-1}` is a rational function of $`g`, since the entries of
+$`g^{-1}` are ({name}`TauCeti.Matrix.GeneralLinearGroup.entry_inv_mem_rationalFunctions`). -/
 theorem eval_inv_mem_rationalFunctions (P : MvPolynomial (Fin n × Fin n) k) :
     (fun g : GL (Fin n) k ↦ MvPolynomial.eval
       (fun p ↦ ((g⁻¹ : GL (Fin n) k) : Matrix (Fin n) (Fin n) k) p.1 p.2) P) ∈
@@ -222,9 +229,10 @@ theorem eval_inv_mem_rationalFunctions (P : MvPolynomial (Fin n × Fin n) k) :
     simp only [map_mul, eval_X]
     exact mul_mem hp (entry_inv_mem_rationalFunctions i.1 i.2)
 
-/-- **Rational functions are stable under inversion**: if `f` is a rational function on `GL n k`,
-so is `g ↦ f g⁻¹`. If `det g ^ m * f g = P(g)`, then `f g⁻¹ = det g ^ m * P(g⁻¹)`
-(`TauCeti.Matrix.GeneralLinearGroup.eval_inv_mem_rationalFunctions`). -/
+/-- *Rational functions are stable under inversion*: if {lean}`f` is a rational function on
+$`\operatorname{GL}(n, k)`, so is $`g \mapsto f g^{-1}`. If $`\det g^m \cdot f(g) = P(g)`, then
+$`f(g^{-1}) = \det g^m \cdot P(g^{-1})`
+({name}`TauCeti.Matrix.GeneralLinearGroup.eval_inv_mem_rationalFunctions`). -/
 theorem comp_inv_mem_rationalFunctions {f : GL (Fin n) k → k} (hf : f ∈ rationalFunctions k n) :
     (fun g ↦ f g⁻¹) ∈ rationalFunctions k n := by
   obtain ⟨P, m, hP⟩ := mem_rationalFunctions.mp hf
@@ -244,7 +252,7 @@ section Field
 
 variable {k : Type u} [Field k] {n : ℕ}
 
-/-- Over a field, membership in the rational functions is the expected statement that `f` is a
+/-- Over a field, membership in the rational functions is the expected statement that {lean}`f` is a
 polynomial in the matrix entries divided by a power of the determinant. -/
 theorem mem_rationalFunctions_iff_inv {f : GL (Fin n) k → k} :
     f ∈ rationalFunctions k n ↔ ∃ (P : MvPolynomial (Fin n × Fin n) k) (m : ℕ),
@@ -256,7 +264,7 @@ theorem mem_rationalFunctions_iff_inv {f : GL (Fin n) k → k} :
     pow_ne_zero _ (_root_.Matrix.GeneralLinearGroup.det_ne_zero g)
   rw [eq_comm, eq_inv_mul_iff_mul_eq₀ hdet, eq_comm]
 
-/-- **A finite family of rational functions has a common denominator**, in the form with the
+/-- *A finite family of rational functions has a common denominator*, in the form with the
 determinant power inverted.  This is what lets the coordinate form of rationality carry a single
 exponent for the whole matrix. -/
 theorem exists_forall_eq_inv_mul_of_forall_mem_rationalFunctions {ι : Type w} [Finite ι]

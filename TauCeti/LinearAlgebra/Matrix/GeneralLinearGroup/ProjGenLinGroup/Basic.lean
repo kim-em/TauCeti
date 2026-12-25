@@ -6,24 +6,28 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Classes of matrices in `PGL(n, R)`
+# Classes of matrices in $`\operatorname{PGL}(n, R)`
 
-Two invertible matrices have the same class in `PGL(n, R)` exactly when they differ by a scalar
-unit, `Matrix.ProjGenLinGroup.mk_eq_mk_iff`. This file records consequences phrased with
-scalar multiples of matrices and with scalar matrices.
+Two invertible matrices have the same class in $`\operatorname{PGL}(n, R)` exactly when they differ
+by a scalar unit, {name}`Matrix.ProjGenLinGroup.mk_eq_mk_iff`. This file records consequences
+phrased with scalar multiples of matrices and with scalar matrices.
 
 ## Main statements
 
-* `Matrix.ProjGenLinGroup.exists_mul_eq_smul_mul_of_commute`: matrices whose classes in `PGL`
-  commute, commute up to a scalar.
-* `Matrix.ProjGenLinGroup.mk_eq_mk_of_val_eq_smul`: an invertible matrix that is a scalar
+* {forward}`Matrix.ProjGenLinGroup.exists_mul_eq_smul_mul_of_commute`: matrices whose classes in
+  $`\operatorname{PGL}` commute, commute up to a scalar.
+* {forward}`Matrix.ProjGenLinGroup.mk_eq_mk_of_val_eq_smul`: an invertible matrix that is a scalar
   multiple of another has the same class.
-* `Matrix.ProjGenLinGroup.map_mk_eq_one_of_map_eq_scalar`: an invertible matrix that becomes a
-  scalar matrix under a ring homomorphism `f` is trivial in `PGL` after `f`.
-* `Matrix.ProjGenLinGroup.exists_mulVec_eq_smul_of_mk_eq_mk`: matrices with the same class have
-  the same eigenvectors.
+* {forward}`Matrix.ProjGenLinGroup.map_mk_eq_one_of_map_eq_scalar`: an invertible matrix that
+  becomes a scalar matrix under a ring homomorphism $`f` is trivial in $`\operatorname{PGL}` after
+  $`f`.
+* {forward}`Matrix.ProjGenLinGroup.exists_mulVec_eq_smul_of_mk_eq_mk`: matrices with the same class
+  have the same eigenvectors.
 -/
 
 public section
@@ -36,7 +40,8 @@ namespace Matrix.ProjGenLinGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- Two invertible matrices whose classes in `PGL(n, R)` commute, commute up to a scalar. -/
+/-- Two invertible matrices whose classes in $`\operatorname{PGL}(n, R)` commute, commute up to a
+scalar. -/
 theorem exists_mul_eq_smul_mul_of_commute {R : Type*} [CommRing R] {X Y : GL n R}
     (h : Commute (mk X) (mk Y)) :
     ∃ c : R, (X : Matrix n n R) * Y = c • ((Y : Matrix n n R) * X) := by
@@ -47,7 +52,7 @@ theorem exists_mul_eq_smul_mul_of_commute {R : Type*} [CommRing R] {X Y : GL n R
   simp [Matrix.scalar_apply, ← Matrix.smul_eq_mul_diagonal]
 
 /-- An invertible matrix that is a scalar multiple of another has the same class in
-`PGL(n, R)`. -/
+$`\operatorname{PGL}(n, R)`. -/
 theorem mk_eq_mk_of_val_eq_smul {R : Type*} [CommRing R] {X Y : GL n R} {c : R}
     (h : (X : Matrix n n R) = c • (Y : Matrix n n R)) : mk X = mk Y := by
   -- Over the empty index type `GL n R` is trivial; otherwise `c` is a unit, since
@@ -62,17 +67,17 @@ theorem mk_eq_mk_of_val_eq_smul {R : Type*} [CommRing R] {X Y : GL n R} {c : R}
   rw [Units.val_mul, GeneralLinearGroup.coe_scalar, h]
   simp [Matrix.scalar_apply, ← Matrix.smul_eq_mul_diagonal, smul_smul]
 
-/-- An invertible matrix whose image under a ring homomorphism `f` is a scalar matrix has trivial
-class in `PGL(n, S)` after `f`. For instance, an integral matrix that is scalar modulo `p` is
-trivial in `PGL(n, ℤ/p)`. -/
+/-- An invertible matrix whose image under a ring homomorphism {lean}`f` is a scalar matrix has
+trivial class in $`\operatorname{PGL}(n, S)` after {lean}`f`. For instance, an integral matrix that
+is scalar modulo $`p` is trivial in $`\operatorname{PGL}(n, \mathbb{Z}/p)`. -/
 theorem map_mk_eq_one_of_map_eq_scalar {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     {g : GL n R} {c : S} (hg : (g : Matrix n n R).map f = Matrix.scalar n c) :
     map f (mk g) = 1 := by
   rw [map_mk, mk_eq_one, GeneralLinearGroup.mem_center_iff_val_mem_range_scalar]
   exact ⟨c, hg.symm⟩
 
-/-- Two invertible matrices with the same class in `PGL(n, R)` have the same eigenvectors: an
-eigenvector of the first is an eigenvector of the second. -/
+/-- Two invertible matrices with the same class in $`\operatorname{PGL}(n, R)` have the same
+eigenvectors: an eigenvector of the first is an eigenvector of the second. -/
 theorem exists_mulVec_eq_smul_of_mk_eq_mk {R : Type*} [CommRing R] {A B : GL n R}
     (h : mk A = mk B) {c : R} {w : n → R} (hw : (A : Matrix n n R) *ᵥ w = c • w) :
     ∃ d : R, (B : Matrix n n R) *ᵥ w = d • w := by

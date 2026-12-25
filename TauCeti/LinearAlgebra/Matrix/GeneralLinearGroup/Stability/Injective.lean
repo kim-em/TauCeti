@@ -9,30 +9,36 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.RingTheory.StableRange
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.Surjective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vaserstein's injective stability theorem for general linear groups
 
-Over a possibly noncommutative ring `R` of Bass stable range at most `s`
-(`TauCeti.HasStableRangeLE R s`), whenever `s + 1 ≤ Fintype.card n`, an invertible matrix
-`g : GL n R` whose block stabilization `fromBlocks g 0 0 1` lies in
-`elementarySubgroup (n ⊕ k) R` already lies in `elementarySubgroup n R`.
+Over a possibly noncommutative ring $`R` of Bass stable range at most $`s`
+({name}`TauCeti.HasStableRangeLE` $`R` $`s`), whenever $`s + 1 \le \operatorname{card}(n)`, an
+invertible matrix $`g : \operatorname{GL}(n, R)` whose block stabilization
+$`\operatorname{fromBlocks}(g, 0, 0, 1)` lies in $`\operatorname{elementarySubgroup}(n \oplus k, R)`
+already lies in $`\operatorname{elementarySubgroup}(n, R)`.
 
-The proof constructs Vaserstein's right `E_{m + 1}(R)`-invariant retraction
-`GL (m ⊕ Unit) R → GL m R ⧸ E m R` by shortening the bottom row of `A : GL (m ⊕ Unit) R` via
-lower block-unipotent matrices, clearing the bottom row to `(0, 1)`, extracting the upper-left
-`m × m` block modulo `E m R`, and proving right-invariance under all elementary transvections on
-`m ⊕ Unit`.
+The proof constructs Vaserstein's right $`E_{m + 1}(R)`-invariant retraction
+$`\operatorname{GL}(m \oplus \operatorname{Unit}, R) \to \operatorname{GL}(m, R) / E(m, R)` by
+shortening the bottom row of $`A : \operatorname{GL}(m \oplus \operatorname{Unit}, R)` via lower
+block-unipotent matrices, clearing the bottom row to $`(0, 1)`, extracting the upper-left
+$`m \times m` block modulo $`E(m, R)`, and proving right-invariance under all elementary
+transvections on {forward_lean}`m ⊕ Unit`.
 
 ## Main results
 
-* `TauCeti.injective_stability`: Vaserstein's injective stability theorem for `GL n R`.
+* {forward}`TauCeti.injective_stability`: Vaserstein's injective stability theorem for
+  $`\operatorname{GL}(n, R)`.
 
 ## References
 
-* L. N. Vaserstein, *On the stabilization of the general linear group over a ring*, Mathematics of
+* L. N. Vaserstein, _On the stabilization of the general linear group over a ring_, Mathematics of
   the USSR-Sbornik 8 (1969), 383–400.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Remark 1.2.5 and Exercise 1.3.
 -/
 
@@ -134,8 +140,8 @@ private theorem isUnimodular_sumElim_bot (A : GL (m ⊕ Unit) R) :
     ext (j | ⟨⟩) <;> rfl
   exact h ▸ A.isUnimodular_apply (Sum.inr ())
 
-/-- Right elementary factor clearing the bottom row `(a, d)` of `A : GL (m ⊕ Unit) R` to `(0, 1)`
-from a right-inverse witness `b` with `a ⬝ᵥ b = 1`. -/
+/-- Right elementary factor clearing the bottom row $`(a, d)` of {lean}`A : GL (m ⊕ Unit) R` to
+$`(0, 1)` from a right-inverse witness {lean}`b` with $`a \cdot b = 1`. -/
 private def clearLastRowFactor (A : GL (m ⊕ Unit) R) (b : m → R) : GL (m ⊕ Unit) R :=
   upperVec (fun i ↦ b i * (1 - botEntry A)) * lowerVec (-botRow A)
 
@@ -165,9 +171,9 @@ end BlockVec
 
 /-! ## Left rank-one unipotent lemma -/
 
-/-- **Left rank-one unipotent lemma:** if `a ⬝ᵥ b = 1` and `x ⬝ᵥ b = 0`, then for any `r : R` the
-rank-one unipotent matrix `1 - vecMulVec (fun i ↦ b i * r) x` belongs to `elementarySubgroup m R`
-whenever `s + 1 ≤ Fintype.card m`. -/
+/-- *Left rank-one unipotent lemma:* if {lean}`a ⬝ᵥ b = 1` and {lean}`x ⬝ᵥ b = 0`, then for any
+$`r : R` the rank-one unipotent matrix {lean}`1 - vecMulVec (fun i ↦ b i * r) x` belongs to
+{lean}`elementarySubgroup m R` whenever {lean}`s + 1 ≤ Fintype.card m`. -/
 private theorem oneSubVecMulVecGL_mem_elementarySubgroup_of_dotProduct_eq_one {R m : Type*}
     [Ring R] [Fintype m] [DecidableEq m] {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) {a b x : m → R} (hab : a ⬝ᵥ b = 1) (hxb : x ⬝ᵥ b = 0)
@@ -212,15 +218,15 @@ section Vaserstein
 
 variable {R m : Type*} [Ring R] [Fintype m] [DecidableEq m]
 
-/-- Upper-left `m × m` block extracted after clearing the bottom row of `A : GL (m ⊕ Unit) R`
-using a right-inverse witness `b` for its bottom-left row. -/
+/-- Upper-left $`m \times m` block extracted after clearing the bottom row of
+{lean}`A : GL (m ⊕ Unit) R` using a right-inverse witness {lean}`b` for its bottom-left row. -/
 private def vasersteinBlock (A : GL (m ⊕ Unit) R) (b : m → R) (hb : botRow A ⬝ᵥ b = 1) :
     GL m R :=
   (A * clearLastRowFactor A b).toBlocks₁₁GL
     (toBlocks_mul_clearLastRowFactor hb).1 (toBlocks_mul_clearLastRowFactor hb).2
 
-/-- Comparing two `vasersteinBlock` extractions reduces to the `(1, 1)` block of the ratio of the
-row-cleared matrices, where the outer factors `A₁` and `A₂` interact directly. -/
+/-- Comparing two {name}`vasersteinBlock` extractions reduces to the $`(1, 1)` block of the ratio of
+the row-cleared matrices, where the outer factors {lean}`A₁` and {lean}`A₂` interact directly. -/
 private theorem coe_vasersteinBlock_inv_mul {A₁ A₂ : GL (m ⊕ Unit) R} {b₁ b₂ : m → R}
     (hb₁ : botRow A₁ ⬝ᵥ b₁ = 1) (hb₂ : botRow A₂ ⬝ᵥ b₂ = 1) :
     (((vasersteinBlock A₁ b₁ hb₁)⁻¹ * vasersteinBlock A₂ b₂ hb₂ : GL m R) : Matrix m m R) =
@@ -238,7 +244,8 @@ private theorem toBlocks₁₁_lower_upper_lower (a u : m → R) :
   ext i j
   simp [Units.val_mul, fromBlocks_multiply, Matrix.mul_apply, vecMulVec_apply, sub_eq_add_neg]
 
-/-- Independence of `vasersteinBlock` modulo `elementarySubgroup m R` from the witness `b`. -/
+/-- Independence of {name}`vasersteinBlock` modulo {lean}`elementarySubgroup m R` from the witness
+$`b`. -/
 private theorem vasersteinBlock_inv_mul_mem {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) (A : GL (m ⊕ Unit) R) {b₁ b₂ : m → R}
     (hb₁ : botRow A ⬝ᵥ b₁ = 1) (hb₂ : botRow A ⬝ᵥ b₂ = 1) :
@@ -263,8 +270,8 @@ private theorem vasersteinBlock_inv_mul_mem {s : ℕ} (hR : HasStableRangeLE R s
     rw [← mul_assoc (upperVec _), hu]
   rw [hmid, toBlocks₁₁_lower_upper_lower]
 
-/-- Partial Vaserstein map into left cosets `GL m R ⧸ elementarySubgroup m R` for matrices in
-`GL (m ⊕ Unit) R` whose bottom-left row is unimodular. -/
+/-- Partial Vaserstein map into left cosets {lean}`GL m R ⧸ elementarySubgroup m R` for matrices in
+{lean}`GL (m ⊕ Unit) R` whose bottom-left row is unimodular. -/
 private def vasersteinPsi (A : GL (m ⊕ Unit) R) (ha : Module.IsUnimodular R (botRow A)) :
     GL m R ⧸ elementarySubgroup m R :=
   have hex := TauCeti.Module.isUnimodular_pi_iff.mp ha
@@ -302,7 +309,7 @@ private theorem vasersteinPsi_blockOne_mul_lowerVec {s : ℕ} (hR : HasStableRan
       lowerVec_mul, add_neg_cancel, lowerVec_zero, mul_one]
   rw [hclear, coe_fromBlocksGL]; ext i j; simp
 
-/-- Right-invariance of `vasersteinPsi` under upper block unipotent matrices. -/
+/-- Right-invariance of {name}`vasersteinPsi` under upper block unipotent matrices. -/
 private theorem vasersteinPsi_mul_upperVec {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) (A : GL (m ⊕ Unit) R) (y : m → R)
     (ha : Module.IsUnimodular R (botRow A))
@@ -336,7 +343,7 @@ private theorem vasersteinPsi_mul_upperVec {s : ℕ} (hR : HasStableRangeLE R s)
     rw [← mul_assoc (upperVec _), ← mul_assoc (upperVec _ * upperVec y), hw]
   rw [hmid, toBlocks₁₁_lower_upper_lower]
 
-/-- Right-invariance of `vasersteinPsi` under `blockOne e` for `e ∈ E m R`. -/
+/-- Right-invariance of {name}`vasersteinPsi` under {lean}`blockOne e` for $`e \in E m R`. -/
 private theorem vasersteinPsi_mul_blockOne {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) (A : GL (m ⊕ Unit) R) {e : GL m R}
     (he : e ∈ elementarySubgroup m R) (ha : Module.IsUnimodular R (botRow A))
@@ -399,7 +406,8 @@ private theorem toBlocks₁₁_conj_lowerVec_of_dotProduct_eq_zero (a₁ a₂ u 
   rw [hassoc, Units.val_mul, Units.val_mul, hmid, coe_lowerBlockGL, coe_lowerBlockGL]
   ext i j; simp [fromBlocks_multiply, U₀, X₀, Matrix.mul_apply, vecMulVec_apply]
 
-/-- Orthogonal case of right-invariance under `lowerVec`: when `a ⬝ᵥ b = 1` and `x ⬝ᵥ b = 0`. -/
+/-- Orthogonal case of right-invariance under {name}`lowerVec`: when $`a \cdot b = 1` and
+{lean}`x ⬝ᵥ b = 0`. -/
 private theorem vasersteinPsi_mul_lowerVec_of_dotProduct_eq_zero {s : ℕ}
     (hR : HasStableRangeLE R s) (hm : s + 1 ≤ Fintype.card m) (A : GL (m ⊕ Unit) R) {b x : m → R}
     (hb : botRow A ⬝ᵥ b = 1) (hxb : x ⬝ᵥ b = 0) (ha : Module.IsUnimodular R (botRow A))
@@ -480,7 +488,8 @@ private theorem dotProduct_clearedPivot_eq_one (A : GL (m ⊕ Unit) R) (i₀ : m
         exact Fintype.sum_congr _ _ fun i ↦ by simp [i.property, hAz_i i]
     _ = 1 := hb'
 
-/-- Right-invariance under `lowerVec` when the bottom-left row of `A` is `Pi.single i₀ 1`. -/
+/-- Right-invariance under {name}`lowerVec` when the bottom-left row of {lean}`A` is
+{lean}`(Pi.single i₀ 1 : m → R)`. -/
 private theorem vasersteinPsi_mul_lowerVec_of_single {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) (A : GL (m ⊕ Unit) R) (i₀ : m) (x : m → R)
     (ha0 : botRow A = Pi.single i₀ 1) (ha : Module.IsUnimodular R (botRow A))
@@ -525,8 +534,8 @@ private theorem vasersteinPsi_mul_lowerVec_of_single {s : ℕ} (hR : HasStableRa
       (by simp [ha'i₀]) (by simp [z]) ha'_unimod hAz_unimod]
   exact vasersteinPsi_mul_blockOne hR hm A he₂ ha ha'_unimod
 
-/-- General right-invariance of `vasersteinPsi` under `lowerVec` whenever both matrices have
-unimodular bottom-left row. -/
+/-- General right-invariance of {name}`vasersteinPsi` under {name}`lowerVec` whenever both matrices
+have unimodular bottom-left row. -/
 private theorem vasersteinPsi_mul_lowerVec {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) (A : GL (m ⊕ Unit) R) (x : m → R)
     (ha : Module.IsUnimodular R (botRow A))
@@ -556,7 +565,7 @@ private theorem exists_unimodular_mul_lowerVec {s : ℕ} (hR : HasStableRangeLE 
   obtain ⟨c, hc⟩ := hR.exists_isUnimodular_add_mul hm (isUnimodular_sumElim_bot A)
   exact ⟨c, by simpa only [botRow_mul_lowerVec] using hc⟩
 
-/-- Vaserstein's coset retraction `GL (m ⊕ Unit) R → GL m R ⧸ elementarySubgroup m R`. -/
+/-- Vaserstein's coset retraction {lean}`GL (m ⊕ Unit) R → GL m R ⧸ elementarySubgroup m R`. -/
 private def vasersteinPhi {s : ℕ} (hR : HasStableRangeLE R s) (hm : s + 1 ≤ Fintype.card m)
     (A : GL (m ⊕ Unit) R) : GL m R ⧸ elementarySubgroup m R :=
   have hex := exists_unimodular_mul_lowerVec hR (Nat.le_of_succ_le hm) A
@@ -586,8 +595,8 @@ private theorem vasersteinPhi_blockOne {s : ℕ} (hR : HasStableRangeLE R s)
   rw [vasersteinPhi_eq_vasersteinPsi_mul_lowerVec hR hm _ c hc]
   exact vasersteinPsi_blockOne_mul_lowerVec hR hm g c hc
 
-/-- Block commutation identity moving `upperVec (Pi.single p₀ r)` past `lowerVec c` when
-`c p₀ = 0`. -/
+/-- Block commutation identity moving {lean}`upperVec (Pi.single p₀ r)` past {lean}`lowerVec c` when
+{lean}`c p₀ = 0`. -/
 private theorem upperVec_single_mul_lowerVec_of_eq_zero (p₀ : m) (r : R) {c : m → R}
     (hc0 : c p₀ = 0) :
     ∃ e₀ ∈ elementarySubgroup m R,
@@ -643,7 +652,8 @@ private theorem vasersteinPhi_mul_upperVec_single {s : ℕ} (hR : HasStableRange
     (vasersteinPsi_mul_upperVec hR hm _ _ hc₂ (hchain ▸ hc₁))).trans
     (vasersteinPsi_mul_blockOne hR hm (A * lowerVec c) he₀ hc₀ hc₂)
 
-/-- Right-invariance of `vasersteinPhi` under every elementary transvection on `m ⊕ Unit`. -/
+/-- Right-invariance of {name}`vasersteinPhi` under every elementary transvection on
+{lean}`m ⊕ Unit`. -/
 private theorem vasersteinPhi_mul_transvectionUnit {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) (A : GL (m ⊕ Unit) R) {p q : m ⊕ Unit} (hpq : p ≠ q) (r : R) :
     vasersteinPhi hR hm (A * transvectionUnit hpq r) = vasersteinPhi hR hm A := by
@@ -716,9 +726,9 @@ private theorem injective_stability_unit {s : ℕ} (hR : HasStableRangeLE R s)
 
 end Vaserstein
 
-/-- **Injective stability (Vaserstein):** if `R` has stable range at most `s` and `n` has at least
-`s + 1` indices, an invertible matrix of size `n` whose block sum with an identity block is
-elementary is already elementary. -/
+/-- *Injective stability (Vaserstein):* if {lean}`R` has stable range at most {lean}`s` and
+{lean}`n` has at least $`s + 1` indices, an invertible matrix of size {lean}`n` whose block sum with
+an identity block is elementary is already elementary. -/
 theorem injective_stability {R : Type*} [Ring R] (s : ℕ) (hR : HasStableRangeLE R s)
     (n k : Type*) [Fintype n] [DecidableEq n] [Fintype k] [DecidableEq k]
     (hn : s + 1 ≤ Fintype.card n) (g : Matrix.GeneralLinearGroup n R)

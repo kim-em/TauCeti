@@ -12,59 +12,63 @@ import TauCeti.Algebra.Module.Submodule.Union
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Semilocal
 import TauCeti.LinearAlgebra.Unimodular
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Acyclicity of the frame complex over semilocal rings with infinite residue fields
 
-Let `R` be a commutative ring with finitely many maximal ideals, all of whose residue fields are
+Let $`R` be a commutative ring with finitely many maximal ideals, all of whose residue fields are
 infinite, such as an infinite field or a local ring with infinite residue field. Then the augmented
-complex of unimodular frames of `Rⁿ` is exact in every degree `p < n`
-(`TauCeti.frameSystem_chainComplex_exactAt_of_lt`). In van der Kallen's indexing, which puts the
-frames of length `j + 1` in degree `j`, the frame complex is `(n - 2)`-acyclic. This is the
-acyclicity which Suslin's spectral sequence for `GL_n` over such a ring needs, and the case
-`s = 0` of van der Kallen's acyclicity theorem for rings of stable range `SR_(s+2)`, which a
-semilocal ring satisfies; the hypothesis on the residue fields gives the shorter proof below.
+complex of unimodular frames of $`R^n` is exact in every degree $`p < n`
+({forward}`TauCeti.frameSystem_chainComplex_exactAt_of_lt`). In van der Kallen's indexing, which
+puts the frames of length $`j + 1` in degree $`j`, the frame complex is $`(n - 2)`-acyclic. This is
+the acyclicity which Suslin's spectral sequence for $`\operatorname{GL}_n` over such a ring needs,
+and the case $`s = 0` of van der Kallen's acyclicity theorem for rings of stable range
+$`\operatorname{SR}_{s+2}`, which a semilocal ring satisfies; the hypothesis on the residue fields
+gives the shorter proof below.
 
-The proof cones off cycles. Finitely many frames with fewer than `n` columns admit a common vector
+The proof cones off cycles. Finitely many frames with fewer than $`n` columns admit a common vector
 in general position, prepending to each of them as a frame
-(`TauCeti.exists_forall_of_vecCons_mem_unimodularFrames`), and prepending such a vector is a
-contracting homotopy on the chains it is defined on
-(`TauCeti.ColumnSystem.chainComplex_exactAt_of_exists_vecCons_mem`). For a frame `A` with left
-inverse `B`, the vector `v` prepends to `A` as a frame as soon as `(1 - A B) v` is unimodular, that
-is, lies outside `𝔪 Rⁿ` for every maximal ideal `𝔪`. Modulo `𝔪`, the projection `1 - A B` is
-nonzero, since `A B` has rank at most the number of columns of `A`, so the vectors `v` violating
-this for a given `𝔪` and `A` form a proper submodule containing `𝔪 Rⁿ`. Finitely many of these are
-avoided at once when the residue fields are infinite
-(`Submodule.exists_forall_notMem_of_smul_top_le`).
+({forward}`TauCeti.exists_forall_of_vecCons_mem_unimodularFrames`), and prepending such a vector is
+a contracting homotopy on the chains it is defined on
+({name}`TauCeti.ColumnSystem.chainComplex_exactAt_of_exists_vecCons_mem`). For a frame $`A` with
+left inverse $`B`, the vector $`v` prepends to $`A` as a frame as soon as $`(1 - A B) v` is
+unimodular, that is, lies outside $`\mathfrak{m} R^n` for every maximal ideal $`\mathfrak{m}`.
+Modulo $`\mathfrak{m}`, the projection $`1 - A B` is nonzero, since $`A B` has rank at most the
+number of columns of $`A`, so the vectors $`v` violating this for a given $`\mathfrak{m}` and $`A`
+form a proper submodule containing $`\mathfrak{m} R^n`. Finitely many of these are avoided at once
+when the residue fields are infinite ({name}`Submodule.exists_forall_notMem_of_smul_top_le`).
 
 The hypothesis on the residue fields serves the proof, not the statement: over a finite field a
 cycle may involve every vector, so that no vector in general position exists, while van der
 Kallen's theorem gives the same range for every semilocal ring. The range is sharp: over a field
-with `n = 1`, the difference of two nonzero scalars is a cycle in degree `1`, and there are no
+with $`n = 1`, the difference of two nonzero scalars is a cycle in degree $`1`, and there are no
 frames with two columns to bound it.
 
-Over any semilocal ring, `GL n R` acts transitively on the frames with `p` columns
-(`TauCeti.isPretransitive_frameSystem`), every frame completing to a basis. So each term of the
-frame complex is a transitive permutation representation, whose group homology Shapiro's lemma
-computes from the stabiliser of one frame.
+Over any semilocal ring, $`\operatorname{GL}(n, R)` acts transitively on the frames with $`p`
+columns ({forward}`TauCeti.isPretransitive_frameSystem`), every frame completing to a basis. So each
+term of the frame complex is a transitive permutation representation, whose group homology Shapiro's
+lemma computes from the stabiliser of one frame.
 
 ## Main results
 
-* `TauCeti.isPretransitive_frameSystem`: over a semilocal ring, `GL n R` acts transitively on the
-  frames of `Rⁿ` with `p` columns.
-* `TauCeti.exists_forall_of_vecCons_mem_unimodularFrames`: over a semilocal ring with infinite
-  residue fields, finitely many frames of `Rⁿ` with fewer than `n` columns admit a common vector
-  prepending to each of them as a frame.
-* `TauCeti.frameSystem_chainComplex_exactAt_of_lt`: over such a ring, the augmented complex of
-  unimodular frames of `Rⁿ` is exact in every degree `p < n`.
+* {forward}`TauCeti.isPretransitive_frameSystem`: over a semilocal ring, $`\operatorname{GL}(n, R)`
+  acts transitively on the frames of $`R^n` with $`p` columns.
+* {forward}`TauCeti.exists_forall_of_vecCons_mem_unimodularFrames`: over a semilocal ring with
+  infinite residue fields, finitely many frames of $`R^n` with fewer than $`n` columns admit a
+  common vector prepending to each of them as a frame.
+* {forward}`TauCeti.frameSystem_chainComplex_exactAt_of_lt`: over such a ring, the augmented complex
+  of unimodular frames of $`R^n` is exact in every degree $`p < n`.
 
 ## References
 
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   Theorem 2.6 and Remark 2.7.3.
-* A. A. Suslin, *Homology of `GL_n`, characteristic classes and Milnor K-theory*, in Algebraic
-  K-theory, number theory, geometry and analysis, Lecture Notes in Math. 1046, Springer, 1984,
-  357–375.
+* A. A. Suslin, _Homology of $`\operatorname{GL}_n`, characteristic classes and Milnor K-theory_, in
+  Algebraic K-theory, number theory, geometry and analysis, Lecture Notes in Math. 1046, Springer,
+  1984, 357–375.
 * Yu. P. Nesterenko and A. A. Suslin, *Homology of the full linear group over a local ring, and
   Milnor's K-theory*, Math. USSR-Izv. 34 (1990), 121–145.
 -/
@@ -79,8 +83,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] {n : Type*} [Fintype n]
 
-/-- Over a semilocal ring, `GL n R` acts transitively on the unimodular frames of `Rⁿ` with `p`
-columns: every frame completes to a basis. -/
+/-- Over a semilocal ring, {lean}`GL n R` acts transitively on the unimodular frames of $`R^n` with
+{lean}`p` columns: every frame completes to a basis. -/
 instance isPretransitive_frameSystem [Finite (MaximalSpectrum R)] [DecidableEq n] (p : ℕ) :
     MulAction.IsPretransitive (GL n R) ((frameSystem R n).carrier p) where
   exists_smul_eq A A' := by
@@ -91,9 +95,9 @@ instance isPretransitive_frameSystem [Finite (MaximalSpectrum R)] [DecidableEq n
     obtain ⟨g, hg⟩ := exists_smul_eq_of_mul_eq_one hB hB'
     exact ⟨g, Subtype.ext (by simpa using hg)⟩
 
-/-- **Vectors in general position.** Over a semilocal ring whose residue fields are all infinite,
-finitely many unimodular frames `Aᵢ` of `Rⁿ` with fewer than `n` columns admit a common vector `v`
-which prepends to each of them as a frame `(v, Aᵢ)`. -/
+/-- *Vectors in general position.* Over a semilocal ring whose residue fields are all infinite,
+finitely many unimodular frames $`A_i` of $`R^n` with fewer than {lean}`n` columns admit a common
+vector $`v` which prepends to each of them as a frame $`(v, A_i)`. -/
 theorem exists_forall_of_vecCons_mem_unimodularFrames [Finite (MaximalSpectrum R)]
     [∀ 𝔪 : MaximalSpectrum R, Infinite (R ⧸ 𝔪.asIdeal)] {ι : Type*} [Finite ι] {p : ℕ}
     (hp : p < Fintype.card n) {A : ι → Matrix n (Fin p) R}
@@ -133,9 +137,9 @@ theorem exists_forall_of_vecCons_mem_unimodularFrames [Finite (MaximalSpectrum R
   · rw [← dotProduct_mulVec, dotProduct_comm]
     exact hg
 
-/-- **Acyclicity of the frame complex over a semilocal ring with infinite residue fields.** The
-augmented complex of unimodular frames of `Rⁿ` is exact in every degree `p < n`, that is, its
-reduced homology vanishes in degrees `≤ n - 2` in van der Kallen's indexing. -/
+/-- *Acyclicity of the frame complex over a semilocal ring with infinite residue fields.* The
+augmented complex of unimodular frames of $`R^n` is exact in every degree $`p < n`, that is, its
+reduced homology vanishes in degrees $`\le n - 2` in van der Kallen's indexing. -/
 theorem frameSystem_chainComplex_exactAt_of_lt [Finite (MaximalSpectrum R)]
     [∀ 𝔪 : MaximalSpectrum R, Infinite (R ⧸ 𝔪.asIdeal)] [DecidableEq n] (k : Type*) [Ring k]
     {p : ℕ} (hp : p < Fintype.card n) : ((frameSystem R n).chainComplex k).ExactAt p :=

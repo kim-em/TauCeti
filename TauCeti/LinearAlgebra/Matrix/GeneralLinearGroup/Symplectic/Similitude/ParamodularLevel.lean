@@ -14,86 +14,104 @@ import TauCeti.Algebra.Module.Submodule.Pointwise
 import TauCeti.Data.Sum.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.SymplecticMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The paramodular level subgroup `K(t)` of the symplectic similitude group
+# The paramodular level subgroup $`K(t)` of the symplectic similitude group
 
-Let `R` be a commutative ring with an algebra map to a commutative ring `K` (in practice a field
-containing `R`, such as `ℚ_x ⊇ ℤ_x`), `t ∈ R`, and `i ∈ l`. The
-**paramodular lattice** `L_t ⊆ K^(l ⊕ l)` (`TauCeti.GSp.paramodularLattice`) is the `R`-submodule
-of the vectors whose coordinates lie in `R`, the `inr i`-th one in `tR`:
+Let $`R` be a commutative ring with an algebra map to a commutative ring $`K` (in practice a field
+containing $`R`, such as $`\mathbb{Q}_x \supseteq \mathbb{Z}_x`), $`t \in R`, and $`i \in l`. The
+*paramodular lattice* $`L_t \subseteq K^{l \oplus l}` ({forward}`TauCeti.GSp.paramodularLattice`) is
+the $`R`-submodule of the vectors whose coordinates lie in $`R`, the $`\operatorname{inr}(i)`-th one
+in $`tR`:
 
-```text
+```
 L_t = R ⊕ ⋯ ⊕ R ⊕ tR ⊕ R ⊕ ⋯ ⊕ R        (tR in the place inr i).
 ```
 
-The **paramodular level subgroup** `K(t) ⊆ GSp(l ⊕ l, K)` (`TauCeti.GSp.paramodularLevel`) is the
-stabiliser of `L_t` among the similitudes whose multiplier is (the image of) a unit of `R`. For a
-prime `x`, `R = ℤ_x`, `K = ℚ_x`, `t = xⁿ` and `l = Fin 2` this is the local paramodular group
-`K(xⁿ)` of `GSp₄(ℚ_x)`; for `R = ℤ`, `K = ℚ` and `t = N`, its elements of multiplier `1` form the
-global paramodular group of level `N`, the stabiliser in `Sp₄(ℚ)` of `ℤ ⊕ ℤ ⊕ ℤ ⊕ Nℤ`. In
-modularity lifting for `GSp₄` at minimal level, the paramodular group of level `x` is the local
-level at a prime `x` where the residual representation has unipotent monodromy of rank one.
+The *paramodular level subgroup* $`K(t) \subseteq \operatorname{GSp}(l \oplus l, K)`
+({forward}`TauCeti.GSp.paramodularLevel`) is the stabiliser of $`L_t` among the similitudes whose
+multiplier is (the image of) a unit of $`R`. For a prime $`x`, $`R = \mathbb{Z}_x`,
+$`K = \mathbb{Q}_x`, $`t = x^n` and {forward_lean}`l = Fin 2` this is the local paramodular group
+$`K(x^n)` of $`\operatorname{GSp}_4(\mathbb{Q}_x)`; for $`R = \mathbb{Z}`, $`K = \mathbb{Q}` and
+$`t = N`, its elements of multiplier $`1` form the global paramodular group of level $`N`, the
+stabiliser in $`\operatorname{Sp}_4(\mathbb{Q})` of
+$`\mathbb{Z} \oplus \mathbb{Z} \oplus \mathbb{Z} \oplus N\mathbb{Z}`. In modularity lifting for
+$`\operatorname{GSp}_4` at minimal level, the paramodular group of level $`x` is the local level at
+a prime $`x` where the residual representation has unipotent monodromy of rank one.
 
-Entrywise (`TauCeti.GSp.mem_paramodularLevel_iff_apply_mem`), `γ ∈ K(t)` exactly when its
-multiplier is a unit of `R` and, writing `R` for the image of `R` in `K`,
+Entrywise ({forward}`TauCeti.GSp.mem_paramodularLevel_iff_apply_mem`), $`\gamma \in K(t)` exactly
+when its multiplier is a unit of $`R` and, writing $`R` for the image of $`R` in $`K`,
 
-* every entry except `γ_{inl i, inr i}` lies in `R`, and `t γ_{inl i, inr i} ∈ R`;
-* the `inr i`-th row and the `inl i`-th column lie in `tR` off the diagonal.
+* every entry except $`\gamma_{\operatorname{inl}(i), \operatorname{inr}(i)}` lies in $`R`, and
+  $`t \gamma_{\operatorname{inl}(i), \operatorname{inr}(i)} \in R`;
+* the $`\operatorname{inr}(i)`-th row and the $`\operatorname{inl}(i)`-th column lie in $`tR` off
+  the diagonal.
 
-For `l = Fin 2` and `i = 1`, the coordinates being ordered `inl 0, inl 1, inr 0, inr 1`, this is
-the familiar shape
+For {forward_lean}`l = Fin 2` and $`i = 1`, the coordinates being ordered
+$`\operatorname{inl}(0), \operatorname{inl}(1), \operatorname{inr}(0), \operatorname{inr}(1)`, this
+is the familiar shape
 
-```text
+```
 ⎛ R   tR  R   R    ⎞
 ⎜ R   R   R   t⁻¹R ⎟
 ⎜ R   tR  R   R    ⎟
 ⎝ tR  tR  tR  R    ⎠.
 ```
 
-The column condition is stability of `L_t`; the row condition is stability of the dual lattice of
-`L_t` for the standard alternating form, which follows because a similitude with unit multiplier
-carries dual lattices to dual lattices. The proof reads it off the inverse `γ⁻¹ = -c⁻¹ J γᵀ J`.
+The column condition is stability of $`L_t`; the row condition is stability of the dual lattice of
+$`L_t` for the standard alternating form, which follows because a similitude with unit multiplier
+carries dual lattices to dual lattices. The proof reads it off the inverse
+$`\gamma^{-1} = -c^{-1} J \gamma^T J`.
 
-Two comparisons with the integral group `GSp(l ⊕ l, R)`, along an injective `algebraMap`:
+Two comparisons with the integral group $`\operatorname{GSp}(l \oplus l, R)`, along an injective
+{name}`algebraMap`:
 
-* The paramodular group meets `GSp(l ⊕ l, R)` in the similitudes whose `inr i`-th row and `inl i`-th
-  column are divisible by `t` off the diagonal (`TauCeti.GSp.map_mem_paramodularLevel_iff`). When
-  `t` generates the kernel of a map `f : R →+* k` to a field, this is the Klingen level `Π(f)`
-  (`TauCeti.GSp.comap_paramodularLevel_eq_klingenLevel`): the row condition follows from the column
-  condition because the Klingen parabolic stabilises the orthogonal hyperplane
-  (`TauCeti.GSp.apply_inr_eq_zero_of_mem_klingenParabolic`). So `K(x) ∩ GSp₄(ℤ_x)` is the Klingen
-  parahoric `Π(x)`.
-* For a unit `t`, `K(t)` is `GSp(l ⊕ l, R)` itself
-  (`TauCeti.GSp.paramodularLevel_eq_range_map_of_isUnit`). Conversely, if `t` becomes a unit in
-  `K` (for a field `K`, if `t ≠ 0`), the group `K(t)` is contained in `GSp(l ⊕ l, R)` only when
-  `t` is a unit of `R` (`TauCeti.GSp.paramodularLevel_le_range_map_iff`): otherwise the Siegel
-  unipotent element with entry `t⁻¹` in place `(inl i, inr i)` lies in `K(t)` but not in
-  `GSp(l ⊕ l, R)`.
+* The paramodular group meets $`\operatorname{GSp}(l \oplus l, R)` in the similitudes whose
+  $`\operatorname{inr}(i)`-th row and $`\operatorname{inl}(i)`-th column are divisible by $`t` off
+  the diagonal ({forward}`TauCeti.GSp.map_mem_paramodularLevel_iff`). When $`t` generates the kernel
+  of a ring homomorphism $`f \colon R \to_{+*} k` to a field, this is the Klingen level $`\Pi(f)`
+  ({forward}`TauCeti.GSp.comap_paramodularLevel_eq_klingenLevel`): the row condition follows from
+  the column condition because the Klingen parabolic stabilises the orthogonal hyperplane
+  ({name}`TauCeti.GSp.apply_inr_eq_zero_of_mem_klingenParabolic`). So
+  $`K(x) \cap \operatorname{GSp}_4(\mathbb{Z}_x)` is the Klingen parahoric $`\Pi(x)`.
+* For a unit $`t`, $`K(t)` is $`\operatorname{GSp}(l \oplus l, R)` itself
+  ({forward}`TauCeti.GSp.paramodularLevel_eq_range_map_of_isUnit`). Conversely, if $`t` becomes a
+  unit in $`K` (for a field $`K`, if $`t \ne 0`), the group $`K(t)` is contained in
+  $`\operatorname{GSp}(l \oplus l, R)` only when $`t` is a unit of $`R`
+  ({forward}`TauCeti.GSp.paramodularLevel_le_range_map_iff`): otherwise the Siegel unipotent element
+  with entry $`t^{-1}` in place $`(\operatorname{inl}(i), \operatorname{inr}(i))` lies in $`K(t)`
+  but not in $`\operatorname{GSp}(l \oplus l, R)`.
 
 ## Main definitions
 
-* `TauCeti.GSp.paramodularLattice`: the lattice `L_t`.
-* `TauCeti.GSp.paramodularLevel`: the paramodular level subgroup `K(t)`.
+* {forward}`TauCeti.GSp.paramodularLattice`: the lattice $`L_t`.
+* {forward}`TauCeti.GSp.paramodularLevel`: the paramodular level subgroup $`K(t)`.
 
 ## Main results
 
-* `TauCeti.GSp.mem_paramodularLattice_iff`, `TauCeti.GSp.mem_paramodularLevel_iff`: membership.
-* `TauCeti.GSp.mem_paramodularLevel_iff_apply_mem`: the entrywise description of `K(t)`.
-* `TauCeti.GSp.map_mem_paramodularLevel_iff`: `K(t) ∩ GSp(l ⊕ l, R)` by divisibility of entries.
-* `TauCeti.GSp.comap_paramodularLevel_eq_klingenLevel`: `K(t) ∩ GSp(l ⊕ l, R) = Π(f)` when
-  `ker f = (t)`.
-* `TauCeti.GSp.paramodularLevel_eq_range_map_of_isUnit`,
-  `TauCeti.GSp.paramodularLevel_le_range_map_iff`: `K(t) = GSp(l ⊕ l, R)` for a unit `t`, and
-  `K(t) ⊆ GSp(l ⊕ l, R)` only then.
+* {forward}`TauCeti.GSp.mem_paramodularLattice_iff`,
+  {forward}`TauCeti.GSp.mem_paramodularLevel_iff`: membership.
+* {forward}`TauCeti.GSp.mem_paramodularLevel_iff_apply_mem`: the entrywise description of $`K(t)`.
+* {forward}`TauCeti.GSp.map_mem_paramodularLevel_iff`:
+  $`K(t) \cap \operatorname{GSp}(l \oplus l, R)` by divisibility of entries.
+* {forward}`TauCeti.GSp.comap_paramodularLevel_eq_klingenLevel`:
+  $`K(t) \cap \operatorname{GSp}(l \oplus l, R) = \Pi(f)` when $`\ker f = (t)`.
+* {forward}`TauCeti.GSp.paramodularLevel_eq_range_map_of_isUnit`,
+  {forward}`TauCeti.GSp.paramodularLevel_le_range_map_iff`:
+  $`K(t) = \operatorname{GSp}(l \oplus l, R)` for a unit $`t`, and
+  $`K(t) \subseteq \operatorname{GSp}(l \oplus l, R)` only then.
 
 ## References
 
-* B. Roberts and R. Schmidt, *Local newforms for GSp(4)*, Lecture Notes in Math. 1918, Springer
-  (2007): the paramodular groups `K(𝔭ⁿ)` of `GSp₄` over a nonarchimedean local field.
+* B. Roberts and R. Schmidt, _Local newforms for GSp(4)_, Lecture Notes in Math. 1918, Springer
+  (2007): the paramodular groups $`K(\mathfrak{p}^n)` of $`\operatorname{GSp}_4` over a
+  nonarchimedean local field.
 * F. Calegari and D. Geraghty, *Minimal modularity lifting for nonregular symplectic
   representations*, Duke Math. J. 169 (2020); arXiv:1907.08691, §§5.1–5.2: the paramodular level
-  at the ramified primes of type `U₁` in the minimal tame level.
+  at the ramified primes of type $`U_1` in the minimal tame level.
 -/
 
 public section
@@ -110,8 +128,9 @@ variable {R : Type*} [CommRing R] (K : Type*) [CommRing K] [Algebra R K]
 
 /-! ### The paramodular lattice -/
 
-/-- The **paramodular lattice** `L_t = R ⊕ ⋯ ⊕ tR ⊕ ⋯ ⊕ R` of `K^(l ⊕ l)`: the vectors whose
-coordinates lie in (the image of) `R`, the `inr i`-th one in `tR`. -/
+/-- The *paramodular lattice* $`L_t = R \oplus \cdots \oplus tR \oplus \cdots \oplus R` of
+$`K^{l \oplus l}`: the vectors whose coordinates lie in (the image of) {lean}`R`, the
+$`\operatorname{inr}(i)`-th one in $`tR`. -/
 def paramodularLattice (t : R) (i : l) : Submodule R (l ⊕ l → K) :=
   Submodule.pi Set.univ fun k ↦
     R ∙ (Pi.mulSingle (Sum.inr i) (algebraMap R K t) : l ⊕ l → K) k
@@ -119,7 +138,8 @@ def paramodularLattice (t : R) (i : l) : Submodule R (l ⊕ l → K) :=
 variable {K}
 
 omit [Fintype l] in
-/-- **Membership in `L_t`**: the coordinates lie in `R`, the `inr i`-th one in `tR`. -/
+/-- *Membership in $`L_t`*: the coordinates lie in {lean}`R`, the $`\operatorname{inr}(i)`-th one in
+$`tR`. -/
 @[simp]
 theorem mem_paramodularLattice_iff {t : R} {i : l} {v : l ⊕ l → K} :
     v ∈ paramodularLattice K t i ↔
@@ -136,8 +156,9 @@ theorem mem_paramodularLattice_iff {t : R} {i : l} {v : l ⊕ l → K} :
       exact Submodule.mem_span_singleton.2 ⟨r, by simp [Pi.mulSingle_eq_of_ne hk,
         Algebra.smul_def, hr]⟩
 
-/-- **Stability of `L_t` under a matrix, entrywise**: writing `d` for the coordinate weights of
-`L_t` (`t` at `inr i`, `1` elsewhere), `A L_t ⊆ L_t` exactly when `d_b A_{ab} ∈ R d_a`. -/
+/-- *Stability of $`L_t` under a matrix, entrywise*: writing $`d` for the coordinate weights of
+$`L_t` ({lean}`t` at $`\operatorname{inr}(i)`, $`1` elsewhere), $`A L_t \subseteq L_t` exactly when
+$`d_b A_{ab} \in R d_a`. -/
 private theorem forall_mulVec_mem_paramodularLattice_iff {t : R} {i : l}
     (A : Matrix (l ⊕ l) (l ⊕ l) K) :
     (∀ v ∈ paramodularLattice K t i, A *ᵥ v ∈ paramodularLattice K t i) ↔
@@ -162,7 +183,7 @@ private theorem forall_mulVec_mem_paramodularLattice_iff {t : R} {i : l}
     rw [← hr k, mul_smul_comm, mul_comm]
     exact Submodule.smul_mem _ _ (h a k)
 
-/-- The inverse of a similitude with multiplier `u` has multiplier `u⁻¹`. -/
+/-- The inverse of a similitude with multiplier {lean}`u` has multiplier $`u^{-1}`. -/
 private theorem inv_mul_J_mul_transpose_eq {γ : GSp l K} {u : Rˣ}
     (hu : ((γ : GL (l ⊕ l) K) : Matrix (l ⊕ l) (l ⊕ l) K) * J l K *
         ((γ : GL (l ⊕ l) K) : Matrix (l ⊕ l) (l ⊕ l) K)ᵀ = algebraMap R K u • J l K) :
@@ -175,18 +196,19 @@ private theorem inv_mul_J_mul_transpose_eq {γ : GSp l K} {u : Rˣ}
 /-! ### The paramodular level subgroup -/
 
 variable (K) in
-/-- The **paramodular level subgroup** `K(t)` of `GSp(l ⊕ l, K)`: the similitudes `γ` whose
-multiplier is (the image of) a unit of `R` and which stabilise the paramodular lattice,
-`γ L_t = L_t`: the preimage of the units of `R` under the multiplier, met with the stabiliser of
-`L_t`. For `R = ℤ_x`, `K = ℚ_x`, `t = xⁿ` and `l = Fin 2` this is the local paramodular group
-`K(xⁿ)` of `GSp₄(ℚ_x)`. -/
+/-- The *paramodular level subgroup* $`K(t)` of $`\operatorname{GSp}(l \oplus l, K)`: the
+similitudes $`\gamma` whose multiplier is (the image of) a unit of {lean}`R` and which stabilise the
+paramodular lattice, $`\gamma L_t = L_t`: the preimage of the units of {lean}`R` under the
+multiplier, met with the stabiliser of $`L_t`. For $`R = \mathbb{Z}_x`, $`K = \mathbb{Q}_x`,
+$`t = x^n` and {forward_lean}`l = Fin 2` this is the local paramodular group $`K(x^n)` of
+$`\operatorname{GSp}_4(\mathbb{Q}_x)`. -/
 noncomputable def paramodularLevel (t : R) (i : l) : Subgroup (GSp l K) :=
   haveI : Nonempty l := ⟨i⟩
   (Units.map (algebraMap R K : R →* K)).range.comap (multiplier l K) ⊓
     (MulAction.stabilizer (GL (l ⊕ l) K) (paramodularLattice K t i)).comap (GSp l K).subtype
 
-/-- **Membership in `K(t)`**: the multiplier is a unit of `R`, and `γ L_t = L_t`, that is,
-`γ v ∈ L_t ↔ v ∈ L_t` for every vector `v`. -/
+/-- *Membership in $`K(t)`*: the multiplier is a unit of {lean}`R`, and $`\gamma L_t = L_t`, that
+is, $`\gamma v \in L_t \leftrightarrow v \in L_t` for every vector $`v`. -/
 @[simp]
 theorem mem_paramodularLevel_iff {t : R} {i : l} {γ : GSp l K} :
     γ ∈ paramodularLevel K t i ↔
@@ -208,9 +230,9 @@ theorem mem_paramodularLevel_iff {t : R} {i : l} {γ : GSp l K} :
 
 /-! ### The entrywise description -/
 
-/-- The entries of the inverse of a similitude whose multiplier is a unit of `R`: since
-`γ⁻¹ = -c⁻¹ J γᵀ J`, the entry `γ⁻¹_{ab}` lies in every `R`-submodule containing
-`γ_{swap b, swap a}`. -/
+/-- The entries of the inverse of a similitude whose multiplier is a unit of {lean}`R`: since
+$`\gamma^{-1} = -c^{-1} J \gamma^T J`, the entry $`\gamma^{-1}_{ab}` lies in every
+{lean}`R`-submodule containing $`\gamma_{\operatorname{swap}(b), \operatorname{swap}(a)}`. -/
 private theorem mul_inv_apply_mem {γ : GSp l K} {u : Rˣ}
     (hu : ((γ : GL (l ⊕ l) K) : Matrix (l ⊕ l) (l ⊕ l) K) * J l K *
         ((γ : GL (l ⊕ l) K) : Matrix (l ⊕ l) (l ⊕ l) K)ᵀ = algebraMap R K u • J l K)
@@ -226,9 +248,9 @@ private theorem mul_inv_apply_mem {γ : GSp l K} {u : Rˣ}
   rcases a with x | x <;> rcases b with y | y <;>
     simpa [Algebra.smul_def, mul_left_comm] using S.smul_mem (-↑u⁻¹ : R) h
 
-/-- `K(t)` through two lattice conditions on `γ`: stability of `L_t` (with weights `d`), and
-stability of its dual lattice (with weights `d ∘ swap`), which is the stability of `L_t` under
-`γ⁻¹`. -/
+/-- $`K(t)` through two lattice conditions on {lean}`γ`: stability of $`L_t` (with weights $`d`),
+and stability of its dual lattice (with weights $`d \circ \operatorname{swap}`), which is the
+stability of $`L_t` under $`\gamma^{-1}`. -/
 private theorem mem_paramodularLevel_iff_weights {t : R} {i : l} {γ : GSp l K} :
     γ ∈ paramodularLevel K t i ↔
       (∃ u : Rˣ, ((γ : GL (l ⊕ l) K) : Matrix (l ⊕ l) (l ⊕ l) K) * J l K *
@@ -257,9 +279,10 @@ private theorem mem_paramodularLevel_iff_weights {t : R} {i : l} {γ : GSp l K} 
     simpa [Matrix.mulVec_mulVec, Subgroup.coe_inv] using hinv _ hv
 
 omit [Fintype l] [DecidableEq l] in
-/-- The dual lattice condition on `A`, with weights `d ∘ swap`, is the lattice condition on the
-matrix `(A_{swap b, swap a})_{ab}`, which exchanges the `inr i`-th row and the `inl i`-th
-column of `A`. -/
+/-- The dual lattice condition on {lean}`A`, with weights $`d \circ \operatorname{swap}`, is the
+lattice condition on the matrix $`(A_{\operatorname{swap}(b), \operatorname{swap}(a)})_{ab}`, which
+exchanges the $`\operatorname{inr}(i)`-th row and the $`\operatorname{inl}(i)`-th column of
+{lean}`A`. -/
 private theorem forall_swap_mul_mem_iff {d : l ⊕ l → K} {A : Matrix (l ⊕ l) (l ⊕ l) K} :
     (∀ a b, d (Sum.swap a) * A a b ∈ R ∙ d (Sum.swap b)) ↔
       ∀ a b, d b * A (Sum.swap b) (Sum.swap a) ∈ R ∙ d a :=
@@ -267,8 +290,9 @@ private theorem forall_swap_mul_mem_iff {d : l ⊕ l → K} {A : Matrix (l ⊕ l
     fun h a b ↦ by simpa using h (Sum.swap b) (Sum.swap a)⟩
 
 omit [Fintype l] in
-/-- The lattice condition `d_b A_{ab} ∈ R d_a` gives the entries of `A` outside the `inr i`-th
-column, the `inr i`-th row and the corner entry of the entrywise shape of `K(t)`. -/
+/-- The lattice condition $`d_b A_{ab} \in R d_a` gives the entries of {lean}`A` outside the
+$`\operatorname{inr}(i)`-th column, the $`\operatorname{inr}(i)`-th row and the corner entry of the
+entrywise shape of $`K(t)`. -/
 private theorem apply_mem_of_forall_mul_mem {t : R} {i : l} {A : Matrix (l ⊕ l) (l ⊕ l) K}
     (hα : ∀ a b, (Pi.mulSingle (Sum.inr i) (algebraMap R K t) : l ⊕ l → K) b * A a b ∈
       R ∙ (Pi.mulSingle (Sum.inr i) (algebraMap R K t) : l ⊕ l → K) a) :
@@ -285,8 +309,8 @@ private theorem apply_mem_of_forall_mul_mem {t : R} {i : l} {A : Matrix (l ⊕ l
       ← Submodule.one_eq_span, Submodule.mem_one] using hα a b
 
 omit [Fintype l] in
-/-- The entries of `A` outside the corner, the `inr i`-th row and the corner entry of the
-entrywise shape of `K(t)` give the lattice condition `d_b A_{ab} ∈ R d_a`. -/
+/-- The entries of {lean}`A` outside the corner, the $`\operatorname{inr}(i)`-th row and the corner
+entry of the entrywise shape of $`K(t)` give the lattice condition $`d_b A_{ab} \in R d_a`. -/
 private theorem forall_mul_mem_of_apply_mem {t : R} {i : l} {A : Matrix (l ⊕ l) (l ⊕ l) K}
     (hint : ∀ a b, a ≠ Sum.inl i ∨ b ≠ Sum.inr i → A a b ∈ (algebraMap R K).range)
     (hrow : ∀ b, b ≠ Sum.inr i → A (Sum.inr i) b ∈ R ∙ algebraMap R K t)
@@ -314,10 +338,11 @@ private theorem forall_mul_mem_of_apply_mem {t : R} {i : l} {A : Matrix (l ⊕ l
     · rw [Pi.mulSingle_eq_of_ne ha, ← Submodule.one_eq_span, Submodule.mem_one]
       exact hint _ _ (Or.inr hb)
 
-/-- **The entrywise description of `K(t)`**: a similitude `γ` lies in `K(t)` exactly when its
-multiplier is a unit of `R`, every entry other than `γ_{inl i, inr i}` lies in `R`, the
-`inr i`-th row and the `inl i`-th column lie in `tR` off the diagonal, and
-`t γ_{inl i, inr i} ∈ R`. -/
+/-- *The entrywise description of $`K(t)`*: a similitude {lean}`γ` lies in $`K(t)` exactly when its
+multiplier is a unit of {lean}`R`, every entry other than
+$`\gamma_{\operatorname{inl}(i), \operatorname{inr}(i)}` lies in {lean}`R`, the
+$`\operatorname{inr}(i)`-th row and the $`\operatorname{inl}(i)`-th column lie in $`tR` off the
+diagonal, and $`t \gamma_{\operatorname{inl}(i), \operatorname{inr}(i)} \in R`. -/
 theorem mem_paramodularLevel_iff_apply_mem {t : R} {i : l} {γ : GSp l K} :
     γ ∈ paramodularLevel K t i ↔
       (∃ u : Rˣ, ((γ : GL (l ⊕ l) K) : Matrix (l ⊕ l) (l ⊕ l) K) * J l K *
@@ -352,9 +377,9 @@ theorem mem_paramodularLevel_iff_apply_mem {t : R} {i : l} {γ : GSp l K} :
 
 /-! ### Comparison with the integral similitudes -/
 
-/-- **`K(t) ∩ GSp(l ⊕ l, R)`**: along an injective `algebraMap`, an integral similitude lies in
-`K(t)` exactly when its `inr i`-th row and its `inl i`-th column are divisible by `t` off the
-diagonal. -/
+/-- *$`K(t) \cap \operatorname{GSp}(l \oplus l, R)`*: along an injective {name}`algebraMap`, an
+integral similitude lies in $`K(t)` exactly when its $`\operatorname{inr}(i)`-th row and its
+$`\operatorname{inl}(i)`-th column are divisible by {lean}`t` off the diagonal. -/
 theorem map_mem_paramodularLevel_iff (hinj : Function.Injective (algebraMap R K)) {t : R} {i : l}
     {δ : GSp l R} :
     map l (algebraMap R K) δ ∈ paramodularLevel K t i ↔
@@ -367,9 +392,10 @@ theorem map_mem_paramodularLevel_iff (hinj : Function.Injective (algebraMap R K)
   rw [and_true, and_iff_right_iff_imp]
   exact fun _ ↦ ⟨c, map_mul_J_mul_transpose_map_eq_smul (algebraMap R K) hc⟩
 
-/-- **The paramodular group meets `GSp(l ⊕ l, R)` in the Klingen level**: if `t` generates the
-kernel of `f : R →+* k` to a field, then `K(t) ∩ GSp(l ⊕ l, R) = Π(f)`. For a prime `x` this is
-`K(x) ∩ GSp₄(ℤ_x) = Π(x)`. -/
+/-- *The paramodular group meets $`\operatorname{GSp}(l \oplus l, R)` in the Klingen level*: if
+{lean}`t` generates the kernel of {lean}`f : R →+* k` to a field, then
+$`K(t) \cap \operatorname{GSp}(l \oplus l, R) = \Pi(f)`. For a prime $`x` this is
+$`K(x) \cap \operatorname{GSp}_4(\mathbb{Z}_x) = \Pi(x)`. -/
 theorem comap_paramodularLevel_eq_klingenLevel (hinj : Function.Injective (algebraMap R K))
     {k : Type*} [Field k] {f : R →+* k} {t : R} (hf : RingHom.ker f = Ideal.span {t}) (i : l) :
     (paramodularLevel K t i).comap (map l (algebraMap R K)) = klingenLevel l f i := by
@@ -383,8 +409,8 @@ theorem comap_paramodularLevel_eq_klingenLevel (hinj : Function.Injective (algeb
   simpa using apply_inr_eq_zero_of_mem_klingenParabolic
     (mem_klingenLevel_iff_map_mem.1 (mem_klingenLevel_iff.2 h)) hb
 
-/-- **At unit level `K(t)` is the integral similitude group**: for a unit `t`, along an injective
-`algebraMap`, `K(t) = GSp(l ⊕ l, R)`. -/
+/-- *At unit level $`K(t)` is the integral similitude group*: for a unit {lean}`t`, along an
+injective {name}`algebraMap`, $`K(t) = \operatorname{GSp}(l \oplus l, R)`. -/
 theorem paramodularLevel_eq_range_map_of_isUnit (hinj : Function.Injective (algebraMap R K))
     {t : R} (ht : IsUnit t) (i : l) :
     paramodularLevel K t i = (map l (algebraMap R K)).range := by
@@ -408,8 +434,9 @@ theorem paramodularLevel_eq_range_map_of_isUnit (hinj : Function.Injective (alge
     rw [map_mem_paramodularLevel_iff hinj]
     exact ⟨fun _ _ ↦ ht.dvd, fun _ _ ↦ ht.dvd⟩
 
-/-- The Siegel unipotent element `(1 B; 0 1)`, with `B` the diagonal matrix with single nonzero
-entry `s` in place `(i, i)`, lies in `K(t)` when `t s ∈ R`. -/
+/-- The Siegel unipotent element $`\begin{pmatrix} 1 & B \\ 0 & 1 \end{pmatrix}`, with $`B` the
+diagonal matrix with single nonzero entry {lean}`s` in place $`(i, i)`, lies in $`K(t)` when
+$`t s \in R`. -/
 private theorem exists_mem_paramodularLevel_apply_eq {t : R} {i : l} {s : K}
     (hs : algebraMap R K t * s ∈ (algebraMap R K).range) :
     ∃ γ ∈ paramodularLevel K t i,
@@ -424,10 +451,12 @@ private theorem exists_mem_paramodularLevel_apply_eq {t : R} {i : l} {s : K}
   · rcases b with y | y <;> simp_all [U, eq_comm]
   · rcases a with x | x <;> simp_all [U]
 
-/-- **`K(t)` is integral only at unit level**: along an injective `algebraMap`, if `t` becomes a
-unit in `K` (for a field `K`, if `t ≠ 0`), the paramodular group `K(t)` is contained in
-`GSp(l ⊕ l, R)` exactly when `t` is a unit of `R`. Otherwise the Siegel unipotent element with
-entry `t⁻¹` in place `(inl i, inr i)` lies in `K(t)` but not in `GSp(l ⊕ l, R)`. -/
+/-- *$`K(t)` is integral only at unit level*: along an injective {name}`algebraMap`, if {lean}`t`
+becomes a unit in {lean}`K` (for a field {lean}`K`, if $`t \ne 0`), the paramodular group $`K(t)` is
+contained in $`\operatorname{GSp}(l \oplus l, R)` exactly when {lean}`t` is a unit of {lean}`R`.
+Otherwise the Siegel unipotent element with entry $`t^{-1}` in place
+$`(\operatorname{inl}(i), \operatorname{inr}(i))` lies in $`K(t)` but not in
+$`\operatorname{GSp}(l \oplus l, R)`. -/
 theorem paramodularLevel_le_range_map_iff (hinj : Function.Injective (algebraMap R K)) {t : R}
     (ht : IsUnit (algebraMap R K t)) (i : l) :
     paramodularLevel K t i ≤ (map l (algebraMap R K)).range ↔ IsUnit t := by

@@ -9,6 +9,9 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 public import Mathlib.RingTheory.Ideal.Quotient.Nilpotent
 public import TauCeti.LinearAlgebra.Matrix.IdealEntries
 public import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting symplectic matrices
@@ -16,27 +19,28 @@ public import TauCeti.LinearAlgebra.SymplecticGroup
 A symplectic matrix lifts across a quotient by a square-zero ideal. Starting with arbitrary
 lifts of its entries, the failure to preserve the standard alternating form is an alternating
 matrix with entries in the ideal. Solving the linearized symplectic equation for it
-(`Matrix.exists_entries_mem_add_mul_J_add_J_mul_transpose_eq_zero`) avoids division by two and
+({name}`Matrix.exists_entries_mem_add_mul_J_add_J_mul_transpose_eq_zero`) avoids division by two and
 therefore works in characteristic two. The quadratic correction terms vanish because the ideal
 is square-zero.
 
 This is the infinitesimal lifting input for the smoothness of the symplectic group scheme
-(`TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth`).
+({module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.Smooth`).
 
 ## Main declarations
 
-* `TauCeti.GLSymplectic.coe_coe_map`: the underlying matrix of `GLSymplectic.map l f M` is the
-  entrywise image of that of `M`.
-* `TauCeti.GLSymplectic.map_quotient_mk_surjective_of_exists_mem_symplecticGroup_sub_mem`:
-  entrywise reduction modulo `I` is surjective on symplectic groups as soon as every matrix that
-  is symplectic modulo `I` is congruent modulo `I` to a symplectic matrix.
-* `TauCeti.GLSymplectic.map_quotient_mk_surjective_of_sq_eq_bot`: entrywise reduction modulo a
-  square-zero ideal is surjective on symplectic groups.
+* {forward}`TauCeti.GLSymplectic.coe_coe_map`: the underlying matrix of
+  {forward}`TauCeti.GLSymplectic.map` applied to $`l`, $`f` and $`M` is the entrywise image of that
+  of $`M`.
+* {forward}`TauCeti.GLSymplectic.map_quotient_mk_surjective_of_exists_mem_symplecticGroup_sub_mem`:
+  entrywise reduction modulo $`I` is surjective on symplectic groups as soon as every matrix that
+  is symplectic modulo $`I` is congruent modulo $`I` to a symplectic matrix.
+* {forward}`TauCeti.GLSymplectic.map_quotient_mk_surjective_of_sq_eq_bot`: entrywise reduction
+  modulo a square-zero ideal is surjective on symplectic groups.
 
 ## References
 
 * The Stacks Project, Tag 00TH, for the infinitesimal lifting criterion for formal smoothness.
-* SGA 3, Exposé XXII, for the smooth split symplectic group scheme over `ℤ`.
+* SGA 3, Exposé XXII, for the smooth split symplectic group scheme over $`\mathbb{Z}`.
 -/
 
 public section
@@ -59,9 +63,9 @@ theorem coe_coe_map {S : Type*} [CommRing S] (f : R →+* S) (M : GLSymplectic l
   ext i j
   simp [Matrix.GeneralLinearGroup.map_apply]
 
-/-- **Lifting from approximate solutions.** If every matrix that is symplectic modulo `I` is
-congruent modulo `I` to a symplectic matrix, entrywise reduction modulo `I` is surjective on
-symplectic groups. -/
+/-- *Lifting from approximate solutions.* If every matrix that is symplectic modulo {lean}`I` is
+congruent modulo {lean}`I` to a symplectic matrix, entrywise reduction modulo {lean}`I` is
+surjective on symplectic groups. -/
 theorem map_quotient_mk_surjective_of_exists_mem_symplecticGroup_sub_mem (I : Ideal R)
     (h : ∀ M : Matrix (l ⊕ l) (l ⊕ l) R, (∀ i j, (M * J l R * Mᵀ - J l R) i j ∈ I) →
       ∃ L ∈ symplecticGroup l R, ∀ i j, (L - M) i j ∈ I) :

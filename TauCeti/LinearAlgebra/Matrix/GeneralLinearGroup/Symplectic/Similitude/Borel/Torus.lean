@@ -6,42 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similitude.Borel.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The diagonal torus of the symplectic similitude group
 
-A diagonal matrix `diag(t)` with entries `t_j` indexed by `l ⊕ l` is a symplectic similitude for
-the standard alternating form exactly when the products `t_{inl i} t_{inr i}` do not depend on
-`i`; their common value is the multiplier. The **diagonal torus** `T(R)` of `GSp(l ⊕ l, R)` is
-therefore recorded, in coordinates, as the subgroup `TauCeti.GSp.torus l Rˣ` of `l ⊕ l → Rˣ`.
-For a nonempty `l` with `g` elements it is the split torus `(Rˣ)^g × Rˣ`
-(`TauCeti.GSp.torusEquiv`), of rank `g + 1`.
+A diagonal matrix $`\operatorname{diag}(t)` with entries $`t_j` indexed by $`l \oplus l` is a
+symplectic similitude for the standard alternating form exactly when the products
+$`t_{\operatorname{inl} i} t_{\operatorname{inr} i}` do not depend on $`i`; their common value is
+the multiplier. The *diagonal torus* $`T(R)` of $`\operatorname{GSp}(l \oplus l, R)` is therefore
+recorded, in coordinates, as the subgroup {forward}`TauCeti.GSp.torus` (taken at $`l` and the
+group $`R^x`) of $`l \oplus l \to R^x`. For a nonempty $`l` with $`g` elements it is the split
+torus $`(R^x)^g \times R^x` ({forward}`TauCeti.GSp.torusEquiv`), of rank $`g + 1`.
 
 The torus is the Levi quotient of the Borel subgroup: the diagonal of the elements of the Borel
-subgroup (`TauCeti.GSp.borelDiag`) takes values in it, and the diagonal similitudes
-(`TauCeti.GSp.ofTorus`) split this map, so the diagonal maps the Borel subgroup onto the torus
-(`TauCeti.GSp.range_borelDiag`). It is the target of the character whose kernel is the subgroup of
-an Iwahori level subgroup with unipotent upper triangular reduction.
+subgroup ({name}`TauCeti.GSp.borelDiag`) takes values in it, and the diagonal similitudes
+({forward}`TauCeti.GSp.ofTorus`) split this map, so the diagonal maps the Borel subgroup onto the
+torus ({forward}`TauCeti.GSp.range_borelDiag`). It is the target of the character whose kernel is
+the subgroup of an Iwahori level subgroup with unipotent upper triangular reduction.
 
 ## Main definitions
 
-* `TauCeti.GSp.torus`: the tuples `t : l ⊕ l → G` with `t_{inl i} t_{inr i}` independent of `i`,
-  for a commutative group `G`.
-* `TauCeti.GSp.torusEquiv`: for nonempty `l`, the isomorphism with `(l → G) × G` recording the
-  `t_{inl i}` and the common product.
-* `TauCeti.GSp.ofTorus`: the diagonal similitude `diag(t)`, a homomorphism into the Borel subgroup.
+* {forward}`TauCeti.GSp.torus`: the tuples $`t : l \oplus l \to G` with
+  $`t_{\operatorname{inl} i} t_{\operatorname{inr} i}` independent of $`i`, for a commutative group
+  $`G`.
+* {forward}`TauCeti.GSp.torusEquiv`: for nonempty $`l`, the isomorphism with $`(l \to G) \times G`
+  recording the $`t_{\operatorname{inl} i}` and the common product.
+* {forward}`TauCeti.GSp.ofTorus`: the diagonal similitude $`\operatorname{diag}(t)`, a homomorphism
+  into the Borel subgroup.
 
 ## Main results
 
-* `TauCeti.GSp.map_compLeft_torus`: a surjective homomorphism of groups maps the torus onto the
-  torus.
-* `TauCeti.GSp.natCard_torus`: the torus has `|G| ^ (g + 1)` elements.
-* `TauCeti.GSp.borelDiag_ofTorus`, `TauCeti.GSp.range_borelDiag`: the diagonal similitudes split
-  the diagonal of the Borel subgroup, whose range is the torus.
+* {forward}`TauCeti.GSp.map_compLeft_torus`: a surjective homomorphism of groups maps the torus onto
+  the torus.
+* {forward}`TauCeti.GSp.natCard_torus`: the torus has $`|G|^{g + 1}` elements.
+* {forward}`TauCeti.GSp.borelDiag_ofTorus`, {forward}`TauCeti.GSp.range_borelDiag`: the diagonal
+  similitudes split the diagonal of the Borel subgroup, whose range is the torus.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §21.e and §24.6 (split tori, Borel subgroups and the
+* J. S. Milne, _Algebraic Groups_ (2017), §21.e and §24.6 (split tori, Borel subgroups and the
   symplectic group).
 -/
 
@@ -59,9 +65,10 @@ section Torus
 
 variable (l G : Type*) [CommGroup G]
 
-/-- The **diagonal torus of `GSp(l ⊕ l)`** in coordinates: the tuples `t : l ⊕ l → G` for which
-the products `t_{inl i} t_{inr i}` do not depend on `i`. For `G = Rˣ` these are the diagonals of
-the diagonal similitudes over `R` (`TauCeti.GSp.range_borelDiag`). -/
+/-- The *diagonal torus of $`\operatorname{GSp}(l \oplus l)`* in coordinates: the tuples
+$`t : l \oplus l \to G` for which the products $`t_{\operatorname{inl} i} t_{\operatorname{inr} i}`
+do not depend on $`i`. For $`G = R^x` these are the diagonals of the diagonal similitudes over $`R`
+({forward}`TauCeti.GSp.range_borelDiag`). -/
 def torus : Subgroup (l ⊕ l → G) where
   carrier := {t | ∀ i j, t (Sum.inl i) * t (Sum.inr i) = t (Sum.inl j) * t (Sum.inr j)}
   mul_mem' {a b} ha hb i j := by
@@ -73,14 +80,15 @@ def torus : Subgroup (l ⊕ l → G) where
 
 variable {l G}
 
-/-- **Membership in the torus**: the products `t_{inl i} t_{inr i}` agree. -/
+/-- *Membership in the torus*: the products $`t_{\operatorname{inl} i} t_{\operatorname{inr} i}`
+agree. -/
 @[simp]
 theorem mem_torus_iff {t : l ⊕ l → G} :
     t ∈ torus l G ↔
       ∀ i j, t (Sum.inl i) * t (Sum.inr i) = t (Sum.inl j) * t (Sum.inr j) :=
   Iff.rfl
 
-/-- **A surjective homomorphism maps the torus onto the torus.** -/
+/-- *A surjective homomorphism maps the torus onto the torus.* -/
 theorem map_compLeft_torus {H : Type*} [CommGroup H] {φ : G →* H}
     (hφ : Function.Surjective φ) : (torus l G).map (φ.compLeft (l ⊕ l)) = torus l H := by
   refine le_antisymm ?_ fun t ht ↦ ?_
@@ -100,9 +108,10 @@ theorem map_compLeft_torus {H : Type*} [CommGroup H] {φ : G →* H}
 
 variable (l G) [Nonempty l]
 
-/-- For nonempty `l`, the **torus is the split torus `(l → G) × G`**: a tuple corresponds to its
-entries `t_{inl i}` and the common product `t_{inl i} t_{inr i}`, from which the entries
-`t_{inr i}` are recovered. -/
+/-- For nonempty {lean}`l`, the *torus is the split torus $`(l \to G) \times G`*: a tuple
+corresponds to its entries $`t_{\operatorname{inl} i}` and the common product
+$`t_{\operatorname{inl} i} t_{\operatorname{inr} i}`, from which the entries
+$`t_{\operatorname{inr} i}` are recovered. -/
 noncomputable def torusEquiv : torus l G ≃* (l → G) × G where
   toFun t := (fun i ↦ (t : l ⊕ l → G) (Sum.inl i),
     (t : l ⊕ l → G) (Sum.inl (Classical.arbitrary l)) *
@@ -119,27 +128,29 @@ noncomputable def torusEquiv : torus l G ≃* (l → G) × G where
 
 variable {l G}
 
-/-- The first component of `TauCeti.GSp.torusEquiv` records the entries `t_{inl i}`. -/
+/-- The first component of {name}`TauCeti.GSp.torusEquiv` records the entries
+$`t_{\operatorname{inl} i}`. -/
 @[simp]
 theorem torusEquiv_apply_fst (t : torus l G) (i : l) :
     (torusEquiv l G t).1 i = (t : l ⊕ l → G) (Sum.inl i) :=
   (rfl)
 
-/-- The second component of `TauCeti.GSp.torusEquiv` is the common product
-`t_{inl i} t_{inr i}`, for any `i`. -/
+/-- The second component of {name}`TauCeti.GSp.torusEquiv` is the common product
+$`t_{\operatorname{inl} i} t_{\operatorname{inr} i}`, for any {lean}`i`. -/
 theorem torusEquiv_apply_snd (t : torus l G) (i : l) :
     (torusEquiv l G t).2 = (t : l ⊕ l → G) (Sum.inl i) * (t : l ⊕ l → G) (Sum.inr i) :=
   t.property _ i
 
-/-- The inverse of `TauCeti.GSp.torusEquiv` puts `u_i` at `inl i` and `ν / u_i` at `inr i`. -/
+/-- The inverse of {name}`TauCeti.GSp.torusEquiv` puts $`u_i` at $`\operatorname{inl} i` and
+$`\nu / u_i` at $`\operatorname{inr} i`. -/
 @[simp]
 theorem coe_torusEquiv_symm_apply (x : (l → G) × G) :
     ((torusEquiv l G).symm x : l ⊕ l → G) = Sum.elim x.1 fun i ↦ x.2 / x.1 i :=
   (rfl)
 
 variable (l G) in
-/-- **The torus has `|G| ^ (g + 1)` elements**, `g` the number of elements of `l` (both sides
-being `0` when `G` is infinite). -/
+/-- *The torus has $`|G|^{g + 1}` elements*, $`g` the number of elements of {lean}`l` (both sides
+being $`0` when {lean}`G` is infinite). -/
 theorem natCard_torus [Fintype l] : Nat.card (torus l G) = Nat.card G ^ (Fintype.card l + 1) := by
   rw [Nat.card_congr (torusEquiv l G).toEquiv, Nat.card_prod, Nat.card_fun,
     Nat.card_eq_fintype_card (α := l), pow_succ]
@@ -152,8 +163,9 @@ section Diagonal
 
 variable {l R : Type*} [Fintype l] [LinearOrder l] [CommRing R]
 
-/-- The diagonal matrix `diag(t)` scales `J` by `t_{inl i} t_{inr i}`, for `t` in the torus and any
-`i`. -/
+/-- The diagonal matrix $`\operatorname{diag}(t)` scales {name}`J` by
+$`t_{\operatorname{inl} i} t_{\operatorname{inr} i}`, for {lean}`t` in the torus and any {lean}`i`.
+-/
 private theorem diagonal_mul_J_mul_transpose {t : l ⊕ l → Rˣ} (ht : t ∈ torus l Rˣ) (i : l) :
     diagonal (fun j ↦ (t j : R)) * J l R * (diagonal fun j ↦ (t j : R))ᵀ =
       ((t (Sum.inl i) * t (Sum.inr i) : Rˣ) : R) • J l R := by
@@ -169,7 +181,7 @@ private theorem diagonal_mul_J_mul_transpose {t : l ⊕ l → Rˣ} (ht : t ∈ t
     · simp [J, diagonal_mul, mul_diagonal, hab]
   · simp [J, diagonal_mul, mul_diagonal]
 
-/-- The diagonal matrix `diag(t)` is a similitude for `t` in the torus. -/
+/-- The diagonal matrix $`\operatorname{diag}(t)` is a similitude for {lean}`t` in the torus. -/
 private theorem diagonal_mem_GSp {t : l ⊕ l → Rˣ} (ht : t ∈ torus l Rˣ) :
     GeneralLinearGroup.diagonal t ∈ GSp l R := by
   obtain _ | ⟨⟨i⟩⟩ := isEmpty_or_nonempty l
@@ -178,34 +190,36 @@ private theorem diagonal_mem_GSp {t : l ⊕ l → Rˣ} (ht : t ∈ torus l Rˣ) 
     simpa using diagonal_mul_J_mul_transpose ht i⟩
 
 variable (l R) in
-/-- The **diagonal similitude** `diag(t)` of an element `t` of the torus, as a homomorphism into
-the Borel subgroup. It splits the diagonal `TauCeti.GSp.borelDiag`
-(`TauCeti.GSp.borelDiag_ofTorus`). -/
+/-- The *diagonal similitude* $`\operatorname{diag}(t)` of an element $`t` of the torus, as a
+homomorphism into the Borel subgroup. It splits the diagonal {name}`TauCeti.GSp.borelDiag`
+({forward}`TauCeti.GSp.borelDiag_ofTorus`). -/
 noncomputable def ofTorus : torus l Rˣ →* borel l R :=
   (((GeneralLinearGroup.diagonal (n := l ⊕ l) (R := R)).comp (torus l Rˣ).subtype).codRestrict
     (GSp l R) fun t ↦ diagonal_mem_GSp t.property).codRestrict (borel l R) fun _ ↦
       mem_borel_iff_blockTriangular.2 (blockTriangular_diagonal _)
 
-/-- The underlying matrix of `TauCeti.GSp.ofTorus t` is the diagonal matrix `diag(t)`. -/
+/-- The underlying matrix of {forward_lean}`TauCeti.GSp.ofTorus t` is the diagonal matrix
+$`\operatorname{diag}(t)`. -/
 @[simp]
 theorem coe_ofTorus (t : torus l Rˣ) :
     (((ofTorus l R t : GSp l R) : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) =
       diagonal fun j ↦ ((t : l ⊕ l → Rˣ) j : R) :=
   (rfl)
 
-/-- The multiplier of the diagonal similitude `diag(t)` is `t_{inl i} t_{inr i}`, for any `i`. -/
+/-- The multiplier of the diagonal similitude $`\operatorname{diag}(t)` is
+$`t_{\operatorname{inl} i} t_{\operatorname{inr} i}`, for any {lean}`i`. -/
 theorem multiplier_ofTorus [Nonempty l] (t : torus l Rˣ) (i : l) :
     multiplier l R (ofTorus l R t) = (t : l ⊕ l → Rˣ) (Sum.inl i) * (t : l ⊕ l → Rˣ) (Sum.inr i) :=
   multiplier_eq_iff.2 (by simpa using diagonal_mul_J_mul_transpose t.property i)
 
-/-- **The diagonal similitudes split the diagonal of the Borel subgroup**: the diagonal of `diag(t)`
-is `t`. -/
+/-- *The diagonal similitudes split the diagonal of the Borel subgroup*: the diagonal of
+$`\operatorname{diag}(t)` is {lean}`t`. -/
 @[simp]
 theorem borelDiag_ofTorus (t : torus l Rˣ) : borelDiag l R (ofTorus l R t) = t := by
   ext j
   simp
 
-/-- The diagonal of an element of the Borel subgroup lies in the torus `T(R)`. -/
+/-- The diagonal of an element of the Borel subgroup lies in the torus $`T(R)`. -/
 theorem borelDiag_mem_torus (b : borel l R) : borelDiag l R b ∈ torus l Rˣ := by
   obtain _ | _ := isEmpty_or_nonempty l
   · exact fun i ↦ isEmptyElim i
@@ -229,7 +243,7 @@ theorem borelDiag_mem_torus (b : borel l R) : borelDiag l R b ∈ torus l Rˣ :=
   ext
   simp [hdiag]
 
-/-- **The diagonal maps the Borel subgroup onto the torus.** -/
+/-- *The diagonal maps the Borel subgroup onto the torus.* -/
 theorem range_borelDiag : (borelDiag l R).range = torus l Rˣ := by
   refine le_antisymm ?_ fun t ht ↦ ⟨ofTorus l R ⟨t, ht⟩, by simp⟩
   rintro _ ⟨b, rfl⟩

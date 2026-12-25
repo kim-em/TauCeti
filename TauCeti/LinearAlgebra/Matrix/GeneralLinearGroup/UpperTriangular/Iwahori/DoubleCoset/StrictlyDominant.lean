@@ -14,37 +14,48 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iw
 
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Diagonal
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.TwistedConjugacy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Strictly dominant pro-`p` Iwahori double cosets of `GL_m`
+# Strictly dominant pro-$`p` Iwahori double cosets of $`\operatorname{GL}_m`
 
-Let `K` be a field with a valuation subring `A`, and let `I₁ ⊆ GL_m(K)` be the image of the
-pro-`p` Iwahori subgroup `TauCeti.iwahoriOne m A` of `GL_m(A)`. Double cosets `I₁ · diag(t) · I₁`
-of dominant diagonal elements multiply like the diagonal elements themselves.
+Let $`K` be a field with a valuation subring $`A`, and let $`I_1 \subseteq \operatorname{GL}_m(K)`
+be the image of the pro-$`p` Iwahori subgroup {name}`TauCeti.iwahoriOne` of
+$`\operatorname{GL}_m(A)`.
+Double cosets $`I_1 \cdot \operatorname{diag}(t) \cdot I_1` of dominant diagonal elements multiply
+like the diagonal elements themselves.
 
-Now let `K` carry `[Valued K Γ₀]`, take `A = Valued.v.valuationSubring`, and assume
-`[CompactSpace A]` and `[MulArchimedean Γ₀ˣ]`. Then an element of a double coset
-`I₁ · diag(s) · I₁` with strictly increasing entry valuations is regular: its characteristic
-polynomial is separable. The case of a general valuation subring is not treated here.
+Now let $`K` carry a {name}`Valued` structure on $`K` with values in $`\Gamma_0`, take $`A` equal to
+the {name}`Valuation.valuationSubring` of {name}`Valued.v`, and assume $`A` compact
+({name}`CompactSpace`) and $`\Gamma_0^\times` multiplicatively Archimedean ({name}`MulArchimedean`).
+Then an element of a double coset $`I_1 \cdot \operatorname{diag}(s) \cdot I_1` with strictly
+increasing entry valuations is regular: its characteristic polynomial is separable. The case of a
+general valuation subring is not treated here.
 
 ## Main results
 
-* `TauCeti.mul_mem_doubleCoset_diagGL_mul`: for `t, s` in the dominant torus,
-  `(I₁ · diag(t) · I₁) · (I₁ · diag(s) · I₁) ⊆ I₁ · diag(t * s) · I₁`.
-* `TauCeti.strictlyDominant`: the subsemigroup of `GL_m(K)` of the elements lying in some
-  `I₁ · diag(s) · I₁` with `i ↦ A.valuation (s i)` strictly increasing.
-* `TauCeti.separable_charpoly_of_mem_strictlyDominant`: for `[Valued K Γ₀]` with
-  `A = Valued.v.valuationSubring`, `[CompactSpace A]` and `[MulArchimedean Γ₀ˣ]`, every element of
-  `TauCeti.strictlyDominant m A` has separable characteristic polynomial.
+* {forward}`TauCeti.mul_mem_doubleCoset_diagGL_mul`: for $`t, s` in the dominant torus,
+  $`(I_1 \cdot \operatorname{diag}(t) \cdot I_1) \cdot (I_1 \cdot \operatorname{diag}(s) \cdot I_1) \subseteq I_1 \cdot \operatorname{diag}(t \cdot s) \cdot I_1`.
+* {forward}`TauCeti.strictlyDominant`: the subsemigroup of $`\operatorname{GL}_m(K)` of the elements
+  lying in some $`I_1 \cdot \operatorname{diag}(s) \cdot I_1` with
+  $`i \mapsto \operatorname{valuation}_A(s(i))` strictly increasing.
+* {forward}`TauCeti.separable_charpoly_of_mem_strictlyDominant`: for a {name}`Valued` structure
+  on $`K` with values in $`\Gamma_0` and $`A` equal to the {name}`Valuation.valuationSubring` of
+  {name}`Valued.v`, $`A` compact ({name}`CompactSpace`) and $`\Gamma_0^\times` multiplicatively
+  Archimedean ({name}`MulArchimedean`), every element of {forward}`TauCeti.strictlyDominant`
+  (for $`m` and $`A`) has separable characteristic polynomial.
 
 ## References
 
-* Adapted from `src/Lib/Shimura/TraceFormula/TestFunction.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.Variety.dominant_doubleCoset_mul`, `New.Variety.strictlyDominantAt`,
-  `New.Variety.mul_mem_strictlyDominantAt` and the local step of
-  `New.Variety.isRegularHecke_of_strictlyDominantAt`. The local statements here drop the inverse
-  transpose `dualComponent` of grh-lean and work at a single place.
+* Adapted from the file src/Lib/Shimura/TraceFormula/TestFunction.lean in grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): grh-lean's lemma
+  on products of dominant double cosets, grh-lean's definition of elements strictly dominant at a
+  place, grh-lean's lemma that strictly dominant elements are closed under multiplication and the
+  local step of grh-lean's regularity theorem for Hecke elements strictly dominant at a place. The
+  local statements here drop the inverse transpose dual component of grh-lean and work at a single
+  place.
 -/
 
 public section
@@ -57,9 +68,11 @@ section ValuationSubring
 
 variable {K : Type*} [Field K] {m : Type*} [Fintype m] [LinearOrder m]
 
-/-- **Products of dominant pro-`p` Iwahori double cosets.** If `t, s : m → Kˣ` are dominant
-(weakly increasing entry valuations), the product of an element of `I₁ · diag(t) · I₁` and an
-element of `I₁ · diag(s) · I₁` lies in `I₁ · diag(t * s) · I₁`. -/
+/-- *Products of dominant pro-$`p` Iwahori double cosets.* If $`t, s : m \to K^x` are dominant
+(weakly increasing entry valuations), the product of an element of
+$`I_1 \cdot \operatorname{diag}(t) \cdot I_1` and an element of
+$`I_1 \cdot \operatorname{diag}(s) \cdot I_1` lies in
+$`I_1 \cdot \operatorname{diag}(t \cdot s) \cdot I_1`. -/
 theorem mul_mem_doubleCoset_diagGL_mul {A : ValuationSubring K} {t s : m → Kˣ}
     (ht : t ∈ dominantTorus m A.valuation) (hs : s ∈ dominantTorus m A.valuation)
     {g g' : GL m K}
@@ -86,9 +99,10 @@ theorem mul_mem_doubleCoset_diagGL_mul {A : ValuationSubring K} {t s : m → Kˣ
     _ = _ := by rw [hab, map_mul]; group
 
 variable (m) (A : ValuationSubring K) in
-/-- The *strictly dominant* elements of `GL_m(K)`: those lying in a pro-`p` Iwahori double coset
-`I₁ · diag(s) · I₁` whose diagonal entries have strictly increasing valuations. They form a
-subsemigroup by `TauCeti.mul_mem_doubleCoset_diagGL_mul`. -/
+/-- The _strictly dominant_ elements of $`\operatorname{GL}_m(K)`: those lying in a pro-$`p` Iwahori
+double coset $`I_1 \cdot \operatorname{diag}(s) \cdot I_1` whose diagonal entries have strictly
+increasing valuations. They form a subsemigroup by {name}`TauCeti.mul_mem_doubleCoset_diagGL_mul`.
+-/
 def strictlyDominant : Subsemigroup (GL m K) where
   carrier := {g | ∃ s : m → Kˣ, StrictMono (fun i ↦ A.valuation (s i : K)) ∧
     g ∈ doubleCoset (GeneralLinearGroup.diagonal s)
@@ -103,7 +117,7 @@ def strictlyDominant : Subsemigroup (GL m K) where
     exact mul_lt_mul_of_lt_of_le_of_nonneg_of_pos (hs hij) (hs'.monotone hij.le) zero_le
       (pos_iff_ne_zero.mpr (by simp))
 
-/-- Membership in the subsemigroup `TauCeti.strictlyDominant m A`. -/
+/-- Membership in the subsemigroup {lean}`TauCeti.strictlyDominant m A`. -/
 @[simp]
 theorem mem_strictlyDominant_iff {A : ValuationSubring K} {g : GL m K} :
     g ∈ strictlyDominant m A ↔ ∃ s : m → Kˣ, StrictMono (fun i ↦ A.valuation (s i : K)) ∧
@@ -119,9 +133,11 @@ section Valued
 variable {K Γ₀ m : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
   [Fintype m] [LinearOrder m]
 
-/-- **Strictly dominant elements are regular.** Let `[Valued K Γ₀]` with `[MulArchimedean Γ₀ˣ]`,
-and let `A = Valued.v.valuationSubring` with `[CompactSpace A]`. Every element `g` of
-`TauCeti.strictlyDominant m A` has separable characteristic polynomial. -/
+/-- *Strictly dominant elements are regular.* Let {lean}`[Valued K Γ₀]` with
+{lean}`[MulArchimedean Γ₀ˣ]`, and let $`A` equal to the {name}`Valuation.valuationSubring` of
+{name}`Valued.v` with $`A` compact ({name}`CompactSpace`). Every element {lean}`g` of
+{lean}`strictlyDominant m (Valued.v (R := K)).valuationSubring` has separable characteristic
+polynomial. -/
 theorem separable_charpoly_of_mem_strictlyDominant [MulArchimedean Γ₀ˣ]
     [CompactSpace (Valued.v (R := K)).valuationSubring] {g : GL m K}
     (hg : g ∈ strictlyDominant m (Valued.v (R := K)).valuationSubring) :

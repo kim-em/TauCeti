@@ -10,6 +10,8 @@ import Mathlib.LinearAlgebra.Dimension.Finite
 import TauCeti.LinearAlgebra.Matrix.Defs
 import TauCeti.LinearAlgebra.Matrix.Nonsingular.Inverse
 
+set_option doc.verso true
+
 /-!
 # Unimodular frames under reduction
 

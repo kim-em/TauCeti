@@ -11,6 +11,8 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.SumRootGenerat
 import TauCeti.LinearAlgebra.Matrix.Transvection.Invariant
 import Mathlib.Algebra.EuclideanDomain.Int
 
+set_option doc.verso true
+
 /-!
 # Generation by coordinate and adjacent-sum transvections
 
@@ -21,7 +23,7 @@ it therefore suffices to show that its image contains this finite list.
 
 ## References
 
-* Benson Farb and Dan Margalit, *A Primer on Mapping Class Groups*, §6.1.1, Theorem 6.1,
+* Benson Farb and Dan Margalit, _A Primer on Mapping Class Groups_, §6.1.1, Theorem 6.1,
   on elementary generation, and §6.3, first proof of Theorem 6.4, for Burkhardt's
   factor mix as a product of three transvections.
 -/
@@ -81,9 +83,9 @@ theorem eq_top_of_coordinate_and_adjacent_sum_transvection_mem {R : Type*} [Eucl
   rw [differenceShortRootUnit_eq_symplecticTransvection]
   exact H.mul_mem (H.mul_mem he (hcoord _ _)) (hcoord _ _)
 
-/-- Over the integers the coordinate and adjacent-sum transvections of parameter one
-generate the full symplectic group. Replacing `JFin` by `-JFin` replaces each listed
-transvection by its inverse and preserves the generated subgroup. -/
+/-- Over the integers the coordinate and adjacent-sum transvections of parameter one generate the
+full symplectic group. Replacing {name}`JFin` by the negation $`-J` of {name}`JFin` replaces each
+listed transvection by its inverse and preserves the generated subgroup. -/
 theorem eq_top_of_coordinate_and_adjacent_sum_transvection_one_mem
     (H : Subgroup (GLSymplecticFin m ℤ))
     (hcoord : ∀ i : Fin (m + m), symplecticTransvection (Pi.single i 1) 1 ∈ H)

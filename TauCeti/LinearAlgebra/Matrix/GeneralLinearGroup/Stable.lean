@@ -9,106 +9,131 @@ public import Mathlib.GroupTheory.IsPerfect
 public import TauCeti.Algebra.Colimit.Abelianization
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Block
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The stable general linear group and algebraic `K₁`
+# The stable general linear group and algebraic $`K_1`
 
-For a possibly noncommutative ring `A` and `m ≤ n`, stabilization places an invertible
-`m × m` matrix `u` in the upper left corner of an `n × n` matrix and fills the rest with the
-identity, `u ↦ u ⊕ 1`. These homomorphisms form a directed system of groups indexed by `ℕ`, and
-the **stable general linear group** `GL_∞(A)` is its direct limit. The **stable elementary
-subgroup** `E_∞(A)` is the union of the images of the elementary subgroups `E n A`.
+For a possibly noncommutative ring $`A` and $`m \le n`, stabilization places an invertible
+$`m \times m` matrix $`u` in the upper left corner of an $`n \times n` matrix and fills the rest
+with the identity, $`u \mapsto u \oplus 1`. These homomorphisms form a directed system of groups
+indexed by $`\mathbb{N}`, and the *stable general linear group* $`\operatorname{GL}_{\infty}(A)` is
+its direct limit. The *stable elementary subgroup* $`E_{\infty}(A)` is the union of the images of
+the elementary subgroups $`E(n, A)`.
 
-The finite-size relations of `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary`
-become exact statements in the limit: `E_∞(A)` is a normal subgroup of `GL_∞(A)`, and it is the
-commutator subgroup of `GL_∞(A)`. Hence algebraic `K₁(A) = GL_∞(A) / E_∞(A)` is an abelian group,
-the abelianization of `GL_∞(A)`. Since abelianization commutes with directed colimits, `K₁(A)` is
-also the direct limit of the abelianizations of the finite-rank groups `GL (Fin n) A`; the
-quotients `GL (Fin n) A / E n A` themselves need not be groups. Homomorphisms on invertible
-matrices which are compatible with stabilization and take values in an abelian group, such as
-Connes' odd pairing with cyclic cohomology, factor through it. A ring homomorphism, applied to
-the entries of invertible matrices, induces a homomorphism of stable general linear groups,
-functorially. It carries `E_∞` into `E_∞`, onto when the ring homomorphism is surjective, and its
-abelianization is the induced homomorphism of algebraic `K₁`.
+The finite-size relations of {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary`
+become exact statements in the limit: $`E_{\infty}(A)` is a normal subgroup of
+$`\operatorname{GL}_{\infty}(A)`, and it is the commutator subgroup of
+$`\operatorname{GL}_{\infty}(A)`. Hence algebraic
+$`K_1(A) = \operatorname{GL}_{\infty}(A) / E_{\infty}(A)` is an abelian group, the abelianization of
+$`\operatorname{GL}_{\infty}(A)`. Since abelianization commutes with directed colimits, $`K_1(A)` is
+also the direct limit of the abelianizations of the finite-rank groups
+$`\operatorname{GL}(\operatorname{Fin}(n), A)`; the quotients
+$`\operatorname{GL}(\operatorname{Fin}(n), A) / E(n, A)` themselves need not be groups.
+Homomorphisms on invertible matrices which are compatible with stabilization and take values in an
+abelian group, such as Connes' odd pairing with cyclic cohomology, factor through it. A ring
+homomorphism, applied to the entries of invertible matrices, induces a homomorphism of stable
+general linear groups, functorially. It carries $`E_{\infty}` into $`E_{\infty}`, onto when the ring
+homomorphism is surjective, and its abelianization is the induced homomorphism of algebraic $`K_1`.
 
-At a finite size with two distinct indices, the invertible matrices commuting with every
-elementary matrix are the scalar matrices with central entry. A stabilization `u ⊕ 1` of
-larger size has a diagonal entry `1`, so in the limit only the identity commutes with `E_∞(A)`:
-the centralizer of `E_∞(A)`, and with it the center of `GL_∞(A)`, is trivial.
+At a finite size with two distinct indices, the invertible matrices commuting with every elementary
+matrix are the scalar matrices with central entry. A stabilization $`u \oplus 1` of larger size has
+a diagonal entry $`1`, so in the limit only the identity commutes with $`E_{\infty}(A)`: the
+centralizer of $`E_{\infty}(A)`, and with it the center of $`\operatorname{GL}_{\infty}(A)`, is
+trivial.
 
 ## Main definitions
 
-* `TauCeti.stabilizeGL`: the stabilization homomorphism `GL (Fin m) A →* GL (Fin n) A`,
-  `u ↦ u ⊕ 1`, for `m ≤ n`.
-* `TauCeti.StableGeneralLinearGroup`: the direct limit `GL_∞(A)` of the groups `GL (Fin n) A`.
-* `TauCeti.StableGeneralLinearGroup.of`: the canonical homomorphism `GL (Fin n) A →* GL_∞(A)`.
-* `TauCeti.StableGeneralLinearGroup.lift`: the universal property of `GL_∞(A)`, for families of
-  homomorphisms compatible with stabilization.
-* `TauCeti.StableGeneralLinearGroup.elementarySubgroup`: the stable elementary subgroup
-  `E_∞(A)`.
-* `TauCeti.StableGeneralLinearGroup.elementarySubgroupMap`: the induced homomorphism
-  `E_∞(A) →* E_∞(B)` on stable elementary subgroups.
-* `TauCeti.stableTransvection`: the elementary matrix `1 + a E_{ij}` in `GL_∞(A)`.
-* `TauCeti.AlgebraicK1`: algebraic `K₁(A)`, the abelianization of `GL_∞(A)`.
-* `TauCeti.AlgebraicK1.mk`: the class in `K₁(A)` of an invertible matrix.
-* `TauCeti.AlgebraicK1.lift`: the universal property of `K₁(A)`, for families of homomorphisms
-  to a commutative group compatible with stabilization.
-* `TauCeti.AlgebraicK1.ofUnits`: the homomorphism `Aˣ →* K₁(A)`, `u ↦ [(u)]`.
-* `TauCeti.AlgebraicK1.quotientElementarySubgroupEquiv`: `GL_∞(A) / E_∞(A) ≃* K₁(A)`.
-* `TauCeti.StableGeneralLinearGroup.map`: the homomorphism `GL_∞(A) →* GL_∞(B)` induced by a
-  ring homomorphism.
-* `TauCeti.AlgebraicK1.map`: the homomorphism `K₁(A) →* K₁(B)` induced by a ring homomorphism.
-* `TauCeti.AlgebraicK1.directLimitAbelianizationEquiv`: `K₁(A)` is the direct limit of the
-  abelianizations of the groups `GL (Fin n) A` along stabilization.
+* {forward}`TauCeti.stabilizeGL`: the stabilization homomorphism from
+  $`\operatorname{GL}(\operatorname{Fin}(m), A)` to $`\operatorname{GL}(\operatorname{Fin}(n), A)`,
+  $`u \mapsto u \oplus 1`, for $`m \le n`.
+* {forward}`TauCeti.StableGeneralLinearGroup`: the direct limit $`\operatorname{GL}_{\infty}(A)` of
+  the groups $`\operatorname{GL}(\operatorname{Fin}(n), A)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.of`: the canonical homomorphism
+  from $`\operatorname{GL}(\operatorname{Fin}(n), A)` to $`\operatorname{GL}_{\infty}(A)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.lift`: the universal property of
+  $`\operatorname{GL}_{\infty}(A)`, for families of homomorphisms compatible with stabilization.
+* {forward}`TauCeti.StableGeneralLinearGroup.elementarySubgroup`: the stable elementary subgroup
+  $`E_{\infty}(A)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.elementarySubgroupMap`: the induced homomorphism
+  from $`E_{\infty}(A)` to $`E_{\infty}(B)` on stable elementary subgroups.
+* {forward}`TauCeti.stableTransvection`: the elementary matrix $`1 + a E_{ij}` in
+  $`\operatorname{GL}_{\infty}(A)`.
+* {forward}`TauCeti.AlgebraicK1`: algebraic $`K_1(A)`, the abelianization of
+  $`\operatorname{GL}_{\infty}(A)`.
+* {forward}`TauCeti.AlgebraicK1.mk`: the class in $`K_1(A)` of an invertible matrix.
+* {forward}`TauCeti.AlgebraicK1.lift`: the universal property of $`K_1(A)`, for families of
+  homomorphisms to a commutative group compatible with stabilization.
+* {forward}`TauCeti.AlgebraicK1.ofUnits`: the homomorphism from $`A^{\times}` to $`K_1(A)`,
+  $`u \mapsto [(u)]`.
+* {forward}`TauCeti.AlgebraicK1.quotientElementarySubgroupEquiv`:
+  $`\operatorname{GL}_{\infty}(A) / E_{\infty}(A) \simeq_{*} K_1(A)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.map`: the homomorphism from
+  $`\operatorname{GL}_{\infty}(A)` to $`\operatorname{GL}_{\infty}(B)` induced by a ring
+  homomorphism.
+* {forward}`TauCeti.AlgebraicK1.map`: the homomorphism from $`K_1(A)` to $`K_1(B)` induced by a ring
+  homomorphism.
+* {forward}`TauCeti.AlgebraicK1.directLimitAbelianizationEquiv`: $`K_1(A)` is the direct limit of
+  the abelianizations of the groups $`\operatorname{GL}(\operatorname{Fin}(n), A)` along
+  stabilization.
 
 ## Main results
 
-* `TauCeti.stabilizeGL_apply`, `TauCeti.coe_stabilizeGL_apply`: block and entry formulas for a
-  stabilized matrix.
-* `TauCeti.coe_stabilizeGL_mem_unitary`: stabilization preserves unitary matrices.
-* `Function.Embedding.extendGL_castLEEmb`: stabilization is extension by the identity along the
-  inclusion `Fin m ↪ Fin n` of the first `m` indices.
-* `TauCeti.stabilizeGL_extendGL_succEmb`: the stabilization `g ↦ diag(g, 1)` commutes with the
-  lower inclusion `g ↦ diag(1, g)`.
-* `TauCeti.StableGeneralLinearGroup.mem_elementarySubgroup_iff`: an element of `GL_∞(A)` is
-  stably elementary exactly when it is represented by an elementary matrix of some size.
-* `TauCeti.StableGeneralLinearGroup.elementarySubgroup_normal`: `E_∞(A)` is normal.
-* `TauCeti.StableGeneralLinearGroup.exists_mem_elementarySubgroup_forall_mul_mul_inv_eq`: on each
-  finite stage, conjugation by an element of `GL_∞(A)` agrees with conjugation by an element of
-  `E_∞(A)`.
-* `TauCeti.StableGeneralLinearGroup.elementarySubgroup_eq_commutator`: `E_∞(A)` is the
-  commutator subgroup of `GL_∞(A)`.
-* `TauCeti.StableGeneralLinearGroup.centralizer_elementarySubgroup`,
-  `TauCeti.StableGeneralLinearGroup.center_eq_bot`: the centralizer of `E_∞(A)` in `GL_∞(A)`,
-  and hence the center of `GL_∞(A)`, is trivial.
-* `TauCeti.AlgebraicK1.mk_eq_one_iff`, `TauCeti.AlgebraicK1.ker_mk`,
-  `TauCeti.AlgebraicK1.ker_mk_eq_iSup`: kernel of `AlgebraicK1.mk` at finite size.
-* `TauCeti.AlgebraicK1.mk_eq_one_iff_exists_mem_commutator`: the class of an invertible matrix
-  is trivial exactly when some stabilization of it is a product of commutators.
-* `TauCeti.StableGeneralLinearGroup.map_id`, `TauCeti.StableGeneralLinearGroup.map_comp`,
-  `TauCeti.StableGeneralLinearGroup.map_map`: functoriality of the stable general linear group.
-* `TauCeti.StableGeneralLinearGroup.map_injective`: an injective ring homomorphism induces an
-  injective homomorphism of stable general linear groups.
-* `TauCeti.StableGeneralLinearGroup.exists_map_eq_one_of_map_ringOf_eq_one`: an element of
-  `GL_∞` of a stage of a directed system of rings that becomes trivial in `GL_∞` of the direct
-  limit is already trivial at a later stage.
-* `TauCeti.StableGeneralLinearGroup.map_elementarySubgroup_le`,
-  `TauCeti.StableGeneralLinearGroup.map_elementarySubgroup_eq_of_surjective`: the induced
-  homomorphism carries `E_∞(A)` into `E_∞(B)`, and onto it when the ring homomorphism is
-  surjective.
-* `TauCeti.AlgebraicK1.map_id`, `TauCeti.AlgebraicK1.map_comp`, `TauCeti.AlgebraicK1.map_map`:
-  functoriality of algebraic `K₁`.
-* `TauCeti.StableGeneralLinearGroup.elementarySubgroupMap_surjective`: surjective ring maps
-  induce surjective homomorphisms of stable elementary subgroups.
-* `TauCeti.StableGeneralLinearGroup.elementarySubgroup_isPerfect`: `E_∞(A)` is a perfect group.
-* `TauCeti.StableGeneralLinearGroup.instSubsingleton`: over a zero ring `A`, `GL_∞(A)` is
+* {forward}`TauCeti.stabilizeGL_apply`, {forward}`TauCeti.coe_stabilizeGL_apply`: block and entry
+  formulas for a stabilized matrix.
+* {forward}`TauCeti.coe_stabilizeGL_mem_unitary`: stabilization preserves unitary matrices.
+* {forward}`Function.Embedding.extendGL_castLEEmb`: stabilization is extension by the identity along
+  the inclusion {forward_lean}`Fin m ↪ Fin n` of the first $`m` indices.
+* {forward}`TauCeti.stabilizeGL_extendGL_succEmb`: the stabilization
+  $`g \mapsto \operatorname{diag}(g, 1)` commutes with the lower inclusion
+  $`g \mapsto \operatorname{diag}(1, g)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.mem_elementarySubgroup_iff`: an element of
+  $`\operatorname{GL}_{\infty}(A)` is stably elementary exactly when it is represented by an
+  elementary matrix of some size.
+* {forward}`TauCeti.StableGeneralLinearGroup.elementarySubgroup_normal`: $`E_{\infty}(A)` is normal.
+* {forward}`TauCeti.StableGeneralLinearGroup.exists_mem_elementarySubgroup_forall_mul_mul_inv_eq`:
+  on each finite stage, conjugation by an element of $`\operatorname{GL}_{\infty}(A)` agrees with
+  conjugation by an element of $`E_{\infty}(A)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.elementarySubgroup_eq_commutator`: $`E_{\infty}(A)` is
+  the commutator subgroup of $`\operatorname{GL}_{\infty}(A)`.
+* {forward}`TauCeti.StableGeneralLinearGroup.centralizer_elementarySubgroup`,
+  {forward}`TauCeti.StableGeneralLinearGroup.center_eq_bot`: the centralizer of $`E_{\infty}(A)` in
+  $`\operatorname{GL}_{\infty}(A)`, and hence the center of $`\operatorname{GL}_{\infty}(A)`, is
   trivial.
+* {forward}`TauCeti.AlgebraicK1.mk_eq_one_iff`, {forward}`TauCeti.AlgebraicK1.ker_mk`,
+  {forward}`TauCeti.AlgebraicK1.ker_mk_eq_iSup`: kernel of
+  {forward (full := TauCeti.AlgebraicK1.mk)}`AlgebraicK1.mk` at finite size.
+* {forward}`TauCeti.AlgebraicK1.mk_eq_one_iff_exists_mem_commutator`: the class of an invertible
+  matrix is trivial exactly when some stabilization of it is a product of commutators.
+* {forward}`TauCeti.StableGeneralLinearGroup.map_id`,
+  {forward}`TauCeti.StableGeneralLinearGroup.map_comp`,
+  {forward}`TauCeti.StableGeneralLinearGroup.map_map`: functoriality of the stable general linear
+  group.
+* {forward}`TauCeti.StableGeneralLinearGroup.map_injective`: an injective ring homomorphism induces
+  an injective homomorphism of stable general linear groups.
+* {forward}`TauCeti.StableGeneralLinearGroup.exists_map_eq_one_of_map_ringOf_eq_one`: an element of
+  $`\operatorname{GL}_{\infty}` of a stage of a directed system of rings that becomes trivial in
+  $`\operatorname{GL}_{\infty}` of the direct limit is already trivial at a later stage.
+* {forward}`TauCeti.StableGeneralLinearGroup.map_elementarySubgroup_le`,
+  {forward}`TauCeti.StableGeneralLinearGroup.map_elementarySubgroup_eq_of_surjective`: the induced
+  homomorphism carries $`E_{\infty}(A)` into $`E_{\infty}(B)`, and onto it when the ring
+  homomorphism is surjective.
+* {forward}`TauCeti.AlgebraicK1.map_id`, {forward}`TauCeti.AlgebraicK1.map_comp`,
+  {forward}`TauCeti.AlgebraicK1.map_map`: functoriality of algebraic $`K_1`.
+* {forward}`TauCeti.StableGeneralLinearGroup.elementarySubgroupMap_surjective`: surjective ring maps
+  induce surjective homomorphisms of stable elementary subgroups.
+* {forward}`TauCeti.StableGeneralLinearGroup.elementarySubgroup_isPerfect`: $`E_{\infty}(A)` is a
+  perfect group.
+* {forward}`TauCeti.StableGeneralLinearGroup.instSubsingleton`: over a zero ring $`A`,
+  $`\operatorname{GL}_{\infty}(A)` is trivial.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971),
-  §3, Lemma 3.1 (Whitehead) and the definition of `K₁` following it.
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, GTM 147 (1994), §2.1, Definition
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971),
+  §3, Lemma 3.1 (Whitehead) and the definition of $`K_1` following it.
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, GTM 147 (1994), §2.1, Definition
   2.1.1 and Proposition 2.1.4.
 -/
 
@@ -126,25 +151,25 @@ variable (A : Type*) [Ring A]
 
 /-! ## Stabilization -/
 
-/-- The **stabilization homomorphism** `u ↦ u ⊕ 1` from `GL (Fin m) A` to `GL (Fin n) A`, for
-`m ≤ n`: the image of `u` agrees with `u` on the first `m` rows and columns and with the
-identity matrix elsewhere. -/
+/-- The *stabilization homomorphism* $`u \mapsto u \oplus 1` from {lean}`GL (Fin m) A` to
+{lean}`GL (Fin n) A`, for $`m \le n`: the image of $`u` agrees with $`u` on the first {lean}`m` rows
+and columns and with the identity matrix elsewhere. -/
 def stabilizeGL {m n : ℕ} (h : m ≤ n) : GL (Fin m) A →* GL (Fin n) A :=
   ((finSumFinEquiv.trans (finCongr (Nat.add_sub_cancel' h))).reindexGL A).toMonoidHom.comp
     (fromBlocksGL.comp (MonoidHom.inl (GL (Fin m) A) (GL (Fin (n - m)) A)))
 
 variable {A}
 
-/-- Stabilizing `u : GL (Fin m) A` to `GL (Fin n) A` for `h : m ≤ n` is the block-diagonal matrix
-`u ⊕ 1`, reindexed along `Fin m ⊕ Fin (n - m) ≃ Fin n`. -/
+/-- Stabilizing {lean}`u : GL (Fin m) A` to {lean}`GL (Fin n) A` for $`h : m \le n` is the
+block-diagonal matrix $`u \oplus 1`, reindexed along {lean}`Fin m ⊕ Fin (n - m) ≃ Fin n`. -/
 theorem stabilizeGL_apply {m n : ℕ} (h : m ≤ n) (u : GL (Fin m) A) :
     stabilizeGL A h u =
       (finSumFinEquiv.trans (finCongr (Nat.add_sub_cancel' h))).reindexGL A
         (fromBlocksGL (u, (1 : GL (Fin (n - m)) A))) :=
   (rfl)
 
-/-- The entries of a stabilized matrix: those of `u` in the first `m` rows and columns, and
-those of the identity matrix elsewhere. -/
+/-- The entries of a stabilized matrix: those of {lean}`u` in the first {lean}`m` rows and columns,
+and those of the identity matrix elsewhere. -/
 theorem coe_stabilizeGL_apply {m n : ℕ} (h : m ≤ n) (u : GL (Fin m) A) (i j : Fin n) :
     (stabilizeGL A h u : Matrix (Fin n) (Fin n) A) i j =
       if hij : (i : ℕ) < m ∧ (j : ℕ) < m then u ⟨i, hij.1⟩ ⟨j, hij.2⟩
@@ -178,15 +203,15 @@ theorem stabilizeGL_stabilizeGL {k m n : ℕ} (hkm : k ≤ m) (hmn : m ≤ n) (u
   simp only [coe_stabilizeGL_apply, Matrix.one_apply, Fin.ext_iff]
   split_ifs <;> first | rfl | omega
 
-/-- Stabilization is injective: the stabilized matrix contains `u` as its upper left block. -/
+/-- Stabilization is injective: the stabilized matrix contains $`u` as its upper left block. -/
 theorem stabilizeGL_injective {m n : ℕ} (h : m ≤ n) : Function.Injective (stabilizeGL A h) := by
   intro u v huv
   ext i j
   have := congr($(congrArg Units.val huv) (Fin.castLE h i) (Fin.castLE h j))
   simpa [coe_stabilizeGL_apply] using this
 
-/-- Stabilizing `u` to size `m + k` is the block diagonal matrix `u ⊕ 1`, reindexed along
-`Fin m ⊕ Fin k ≃ Fin (m + k)`. -/
+/-- Stabilizing {lean}`u` to size $`m + k` is the block diagonal matrix $`u \oplus 1`, reindexed
+along {lean}`Fin m ⊕ Fin k ≃ Fin (m + k)`. -/
 theorem stabilizeGL_eq_reindexGL_fromBlocksGL (m k : ℕ) (u : GL (Fin m) A) :
     stabilizeGL A (Nat.le_add_right m k) u = finSumFinEquiv.reindexGL A (fromBlocksGL (u, 1)) := by
   ext i j
@@ -195,8 +220,9 @@ theorem stabilizeGL_eq_reindexGL_fromBlocksGL (m k : ℕ) (u : GL (Fin m) A) :
   rcases i with i | i <;> rcases j with j | j <;>
     simp [coe_stabilizeGL_apply, Matrix.one_apply, Fin.ext_iff] <;> omega
 
-/-- Stabilizing the reindexing of `u` along an enumeration `e` of a finite index type to size
-`m + k` is the reindexing of `u ⊕ 1` along the enumeration of `ι ⊕ Fin k` built from `e`. -/
+/-- Stabilizing the reindexing of {lean}`u` along an enumeration {lean}`e` of a finite index type to
+size $`m + k` is the reindexing of $`u \oplus 1` along the enumeration of {lean}`ι ⊕ Fin k` built
+from {lean}`e`. -/
 theorem stabilizeGL_reindexGL {ι : Type*} [Fintype ι] [DecidableEq ι] {m : ℕ} (e : ι ≃ Fin m)
     (k : ℕ) (u : GL ι A) :
     stabilizeGL A (Nat.le_add_right m k) (e.reindexGL A u) =
@@ -205,8 +231,8 @@ theorem stabilizeGL_reindexGL {ι : Type*} [Fintype ι] [DecidableEq ι] {m : �
   rw [stabilizeGL_eq_reindexGL_fromBlocksGL, ← Equiv.reindexGL_trans_reindexGL,
     MulEquiv.trans_apply, Equiv.reindexGL_sumCongr_fromBlocksGL, map_one]
 
-/-- Stabilization is extension by the identity along the inclusion `Fin m ↪ Fin n` of the first
-`m` indices. -/
+/-- Stabilization is extension by the identity along the inclusion {lean}`Fin m ↪ Fin n` of the
+first {lean}`m` indices. -/
 theorem _root_.Function.Embedding.extendGL_castLEEmb {m n : ℕ} (h : m ≤ n) :
     (Fin.castLEEmb h).extendGL A = stabilizeGL A h := by
   ext u : 1
@@ -216,8 +242,9 @@ theorem _root_.Function.Embedding.extendGL_castLEEmb {m n : ℕ} (h : m ≤ n) :
       hij.elim (· ⟨⟨i, h'.1⟩, Fin.ext rfl⟩) (· ⟨⟨j, h'.2⟩, Fin.ext rfl⟩)
     simp [coe_stabilizeGL_apply, this]
 
-/-- The stabilization `g ↦ diag(g, 1)` commutes with the lower inclusion `g ↦ diag(1, g)`: both
-composites send `g` to `diag(1, g, 1)`. -/
+/-- The stabilization $`g \mapsto \operatorname{diag}(g, 1)` commutes with the lower inclusion
+$`g \mapsto \operatorname{diag}(1, g)`: both composites send {lean}`g` to
+$`\operatorname{diag}(1, g, 1)`. -/
 theorem stabilizeGL_extendGL_succEmb (n : ℕ) (g : GL (Fin n) A) :
     stabilizeGL A (Nat.le_succ (n + 1)) ((Fin.succEmb n).extendGL A g) =
       (Fin.succEmb (n + 1)).extendGL A (stabilizeGL A (Nat.le_succ n) g) := by
@@ -233,8 +260,8 @@ theorem stabilizeGL_transvectionUnit {m n : ℕ} (h : m ≤ n) {i j : Fin m} (hi
   rw [← Function.Embedding.extendGL_castLEEmb, Function.Embedding.extendGL_transvectionUnit]
   simp only [Fin.castLEEmb_apply]
 
-/-- Stabilization `u ↦ u ⊕ 1` does not change the determinant of an invertible matrix over a
-commutative ring. -/
+/-- Stabilization $`u \mapsto u \oplus 1` does not change the determinant of an invertible matrix
+over a commutative ring. -/
 @[simp]
 theorem det_stabilizeGL {R : Type*} [CommRing R] {m n : ℕ} (h : m ≤ n) (u : GL (Fin m) R) :
     GeneralLinearGroup.det (stabilizeGL R h u) = GeneralLinearGroup.det u := by
@@ -252,19 +279,20 @@ instance : DirectedSystem (fun n : ℕ ↦ GL (Fin n) A) fun _ _ h ↦ stabilize
   map_map _ _ _ hij hjk u := stabilizeGL_stabilizeGL hij hjk u
 
 variable (A) in
-/-- The **stable general linear group** `GL_∞(A)`: the direct limit of the groups `GL (Fin n) A`
-along the stabilizations `u ↦ u ⊕ 1`. -/
+/-- The *stable general linear group* $`\operatorname{GL}_{\infty}(A)`: the direct limit of the
+groups $`\operatorname{GL}(\operatorname{Fin}(n), A)` along the stabilizations
+$`u \mapsto u \oplus 1`. -/
 abbrev StableGeneralLinearGroup : Type _ :=
   DirectLimit (fun n : ℕ ↦ GL (Fin n) A) fun _ _ h ↦ stabilizeGL A h
 
 namespace StableGeneralLinearGroup
 
 variable (A) in
-/-- The canonical homomorphism from `GL (Fin n) A` to the stable general linear group. -/
+/-- The canonical homomorphism from {lean}`GL (Fin n) A` to the stable general linear group. -/
 def of (n : ℕ) : GL (Fin n) A →* StableGeneralLinearGroup A :=
   DirectLimit.Monoid.of _ (fun _ _ h ↦ stabilizeGL A h) n
 
-/-- The canonical homomorphism sends `u` to its class in the direct limit. -/
+/-- The canonical homomorphism sends {lean}`u` to its class in the direct limit. -/
 private theorem of_apply (n : ℕ) (u : GL (Fin n) A) : of A n u = ⟦⟨n, u⟩⟧ :=
   DirectLimit.Monoid.of_apply (G := fun n : ℕ ↦ GL (Fin n) A) (f := fun _ _ h ↦ stabilizeGL A h) n u
 
@@ -304,15 +332,15 @@ instance instSubsingleton [Subsingleton A] : Subsingleton (StableGeneralLinearGr
   rw [Subsingleton.elim u v]
 
 /-- Homomorphisms out of the stable general linear group agree when they agree on each
-`GL (Fin n) A`. -/
+$`\operatorname{GL}(\operatorname{Fin}(n), A)`. -/
 @[ext]
 theorem hom_ext {G : Type*} [Monoid G] {f g : StableGeneralLinearGroup A →* G}
     (h : ∀ n, f.comp (of A n) = g.comp (of A n)) : f = g :=
   DirectLimit.Monoid.hom_ext h
 
-/-- The **universal property of `GL_∞(A)`**: a family of homomorphisms out of the groups
-`GL (Fin n) A` which is compatible with stabilization induces a homomorphism out of the stable
-general linear group. -/
+/-- The *universal property of $`\operatorname{GL}_{\infty}(A)`*: a family of homomorphisms out of
+the groups $`\operatorname{GL}(\operatorname{Fin}(n), A)` which is compatible with stabilization
+induces a homomorphism out of the stable general linear group. -/
 def lift {G : Type*} [Monoid G] (f : ∀ n, GL (Fin n) A →* G)
     (hf : ∀ m n (h : m ≤ n) u, f n (stabilizeGL A h u) = f m u) :
     StableGeneralLinearGroup A →* G :=
@@ -328,8 +356,8 @@ theorem lift_of {G : Type*} [Monoid G] (f : ∀ n, GL (Fin n) A →* G)
 /-! ## The stable elementary subgroup -/
 
 variable (A) in
-/-- The **stable elementary subgroup** `E_∞(A)` of `GL_∞(A)`: the union of the images of the
-elementary subgroups of `GL (Fin n) A`. -/
+/-- The *stable elementary subgroup* $`E_{\infty}(A)` of $`\operatorname{GL}_{\infty}(A)`: the union
+of the images of the elementary subgroups of $`\operatorname{GL}(\operatorname{Fin}(n), A)`. -/
 def elementarySubgroup : Subgroup (StableGeneralLinearGroup A) :=
   ⨆ n, (TauCeti.elementarySubgroup (Fin n) A).map (of A n)
 
@@ -341,8 +369,8 @@ private theorem monotone_map_elementarySubgroup :
   rw [← of_comp_stabilizeGL h, ← Subgroup.map_map]
   exact Subgroup.map_mono (map_stabilizeGL_elementarySubgroup_le h)
 
-/-- An element of `GL_∞(A)` is stably elementary exactly when it comes from an elementary matrix
-of some size. -/
+/-- An element of $`\operatorname{GL}_{\infty}(A)` is stably elementary exactly when it comes from
+an elementary matrix of some size. -/
 theorem mem_elementarySubgroup_iff {x : StableGeneralLinearGroup A} :
     x ∈ elementarySubgroup A ↔
       ∃ n, ∃ u ∈ TauCeti.elementarySubgroup (Fin n) A, of A n u = x := by
@@ -365,8 +393,8 @@ theorem of_mem_elementarySubgroup_iff {n : ℕ} {u : GL (Fin n) A} :
   rw [← of_stabilizeGL hmk, ← of_stabilizeGL hnk] at hvu
   exact ⟨k, hnk, of_injective k hvu ▸ map_stabilizeGL_elementarySubgroup_le hmk ⟨v, hv, rfl⟩⟩
 
-/-- An invertible matrix `u` whose block diagonal stabilization `u ⊕ 1` of size `n + n` is
-elementary is stably elementary. -/
+/-- An invertible matrix {lean}`u` whose block diagonal stabilization $`u \oplus 1` of size $`n + n`
+is elementary is stably elementary. -/
 private theorem of_mem_elementarySubgroup_of_fromBlocksGL {n : ℕ} {u : GL (Fin n) A}
     (hu : fromBlocksGL (u, 1) ∈ TauCeti.elementarySubgroup (Fin n ⊕ Fin n) A) :
     of A n u ∈ elementarySubgroup A := by
@@ -374,8 +402,8 @@ private theorem of_mem_elementarySubgroup_of_fromBlocksGL {n : ℕ} {u : GL (Fin
   exact of_mem_elementarySubgroup
     (finSumFinEquiv.map_reindexGL_elementarySubgroup (A := A) ▸ ⟨_, hu, rfl⟩)
 
-/-- **The stable elementary subgroup is normal.** This is Whitehead's lemma in the limit: a
-conjugate `g e g⁻¹` becomes elementary after stabilization. -/
+/-- *The stable elementary subgroup is normal.* This is Whitehead's lemma in the limit: a
+conjugate $`g e g^{-1}` becomes elementary after stabilization. -/
 instance elementarySubgroup_normal : (elementarySubgroup A).Normal where
   conj_mem x hx g := by
     obtain ⟨m, e, he, rfl⟩ := mem_elementarySubgroup_iff.1 hx
@@ -386,9 +414,10 @@ instance elementarySubgroup_normal : (elementarySubgroup A).Normal where
     exact of_mem_elementarySubgroup_of_fromBlocksGL (fromBlocksGL_conj_mem_elementarySubgroup _
       (map_stabilizeGL_elementarySubgroup_le hmk ⟨e, he, rfl⟩))
 
-/-- **Conjugation in `GL_∞(A)` is elementary on each finite stage.** For `g ∈ GL_∞(A)` and a size
-`n`, some stably elementary `e` induces the same conjugation as `g` on the image of `GL_n(A)`:
-if `g` is represented by `w` at a size `k ≥ n`, take for `e` Whitehead's matrix `w ⊕ w⁻¹`. -/
+/-- *Conjugation in $`\operatorname{GL}_{\infty}(A)` is elementary on each finite stage.* For
+$`g \in \operatorname{GL}_{\infty}(A)` and a size {lean}`n`, some stably elementary $`e` induces the
+same conjugation as {lean}`g` on the image of $`\operatorname{GL}_n(A)`: if {lean}`g` is represented
+by $`w` at a size $`k \ge n`, take for $`e` Whitehead's matrix $`w \oplus w^{-1}`. -/
 theorem exists_mem_elementarySubgroup_forall_mul_mul_inv_eq (g : StableGeneralLinearGroup A)
     (n : ℕ) : ∃ e ∈ elementarySubgroup A,
       ∀ u : GL (Fin n) A, e * of A n u * e⁻¹ = g * of A n u * g⁻¹ := by
@@ -406,7 +435,8 @@ theorem exists_mem_elementarySubgroup_forall_mul_mul_inv_eq (g : StableGeneralLi
   simp only [← map_inv, ← map_mul]
   simp
 
-/-- The commutator subgroup of `GL_∞(A)` is contained in the stable elementary subgroup. -/
+/-- The commutator subgroup of $`\operatorname{GL}_{\infty}(A)` is contained in the stable
+elementary subgroup. -/
 theorem commutator_le_elementarySubgroup :
     commutator (StableGeneralLinearGroup A) ≤ elementarySubgroup A := by
   refine Subgroup.commutator_le.2 fun x _ y _ ↦ ?_
@@ -415,7 +445,7 @@ theorem commutator_le_elementarySubgroup :
   exact of_mem_elementarySubgroup_of_fromBlocksGL
     (fromBlocksGL_commutatorElement_mem_elementarySubgroup u v)
 
-/-- **The stable elementary subgroup `E_∞(A)` is perfect**: it equals its own commutator
+/-- *The stable elementary subgroup $`E_{\infty}(A)` is perfect*: it equals its own commutator
 subgroup. -/
 instance elementarySubgroup_isPerfect : Group.IsPerfect (elementarySubgroup A) := by
   rw [Subgroup.isPerfect_iff]
@@ -434,9 +464,9 @@ instance elementarySubgroup_isPerfect : Group.IsPerfect (elementarySubgroup A) :
   exact Subgroup.map_le_iff_le_comap.1 ((Subgroup.map_commutator _ _ _).trans_le
     (Subgroup.commutator_mono hle hle)) h
 
-/-- **The stable elementary subgroup is the commutator subgroup** of `GL_∞(A)`: every commutator
-is stably elementary, and every elementary matrix of size at least three is a commutator of
-elementary matrices. -/
+/-- *The stable elementary subgroup is the commutator subgroup* of $`\operatorname{GL}_{\infty}(A)`:
+every commutator is stably elementary, and every elementary matrix of size at least three is a
+commutator of elementary matrices. -/
 theorem elementarySubgroup_eq_commutator :
     elementarySubgroup A = commutator (StableGeneralLinearGroup A) :=
   le_antisymm
@@ -444,14 +474,14 @@ theorem elementarySubgroup_eq_commutator :
       (Subgroup.commutator_mono le_top le_top))
     commutator_le_elementarySubgroup
 
-/-- **The quotient `GL_∞(A) / E_∞(A)` is commutative**, since `E_∞(A)` contains the commutator
-subgroup of `GL_∞(A)`. -/
+/-- *The quotient $`\operatorname{GL}_{\infty}(A) / E_{\infty}(A)` is commutative*, since
+$`E_{\infty}(A)` contains the commutator subgroup of $`\operatorname{GL}_{\infty}(A)`. -/
 instance instIsMulCommutativeQuotientElementarySubgroup :
     IsMulCommutative (StableGeneralLinearGroup A ⧸ elementarySubgroup A) :=
   Subgroup.Normal.quotient_commutative_iff_commutator_le.mpr commutator_le_elementarySubgroup
 
-/-- **The centralizer of the stable elementary subgroup is trivial**: only the identity of
-`GL_∞(A)` commutes with every stably elementary element. -/
+/-- *The centralizer of the stable elementary subgroup is trivial*: only the identity of
+$`\operatorname{GL}_{\infty}(A)` commutes with every stably elementary element. -/
 @[simp]
 theorem centralizer_elementarySubgroup :
     Subgroup.centralizer (elementarySubgroup A : Set (StableGeneralLinearGroup A)) = ⊥ := by
@@ -472,7 +502,7 @@ theorem centralizer_elementarySubgroup :
   have hv1 : v = 1 := Units.ext (by simp [← hc, hc1])
   rw [hv1, map_one]
 
-/-- The center of the stable general linear group `GL_∞(A)` is trivial. -/
+/-- The center of the stable general linear group $`\operatorname{GL}_{\infty}(A)` is trivial. -/
 @[simp]
 theorem center_eq_bot : Subgroup.center (StableGeneralLinearGroup A) = ⊥ :=
   eq_bot_iff.2 <| (Subgroup.center_le_centralizer _).trans centralizer_elementarySubgroup.le
@@ -481,16 +511,17 @@ end StableGeneralLinearGroup
 
 /-! ## Stable transvections -/
 
-/-- The elementary matrix `e_{ij}(a) = 1 + a E_{ij}` as an element of `GL_∞(A)`, formed at size
-`max i j + 1` and mapped into `TauCeti.StableGeneralLinearGroup A`. -/
+/-- The elementary matrix $`e_{ij}(a) = 1 + a E_{ij}` as an element of
+$`\operatorname{GL}_{\infty}(A)`, formed at size {forward_lean}`max i j + 1` and mapped into
+{lean}`TauCeti.StableGeneralLinearGroup A`. -/
 def stableTransvection (p : {p : ℕ × ℕ // p.1 ≠ p.2}) (a : A) :
     StableGeneralLinearGroup A :=
   StableGeneralLinearGroup.of A (max p.val.1 p.val.2 + 1)
     (transvectionUnit (i := (⟨p.val.1, by omega⟩ : Fin (max p.val.1 p.val.2 + 1)))
       (j := ⟨p.val.2, by omega⟩) (fun h ↦ p.property (congrArg Fin.val h)) a)
 
-/-- Forming `e_{ij}(a)` at any size `n` exceeding both `i` and `j` gives the same element of
-`GL_∞(A)`. -/
+/-- Forming $`e_{ij}(a)` at any size {lean}`n` exceeding both $`i` and $`j` gives the same element
+of $`\operatorname{GL}_{\infty}(A)`. -/
 theorem stableTransvection_eq_of (p : {p : ℕ × ℕ // p.1 ≠ p.2}) (a : A)
     {n : ℕ} (hi : p.val.1 < n) (hj : p.val.2 < n) :
     stableTransvection p a =
@@ -522,7 +553,7 @@ theorem stableTransvection_injective (p : {p : ℕ × ℕ // p.1 ≠ p.2}) :
   intro a b hab
   exact transvectionUnit_injective _ (StableGeneralLinearGroup.of_injective _ hab)
 
-/-- Stable transvections at non-chaining index pairs commute in `GL_∞(A)`. -/
+/-- Stable transvections at non-chaining index pairs commute in $`\operatorname{GL}_{\infty}(A)`. -/
 theorem commute_stableTransvection {i j k l : ℕ} (hij : i ≠ j) (hkl : k ≠ l)
     (hjk : j ≠ k) (hli : l ≠ i) (a b : A) :
     Commute (stableTransvection ⟨(i, j), hij⟩ a) (stableTransvection ⟨(k, l), hkl⟩ b) := by
@@ -539,7 +570,8 @@ theorem commute_stableTransvection {i j k l : ℕ} (hij : i ≠ j) (hkl : k ≠ 
     (fun h ↦ hjk (congrArg Fin.val h)) (fun h ↦ hli (congrArg Fin.val h)) a b).map
       (StableGeneralLinearGroup.of A N)
 
-/-- **The Chevalley commutator relation** for stable transvections in `GL_∞(A)`. -/
+/-- *The Chevalley commutator relation* for stable transvections in
+$`\operatorname{GL}_{\infty}(A)`. -/
 theorem commutatorElement_stableTransvection {i j k : ℕ} (hij : i ≠ j) (hjk : j ≠ k)
     (hik : i ≠ k) (a b : A) :
     ⁅stableTransvection ⟨(i, j), hij⟩ a, stableTransvection ⟨(j, k), hjk⟩ b⁆ =
@@ -553,30 +585,31 @@ theorem commutatorElement_stableTransvection {i j k : ℕ} (hij : i ≠ j) (hjk 
     stableTransvection_eq_of ⟨(i, k), hik⟩ (a * b) hi hk,
     ← map_commutatorElement, commutatorElement_transvectionUnit]
 
-/-- Every stable transvection lies in the stable elementary subgroup `E_∞(A)`. -/
+/-- Every stable transvection lies in the stable elementary subgroup $`E_{\infty}(A)`. -/
 theorem stableTransvection_mem_elementarySubgroup (p : {p : ℕ × ℕ // p.1 ≠ p.2}) (a : A) :
     stableTransvection p a ∈ StableGeneralLinearGroup.elementarySubgroup A :=
   StableGeneralLinearGroup.of_mem_elementarySubgroup (transvectionUnit_mem_elementarySubgroup _ a)
 
-/-! ## Algebraic `K₁` -/
+/-! ## Algebraic $`K_1` -/
 
 variable (A) in
-/-- **Algebraic `K₁`** of a ring `A`: the quotient `GL_∞(A) / E_∞(A)` of the stable general
-linear group by the stable elementary subgroup. Since `E_∞(A)` is the commutator subgroup
-(`TauCeti.StableGeneralLinearGroup.elementarySubgroup_eq_commutator`), this is the
-abelianization of `GL_∞(A)`, and it is defined as such. -/
+/-- *Algebraic $`K_1`* of a ring {lean}`A`: the quotient
+$`\operatorname{GL}_{\infty}(A) / E_{\infty}(A)` of the stable general linear group by the stable
+elementary subgroup. Since $`E_{\infty}(A)` is the commutator subgroup
+({name}`TauCeti.StableGeneralLinearGroup.elementarySubgroup_eq_commutator`), this is the
+abelianization of $`\operatorname{GL}_{\infty}(A)`, and it is defined as such. -/
 abbrev AlgebraicK1 : Type _ :=
   Group.Abelianization (StableGeneralLinearGroup A)
 
 namespace AlgebraicK1
 
 variable (A) in
-/-- The class in algebraic `K₁` of an invertible matrix. -/
+/-- The class in algebraic $`K_1` of an invertible matrix. -/
 def mk (n : ℕ) : GL (Fin n) A →* AlgebraicK1 A :=
   Group.Abelianization.of.comp (StableGeneralLinearGroup.of A n)
 
-/-- The class in algebraic `K₁` of an invertible matrix is the image of its class in `GL_∞(A)`
-under the abelianization map. -/
+/-- The class in algebraic $`K_1` of an invertible matrix is the image of its class in
+$`\operatorname{GL}_{\infty}(A)` under the abelianization map. -/
 theorem mk_apply (n : ℕ) (u : GL (Fin n) A) :
     mk A n u = Group.Abelianization.of (StableGeneralLinearGroup.of A n u) :=
   (rfl)
@@ -587,25 +620,27 @@ theorem mk_stabilizeGL {m n : ℕ} (h : m ≤ n) (u : GL (Fin m) A) :
     mk A n (stabilizeGL A h u) = mk A m u := by
   simp [mk]
 
-/-- Every class in algebraic `K₁` is the class of an invertible matrix of some size. -/
+/-- Every class in algebraic $`K_1` is the class of an invertible matrix of some size. -/
 theorem exists_mk (x : AlgebraicK1 A) : ∃ n u, mk A n u = x := by
   obtain ⟨y, rfl⟩ := QuotientGroup.mk'_surjective _ x
   obtain ⟨n, u, rfl⟩ := StableGeneralLinearGroup.exists_of y
   exact ⟨n, u, rfl⟩
 
-/-- The kernel of the projection `GL_∞(A) → K₁(A)` is the stable elementary subgroup. -/
+/-- The kernel of the projection $`\operatorname{GL}_{\infty}(A) \to K_1(A)` is the stable
+elementary subgroup. -/
 theorem ker_of :
     (Group.Abelianization.of : StableGeneralLinearGroup A →* AlgebraicK1 A).ker =
       StableGeneralLinearGroup.elementarySubgroup A := by
   rw [Group.Abelianization.ker_of, StableGeneralLinearGroup.elementarySubgroup_eq_commutator]
 
-/-- An element of `GL_∞(A)` has trivial class in `K₁(A)` exactly when it is stably elementary. -/
+/-- An element of $`\operatorname{GL}_{\infty}(A)` has trivial class in $`K_1(A)` exactly when it is
+stably elementary. -/
 theorem of_eq_one_iff {g : StableGeneralLinearGroup A} :
     (Group.Abelianization.of g : AlgebraicK1 A) = 1 ↔
       g ∈ StableGeneralLinearGroup.elementarySubgroup A := by
   rw [← ker_of, MonoidHom.mem_ker]
 
-/-- The class of an invertible matrix in algebraic `K₁` is trivial exactly when some
+/-- The class of an invertible matrix in algebraic $`K_1` is trivial exactly when some
 stabilization of the matrix is elementary. -/
 theorem mk_eq_one_iff {n : ℕ} {u : GL (Fin n) A} :
     mk A n u = 1 ↔
@@ -613,22 +648,22 @@ theorem mk_eq_one_iff {n : ℕ} {u : GL (Fin n) A} :
   rw [← StableGeneralLinearGroup.of_mem_elementarySubgroup_iff, ← ker_of, MonoidHom.mem_ker,
     mk, MonoidHom.comp_apply]
 
-/-- Two invertible matrices of the same size have the same class in algebraic `K₁` exactly when
+/-- Two invertible matrices of the same size have the same class in algebraic $`K_1` exactly when
 they agree modulo elementary matrices after some stabilization. -/
 theorem mk_eq_mk_iff {n : ℕ} {u v : GL (Fin n) A} :
     mk A n u = mk A n v ↔
       ∃ k, ∃ h : n ≤ k, stabilizeGL A h (u⁻¹ * v) ∈ TauCeti.elementarySubgroup (Fin k) A := by
   rw [← mk_eq_one_iff, map_mul, map_inv, inv_mul_eq_one]
 
-/-- Elementary matrices of size `n` lie in the kernel of `AlgebraicK1.mk A n`. -/
+/-- Elementary matrices of size {lean}`n` lie in the kernel of {lean}`AlgebraicK1.mk A n`. -/
 theorem elementarySubgroup_le_ker_mk (n : ℕ) :
     TauCeti.elementarySubgroup (Fin n) A ≤ (mk A n).ker := by
   intro u hu
   rw [MonoidHom.mem_ker, mk_eq_one_iff]
   exact ⟨n, le_rfl, by simpa using hu⟩
 
-/-- The kernel of `AlgebraicK1.mk A n` is the preimage of the stable elementary subgroup `E_∞(A)`
-along `StableGeneralLinearGroup.of A n`. -/
+/-- The kernel of {lean}`AlgebraicK1.mk A n` is the preimage of the stable elementary subgroup
+$`E_{\infty}(A)` along {lean}`StableGeneralLinearGroup.of A n`. -/
 theorem ker_mk (n : ℕ) :
     (mk A n).ker =
       (StableGeneralLinearGroup.elementarySubgroup A).comap (StableGeneralLinearGroup.of A n) := by
@@ -636,7 +671,7 @@ theorem ker_mk (n : ℕ) :
   rw [MonoidHom.mem_ker, mk_eq_one_iff, Subgroup.mem_comap,
     StableGeneralLinearGroup.of_mem_elementarySubgroup_iff]
 
-/-- The kernel of `AlgebraicK1.mk A n` is the directed supremum of the preimages of the
+/-- The kernel of {lean}`AlgebraicK1.mk A n` is the directed supremum of the preimages of the
 finite-rank elementary subgroups under stabilization. -/
 theorem ker_mk_eq_iSup (n : ℕ) :
     (mk A n).ker =
@@ -657,27 +692,29 @@ theorem ker_mk_eq_iSup (n : ℕ) :
   simp [f]
 
 variable (A) in
-/-- Algebraic `K₁` is the quotient of `GL_∞(A)` by the stable elementary subgroup. -/
+/-- Algebraic $`K_1` is the quotient of $`\operatorname{GL}_{\infty}(A)` by the stable elementary
+subgroup. -/
 def quotientElementarySubgroupEquiv :
     StableGeneralLinearGroup A ⧸ StableGeneralLinearGroup.elementarySubgroup A ≃* AlgebraicK1 A :=
   QuotientGroup.quotientMulEquivOfEq StableGeneralLinearGroup.elementarySubgroup_eq_commutator
 
-/-- The identification of `GL_∞(A) / E_∞(A)` with algebraic `K₁` respects the projections. -/
+/-- The identification of $`\operatorname{GL}_{\infty}(A) / E_{\infty}(A)` with algebraic $`K_1`
+respects the projections. -/
 @[simp]
 theorem quotientElementarySubgroupEquiv_mk (x : StableGeneralLinearGroup A) :
     quotientElementarySubgroupEquiv A x = Group.Abelianization.of x :=
   (rfl)
 
-/-- Homomorphisms out of algebraic `K₁` agree when they agree on the classes of invertible
+/-- Homomorphisms out of algebraic $`K_1` agree when they agree on the classes of invertible
 matrices of each size. -/
 @[ext]
 theorem hom_ext {G : Type*} [Monoid G] {f g : AlgebraicK1 A →* G}
     (h : ∀ n, f.comp (mk A n) = g.comp (mk A n)) : f = g :=
   Group.Abelianization.hom_ext _ _ (StableGeneralLinearGroup.hom_ext h)
 
-/-- The **universal property of algebraic `K₁`**: a family of homomorphisms from the groups
-`GL (Fin n) A` to a commutative group which is compatible with stabilization induces a
-homomorphism out of algebraic `K₁`. -/
+/-- The *universal property of algebraic $`K_1`*: a family of homomorphisms from the groups
+$`\operatorname{GL}(\operatorname{Fin}(n), A)` to a commutative group which is compatible with
+stabilization induces a homomorphism out of algebraic $`K_1`. -/
 def lift {G : Type*} [CommGroup G] (f : ∀ n, GL (Fin n) A →* G)
     (hf : ∀ m n (h : m ≤ n) u, f n (stabilizeGL A h u) = f m u) : AlgebraicK1 A →* G :=
   Group.Abelianization.lift (StableGeneralLinearGroup.lift f hf)
@@ -691,40 +728,43 @@ theorem lift_mk {G : Type*} [CommGroup G] (f : ∀ n, GL (Fin n) A →* G)
   (Group.Abelianization.lift_apply_of _ _).trans (StableGeneralLinearGroup.lift_of f hf n u)
 
 variable (A) in
-/-- The class in algebraic `K₁` of an invertible `1 × 1` matrix: the homomorphism
-`Aˣ →* K₁(A)`, `u ↦ [(u)]`. -/
+/-- The class in algebraic $`K_1` of an invertible $`1 \times 1` matrix: the homomorphism
+from $`A^{\times}` to $`K_1(A)`, $`u \mapsto [(u)]`. -/
 def ofUnits : Aˣ →* AlgebraicK1 A :=
   (mk A 1).comp (GeneralLinearGroup.scalar (Fin 1))
 
-/-- `ofUnits` sends a unit `u` to the class of the `1 × 1` matrix `(u)`. -/
+/-- {name}`ofUnits` sends a unit {lean}`u` to the class of the $`1 \times 1` matrix $`(u)`. -/
 theorem ofUnits_apply (u : Aˣ) : ofUnits A u = mk A 1 (GeneralLinearGroup.scalar (Fin 1) u) :=
   (rfl)
 
-/-! ### `K₁` as a colimit of finite-rank abelianizations -/
+/-! ### $`K_1` as a colimit of finite-rank abelianizations -/
 
 variable (A) in
-/-- **Algebraic `K₁` is the direct limit of the abelianizations of the `GL (Fin n) A`**, along the
-homomorphisms induced by stabilization, the class of the abelianization of `u : GL (Fin n) A`
-going to the class of `u` in `K₁(A)`.
+/-- *Algebraic $`K_1` is the direct limit of the abelianizations of the
+$`\operatorname{GL}(\operatorname{Fin}(n), A)`*, along the homomorphisms induced by stabilization,
+the class of the abelianization of $`u \in \operatorname{GL}(\operatorname{Fin}(n), A)` going to the
+class of $`u` in $`K_1(A)`.
 
-This is the comparison with finite rank through groups: the quotients of `GL (Fin n) A` by the
-elementary subgroups need not be groups, since `E n A` need not be normal in `GL (Fin n) A`. -/
+This is the comparison with finite rank through groups: the quotients of
+$`\operatorname{GL}(\operatorname{Fin}(n), A)` by the elementary subgroups need not be groups, since
+$`E(n, A)` need not be normal in $`\operatorname{GL}(\operatorname{Fin}(n), A)`. -/
 def directLimitAbelianizationEquiv :
     DirectLimit (fun n : ℕ ↦ Group.Abelianization (GL (Fin n) A))
         (fun _ _ h ↦ Group.Abelianization.map (stabilizeGL A h)) ≃* AlgebraicK1 A :=
   (DirectLimit.abelianizationEquiv _ _).symm
 
-/-- The identification of the direct limit of the finite-rank abelianizations with `K₁(A)` sends
-the class of the abelianization of `u : GL (Fin n) A` to the class of `u` in `K₁(A)`. -/
+/-- The identification of the direct limit of the finite-rank abelianizations with $`K_1(A)` sends
+the class of the abelianization of {lean}`u : GL (Fin n) A` to the class of {lean}`u` in $`K_1(A)`.
+-/
 @[simp]
 theorem directLimitAbelianizationEquiv_mk (n : ℕ) (u : GL (Fin n) A) :
     directLimitAbelianizationEquiv A ⟦⟨n, Group.Abelianization.of u⟩⟧ = mk A n u := by
   rw [directLimitAbelianizationEquiv, MulEquiv.symm_apply_eq, mk_apply,
     StableGeneralLinearGroup.of_apply, DirectLimit.abelianizationEquiv_mk]
 
-/-- The identification of the direct limit of the finite-rank abelianizations with `K₁(A)` sends
-the class of `x : Group.Abelianization (GL (Fin n) A)` to its image under the homomorphism
-induced by `AlgebraicK1.mk A n`. -/
+/-- The identification of the direct limit of the finite-rank abelianizations with $`K_1(A)` sends
+the class of {lean}`x : Group.Abelianization (GL (Fin n) A)` to its image under the homomorphism
+induced by {lean}`AlgebraicK1.mk A n`. -/
 theorem directLimitAbelianizationEquiv_of (n : ℕ) (x : Group.Abelianization (GL (Fin n) A)) :
     directLimitAbelianizationEquiv A (DirectLimit.Monoid.of _ _ n x) =
       Group.Abelianization.lift (mk A n) x := by
@@ -732,14 +772,15 @@ theorem directLimitAbelianizationEquiv_of (n : ℕ) (x : Group.Abelianization (G
   rw [DirectLimit.Monoid.of_apply, directLimitAbelianizationEquiv_mk,
     Group.Abelianization.lift_apply_of]
 
-/-- The inverse of `directLimitAbelianizationEquiv` sends the class of `u : GL (Fin n) A` in
-`K₁(A)` to the class of the abelianization of `u` in the direct limit. -/
+/-- The inverse of {name}`directLimitAbelianizationEquiv` sends the class of
+{lean}`u : GL (Fin n) A` in $`K_1(A)` to the class of the abelianization of {lean}`u` in the direct
+limit. -/
 @[simp]
 theorem directLimitAbelianizationEquiv_symm_mk (n : ℕ) (u : GL (Fin n) A) :
     (directLimitAbelianizationEquiv A).symm (mk A n u) = ⟦⟨n, Group.Abelianization.of u⟩⟧ := by
   rw [MulEquiv.symm_apply_eq, directLimitAbelianizationEquiv_mk]
 
-/-- The class of an invertible matrix in algebraic `K₁` is trivial exactly when some
+/-- The class of an invertible matrix in algebraic $`K_1` is trivial exactly when some
 stabilization of the matrix is a product of commutators of invertible matrices. -/
 theorem mk_eq_one_iff_exists_mem_commutator {n : ℕ} {u : GL (Fin n) A} :
     mk A n u = 1 ↔ ∃ k, ∃ h : n ≤ k, stabilizeGL A h u ∈ commutator (GL (Fin k) A) := by
@@ -765,13 +806,15 @@ theorem stabilizeGL_map {m n : ℕ} (h : m ≤ n) (f : A →+* B) (u : GL (Fin m
 
 namespace StableGeneralLinearGroup
 
-/-- The homomorphism `GL_∞(A) →* GL_∞(B)` induced by a ring homomorphism `f : A →+* B`, applying
-`f` to the entries of invertible matrices at every finite stage. -/
+/-- The homomorphism from $`\operatorname{GL}_{\infty}(A)` to $`\operatorname{GL}_{\infty}(B)`
+induced by a ring homomorphism {lean}`f : A →+* B`, applying {lean}`f` to the entries of invertible
+matrices at every finite stage. -/
 def map (f : A →+* B) : StableGeneralLinearGroup A →* StableGeneralLinearGroup B :=
   lift (fun n ↦ (of B n).comp (Units.map (f.mapMatrix (m := Fin n)).toMonoidHom))
     fun m n h u ↦ by simp only [MonoidHom.comp_apply, ← stabilizeGL_map, of_stabilizeGL]
 
-/-- The induced homomorphism of `GL_∞` intertwines the stage maps `of`. -/
+/-- The induced homomorphism of $`\operatorname{GL}_{\infty}` intertwines the stage maps {name}`of`.
+-/
 theorem map_comp_of (f : A →+* B) (n : ℕ) :
     (map f).comp (of A n) = (of B n).comp (Units.map (f.mapMatrix (m := Fin n)).toMonoidHom) :=
   MonoidHom.ext fun _ ↦ lift_of ..
@@ -783,7 +826,7 @@ theorem map_of (f : A →+* B) (n : ℕ) (u : GL (Fin n) A) :
     map f (of A n u) = of B n (Units.map (f.mapMatrix (m := Fin n)).toMonoidHom u) :=
   lift_of ..
 
-/-- The identity ring homomorphism induces the identity of `GL_∞(A)`. -/
+/-- The identity ring homomorphism induces the identity of $`\operatorname{GL}_{\infty}(A)`. -/
 @[simp]
 theorem map_id : map (RingHom.id A) = MonoidHom.id (StableGeneralLinearGroup A) := by
   refine hom_ext fun n ↦ MonoidHom.ext fun u ↦ ?_
@@ -797,8 +840,8 @@ theorem map_comp (f : A →+* B) (g : B →+* C) :
   refine congrArg _ (Units.ext ?_)
   simp [Matrix.map_map]
 
-/-- Applying the homomorphisms of stable general linear groups induced by `f` and then `g` is
-applying the one induced by `g.comp f`. -/
+/-- Applying the homomorphisms of stable general linear groups induced by {lean}`f` and then
+{lean}`g` is applying the one induced by {lean}`g.comp f`. -/
 @[simp]
 theorem map_map (f : A →+* B) (g : B →+* C) (x : StableGeneralLinearGroup A) :
     map g (map f x) = map (g.comp f) x := by
@@ -813,8 +856,9 @@ theorem map_injective {f : A →+* B} (hf : Function.Injective f) : Function.Inj
     (Units.map_injective (Matrix.map_injective hf)).eq_iff' (map_one _)] at hx
   rw [hx, map_one]
 
-/-- An element of `GL_∞(Gᵢ)` that becomes trivial in `GL_∞` of the direct limit of a directed
-system of rings `Gᵢ` is already trivial in `GL_∞(Gⱼ)` for some `j ≥ i`. -/
+/-- An element of $`\operatorname{GL}_{\infty}(G_i)` that becomes trivial in
+$`\operatorname{GL}_{\infty}` of the direct limit of a directed system of rings $`G_i` is already
+trivial in $`\operatorname{GL}_{\infty}(G_j)` for some $`j \ge i`. -/
 theorem exists_map_eq_one_of_map_ringOf_eq_one {ι : Type*} [Preorder ι] [IsDirectedOrder ι]
     [Nonempty ι] {G : ι → Type*} [∀ i, Ring (G i)] {f : ∀ i j, i ≤ j → G i →+* G j}
     [DirectedSystem G (f · · ·)] {i : ι} {x : StableGeneralLinearGroup (G i)}
@@ -846,8 +890,9 @@ theorem exists_map_eq_one_of_map_ringOf_eq_one {ι : Type*} [Preorder ι] [IsDir
   rw [← DirectedSystem.map_map' f (hik (p, q)) hkj, hk (p, q), DirectedSystem.map_map']
   by_cases hpq : p = q <;> simp [Matrix.one_apply, hpq]
 
-/-- An element of `GL_∞(A × B)` is determined by its images in `GL_∞(A)` and `GL_∞(B)`: the
-homomorphisms induced by the two projections are jointly injective. -/
+/-- An element of $`\operatorname{GL}_{\infty}(A \times B)` is determined by its images in
+$`\operatorname{GL}_{\infty}(A)` and $`\operatorname{GL}_{\infty}(B)`: the homomorphisms induced by
+the two projections are jointly injective. -/
 theorem ker_map_fst_inf_ker_map_snd :
     (map (RingHom.fst A B)).ker ⊓ (map (RingHom.snd A B)).ker = ⊥ := by
   refine (Subgroup.eq_bot_iff_forall _).2 fun x hx ↦ ?_
@@ -863,8 +908,9 @@ theorem ker_map_fst_inf_ker_map_snd :
         congrArg (fun v : GL (Fin n) B ↦ (v : Matrix (Fin n) (Fin n) B) i j) h₂
   rw [hu, map_one]
 
-/-- An element of `GL_∞(A × B)` whose images in `GL_∞(A)` and `GL_∞(B)` are both trivial is
-trivial. -/
+/-- An element of $`\operatorname{GL}_{\infty}(A \times B)` whose images in
+$`\operatorname{GL}_{\infty}(A)` and $`\operatorname{GL}_{\infty}(B)` are both trivial is trivial.
+-/
 theorem eq_one_of_map_fst_eq_one_of_map_snd_eq_one {x : StableGeneralLinearGroup (A × B)}
     (h₁ : map (RingHom.fst A B) x = 1) (h₂ : map (RingHom.snd A B) x = 1) : x = 1 :=
   (Subgroup.eq_bot_iff_forall _).1 ker_map_fst_inf_ker_map_snd x ⟨h₁, h₂⟩
@@ -878,10 +924,10 @@ theorem map_elementarySubgroup_le (f : A →+* B) :
   rw [map_of]
   exact of_mem_elementarySubgroup (f.map_elementarySubgroup_le ⟨u, hu, rfl⟩)
 
-/-- A surjective ring homomorphism carries the stable elementary subgroup onto the stable
-elementary subgroup. The induced homomorphism need not be surjective on all of `GL_∞`: for the
-reduction `ℤ → ℤ/5ℤ`, every matrix in the image has determinant `±1`, so the image of the `1 × 1`
-matrix `(2)` is not reached. -/
+/-- A surjective ring homomorphism carries the stable elementary subgroup onto the stable elementary
+subgroup. The induced homomorphism need not be surjective on all of $`\operatorname{GL}_{\infty}`:
+for the reduction $`\mathbb{Z} \to \mathbb{Z}/5\mathbb{Z}`, every matrix in the image has
+determinant $`\pm1`, so the image of the $`1 \times 1` matrix $`(2)` is not reached. -/
 theorem map_elementarySubgroup_eq_of_surjective (f : A →+* B) (hf : Function.Surjective f) :
     (elementarySubgroup A).map (map f) = elementarySubgroup B := by
   refine le_antisymm (map_elementarySubgroup_le f) fun x hx ↦ ?_
@@ -889,27 +935,27 @@ theorem map_elementarySubgroup_eq_of_surjective (f : A →+* B) (hf : Function.S
   obtain ⟨v, hv, rfl⟩ := f.exists_mem_elementarySubgroup_unitsMap_mapMatrix_eq hf hu
   exact ⟨of A n v, of_mem_elementarySubgroup hv, map_of f n v⟩
 
-/-- The homomorphism on stable elementary subgroups `E_∞(A) →* E_∞(B)` induced by a ring
-homomorphism `f : A →+* B`. -/
+/-- The homomorphism on stable elementary subgroups from $`E_{\infty}(A)` to $`E_{\infty}(B)`
+induced by a ring homomorphism {lean}`f : A →+* B`. -/
 def elementarySubgroupMap (f : A →+* B) : elementarySubgroup A →* elementarySubgroup B :=
   ((map f).comp (elementarySubgroup A).subtype).codRestrict (elementarySubgroup B)
     fun x ↦ map_elementarySubgroup_le f ⟨x, x.property, rfl⟩
 
-/-- The stable elementary subgroup inclusion intertwines `elementarySubgroupMap` with
-`StableGeneralLinearGroup.map`. -/
+/-- The stable elementary subgroup inclusion intertwines {name}`elementarySubgroupMap` with
+{name}`StableGeneralLinearGroup.map`. -/
 theorem subtype_comp_elementarySubgroupMap (f : A →+* B) :
     (elementarySubgroup B).subtype.comp (elementarySubgroupMap f) =
       (map f).comp (elementarySubgroup A).subtype :=
   (rfl)
 
-/-- The induced homomorphism on `E_∞` agrees with `StableGeneralLinearGroup.map` on underlying
-elements of `GL_∞`. -/
+/-- The induced homomorphism on $`E_{\infty}` agrees with {name}`StableGeneralLinearGroup.map` on
+underlying elements of $`\operatorname{GL}_{\infty}`. -/
 @[simp]
 theorem coe_elementarySubgroupMap (f : A →+* B) (x : elementarySubgroup A) :
     (elementarySubgroupMap f x : StableGeneralLinearGroup B) = map f x :=
   DFunLike.congr_fun (subtype_comp_elementarySubgroupMap f) x
 
-/-- The identity ring homomorphism induces the identity on `E_∞`. -/
+/-- The identity ring homomorphism induces the identity on $`E_{\infty}`. -/
 @[simp]
 theorem elementarySubgroupMap_id :
     elementarySubgroupMap (RingHom.id A) = MonoidHom.id (elementarySubgroup A) := by
@@ -923,8 +969,8 @@ theorem elementarySubgroupMap_comp (f : A →+* B) (g : B →+* C) :
   ext x
   simp
 
-/-- Applying the homomorphisms of `E_∞` induced by `f` and then `g` is applying the one induced
-by `g.comp f`. -/
+/-- Applying the homomorphisms of $`E_{\infty}` induced by {lean}`f` and then {lean}`g` is applying
+the one induced by {lean}`g.comp f`. -/
 @[simp]
 theorem elementarySubgroupMap_map (f : A →+* B) (g : B →+* C) (x : elementarySubgroup A) :
     elementarySubgroupMap g (elementarySubgroupMap f x) = elementarySubgroupMap (g.comp f) x := by
@@ -952,59 +998,59 @@ end StableGeneralLinearGroup
 
 namespace AlgebraicK1
 
-/-- The homomorphism of algebraic `K₁` induced by a ring homomorphism `f : A →+* B`: the map of
-abelianizations induced by `TauCeti.StableGeneralLinearGroup.map f`, which applies `f` to the
-entries of invertible matrices. -/
+/-- The homomorphism of algebraic $`K_1` induced by a ring homomorphism {lean}`f : A →+* B`: the map
+of abelianizations induced by {lean}`TauCeti.StableGeneralLinearGroup.map f`, which applies
+{lean}`f` to the entries of invertible matrices. -/
 def map (f : A →+* B) : AlgebraicK1 A →* AlgebraicK1 B :=
   Group.Abelianization.map (StableGeneralLinearGroup.map f)
 
-/-- The induced homomorphism of algebraic `K₁` intertwines `Group.Abelianization.of` with
-`StableGeneralLinearGroup.map`. -/
+/-- The induced homomorphism of algebraic $`K_1` intertwines {name}`Group.Abelianization.of` with
+{name}`StableGeneralLinearGroup.map`. -/
 theorem map_comp_of (f : A →+* B) :
     (map f).comp Group.Abelianization.of =
       Group.Abelianization.of.comp (StableGeneralLinearGroup.map f) :=
   Group.Abelianization.map_comp_of _
 
-/-- The induced homomorphism of algebraic `K₁` sends the class of `x : GL_∞(A)` to the class of
-`StableGeneralLinearGroup.map f x`. -/
+/-- The induced homomorphism of algebraic $`K_1` sends the class of
+$`x : \operatorname{GL}_{\infty}(A)` to the class of {lean}`StableGeneralLinearGroup.map f x`. -/
 @[simp]
 theorem map_of (f : A →+* B) (x : StableGeneralLinearGroup A) :
     map f (Group.Abelianization.of x) =
       Group.Abelianization.of (StableGeneralLinearGroup.map f x) :=
   Group.Abelianization.map_of _ _
 
-/-- The induced homomorphism of algebraic `K₁` sends the class of an invertible matrix to the
+/-- The induced homomorphism of algebraic $`K_1` sends the class of an invertible matrix to the
 class of the matrix obtained by applying the ring homomorphism to its entries. -/
 @[simp]
 theorem map_mk (f : A →+* B) (n : ℕ) (u : GL (Fin n) A) :
     map f (mk A n u) = mk B n (Units.map (f.mapMatrix (m := Fin n)).toMonoidHom u) := by
   simp [mk]
 
-/-- The identity ring homomorphism induces the identity of algebraic `K₁`. -/
+/-- The identity ring homomorphism induces the identity of algebraic $`K_1`. -/
 @[simp]
 theorem map_id : AlgebraicK1.map (RingHom.id A) = MonoidHom.id (AlgebraicK1 A) := by
   simp only [AlgebraicK1.map, StableGeneralLinearGroup.map_id, Group.Abelianization.map_id]
 
-/-- Algebraic `K₁` is functorial. -/
+/-- Algebraic $`K_1` is functorial. -/
 theorem map_comp (f : A →+* B) (g : B →+* C) :
     AlgebraicK1.map (g.comp f) = (AlgebraicK1.map g).comp (AlgebraicK1.map f) := by
   simp only [AlgebraicK1.map, StableGeneralLinearGroup.map_comp, Group.Abelianization.map_comp]
 
-/-- Applying the homomorphisms of algebraic `K₁` induced by `f` and then `g` is applying the one
-induced by `g.comp f`. -/
+/-- Applying the homomorphisms of algebraic $`K_1` induced by {lean}`f` and then {lean}`g` is
+applying the one induced by {lean}`g.comp f`. -/
 @[simp]
 theorem map_map (f : A →+* B) (g : B →+* C) (x : AlgebraicK1 A) :
     AlgebraicK1.map g (AlgebraicK1.map f x) = AlgebraicK1.map (g.comp f) x := by
   rw [map_comp, MonoidHom.comp_apply]
 
-/-- If `s` is a section of `f`, the map `K₁(B) → K₁(A)` induced by `s` is a section of the map
-`K₁(A) → K₁(B)` induced by `f`. -/
+/-- If {lean}`s` is a section of {lean}`f`, the map $`K_1(B) \to K_1(A)` induced by {lean}`s` is a
+section of the map $`K_1(A) \to K_1(B)` induced by {lean}`f`. -/
 theorem map_map_of_comp_eq_id {f : A →+* B} {s : B →+* A} (hs : f.comp s = RingHom.id B)
     (y : AlgebraicK1 B) : map f (map s y) = y := by
   rw [map_map, hs, map_id, MonoidHom.id_apply]
 
-/-- The homomorphism of algebraic `K₁` induced by a ring homomorphism sends the class of a unit
-`u` to the class of `f u`. -/
+/-- The homomorphism of algebraic $`K_1` induced by a ring homomorphism sends the class of a unit
+{lean}`u` to the class of {lean}`f u`. -/
 @[simp]
 theorem map_ofUnits (f : A →+* B) (u : Aˣ) :
     map f (ofUnits A u) = ofUnits B (Units.map (f : A →* B) u) := by

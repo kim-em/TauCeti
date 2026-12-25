@@ -10,51 +10,58 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.Basic
 public import TauCeti.LinearAlgebra.Matrix.Realify
 import TauCeti.LinearAlgebra.Matrix.SymplecticMultiplier
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary group as the intersection of the symplectic, orthogonal and complex groups
 
-Identify `ℂⁿ` with `ℝⁿ ⊕ ℝⁿ` by `x + i y ↦ (x, y)`. Multiplication by `i` becomes the standard
-alternating matrix `J = !![0, -1; 1, 0]` (`Matrix.realify_I_smul_one`), and a complex matrix `A`
-becomes its realification `Matrix.realify A`. The real matrices commuting with `J` are exactly the
-realifications (`Matrix.commute_J_iff_exists_realify_eq`), so inside the real matrices of size
-`2n` three groups are in play: the symplectic group `Sp(2n, ℝ)` of `Matrix.symplecticGroup`, the
-orthogonal group `O(2n)` of `Matrix.orthogonalGroup`, and the complex-linear group, the commutant of
-`J`. Any two of the conditions defining them imply the third, and the matrices satisfying all
-three are the realified unitary matrices. So each of the three pairwise intersections is the
-realification of `U(n)`.
+Identify $`\mathbb{C}^n` with $`\mathbb{R}^n \oplus \mathbb{R}^n` by $`x + i y \mapsto (x, y)`.
+Multiplication by $`i` becomes the standard alternating matrix {forward_lean}`J = !![0, -1; 1, 0]`
+({forward}`Matrix.realify_I_smul_one`), and a complex matrix $`A` becomes its realification
+{name}`Matrix.realify` of $`A`. The real matrices commuting with $`J` are exactly the realifications
+({forward}`Matrix.commute_J_iff_exists_realify_eq`), so inside the real matrices of size $`2n` three
+groups are in play: the symplectic group $`\operatorname{Sp}(2n, \mathbb{R})` of
+{name}`Matrix.symplecticGroup`, the orthogonal group $`O(2n)` of {name}`Matrix.orthogonalGroup`, and
+the complex-linear group, the commutant of $`J`. Any two of the conditions defining them imply the
+third, and the matrices satisfying all three are the realified unitary matrices. So each of the
+three pairwise intersections is the realification of $`U(n)`.
 
 This is proved twice: for the matrix submonoids, and for the corresponding subgroups of
-`GL (n ⊕ n) ℝ`, namely `TauCeti.GLSymplectic n ℝ`, the unitary subgroup for the transpose, and the
-range of `Matrix.GeneralLinearGroup.realify n ℂ`. In the general linear group the complex-linear
-group is this range, which is the centralizer of `J`
-(`Matrix.GeneralLinearGroup.mem_range_realify_iff`).
+$`\operatorname{GL} (n \oplus n) \mathbb{R}`, namely {name}`TauCeti.GLSymplectic` at $`n` over
+$`\mathbb{R}`, the unitary subgroup for the transpose, and the range of
+{name}`Matrix.GeneralLinearGroup.realify` at $`n` over $`\mathbb{C}`. In the general
+linear group the complex-linear group is this range, which is the centralizer of $`J`
+({forward}`Matrix.GeneralLinearGroup.mem_range_realify_iff`).
 
 ## Main results
 
-* `Matrix.realify_I_smul_one`: multiplication by `i` realifies to `J`.
-* `Matrix.commute_J_iff_exists_realify_eq`: a real matrix commutes with `J` exactly when it is the
-  realification of a complex matrix.
-* `Matrix.symplecticGroup_inf_orthogonalGroup`, `Matrix.symplecticGroup_inf_centralizer_J` and
-  `Matrix.orthogonalGroup_inf_centralizer_J`: each pairwise intersection of the matrix submonoids
-  is the realification of the unitary group.
-* `Matrix.map_realifyAlgHom_unitaryGroup_eq_specialOrthogonalGroup`: in rank one the realified
-  unitary group is `SO(2)`.
-* `Matrix.GeneralLinearGroup.mem_range_realify_iff`: the realified general linear group is the
-  centralizer of `J` in `GL (n ⊕ n) ℝ`.
-* `Matrix.GeneralLinearGroup.star_mem_range_realify`: the realified general linear group is closed
-  under transposition.
-* `TauCeti.GLSymplectic.inf_unitarySubgroup`, `TauCeti.GLSymplectic.inf_range_realify` and
-  `Matrix.GeneralLinearGroup.unitarySubgroup_inf_range_realify`: the same three identities for
-  subgroups of `GL (n ⊕ n) ℝ`.
-* `Matrix.GeneralLinearGroup.range_realify_comp_toUnits`: realifying the unitary group itself
-  gives the orthogonal elements of the symplectic subgroup.
+* {forward}`Matrix.realify_I_smul_one`: multiplication by $`i` realifies to $`J`.
+* {forward}`Matrix.commute_J_iff_exists_realify_eq`: a real matrix commutes with $`J` exactly when
+  it is the realification of a complex matrix.
+* {forward}`Matrix.symplecticGroup_inf_orthogonalGroup`,
+  {forward}`Matrix.symplecticGroup_inf_centralizer_J` and
+  {forward}`Matrix.orthogonalGroup_inf_centralizer_J`: each pairwise intersection of the matrix
+  submonoids is the realification of the unitary group.
+* {forward}`Matrix.map_realifyAlgHom_unitaryGroup_eq_specialOrthogonalGroup`: in rank one the
+  realified unitary group is $`\operatorname{SO}(2)`.
+* {forward}`Matrix.GeneralLinearGroup.mem_range_realify_iff`: the realified general linear group is
+  the centralizer of $`J` in $`\operatorname{GL} (n \oplus n) \mathbb{R}`.
+* {forward}`Matrix.GeneralLinearGroup.star_mem_range_realify`: the realified general linear group is
+  closed under transposition.
+* {forward}`TauCeti.GLSymplectic.inf_unitarySubgroup`,
+  {forward}`TauCeti.GLSymplectic.inf_range_realify` and
+  {forward}`Matrix.GeneralLinearGroup.unitarySubgroup_inf_range_realify`: the same three identities
+  for subgroups of $`\operatorname{GL} (n \oplus n) \mathbb{R}`.
+* {forward}`Matrix.GeneralLinearGroup.range_realify_comp_toUnits`: realifying the unitary group
+  itself gives the orthogonal elements of the symplectic subgroup.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition, Oxford
-  University Press, 2017, Section 2.2 (the identities `Sp(2n) ∩ O(2n) = Sp(2n) ∩ GL(n, ℂ) =
-  O(2n) ∩ GL(n, ℂ) = U(n)`).
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition, Oxford
+  University Press, 2017, Section 2.2 (the identities
+  $`\operatorname{Sp}(2n) \cap O(2n) = \operatorname{Sp}(2n) \cap \operatorname{GL}(n, \mathbb{C}) = O(2n) \cap \operatorname{GL}(n, \mathbb{C}) = U(n)`).
 -/
 
 public section
@@ -65,13 +72,13 @@ namespace Matrix
 
 variable {n : Type*} [DecidableEq n]
 
-/-- Multiplication by `i` realifies to the standard alternating matrix `J`. -/
+/-- Multiplication by $`i` realifies to the standard alternating matrix {name}`J`. -/
 theorem realify_I_smul_one : (Complex.I • (1 : Matrix n n ℂ)).realify = J n ℝ := by
   simp [realify_smul_one]
 
 variable [Fintype n]
 
-/-- **The complex-linear real matrices**: a real matrix commutes with `J` exactly when it is the
+/-- *The complex-linear real matrices*: a real matrix commutes with {name}`J` exactly when it is the
 realification of a complex matrix. -/
 theorem commute_J_iff_exists_realify_eq {M : Matrix (n ⊕ n) (n ⊕ n) ℝ} :
     Commute (J n ℝ) M ↔ ∃ A : Matrix n n ℂ, A.realify = M := by
@@ -87,12 +94,12 @@ theorem commute_J_iff_exists_realify_eq {M : Matrix (n ⊕ n) (n ⊕ n) ℝ} :
   · simp
   · simpa using (congr_fun₂ h.2.1 i j).symm
 
-/-- Membership in the centralizer of `J` is commuting with `J`. -/
+/-- Membership in the centralizer of {name}`J` is commuting with {name}`J`. -/
 private theorem mem_centralizer_J_iff {M : Matrix (n ⊕ n) (n ⊕ n) ℝ} :
     M ∈ Submonoid.centralizer {J n ℝ} ↔ Commute (J n ℝ) M := by
   simp [Submonoid.mem_centralizer_iff, commute_iff_eq]
 
-/-- An orthogonal matrix is symplectic exactly when it commutes with `J`. -/
+/-- An orthogonal matrix is symplectic exactly when it commutes with {name}`J`. -/
 private theorem mem_symplecticGroup_and_mem_orthogonalGroup_iff {R : Type*} [CommRing R]
     {A : Matrix (n ⊕ n) (n ⊕ n) R} :
     A ∈ symplecticGroup n R ∧ A ∈ orthogonalGroup (n ⊕ n) R ↔
@@ -100,7 +107,7 @@ private theorem mem_symplecticGroup_and_mem_orthogonalGroup_iff {R : Type*} [Com
   ⟨fun ⟨hS, hO⟩ ↦ ⟨SymplecticGroup.commute_J_of_mem_orthogonalGroup hS hO, hO⟩,
     fun ⟨h, hO⟩ ↦ ⟨(SymplecticGroup.mem_iff_mem_orthogonalGroup_of_commute h).2 hO, hO⟩⟩
 
-/-- A matrix commuting with `J` is symplectic exactly when it is orthogonal. -/
+/-- A matrix commuting with {name}`J` is symplectic exactly when it is orthogonal. -/
 private theorem mem_symplecticGroup_and_commute_J_iff {R : Type*} [CommRing R]
     {A : Matrix (n ⊕ n) (n ⊕ n) R} :
     A ∈ symplecticGroup n R ∧ Commute (J n R) A ↔
@@ -108,7 +115,7 @@ private theorem mem_symplecticGroup_and_commute_J_iff {R : Type*} [CommRing R]
   ⟨fun ⟨hS, h⟩ ↦ ⟨h, (SymplecticGroup.mem_iff_mem_orthogonalGroup_of_commute h).1 hS⟩,
     fun ⟨h, hO⟩ ↦ ⟨(SymplecticGroup.mem_iff_mem_orthogonalGroup_of_commute h).2 hO, h⟩⟩
 
-/-- A real matrix is a realified unitary matrix exactly when it commutes with `J` and is
+/-- A real matrix is a realified unitary matrix exactly when it commutes with {name}`J` and is
 orthogonal. -/
 theorem mem_map_realifyAlgHom_unitaryGroup_iff {M : Matrix (n ⊕ n) (n ⊕ n) ℝ} :
     M ∈ (unitaryGroup n ℂ).map (realifyAlgHom n ℂ) ↔
@@ -120,8 +127,8 @@ theorem mem_map_realifyAlgHom_unitaryGroup_iff {M : Matrix (n ⊕ n) (n ⊕ n) �
   · obtain ⟨A, rfl⟩ := commute_J_iff_exists_realify_eq.1 h
     exact ⟨A, realify_mem_orthogonalGroup_iff.1 hM, realifyAlgHom_apply A⟩
 
-/-- **`Sp(2n, ℝ) ∩ O(2n) = U(n)`**: the orthogonal symplectic matrices are the realified unitary
-matrices. -/
+/-- *$`\operatorname{Sp}(2n, \mathbb{R}) \cap O(2n) = U(n)`*: the orthogonal symplectic matrices are
+the realified unitary matrices. -/
 theorem symplecticGroup_inf_orthogonalGroup :
     symplecticGroup n ℝ ⊓ orthogonalGroup (n ⊕ n) ℝ =
       (unitaryGroup n ℂ).map (realifyAlgHom n ℂ) := by
@@ -129,8 +136,8 @@ theorem symplecticGroup_inf_orthogonalGroup :
   rw [Submonoid.mem_inf, mem_map_realifyAlgHom_unitaryGroup_iff]
   exact mem_symplecticGroup_and_mem_orthogonalGroup_iff
 
-/-- **`Sp(2n, ℝ) ∩ GL(n, ℂ) = U(n)`**: the symplectic matrices commuting with `J` are the
-realified unitary matrices. -/
+/-- *$`\operatorname{Sp}(2n, \mathbb{R}) \cap \operatorname{GL}(n, \mathbb{C}) = U(n)`*: the
+symplectic matrices commuting with {name}`J` are the realified unitary matrices. -/
 theorem symplecticGroup_inf_centralizer_J :
     symplecticGroup n ℝ ⊓ Submonoid.centralizer {J n ℝ} =
       (unitaryGroup n ℂ).map (realifyAlgHom n ℂ) := by
@@ -138,8 +145,8 @@ theorem symplecticGroup_inf_centralizer_J :
   rw [Submonoid.mem_inf, mem_centralizer_J_iff, mem_map_realifyAlgHom_unitaryGroup_iff]
   exact mem_symplecticGroup_and_commute_J_iff
 
-/-- **`O(2n) ∩ GL(n, ℂ) = U(n)`**: the orthogonal matrices commuting with `J` are the realified
-unitary matrices. -/
+/-- *$`O(2n) \cap \operatorname{GL}(n, \mathbb{C}) = U(n)`*: the orthogonal matrices commuting with
+{name}`J` are the realified unitary matrices. -/
 theorem orthogonalGroup_inf_centralizer_J :
     orthogonalGroup (n ⊕ n) ℝ ⊓ Submonoid.centralizer {J n ℝ} =
       (unitaryGroup n ℂ).map (realifyAlgHom n ℂ) := by
@@ -147,11 +154,13 @@ theorem orthogonalGroup_inf_centralizer_J :
   rw [Submonoid.mem_inf, mem_centralizer_J_iff, mem_map_realifyAlgHom_unitaryGroup_iff]
   exact and_comm
 
-/-- **`U(1) = SO(2)`**: in rank one the realified unitary matrices are exactly the rotations, the
-orthogonal `2 × 2` matrices of determinant one. Realifying `e^(iθ)` gives the rotation by `θ`,
-`cos θ • 1 + sin θ • J` (`Matrix.realify_smul_one`). By the three identities above, each pairwise
-intersection of `Sp(2, ℝ)`, `O(2)` and `GL(1, ℂ)` is therefore `SO(2)`; in rank one the symplectic
-condition is just `det = 1` (`Matrix.mem_symplecticGroup_iff_det_eq_one`). -/
+/-- *$`U(1) = \operatorname{SO}(2)`*: in rank one the realified unitary matrices are exactly the
+rotations, the orthogonal $`2 \times 2` matrices of determinant one. Realifying $`e^{i\theta}` gives
+the rotation by $`\theta`, $`\cos \theta \cdot 1 + \sin \theta \cdot J`
+({name}`Matrix.realify_smul_one`). By the three identities above, each pairwise intersection of
+$`\operatorname{Sp}(2, \mathbb{R})`, $`O(2)` and $`\operatorname{GL}(1, \mathbb{C})` is therefore
+$`\operatorname{SO}(2)`; in rank one the symplectic condition is just $`\det = 1`
+({name}`Matrix.mem_symplecticGroup_iff_det_eq_one`). -/
 theorem map_realifyAlgHom_unitaryGroup_eq_specialOrthogonalGroup [Unique n] :
     (unitaryGroup n ℂ).map (realifyAlgHom n ℂ) = specialOrthogonalGroup (n ⊕ n) ℝ := by
   ext M
@@ -160,8 +169,8 @@ theorem map_realifyAlgHom_unitaryGroup_eq_specialOrthogonalGroup [Unique n] :
 
 namespace GeneralLinearGroup
 
-/-- **The realified general linear group is the centralizer of `J`**: an invertible real matrix is
-the realification of an invertible complex matrix exactly when it commutes with `J`. -/
+/-- *The realified general linear group is the centralizer of {name}`J`*: an invertible real matrix
+is the realification of an invertible complex matrix exactly when it commutes with {name}`J`. -/
 theorem mem_range_realify_iff {M : GL (n ⊕ n) ℝ} :
     M ∈ (realify n ℂ).range ↔ Commute (J n ℝ) (M : Matrix (n ⊕ n) (n ⊕ n) ℝ) := by
   refine ⟨?_, fun h ↦ ?_⟩
@@ -177,7 +186,7 @@ theorem mem_range_realify_iff {M : GL (n ⊕ n) ℝ} :
   · simp [← Matrix.realify_inj, hA, hB]
   · simpa using hA
 
-/-- **The realified general linear group is closed under transposition.** -/
+/-- *The realified general linear group is closed under transposition.* -/
 theorem star_mem_range_realify {M : GL (n ⊕ n) ℝ} (hM : M ∈ (realify n ℂ).range) :
     star M ∈ (realify n ℂ).range := by
   obtain ⟨A, rfl⟩ := hM
@@ -186,8 +195,8 @@ theorem star_mem_range_realify {M : GL (n ⊕ n) ℝ} (hM : M ∈ (realify n ℂ
   simp [coe_realify, star_eq_conjTranspose, realify_conjTranspose,
     conjTranspose_eq_transpose_of_trivial]
 
-/-- An invertible real matrix is a realified unitary matrix exactly when it commutes with `J` and
-is orthogonal. -/
+/-- An invertible real matrix is a realified unitary matrix exactly when it commutes with {name}`J`
+and is orthogonal. -/
 theorem mem_map_realify_unitarySubgroup_iff {M : GL (n ⊕ n) ℝ} :
     M ∈ (unitarySubgroup (GL n ℂ)).map (realify n ℂ) ↔
       Commute (J n ℝ) (M : Matrix (n ⊕ n) (n ⊕ n) ℝ) ∧ M ∈ unitarySubgroup (GL (n ⊕ n) ℝ) := by
@@ -199,8 +208,9 @@ theorem mem_map_realify_unitarySubgroup_iff {M : GL (n ⊕ n) ℝ} :
       Units.ext ?_⟩
     simpa using hAM
 
-/-- **`O(2n) ∩ GL(n, ℂ) = U(n)` in `GL (n ⊕ n) ℝ`**: the orthogonal elements of the realified
-general linear group are the realified unitary matrices. This holds for every `RCLike 𝕜`. -/
+/-- *$`O(2n) \cap \operatorname{GL}(n, \mathbb{C}) = U(n)` in {lean}`GL (n ⊕ n) ℝ`*: the orthogonal
+elements of the realified general linear group are the realified unitary matrices. This holds for
+every {lean}`RCLike 𝕜`. -/
 theorem unitarySubgroup_inf_range_realify {𝕜 : Type*} [RCLike 𝕜] :
     unitarySubgroup (GL (n ⊕ n) ℝ) ⊓ (realify n 𝕜).range =
       (unitarySubgroup (GL n 𝕜)).map (realify n 𝕜) := by
@@ -224,8 +234,8 @@ open Matrix Matrix.GeneralLinearGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **`Sp(2n, ℝ) ∩ O(2n) = U(n)` in `GL (n ⊕ n) ℝ`**: the orthogonal elements of the symplectic
-subgroup are the realified unitary matrices. -/
+/-- *$`\operatorname{Sp}(2n, \mathbb{R}) \cap O(2n) = U(n)` in {lean}`GL (n ⊕ n) ℝ`*: the orthogonal
+elements of the symplectic subgroup are the realified unitary matrices. -/
 theorem inf_unitarySubgroup :
     GLSymplectic n ℝ ⊓ unitarySubgroup (GL (n ⊕ n) ℝ) =
       (unitarySubgroup (GL n ℂ)).map (realify n ℂ) := by
@@ -235,8 +245,9 @@ theorem inf_unitarySubgroup :
     mem_unitarySubgroup_iff_mem_orthogonalGroup]
   exact mem_symplecticGroup_and_mem_orthogonalGroup_iff
 
-/-- **`Sp(2n, ℝ) ∩ GL(n, ℂ) = U(n)` in `GL (n ⊕ n) ℝ`**: the symplectic elements of the realified
-general linear group are the realified unitary matrices. -/
+/-- *$`\operatorname{Sp}(2n, \mathbb{R}) \cap \operatorname{GL}(n, \mathbb{C}) = U(n)` in
+{lean}`GL (n ⊕ n) ℝ`*: the symplectic elements of the realified general linear group are the
+realified unitary matrices. -/
 theorem inf_range_realify :
     GLSymplectic n ℝ ⊓ (realify n ℂ).range = (unitarySubgroup (GL n ℂ)).map (realify n ℂ) := by
   -- A matrix commuting with `J` is symplectic exactly when it is orthogonal.
@@ -253,7 +264,7 @@ open TauCeti
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The realifications of the unitary matrices, seen in `GL (n ⊕ n) ℝ`, are the orthogonal
+/-- The realifications of the unitary matrices, seen in {lean}`GL (n ⊕ n) ℝ`, are the orthogonal
 elements of the symplectic subgroup. -/
 theorem range_realify_comp_toUnits :
     ((realify n ℂ).comp Unitary.toUnits : unitaryGroup n ℂ →* GL (n ⊕ n) ℝ).range =

@@ -11,26 +11,33 @@ public import Mathlib.Order.Filter.AtTopBot.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.DominantTorus.Basic
 
 import TauCeti.RingTheory.Valuation.Integers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localization properties of the dominant diagonal torus
 
-For a valuation `v : Valuation R Γ₀` with multiplicatively Archimedean value group
-`[MulArchimedean Γ₀ˣ]` and a strictly dominant tuple `s : m → Rˣ` (`StrictMono (fun i ↦ v (s i))`)
-on a finite partially ordered index type `m`, this file proves the asymptotic membership and
-localization properties of `TauCeti.dominantTorus m v`:
+For a valuation $`v : \operatorname{Valuation}(R, \Gamma_0)` with multiplicatively Archimedean value
+group $`\operatorname{MulArchimedean}(\Gamma_0^\times)` and a strictly dominant tuple
+$`s : m \to R^x` ({name}`StrictMono` of $`i \mapsto v(s(i))`) on a finite partially ordered index
+type $`m`, this file proves the asymptotic membership and localization properties of
+$`\operatorname{dominantTorus}(m, v)`:
 
-* `Valuation.eventually_pow_mul_mem_dominantTorus`: for every `t : m → Rˣ`, `s ^ k * t` eventually
-  lies in `TauCeti.dominantTorus m v`.
-* `Valuation.dominantTorusAwayMap`: over a commutative ring `R`, the inclusion
-  `dominantTorus m v →* (m → Rˣ)` is a localization map away from `s`.
+* {forward}`Valuation.eventually_pow_mul_mem_dominantTorus`: for every $`t : m \to R^x`,
+  $`s^k \cdot t` eventually lies in {name}`TauCeti.dominantTorus` of $`m` and $`v`.
+* {forward}`Valuation.dominantTorusAwayMap`: over a commutative ring $`R`, the inclusion of
+  {name}`TauCeti.dominantTorus` (of $`m` and $`v`) into $`m \to R^\times`, a monoid homomorphism, is
+  a localization map away from $`s`.
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
-  PBC): `New.eventually_pow_mul_mem_dominantTorus` in
-  `src/Lib/LocalGL/Iwahori/ParahoricStructure.lean` and `New.exists_mul_powers_eq_of_strictMono` in
-  `src/Lib/LocalGL/Iwahori/SortedExponents.lean`, generalized to `[MulArchimedean Γ₀ˣ]`.
+  PBC): the source's lemma New.eventually_pow_mul_mem_dominantTorus in
+  [src/Lib/LocalGL/Iwahori/ParahoricStructure.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean)
+  and its lemma that a torus element times a power of a strictly dominant $`s` is dominant, in
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Iwahori/SortedExponents.lean),
+  generalized to $`\operatorname{MulArchimedean}(\Gamma_0^\times)`.
 -/
 
 public section
@@ -44,9 +51,9 @@ section DominantTorus
 variable {m : Type*} [Finite m] [PartialOrder m] {R Γ₀ : Type*} [Ring R]
   [LinearOrderedCommGroupWithZero Γ₀] [MulArchimedean Γ₀ˣ]
 
-/-- If `s : m → Rˣ` has strictly increasing valuations on a finite partially ordered index type `m`
-and `Γ₀ˣ` is multiplicatively Archimedean, then for every `t : m → Rˣ` the product `s ^ k * t`
-eventually lies in `TauCeti.dominantTorus m v`. -/
+/-- If $`s : m \to R^x` has strictly increasing valuations on a finite partially ordered index type
+{lean}`m` and $`\Gamma_0^x` is multiplicatively Archimedean, then for every $`t : m \to R^x` the
+product $`s^k \cdot t` eventually lies in {lean}`TauCeti.dominantTorus m v`. -/
 theorem eventually_pow_mul_mem_dominantTorus (v : Valuation R Γ₀) {s : m → Rˣ}
     (hs : StrictMono fun i ↦ v (s i : R)) (t : m → Rˣ) :
     ∀ᶠ k : ℕ in atTop, s ^ k * t ∈ dominantTorus m v := by
@@ -71,10 +78,11 @@ section Localization
 variable {m : Type*} [Finite m] [PartialOrder m] {R Γ₀ : Type*} [CommRing R]
   [LinearOrderedCommGroupWithZero Γ₀] [MulArchimedean Γ₀ˣ]
 
-/-- Over a commutative ring `R`, the inclusion `dominantTorus m v →* (m → Rˣ)` is a localization
-map away from any strictly dominant element `s : m → Rˣ` when `m` is finite and partially ordered
-and `Γ₀ˣ` is multiplicatively Archimedean. In particular, every monoid homomorphism out of
-`dominantTorus m v` sending `s` to a unit extends uniquely to `m → Rˣ`. -/
+/-- Over a commutative ring {lean}`R`, the inclusion {lean}`dominantTorus m v →* (m → Rˣ)` is a
+localization map away from any strictly dominant element $`s : m \to R^x` when {lean}`m` is finite
+and partially ordered and $`\Gamma_0^x` is multiplicatively Archimedean. In particular, every monoid
+homomorphism out of {lean}`dominantTorus m v` sending {lean}`s` to a unit extends uniquely to
+$`m \to R^x`. -/
 noncomputable def dominantTorusAwayMap (v : Valuation R Γ₀) {s : m → Rˣ}
     (hs : StrictMono fun i ↦ v (s i : R)) :
     Submonoid.LocalizationMap.AwayMap

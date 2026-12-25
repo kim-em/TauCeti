@@ -13,69 +13,82 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable
 import TauCeti.Algebra.Group.Units.Basic
 import TauCeti.Algebra.Star.Unitary.Basic
 import TauCeti.LinearAlgebra.Matrix.UnitaryGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible matrices over a forced unitization
 
-Let `A` be a possibly nonunital algebra over a commutative semiring `R`, and
-`A⁺ = Unitization R A` its forced unitization. An `n × n` matrix over `A⁺` is a pair of a
-scalar matrix over `R` and a matrix over `A`. The invertible matrices whose scalar part is the
-identity matrix form a subgroup `unitizationGLFstOne R A n` of `GLₙ(A⁺)`, the kernel of the map
-to `GLₙ(R)` induced by the augmentation. Such a matrix is `1 + x` for a matrix `x` over `A`, and
-`(1 + x) * (1 + y) = 1 + (x + y + x * y)`, so this subgroup is the group of quasi-units of the
-nonunital matrix ring `Mₙ(A)`. In particular it does not depend on the scalar ring `R`: for an
-algebra `R → S` and an `S`-algebra `A`, the change of scalars `Unitization.mapScalars`,
-`(r, a) ↦ (algebraMap R S r, a)`, matches the two subgroups. When `A` itself has an identity,
-quasi-units of `Mₙ(A)` are invertible matrices over `A`, and the subgroup is isomorphic to
-`GLₙ(A)` through the map `Unitization R A → A`, `(r, a) ↦ r • 1 + a`.
+Let $`A` be a possibly nonunital algebra over a commutative semiring $`R`, and $`A^+` =
+{forward_lean (ns := TauCeti)}`Unitization R A` its forced unitization. An $`n \times n` matrix over
+$`A^+` is a pair of a scalar matrix over $`R` and a matrix over $`A`. The invertible matrices whose
+scalar part is the identity matrix form a subgroup
+{forward_lean (ns := TauCeti)}`unitizationGLFstOne R A n` of $`\operatorname{GL}_n(A^+)`, the kernel
+of the map to $`\operatorname{GL}_n(R)` induced by the augmentation. Such a matrix is $`1 + x` for a
+matrix $`x` over $`A`, and $`(1 + x) \cdot (1 + y) = 1 + (x + y + x \cdot y)`, so this subgroup is
+the group of quasi-units of the nonunital matrix ring $`M_n(A)`. In particular it does not
+depend on the scalar ring $`R`: for an algebra $`R \to S` and an $`S`-algebra $`A`, the change of
+scalars {name}`Unitization.mapScalars`, $`(r, a) \mapsto (\operatorname{algebraMap}_{R,S}(r), a)`,
+matches the two subgroups. When $`A` itself has an identity, quasi-units of $`M_n(A)` are
+invertible matrices over $`A`, and the subgroup is isomorphic to $`\operatorname{GL}_n(A)` through
+the map {forward_lean}`Unitization R A → A`, $`(r, a) \mapsto r \cdot 1 + a`.
 
-Writing `s(g)` for the scalar part of `g ∈ GLₙ(A⁺)` included back into `GLₙ(A⁺)`, the map
-`g ↦ g · s(g)⁻¹` is a retraction of `GLₙ(A⁺)` onto `unitizationGLFstOne R A n`. When `A` and `R`
-carry compatible stars, the scalar part of a unitary matrix is unitary, so the retraction
-preserves unitary matrices.
+Writing $`s(g)` for the scalar part of $`g \in \operatorname{GL}_n(A^+)` included back into
+$`\operatorname{GL}_n(A^+)`, the map $`g \mapsto g \cdot s(g)^{-1}` is a retraction of
+$`\operatorname{GL}_n(A^+)` onto {forward}`TauCeti.unitizationGLFstOne` of $`R`, $`A`, $`n`. When
+$`A` and $`R` carry compatible stars, the scalar part of a unitary matrix is unitary, so the
+retraction preserves unitary matrices.
 
-This is the matrix form of Mathlib's `Unitization.unitsFstOne_mulEquiv_quasiregular`, which
-treats the units of `A⁺` itself. Since matrices with identity scalar part represent every class
-of the relative `K₁` of `A`, it compares relative `K₁` over different scalar rings, and with
-`K₁(A)` when `A` is unital.
+This is the matrix form of Mathlib's {name}`Unitization.unitsFstOne_mulEquiv_quasiregular`, which
+treats the units of $`A^+` itself. Since matrices with identity scalar part represent every class
+of the relative $`K_1` of $`A`, it compares relative $`K_1` over different scalar rings, and with
+$`K_1(A)` when $`A` is unital.
 
 ## Main definitions
 
-* `TauCeti.unitizationGLFstOne R A n`: invertible matrices over `A⁺` with identity scalar part.
-* `TauCeti.unitizationGLFst R A n`, `TauCeti.unitizationGLInl R A n`: the scalar part
-  `GLₙ(A⁺) →* GLₙ(R)`, whose kernel is `unitizationGLFstOne R A n`, and the inclusion
-  `GLₙ(R) →* GLₙ(A⁺)` of invertible scalar matrices.
-* `TauCeti.unitizationGLRetract R A n`: the retraction `g ↦ g · s(g)⁻¹` onto
-  `unitizationGLFstOne R A n`.
-* `TauCeti.unitizationGLFstOneEquiv R A n`: its isomorphism with the quasi-units of `Mₙ(A)`,
-  `u ↦ u - 1`, with inverse `x ↦ 1 + x`.
-* `TauCeti.unitizationGLFstOneEquivGL R A n`: for a unital algebra `A`, its isomorphism with
-  `GLₙ(A)`, `(r, a) ↦ r • 1 + a` on entries.
+* {forward}`TauCeti.unitizationGLFstOne` of $`R`, $`A`, $`n`: invertible matrices over $`A^+` with
+  identity scalar part.
+* {forward}`TauCeti.unitizationGLFst` of $`R`, $`A`, $`n`, {forward}`TauCeti.unitizationGLInl` of
+  $`R`, $`A`, $`n`: the scalar part $`\operatorname{GL}_n(A^+) \to \operatorname{GL}_n(R)` (a monoid
+  homomorphism), whose kernel is {forward}`TauCeti.unitizationGLFstOne` of $`R`, $`A`, $`n`, and the
+  inclusion $`\operatorname{GL}_n(R) \to \operatorname{GL}_n(A^+)` (a monoid homomorphism) of
+  invertible scalar matrices.
+* {forward}`TauCeti.unitizationGLRetract` of $`R`, $`A`, $`n`: the retraction
+  $`g \mapsto g \cdot s(g)^{-1}` onto {forward}`TauCeti.unitizationGLFstOne` of $`R`, $`A`, $`n`.
+* {forward}`TauCeti.unitizationGLFstOneEquiv` of $`R`, $`A`, $`n`: its isomorphism with the
+  quasi-units of $`M_n(A)`, $`u \mapsto u - 1`, with inverse $`x \mapsto 1 + x`.
+* {forward}`TauCeti.unitizationGLFstOneEquivGL` of $`R`, $`A`, $`n`: for a unital algebra $`A`, its
+  isomorphism with $`\operatorname{GL}_n(A)`, $`(r, a) \mapsto r \cdot 1 + a` on entries.
 
 ## Main results
 
-* `TauCeti.mem_unitizationGLFstOne_iff`: membership means that the scalar part is the identity.
-* `TauCeti.unitizationGLRetract_mem_unitizationGLFstOne`, `TauCeti.unitizationGLRetract_of_mem`:
-  the retraction lands in `unitizationGLFstOne R A n` and fixes it.
-* `TauCeti.stabilizeGL_mem_unitizationGLFstOne`: stabilization preserves the identity scalar part.
-* `TauCeti.coe_unitizationGLFst_mem_unitary`, `TauCeti.coe_unitizationGLInl_mem_unitary`,
-  `TauCeti.coe_unitizationGLRetract_mem_unitary`: the scalar part, the inclusion of scalar matrices
-  and the retraction preserve unitary matrices.
-* `TauCeti.units_map_unitizationGLFstOneEquiv_symm`: the inverse isomorphisms for two scalar rings
-  `R → S` are compatible with `Unitization R A → Unitization S A`.
-* `TauCeti.map_map_starMap_eq_map_map_fst`: for an extension `0 → J → A → Q → 0`, a matrix over
-  `J⁺` is its scalar part modulo `J`.
-* `TauCeti.mem_range_starMap_of_map_starMap_eq_map_algebraMap`: for an extension
-  `0 → J → A → Q → 0`, the entries of a matrix over `A⁺` congruent to a scalar matrix modulo `J`
-  lie in the image of `J⁺`.
-* `TauCeti.exists_units_map_starMap_eq_of_units_map_starMap_eq_one`: for an extension
-  `0 → J → A → Q → 0`, an invertible matrix over `A⁺` congruent to the identity modulo `J` comes
-  from an invertible matrix over `J⁺`.
+* {forward}`TauCeti.mem_unitizationGLFstOne_iff`: membership means that the scalar part is the
+  identity.
+* {forward}`TauCeti.unitizationGLRetract_mem_unitizationGLFstOne`,
+  {forward}`TauCeti.unitizationGLRetract_of_mem`: the retraction lands in
+  {forward}`TauCeti.unitizationGLFstOne` of $`R`, $`A`, $`n` and fixes it.
+* {forward}`TauCeti.stabilizeGL_mem_unitizationGLFstOne`: stabilization preserves the identity
+  scalar part.
+* {forward}`TauCeti.coe_unitizationGLFst_mem_unitary`,
+  {forward}`TauCeti.coe_unitizationGLInl_mem_unitary`,
+  {forward}`TauCeti.coe_unitizationGLRetract_mem_unitary`: the scalar part, the inclusion of scalar
+  matrices and the retraction preserve unitary matrices.
+* {forward}`TauCeti.units_map_unitizationGLFstOneEquiv_symm`: the inverse isomorphisms for two
+  scalar rings $`R \to S` are compatible with {forward_lean}`Unitization R A → Unitization S A`.
+* {forward}`TauCeti.map_map_starMap_eq_map_map_fst`: for an extension $`0 \to J \to A \to Q \to 0`,
+  a matrix over $`J^+` is its scalar part modulo $`J`.
+* {forward}`TauCeti.mem_range_starMap_of_map_starMap_eq_map_algebraMap`: for an extension
+  $`0 \to J \to A \to Q \to 0`, the entries of a matrix over $`A^+` congruent to a scalar matrix
+  modulo $`J` lie in the image of $`J^+`.
+* {forward}`TauCeti.exists_units_map_starMap_eq_of_units_map_starMap_eq_one`: for an extension
+  $`0 \to J \to A \to Q \to 0`, an invertible matrix over $`A^+` congruent to the identity modulo
+  $`J` comes from an invertible matrix over $`J^+`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
-  Mathematics 145 (2013), Chapter III, Remark 2.2.1, for matrices congruent to `1` modulo a
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
+  Mathematics 145 (2013), Chapter III, Remark 2.2.1, for matrices congruent to $`1` modulo a
   nonunital algebra, independently of the unital ring acting on it.
 -/
 
@@ -92,36 +105,37 @@ section Semiring
 variable (R A : Type*) [CommSemiring R] [NonUnitalSemiring A] [Module R A] [IsScalarTower R A A]
   [SMulCommClass R A A] (n : Type*) [Fintype n] [DecidableEq n]
 
-/-- The invertible `n × n` matrices over `A⁺ = Unitization R A` whose scalar part is the identity
-matrix: the kernel of the homomorphism `GLₙ(A⁺) →* GLₙ(R)` induced by the augmentation. -/
+/-- The invertible $`n \times n` matrices over $`A^+` =
+{forward_lean (ns := TauCeti)}`Unitization R A` whose scalar part is the identity matrix: the kernel
+of the homomorphism {lean}`GL n (Unitization R A) →* GL n R` induced by the augmentation. -/
 def unitizationGLFstOne : Subgroup (GL n (Unitization R A)) :=
   (Units.map ((fstHom R A : Unitization R A →+* R).mapMatrix (m := n)).toMonoidHom).ker
 
 variable {R A n}
 
-/-- `unitizationGLFstOne` is the kernel of the map induced by the augmentation. -/
+/-- {name}`unitizationGLFstOne` is the kernel of the map induced by the augmentation. -/
 theorem unitizationGLFstOne_def :
     unitizationGLFstOne R A n =
       (Units.map ((fstHom R A : Unitization R A →+* R).mapMatrix (m := n)).toMonoidHom).ker :=
   (rfl)
 
-/-- An invertible matrix over `A⁺` lies in `unitizationGLFstOne` exactly when its scalar part is
-the identity matrix. -/
+/-- An invertible matrix over $`A^+` lies in {name}`unitizationGLFstOne` exactly when its scalar
+part is the identity matrix. -/
 @[simp]
 theorem mem_unitizationGLFstOne_iff {u : GL n (Unitization R A)} :
     u ∈ unitizationGLFstOne R A n ↔
       (fstHom R A : Unitization R A →+* R).mapMatrix (u : Matrix n n (Unitization R A)) = 1 := by
   simp [unitizationGLFstOne, Units.ext_iff]
 
-/-- An invertible matrix in `unitizationGLFstOne` has identity scalar part, stated entrywise with
-`Matrix.map` rather than `RingHom.mapMatrix`. -/
+/-- An invertible matrix in {name}`unitizationGLFstOne` has identity scalar part, stated entrywise
+with {name}`Matrix.map` rather than {name}`RingHom.mapMatrix`. -/
 private theorem map_fst_of_mem {u : GL n (Unitization R A)}
     (hu : u ∈ unitizationGLFstOne R A n) :
     (u : Matrix n n (Unitization R A)).map (fun x ↦ x.fst) = 1 := by
   ext i j
   simpa using congr_fun₂ (mem_unitizationGLFstOne_iff.1 hu) i j
 
-/-- The matrix of components in `A` of a matrix with identity scalar part, as a quasi-unit. -/
+/-- The matrix of components in {lean}`A` of a matrix with identity scalar part, as a quasi-unit. -/
 private def toQuasiregular (u : unitizationGLFstOne R A n) :
     (PreQuasiregular (Matrix n n A))ˣ where
   val := PreQuasiregular.equiv (((u : GL n (Unitization R A)) : Matrix n n (Unitization R A)).map
@@ -144,7 +158,7 @@ private theorem val_val_toQuasiregular (u : unitizationGLFstOne R A n) :
       ((u : GL n (Unitization R A)) : Matrix n n (Unitization R A)).map fun x ↦ x.snd :=
   (rfl)
 
-/-- The matrix `1 + x` over `A⁺` of a quasi-unit `x` of `Mₙ(A)`. -/
+/-- The matrix $`1 + x` over $`A^+` of a quasi-unit {lean}`x` of $`M_n(A)`. -/
 private def ofQuasiregular (x : (PreQuasiregular (Matrix n n A))ˣ) :
     unitizationGLFstOne R A n :=
   ⟨{ val := 1 + x.val.val.map (↑)
@@ -161,9 +175,9 @@ private theorem coe_ofQuasiregular (x : (PreQuasiregular (Matrix n n A))ˣ) :
 
 variable (R A n)
 
-/-- The invertible matrices over `A⁺ = Unitization R A` with identity scalar part are the
-quasi-units of the nonunital matrix ring `Mₙ(A)`: `u ↦ u - 1`, with inverse `x ↦ 1 + x`. The
-target does not involve `R`. -/
+/-- The invertible matrices over $`A^+` = {forward_lean (ns := TauCeti)}`Unitization R A` with
+identity scalar part are the quasi-units of the nonunital matrix ring $`M_n(A)`: $`u \mapsto u - 1`,
+with inverse $`x \mapsto 1 + x`. The target does not involve {lean}`R`. -/
 def unitizationGLFstOneEquiv :
     unitizationGLFstOne R A n ≃* (PreQuasiregular (Matrix n n A))ˣ where
   toFun := toQuasiregular
@@ -182,40 +196,43 @@ def unitizationGLFstOneEquiv :
 
 variable {R A n}
 
-/-- `unitizationGLFstOneEquiv` sends a matrix to its matrix of components in `A`. -/
+/-- {name}`unitizationGLFstOneEquiv` sends a matrix to its matrix of components in {lean}`A`. -/
 @[simp]
 theorem val_val_unitizationGLFstOneEquiv_apply (u : unitizationGLFstOne R A n) :
     (unitizationGLFstOneEquiv R A n u).val.val =
       ((u : GL n (Unitization R A)) : Matrix n n (Unitization R A)).map fun x ↦ x.snd :=
   (rfl)
 
-/-- The inverse of `unitizationGLFstOneEquiv` sends a quasi-unit `x` to `1 + x`. -/
+/-- The inverse of {name}`unitizationGLFstOneEquiv` sends a quasi-unit {lean}`x` to $`1 + x`. -/
 @[simp]
 theorem coe_unitizationGLFstOneEquiv_symm_apply (x : (PreQuasiregular (Matrix n n A))ˣ) :
     (((unitizationGLFstOneEquiv R A n).symm x : GL n (Unitization R A)) :
       Matrix n n (Unitization R A)) = 1 + x.val.val.map (↑) :=
   (rfl)
 
-/-! ### The scalar part and the retraction onto `unitizationGLFstOne` -/
+/-! ### The scalar part and the retraction onto {forward}`unitizationGLFstOne` -/
 
 variable (R A n) in
-/-- The scalar part `GLₙ(A⁺) →* GLₙ(R)` of an invertible matrix over `A⁺ = Unitization R A`,
-induced by the augmentation. Its kernel is `unitizationGLFstOne R A n`. -/
+/-- The scalar part $`\operatorname{GL}_n(A^+) \to \operatorname{GL}_n(R)` (a monoid homomorphism)
+of an invertible matrix over $`A^+` = {forward_lean (ns := TauCeti)}`Unitization R A`, induced by
+the augmentation. Its kernel is {lean}`unitizationGLFstOne R A n`. -/
 def unitizationGLFst : GL n (Unitization R A) →* GL n R :=
   Units.map ((fstHom R A : Unitization R A →+* R).mapMatrix (m := n)).toMonoidHom
 
 variable (R A n) in
-/-- The inclusion `GLₙ(R) →* GLₙ(A⁺)` of invertible scalar matrices. -/
+/-- The inclusion $`\operatorname{GL}_n(R) \to \operatorname{GL}_n(A^+)` (a monoid homomorphism) of
+invertible scalar matrices. -/
 def unitizationGLInl : GL n R →* GL n (Unitization R A) :=
   Units.map ((inlRingHom R A).mapMatrix (m := n)).toMonoidHom
 
-/-- `unitizationGLFst` applies the augmentation to the entries. -/
+/-- {name}`unitizationGLFst` applies the augmentation to the entries. -/
 theorem unitizationGLFst_def :
     unitizationGLFst R A n =
       Units.map ((fstHom R A : Unitization R A →+* R).mapMatrix (m := n)).toMonoidHom :=
   (rfl)
 
-/-- `unitizationGLInl` applies the inclusion `R →+* A⁺` to the entries. -/
+/-- {name}`unitizationGLInl` applies the inclusion ring homomorphism
+{lean}`(inlRingHom R A : R →+* Unitization R A)` to the entries. -/
 theorem unitizationGLInl_def :
     unitizationGLInl R A n = Units.map ((inlRingHom R A).mapMatrix (m := n)).toMonoidHom :=
   (rfl)
@@ -235,13 +252,13 @@ theorem coe_unitizationGLInl (g : GL n R) :
   (rfl)
 
 variable (R A n) in
-/-- The kernel of the scalar part is the group `unitizationGLFstOne` of invertible matrices with
-identity scalar part. -/
+/-- The kernel of the scalar part is the group {name}`unitizationGLFstOne` of invertible matrices
+with identity scalar part. -/
 theorem ker_unitizationGLFst : (unitizationGLFst R A n).ker = unitizationGLFstOne R A n :=
   unitizationGLFstOne_def.symm
 
-/-- An invertible matrix over `A⁺` lies in `unitizationGLFstOne` exactly when its scalar part
-`unitizationGLFst` is `1`. -/
+/-- An invertible matrix over $`A^+` lies in {name}`unitizationGLFstOne` exactly when its scalar
+part {name}`unitizationGLFst` is $`1`. -/
 theorem mem_unitizationGLFstOne_iff_unitizationGLFst {u : GL n (Unitization R A)} :
     u ∈ unitizationGLFstOne R A n ↔ unitizationGLFst R A n u = 1 := by
   rw [← ker_unitizationGLFst, MonoidHom.mem_ker]
@@ -255,8 +272,9 @@ theorem unitizationGLFst_unitizationGLInl (g : GL n R) :
     simp
 
 variable (R A n) in
-/-- The retraction `g ↦ g · s(g)⁻¹` of `GLₙ(A⁺)` onto the invertible matrices with identity
-scalar part, where `s(g)` is the scalar part of `g` included back into `GLₙ(A⁺)`. -/
+/-- The retraction $`g \mapsto g \cdot s(g)^{-1}` of $`\operatorname{GL}_n(A^+)` onto the invertible
+matrices with identity scalar part, where $`s(g)` is the scalar part of {lean}`g` included back into
+$`\operatorname{GL}_n(A^+)`. -/
 def unitizationGLRetract (g : GL n (Unitization R A)) : GL n (Unitization R A) :=
   g * (unitizationGLInl R A n (unitizationGLFst R A n g))⁻¹
 
@@ -303,7 +321,7 @@ variable {R A : Type*} [CommSemiring R] [StarRing R] [NonUnitalSemiring A] [Star
   [Module R A] [IsScalarTower R A A] [SMulCommClass R A A] [StarModule R A] {n : Type*}
   [Fintype n] [DecidableEq n]
 
-/-- The scalar part of a unitary matrix over `A⁺` is a unitary scalar matrix. -/
+/-- The scalar part of a unitary matrix over $`A^+` is a unitary scalar matrix. -/
 theorem coe_unitizationGLFst_mem_unitary {g : GL n (Unitization R A)}
     (hg : (g : Matrix n n (Unitization R A)) ∈ unitary _) :
     ((unitizationGLFst R A n g : GL n R) : Matrix n n R) ∈ unitary (Matrix n n R) := by
@@ -312,7 +330,7 @@ theorem coe_unitizationGLFst_mem_unitary {g : GL n (Unitization R A)}
   rw [coe_unitizationGLFst, h]
   exact Matrix.map_mem_unitary _ fst_star hg
 
-/-- A unitary scalar matrix stays unitary over `A⁺`. -/
+/-- A unitary scalar matrix stays unitary over $`A^+`. -/
 theorem coe_unitizationGLInl_mem_unitary {g : GL n R}
     (hg : (g : Matrix n n R) ∈ unitary (Matrix n n R)) :
     ((unitizationGLInl R A n g : GL n (Unitization R A)) : Matrix n n (Unitization R A)) ∈
@@ -320,8 +338,8 @@ theorem coe_unitizationGLInl_mem_unitary {g : GL n R}
   rw [coe_unitizationGLInl, ← funext (inlRingHom_apply R A)]
   exact Matrix.map_mem_unitary _ (fun x ↦ inl_star x) hg
 
-/-- The retraction `g ↦ g · s(g)⁻¹` onto the matrices with identity scalar part preserves unitary
-matrices. -/
+/-- The retraction $`g \mapsto g \cdot s(g)^{-1}` onto the matrices with identity scalar part
+preserves unitary matrices. -/
 theorem coe_unitizationGLRetract_mem_unitary {g : GL n (Unitization R A)}
     (hg : (g : Matrix n n (Unitization R A)) ∈ unitary _) :
     ((unitizationGLRetract R A n g : GL n (Unitization R A)) : Matrix n n (Unitization R A)) ∈
@@ -341,24 +359,25 @@ variable {R J A Q : Type*} [CommSemiring R] [StarRing R]
   [NonUnitalSemiring Q] [StarRing Q] [Module R Q] [IsScalarTower R Q Q] [SMulCommClass R Q Q]
   [StarModule R Q] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- If `π ∘ ι = 0`, as for an extension `0 → J → A → Q → 0`, then `π⁺ ∘ ι⁺` sends an element of
-`J⁺` to its scalar part. -/
+/-- If $`\pi \circ \iota = 0`, as for an extension $`0 \to J \to A \to Q \to 0`, then
+$`\pi^+ \circ \iota^+` sends an element of $`J^+` to its scalar part. -/
 theorem starMap_starMap_eq_algebraMap_fst {ι : J →⋆ₙₐ[R] A} {π : A →⋆ₙₐ[R] Q}
     (h : ∀ a, π (ι a) = 0) (x : Unitization R J) :
     starMap π (starMap ι x) = algebraMap R (Unitization R Q) x.fst := by
   ext <;> simp [h]
 
-/-- **Matrices over the ideal are scalar modulo the ideal.** If `π ∘ ι = 0`, as for an extension
-`0 → J → A → Q → 0`, then `π⁺ ∘ ι⁺` sends a matrix over `J⁺` to its scalar part. -/
+/-- *Matrices over the ideal are scalar modulo the ideal.* If $`\pi \circ \iota = 0`, as for an
+extension $`0 \to J \to A \to Q \to 0`, then $`\pi^+ \circ \iota^+` sends a matrix over $`J^+` to
+its scalar part. -/
 theorem map_map_starMap_eq_map_map_fst {ι : J →⋆ₙₐ[R] A} {π : A →⋆ₙₐ[R] Q}
     (h : ∀ a, π (ι a) = 0) {l m : Type*} (M : Matrix l m (Unitization R J)) :
     (M.map (starMap ι)).map (starMap π) =
       (M.map (fstHom R J)).map (algebraMap R (Unitization R Q)) :=
   Matrix.ext fun i j ↦ starMap_starMap_eq_algebraMap_fst h (M i j)
 
-/-- **Matrices congruent to a scalar matrix modulo an ideal.** Let `π : A → Q` vanish only on the
-image of `ι : J → A`, as for an extension `0 → J → A → Q → 0`. The entries of a matrix over `A⁺`
-which `π⁺` sends to a scalar matrix lie in the image of `ι⁺`. -/
+/-- *Matrices congruent to a scalar matrix modulo an ideal.* Let $`\pi : A \to Q` vanish only on the
+image of $`\iota : J \to A`, as for an extension $`0 \to J \to A \to Q \to 0`. The entries of a
+matrix over $`A^+` which $`\pi^+` sends to a scalar matrix lie in the image of $`\iota^+`. -/
 theorem mem_range_starMap_of_map_starMap_eq_map_algebraMap {ι : J →⋆ₙₐ[R] A}
     {π : A →⋆ₙₐ[R] Q} (h : ∀ a, π a = 0 → a ∈ Set.range ι) {l m : Type*}
     {M : Matrix l m (Unitization R A)} {N : Matrix l m R}
@@ -367,10 +386,10 @@ theorem mem_range_starMap_of_map_starMap_eq_map_algebraMap {ι : J →⋆ₙₐ[
   mem_range_starMap_iff.2 <| h _ <| by
     simpa using congrArg (fun x : Unitization R Q ↦ x.snd) (congr_fun₂ hM i j)
 
-/-- **Invertible matrices congruent to the identity modulo an ideal.** Let `ι : J → A` be injective
-and `π : A → Q` vanish only on the image of `ι`, as for an extension `0 → J → A → Q → 0`. An
-invertible matrix over `A⁺` which `π⁺` sends to the identity matrix is the image under `ι⁺` of an
-invertible matrix over `J⁺`. -/
+/-- *Invertible matrices congruent to the identity modulo an ideal.* Let $`\iota : J \to A` be
+injective and $`\pi : A \to Q` vanish only on the image of {lean}`ι`, as for an extension
+$`0 \to J \to A \to Q \to 0`. An invertible matrix over $`A^+` which $`\pi^+` sends to the identity
+matrix is the image under $`\iota^+` of an invertible matrix over $`J^+`. -/
 theorem exists_units_map_starMap_eq_of_units_map_starMap_eq_one {ι : J →⋆ₙₐ[R] A}
     {π : A →⋆ₙₐ[R] Q} (hι : Function.Injective ι) (h : ∀ a, π a = 0 → a ∈ Set.range ι)
     {g : GL n (Unitization R A)}
@@ -399,9 +418,10 @@ variable {R S A : Type*} [CommSemiring R] [CommSemiring S] [Algebra R S] [NonUni
   [Module S A] [IsScalarTower S A A] [SMulCommClass S A A] [Module R A] [IsScalarTower R S A]
   [IsScalarTower R A A] [SMulCommClass R A A] {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The isomorphisms `unitizationGLFstOneEquiv` for scalar rings `R` and `S` are compatible with
-the change of scalars `Unitization.mapScalars`, `(r, a) ↦ (algebraMap R S r, a)`: the matrix
-`1 + x` over `Unitization R A` goes to the matrix `1 + x` over `Unitization S A`. -/
+/-- The isomorphisms {name}`unitizationGLFstOneEquiv` for scalar rings {lean}`R` and {lean}`S` are
+compatible with the change of scalars {name}`Unitization.mapScalars`,
+$`(r, a) \mapsto (\operatorname{algebraMap}_{R,S}(r), a)`: the matrix $`1 + x` over
+{lean}`Unitization R A` goes to the matrix $`1 + x` over {lean}`Unitization S A`. -/
 theorem units_map_unitizationGLFstOneEquiv_symm (x : (PreQuasiregular (Matrix n n A))ˣ) :
     Units.map ((mapScalars R S A : Unitization R A →+* Unitization S A).mapMatrix
         (m := n)).toMonoidHom
@@ -416,16 +436,17 @@ section Unital
 variable (R A : Type*) [CommSemiring R] [Ring A] [Algebra R A] (n : Type*) [Fintype n]
   [DecidableEq n]
 
-/-- For a unital algebra `A`, the invertible matrices over `A⁺ = Unitization R A` with identity
-scalar part are isomorphic to `GLₙ(A)`, through the map `(r, a) ↦ r • 1 + a` on entries: both are
-the quasi-units of `Mₙ(A)`. The inverse sends `u` to `1 + (u - 1)`. -/
+/-- For a unital algebra {lean}`A`, the invertible matrices over $`A^+` =
+{forward_lean (ns := TauCeti)}`Unitization R A` with identity scalar part are isomorphic to
+$`\operatorname{GL}_n(A)`, through the map $`(r, a) \mapsto r \cdot 1 + a` on entries: both are the
+quasi-units of $`M_n(A)`. The inverse sends $`u` to $`1 + (u - 1)`. -/
 def unitizationGLFstOneEquivGL : unitizationGLFstOne R A n ≃* GL n A :=
   (unitizationGLFstOneEquiv R A n).trans
     (Units.mapEquiv (PreQuasiregular.oneAddMulEquiv (Matrix n n A)))
 
 variable {R A n}
 
-/-- `unitizationGLFstOneEquivGL` applies `(r, a) ↦ r • 1 + a` to the entries. -/
+/-- {name}`unitizationGLFstOneEquivGL` applies $`(r, a) \mapsto r \cdot 1 + a` to the entries. -/
 @[simp]
 theorem unitizationGLFstOneEquivGL_apply (u : unitizationGLFstOne R A n) :
     unitizationGLFstOneEquivGL R A n u =
@@ -436,8 +457,8 @@ theorem unitizationGLFstOneEquivGL_apply (u : unitizationGLFstOne R A n) :
   simp only [Matrix.map_apply, Matrix.one_apply] at h
   simp [unitizationGLFstOneEquivGL, Matrix.one_apply, h, apply_ite (algebraMap R A)]
 
-/-- The inverse of `unitizationGLFstOneEquivGL` sends `u` to `1 + (u - 1)`, with `u - 1` read in
-`A ⊆ A⁺`. -/
+/-- The inverse of {name}`unitizationGLFstOneEquivGL` sends {lean}`u` to $`1 + (u - 1)`, with
+$`u - 1` read in $`A \subseteq A^+`. -/
 @[simp]
 theorem coe_unitizationGLFstOneEquivGL_symm_apply (u : GL n A) :
     (((unitizationGLFstOneEquivGL R A n).symm u : GL n (Unitization R A)) :

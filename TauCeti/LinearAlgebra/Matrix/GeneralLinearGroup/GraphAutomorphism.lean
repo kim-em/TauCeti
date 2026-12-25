@@ -12,56 +12,65 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Ba
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 import TauCeti.Data.Fin.Rev
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The pinned type-A graph automorphism on matrices
 
-Inverse transpose is an automorphism of `GL_n(A)` over any commutative semiring. Over a
-commutative ring, conjugating it by the signed reversal matrix gives the pinned type-`A_r`
+Inverse transpose is an automorphism of $`\operatorname{GL}_n(A)` over any commutative semiring.
+Over a commutative ring, conjugating it by the signed reversal matrix gives the pinned type-$`A_r`
 graph automorphism
 
-```text
+```
 g ↦ Q (g⁻¹)ᵀ Q⁻¹,
 ```
 
-where `Q` reverses the standard basis and alternates its signs. The sign correction is essential:
+where $`Q` reverses the standard basis and alternates its signs. The sign correction is essential:
 it makes the automorphism carry each positive simple-root transvection to the positive
 simple-root transvection at the reversed Dynkin node, with the parameter unchanged. Without it,
 inverse transpose would introduce a minus sign.
 
 The construction is over an arbitrary commutative ring and is natural under ring homomorphisms.
-It is the matrix-points input for the graph automorphism of the full-weight type-`A` Chevalley
+It is the matrix-points input for the graph automorphism of the full-weight type-$`A` Chevalley
 carrier.
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.inverseTranspose`: the automorphism `g ↦ (g⁻¹)ᵀ`.
-* `TauCeti.typeAGraphConjugator`: the signed reversal matrix `Q`.
-* `TauCeti.typeAGraphAutomorphism`: the pinned graph automorphism `g ↦ Q (g⁻¹)ᵀ Q⁻¹`.
+* {name}`Matrix.GeneralLinearGroup.inverseTranspose`: the automorphism $`g \mapsto (g^{-1})^T`.
+* {forward}`TauCeti.typeAGraphConjugator`: the signed reversal matrix $`Q`.
+* {forward}`TauCeti.typeAGraphAutomorphism`: the pinned graph automorphism
+  $`g \mapsto Q (g^{-1})^T Q^{-1}`.
 
 ## Main results
 
-* `TauCeti.typeAGraphAutomorphism_eq_iff_mul_conjugator_mul_transpose_eq` and
-  `TauCeti.typeAGraphAutomorphism_eq_iff_transpose_mul_conjugator_mul_eq`: the automorphism carries
-  `g` to `h` exactly when `h * Q * gᵀ = Q`, equivalently when `gᵀ * Q * h = Q`.
-* `TauCeti.typeAGraphAutomorphism_transvectionUnit`: the sign-free equation on every positive
-  simple-root subgroup.
-* `TauCeti.typeAGraphAutomorphism_transvectionUnit_lower`: the corresponding equation on every
-  negative simple-root subgroup.
-* `TauCeti.typeAGraphAutomorphism_transvectionUnit_of_ne`: the equation on the root subgroup of an
-  arbitrary root `ε_i - ε_j`, where the parameter is rescaled by the sign `(-1) ^ (i + j + 1)`.
-* `TauCeti.typeAGraphAutomorphism_diagGL`: the automorphism reverses and inverts diagonal entries.
-* `TauCeti.typeAGraphAutomorphism_apply_apply`: the signed entrywise formula on the inverse matrix.
-* `TauCeti.transpose_typeAGraphConjugator`: `Qᵀ = (-1) ^ r • Q`.
-* `TauCeti.typeAGraphAutomorphism_mem_upperTriangularGroup_iff`: preservation of
+* {forward}`TauCeti.typeAGraphAutomorphism_eq_iff_mul_conjugator_mul_transpose_eq` and
+  {forward}`TauCeti.typeAGraphAutomorphism_eq_iff_transpose_mul_conjugator_mul_eq`: the automorphism
+  carries $`g` to $`h` exactly when $`h \cdot Q \cdot g^T = Q`, equivalently when
+  $`g^T \cdot Q \cdot h = Q`.
+* {forward}`TauCeti.typeAGraphAutomorphism_transvectionUnit`: the sign-free equation on every
+  positive simple-root subgroup.
+* {forward}`TauCeti.typeAGraphAutomorphism_transvectionUnit_lower`: the corresponding equation on
+  every negative simple-root subgroup.
+* {forward}`TauCeti.typeAGraphAutomorphism_transvectionUnit_of_ne`: the equation on the root
+  subgroup of an arbitrary root $`\varepsilon_i - \varepsilon_j`, where the parameter is rescaled by
+  the sign $`(-1)^{i + j + 1}`.
+* {forward}`TauCeti.typeAGraphAutomorphism_diagGL`: the automorphism reverses and inverts diagonal
+  entries.
+* {forward}`TauCeti.typeAGraphAutomorphism_apply_apply`: the signed entrywise formula on the inverse
+  matrix.
+* {forward}`TauCeti.transpose_typeAGraphConjugator`: $`Q^T = (-1)^r \cdot Q`.
+* {forward}`TauCeti.typeAGraphAutomorphism_mem_upperTriangularGroup_iff`: preservation of
   upper triangularity.
-* `TauCeti.typeAGraphAutomorphism_mul_self`: the automorphism has order dividing two.
-* `TauCeti.map_typeAGraphAutomorphism`: the construction is natural in the coefficient ring.
+* {forward}`TauCeti.typeAGraphAutomorphism_mul_self`: the automorphism has order dividing two.
+* {forward}`TauCeti.map_typeAGraphAutomorphism`: the construction is natural in the coefficient
+  ring.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, §1.15.
-* R. Steinberg, *Lectures on Chevalley Groups*, §10.
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, §1.15.
+* R. Steinberg, _Lectures on Chevalley Groups_, §10.
 -/
 
 public section
@@ -78,7 +87,7 @@ section Ring
 
 variable [Ring A]
 
-/-- The alternating diagonal signs used to pin the type-`A_r` graph automorphism. -/
+/-- The alternating diagonal signs used to pin the type-$`A_r` graph automorphism. -/
 private def typeAGraphSign (i : Fin (r + 1)) : Aˣ := (-1 : Aˣ) ^ (i : ℕ)
 
 private theorem typeAGraphSign_inv (i : Fin (r + 1)) :
@@ -91,7 +100,7 @@ private theorem coe_typeAGraphSign (i : Fin (r + 1)) :
     ((typeAGraphSign (A := A) i : Aˣ) : A) = (-1 : A) ^ (i : ℕ) := by
   simp [typeAGraphSign]
 
-/-- The signed reversal matrix `Q` used in the pinned type-`A_r` graph automorphism. It first
+/-- The signed reversal matrix $`Q` used in the pinned type-$`A_r` graph automorphism. It first
 reverses the standard basis and then applies alternating signs. -/
 def typeAGraphConjugator (r : ℕ) (A : Type u) [Ring A] : GL (Fin (r + 1)) A :=
   GeneralLinearGroup.diagonal (typeAGraphSign (A := A)) * permutationGL (k := A) Fin.revPerm
@@ -120,7 +129,7 @@ theorem coe_typeAGraphConjugator_mulVec (r : ℕ) (w : Fin (r + 1) → A) :
   ext i
   simp [mulVec, dotProduct, typeAGraphConjugator_apply, ite_mul]
 
-/-- In dimension three the signed reversal matrix acts by `w ↦ (w 2, -w 1, w 0)`. -/
+/-- In dimension three the signed reversal matrix acts by $`w \mapsto (w 2, -w 1, w 0)`. -/
 theorem coe_typeAGraphConjugator_two_mulVec (w : Fin 3 → A) :
     (typeAGraphConjugator 2 A : Matrix (Fin 3) (Fin 3) A) *ᵥ w = ![w 2, -w 1, w 0] := by
   rw [coe_typeAGraphConjugator_mulVec]
@@ -142,8 +151,8 @@ theorem dotProduct_typeAGraphConjugator_two_mulVec (v w : Fin 3 → A) :
       v 0 * w 2 - v 1 * w 1 + v 2 * w 0 := by
   simp [dotProduct_typeAGraphConjugator_mulVec, Fin.sum_univ_three, sub_eq_add_neg]
 
-/-- The transpose of the signed reversal matrix is `(-1) ^ r` times the matrix: the form of Gram
-matrix `Q` is symmetric for even `r` and skew-symmetric for odd `r`. -/
+/-- The transpose of the signed reversal matrix is $`(-1)^r` times the matrix: the form of Gram
+matrix $`Q` is symmetric for even {lean}`r` and skew-symmetric for odd {lean}`r`. -/
 theorem transpose_typeAGraphConjugator (r : ℕ) :
     (typeAGraphConjugator r A : Matrix (Fin (r + 1)) (Fin (r + 1)) A)ᵀ =
       (-1 : A) ^ r • (typeAGraphConjugator r A : Matrix (Fin (r + 1)) (Fin (r + 1)) A) := by
@@ -164,7 +173,7 @@ private theorem permutationGL_rev_inv {A : Type u} [Semiring A] (r : ℕ) :
   rw [← map_inv]
   congr 1
 
-/-- The square of the signed reversal matrix is the scalar matrix `(-1)^r I`. -/
+/-- The square of the signed reversal matrix is the scalar matrix $`(-1)^r I`. -/
 theorem typeAGraphConjugator_mul_self (r : ℕ) :
     typeAGraphConjugator r A * typeAGraphConjugator r A =
       Matrix.GeneralLinearGroup.scalar (Fin (r + 1)) ((-1 : Aˣ) ^ r) := by
@@ -268,13 +277,13 @@ end Ring
 
 variable [CommRing A]
 
-/-- **The pinned graph automorphism of the type-`A_r` matrix group.** It is signed reverse
-inverse transpose, `g ↦ Q (g⁻¹)ᵀ Q⁻¹`. -/
+/-- *The pinned graph automorphism of the type-$`A_r` matrix group.* It is signed reverse
+inverse transpose, $`g \mapsto Q (g^{-1})^T Q^{-1}`. -/
 def typeAGraphAutomorphism (r : ℕ) (A : Type u) [CommRing A] :
     GL (Fin (r + 1)) A ≃* GL (Fin (r + 1)) A :=
   Matrix.GeneralLinearGroup.inverseTranspose.trans (MulAut.conj (typeAGraphConjugator r A))
 
-/-- The type-`A` graph automorphism is conjugated inverse transpose. -/
+/-- The type-{lean}`A` graph automorphism is conjugated inverse transpose. -/
 theorem typeAGraphAutomorphism_apply (r : ℕ) (g : GL (Fin (r + 1)) A) :
     typeAGraphAutomorphism r A g =
       typeAGraphConjugator r A * Matrix.GeneralLinearGroup.inverseTranspose g *
@@ -330,16 +339,18 @@ private theorem typeAGraphAutomorphism_eq_iff_gl (r : ℕ) (g h : GL (Fin (r + 1
   rw [typeAGraphAutomorphism_apply, mul_inv_eq_iff_eq_mul, mul_inv_eq_iff_eq_mul]
   exact eq_comm
 
-/-- **The pinned type-`A` graph automorphism, read as an invariance equation.** The automorphism
-carries `g` to `h` exactly when `h * Q * gᵀ = Q`, with `Q` the signed reversal matrix.
+/-- *The pinned type-{lean}`A` graph automorphism, read as an invariance equation.* The automorphism
+carries {lean}`g` to {lean}`h` exactly when $`h \cdot Q \cdot g^T = Q`, with $`Q` the signed
+reversal matrix.
 
-Composing with an entrywise ring endomorphism `σ` and taking `g = σ h` reads the equation as the
-invariance of the `σ`-sesquilinear form of Gram matrix `Q` under `h`, in the transposed form
-recorded by `TauCeti.typeAGraphAutomorphism_eq_iff_transpose_mul_conjugator_mul_eq`. That is the
-shape of a unitarity condition, but not yet that condition: `σ` is only assumed to be a ring
-endomorphism, and `Q` is the reversal matrix with alternating signs, so `Qᵀ = (-1) ^ r • Q`.
-For involutive `σ`, even `r` gives a Hermitian form and odd `r` gives a skew-Hermitian form,
-which is again Hermitian exactly where `-1 = 1`, as in characteristic two. -/
+Composing with an entrywise ring endomorphism $`\sigma` and taking $`g = \sigma h` reads the
+equation as the invariance of the $`\sigma`-sesquilinear form of Gram matrix $`Q` under {lean}`h`,
+in the transposed form recorded by
+{forward}`TauCeti.typeAGraphAutomorphism_eq_iff_transpose_mul_conjugator_mul_eq`. That is the shape
+of a unitarity condition, but not yet that condition: $`\sigma` is only assumed to be a ring
+endomorphism, and $`Q` is the reversal matrix with alternating signs, so $`Q^T = (-1)^r \cdot Q`.
+For involutive $`\sigma`, even {lean}`r` gives a Hermitian form and odd {lean}`r` gives a
+skew-Hermitian form, which is again Hermitian exactly where $`-1 = 1`, as in characteristic two. -/
 @[simp]
 theorem typeAGraphAutomorphism_eq_iff_mul_conjugator_mul_transpose_eq (r : ℕ)
     (g h : GL (Fin (r + 1)) A) :
@@ -371,18 +382,20 @@ private theorem mul_typeAGraphConjugator_mul_swap (r : ℕ) {a b : GL (Fin (r + 
         rw [Matrix.GeneralLinearGroup.scalar_commute, typeAGraphConjugator_mul_self]
     _ = typeAGraphConjugator r A := by group
 
-/-- **The invariance equation of the pinned type-`A` graph automorphism, transposed.** The
-automorphism carries `g` to `h` exactly when `gᵀ * Q * h = Q`.
+/-- *The invariance equation of the pinned type-{lean}`A` graph automorphism, transposed.* The
+automorphism carries {lean}`g` to {lean}`h` exactly when $`g^T \cdot Q \cdot h = Q`.
 
-The two outer factors of `TauCeti.typeAGraphAutomorphism_eq_iff_mul_conjugator_mul_transpose_eq`
-may be exchanged because the square of the signed reversal matrix is a scalar. Composing with an
-entrywise ring endomorphism `σ` and taking `g = σ h`, this is the equation `h* * Q * h = Q` saying
-that `h` is an isometry of the `σ`-sesquilinear form of Gram matrix `Q`, with `h* = (σ h)ᵀ`. It is
-the classical unitarity condition only where that form is Hermitian, which needs `σ` an involution,
-not assumed here, and needs `Qᵀ = Q`: since `Qᵀ = (-1) ^ r • Q`, even `r` gives that outright,
-while odd `r` gives a skew-Hermitian form, again Hermitian exactly where `-1 = 1`, as in
-characteristic two. For `σ` the identity the form is bilinear, symmetric for even `r` and
-alternating for odd `r`. -/
+The two outer factors of
+{name}`TauCeti.typeAGraphAutomorphism_eq_iff_mul_conjugator_mul_transpose_eq` may be exchanged
+because the square of the signed reversal matrix is a scalar. Composing with an entrywise ring
+endomorphism $`\sigma` and taking $`g = \sigma h`, this is the equation $`h^* \cdot Q \cdot h = Q`
+saying that {lean}`h` is an isometry of the $`\sigma`-sesquilinear form of Gram matrix $`Q`, with
+$`h^* = (\sigma h)^T`. It is the classical unitarity condition only where that form is Hermitian,
+which needs $`\sigma` an involution, not assumed here, and needs $`Q^T = Q`: since
+$`Q^T = (-1)^r \cdot Q`, even {lean}`r` gives that outright, while odd {lean}`r` gives a
+skew-Hermitian form, again Hermitian exactly where $`-1 = 1`, as in characteristic two. For
+$`\sigma` the identity the form is bilinear, symmetric for even {lean}`r` and alternating for odd
+{lean}`r`. -/
 theorem typeAGraphAutomorphism_eq_iff_transpose_mul_conjugator_mul_eq (r : ℕ)
     (g h : GL (Fin (r + 1)) A) :
     typeAGraphAutomorphism r A g = h ↔
@@ -395,7 +408,7 @@ theorem typeAGraphAutomorphism_eq_iff_transpose_mul_conjugator_mul_eq (r : ℕ)
   rw [← Units.val_inj]
   simp only [Units.val_mul, ← map_inv, Matrix.GeneralLinearGroup.coe_inverseTranspose, inv_inv]
 
-/-- Applying the pinned type-`A` graph automorphism twice is the identity. -/
+/-- Applying the pinned type-{lean}`A` graph automorphism twice is the identity. -/
 @[simp]
 theorem typeAGraphAutomorphism_typeAGraphAutomorphism (r : ℕ)
     (g : GL (Fin (r + 1)) A) :
@@ -436,7 +449,7 @@ theorem typeAGraphAutomorphism_mem_upperTriangularGroup_iff (r : ℕ)
   simpa only [typeAGraphAutomorphism_typeAGraphAutomorphism] using
     hpres (typeAGraphAutomorphism r A g) h
 
-/-- The pinned type-`A` graph automorphism has order dividing two. -/
+/-- The pinned type-{lean}`A` graph automorphism has order dividing two. -/
 @[simp]
 theorem typeAGraphAutomorphism_mul_self (r : ℕ) :
     typeAGraphAutomorphism r A * typeAGraphAutomorphism r A = 1 := by
@@ -464,23 +477,22 @@ private theorem typeAGraphAutomorphism_transvectionUnit_aux (r : ℕ)
         permutationGL_inv_mul_transvectionUnit_mul_permutationGL Fin.revPerm hij.symm (-c)
     _ = _ := by rw [diagGL_mul_transvectionUnit_mul_inv]
 
-/-- **The pinned graph automorphism on an arbitrary root subgroup.** For every root `ε_i - ε_j` of
-the type-`A_r` system, that is every pair of distinct matrix indices, the automorphism carries the
-elementary transvection `x_{ij}(c)` to `x_{rev j, rev i}(ε c)` with the sign
+/-- *The pinned graph automorphism on an arbitrary root subgroup.* For every root
+$`\varepsilon_i - \varepsilon_j` of the type-$`A_r` system, that is every pair of distinct matrix
+indices, the automorphism carries the elementary transvection $`x_{ij}(c)` to
+$`x_{\operatorname{rev} j, \operatorname{rev} i}(\varepsilon c)` with the sign
 
-```text
-ε = (-1) ^ (i + j + 1).
-```
+$$`\varepsilon = (-1)^{i + j + 1}.`
 
 The reversal of the two indices is the reversal of the Bourbaki numbering, and the sign is the one
-produced by the signed conjugator `TauCeti.typeAGraphConjugator` of this construction: it is what
-the alternating diagonal signs of `Q` contribute once the reversal has moved the transvection. The
-sign is `1` whenever the sum `i + j` is odd, which it is on every simple root, where
-`TauCeti.typeAGraphAutomorphism_transvectionUnit` records the sign-free equation; it is `-1` on the
-roots with even index sum, for instance on `ε_0 - ε_2` once the rank is at least two, and that value
-differs from `1` exactly when `(-1 : A) ≠ 1`. Whether some other parametrization of the root
-subgroups makes every sign trivial at once is not addressed here; for that question see
-R. W. Carter, *Simple Groups of Lie Type*, §12.2. -/
+produced by the signed conjugator {name}`TauCeti.typeAGraphConjugator` of this construction: it is
+what the alternating diagonal signs of $`Q` contribute once the reversal has moved the transvection.
+The sign is $`1` whenever the sum $`i + j` is odd, which it is on every simple root, where
+{forward}`TauCeti.typeAGraphAutomorphism_transvectionUnit` records the sign-free equation; it is
+$`-1` on the roots with even index sum, for instance on $`\varepsilon_0 - \varepsilon_2` once the
+rank is at least two, and that value differs from $`1` exactly when $`(-1 : A) \ne 1`. Whether some
+other parametrization of the root subgroups makes every sign trivial at once is not addressed here;
+for that question see R. W. Carter, _Simple Groups of Lie Type_, §12.2. -/
 @[simp]
 theorem typeAGraphAutomorphism_transvectionUnit_of_ne (r : ℕ) {i j : Fin (r + 1)}
     (hij : i ≠ j) (c : A) :
@@ -497,11 +509,12 @@ theorem typeAGraphAutomorphism_transvectionUnit_of_ne (r : ℕ) {i j : Fin (r + 
     _ = (-1 : A) ^ ((i : ℕ) + (j : ℕ) + 1) * c := by
         rw [Fin.neg_one_pow_rev_add_rev_add_one]
 
-/-- **The pinned graph automorphism reverses the positive simple-root subgroups without changing
-their parameters.** In Bourbaki numbering, the node `i` is carried to `i.rev`. The sign that
-`TauCeti.typeAGraphAutomorphism_transvectionUnit_of_ne` attaches to a general root is trivial here,
-the two matrix indices `i` and `i + 1` of a simple root having odd sum. That general equation is
-the `@[simp]` form, and `simp` reaches this one through it, so this lemma is not itself `simp`. -/
+/-- *The pinned graph automorphism reverses the positive simple-root subgroups without changing
+their parameters.* In Bourbaki numbering, the node {lean}`i` is carried to {lean}`i.rev`. The sign
+that {name}`TauCeti.typeAGraphAutomorphism_transvectionUnit_of_ne` attaches to a general root is
+trivial here, the two matrix indices {lean}`i` and $`i + 1` of a simple root having odd sum. That
+general equation is the {attr}`@[simp]` form, and {tactic}`simp` reaches this one through it, so
+this lemma is not itself {tactic}`simp`. -/
 theorem typeAGraphAutomorphism_transvectionUnit (r : ℕ) (i : Fin r) (c : A) :
     typeAGraphAutomorphism r A
         (transvectionUnit (Fin.castSucc_lt_succ (i := i)).ne c) =
@@ -511,10 +524,10 @@ theorem typeAGraphAutomorphism_transvectionUnit (r : ℕ) (i : Fin r) (c : A) :
   simpa only [Fin.rev_succ, Fin.rev_castSucc, hsign, one_mul] using
     typeAGraphAutomorphism_transvectionUnit_of_ne r (Fin.castSucc_lt_succ (i := i)).ne c
 
-/-- The pinned graph automorphism reverses the negative simple-root subgroups without changing
-their parameters. As for the positive simple roots,
-`TauCeti.typeAGraphAutomorphism_transvectionUnit_of_ne` is the `@[simp]` form that `simp` uses to
-reach this one. -/
+/-- The pinned graph automorphism reverses the negative simple-root subgroups without changing their
+parameters. As for the positive simple roots,
+{name}`TauCeti.typeAGraphAutomorphism_transvectionUnit_of_ne` is the {attr}`@[simp]` form that
+{tactic}`simp` uses to reach this one. -/
 theorem typeAGraphAutomorphism_transvectionUnit_lower (r : ℕ) (i : Fin r) (c : A) :
     typeAGraphAutomorphism r A
         (transvectionUnit (Fin.castSucc_lt_succ (i := i)).ne' c) =
@@ -533,7 +546,7 @@ theorem typeAGraphAutomorphism_diagGL (r : ℕ) (d : Fin (r + 1) → Aˣ) :
   rw [typeAGraphAutomorphism_apply, inverseTranspose_diagGL,
     typeAGraphConjugator_mul_diagGL_mul_inv]
 
-/-- The pinned type-`A` graph automorphism is natural in the coefficient ring. -/
+/-- The pinned type-{lean}`A` graph automorphism is natural in the coefficient ring. -/
 @[simp]
 theorem map_typeAGraphAutomorphism {B : Type*} [CommRing B] (f : A →+* B) (r : ℕ)
     (g : GL (Fin (r + 1)) A) :

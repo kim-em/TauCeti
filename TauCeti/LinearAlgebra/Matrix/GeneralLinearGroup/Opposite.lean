@@ -7,11 +7,13 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable
 
+set_option doc.verso true
+
 /-!
 # Transposition into the opposite ring
 
 Transposing an invertible matrix and passing its coefficients to the opposite ring reverses
-products. On algebraic `K₁`, the same operation induces a homomorphism because the target is
+products. On algebraic $`K_1`, the same operation induces a homomorphism because the target is
 abelian. Its value on a finite matrix is the class of the transpose with opposite coefficients.
 -/
 
@@ -27,7 +29,7 @@ variable {n : Type*} [Fintype n] [DecidableEq n]
 variable {R S : Type*} [Semiring R] [Semiring S]
 
 /-- Transposition of invertible matrices into the opposite coefficient ring, as an
-anti-isomorphism. This is the unit-group form of `RingEquiv.mopMatrix`. -/
+anti-isomorphism. This is the unit-group form of {name}`RingEquiv.mopMatrix`. -/
 def transposeOpEquiv : GL n R ≃* (GL n Rᵐᵒᵖ)ᵐᵒᵖ :=
   (MulEquiv.opOp (GL n R)).trans <|
     MulEquiv.op (((Units.mapEquiv
@@ -70,7 +72,7 @@ theorem unop_transposeOpEquiv_stabilizeGL {m n : ℕ} (h : m ≤ n) (g : GL (Fin
 
 namespace AlgebraicK1
 
-/-- Transposing matrices into the opposite ring induces a homomorphism of algebraic `K₁`.
+/-- Transposing matrices into the opposite ring induces a homomorphism of algebraic $`K_1`.
 The value on a finite representative is its transpose with opposite coefficients. -/
 def transposeOp : AlgebraicK1 R →* AlgebraicK1 Rᵐᵒᵖ :=
   lift (fun n ↦
@@ -79,14 +81,14 @@ def transposeOp : AlgebraicK1 R →* AlgebraicK1 Rᵐᵒᵖ :=
       map_mul' := fun g h ↦ by rw [map_mul, MulOpposite.unop_mul, map_mul, mul_comm] })
     (fun _ _ h g ↦ by simp [unop_transposeOpEquiv_stabilizeGL h g])
 
-/-- Transposition on algebraic `K₁` sends a finite representative to the class of its transpose
+/-- Transposition on algebraic $`K_1` sends a finite representative to the class of its transpose
 over the opposite coefficient ring. -/
 @[simp]
 theorem transposeOp_mk (n : ℕ) (g : GL (Fin n) R) :
     transposeOp (mk R n g) = mk Rᵐᵒᵖ n (transposeOpEquiv g).unop :=
   lift_mk _ _ _ _
 
-/-- The transpose homomorphism on algebraic `K₁` is natural in the coefficient ring. -/
+/-- The transpose homomorphism on algebraic $`K_1` is natural in the coefficient ring. -/
 @[simp]
 theorem transposeOp_map (f : R →+* S) (x : AlgebraicK1 R) :
     transposeOp (map f x) = map f.op (transposeOp x) := by

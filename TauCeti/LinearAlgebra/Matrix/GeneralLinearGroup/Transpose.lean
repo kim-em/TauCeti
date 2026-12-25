@@ -6,47 +6,53 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transposition on the general linear group
 
-Mathlib's transpose equivalence identifies a general linear group with its opposite group.
-This file records that applying the equivalence twice recovers the original invertible matrix,
-that transposition preserves the determinant and the positive-determinant subgroup `Matrix.GLPos`,
-and that it commutes with applying a ring homomorphism `f` entrywise, so that it preserves the
-kernel of the induced map `GL n R → GL n S`, the matrices congruent to the identity modulo the
-kernel of `f`, and restricts to an anti-automorphism of that kernel. For `f` the reduction modulo an
-ideal `I`, the kernel is the group `GL_n(R, I)` of invertible matrices congruent to the identity
-modulo `I`.
+Mathlib's transpose equivalence identifies a general linear group with its opposite group. This file
+records that applying the equivalence twice recovers the original invertible matrix, that
+transposition preserves the determinant and the positive-determinant subgroup {name}`Matrix.GLPos`,
+and that it commutes with applying a ring homomorphism $`f` entrywise, so that it preserves the
+kernel of the induced map $`\operatorname{GL} n R \to \operatorname{GL} n S`, the matrices congruent
+to the identity modulo the kernel of $`f`, and restricts to an anti-automorphism of that kernel. For
+$`f` the reduction modulo an ideal $`I`, the kernel is the group $`\operatorname{GL}_n(R, I)` of
+invertible matrices congruent to the identity modulo $`I`.
 
-It also records how an invertible matrix `g` acts by congruence `X ↦ g X gᵀ` on square matrices:
-congruence by `g⁻¹` undoes it, so it is injective, and it intertwines conjugation by `g`, in that
-`(g N g⁻¹) (g C gᵀ) (g N g⁻¹)ᵀ = g (N C Nᵀ) gᵀ`. When `C B = 1`, `g` preserves `C` under
-congruence (`g C gᵀ = C`) exactly when its transpose preserves `B` (`gᵀ B g = B`).
+It also records how an invertible matrix $`g` acts by congruence $`X \mapsto g X g^T` on square
+matrices: congruence by $`g^{-1}` undoes it, so it is injective, and it intertwines conjugation by
+$`g`, in that $`(g N g^{-1}) (g C g^T) (g N g^{-1})^T = g (N C N^T) g^T`. When $`C B = 1`, $`g`
+preserves $`C` under congruence ($`g C g^T = C`) exactly when its transpose preserves $`B`
+($`g^T B g = B`).
 
 ## Main definitions
 
-* `Matrix.GeneralLinearGroup.transposeMulEquivKerMap n f`: transposition, as an anti-automorphism
-  of the kernel of `GeneralLinearGroup.map f : GL n R → GL n S`.
+* {forward}`Matrix.GeneralLinearGroup.transposeMulEquivKerMap` applied to $`n` and $`f`:
+  transposition, as an anti-automorphism of the kernel of the map
+  {name}`Matrix.GeneralLinearGroup.map` $`f` from $`\operatorname{GL} n R` to
+  $`\operatorname{GL} n S`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.inv_congruence_congruence`: congruence by `g⁻¹` undoes congruence
-  by `g`.
-* `Matrix.GeneralLinearGroup.congruence_injective`: congruence by `g` is injective.
-* `Matrix.GeneralLinearGroup.conj_congruence_congruence`: congruence by a conjugate `g N g⁻¹` of
-  a congruate `g C gᵀ` is the congruate of `N C Nᵀ`.
-* `Matrix.GeneralLinearGroup.mul_mul_transpose_eq_iff_transpose_mul_mul_eq`: for `C B = 1`,
-  `g C gᵀ = C` exactly when `gᵀ B g = B`.
-* `Matrix.GeneralLinearGroup.map_unop_transposeMulEquiv`: applying a ring homomorphism entrywise
-  commutes with transposition.
-* `Matrix.GeneralLinearGroup.unop_transposeMulEquiv_mem_ker_map_iff`: the transpose of `g` lies in
-  the kernel of `GeneralLinearGroup.map f` exactly when `g` does.
-* `Matrix.GeneralLinearGroup.coe_unop_transposeMulEquivKerMap`: the matrix underlying the transpose
-  of an element `x` of the kernel is the transpose of `x`.
-* `Matrix.GeneralLinearGroup.unop_transposeMulEquivKerMap_unop_transposeMulEquivKerMap`,
-  `Matrix.GeneralLinearGroup.transposeMulEquivKerMap_symm_apply_op`: transposition on the kernel is
-  an involution.
+* {forward}`Matrix.GeneralLinearGroup.inv_congruence_congruence`: congruence by $`g^{-1}` undoes
+  congruence by $`g`.
+* {forward}`Matrix.GeneralLinearGroup.congruence_injective`: congruence by $`g` is injective.
+* {forward}`Matrix.GeneralLinearGroup.conj_congruence_congruence`: congruence by a conjugate
+  $`g N g^{-1}` of a congruate $`g C g^T` is the congruate of $`N C N^T`.
+* {forward}`Matrix.GeneralLinearGroup.mul_mul_transpose_eq_iff_transpose_mul_mul_eq`: for
+  $`C B = 1`, $`g C g^T = C` exactly when $`g^T B g = B`.
+* {forward}`Matrix.GeneralLinearGroup.map_unop_transposeMulEquiv`: applying a ring homomorphism
+  entrywise commutes with transposition.
+* {forward}`Matrix.GeneralLinearGroup.unop_transposeMulEquiv_mem_ker_map_iff`: the transpose of $`g`
+  lies in the kernel of {name}`Matrix.GeneralLinearGroup.map` $`f` exactly when $`g` does.
+* {forward}`Matrix.GeneralLinearGroup.coe_unop_transposeMulEquivKerMap`: the matrix underlying the
+  transpose of an element $`x` of the kernel is the transpose of $`x`.
+* {forward}`Matrix.GeneralLinearGroup.unop_transposeMulEquivKerMap_unop_transposeMulEquivKerMap`,
+  {forward}`Matrix.GeneralLinearGroup.transposeMulEquivKerMap_symm_apply_op`: transposition on the
+  kernel is an involution.
 
 ## Provenance
 
@@ -72,33 +78,34 @@ variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
     GeneralLinearGroup.det (transposeMulEquiv n g).unop = GeneralLinearGroup.det g :=
   Units.ext <| by simp
 
-/-- Transposition preserves `Matrix.GLPos`. -/
+/-- Transposition preserves {name}`Matrix.GLPos`. -/
 theorem transposeMulEquiv_mem_glpos [LinearOrder R] [IsStrictOrderedRing R]
     {g : GL n R} (hg : g ∈ GLPos n R) :
     (transposeMulEquiv n g).unop ∈ GLPos n R := by
   rw [mem_glpos, val_det_apply] at hg ⊢
   rwa [coe_unop_transposeMulEquiv, Matrix.det_transpose]
 
-/-- The transpose of `g⁻¹` is a right inverse of the transpose of `g`. -/
+/-- The transpose of $`g^{-1}` is a right inverse of the transpose of {lean}`g`. -/
 theorem coe_transpose_mul_coe_inv_transpose (g : GL n R) :
     (g : Matrix n n R)ᵀ * ((g⁻¹ : GL n R) : Matrix n n R)ᵀ = 1 := by
   rw [← Matrix.transpose_mul, ← Units.val_mul, inv_mul_cancel, Units.val_one, Matrix.transpose_one]
 
-/-- **Congruence by `g⁻¹` undoes congruence by `g`:** `g⁻¹ (g X gᵀ) (g⁻¹)ᵀ = X`. -/
+/-- *Congruence by $`g^{-1}` undoes congruence by {lean}`g`:* $`g^{-1} (g X g^T) (g^{-1})^T = X`. -/
 theorem inv_congruence_congruence (g : GL n R) (X : Matrix n n R) :
     ((g⁻¹ : GL n R) : Matrix n n R) * ((g : Matrix n n R) * X * (g : Matrix n n R)ᵀ) *
         ((g⁻¹ : GL n R) : Matrix n n R)ᵀ = X := by
   simp only [Matrix.mul_assoc, Units.inv_mul_cancel_left, coe_transpose_mul_coe_inv_transpose,
     Matrix.mul_one]
 
-/-- Congruence `X ↦ g X gᵀ` by an invertible matrix `g` is injective. -/
+/-- Congruence $`X \mapsto g X g^T` by an invertible matrix {lean}`g` is injective. -/
 theorem congruence_injective (g : GL n R) :
     Function.Injective fun X : Matrix n n R => (g : Matrix n n R) * X * (g : Matrix n n R)ᵀ :=
   Function.LeftInverse.injective (g := fun Y => ((g⁻¹ : GL n R) : Matrix n n R) * Y *
     ((g⁻¹ : GL n R) : Matrix n n R)ᵀ) (inv_congruence_congruence g)
 
-/-- **Congruence intertwines conjugation.** Congruence by the conjugate `g N g⁻¹` of the congruate
-`g C gᵀ` is the congruate of `N C Nᵀ`: `(g N g⁻¹) (g C gᵀ) (g N g⁻¹)ᵀ = g (N C Nᵀ) gᵀ`. -/
+/-- *Congruence intertwines conjugation.* Congruence by the conjugate $`g N g^{-1}` of the congruate
+$`g C g^T` is the congruate of $`N C N^T`:
+$`(g N g^{-1}) (g C g^T) (g N g^{-1})^T = g (N C N^T) g^T`. -/
 theorem conj_congruence_congruence (g N : GL n R) (C : Matrix n n R) :
     ((g * N * g⁻¹ : GL n R) : Matrix n n R) * ((g : Matrix n n R) * C * (g : Matrix n n R)ᵀ) *
         ((g * N * g⁻¹ : GL n R) : Matrix n n R)ᵀ =
@@ -108,8 +115,8 @@ theorem conj_congruence_congruence (g N : GL n R) (C : Matrix n n R) :
   rw [← Matrix.mul_assoc (g : Matrix n n R)ᵀ, coe_transpose_mul_coe_inv_transpose,
     Matrix.one_mul]
 
-/-- **Preserving a form versus preserving its inverse.** For `C B = 1`, an invertible matrix `g`
-satisfies `g C gᵀ = C` exactly when `gᵀ B g = B`. -/
+/-- *Preserving a form versus preserving its inverse.* For $`C B = 1`, an invertible matrix
+{lean}`g` satisfies $`g C g^T = C` exactly when $`g^T B g = B`. -/
 theorem mul_mul_transpose_eq_iff_transpose_mul_mul_eq {B C : Matrix n n R} (hCB : C * B = 1)
     (g : GL n R) :
     (g : Matrix n n R) * C * (g : Matrix n n R)ᵀ = C ↔
@@ -146,16 +153,19 @@ theorem map_unop_transposeMulEquiv (f : R →+* S) (g : GL n R) :
   Units.ext <| Matrix.ext fun _ _ ↦ by
     simp only [GeneralLinearGroup.map_apply, coe_unop_transposeMulEquiv, Matrix.transpose_apply]
 
-/-- The transpose of `g` lies in the kernel of `GeneralLinearGroup.map f` exactly when `g` does:
-transposition preserves congruence to the identity modulo the kernel of `f`. -/
+/-- The transpose of {lean}`g` lies in the kernel of {lean}`GeneralLinearGroup.map (n := n) f`
+exactly when {lean}`g` does: transposition preserves congruence to the identity modulo the kernel of
+{lean}`f`.
+-/
 theorem unop_transposeMulEquiv_mem_ker_map_iff (f : R →+* S) (g : GL n R) :
     (transposeMulEquiv n g).unop ∈ (map (n := n) f).ker ↔ g ∈ (map (n := n) f).ker := by
   rw [MonoidHom.mem_ker, MonoidHom.mem_ker, map_unop_transposeMulEquiv, MulOpposite.unop_eq_one_iff,
     MulEquiv.map_eq_one_iff]
 
 variable (n) in
-/-- Transposition, as an anti-automorphism of the kernel of `GeneralLinearGroup.map f`, the group of
-invertible matrices congruent to the identity modulo the kernel of `f`. -/
+/-- Transposition, as an anti-automorphism of the kernel of
+{lean}`GeneralLinearGroup.map (n := n) f`, the group of invertible matrices congruent to the
+identity modulo the kernel of {lean}`f`. -/
 def transposeMulEquivKerMap (f : R →+* S) :
     (map (n := n) f).ker ≃* ((map (n := n) f).ker)ᵐᵒᵖ where
   toFun x := MulOpposite.op ⟨(transposeMulEquiv n x).unop,
@@ -166,21 +176,22 @@ def transposeMulEquivKerMap (f : R →+* S) :
   right_inv x := MulOpposite.unop_injective <| Subtype.ext <| by simp
   map_mul' x y := MulOpposite.unop_injective <| Subtype.ext <| by simp
 
-/-- The matrix underlying the transpose of an element `x` of the kernel of
-`GeneralLinearGroup.map f` is the transpose of `x`. -/
+/-- The matrix underlying the transpose of an element {lean}`x` of the kernel of
+{lean}`GeneralLinearGroup.map (n := n) f` is the transpose of {lean}`x`. -/
 @[simp]
 theorem coe_unop_transposeMulEquivKerMap (f : R →+* S) (x : (map (n := n) f).ker) :
     ((transposeMulEquivKerMap n f x).unop : GL n R) = (transposeMulEquiv n (x : GL n R)).unop :=
   (rfl)
 
-/-- Transposing an element of the kernel of `GeneralLinearGroup.map f` twice gives it back. -/
+/-- Transposing an element of the kernel of {lean}`GeneralLinearGroup.map (n := n) f` twice gives it
+back. -/
 @[simp]
 theorem unop_transposeMulEquivKerMap_unop_transposeMulEquivKerMap (f : R →+* S)
     (x : (map (n := n) f).ker) :
     (transposeMulEquivKerMap n f (transposeMulEquivKerMap n f x).unop).unop = x :=
   Subtype.ext <| by simp
 
-/-- Transposition on the kernel of `GeneralLinearGroup.map f` is its own inverse. -/
+/-- Transposition on the kernel of {lean}`GeneralLinearGroup.map (n := n) f` is its own inverse. -/
 @[simp]
 theorem transposeMulEquivKerMap_symm_apply_op (f : R →+* S) (x : (map (n := n) f).ker) :
     (transposeMulEquivKerMap n f).symm (MulOpposite.op x) = (transposeMulEquivKerMap n f x).unop :=

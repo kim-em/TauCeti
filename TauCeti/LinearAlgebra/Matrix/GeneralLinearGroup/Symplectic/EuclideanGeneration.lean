@@ -10,6 +10,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootGen
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ColumnRowFixing
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.SumRootGeneration
 
+set_option doc.verso true
+
 /-!
 # Symplectic generation over a Euclidean domain
 
@@ -23,7 +25,7 @@ form forces the rows paired with fixed columns to remain fixed.
 
 ## References
 
-* Benson Farb and Dan Margalit, *A Primer on Mapping Class Groups*, §6.1.1, Theorem 6.1,
+* Benson Farb and Dan Margalit, _A Primer on Mapping Class Groups_, §6.1.1, Theorem 6.1,
   for elementary symplectic generation over the integers.
 -/
 
@@ -43,7 +45,7 @@ variable [CommRing R]
 
 private abbrev mat (g : GLSymplecticFin m R) := g.val.val
 
-/-- The set `S` is closed under each row addition with a compensating paired addition.
+/-- The set {lean}`S` is closed under each row addition with a compensating paired addition.
 For paired source and target indices a single long root suffices. -/
 private def CanAdd (S : Set (GLSymplecticFin m R)) : Prop :=
   ∀ ⦃i j : ind m⦄, i ≠ j → ∀ c : R, ∃ g : GLSymplecticFin m R,
@@ -114,7 +116,7 @@ private theorem canAdd_of_roots (H : Subgroup (GLSymplecticFin m R)) (g : GLSymp
 
 variable {S : Set (GLSymplecticFin m R)} {s : Set (Fin (m + m))} {A : GLSymplecticFin m R}
 
-/-- At each stage `S` will be a left orbit, but the reduction only needs that
+/-- At each stage {lean}`S` will be a left orbit, but the reduction only needs that
 it is nonempty and closed under the allowed operations. -/
 private def Reduced (S : Set (GLSymplecticFin m R)) (s : Set (ind m))
     (A : GLSymplecticFin m R) : Prop :=
@@ -137,7 +139,7 @@ private theorem available (hA : A.val ∈ columnRowFixingSubgroup R s ∅) {p i 
   intro hm
   exact h ((fixed_row hA hm p).trans (by rw [Matrix.one_apply_ne hi]))
 
-/-- Add a multiple of row `j` to row `i` and compensate in the paired row.
+/-- Add a multiple of row {lean}`j` to row {lean}`i` and compensate in the paired row.
 The two excluded coordinates ensure that previously cleared columns stay fixed. -/
 private theorem add_row (hops : CanAdd S) (hA : Reduced S s A)
     {i j : ind m} (hij : i ≠ j) (hj : j ∉ s) (hi : finAddFlip i ∉ s) (c : R) :
@@ -361,7 +363,7 @@ theorem eq_top_of_root_subgroups
 
 /-- Over a Euclidean domain it suffices to contain both orientations of the adjacent
 difference roots and the two long-root families at any one coordinate. The terminal
-coordinate gives the Bourbaki simple roots of type `C`. -/
+coordinate gives the Bourbaki simple roots of type $`C`. -/
 theorem eq_top_of_adjacent_of_long
     (H : Subgroup (GLSymplecticFin m K)) (r : Fin m)
     (hadjacent : ∀ {i j : Fin m} (hij : i ≠ j) (c : K),

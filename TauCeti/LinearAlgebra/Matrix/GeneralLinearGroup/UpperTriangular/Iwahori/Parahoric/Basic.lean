@@ -7,34 +7,44 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Parahoric and Iwahori column-lifting lemmas for `GL_n`
+# Parahoric and Iwahori column-lifting lemmas for $`\operatorname{GL}_n`
 
-This file collects matrix-subgroup lemmas for the Iwahori subgroup `iwahori n A` and the parahoric
-subgroup `P_m := parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) I` of `GL_n`, together with
-its refinement `P'_m` where row `m` also lies in `I` off the diagonal.
+This file collects matrix-subgroup lemmas for the Iwahori subgroup $`\operatorname{iwahori}(n, A)`
+and the parahoric subgroup $`P_m` :=
+{forward_lean (ns := TauCeti)}`parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) I` of
+$`\operatorname{GL}_n`, together with its refinement $`P'_m` where row $`m` also lies in $`I` off
+the diagonal.
 
 ## Main results
 
-* `TauCeti.permutationGL_swap_mem_parahoricSubgroup_min`: for `m ≤ j`, the transposition matrix
-  `permutationGL (Equiv.swap m j)` lies in `P_m`.
-* `TauCeti.parahoricSubgroup_update_bot_le_min`: `P'_m ≤ P_m`.
-* `TauCeti.parahoricSubgroupMinCol`: the subgroup of `P_m` whose column `m` lies in `I` off
-  the diagonal.
-* `TauCeti.mem_parahoricSubgroup_min_of_pred`: if `m₀` bounds every index strictly below `m` and
-  `p ∈ P_{m₀}` has column `m₀` in `I` strictly below the diagonal, then `p ∈ P_m`.
-* `TauCeti.exists_mem_iwahori_mul_swap_residue_col_eq`: lifting a residue-field column with last
-  nonzero entry at `j` to column `m` of `u * permutationGL (Equiv.swap m j)` with `u ∈ Iw`.
-* `TauCeti.not_exists_mem_parahoricSubgroup_min_residue_col_eq_of_vanish`: a residue-field column
-  vanishing on `{r | m ≤ r}` cannot be column `m` modulo `𝔪` of any element of `P_m`.
+* {forward}`TauCeti.permutationGL_swap_mem_parahoricSubgroup_min`: for $`m \le j`, the transposition
+  matrix $`\operatorname{permutationGL}(\operatorname{swap}(m, j))` lies in $`P_m`.
+* {forward}`TauCeti.parahoricSubgroup_update_bot_le_min`: $`P'_m \le P_m`.
+* {forward}`TauCeti.parahoricSubgroupMinCol`: the subgroup of $`P_m` whose column $`m` lies in $`I`
+  off the diagonal.
+* {forward}`TauCeti.mem_parahoricSubgroup_min_of_pred`: if $`m_0` bounds every index strictly below
+  $`m` and $`p \in P_{m_0}` has column $`m_0` in $`I` strictly below the diagonal, then
+  $`p \in P_m`.
+* {forward}`TauCeti.exists_mem_iwahori_mul_swap_residue_col_eq`: lifting a residue-field column with
+  last nonzero entry at $`j` to column $`m` of
+  $`u \cdot \operatorname{permutationGL}(\operatorname{swap}(m, j))` with
+  $`u \in \operatorname{Iw}`.
+* {forward}`TauCeti.not_exists_mem_parahoricSubgroup_min_residue_col_eq_of_vanish`: a residue-field
+  column vanishing on $`\{r \mid m \le r\}` cannot be column $`m` modulo $`\mathfrak{m}` of any
+  element of $`P_m`.
 
 ## References
 
-* Adapted from `src/Lib/LocalGL/Iwahori/SphericalExponents.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), generalized to
-  any commutative ring and ideal (or commutative local ring) and any finite linearly ordered index
-  type.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/SphericalExponents.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/LocalGL/Iwahori/SphericalExponents.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+  generalized to any commutative ring and ideal (or commutative local ring) and any finite linearly
+  ordered index type.
 -/
 
 public section
@@ -43,8 +53,9 @@ open Finset Matrix
 
 namespace TauCeti
 
-/-- For `m ≤ j`, the transposition matrix `permutationGL (Equiv.swap m j)` lies in the parahoric
-subgroup `parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) I`. -/
+/-- For $`m \le j`, the transposition matrix
+$`\operatorname{permutationGL}(\operatorname{swap}(m, j))` lies in the parahoric subgroup
+{lean}`parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) I`. -/
 theorem permutationGL_swap_mem_parahoricSubgroup_min {R n : Type*} [CommRing R] [Fintype n]
     [LinearOrder n] (I : Ideal R) {m j : n} (hmj : m ≤ j) :
     permutationGL (k := R) (Equiv.swap m j) ∈
@@ -60,8 +71,8 @@ theorem permutationGL_swap_mem_parahoricSubgroup_min {R n : Type*} [CommRing R] 
     grind
   simp [permutationGL_coe, Equiv.Perm.permMatrix, PEquiv.toMatrix_apply, hne]
 
-/-- Lowering the weight of `m` to `⊥` refines the parahoric subgroup
-`parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) I`. -/
+/-- Lowering the weight of {lean}`m` to {lean}`(⊥ : WithBot nᵒᵈ)` refines the parahoric subgroup
+{lean}`parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) I`. -/
 theorem parahoricSubgroup_update_bot_le_min {R n : Type*} [CommRing R] [Fintype n] [LinearOrder n]
     (I : Ideal R) (m : n) :
     parahoricSubgroup
@@ -76,14 +87,14 @@ theorem parahoricSubgroup_update_bot_le_min {R n : Type*} [CommRing R] [Fintype 
   · simp only [Function.update_of_ne ham, Function.update_of_ne hbm, WithBot.coe_lt_coe]
     exact hab
 
-/-- The subgroup of `parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) I` consisting of
-matrices whose column `m` lies in `I` off the diagonal. -/
+/-- The subgroup of {lean}`parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) I` consisting of
+matrices whose column {lean}`m` lies in {lean}`I` off the diagonal. -/
 def parahoricSubgroupMinCol {R n : Type*} [CommRing R] [Fintype n] [LinearOrder n]
     (I : Ideal R) (m : n) : Subgroup (GL n R) :=
   parahoricSubgroup (fun i : n ↦ OrderDual.toDual (min i m)) I ⊓
     parahoricSubgroup (fun i : n ↦ decide (i = m)) I
 
-/-- Membership in `parahoricSubgroupMinCol I m`. -/
+/-- Membership in {lean}`parahoricSubgroupMinCol I m`. -/
 @[simp]
 theorem mem_parahoricSubgroupMinCol {R n : Type*} [CommRing R] [Fintype n] [LinearOrder n]
     (I : Ideal R) (m : n) (p : GL n R) :
@@ -98,8 +109,9 @@ theorem mem_parahoricSubgroupMinCol {R n : Type*} [CommRing R] [Fintype n] [Line
   rcases hab with ⟨ha, rfl⟩
   exact h a ha
 
-/-- If `m₀` is an upper bound for all indices strictly below `m`, then an element of `P_{m₀}` whose
-column `m₀` lies in `I` strictly below the diagonal belongs to `P_m`. -/
+/-- If {lean}`m₀` is an upper bound for all indices strictly below {lean}`m`, then an element of
+$`P_{m_0}` whose column {lean}`m₀` lies in {lean}`I` strictly below the diagonal belongs to $`P_m`.
+-/
 theorem mem_parahoricSubgroup_min_of_pred {R n : Type*} [CommRing R] [Fintype n] [LinearOrder n]
     (I : Ideal R) {m₀ m : n} (hpred : ∀ b : n, b < m → b ≤ m₀) {p : GL n R}
     (hp : p ∈ parahoricSubgroup (fun i : n ↦ OrderDual.toDual (min i m₀)) I)
@@ -114,8 +126,10 @@ theorem mem_parahoricSubgroup_min_of_pred {R n : Type*} [CommRing R] [Fintype n]
   · exact (mem_parahoricSubgroup _ _).mp hp a b
       (OrderDual.toDual_lt_toDual.mpr (by simp only [lt_min_iff, min_lt_iff]; grind))
 
-/-- A residue-field column `c : n → ResidueField A` with last nonzero entry at `j` lifts to
-column `m` of `u * permutationGL (Equiv.swap m j)` for some `u ∈ iwahori n A`. -/
+/-- A residue-field column {lean}`(c : n → IsLocalRing.ResidueField A)` with last nonzero entry at
+{lean}`j` lifts to column {lean}`m` of
+$`u \cdot \operatorname{permutationGL}(\operatorname{swap}(m, j))` for some
+$`u \in \operatorname{iwahori}(n, A)`. -/
 theorem exists_mem_iwahori_mul_swap_residue_col_eq {A n : Type*} [CommRing A] [IsLocalRing A]
     [Fintype n] [LinearOrder n] {c : n → IsLocalRing.ResidueField A} {m j : n} (hcj : c j ≠ 0)
     (hbelow : ∀ r > j, c r = 0) :
@@ -134,8 +148,9 @@ theorem exists_mem_iwahori_mul_swap_residue_col_eq {A n : Type*} [CommRing A] [I
   rw [Matrix.col_apply, GeneralLinearGroup.map_apply, coe_mul_permutationGL_apply, hu_eq]
   simp
 
-/-- A residue-field column vanishing at all indices `r ≥ m` cannot occur as column `m` modulo the
-maximal ideal of any element of `parahoricSubgroup (fun i ↦ OrderDual.toDual (min i m)) 𝔪`. -/
+/-- A residue-field column vanishing at all indices $`r \ge m` cannot occur as column {lean}`m`
+modulo the maximal ideal of any element of
+$`\operatorname{parahoricSubgroup}(i \mapsto \operatorname{toDual}(\min(i, m)), \mathfrak{m})`. -/
 theorem not_exists_mem_parahoricSubgroup_min_residue_col_eq_of_vanish {A n : Type*} [CommRing A]
     [IsLocalRing A] [Fintype n] [LinearOrder n] {m : n} {c : n → IsLocalRing.ResidueField A}
     (hvan : ∀ r ≥ m, c r = 0) :

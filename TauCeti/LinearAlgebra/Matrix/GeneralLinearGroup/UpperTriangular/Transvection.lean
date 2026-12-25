@@ -7,22 +7,27 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Congruence
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper transvections
 
-This file records that an upper transvection belongs to the upper-triangular subgroup, and, over
-any ring, to the upper-unitriangular subgroup. This lets upper transvections be used as elements
-of the Borel subgroup `B` in the construction of the standard Tits system of `GLₙ₊₁`: they appear
-when an element of `B` is factored as a product with a transvection at a simple root, and,
-together with their conjugates by permutation matrices, in the proof that `B` and the permutation
-matrices generate `GLₙ(k)`. As elements of the upper-unitriangular group they detect its centre.
+This file records that an upper transvection belongs to the upper-triangular subgroup, and, over any
+ring, to the upper-unitriangular subgroup. This lets upper transvections be used as elements of the
+Borel subgroup $`B` in the construction of the standard Tits system of $`\operatorname{GL}_{n+1}`:
+they appear when an element of $`B` is factored as a product with a transvection at a simple root,
+and, together with their conjugates by permutation matrices, in the proof that $`B` and the
+permutation matrices generate $`\operatorname{GL}_n(k)`. As elements of the upper-unitriangular
+group they detect its centre.
 
-Over a commutative ring, `TauCeti.transvectionUnit_mem_upperUnitriangularCongruenceSubgroup_iff`
-characterizes membership of any transvection `x_{ij}(a)` (`i ≠ j`) in the upper-unitriangular
-congruence subgroup modulo an ideal `I` as `i < j ∨ a ∈ I`; this underlies the pro-`p` Iwahori
+Over a commutative ring,
+{forward}`TauCeti.transvectionUnit_mem_upperUnitriangularCongruenceSubgroup_iff` characterizes
+membership of any transvection $`x_{ij}(a)` ($`i \ne j`) in the upper-unitriangular congruence
+subgroup modulo an ideal $`I` as $`i < j \lor a \in I`; this underlies the pro-$`p` Iwahori
 transvection criterion in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Valuation`.
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Valuation`.
 -/
 
 public section
@@ -35,13 +40,13 @@ universe u v
 
 variable {m : Type v} [Fintype m] [LinearOrder m] {R : Type u}
 
-/-- A transvection `x_{ij}(c)` with `i < j` is upper triangular. -/
+/-- A transvection $`x_{ij}(c)` with $`i < j` is upper triangular. -/
 theorem transvectionUnit_mem_upperTriangularGroup [CommRing R] {i j : m} (hij : i < j) (c : R) :
     transvectionUnit hij.ne c ∈ upperTriangularGroup m R := by
   rw [UpperTriangularGroup.mem_iff, coe_transvectionUnit]
   exact Matrix.blockTriangular_transvection (le_of_lt hij) c
 
-/-- A transvection `e_ij(c) = 1 + c Eᵢⱼ` with `i < j` is upper unitriangular. -/
+/-- A transvection $`e_{ij}(c) = 1 + c E_{ij}` with $`i < j` is upper unitriangular. -/
 theorem transvectionUnit_mem_upperUnitriangularGroup [Ring R] {i j : m} (hij : i < j) (c : R) :
     transvectionUnit hij.ne c ∈ upperUnitriangularGroup m R := by
   rw [UpperUnitriangularGroup.mem_iff, coe_transvectionUnit_eq_one_add_single,
@@ -56,8 +61,8 @@ theorem transvectionUnit_mem_upperUnitriangularGroup [Ring R] {i j : m} (hij : i
       Matrix.single_apply_of_ne
         (h := fun h : i = k ∧ j = k ↦ hij.ne (h.1.trans h.2.symm)), add_zero]
 
-/-- A transvection `x_{ij}(a)` (`i ≠ j`) over a commutative ring lies in the upper-unitriangular
-congruence subgroup modulo `I` iff `i < j` or `a ∈ I`. -/
+/-- A transvection $`x_{ij}(a)` ($`i \ne j`) over a commutative ring lies in the upper-unitriangular
+congruence subgroup modulo {lean}`I` iff $`i < j` or $`a \in I`. -/
 theorem transvectionUnit_mem_upperUnitriangularCongruenceSubgroup_iff [CommRing R]
     {I : Ideal R} {i j : m} (hij : i ≠ j) (a : R) :
     transvectionUnit hij a ∈ upperUnitriangularCongruenceSubgroup m I ↔ i < j ∨ a ∈ I := by

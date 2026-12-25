@@ -8,32 +8,40 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.Basic
 import TauCeti.GroupTheory.Commutator.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.RowColumn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Centrality of `ker (St(R) →* GL_∞(R))`
+# Centrality of $`\ker(\operatorname{St}(R) \to \operatorname{GL}_{\infty}(R))`
 
-For an associative unital ring `R`, the canonical homomorphism
-`TauCeti.SteinbergGroup.toStableGL : St(R) →* GL_∞(R)` has image the stable elementary subgroup
-`E_∞(R)`. Every element `z ∈ ker (St(R) →* GL_∞(R))` comes from `Stₙ(R)` for some `n`. Inside
-`St_{n + 1}(R)`, the stabilized subgroup `Stₙ(R)` normalizes the `n`-th column root subgroup
-`Pₙ = ⟨x_{in}(a) | i < n⟩`, the range of `TauCeti.IndexedSteinbergGroup.colHom`, on which `toGL`
-is injective (`TauCeti.IndexedSteinbergGroup.toGL_comp_colHom_injective`). Hence `z` centralizes
-`Pₙ`, and by opposite-ring inverse-transpose duality (`IndexedSteinbergGroup.transposeOp`) it also
-centralizes the `n`-th row root subgroup `⟨x_{nj}(b) | j < n⟩`, and therefore every generator
-`x_{pq}(b) = ⁅x_{pn}(b), x_{nq}(1)⁆` with `p, q < n`.
+For an associative unital ring $`R`, the canonical group homomorphism
+{name}`TauCeti.SteinbergGroup.toStableGL` from $`\operatorname{St}(R)` to
+$`\operatorname{GL}_{\infty}(R)` has image the stable elementary subgroup $`E_{\infty}(R)`.
+Every element $`z \in \ker(\operatorname{St}(R) \to \operatorname{GL}_{\infty}(R))` comes from
+$`\operatorname{St}_n(R)` for some $`n`. Inside $`\operatorname{St}_{n + 1}(R)`, the stabilized
+subgroup $`\operatorname{St}_n(R)` normalizes the $`n`-th column root subgroup
+$`P_n = \langle x_{in}(a) | i < n\rangle`, the range of
+{name}`TauCeti.IndexedSteinbergGroup.colHom`, on which
+{name (full := TauCeti.IndexedSteinbergGroup.toGL)}`toGL` is injective
+({name}`TauCeti.IndexedSteinbergGroup.toGL_comp_colHom_injective`). Hence $`z` centralizes $`P_n`,
+and by opposite-ring inverse-transpose duality
+({name (full := TauCeti.IndexedSteinbergGroup.transposeOp)}`IndexedSteinbergGroup.transposeOp`) it
+also centralizes the $`n`-th row root subgroup $`\langle x_{nj}(b) | j < n\rangle`, and therefore
+every generator $`x_{pq}(b) = [x_{pn}(b), x_{nq}(1)]` with $`p, q < n`.
 
 ## Main results
 
-* `TauCeti.SteinbergGroup.ker_toStableGL_le_center`: `ker (toStableGL R)` lies in the center of
-  `St(R)`.
-* `TauCeti.SteinbergGroup.ker_toStableGL_eq_center`: `ker (toStableGL R)` is the center of
-  `St(R)`.
+* {forward}`TauCeti.SteinbergGroup.ker_toStableGL_le_center`: $`\ker(\operatorname{toStableGL}(R))`
+  lies in the center of $`\operatorname{St}(R)`.
+* {forward}`TauCeti.SteinbergGroup.ker_toStableGL_eq_center`: $`\ker(\operatorname{toStableGL}(R))`
+  is the center of $`\operatorname{St}(R)`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §5,
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §5,
   Theorem 5.1.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, §5, Theorem 5.2.1.
 -/
 
@@ -49,7 +57,7 @@ namespace TauCeti
 
 universe u
 
-/-! ## Centrality of `ker (toStableGL R)` -/
+/-! ## Centrality of $`\ker(\operatorname{toStableGL}(R))` -/
 
 namespace SteinbergGroup
 
@@ -57,9 +65,9 @@ section Center
 
 variable {R : Type u} [Ring R]
 
-/-- Stabilization `Stₙ(R) →* St_{n + 1}(R)` lands in the normalizer of the column root subgroup at
-the new last index, since every generator `x_{ij}(c)` with `i, j < n` normalizes it
-(`TauCeti.IndexedSteinbergGroup.x_mem_normalizer_range_colHom`). -/
+/-- Stabilization $`\operatorname{St}_n(R) \to \operatorname{St}_{n + 1}(R)` lands in the normalizer
+of the column root subgroup at the new last index, since every generator $`x_{ij}(c)` with
+$`i, j < n` normalizes it ({name}`TauCeti.IndexedSteinbergGroup.x_mem_normalizer_range_colHom`). -/
 private theorem range_stabilize_le_normalizer_colHom (n : ℕ) :
     (stabilize (Nat.le_succ n) (R := R)).range ≤
       Subgroup.normalizer ((IndexedSteinbergGroup.colHom (R := R) (Fin.last n)).range :
@@ -73,8 +81,9 @@ private theorem range_stabilize_le_normalizer_colHom (n : ℕ) :
   exact IndexedSteinbergGroup.x_mem_normalizer_range_colHom _ (Fin.castSucc_lt_last i).ne
     (Fin.castSucc_lt_last j).ne c
 
-/-- Any element of `Stₙ(R)` in the kernel of `toGL` commutes, after stabilizing to `St_{n + 1}(R)`,
-with every column generator `x_{p, n}(b)` (`p < n`). -/
+/-- Any element of $`\operatorname{St}_n(R)` in the kernel of
+{name (full := TauCeti.IndexedSteinbergGroup.toGL)}`toGL` commutes, after stabilizing to
+$`\operatorname{St}_{n + 1}(R)`, with every column generator $`x_{p, n}(b)` ($`p < n`). -/
 private theorem commute_stabilize_col {n : ℕ} {u : IndexedSteinbergGroup (Fin n) R}
     (hu : IndexedSteinbergGroup.toGL u = 1) (p : Fin n) (b : R) :
     Commute (stabilize (Nat.le_succ n) u)
@@ -97,8 +106,9 @@ private theorem commute_stabilize_col {n : ℕ} {u : IndexedSteinbergGroup (Fin 
   exact (Subgroup.mem_centralizer_iff.mp hmem _
     (IndexedSteinbergGroup.x_mem_range_colHom ⟨p.castSucc, (Fin.castSucc_lt_last p).ne⟩ b)).symm
 
-/-- Any element of `Stₙ(R)` in the kernel of `toGL` commutes, after stabilizing to `St_{n + 1}(R)`,
-with every row generator `x_{n, q}(b)` (`q < n`). -/
+/-- Any element of $`\operatorname{St}_n(R)` in the kernel of
+{name (full := TauCeti.IndexedSteinbergGroup.toGL)}`toGL` commutes, after stabilizing to
+$`\operatorname{St}_{n + 1}(R)`, with every row generator $`x_{n, q}(b)` ($`q < n`). -/
 private theorem commute_stabilize_row {n : ℕ} {u : IndexedSteinbergGroup (Fin n) R}
     (hu : IndexedSteinbergGroup.toGL u = 1) (q : Fin n) (b : R) :
     Commute (stabilize (Nat.le_succ n) u)
@@ -111,8 +121,8 @@ private theorem commute_stabilize_row {n : ℕ} {u : IndexedSteinbergGroup (Fin 
   rwa [← IndexedSteinbergGroup.transposeOp_mapIndex, MulEquiv.symm_apply_apply,
     IndexedSteinbergGroup.transposeOp_symm_x, MulOpposite.unop_op, neg_neg] at h
 
-/-- **Milnor's centrality theorem (`K₂(R) ≤ Z(St(R))`).** The kernel of `toStableGL R` lies in the
-center of `SteinbergGroup R`. -/
+/-- *Milnor's centrality theorem ($`K_2(R) \le Z(\operatorname{St}(R))`).* The kernel of
+{lean}`toStableGL R` lies in the center of {lean}`SteinbergGroup R`. -/
 theorem ker_toStableGL_le_center :
     (toStableGL R).ker ≤ Subgroup.center (SteinbergGroup R) := by
   intro z hz
@@ -142,10 +152,11 @@ theorem ker_toStableGL_le_center :
   simpa only [Fin.val_castSucc] using hcomm
 
 variable (R) in
-/-- **`ker (St(R) →* GL_∞(R))` is the center of the Steinberg group `St(R)`.** The kernel is
-central by `TauCeti.SteinbergGroup.ker_toStableGL_le_center`; conversely a central element of
-`St(R)` maps to an element of `GL_∞(R)` commuting with the image `E_∞(R)`, whose centralizer is
-trivial. -/
+/-- *$`\ker(\operatorname{St}(R) \to \operatorname{GL}_{\infty}(R))` is the center of the Steinberg
+group $`\operatorname{St}(R)`.* The kernel is central by
+{name}`TauCeti.SteinbergGroup.ker_toStableGL_le_center`; conversely a central element of
+$`\operatorname{St}(R)` maps to an element of $`\operatorname{GL}_{\infty}(R)` commuting with the
+image $`E_{\infty}(R)`, whose centralizer is trivial. -/
 theorem ker_toStableGL_eq_center :
     (toStableGL R).ker = Subgroup.center (SteinbergGroup R) := by
   refine le_antisymm ker_toStableGL_le_center fun z hz ↦ ?_

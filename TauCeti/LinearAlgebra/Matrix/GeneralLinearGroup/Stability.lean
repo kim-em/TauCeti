@@ -9,55 +9,65 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.Injective
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.Surjective
 import Mathlib.LinearAlgebra.Matrix.Unique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# General linear stability theorems and finite-rank descriptions of `K₁`
+# General linear stability theorems and finite-rank descriptions of $`K_1`
 
-Over a possibly noncommutative ring `R` of Bass stable range at most `s`
-(`TauCeti.HasStableRangeLE R s`), Bass's surjective stability
-(`TauCeti.surjective_stability`) and Vaserstein's injective stability
-(`TauCeti.injective_stability`) capture algebraic `K₁(R)` and the commutator subgroup
-`⁅GLₙ(R), GLₙ(R)⁆` already in finite rank:
+Over a possibly noncommutative ring $`R` of Bass stable range at most $`s`
+({name}`TauCeti.HasStableRangeLE` $`R` $`s`), Bass's surjective stability
+({name}`TauCeti.surjective_stability`) and Vaserstein's injective stability
+({name}`TauCeti.injective_stability`) capture algebraic $`K_1(R)` and the commutator subgroup
+$`[\operatorname{GL}_n(R), \operatorname{GL}_n(R)]` already in finite rank:
 
-* **Surjective `K₁`-stability (`s ≤ n`).** The canonical homomorphism
-  `AlgebraicK1.mk R n : GL (Fin n) R →* K₁(R)` is surjective, yielding
-  `GL (Fin n) R ⧸ (AlgebraicK1.mk R n).ker ≃* K₁(R)` already at the boundary `n = s` where
-  injective stability need not yet hold.
-  In stable range at most `1` this says that every class of `K₁(R)` is the class of an
-  invertible `1 × 1` matrix.
-* **Injective `K₁`-stability (`s + 1 ≤ n`).** The kernel of `AlgebraicK1.mk R n` equals
-  `elementarySubgroup (Fin n) R`, yielding
-  `GL (Fin n) R ⧸ elementarySubgroup (Fin n) R ≃* K₁(R)` and
-  `commutator (GL n R) ≤ elementarySubgroup n R`.
-* **Commutator and abelianization identification (`max 3 (s + 1) ≤ n`).** Combining with
-  `elementarySubgroup_le_commutator` gives `elementarySubgroup n R = commutator (GL n R)` and
-  `Group.Abelianization (GL (Fin n) R) ≃* K₁(R)`.
+* *Surjective $`K_1`-stability ($`s \le n`).* The canonical homomorphism
+  {name (full := TauCeti.AlgebraicK1.mk)}`AlgebraicK1.mk` $`R` $`n` :
+  $`\operatorname{GL}(n, R) \to_{*} K_1(R)` is surjective, yielding
+  $`\operatorname{GL}(n, R) / \ker(\operatorname{AlgebraicK1.mk}(R, n)) \simeq_{*} K_1(R)`
+  already at the boundary $`n = s` where injective stability need not yet hold.
+  In stable range at most $`1` this says that every class of $`K_1(R)` is the class of an
+  invertible $`1 \times 1` matrix.
+* *Injective $`K_1`-stability ($`s + 1 \le n`).* The kernel of
+  {name (full := TauCeti.AlgebraicK1.mk)}`AlgebraicK1.mk` $`R` $`n` equals
+  $`\operatorname{elementarySubgroup}(n, R)`, yielding
+  $`\operatorname{GL}(n, R) / \operatorname{elementarySubgroup}(n, R) \simeq_{*} K_1(R)` and
+  $`\operatorname{commutator}(\operatorname{GL}(n, R)) \le \operatorname{elementarySubgroup}(n, R)`.
+* *Commutator and abelianization identification ($`\max 3 (s + 1) \le n`).* Combining with
+  {name (full := TauCeti.elementarySubgroup_le_commutator)}`elementarySubgroup_le_commutator` gives
+  $`\operatorname{elementarySubgroup}(n, R) = \operatorname{commutator}(\operatorname{GL}(n, R))`
+  and $`\operatorname{Abelianization}(\operatorname{GL}(n, R)) \simeq_{*} K_1(R)`.
 
 ## Main definitions
 
-* `TauCeti.AlgebraicK1.quotientKerMkEquiv`: `GL (Fin n) R ⧸ (AlgebraicK1.mk R n).ker ≃* K₁(R)`
-  for `s ≤ n`.
-* `TauCeti.AlgebraicK1.quotientFinElementarySubgroupEquiv`:
-  `GL (Fin n) R ⧸ elementarySubgroup (Fin n) R ≃* K₁(R)` for `s + 1 ≤ n`.
-* `TauCeti.AlgebraicK1.abelianizationFinEquiv`:
-  `Group.Abelianization (GL (Fin n) R) ≃* K₁(R)` for `max 3 (s + 1) ≤ n`.
+* {forward}`TauCeti.AlgebraicK1.quotientKerMkEquiv`:
+  $`\operatorname{GL}(n, R) / \ker(\operatorname{AlgebraicK1.mk}(R, n)) \simeq_{*} K_1(R)`
+  for $`s \le n`.
+* {forward}`TauCeti.AlgebraicK1.quotientFinElementarySubgroupEquiv`:
+  $`\operatorname{GL}(n, R) / \operatorname{elementarySubgroup}(n, R) \simeq_{*} K_1(R)` for
+  $`s + 1 \le n`.
+* {forward}`TauCeti.AlgebraicK1.abelianizationFinEquiv`:
+  $`\operatorname{Abelianization}(\operatorname{GL}(n, R)) \simeq_{*} K_1(R)`
+  for $`\max 3 (s + 1) \le n`.
 
 ## Main results
 
-* `TauCeti.AlgebraicK1.mk_surjective`, `TauCeti.AlgebraicK1.ker_mk_eq_elementarySubgroup`:
-  finite-rank surjectivity and kernel identification for `AlgebraicK1.mk` in the stable range.
-* `TauCeti.AlgebraicK1.ofUnits_surjective`: if `R` has stable range at most `1`, every class
-  in `K₁(R)` is represented by a unit of `R`.
-* `TauCeti.commutator_le_elementarySubgroup_of_hasStableRangeLE`,
-  `TauCeti.elementarySubgroup_eq_commutator_of_hasStableRangeLE`: finite-rank commutator
+* {forward}`TauCeti.AlgebraicK1.mk_surjective`,
+  {forward}`TauCeti.AlgebraicK1.ker_mk_eq_elementarySubgroup`: finite-rank surjectivity and kernel
+  identification for {name (full := TauCeti.AlgebraicK1.mk)}`AlgebraicK1.mk` in the stable range.
+* {forward}`TauCeti.AlgebraicK1.ofUnits_surjective`: if $`R` has stable range at most $`1`, every
+  class in $`K_1(R)` is represented by a unit of $`R`.
+* {forward}`TauCeti.commutator_le_elementarySubgroup_of_hasStableRangeLE`,
+  {forward}`TauCeti.elementarySubgroup_eq_commutator_of_hasStableRangeLE`: finite-rank commutator
   descriptions in the stable range.
 
 ## References
 
-* H. Bass, *Algebraic K-Theory*, W. A. Benjamin (1968), Chapter V, §3–§4.
-* L. N. Vaserstein, *On the stabilization of the general linear group over a ring*, Mathematics of
+* H. Bass, _Algebraic K-Theory_, W. A. Benjamin (1968), Chapter V, §3–§4.
+* L. N. Vaserstein, _On the stabilization of the general linear group over a ring_, Mathematics of
   the USSR-Sbornik 8 (1969), 383–400.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Remark 1.2.5 and Exercise 1.3.
 -/
 
@@ -71,12 +81,13 @@ open scoped commutatorElement
 
 namespace TauCeti
 
-/-! ## Finite-rank descriptions of `K₁` and commutator subgroups -/
+/-! ## Finite-rank descriptions of $`K_1` and commutator subgroups -/
 
 namespace AlgebraicK1
 
-/-- **Surjective `K₁`-stability:** if `R` has Bass stable range at most `s` and `s ≤ n`, the
-canonical homomorphism `AlgebraicK1.mk R n : GL (Fin n) R →* AlgebraicK1 R` is surjective. -/
+/-- *Surjective $`K_1`-stability:* if {lean}`R` has Bass stable range at most {lean}`s` and
+$`s \le n`, the canonical homomorphism {lean}`AlgebraicK1.mk R n : GL (Fin n) R →* AlgebraicK1 R` is
+surjective. -/
 theorem mk_surjective {R : Type*} [Ring R] {s n : ℕ} (hR : HasStableRangeLE R s) (hn : s ≤ n) :
     Function.Surjective (mk R n) := by
   intro x
@@ -96,7 +107,7 @@ theorem mk_surjective {R : Type*} [Ring R] {s n : ℕ} (hR : HasStableRangeLE R 
     rw [hu, map_mul, mk_stabilizeGL hnm h,
       elementarySubgroup_le_ker_mk m ((φ.reindexGL_mem_elementarySubgroup_iff).mpr he), mul_one]
 
-/-- Over a ring of Bass stable range at most one, every algebraic `K₁` class comes from a unit.
+/-- Over a ring of Bass stable range at most one, every algebraic $`K_1` class comes from a unit.
 This is the size-one case of surjective stability (Weibel, Chapter III, Remark 1.2.5). -/
 theorem ofUnits_surjective {R : Type*} [Ring R] (hR : HasStableRangeLE R 1) :
     Function.Surjective (ofUnits R) := by
@@ -114,22 +125,24 @@ theorem ofUnits_surjective {R : Type*} [Ring R] (hR : HasStableRangeLE R 1) :
     RingHom.toMonoidHom_eq_coe, MonoidHom.coe_ofClass, Matrix.scalar_apply]
   exact Matrix.uniqueRingEquiv_apply _
 
-/-- When `R` has Bass stable range at most `s` and `s ≤ n` (including at the boundary `n = s` where
-injective stability need not yet hold), `K₁(R)` is the quotient of `GL (Fin n) R` by the actual
-kernel `(AlgebraicK1.mk R n).ker`. -/
+/-- When {lean}`R` has Bass stable range at most {lean}`s` and $`s \le n` (including at the boundary
+$`n = s` where injective stability need not yet hold), $`K_1(R)` is the quotient of
+{lean}`GL (Fin n) R` by the actual kernel {lean}`(AlgebraicK1.mk R n).ker`. -/
 def quotientKerMkEquiv {R : Type*} [Ring R] {s n : ℕ} (hR : HasStableRangeLE R s) (hn : s ≤ n) :
     GL (Fin n) R ⧸ (mk R n).ker ≃* AlgebraicK1 R :=
   QuotientGroup.quotientKerEquivOfSurjective (mk R n) (mk_surjective hR hn)
 
-/-- `AlgebraicK1.quotientKerMkEquiv` sends the coset of `u` to `AlgebraicK1.mk R n u`. -/
+/-- {name}`AlgebraicK1.quotientKerMkEquiv` sends the coset of {lean}`u` to
+{lean}`AlgebraicK1.mk R n u`. -/
 @[simp]
 theorem quotientKerMkEquiv_mk {R : Type*} [Ring R] {s n : ℕ} (hR : HasStableRangeLE R s)
     (hn : s ≤ n) (u : GL (Fin n) R) :
     quotientKerMkEquiv hR hn (QuotientGroup.mk u) = mk R n u :=
   (rfl)
 
-/-- **Injective `K₁`-stability:** if `R` has Bass stable range at most `s` and `s + 1 ≤ n`, the
-kernel of `AlgebraicK1.mk R n` equals `elementarySubgroup (Fin n) R`. -/
+/-- *Injective $`K_1`-stability:* if {lean}`R` has Bass stable range at most {lean}`s` and
+$`s + 1 \le n`, the kernel of {lean}`AlgebraicK1.mk R n` equals
+{lean}`elementarySubgroup (Fin n) R`. -/
 theorem ker_mk_eq_elementarySubgroup {R : Type*} [Ring R] {s n : ℕ} (hR : HasStableRangeLE R s)
     (hn : s + 1 ≤ n) :
     (mk R n).ker = TauCeti.elementarySubgroup (Fin n) R := by
@@ -145,9 +158,9 @@ theorem ker_mk_eq_elementarySubgroup {R : Type*} [Ring R] {s n : ℕ} (hR : HasS
     (φ.symm.reindexGL R (stabilizeGL R hnk u)) (by simp [hU])
     ((φ.symm.reindexGL_mem_elementarySubgroup_iff).mpr hu)
 
-/-- When `R` has Bass stable range at most `s` and `s + 1 ≤ n`, algebraic `K₁(R)` is canonically
-isomorphic to `GL (Fin n) R ⧸ elementarySubgroup (Fin n) R` (with normality provided by
-`TauCeti.elementarySubgroup_normal_of_hasStableRangeLE`). -/
+/-- When {lean}`R` has Bass stable range at most {lean}`s` and $`s + 1 \le n`, algebraic $`K_1(R)`
+is canonically isomorphic to {lean}`GL (Fin n) R ⧸ elementarySubgroup (Fin n) R` (with normality
+provided by {name}`TauCeti.elementarySubgroup_normal_of_hasStableRangeLE`). -/
 def quotientFinElementarySubgroupEquiv {R : Type*} [Ring R] {s n : ℕ}
     [(TauCeti.elementarySubgroup (Fin n) R).Normal]
     (hR : HasStableRangeLE R s) (hn : s + 1 ≤ n) :
@@ -155,8 +168,8 @@ def quotientFinElementarySubgroupEquiv {R : Type*} [Ring R] {s n : ℕ}
   (QuotientGroup.quotientMulEquivOfEq (ker_mk_eq_elementarySubgroup hR hn).symm).trans
     (quotientKerMkEquiv hR (Nat.le_of_succ_le hn))
 
-/-- `AlgebraicK1.quotientFinElementarySubgroupEquiv` sends the coset of `u` to
-`AlgebraicK1.mk R n u`. -/
+/-- {name}`AlgebraicK1.quotientFinElementarySubgroupEquiv` sends the coset of {lean}`u` to
+{lean}`AlgebraicK1.mk R n u`. -/
 @[simp]
 theorem quotientFinElementarySubgroupEquiv_mk {R : Type*} [Ring R] {s n : ℕ}
     [(TauCeti.elementarySubgroup (Fin n) R).Normal]
@@ -166,8 +179,8 @@ theorem quotientFinElementarySubgroupEquiv_mk {R : Type*} [Ring R] {s n : ℕ}
 
 end AlgebraicK1
 
-/-- When `R` has Bass stable range at most `s` and `s + 1 ≤ Fintype.card n`, the commutator
-subgroup of `GL n R` is contained in `elementarySubgroup n R`. -/
+/-- When {lean}`R` has Bass stable range at most {lean}`s` and {lean}`s + 1 ≤ Fintype.card n`, the
+commutator subgroup of {lean}`GL n R` is contained in {lean}`elementarySubgroup n R`. -/
 theorem commutator_le_elementarySubgroup_of_hasStableRangeLE {R n : Type*} [Ring R] [Fintype n]
     [DecidableEq n] {s : ℕ} (hR : HasStableRangeLE R s) (hn : s + 1 ≤ Fintype.card n) :
     commutator (GL n R) ≤ elementarySubgroup n R :=
@@ -175,8 +188,9 @@ theorem commutator_le_elementarySubgroup_of_hasStableRangeLE {R n : Type*} [Ring
     injective_stability s hR n n hn ⁅u, v⁆ (fromBlocksGL (⁅u, v⁆, 1)) (by simp)
       (fromBlocksGL_commutatorElement_mem_elementarySubgroup u v)
 
-/-- When `R` has Bass stable range at most `s` and `max 3 (s + 1) ≤ Fintype.card n`, the
-elementary subgroup `elementarySubgroup n R` equals the commutator subgroup of `GL n R`. -/
+/-- When {lean}`R` has Bass stable range at most {lean}`s` and
+{lean}`max 3 (s + 1) ≤ Fintype.card n`, the elementary subgroup {lean}`elementarySubgroup n R`
+equals the commutator subgroup of {lean}`GL n R`. -/
 theorem elementarySubgroup_eq_commutator_of_hasStableRangeLE {R n : Type*} [Ring R] [Fintype n]
     [DecidableEq n] {s : ℕ} (hR : HasStableRangeLE R s)
     (hn : max 3 (s + 1) ≤ Fintype.card n) :
@@ -186,8 +200,8 @@ theorem elementarySubgroup_eq_commutator_of_hasStableRangeLE {R n : Type*} [Ring
 
 namespace AlgebraicK1
 
-/-- When `R` has Bass stable range at most `s` and `max 3 (s + 1) ≤ n`, algebraic `K₁(R)` is
-canonically isomorphic to the abelianization of `GL (Fin n) R`. -/
+/-- When {lean}`R` has Bass stable range at most {lean}`s` and {lean}`max 3 (s + 1) ≤ n`, algebraic
+$`K_1(R)` is canonically isomorphic to the abelianization of {lean}`GL (Fin n) R`. -/
 def abelianizationFinEquiv {R : Type*} [Ring R] {s n : ℕ} (hR : HasStableRangeLE R s)
     (hn : max 3 (s + 1) ≤ n) :
     Group.Abelianization (GL (Fin n) R) ≃* AlgebraicK1 R :=
@@ -197,8 +211,8 @@ def abelianizationFinEquiv {R : Type*} [Ring R] {s n : ℕ} (hR : HasStableRange
   (QuotientGroup.quotientMulEquivOfEq hker).trans
     (quotientKerMkEquiv hR (Nat.le_of_succ_le (le_of_max_le_right hn)))
 
-/-- `AlgebraicK1.abelianizationFinEquiv` sends the abelianization class of `u` to
-`AlgebraicK1.mk R n u`. -/
+/-- {name}`AlgebraicK1.abelianizationFinEquiv` sends the abelianization class of {lean}`u` to
+{lean}`AlgebraicK1.mk R n u`. -/
 @[simp]
 theorem abelianizationFinEquiv_of {R : Type*} [Ring R] {s n : ℕ} (hR : HasStableRangeLE R s)
     (hn : max 3 (s + 1) ≤ n) (u : GL (Fin n) R) :

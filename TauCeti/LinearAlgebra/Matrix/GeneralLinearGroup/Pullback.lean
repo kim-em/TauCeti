@@ -8,55 +8,61 @@ module
 public import TauCeti.Data.Matrix.Pullback
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable
 public import TauCeti.RingTheory.LocalRing.Pullback
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Invertible matrices and algebraic `K₁` of a fibre product of rings
+# Invertible matrices and algebraic $`K_1` of a fibre product of rings
 
-Let `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q` be ring homomorphisms and let
-`D = A₁ ×_Q A₂ = RingHom.pullback π₁ π₂` be their fibre product, with projections
-`p₁ : D →+* A₁` and `p₂ : D →+* A₂`. Matrices over `D` are pairs of matrices over `A₁` and `A₂`
-which agree over `Q` (`RingHom.pullbackMatrixEquiv`), and so are invertible matrices:
+Let $`\pi_1 \colon A_1 \to Q` and $`\pi_2 \colon A_2 \to Q` be ring homomorphisms and let
+$`D = A_1 \times_Q A_2`, that is {name}`RingHom.pullback` of $`\pi_1` and $`\pi_2` be their fibre
+product, with projections $`p_1 \colon D \to A_1` and $`p_2 \colon D \to A_2`. Matrices over $`D`
+are pairs of matrices over $`A_1` and $`A_2` which agree over $`Q`
+({name}`RingHom.pullbackMatrixEquiv`), and so are invertible matrices:
 
-```text
+```
 GLₙ(D) ≃* GLₙ(A₁) ×_{GLₙ(Q)} GLₙ(A₂).
 ```
 
-When at least one of `π₁` and `π₂` is surjective, `D` with `p₁`, `p₂` is a *Milnor square*, and
-algebraic `K₁` satisfies the first exactness statement of the Mayer–Vietoris sequence
+When at least one of $`\pi_1` and $`\pi_2` is surjective, $`D` with $`p_1`, $`p_2` is a _Milnor
+square_, and algebraic $`K_1` satisfies the first exactness statement of the Mayer–Vietoris sequence
 
-```text
+```
 K₁(D) ──(p₁, p₂)──▶ K₁(A₁) × K₁(A₂) ──(x, y) ↦ π₁(x) / π₂(y)──▶ K₁(Q),
 ```
 
-namely: a pair of classes `(x, y)` with `π₁(x) = π₂(y)` in `K₁(Q)` comes from a class of `K₁(D)`.
-After stabilizing representatives `u` and `v` of `x` and `y` to a common size,
-`π₁(u)⁻¹ π₂(v)` becomes elementary over `Q`. Say `π₁` is surjective. Elementary matrices lift
-through surjections (`RingHom.exists_mem_elementarySubgroup_unitsMap_mapMatrix_eq`), so there is an
-elementary `e` over `A₁` with `π₁(e) = π₁(u)⁻¹ π₂(v)`. Then `π₁(u e) = π₂(v)`, so `(u e, v)` is an
-invertible matrix over `D`, and its class maps to `([u e], [v]) = (x, y)`. Surjectivity of one
-leg is used only to lift this elementary matrix.
+namely: a pair of classes $`(x, y)` with $`\pi_1(x) = \pi_2(y)` in $`K_1(Q)` comes from a class of
+$`K_1(D)`. After stabilizing representatives $`u` and $`v` of $`x` and $`y` to a common size,
+$`\pi_1(u)^{-1} \pi_2(v)` becomes elementary over $`Q`. Say $`\pi_1` is surjective. Elementary
+matrices lift through surjections
+({name}`RingHom.exists_mem_elementarySubgroup_unitsMap_mapMatrix_eq`), so there is an elementary
+$`e` over $`A_1` with $`\pi_1(e) = \pi_1(u)^{-1} \pi_2(v)`. Then $`\pi_1(u e) = \pi_2(v)`, so
+$`(u e, v)` is an invertible matrix over $`D`, and its class maps to $`([u e], [v]) = (x, y)`.
+Surjectivity of one leg is used only to lift this elementary matrix.
 
 The composite of the two maps is trivial for every commutative square, with no surjectivity
-assumption (`TauCeti.AlgebraicK1.map_pullback_comm_sq`). Injectivity of `K₁(D) → K₁(A₁) × K₁(A₂)`
-is not claimed, and is false in general.
+assumption ({forward}`TauCeti.AlgebraicK1.map_pullback_comm_sq`). Injectivity of
+$`K_1(D) \to K_1(A_1) \times K_1(A_2)` is not claimed, and is false in general.
 
 ## Main definitions
 
-* `RingHom.pullbackGLEquiv`: the isomorphism of `GLₙ(A₁ ×_Q A₂)` with the fibre product subgroup
-  of `GLₙ(A₁) × GLₙ(A₂)`.
+* {forward}`RingHom.pullbackGLEquiv`: the isomorphism of $`\operatorname{GL}_n(A_1 \times_Q A_2)`
+  with the fibre product subgroup of $`\operatorname{GL}_n(A_1) \times \operatorname{GL}_n(A_2)`.
 
 ## Main results
 
-* `TauCeti.AlgebraicK1.map_pullback_comm_sq`: the square of algebraic `K₁` groups induced by the
-  fibre product square commutes.
-* `TauCeti.AlgebraicK1.mayerVietoris_exact`: exactness of
-  `K₁(A₁ ×_Q A₂) → K₁(A₁) × K₁(A₂) → K₁(Q)` at the middle term, when `π₁` or `π₂` is surjective.
+* {forward}`TauCeti.AlgebraicK1.map_pullback_comm_sq`: the square of algebraic $`K_1` groups induced
+  by the fibre product square commutes.
+* {forward}`TauCeti.AlgebraicK1.mayerVietoris_exact`: exactness of
+  $`K_1(A_1 \times_Q A_2) \to K_1(A_1) \times K_1(A_2) \to K_1(Q)` at the middle term, when $`\pi_1`
+  or $`\pi_2` is surjective.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §§2–4
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §§2–4
   and Theorem 6.4.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Theorem 2.6.
 -/
 
@@ -73,10 +79,11 @@ namespace RingHom
 variable {R S T : Type*} [Ring R] [Ring S] [Semiring T] (f : R →+* T) (g : S →+* T)
   (n : Type*) [Fintype n] [DecidableEq n]
 
-/-- **Invertible matrices over a fibre product.** `GLₙ(R ×_T S)` is isomorphic to the subgroup of
-pairs `(u₁, u₂)` in `GLₙ(R) × GLₙ(S)` whose images in `GLₙ(T)` agree, by sending an invertible
-matrix to its two entrywise projections. This is `RingHom.pullbackUnitsEquiv` for the matrix
-rings, transported along `RingHom.pullbackMatrixEquiv`. -/
+/-- *Invertible matrices over a fibre product.* $`\operatorname{GL}_n(R \times_T S)` is isomorphic
+to the subgroup of pairs $`(u_1, u_2)` in $`\operatorname{GL}_n(R) \times \operatorname{GL}_n(S)`
+whose images in $`\operatorname{GL}_n(T)` agree, by sending an invertible matrix to its two
+entrywise projections. This is {name}`RingHom.pullbackUnitsEquiv` for the matrix rings, transported
+along {name}`RingHom.pullbackMatrixEquiv`. -/
 def pullbackGLEquiv :
     GL n (f.pullback g) ≃*
       ((Units.map (f.mapMatrix (m := n) : Matrix n n R →* Matrix n n T)).comp
@@ -88,7 +95,7 @@ def pullbackGLEquiv :
 
 variable {n}
 
-/-- The first component of `pullbackGLEquiv` is the entrywise first projection. -/
+/-- The first component of {name}`pullbackGLEquiv` is the entrywise first projection. -/
 @[simp]
 theorem coe_pullbackGLEquiv_apply_fst (u : GL n (f.pullback g)) :
     ((pullbackGLEquiv f g n u : GL n R × GL n S).1 : GL n R) =
@@ -97,7 +104,7 @@ theorem coe_pullbackGLEquiv_apply_fst (u : GL n (f.pullback g)) :
   ext i j
   simp [pullbackGLEquiv]
 
-/-- The second component of `pullbackGLEquiv` is the entrywise second projection. -/
+/-- The second component of {name}`pullbackGLEquiv` is the entrywise second projection. -/
 @[simp]
 theorem coe_pullbackGLEquiv_apply_snd (u : GL n (f.pullback g)) :
     ((pullbackGLEquiv f g n u : GL n R × GL n S).2 : GL n S) =
@@ -106,8 +113,8 @@ theorem coe_pullbackGLEquiv_apply_snd (u : GL n (f.pullback g)) :
   ext i j
   simp [pullbackGLEquiv]
 
-/-- The invertible matrix over `R ×_T S` glued from a compatible pair `(u₁, u₂)` projects to `u₁`
-over `R`. -/
+/-- The invertible matrix over $`R \times_T S` glued from a compatible pair $`(u_1, u_2)` projects
+to $`u_1` over {lean}`R`. -/
 @[simp]
 theorem unitsMap_pullbackFst_pullbackGLEquiv_symm
     (v : ((Units.map (f.mapMatrix (m := n) : Matrix n n R →* Matrix n n T)).comp
@@ -118,8 +125,8 @@ theorem unitsMap_pullbackFst_pullbackGLEquiv_symm
         ((pullbackGLEquiv f g n).symm v) = v.val.1 := by
   rw [← coe_pullbackGLEquiv_apply_fst, MulEquiv.apply_symm_apply]
 
-/-- The invertible matrix over `R ×_T S` glued from a compatible pair `(u₁, u₂)` projects to `u₂`
-over `S`. -/
+/-- The invertible matrix over $`R \times_T S` glued from a compatible pair $`(u_1, u_2)` projects
+to $`u_2` over {lean}`S`. -/
 @[simp]
 theorem unitsMap_pullbackSnd_pullbackGLEquiv_symm
     (v : ((Units.map (f.mapMatrix (m := n) : Matrix n n R →* Matrix n n T)).comp
@@ -132,20 +139,20 @@ theorem unitsMap_pullbackSnd_pullbackGLEquiv_symm
 
 end RingHom
 
-/-! ## The Mayer–Vietoris sequence of algebraic `K₁` -/
+/-! ## The Mayer–Vietoris sequence of algebraic $`K_1` -/
 
 namespace TauCeti.AlgebraicK1
 
 variable {A₁ A₂ Q : Type*} [Ring A₁] [Ring A₂] [Ring Q] (π₁ : A₁ →+* Q) (π₂ : A₂ →+* Q)
 
-/-- The square of algebraic `K₁` groups induced by the fibre product square of rings commutes:
-`K₁(π₁) ∘ K₁(p₁) = K₁(π₂) ∘ K₁(p₂)` on `K₁(A₁ ×_Q A₂)`. -/
+/-- The square of algebraic $`K_1` groups induced by the fibre product square of rings commutes:
+$`K_1(\pi_1) \circ K_1(p_1) = K_1(\pi_2) \circ K_1(p_2)` on $`K_1(A_1 \times_Q A_2)`. -/
 theorem map_pullback_comm_sq :
     (map π₁).comp (map (π₁.pullbackFst π₂)) = (map π₂).comp (map (π₁.pullbackSnd π₂)) := by
   rw [← map_comp, ← map_comp, RingHom.pullback_comm_sq]
 
-/-- Two invertible matrices over `A₁` and `A₂` of the same size whose images over `Q` agree
-define a pair of classes coming from `K₁(A₁ ×_Q A₂)`. -/
+/-- Two invertible matrices over {lean}`A₁` and {lean}`A₂` of the same size whose images over
+{lean}`Q` agree define a pair of classes coming from $`K_1(A_1 \times_Q A_2)`. -/
 private theorem mk_prod_mk_mem_range {k : ℕ} {u : GL (Fin k) A₁} {v : GL (Fin k) A₂}
     (h : Units.map (π₁.mapMatrix (m := Fin k)).toMonoidHom u =
       Units.map (π₂.mapMatrix (m := Fin k)).toMonoidHom v) :
@@ -154,12 +161,13 @@ private theorem mk_prod_mk_mem_range {k : ℕ} {u : GL (Fin k) A₁} {v : GL (Fi
   refine ⟨mk _ k ((π₁.pullbackGLEquiv π₂ (Fin k)).symm ⟨(u, v), h⟩), ?_⟩
   simp
 
-/-- **Exactness of the Mayer–Vietoris sequence of algebraic `K₁` at `K₁(A₁) × K₁(A₂)`.** For ring
-homomorphisms `π₁ : A₁ →+* Q` and `π₂ : A₂ →+* Q`, at least one of which is surjective, a pair of
-classes `(x, y)` with `K₁(π₁) x = K₁(π₂) y` is `(K₁(p₁) z, K₁(p₂) z)` for some class `z` of the
-fibre product `A₁ ×_Q A₂`, where `p₁` and `p₂` are its two projections; and conversely. In the
-multiplicative notation of `TauCeti.AlgebraicK1`, the kernel of `(x, y) ↦ K₁(π₁) x / K₁(π₂) y` is
-the range of `z ↦ (K₁(p₁) z, K₁(p₂) z)`. -/
+/-- *Exactness of the Mayer–Vietoris sequence of algebraic $`K_1` at $`K_1(A_1) \times K_1(A_2)`.*
+For ring homomorphisms {lean}`π₁ : A₁ →+* Q` and {lean}`π₂ : A₂ →+* Q`, at least one of which is
+surjective, a pair of classes $`(x, y)` with $`K_1(\pi_1) x = K_1(\pi_2) y` is
+$`(K_1(p_1) z, K_1(p_2) z)` for some class $`z` of the fibre product $`A_1 \times_Q A_2`, where
+$`p_1` and $`p_2` are its two projections; and conversely. In the multiplicative notation of
+{name}`TauCeti.AlgebraicK1`, the kernel of $`(x, y) \mapsto K_1(\pi_1) x / K_1(\pi_2) y` is the
+range of $`z \mapsto (K_1(p_1) z, K_1(p_2) z)`. -/
 theorem mayerVietoris_exact (h : Function.Surjective π₁ ∨ Function.Surjective π₂) :
     ((map π₁).comp (MonoidHom.fst _ _) / (map π₂).comp (MonoidHom.snd _ _)).ker =
       ((map (π₁.pullbackFst π₂)).prod (map (π₁.pullbackSnd π₂))).range := by

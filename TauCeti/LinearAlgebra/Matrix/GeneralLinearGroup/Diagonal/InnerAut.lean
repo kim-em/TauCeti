@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InnerAut
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 import Mathlib.Data.Set.Finite.Basic
 
+set_option doc.verso true
+
 /-!
 # Diagonal conjugations of matrix algebras
 
@@ -17,13 +19,13 @@ conjugation is diagonal. In particular, passing from invertible matrices to thei
 algebra automorphisms introduces no extra elements in the centralizer of the diagonal torus.
 This supplies the pointwise centralizer calculation for the projective general linear group.
 
-The proof tests diagonals with just one exceptional entry `t`, chosen with `t² ≠ 1`.
+The proof tests diagonals with just one exceptional entry $`t`, chosen with $`t^2 \ne 1`.
 Commuting conjugations give a scalar commutation relation; a nonzero off-diagonal entry
 would force an entire row to vanish. The argument works in every characteristic.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §16.1.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §16.1.
 -/
 
 public section

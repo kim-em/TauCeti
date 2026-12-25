@@ -6,23 +6,27 @@ Authors: Codex
 module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Index
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear terms of symplectic root subgroups
 
-Each standard symplectic root subgroup has the form `1 + c X`, with `X` a single
-matrix unit for a long root and a signed pair of matrix units for a short root.
-`RootSubgroupIndex.tangentMatrix` records this linear term in paired coordinates.
-Its parameter can be recovered from a matrix entry over any commutative ring,
-including in characteristic two. These formulas identify the normalized Lie vectors
-of the represented root subgroups.
+Each standard symplectic root subgroup has the form $`1 + c X`, with $`X` a single matrix unit for a
+long root and a signed pair of matrix units for a short root.
+{forward (full := TauCeti.GLSymplecticFin.RootSubgroupIndex.tangentMatrix)}`RootSubgroupIndex.tangentMatrix`
+records this linear term in paired coordinates. Its parameter can be recovered from a matrix entry
+over any commutative ring, including in characteristic two. These formulas identify the normalized
+Lie vectors of the represented root subgroups.
 
-The matrix conventions are those of `GLSymplecticFin.RootSubgroupIndex.hom`.
+The matrix conventions are those of
+{name (full := TauCeti.GLSymplecticFin.RootSubgroupIndex.hom)}`GLSymplecticFin.RootSubgroupIndex.hom`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6.
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §11.3.
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §11.3.
 -/
 
 public section

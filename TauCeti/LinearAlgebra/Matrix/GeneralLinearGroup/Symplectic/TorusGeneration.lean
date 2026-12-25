@@ -7,6 +7,9 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Levi
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Long
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating the diagonal symplectic torus
@@ -14,9 +17,9 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSub
 Over a commutative ring a subgroup containing the two opposite long-root families at
 every coordinate contains the full diagonal symplectic torus.
 
-For a coordinate `i` and a unit `a`, the rank-one identity
+For a coordinate $`i` and a unit $`a`, the rank-one identity
 
-```text
+```
 diag(a, a⁻¹) = x₊(a) x₋(-a⁻¹) x₊(a) x₊(-1) x₋(1) x₊(-1)
 ```
 
@@ -25,15 +28,15 @@ point of the diagonal torus is a product of these coordinate elements.
 
 ## Main results
 
-* `TauCeti.GLSymplecticFin.leviHom_diagGL_mulSingle`: the rank-one diagonal identity inside the
-  symplectic group.
-* `TauCeti.GLSymplecticFin.leviHom_diagGL_mem_of_long`: any subgroup containing the opposite
-  long-root subgroups contains the entire diagonal Levi subgroup.
+* {forward}`TauCeti.GLSymplecticFin.leviHom_diagGL_mulSingle`: the rank-one diagonal identity inside
+  the symplectic group.
+* {forward}`TauCeti.GLSymplecticFin.leviHom_diagGL_mem_of_long`: any subgroup containing the
+  opposite long-root subgroups contains the entire diagonal Levi subgroup.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §5.2.
-* R. Steinberg, *Lectures on Chevalley Groups* (1968), §§3--4.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §5.2.
+* R. Steinberg, _Lectures on Chevalley Groups_ (1968), §§3--4.
 -/
 
 public section
@@ -46,8 +49,9 @@ universe u
 
 variable {R : Type u} [CommRing R] {m : ℕ}
 
-/-- **A coordinate diagonal Levi element is a product of six long-root elements.** This is the
-usual rank-one `SL₂` identity, embedded in the two symplectic coordinates indexed by `i`. -/
+/-- *A coordinate diagonal Levi element is a product of six long-root elements.* This is the usual
+rank-one $`\operatorname{SL}_2` identity, embedded in the two symplectic coordinates indexed by
+{lean}`i`. -/
 theorem leviHom_diagGL_mulSingle (i : Fin m) (a : Rˣ) :
     leviHom (GeneralLinearGroup.diagonal (Pi.mulSingle i a)) =
       positiveLongRootTransvectionUnit i (a : R) *

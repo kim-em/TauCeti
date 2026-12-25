@@ -8,51 +8,56 @@ module
 public import TauCeti.GroupTheory.Perm.WreathProduct.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Normalizer
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Weyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Weyl group of the symplectic diagonal torus is the hyperoctahedral group
 
-Over a domain `k` with a unit different from its inverse, the normalizer quotient `N(T)/T` of the
-paired diagonal torus `T` in `Sp₂ₘ(k)` acts faithfully on the `2m` coordinate lines
-(`TauCeti.GLSymplecticFin.diagonalNormalizerQuotientPerm_injective`). This file computes the image
-of that action: it consists exactly of the signed permutations. Hence `N(T)/T` is the
-hyperoctahedral group `Sym(Bool) ≀ Sym(m)`. In rank zero the comparison holds over any
-commutative ring, without a separating unit.
+Over a domain $`k` with a unit different from its inverse, the normalizer quotient $`N(T)/T` of the
+paired diagonal torus $`T` in $`\operatorname{Sp}_{2m}(k)` acts faithfully on the $`2m` coordinate
+lines ({name}`TauCeti.GLSymplecticFin.diagonalNormalizerQuotientPerm_injective`). This file computes
+the image of that action: it consists exactly of the signed permutations. Hence $`N(T)/T` is the
+hyperoctahedral group $`\operatorname{Sym}(\mathrm{Bool}) \wr \operatorname{Sym}(m)`. In rank zero
+the comparison holds over any commutative ring, without a separating unit.
 
-The coordinate lines are labelled by `Fin m × Bool` through `signedCoordinateEquiv`: the line
-`(i, false)` is the `i`-th line of the first block, on which the torus acts by `tᵢ`, and
-`(i, true)` is the `i`-th line of the second block, on which it acts by `tᵢ⁻¹`. A normalizer
-element conjugates `diag(t)` to another element of the torus, so it must carry the two lines of
-each symplectic plane, on which the torus acts by mutually inverse characters, to the two lines of
-a single plane; this is the commutation with the flip of `Bool`. Conversely the long-root Weyl
-representative `n_{2eᵢ}` exchanges the two lines of the `i`-th plane and the short-root Weyl
-representative `n_{eᵢ-eⱼ}` exchanges the `i`-th and `j`-th planes, and these generate the
-hyperoctahedral group.
+The coordinate lines are labelled by {forward_lean}`Fin m × Bool` through
+{forward (full := TauCeti.GLSymplecticFin.signedCoordinateEquiv)}`signedCoordinateEquiv`: the line
+{forward_lean}`(i, false)` is the $`i`-th line of the first block, on which the torus acts by
+$`t_i`, and {forward_lean}`(i, true)` is the $`i`-th line of the second block, on which it acts by
+$`t_i^{-1}`. A normalizer element conjugates $`\operatorname{diag}(t)` to another element of the
+torus, so it must carry the two lines of each symplectic plane, on which the torus acts by mutually
+inverse characters, to the two lines of a single plane; this is the commutation with the flip of
+{name}`Bool`. Conversely the long-root Weyl representative $`n_{2e_i}` exchanges the two lines of
+the $`i`-th plane and the short-root Weyl representative $`n_{e_i-e_j}` exchanges the $`i`-th and
+$`j`-th planes, and these generate the hyperoctahedral group.
 
 ## Main definitions
 
-* `TauCeti.GLSymplecticFin.signedCoordinateEquiv`: the labelling of the coordinates of
-  `Fin (m + m)` by `Fin m × Bool`.
-* `TauCeti.GLSymplecticFin.diagonalNormalizerQuotientMulEquivWreathProduct`: the normalizer
+* {forward}`TauCeti.GLSymplecticFin.signedCoordinateEquiv`: the labelling of the coordinates of
+  {forward_lean}`Fin (m + m)` by {forward_lean}`Fin m × Bool`.
+* {forward}`TauCeti.GLSymplecticFin.diagonalNormalizerQuotientMulEquivWreathProduct`: the normalizer
   quotient of the paired diagonal torus is the hyperoctahedral group.
 
 ## Main results
 
-All in the namespace `TauCeti.GLSymplecticFin`:
+All in the namespace {name}`TauCeti.GLSymplecticFin`:
 
-* `signedCoordinateEquiv_diagonalNormalizerQuotientMulEquivWreathProduct_apply`: the equivalence
-  is compatible with the actions on the coordinate lines.
-* `diagonalNormalizerQuotientMulEquivWreathProduct_positiveLongRootWeylElement`: the long-root
-  Weyl representative `n_{2eᵢ}` is the sign change of the `i`-th coordinate.
-* `diagonalNormalizerQuotientMulEquivWreathProduct_differenceShortRootWeylElement`: the short-root
-  Weyl representative `n_{eᵢ-eⱼ}` is the transposition of the `i`-th and `j`-th coordinates.
+* {forward (full := TauCeti.GLSymplecticFin.signedCoordinateEquiv_diagonalNormalizerQuotientMulEquivWreathProduct_apply)}`signedCoordinateEquiv_diagonalNormalizerQuotientMulEquivWreathProduct_apply`:
+  the equivalence is compatible with the actions on the coordinate lines.
+* {forward (full := TauCeti.GLSymplecticFin.diagonalNormalizerQuotientMulEquivWreathProduct_positiveLongRootWeylElement)}`diagonalNormalizerQuotientMulEquivWreathProduct_positiveLongRootWeylElement`:
+  the long-root Weyl representative $`n_{2e_i}` is the sign change of the $`i`-th coordinate.
+* {forward (full := TauCeti.GLSymplecticFin.diagonalNormalizerQuotientMulEquivWreathProduct_differenceShortRootWeylElement)}`diagonalNormalizerQuotientMulEquivWreathProduct_differenceShortRootWeylElement`:
+  the short-root Weyl representative $`n_{e_i-e_j}` is the transposition of the $`i`-th and $`j`-th
+  coordinates.
 
 ## References
 
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), Section 26.3 and the table of Weyl groups in
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), Section 26.3 and the table of Weyl groups in
   Appendix A.
-* J. S. Milne, *Algebraic Groups* (2017), Example 21.2 and Section 21.1.
-* N. Bourbaki, *Lie Groups and Lie Algebras, Chapters 4--6*, Plate III.
+* J. S. Milne, _Algebraic Groups_ (2017), Example 21.2 and Section 21.1.
+* N. Bourbaki, _Lie Groups and Lie Algebras, Chapters 4--6_, Plate III.
 -/
 
 public section
@@ -66,9 +71,10 @@ noncomputable section
 variable {m : ℕ}
 
 variable (m) in
-/-- The labelling of the coordinates of `Fin (m + m)` by `Fin m × Bool`: `(i, false)` is the
-`i`-th coordinate of the first block and `(i, true)` is the `i`-th coordinate of the second
-block. On these, the paired diagonal torus acts by `tᵢ` and `tᵢ⁻¹` respectively. -/
+/-- The labelling of the coordinates of {lean}`Fin (m + m)` by {lean}`Fin m × Bool`:
+{forward_lean}`(i, false)` is the $`i`-th coordinate of the first block and
+{forward_lean}`(i, true)` is the $`i`-th coordinate of the second block. On these, the paired
+diagonal torus acts by $`t_i` and $`t_i^{-1}` respectively. -/
 def signedCoordinateEquiv : Fin m × Bool ≃ Fin (m + m) :=
   ((Equiv.prodComm (Fin m) Bool).trans (Equiv.boolProdEquivSum (Fin m))).trans finSumFinEquiv
 
@@ -82,8 +88,8 @@ theorem signedCoordinateEquiv_true (i : Fin m) :
     signedCoordinateEquiv m (i, true) = i.addNat m := by
   simp [signedCoordinateEquiv, Fin.natAdd_eq_addNat]
 
-/-- The diagonal entry of a paired diagonal matrix on the line `(i, s)` is `tᵢ` or `tᵢ⁻¹`
-according to whether `s` is `false` or `true`. -/
+/-- The diagonal entry of a paired diagonal matrix on the line $`(i, s)` is $`t_i` or $`t_i^{-1}`
+according to whether $`s` is {name}`false` or {name}`true`. -/
 @[simp]
 theorem diagonalCoordinates_signedCoordinateEquiv {R : Type*} [Monoid R] (t : Fin m → Rˣ)
     (x : Fin m × Bool) :
@@ -99,8 +105,9 @@ private theorem diagonalCoordinates_signedCoordinateEquiv_not {R : Type*} [Monoi
 
 variable {k : Type*}
 
-/-- If, for every torus element, the diagonal entry on the line `y` is the inverse of the entry on
-the line `x`, then `y` is the other line of the symplectic plane of `x`. -/
+/-- If, for every torus element, the diagonal entry on the line {lean}`y` is the inverse of the
+entry on the line {lean}`x`, then {lean}`y` is the other line of the symplectic plane of {lean}`x`.
+-/
 private theorem eq_not_of_forall_diagonalCoordinates_eq_inv [Monoid k]
     (u : kˣ) (hu : u ≠ u⁻¹) {x y : Fin m × Bool}
     (h : ∀ t : Fin m → kˣ, diagonalCoordinates t (signedCoordinateEquiv m y) =
@@ -148,7 +155,7 @@ theorem diagonalNormalizerQuotientMulEquivWreathProductOfIsEmpty_apply
 
 variable [CommRing k] [IsCancelMulZero k] (u : kˣ) (hu : u ≠ u⁻¹)
 
-/-- The coordinate permutation of a normalizer element, relabelled by `Fin m × Bool`. -/
+/-- The coordinate permutation of a normalizer element, relabelled by {lean}`Fin m × Bool`. -/
 private def signedPerm :
     Subgroup.normalizer (diagonalTorus k m : Set (GLSymplecticFin m k)) →*
       Equiv.Perm (Fin m × Bool) :=
@@ -230,7 +237,8 @@ private theorem signedPerm_differenceShortRootWeylElement {i j : Fin m} (hij : i
   · rw [differenceShortRootWeylElement_inv, differenceShortRootWeylElement_mul_diagonal_mul_inv]
   · simp
 
-/-- The action of the normalizer quotient on the coordinate lines, relabelled by `Fin m × Bool`. -/
+/-- The action of the normalizer quotient on the coordinate lines, relabelled by
+{lean}`Fin m × Bool`. -/
 private def signedQuotientPerm :
     Subgroup.normalizerQuotient (diagonalTorus k m) →* Equiv.Perm (Fin m × Bool) :=
   (signedCoordinateEquiv m).symm.permCongrHom.toMonoidHom.comp
@@ -265,11 +273,13 @@ private theorem range_signedQuotientPerm :
     · exact ⟨_, (signedQuotientPerm_mk u hu _).trans
         (signedPerm_differenceShortRootWeylElement u hu hij)⟩
 
-/-- **The Weyl group of the symplectic diagonal torus.** Over a domain with a unit different from
-its inverse, the normalizer quotient `N(T)/T` of the paired diagonal torus `T` in `Sp₂ₘ(k)` is the
-hyperoctahedral group `Sym(Bool) ≀ Sym(m)` of signed permutations. The class of a normalizer
-element acts on `Fin m × Bool` as its coordinate permutation does on the coordinate lines; see
-`signedCoordinateEquiv_diagonalNormalizerQuotientMulEquivWreathProduct_apply`. -/
+/-- *The Weyl group of the symplectic diagonal torus.* Over a domain with a unit different from its
+inverse, the normalizer quotient $`N(T)/T` of the paired diagonal torus $`T` in
+$`\operatorname{Sp}_{2m}(k)` is the hyperoctahedral group
+$`\operatorname{Sym}(\mathrm{Bool}) \wr \operatorname{Sym}(m)` of signed permutations. The class of
+a normalizer element acts on {lean}`Fin m × Bool` as its coordinate permutation does on the
+coordinate lines; see
+{forward}`signedCoordinateEquiv_diagonalNormalizerQuotientMulEquivWreathProduct_apply`. -/
 def diagonalNormalizerQuotientMulEquivWreathProduct :
     Subgroup.normalizerQuotient (diagonalTorus k m) ≃* WreathProduct (Equiv.Perm Bool) (Fin m) := by
   classical
@@ -305,7 +315,7 @@ private theorem imprimitiveToPerm_diagonalNormalizerQuotientMulEquivWreathProduc
   simp [MonoidHom.ofInjective_apply]
 
 /-- The hyperoctahedral element attached to a class moves the labelled coordinate lines as the
-class moves the coordinate lines of `Fin (m + m)`. -/
+class moves the coordinate lines of {lean}`Fin (m + m)`. -/
 @[simp]
 theorem signedCoordinateEquiv_diagonalNormalizerQuotientMulEquivWreathProduct_apply
     (q : Subgroup.normalizerQuotient (diagonalTorus k m)) (x : Fin m × Bool) :
@@ -320,8 +330,8 @@ theorem signedCoordinateEquiv_diagonalNormalizerQuotientMulEquivWreathProduct_ap
   rw [h]
   simp [signedQuotientPerm]
 
-/-- The class of the long-root Weyl representative `n_{2eᵢ}` is the sign change of the `i`-th
-coordinate. -/
+/-- The class of the long-root Weyl representative $`n_{2e_i}` is the sign change of the
+{lean}`i`-th coordinate. -/
 @[simp]
 theorem diagonalNormalizerQuotientMulEquivWreathProduct_positiveLongRootWeylElement
     (i : Fin m) :
@@ -335,8 +345,8 @@ theorem diagonalNormalizerQuotientMulEquivWreathProduct_positiveLongRootWeylElem
   rw [imprimitiveToPerm_diagonalNormalizerQuotientMulEquivWreathProduct, signedQuotientPerm_mk,
     signedPerm_positiveLongRootWeylElement]
 
-/-- The class of the short-root Weyl representative `n_{eᵢ-eⱼ}` is the transposition of the
-`i`-th and `j`-th coordinates. -/
+/-- The class of the short-root Weyl representative $`n_{e_i-e_j}` is the transposition of the
+{lean}`i`-th and {lean}`j`-th coordinates. -/
 @[simp]
 theorem diagonalNormalizerQuotientMulEquivWreathProduct_differenceShortRootWeylElement
     {i j : Fin m} (hij : i ≠ j) :

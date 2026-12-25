@@ -8,61 +8,69 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 import TauCeti.Data.Fin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation matrices in the elementary subgroup
 
-Over a possibly noncommutative ring `A`, the signed Weyl word
-`nᵢⱼ = eᵢⱼ(1) eⱼᵢ(-1) eᵢⱼ(1)` is a product of three elementary matrices. It is the permutation
-matrix of the transposition of `i` and `j` with one row negated
-(`TauCeti.transvectionWeylElement_eq_diagGL_mul_permutationGL`), and the product of two such words
-can cancel the signs: the permutation matrix of the three-cycle `(i j) (i k)` is `nᵢⱼ nₖᵢ`
-(`TauCeti.permutationGL_swap_mul_swap_same_eq_transvectionWeylElement_mul`). Since the
-three-cycles generate the alternating group, **every even permutation matrix is elementary**, over
-every ring.
+Over a possibly noncommutative ring $`A`, the signed Weyl word
+$`n_{ij} = e_{ij}(1) e_{ji}(-1) e_{ij}(1)` is a product of three elementary matrices. It is the
+permutation matrix of the transposition of $`i` and $`j` with one row negated
+({name}`TauCeti.transvectionWeylElement_eq_diagGL_mul_permutationGL`), and the product of two such
+words can cancel the signs: the permutation matrix of the three-cycle $`(i\ j)(i\ k)` is
+$`n_{ij} n_{ki}` ({name}`TauCeti.permutationGL_swap_mul_swap_same_eq_transvectionWeylElement_mul`).
+Since the three-cycles generate the alternating group, *every even permutation matrix is
+elementary*, over every ring.
 
 The parity condition cannot be dropped in general: over a commutative ring the determinant of the
-permutation matrix of `σ` is the sign of `σ`, and elementary matrices have determinant one, so
-when `-1 ≠ 1` the permutation matrix of `σ` is elementary exactly when `σ` is even. When
-`-1 = 1`, as over `𝔽₂`, the signed Weyl word is itself the permutation matrix of a
-transposition, and every permutation matrix is elementary.
+permutation matrix of $`\sigma` is the sign of $`\sigma`, and elementary matrices have determinant
+one, so when $`-1 \ne 1` the permutation matrix of $`\sigma` is elementary exactly when $`\sigma` is
+even. When $`-1 = 1`, as over $`\mathbb{F}_2`, the signed Weyl word is itself the permutation matrix
+of a transposition, and every permutation matrix is elementary.
 
 Even permutation matrices let one move elementary matrices and blocks between coordinates by
-conjugation inside the elementary subgroup, without leaving it. For a cycle of even length a sign
-is needed: the **signed cyclic permutation matrix** of size `m + 1` sends the first standard basis
-vector to the last one and the `(k + 1)`-st to minus the `k`-th. It is elementary by induction on
-`m`: multiplied on the right by `n₀₁`, the one of size `m + 2` becomes the one of size `m + 1`
-placed on the last `m + 1` coordinates. Conjugation by it moves the upper left `m × m` block of a
-matrix to the lower right.
+conjugation inside the elementary subgroup, without leaving it. For a cycle of even length a sign is
+needed: the *signed cyclic permutation matrix* of size $`m + 1` sends the first standard basis
+vector to the last one and the $`(k + 1)`-st to minus the $`k`-th. It is elementary by induction on
+$`m`: multiplied on the right by $`n_{01}`, the one of size $`m + 2` becomes the one of size
+$`m + 1` placed on the last $`m + 1` coordinates. Conjugation by it moves the upper left
+$`m \times m` block of a matrix to the lower right.
 
 ## Main definitions
 
-* `TauCeti.signedCycleGL m`: the signed cyclic permutation matrix of size `m + 1`.
+* {forward}`TauCeti.signedCycleGL` $`m`: the signed cyclic permutation matrix of size $`m + 1`.
 
 ## Main results
 
-* `TauCeti.transvectionWeylElement_mem_elementarySubgroup`: the signed Weyl word is elementary.
-* `TauCeti.permutationGL_mem_elementarySubgroup`: the permutation matrix of an even permutation
-  is elementary.
-* `TauCeti.permutationGL_mem_elementarySubgroup_of_neg_one_eq_one`: if `-1 = 1` in `A`, every
-  permutation matrix is elementary.
-* `TauCeti.permutationGL_mem_elementarySubgroup_iff`: over a commutative ring in which
-  `-1 ≠ 1`, a permutation matrix is elementary exactly when the permutation is even.
-* `TauCeti.coe_signedCycleGL_apply`, `TauCeti.coe_signedCycleGL_inv_mul_mul_signedCycleGL_apply`:
-  the entries of the signed cyclic permutation matrix and of its conjugates.
-* `TauCeti.signedCycleGL_inv_mul_transvectionUnit_mul_signedCycleGL`: conjugation by the signed
-  cyclic permutation matrix moves the lower left elementary matrix `e_{m,0}(t)` to `e_{0,1}(-t)`.
-* `TauCeti.signedCycleGL_zero`, `TauCeti.signedCycleGL_succ_mul_transvectionWeylElement`,
-  `TauCeti.signedCycleGL_mem_elementarySubgroup`: the recursion for the signed cyclic permutation
-  matrix, and hence that it is elementary.
+* {forward}`TauCeti.transvectionWeylElement_mem_elementarySubgroup`: the signed Weyl word is
+  elementary.
+* {forward}`TauCeti.permutationGL_mem_elementarySubgroup`: the permutation matrix of an even
+  permutation is elementary.
+* {forward}`TauCeti.permutationGL_mem_elementarySubgroup_of_neg_one_eq_one`: if $`-1 = 1` in $`A`,
+  every permutation matrix is elementary.
+* {forward}`TauCeti.permutationGL_mem_elementarySubgroup_iff`: over a commutative ring in which
+  $`-1 \ne 1`, a permutation matrix is elementary exactly when the permutation is even.
+* {forward}`TauCeti.coe_signedCycleGL_apply`,
+  {forward}`TauCeti.coe_signedCycleGL_inv_mul_mul_signedCycleGL_apply`: the entries of the signed
+  cyclic permutation matrix and of its conjugates.
+* {forward}`TauCeti.signedCycleGL_inv_mul_transvectionUnit_mul_signedCycleGL`: conjugation by the
+  signed cyclic permutation matrix moves the lower left elementary matrix $`e_{m,0}(t)` to
+  $`e_{0,1}(-t)`.
+* {forward}`TauCeti.signedCycleGL_zero`,
+  {forward}`TauCeti.signedCycleGL_succ_mul_transvectionWeylElement`,
+  {forward}`TauCeti.signedCycleGL_mem_elementarySubgroup`: the recursion for the signed cyclic
+  permutation matrix, and hence that it is elementary.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, 1.2.1, where the signed Weyl word and the elementary
   even permutation matrices appear.
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §9,
-  where `wᵢⱼ(u) = xᵢⱼ(u) xⱼᵢ(-u⁻¹) xᵢⱼ(u)` is the Steinberg-group lift of the signed Weyl word.
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §9,
+  where $`w_{ij}(u) = x_{ij}(u) x_{ji}(-u^{-1}) x_{ij}(u)` is the Steinberg-group lift of the signed
+  Weyl word.
 -/
 
 public section
@@ -77,7 +85,7 @@ section Ring
 
 variable {A : Type*} [Ring A]
 
-/-- The signed Weyl word `eᵢⱼ(1) eⱼᵢ(-1) eᵢⱼ(1)` is elementary. -/
+/-- The signed Weyl word $`e_{ij}(1) e_{ji}(-1) e_{ij}(1)` is elementary. -/
 theorem transvectionWeylElement_mem_elementarySubgroup {i j : n} (hij : i ≠ j) :
     transvectionWeylElement (A := A) hij ∈ elementarySubgroup n A := by
   rw [transvectionWeylElement_def]
@@ -85,7 +93,7 @@ theorem transvectionWeylElement_mem_elementarySubgroup {i j : n} (hij : i ≠ j)
     (transvectionUnit_mem_elementarySubgroup hij.symm (-1)))
     (transvectionUnit_mem_elementarySubgroup hij 1)
 
-/-- **Even permutation matrices are elementary.** Over every ring, the permutation matrix of an
+/-- *Even permutation matrices are elementary.* Over every ring, the permutation matrix of an
 even permutation is a product of elementary matrices. -/
 theorem permutationGL_mem_elementarySubgroup {σ : Perm n} (hσ : σ ∈ alternatingGroup n) :
     permutationGL σ ∈ elementarySubgroup n A := by
@@ -101,8 +109,8 @@ theorem permutationGL_mem_elementarySubgroup {σ : Perm n} (hσ : σ ∈ alterna
   exact mul_mem (transvectionWeylElement_mem_elementarySubgroup hga)
     (transvectionWeylElement_mem_elementarySubgroup hgga.symm)
 
-/-- If `-1 = 1` in `A`, as over `𝔽₂`, every permutation matrix is elementary: the signed Weyl word
-is then the permutation matrix of a transposition. -/
+/-- If $`-1 = 1` in {lean}`A`, as over $`\mathbb{F}_2`, every permutation matrix is elementary: the
+signed Weyl word is then the permutation matrix of a transposition. -/
 theorem permutationGL_mem_elementarySubgroup_of_neg_one_eq_one (h : (-1 : A) = 1)
     (σ : Perm n) : permutationGL σ ∈ elementarySubgroup n A := by
   have hu : (-1 : Aˣ) = 1 := Units.ext h
@@ -122,18 +130,18 @@ section SignedCycle
 
 variable {A : Type*} [Ring A]
 
-/-- The **signed cyclic permutation matrix** of size `m + 1`: it sends the first standard basis
-vector to the last one and, for `k < m`, the `(k + 1)`-st to minus the `k`-th. It is the
-permutation matrix of `(finRotate (m + 1)).symm`, which sends `c` to `c - 1`, with every row but
-the last negated. Conjugation by it moves the upper left `m × m` block of a matrix to the lower
-right (`TauCeti.coe_signedCycleGL_inv_mul_mul_signedCycleGL_apply`), and it is elementary
-(`TauCeti.signedCycleGL_mem_elementarySubgroup`). -/
+/-- The *signed cyclic permutation matrix* of size $`m + 1`: it sends the first standard basis
+vector to the last one and, for $`k < m`, the $`(k + 1)`-st to minus the $`k`-th. It is the
+permutation matrix of {lean}`(finRotate (m + 1)).symm`, which sends $`c` to $`c - 1`, with every row
+but the last negated. Conjugation by it moves the upper left $`m \times m` block of a matrix to the
+lower right ({forward}`TauCeti.coe_signedCycleGL_inv_mul_mul_signedCycleGL_apply`), and it is
+elementary ({forward}`TauCeti.signedCycleGL_mem_elementarySubgroup`). -/
 def signedCycleGL (m : ℕ) : GL (Fin (m + 1)) A :=
   GeneralLinearGroup.diagonal (fun c ↦ if c = Fin.last m then 1 else -1) *
       permutationGL (finRotate (m + 1)).symm
 
-/-- The entries of the signed cyclic permutation matrix: the only nonzero entry of the `c`-th
-column lies in the row `c - 1`; it is `1` in the first column and `-1` in the others. -/
+/-- The entries of the signed cyclic permutation matrix: the only nonzero entry of the {lean}`c`-th
+column lies in the row $`c - 1`; it is $`1` in the first column and $`-1` in the others. -/
 theorem coe_signedCycleGL_apply (m : ℕ) (a c : Fin (m + 1)) :
     (signedCycleGL (A := A) m : Matrix (Fin (m + 1)) (Fin (m + 1)) A) a c =
       if a = c - 1 then (if c = 0 then 1 else -1) else 0 := by
@@ -145,10 +153,11 @@ theorem coe_signedCycleGL_apply (m : ℕ) (a c : Fin (m + 1)) :
     split_ifs <;> simp
   · simp only [h, ↓reduceIte]
 
-/-- Conjugation by the signed cyclic permutation matrix shifts both indices down by one, up to
-sign: the `(i, j)` entry of `(signedCycleGL m)⁻¹ * g * signedCycleGL m` is `g (i - 1) (j - 1)`,
-negated when exactly one of `i` and `j` is `0`. Since `(k + 1) - 1 = k` for `k < m`, the lower
-right `m × m` block of the conjugate is the upper left block of `g`. -/
+/-- Conjugation by the signed cyclic permutation matrix shifts both indices down by one, up to sign:
+the $`(i, j)` entry of {lean}`(signedCycleGL m)⁻¹ * g * signedCycleGL m` is
+{lean}`g (i - 1) (j - 1)`, negated when exactly one of {lean}`i` and {lean}`j` is $`0`. Since
+$`(k + 1) - 1 = k` for $`k < m`, the lower right $`m \times m` block of the conjugate is the upper
+left block of {lean}`g`. -/
 theorem coe_signedCycleGL_inv_mul_mul_signedCycleGL_apply (m : ℕ) (g : GL (Fin (m + 1)) A)
     (i j : Fin (m + 1)) :
     (((signedCycleGL m)⁻¹ * g * signedCycleGL m : GL (Fin (m + 1)) A) :
@@ -165,9 +174,10 @@ theorem coe_signedCycleGL_inv_mul_mul_signedCycleGL_apply (m : ℕ) (g : GL (Fin
   simp only [finRotate_symm_apply, sub_eq_iff_eq_add, Fin.last_add_one]
   split_ifs <;> simp
 
-/-- The conjugation `x ↦ σ⁻¹ x σ` by the signed cyclic permutation matrix `σ` moves the lower left
-elementary matrix `e_{m,0}(t)` to `e_{0,1}(-t)`: the diagonal factor of `σ` rescales `t` by
-`1⁻¹ · t · (-1)`, and its permutation factor moves the indices `(m, 0)` to `(0, 1)`. -/
+/-- The conjugation $`x \mapsto \sigma^{-1} x \sigma` by the signed cyclic permutation matrix
+$`\sigma` moves the lower left elementary matrix $`e_{m,0}(t)` to $`e_{0,1}(-t)`: the diagonal
+factor of $`\sigma` rescales {lean}`t` by $`1^{-1} \cdot t \cdot (-1)`, and its permutation factor
+moves the indices $`(m, 0)` to $`(0, 1)`. -/
 theorem signedCycleGL_inv_mul_transvectionUnit_mul_signedCycleGL (m : ℕ) [NeZero m] (t : A) :
     (signedCycleGL m)⁻¹ * transvectionUnit Fin.last_pos'.ne' t * signedCycleGL m =
       transvectionUnit (Fin.succ_ne_zero (0 : Fin m)).symm (-t) := by
@@ -178,8 +188,9 @@ theorem signedCycleGL_inv_mul_transvectionUnit_mul_signedCycleGL (m : ℕ) [NeZe
   simp [(Fin.last_pos' (n := m)).ne]
 
 /-- The recursion for the signed cyclic permutation matrix: multiplied on the right by the signed
-Weyl word `n₀₁`, the one of size `m + 2` becomes `diag(1, signedCycleGL m)`, the one of size
-`m + 1` placed on the last `m + 1` coordinates. -/
+Weyl word $`n_{01}`, the one of size $`m + 2` becomes
+$`\operatorname{diag}(1, \operatorname{signedCycleGL}(m))`, the one of size $`m + 1` placed on the
+last $`m + 1` coordinates. -/
 theorem signedCycleGL_succ_mul_transvectionWeylElement (m : ℕ) :
     signedCycleGL (m + 1) * transvectionWeylElement (A := A) (Fin.zero_ne_one (n := m)) =
       (Fin.succEmb (m + 1)).extendGL A (signedCycleGL m) := by
@@ -233,7 +244,7 @@ theorem signedCycleGL_zero : signedCycleGL (A := A) 0 = 1 := by
   rw [coe_signedCycleGL_apply]
   simp
 
-/-- **The signed cyclic permutation matrix is elementary.** -/
+/-- *The signed cyclic permutation matrix is elementary.* -/
 theorem signedCycleGL_mem_elementarySubgroup (m : ℕ) :
     signedCycleGL m ∈ elementarySubgroup (Fin (m + 1)) A := by
   induction m with
@@ -251,8 +262,8 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- Over a commutative ring in which `-1 ≠ 1`, the permutation matrix of `σ` is elementary
-exactly when `σ` is even: elementary matrices have determinant one, and the determinant of a
+/-- Over a commutative ring in which $`-1 \ne 1`, the permutation matrix of {lean}`σ` is elementary
+exactly when {lean}`σ` is even: elementary matrices have determinant one, and the determinant of a
 permutation matrix is the sign of the permutation. -/
 theorem permutationGL_mem_elementarySubgroup_iff (h : (-1 : R) ≠ 1) {σ : Perm n} :
     permutationGL σ ∈ elementarySubgroup n R ↔ σ ∈ alternatingGroup n := by

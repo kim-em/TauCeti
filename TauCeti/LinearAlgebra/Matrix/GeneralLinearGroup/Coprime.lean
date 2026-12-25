@@ -12,31 +12,36 @@ import Mathlib.Algebra.EuclideanDomain.Int
 import Mathlib.Data.Nat.Prime.Int
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Rows and columns of invertible `2 × 2` matrices are coprime
+# Rows and columns of invertible $`2 \times 2` matrices are coprime
 
-The determinant `a d - b c` of an invertible `2 × 2` matrix `!![a, b; c, d]` over a commutative
-ring is a unit, so each row and each column of the matrix generates the unit ideal. These are the
-`GL₂` versions of Mathlib's `Matrix.SpecialLinearGroup.isCoprime_row` and
-`Matrix.SpecialLinearGroup.isCoprime_col`, where the determinant is `1`; the proofs follow those.
+The determinant $`a d - b c` of an invertible $`2 \times 2` matrix {forward_lean}`!![a, b; c, d]`
+over a commutative ring is a unit, so each row and each column of the matrix generates the unit
+ideal. These are the $`\operatorname{GL}_2` versions of Mathlib's
+{name}`Matrix.SpecialLinearGroup.isCoprime_row` and {name}`Matrix.SpecialLinearGroup.isCoprime_col`,
+where the determinant is $`1`; the proofs follow those.
 
-Over `ℤ` this says that the image of a primitive vector under `GL (Fin 2) ℤ` is again primitive,
-for instance that an integral change of basis of the first homology of a torus carries the
-coordinate curves to simple closed curves.
+Over $`\mathbb{Z}` this says that the image of a primitive vector under {lean}`GL (Fin 2) ℤ` is
+again primitive, for instance that an integral change of basis of the first homology of a torus
+carries the coordinate curves to simple closed curves.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.isUnit_mul_sub_mul`: the determinant `a d - b c` is a unit.
-* `Matrix.GeneralLinearGroup.isCoprime_row`: the two entries of a row are coprime.
-* `Matrix.GeneralLinearGroup.isCoprime_col`: the two entries of a column are coprime.
-* `Matrix.GeneralLinearGroup.exists_dvd_mul_sub_row_zero`: conversely, over a Bézout ring a vector
-  nonzero modulo an irreducible `p` is, up to a scalar, congruent modulo `p` to the first row of an
-  invertible matrix.
-* `Matrix.GeneralLinearGroup.intCast_comp_row_ne_zero`: a row of `g ∈ GL₂(ℤ)` is nonzero modulo
-  every `p ≠ 1`.
-* `Matrix.GeneralLinearGroup.exists_mk_row_eq`: every point of `ℙ¹(𝔽_p)` is the reduction of the
-  first row of some `g ∈ GL₂(ℤ)`.
+* {forward}`Matrix.GeneralLinearGroup.isUnit_mul_sub_mul`: the determinant $`a d - b c` is a unit.
+* {forward}`Matrix.GeneralLinearGroup.isCoprime_row`: the two entries of a row are coprime.
+* {forward}`Matrix.GeneralLinearGroup.isCoprime_col`: the two entries of a column are coprime.
+* {forward}`Matrix.GeneralLinearGroup.exists_dvd_mul_sub_row_zero`: conversely, over a Bézout ring a
+  vector nonzero modulo an irreducible $`p` is, up to a scalar, congruent modulo $`p` to the first
+  row of an invertible matrix.
+* {forward}`Matrix.GeneralLinearGroup.intCast_comp_row_ne_zero`: a row of
+  $`g \in \operatorname{GL}_2(\mathbb{Z})` is nonzero modulo every $`p \ne 1`.
+* {forward}`Matrix.GeneralLinearGroup.exists_mk_row_eq`: every point of
+  $`\mathbb{P}^1(\mathbb{F}_p)` is the reduction of the first row of some
+  $`g \in \operatorname{GL}_2(\mathbb{Z})`.
 -/
 
 public section
@@ -45,12 +50,13 @@ namespace Matrix.GeneralLinearGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- The determinant `a d - b c` of an invertible `2 × 2` matrix `!![a, b; c, d]` is a unit. -/
+/-- The determinant $`a d - b c` of an invertible $`2 \times 2` matrix
+{forward_lean}`!![a, b; c, d]` is a unit. -/
 theorem isUnit_mul_sub_mul (A : GL (Fin 2) R) : IsUnit (A 0 0 * A 1 1 - A 0 1 * A 1 0) := by
   rw [← det_fin_two]
   exact isUnits_det_units A
 
-/-- The two entries of a row of an invertible `2 × 2` matrix are coprime. -/
+/-- The two entries of a row of an invertible $`2 \times 2` matrix are coprime. -/
 theorem isCoprime_row (A : GL (Fin 2) R) (i : Fin 2) : IsCoprime (A i 0) (A i 1) := by
   obtain ⟨u, hu⟩ := isUnit_mul_sub_mul A
   have hdet : ((u⁻¹ : Rˣ) : R) * (A 0 0 * A 1 1 - A 0 1 * A 1 0) = 1 := by
@@ -60,7 +66,7 @@ theorem isCoprime_row (A : GL (Fin 2) R) (i : Fin 2) : IsCoprime (A i 0) (A i 1)
   | 1 => ⟨-(u⁻¹ * A 0 1), u⁻¹ * A 0 0, ?_⟩ <;>
   · linear_combination hdet
 
-/-- The two entries of a column of an invertible `2 × 2` matrix are coprime. -/
+/-- The two entries of a column of an invertible $`2 \times 2` matrix are coprime. -/
 theorem isCoprime_col (A : GL (Fin 2) R) (j : Fin 2) : IsCoprime (A 0 j) (A 1 j) := by
   obtain ⟨u, hu⟩ := isUnit_mul_sub_mul A
   have hdet : ((u⁻¹ : Rˣ) : R) * (A 0 0 * A 1 1 - A 0 1 * A 1 0) = 1 := by
@@ -70,9 +76,9 @@ theorem isCoprime_col (A : GL (Fin 2) R) (j : Fin 2) : IsCoprime (A 0 j) (A 1 j)
   | 1 => ⟨-(u⁻¹ * A 1 0), u⁻¹ * A 0 0, ?_⟩ <;>
   · linear_combination hdet
 
-/-- **A converse modulo an irreducible.** Over a Bézout ring, a vector `(z₁, z₂)` that is nonzero
-modulo an irreducible `p` becomes, after scaling by some `α`, congruent modulo `p` to the first row
-of an invertible `2 × 2` matrix. -/
+/-- *A converse modulo an irreducible.* Over a Bézout ring, a vector $`(z_1, z_2)` that is nonzero
+modulo an irreducible {lean}`p` becomes, after scaling by some $`\alpha`, congruent modulo {lean}`p`
+to the first row of an invertible $`2 \times 2` matrix. -/
 theorem exists_dvd_mul_sub_row_zero [IsBezout R] {p : R} (hp : Irreducible p) {z₁ z₂ : R}
     (h : ¬(p ∣ z₁ ∧ p ∣ z₂)) :
     ∃ (g : GL (Fin 2) R) (α : R), p ∣ α * z₁ - g 0 0 ∧ p ∣ α * z₂ - g 0 1 := by
@@ -91,8 +97,8 @@ theorem exists_dvd_mul_sub_row_zero [IsBezout R] {p : R} (hp : Irreducible p) {z
     · simp
 
 open scoped LinearAlgebra.Projectivization in
-/-- The reduction modulo `p ≠ 1` of a row of `g ∈ GL₂(ℤ)` is nonzero, as the row is
-primitive. -/
+/-- The reduction modulo $`p \ne 1` of a row of $`g \in \operatorname{GL}_2(\mathbb{Z})` is nonzero,
+as the row is primitive. -/
 theorem intCast_comp_row_ne_zero {p : ℕ} [Nontrivial (ZMod p)] (g : GL (Fin 2) ℤ) (i : Fin 2) :
     (Int.cast ∘ (g : Matrix (Fin 2) (Fin 2) ℤ) i : Fin 2 → ZMod p) ≠ 0 := by
   intro h
@@ -105,7 +111,8 @@ theorem intCast_comp_row_ne_zero {p : ℕ} [Nontrivial (ZMod p)] (g : GL (Fin 2)
   exact not_subsingleton (ZMod 1) inferInstance
 
 open scoped LinearAlgebra.Projectivization in
-/-- Every point of `ℙ¹(𝔽_p)` is the reduction of the first row of some `g ∈ GL₂(ℤ)`. -/
+/-- Every point of $`\mathbb{P}^1(\mathbb{F}_p)` is the reduction of the first row of some
+$`g \in \operatorname{GL}_2(\mathbb{Z})`. -/
 theorem exists_mk_row_eq {p : ℕ} [Fact p.Prime] (x : ℙ (ZMod p) (Fin 2 → ZMod p)) :
     ∃ (g : GL (Fin 2) ℤ) (hg : (Int.cast ∘ (g : Matrix (Fin 2) (Fin 2) ℤ) 0 : Fin 2 → ZMod p) ≠ 0),
       Projectivization.mk (ZMod p) _ hg = x := by

@@ -11,37 +11,44 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Normalize
 import Mathlib.Algebra.CharZero.Infinite
 import TauCeti.Algebra.GroupWithZero.Units.Basic
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive diagonal subgroup of the general linear group
 
-Over a linearly ordered field `𝕜`, the invertible diagonal matrices whose diagonal entries are all
-positive form a subgroup `TauCeti.posDiagonalSubgroup ι 𝕜` of `GL ι 𝕜`: products and inverses of
-positive diagonal matrices are computed entrywise, and products and inverses of positive scalars
-are positive. It lies inside the diagonal torus (`TauCeti.posDiagonalSubgroup_le_diagonalTorus`).
+Over a linearly ordered field $`\mathbb{k}`, the invertible diagonal matrices whose diagonal entries
+are all positive form a subgroup {forward_lean}`TauCeti.posDiagonalSubgroup ι 𝕜` of
+$`\operatorname{GL} \iota \mathbb{k}`: products and inverses of positive diagonal matrices are
+computed entrywise, and products and inverses of positive scalars are positive. It lies inside the
+diagonal torus ({forward}`TauCeti.posDiagonalSubgroup_le_diagonalTorus`).
 
-Over `𝕜 = ℝ` this is the factor `A` of the Iwasawa decomposition `GL n ℝ = K A N`.
+Over $`\mathbb{k} = \mathbb{R}` this is the factor $`A` of the Iwasawa decomposition
+$`\operatorname{GL} n \mathbb{R} = K A N`.
 
 ## Main definitions
 
-* `TauCeti.posDiagonalSubgroup ι 𝕜`: the diagonal matrices with positive diagonal entries, as a
-  subgroup of `GL ι 𝕜`.
+* {forward}`TauCeti.posDiagonalSubgroup` of ι and 𝕜: the diagonal matrices with positive diagonal
+  entries, as a subgroup of $`\operatorname{GL} \iota \mathbb{k}`.
 
 ## Main results
 
-* `TauCeti.mem_posDiagonalSubgroup_iff`: membership means being the diagonal matrix of a family
-  of positive scalars.
-* `TauCeti.coe_inv_of_mem_posDiagonalSubgroup`: the inverse of a positive diagonal matrix is the
-  diagonal matrix of the inverse entries.
-* `TauCeti.det_pos_of_mem_posDiagonalSubgroup`: a positive diagonal matrix has positive
+* {forward}`TauCeti.mem_posDiagonalSubgroup_iff`: membership means being the diagonal matrix of a
+  family of positive scalars.
+* {forward}`TauCeti.coe_inv_of_mem_posDiagonalSubgroup`: the inverse of a positive diagonal matrix
+  is the diagonal matrix of the inverse entries.
+* {forward}`TauCeti.det_pos_of_mem_posDiagonalSubgroup`: a positive diagonal matrix has positive
   determinant.
-* `TauCeti.diagGL_mem_posDiagonalSubgroup_iff`: `GeneralLinearGroup.diagonal t` is positive diagonal
-  exactly when every
-  `t i` is positive.
-* `TauCeti.centralizer_posDiagonalSubgroup`: the centralizer of the positive diagonal subgroup in
-  `GL n 𝕜` is the diagonal torus, since positive diagonal matrices separate the coordinates.
-* `TauCeti.normalizer_posDiagonalSubgroup`: the normalizer of the positive diagonal subgroup in
-  `GL n 𝕜` is the normalizer of the diagonal torus, the group of monomial matrices.
+* {forward}`TauCeti.diagGL_mem_posDiagonalSubgroup_iff`:
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` is positive
+  diagonal exactly when every $`t(i)` is positive.
+* {forward}`TauCeti.centralizer_posDiagonalSubgroup`: the centralizer of the positive diagonal
+  subgroup in $`\operatorname{GL} n \mathbb{k}` is the diagonal torus, since positive diagonal
+  matrices separate the coordinates.
+* {forward}`TauCeti.normalizer_posDiagonalSubgroup`: the normalizer of the positive diagonal
+  subgroup in $`\operatorname{GL} n \mathbb{k}` is the normalizer of the diagonal torus, the group
+  of monomial matrices.
 -/
 
 public section
@@ -53,8 +60,8 @@ namespace TauCeti
 variable (ι : Type*) [Fintype ι] [DecidableEq ι] (𝕜 : Type*) [Field 𝕜] [LinearOrder 𝕜]
   [IsStrictOrderedRing 𝕜]
 
-/-- **The positive diagonal subgroup** of `GL ι 𝕜`: the invertible matrices that are diagonal with
-positive diagonal entries. -/
+/-- *The positive diagonal subgroup* of {lean}`GL ι 𝕜`: the invertible matrices that are diagonal
+with positive diagonal entries. -/
 def posDiagonalSubgroup : Subgroup (GL ι 𝕜) where
   carrier := {g | ∃ d : ι → 𝕜, (∀ i, 0 < d i) ∧ (g : Matrix ι ι 𝕜) = diagonal d}
   one_mem' := ⟨1, fun _ => one_pos, by simp⟩
@@ -100,9 +107,8 @@ theorem det_pos_of_mem_posDiagonalSubgroup {g : GL ι 𝕜} (hg : g ∈ posDiago
   rw [hgd, det_diagonal]
   exact Finset.prod_pos fun i _ => hd i
 
-/-- The diagonal element `GeneralLinearGroup.diagonal t` lies in the positive diagonal subgroup
-exactly when every
-unit `t i` is positive. -/
+/-- The diagonal element {lean}`GeneralLinearGroup.diagonal t` lies in the positive diagonal
+subgroup exactly when every unit $`t(i)` is positive. -/
 @[simp]
 theorem diagGL_mem_posDiagonalSubgroup_iff {t : ι → 𝕜ˣ} :
     GeneralLinearGroup.diagonal t ∈ posDiagonalSubgroup ι 𝕜 ↔ ∀ i, 0 < (t i : 𝕜) := by
@@ -119,10 +125,10 @@ theorem posDiagonalSubgroup_le_diagonalTorus (n : ℕ) :
   rw [mem_diagonalTorus_iff, hg]
   exact isDiag_diagonal d
 
-/-- **Positive diagonal matrices separate coordinates**: for distinct coordinates `i ≠ j` there is
-a positive diagonal matrix `GeneralLinearGroup.diagonal t` with `t i ≠ t j`, namely the one with `2`
-at `i` and `1`
-elsewhere. -/
+/-- *Positive diagonal matrices separate coordinates*: for distinct coordinates $`i \ne j` there is
+a positive diagonal matrix
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` with
+$`t i \ne t j`, namely the one with $`2` at {lean}`i` and $`1` elsewhere. -/
 private theorem exists_diagGL_mem_posDiagonalSubgroup_ne {i j : ι} (hij : i ≠ j) :
     ∃ t : ι → 𝕜ˣ, GeneralLinearGroup.diagonal t ∈ posDiagonalSubgroup ι 𝕜 ∧ t i ≠ t j := by
   refine ⟨Pi.mulSingle i (Units.mk0 2 two_ne_zero),
@@ -131,7 +137,7 @@ private theorem exists_diagGL_mem_posDiagonalSubgroup_ne {i j : ι} (hij : i ≠
   · simp [Pi.mulSingle_eq_of_ne hij.symm, Units.ext_iff]
 
 variable (𝕜) in
-/-- **The centralizer of the positive diagonal subgroup is the diagonal torus.** The positive
+/-- *The centralizer of the positive diagonal subgroup is the diagonal torus.* The positive
 diagonal matrices already separate any two coordinates, so an invertible matrix commuting with all
 of them is diagonal. -/
 theorem centralizer_posDiagonalSubgroup (n : ℕ) :
@@ -163,7 +169,7 @@ private theorem mul_mul_inv_mem_posDiagonalSubgroup {g : GL (Fin n) 𝕜}
   exact fun i => diagGL_mem_posDiagonalSubgroup_iff.mp ha _
 
 variable (𝕜 n) in
-/-- **The normalizer of the positive diagonal subgroup is the normalizer of the diagonal torus**:
+/-- *The normalizer of the positive diagonal subgroup is the normalizer of the diagonal torus*:
 an invertible matrix normalizes the positive diagonal matrices exactly when it is monomial. -/
 theorem normalizer_posDiagonalSubgroup :
     Subgroup.normalizer (posDiagonalSubgroup (Fin n) 𝕜 : Set (GL (Fin n) 𝕜)) =

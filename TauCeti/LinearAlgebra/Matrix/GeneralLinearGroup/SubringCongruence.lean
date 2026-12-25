@@ -8,27 +8,37 @@ module
 public import Mathlib.Algebra.Group.Submonoid.Units
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import TauCeti.Data.Matrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Congruence subgroups of `GL_n` attached to a subring and a scalar
+# Congruence subgroups of $`\operatorname{GL}_n` attached to a subring and a scalar
 
-Let `R` be a commutative ring, `𝒪 ⊆ R` a subring and `c : R` a scalar. The invertible matrices
-`γ ∈ GL_n(R)` that are invertible over `𝒪`, in the sense that every entry of `γ` and of `γ⁻¹` lies
-in `𝒪` (so `γ` lies in the units `(𝒪.matrix).toSubmonoid.units` of the matrix subring
-`𝒪.matrix`), and such that every entry of `c • (γ - 1)` lies in `𝒪`, form a subgroup
-`TauCeti.subringCongruenceSubgroup n 𝒪 c` of `GL_n(R)`. The scalar `c` need not lie in `𝒪` or be a
-unit. For a unit `g : Rˣ`, passing `c = (g⁻¹ : Rˣ)` gives the matrices congruent to `1` modulo `g`;
-for the finite adeles `R` of a number field, the integral finite adeles `𝒪` and an integral finite
-idele `g`, these are the principal congruence subgroups of `GL_n` of level `g`, and intersected
-with a unitary group they are the principal congruence levels of algebraic modular forms.
+Let $`R` be a commutative ring, $`\mathcal{O} \subseteq R` a subring and $`c : R` a scalar. The
+invertible matrices $`\gamma \in \operatorname{GL}_n(R)` that are invertible over $`\mathcal{O}`, in
+the sense that every entry of $`\gamma` and of $`\gamma^{-1}` lies in $`\mathcal{O}` (so $`\gamma`
+lies in the subgroup of units {name}`Submonoid.units` of the submonoid
+{name (full := Subsemiring.toSubmonoid)}`toSubmonoid` underlying the matrix subring
+{name}`Subring.matrix` of 𝒪),
+and such that every entry of $`c \cdot (\gamma - 1)` lies in $`\mathcal{O}`, form a subgroup
+{forward}`TauCeti.subringCongruenceSubgroup` applied to n, 𝒪 and c of $`\operatorname{GL}_n(R)`. The
+scalar $`c` need not lie in $`\mathcal{O}` or be a unit. For a unit $`g : R^x`, passing
+$`c = (g^{-1} : R^x)` gives the matrices congruent to $`1` modulo $`g`; for the finite adeles $`R`
+of a number field, the integral finite adeles $`\mathcal{O}` and an integral finite idele $`g`,
+these are the principal congruence subgroups of $`\operatorname{GL}_n` of level $`g`, and
+intersected with a unitary group they are the principal congruence levels of algebraic modular
+forms.
 
 ## Main definitions
 
-* `TauCeti.subringCongruenceSubgroup n 𝒪 c`: the subgroup of `GL_n(R)` described above.
+* {forward}`TauCeti.subringCongruenceSubgroup` applied to n, 𝒪 and c: the subgroup of
+  $`\operatorname{GL}_n(R)` described above.
 
 ## Main results
 
-* `TauCeti.mem_subringCongruenceSubgroup`: membership in terms of the matrix subring `𝒪.matrix`.
+* {forward}`TauCeti.mem_subringCongruenceSubgroup`: membership in terms of the matrix subring
+  {name}`Subring.matrix` of 𝒪.
 -/
 
 public section
@@ -40,9 +50,10 @@ namespace TauCeti
 variable {n : Type*} [Fintype n] [DecidableEq n] {R : Type*} [CommRing R] {𝒪 : Subring R}
 
 variable (n 𝒪) in
-/-- The **congruence subgroup of `GL_n` cut out by a scalar `c` over a subring `𝒪`**: the
-invertible matrices `γ` such that `γ` and `γ⁻¹` lie in the matrix subring `𝒪.matrix`, and such that
-`c • (γ - 1)` lies in `𝒪.matrix`. -/
+/-- The *congruence subgroup of $`\operatorname{GL}_n` cut out by a scalar {lean}`c` over a subring
+{lean}`𝒪`*: the invertible matrices $`\gamma` such that $`\gamma` and $`\gamma^{-1}` lie in the
+matrix subring {name}`Subring.matrix` of 𝒪, and such that $`c \cdot (\gamma - 1)` lies in
+{name}`Subring.matrix` of 𝒪. -/
 def subringCongruenceSubgroup (c : R) : Subgroup (GL n R) where
   carrier := {γ | γ ∈ (𝒪.matrix (n := n)).toSubmonoid.units ∧
     c • ((γ : Matrix n n R) - 1) ∈ 𝒪.matrix}
@@ -67,8 +78,8 @@ def subringCongruenceSubgroup (c : R) : Subgroup (GL n R) where
     exact neg_mem
       (mul_mem (Subring.mem_toSubmonoid.1 ((Submonoid.mem_units_iff _ _).1 hx.1).2) hx.2)
 
-/-- Membership in the congruence subgroup cut out by `c` over `𝒪`, in terms of the matrix subring
-`𝒪.matrix`. -/
+/-- Membership in the congruence subgroup cut out by {lean}`c` over {lean}`𝒪`, in terms of the
+matrix subring {name}`Subring.matrix` of 𝒪. -/
 @[simp]
 theorem mem_subringCongruenceSubgroup {c : R} {γ : GL n R} :
     γ ∈ subringCongruenceSubgroup n 𝒪 c ↔ (γ : Matrix n n R) ∈ 𝒪.matrix ∧

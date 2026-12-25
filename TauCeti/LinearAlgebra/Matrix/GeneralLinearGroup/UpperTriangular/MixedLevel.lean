@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.LevelIndex
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ChineseRemainder
 
+set_option doc.verso true
+
 /-!
 # Principal and block triangular conditions at coprime moduli
 
@@ -18,10 +20,12 @@ initial block and repeated later blocks, the normalized index retains a fixed pr
 factor and an inverse power of the size of the second quotient. The exponent counts the
 entries between pairs of later blocks.
 
-This is the finite-quotient calculation in `New.Data.exists_stdLevelIndex_lastLevel_eq`
-in `New/Determinant/Chain/ChainNorms.lean` of [grh-lean][short-proof].
+This is the finite-quotient calculation in the source's lemma on the standard level index at the
+last level in [New/Determinant/Chain/ChainNorms.lean][ChainNorms] of [grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean
+
+[ChainNorms]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Chain/ChainNorms.lean
 -/
 
 public section
@@ -32,10 +36,11 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- For one initial block `N` and `m` later blocks `T`, let `L j` be the mixed-level index
-at stage `j`, and `G j` the full general linear group order at that stage. The ratio
-`L m * G 0 * (G 1)^m / G m` is the fixed principal rank-`N` order times the normalized
-first-lift cost to the `m`th power, divided by `#(R / J)^(m.choose 2 * #T²)`. -/
+/-- For one initial block {lean}`N` and {lean}`m` later blocks {lean}`T`, let $`L(j)` be the
+mixed-level index at stage $`j`, and $`G(j)` the full general linear group order at that stage. The
+ratio $`L(m) \cdot G(0) \cdot G(1)^m / G(m)` is the fixed principal rank-{lean}`N` order times the
+normalized first-lift cost to the {lean}`m`th power, divided by
+$`\#(R / J)^{\binom{m}{2} \cdot \#T^2}`. -/
 theorem principalBlockTriangularGroup_index_ratio
     (N T : Type*) [Fintype N] [DecidableEq N] [Fintype T] [DecidableEq T]
     (m : ℕ) {I J : Ideal R} (hIJ : IsCoprime I J) [Finite (R ⧸ I)] [Finite (R ⧸ J)] :

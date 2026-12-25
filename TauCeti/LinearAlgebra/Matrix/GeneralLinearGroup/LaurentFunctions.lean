@@ -14,30 +14,35 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 -- `TauCeti.Matrix.GeneralLinearGroup.rationalFunctions`, restricted along
 -- `Matrix.GeneralLinearGroup.diagonal` below.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.PolynomialFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Restricting a rational function on `GL n R` to the diagonal torus
+# Restricting a rational function on $`\operatorname{GL}(n, R)` to the diagonal torus
 
-A rational function on `GL n R` restricts along the diagonal embedding
-`Matrix.GeneralLinearGroup.diagonal` to a
-Laurent function on the torus (`TauCeti.comp_diagGL_mem_laurentFunctions`). The determinant becomes
-the product of the coordinates, hence a character, so inverting a power of it stays inside the
-algebra; a polynomial in the matrix entries becomes a polynomial in the coordinates, because an
-off-diagonal entry of a diagonal matrix vanishes and a diagonal one is a coordinate.
+A rational function on $`\operatorname{GL}(n, R)` restricts along the diagonal embedding
+{name}`Matrix.GeneralLinearGroup.diagonal` to a Laurent function on the torus
+({forward}`TauCeti.comp_diagGL_mem_laurentFunctions`). The determinant becomes the product of the
+coordinates, hence a character, so inverting a power of it stays inside the algebra; a polynomial in
+the matrix entries becomes a polynomial in the coordinates, because an off-diagonal entry of a
+diagonal matrix vanishes and a diagonal one is a coordinate.
 
-This is the step that lets the weight theory of `GL n k` be run inside the algebra of Laurent
-functions built in `TauCeti.LinearAlgebra.Basis.DiagonalTorus.LaurentFunctions`, where distinct
-characters are linearly independent and a weight can therefore be read off an expansion.
+This is the step that lets the weight theory of $`\operatorname{GL}(n, k)` be run inside the algebra
+of Laurent functions built in {module}`TauCeti.LinearAlgebra.Basis.DiagonalTorus.LaurentFunctions`,
+where distinct characters are linearly independent and a weight can therefore be read off an
+expansion.
 
 ## Main results
 
-* `TauCeti.eval_diagGL_mem_laurentFunctions`: a polynomial in the matrix entries restricts to a
-  Laurent function on the diagonal torus.
-* `TauCeti.comp_diagGL_mem_laurentFunctions`: so does a rational function on `GL n R`.
+* {forward}`TauCeti.eval_diagGL_mem_laurentFunctions`: a polynomial in the matrix entries restricts
+  to a Laurent function on the diagonal torus.
+* {forward}`TauCeti.comp_diagGL_mem_laurentFunctions`: so does a rational function on
+  $`\operatorname{GL}(n, R)`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -90,10 +95,10 @@ theorem eval_diagGL_mem_laurentFunctions (P : MvPolynomial (Fin n × Fin n) R) :
     simp only [map_mul, MvPolynomial.eval_X]
     exact mul_mem hP (entry_diagGL_mem_laurentFunctions p)
 
-/-- **A rational function on `GL n R` restricts to a Laurent function on the diagonal torus.**
-The determinant of a diagonal matrix is the product of its coordinates, so the denominator is an
-inverted character and stays inside the algebra, while the numerator is handled by
-`TauCeti.eval_diagGL_mem_laurentFunctions`. -/
+/-- *A rational function on $`\operatorname{GL}(n, R)` restricts to a Laurent function on the
+diagonal torus.* The determinant of a diagonal matrix is the product of its coordinates, so the
+denominator is an inverted character and stays inside the algebra, while the numerator is handled by
+{name}`TauCeti.eval_diagGL_mem_laurentFunctions`. -/
 theorem comp_diagGL_mem_laurentFunctions {f : GL (Fin n) R → R}
     (hf : f ∈ Matrix.GeneralLinearGroup.rationalFunctions R n) :
     (fun t : Fin n → Rˣ ↦ f (GeneralLinearGroup.diagonal t)) ∈ laurentFunctions R (Fin n) := by

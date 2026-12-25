@@ -10,50 +10,59 @@ public import TauCeti.GroupTheory.LeftMultipliers
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ReflectedTranspose
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.StandardForm
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transpose
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflected transpose of a standard form
 
-Let `A` be a commutative ring, `I` an ideal of `A`, `n ≥ 1`, and `κ : GL_n(A, I) → C` a monoid
-homomorphism, where `GL_n(A, I)` is the group of invertible matrices congruent to the identity
-modulo `I`. The reflected transpose `τ` of `GL (n + 1) A`
-(`Matrix.GeneralLinearGroup.reflectedTranspose`) reverses products, exchanges left and right
-corner matrices and fixes `e_{n,0}(t)`. So it carries a standard form
-`g = L(a, y) e_{n,0}(t) R(b, p)` to the standard form `τ g = τ R(b, p) e_{n,0}(t) τ L(a, y)`, whose
-blocks are the transposes of `b` and `a` with their indices rotated by one
-(`Ideal.StandardForm.reflectedTranspose`).
+Let $`A` be a commutative ring, $`I` an ideal of $`A`, $`n \ge 1`, and
+$`\kappa : \operatorname{GL}_n(A, I) \to C` a monoid homomorphism, where
+$`\operatorname{GL}_n(A, I)` is the group of invertible matrices congruent to the identity modulo
+$`I`. The reflected transpose $`\tau` of $`\operatorname{GL}(n + 1, A)`
+({name}`Matrix.GeneralLinearGroup.reflectedTranspose`) reverses products, exchanges left and right
+corner matrices and fixes $`e_{n,0}(t)`. So it carries a standard form
+$`g = L(a, y) e_{n,0}(t) R(b, p)` to the standard form
+$`\tau g = \tau R(b, p) e_{n,0}(t) \tau L(a, y)`, whose blocks are the transposes of $`b` and $`a`
+with their indices rotated by one ({forward}`Ideal.StandardForm.reflectedTranspose`).
 
-Suppose that `κ` satisfies the hypotheses of `Ideal.StandardForm.value_eq_value`, is invariant
-under conjugation by the permutation matrix of the rotation `finRotate n`, which absorbs the
-rotation of the blocks, and has a kernel stable under transposition, with `C` a group. Then the
-value function `f = Ideal.standardFormValue I κ` satisfies the **reflected formula**
-`f(τ g) = f(g)ᵀ`, the right side computed by the anti-automorphism `κ x ↦ κ xᵀ` of the range of
-`κ` (`MonoidHom.rangeOpMulEquiv` for the transpose
-`Matrix.GeneralLinearGroup.transposeMulEquivKerMap` of `GL_n(A, I)`;
-`Ideal.standardFormValue_reflectedTranspose`). Consequently the conjugation stabilizer of `f`, the
-elements `g` with `f(g x g⁻¹) = f(x)` for all `x`, is stable under `τ`
-(`Ideal.unop_reflectedTranspose_mem_conjStabilizer`).
+Suppose that $`\kappa` satisfies the hypotheses of {name}`Ideal.StandardForm.value_eq_value`, is
+invariant under conjugation by the permutation matrix of the rotation {forward_lean}`finRotate n`,
+which absorbs the rotation of the blocks, and has a kernel stable under transposition, with $`C` a
+group. Then the value function $`f`, namely {name}`Ideal.standardFormValue` applied to $`I` and
+$`\kappa`, satisfies the *reflected formula* $`f(\tau g) = f(g)^T`, the right side computed by the
+anti-automorphism $`\kappa x \mapsto \kappa x^T` of the range of $`\kappa`
+({name}`MonoidHom.rangeOpMulEquiv` for the transpose
+{name}`Matrix.GeneralLinearGroup.transposeMulEquivKerMap` of $`\operatorname{GL}_n(A, I)`;
+{forward}`Ideal.standardFormValue_reflectedTranspose`). Consequently the conjugation stabilizer of
+$`f`, the elements $`g` with $`f(g x g^{-1}) = f(x)` for all $`x`, is stable under $`\tau`
+({forward}`Ideal.unop_reflectedTranspose_mem_conjStabilizer`).
 
 ## Main definitions
 
-* `Ideal.StandardForm.reflectedTranspose s`: the reflected transpose of a standard form.
+* {forward}`Ideal.StandardForm.reflectedTranspose` $`s`: the reflected transpose of a standard form.
 
 ## Main results
 
-* `Ideal.StandardForm.coe_reflectedTranspose_a`, `Ideal.StandardForm.coe_reflectedTranspose_b`,
-  `Ideal.StandardForm.reflectedTranspose_y`, `Ideal.StandardForm.reflectedTranspose_p`,
-  `Ideal.StandardForm.reflectedTranspose_t`: the data of the reflected transpose of a standard
-  form.
-* `Ideal.StandardForm.value_reflectedTranspose`: the value of the reflected transpose of a
-  standard form `s` is `κ(bᵀ) κ(aᵀ)`.
-* `Ideal.standardFormValue_reflectedTranspose`: the reflected formula `f(τ g) = f(g)ᵀ`.
-* `Ideal.unop_reflectedTranspose_mem_conjStabilizer`: the conjugation stabilizer of `f` is stable
-  under the reflected transpose.
+* {forward}`Ideal.StandardForm.coe_reflectedTranspose_a`,
+  {forward}`Ideal.StandardForm.coe_reflectedTranspose_b`,
+  {forward}`Ideal.StandardForm.reflectedTranspose_y`,
+  {forward}`Ideal.StandardForm.reflectedTranspose_p`,
+  {forward}`Ideal.StandardForm.reflectedTranspose_t`: the data of the reflected transpose of a
+  standard form.
+* {forward}`Ideal.StandardForm.value_reflectedTranspose`: the value of the reflected transpose of a
+  standard form $`s` is $`\kappa(b^T) \kappa(a^T)`.
+* {forward}`Ideal.standardFormValue_reflectedTranspose`: the reflected formula
+  $`f(\tau g) = f(g)^T`.
+* {forward}`Ideal.unop_reflectedTranspose_mem_conjStabilizer`: the conjugation stabilizer of $`f` is
+  stable under the reflected transpose.
 
 ## References
 
-* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for `SLₙ`
-  (`n ≥ 3`) and `Sp₂ₙ` (`n ≥ 2`)*, Publ. Math. IHÉS **33** (1967), §9.
+* H. Bass, J. Milnor, J.-P. Serre, *Solution of the congruence subgroup problem for
+  $`\operatorname{SL}_n` ($`n \ge 3`) and $`\operatorname{Sp}_{2n}` ($`n \ge 2`)*, Publ. Math. IHÉS
+  *33* (1967), §9.
 
 ## Provenance
 
@@ -71,13 +80,13 @@ namespace Ideal
 
 variable {n : ℕ} [NeZero n] {I : Ideal A} {g : GL (Fin (n + 1)) A}
 
-/-- The **reflected transpose of a standard form** `g = L(a, y) e_{n,0}(t) R(b, p)`. Since the
-reflected transpose `τ` reverses products, exchanges left and right corner matrices and fixes
-`e_{n,0}(t)`, the product `τ R(b, p) e_{n,0}(t) τ L(a, y)` is a standard form of `τ g`. Its left
-block is the transpose of `b` with its indices rotated back by one, and its right block is the
-transpose of `a` with its indices rotated forward by one
-(`Matrix.GeneralLinearGroup.unop_reflectedTranspose_rightCornerGL`,
-`Matrix.GeneralLinearGroup.unop_reflectedTranspose_leftCornerGL`). -/
+/-- The *reflected transpose of a standard form* $`g = L(a, y) e_{n,0}(t) R(b, p)`. Since the
+reflected transpose $`\tau` reverses products, exchanges left and right corner matrices and fixes
+$`e_{n,0}(t)`, the product $`\tau R(b, p) e_{n,0}(t) \tau L(a, y)` is a standard form of $`\tau g`.
+Its left block is the transpose of $`b` with its indices rotated back by one, and its right block is
+the transpose of $`a` with its indices rotated forward by one
+({name}`Matrix.GeneralLinearGroup.unop_reflectedTranspose_rightCornerGL`,
+{name}`Matrix.GeneralLinearGroup.unop_reflectedTranspose_leftCornerGL`). -/
 def StandardForm.reflectedTranspose (s : I.StandardForm g) :
     I.StandardForm (GeneralLinearGroup.reflectedTranspose n g).unop where
   a := ⟨(permutationGL (finRotate n).symm)⁻¹ *
@@ -103,8 +112,8 @@ def StandardForm.reflectedTranspose (s : I.StandardForm g) :
       GeneralLinearGroup.unop_reflectedTranspose_leftCornerGL] at h
     rw [← h, mul_assoc]
 
-/-- The left block of the reflected transpose of `s` is the transpose of the right block of `s`,
-with its indices rotated back by one. -/
+/-- The left block of the reflected transpose of {lean}`s` is the transpose of the right block of
+{lean}`s`, with its indices rotated back by one. -/
 @[simp]
 theorem StandardForm.coe_reflectedTranspose_a (s : I.StandardForm g) :
     (s.reflectedTranspose.a : GL (Fin n) A) = (permutationGL (finRotate n).symm)⁻¹ *
@@ -112,20 +121,21 @@ theorem StandardForm.coe_reflectedTranspose_a (s : I.StandardForm g) :
         permutationGL (finRotate n).symm :=
   (rfl)
 
-/-- The column of the reflected transpose of `s` is the row of `s`, rotated back by one. -/
+/-- The column of the reflected transpose of {lean}`s` is the row of {lean}`s`, rotated back by one.
+-/
 @[simp]
 theorem StandardForm.reflectedTranspose_y (s : I.StandardForm g) :
     s.reflectedTranspose.y = s.p ∘ (finRotate n).symm :=
   (rfl)
 
-/-- The reflected transpose of `s` has the same lower left entry `t` as `s`. -/
+/-- The reflected transpose of {lean}`s` has the same lower left entry $`t` as {lean}`s`. -/
 @[simp]
 theorem StandardForm.reflectedTranspose_t (s : I.StandardForm g) :
     s.reflectedTranspose.t = s.t :=
   (rfl)
 
-/-- The right block of the reflected transpose of `s` is the transpose of the left block of `s`,
-with its indices rotated forward by one. -/
+/-- The right block of the reflected transpose of {lean}`s` is the transpose of the left block of
+{lean}`s`, with its indices rotated forward by one. -/
 @[simp]
 theorem StandardForm.coe_reflectedTranspose_b (s : I.StandardForm g) :
     (s.reflectedTranspose.b : GL (Fin n) A) = (permutationGL (finRotate n))⁻¹ *
@@ -133,7 +143,8 @@ theorem StandardForm.coe_reflectedTranspose_b (s : I.StandardForm g) :
         permutationGL (finRotate n) :=
   (rfl)
 
-/-- The row of the reflected transpose of `s` is the column of `s`, rotated forward by one. -/
+/-- The row of the reflected transpose of {lean}`s` is the column of {lean}`s`, rotated forward by
+one. -/
 @[simp]
 theorem StandardForm.reflectedTranspose_p (s : I.StandardForm g) :
     s.reflectedTranspose.p = s.y ∘ finRotate n :=
@@ -144,9 +155,9 @@ section MulOneClass
 variable {C : Type*} [MulOneClass C]
   (κ : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker →* C)
 
-/-- If `κ` is invariant under conjugation by the permutation matrix of the rotation `finRotate n`,
-the value of the reflected transpose of a standard form `s` is `κ(bᵀ) κ(aᵀ)`, for `a` and `b` the
-blocks of `s`. -/
+/-- If {lean}`κ` is invariant under conjugation by the permutation matrix of the rotation
+{lean}`finRotate n`, the value of the reflected transpose of a standard form {lean}`s` is
+$`\kappa(b^T) \kappa(a^T)`, for $`a` and $`b` the blocks of {lean}`s`. -/
 theorem StandardForm.value_reflectedTranspose
     (hrot : ∀ x x' : (GeneralLinearGroup.map (n := Fin n) (Ideal.Quotient.mk I)).ker,
       (x' : GL (Fin n) A) =
@@ -185,11 +196,12 @@ variable {C : Type*} [Group C]
     κ (GeneralLinearGroup.transposeMulEquivKerMap (Fin n) (Ideal.Quotient.mk I) x).unop = 1)
 
 include hrel hconj hrot in
-/-- **The reflected formula**: under the hypotheses of `Ideal.StandardForm.value_eq_value`,
-invariance under conjugation by the permutation matrix of the rotation `finRotate n` and
-transpose-stability of the kernel of `κ`, the value function at the reflected transpose of `g` is
-the image of its value at `g` under the anti-automorphism `κ x ↦ κ xᵀ` of the range of `κ`. Both
-sides are `1` when `g` has no standard form. -/
+/-- *The reflected formula*: under the hypotheses of {name}`Ideal.StandardForm.value_eq_value`,
+invariance under conjugation by the permutation matrix of the rotation {lean}`finRotate n` and
+transpose-stability of the kernel of {lean}`κ`, the value function at the reflected transpose of
+{lean}`g` is the image of its value at {lean}`g` under the anti-automorphism
+$`\kappa x \mapsto \kappa x^T` of the range of {lean}`κ`. Both sides are $`1` when {lean}`g` has no
+standard form. -/
 theorem standardFormValue_reflectedTranspose (g : GL (Fin (n + 1)) A) :
     I.standardFormValue κ (GeneralLinearGroup.reflectedTranspose n g).unop =
       ((κ.rangeOpMulEquiv
@@ -212,9 +224,9 @@ theorem standardFormValue_reflectedTranspose (g : GL (Fin (n + 1)) A) :
     simp
 
 include hrel hconj hrot htr in
-/-- **The conjugation stabilizer of the value function is stable under the reflected transpose**:
-if conjugation by `g` preserves every value of `f`, so does conjugation by the reflected
-transpose of `g`. -/
+/-- *The conjugation stabilizer of the value function is stable under the reflected transpose*:
+if conjugation by {lean}`g` preserves every value of $`f`, so does conjugation by the reflected
+transpose of {lean}`g`. -/
 theorem unop_reflectedTranspose_mem_conjStabilizer
     (hg : g ∈ Function.conjStabilizer (I.standardFormValue κ)) :
     (GeneralLinearGroup.reflectedTranspose n g).unop ∈

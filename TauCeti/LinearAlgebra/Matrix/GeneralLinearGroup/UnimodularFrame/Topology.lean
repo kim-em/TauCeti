@@ -8,24 +8,32 @@ module
 public import Mathlib.Topology.Algebra.Ring.Basic
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive matrices form a closed and open set
 
-Let `O` be an open and compact subring of a Hausdorff topological ring `A` whose units are open
-in `O`, as for the integers of a finite product of nonarchimedean local fields. The primitive
-matrices over `A`, the images of unimodular frames over `O` (integral matrices with an integral
-left inverse), form a closed and open set (`TauCeti.isClopen_image_map_unimodularFrames`). This
+Let $`O` be an open and compact subring of a Hausdorff topological ring $`A` whose units are open in
+$`O`, as for the integers of a finite product of nonarchimedean local fields. The primitive matrices
+over $`A`, the images of unimodular frames over $`O` (integral matrices with an integral left
+inverse), form a closed and open set ({forward}`TauCeti.isClopen_image_map_unimodularFrames`). This
 combines two facts about frames over a topological ring: they form a closed set when the ring is
-compact Hausdorff (`TauCeti.isClosed_unimodularFrames`), and an open set when its units are open
-(`TauCeti.isOpen_unimodularFrames`).
+compact Hausdorff ({forward}`TauCeti.isClosed_unimodularFrames`), and an open set when its units are
+open ({forward}`TauCeti.isOpen_unimodularFrames`).
 
 ## Formalization source
 
-`New.isClopen_setOf_isPrimitiveMatrix` in `leanprover-community/riemann-hypothesis` at
-`bc0e48a9c6`, `src/New/Determinant/Exchange/MatchingPartners.lean`, Apache 2.0, which descends
-from `lsernau/grh-lean`. There the openness of the units comes from a topologically nilpotent
-uniformizer; here it is a hypothesis on `O`.
+[New.isClopen_setOf_isPrimitiveMatrix][MatchingPartners-395] in
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+at commit bc0e48a9c6,
+[src/New/Determinant/Exchange/MatchingPartners.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/New/Determinant/Exchange/MatchingPartners.lean),
+Apache 2.0, which descends from [lsernau/grh-lean](https://github.com/lsernau/grh-lean). There the
+openness of the units comes from a topologically nilpotent uniformizer; here it is a hypothesis on
+$`O`.
+
+[MatchingPartners-395]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/New/Determinant/Exchange/MatchingPartners.lean#L395
 -/
 
 public section
@@ -39,7 +47,7 @@ section Frames
 variable {R m k : Type*} [TopologicalSpace R] [Fintype m] [DecidableEq k]
 
 /-- Over a compact Hausdorff topological ring, the unimodular frames form a closed set: they are
-the projection of the compact set of pairs `(U, L)` with `L * U = 1`. -/
+the projection of the compact set of pairs $`(U, L)` with $`L \cdot U = 1`. -/
 theorem isClosed_unimodularFrames [Ring R] [IsTopologicalRing R] [CompactSpace R] [T2Space R] :
     IsClosed (unimodularFrames R m k) := by
   have hK : IsCompact {p : Matrix m k R × Matrix k m R | p.2 * p.1 = 1} :=
@@ -51,9 +59,9 @@ theorem isClosed_unimodularFrames [Ring R] [IsTopologicalRing R] [CompactSpace R
   rw [himage]
   exact (hK.image continuous_fst).isClosed
 
-/-- Over a topological commutative ring whose units form an open set, the unimodular frames form
-an open set: if `L * U = 1`, then `L * V` has unit determinant, hence `V` a left inverse, for `V`
-near `U`. -/
+/-- Over a topological commutative ring whose units form an open set, the unimodular frames form an
+open set: if $`L \cdot U = 1`, then $`L \cdot V` has unit determinant, hence $`V` a left inverse,
+for $`V` near $`U`. -/
 theorem isOpen_unimodularFrames [CommRing R] [IsTopologicalRing R] [Finite k]
     (hU : IsOpen {u : R | IsUnit u}) : IsOpen (unimodularFrames R m k) := by
   have := Fintype.ofFinite k
@@ -70,10 +78,10 @@ end Frames
 variable {A m k : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [T2Space A]
   [Fintype m] [Finite k] [DecidableEq k]
 
-/-- Let `O` be an open and compact subring of `A` whose units form an open subset of `O`, as for
-the integers of a finite product of nonarchimedean local fields. Then the primitive `m × k`
-matrices, the images of unimodular frames over `O`, form a closed and open subset of the
-matrices over `A`. -/
+/-- Let {lean}`O` be an open and compact subring of {lean}`A` whose units form an open subset of
+{lean}`O`, as for the integers of a finite product of nonarchimedean local fields. Then the
+primitive $`m \times k` matrices, the images of unimodular frames over {lean}`O`, form a closed and
+open subset of the matrices over {lean}`A`. -/
 theorem isClopen_image_map_unimodularFrames {O : Subring A} (hOo : IsOpen (O : Set A))
     (hOc : IsCompact (O : Set A)) (hU : IsOpen {u : O | IsUnit u}) :
     IsClopen ((fun U : Matrix m k O ↦ U.map O.subtype) '' unimodularFrames O m k) := by

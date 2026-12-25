@@ -8,36 +8,41 @@ module
 public import TauCeti.Data.Fin.Sum
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Long-root transvection subgroups of the symplectic group
 
-For an arbitrary commutative ring `R` (including the zero ring, with no nontriviality, rank, or
-characteristic hypothesis) and `m : ℕ`, this file constructs the elementary one-parameter
-subgroups belonging to the long roots `±2eᵢ` in `Fin (m + m)` coordinates inside
-`TauCeti.GLSymplecticFin m R`.
+For an arbitrary commutative ring $`R` (including the zero ring, with no nontriviality, rank, or
+characteristic hypothesis) and $`m : \mathbb{N}`, this file constructs the elementary one-parameter
+subgroups belonging to the long roots $`\pm2e_i` in {forward_lean}`Fin (m + m)` coordinates inside
+{name}`TauCeti.GLSymplecticFin` with $`m` and $`R`.
 
 The short-root one-parameter subgroups live in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short`, the uniform index
-for all five root families lives in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Index`, and the
-scheme-level root-subgroup morphisms live in
-`TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic`.
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short`,
+the uniform index for all five root families lives in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Index`,
+and the scheme-level root-subgroup morphisms live in
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Symplectic.RootSubgroup.Basic`.
 
 ## Main declarations
 
-* `TauCeti.GLSymplecticFin.reindexGL_transvectionUnit`: reindexing a `Fin (m + m)` transvection
-  along `finSumFinEquiv` recovers the corresponding sum-indexed transvection.
-* `TauCeti.GLSymplecticFin.positiveLongRootTransvectionUnit` and
-  `negativeLongRootTransvectionUnit`: the elementary matrices `x_{±2eᵢ}(c)` in
-  `TauCeti.GLSymplecticFin`.
-* `TauCeti.GLSymplecticFin.positiveLongRootTransvectionHom` and
-  `negativeLongRootTransvectionHom`: the two families of long-root one-parameter subgroups.
+* {forward}`TauCeti.GLSymplecticFin.reindexGL_transvectionUnit`: reindexing a
+  {forward_lean}`Fin (m + m)` transvection along {name}`finSumFinEquiv` recovers the corresponding
+  sum-indexed transvection.
+* {forward}`TauCeti.GLSymplecticFin.positiveLongRootTransvectionUnit` and
+  {forward (full := TauCeti.GLSymplecticFin.negativeLongRootTransvectionUnit)}`negativeLongRootTransvectionUnit`:
+  the elementary matrices $`x_{\pm2e_i}(c)` in {name}`TauCeti.GLSymplecticFin`.
+* {forward}`TauCeti.GLSymplecticFin.positiveLongRootTransvectionHom` and
+  {forward (full := TauCeti.GLSymplecticFin.negativeLongRootTransvectionHom)}`negativeLongRootTransvectionHom`:
+  the two families of long-root one-parameter subgroups.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), 2.10(c), where `Sp₂ₙ` is introduced as the subgroup
-  of `GL₂ₙ` preserving a nondegenerate alternating form.
+* J. S. Milne, _Algebraic Groups_ (2017), 2.10(c), where $`\operatorname{Sp}_{2n}` is introduced as
+  the subgroup of $`\operatorname{GL}_{2n}` preserving a nondegenerate alternating form.
 -/
 
 public section
@@ -50,7 +55,7 @@ universe u
 
 variable {m : ℕ} {R : Type u} [CommRing R]
 
-/-- Reindexing a transvection from `Fin (m + m)` coordinates to sum coordinates recovers the
+/-- Reindexing a transvection from {lean}`Fin (m + m)` coordinates to sum coordinates recovers the
 transvection at the corresponding sum indices. -/
 @[simp]
 theorem reindexGL_transvectionUnit (i j : Fin m ⊕ Fin m) (hij : i ≠ j) (c : R) :
@@ -94,7 +99,7 @@ private theorem lowerLongRoot_mem (i : Fin m) (c : R) :
   rw [hmatrix]
   exact SymplecticGroup.fromBlocks_lower_mem_iff.mpr (by simp)
 
-/-- The symplectic matrix `x_{2eᵢ}(c) = 1 + c E_{i,m+i}`, in `Fin (m + m)` coordinates. -/
+/-- The symplectic matrix $`x_{2e_i}(c) = 1 + c E_{i,m+i}`, in {lean}`Fin (m + m)` coordinates. -/
 def positiveLongRootTransvectionUnit (i : Fin m) (c : R) : GLSymplecticFin m R :=
   ⟨transvectionUnit (Fin.finSumFinEquiv_inl_ne_inr i i) c, by
     rw [mem_iff_reindexGL, reindexGL_transvectionUnit]
@@ -108,7 +113,7 @@ theorem coe_positiveLongRootTransvectionUnit (i : Fin m) (c : R) :
       transvectionUnit (Fin.finSumFinEquiv_inl_ne_inr i i) c :=
   (rfl)
 
-/-- The symplectic matrix `x_{-2eᵢ}(c) = 1 + c E_{m+i,i}`, in `Fin (m + m)` coordinates. -/
+/-- The symplectic matrix $`x_{-2e_i}(c) = 1 + c E_{m+i,i}`, in {lean}`Fin (m + m)` coordinates. -/
 def negativeLongRootTransvectionUnit (i : Fin m) (c : R) : GLSymplecticFin m R :=
   ⟨transvectionUnit (Fin.finSumFinEquiv_inr_ne_inl i i) c, by
     rw [mem_iff_reindexGL, reindexGL_transvectionUnit]
@@ -138,16 +143,16 @@ def negativeLongRootTransvectionHom (i : Fin m) :
   map_mul' c d :=
     Subtype.ext (transvectionUnit_add _ (Multiplicative.toAdd c) (Multiplicative.toAdd d))
 
-/-- The positive long-root one-parameter subgroup sends `c` to the transvection with parameter
-`Multiplicative.toAdd c`. -/
+/-- The positive long-root one-parameter subgroup sends {lean}`c` to the transvection with parameter
+{lean}`Multiplicative.toAdd c`. -/
 @[simp]
 theorem positiveLongRootTransvectionHom_apply (i : Fin m) (c : Multiplicative R) :
     positiveLongRootTransvectionHom i c =
       positiveLongRootTransvectionUnit i (Multiplicative.toAdd c) :=
   (rfl)
 
-/-- The negative long-root one-parameter subgroup sends `c` to the transvection with parameter
-`Multiplicative.toAdd c`. -/
+/-- The negative long-root one-parameter subgroup sends {lean}`c` to the transvection with parameter
+{lean}`Multiplicative.toAdd c`. -/
 @[simp]
 theorem negativeLongRootTransvectionHom_apply (i : Fin m) (c : Multiplicative R) :
     negativeLongRootTransvectionHom i c =
@@ -163,7 +168,7 @@ theorem positiveLongRootTransvectionUnit_add (i : Fin m) (c d : R) :
     ((positiveLongRootTransvectionHom (R := R) i).map_mul
       (Multiplicative.ofAdd c) (Multiplicative.ofAdd d))
 
-/-- The positive long-root transvection with parameter `0` is the identity. -/
+/-- The positive long-root transvection with parameter $`0` is the identity. -/
 @[simp]
 theorem positiveLongRootTransvectionUnit_zero (i : Fin m) :
     positiveLongRootTransvectionUnit (R := R) i 0 = 1 := by
@@ -187,7 +192,7 @@ theorem negativeLongRootTransvectionUnit_add (i : Fin m) (c d : R) :
     ((negativeLongRootTransvectionHom (R := R) i).map_mul
       (Multiplicative.ofAdd c) (Multiplicative.ofAdd d))
 
-/-- The negative long-root transvection with parameter `0` is the identity. -/
+/-- The negative long-root transvection with parameter $`0` is the identity. -/
 @[simp]
 theorem negativeLongRootTransvectionUnit_zero (i : Fin m) :
     negativeLongRootTransvectionUnit (R := R) i 0 = 1 := by

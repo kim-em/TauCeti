@@ -11,49 +11,53 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 public import Mathlib.Topology.Algebra.Monoid.Defs
 public import TauCeti.RepresentationTheory.Character.Twist
 public import TauCeti.RepresentationTheory.OfGL
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting a matrix representation by a character
 
-Let `ρ : G →* GL n R` be a matrix representation and `η : G →* Rˣ` a character with values in the
-units of the same commutative coefficient ring. The **scalar twist** `η.scalarTwist ρ` sends `g`
-to the scalar matrix `η g` times `ρ g`. It is again a homomorphism because scalar matrices are
-central. In Galois-theoretic language this is the representation `η ⊗ ρ`, written in a fixed
-basis; a typical use is to normalize a lift of a residual representation by a finite-order
-character before imposing local deformation conditions, as in the minimal weight-one modularity
-theorems of Calegari–Geraghty.
+Let $`\rho`, a monoid homomorphism from $`G` to $`\mathrm{GL}_n(R)`, be a matrix representation and
+$`\eta`, a monoid homomorphism from $`G` to $`R^\times`, a character with values in the units of the
+same commutative coefficient ring. The *scalar twist* {forward_lean}`MonoidHom.scalarTwist η ρ`
+sends $`g` to the scalar matrix $`\eta g` times $`\rho g`. It is again a homomorphism because scalar
+matrices are central. In Galois-theoretic language this is the representation $`\eta \otimes \rho`,
+written in a fixed basis; a typical use is to normalize a lift of a residual representation by a
+finite-order character before imposing local deformation conditions, as in the minimal weight-one
+modularity theorems of Calegari–Geraghty.
 
-The twist is an action of the group of characters on the representations: the trivial character
-acts trivially, successive twists multiply their characters, and twisting by `η⁻¹` undoes the
-twist by `η`. At each `g` the trace is multiplied by `η g` and the determinant by
-`η g ^ Fintype.card n`. Restriction along a homomorphism, change of coefficients, conjugation
-by an invertible matrix and passage to the associated linear representation all commute with
-twisting, and the projectivization is unchanged. If `η` and `ρ` both have finite image then so
-does the twist, with at most `|im η| * |im ρ|` elements; when the character has finite image, the
-twist has finite image exactly when `ρ` does. Entrywise continuity is preserved when the character
-is continuous.
+The twist is an action of the group of characters on the representations: the trivial character acts
+trivially, successive twists multiply their characters, and twisting by $`\eta^{-1}` undoes the
+twist by $`\eta`. At each $`g` the trace is multiplied by $`\eta g` and the determinant by
+$`(\eta g)^{\operatorname{card}(n)}`. Restriction along a homomorphism, change of coefficients,
+conjugation by an invertible matrix and passage to the associated linear representation all commute
+with twisting, and the projectivization is unchanged. If $`\eta` and $`\rho` both have finite image
+then so does the twist, with at most $`|im \eta| \cdot |im \rho|` elements; when the character has
+finite image, the twist has finite image exactly when $`\rho` does. Entrywise continuity is
+preserved when the character is continuous.
 
 ## Main definitions
 
-* `MonoidHom.scalarTwist η ρ`: the representation `g ↦ η g • ρ g`.
+* {forward_lean}`MonoidHom.scalarTwist η ρ`: the representation $`g \mapsto \eta g \cdot \rho g`.
 
 ## Main results
 
-* `MonoidHom.one_scalarTwist`, `MonoidHom.scalarTwist_scalarTwist`,
-  `MonoidHom.inv_scalarTwist_scalarTwist`: the character group acts by twisting.
-* `MonoidHom.scalarTwist_comp`: restriction along a homomorphism commutes with twisting.
-* `MonoidHom.trace_scalarTwist_apply`, `MonoidHom.det_scalarTwist_apply`: the trace and the
-  determinant of a twist.
-* `MonoidHom.map_comp_scalarTwist`: reduction of coefficients commutes with twisting.
-* `MonoidHom.conj_comp_scalarTwist`: conjugation commutes with twisting.
-* `MonoidHom.ncard_range_scalarTwist_le`: the image of the twist has at most
-  `|im η| * |im ρ|` elements.
-* `MonoidHom.finite_range_scalarTwist_iff`: for a character with finite image, the twist has
-  finite image exactly when the representation does.
+* {forward}`MonoidHom.one_scalarTwist`, {forward}`MonoidHom.scalarTwist_scalarTwist`,
+  {forward}`MonoidHom.inv_scalarTwist_scalarTwist`: the character group acts by twisting.
+* {forward}`MonoidHom.scalarTwist_comp`: restriction along a homomorphism commutes with twisting.
+* {forward}`MonoidHom.trace_scalarTwist_apply`, {forward}`MonoidHom.det_scalarTwist_apply`: the
+  trace and the determinant of a twist.
+* {forward}`MonoidHom.map_comp_scalarTwist`: reduction of coefficients commutes with twisting.
+* {forward}`MonoidHom.conj_comp_scalarTwist`: conjugation commutes with twisting.
+* {forward}`MonoidHom.ncard_range_scalarTwist_le`: the image of the twist has at most
+  $`|im \eta| \cdot |im \rho|` elements.
+* {forward}`MonoidHom.finite_range_scalarTwist_iff`: for a character with finite image, the twist
+  has finite image exactly when the representation does.
 
 ## References
 
-* F. Calegari, D. Geraghty, *Modularity lifting beyond the Taylor–Wiles method*, Invent. Math.
+* F. Calegari, D. Geraghty, _Modularity lifting beyond the Taylor–Wiles method_, Invent. Math.
   211 (2018), 297–433, Corollaries 1.5 and 1.6.
 -/
 
@@ -69,23 +73,23 @@ section Monoid
 
 variable [Monoid G] [CommRing R]
 
-/-- The **scalar twist** of a matrix representation `ρ : G →* GL n R` by a character
-`η : G →* Rˣ`: the representation sending `g` to the scalar matrix `η g` times `ρ g`, that is,
-`η ⊗ ρ` in the given basis. It is built from the commuting pair of homomorphisms
-`g ↦ scalar (η g)` and `ρ`. -/
+/-- The *scalar twist* of a matrix representation {lean}`ρ : G →* GL n R` by a character
+{lean}`η : G →* Rˣ`: the representation sending $`g` to the scalar matrix $`\eta g` times $`\rho g`,
+that is, $`\eta \otimes \rho` in the given basis. It is built from the commuting pair of
+homomorphisms {lean}`fun g => GeneralLinearGroup.scalar n (η g)` and {lean}`ρ`. -/
 def scalarTwist (η : G →* Rˣ) (ρ : G →* GL n R) : G →* GL n R :=
   (((GeneralLinearGroup.scalar n).comp η).noncommCoprod ρ fun _ _ =>
     GeneralLinearGroup.scalar_commute _ _).comp ((MonoidHom.id G).prod (MonoidHom.id G))
 
 variable (η η' : G →* Rˣ) (ρ : G →* GL n R)
 
-/-- The twist at `g` is the scalar matrix `η g` times `ρ g`. -/
+/-- The twist at {lean}`g` is the scalar matrix {lean}`η g` times {lean}`ρ g`. -/
 @[simp]
 theorem scalarTwist_apply (g : G) :
     η.scalarTwist ρ g = GeneralLinearGroup.scalar n (η g) * ρ g :=
   (rfl)
 
-/-- The matrix of the twist at `g` is the matrix of `ρ g` scaled by `η g`. -/
+/-- The matrix of the twist at {lean}`g` is the matrix of {lean}`ρ g` scaled by {lean}`η g`. -/
 theorem coe_scalarTwist_apply (g : G) :
     (η.scalarTwist ρ g : Matrix n n R) = (η g : R) • (ρ g : Matrix n n R) := by
   rw [scalarTwist_apply, Units.val_mul, GeneralLinearGroup.coe_scalar, scalar_apply,
@@ -104,34 +108,34 @@ theorem scalarTwist_scalarTwist :
   ext g : 1
   simp [← mul_assoc]
 
-/-- Restricting a twist along a homomorphism `f` twists the restriction of `ρ` by the
-restriction of `η`. -/
+/-- Restricting a twist along a homomorphism {lean}`f` twists the restriction of {lean}`ρ` by the
+restriction of {lean}`η`. -/
 @[simp]
 theorem scalarTwist_comp {H : Type*} [Monoid H] (f : H →* G) :
     (η.scalarTwist ρ).comp f = (η.comp f).scalarTwist (ρ.comp f) := by
   ext g : 1
   simp
 
-/-- The trace of the twist at `g` is `η g` times the trace of `ρ g`. -/
+/-- The trace of the twist at {lean}`g` is {lean}`η g` times the trace of {lean}`ρ g`. -/
 theorem trace_scalarTwist_apply (g : G) :
     (η.scalarTwist ρ g : Matrix n n R).trace = η g * (ρ g : Matrix n n R).trace := by
   rw [coe_scalarTwist_apply, trace_smul, smul_eq_mul]
 
-/-- The determinant of the twist at `g` is `η g ^ Fintype.card n` times the determinant of
-`ρ g`; for `2 × 2` matrices the character enters squared. -/
+/-- The determinant of the twist at {lean}`g` is {lean}`η g ^ Fintype.card n` times the determinant
+of {lean}`ρ g`; for $`2 \times 2` matrices the character enters squared. -/
 theorem det_scalarTwist_apply (g : G) :
     GeneralLinearGroup.det (η.scalarTwist ρ g) =
       η g ^ Fintype.card n * GeneralLinearGroup.det (ρ g) := by
   simp
 
-/-- The determinant of the matrix of the twist at `g` is `η g ^ Fintype.card n` times that of
-`ρ g`. -/
+/-- The determinant of the matrix of the twist at {lean}`g` is {lean}`η g ^ Fintype.card n` times
+that of {lean}`ρ g`. -/
 theorem det_coe_scalarTwist_apply (g : G) :
     (η.scalarTwist ρ g : Matrix n n R).det =
       (η g : R) ^ Fintype.card n * (ρ g : Matrix n n R).det := by
   rw [coe_scalarTwist_apply, det_smul]
 
-/-- The determinant character of the twist is `η ^ Fintype.card n` times that of `ρ`. -/
+/-- The determinant character of the twist is {lean}`η ^ Fintype.card n` times that of {lean}`ρ`. -/
 theorem det_comp_scalarTwist :
     GeneralLinearGroup.det.comp (η.scalarTwist ρ) =
       η ^ Fintype.card n * GeneralLinearGroup.det.comp ρ := by
@@ -165,7 +169,7 @@ theorem projGenLinGroupMk_comp_scalarTwist :
   simp [Matrix.ProjGenLinGroup.mk_scalar]
 
 /-- The linear representation associated with the twist is the character twist of the linear
-representation associated with `ρ`. -/
+representation associated with {lean}`ρ`. -/
 @[simp]
 theorem ofGL_scalarTwist :
     Representation.ofGL (η.scalarTwist ρ) = Representation.charTwist η (Representation.ofGL ρ) :=
@@ -196,11 +200,11 @@ theorem continuous_scalarTwist_apply_apply [TopologicalSpace G] [TopologicalSpac
   simp_rw [coe_scalarTwist_apply, Matrix.smul_apply, smul_eq_mul]
   exact hη.mul hρ
 
-/-- Twisting by `η⁻¹` undoes the twist by `η`. -/
+/-- Twisting by $`\eta^{-1}` undoes the twist by {lean}`η`. -/
 theorem inv_scalarTwist_scalarTwist : η⁻¹.scalarTwist (η.scalarTwist ρ) = ρ := by
   rw [scalarTwist_scalarTwist, _root_.inv_mul_cancel η, one_scalarTwist]
 
-/-- Twisting by `η` undoes the twist by `η⁻¹`. -/
+/-- Twisting by {lean}`η` undoes the twist by $`\eta^{-1}`. -/
 theorem scalarTwist_inv_scalarTwist : η.scalarTwist (η⁻¹.scalarTwist ρ) = ρ := by
   rw [scalarTwist_scalarTwist, _root_.mul_inv_cancel η, one_scalarTwist]
 
@@ -226,9 +230,9 @@ theorem finite_range_scalarTwist_iff {η : G →* Rˣ} {ρ : G →* GL n R}
   rw [← inv_scalarTwist_scalarTwist η ρ]
   exact finite_range_scalarTwist hη' h
 
-/-- If the character and the representation have images with `a` and `b` elements, then the
-twist has at most `a * b` elements in its image. When `ρ` has infinite image so does the twist,
-and both sides are read with `Set.ncard` of an infinite set equal to `0`. -/
+/-- If the character and the representation have images with $`a` and $`b` elements, then the twist
+has at most $`a \cdot b` elements in its image. When {lean}`ρ` has infinite image so does the twist,
+and both sides are read with {name}`Set.ncard` of an infinite set equal to $`0`. -/
 theorem ncard_range_scalarTwist_le {η : G →* Rˣ} (hη : (Set.range η).Finite)
     (ρ : G →* GL n R) :
     (Set.range (η.scalarTwist ρ)).ncard ≤ (Set.range η).ncard * (Set.range ρ).ncard := by

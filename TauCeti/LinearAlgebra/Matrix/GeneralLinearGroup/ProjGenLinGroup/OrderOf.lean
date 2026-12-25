@@ -8,19 +8,24 @@ module
 public import Mathlib.GroupTheory.OrderOfElement
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Projective
 import Mathlib.Tactic.FinCases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Orders of diagonalizable elements of `PGL(2, R)`
+# Orders of diagonalizable elements of $`\operatorname{PGL}(2, R)`
 
-If an invertible `2 × 2` matrix `g` over a commutative ring `R` is conjugate to the diagonal matrix
-`diag(a, b)` with `a` and `b` units, then the class of `g` in `PGL(2, R)` has the order of the
-eigenvalue ratio `b * a⁻¹`: the power `g ^ n` is scalar exactly when its conjugate
-`diag(a ^ n, b ^ n)` is, that is, when `a ^ n = b ^ n`.
+If an invertible $`2 \times 2` matrix $`g` over a commutative ring $`R` is conjugate to the diagonal
+matrix $`\operatorname{diag}(a, b)` with $`a` and $`b` units, then the class of $`g` in
+$`\operatorname{PGL}(2, R)` has the order of the eigenvalue ratio $`b \cdot a^{-1}`: the power
+$`g^n` is scalar exactly when its conjugate $`\operatorname{diag}(a^n, b^n)` is, that is, when
+$`a^n = b^n`.
 
 ## Main results
 
-* `Matrix.ProjGenLinGroup.orderOf_mk_of_conj_eq_diagonal`: the class in `PGL(2, R)` of a matrix
-  conjugate to `diag(a, b)` has the order of `b * a⁻¹`.
+* {forward}`Matrix.ProjGenLinGroup.orderOf_mk_of_conj_eq_diagonal`: the class in
+  $`\operatorname{PGL}(2, R)` of a matrix conjugate to $`\operatorname{diag}(a, b)` has the order of
+  $`b \cdot a^{-1}`.
 -/
 
 public section
@@ -31,9 +36,10 @@ namespace Matrix.ProjGenLinGroup
 
 variable {R : Type*} [CommRing R]
 
-/-- **The order in `PGL₂` of a diagonalizable matrix.** If `B⁻¹ g B = diag(a, b)` for units `a` and
-`b`, then the class of `g` in `PGL(2, R)` has the order of the eigenvalue ratio `b * a⁻¹`:
-`g ^ n` is scalar exactly when its two eigenvalues `a ^ n` and `b ^ n` agree. -/
+/-- *The order in $`\operatorname{PGL}_2` of a diagonalizable matrix.* If
+$`B^{-1}(g, B) = \operatorname{diag}(a, b)` for units {lean}`a` and {lean}`b`, then the class of
+{lean}`g` in $`\operatorname{PGL}(2, R)` has the order of the eigenvalue ratio $`b \cdot a^{-1}`:
+$`g^n` is scalar exactly when its two eigenvalues $`a^n` and $`b^n` agree. -/
 theorem orderOf_mk_of_conj_eq_diagonal {g B : GL (Fin 2) R} {a b : Rˣ}
     (h : ((B⁻¹ * g * B : GL (Fin 2) R) : Matrix (Fin 2) (Fin 2) R) = diagonal ![(a : R), b]) :
     orderOf (mk g) = orderOf (b * a⁻¹) := by

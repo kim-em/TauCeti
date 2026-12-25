@@ -10,40 +10,44 @@ public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import TauCeti.Analysis.Normed.Field.UnitsBall
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Congruence
 import TauCeti.Algebra.Polynomial.Eval.Nonarchimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eigenvalues of matrices upper unitriangular modulo an ideal
 
-Let `I` be an ideal of a commutative ring `R` and let `g ∈ GL_m(R)` be upper unitriangular
-modulo `I`, that is, `g` lies in `TauCeti.upperUnitriangularCongruenceSubgroup m I`. Then the
-characteristic polynomial of `g` is `(X - 1) ^ m` modulo `I`
-(`TauCeti.map_charpoly_eq_X_sub_one_pow_of_mem_upperUnitriangularCongruenceSubgroup`), and its
-characteristic polynomial shifted to `X + 1` is weakly Eisenstein at `I`.
+Let $`I` be an ideal of a commutative ring $`R` and let $`g \in \operatorname{GL}_m(R)` be upper
+unitriangular modulo $`I`, that is, $`g` lies in
+{name}`TauCeti.upperUnitriangularCongruenceSubgroup` for $`m` and $`I`. Then the characteristic
+polynomial of $`g` is $`(X - 1)^m` modulo $`I`
+({forward}`TauCeti.map_charpoly_eq_X_sub_one_pow_of_mem_upperUnitriangularCongruenceSubgroup`), and
+its characteristic polynomial shifted to $`X + 1` is weakly Eisenstein at $`I`.
 
-Map `g` to an ultrametric normed field `K` by a ring homomorphism `φ` with `‖φ x‖ ≤ r` on `I`.
-Then `‖φ x‖ ≤ 1` on `I` as well, since `I` contains the powers of its elements. The characteristic
-polynomial of `g` shifted to `X + 1` is congruent to `X ^ m`, so its lower coefficients have norm
-at most `r` and at most one, and every eigenvalue `ν` of the image of `g` satisfies
-`‖ν - 1‖ ^ m ≤ r`
-(`TauCeti.norm_sub_one_pow_le_of_mem_spectrum_of_mem_upperUnitriangularCongruenceSubgroup`).
-If moreover `r ^ (p - 1) < ‖p‖ ^ m` for a prime `p` with `‖p‖ < 1`, the eigenvalues lie in the
-torsion-free group `TauCeti.unitsBallSubgroup` of units near one, so they generate a torsion-free
-subgroup of `Kˣ`.
+Map $`g` to an ultrametric normed field $`K` by a ring homomorphism $`\varphi` with
+$`\|\varphi x\| \le r` on $`I`. Then $`\|\varphi x\| \le 1` on $`I` as well, since $`I` contains the
+powers of its elements. The characteristic polynomial of $`g` shifted to $`X + 1` is congruent to
+$`X^m`, so its lower coefficients have norm at most $`r` and at most one, and every eigenvalue
+$`\nu` of the image of $`g` satisfies $`\|\nu - 1\|^m \le r`
+({forward}`TauCeti.norm_sub_one_pow_le_of_mem_spectrum_of_mem_upperUnitriangularCongruenceSubgroup`).
+If moreover $`r^{p - 1} < \|p\|^m` for a prime $`p` with $`\|p\| < 1`, the eigenvalues lie in the
+torsion-free group {name}`TauCeti.unitsBallSubgroup` of units near one, so they generate a
+torsion-free subgroup of $`K^x`.
 
-The main case is the pro-`ℓ` Iwahori subgroup, treated in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Eigenvalue`.
+The main case is the pro-$`\mathcal{l}` Iwahori subgroup, treated in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Eigenvalue`.
 
 ## Main results
 
-* `TauCeti.map_charpoly_eq_X_sub_one_pow_of_mem_upperUnitriangularCongruenceSubgroup`: the
-  characteristic polynomial of an upper unitriangular matrix modulo `I` is `(X - 1) ^ m`
-  modulo `I`.
-* `TauCeti.isWeaklyEisensteinAt_charpoly_comp_of_mem_upperUnitriangularCongruenceSubgroup`: its
-  shift to `X + 1` is weakly Eisenstein at `I`.
-* `TauCeti.norm_sub_one_pow_le_of_mem_spectrum_of_mem_upperUnitriangularCongruenceSubgroup`:
-  the eigenvalue bound `‖ν - 1‖ ^ m ≤ r`.
-* `TauCeti.isMulTorsionFree_closure_spectrum_of_mem_upperUnitriangularCongruenceSubgroup`: the
-  eigenvalues generate a torsion-free group when `r ^ (p - 1) < ‖p‖ ^ m`.
+* {forward}`TauCeti.map_charpoly_eq_X_sub_one_pow_of_mem_upperUnitriangularCongruenceSubgroup`: the
+  characteristic polynomial of an upper unitriangular matrix modulo $`I` is $`(X - 1)^m`
+  modulo $`I`.
+* {forward}`TauCeti.isWeaklyEisensteinAt_charpoly_comp_of_mem_upperUnitriangularCongruenceSubgroup`:
+  its shift to $`X + 1` is weakly Eisenstein at $`I`.
+* {forward}`TauCeti.norm_sub_one_pow_le_of_mem_spectrum_of_mem_upperUnitriangularCongruenceSubgroup`:
+  the eigenvalue bound $`\|\nu - 1\|^m \le r`.
+* {forward}`TauCeti.isMulTorsionFree_closure_spectrum_of_mem_upperUnitriangularCongruenceSubgroup`:
+  the eigenvalues generate a torsion-free group when $`r^{p - 1} < \|p\|^m`.
 
 ## References
 
@@ -59,8 +63,9 @@ namespace TauCeti
 
 variable {m : Type*} [Fintype m] [LinearOrder m] {R : Type*} [CommRing R] {I : Ideal R}
 
-/-- **The characteristic polynomial of an upper unitriangular matrix modulo `I`.** If `g` is
-upper unitriangular modulo `I`, its characteristic polynomial is `(X - 1) ^ m` modulo `I`. -/
+/-- *The characteristic polynomial of an upper unitriangular matrix modulo {lean}`I`.* If {lean}`g`
+is upper unitriangular modulo {lean}`I`, its characteristic polynomial is $`(X - 1)^m` modulo
+{lean}`I`. -/
 theorem map_charpoly_eq_X_sub_one_pow_of_mem_upperUnitriangularCongruenceSubgroup {g : GL m R}
     (hg : g ∈ upperUnitriangularCongruenceSubgroup m I) :
     (g : Matrix m m R).charpoly.map (Ideal.Quotient.mk I) = (X - 1) ^ Fintype.card m := by
@@ -73,9 +78,9 @@ theorem map_charpoly_eq_X_sub_one_pow_of_mem_upperUnitriangularCongruenceSubgrou
     Finset.prod_congr rfl fun i _ ↦ by rw [hu.apply_diag i, map_one], Finset.prod_const,
     Finset.card_univ]
 
-/-- If `g` is upper unitriangular modulo `I`, its characteristic polynomial shifted to `X + 1` is
-weakly Eisenstein at `I`: it is congruent to `X ^ m` modulo `I`, so its coefficients below the
-leading one lie in `I`. -/
+/-- If {lean}`g` is upper unitriangular modulo {lean}`I`, its characteristic polynomial shifted to
+$`X + 1` is weakly Eisenstein at {lean}`I`: it is congruent to $`X^m` modulo {lean}`I`, so its
+coefficients below the leading one lie in {lean}`I`. -/
 theorem isWeaklyEisensteinAt_charpoly_comp_of_mem_upperUnitriangularCongruenceSubgroup
     {g : GL m R} (hg : g ∈ upperUnitriangularCongruenceSubgroup m I) :
     ((g : Matrix m m R).charpoly.comp (X + C 1)).IsWeaklyEisensteinAt I := by
@@ -93,9 +98,10 @@ theorem isWeaklyEisensteinAt_charpoly_comp_of_mem_upperUnitriangularCongruenceSu
 
 variable {K : Type*} [NormedField K] [IsUltrametricDist K] {φ : R →+* K} {r : ℝ}
 
-/-- **Eigenvalues of matrices upper unitriangular modulo `I`.** Let `g` be upper unitriangular
-modulo `I` and let `φ` map `R` to an ultrametric normed field with `‖φ x‖ ≤ r` on `I`. Then every
-eigenvalue `ν` of the image of `g` satisfies `‖ν - 1‖ ^ m ≤ r`. -/
+/-- *Eigenvalues of matrices upper unitriangular modulo {lean}`I`.* Let {lean}`g` be upper
+unitriangular modulo {lean}`I` and let {lean}`φ` map {lean}`R` to an ultrametric normed field with
+$`\|\varphi x\| \le r` on {lean}`I`. Then every eigenvalue {lean}`ν` of the image of {lean}`g`
+satisfies $`\|\nu - 1\|^m \le r`. -/
 theorem norm_sub_one_pow_le_of_mem_spectrum_of_mem_upperUnitriangularCongruenceSubgroup
     (hφ : ∀ x ∈ I, ‖φ x‖ ≤ r) {g : GL m R}
     (hg : g ∈ upperUnitriangularCongruenceSubgroup m I) {ν : K}
@@ -130,11 +136,11 @@ theorem norm_sub_one_pow_le_of_mem_spectrum_of_mem_upperUnitriangularCongruenceS
   rw [hdeg] at h
   exact h.trans (min_le_left r 1)
 
-/-- **Eigenvalues of matrices upper unitriangular modulo `I` generate a torsion-free group.**
-Let `g` be upper unitriangular modulo `I` and let `φ` map `R` to an ultrametric normed field with
-`‖φ x‖ ≤ r` on `I`. If `p` is a prime with `‖p‖ < 1` and
-`r ^ (p - 1) < ‖p‖ ^ m`, the units that are eigenvalues of the image of `g` generate a
-torsion-free subgroup of `Kˣ`. -/
+/-- *Eigenvalues of matrices upper unitriangular modulo {lean}`I` generate a torsion-free group.*
+Let {lean}`g` be upper unitriangular modulo {lean}`I` and let {lean}`φ` map {lean}`R` to an
+ultrametric normed field with $`\|\varphi x\| \le r` on {lean}`I`. If {lean}`p` is a prime with
+$`\|p\| < 1` and $`r^{p - 1} < \|p\|^m`, the units that are eigenvalues of the image of {lean}`g`
+generate a torsion-free subgroup of $`K^x`. -/
 theorem isMulTorsionFree_closure_spectrum_of_mem_upperUnitriangularCongruenceSubgroup
     (hφ : ∀ x ∈ I, ‖φ x‖ ≤ r) {p : ℕ} (hp : p.Prime) (hpK : ‖(p : K)‖ < 1)
     (hrp : r ^ (p - 1) < ‖(p : K)‖ ^ Fintype.card m) {g : GL m R}

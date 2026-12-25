@@ -9,41 +9,44 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSub
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Generation
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.SumRootGeneration
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Weyl
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating long and sum roots in the symplectic group
 
-This file develops the root-subgroup generation step for the standard type-`C` symplectic group
-beyond its type-`A` subsystem of difference roots. Over an arbitrary commutative ring, the
+This file develops the root-subgroup generation step for the standard type-$`C` symplectic group
+beyond its type-$`A` subsystem of difference roots. Over an arbitrary commutative ring, the
 difference-root subgroups and one pair of opposite long-root subgroups generate every long and sum
 root subgroup.
 
 The difference-root word
 
-```text
+```
 n_{i,j} = x_{eᵢ-eⱼ}(1) x_{eⱼ-eᵢ}(-1) x_{eᵢ-eⱼ}(1)
 ```
 
-represents the Weyl reflection exchanging `i` and `j`, so conjugation by it carries
-`x_{±2eⱼ}(c)` to `x_{±2eᵢ}(c)`. The sum roots are then isolated from the multiply-laced
+represents the Weyl reflection exchanging $`i` and $`j`, so conjugation by it carries
+$`x_{\pm2e_j}(c)` to $`x_{\pm2e_i}(c)`. The sum roots are then isolated from the multiply-laced
 Chevalley commutator relations. In particular, the numbered adjacent difference roots and the
 final pair of opposite long roots generate every root subgroup in all characteristics, including
-characteristic two. These are the root subgroups needed to identify the full-weight type-`C`
+characteristic two. These are the root subgroups needed to identify the full-weight type-$`C`
 carrier with the standard symplectic group.
 
 ## Main results
 
-* `TauCeti.GLSymplecticFin.positiveLongRootTransvectionUnit_mem_of_difference_of_long` and its
-  negative analogue transport one long-root subgroup to a target index by Weyl conjugation.
-* `TauCeti.GLSymplecticFin.RootSubgroupIndex.hom_apply_mem_of_difference_of_long` packages the
-  result for every standard symplectic root subgroup.
-* `TauCeti.GLSymplecticFin.RootSubgroupIndex.hom_apply_mem_of_adjacent_of_long` reduces the
+* {forward}`TauCeti.GLSymplecticFin.positiveLongRootTransvectionUnit_mem_of_difference_of_long` and
+  its negative analogue transport one long-root subgroup to a target index by Weyl conjugation.
+* {forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.hom_apply_mem_of_difference_of_long` packages
+  the result for every standard symplectic root subgroup.
+* {forward}`TauCeti.GLSymplecticFin.RootSubgroupIndex.hom_apply_mem_of_adjacent_of_long` reduces the
   hypotheses further to the positive and negative simple-root families.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §5.2.
-* R. Steinberg, *Lectures on Chevalley Groups* (1968), §§3--4.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §5.2.
+* R. Steinberg, _Lectures on Chevalley Groups_ (1968), §§3--4.
 -/
 
 public section
@@ -54,9 +57,9 @@ universe u
 
 variable {R : Type u} [CommRing R] {m : ℕ} {i j : Fin m}
 
-/-- If a subgroup contains the two difference-root elements forming the Weyl word from `r` to `i`
-and the positive long-root element at `r`, then it contains the corresponding positive long-root
-element at `i`. -/
+/-- If a subgroup contains the two difference-root elements forming the Weyl word from {lean}`r` to
+{lean}`i` and the positive long-root element at {lean}`r`, then it contains the corresponding
+positive long-root element at {lean}`i`. -/
 theorem positiveLongRootTransvectionUnit_mem_of_difference_of_long
     (H : Subgroup (GLSymplecticFin m R)) (r i : Fin m)
     (hforward : ∀ hir : i ≠ r, differenceShortRootUnit hir 1 ∈ H)
@@ -73,9 +76,9 @@ theorem positiveLongRootTransvectionUnit_mem_of_difference_of_long
     simpa only [w, differenceShortRootWeylElement_inv,
       differenceShortRootWeylElement_mul_positiveLongRootTransvectionUnit_mul_inv] using hconj
 
-/-- If a subgroup contains the two difference-root elements forming the Weyl word from `r` to `i`
-and the negative long-root element at `r`, then it contains the corresponding negative long-root
-element at `i`. -/
+/-- If a subgroup contains the two difference-root elements forming the Weyl word from {lean}`r` to
+{lean}`i` and the negative long-root element at {lean}`r`, then it contains the corresponding
+negative long-root element at {lean}`i`. -/
 theorem negativeLongRootTransvectionUnit_mem_of_difference_of_long
     (H : Subgroup (GLSymplecticFin m R)) (r i : Fin m)
     (hforward : ∀ hir : i ≠ r, differenceShortRootUnit hir 1 ∈ H)
@@ -94,9 +97,9 @@ theorem negativeLongRootTransvectionUnit_mem_of_difference_of_long
 
 namespace RootSubgroupIndex
 
-/-- **Difference roots and one opposite pair of long-root subgroups generate every symplectic root
-subgroup.** More precisely, if `H` contains every difference-root element and both long-root
-subgroups at one index, then the value of every root one-parameter subgroup lies in `H`. -/
+/-- *Difference roots and one opposite pair of long-root subgroups generate every symplectic root
+subgroup.* More precisely, if {lean}`H` contains every difference-root element and both long-root
+subgroups at one index, then the value of every root one-parameter subgroup lies in {lean}`H`. -/
 theorem hom_apply_mem_of_difference_of_long
     (H : Subgroup (GLSymplecticFin m R)) (r : Fin m)
     (hdifference : ∀ {i j : Fin m} (hij : i ≠ j) (c : R),
@@ -112,10 +115,10 @@ theorem hom_apply_mem_of_difference_of_long
       H r i (fun hir => hdifference hir 1) (fun hir => hdifference hir.symm (-1)) a (hnegative a)
   exact rootSubgroupHom_mem_of_difference_long H hdifference hp hn root c
 
-/-- **The positive and negative simple-root families generate every standard symplectic root
-subgroup.** It is enough for `H` to contain the two orientations of every adjacent difference
+/-- *The positive and negative simple-root families generate every standard symplectic root
+subgroup.* It is enough for {lean}`H` to contain the two orientations of every adjacent difference
 root and one pair of opposite long-root subgroups. This formulation matches the numbered simple
-roots of type `C` and holds over every commutative ring. -/
+roots of type $`C` and holds over every commutative ring. -/
 theorem hom_apply_mem_of_adjacent_of_long
     (H : Subgroup (GLSymplecticFin m R)) (r : Fin m)
     (hadjacent : ∀ {i j : Fin m} (hij : i ≠ j) (c : R),

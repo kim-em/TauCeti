@@ -8,32 +8,37 @@ module
 public import TauCeti.Analysis.Matrix.Polar.Symplectic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.MaximalCompact
 public import TauCeti.Topology.Algebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Maximal compact subgroups of the real and complex symplectic groups
 
-Over `𝕜 = ℝ` or `ℂ`, the unitary elements of the symplectic group `TauCeti.GLSymplectic n 𝕜` form a
-maximal compact subgroup. Over `ℝ` this subgroup is the orthogonal symplectic group, which the
-realification isomorphism identifies with the complex unitary group `U(n)`
-(`TauCeti.GLSymplectic.inf_unitarySubgroup`). Over `ℂ` it is the compact symplectic group
-`Sp(n) = Sp(2n, ℂ) ∩ U(2n)`.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, the unitary elements of the symplectic group
+{name}`TauCeti.GLSymplectic` n 𝕜 form a maximal compact subgroup. Over $`\mathbb{R}` this subgroup
+is the orthogonal symplectic group, which the realification isomorphism identifies with the complex
+unitary group $`U(n)`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Unitary")}`TauCeti.GLSymplectic.inf_unitarySubgroup`).
+Over $`\mathbb{C}` it is the compact symplectic group
+$`\operatorname{Sp}(n) = \operatorname{Sp}(2n, \mathbb{C}) \cap U(2n)`.
 
 The intersection is compact because it is a closed subgroup of the compact unitary group. The
 symplectic group is closed and contains the unitary polar factor of each of its elements
-(`TauCeti.GLSymplectic.toUnits_polarUnitary_mem`), so both statements are instances of the
+({name}`TauCeti.GLSymplectic.toUnits_polarUnitary_mem`), so both statements are instances of the
 maximality theorems for closed polar-stable subgroups,
-`Matrix.GeneralLinearGroup.eq_inf_unitarySubgroup_of_isCompact_of_le_of_polarUnitary_mem` and
-`Matrix.GeneralLinearGroup.maximal_isCompact_unitarySubgroup_subgroupOf`.
+{name}`Matrix.GeneralLinearGroup.eq_inf_unitarySubgroup_of_isCompact_of_le_of_polarUnitary_mem` and
+{name}`Matrix.GeneralLinearGroup.maximal_isCompact_unitarySubgroup_subgroupOf`.
 
-`TauCeti.GLSymplectic.eq_inf_unitarySubgroup_of_isCompact_of_le` states maximality inside
-the ambient general linear group. `TauCeti.GLSymplectic.maximal_isCompact_unitarySubgroup`
+{forward}`TauCeti.GLSymplectic.eq_inf_unitarySubgroup_of_isCompact_of_le` states maximality inside
+the ambient general linear group. {forward}`TauCeti.GLSymplectic.maximal_isCompact_unitarySubgroup`
 states it in the subgroup lattice of the symplectic group itself. Both include dimension zero.
 
 ## References
 
-* Dusa McDuff and Dietmar Salamon, *Introduction to Symplectic Topology*, third edition,
+* Dusa McDuff and Dietmar Salamon, _Introduction to Symplectic Topology_, third edition,
   Oxford University Press, 2017, Section 2.2.
-* Brian C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition,
+* Brian C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition,
   Springer, 2015, Sections 1.2 and 2.5.
 -/
 
@@ -56,7 +61,7 @@ theorem isCompact_inf_unitarySubgroup :
   rw [Subgroup.coe_inf]
   exact isCompact_unitarySubgroup.inter_left (isClosed_GLSymplectic n 𝕜)
 
-/-- **Maximal compactness in the symplectic group.** A compact subgroup of the ambient general
+/-- *Maximal compactness in the symplectic group.* A compact subgroup of the ambient general
 linear group lying in the symplectic group and containing its unitary elements is exactly their
 intersection. -/
 theorem eq_inf_unitarySubgroup_of_isCompact_of_le {K : Subgroup (GL (n ⊕ n) 𝕜)}
@@ -66,10 +71,11 @@ theorem eq_inf_unitarySubgroup_of_isCompact_of_le {K : Subgroup (GL (n ⊕ n) �
   eq_inf_unitarySubgroup_of_isCompact_of_le_of_polarUnitary_mem
     (fun _ ↦ toUnits_polarUnitary_mem) hK hKS hUK
 
-/-- **The unitary symplectic matrices form a maximal compact subgroup of `Sp(2n, 𝕜)`.** Over `ℝ`
-this is the realified unitary group `U(n)` in `Sp(2n, ℝ)`, and over `ℂ` the compact symplectic group
-`Sp(n)` in `Sp(2n, ℂ)`. Here it is viewed as the subgroup of unitary elements of the symplectic
-group, with the inherited topology. -/
+/-- *The unitary symplectic matrices form a maximal compact subgroup of
+$`\operatorname{Sp}(2n, \mathbb{k})`.* Over $`\mathbb{R}` this is the realified unitary group
+$`U(n)` in $`\operatorname{Sp}(2n, \mathbb{R})`, and over $`\mathbb{C}` the compact symplectic group
+$`\operatorname{Sp}(n)` in $`\operatorname{Sp}(2n, \mathbb{C})`. Here it is viewed as the subgroup
+of unitary elements of the symplectic group, with the inherited topology. -/
 theorem maximal_isCompact_unitarySubgroup :
     Maximal (fun K : Subgroup (GLSymplectic n 𝕜) ↦ IsCompact (K : Set (GLSymplectic n 𝕜)))
       ((unitarySubgroup (GL (n ⊕ n) 𝕜)).subgroupOf (GLSymplectic n 𝕜)) :=

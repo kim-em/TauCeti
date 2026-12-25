@@ -33,52 +33,60 @@ import Mathlib.LinearAlgebra.Transvection.Basic
 -- Non-public: a linear form vanishing on a proper subspace, inside the special linear transitivity
 -- proof.
 import TauCeti.LinearAlgebra.Dual.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The general linear group permuting the nonzero vectors
 
 An invertible matrix carries a nonzero vector to a nonzero vector, because it has an inverse; so
-`GL n R` acts on the nonzero vectors of `n → R`. The underlying `GL n R`-set is Mathlib's
-`Units.nonZeroSubMul (Matrix n n R) (n → R)`, the nonzero vectors under the units of
-`Matrix n n R` acting through the `Matrix.mulVec` action of `Mathlib.LinearAlgebra.Matrix.Action`,
-and the permutation representation it carries is Mathlib's `MulAction.toPermHom`.
+$`\operatorname{GL}(n, R)` acts on the nonzero vectors of $`n \to R`. The underlying
+$`\operatorname{GL}(n, R)`-set is Mathlib's {name}`Units.nonZeroSubMul` for
+$`\operatorname{Matrix}(n, n, R)` acting on $`n \to R`, the nonzero vectors under the units of
+{forward_lean}`Matrix n n R` acting through the {name}`Matrix.mulVec` action of
+{module}`Mathlib.LinearAlgebra.Matrix.Action`, and the permutation representation it carries is
+Mathlib's {name}`MulAction.toPermHom`.
 
-That representation is faithful: matrices act faithfully on `n → R`, and a faithful action stays
-faithful on the complement of the fixed point `0` (`SubMulAction.complFixedPoint.faithfulSMul`).
-Over a finite semiring the set being permuted has `|R| ^ |n| - 1` elements, which can make the
-representation surjective in small cases; the two-dimensional worked case, `GL₂(𝔽₂) ≅ S₃`, is in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/FieldCardTwo.lean`.
+That representation is faithful: matrices act faithfully on $`n \to R`, and a faithful action stays
+faithful on the complement of the fixed point $`0`
+({name}`SubMulAction.complFixedPoint.faithfulSMul`). Over a finite semiring the set being permuted
+has $`|R|^{|n|} - 1` elements, which can make the representation surjective in small cases; the
+two-dimensional worked case, $`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3`, is in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FieldCardTwo`.
 
 ## Main definitions
 
-* `TauCeti.nonZeroSubMulEquivFinThree`: a numbering of the three nonzero vectors in dimension two
-  over a semiring with two elements.
+* {forward}`TauCeti.nonZeroSubMulEquivFinThree`: a numbering of the three nonzero vectors in
+  dimension two over a semiring with two elements.
 
 ## Main results
 
-* `TauCeti.faithfulSMulNonZeroSubMul`: the action on the nonzero vectors is faithful.
-* `TauCeti.natCard_nonZeroSubMul_fin_two_of_card_eq_two`: in dimension two over a semiring with
-  two elements, there are three nonzero vectors. In general there are `|R| ^ |n| - 1` of them, by
-  `Units.natCard_nonZeroSubMul` and `Nat.card_fun`.
-* `TauCeti.exists_smul_eq_of_ne_zero` and `TauCeti.isPretransitive_nonZeroSubMul`: over a
-  division ring the action on the nonzero vectors is transitive.
-* `TauCeti.exists_specialLinearGroup_smul_eq_of_ne_zero`: over a field, in dimension at least two,
-  already the determinant-one matrices act transitively on the nonzero vectors.
-* `TauCeti.orbit_eq_compl_zero`: over a division ring, the `GL n D`-orbit of any nonzero vector is
-  `{0}ᶜ`.
-* `TauCeti.index_stabilizer_vector_eq_card_pow_sub_one`: over a division ring `D`, the stabilizer
-  in `GL n D` of a nonzero vector has index `Nat.card D ^ Fintype.card n - 1` (counting the
-  nonzero vectors when `D` is finite, and equal to `0` when `D` is infinite since `Subgroup.index`
-  returns `0` for an infinite quotient).
+* {forward}`TauCeti.faithfulSMulNonZeroSubMul`: the action on the nonzero vectors is faithful.
+* {forward}`TauCeti.natCard_nonZeroSubMul_fin_two_of_card_eq_two`: in dimension two over a semiring
+  with two elements, there are three nonzero vectors. In general there are $`|R|^{|n|} - 1` of them,
+  by {name}`Units.natCard_nonZeroSubMul` and {name}`Nat.card_fun`.
+* {forward}`TauCeti.exists_smul_eq_of_ne_zero` and {forward}`TauCeti.isPretransitive_nonZeroSubMul`:
+  over a division ring the action on the nonzero vectors is transitive.
+* {forward}`TauCeti.exists_specialLinearGroup_smul_eq_of_ne_zero`: over a field, in dimension at
+  least two, already the determinant-one matrices act transitively on the nonzero vectors.
+* {forward}`TauCeti.orbit_eq_compl_zero`: over a division ring, the $`\operatorname{GL}(n, D)`-orbit
+  of any nonzero vector is $`\{0\}^{\complement}`.
+* {forward}`TauCeti.index_stabilizer_vector_eq_card_pow_sub_one`: over a division ring $`D`, the
+  stabilizer in $`\operatorname{GL}(n, D)` of a nonzero vector has index {name}`Nat.card` of $`D`
+  raised to the power {name}`Fintype.card` of $`n`, minus one (counting the nonzero vectors when
+  $`D` is finite, and equal to $`0` when $`D` is infinite since {name}`Subgroup.index` returns $`0`
+  for an infinite quotient).
 
 ## Provenance
 
-`TauCeti.orbit_eq_compl_zero` and `TauCeti.index_stabilizer_vector_eq_card_pow_sub_one` are
-adapted from `New.index_stabilizer_GL_vector` in
-`grh/src/Lib/General/LinearAlgebra/TensorChains.lean`
+{forward}`TauCeti.orbit_eq_compl_zero` and
+{forward}`TauCeti.index_stabilizer_vector_eq_card_pow_sub_one` are adapted from
+the source's lemma on the index of the stabilizer of a nonzero vector in the general linear
+group, in the source file TensorChains.lean
 (https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/General/LinearAlgebra/TensorChains.lean)
-of `grh-lean` (Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from finite fields to
-arbitrary division rings.
+of [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from finite fields to arbitrary division rings.
 -/
 
 public section
@@ -89,8 +97,8 @@ namespace TauCeti
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [Semiring R]
 
-/-- **The action of `GL n R` on the nonzero vectors of `n → R` is faithful.** Over the trivial
-semiring there are no nonzero vectors, but then `GL n R` is trivial as well. -/
+/-- *The action of {lean}`GL n R` on the nonzero vectors of $`n \to R` is faithful.* Over the
+trivial semiring there are no nonzero vectors, but then {lean}`GL n R` is trivial as well. -/
 instance faithfulSMulNonZeroSubMul :
     FaithfulSMul (GL n R) (Units.nonZeroSubMul (Matrix n n R) (n → R)) :=
   -- Matrices act faithfully on `n → R`, and the nonzero vectors are the complement of the fixed
@@ -99,13 +107,13 @@ instance faithfulSMulNonZeroSubMul :
   SubMulAction.complFixedPoint_units_zero (Matrix n n R) (n → R) ▸
     SubMulAction.complFixedPoint.faithfulSMul
 
-/-- **A plane over a semiring with two elements has three nonzero vectors.** -/
+/-- *A plane over a semiring with two elements has three nonzero vectors.* -/
 theorem natCard_nonZeroSubMul_fin_two_of_card_eq_two (hR : Nat.card R = 2) :
     Nat.card (Units.nonZeroSubMul (Matrix (Fin 2) (Fin 2) R) (Fin 2 → R)) = 3 := by
   rw [Units.natCard_nonZeroSubMul, Nat.card_fun, hR, Nat.card_fin]
   decide
 
-/-- **A numbering of the three nonzero vectors of a plane over a semiring with two elements.**
+/-- *A numbering of the three nonzero vectors of a plane over a semiring with two elements.*
 The numbering is an arbitrary choice. -/
 noncomputable def nonZeroSubMulEquivFinThree (hR : Nat.card R = 2) :
     Units.nonZeroSubMul (Matrix (Fin 2) (Fin 2) R) (Fin 2 → R) ≃ Fin 3 := by
@@ -116,8 +124,8 @@ section DivisionRing
 
 variable {D : Type*} [DivisionRing D]
 
-/-- **Invertible matrices act transitively on the nonzero vectors** over a division ring: any
-nonzero vector of `n → D` is carried to any other by some element of `GL n D`. -/
+/-- *Invertible matrices act transitively on the nonzero vectors* over a division ring: any
+nonzero vector of $`n \to D` is carried to any other by some element of {lean}`GL n D`. -/
 theorem exists_smul_eq_of_ne_zero {v w : n → D} (hv : v ≠ 0) (hw : w ≠ 0) :
     ∃ g : GL n D, g • v = w := by
   -- `Matrix.mulVec` commutes with the right scalar action of `D`, so we work over `Dᵐᵒᵖ`. Extend
@@ -135,14 +143,14 @@ theorem exists_smul_eq_of_ne_zero {v w : n → D} (hv : v ≠ 0) (hw : w ≠ 0) 
   rw [Units.smul_def, Matrix.smul_eq_mulVec, ← matrixLinearEquivOp_apply,
     MulEquiv.apply_symm_apply, hfv]
 
-/-- The action of `GL n D` on the nonzero vectors of `n → D` is transitive. -/
+/-- The action of {lean}`GL n D` on the nonzero vectors of $`n \to D` is transitive. -/
 instance isPretransitive_nonZeroSubMul :
     MulAction.IsPretransitive (GL n D) (Units.nonZeroSubMul (Matrix n n D) (n → D)) :=
   SubMulAction.isPretransitive_iff.2 fun _ _ hv hw ↦
     exists_smul_eq_of_ne_zero (Units.mem_nonZeroSubMul.1 hv) (Units.mem_nonZeroSubMul.1 hw)
 
-/-- The orbit of a nonzero vector `u : n → D` under `GL n D` is the set `{0}ᶜ` of all nonzero
-vectors. -/
+/-- The orbit of a nonzero vector $`u : n \to D` under {lean}`GL n D` is the set
+$`\{0\}^{\complement}` of all nonzero vectors. -/
 theorem orbit_eq_compl_zero {u : n → D} (hu : u ≠ 0) :
     MulAction.orbit (GL n D) u = {0}ᶜ := by
   refine Set.Subset.antisymm ?_ fun v hv ↦ ?_
@@ -152,10 +160,10 @@ theorem orbit_eq_compl_zero {u : n → D} (hu : u ≠ 0) :
       (exists_smul_eq_of_ne_zero hu
         (by simpa only [Set.mem_compl_iff, Set.mem_singleton_iff] using hv))
 
-/-- Over a division ring `D`, the stabilizer in `GL n D` of a nonzero vector `u : n → D` has index
-`Nat.card D ^ Fintype.card n - 1`: when `D` is finite this counts the nonzero vectors in `n → D`,
-and when `D` is infinite both sides are `0` (`Subgroup.index` returns `0` for an infinite
-quotient). -/
+/-- Over a division ring {lean}`D`, the stabilizer in {lean}`GL n D` of a nonzero vector
+$`u : n \to D` has index {lean}`Nat.card D ^ Fintype.card n - 1`: when {lean}`D` is finite this
+counts the nonzero vectors in $`n \to D`, and when {lean}`D` is infinite both sides are $`0`
+({name}`Subgroup.index` returns $`0` for an infinite quotient). -/
 theorem index_stabilizer_vector_eq_card_pow_sub_one {u : n → D} (hu : u ≠ 0) :
     (MulAction.stabilizer (GL n D) u).index = Nat.card D ^ Fintype.card n - 1 := by
   rw [← SubMulAction.stabilizer_of_subMul
@@ -169,9 +177,9 @@ section Field
 
 variable {K : Type*} [Field K]
 
-/-- **Determinant-one matrices act transitively on the nonzero vectors** over a field in dimension
-at least two: any nonzero vector of `n → K` is carried to any other by some element of
-`SpecialLinearGroup n K`. -/
+/-- *Determinant-one matrices act transitively on the nonzero vectors* over a field in dimension
+at least two: any nonzero vector of $`n \to K` is carried to any other by some element of
+{lean}`SpecialLinearGroup n K`. -/
 theorem exists_specialLinearGroup_smul_eq_of_ne_zero (hn : 2 ≤ Fintype.card n) {v w : n → K}
     (hv : v ≠ 0) (hw : w ≠ 0) : ∃ g : SpecialLinearGroup n K, g • v = w := by
   obtain ⟨g, hg⟩ := exists_smul_eq_of_ne_zero hv hw

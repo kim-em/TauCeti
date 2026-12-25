@@ -8,28 +8,32 @@ module
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invertible matrices with a prescribed row and column
 
-Over a commutative ring `R`, let `u` and `v` be vectors of `n → R` with the same entry `c` at an
-index `i`, and suppose that `c` is a unit. Then some invertible matrix has `u` as its column `i`
-and `v` as its row `i`. Writing `e` for the `i`-th standard basis vector, `u₀ = u - c e` and
-`v₀ = v - c e`, it is the product
+Over a commutative ring $`R`, let $`u` and $`v` be vectors of $`n \to R` with the same entry $`c` at
+an index $`i`, and suppose that $`c` is a unit. Then some invertible matrix has $`u` as its column
+$`i` and $`v` as its row $`i`. Writing $`e` for the $`i`-th standard basis vector, $`u_0 = u - c e`
+and $`v_0 = v - c e`, it is the product
 
-  `(1 + c⁻¹ u₀ eᵀ) · diag(1, …, c, …, 1) · (1 + c⁻¹ e v₀ᵀ)`
+  $`(1 + c^{-1}(u_0, e^T)) \cdot \operatorname{diag}(1, \ldots, c, \ldots, 1) \cdot (1 + c^{-1}(e, v_0^T))`
 
-of three invertible rank-one perturbations of the identity
-(`TauCeti.oneSubVecMulVecGL`); with the index `i` placed last it is the block matrix
-`[[1 + c⁻¹ u₀ v₀ᵀ, u₀], [v₀ᵀ, c]]`. The hypothesis that `c` is a unit cannot be dropped: an
-invertible matrix whose row `i` is `c eᵀ` has `c` as a factor of its determinant.
+of three invertible rank-one perturbations of the identity ({name}`TauCeti.oneSubVecMulVecGL`); with
+the index $`i` placed last it is the block matrix $`[[1 + c^{-1} u_0 v_0^T, u_0], [v_0^T, c]]`. The
+hypothesis that $`c` is a unit cannot be dropped: an invertible matrix whose row $`i` is $`c e^T`
+has $`c` as a factor of its determinant.
 
 ## Main results
 
-* `TauCeti.exists_col_eq_and_row_eq_of_isUnit`: a column `u` and a row `v` through a common unit
-  entry are the column and the row of an invertible matrix.
-* `Matrix.GeneralLinearGroup.exists_eq_mul_of_isUnit_inv_apply`: if the entry `(g⁻¹)ᵢᵢ` is a
-  unit, then `g = α β` with column `i` of `α` and row `i` of `β` vanishing off the diagonal.
+* {forward}`TauCeti.exists_col_eq_and_row_eq_of_isUnit`: a column $`u` and a row $`v` through a
+  common unit entry are the column and the row of an invertible matrix.
+* {forward}`Matrix.GeneralLinearGroup.exists_eq_mul_of_isUnit_inv_apply`: if the entry
+  $`(g^{-1})_{ii}` is a unit, then $`g = \alpha \beta` with column $`i` of $`\alpha` and row $`i` of
+  $`\beta` vanishing off the diagonal.
 -/
 
 public section
@@ -40,9 +44,9 @@ namespace TauCeti
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- **Completing a row and a column through a unit.** If `u` and `v` have the same entry at `i`
-and that entry is a unit, some invertible matrix has `u` as its column `i` and `v` as its row
-`i`. -/
+/-- *Completing a row and a column through a unit.* If {lean}`u` and {lean}`v` have the same entry
+at {lean}`i` and that entry is a unit, some invertible matrix has {lean}`u` as its column {lean}`i`
+and {lean}`v` as its row {lean}`i`. -/
 theorem exists_col_eq_and_row_eq_of_isUnit {u v : n → R} {i : n} (huv : u i = v i)
     (hu : IsUnit (u i)) :
     ∃ g : GL n R, (g : Matrix n n R).col i = u ∧ (g : Matrix n n R).row i = v := by
@@ -76,10 +80,12 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
-/-- **Splitting off a unit diagonal entry of the inverse.** If the entry `(g⁻¹)ᵢᵢ` of
-`g ∈ GL_n(R)` is a unit, then `g = α β` with `α, β ∈ GL_n(R)` such that column `i` of `α` and
-row `i` of `β` vanish off the diagonal. Take `β⁻¹` with column `i` that of `g⁻¹` and row `i` equal
-to `(g⁻¹)ᵢᵢ eᵢᵀ` (`TauCeti.exists_col_eq_and_row_eq_of_isUnit`). -/
+/-- *Splitting off a unit diagonal entry of the inverse.* If the entry $`(g^{-1})_{ii}` of
+$`g \in \operatorname{GL}_n(R)` is a unit, then $`g = \alpha \beta` with
+$`\alpha, \beta \in \operatorname{GL}_n(R)` such that column {lean}`i` of $`\alpha` and row
+{lean}`i` of $`\beta` vanish off the diagonal. Take $`\beta^{-1}` with column {lean}`i` that of
+$`g^{-1}` and row {lean}`i` equal to $`(g^{-1})_{ii} e_i^T`
+({name}`TauCeti.exists_col_eq_and_row_eq_of_isUnit`). -/
 theorem exists_eq_mul_of_isUnit_inv_apply (g : GL n R) {i : n}
     (hg : IsUnit (((g⁻¹ : GL n R) : Matrix n n R) i i)) :
     ∃ α β : GL n R, g = α * β ∧ (∀ a, a ≠ i → (α : Matrix n n R) a i = 0) ∧

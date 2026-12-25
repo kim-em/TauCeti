@@ -8,27 +8,30 @@ module
 public import TauCeti.Data.Matrix.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Semilocal
 import TauCeti.Data.Matrix.Mul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Unimodular frames over a product of semilocal rings
 
-Over a commutative semilocal ring `R`, the general linear group `GL n R` acts transitively on the
-unimodular `k`-frames of `Rⁿ`, the `n × k` matrices with a left inverse
-(`TauCeti.exists_smul_eq_of_mul_eq_one`). The same holds over an arbitrary product `∏ i, R i` of
-commutative semilocal rings, which need not be semilocal: a frame over the product is a family of
-frames over the factors, and the invertible matrices moving them into each other factor by factor
-assemble into one invertible matrix over the product. An example is the ring of integral finite
-adeles of a number field, the product of the rings of integers of its completions at the finite
-places, each of them a local ring.
+Over a commutative semilocal ring $`R`, the general linear group $`\operatorname{GL}(n, R)` acts
+transitively on the unimodular $`k`-frames of $`R^n`, the $`n \times k` matrices with a left inverse
+({name}`TauCeti.exists_smul_eq_of_mul_eq_one`). The same holds over an arbitrary product
+$`\prod_i R_i` of commutative semilocal rings, which need not be semilocal: a frame over the product
+is a family of frames over the factors, and the invertible matrices moving them into each other
+factor by factor assemble into one invertible matrix over the product. An example is the ring of
+integral finite adeles of a number field, the product of the rings of integers of its completions at
+the finite places, each of them a local ring.
 
 ## Main results
 
-* `TauCeti.piEquiv_symm_mem_unimodularFrames`: a family of unimodular frames over the factors
-  assembles into a unimodular frame over the product.
-* `TauCeti.mem_unimodularFrames_pi_iff`: a matrix over the product is a unimodular frame exactly
-  when its image in every factor is.
-* `TauCeti.exists_smul_eq_of_mul_eq_one_pi`: over a product of commutative semilocal rings, any
-  two `k`-frames of `Rⁿ` lie in the same orbit of `GL n R`.
+* {forward}`TauCeti.piEquiv_symm_mem_unimodularFrames`: a family of unimodular frames over the
+  factors assembles into a unimodular frame over the product.
+* {forward}`TauCeti.mem_unimodularFrames_pi_iff`: a matrix over the product is a unimodular frame
+  exactly when its image in every factor is.
+* {forward}`TauCeti.exists_smul_eq_of_mul_eq_one_pi`: over a product of commutative semilocal rings,
+  any two $`k`-frames of $`R^n` lie in the same orbit of $`\operatorname{GL}(n, R)`.
 -/
 
 public section
@@ -42,8 +45,8 @@ section Ring
 variable {ι : Type*} {R : ι → Type*} [∀ i, Ring (R i)] {n : Type*} [Fintype n] {k : Type*}
   [DecidableEq k]
 
-/-- A family of unimodular `k`-frames over the factors `R i` assembles into a unimodular
-`k`-frame over the product `∏ i, R i`. -/
+/-- A family of unimodular {lean}`k`-frames over the factors $`R_i` assembles into a unimodular
+{lean}`k`-frame over the product $`\prod_i R_i`. -/
 theorem piEquiv_symm_mem_unimodularFrames {A : ∀ i, Matrix n k (R i)}
     (hA : ∀ i, A i ∈ unimodularFrames (R i) n k) :
     Matrix.piEquiv.symm A ∈ unimodularFrames (∀ i, R i) n k := by
@@ -53,8 +56,8 @@ theorem piEquiv_symm_mem_unimodularFrames {A : ∀ i, Matrix n k (R i)}
   -- are `B i` and `A i` by definition of `Matrix.piEquiv`.
   exact (hB i).trans (Matrix.map_one _ rfl rfl).symm
 
-/-- A matrix over the product `∏ i, R i` is a unimodular `k`-frame exactly when its image in
-every factor is. -/
+/-- A matrix over the product $`\prod_i R_i` is a unimodular {lean}`k`-frame exactly when its image
+in every factor is. -/
 theorem mem_unimodularFrames_pi_iff {A : Matrix n k (∀ i, R i)} :
     A ∈ unimodularFrames (∀ i, R i) n k ↔
       ∀ i, A.map (Pi.evalRingHom R i) ∈ unimodularFrames (R i) n k := by
@@ -70,9 +73,10 @@ end Ring
 variable {ι : Type*} {R : ι → Type*} [∀ i, CommRing (R i)] {n : Type*} [Fintype n]
   [DecidableEq n] {k : Type*} [DecidableEq k] [Finite k]
 
-/-- Over a product `∏ i, R i` of commutative semilocal rings, `GL n (∏ i, R i)` acts transitively
-on the unimodular `k`-frames: if the `n × k` matrices `A` and `A'` have left inverses, then
-`g • A = A'` for some invertible `g`. -/
+/-- Over a product $`\prod_i R_i` of commutative semilocal rings,
+$`\operatorname{GL}(n, \prod_i R_i)` acts transitively on the unimodular {lean}`k`-frames: if the
+$`n \times k` matrices {lean}`A` and {lean}`A'` have left inverses, then $`g \cdot A = A'` for some
+invertible $`g`. -/
 theorem exists_smul_eq_of_mul_eq_one_pi [∀ i, Finite (MaximalSpectrum (R i))]
     {A A' : Matrix n k (∀ i, R i)} {B B' : Matrix k n (∀ i, R i)} (h : B * A = 1)
     (h' : B' * A' = 1) : ∃ g : GL n (∀ i, R i), g • A = A' := by

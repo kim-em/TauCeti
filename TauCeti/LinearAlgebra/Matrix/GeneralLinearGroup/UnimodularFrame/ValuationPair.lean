@@ -9,25 +9,33 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Ba
 public import TauCeti.RingTheory.Valuation.Pair
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Coset
 import TauCeti.LinearAlgebra.Matrix.HermiteNormalForm.Valuation.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalizing cosets of frames over a valuation pair
 
-Let `R ⊆ A` be a valuation pair. A matrix `Z` over `A` with a left inverse becomes primitive, the
-image of a unimodular frame over `R`, after right multiplication by some `u ∈ GL_p(A)`
-(`Subring.IsValuationPair.exists_blockTriangular_mul_eq_map`), and the changes of basis that do so
-form the coset `u GL_p(R)` (`TauCeti.exists_mem_unimodularFrames_mul_eq_map_iff_mk_eq_mk`). With
-representatives `r` of `GL_p(A) ⧸ GL_p(R)` whose inverses represent every coset once, as symmetric
-representatives do (`Subring.IsValuationPair.exists_isSymm_cosetRep_bijective_inv`), exactly one
-coset `q` makes `Z * (r q)⁻¹` primitive
-(`TauCeti.existsUnique_mul_inv_mem_image_map_unimodularFrames`). This is the valuation-pair
-counterpart of `TauCeti.existsUnique_unimodularFrames_coset`.
+Let $`R \subseteq A` be a valuation pair. A matrix $`Z` over $`A` with a left inverse becomes
+primitive, the image of a unimodular frame over $`R`, after right multiplication by some
+$`u \in \operatorname{GL}_p(A)` ({name}`Subring.IsValuationPair.exists_blockTriangular_mul_eq_map`),
+and the changes of basis that do so form the coset $`u \operatorname{GL}_p(R)`
+({name}`TauCeti.exists_mem_unimodularFrames_mul_eq_map_iff_mk_eq_mk`). With representatives $`r` of
+$`\operatorname{GL}_p(A) / \operatorname{GL}_p(R)` whose inverses represent every coset once, as
+symmetric representatives do
+({name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Cartan.Symmetric")}`Subring.IsValuationPair.exists_isSymm_cosetRep_bijective_inv`),
+exactly one coset $`q` makes $`Z \cdot r(q)^{-1}` primitive
+({forward}`TauCeti.existsUnique_mul_inv_mem_image_map_unimodularFrames`). This is the valuation-pair
+counterpart of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Nonarchimedean")}`TauCeti.existsUnique_unimodularFrames_coset`.
 
 ## Formalization source
 
-The uniqueness is used by `New.exists_isCommonCosetRep` in `leanprover-community/riemann-hypothesis`
-at `bc0e48a9c6`, `src/New/Determinant/Exchange/MatchingPartners.lean`, Apache 2.0, which descends
-from `lsernau/grh-lean`.
+The uniqueness is used by the source's common coset representative lemma in
+[leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis)
+at [bc0e48a9c6](https://github.com/leanprover-community/riemann-hypothesis/commit/bc0e48a9c6),
+[src/New/Determinant/Exchange/MatchingPartners.lean](https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c6/src/New/Determinant/Exchange/MatchingPartners.lean),
+Apache 2.0, which descends from [lsernau/grh-lean](https://github.com/lsernau/grh-lean).
 -/
 
 public section
@@ -38,10 +46,11 @@ namespace TauCeti
 
 variable {A n p : Type*} [CommRing A] [Fintype n] [Fintype p] [DecidableEq p]
 
-/-- Let `O ⊆ A` be a valuation pair and let the representatives `r` of `GL p A ⧸ GL p O` have
-inverses that again represent every left coset exactly once. Then for every `n × p` matrix `Z`
-with a left inverse over `A`, exactly one coset `q` makes `Z * (r q)⁻¹` primitive, the image of a
-unimodular frame over `O`. -/
+/-- Let $`O \subseteq A` be a valuation pair and let the representatives {lean}`r` of
+$`\operatorname{GL} p A / \operatorname{GL} p O` have inverses that again represent every left coset
+exactly once. Then for every $`n \times p` matrix {lean}`Z` with a left inverse over {lean}`A`,
+exactly one coset $`q` makes $`Z \cdot r(q)^{-1}` primitive, the image of a unimodular frame over
+{lean}`O`. -/
 theorem existsUnique_mul_inv_mem_image_map_unimodularFrames {O : Subring A}
     (hR : O.IsValuationPair)
     {r : GL p A ⧸ (GeneralLinearGroup.map (n := p) O.subtype).range → GL p A}

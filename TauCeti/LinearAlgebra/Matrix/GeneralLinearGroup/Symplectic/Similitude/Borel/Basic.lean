@@ -9,46 +9,53 @@ public import Mathlib.Order.Sum.Order
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.IsotropicFlag.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similitude.KlingenLevel
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Similitude.SiegelParabolic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Borel subgroup of the symplectic similitude group
 
-Let `l` be a finite linear order and write `e_i`, `f_i` for the standard symplectic basis of
-`R^(l ⊕ l)`, indexed by `inl i` and `inr i`. The **flag order** (`TauCeti.GSp.flagRank`) lists the
-`e_i` in increasing order and then the `f_i` in decreasing order. For `l = Fin m` this is the order
-of `TauCeti.GLSymplecticFin.IsotropicFlag.flagOrder m`. The **Borel subgroup**
-`TauCeti.GSp.borel l R` consists of the similitudes that are upper triangular in the flag order.
+Let $`l` be a finite linear order and write $`e_i`, $`f_i` for the standard symplectic basis of
+$`R^{l \oplus l}`, indexed by $`\operatorname{inl}(i)` and $`\operatorname{inr}(i)`. The *flag
+order* ({forward}`TauCeti.GSp.flagRank`) lists the $`e_i` in increasing order and then the $`f_i` in
+decreasing order. For {forward_lean}`l = Fin m` this is the order of
+{forward_lean}`TauCeti.GLSymplecticFin.IsotropicFlag.flagOrder m`. The *Borel subgroup*
+{forward}`TauCeti.GSp.borel` of $`l` and $`R` consists of the similitudes that are upper triangular
+in the flag order.
 
-Write a similitude in blocks as `γ = (A B; C D)`. Then `γ` lies in the Borel subgroup exactly when
-`A` is upper triangular and `C = 0` (`TauCeti.GSp.mem_borel_iff`). There is no condition on `D`,
-because `A Dᵀ` is then a scalar matrix and `D` is lower triangular.
+Write a similitude in blocks as $`\gamma = \begin{pmatrix} A & B \\ C & D \end{pmatrix}`. Then
+$`\gamma` lies in the Borel subgroup exactly when $`A` is upper triangular and $`C = 0`
+({forward}`TauCeti.GSp.mem_borel_iff`). There is no condition on $`D`, because $`A D^T` is then a
+scalar matrix and $`D` is lower triangular.
 
-Over any commutative ring, the orbit of the `j`-th basis vector under the Borel subgroup consists
-of the vectors whose coordinate at `j` is a unit and whose coordinates after `j` in flag order
-vanish (`TauCeti.GSp.exists_mem_borel_mulVec_single_eq_iff`).
+Over any commutative ring, the orbit of the $`j`-th basis vector under the Borel subgroup consists
+of the vectors whose coordinate at $`j` is a unit and whose coordinates after $`j` in flag order
+vanish ({forward}`TauCeti.GSp.exists_mem_borel_mulVec_single_eq_iff`).
 
 ## Main definitions
 
-* `TauCeti.GSp.flagRank`: the ranking of `l ⊕ l` by the flag order.
-* `TauCeti.GSp.borel`: the Borel subgroup of `GSp(l ⊕ l, R)`.
-* `TauCeti.GSp.borelDiag`: the diagonal of its elements, a homomorphism to `l ⊕ l → Rˣ`.
+* {forward}`TauCeti.GSp.flagRank`: the ranking of $`l \oplus l` by the flag order.
+* {forward}`TauCeti.GSp.borel`: the Borel subgroup of $`\operatorname{GSp}(l \oplus l, R)`.
+* {forward}`TauCeti.GSp.borelDiag`: the diagonal of its elements, a homomorphism to
+  $`l \oplus l \to R^x`.
 
 ## Main results
 
-* `TauCeti.GSp.mem_borel_iff`: the description in blocks.
-* `TauCeti.GSp.borel_le_siegelParabolic`, `TauCeti.GSp.borel_le_klingenParabolic`: the Borel
-  subgroup lies in the Siegel parabolic and, over a field, in the Klingen parabolic of the first
-  basis vector.
-* `TauCeti.GSp.map_mem_borel`, `TauCeti.GSp.comap_borel`, `TauCeti.GSp.borelDiag_map`: change of
-  ring.
-* `TauCeti.GSp.exists_mem_borel_mulVec_single_eq_iff`: the orbits of the basis vectors.
-* `TauCeti.GSp.inclusion_mulEquivGLSymplectic_mem_borel_iff`: for `l = Fin m`, a symplectic matrix
-  lies in the Borel subgroup exactly when it lies in
-  `TauCeti.GLSymplecticFin.IsotropicFlag.matrixSubgroup m`.
+* {forward}`TauCeti.GSp.mem_borel_iff`: the description in blocks.
+* {forward}`TauCeti.GSp.borel_le_siegelParabolic`, {forward}`TauCeti.GSp.borel_le_klingenParabolic`:
+  the Borel subgroup lies in the Siegel parabolic and, over a field, in the Klingen parabolic of the
+  first basis vector.
+* {forward}`TauCeti.GSp.map_mem_borel`, {forward}`TauCeti.GSp.comap_borel`,
+  {forward}`TauCeti.GSp.borelDiag_map`: change of ring.
+* {forward}`TauCeti.GSp.exists_mem_borel_mulVec_single_eq_iff`: the orbits of the basis vectors.
+* {forward}`TauCeti.GSp.inclusion_mulEquivGLSymplectic_mem_borel_iff`: for
+  {forward_lean}`l = Fin m`, a symplectic matrix lies in the Borel subgroup exactly when it lies in
+  {name}`TauCeti.GLSymplecticFin.IsotropicFlag.matrixSubgroup` of $`m`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6 (symplectic groups and isotropic flags).
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6 (symplectic groups and isotropic flags).
 -/
 
 public section
@@ -65,8 +72,8 @@ section FlagRank
 
 variable (l : Type*)
 
-/-- The **flag order** on the indices of the standard symplectic basis, as a ranking: the `e_i`
-come first, in increasing order, and the `f_i` follow in decreasing order. -/
+/-- The *flag order* on the indices of the standard symplectic basis, as a ranking: the $`e_i`
+come first, in increasing order, and the $`f_i` follow in decreasing order. -/
 def flagRank (x : l ⊕ l) : l ⊕ₗ lᵒᵈ :=
   toLex (x.map id OrderDual.toDual)
 
@@ -76,24 +83,24 @@ theorem flagRank_injective : Function.Injective (flagRank l) :=
 
 variable {l} [LT l]
 
-/-- The flag order is the given order on the `e_i`. -/
+/-- The flag order is the given order on the $`e_i`. -/
 @[simp]
 theorem flagRank_inl_lt_inl_iff {i j : l} :
     flagRank l (Sum.inl i) < flagRank l (Sum.inl j) ↔ i < j := by
   simp [flagRank]
 
-/-- The flag order is the reversed order on the `f_i`. -/
+/-- The flag order is the reversed order on the $`f_i`. -/
 @[simp]
 theorem flagRank_inr_lt_inr_iff {i j : l} :
     flagRank l (Sum.inr i) < flagRank l (Sum.inr j) ↔ j < i := by
   simp [flagRank]
 
-/-- Every `e_i` comes before every `f_j` in flag order. -/
+/-- Every $`e_i` comes before every $`f_j` in flag order. -/
 @[simp]
 theorem flagRank_inl_lt_inr (i j : l) : flagRank l (Sum.inl i) < flagRank l (Sum.inr j) := by
   simp [flagRank]
 
-/-- No `f_i` comes before an `e_j` in flag order. -/
+/-- No $`f_i` comes before an $`e_j` in flag order. -/
 @[simp]
 theorem not_flagRank_inr_lt_inl (i j : l) : ¬flagRank l (Sum.inr i) < flagRank l (Sum.inl j) := by
   simp [flagRank]
@@ -106,8 +113,8 @@ section Borel
 
 variable (l R : Type*) [Fintype l] [LinearOrder l] [CommRing R]
 
-/-- The **Borel subgroup** of `GSp(l ⊕ l, R)`: the similitudes that are upper triangular in flag
-order. -/
+/-- The *Borel subgroup* of $`\operatorname{GSp}(l \oplus l, R)`: the similitudes that are upper
+triangular in flag order. -/
 def borel : Subgroup (GSp l R) :=
   (blockTriangularGroup R (flagRank l)).comap (GSp l R).subtype
 
@@ -120,8 +127,8 @@ theorem mem_borel_iff_blockTriangular :
       ((M : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).BlockTriangular (flagRank l) := by
   rw [borel, Subgroup.mem_comap, Subgroup.coe_subtype, mem_blockTriangularGroup_iff]
 
-/-- **The Borel subgroup in blocks**: `(A B; C D)` lies in the Borel subgroup exactly when `A` is
-upper triangular and `C = 0`. -/
+/-- *The Borel subgroup in blocks*: $`\begin{pmatrix} A & B \\ C & D \end{pmatrix}` lies in the
+Borel subgroup exactly when $`A` is upper triangular and $`C = 0`. -/
 @[simp]
 theorem mem_borel_iff :
     M ∈ borel l R ↔
@@ -159,12 +166,12 @@ theorem mem_borel_iff :
     simpa [D, toBlocks₂₂] using h
 
 variable (l R) in
-/-- For nonempty `l`, the Borel subgroup lies in the Siegel parabolic subgroup. -/
+/-- For nonempty {lean}`l`, the Borel subgroup lies in the Siegel parabolic subgroup. -/
 theorem borel_le_siegelParabolic [Nonempty l] : borel l R ≤ siegelParabolic l R :=
   fun _ hM ↦ mem_siegelParabolic_iff.2 (mem_borel_iff.1 hM).2
 
 /-- Over a field, the Borel subgroup lies in the Klingen parabolic subgroup of the first basis
-vector: it stabilises the line of `e_i` when `i` is the least index. -/
+vector: it stabilises the line of $`e_i` when {lean}`i` is the least index. -/
 theorem borel_le_klingenParabolic {K : Type*} [Field K] {i : l} (hi : IsBot i) :
     borel l K ≤ klingenParabolic l K i := by
   intro M hM
@@ -175,8 +182,9 @@ theorem borel_le_klingenParabolic {K : Type*} [Field K] {i : l} (hi : IsBot i) :
   · exact flagRank_inl_lt_inr i k
 
 variable (l R) in
-/-- The **diagonal** of the elements of the Borel subgroup, as a homomorphism to `l ⊕ l → Rˣ`. It is
-multiplicative because the matrices in the Borel subgroup are triangular. -/
+/-- The *diagonal* of the elements of the Borel subgroup, as a homomorphism to
+$`l \oplus l \to R^x`. It is multiplicative because the matrices in the Borel subgroup are
+triangular. -/
 def borelDiag : borel l R →* (l ⊕ l → Rˣ) :=
   MulEquiv.piUnits.toMonoidHom.comp <| MonoidHom.toHomUnits
     { toFun := fun b ↦ (((b : GSp l R) : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R).diag
@@ -184,7 +192,7 @@ def borelDiag : borel l R →* (l ⊕ l → Rˣ) :=
       map_mul' := fun b c ↦ (mem_borel_iff_blockTriangular.1 b.property).diag_mul
         (flagRank_injective l) (mem_borel_iff_blockTriangular.1 c.property) }
 
-/-- The coordinates of `borelDiag l R b` are the diagonal entries of `b`. -/
+/-- The coordinates of {lean}`borelDiag l R b` are the diagonal entries of {lean}`b`. -/
 @[simp]
 theorem coe_borelDiag_apply (b : borel l R) (j : l ⊕ l) :
     (borelDiag l R b j : R) = (((b : GSp l R) : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) j j := by
@@ -219,9 +227,10 @@ theorem borelDiag_map (f : R →+* S) (b : borel l R) :
   ext j
   simp
 
-/-- Let `f : R →+* S` be injective, and let `χ` be a homomorphism from `l ⊕ l → Sˣ` that is trivial
-on the image of `l ⊕ l → Rˣ`. Then `χ` is trivial on the diagonals of the elements of the Borel
-subgroup that come from `GSp(l ⊕ l, R)`. -/
+/-- Let {lean}`f : R →+* S` be injective, and let {lean}`χ` be a homomorphism from
+$`l \oplus l \to S^x` that is trivial on the image of $`l \oplus l \to R^x`. Then {lean}`χ` is
+trivial on the diagonals of the elements of the Borel subgroup that come from
+$`\operatorname{GSp}(l \oplus l, R)`. -/
 theorem map_borelDiag_eq_one_of_mem_range {f : R →+* S} (hf : Function.Injective f) {N : Type*}
     [Monoid N] {χ : (l ⊕ l → Sˣ) →* N} (hχ : ∀ u : l ⊕ l → Rˣ, χ (fun j ↦ Units.map f (u j)) = 1)
     {b : borel l S} (hb : (b : GSp l S) ∈ (map l f).range) : χ (borelDiag l S b) = 1 := by
@@ -240,8 +249,9 @@ section Orbits
 
 variable {l R : Type*} [Fintype l] [LinearOrder l] [CommRing R] {x : l ⊕ l → R}
 
-/-- The vectors with a unit at `inl a` and zeros after it in flag order are reached from the basis
-vector `e_a`, through the matrix `1` with its `a`-th column replaced. -/
+/-- The vectors with a unit at {lean}`(Sum.inl a : l ⊕ l)` and zeros after it in flag order are
+reached from the basis vector $`e_a`, through the matrix $`1` with its {lean}`a`-th column replaced.
+-/
 private theorem exists_mem_borel_mulVec_single_inl_eq {a : l} (ha : IsUnit (x (Sum.inl a)))
     (hx : ∀ i, flagRank l (Sum.inl a) < flagRank l i → x i = 0) :
     ∃ b ∈ borel l R,
@@ -261,9 +271,11 @@ private theorem exists_mem_borel_mulVec_single_inl_eq {a : l} (ha : IsUnit (x (S
   · simp
   · simpa using (hx (Sum.inr i) (by simp)).symm
 
-/-- The vectors with a unit at `inr a` and zeros after it in flag order are reached from the basis
-vector `f_a`, through `(B⁻¹, B⁻¹ S; 0, Bᵀ)` for the matrix `B`, which is `1` with its `a`-th row
-replaced by the lower half of `x`, and a symmetric `S` whose `a`-th column gives the upper half. -/
+/-- The vectors with a unit at {lean}`(Sum.inr a : l ⊕ l)` and zeros after it in flag order are
+reached from the basis vector $`f_a`, through
+$`\begin{pmatrix} B^{-1} & B^{-1} S \\ 0 & B^T \end{pmatrix}` for the matrix $`B`, which is $`1`
+with its {lean}`a`-th row replaced by the lower half of {lean}`x`, and a symmetric $`S` whose
+{lean}`a`-th column gives the upper half. -/
 private theorem exists_mem_borel_mulVec_single_inr_eq {a : l} (ha : IsUnit (x (Sum.inr a)))
     (hx : ∀ i, flagRank l (Sum.inr a) < flagRank l i → x i = 0) :
     ∃ b ∈ borel l R,
@@ -294,9 +306,9 @@ private theorem exists_mem_borel_mulVec_single_inr_eq {a : l} (ha : IsUnit (x (S
   · simpa using congrFun hcol i
   · simp [hBx]
 
-/-- **The orbits of the basis vectors under the Borel subgroup.** The images of the `j`-th basis
-vector under the Borel subgroup are the vectors whose coordinate at `j` is a unit and whose
-coordinates after `j` in flag order vanish. -/
+/-- *The orbits of the basis vectors under the Borel subgroup.* The images of the {lean}`j`-th basis
+vector under the Borel subgroup are the vectors whose coordinate at {lean}`j` is a unit and whose
+coordinates after {lean}`j` in flag order vanish. -/
 theorem exists_mem_borel_mulVec_single_eq_iff {j : l ⊕ l} :
     (∃ b ∈ borel l R, ((b : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R) *ᵥ Pi.single j 1 = x) ↔
       IsUnit (x j) ∧ ∀ i, flagRank l j < flagRank l i → x i = 0 := by
@@ -312,8 +324,9 @@ end Orbits
 
 /-! ### Comparison with the isotropic flag subgroup of the symplectic group -/
 
-/-- For `l = Fin m`, a symplectic matrix lies in the Borel subgroup of `GSp` exactly when it lies in
-the isotropic flag subgroup `TauCeti.GLSymplecticFin.IsotropicFlag.matrixSubgroup m`. -/
+/-- For {forward_lean}`l = Fin m`, a symplectic matrix lies in the Borel subgroup of {name}`GSp`
+exactly when it lies in the isotropic flag subgroup
+{name}`TauCeti.GLSymplecticFin.IsotropicFlag.matrixSubgroup` of $`m`. -/
 theorem inclusion_mulEquivGLSymplectic_mem_borel_iff {R : Type*} [CommRing R] {m : ℕ}
     {M : GLSymplecticFin m R} :
     Subgroup.inclusion (GLSymplectic_le_GSp (Fin m) R)

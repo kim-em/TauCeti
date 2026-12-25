@@ -7,32 +7,35 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.ChevalleyRelations
 import TauCeti.GroupTheory.Commutator.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generating the difference-root subgroups of the symplectic group
 
-For the standard type-`C_m` root system, the roots `eᵢ - eⱼ` form its type-`A_(m-1)`
+For the standard type-$`C_m` root system, the roots $`e_i - e_j` form its type-$`A_{m-1}`
 subsystem, whose structure-constant-one Chevalley relation is
 
-```text
+```
 ⁅x_{eᵢ-eⱼ}(a), x_{eⱼ-eₖ}(b)⁆ = x_{eᵢ-eₖ}(ab)
 ```
 
 This file uses it to show that a subgroup containing the difference-root elements at adjacent
 indices, in both orientations, contains every difference-root element. This is the first generation
-step for identifying the full-weight type-`C` Chevalley carrier with the standard symplectic group:
+step for identifying the full-weight type-$`C` Chevalley carrier with the standard symplectic group:
 the numbered short simple roots are adjacent difference roots, while the remaining simple root is
 long.
 
 ## Main results
 
-* `TauCeti.GLSymplecticFin.differenceShortRootUnit_mem_of_adjacent`: adjacent difference-root
-  subgroups generate all difference-root subgroups.
+* {forward}`TauCeti.GLSymplecticFin.differenceShortRootUnit_mem_of_adjacent`: adjacent
+  difference-root subgroups generate all difference-root subgroups.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §5.2.
-* R. Steinberg, *Lectures on Chevalley Groups* (1968), §§3--4.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §5.2.
+* R. Steinberg, _Lectures on Chevalley Groups_ (1968), §§3--4.
 -/
 
 public section

@@ -10,54 +10,62 @@ public import TauCeti.LinearAlgebra.Finsupp.CoordinateInclusion
 public import TauCeti.LinearAlgebra.Finsupp.Supported
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable
 public import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `GL_∞(A)` as the finitary automorphisms of the countable free module
+# $`\operatorname{GL}_{\infty}(A)` as the finitary automorphisms of the countable free module
 
-For a possibly noncommutative ring `A`, let `A^(ℕ) = ℕ →₀ A` be the free right `A`-module on the
-basis vectors `eₖ = Finsupp.single k 1`, written as a left module over `Aᵐᵒᵖ`. An invertible
-matrix `u : GL (Fin n) A` acts on `A^(ℕ)` by matrix multiplication on the first `n` coordinates of
-a column vector and by the identity on the remaining ones; this commutes with right scalar
-multiplication, and column `j` of `u` is the image of `eⱼ`. The action is compatible with the
-stabilizations `u ↦ u ⊕ 1`, so it defines a homomorphism
+For a possibly noncommutative ring $`A`, let $`A^{(\mathbb{N})} = \mathbb{N} \to_0 A` be the free
+right $`A`-module on the basis vectors {forward_lean}`eₖ = Finsupp.single k 1`, written as a left
+module over $`A^{mop}`. An invertible matrix $`u \in \operatorname{GL}_n(A)` acts on
+$`A^{\mathbb{N}}` by matrix multiplication on the first $`n` coordinates of a column vector and by
+the identity on the remaining ones; this commutes with right scalar multiplication, and column $`j`
+of $`u` is the image of $`e_j`. The action is compatible with the stabilizations
+$`u \mapsto u \oplus 1`, so it defines a homomorphism
 
-  `TauCeti.StableGeneralLinearGroup.toFreeModuleAut A : GL_∞(A) →* Aut_{A}(A^(ℕ))`.
+  $`\operatorname{toFreeModuleAut}(A) : \operatorname{GL}_{\infty}(A) \to \operatorname{Aut}_{A}(A^{(\mathbb{N})})`.
 
-An automorphism `g` of `A^(ℕ)` is **finitary** when there is a finite set `s ⊆ ℕ` such that `g`
-fixes every basis vector `eₖ` with `k ∉ s` and maps the basis vectors `eₖ` with `k ∈ s` into the
-coordinate submodule spanned by `{eᵢ | i ∈ s}`. Over any semiring `A` the finitary
-automorphisms form a subgroup `TauCeti.finitaryAutomorphisms A`; closure under inverses holds
-because `g` restricts to a bijection of that coordinate submodule. The main result identifies
-`GL_∞(A)` with this subgroup: the action is injective, and its image consists exactly of the
-finitary automorphisms, a finitary automorphism being the image of the invertible matrix formed by
-the coordinates of the `g eⱼ` with `i, j` below a bound for `s`.
+An automorphism $`g` of $`A^{\mathbb{N}}` is *finitary* when there is a finite set
+$`s \subseteq \mathbb{N}` such that $`g` fixes every basis vector $`e_k` with $`k \notin s` and maps
+the basis vectors $`e_k` with $`k \in s` into the coordinate submodule spanned by
+$`\{e_i \mid i \in s\}`. Over any semiring $`A` the finitary automorphisms form a subgroup
+{forward}`TauCeti.finitaryAutomorphisms` of $`A`; closure under inverses holds because $`g`
+restricts to a bijection of that coordinate submodule. The main result identifies
+$`\operatorname{GL}_{\infty}(A)` with this subgroup: the action is injective, and its image consists
+exactly of the finitary automorphisms, a finitary automorphism being the image of the invertible
+matrix formed by the coordinates of the $`g e_j` with $`i, j` below a bound for $`s`.
 
-This is the classical description of `GL(A)` as the automorphisms of the free module `A^∞` that
-are the identity outside a finitely generated free summand.
+This is the classical description of $`\operatorname{GL}(A)` as the automorphisms of the free module
+$`A^{\infty}` that are the identity outside a finitely generated free summand.
 
 ## Main definitions
 
-* `TauCeti.finitaryAutomorphisms A`: the subgroup of finitary automorphisms of `ℕ →₀ A`.
-* `TauCeti.StableGeneralLinearGroup.toFreeModuleAut A`: the action of `GL_∞(A)` on `ℕ →₀ A`.
-* `TauCeti.StableGeneralLinearGroup.finitaryAutomorphismsEquiv A`: the isomorphism of `GL_∞(A)`
-  with `TauCeti.finitaryAutomorphisms A`.
+* {forward}`TauCeti.finitaryAutomorphisms` of $`A`: the subgroup of finitary automorphisms of
+  $`\mathbb{N} \to_0 A`.
+* $`\operatorname{toFreeModuleAut}(A)`: the action of
+  $`\operatorname{GL}_{\infty}(A)` on $`\mathbb{N} \to_0 A`.
+* {forward}`TauCeti.StableGeneralLinearGroup.finitaryAutomorphismsEquiv` of $`A`: the isomorphism of
+  $`\operatorname{GL}_{\infty}(A)` with {forward}`TauCeti.finitaryAutomorphisms` of $`A`.
 
 ## Main results
 
-* `TauCeti.StableGeneralLinearGroup.toFreeModuleAut_of_apply_apply`,
-  `TauCeti.StableGeneralLinearGroup.toFreeModuleAut_of_apply_single`: the coordinates of the
-  action of an invertible matrix, and its value on a basis vector (the corresponding column).
-* `TauCeti.StableGeneralLinearGroup.toFreeModuleAut_stableTransvection_apply_single`: the
-  elementary matrix `e_{ij}(a)` sends `eⱼ b` to `eⱼ b + eᵢ (a b)` and fixes the other `eₖ b`.
-* `TauCeti.StableGeneralLinearGroup.toFreeModuleAut_injective`: the action is faithful.
-* `TauCeti.StableGeneralLinearGroup.range_toFreeModuleAut`: its image is
-  `TauCeti.finitaryAutomorphisms A`.
+* {forward}`TauCeti.StableGeneralLinearGroup.toFreeModuleAut_of_apply_apply`,
+  {forward}`TauCeti.StableGeneralLinearGroup.toFreeModuleAut_of_apply_single`: the coordinates of
+  the action of an invertible matrix, and its value on a basis vector (the corresponding column).
+* {forward}`TauCeti.StableGeneralLinearGroup.toFreeModuleAut_stableTransvection_apply_single`: the
+  elementary matrix $`e_{ij}(a)` sends $`e_j b` to $`e_j b + e_i (a b)` and fixes the other
+  $`e_k b`.
+* {forward}`TauCeti.StableGeneralLinearGroup.toFreeModuleAut_injective`: the action is faithful.
+* {forward}`TauCeti.StableGeneralLinearGroup.range_toFreeModuleAut`: its image is
+  {forward}`TauCeti.finitaryAutomorphisms` of $`A`.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §3.
-* J. Rosenberg, *Algebraic K-Theory and Its Applications*, GTM 147 (1994), §2.1.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §3.
+* J. Rosenberg, _Algebraic K-Theory and Its Applications_, GTM 147 (1994), §2.1.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, §1.
 -/
 
@@ -81,8 +89,8 @@ section FreeModule
 
 variable {A}
 
-/-- `f` fixes the basis vectors `eₖ` with `k ∉ s` and maps those with `k ∈ s` into the
-coordinate submodule of `s`. -/
+/-- {lean}`f` fixes the basis vectors $`e_k` with $`k \notin s` and maps those with $`k \in s` into
+the coordinate submodule of {lean}`s`. -/
 private def IsFinitaryOn (f : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) (s : Set ℕ) : Prop :=
   (∀ k ∉ s, f (single k 1) = single k 1) ∧ ∀ k ∈ s, f (single k 1) ∈ supported A Aᵐᵒᵖ s
 
@@ -94,14 +102,14 @@ private theorem IsFinitaryOn.mono {f : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ �
   · rw [hf.1 k hks]
     exact single_mem_supported _ _ hk
 
-/-- A map finitary for `s` preserves the coordinate submodule of `s`. -/
+/-- A map finitary for {lean}`s` preserves the coordinate submodule of {lean}`s`. -/
 private theorem IsFinitaryOn.map_mem_supported {f : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)} {s : Set ℕ}
     (hf : IsFinitaryOn f s) {x : ℕ →₀ A} (hx : x ∈ supported A Aᵐᵒᵖ s) :
     f x ∈ supported A Aᵐᵒᵖ s :=
   map_mem_supported_of_forall_single_mem Aᵐᵒᵖ f
     (fun k hk a ↦ map_single_eq_op_smul f k a ▸ Submodule.smul_mem _ _ (hf.2 k hk)) hx
 
-/-- A map finitary for `s` fixes every vector supported outside `s`. -/
+/-- A map finitary for {lean}`s` fixes every vector supported outside {lean}`s`. -/
 private theorem IsFinitaryOn.map_eq_self {f : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)} {s : Set ℕ}
     (hf : IsFinitaryOn f s) {x : ℕ →₀ A} (hx : x ∈ supported A Aᵐᵒᵖ sᶜ) : f x = x :=
   map_eq_self_of_forall_single_eq Aᵐᵒᵖ f
@@ -112,9 +120,9 @@ private theorem IsFinitaryOn.comp {f g : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ 
   ⟨fun k hk ↦ by rw [LinearMap.comp_apply, hg.1 k hk, hf.1 k hk],
     fun k hk ↦ hf.map_mem_supported (hg.2 k hk)⟩
 
-/-- The inverse of a finitary automorphism is finitary for the same set: an automorphism fixing
-the vectors supported outside `s` and preserving the coordinate submodule of `s` restricts to a
-bijection of that submodule. -/
+/-- The inverse of a finitary automorphism is finitary for the same set: an automorphism fixing the
+vectors supported outside {lean}`s` and preserving the coordinate submodule of {lean}`s` restricts
+to a bijection of that submodule. -/
 private theorem IsFinitaryOn.symm {g : (ℕ →₀ A) ≃ₗ[Aᵐᵒᵖ] (ℕ →₀ A)} {s : Set ℕ}
     (hg : IsFinitaryOn (g : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) s) :
     IsFinitaryOn (g.symm : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) s := by
@@ -142,10 +150,10 @@ end FreeModule
 
 /-! ## Finitary automorphisms -/
 
-/-- The **finitary automorphisms** of the free right `A`-module `ℕ →₀ A`: the right-linear
-automorphisms `g` for which there is a finite set `s ⊆ ℕ` such that `g` fixes each basis vector
-`eₖ = single k 1` with `k ∉ s` and sends each `eₖ` with `k ∈ s` into the coordinate submodule of
-`s`. They form a subgroup. -/
+/-- The *finitary automorphisms* of the free right {lean}`A`-module {lean}`ℕ →₀ A`: the right-linear
+automorphisms $`g` for which there is a finite set $`s \subseteq \mathbb{N}` such that $`g` fixes
+each basis vector {forward_lean}`eₖ = single k 1` with $`k \notin s` and sends each $`e_k` with
+$`k \in s` into the coordinate submodule of $`s`. They form a subgroup. -/
 def finitaryAutomorphisms : Subgroup ((ℕ →₀ A) ≃ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) where
   carrier := {g | ∃ s : Finset ℕ, IsFinitaryOn (g : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) s}
   one_mem' := ⟨∅, by simp [IsFinitaryOn]⟩
@@ -165,18 +173,18 @@ theorem mem_finitaryAutomorphisms_iff {g : (ℕ →₀ A) ≃ₗ[Aᵐᵒᵖ] (�
       ∀ k ∈ s, g (single k 1) ∈ supported A Aᵐᵒᵖ (s : Set ℕ) :=
   Iff.rfl
 
-/-! ## Coordinates on the first `n` basis vectors -/
+/-! ## Coordinates on the first $`n` basis vectors -/
 
 section Coordinates
 
 variable {A}
 
-/-- The matrix of the values of a right-linear map on the basis vectors `e₀, …, e_{n-1}`,
-truncated to the first `n` coordinates. -/
+/-- The matrix of the values of a right-linear map on the basis vectors $`e_0, \ldots, e_{n-1}`,
+truncated to the first {lean}`n` coordinates. -/
 private def coordMatrix (f : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) (n : ℕ) : Matrix (Fin n) (Fin n) A :=
   Matrix.of fun i j ↦ f (single j 1) i
 
-/-- Truncated coordinate matrices multiply when the second map preserves the first `n`
+/-- Truncated coordinate matrices multiply when the second map preserves the first {lean}`n`
 coordinates. -/
 private theorem coordMatrix_mul (f : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A))
     {f' : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)} {n : ℕ}
@@ -203,9 +211,9 @@ section Action
 
 variable {A}
 
-/-- The endomorphism `1 + ι (M - 1) π` of `ℕ →₀ A`, where `π` restricts to the first `n`
-coordinates and `ι` embeds them back: `M` acts on the first `n` coordinates of a column vector and
-the identity on the others. -/
+/-- The endomorphism $`1 + \iota (M - 1) \pi` of {lean}`ℕ →₀ A`, where $`\pi` restricts to the first
+{lean}`n` coordinates and $`\iota` embeds them back: $`M` acts on the first {lean}`n` coordinates of
+a column vector and the identity on the others. -/
 private def cornerEnd (n : ℕ) : Matrix (Fin n) (Fin n) A →* Module.End Aᵐᵒᵖ (ℕ →₀ A) where
   toFun M := 1 + coordinateInclusion n ∘ₗ mulVecBilin A Aᵐᵒᵖ (M - 1) ∘ₗ coordinateRestriction n
   map_one' := by simp
@@ -233,7 +241,7 @@ private def cornerEnd (n : ℕ) : Matrix (Fin n) (Fin n) A →* Module.End Aᵐ�
     simp only [add_mul, mul_add, one_mul, mul_one]
     abel
 
-/-- The coordinates of `cornerEnd n M v`. -/
+/-- The coordinates of {lean}`cornerEnd n M v`. -/
 private theorem cornerEnd_apply_apply (n : ℕ) (M : Matrix (Fin n) (Fin n) A) (v : ℕ →₀ A)
     (i : ℕ) :
     cornerEnd n M v i = if h : i < n then ∑ j : Fin n, M ⟨i, h⟩ j * v j else v i := by
@@ -245,7 +253,7 @@ private theorem cornerEnd_apply_apply (n : ℕ) (M : Matrix (Fin n) (Fin n) A) (
     abel
   · rw [add_zero]
 
-/-- The action of `GL (Fin n) A` on `ℕ →₀ A`. -/
+/-- The action of {lean}`GL (Fin n) A` on {lean}`ℕ →₀ A`. -/
 private def stageAut (n : ℕ) : GL (Fin n) A →* ((ℕ →₀ A) ≃ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) :=
   (LinearMap.GeneralLinearGroup.generalLinearEquiv Aᵐᵒᵖ (ℕ →₀ A)).toMonoidHom.comp
     (Units.map (cornerEnd n))
@@ -279,28 +287,29 @@ private theorem stageAut_stabilizeGL {m n : ℕ} (h : m ≤ n) (u : GL (Fin m) A
 
 end Action
 
-/-! ## The action of `GL_∞(A)` and its image -/
+/-! ## The action of $`\operatorname{GL}_{\infty}(A)` and its image -/
 
 namespace StableGeneralLinearGroup
 
 variable {A}
 
 variable (A) in
-/-- The action of `GL_∞(A)` on the free right `A`-module `ℕ →₀ A`: an invertible matrix
-`u : GL (Fin n) A` acts by `u` on the first `n` coordinates of a column vector and by the identity
-on the others, so that column `j` of `u` is the image of the basis vector `eⱼ`. -/
+/-- The action of $`\operatorname{GL}_{\infty}(A)` on the free right {lean}`A`-module
+{lean}`ℕ →₀ A`: an invertible matrix $`u \in \operatorname{GL}_n(A)` acts by $`u` on the first $`n`
+coordinates of a column vector and by the identity on the others, so that column $`j` of $`u` is the
+image of the basis vector $`e_j`. -/
 def toFreeModuleAut : StableGeneralLinearGroup A →* ((ℕ →₀ A) ≃ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) :=
   lift stageAut fun _ _ h u ↦ stageAut_stabilizeGL h u
 
-/-- The coordinates of the image of a vector under an invertible matrix `u : GL (Fin n) A`: the
-first `n` are those of `u` times the vector, the others are unchanged. -/
+/-- The coordinates of the image of a vector under an invertible matrix {lean}`u : GL (Fin n) A`:
+the first {lean}`n` are those of {lean}`u` times the vector, the others are unchanged. -/
 theorem toFreeModuleAut_of_apply_apply {n : ℕ} (u : GL (Fin n) A) (v : ℕ →₀ A) (i : ℕ) :
     toFreeModuleAut A (of A n u) v i =
       if h : i < n then ∑ j : Fin n, (u : Matrix (Fin n) (Fin n) A) ⟨i, h⟩ j * v j else v i := by
   rw [toFreeModuleAut, lift_of, stageAut_apply_apply]
 
-/-- An invertible matrix `u : GL (Fin n) A` sends `eₖ a` to column `k` of `u` times `a` when
-`k < n`, and fixes it otherwise. -/
+/-- An invertible matrix {lean}`u : GL (Fin n) A` sends $`e_k a` to column {lean}`k` of {lean}`u`
+times {lean}`a` when $`k < n`, and fixes it otherwise. -/
 @[simp]
 theorem toFreeModuleAut_of_apply_single {n : ℕ} (u : GL (Fin n) A) (k : ℕ) (a : A) :
     toFreeModuleAut A (of A n u) (single k a) =
@@ -316,8 +325,8 @@ theorem toFreeModuleAut_of_apply_single {n : ℕ} (u : GL (Fin n) A) (k : ℕ) (
       single_eq_of_ne (by omega)]
   · rfl
 
-/-- The elementary matrix `e_{ij}(a)` sends `eⱼ b` to `eⱼ b + eᵢ (a b)` and fixes every other
-`eₖ b`. -/
+/-- The elementary matrix $`e_{ij}(a)` sends $`e_j b` to $`e_j b + e_i (a b)` and fixes every other
+$`e_k b`. -/
 theorem toFreeModuleAut_stableTransvection_apply_single {i j : ℕ} (hij : i ≠ j) (a : A) (k : ℕ)
     (b : A) :
     toFreeModuleAut A (stableTransvection ⟨(i, j), hij⟩ a) (single k b) =
@@ -330,7 +339,7 @@ theorem toFreeModuleAut_stableTransvection_apply_single {i j : ℕ} (hij : i ≠
     Fin.ext_iff]
   split_ifs <;> subst_vars <;> simp_all [Finsupp.single_apply] <;> omega
 
-/-- The action of `GL_∞(A)` on `ℕ →₀ A` is faithful. -/
+/-- The action of $`\operatorname{GL}_{\infty}(A)` on {lean}`ℕ →₀ A` is faithful. -/
 theorem toFreeModuleAut_injective : Function.Injective (toFreeModuleAut A) := by
   refine (injective_iff_map_eq_one _).2 fun x hx ↦ ?_
   obtain ⟨n, u, rfl⟩ := exists_of x
@@ -341,8 +350,8 @@ theorem toFreeModuleAut_injective : Function.Injective (toFreeModuleAut A) := by
     dite_eq_left j.isLt, mul_one] at this
   simpa [Matrix.one_apply, Finsupp.single_apply, Fin.ext_iff, eq_comm] using this
 
-/-- An automorphism fixing `eₖ` for `k ≥ n` and preserving the first `n` coordinates is the image
-of the invertible matrix of its values on `e₀, …, e_{n-1}`. -/
+/-- An automorphism fixing $`e_k` for $`k \ge n` and preserving the first {lean}`n` coordinates is
+the image of the invertible matrix of its values on $`e_0, \ldots, e_{n-1}`. -/
 private theorem exists_toFreeModuleAut_of_eq {g : (ℕ →₀ A) ≃ₗ[Aᵐᵒᵖ] (ℕ →₀ A)} {n : ℕ}
     (hg : IsFinitaryOn (g : (ℕ →₀ A) →ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) (Finset.range n)) :
     ∃ u : GL (Fin n) A, toFreeModuleAut A (of A n u) = g := by
@@ -362,8 +371,8 @@ private theorem exists_toFreeModuleAut_of_eq {g : (ℕ →₀ A) ≃ₗ[Aᵐᵒ�
       coordMatrix, Matrix.of_apply]
   · rw [map_single_eq_op_smul, hg.1 k (by simpa using hk), op_smul_single_one]
 
-/-- The image of `GL_∞(A)` in the automorphisms of `ℕ →₀ A` is the subgroup of finitary
-automorphisms. -/
+/-- The image of $`\operatorname{GL}_{\infty}(A)` in the automorphisms of {lean}`ℕ →₀ A` is the
+subgroup of finitary automorphisms. -/
 theorem range_toFreeModuleAut : (toFreeModuleAut A).range = finitaryAutomorphisms A := by
   ext g
   constructor
@@ -383,14 +392,15 @@ theorem range_toFreeModuleAut : (toFreeModuleAut A).range = finitaryAutomorphism
     exact ⟨of A n u, hu⟩
 
 variable (A) in
-/-- **`GL_∞(A)` is the group of finitary automorphisms of the countable free module**: the action
-of `GL_∞(A)` on `ℕ →₀ A` is an isomorphism onto `TauCeti.finitaryAutomorphisms A`. -/
+/-- *$`\operatorname{GL}_{\infty}(A)` is the group of finitary automorphisms of the countable free
+module*: the action of $`\operatorname{GL}_{\infty}(A)` on {lean}`ℕ →₀ A` is an isomorphism onto
+{lean}`TauCeti.finitaryAutomorphisms A`. -/
 def finitaryAutomorphismsEquiv : StableGeneralLinearGroup A ≃* finitaryAutomorphisms A :=
   (MonoidHom.ofInjective toFreeModuleAut_injective).trans
     (MulEquiv.subgroupCongr range_toFreeModuleAut)
 
-/-- The isomorphism `TauCeti.StableGeneralLinearGroup.finitaryAutomorphismsEquiv A` is the action
-`TauCeti.StableGeneralLinearGroup.toFreeModuleAut A`. -/
+/-- The isomorphism {lean}`TauCeti.StableGeneralLinearGroup.finitaryAutomorphismsEquiv A` is the
+action {lean}`TauCeti.StableGeneralLinearGroup.toFreeModuleAut A`. -/
 @[simp]
 theorem coe_finitaryAutomorphismsEquiv_apply (x : StableGeneralLinearGroup A) :
     (finitaryAutomorphismsEquiv A x : (ℕ →₀ A) ≃ₗ[Aᵐᵒᵖ] (ℕ →₀ A)) = toFreeModuleAut A x := by

@@ -13,59 +13,69 @@ public import Mathlib.LinearAlgebra.Matrix.Trace
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
 import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 import Mathlib.RingTheory.LocalProperties.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inner automorphisms of a matrix algebra
 
-An invertible matrix `g ∈ GL n R` over a commutative semiring acts on the matrix algebra
-`Matrix n n R` by the algebra automorphism `x ↦ g x g⁻¹`. This file packages that action as a
-group homomorphism `GL n R →* (Matrix n n R ≃ₐ[R] Matrix n n R)` and proves:
+An invertible matrix $`g \in \operatorname{GL} n R` over a commutative semiring acts on the matrix
+algebra {forward_lean}`Matrix n n R` by the algebra automorphism $`x \mapsto g x g^{-1}`. This file
+packages that action as a group homomorphism from $`\operatorname{GL} n R` to the group of
+$`R`-algebra automorphisms of {forward_lean}`Matrix n n R` and proves:
 
-* over a commutative ring, its kernel is the center of `GL n R`, the invertible scalar matrices, so
-  the conjugating matrix is unique up to an invertible scalar;
-* every algebra endomorphism `σ` of `Matrix n n R` is Zariski-locally inner: there are finitely
-  many elements of the commutative semiring `R` generating the unit ideal such that, after mapping
-  to a commutative semiring in which one of them is invertible, `σ` becomes inner;
+* over a commutative ring, its kernel is the center of $`\operatorname{GL}(n, R)`, the invertible
+  scalar matrices, so the conjugating matrix is unique up to an invertible scalar;
+* every algebra endomorphism $`\sigma` of {forward_lean}`Matrix n n R` is Zariski-locally inner:
+  there are finitely many elements of the commutative semiring $`R` generating the unit ideal such
+  that, after mapping to a commutative semiring in which one of them is invertible, $`\sigma`
+  becomes inner;
 * hence over a local semiring, in particular over a field, every algebra endomorphism of a matrix
   algebra is inner, hence an automorphism (Skolem–Noether);
 * hence it induces an injective homomorphism from Mathlib's projective general linear group
-  `PGL(n, R) = GL n R / Z(GL n R)`, which is bijective over a local ring.
+  $`\operatorname{PGL}(n, R) = \operatorname{GL}(n, R) / Z(\operatorname{GL}(n, R))`, which is
+  bijective over a local ring.
 
 These are the pointwise facts behind the identification of the projective general linear group
 scheme with the automorphism group scheme of the matrix algebra, and of that group scheme with the
-fppf quotient of `GLₙ` by its center.
+fppf quotient of $`\operatorname{GL}_n` by its center.
 
 ## Main declarations
 
-* `Matrix.GeneralLinearGroup.innerAut`: conjugation as algebra automorphisms.
-* `Matrix.GeneralLinearGroup.ker_innerAut`: its kernel is the center.
-* `Matrix.GeneralLinearGroup.innerAut_eq_innerAut_iff`: the conjugating matrix is unique up to an
-  invertible scalar.
-* `Matrix.GeneralLinearGroup.trace_innerAut`, `Matrix.GeneralLinearGroup.map_innerAut_apply`:
-  conjugation preserves the trace and commutes with entrywise ring homomorphisms.
-* `Matrix.GeneralLinearGroup.mem_map_innerAut_iff`: `x ∈ g Λ g⁻¹` iff `g⁻¹ x g ∈ Λ`, for instance
-  for `Λ = M_n(S)`.
-* `AlgHom.exists_span_eq_top_forall_map_eq_innerAut`: endomorphisms are Zariski-locally inner.
-* `AlgHom.exists_innerAut_eq_of_isLocalRing`: every algebra endomorphism of a matrix algebra over
-  a local semiring is inner, and in particular bijective
-  (`AlgHom.bijective_of_isLocalRing_of_matrix`).
-* `AlgHom.trace_apply_matrix`: over a commutative semiring, algebra endomorphisms of a matrix
-  algebra preserve the trace.
-* `Matrix.GeneralLinearGroup.innerAut_surjective`: surjectivity over a local ring.
-* `Matrix.ProjGenLinGroup.innerAut`: the induced homomorphism on `PGL(n, R)`, with
-  `Matrix.ProjGenLinGroup.innerAut_injective` and `Matrix.ProjGenLinGroup.innerAut_bijective`.
+* {forward}`Matrix.GeneralLinearGroup.innerAut`: conjugation as algebra automorphisms.
+* {forward}`Matrix.GeneralLinearGroup.ker_innerAut`: its kernel is the center.
+* {forward}`Matrix.GeneralLinearGroup.innerAut_eq_innerAut_iff`: the conjugating matrix is unique up
+  to an invertible scalar.
+* {forward}`Matrix.GeneralLinearGroup.trace_innerAut`,
+  {forward}`Matrix.GeneralLinearGroup.map_innerAut_apply`: conjugation preserves the trace and
+  commutes with entrywise ring homomorphisms.
+* {forward}`Matrix.GeneralLinearGroup.mem_map_innerAut_iff`: $`x \in g \Lambda g^{-1}` iff
+  $`g^{-1} x g \in \Lambda`, for instance for $`\Lambda = M_n(S)`.
+* {forward}`AlgHom.exists_span_eq_top_forall_map_eq_innerAut`: endomorphisms are Zariski-locally
+  inner.
+* {forward}`AlgHom.exists_innerAut_eq_of_isLocalRing`: every algebra endomorphism of a matrix
+  algebra over a local semiring is inner, and in particular bijective
+  ({forward}`AlgHom.bijective_of_isLocalRing_of_matrix`).
+* {forward}`AlgHom.trace_apply_matrix`: over a commutative semiring, algebra endomorphisms of a
+  matrix algebra preserve the trace.
+* {forward}`Matrix.GeneralLinearGroup.innerAut_surjective`: surjectivity over a local ring.
+* {forward}`Matrix.ProjGenLinGroup.innerAut`: the induced homomorphism on
+  $`\operatorname{PGL}(n, R)`, with {forward}`Matrix.ProjGenLinGroup.innerAut_injective` and
+  {forward}`Matrix.ProjGenLinGroup.innerAut_bijective`.
 
 ## Implementation notes
 
-Write `Eᵢⱼ` for the matrix units and fix an index `b`. For each `a`, the matrices
-`Gₐ = ∑ⱼ σ(Eⱼₐ) Eᵦⱼ` and `Hₐ = ∑ⱼ Eⱼᵦ σ(Eₐⱼ)` satisfy `σ(x) Gₐ = Gₐ x` and `Hₐ Gₐ = σ(Eₐₐ)ᵦᵦ`, a
-scalar. Since the `Eₐₐ` sum to `1`, these scalars sum to `1` over `a`, so they generate the unit
-ideal. Wherever `σ(Eₐₐ)ᵦᵦ` is invertible, `Gₐ` is invertible and conjugates `x` to `σ(x)`. Over a
-local semiring one of these scalars is already a unit.
+Write $`E_{ij}` for the matrix units and fix an index $`b`. For each $`a`, the matrices
+$`G_a = \sum_j \sigma(E_{ja}) E_{bj}` and $`H_a = \sum_j E_{jb} \sigma(E_{aj})` satisfy
+$`\sigma(x) G_a = G_a x` and $`H_a G_a = \sigma(E_{aa})_{bb}`, a scalar. Since the $`E_{aa}` sum to
+$`1`, these scalars sum to $`1` over $`a`, so they generate the unit ideal. Wherever
+$`\sigma(E_{aa})_{bb}` is invertible, $`G_a` is invertible and conjugates $`x` to $`\sigma(x)`. Over
+a local semiring one of these scalars is already a unit.
 
 ## References
 
-* M.-A. Knus, M. Ojanguren, *Théorie de la descente et algèbres d'Azumaya*, Lecture Notes in
+* M.-A. Knus, M. Ojanguren, _Théorie de la descente et algèbres d'Azumaya_, Lecture Notes in
   Mathematics 389, Chapter IV, for the Skolem–Noether theorem over local rings and the local
   innerness of automorphisms of Azumaya algebras.
 -/
@@ -78,13 +88,13 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n R : Type*} [Fintype n] [DecidableEq n]
 
-/-- Conjugation by an invertible matrix, `x ↦ g x g⁻¹`, as an algebra automorphism of the matrix
-algebra. -/
+/-- Conjugation by an invertible matrix, $`x \mapsto g x g^{-1}`, as an algebra automorphism of the
+matrix algebra. -/
 noncomputable def innerAut [CommSemiring R] : GL n R →* (Matrix n n R ≃ₐ[R] Matrix n n R) :=
   (MulSemiringAction.toAlgAut (ConjAct (GL n R)) R (Matrix n n R)).comp
     ConjAct.toConjAct.toMonoidHom
 
-/-- The inner automorphism by `g` sends `x` to `g x g⁻¹`. -/
+/-- The inner automorphism by {lean}`g` sends {lean}`x` to $`g x g^{-1}`. -/
 @[simp]
 theorem innerAut_apply [CommSemiring R] (g : GL n R) (x : Matrix n n R) :
     innerAut g x = (g : Matrix n n R) * x * (g⁻¹ : GL n R) := by
@@ -98,14 +108,14 @@ theorem innerAut_scalar [CommSemiring R] (a : Rˣ) : innerAut (scalar n a) = 1 :
   simp only [scalar_apply, mul_diagonal, diagonal_mul, AlgEquiv.one_apply]
   rw [mul_right_comm, Units.mul_inv, one_mul]
 
-/-- Conjugating by `g` and then by `g⁻¹` is the identity. This is not a simp lemma: simp
-rewrites both inner automorphisms with `innerAut_apply` first. -/
+/-- Conjugating by {lean}`g` and then by $`g^{-1}` is the identity. This is not a simp lemma: simp
+rewrites both inner automorphisms with {name}`innerAut_apply` first. -/
 theorem innerAut_inv_apply_innerAut [CommSemiring R] (g : GL n R) (x : Matrix n n R) :
     innerAut g⁻¹ (innerAut g x) = x := by
   rw [map_inv, AlgEquiv.aut_inv, AlgEquiv.symm_apply_apply]
 
-/-- Conjugating by `g⁻¹` and then by `g` is the identity. This is not a simp lemma: simp
-rewrites both inner automorphisms with `innerAut_apply` first. -/
+/-- Conjugating by $`g^{-1}` and then by {lean}`g` is the identity. This is not a simp lemma: simp
+rewrites both inner automorphisms with {name}`innerAut_apply` first. -/
 theorem innerAut_apply_innerAut_inv [CommSemiring R] (g : GL n R) (x : Matrix n n R) :
     innerAut g (innerAut g⁻¹ x) = x := by
   rw [map_inv, AlgEquiv.aut_inv, AlgEquiv.apply_symm_apply]
@@ -115,8 +125,8 @@ theorem trace_innerAut [CommSemiring R] (g : GL n R) (x : Matrix n n R) :
     (innerAut g x).trace = x.trace := by
   rw [innerAut_apply, trace_units_conj]
 
-/-- An element lies in the conjugate `g Λ g⁻¹` of a subalgebra `Λ` of the matrix algebra exactly
-when its conjugate `g⁻¹ x g` lies in `Λ`. -/
+/-- An element lies in the conjugate $`g \Lambda g^{-1}` of a subalgebra {lean}`Λ` of the matrix
+algebra exactly when its conjugate $`g^{-1} x g` lies in {lean}`Λ`. -/
 theorem mem_map_innerAut_iff {K : Type*} [CommSemiring R] [CommSemiring K] [Algebra R K]
     (Λ : Subalgebra R (Matrix n n K)) (g : GL n K) {x : Matrix n n K} :
     x ∈ Λ.map ((innerAut g).restrictScalars R : Matrix n n K →ₐ[R] Matrix n n K) ↔
@@ -130,8 +140,8 @@ theorem mem_map_innerAut_iff {K : Type*} [CommSemiring R] [CommSemiring K] [Alge
     rwa [this]
   · simp [← mul_assoc]
 
-/-- Conjugating a subalgebra of the matrix algebra by `a` and then by `b` is conjugating it by
-`b a`. -/
+/-- Conjugating a subalgebra of the matrix algebra by {lean}`a` and then by {lean}`b` is conjugating
+it by {lean}`b * a`. -/
 theorem map_map_innerAut {K : Type*} [CommSemiring R] [CommSemiring K] [Algebra R K]
     (Λ : Subalgebra R (Matrix n n K)) (a b : GL n K) :
     (Λ.map ((innerAut a).restrictScalars R : Matrix n n K →ₐ[R] Matrix n n K)).map
@@ -143,14 +153,14 @@ theorem map_map_innerAut {K : Type*} [CommSemiring R] [CommSemiring K] [Algebra 
 variable [CommRing R]
 
 /-- Applying a ring homomorphism entrywise commutes with conjugation:
-`f(g x g⁻¹) = f(g) f(x) f(g)⁻¹`. -/
+$`f(g x g^{-1}) = f(g) f(x) f(g)^{-1}`. -/
 theorem map_innerAut_apply {S : Type*} [CommRing S] (f : R →+* S) (g : GL n R)
     (x : Matrix n n R) : (innerAut g x).map f = innerAut (map f g) (x.map f) := by
   rw [innerAut_apply, innerAut_apply, Matrix.map_mul, Matrix.map_mul, ← map_inv, val_map_apply,
     val_map_apply]
 
-/-- **An inner automorphism of a matrix algebra is trivial exactly when the conjugating matrix is
-central**, that is, an invertible scalar matrix. -/
+/-- *An inner automorphism of a matrix algebra is trivial exactly when the conjugating matrix is
+central*, that is, an invertible scalar matrix. -/
 theorem innerAut_eq_one_iff (g : GL n R) :
     innerAut g = 1 ↔ g ∈ Subgroup.center (GL n R) := by
   -- Both sides say that `g` commutes with every matrix.
@@ -164,7 +174,7 @@ theorem innerAut_eq_one_iff (g : GL n R) :
 theorem ker_innerAut : (innerAut (n := n) (R := R)).ker = Subgroup.center (GL n R) :=
   Subgroup.ext fun g => MonoidHom.mem_ker.trans (innerAut_eq_one_iff g)
 
-/-- **The conjugating matrix is unique up to a unit**: two invertible matrices induce the same
+/-- *The conjugating matrix is unique up to a unit*: two invertible matrices induce the same
 inner automorphism exactly when they differ by an invertible scalar. -/
 theorem innerAut_eq_innerAut_iff {g g' : GL n R} :
     innerAut g = innerAut g' ↔ ∃ u : Rˣ, g' = g * scalar n u := by
@@ -180,12 +190,13 @@ section LocallyInner
 
 variable {A : Type*} [CommSemiring A]
 
-/-- The matrix `∑ⱼ σ(Eⱼₐ) Eᵦⱼ`, which intertwines an endomorphism `σ` of `Mₙ(A)` with the
-identity: `σ x * G = G * x`. -/
+/-- The matrix $`\sum_j \sigma(E_{ja}) E_{bj}`, which intertwines an endomorphism {lean}`σ` of
+$`M_n(A)` with the identity: $`\sigma(x) \cdot G = G \cdot x`. -/
 private def intertwiner (σ : Matrix n n A →ₐ[A] Matrix n n A) (a b : n) : Matrix n n A :=
   ∑ j, σ (single j a 1) * single b j 1
 
-/-- The matrix `∑ⱼ Eⱼᵦ σ(Eₐⱼ)`, a left inverse of the intertwiner up to the scalar `σ(Eₐₐ)ᵦᵦ`. -/
+/-- The matrix $`\sum_j E_{jb} \sigma(E_{aj})`, a left inverse of the intertwiner up to the scalar
+$`\sigma(E_{aa})_{bb}`. -/
 private def coIntertwiner (σ : Matrix n n A →ₐ[A] Matrix n n A) (a b : n) : Matrix n n A :=
   ∑ j, single j b 1 * σ (single a j 1)
 
@@ -202,7 +213,7 @@ private theorem apply_mul_intertwiner (σ : Matrix n n A →ₐ[A] Matrix n n A)
       Finset.sum_eq_single k (fun j _ hj => by simp [mul_assoc, hj]) (by simp)]
     simp [mul_assoc]
 
-/-- `Hₐ Gₐ` is the scalar matrix `σ(Eₐₐ)ᵦᵦ`. -/
+/-- $`H_a G_a` is the scalar matrix $`\sigma(E_{aa})_{bb}`. -/
 private theorem coIntertwiner_mul_intertwiner (σ : Matrix n n A →ₐ[A] Matrix n n A) (a b : n) :
     coIntertwiner σ a b * intertwiner σ a b = Matrix.scalar n (σ (single a a 1) b b) := by
   -- `σ(Eₐⱼ) σ(Eₖₐ) = σ(Eₐⱼ Eₖₐ)` vanishes unless `j = k`, when it is `σ(Eₐₐ)`.
@@ -229,14 +240,15 @@ universe w
 variable {n A : Type*} [Fintype n] [DecidableEq n] [CommSemiring A]
 
 open Matrix Matrix.GeneralLinearGroup in
-/-- **Endomorphisms of a matrix algebra are Zariski-locally inner.** For an algebra endomorphism
-`σ` of `Mₙ(A)` over a commutative semiring `A`, there are finitely many elements of `A` generating
-the unit ideal such that, along any homomorphism `φ : A →+* B` to a commutative semiring
-inverting one of them, `σ` becomes conjugation by an invertible matrix over `B`:
-`(σ x).map φ = g (x.map φ) g⁻¹` for every `x`.
+/-- *Endomorphisms of a matrix algebra are Zariski-locally inner.* For an algebra endomorphism
+{lean}`σ` of $`M_n(A)` over a commutative semiring {lean}`A`, there are finitely many elements of
+{lean}`A` generating the unit ideal such that, along any ring homomorphism
+$`\varphi \colon A \to B` to a commutative semiring inverting one of them, {lean}`σ` becomes
+conjugation by an invertible matrix over $`B`:
+$`\operatorname{map}(\sigma(x), \varphi) = g \operatorname{map}(x, \varphi) g^{-1}` for every $`x`.
 
 Over a local semiring one of the elements is already a unit, which gives
-`AlgHom.exists_innerAut_eq_of_isLocalRing`. -/
+{forward}`AlgHom.exists_innerAut_eq_of_isLocalRing`. -/
 theorem exists_span_eq_top_forall_map_eq_innerAut (σ : Matrix n n A →ₐ[A] Matrix n n A) :
     ∃ s : Finset A, Ideal.span (s : Set A) = ⊤ ∧ ∀ c ∈ s, ∀ {B : Type w} [CommSemiring B]
       (φ : A →+* B), IsUnit (φ c) →
@@ -269,9 +281,9 @@ theorem exists_span_eq_top_forall_map_eq_innerAut (σ : Matrix n n A →ₐ[A] M
       _ = G * x.map φ * K := by rw [← Matrix.mul_assoc, hx]
 
 open Matrix.GeneralLinearGroup in
-/-- **Endomorphisms of a matrix algebra over a local semiring are inner**: every unital algebra
-endomorphism `σ` of `Mₙ(K)`, for `K` a commutative local semiring, is conjugation by an invertible
-matrix. -/
+/-- *Endomorphisms of a matrix algebra over a local semiring are inner*: every unital algebra
+endomorphism {lean}`σ` of $`M_n(K)`, for {lean}`K` a commutative local semiring, is conjugation by
+an invertible matrix. -/
 theorem exists_innerAut_eq_of_isLocalRing {K : Type*} [CommSemiring K] [IsLocalRing K]
     (σ : Matrix n n K →ₐ[K] Matrix n n K) :
     ∃ g : GL n K, (innerAut g : Matrix n n K →ₐ[K] Matrix n n K) = σ := by
@@ -291,9 +303,9 @@ theorem bijective_of_isLocalRing_of_matrix {K : Type*} [CommSemiring K] [IsLocal
   exact (Matrix.GeneralLinearGroup.innerAut g).bijective
 
 open Matrix.GeneralLinearGroup in
-/-- **The trace is invariant under algebra endomorphisms of a matrix algebra** over a commutative
-semiring: `tr (σ x) = tr x`. Zariski-locally `σ` is conjugation by an invertible matrix
-(`AlgHom.exists_span_eq_top_forall_map_eq_innerAut`), which preserves the trace. -/
+/-- *The trace is invariant under algebra endomorphisms of a matrix algebra* over a commutative
+semiring: $`tr(\sigma(x)) = tr x`. Zariski-locally {lean}`σ` is conjugation by an invertible matrix
+({name}`AlgHom.exists_span_eq_top_forall_map_eq_innerAut`), which preserves the trace. -/
 theorem trace_apply_matrix (σ : Matrix n n A →ₐ[A] Matrix n n A) (x : Matrix n n A) :
     (σ x).trace = x.trace := by
   obtain ⟨s, hs, h⟩ := σ.exists_span_eq_top_forall_map_eq_innerAut
@@ -310,7 +322,7 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- **Skolem–Noether for matrix algebras over a local semiring**: every algebra automorphism of a
+/-- *Skolem–Noether for matrix algebras over a local semiring*: every algebra automorphism of a
 matrix algebra over a commutative local semiring, in particular over a field, is inner. -/
 theorem innerAut_surjective (K : Type*) [CommSemiring K] [IsLocalRing K] :
     Function.Surjective (innerAut (n := n) (R := K)) := fun σ =>
@@ -340,22 +352,23 @@ namespace Matrix.ProjGenLinGroup
 variable {n R : Type*} [Fintype n] [DecidableEq n] [CommRing R]
 
 /-- Conjugation induces a homomorphism from the projective general linear group
-`PGL(n, R) = GL n R / Z(GL n R)` to the automorphism group of the matrix algebra. -/
+$`\operatorname{PGL}(n, R) = \operatorname{GL}(n, R) / Z(\operatorname{GL}(n, R))` to the
+automorphism group of the matrix algebra. -/
 noncomputable def innerAut : ProjGenLinGroup n R →* (Matrix n n R ≃ₐ[R] Matrix n n R) :=
   QuotientGroup.lift (Subgroup.center (GL n R)) GeneralLinearGroup.innerAut
     GeneralLinearGroup.ker_innerAut.ge
 
-/-- On the class of `g`, the induced homomorphism is the inner automorphism by `g`. -/
+/-- On the class of {lean}`g`, the induced homomorphism is the inner automorphism by {lean}`g`. -/
 @[simp]
 theorem innerAut_mk (g : GL n R) : innerAut (mk g) = GeneralLinearGroup.innerAut g :=
   (rfl)
 
-/-- `PGL(n, R)` acts faithfully on the matrix algebra by conjugation. -/
+/-- $`\operatorname{PGL}(n, R)` acts faithfully on the matrix algebra by conjugation. -/
 theorem innerAut_injective : Function.Injective (innerAut (n := n) (R := R)) :=
   (QuotientGroup.injective_lift_iff _ _ _).2 GeneralLinearGroup.ker_innerAut.symm
 
-/-- Over a local ring, in particular over a field, `PGL(n, K)` is the automorphism group of the
-matrix algebra. -/
+/-- Over a local ring, in particular over a field, $`\operatorname{PGL}(n, K)` is the automorphism
+group of the matrix algebra. -/
 theorem innerAut_bijective (K : Type*) [CommRing K] [IsLocalRing K] :
     Function.Bijective (innerAut (n := n) (R := K)) :=
   ⟨innerAut_injective, QuotientGroup.lift_surjective_of_surjective _ _

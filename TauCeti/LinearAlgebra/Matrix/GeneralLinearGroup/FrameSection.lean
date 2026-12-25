@@ -10,18 +10,20 @@ public import Mathlib.GroupTheory.Coset.Defs
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.GroupTheory.Coset.Basic
 
+set_option doc.verso true
+
 /-!
 # Local sections obtained by summing over changes of frame
 
-A local section sums a column datum on `Xg` over left cosets `gH`, with a weight at `g`.
+A local section sums a column datum on $`Xg` over left cosets $`gH`, with a weight at $`g`.
 On data with finitely many contributing cosets, the section is additive. When the weight is a
-character and the datum transforms by the inverse character under `H`, the sum is independent of
+character and the datum transforms by the inverse character under $`H`, the sum is independent of
 the representatives, and changes of frame act by the inverse character on the resulting section.
 In the local field application, the subgroup is the integral general linear group and the character
 is applied to determinants.
 
-The local section is that of `New.localSection` in lsernau/grh-lean,
-[`grh/src/New/Determinant/Exchange/MatchingPartners.lean` at `72fead1`][source].
+The local section is that of the source's definition New.localSection in lsernau/grh-lean,
+[grh/src/New/Determinant/Exchange/MatchingPartners.lean at commit 72fead1][source].
 
 [source]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Determinant/Exchange/MatchingPartners.lean
 -/

@@ -13,35 +13,45 @@ import TauCeti.GroupTheory.DoubleCoset.Map
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Parahoric.Conj
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of parahoric and Iwahori subgroups under equivalent valuations
 
-When `ι : K →+* L` is a homomorphism of fields with valuation subrings `A : ValuationSubring K`
-and `B : ValuationSubring L` satisfying `(B.valuation.comap ι).IsEquiv A.valuation`, entrywise
-application `Matrix.GeneralLinearGroup.map ι : GL m K →* GL m L` preserves and reflects membership
-in every parahoric subgroup `parahoricSubgroup τ (maximalIdeal B)`, the Iwahori subgroup
-`iwahori m B`, and the pro-`p` Iwahori subgroup `iwahoriOne m B`, and maps pro-`p` Iwahori double
-cosets over `K` into the corresponding double cosets over `L`.
+When $`\iota \colon K \to L` is a homomorphism of fields with valuation subrings $`A \subseteq K`
+and $`B \subseteq L` satisfying the condition that the valuation of $`B` pulled back along $`\iota`
+is equivalent ({name}`Valuation.IsEquiv`) to the valuation of $`A`, entrywise application
+{name}`Matrix.GeneralLinearGroup.map` of $`\iota`, a monoid homomorphism
+$`\operatorname{GL}_m(K) \to^{*} \operatorname{GL}_m(L)`, preserves and reflects membership in
+every parahoric subgroup $`\operatorname{parahoricSubgroup}(\tau, \operatorname{maximalIdeal}(B))`,
+the Iwahori subgroup $`\operatorname{iwahori}(m, B)`, and the pro-$`p` Iwahori subgroup
+$`\operatorname{iwahoriOne}(m, B)`, and maps pro-$`p` Iwahori double cosets over $`K` into the
+corresponding double cosets over $`L`.
 
 ## Main results
 
-* `Valuation.IsEquiv.map_mem_map_parahoricSubgroup_iff`: pullback characterization of parahoric
-  subgroups under equivalent valuations.
-* `Valuation.IsEquiv.map_mem_map_iwahori_iff`: pullback characterization of Iwahori subgroups.
-* `Valuation.IsEquiv.map_mem_map_iwahoriOne_iff`: pullback characterization of pro-`p` Iwahori
-  subgroups for arbitrary valuation subrings.
-* `Valuation.IsEquiv.map_mem_doubleCoset_map_iwahoriOne`: functoriality of pro-`p` Iwahori double
-  cosets under `GeneralLinearGroup.map ι`.
+* {forward}`Valuation.IsEquiv.map_mem_map_parahoricSubgroup_iff`: pullback characterization of
+  parahoric subgroups under equivalent valuations.
+* {forward}`Valuation.IsEquiv.map_mem_map_iwahori_iff`: pullback characterization of Iwahori
+  subgroups.
+* {forward}`Valuation.IsEquiv.map_mem_map_iwahoriOne_iff`: pullback characterization of pro-$`p`
+  Iwahori subgroups for arbitrary valuation subrings.
+* {forward}`Valuation.IsEquiv.map_mem_doubleCoset_map_iwahoriOne`: functoriality of pro-$`p` Iwahori
+  double cosets under $`\iota` applied entrywise ({name}`Matrix.GeneralLinearGroup.map`).
 
 ## References
 
-* Adapted from `grh-lean`
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC), `src/Lib/LocalGL/Iwahori/ParahoricStructure.lean`
-  (`New.map_mem_proIwahori_iff_of_isEquiv`), generalized from `GL (Fin N)` over `ℤᵐ⁰`-valued fields
-  to arbitrary finite index types, arbitrary valuation subrings, parahoric/Iwahori/pro-`p` Iwahori
-  subgroups, and double cosets.
+* Adapted from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC), [src/Lib/LocalGL/Iwahori/ParahoricStructure.lean][ParahoricStructure] (the source's lemma on
+  pro-Iwahori membership under equivalent valuations), generalized from {forward_lean}`GL (Fin N)`
+  over $`\mathbb{Z}^{m0}`-valued fields to arbitrary finite index types, arbitrary valuation
+  subrings, parahoric/Iwahori/pro-$`p` Iwahori subgroups, and double cosets.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ParahoricStructure]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean
 -/
 
 public section
@@ -53,8 +63,9 @@ namespace Valuation.IsEquiv
 variable {K L : Type*} [Field K] [Field L] {A : ValuationSubring K} {B : ValuationSubring L}
   {ι : K →+* L}
 
-/-- Under `ι : K →+* L` with `(B.valuation.comap ι).IsEquiv A.valuation`, `GeneralLinearGroup.map ι`
-preserves and reflects membership in the image of `parahoricSubgroup τ (maximalIdeal A)`. -/
+/-- Under {lean}`ι : K →+* L` with {lean}`(B.valuation.comap ι).IsEquiv A.valuation`, $`\iota`
+applied entrywise ({name}`Matrix.GeneralLinearGroup.map`) preserves and reflects membership in the
+image of $`\operatorname{parahoricSubgroup}(\tau, \operatorname{maximalIdeal}(A))`. -/
 theorem map_mem_map_parahoricSubgroup_iff {m α : Type*} [Fintype m] [DecidableEq m]
     [LinearOrder α] (hι : (B.valuation.comap ι).IsEquiv A.valuation) (τ : m → α) {g : GL m K} :
     GeneralLinearGroup.map ι g ∈ (parahoricSubgroup τ (IsLocalRing.maximalIdeal B)).map
@@ -72,8 +83,9 @@ theorem map_mem_map_parahoricSubgroup_iff {m α : Type*} [Fintype m] [DecidableE
     simpa only [Valuation.comap_apply] using hι.eq_one_iff_eq_one (x := x)
   simp only [GeneralLinearGroup.map_apply, hdet, hle, hlt, heq]
 
-/-- Under `ι : K →+* L` with `(B.valuation.comap ι).IsEquiv A.valuation`, `GeneralLinearGroup.map ι`
-preserves and reflects membership in the Iwahori subgroup. -/
+/-- Under {lean}`ι : K →+* L` with {lean}`(B.valuation.comap ι).IsEquiv A.valuation`, $`\iota`
+applied entrywise ({name}`Matrix.GeneralLinearGroup.map`) preserves and reflects membership in the
+Iwahori subgroup. -/
 theorem map_mem_map_iwahori_iff {m : Type*} [Fintype m] [LinearOrder m]
     (hι : (B.valuation.comap ι).IsEquiv A.valuation) {g : GL m K} :
     GeneralLinearGroup.map ι g ∈ (iwahori m B).map (GeneralLinearGroup.map (algebraMap B L)) ↔
@@ -82,8 +94,9 @@ theorem map_mem_map_iwahori_iff {m : Type*} [Fintype m] [LinearOrder m]
     ← parahoricSubgroup_toDual_eq_upperTriangularCongruenceSubgroup]
   exact hι.map_mem_map_parahoricSubgroup_iff OrderDual.toDual
 
-/-- Under `ι : K →+* L` with `(B.valuation.comap ι).IsEquiv A.valuation`, `GeneralLinearGroup.map ι`
-preserves and reflects membership in the pro-`p` Iwahori subgroup. -/
+/-- Under {lean}`ι : K →+* L` with {lean}`(B.valuation.comap ι).IsEquiv A.valuation`, $`\iota`
+applied entrywise ({name}`Matrix.GeneralLinearGroup.map`) preserves and reflects membership in the
+pro-$`p` Iwahori subgroup. -/
 theorem map_mem_map_iwahoriOne_iff {m : Type*} [Fintype m] [LinearOrder m]
     (hι : (B.valuation.comap ι).IsEquiv A.valuation) {g : GL m K} :
     GeneralLinearGroup.map ι g ∈ (iwahoriOne m B).map (GeneralLinearGroup.map (algebraMap B L)) ↔
@@ -95,8 +108,9 @@ theorem map_mem_map_iwahoriOne_iff {m : Type*} [Fintype m] [LinearOrder m]
   simp only [mem_map_iwahoriOne_iff, GeneralLinearGroup.map_apply, ← map_one ι, ← _root_.map_sub ι,
     hle, hlt]
 
-/-- Under `ι : K →+* L` with `(B.valuation.comap ι).IsEquiv A.valuation`, `GeneralLinearGroup.map ι`
-maps pro-`p` Iwahori double cosets `I₁ x I₁` over `K` into `I₁ (ι x) I₁` over `L`. -/
+/-- Under {lean}`ι : K →+* L` with {lean}`(B.valuation.comap ι).IsEquiv A.valuation`, $`\iota`
+applied entrywise ({name}`Matrix.GeneralLinearGroup.map`) maps pro-$`p` Iwahori double cosets
+$`I_1 x I_1` over {lean}`K` into $`I_1 \iota(x) I_1` over {lean}`L`. -/
 theorem map_mem_doubleCoset_map_iwahoriOne {m : Type*} [Fintype m] [LinearOrder m]
     (hι : (B.valuation.comap ι).IsEquiv A.valuation) {x g : GL m K}
     (hg : g ∈ DoubleCoset.doubleCoset x

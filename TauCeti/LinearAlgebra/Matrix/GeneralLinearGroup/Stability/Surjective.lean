@@ -9,44 +9,48 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Elementary
 public import TauCeti.LinearAlgebra.Matrix.OneSubVecMulVec
 public import TauCeti.RingTheory.StableRange
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Surjective stability, normality of `Eₙ(R)`, and unimodular orbits
+# Surjective stability, normality of $`E_n(R)`, and unimodular orbits
 
-Over a possibly noncommutative ring `R` of Bass stable range at most `s`
-(`TauCeti.HasStableRangeLE R s`), elementary row and column operations reduce invertible matrices
-and unimodular rows into finite rank:
+Over a possibly noncommutative ring $`R` of Bass stable range at most $`s`
+({name}`TauCeti.HasStableRangeLE` $`R` $`s`), elementary row and column operations reduce invertible
+matrices and unimodular rows into finite rank:
 
-* **Surjective stability (Bass).** Whenever `s ≤ Fintype.card n`, every invertible matrix in
-  `GL (n ⊕ k) R` factors as `fromBlocks h 0 0 1 * e` with `h : GL n R` and
-  `e ∈ elementarySubgroup (n ⊕ k) R`.
-* **Normality of `Eₙ(R)`.** Whenever `s + 1 ≤ Fintype.card n`, the elementary subgroup
-  `elementarySubgroup n R` is normal in `GL n R`.
-* **Unimodular orbits and rank-one unipotent matrices.** Whenever `s + 1 ≤ Fintype.card m`,
-  `elementarySubgroup m R` acts transitively on unimodular rows and columns in `m → R`, and
-  consequently every rank-one unipotent matrix `1 - vecMulVec u v` with `v` unimodular and
-  `v ⬝ᵥ u = 0` belongs to `elementarySubgroup m R`.
+* *Surjective stability (Bass).* Whenever $`s \le \operatorname{card}(n)`, every invertible matrix
+  in $`\operatorname{GL} (n \oplus k) R` factors as $`\operatorname{fromBlocks}(h, 0, 0, 1) \cdot e`
+  with $`h : \operatorname{GL}(n, R)` and $`e \in \operatorname{elementarySubgroup}(n \oplus k, R)`.
+* *Normality of $`E_n(R)`.* Whenever $`s + 1 \le \operatorname{card}(n)`, the elementary subgroup
+  $`\operatorname{elementarySubgroup}(n, R)` is normal in $`\operatorname{GL}(n, R)`.
+* *Unimodular orbits and rank-one unipotent matrices.* Whenever $`s + 1 \le \operatorname{card}(m)`,
+  $`\operatorname{elementarySubgroup}(m, R)` acts transitively on unimodular rows and columns in
+  $`m \to R`, and consequently every rank-one unipotent matrix $`1 - \operatorname{vecMulVec}(u, v)`
+  with $`v` unimodular and $`v \cdot u = 0` belongs to $`\operatorname{elementarySubgroup}(m, R)`.
 
 ## Main results
 
-* `TauCeti.surjective_stability`: Bass's surjective stability theorem for `GL (n ⊕ k) R`.
-* `TauCeti.elementarySubgroup_normal_of_hasStableRangeLE`: normality of `E n R` in `GL n R` for
-  `s + 1 ≤ Fintype.card n`.
-* `TauCeti.HasStableRangeLE.exists_vecMul_elementarySubgroup_eq_single`: transitive action of
-  `E m R` on unimodular rows for `s + 1 ≤ Fintype.card m`.
-* `TauCeti.HasStableRangeLE.exists_elementarySubgroup_inv_mulVec_eq_single`: transitive action of
-  `E m R` on unimodular columns for `s + 1 ≤ Fintype.card m`.
-* `TauCeti.HasStableRangeLE.exists_mem_elementarySubgroup_map_row_eq`: lift a unimodular row
-  through a surjective ring map in the stable range.
-* `TauCeti.HasStableRangeLE.oneSubVecMulVecGL_mem_elementarySubgroup`: rank-one unipotent matrices
-  with unimodular covector lie in `E m R` for `s + 1 ≤ Fintype.card m`.
+* {forward}`TauCeti.surjective_stability`: Bass's surjective stability theorem for
+  $`\operatorname{GL} (n \oplus k) R`.
+* {forward}`TauCeti.elementarySubgroup_normal_of_hasStableRangeLE`: normality of $`E(n, R)` in
+  $`\operatorname{GL}(n, R)` for $`s + 1 \le \operatorname{card}(n)`.
+* {forward}`TauCeti.HasStableRangeLE.exists_vecMul_elementarySubgroup_eq_single`: transitive action
+  of $`E(m, R)` on unimodular rows for $`s + 1 \le \operatorname{card}(m)`.
+* {forward}`TauCeti.HasStableRangeLE.exists_elementarySubgroup_inv_mulVec_eq_single`: transitive
+  action of $`E(m, R)` on unimodular columns for $`s + 1 \le \operatorname{card}(m)`.
+* {forward}`TauCeti.HasStableRangeLE.exists_mem_elementarySubgroup_map_row_eq`: lift a unimodular
+  row through a surjective ring map in the stable range.
+* {forward}`TauCeti.HasStableRangeLE.oneSubVecMulVecGL_mem_elementarySubgroup`: rank-one unipotent
+  matrices with unimodular covector lie in $`E(m, R)` for $`s + 1 \le \operatorname{card}(m)`.
 
 ## References
 
-* H. Bass, *Algebraic K-Theory*, W. A. Benjamin (1968), Chapter V, §3–§4.
-* L. N. Vaserstein, *On the stabilization of the general linear group over a ring*, Mathematics of
+* H. Bass, _Algebraic K-Theory_, W. A. Benjamin (1968), Chapter V, §3–§4.
+* L. N. Vaserstein, _On the stabilization of the general linear group over a ring_, Mathematics of
   the USSR-Sbornik 8 (1969), 383–400.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Remark 1.2.5 and Exercise 1.3.
 -/
 
@@ -62,8 +66,8 @@ namespace TauCeti
 
 /-! ## Row reduction and surjective stability -/
 
-/-- Row reduction on `ι ⊕ Unit`: once `(a' + d • c) ⬝ᵥ b = 1`, an elementary matrix sends
-`(a', d)` to `(0, 1)`. -/
+/-- Row reduction on {lean}`ι ⊕ Unit`: once {lean}`(a' + d • c) ⬝ᵥ b = 1`, an elementary matrix
+sends $`(a', d)` to $`(0, 1)`. -/
 private theorem exists_elementarySubgroup_vecMul_eq_inr {R ι : Type*} [Ring R] [Fintype ι]
     [DecidableEq ι] {a' c b : ι → R} {d : R} (hb : (fun i ↦ a' i + d * c i) ⬝ᵥ b = 1) :
     ∃ e ∈ elementarySubgroup (ι ⊕ Unit) R,
@@ -93,7 +97,7 @@ private theorem exists_elementarySubgroup_vecMul_eq_inr {R ι : Type*} [Ring R] 
     (upperBlockGL_mem_elementarySubgroup _)) (lowerBlockGL_mem_elementarySubgroup _), ?_⟩
   simp only [Units.val_mul, ← vecMul_vecMul, hv₁, hv₂, hv₃]
 
-/-- Single-step surjective stability on `m ⊕ Unit`. -/
+/-- Single-step surjective stability on {lean}`m ⊕ Unit`. -/
 private theorem surjective_stability_unit {R m : Type*} [Ring R] [Fintype m] [DecidableEq m]
     {s : ℕ} (hR : HasStableRangeLE R s) (hm : s ≤ Fintype.card m) (g : GL (m ⊕ Unit) R) :
     ∃ (h : GL m R) (e : GL (m ⊕ Unit) R),
@@ -123,9 +127,9 @@ private theorem surjective_stability_unit {R m : Type*} [Ring R] [Fintype m] [De
   calc g = g * e₀ * e₀⁻¹ := by group
     _ = fromBlocksGL (h, (1 : GL Unit R)) * (u * e₀⁻¹) := by rw [hge₀]; group
 
-/-- **Surjective stability (Bass):** if `R` has stable range at most `s` and `n` has at least `s`
-indices, every invertible matrix of size `n ⊕ k` is the block sum of an invertible matrix of
-size `n` with an identity block, times an elementary matrix. -/
+/-- *Surjective stability (Bass):* if {lean}`R` has stable range at most {lean}`s` and {lean}`n` has
+at least {lean}`s` indices, every invertible matrix of size $`n \oplus k` is the block sum of an
+invertible matrix of size {lean}`n` with an identity block, times an elementary matrix. -/
 theorem surjective_stability {R : Type*} [Ring R] (s : ℕ) (hR : HasStableRangeLE R s)
     (n k : Type*) [Fintype n] [DecidableEq n] [Fintype k] [DecidableEq k]
     (hn : s ≤ Fintype.card n) (g : Matrix.GeneralLinearGroup (n ⊕ k) R) :
@@ -173,8 +177,9 @@ theorem surjective_stability {R : Type*} [Ring R] (s : ℕ) (hR : HasStableRange
     calc g = φ.reindexGL R (φ.symm.reindexGL R g) := by simp
       _ = fromBlocksGL (h, 1) * φ.reindexGL R e₀ := by rw [hdecomp, map_mul, hre]
 
-/-- Over a ring of Bass stable range at most `s`, the elementary subgroup `elementarySubgroup n R`
-is normal in `GL n R` whenever `s + 1 ≤ Fintype.card n`. -/
+/-- Over a ring of Bass stable range at most {lean}`s`, the elementary subgroup
+{lean}`elementarySubgroup n R` is normal in {lean}`GL n R` whenever {lean}`s + 1 ≤ Fintype.card n`.
+-/
 theorem elementarySubgroup_normal_of_hasStableRangeLE {R n : Type*} [Ring R] [Fintype n]
     [DecidableEq n] {s : ℕ} (hR : HasStableRangeLE R s) (hn : s + 1 ≤ Fintype.card n) :
     (elementarySubgroup n R).Normal := by
@@ -221,9 +226,10 @@ theorem elementarySubgroup_normal_of_hasStableRangeLE {R n : Type*} [Ring R] [Fi
 
 /-! ## Unimodular orbits and rank-one unipotent matrices -/
 
-/-- Over a ring of Bass stable range at most `s`, the elementary subgroup `elementarySubgroup m R`
-acts transitively on unimodular rows whenever `s + 1 ≤ Fintype.card m`: every unimodular row can
-be sent to any standard basis vector `Pi.single i₀ 1`. -/
+/-- Over a ring of Bass stable range at most {lean}`s`, the elementary subgroup
+{lean}`elementarySubgroup m R` acts transitively on unimodular rows whenever
+{lean}`s + 1 ≤ Fintype.card m`: every unimodular row can be sent to any standard basis vector
+{lean}`(Pi.single i₀ 1 : m → R)`. -/
 theorem HasStableRangeLE.exists_vecMul_elementarySubgroup_eq_single {R m : Type*} [Ring R]
     [Fintype m] [DecidableEq m] {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) {a : m → R} (ha : Module.IsUnimodular R a) (i₀ : m) :
@@ -246,10 +252,12 @@ theorem HasStableRangeLE.exists_vecMul_elementarySubgroup_eq_single {R m : Type*
   · simp [φ, i.property]
   · simp [φ]
 
-/-- Over a ring of Bass stable range at most `s`, the elementary subgroup `elementarySubgroup m R`
-acts transitively on unimodular columns whenever `s + 1 ≤ Fintype.card m`: if `a ⬝ᵥ b = 1`, some
-`e ∈ elementarySubgroup m R` sends `b` under `e⁻¹ *ᵥ ·` to `Pi.single i₀ 1`. This is the column
-form of `TauCeti.HasStableRangeLE.exists_vecMul_elementarySubgroup_eq_single`. -/
+/-- Over a ring of Bass stable range at most {lean}`s`, the elementary subgroup
+{lean}`elementarySubgroup m R` acts transitively on unimodular columns whenever
+{lean}`s + 1 ≤ Fintype.card m`: if {lean}`a ⬝ᵥ b = 1`, some
+$`e \in \operatorname{elementarySubgroup}(m, R)` sends {lean}`b` under $`e^{-1} *_{v} \cdot` to
+{lean}`(Pi.single i₀ 1 : m → R)`. This is the column form of
+{name}`TauCeti.HasStableRangeLE.exists_vecMul_elementarySubgroup_eq_single`. -/
 theorem HasStableRangeLE.exists_elementarySubgroup_inv_mulVec_eq_single {R m : Type*} [Ring R]
     [Fintype m] [DecidableEq m] {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) {a b : m → R} (hab : a ⬝ᵥ b = 1) (i₀ : m) :
@@ -292,9 +300,9 @@ theorem HasStableRangeLE.exists_mem_elementarySubgroup_map_row_eq {A B m : Type*
   simpa [Matrix.single_one_vecMul, Units.coe_map_inv, RingHom.mapMatrix_apply, Matrix.row_apply]
     using congrFun hrow.symm j
 
-/-- **Right rank-one unipotent lemma:** over a ring of stable range at most `s` with
-`s + 1 ≤ Fintype.card m`, a rank-one unipotent matrix `1 - vecMulVec u v` with `v` unimodular and
-`v ⬝ᵥ u = 0` belongs to `elementarySubgroup m R`. -/
+/-- *Right rank-one unipotent lemma:* over a ring of stable range at most {lean}`s` with
+{lean}`s + 1 ≤ Fintype.card m`, a rank-one unipotent matrix {lean}`1 - vecMulVec u v` with {lean}`v`
+unimodular and {lean}`v ⬝ᵥ u = 0` belongs to {lean}`elementarySubgroup m R`. -/
 theorem HasStableRangeLE.oneSubVecMulVecGL_mem_elementarySubgroup {R m : Type*} [Ring R]
     [Fintype m] [DecidableEq m] {s : ℕ} (hR : HasStableRangeLE R s)
     (hm : s + 1 ≤ Fintype.card m) {u v : m → R} (hv : Module.IsUnimodular R v)

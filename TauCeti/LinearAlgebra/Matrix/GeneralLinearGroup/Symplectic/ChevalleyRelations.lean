@@ -9,22 +9,24 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSub
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.RootSubgroup.Short
 import TauCeti.GroupTheory.Commutator.Basic
 
+set_option doc.verso true
+
 /-!
 # Chevalley commutator relations in the symplectic group
 
 This file proves the rank-two, multiply-laced commutator relations among the explicit root
-subgroups of `TauCeti.GLSymplecticFin`. For distinct `i` and `j`, the roots
-`eᵢ - eⱼ`, `2eⱼ`, `eᵢ + eⱼ`, and `2eᵢ` form a type-`C₂` root string, and the chosen
+subgroups of {name}`TauCeti.GLSymplecticFin`. For distinct $`i` and $`j`, the roots
+$`e_i - e_j`, $`2e_j`, $`e_i + e_j`, and $`2e_i` form a type-$`C_2` root string, and the chosen
 matrix parametrizations satisfy
 
-```text
+```
 ⁅x_{eᵢ-eⱼ}(a), x_{2eⱼ}(b)⁆
   = x_{eᵢ+eⱼ}(ab) x_{2eᵢ}(a²b).
 ```
 
 The opposite-root-string analogues are
 
-```text
+```
 ⁅x_{eᵢ-eⱼ}(a), x_{-2eᵢ}(b)⁆
   = x_{-eᵢ-eⱼ}(-ab) x_{-2eⱼ}(a²b),
 ⁅x_{eᵢ-eⱼ}(a), x_{-eᵢ-eⱼ}(b)⁆ = x_{-2eⱼ}(-2ab).
@@ -33,16 +35,16 @@ The opposite-root-string analogues are
 The second relation in each root string records its non-unit structure constant; for the
 positive string it is
 
-```text
+```
 ⁅x_{eᵢ-eⱼ}(a), x_{eᵢ+eⱼ}(b)⁆ = x_{2eᵢ}(2ab).
 ```
 
 Together these four identities are the rank-two relations needed to compare the standard
-symplectic realization with the characteristic-two special isogeny of type `B₂/C₂`.
+symplectic realization with the characteristic-two special isogeny of type $`B_2/C_2`.
 
 The complementary long-root strings, starting from the sum roots, are
 
-```text
+```
 ⁅x_{eᵢ+eⱼ}(a), x_{-2eⱼ}(b)⁆
   = x_{eᵢ-eⱼ}(ab) x_{2eᵢ}(-a²b),
 ⁅x_{-eᵢ-eⱼ}(a), x_{2eⱼ}(b)⁆
@@ -52,17 +54,17 @@ The complementary long-root strings, starting from the sum roots, are
 Thus every interaction between a long root and a nonopposite short root in the rank-two
 subsystem is available without changing coordinates.
 
-The type-`A` subsystem of difference roots also satisfies the structure-constant-one relation
+The type-$`A` subsystem of difference roots also satisfies the structure-constant-one relation
 
-```text
+```
 ⁅x_{eᵢ-eⱼ}(a), x_{eⱼ-eₖ}(b)⁆ = x_{eᵢ-eₖ}(ab).
 ```
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §5.2 and §11.3.
-* J. E. Humphreys, *Linear Algebraic Groups* (1975), §26.3.
-* R. Steinberg, *Lectures on Chevalley Groups* (1968), §§3--4.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §5.2 and §11.3.
+* J. E. Humphreys, _Linear Algebraic Groups_ (1975), §26.3.
+* R. Steinberg, _Lectures on Chevalley Groups_ (1968), §§3--4.
 -/
 
 public section
@@ -76,9 +78,9 @@ universe u
 
 variable {R : Type u} [CommRing R] {m : ℕ} {i j : Fin m}
 
-/-- **The structure-constant-one Chevalley relation in the difference-root subsystem.** For
-pairwise distinct indices, the commutator of `x_{eᵢ-eⱼ}(a)` and `x_{eⱼ-eₖ}(b)` is
-`x_{eᵢ-eₖ}(ab)`. -/
+/-- *The structure-constant-one Chevalley relation in the difference-root subsystem.* For
+pairwise distinct indices, the commutator of $`x_{e_i-e_j}(a)` and $`x_{e_j-e_k}(b)` is
+$`x_{e_i-e_k}(ab)`. -/
 theorem commutatorElement_differenceShortRootUnit_differenceShortRootUnit
     {k : Fin m} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (a b : R) :
     ⁅differenceShortRootUnit hij a, differenceShortRootUnit hjk b⁆ =
@@ -132,9 +134,9 @@ theorem commutatorElement_differenceShortRootUnit_differenceShortRootUnit
   rw [TauCeti.commutatorElement_mul_mul_eq_mul_of_commute hBC hAD
     (by simpa only [hBD] using hCQ.mul_left hAQ), hAC, hBD]
 
-/-- **The multiply-laced Chevalley relation in the standard symplectic group.** The commutator
-of `x_{eᵢ-eⱼ}(a)` and `x_{2eⱼ}(b)` is the product of the two remaining root subgroups in
-their root string, with parameters `ab` and `a²b`. -/
+/-- *The multiply-laced Chevalley relation in the standard symplectic group.* The commutator
+of $`x_{e_i-e_j}(a)` and $`x_{2e_j}(b)` is the product of the two remaining root subgroups in
+their root string, with parameters $`ab` and $`a^2b`. -/
 theorem commutatorElement_differenceShortRootUnit_positiveLongRootTransvectionUnit
     (hij : i ≠ j) (a b : R) :
     ⁅differenceShortRootUnit hij a, positiveLongRootTransvectionUnit j b⁆ =
@@ -185,8 +187,8 @@ theorem commutatorElement_differenceShortRootUnit_positiveLongRootTransvectionUn
     (commute_transvectionUnit hJI' hIJ' (Fin.finSumFinEquiv_inr_ne_inl i i)
       (Fin.finSumFinEquiv_inr_ne_inl j j) _ _)
 
-/-- **The structure-constant-two Chevalley relation in the standard symplectic group.** The
-commutator of `x_{eᵢ-eⱼ}(a)` and `x_{eᵢ+eⱼ}(b)` is `x_{2eᵢ}(2ab)`. -/
+/-- *The structure-constant-two Chevalley relation in the standard symplectic group.* The
+commutator of $`x_{e_i-e_j}(a)` and $`x_{e_i+e_j}(b)` is $`x_{2e_i}(2ab)`. -/
 theorem commutatorElement_differenceShortRootUnit_positiveSumShortRootUnit
     (hij : i ≠ j) (a b : R) :
     ⁅differenceShortRootUnit hij a, positiveSumShortRootUnit hij b⁆ =
@@ -242,9 +244,9 @@ theorem commutatorElement_differenceShortRootUnit_positiveSumShortRootUnit
   congr 1
   ring
 
-/-- **The negative multiply-laced Chevalley relation in the standard symplectic group.** The
-commutator of `x_{eᵢ-eⱼ}(a)` and `x_{-2eᵢ}(b)` is the product of the two remaining root
-subgroups in their root string, with parameters `-ab` and `a²b`. -/
+/-- *The negative multiply-laced Chevalley relation in the standard symplectic group.* The
+commutator of $`x_{e_i-e_j}(a)` and $`x_{-2e_i}(b)` is the product of the two remaining root
+subgroups in their root string, with parameters $`-ab` and $`a^2b`. -/
 theorem commutatorElement_differenceShortRootUnit_negativeLongRootTransvectionUnit
     (hij : i ≠ j) (a b : R) :
     ⁅differenceShortRootUnit hij a, negativeLongRootTransvectionUnit i b⁆ =
@@ -288,8 +290,8 @@ theorem commutatorElement_differenceShortRootUnit_negativeLongRootTransvectionUn
     (commute_transvectionUnit hJ'J hI'J hI'J.symm hJ'J.symm _ _)
     (commute_transvectionUnit hJ'I hI'J hI'I.symm hJ'J.symm _ _)
 
-/-- **The negative structure-constant-two Chevalley relation in the standard symplectic
-group.** The commutator of `x_{eᵢ-eⱼ}(a)` and `x_{-eᵢ-eⱼ}(b)` is `x_{-2eⱼ}(-2ab)`. -/
+/-- *The negative structure-constant-two Chevalley relation in the standard symplectic
+group.* The commutator of $`x_{e_i-e_j}(a)` and $`x_{-e_i-e_j}(b)` is $`x_{-2e_j}(-2ab)`. -/
 theorem commutatorElement_differenceShortRootUnit_negativeSumShortRootUnit
     (hij : i ≠ j) (a b : R) :
     ⁅differenceShortRootUnit hij a, negativeSumShortRootUnit hij b⁆ =
@@ -370,9 +372,9 @@ private theorem commutatorElement_transvectionUnit_pair_chain
     (commute_transvectionUnit hpt hpq hpt.symm hpq.symm _ _)
     (commute_transvectionUnit hrt hpq hpt.symm hrq.symm _ _)
 
-/-- **The complementary positive-sum multiply-laced Chevalley relation.** The commutator of
-`x_{eᵢ+eⱼ}(a)` and `x_{-2eⱼ}(b)` is the product of the root subgroups for `eᵢ-eⱼ`
-and `2eᵢ`, with parameters `ab` and `-a²b`. -/
+/-- *The complementary positive-sum multiply-laced Chevalley relation.* The commutator of
+$`x_{e_i+e_j}(a)` and $`x_{-2e_j}(b)` is the product of the root subgroups for $`e_i-e_j`
+and $`2e_i`, with parameters $`ab` and $`-a^2b`. -/
 theorem commutatorElement_positiveSumShortRootUnit_negativeLongRootTransvectionUnit
     (hij : i ≠ j) (a b : R) :
     ⁅positiveSumShortRootUnit hij a, negativeLongRootTransvectionUnit j b⁆ =
@@ -394,9 +396,9 @@ theorem commutatorElement_positiveSumShortRootUnit_negativeLongRootTransvectionU
   have hII' : I ≠ I' := Fin.finSumFinEquiv_inl_ne_inr i i
   exact commutatorElement_transvectionUnit_pair_chain hIJ' hJI' hJ'J hJ'I' hIJ hII' a b
 
-/-- **The complementary negative-sum multiply-laced Chevalley relation.** The commutator of
-`x_{-eᵢ-eⱼ}(a)` and `x_{2eⱼ}(b)` is the product of the root subgroups for `eⱼ-eᵢ`
-and `-2eᵢ`, both with the signs forced by the chosen parametrizations. -/
+/-- *The complementary negative-sum multiply-laced Chevalley relation.* The commutator of
+$`x_{-e_i-e_j}(a)` and $`x_{2e_j}(b)` is the product of the root subgroups for $`e_j-e_i`
+and $`-2e_i`, both with the signs forced by the chosen parametrizations. -/
 theorem commutatorElement_negativeSumShortRootUnit_positiveLongRootTransvectionUnit
     (hij : i ≠ j) (a b : R) :
     ⁅negativeSumShortRootUnit hij a, positiveLongRootTransvectionUnit j b⁆ =

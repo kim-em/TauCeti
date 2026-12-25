@@ -10,97 +10,115 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable
 import Mathlib.Algebra.Group.Equiv.Opposite
 import Mathlib.Algebra.Group.Units.Opposite
 import Mathlib.Data.Fintype.EquivFin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Steinberg groups over a ring
 
-For an associative unital ring `R` and an index type `ι`, the **Steinberg group**
-`TauCeti.IndexedSteinbergGroup ι R` is the group presented on generators `x_{ij}(a)` for pairs of
-distinct indices `i ≠ j` in `ι` and elements `a : R`, subject to the relations satisfied universally
-by elementary transvections:
+For an associative unital ring $`R` and an index type $`\iota`, the *Steinberg group*
+{forward}`TauCeti.IndexedSteinbergGroup` ι R is the group presented on generators $`x_{ij}(a)` for
+pairs of distinct indices $`i \ne j` in $`\iota` and elements $`a : R`, subject to the relations
+satisfied universally by elementary transvections:
 
-* additivity in the parameter: `x_{ij}(a) * x_{ij}(b) = x_{ij}(a + b)`;
-* distant commutation: `⁅x_{ij}(a), x_{kl}(b)⁆ = 1` whenever `j ≠ k` and `i ≠ l`;
-* the Chevalley commutator relation: `⁅x_{ij}(a), x_{jk}(b)⁆ = x_{ik}(a * b)` for pairwise
-  distinct indices `i, j, k`.
+* additivity in the parameter: $`x_{ij}(a) \cdot x_{ij}(b) = x_{ij}(a + b)`;
+* distant commutation: $`[x_{ij}(a), x_{kl}(b)] = 1` whenever $`j \ne k` and $`i \ne l`;
+* the Chevalley commutator relation: $`[x_{ij}(a), x_{jk}(b)] = x_{ik}(a \cdot b)` for pairwise
+  distinct indices $`i, j, k`.
 
-The opposite-pair commutator `⁅x_{ij}(a), x_{ji}(b)⁆` is intentionally omitted: in size two there
-are no three distinct indices, so `St₂(R)` is isomorphic to the free product of two copies of the
-additive group `(R, +)`. As soon as every pair of distinct indices admits a third index distinct
-from both—in particular when `ι` is finite of cardinality at least three or when `ι` is
-infinite—each generator `x_{ij}(a) = ⁅x_{ik}(a), x_{kj}(1)⁆` is a commutator and the Steinberg
-group is perfect.
+The opposite-pair commutator $`[x_{ij}(a), x_{ji}(b)]` is intentionally omitted: in size two there
+are no three distinct indices, so $`\operatorname{St}_2(R)` is isomorphic to the free product of two
+copies of the additive group $`(R, +)`. As soon as every pair of distinct indices admits a third
+index distinct from both—in particular when $`\iota` is finite of cardinality at least three or when
+$`\iota` is infinite—each generator $`x_{ij}(a) = [x_{ik}(a), x_{kj}(1)]` is a commutator and the
+Steinberg group is perfect.
 
-Taking `ι = Fin n` yields the finite-rank Steinberg groups `Stₙ(R)`, with surjective canonical
-homomorphisms onto the elementary subgroups `Eₙ(R) ≤ GLₙ(R)`. Taking `ι = ℕ` yields the **stable
-Steinberg group** `TauCeti.SteinbergGroup R`, which is canonically isomorphic to the direct limit of
-the finite-rank groups `Stₙ(R)` along the index inclusions `Fin m ↪ Fin n`.
+Taking {forward_lean}`ι = Fin n` yields the finite-rank Steinberg groups $`\operatorname{St}_n(R)`,
+with surjective canonical homomorphisms onto the elementary subgroups
+$`E_n(R) \le \operatorname{GL}_n(R)`. Taking $`\iota = \mathbb{N}` yields the *stable Steinberg
+group* {forward}`TauCeti.SteinbergGroup` R, which is canonically isomorphic to the direct limit of
+the finite-rank groups $`\operatorname{St}_n(R)` along the index inclusions
+{forward_lean}`Fin m ↪ Fin n`.
 
 ## Main definitions
 
-* `TauCeti.steinbergIndexedRels`: the Steinberg relation set on
-  `FreeGroup ({p : ι × ι // p.1 ≠ p.2} × R)`.
-* `TauCeti.IndexedSteinbergGroup`: the Steinberg group over `R` indexed by `ι`.
-* `TauCeti.IndexedSteinbergGroup.x`: the Steinberg generator `x_{ij}(a)` for `i ≠ j`.
-* `TauCeti.IndexedSteinbergGroup.xHom`: the root subgroup homomorphism
-  `Multiplicative R →* St_ι(R)`.
-* `TauCeti.IndexedSteinbergGroup.lift`: the universal property of `St_ι(R)` for families of
-  elements satisfying the Steinberg relations.
-* `TauCeti.IndexedSteinbergGroup.map`, `TauCeti.IndexedSteinbergGroup.mapEquiv`: functoriality in
-  ring homomorphisms and ring isomorphisms.
-* `TauCeti.IndexedSteinbergGroup.mapIndex`, `TauCeti.IndexedSteinbergGroup.congrIndex`:
-  functoriality along injective maps and equivalences of index types.
-* `TauCeti.IndexedSteinbergGroup.transposeOp`: the opposite-ring inverse-transpose isomorphism
-  `St_ι(R) ≃* St_ι(Rᵐᵒᵖ)` sending `x_{ij}(a)` to `x_{ji}(op (-a))`.
-* `TauCeti.IndexedSteinbergGroup.toGL`, `TauCeti.IndexedSteinbergGroup.toElementarySubgroup`:
-  the homomorphisms `St_ι(R) →* GL ι R` and `St_ι(R) →* E_ι(R)` sending `x_{ij}(a)` to
-  `TauCeti.transvectionUnit hij a`.
-* `TauCeti.IndexedSteinbergGroup.finTwoEquivCoprod`: the isomorphism
-  `St₂(R) ≃* Multiplicative R ∗ Multiplicative R`.
-* `TauCeti.steinbergRels`, `TauCeti.SteinbergGroup`: the stable Steinberg presentation and group on
-  `ℕ`, together with `TauCeti.SteinbergGroup.ofFin`, `TauCeti.SteinbergGroup.directLimitEquiv`,
-  `TauCeti.SteinbergGroup.liftFin`, `TauCeti.SteinbergGroup.toStableGL`, and
-  `TauCeti.SteinbergGroup.toElementarySubgroup`.
+* {forward}`TauCeti.steinbergIndexedRels`: the Steinberg relation set on
+  {forward_lean}`FreeGroup ({p : ι × ι // p.1 ≠ p.2} × R)`.
+* {forward}`TauCeti.IndexedSteinbergGroup`: the Steinberg group over $`R` indexed by $`\iota`.
+* {forward}`TauCeti.IndexedSteinbergGroup.x`: the Steinberg generator $`x_{ij}(a)` for $`i \ne j`.
+* {forward}`TauCeti.IndexedSteinbergGroup.xHom`: the root subgroup homomorphism
+  from $`\operatorname{Multiplicative}(R)` to $`\operatorname{St}_\iota(R)`.
+* {forward}`TauCeti.IndexedSteinbergGroup.lift`: the universal property of
+  $`\operatorname{St}_\iota(R)` for families of elements satisfying the Steinberg relations.
+* {forward}`TauCeti.IndexedSteinbergGroup.map`, {forward}`TauCeti.IndexedSteinbergGroup.mapEquiv`:
+  functoriality in ring homomorphisms and ring isomorphisms.
+* {forward}`TauCeti.IndexedSteinbergGroup.mapIndex`,
+  {forward}`TauCeti.IndexedSteinbergGroup.congrIndex`: functoriality along injective maps and
+  equivalences of index types.
+* {forward}`TauCeti.IndexedSteinbergGroup.transposeOp`: the opposite-ring inverse-transpose
+  isomorphism $`\operatorname{St}_\iota(R) \simeq_* \operatorname{St}_\iota(R^{\mathrm{mop}})`
+  sending $`x_{ij}(a)` to $`x_{ji}(op (-a))`.
+* {forward}`TauCeti.IndexedSteinbergGroup.toGL`,
+  {forward}`TauCeti.IndexedSteinbergGroup.toElementarySubgroup`: the homomorphisms from
+  $`\operatorname{St}_\iota(R)` to $`\operatorname{GL} \iota R` and from
+  $`\operatorname{St}_\iota(R)` to $`E_\iota(R)` sending $`x_{ij}(a)` to
+  {name}`TauCeti.transvectionUnit` applied to the proof of $`i \ne j` and to $`a`.
+* {forward}`TauCeti.IndexedSteinbergGroup.finTwoEquivCoprod`: the isomorphism
+  $`\operatorname{St}_2(R) \simeq_* \operatorname{Multiplicative}(R) \ast \operatorname{Multiplicative}(R)`.
+* {forward}`TauCeti.steinbergRels`, {forward}`TauCeti.SteinbergGroup`: the stable Steinberg
+  presentation and group on $`\mathbb{N}`, together with {forward}`TauCeti.SteinbergGroup.ofFin`,
+  {forward}`TauCeti.SteinbergGroup.directLimitEquiv`, {forward}`TauCeti.SteinbergGroup.liftFin`,
+  {forward}`TauCeti.SteinbergGroup.toStableGL`, and
+  {forward}`TauCeti.SteinbergGroup.toElementarySubgroup`.
 
 ## Main results
 
-* `TauCeti.mem_steinbergIndexedRels_iff`: membership characterization of `steinbergIndexedRels`.
-* `TauCeti.IndexedSteinbergGroup.x_add`, `TauCeti.IndexedSteinbergGroup.x_zero`,
-  `TauCeti.IndexedSteinbergGroup.x_inv`, `TauCeti.IndexedSteinbergGroup.x_pow`,
-  `TauCeti.IndexedSteinbergGroup.x_zpow`, `TauCeti.IndexedSteinbergGroup.commute_x`,
-  `TauCeti.IndexedSteinbergGroup.commutatorElement_x`,
-  `TauCeti.IndexedSteinbergGroup.commutatorElement_x_reverse`: the Steinberg relations and their
-  consequences.
-* `TauCeti.IndexedSteinbergGroup.induction_on`: generator induction on `St_ι(R)`.
-* `TauCeti.IndexedSteinbergGroup.exists_list_prod_map_x_eq`: every element of `St_ι(ℤ)` is a
-  product of signed unit roots `x_{ij}(±1)`.
-* `TauCeti.IndexedSteinbergGroup.mem_center_iff_forall_commute_x`: an element is central exactly
-  when it commutes with every generator `x_{ij}(a)`.
-* `TauCeti.IndexedSteinbergGroup.isPerfect_of_three_le_card`,
-  `TauCeti.IndexedSteinbergGroup.instIsPerfectOfInfinite`: perfectness in rank at least two
-  (`|ι| ≥ 3` or `Infinite ι`).
-* `TauCeti.IndexedSteinbergGroup.range_toGL`: the image of `St_ι(R)` in `GL ι R` is
-  `TauCeti.elementarySubgroup ι R`; over a commutative ring its elements have determinant one
-  (`TauCeti.IndexedSteinbergGroup.det_toGL`).
-* `TauCeti.IndexedSteinbergGroup.toGL_comp_mapIndex`, `TauCeti.IndexedSteinbergGroup.toGL_mapIndex`:
-  along an embedding of finite index types, `toGL` intertwines `mapIndex` with extension by the
-  identity, `Function.Embedding.extendGL`.
-* `TauCeti.SteinbergGroup.directLimitEquiv`: `St(R)` is isomorphic to the direct limit of
-  `Stₙ(R)` over `n : ℕ`.
-* `TauCeti.SteinbergGroup.exists_ofFin_of_mem_iSup_map`: for subgroups of the `Stₙ(R)` that the
-  stabilization maps carry into each other, an element of the union of their images in `St(R)`
-  comes from one of them, in arbitrarily large rank.
-* `TauCeti.SteinbergGroup.range_toStableGL`: the image of `toStableGL R` in `GL_∞(R)` is
-  `TauCeti.StableGeneralLinearGroup.elementarySubgroup R`.
-* `TauCeti.SteinbergGroup.exists_toStableGL_eq_of`: an elementary matrix lifts to `St(R)`.
+* {forward}`TauCeti.mem_steinbergIndexedRels_iff`: membership characterization of
+  {forward (full := TauCeti.steinbergIndexedRels)}`steinbergIndexedRels`.
+* {forward}`TauCeti.IndexedSteinbergGroup.x_add`, {forward}`TauCeti.IndexedSteinbergGroup.x_zero`,
+  {forward}`TauCeti.IndexedSteinbergGroup.x_inv`, {forward}`TauCeti.IndexedSteinbergGroup.x_pow`,
+  {forward}`TauCeti.IndexedSteinbergGroup.x_zpow`,
+  {forward}`TauCeti.IndexedSteinbergGroup.commute_x`,
+  {forward}`TauCeti.IndexedSteinbergGroup.commutatorElement_x`,
+  {forward}`TauCeti.IndexedSteinbergGroup.commutatorElement_x_reverse`: the Steinberg relations and
+  their consequences.
+* {forward}`TauCeti.IndexedSteinbergGroup.induction_on`: generator induction on
+  $`\operatorname{St}_\iota(R)`.
+* {forward}`TauCeti.IndexedSteinbergGroup.exists_list_prod_map_x_eq`: every element of
+  $`\operatorname{St}_\iota(\mathbb{Z})` is a product of signed unit roots $`x_{ij}(\pm1)`.
+* {forward}`TauCeti.IndexedSteinbergGroup.mem_center_iff_forall_commute_x`: an element is central
+  exactly when it commutes with every generator $`x_{ij}(a)`.
+* {forward}`TauCeti.IndexedSteinbergGroup.isPerfect_of_three_le_card`,
+  {forward}`TauCeti.IndexedSteinbergGroup.instIsPerfectOfInfinite`: perfectness in rank at least two
+  ($`|\iota| \ge 3` or {forward_lean}`Infinite ι`).
+* {forward}`TauCeti.IndexedSteinbergGroup.range_toGL`: the image of $`\operatorname{St}_\iota(R)` in
+  $`\operatorname{GL} \iota R` is {name}`TauCeti.elementarySubgroup` ι R; over a commutative ring
+  its elements have determinant one ({forward}`TauCeti.IndexedSteinbergGroup.det_toGL`).
+* {forward}`TauCeti.IndexedSteinbergGroup.toGL_comp_mapIndex`,
+  {forward}`TauCeti.IndexedSteinbergGroup.toGL_mapIndex`: along an embedding of finite index types,
+  {forward (full := TauCeti.IndexedSteinbergGroup.toGL)}`toGL` intertwines
+  {forward (full := TauCeti.IndexedSteinbergGroup.mapIndex)}`mapIndex` with extension by the
+  identity, {name}`Function.Embedding.extendGL`.
+* {forward}`TauCeti.SteinbergGroup.directLimitEquiv`: $`\operatorname{St}(R)` is isomorphic to the
+  direct limit of $`\operatorname{St}_n(R)` over $`n : \mathbb{N}`.
+* {forward}`TauCeti.SteinbergGroup.exists_ofFin_of_mem_iSup_map`: for subgroups of the
+  $`\operatorname{St}_n(R)` that the stabilization maps carry into each other, an element of the
+  union of their images in $`\operatorname{St}(R)` comes from one of them, in arbitrarily large
+  rank.
+* {forward}`TauCeti.SteinbergGroup.range_toStableGL`: the image of
+  {forward}`TauCeti.SteinbergGroup.toStableGL` R in $`\operatorname{GL}_{\infty}(R)` is
+  {name}`TauCeti.StableGeneralLinearGroup.elementarySubgroup` R.
+* {forward}`TauCeti.SteinbergGroup.exists_toStableGL_eq_of`: an elementary matrix lifts to
+  $`\operatorname{St}(R)`.
 
 ## References
 
-* R. Steinberg, *Générateurs, relations et revêtements de groupes algébriques*, in *Colloq.
+* R. Steinberg, _Générateurs, relations et revêtements de groupes algébriques_, in *Colloq.
   Théorie des Groupes Algébriques (Bruxelles, 1962)*, Librairie Universitaire, Louvain;
   Gauthier-Villars, Paris (1962), 113–127.
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §5.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §5.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, §5, Definition 5.1.
 -/
 
@@ -116,11 +134,11 @@ namespace TauCeti
 
 /-! ## Indexed Steinberg presentations and groups -/
 
-/-- The Steinberg relations on the generators `x_{ij}(a)` indexed by pairs of distinct elements of
-`ι` and coefficients `a : R`: additivity `x_{ij}(a) * x_{ij}(b) = x_{ij}(a + b)`, distant
-commutation `⁅x_{ij}(a), x_{kl}(b)⁆ = 1` when `j ≠ k` and `i ≠ l`, and the Chevalley commutator
-relation `⁅x_{ij}(a), x_{jk}(b)⁆ = x_{ik}(a * b)` for pairwise distinct `i, j, k`, keeping the
-order `a * b`. -/
+/-- The Steinberg relations on the generators $`x_{ij}(a)` indexed by pairs of distinct elements of
+{lean}`ι` and coefficients $`a : R`: additivity $`x_{ij}(a) \cdot x_{ij}(b) = x_{ij}(a + b)`,
+distant commutation $`[x_{ij}(a), x_{kl}(b)] = 1` when $`j \ne k` and $`i \ne l`, and the Chevalley
+commutator relation $`[x_{ij}(a), x_{jk}(b)] = x_{ik}(a \cdot b)` for pairwise distinct $`i, j, k`,
+keeping the order $`a \cdot b`. -/
 def steinbergIndexedRels (ι : Type*) (R : Type*) [Ring R] :
     Set (FreeGroup ({p : ι × ι // p.1 ≠ p.2} × R)) :=
   {r | (∃ (p : {p : ι × ι // p.1 ≠ p.2}) (a b : R),
@@ -133,7 +151,7 @@ def steinbergIndexedRels (ι : Type*) (R : Type*) [Ring R] :
             (FreeGroup.of (⟨(i, j), hij⟩, a))⁻¹ * (FreeGroup.of (⟨(j, k), hjk⟩, b))⁻¹ *
             (FreeGroup.of (⟨(i, k), hik⟩, a * b))⁻¹)}
 
-/-- Membership characterization of `TauCeti.steinbergIndexedRels ι R`: a word lies in the
+/-- Membership characterization of {lean}`TauCeti.steinbergIndexedRels ι R`: a word lies in the
 Steinberg relation set iff it is an additivity, distant-commutation, or Chevalley commutator
 relator. -/
 theorem mem_steinbergIndexedRels_iff {ι R : Type*} [Ring R]
@@ -150,8 +168,9 @@ theorem mem_steinbergIndexedRels_iff {ι R : Type*} [Ring R]
           (FreeGroup.of (⟨(i, k), hik⟩, a * b))⁻¹) :=
   Iff.rfl
 
-/-- The **Steinberg group** indexed by `ι` over an associative unital ring `R`, presented on
-generators `x_{ij}(a)` (`i ≠ j` in `ι`, `a : R`) subject to `TauCeti.steinbergIndexedRels ι R`. -/
+/-- The *Steinberg group* indexed by {lean}`ι` over an associative unital ring {lean}`R`, presented
+on generators $`x_{ij}(a)` ($`i \ne j` in {lean}`ι`, $`a : R`) subject to
+{lean}`TauCeti.steinbergIndexedRels ι R`. -/
 abbrev IndexedSteinbergGroup (ι : Type*) (R : Type*) [Ring R] : Type _ :=
   PresentedGroup (steinbergIndexedRels ι R)
 
@@ -159,19 +178,19 @@ namespace IndexedSteinbergGroup
 
 variable {ι κ μ R S T : Type*} [Ring R] [Ring S] [Ring T]
 
-/-- The Steinberg generator `x_{ij}(a)` in `IndexedSteinbergGroup ι R` attached to a pair of
-distinct indices `i ≠ j` and a ring element `a : R`. -/
+/-- The Steinberg generator $`x_{ij}(a)` in {lean}`IndexedSteinbergGroup ι R` attached to a pair of
+distinct indices $`i \ne j` and a ring element $`a : R`. -/
 def x {i j : ι} (hij : i ≠ j) (a : R) : IndexedSteinbergGroup ι R :=
   PresentedGroup.of (⟨(i, j), hij⟩, a)
 
-/-- Each raw presentation generator `PresentedGroup.of (p, a)` is `x p.2 a`. -/
+/-- Each raw presentation generator {lean}`PresentedGroup.of (p, a)` is {lean}`x p.2 a`. -/
 @[simp]
 theorem of_eq_x (p : {p : ι × ι // p.1 ≠ p.2}) (a : R) :
     (PresentedGroup.of (p, a) : IndexedSteinbergGroup ι R) = x p.property a :=
   (rfl)
 
 /-- Congruence for the Steinberg generators in their dependent indices and their parameter: if
-`i = i'`, `j = j'` and `a = a'`, then `x_{ij}(a) = x_{i'j'}(a')`. -/
+$`i = i'`, $`j = j'` and $`a = a'`, then $`x_{ij}(a) = x_{i'j'}(a')`. -/
 theorem x_congr {i j i' j' : ι} {hij : i ≠ j} {hij' : i' ≠ j'} (hi : i = i') (hj : j = j')
     {a a' : R} (ha : a = a') : x hij a = x hij' a' := by
   subst hi hj ha
@@ -184,7 +203,7 @@ private theorem mk_freeGroup_of (p : {p : ι × ι // p.1 ≠ p.2}) (a : R) :
   of_eq_x p a
 
 /-- Additivity of Steinberg generators in the parameter:
-`x_{ij}(a + b) = x_{ij}(a) * x_{ij}(b)`. -/
+$`x_{ij}(a + b) = x_{ij}(a) \cdot x_{ij}(b)`. -/
 @[simp]
 theorem x_add {i j : ι} (hij : i ≠ j) (a b : R) :
     x hij (a + b) = x hij a * x hij b := by
@@ -207,8 +226,8 @@ theorem x_inv {i j : ι} (hij : i ≠ j) (a : R) : (x hij a)⁻¹ = x hij (-a) :
 theorem x_sub {i j : ι} (hij : i ≠ j) (a b : R) : x hij (a - b) = x hij a * (x hij b)⁻¹ := by
   rw [sub_eq_add_neg, x_add, x_inv]
 
-/-- The root subgroup homomorphism `Multiplicative R →* IndexedSteinbergGroup ι R` sending `a` to
-`x_{ij}(a)`. -/
+/-- The root subgroup homomorphism {lean}`Multiplicative R →* IndexedSteinbergGroup ι R` sending
+$`a` to $`x_{ij}(a)`. -/
 def xHom {i j : ι} (hij : i ≠ j) : Multiplicative R →* IndexedSteinbergGroup ι R where
   toFun a := x hij a.toAdd
   map_one' := x_zero hij
@@ -219,17 +238,17 @@ theorem xHom_apply {i j : ι} (hij : i ≠ j) (a : Multiplicative R) :
     xHom hij a = x hij a.toAdd :=
   (rfl)
 
-/-- Powers of a Steinberg generator: `x_{ij}(a)^m = x_{ij}(m • a)`. -/
+/-- Powers of a Steinberg generator: $`x_{ij}(a)^m = x_{ij}(m \cdot a)`. -/
 @[simp]
 theorem x_pow {i j : ι} (hij : i ≠ j) (a : R) (m : ℕ) : x hij a ^ m = x hij (m • a) := by
   simpa using (map_pow (xHom hij) (Multiplicative.ofAdd a) m).symm
 
-/-- Integer powers of a Steinberg generator: `x_{ij}(a)^m = x_{ij}(m • a)`. -/
+/-- Integer powers of a Steinberg generator: $`x_{ij}(a)^m = x_{ij}(m \cdot a)`. -/
 @[simp]
 theorem x_zpow {i j : ι} (hij : i ≠ j) (a : R) (m : ℤ) : x hij a ^ m = x hij (m • a) := by
   simpa using (map_zpow (xHom hij) (Multiplicative.ofAdd a) m).symm
 
-/-- Steinberg generators at non-chaining index pairs (`j ≠ k` and `l ≠ i`) commute. -/
+/-- Steinberg generators at non-chaining index pairs ($`j \ne k` and $`l \ne i`) commute. -/
 theorem commute_x {i j k l : ι} (hij : i ≠ j) (hkl : k ≠ l) (hjk : j ≠ k) (hli : l ≠ i)
     (a b : R) : Commute (x hij a) (x hkl b) := by
   rw [← commutatorElement_eq_one_iff_commute, commutatorElement_def]
@@ -241,37 +260,37 @@ theorem commute_x {i j k l : ι} (hij : i ≠ j) (hkl : k ≠ l) (hjk : j ≠ k)
 theorem commute_x_self {i j : ι} (hij : i ≠ j) (a b : R) : Commute (x hij a) (x hij b) :=
   commute_x hij hij hij.symm hij.symm a b
 
-/-- **The Chevalley commutator relation** in the Steinberg group: for pairwise distinct indices
-`i, j, k`, `⁅x_{ij}(a), x_{jk}(b)⁆ = x_{ik}(a * b)`. -/
+/-- *The Chevalley commutator relation* in the Steinberg group: for pairwise distinct indices
+$`i, j, k`, $`[x_{ij}(a), x_{jk}(b)] = x_{ik}(a \cdot b)`. -/
 theorem commutatorElement_x {i j k : ι} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (a b : R) :
     ⁅x hij a, x hjk b⁆ = x hik (a * b) := by
   have h := PresentedGroup.mk_eq_mk_of_mul_inv_mem (rels := steinbergIndexedRels ι R)
     (Or.inr (Or.inr ⟨i, j, k, hij, hjk, hik, a, b, rfl⟩))
   simpa only [commutatorElement_def, map_mul, map_inv, mk_freeGroup_of] using h
 
-/-- The reverse-chained commutator relation `⁅x_{ij}(a), x_{ki}(b)⁆ = x_{kj}(-(b * a))` for
-pairwise distinct indices `i, j, k`, obtained from `commutatorElement_x` by inversion. -/
+/-- The reverse-chained commutator relation $`[x_{ij}(a), x_{ki}(b)] = x_{kj}(-(b \cdot a))` for
+pairwise distinct indices $`i, j, k`, obtained from {name}`commutatorElement_x` by inversion. -/
 theorem commutatorElement_x_reverse {i j k : ι} (hij : i ≠ j) (hki : k ≠ i) (hkj : k ≠ j)
     (a b : R) : ⁅x hij a, x hki b⁆ = x hkj (-(b * a)) := by
   rw [← commutatorElement_inv, commutatorElement_x hki hij hkj, x_inv]
 
-/-- Conjugating `x_{jk}(b)` by `x_{ij}(a)` for pairwise distinct `i, j, k` multiplies on the left by
-`x_{ik}(a * b)`. -/
+/-- Conjugating $`x_{jk}(b)` by $`x_{ij}(a)` for pairwise distinct $`i, j, k` multiplies on the left
+by $`x_{ik}(a \cdot b)`. -/
 theorem x_mul_x_mul_inv {i j k : ι} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (a b : R) :
     x hij a * x hjk b * (x hij a)⁻¹ = x hik (a * b) * x hjk b := by
   rw [← MulAut.conj_apply, conj_eq_commutatorElement_mul, commutatorElement_x hij hjk hik]
 
-/-- Conjugating `x_{ki}(b)` by `x_{ij}(a)` for pairwise distinct `i, j, k` multiplies on the left by
-`x_{kj}(-(b * a))`. -/
+/-- Conjugating $`x_{ki}(b)` by $`x_{ij}(a)` for pairwise distinct $`i, j, k` multiplies on the left
+by $`x_{kj}(-(b \cdot a))`. -/
 theorem x_mul_x_mul_inv_reverse {i j k : ι} (hij : i ≠ j) (hki : k ≠ i) (hkj : k ≠ j) (a b : R) :
     x hij a * x hki b * (x hij a)⁻¹ = x hkj (-(b * a)) * x hki b := by
   rw [← MulAut.conj_apply, conj_eq_commutatorElement_mul, commutatorElement_x_reverse hij hki hkj]
 
 /-! ### Universal property and generation -/
 
-/-- Generator induction on `IndexedSteinbergGroup ι R`: a predicate holding at `1`, at every
-Steinberg generator `x hij a`, and closed under multiplication holds for all elements (inverses of
-generators are already generators via `x_inv`). -/
+/-- Generator induction on {lean}`IndexedSteinbergGroup ι R`: a predicate holding at $`1`, at every
+Steinberg generator $`x_{ij}(a)`, and closed under multiplication holds for all elements (inverses
+of generators are already generators via {name}`x_inv`). -/
 @[elab_as_elim]
 theorem induction_on {motive : IndexedSteinbergGroup ι R → Prop}
     (z : IndexedSteinbergGroup ι R)
@@ -289,8 +308,8 @@ theorem induction_on {motive : IndexedSteinbergGroup ι R → Prop}
     simpa only [map_inv, mk_freeGroup_of, x_inv] using x p.property (-a)
   | mul w₁ w₂ ih₁ ih₂ => simpa only [map_mul] using mul _ _ ih₁ ih₂
 
-/-- Two homomorphisms out of `IndexedSteinbergGroup ι R` agree when they agree on every generator
-`x hij a`. -/
+/-- Two homomorphisms out of {lean}`IndexedSteinbergGroup ι R` agree when they agree on every
+generator {name}`x` with $`hij : i \ne j` and $`a : R`. -/
 @[ext]
 theorem hom_ext {G : Type*} [MulOneClass G] {φ ψ : IndexedSteinbergGroup ι R →* G}
     (h : ∀ ⦃i j : ι⦄ (hij : i ≠ j) (a : R), φ (x hij a) = ψ (x hij a)) : φ = ψ := by
@@ -300,7 +319,8 @@ theorem hom_ext {G : Type*} [MulOneClass G] {φ ψ : IndexedSteinbergGroup ι R 
   | x hij a => exact h hij a
   | mul a b ha hb => rw [map_mul, map_mul, ha, hb]
 
-/-- **Every element of `St_ι(ℤ)` is a product of signed unit roots** `x_{ij}(ε)`, `ε = ±1`. -/
+/-- *Every element of $`\operatorname{St}_\iota(\mathbb{Z})` is a product of signed unit roots*
+$`x_{ij}(\varepsilon)`, $`\varepsilon = \pm1`. -/
 theorem exists_list_prod_map_x_eq (z : IndexedSteinbergGroup ι ℤ) :
     ∃ l : List ({p : ι × ι // p.1 ≠ p.2} × ℤˣ),
       (l.map fun q ↦ x q.1.property (q.2 : ℤ)).prod = z := by
@@ -318,15 +338,15 @@ theorem exists_list_prod_map_x_eq (z : IndexedSteinbergGroup ι ℤ) :
     obtain ⟨l₂, rfl⟩ := hb
     exact ⟨l₁ ++ l₂, by rw [List.map_append, List.prod_append]⟩
 
-/-- A subgroup of `IndexedSteinbergGroup ι R` is the whole group if and only if it contains every
-Steinberg generator `x hij a`. -/
+/-- A subgroup of {lean}`IndexedSteinbergGroup ι R` is the whole group if and only if it contains
+every Steinberg generator {name}`x` with $`hij : i \ne j` and $`a : R`. -/
 theorem subgroup_eq_top_iff {H : Subgroup (IndexedSteinbergGroup ι R)} :
     H = ⊤ ↔ ∀ ⦃i j : ι⦄ (hij : i ≠ j) (a : R), x hij a ∈ H :=
   ⟨fun h _ _ _ _ ↦ h ▸ Subgroup.mem_top _,
     fun h ↦ top_unique fun z _ ↦ PresentedGroup.generated_by _ H (fun ⟨_, a⟩ ↦ h _ a) z⟩
 
-/-- An element of `IndexedSteinbergGroup ι R` is central if and only if it commutes with every
-Steinberg generator `x hij a`. -/
+/-- An element of {lean}`IndexedSteinbergGroup ι R` is central if and only if it commutes with every
+Steinberg generator {name}`x` with $`hij : i \ne j` and $`a : R`. -/
 theorem mem_center_iff_forall_commute_x {g : IndexedSteinbergGroup ι R} :
     g ∈ Subgroup.center (IndexedSteinbergGroup ι R) ↔
       ∀ ⦃i j : ι⦄ (hij : i ≠ j) (a : R), Commute g (x hij a) := by
@@ -336,8 +356,9 @@ theorem mem_center_iff_forall_commute_x {g : IndexedSteinbergGroup ι R} :
   exact Subgroup.mem_center_iff.2 fun z ↦
     Subgroup.mem_centralizer_singleton_iff.1 (htop ▸ Subgroup.mem_top z)
 
-/-- The range of a homomorphism out of `IndexedSteinbergGroup ι R` lies in a subgroup `H` if and
-only if the image of every Steinberg generator `x hij a` lies in `H`. -/
+/-- The range of a homomorphism out of {lean}`IndexedSteinbergGroup ι R` lies in a subgroup
+{lean}`H` if and only if the image of every Steinberg generator {name}`x` with $`hij : i \ne j` and
+$`a : R` lies in {lean}`H`. -/
 theorem range_le_iff {G : Type*} [Group G] {φ : IndexedSteinbergGroup ι R →* G}
     {H : Subgroup G} :
     φ.range ≤ H ↔ ∀ ⦃i j : ι⦄ (hij : i ≠ j) (a : R), φ (x hij a) ∈ H := by
@@ -359,9 +380,9 @@ private theorem lift_rels {G : Type*} [Group G] (f : ∀ ⦃i j : ι⦄, i ≠ j
       commutatorElement_eq_one_iff_commute.mpr (hcomm hij hkl hjk hik.symm a b)
   · simpa [commutatorElement_def] using mul_inv_eq_one.mpr (hchain hij hjk hik a b)
 
-/-- **Universal property of the Steinberg group**: a family of elements `f hij a : G` satisfying
-additivity, distant commutation, and the Chevalley commutator relation extends uniquely to a group
-homomorphism `IndexedSteinbergGroup ι R →* G`. -/
+/-- *Universal property of the Steinberg group*: a family of elements {lean}`f` with values
+$`f(hij, a)` in {lean}`G` satisfying additivity, distant commutation, and the Chevalley commutator
+relation extends uniquely to a group homomorphism {lean}`IndexedSteinbergGroup ι R →* G`. -/
 def lift {G : Type*} [Group G] (f : ∀ ⦃i j : ι⦄, i ≠ j → R → G)
     (hadd : ∀ ⦃i j : ι⦄ (hij : i ≠ j) (a b : R), f hij (a + b) = f hij a * f hij b)
     (hcomm : ∀ ⦃i j k l : ι⦄ (hij : i ≠ j) (hkl : k ≠ l), j ≠ k → l ≠ i →
@@ -384,8 +405,8 @@ theorem lift_x {G : Type*} [Group G] (f : ∀ ⦃i j : ι⦄, i ≠ j → R → 
 
 /-! ### Functoriality in the ring and in the index type -/
 
-/-- The homomorphism of Steinberg groups induced by a unital ring homomorphism `f : R →+* S`,
-sending `x_{ij}(a)` to `x_{ij}(f a)`. -/
+/-- The homomorphism of Steinberg groups induced by a unital ring homomorphism {lean}`f : R →+* S`,
+sending $`x_{ij}(a)` to $`x_{ij}(f a)`. -/
 def map (f : R →+* S) : IndexedSteinbergGroup ι R →* IndexedSteinbergGroup ι S :=
   lift (fun _ _ hij a ↦ x hij (f a))
     (fun _ _ hij a b ↦ by rw [map_add, x_add])
@@ -436,8 +457,8 @@ theorem mapEquiv_symm (e : R ≃+* S) :
     (mapEquiv (ι := ι) e).symm = mapEquiv e.symm :=
   MulEquiv.ext fun _ ↦ rfl
 
-/-- An injective map of index types `e : ι ↪ κ` induces a homomorphism of Steinberg groups sending
-`x_{ij}(a)` to `x_{e(i), e(j)}(a)`. -/
+/-- An injective map of index types $`e : \iota \hookrightarrow \kappa` induces a homomorphism of
+Steinberg groups sending $`x_{ij}(a)` to $`x_{e(i), e(j)}(a)`. -/
 def mapIndex (e : ι ↪ κ) : IndexedSteinbergGroup ι R →* IndexedSteinbergGroup κ R :=
   lift (fun _ _ hij a ↦ x (e.injective.ne hij) a)
     (fun _ _ hij a b ↦ x_add (e.injective.ne hij) a b)
@@ -474,7 +495,8 @@ theorem map_comp_mapIndex (f : R →+* S) (e : ι ↪ κ) :
   ext i j hij a
   simp
 
-/-- An equivalence of index types `e : ι ≃ κ` induces an isomorphism of Steinberg groups. -/
+/-- An equivalence of index types $`e : \iota \simeq \kappa` induces an isomorphism of Steinberg
+groups. -/
 def congrIndex (e : ι ≃ κ) : IndexedSteinbergGroup ι R ≃* IndexedSteinbergGroup κ R :=
   MonoidHom.toMulEquiv (mapIndex e.toEmbedding) (mapIndex e.symm.toEmbedding)
     (by ext i j hij a; simp)
@@ -485,7 +507,8 @@ theorem congrIndex_x (e : ι ≃ κ) {i j : ι} (hij : i ≠ j) (a : R) :
     congrIndex e (x hij a) = x (e.injective.ne hij) a :=
   mapIndex_x e.toEmbedding hij a
 
-/-- Reindexing along an equivalence `e` is reindexing along the embedding `e.toEmbedding`. -/
+/-- Reindexing along an equivalence {lean}`e` is reindexing along the embedding
+{lean}`e.toEmbedding`. -/
 theorem congrIndex_toMonoidHom (e : ι ≃ κ) :
     (congrIndex (R := R) e).toMonoidHom = mapIndex e.toEmbedding :=
   MonoidHom.ext fun _ ↦ rfl
@@ -495,9 +518,10 @@ theorem congrIndex_symm (e : ι ≃ κ) :
     (congrIndex (R := R) e).symm = congrIndex e.symm :=
   MulEquiv.ext fun _ ↦ rfl
 
-/-- The opposite-ring inverse-transpose isomorphism `St_ι(R) ≃* St_ι(Rᵐᵒᵖ)` sending
-`x_{ij}(a)` to `x_{ji}(op (-a))`, corresponding under `toGL` to `M ↦ (M⁻¹)ᵀ` in
-`GL ι Rᵐᵒᵖ`. -/
+/-- The opposite-ring inverse-transpose isomorphism
+$`\operatorname{St}_\iota(R) \simeq_* \operatorname{St}_\iota(R^{\mathrm{mop}})` sending
+$`x_{ij}(a)` to $`x_{ji}(op (-a))`, corresponding under {forward}`toGL` to $`M \mapsto (M^{-1})^T`
+in $`\operatorname{GL} \iota R^{mop}`. -/
 def transposeOp : IndexedSteinbergGroup ι R ≃* IndexedSteinbergGroup ι Rᵐᵒᵖ :=
   MonoidHom.toMulEquiv
     (lift (fun _ _ hij a ↦ x hij.symm (MulOpposite.op (-a)))
@@ -527,7 +551,7 @@ theorem transposeOp_symm_x {i j : ι} (hij : i ≠ j) (a : Rᵐᵒᵖ) :
     (transposeOp (ι := ι) (R := R)).symm (x hij a) = x hij.symm (-a.unop) :=
   (transposeOp (ι := ι) (R := R)).symm_apply_eq.mpr (by simp)
 
-/-- `transposeOp` commutes with index functoriality `mapIndex`. -/
+/-- {name}`transposeOp` commutes with index functoriality {name}`mapIndex`. -/
 theorem transposeOp_mapIndex (e : ι ↪ κ) (z : IndexedSteinbergGroup ι R) :
     transposeOp (mapIndex e z) = mapIndex e (transposeOp z) := by
   have hhom : (transposeOp (ι := κ) (R := R)).toMonoidHom.comp (mapIndex e) =
@@ -536,7 +560,7 @@ theorem transposeOp_mapIndex (e : ι ↪ κ) (z : IndexedSteinbergGroup ι R) :
     simp
   exact DFunLike.congr_fun hhom z
 
-/-! ### Degenerate cases and `St₂(R)` as a free product -/
+/-! ### Degenerate cases and $`\operatorname{St}_2(R)` as a free product -/
 
 private theorem subsingleton_of_forall_x_eq_one
     (h : ∀ ⦃i j : ι⦄ (hij : i ≠ j) (a : R), x hij a = 1) :
@@ -544,7 +568,7 @@ private theorem subsingleton_of_forall_x_eq_one
   have hid : MonoidHom.id (IndexedSteinbergGroup ι R) = 1 := hom_ext h
   exact subsingleton_of_forall_eq 1 (DFunLike.congr_fun hid)
 
-/-- Over a trivial ring every Steinberg generator is `x_{ij}(0) = 1`, so the Steinberg group is
+/-- Over a trivial ring every Steinberg generator is $`x_{ij}(0) = 1`, so the Steinberg group is
 trivial. -/
 instance [Subsingleton R] : Subsingleton (IndexedSteinbergGroup ι R) :=
   subsingleton_of_forall_x_eq_one fun _ _ hij a ↦ Subsingleton.elim a 0 ▸ x_zero hij
@@ -573,9 +597,9 @@ private def finTwoToCoprod :
       split_ifs <;> exact (Commute.all _ _).map _)
     (fun i j k hij hjk hik _ _ ↦ by omega)
 
-/-- **In size two, `St₂(R)` is the free product `(R, +) ∗ (R, +)`.** Because `Fin 2` has no three
-pairwise distinct indices, only additivity on `(0, 1)` and on `(1, 0)` holds, with no relation
-between the two root subgroups. -/
+/-- *In size two, $`\operatorname{St}_2(R)` is the free product $`(R, +) * (R, +)`.* Because
+{lean}`Fin 2` has no three pairwise distinct indices, only additivity on $`(0, 1)` and on $`(1, 0)`
+holds, with no relation between the two root subgroups. -/
 def finTwoEquivCoprod :
     IndexedSteinbergGroup (Fin 2) R ≃*
       Monoid.Coprod (Multiplicative R) (Multiplicative R) := by
@@ -619,8 +643,8 @@ theorem finTwoEquivCoprod_symm_inr (a : Multiplicative R) :
 
 /-! ### Perfectness -/
 
-/-- When every pair of distinct indices in `ι` admits a third index distinct from both, every
-Steinberg generator `x_{ij}(a) = ⁅x_{ik}(a), x_{kj}(1)⁆` is a commutator, so the Steinberg group is
+/-- When every pair of distinct indices in {lean}`ι` admits a third index distinct from both, every
+Steinberg generator $`x_{ij}(a) = [x_{ik}(a), x_{kj}(1)]` is a commutator, so the Steinberg group is
 perfect. -/
 theorem isPerfect_of_forall_exists_ne
     (h : ∀ i j : ι, i ≠ j → ∃ k : ι, k ≠ i ∧ k ≠ j) :
@@ -631,7 +655,7 @@ theorem isPerfect_of_forall_exists_ne
   rw [← mul_one a, ← commutatorElement_x hki.symm hkj hij]
   exact Subgroup.commutator_mem_commutator (Subgroup.mem_top _) (Subgroup.mem_top _)
 
-/-- For a finite index type of cardinality at least three, `IndexedSteinbergGroup ι R` is
+/-- For a finite index type of cardinality at least three, {lean}`IndexedSteinbergGroup ι R` is
 perfect. -/
 theorem isPerfect_of_three_le_card [Fintype ι] (h : 3 ≤ Fintype.card ι) :
     Group.IsPerfect (IndexedSteinbergGroup ι R) := by
@@ -641,7 +665,8 @@ theorem isPerfect_of_three_le_card [Fintype ι] (h : 3 ≤ Fintype.card ι) :
     (t := Finset.univ) (Finset.card_le_two.trans_lt (by rw [Finset.card_univ]; omega))
   exact ⟨k, by simpa [not_or] using hk⟩
 
-/-- Over an infinite index type (such as `ℕ`), `IndexedSteinbergGroup ι R` is perfect. -/
+/-- Over an infinite index type (such as $`\mathbb{N}`), {lean}`IndexedSteinbergGroup ι R` is
+perfect. -/
 instance instIsPerfectOfInfinite [Infinite ι] :
     Group.IsPerfect (IndexedSteinbergGroup ι R) := by
   classical
@@ -649,14 +674,15 @@ instance instIsPerfectOfInfinite [Infinite ι] :
   obtain ⟨k, hk⟩ := Infinite.exists_notMem_finset ({i, j} : Finset ι)
   exact ⟨k, by simpa [not_or] using hk⟩
 
-/-! ### Projection onto the elementary subgroup of `GL ι R` -/
+/-! ### Projection onto the elementary subgroup of $`\operatorname{GL} \iota R` -/
 
 section FiniteIndex
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The canonical homomorphism `St_ι(R) →* GL ι R` sending each generator `x_{ij}(a)` to the
-elementary transvection `TauCeti.transvectionUnit hij a`. -/
+/-- The canonical homomorphism from $`\operatorname{St}_\iota(R)` to $`\operatorname{GL} \iota R`
+sending each generator $`x_{ij}(a)` to the elementary transvection {name}`TauCeti.transvectionUnit`
+applied to $`hij` and $`a`. -/
 def toGL : IndexedSteinbergGroup ι R →* GL ι R :=
   lift (fun _ _ hij a ↦ transvectionUnit hij a)
     (fun _ _ ↦ transvectionUnit_add)
@@ -668,8 +694,8 @@ theorem toGL_x {i j : ι} (hij : i ≠ j) (a : R) :
     toGL (x hij a) = transvectionUnit hij a :=
   lift_x _ _ _ _ hij a
 
-/-- The image of `IndexedSteinbergGroup.toGL` in `GL ι R` is the elementary subgroup
-`TauCeti.elementarySubgroup ι R`. -/
+/-- The image of {name}`IndexedSteinbergGroup.toGL` in {lean}`GL ι R` is the elementary subgroup
+{lean}`TauCeti.elementarySubgroup ι R`. -/
 theorem range_toGL :
     (toGL (ι := ι) (R := R)).range = TauCeti.elementarySubgroup ι R :=
   le_antisymm
@@ -685,13 +711,15 @@ theorem det_toGL {R : Type*} [CommRing R] (z : IndexedSteinbergGroup ι R) :
     Matrix.GeneralLinearGroup.det (toGL z) = 1 :=
   elementarySubgroup_le_ker_det (range_toGL (ι := ι) (R := R) ▸ ⟨z, rfl⟩)
 
-/-- The canonical surjective homomorphism `St_ι(R) →* E_ι(R)` onto the elementary subgroup. -/
+/-- The canonical surjective homomorphism from $`\operatorname{St}_\iota(R)` to $`E_\iota(R)` onto
+the elementary subgroup. -/
 def toElementarySubgroup :
     IndexedSteinbergGroup ι R →* TauCeti.elementarySubgroup ι R :=
   toGL.codRestrict (TauCeti.elementarySubgroup ι R) fun z ↦
     range_toGL (ι := ι) (R := R) ▸ ⟨z, rfl⟩
 
-/-- The elementary subgroup inclusion composes with `toElementarySubgroup` to give `toGL`. -/
+/-- The elementary subgroup inclusion composes with {name}`toElementarySubgroup` to give
+{name}`toGL`. -/
 theorem subtype_comp_toElementarySubgroup :
     (TauCeti.elementarySubgroup ι R).subtype.comp
         (toElementarySubgroup (ι := ι) (R := R)) = toGL :=
@@ -702,7 +730,7 @@ theorem coe_toElementarySubgroup (z : IndexedSteinbergGroup ι R) :
     (toElementarySubgroup z : GL ι R) = toGL z :=
   (rfl)
 
-/-- The canonical homomorphism `St_ι(R) →* E_ι(R)` is surjective. -/
+/-- The canonical homomorphism from $`\operatorname{St}_\iota(R)` to $`E_\iota(R)` is surjective. -/
 theorem toElementarySubgroup_surjective :
     Function.Surjective (toElementarySubgroup (ι := ι) (R := R)) := by
   rintro ⟨y, hy⟩
@@ -716,48 +744,52 @@ theorem ker_toElementarySubgroup :
   ext z
   simp [MonoidHom.mem_ker, Subtype.ext_iff]
 
-/-- The projection `St_ι(R) →* GL ι R` intertwines `IndexedSteinbergGroup.map` with entrywise
-scalar change. -/
+/-- The projection from $`\operatorname{St}_\iota(R)` to $`\operatorname{GL} \iota R` intertwines
+{name}`IndexedSteinbergGroup.map` with entrywise scalar change. -/
 theorem toGL_comp_map (f : R →+* S) :
     (toGL (ι := ι) (R := S)).comp (map f) =
       (Units.map (f.mapMatrix (m := ι)).toMonoidHom).comp toGL := by
   ext i j hij a
   simp [RingHom.unitsMap_mapMatrix_transvectionUnit]
 
-/-- The projection `St_ι(R) →* GL ι R` is natural in ring homomorphisms. -/
+/-- The projection from $`\operatorname{St}_\iota(R)` to $`\operatorname{GL} \iota R` is natural in
+ring homomorphisms. -/
 @[simp]
 theorem toGL_map (f : R →+* S) (z : IndexedSteinbergGroup ι R) :
     toGL (map f z) = Units.map (f.mapMatrix (m := ι)).toMonoidHom (toGL z) :=
   DFunLike.congr_fun (toGL_comp_map f) z
 
-/-- The projection `St_ι(R) →* E_ι(R)` intertwines `IndexedSteinbergGroup.map` with
-`RingHom.elementarySubgroupMap`. -/
+/-- The projection from $`\operatorname{St}_\iota(R)` to $`E_\iota(R)` intertwines
+{name}`IndexedSteinbergGroup.map` with {name}`RingHom.elementarySubgroupMap`. -/
 theorem toElementarySubgroup_comp_map (f : R →+* S) :
     (toElementarySubgroup (ι := ι) (R := S)).comp (map f) =
       f.elementarySubgroupMap.comp toElementarySubgroup :=
   MonoidHom.ext fun z ↦ Subtype.ext (by simp)
 
-/-- The projection `St_ι(R) →* E_ι(R)` is natural in ring homomorphisms. -/
+/-- The projection from $`\operatorname{St}_\iota(R)` to $`E_\iota(R)` is natural in ring
+homomorphisms. -/
 @[simp]
 theorem toElementarySubgroup_map (f : R →+* S) (z : IndexedSteinbergGroup ι R) :
     toElementarySubgroup (map f z) = f.elementarySubgroupMap (toElementarySubgroup z) :=
   DFunLike.congr_fun (toElementarySubgroup_comp_map f) z
 
-/-- Reindexing the Steinberg group along `e : ι ≃ κ` intertwines `toGL` with `e.reindexGL R`. -/
+/-- Reindexing the Steinberg group along $`e : \iota \simeq \kappa` intertwines {name}`toGL` with
+{lean}`e.reindexGL R`. -/
 theorem toGL_comp_congrIndex [Fintype κ] [DecidableEq κ] (e : ι ≃ κ) :
     (toGL (ι := κ) (R := R)).comp (congrIndex e).toMonoidHom =
       (e.reindexGL R).toMonoidHom.comp toGL := by
   ext i j hij a
   simp [Equiv.reindexGL_transvectionUnit]
 
-/-- Reindexing the Steinberg group along `e : ι ≃ κ` corresponds under `toGL` to `e.reindexGL R`. -/
+/-- Reindexing the Steinberg group along $`e : \iota \simeq \kappa` corresponds under {name}`toGL`
+to {lean}`e.reindexGL R`. -/
 theorem toGL_congrIndex [Fintype κ] [DecidableEq κ] (e : ι ≃ κ)
     (z : IndexedSteinbergGroup ι R) :
     toGL (congrIndex e z) = e.reindexGL R (toGL z) :=
   DFunLike.congr_fun (toGL_comp_congrIndex e) z
 
-/-- Under `toGL`, `transposeOp` acts by inverse transpose into the opposite ring:
-`M ↦ (M⁻¹)ᵀ.map MulOpposite.op`. -/
+/-- Under {name}`toGL`, {name}`transposeOp` acts by inverse transpose into the opposite ring:
+{lean}`fun M : GL ι R => (((M⁻¹ : GL ι R) : Matrix ι ι R)ᵀ).map MulOpposite.op`. -/
 theorem coe_toGL_transposeOp (z : IndexedSteinbergGroup ι R) :
     (toGL (transposeOp z) : Matrix ι ι Rᵐᵒᵖ) =
       (((toGL z)⁻¹ : GL ι R) : Matrix ι ι R).transpose.map MulOpposite.op := by
@@ -782,27 +814,28 @@ theorem coe_toGL_transposeOp (z : IndexedSteinbergGroup ι R) :
 
 end FiniteIndex
 
-/-- Along an embedding `e : ι ↪ κ` of finite index types, `toGL` intertwines `mapIndex e` with
-extension by the identity along `e`. -/
+/-- Along an embedding $`e : \iota \hookrightarrow \kappa` of finite index types, {name}`toGL`
+intertwines {lean}`mapIndex (R := R) e` with extension by the identity along {lean}`e`. -/
 theorem toGL_comp_mapIndex [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (e : ι ↪ κ) :
     (toGL (ι := κ) (R := R)).comp (mapIndex e) = (e.extendGL R).comp toGL :=
   hom_ext fun i j hij a ↦ by simp
 
-/-- Along an embedding `e : ι ↪ κ` of finite index types, `toGL` sends the image of `z` under
-`mapIndex e` to the extension of `toGL z` by the identity. -/
+/-- Along an embedding $`e : \iota \hookrightarrow \kappa` of finite index types, {name}`toGL` sends
+the image of {lean}`z` under {lean}`mapIndex (R := R) e` to the extension of {lean}`toGL z` by the
+identity. -/
 theorem toGL_mapIndex [Fintype ι] [DecidableEq ι] [Fintype κ] [DecidableEq κ] (e : ι ↪ κ)
     (z : IndexedSteinbergGroup ι R) : toGL (mapIndex e z) = e.extendGL R (toGL z) :=
   DFunLike.congr_fun (toGL_comp_mapIndex e) z
 
-/-- Along the standard inclusion `Fin m ↪ Fin n` (`m ≤ n`), `toGL` intertwines `mapIndex` with
-matrix stabilization `TauCeti.stabilizeGL`. -/
+/-- Along the standard inclusion {lean}`Fin m ↪ Fin n` ($`m \le n`), {name}`toGL` intertwines
+{name}`mapIndex` with matrix stabilization {name}`TauCeti.stabilizeGL`. -/
 theorem toGL_comp_mapIndex_castLE {m n : ℕ} (h : m ≤ n) :
     (toGL (ι := Fin n) (R := R)).comp (mapIndex (Fin.castLEEmb h)) =
       (stabilizeGL R h).comp toGL := by
   rw [toGL_comp_mapIndex, Function.Embedding.extendGL_castLEEmb]
 
-/-- Along the standard inclusion `Fin m ↪ Fin n` (`m ≤ n`), `toGL` commutes with matrix
-stabilization `TauCeti.stabilizeGL`. -/
+/-- Along the standard inclusion {lean}`Fin m ↪ Fin n` ($`m \le n`), {name}`toGL` commutes with
+matrix stabilization {name}`TauCeti.stabilizeGL`. -/
 theorem toGL_mapIndex_castLE {m n : ℕ} (h : m ≤ n) (z : IndexedSteinbergGroup (Fin m) R) :
     toGL (mapIndex (Fin.castLEEmb h) z) = stabilizeGL R h (toGL z) :=
   DFunLike.congr_fun (toGL_comp_mapIndex_castLE h) z
@@ -811,14 +844,15 @@ end IndexedSteinbergGroup
 
 /-! ## The stable Steinberg group and its colimit presentation -/
 
-/-- The Steinberg relations on generators `x_{ij}(a)` indexed by all pairs of distinct natural
-numbers `i ≠ j` and ring elements `a : R`. -/
+/-- The Steinberg relations on generators $`x_{ij}(a)` indexed by all pairs of distinct natural
+numbers $`i \ne j` and ring elements $`a : R`. -/
 abbrev steinbergRels (R : Type*) [Ring R] :
     Set (FreeGroup ({p : ℕ × ℕ // p.1 ≠ p.2} × R)) :=
   steinbergIndexedRels ℕ R
 
-/-- The **stable Steinberg group** `St(R)` over an associative unital ring `R`, presented on
-generators `x_{ij}(a)` indexed by all pairs of distinct natural numbers `i, j : ℕ` and `a : R`. -/
+/-- The *stable Steinberg group* $`\operatorname{St}(R)` over an associative unital ring {lean}`R`,
+presented on generators $`x_{ij}(a)` indexed by all pairs of distinct natural numbers
+$`i, j : \mathbb{N}` and $`a : R`. -/
 abbrev SteinbergGroup (R : Type*) [Ring R] : Type _ :=
   PresentedGroup (steinbergRels R)
 
@@ -826,13 +860,14 @@ namespace SteinbergGroup
 
 variable {R S : Type*} [Ring R] [Ring S]
 
-/-- Stabilization `Stₘ(R) →* Stₙ(R)` for `m ≤ n`, induced by `Fin.castLEEmb h : Fin m ↪ Fin n`. -/
+/-- Stabilization from $`\operatorname{St}_m(R)` to $`\operatorname{St}_n(R)` for $`m \le n`,
+induced by {lean}`Fin.castLEEmb h : Fin m ↪ Fin n`. -/
 abbrev stabilize {m n : ℕ} (h : m ≤ n) :
     IndexedSteinbergGroup (Fin m) R →* IndexedSteinbergGroup (Fin n) R :=
   IndexedSteinbergGroup.mapIndex (Fin.castLEEmb h)
 
-/-- The finite-rank Steinberg groups `Stₙ(R)` with transition maps `stabilize` form a directed
-system of groups indexed by `ℕ`. -/
+/-- The finite-rank Steinberg groups $`\operatorname{St}_n(R)` with transition maps
+{name}`stabilize` form a directed system of groups indexed by $`\mathbb{N}`. -/
 instance : DirectedSystem (fun n : ℕ ↦ IndexedSteinbergGroup (Fin n) R)
     (fun _ _ h ↦ stabilize h) where
   map_self n u := by
@@ -844,7 +879,8 @@ instance : DirectedSystem (fun n : ℕ ↦ IndexedSteinbergGroup (Fin n) R)
     simp [stabilize, hemb]
 
 variable (R) in
-/-- The canonical homomorphism `Stₙ(R) →* St(R)` induced by `Fin.valEmbedding : Fin n ↪ ℕ`. -/
+/-- The canonical homomorphism from $`\operatorname{St}_n(R)` to $`\operatorname{St}(R)` induced by
+{lean}`Fin.valEmbedding : Fin n ↪ ℕ`. -/
 def ofFin (n : ℕ) : IndexedSteinbergGroup (Fin n) R →* SteinbergGroup R :=
   IndexedSteinbergGroup.mapIndex Fin.valEmbedding
 
@@ -854,7 +890,7 @@ theorem ofFin_x {n : ℕ} {i j : Fin n} (hij : i ≠ j) (a : R) :
       IndexedSteinbergGroup.x (Fin.val_ne_of_ne hij) a :=
   IndexedSteinbergGroup.mapIndex_x Fin.valEmbedding hij a
 
-/-- `TauCeti.SteinbergGroup.ofFin` is reindexing along `Fin.valEmbedding`. -/
+/-- {name}`TauCeti.SteinbergGroup.ofFin` is reindexing along {name}`Fin.valEmbedding`. -/
 theorem ofFin_eq_mapIndex (n : ℕ) :
     ofFin R n = IndexedSteinbergGroup.mapIndex Fin.valEmbedding :=
   (rfl)
@@ -869,9 +905,10 @@ theorem ofFin_comp_stabilize {m n : ℕ} (h : m ≤ n) :
     (ofFin R n).comp (stabilize h) = ofFin R m :=
   MonoidHom.ext (ofFin_stabilize h)
 
-/-- **Lifting to finite rank.** Let `F n` be subgroups of the `Stₙ(R)` that the stabilization maps
-carry into each other. Every element of the union of their images in `St(R)` is the image of an
-element of `F n`, for some `n` above any given bound `N`. -/
+/-- *Lifting to finite rank.* Let $`F(n)` be subgroups of the $`\operatorname{St}_n(R)` that the
+stabilization maps carry into each other. Every element of the union of their images in
+$`\operatorname{St}(R)` is the image of an element of $`F(n)`, for some $`n` above any given bound
+{lean}`N`. -/
 theorem exists_ofFin_of_mem_iSup_map {F : ∀ n, Subgroup (IndexedSteinbergGroup (Fin n) R)}
     (hF : ∀ ⦃m n : ℕ⦄ (h : m ≤ n), (F m).map (stabilize h) ≤ F n) (N : ℕ)
     {x : SteinbergGroup R} (hx : x ∈ ⨆ n, (F n).map (ofFin R n)) :
@@ -884,8 +921,8 @@ theorem exists_ofFin_of_mem_iSup_map {F : ∀ n, Subgroup (IndexedSteinbergGroup
   obtain ⟨n, g, hg, rfl⟩ := (Subgroup.mem_iSup_of_directed hmono.directed_le).1 hx
   exact ⟨n + N, by omega, stabilize (by omega) g, hF _ ⟨g, hg, rfl⟩, ofFin_stabilize _ g⟩
 
-/-- Every element of the stable Steinberg group `St(R)` lies in the image of `Stₙ(R)` for some
-finite `n`. -/
+/-- Every element of the stable Steinberg group $`\operatorname{St}(R)` lies in the image of
+$`\operatorname{St}_n(R)` for some finite $`n`. -/
 theorem exists_ofFin (z : SteinbergGroup R) : ∃ n u, ofFin R n u = z := by
   have htop : (⨆ n, (⊤ : Subgroup (IndexedSteinbergGroup (Fin n) R)).map (ofFin R n)) = ⊤ := by
     simp only [← MonoidHom.range_eq_map]
@@ -899,8 +936,8 @@ theorem exists_ofFin (z : SteinbergGroup R) : ∃ n u, ofFin R n u = z := by
     exists_ofFin_of_mem_iSup_map (fun _ _ _ ↦ le_top) 0 (htop ▸ Subgroup.mem_top z)
   exact ⟨n, u, hu⟩
 
-/-- Homomorphisms out of `St(R)` agree when their restrictions along `ofFin R n` agree for all
-`n`. -/
+/-- Homomorphisms out of $`\operatorname{St}(R)` agree when their restrictions along {name}`ofFin` R
+n agree for all $`n`. -/
 theorem hom_ext_ofFin {G : Type*} [MulOneClass G] {φ ψ : SteinbergGroup R →* G}
     (h : ∀ n, φ.comp (ofFin R n) = ψ.comp (ofFin R n)) : φ = ψ := by
   refine MonoidHom.ext fun z ↦ ?_
@@ -959,8 +996,8 @@ private theorem toDirectLimit_ofFin (n : ℕ) (u : IndexedSteinbergGroup (Fin n)
   exact DFunLike.congr_fun hhom u
 
 variable (R) in
-/-- **The stable Steinberg group `St(R)` is canonically isomorphic to the direct limit of the
-finite-rank Steinberg groups `Stₙ(R)`** along `stabilize`. -/
+/-- *The stable Steinberg group $`\operatorname{St}(R)` is canonically isomorphic to the direct
+limit of the finite-rank Steinberg groups $`\operatorname{St}_n(R)`* along {name}`stabilize`. -/
 def directLimitEquiv :
     DirectLimit (fun n : ℕ ↦ IndexedSteinbergGroup (Fin n) R) (fun _ _ h ↦ stabilize h) ≃*
       SteinbergGroup R :=
@@ -988,8 +1025,9 @@ theorem directLimitEquiv_symm_ofFin (n : ℕ) (u : IndexedSteinbergGroup (Fin n)
     (directLimitEquiv R).symm (ofFin R n u) = ⟦⟨n, u⟩⟧ :=
   (directLimitEquiv R).symm_apply_eq.mpr (directLimitEquiv_mk n u).symm
 
-/-- **Colimit universal property of `St(R)`**: a compatible family of homomorphisms out of the
-finite-rank Steinberg groups `Stₙ(R)` induces a homomorphism out of `St(R)`. -/
+/-- *Colimit universal property of $`\operatorname{St}(R)`*: a compatible family of homomorphisms
+out of the finite-rank Steinberg groups $`\operatorname{St}_n(R)` induces a homomorphism out of
+$`\operatorname{St}(R)`. -/
 def liftFin {G : Type*} [MulOneClass G] (f : ∀ n, IndexedSteinbergGroup (Fin n) R →* G)
     (hf : ∀ m n (h : m ≤ n) u, f n (stabilize h u) = f m u) : SteinbergGroup R →* G :=
   (DirectLimit.Monoid.lift _ (fun _ _ h ↦ stabilize h) f hf).comp
@@ -1003,13 +1041,15 @@ theorem liftFin_ofFin {G : Type*} [MulOneClass G] (f : ∀ n, IndexedSteinbergGr
   simp [liftFin, directLimitEquiv_symm_ofFin, ← DirectLimit.Monoid.of_apply,
     DirectLimit.Monoid.lift_of]
 
-/-! ### The canonical homomorphism `St(R) →* GL_∞(R)` -/
+/-! ### The canonical homomorphism from $`\operatorname{St}(R)` to $`\operatorname{GL}_{\infty}(R)`
+-/
 
 section ToStableGL
 
 variable (R) in
-/-- The canonical homomorphism `St(R) →* GL_∞(R)` sending each generator `x_{ij}(a)` to
-`TauCeti.stableTransvection ⟨(i, j), hij⟩ a`. -/
+/-- The canonical homomorphism from $`\operatorname{St}(R)` to $`\operatorname{GL}_{\infty}(R)`
+sending each generator $`x_{ij}(a)` to {name}`TauCeti.stableTransvection` applied to the
+pair $`(i, j)` (with its proof of $`i \ne j`) and to $`a`. -/
 def toStableGL : SteinbergGroup R →* StableGeneralLinearGroup R :=
   IndexedSteinbergGroup.lift
     (fun i j hij a ↦ stableTransvection ⟨(i, j), hij⟩ a)
@@ -1026,8 +1066,8 @@ theorem toStableGL_of (p : {p : ℕ × ℕ // p.1 ≠ p.2}) (a : R) :
     toStableGL R (PresentedGroup.of (p, a)) = stableTransvection p a := by
   rw [IndexedSteinbergGroup.of_eq_x, toStableGL_x]
 
-/-- On the image of `Stₙ(R)`, `toStableGL R` intertwines `ofFin R n` with
-`StableGeneralLinearGroup.of R n` composed with `IndexedSteinbergGroup.toGL`. -/
+/-- On the image of $`\operatorname{St}_n(R)`, {lean}`toStableGL R` intertwines {lean}`ofFin R n`
+with {lean}`StableGeneralLinearGroup.of R n` composed with {name}`IndexedSteinbergGroup.toGL`. -/
 theorem toStableGL_comp_ofFin (n : ℕ) :
     (toStableGL R).comp (ofFin R n) =
       (StableGeneralLinearGroup.of R n).comp IndexedSteinbergGroup.toGL := by
@@ -1035,15 +1075,16 @@ theorem toStableGL_comp_ofFin (n : ℕ) :
   simp only [MonoidHom.comp_apply, ofFin_x, toStableGL_x, IndexedSteinbergGroup.toGL_x]
   exact stableTransvection_eq_of ⟨(i.val, j.val), Fin.val_ne_of_ne hij⟩ a i.isLt j.isLt
 
-/-- On the image of `Stₙ(R)`, `toStableGL R` agrees with `IndexedSteinbergGroup.toGL` followed by
-`StableGeneralLinearGroup.of R n`. -/
+/-- On the image of $`\operatorname{St}_n(R)`, {lean}`toStableGL R` agrees with
+{name}`IndexedSteinbergGroup.toGL` followed by {lean}`StableGeneralLinearGroup.of R n`. -/
 @[simp]
 theorem toStableGL_ofFin (n : ℕ) (u : IndexedSteinbergGroup (Fin n) R) :
     toStableGL R (ofFin R n u) =
       StableGeneralLinearGroup.of R n (IndexedSteinbergGroup.toGL u) :=
   DFunLike.congr_fun (toStableGL_comp_ofFin n) u
 
-/-- The image of `toStableGL R` in `GL_∞(R)` is the stable elementary subgroup `E_∞(R)`. -/
+/-- The image of {lean}`toStableGL R` in $`\operatorname{GL}_{\infty}(R)` is the stable elementary
+subgroup $`E_{\infty}(R)`. -/
 theorem range_toStableGL :
     (toStableGL R).range = StableGeneralLinearGroup.elementarySubgroup R := by
   refine le_antisymm ?_ fun y hy ↦ ?_
@@ -1055,22 +1096,24 @@ theorem range_toStableGL :
     obtain ⟨z, rfl⟩ := hu
     exact ⟨ofFin R n z, toStableGL_ofFin n z⟩
 
-/-- An elementary matrix, placed in `GL_∞(R)`, lifts to the Steinberg group `St(R)`. -/
+/-- An elementary matrix, placed in $`\operatorname{GL}_{\infty}(R)`, lifts to the Steinberg group
+$`\operatorname{St}(R)`. -/
 theorem exists_toStableGL_eq_of {n : ℕ} {g : GL (Fin n) R}
     (hg : g ∈ elementarySubgroup (Fin n) R) :
     ∃ a, toStableGL R a = StableGeneralLinearGroup.of R n g :=
   MonoidHom.mem_range.1
     (range_toStableGL.ge (StableGeneralLinearGroup.of_mem_elementarySubgroup hg))
 
-/-- The projection `St(R) →* GL_∞(R)` intertwines `IndexedSteinbergGroup.map` with
-`StableGeneralLinearGroup.map`. -/
+/-- The projection from $`\operatorname{St}(R)` to $`\operatorname{GL}_{\infty}(R)` intertwines
+{name}`IndexedSteinbergGroup.map` with {name}`StableGeneralLinearGroup.map`. -/
 theorem toStableGL_comp_map (f : R →+* S) :
     (toStableGL S).comp (IndexedSteinbergGroup.map f) =
       (StableGeneralLinearGroup.map f).comp (toStableGL R) := by
   ext i j hij a
   simp
 
-/-- The projection `St(R) →* GL_∞(R)` is natural in ring homomorphisms. -/
+/-- The projection from $`\operatorname{St}(R)` to $`\operatorname{GL}_{\infty}(R)` is natural in
+ring homomorphisms. -/
 @[simp]
 theorem toStableGL_map (f : R →+* S) (z : SteinbergGroup R) :
     toStableGL S (IndexedSteinbergGroup.map f z) =
@@ -1078,15 +1121,16 @@ theorem toStableGL_map (f : R →+* S) (z : SteinbergGroup R) :
   DFunLike.congr_fun (toStableGL_comp_map f) z
 
 variable (R) in
-/-- The canonical projection `St(R) →* E_∞(R)` onto the stable elementary subgroup. -/
+/-- The canonical projection from $`\operatorname{St}(R)` to $`E_{\infty}(R)` onto the stable
+elementary subgroup. -/
 def toElementarySubgroup :
     SteinbergGroup R →* StableGeneralLinearGroup.elementarySubgroup R :=
   (toStableGL R).codRestrict (StableGeneralLinearGroup.elementarySubgroup R) fun z ↦
     range_toStableGL (R := R) ▸ ⟨z, rfl⟩
 
 variable (R) in
-/-- The stable elementary subgroup inclusion composes with `toElementarySubgroup R` to give
-`toStableGL R`. -/
+/-- The stable elementary subgroup inclusion composes with {lean}`toElementarySubgroup R` to give
+{lean}`toStableGL R`. -/
 theorem subtype_comp_toElementarySubgroup :
     (StableGeneralLinearGroup.elementarySubgroup R).subtype.comp (toElementarySubgroup R) =
       toStableGL R :=
@@ -1097,7 +1141,7 @@ theorem coe_toElementarySubgroup (z : SteinbergGroup R) :
     (toElementarySubgroup R z : StableGeneralLinearGroup R) = toStableGL R z :=
   (rfl)
 
-/-- The canonical projection `St(R) →* E_∞(R)` is surjective. -/
+/-- The canonical projection from $`\operatorname{St}(R)` to $`E_{\infty}(R)` is surjective. -/
 theorem toElementarySubgroup_surjective :
     Function.Surjective (toElementarySubgroup R) := by
   rintro ⟨y, hy⟩
@@ -1111,14 +1155,15 @@ theorem ker_toElementarySubgroup :
   ext z
   simp [MonoidHom.mem_ker, Subtype.ext_iff]
 
-/-- The projection `St(R) →* E_∞(R)` intertwines `IndexedSteinbergGroup.map` with
-`StableGeneralLinearGroup.elementarySubgroupMap`. -/
+/-- The projection from $`\operatorname{St}(R)` to $`E_{\infty}(R)` intertwines
+{name}`IndexedSteinbergGroup.map` with {name}`StableGeneralLinearGroup.elementarySubgroupMap`. -/
 theorem toElementarySubgroup_comp_map (f : R →+* S) :
     (toElementarySubgroup S).comp (IndexedSteinbergGroup.map f) =
       (StableGeneralLinearGroup.elementarySubgroupMap f).comp (toElementarySubgroup R) :=
   MonoidHom.ext fun z ↦ Subtype.ext (by simp)
 
-/-- The projection `St(R) →* E_∞(R)` is natural in ring homomorphisms. -/
+/-- The projection from $`\operatorname{St}(R)` to $`E_{\infty}(R)` is natural in ring
+homomorphisms. -/
 @[simp]
 theorem toElementarySubgroup_map (f : R →+* S) (z : SteinbergGroup R) :
     toElementarySubgroup S (IndexedSteinbergGroup.map f z) =

@@ -13,67 +13,85 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Subalgebra
 import TauCeti.LinearAlgebra.Matrix.Range
 import TauCeti.LinearAlgebra.Matrix.SubalgebraEntries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Saturating matrices
 
-Let `S` be a subalgebra of a commutative ring `A`, for instance the integral finite adeles `Ô`
-inside the finite adeles `𝔸_f` of a number field, and write `Sⁿ` for the vectors of `Aⁿ` with
-entries in `S`. For `g ∈ GL_n(A)`, a matrix `u ∈ GL_n(A)` is **saturating** for `g`
-(`Matrix.GeneralLinearGroup.IsSaturating`) if `u` and `g u` have entries in `S` and
-`u⁻¹ = l + m g` for matrices `l`, `m` with entries in `S`. Equivalently, `g = (g u) u⁻¹` is a
-fraction of the two matrices `g u` and `u` over `S` that is right coprime: `l u + m (g u) = 1`.
+Let $`S` be a subalgebra of a commutative ring $`A`, for instance the integral finite adeles
+{forward_lean}`Ô` inside the finite adeles $`\mathbb{A}_f` of a number field, and write $`S^n` for
+the vectors of $`A^n` with entries in $`S`. For $`g \in \operatorname{GL}_n(A)`, a matrix
+$`u \in \operatorname{GL}_n(A)` is *saturating* for $`g`
+({forward}`Matrix.GeneralLinearGroup.IsSaturating`) if $`u` and $`g u` have entries in $`S` and
+$`u^{-1} = l + m g` for matrices $`l`, $`m` with entries in $`S`. Equivalently, $`g = (g u) u^{-1}`
+is a fraction of the two matrices $`g u` and $`u` over $`S` that is right coprime:
+$`l u + m (g u) = 1`.
 
-The main point is that a saturating matrix computes the lattice `Sⁿ ∩ g⁻¹Sⁿ`: its columns span
-it over `S` (`Matrix.GeneralLinearGroup.IsSaturating.span_col_eq`), and two invertible matrices
-whose columns span the same `S`-submodule differ by a matrix of `GL_n(S)` on the right
-(`Matrix.GeneralLinearGroup.exists_eq_mul_map_of_span_col_eq`). So the class of `det u` modulo
-the units of `S` depends on `g` alone. Saturating matrices are compatible with the operations on
-`g` that this class sees: `g u` is saturating for `g⁻¹`, `k'⁻¹ u` for `k g k'` with `k`,
-`k' ∈ GL_n(S)`, reindexing `u` is saturating for the reindexed `g`, and saturating matrices of
-two blocks, or of two matrices cut along
-complementary idempotents of `S`, assemble to one of the assembled matrix.
+The main point is that a saturating matrix computes the lattice $`S^n \cap g^{-1}S^n`: its columns
+span it over $`S` ({forward}`Matrix.GeneralLinearGroup.IsSaturating.span_col_eq`), and two
+invertible matrices whose columns span the same $`S`-submodule differ by a matrix of
+$`\operatorname{GL}_n(S)` on the right
+({name}`Matrix.GeneralLinearGroup.exists_eq_mul_map_of_span_col_eq`). So the class of $`\det u`
+modulo the units of $`S` depends on $`g` alone. Saturating matrices are compatible with the
+operations on $`g` that this class sees: $`g u` is saturating for $`g^{-1}`, $`k'^{-1} u` for
+$`k g k'` with $`k`, $`k' \in \operatorname{GL}_n(S)`, reindexing $`u` is saturating for the
+reindexed $`g`, and saturating matrices of two blocks, or of two matrices cut along complementary
+idempotents of $`S`, assemble to one of the assembled matrix.
 
-Over the finite adeles of a number field saturating matrices exist, and the class of `det u`
-modulo the integral units is the multiplier of `g`
-(`TauCeti.NumberTheory.NumberField.Global.Adeles.Multiplier`).
+Over the finite adeles of a number field saturating matrices exist, and the class of $`\det u`
+modulo the integral units is the multiplier of $`g`
+({module -checked}`TauCeti.NumberTheory.NumberField.Global.Adeles.Multiplier`).
 
 ## Main declarations
 
-* `Matrix.GeneralLinearGroup.IsSaturating`: saturating matrices.
-* `Matrix.GeneralLinearGroup.IsSaturating.span_col_eq`: `u Sⁿ = Sⁿ ∩ g⁻¹ Sⁿ`.
-* `Matrix.GeneralLinearGroup.IsSaturating.exists_eq_mul_map`: two saturating matrices of `g`
-  differ by an element of `GL_n(S)`.
-* `Matrix.GeneralLinearGroup.isSaturating_iff_span_col_transpose_eq`: `u` is saturating for `g`
-  exactly when the columns of `(u⁻¹)ᵀ` span `Sⁿ + gᵀ Sⁿ`.
-* `Matrix.GeneralLinearGroup.isSaturating_one_of_mem`: `1` is saturating for a matrix with
-  entries in `S`.
-* `Matrix.GeneralLinearGroup.IsSaturating.exists_det_eq_mul_of_transpose`: saturating matrices of
-  `g` and of `gᵀ` have the same determinant up to a unit of `S`, by comparing bases of
-  `Sⁿ ∩ gᵀSⁿ` and `Sⁿ + gᵀSⁿ`
-  (`TauCeti.exists_det_mul_det_eq_of_span_col_eq_inf_of_span_col_eq_sup`).
-* `Matrix.GeneralLinearGroup.IsSaturating.inv`, `IsSaturating.map_mul_mul_map`,
-  `IsSaturating.mul_map`, `IsSaturating.fromBlocksGL`, `IsSaturating.reindexGL`,
-  `IsSaturating.cutGL_mul_cutGL_one_sub`, `IsSaturating.map`: the compatibilities with inverses,
-  with `GL_n(S)` on both sides, with block-diagonal matrices, with reindexing, with cutting along
-  idempotents and with ring homomorphisms.
+* {forward}`Matrix.GeneralLinearGroup.IsSaturating`: saturating matrices.
+* {forward}`Matrix.GeneralLinearGroup.IsSaturating.span_col_eq`: $`u S^n = S^n \cap g^{-1} S^n`.
+* {forward}`Matrix.GeneralLinearGroup.IsSaturating.exists_eq_mul_map`: two saturating matrices of
+  $`g` differ by an element of $`\operatorname{GL}_n(S)`.
+* {forward}`Matrix.GeneralLinearGroup.isSaturating_iff_span_col_transpose_eq`: $`u` is saturating
+  for $`g` exactly when the columns of $`(u^{-1})^T` span $`S^n + g^T S^n`.
+* {forward}`Matrix.GeneralLinearGroup.isSaturating_one_of_mem`: $`1` is saturating for a matrix with
+  entries in $`S`.
+* {forward}`Matrix.GeneralLinearGroup.IsSaturating.exists_det_eq_mul_of_transpose`: saturating
+  matrices of $`g` and of $`g^T` have the same determinant up to a unit of $`S`, by comparing bases
+  of $`S^n \cap g^TS^n` and $`S^n + g^TS^n`
+  ({name}`TauCeti.exists_det_mul_det_eq_of_span_col_eq_inf_of_span_col_eq_sup`).
+* {forward}`Matrix.GeneralLinearGroup.IsSaturating.inv`,
+  {forward (full := Matrix.GeneralLinearGroup.IsSaturating.map_mul_mul_map)}`IsSaturating.map_mul_mul_map`,
+  {forward (full := Matrix.GeneralLinearGroup.IsSaturating.mul_map)}`IsSaturating.mul_map`,
+  {forward (full := Matrix.GeneralLinearGroup.IsSaturating.fromBlocksGL)}`IsSaturating.fromBlocksGL`,
+  {forward (full := Matrix.GeneralLinearGroup.IsSaturating.reindexGL)}`IsSaturating.reindexGL`,
+  {forward (full := Matrix.GeneralLinearGroup.IsSaturating.cutGL_mul_cutGL_one_sub)}`IsSaturating.cutGL_mul_cutGL_one_sub`,
+  {forward (full := Matrix.GeneralLinearGroup.IsSaturating.map)}`IsSaturating.map`: the
+  compatibilities with inverses, with $`\operatorname{GL}_n(S)` on both sides, with block-diagonal
+  matrices, with reindexing, with cutting along idempotents and with ring homomorphisms.
 
 ## References
 
-* G. Shimura, *Euler Products and Eisenstein Series*, CBMS Regional Conference Series in
-  Mathematics 93, American Mathematical Society, 1997: coprime fractions of matrices over a
-  Dedekind domain and the denominator ideal `det(c)` of `x = c⁻¹ d` (here in the transposed form
-  `g = (g u) u⁻¹`).
+* G. Shimura, _Euler Products and Eisenstein Series_, CBMS Regional Conference Series in Mathematics
+  93, American Mathematical Society, 1997: coprime fractions of matrices over a Dedekind domain and
+  the denominator ideal $`\det(c)` of $`x = c^{-1} d` (here in the transposed form
+  $`g = (g u) u^{-1}`).
 
 ## Attribution
 
-The definition of saturating matrices follows `New.IsSaturating` in the file
-`src/Lib/Weil/Construction/FiniteMultiplier.lean` of grh-lean
+The definition of saturating matrices follows the source's definition
+[New.IsSaturating][FiniteMultiplier-519] in the file
+[src/Lib/Weil/Construction/FiniteMultiplier.lean][FiniteMultiplier] of grh-lean
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-`Matrix.GeneralLinearGroup.IsSaturating.map` adapts `New.IsSaturating.map_of_le_comap` in
-`src/Lib/Weil/Construction/FiniteMultiplier.lean` of the community Riemann Hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis, commit `bc0e48a9c6`, Apache 2.0; it
-descends from grh-lean), where it is stated for units of an arbitrary ring.
+{forward}`Matrix.GeneralLinearGroup.IsSaturating.map` adapts the source's lemma
+[New.IsSaturating.map\_of\_le\_comap][FiniteMultiplier-532] in
+[src/Lib/Weil/Construction/FiniteMultiplier.lean][FiniteMultiplier] of the community Riemann
+Hypothesis repository (https://github.com/leanprover-community/riemann-hypothesis, commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0; it descends from grh-lean), where it is stated
+for units of an arbitrary ring.
+
+[FiniteMultiplier]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/FiniteMultiplier.lean
+[FiniteMultiplier-519]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/FiniteMultiplier.lean#L519
+[FiniteMultiplier-532]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/Weil/Construction/FiniteMultiplier.lean#L532
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -85,26 +103,27 @@ namespace Matrix.GeneralLinearGroup
 variable {R A : Type*} [CommRing R] [CommRing A] [Algebra R A] {S : Subalgebra R A}
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-! ### Saturating matrices -/
+/-! # Saturating matrices -/
 
 variable {g u : GL n A}
 
 variable (S) in
-/-- For `g ∈ GL_n(A)`, a matrix `u ∈ GL_n(A)` is **saturating** for `g`, relative to the
-subalgebra `S`, if `u` and `g u` have entries in `S` and `u⁻¹ = l + m g` for matrices `l`, `m`
-with entries in `S`. Then the columns of `u` span `Sⁿ ∩ g⁻¹Sⁿ` over `S`
-(`Matrix.GeneralLinearGroup.IsSaturating.span_col_eq`). -/
+/-- For $`g \in \operatorname{GL}_n(A)`, a matrix $`u \in \operatorname{GL}_n(A)` is *saturating*
+for {lean}`g`, relative to the subalgebra {lean}`S`, if {lean}`u` and $`g u` have entries in
+{lean}`S` and $`u^{-1} = l + m g` for matrices $`l`, $`m` with entries in {lean}`S`. Then the
+columns of {lean}`u` span $`S^n \cap g^{-1}S^n` over {lean}`S`
+({forward}`Matrix.GeneralLinearGroup.IsSaturating.span_col_eq`). -/
 structure IsSaturating (g u : GL n A) : Prop where
-  /-- The entries of `u` lie in `S`. -/
+  /-- The entries of {lean}`u` lie in {lean}`S`. -/
   val_mem : (u : Matrix n n A) ∈ S.matrix
-  /-- The entries of `g u` lie in `S`. -/
+  /-- The entries of $`g u` lie in {lean}`S`. -/
   mul_val_mem : (g : Matrix n n A) * (u : Matrix n n A) ∈ S.matrix
-  /-- `u⁻¹ = l + m g` for matrices `l`, `m` with entries in `S`. -/
+  /-- $`u^{-1} = l + m g` for matrices $`l`, $`m` with entries in {lean}`S`. -/
   exists_inv_eq : ∃ l ∈ S.matrix, ∃ m ∈ S.matrix,
     ((u⁻¹ : GL n A) : Matrix n n A) = l + m * (g : Matrix n n A)
 
-/-- **A saturating matrix computes `Sⁿ ∩ g⁻¹Sⁿ`.** If `u` is saturating for `g`, the `S`-span of
-the columns of `u` is the set of `x ∈ Sⁿ` with `g x ∈ Sⁿ`. -/
+/-- *A saturating matrix computes $`S^n \cap g^{-1}S^n`.* If {lean}`u` is saturating for {lean}`g`,
+the {lean}`S`-span of the columns of {lean}`u` is the set of $`x \in S^n` with $`g x \in S^n`. -/
 theorem IsSaturating.span_col_eq (h : IsSaturating S g u) :
     Submodule.span S (Set.range (u : Matrix n n A).col) =
       Submodule.span S (Set.range (1 : Matrix n n A).col) ⊓
@@ -127,13 +146,14 @@ theorem IsSaturating.span_col_eq (h : IsSaturating S g u) :
     exact S.add_mem (Matrix.mulVec_apply_mem (s := S) (Subalgebra.mem_matrix.1 hl) hx i)
       (Matrix.mulVec_apply_mem (s := S) (Subalgebra.mem_matrix.1 hm) hgx i)
 
-/-- **Uniqueness of saturating matrices.** Two saturating matrices `u`, `u'` of `g` differ by an
-element of `GL_n(S)`: `u' = u k`. -/
+/-- *Uniqueness of saturating matrices.* Two saturating matrices {lean}`u`, {lean}`u'` of {lean}`g`
+differ by an element of $`\operatorname{GL}_n(S)`: $`u' = u k`. -/
 theorem IsSaturating.exists_eq_mul_map {u' : GL n A} (h : IsSaturating S g u)
     (h' : IsSaturating S g u') : ∃ k : GL n S, u' = u * map S.val.toRingHom k :=
   exists_eq_mul_map_of_span_col_eq (h.span_col_eq.trans h'.span_col_eq.symm)
 
-/-- If the columns of `(u⁻¹)ᵀ` span `Sⁿ + gᵀ Sⁿ` over `S`, then `u` is saturating for `g`. -/
+/-- If the columns of $`(u^{-1})^T` span $`S^n + g^T S^n` over {lean}`S`, then {lean}`u` is
+saturating for {lean}`g`. -/
 private theorem isSaturating_of_span_col_transpose_eq
     (hspan : Submodule.span S (Set.range ((u⁻¹ : GL n A) : Matrix n n A)ᵀ.col) =
       Submodule.span S (Set.range (1 : Matrix n n A).col) ⊔
@@ -169,9 +189,9 @@ private theorem isSaturating_of_span_col_transpose_eq
     coe_inverseTranspose] at h
   simp [← h, Matrix.mul_apply, mul_comm]
 
-/-- **The row lattice of a saturating matrix.** A matrix `u` is saturating for `g` exactly when
-the rows of `u⁻¹` span `Sⁿ + Sⁿ g` over `S`, that is, when the columns of `(u⁻¹)ᵀ` span
-`Sⁿ + gᵀ Sⁿ`. -/
+/-- *The row lattice of a saturating matrix.* A matrix {lean}`u` is saturating for {lean}`g` exactly
+when the rows of $`u^{-1}` span $`S^n + S^n g` over {lean}`S`, that is, when the columns of
+$`(u^{-1})^T` span $`S^n + g^T S^n`. -/
 theorem isSaturating_iff_span_col_transpose_eq :
     IsSaturating S g u ↔
       Submodule.span S (Set.range ((u⁻¹ : GL n A) : Matrix n n A)ᵀ.col) =
@@ -201,14 +221,14 @@ theorem isSaturating_iff_span_col_transpose_eq :
     rw [mem_span_col_iff_mulVec_inv_mem, hw_inv, mulVec_mulVec, ← transpose_mul]
     exact Matrix.mulVec_apply_mem (fun i j ↦ Subalgebra.mem_matrix.1 hgu j i) hy
 
-/-- A matrix with entries in `S` has `1` as a saturating matrix. -/
+/-- A matrix with entries in {lean}`S` has $`1` as a saturating matrix. -/
 theorem isSaturating_one_of_mem (hg : (g : Matrix n n A) ∈ S.matrix) : IsSaturating S g 1 where
   val_mem := one_mem _
   mul_val_mem := by rwa [Units.val_one, Matrix.mul_one]
   exists_inv_eq := ⟨1, one_mem _, 0, zero_mem _, by simp⟩
 
-/-- Multiplying a saturating matrix on the right by an element of `GL_n(S)` gives a saturating
-matrix. -/
+/-- Multiplying a saturating matrix on the right by an element of $`\operatorname{GL}_n(S)` gives a
+saturating matrix. -/
 theorem IsSaturating.mul_map (h : IsSaturating S g u) (k : GL n S) :
     IsSaturating S g (u * map S.val.toRingHom k) := by
   obtain ⟨l, hl, m, hm, hlm⟩ := h.exists_inv_eq
@@ -223,8 +243,8 @@ theorem IsSaturating.mul_map (h : IsSaturating S g u) (k : GL n S) :
     exact mul_mem h.mul_val_mem hk
   · rw [_root_.mul_inv_rev, Units.val_mul, hlm, Matrix.mul_add, Matrix.mul_assoc]
 
-/-- If `u` is saturating for `g`, then `k'⁻¹ u` is saturating for `k g k'`, for `k`,
-`k' ∈ GL_n(S)`. -/
+/-- If {lean}`u` is saturating for {lean}`g`, then $`k'^{-1} u` is saturating for $`k g k'`, for
+{lean}`k`, $`k' \in \operatorname{GL}_n(S)`. -/
 theorem IsSaturating.map_mul_mul_map (h : IsSaturating S g u) (k k' : GL n S) :
     IsSaturating S (map S.val.toRingHom k * g * map S.val.toRingHom k')
       ((map S.val.toRingHom k')⁻¹ * u) := by
@@ -248,8 +268,8 @@ theorem IsSaturating.map_mul_mul_map (h : IsSaturating S g u) (k k' : GL n S) :
     rw [_root_.mul_inv_rev, inv_inv, Units.val_mul, hlm, Matrix.add_mul]
     simp only [Units.val_mul, Matrix.mul_assoc, Units.inv_mul_cancel_left]
 
-/-- **Saturating matrices of the inverse.** If `u` is saturating for `g`, then `g u` is
-saturating for `g⁻¹`. -/
+/-- *Saturating matrices of the inverse.* If {lean}`u` is saturating for {lean}`g`, then $`g u` is
+saturating for $`g^{-1}`. -/
 theorem IsSaturating.inv (h : IsSaturating S g u) : IsSaturating S g⁻¹ (g * u) := by
   obtain ⟨l, hl, m, hm, hlm⟩ := h.exists_inv_eq
   refine ⟨?_, ?_, m, hm, l, hl, ?_⟩
@@ -283,7 +303,8 @@ theorem IsSaturating.fromBlocksGL {m : Type*} [Fintype m] [DecidableEq m] {g₁ 
       TauCeti.coe_fromBlocksGL, fromBlocks_multiply, fromBlocks_add]
     simp
 
-/-- A saturating matrix of `g` reindexed along `e` is saturating for `g` reindexed along `e`. -/
+/-- A saturating matrix of {lean}`g` reindexed along {lean}`e` is saturating for {lean}`g` reindexed
+along {lean}`e`. -/
 theorem IsSaturating.reindexGL {m : Type*} [Fintype m] [DecidableEq m] (e : n ≃ m)
     (h : IsSaturating S g u) : IsSaturating S (e.reindexGL A g) (e.reindexGL A u) := by
   obtain ⟨l, hl, k, hk, hlk⟩ := h.exists_inv_eq
@@ -297,9 +318,10 @@ theorem IsSaturating.reindexGL {m : Type*} [Fintype m] [DecidableEq m] (e : n �
   · rw [← map_inv, Equiv.coe_reindexGL, hlk, Equiv.coe_reindexGL, submatrix_mul_equiv]
     exact congrFun₂ (submatrix_add l _) _ _
 
-/-- **Cutting along an idempotent.** Let `e ∈ S` be an idempotent. If `u₁` is saturating for
-`g₁` and `u₂` for `g₂`, then the matrix equal to `u₁` along `e` and to `u₂` along `1 - e` is
-saturating for the matrix equal to `g₁` along `e` and to `g₂` along `1 - e`. -/
+/-- *Cutting along an idempotent.* Let $`e \in S` be an idempotent. If {lean}`u₁` is saturating for
+{lean}`g₁` and {lean}`u₂` for {lean}`g₂`, then the matrix equal to {lean}`u₁` along {lean}`e` and to
+{lean}`u₂` along $`1 - e` is saturating for the matrix equal to {lean}`g₁` along {lean}`e` and to
+{lean}`g₂` along $`1 - e`. -/
 theorem IsSaturating.cutGL_mul_cutGL_one_sub {e : A} (he : IsIdempotentElem e) (heS : e ∈ S)
     {g₁ g₂ u₁ u₂ : GL n A} (h₁ : IsSaturating S g₁ u₁) (h₂ : IsSaturating S g₂ u₂) :
     IsSaturating S (he.cutGL g₁ * he.one_sub.cutGL g₂) (he.cutGL u₁ * he.one_sub.cutGL u₂) := by
@@ -319,11 +341,11 @@ theorem IsSaturating.cutGL_mul_cutGL_one_sub {e : A} (he : IsIdempotentElem e) (
       he.smul_add_smul_mul_smul_add_smul, hlm₁, hlm₂, smul_add, smul_add]
     abel
 
-/-! ### Ring homomorphisms and transposes -/
+/-! # Ring homomorphisms and transposes -/
 
-/-- **Saturating matrices along a ring homomorphism.** If `σ : A →+* B` maps `S` into a subalgebra
-`S'` of `B`, then the image under `σ` of a saturating matrix of `g` is saturating for the image of
-`g`. -/
+/-- *Saturating matrices along a ring homomorphism.* If {lean}`σ : A →+* B` maps {lean}`S` into a
+subalgebra {lean}`S'` of {lean}`B`, then the image under {lean}`σ` of a saturating matrix of
+{lean}`g` is saturating for the image of {lean}`g`. -/
 theorem IsSaturating.map {R' B : Type*} [CommRing R'] [CommRing B] [Algebra R' B]
     {S' : Subalgebra R' B} (σ : A →+* B) (hσ : ∀ x ∈ S, σ x ∈ S') (h : IsSaturating S g u) :
     IsSaturating S' (map σ g) (map σ u) := by
@@ -336,8 +358,8 @@ theorem IsSaturating.map {R' B : Type*} [CommRing R'] [CommRing B] [Algebra R' B
     simpa only [val_map_apply, RingHom.mapMatrix_apply, map_add, map_mul] using
       congrArg (σ.mapMatrix (m := n)) hlm
 
-/-- **Saturating matrices of the transpose.** If `u` is saturating for `g` and `u'` for the
-transpose `gᵀ`, then `det u' = det u · t` for a unit `t` of `S`. -/
+/-- *Saturating matrices of the transpose.* If {lean}`u` is saturating for {lean}`g` and {lean}`u'`
+for the transpose $`g^T`, then $`\det u' = \det u \cdot t` for a unit $`t` of {lean}`S`. -/
 theorem IsSaturating.exists_det_eq_mul_of_transpose {u' : GL n A} (h : IsSaturating S g u)
     (h' : IsSaturating S (transposeMulEquiv n g).unop u') :
     ∃ t : Sˣ, det u' = det u * Units.map (S.val : S →* A) t := by

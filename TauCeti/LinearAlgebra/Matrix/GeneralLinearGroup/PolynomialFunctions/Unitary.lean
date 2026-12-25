@@ -12,51 +12,59 @@ public import Mathlib.Topology.Separation.Connected
 public import Mathlib.Analysis.Normed.Module.Connected
 public import TauCeti.Analysis.Matrix.SingularValues
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.PolynomialFunctions.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary group is Zariski dense in the complex matrices
 
-A polynomial in the entries of a square complex matrix is determined by its values on the
-unitary matrices. The unitary group is cut out by the equations `star A * A = 1`, which involve
-complex conjugation and so are not polynomial; it is a real form of `GL n ℂ`, not an algebraic
-subgroup of it, and over `ℂ` it is Zariski dense.
+A polynomial in the entries of a square complex matrix is determined by its values on the unitary
+matrices. The unitary group is cut out by the equations {forward_lean}`star A * A = 1`, which
+involve complex conjugation and so are not polynomial; it is a real form of
+$`\operatorname{GL} n \mathbb{C}`, not an algebraic subgroup of it, and over $`\mathbb{C}` it is
+Zariski dense.
 
-The proof is the singular value decomposition `A = U * diagonal d * V` with `U`, `V` unitary
-(`Matrix.exists_unitary_mul_diagonal_mul_unitary`). Substituting `U * diagonal z * V` into a
-polynomial gives a polynomial in `z ∈ ℂⁿ`, and `U * diagonal z * V` is unitary whenever every
-`zᵢ` lies on the unit circle. A polynomial in `n` variables vanishing on the torus `(S¹)ⁿ` is zero,
-since the circle is infinite (`MvPolynomial.funext_set`), so evaluating at `z = d` recovers the
-value at `A`.
+The proof is the singular value decomposition $`A = U \cdot \operatorname{diagonal}(d) \cdot V` with
+$`U`, $`V` unitary ({name}`Matrix.exists_unitary_mul_diagonal_mul_unitary`). Substituting
+$`U \cdot \operatorname{diagonal}(z) \cdot V` into a polynomial gives a polynomial in
+$`z \in \mathbb{C}^n`, and $`U \cdot \operatorname{diagonal}(z) \cdot V` is unitary whenever every
+$`z_i` lies on the unit circle. A polynomial in $`n` variables vanishing on the torus $`(S^1)^n` is
+zero, since the circle is infinite ({name}`MvPolynomial.funext_set`), so evaluating at $`z = d`
+recovers the value at $`A`.
 
-The same holds for the rational functions on `GL n ℂ`, those of the form `P / det ^ m`: two of
-them agreeing on the unitary group agree everywhere. This is the algebraic input to Weyl's
-unitarian trick, which reduces questions about the rational representations of `GL n ℂ` to
-questions about the continuous representations of the compact group `U(n)`.
+The same holds for the rational functions on $`\operatorname{GL} n \mathbb{C}`, those of the form
+$`P / \det^m`: two of them agreeing on the unitary group agree everywhere. This is the algebraic
+input to Weyl's unitarian trick, which reduces questions about the rational representations of
+$`\operatorname{GL} n \mathbb{C}` to questions about the continuous representations of the compact
+group $`U(n)`.
 
-Over `ℝ` the analogous statement fails: the orthogonal group is cut out by polynomial equations,
-so it is a proper Zariski-closed subset of the real matrices.
+Over $`\mathbb{R}` the analogous statement fails: the orthogonal group is cut out by polynomial
+equations, so it is a proper Zariski-closed subset of the real matrices.
 
 ## Main results
 
-* `MvPolynomial.eq_of_eval_eq_on_pi_unitaryGroup`: two polynomials in the entries of a family of
-  square complex matrices indexed by `Φ` that agree on every tuple of unitary matrices are equal.
-* `MvPolynomial.eq_of_eval_eq_on_unitaryGroup`: two polynomials in the entries of a complex
+* {forward}`MvPolynomial.eq_of_eval_eq_on_pi_unitaryGroup`: two polynomials in the entries of a
+  family of square complex matrices indexed by $`\Phi` that agree on every tuple of unitary matrices
+  are equal.
+* {forward}`MvPolynomial.eq_of_eval_eq_on_unitaryGroup`: two polynomials in the entries of a complex
   matrix that agree on the unitary group are equal. This is the unitary counterpart of Mathlib's
-  `MvPolynomial.eq_of_eval_eq_on_gl`.
-* `TauCeti.eq_smul_det_pow_of_unitary`: a polynomial in square complex matrices indexed by `Φ`
-  whose value at `xᵀ` is `a * ∏ τ, det (x τ) ^ c τ` for all unitary `x` equals
-  `a • ∏ τ, det (Z τ) ^ c τ`.
-* `TauCeti.Matrix.GeneralLinearGroup.eq_of_mem_rationalFunctions_of_forall_unitary`: two rational
-  functions on `GL n ℂ` that agree on the unitary group are equal.
+  {name (scope := "Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.MvPolynomial")}`MvPolynomial.eq_of_eval_eq_on_gl`.
+* {forward}`TauCeti.eq_smul_det_pow_of_unitary`: a polynomial in square complex matrices indexed by
+  $`\Phi` whose value at $`x^T` is $`a \cdot \prod_{\tau} \det(x(\tau))^{c(\tau)}` for all unitary
+  $`x` equals $`a \bullet \prod_{\tau} \det(Z(\tau))^{c(\tau)}`.
+* {forward}`TauCeti.Matrix.GeneralLinearGroup.eq_of_mem_rationalFunctions_of_forall_unitary`: two
+  rational functions on $`\operatorname{GL} n \mathbb{C}` that agree on the unitary group are equal.
 
 ## References
 
-* H. Weyl, *The Classical Groups*, Princeton University Press (1939), Chapter VIII, §11.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants* (2009), Section 2.4.
-* The product Zariski-density and determinant-character results are adapted from
-  `src/Lib/GLn/SchurModule/Polarisation.lean` in `grh-lean`
-  (<https://github.com/lsernau/grh-lean>, Apache 2.0, Copyright 2026 Anthropic, PBC).
-  In particular, `TauCeti.eq_smul_det_pow_of_unitary` follows `New.eq_smul_det_pow_of_unitary`.
+* H. Weyl, _The Classical Groups_, Princeton University Press (1939), Chapter VIII, §11.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_ (2009), Section 2.4.
+* The product Zariski-density and determinant-character results are adapted from the file
+  src/Lib/GLn/SchurModule/Polarisation.lean in [grh-lean](https://github.com/lsernau/grh-lean)
+  ({url}`https://github.com/lsernau/grh-lean`, Apache 2.0, Copyright 2026 Anthropic, PBC). In
+  particular, {forward}`TauCeti.eq_smul_det_pow_of_unitary` follows
+  the source's lemma of the same name.
 -/
 
 public section
@@ -65,9 +73,9 @@ namespace MvPolynomial
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **Zariski density of `U(n)^Φ` in `M_n(ℂ)^Φ`.** Two polynomials in the entries of a family of
-square complex matrices indexed by `Φ` that take the same value at every tuple of unitary matrices
-are equal. -/
+/-- *Zariski density of $`U(n)^{\Phi}` in $`M_n(\mathbb{C})^{\Phi}`.* Two polynomials in the entries
+of a family of square complex matrices indexed by {lean}`Φ` that take the same value at every tuple
+of unitary matrices are equal. -/
 theorem eq_of_eval_eq_on_pi_unitaryGroup {Φ : Type*} {p q : MvPolynomial (Φ × ι × ι) ℂ}
     (h : ∀ U : Φ → Matrix ι ι ℂ, (∀ τ, U τ ∈ Matrix.unitaryGroup ι ℂ) →
       eval (fun x => U x.1 x.2.1 x.2.2) p = eval (fun x => U x.1 x.2.1 x.2.2) q) :
@@ -113,7 +121,7 @@ theorem eq_of_eval_eq_on_pi_unitaryGroup {Φ : Type*} {p q : MvPolynomial (Φ ×
     _root_.funext fun ⟨τ, i, j⟩ => congrFun (congrFun (hA τ) i) j
   rw [hx, ← hF (fun y => d y.1 y.2) p, ← hF (fun y => d y.1 y.2) q, hpq]
 
-/-- **The unitary group is Zariski dense in the complex matrices.** Two polynomials in the entries
+/-- *The unitary group is Zariski dense in the complex matrices.* Two polynomials in the entries
 of a square complex matrix that take the same value at every unitary matrix are equal. -/
 theorem eq_of_eval_eq_on_unitaryGroup {p q : MvPolynomial (ι × ι) ℂ}
     (h : ∀ U ∈ Matrix.unitaryGroup ι ℂ,
@@ -131,9 +139,11 @@ namespace TauCeti
 
 open _root_.Matrix MvPolynomial
 
-/-- A polynomial `f` in square complex matrices indexed by `Φ` whose value at `xᵀ` is
-`a * ∏ τ, det (x τ) ^ c τ` for all unitary `x : Φ → unitaryGroup n ℂ` equals
-`a • ∏ τ, det (Z τ) ^ c τ`, where `Z τ` is the matrix of variables `(i, j) ↦ X (τ, i, j)`. -/
+/-- A polynomial {lean}`f` in square complex matrices indexed by {lean}`Φ` whose value at $`x^T` is
+$`a \cdot \prod_{\tau} \det(x(\tau))^{c(\tau)}` for all unitary
+$`x : \Phi \to \operatorname{unitaryGroup}(n, \mathbb{C})` equals
+$`a \bullet \prod_{\tau} \det(Z(\tau))^{c(\tau)}`, where $`Z \tau` is the matrix of variables
+$`(i, j) \mapsto X (\tau, i, j)`. -/
 theorem eq_smul_det_pow_of_unitary {Φ n : Type*} [Fintype n] [DecidableEq n] [Fintype Φ]
     (c : Φ → ℕ) {f : MvPolynomial (Φ × n × n) ℂ} {a : ℂ}
     (hf : ∀ x : Φ → Matrix.unitaryGroup n ℂ,
@@ -170,9 +180,9 @@ open _root_.Matrix
 
 variable {n : ℕ}
 
-/-- **A rational function on `GL n ℂ` is determined by its values on the unitary group.** Two
-rational functions, polynomials in the entries divided by a power of the determinant, that agree
-at every unitary matrix are equal. -/
+/-- *A rational function on $`\operatorname{GL} n \mathbb{C}` is determined by its values on the
+unitary group.* Two rational functions, polynomials in the entries divided by a power of the
+determinant, that agree at every unitary matrix are equal. -/
 theorem eq_of_mem_rationalFunctions_of_forall_unitary {f g : GL (Fin n) ℂ → ℂ}
     (hf : f ∈ rationalFunctions ℂ n) (hg : g ∈ rationalFunctions ℂ n)
     (h : ∀ u : unitaryGroup (Fin n) ℂ, f (Unitary.toUnits u) = g (Unitary.toUnits u)) :

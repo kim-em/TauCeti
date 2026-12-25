@@ -9,20 +9,23 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Isotrop
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.GaussianGeneration
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Lift
 
+set_option doc.verso true
+
 /-!
 # Lifting symplectic isotropic flag matrices
 
 A symplectic matrix preserving the standard complete isotropic flag factors as
-`diag(P, P⁻ᵀ) [1 T; 0 1]`, with `P` upper triangular and invertible and `T` symmetric.
-Both parameters lift along surjective ring homomorphisms that reflect units, including
-quotients by nilpotent ideals, so the flag subgroup has the infinitesimal lifting property
-over every commutative ring, including characteristic two.
+$`\operatorname{diag}(P, P^{-T}) \begin{pmatrix} 1 & T \\ 0 & 1 \end{pmatrix}`, with $`P` upper
+triangular and invertible and $`T` symmetric. Both parameters lift along surjective ring
+homomorphisms that reflect units, including quotients by nilpotent ideals, so the flag subgroup has
+the infinitesimal lifting property over every commutative ring, including characteristic two.
 
-The factorization reuses `GLSymplecticFin.exists_gaussian_decomposition_of_isUnit_toBlocks₁₁`.
+The factorization reuses
+{name (full := TauCeti.GLSymplecticFin.exists_gaussian_decomposition_of_isUnit_toBlocks₁₁)}`GLSymplecticFin.exists_gaussian_decomposition_of_isUnit_toBlocks₁₁`.
 
 ## References
 
-* J. S. Milne, *Algebraic Groups* (2017), §24.6.
+* J. S. Milne, _Algebraic Groups_ (2017), §24.6.
 * SGA 3, Exposé XXII, for the split symplectic group and its flag stabilizers.
 -/
 

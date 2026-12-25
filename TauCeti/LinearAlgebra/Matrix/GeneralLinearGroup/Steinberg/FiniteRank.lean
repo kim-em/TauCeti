@@ -7,78 +7,89 @@ module
 
 import TauCeti.GroupTheory.Commutator.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Steinberg.UniversalCentralExtension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The finite-word presentation of the Steinberg group `Stₙ(R)`
+# The finite-word presentation of the Steinberg group $`\operatorname{St}_n(R)`
 
-For an associative unital ring `R` and a natural number `n`, this file presents the finite-rank
-Steinberg group on root letters `x_{ij}(a)`, one for each triple `(i, j, a)` with `i ≠ j` in
-`Fin n` and `a : R`, subject to the four relator families
+For an associative unital ring $`R` and a natural number $`n`, this file presents the finite-rank
+Steinberg group on root letters $`x_{ij}(a)`, one for each triple $`(i, j, a)` with $`i \ne j` in
+{forward_lean}`Fin n` and $`a : R`, subject to the four relator families
 
-* additivity: `x_{ij}(a) x_{ij}(b) = x_{ij}(a + b)`;
-* distant commutation: `⁅x_{ij}(a), x_{kl}(b)⁆ = 1` for `j ≠ k` and `i ≠ l`;
-* the forward commutator relation: `⁅x_{ij}(a), x_{jk}(b)⁆ = x_{ik}(a * b)` for pairwise distinct
-  `i, j, k`;
-* the reverse commutator relation: `⁅x_{ij}(a), x_{ki}(b)⁆ = x_{kj}(-(b * a))` for pairwise
-  distinct `i, j, k`.
+* additivity: $`x_{ij}(a) x_{ij}(b) = x_{ij}(a + b)`;
+* distant commutation: $`[x_{ij}(a), x_{kl}(b)] = 1` for $`j \ne k` and $`i \ne l`;
+* the forward commutator relation: $`[x_{ij}(a), x_{jk}(b)] = x_{ik}(a \cdot b)` for pairwise
+  distinct $`i, j, k`;
+* the reverse commutator relation: $`[x_{ij}(a), x_{ki}(b)] = x_{kj}(-(b \cdot a))` for pairwise
+  distinct $`i, j, k`.
 
-Nothing is imposed on opposite roots `x_{ij}(a)`, `x_{ji}(b)`. Commutators are
-`⁅g, h⁆ = g h g⁻¹ h⁻¹`, and the orders `a * b` and `b * a` matter because `R` need not be
-commutative.
+Nothing is imposed on opposite roots $`x_{ij}(a)`, $`x_{ji}(b)`. Commutators are
+$`[g, h] = g h g^{-1} h^{-1}`, and the orders $`a \cdot b` and $`b \cdot a` matter because $`R` need
+not be commutative.
 
-The group `TauCeti.IndexedSteinbergGroup (Fin n) R` is presented without the reverse family. The
-reverse relation follows from the forward one by exchanging the two inputs of the commutator and
-inverting, so the two presentations define the same group: the generator-preserving homomorphisms
-in both directions are mutually inverse (`TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup`),
-for every `n`. This identification is compatible with coefficient homomorphisms, with index
-embeddings `Fin m ↪ Fin n` and with the projection to `GLₙ(R)`, whose image is the elementary
-subgroup `Eₙ(R)`. Through it, the Kervaire–Steinberg lifting theorem for
-`TauCeti.IndexedSteinbergGroup` shows that, for `n ≥ 5`, every central extension of the
-finite-word group `Stₙ(R)` splits by a unique homomorphic section. Separately,
-`TauCeti.Steinberg.FiniteRank.ker_toGL_le_center_of_injOn_ofFin_comp_equivIndexedSteinbergGroup`
-uses stable kernel centrality to show that the kernel of `Stₙ(R) → Eₙ(R)` is central when
-stabilization is injective on it.
+The group {name}`TauCeti.IndexedSteinbergGroup` for the index type {name}`Fin` $`n` and the ring
+$`R` is presented without the reverse family. The reverse relation follows from the forward one by
+exchanging the two inputs of the commutator and inverting, so the two presentations define the same
+group: the generator-preserving homomorphisms in both directions are mutually inverse
+({forward}`TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup`), for every $`n`. This
+identification is compatible with coefficient homomorphisms, with index embeddings
+{forward_lean}`Fin m ↪ Fin n` and with the projection to $`\operatorname{GL}_n(R)`, whose image is
+the elementary subgroup $`E_n(R)`. Through it, the Kervaire–Steinberg lifting theorem for
+{name}`TauCeti.IndexedSteinbergGroup` shows that, for $`n \ge 5`, every central extension of the
+finite-word group $`\operatorname{St}_n(R)` splits by a unique homomorphic section. Separately,
+{forward}`TauCeti.Steinberg.FiniteRank.ker_toGL_le_center_of_injOn_ofFin_comp_equivIndexedSteinbergGroup`
+uses stable kernel centrality to show that the kernel of $`\operatorname{St}_n(R) \to E_n(R)` is
+central when stabilization is injective on it.
 
 ## Main definitions
 
-* `TauCeti.Steinberg.Root`: root triples `(i, j, a)` with `i ≠ j`.
-* `TauCeti.Steinberg.rootWord`: the free-group letter of a root triple.
-* `TauCeti.Steinberg.relators`: the four relator families listed above.
-* `TauCeti.Steinberg.FiniteRank`: the finite-word Steinberg group `Stₙ(R)`, presented by
-  `TauCeti.Steinberg.relators`.
-* `TauCeti.Steinberg.FiniteRank.x`: the generator `x_{ij}(a)`.
-* `TauCeti.Steinberg.FiniteRank.lift`: the universal property, which only needs additivity,
+* {forward}`TauCeti.Steinberg.Root`: root triples $`(i, j, a)` with $`i \ne j`.
+* {forward}`TauCeti.Steinberg.rootWord`: the free-group letter of a root triple.
+* {forward}`TauCeti.Steinberg.relators`: the four relator families listed above.
+* {forward}`TauCeti.Steinberg.FiniteRank`: the finite-word Steinberg group
+  $`\operatorname{St}_n(R)`, presented by {forward}`TauCeti.Steinberg.relators`.
+* {forward}`TauCeti.Steinberg.FiniteRank.x`: the generator $`x_{ij}(a)`.
+* {forward}`TauCeti.Steinberg.FiniteRank.lift`: the universal property, which only needs additivity,
   distant commutation and the forward commutator relation in the target.
-* `TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup`: the isomorphism
-  `Stₙ(R) ≃* TauCeti.IndexedSteinbergGroup (Fin n) R` fixing every generator `x_{ij}(a)`.
-* `TauCeti.Steinberg.FiniteRank.map`, `TauCeti.Steinberg.FiniteRank.mapIndex`,
-  `TauCeti.Steinberg.FiniteRank.toGL`: functoriality in the ring and along index embeddings, and
-  the projection to `GLₙ(R)`.
+* {forward}`TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup`: the isomorphism
+  $`\operatorname{St}_n(R) \simeq_{*} \operatorname{IndexedSteinbergGroup}(\operatorname{Fin}(n), R)`
+  fixing every generator $`x_{ij}(a)`.
+* {forward}`TauCeti.Steinberg.FiniteRank.map`, {forward}`TauCeti.Steinberg.FiniteRank.mapIndex`,
+  {forward}`TauCeti.Steinberg.FiniteRank.toGL`: functoriality in the ring and along index
+  embeddings, and the projection to $`\operatorname{GL}_n(R)`.
 
 ## Main results
 
-* `TauCeti.Steinberg.FiniteRank.x_add`, `TauCeti.Steinberg.FiniteRank.commute_x`,
-  `TauCeti.Steinberg.FiniteRank.commutatorElement_x`,
-  `TauCeti.Steinberg.FiniteRank.commutatorElement_x_reverse`: the defining relations.
-* `TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup_map`,
-  `TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup_mapIndex`,
-  `TauCeti.IndexedSteinbergGroup.toGL_equivIndexedSteinbergGroup`: the identification commutes
-  with coefficient homomorphisms, index embeddings and the projection to `GLₙ(R)`.
-* `TauCeti.Steinberg.FiniteRank.toGL_map`, `TauCeti.Steinberg.FiniteRank.toGL_mapIndex`: the
-  projection to `GLₙ(R)` intertwines `map f` with entrywise scalar change and `mapIndex e` with
-  extension by the identity `e.extendGL R`.
-* `TauCeti.Steinberg.FiniteRank.range_toGL`: the image of `Stₙ(R)` in `GLₙ(R)` is `Eₙ(R)`.
-* `TauCeti.Steinberg.FiniteRank.ker_toGL_le_center_of_injOn_ofFin_comp_equivIndexedSteinbergGroup`:
-  the kernel of `Stₙ(R) → GLₙ(R)` is central if stabilization is injective on it.
-* `TauCeti.Steinberg.FiniteRank.existsUnique_comp_eq_of_five_le`,
-  `TauCeti.Steinberg.FiniteRank.isUniversalCentralExtension_id_of_five_le`: for `n ≥ 5`, every
-  homomorphism out of `Stₙ(R)` lifts uniquely through every central extension of its target, so
-  every central extension of `Stₙ(R)` has a unique homomorphic section.
+* {forward}`TauCeti.Steinberg.FiniteRank.x_add`, {forward}`TauCeti.Steinberg.FiniteRank.commute_x`,
+  {forward}`TauCeti.Steinberg.FiniteRank.commutatorElement_x`,
+  {forward}`TauCeti.Steinberg.FiniteRank.commutatorElement_x_reverse`: the defining relations.
+* {forward}`TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup_map`,
+  {forward}`TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup_mapIndex`,
+  {forward}`TauCeti.IndexedSteinbergGroup.toGL_equivIndexedSteinbergGroup`: the identification
+  commutes with coefficient homomorphisms, index embeddings and the projection to
+  $`\operatorname{GL}_n(R)`.
+* {forward}`TauCeti.Steinberg.FiniteRank.toGL_map`,
+  {forward}`TauCeti.Steinberg.FiniteRank.toGL_mapIndex`: the projection to $`\operatorname{GL}_n(R)`
+  intertwines {forward}`TauCeti.Steinberg.FiniteRank.map` $`f` with entrywise scalar change and
+  {forward}`TauCeti.Steinberg.FiniteRank.mapIndex` $`e` with extension by the identity
+  {name}`Function.Embedding.extendGL` of $`e` and $`R`.
+* {forward}`TauCeti.Steinberg.FiniteRank.range_toGL`: the image of $`\operatorname{St}_n(R)` in
+  $`\operatorname{GL}_n(R)` is $`E_n(R)`.
+* {forward}`TauCeti.Steinberg.FiniteRank.ker_toGL_le_center_of_injOn_ofFin_comp_equivIndexedSteinbergGroup`:
+  the kernel of $`\operatorname{St}_n(R) \to \operatorname{GL}_n(R)` is central if stabilization is
+  injective on it.
+* {forward}`TauCeti.Steinberg.FiniteRank.existsUnique_comp_eq_of_five_le`,
+  {forward}`TauCeti.Steinberg.FiniteRank.isUniversalCentralExtension_id_of_five_le`: for $`n \ge 5`,
+  every homomorphism out of $`\operatorname{St}_n(R)` lifts uniquely through every central extension
+  of its target, so every central extension of $`\operatorname{St}_n(R)` has a unique homomorphic
+  section.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72 (1971), §5.
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72 (1971), §5.
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, §5, Definition 5.1, Theorems 5.2.1 and 5.5.1,
   and Remark 5.5.2.
 -/
@@ -95,24 +106,25 @@ namespace Steinberg
 
 variable (R : Type*) [Ring R] (n : ℕ)
 
-/-- Root triples `(i, j, a)` with distinct indices `i ≠ j` in `Fin n` and a coefficient `a : R`:
-the letters of the finite-word Steinberg presentation. -/
+/-- Root triples $`(i, j, a)` with distinct indices $`i \ne j` in {lean}`Fin n` and a coefficient
+$`a : R`: the letters of the finite-word Steinberg presentation. -/
 abbrev Root : Type _ :=
   {g : Fin n × Fin n × R // g.1 ≠ g.2.1}
 
 variable {R n}
 
-/-- The free-group letter `x_{ij}(a)` of the root triple `(i, j, a)`. -/
+/-- The free-group letter $`x_{ij}(a)` of the root triple $`(i, j, a)`. -/
 def rootWord (i j : Fin n) (hij : i ≠ j) (a : R) : FreeGroup (Root R n) :=
   FreeGroup.of ⟨(i, j, a), hij⟩
 
 variable (R n)
 
 /-- The relators of the finite-word Steinberg presentation: additivity
-`x_{ij}(a) x_{ij}(b) x_{ij}(a + b)⁻¹`, distant commutators `⁅x_{ij}(a), x_{kl}(b)⁆` with `j ≠ k`
-and `i ≠ l`, the forward commutator relators `⁅x_{ij}(a), x_{jk}(b)⁆ x_{ik}(a * b)⁻¹` and the
-reverse commutator relators `⁅x_{ij}(a), x_{ki}(b)⁆ x_{kj}(-b * a)⁻¹`. No relator involves a pair
-of opposite roots. -/
+$`x_{ij}(a) x_{ij}(b) x_{ij}(a + b)^{-1}`, distant commutators $`[x_{ij}(a), x_{kl}(b)]` with
+$`j \ne k` and $`i \ne l`, the forward commutator relators
+$`[x_{ij}(a), x_{jk}(b)]\, x_{ik}(a \cdot b)^{-1}` and the reverse commutator relators
+$`[x_{ij}(a), x_{ki}(b)]\, x_{kj}(-b \cdot a)^{-1}`. No relator involves a pair of opposite roots.
+-/
 def relators : Set (FreeGroup (Root R n)) :=
   {w | (∃ (i j : Fin n) (hij : i ≠ j) (a b : R),
       w = rootWord i j hij a * rootWord i j hij b * (rootWord i j hij (a + b))⁻¹) ∨
@@ -124,7 +136,7 @@ def relators : Set (FreeGroup (Root R n)) :=
       w = ⁅rootWord i j hij a, rootWord k i hki b⁆ * (rootWord k j hkj (-b * a))⁻¹)}
 
 variable {R n} in
-/-- Membership in `TauCeti.Steinberg.relators`: a word is a relator iff it is an additivity,
+/-- Membership in {name}`TauCeti.Steinberg.relators`: a word is a relator iff it is an additivity,
 distant-commutation, forward commutator or reverse commutator relator. -/
 theorem mem_relators_iff {w : FreeGroup (Root R n)} :
     w ∈ relators R n ↔
@@ -138,10 +150,11 @@ theorem mem_relators_iff {w : FreeGroup (Root R n)} :
         w = ⁅rootWord i j hij a, rootWord k i hki b⁆ * (rootWord k j hkj (-b * a))⁻¹) :=
   Iff.rfl
 
-/-- The **finite-word Steinberg group** `Stₙ(R)`: the group presented by the root letters
-`x_{ij}(a)` (`i ≠ j` in `Fin n`, `a : R`) and `TauCeti.Steinberg.relators R n`. It is isomorphic to
-`TauCeti.IndexedSteinbergGroup (Fin n) R` by a generator-preserving isomorphism
-(`TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup`). -/
+/-- The *finite-word Steinberg group* $`\operatorname{St}_n(R)`: the group presented by the root
+letters $`x_{ij}(a)` ($`i \ne j` in {lean}`Fin n`, $`a : R`) and
+{lean}`TauCeti.Steinberg.relators R n`. It is isomorphic to
+{lean}`TauCeti.IndexedSteinbergGroup (Fin n) R` by a generator-preserving isomorphism
+({forward}`TauCeti.Steinberg.FiniteRank.equivIndexedSteinbergGroup`). -/
 abbrev FiniteRank : Type _ :=
   PresentedGroup (relators R n)
 
@@ -149,16 +162,19 @@ namespace FiniteRank
 
 variable {R n} {S T : Type*} [Ring S] [Ring T]
 
-/-- The generator `x_{ij}(a)` of `Stₙ(R)`, the class of the root letter `rootWord i j hij a`. -/
+/-- The generator $`x_{ij}(a)` of $`\operatorname{St}_n(R)`, the class of the root letter
+{lean}`rootWord i j hij a`.
+-/
 def x {i j : Fin n} (hij : i ≠ j) (a : R) : FiniteRank R n :=
   PresentedGroup.of ⟨(i, j, a), hij⟩
 
-/-- Each presentation generator `PresentedGroup.of g` is the generator `x` of its root triple. -/
+/-- Each presentation generator {lean}`PresentedGroup.of g` is the generator {name}`x` of its root
+triple. -/
 @[simp]
 theorem of_eq_x (g : Root R n) : (PresentedGroup.of g : FiniteRank R n) = x g.property g.val.2.2 :=
   (rfl)
 
-/-- The class of the root letter `rootWord i j hij a` is the generator `x_{ij}(a)`. -/
+/-- The class of the root letter {lean}`rootWord i j hij a` is the generator $`x_{ij}(a)`. -/
 @[simp]
 theorem mk_rootWord {i j : Fin n} (hij : i ≠ j) (a : R) :
     PresentedGroup.mk (relators R n) (rootWord i j hij a) = x hij a :=
@@ -170,30 +186,30 @@ private theorem mk_of (g : Root R n) :
 
 /-! ### The defining relations -/
 
-/-- Additivity of the generators in the coefficient: `x_{ij}(a + b) = x_{ij}(a) x_{ij}(b)`. -/
+/-- Additivity of the generators in the coefficient: $`x_{ij}(a + b) = x_{ij}(a) x_{ij}(b)`. -/
 @[simp]
 theorem x_add {i j : Fin n} (hij : i ≠ j) (a b : R) : x hij (a + b) = x hij a * x hij b := by
   have h := PresentedGroup.mk_eq_mk_of_mul_inv_mem (rels := relators R n)
     (Or.inl ⟨i, j, hij, a, b, rfl⟩)
   simpa only [map_mul, mk_rootWord] using h.symm
 
-/-- Generators at non-chaining index pairs (`j ≠ k` and `l ≠ i`) commute. -/
+/-- Generators at non-chaining index pairs ($`j \ne k` and $`l \ne i`) commute. -/
 theorem commute_x {i j k l : Fin n} (hij : i ≠ j) (hkl : k ≠ l) (hjk : j ≠ k) (hli : l ≠ i)
     (a b : R) : Commute (x hij a) (x hkl b) := by
   have h := PresentedGroup.one_of_mem (rels := relators R n)
     (Or.inr (Or.inl ⟨i, j, k, l, hij, hkl, a, b, hjk, hli.symm, rfl⟩))
   rwa [map_commutatorElement, mk_rootWord, mk_rootWord, commutatorElement_eq_one_iff_commute] at h
 
-/-- **The forward commutator relation**: `⁅x_{ij}(a), x_{jk}(b)⁆ = x_{ik}(a * b)` for pairwise
-distinct `i, j, k`. -/
+/-- *The forward commutator relation*: $`[x_{ij}(a), x_{jk}(b)] = x_{ik}(a \cdot b)` for pairwise
+distinct $`i, j, k`. -/
 theorem commutatorElement_x {i j k : Fin n} (hij : i ≠ j) (hjk : j ≠ k) (hik : i ≠ k) (a b : R) :
     ⁅x hij a, x hjk b⁆ = x hik (a * b) := by
   have h := PresentedGroup.mk_eq_mk_of_mul_inv_mem (rels := relators R n)
     (Or.inr (Or.inr (Or.inl ⟨i, j, k, hij, hjk, hik, a, b, rfl⟩)))
   rwa [map_commutatorElement, mk_rootWord, mk_rootWord, mk_rootWord] at h
 
-/-- **The reverse commutator relation**: `⁅x_{ij}(a), x_{ki}(b)⁆ = x_{kj}(-(b * a))` for pairwise
-distinct `i, j, k`. -/
+/-- *The reverse commutator relation*: $`[x_{ij}(a), x_{ki}(b)] = x_{kj}(-(b \cdot a))` for pairwise
+distinct $`i, j, k`. -/
 theorem commutatorElement_x_reverse {i j k : Fin n} (hij : i ≠ j) (hki : k ≠ i) (hkj : k ≠ j)
     (a b : R) : ⁅x hij a, x hki b⁆ = x hkj (-(b * a)) := by
   have h := PresentedGroup.mk_eq_mk_of_mul_inv_mem (rels := relators R n)
@@ -212,9 +228,9 @@ theorem x_inv {i j : Fin n} (hij : i ≠ j) (a : R) : (x hij a)⁻¹ = x hij (-a
 
 /-! ### Generation and the universal property -/
 
-/-- Generator induction on `Stₙ(R)`: a predicate holding at `1` and at every generator
-`x_{ij}(a)`, and closed under multiplication, holds for all elements (inverses of generators are
-generators by `x_inv`). -/
+/-- Generator induction on $`\operatorname{St}_n(R)`: a predicate holding at $`1` and at every
+generator $`x_{ij}(a)`, and closed under multiplication, holds for all elements (inverses of
+generators are generators by {name}`x_inv`). -/
 @[elab_as_elim]
 theorem induction_on {motive : FiniteRank R n → Prop} (z : FiniteRank R n) (one : motive 1)
     (x : ∀ ⦃i j : Fin n⦄ (hij : i ≠ j) (a : R), motive (FiniteRank.x hij a))
@@ -226,7 +242,8 @@ theorem induction_on {motive : FiniteRank R n → Prop} (z : FiniteRank R n) (on
   | inv_of g _ => simpa only [map_inv, mk_of, x_inv] using x g.property (-g.val.2.2)
   | mul w₁ w₂ ih₁ ih₂ => simpa only [map_mul] using mul _ _ ih₁ ih₂
 
-/-- Two homomorphisms out of `Stₙ(R)` agree when they agree on every generator `x_{ij}(a)`. -/
+/-- Two homomorphisms out of $`\operatorname{St}_n(R)` agree when they agree on every generator
+$`x_{ij}(a)`. -/
 @[ext]
 theorem hom_ext {G : Type*} [MulOneClass G] {φ ψ : FiniteRank R n →* G}
     (h : ∀ ⦃i j : Fin n⦄ (hij : i ≠ j) (a : R), φ (x hij a) = ψ (x hij a)) : φ = ψ := by
@@ -254,10 +271,10 @@ private theorem lift_rels {G : Type*} [Group G] (f : ∀ ⦃i j : Fin n⦄, i �
     rw [← commutatorElement_inv, hchain hki hij hkj, ← mul_inv_rev, ← hadd, neg_mul,
       neg_add_cancel, h0, inv_one]
 
-/-- **Universal property of `Stₙ(R)`**: a family of elements `f hij a` of a group satisfying
-additivity, distant commutation and the forward commutator relation extends to a homomorphism
-`Stₙ(R) →* G` sending `x_{ij}(a)` to `f hij a`. The reverse commutator relation holds
-automatically in the target, so it is not a hypothesis. -/
+/-- *Universal property of $`\operatorname{St}_n(R)`*: a family of elements $`f(\mathit{hij}, a)` of
+a group satisfying additivity, distant commutation and the forward commutator relation extends to a
+homomorphism from $`\operatorname{St}_n(R)` to $`G` sending $`x_{ij}(a)` to $`f(\mathit{hij}, a)`.
+The reverse commutator relation holds automatically in the target, so it is not a hypothesis. -/
 def lift {G : Type*} [Group G] (f : ∀ ⦃i j : Fin n⦄, i ≠ j → R → G)
     (hadd : ∀ ⦃i j : Fin n⦄ (hij : i ≠ j) (a b : R), f hij (a + b) = f hij a * f hij b)
     (hcomm : ∀ ⦃i j k l : Fin n⦄ (hij : i ≠ j) (hkl : k ≠ l), j ≠ k → l ≠ i →
@@ -278,12 +295,13 @@ theorem lift_x {G : Type*} [Group G] (f : ∀ ⦃i j : Fin n⦄, i ≠ j → R �
     lift f hadd hcomm hchain (x hij a) = f hij a :=
   PresentedGroup.toGroup.of _
 
-/-! ### Identification with `IndexedSteinbergGroup (Fin n) R` -/
+/-! ### Identification with {lean}`IndexedSteinbergGroup (Fin n) R` -/
 
-/-- **The finite-word presentation is the Steinberg group `Stₙ(R)`**: the generator-preserving
-homomorphisms between `Stₙ(R)` and `TauCeti.IndexedSteinbergGroup (Fin n) R`, sending `x_{ij}(a)`
-to `x_{ij}(a)` in both directions, are mutually inverse. In particular the reverse commutator
-relators are consequences of the other relators. -/
+/-- *The finite-word presentation is the Steinberg group $`\operatorname{St}_n(R)`*: the
+generator-preserving homomorphisms between $`\operatorname{St}_n(R)` and
+{lean}`TauCeti.IndexedSteinbergGroup (Fin n) R`, sending $`x_{ij}(a)` to $`x_{ij}(a)` in both
+directions, are mutually inverse. In particular the reverse commutator relators are consequences of
+the other relators. -/
 def equivIndexedSteinbergGroup : FiniteRank R n ≃* IndexedSteinbergGroup (Fin n) R :=
   MonoidHom.toMulEquiv
     (lift (fun _ _ hij a ↦ IndexedSteinbergGroup.x hij a) (fun _ _ ↦ IndexedSteinbergGroup.x_add)
@@ -305,8 +323,8 @@ theorem equivIndexedSteinbergGroup_symm_x {i j : Fin n} (hij : i ≠ j) (a : R) 
 
 /-! ### Functoriality in the ring and along index embeddings -/
 
-/-- The homomorphism `Stₙ(R) →* Stₙ(S)` induced by a ring homomorphism `f : R →+* S`, sending
-`x_{ij}(a)` to `x_{ij}(f a)`. -/
+/-- The homomorphism from $`\operatorname{St}_n(R)` to $`\operatorname{St}_n(S)` induced by a ring
+homomorphism {lean}`f : R →+* S`, sending $`x_{ij}(a)` to $`x_{ij}(f a)`. -/
 def map (f : R →+* S) : FiniteRank R n →* FiniteRank S n :=
   lift (fun _ _ hij a ↦ x hij (f a)) (fun _ _ hij a b ↦ by rw [map_add, x_add])
     (fun _ _ _ _ hij hkl hjk hli a b ↦ commute_x hij hkl hjk hli (f a) (f b))
@@ -322,19 +340,19 @@ theorem map_id : map (RingHom.id R) = MonoidHom.id (FiniteRank R n) := by
   ext
   simp
 
-/-- `TauCeti.Steinberg.FiniteRank.map` is functorial in ring homomorphisms. -/
+/-- {name}`TauCeti.Steinberg.FiniteRank.map` is functorial in ring homomorphisms. -/
 theorem map_comp (g : S →+* T) (f : R →+* S) :
     map (n := n) (g.comp f) = (map g).comp (map f) := by
   ext
   simp
 
-/-- Elementwise form of `TauCeti.Steinberg.FiniteRank.map_comp`. -/
+/-- Elementwise form of {name}`TauCeti.Steinberg.FiniteRank.map_comp`. -/
 @[simp]
 theorem map_map (g : S →+* T) (f : R →+* S) (z : FiniteRank R n) :
     map g (map f z) = map (g.comp f) z :=
   DFunLike.congr_fun (map_comp g f).symm z
 
-/-- The identification with `TauCeti.IndexedSteinbergGroup (Fin n)` commutes with coefficient
+/-- The identification with {lean}`TauCeti.IndexedSteinbergGroup (Fin n)` commutes with coefficient
 homomorphisms. -/
 @[simp]
 theorem equivIndexedSteinbergGroup_map (f : R →+* S) (z : FiniteRank R n) :
@@ -345,8 +363,8 @@ theorem equivIndexedSteinbergGroup_map (f : R →+* S) (z : FiniteRank R n) :
   | x hij a => simp
   | mul a b ha hb => simp [ha, hb]
 
-/-- The homomorphism `Stₘ(R) →* Stₙ(R)` induced by an embedding of indices `e : Fin m ↪ Fin n`,
-sending `x_{ij}(a)` to `x_{e(i), e(j)}(a)`. -/
+/-- The homomorphism from $`\operatorname{St}_m(R)` to $`\operatorname{St}_n(R)` induced by an
+embedding of indices {lean}`e : Fin m ↪ Fin n`, sending $`x_{ij}(a)` to $`x_{e(i), e(j)}(a)`. -/
 def mapIndex {m : ℕ} (e : Fin m ↪ Fin n) : FiniteRank R m →* FiniteRank R n :=
   lift (fun _ _ hij a ↦ x (e.injective.ne hij) a) (fun _ _ hij ↦ x_add (e.injective.ne hij))
     (fun _ _ _ _ hij hkl hjk hli ↦
@@ -366,19 +384,19 @@ theorem mapIndex_refl :
   ext
   simp
 
-/-- `TauCeti.Steinberg.FiniteRank.mapIndex` is functorial in index embeddings. -/
+/-- {name}`TauCeti.Steinberg.FiniteRank.mapIndex` is functorial in index embeddings. -/
 theorem mapIndex_trans {l m : ℕ} (e₁ : Fin l ↪ Fin m) (e₂ : Fin m ↪ Fin n) :
     mapIndex (R := R) (e₁.trans e₂) = (mapIndex e₂).comp (mapIndex e₁) := by
   ext
   simp
 
-/-- Elementwise form of `TauCeti.Steinberg.FiniteRank.mapIndex_trans`. -/
+/-- Elementwise form of {name}`TauCeti.Steinberg.FiniteRank.mapIndex_trans`. -/
 @[simp]
 theorem mapIndex_mapIndex {l m : ℕ} (e₁ : Fin l ↪ Fin m) (e₂ : Fin m ↪ Fin n)
     (z : FiniteRank R l) : mapIndex e₂ (mapIndex e₁ z) = mapIndex (e₁.trans e₂) z :=
   DFunLike.congr_fun (mapIndex_trans e₁ e₂).symm z
 
-/-- The identification with `TauCeti.IndexedSteinbergGroup (Fin n)` commutes with the maps
+/-- The identification with {lean}`TauCeti.IndexedSteinbergGroup (Fin n)` commutes with the maps
 induced by index embeddings. -/
 @[simp]
 theorem equivIndexedSteinbergGroup_mapIndex {m : ℕ} (e : Fin m ↪ Fin n) (z : FiniteRank R m) :
@@ -389,10 +407,11 @@ theorem equivIndexedSteinbergGroup_mapIndex {m : ℕ} (e : Fin m ↪ Fin n) (z :
   | x hij a => simp
   | mul a b ha hb => simp [ha, hb]
 
-/-! ### Projection to `GLₙ(R)` -/
+/-! ### Projection to $`\operatorname{GL}_n(R)` -/
 
-/-- The canonical homomorphism `Stₙ(R) →* GLₙ(R)` sending `x_{ij}(a)` to the elementary
-transvection `TauCeti.transvectionUnit hij a = 1 + a E_{ij}`. -/
+/-- The canonical homomorphism from $`\operatorname{St}_n(R)` to $`\operatorname{GL}_n(R)` sending
+$`x_{ij}(a)` to the elementary transvection $`1 + a E_{ij}` ({name}`TauCeti.transvectionUnit`
+applied to the proof $`\mathit{hij}` of $`i \ne j` and to $`a`). -/
 def toGL : FiniteRank R n →* GL (Fin n) R :=
   lift (fun _ _ hij a ↦ transvectionUnit hij a) (fun _ _ ↦ transvectionUnit_add)
     (fun _ _ _ _ ↦ commute_transvectionUnit) (fun _ _ _ ↦ commutatorElement_transvectionUnit)
@@ -401,28 +420,31 @@ def toGL : FiniteRank R n →* GL (Fin n) R :=
 theorem toGL_x {i j : Fin n} (hij : i ≠ j) (a : R) : toGL (x hij a) = transvectionUnit hij a :=
   lift_x _ _ _ _ hij a
 
-/-- The projection `Stₙ(R) →* GLₙ(R)` intertwines `TauCeti.Steinberg.FiniteRank.map` with entrywise
-scalar change. -/
+/-- The projection from $`\operatorname{St}_n(R)` to $`\operatorname{GL}_n(R)` intertwines
+{name}`TauCeti.Steinberg.FiniteRank.map` with entrywise scalar change. -/
 theorem toGL_comp_map (f : R →+* S) :
     (toGL (R := S) (n := n)).comp (map f) =
       (Units.map (f.mapMatrix (m := Fin n)).toMonoidHom).comp toGL := by
   ext i j hij a
   simp [RingHom.unitsMap_mapMatrix_transvectionUnit]
 
-/-- The projection `Stₙ(R) →* GLₙ(R)` is natural in ring homomorphisms. -/
+/-- The projection from $`\operatorname{St}_n(R)` to $`\operatorname{GL}_n(R)` is natural in ring
+homomorphisms. -/
 @[simp]
 theorem toGL_map (f : R →+* S) (z : FiniteRank R n) :
     toGL (map f z) = Units.map (f.mapMatrix (m := Fin n)).toMonoidHom (toGL z) :=
   DFunLike.congr_fun (toGL_comp_map f) z
 
-/-- Along an index embedding `e : Fin m ↪ Fin n`, the projection to `GLₙ(R)` intertwines
-`TauCeti.Steinberg.FiniteRank.mapIndex e` with extension by the identity `e.extendGL R`. -/
+/-- Along an index embedding {lean}`e : Fin m ↪ Fin n`, the projection to $`\operatorname{GL}_n(R)`
+intertwines {name}`TauCeti.Steinberg.FiniteRank.mapIndex` $`e` with extension by the identity
+{lean}`e.extendGL R`. -/
 theorem toGL_comp_mapIndex {m : ℕ} (e : Fin m ↪ Fin n) :
     (toGL (R := R) (n := n)).comp (mapIndex e) = (e.extendGL R).comp toGL :=
   hom_ext fun i j hij a ↦ by simp
 
-/-- Along an index embedding `e : Fin m ↪ Fin n`, `toGL` sends the image of `z` under
-`mapIndex e` to the extension of `toGL z` by the identity. -/
+/-- Along an index embedding {lean}`e : Fin m ↪ Fin n`, {name}`toGL` sends the image of {lean}`z`
+under {forward}`TauCeti.Steinberg.FiniteRank.mapIndex` $`e` to the extension of {lean}`toGL z` by
+the identity. -/
 theorem toGL_mapIndex {m : ℕ} (e : Fin m ↪ Fin n) (z : FiniteRank R m) :
     toGL (mapIndex e z) = e.extendGL R (toGL z) :=
   DFunLike.congr_fun (toGL_comp_mapIndex e) z
@@ -437,8 +459,9 @@ open Steinberg
 
 variable {R : Type*} [Ring R] {n : ℕ}
 
-/-- The identification of `Stₙ(R)` with `TauCeti.IndexedSteinbergGroup (Fin n) R` commutes with
-the projections to `GLₙ(R)`. -/
+/-- The identification of $`\operatorname{St}_n(R)` with
+{lean}`TauCeti.IndexedSteinbergGroup (Fin n) R` commutes with the projections to
+$`\operatorname{GL}_n(R)`. -/
 @[simp]
 theorem toGL_equivIndexedSteinbergGroup (z : FiniteRank R n) :
     toGL (FiniteRank.equivIndexedSteinbergGroup z) = FiniteRank.toGL z := by
@@ -455,7 +478,8 @@ namespace FiniteRank
 
 variable {R : Type*} [Ring R] {n : ℕ}
 
-/-- The image of `Stₙ(R)` in `GLₙ(R)` is the elementary subgroup `Eₙ(R)`. -/
+/-- The image of $`\operatorname{St}_n(R)` in $`\operatorname{GL}_n(R)` is the elementary subgroup
+$`E_n(R)`. -/
 theorem range_toGL : (toGL (R := R) (n := n)).range = elementarySubgroup (Fin n) R := by
   rw [← IndexedSteinbergGroup.range_toGL]
   ext g
@@ -466,8 +490,9 @@ theorem range_toGL : (toGL (R := R) (n := n)).range = elementarySubgroup (Fin n)
     refine ⟨equivIndexedSteinbergGroup.symm y, ?_⟩
     rw [← IndexedSteinbergGroup.toGL_equivIndexedSteinbergGroup, MulEquiv.apply_symm_apply]
 
-/-- The kernel of `Stₙ(R) → GLₙ(R)` is central if stabilization into `SteinbergGroup R`
-is injective on that kernel. See Weibel, Theorem III.5.2.1 and Remark III.5.5.2. -/
+/-- The kernel of $`\operatorname{St}_n(R) \to \operatorname{GL}_n(R)` is central if stabilization
+into {lean}`SteinbergGroup R` is injective on that kernel. See Weibel, Theorem III.5.2.1 and Remark
+III.5.5.2. -/
 theorem ker_toGL_le_center_of_injOn_ofFin_comp_equivIndexedSteinbergGroup
     (hinj : Set.InjOn (SteinbergGroup.ofFin R n ∘ equivIndexedSteinbergGroup)
       (toGL (R := R) (n := n)).ker) :
@@ -499,9 +524,9 @@ universe v
 
 variable {G E : Type*} [Group G] [Group E]
 
-/-- **Lifting through central extensions in rank at least five.** For `n ≥ 5`, every homomorphism
-`φ : Stₙ(R) →* G` lifts uniquely along every homomorphism `q : E →* G` whose range contains that of
-`φ` and whose kernel is central. -/
+/-- *Lifting through central extensions in rank at least five.* For $`n \ge 5`, every homomorphism
+$`\varphi` from $`\operatorname{St}_n(R)` to $`G` lifts uniquely along every homomorphism
+{lean}`q : E →* G` whose range contains that of {lean}`φ` and whose kernel is central. -/
 theorem existsUnique_comp_eq_of_five_le (hn : 5 ≤ n) {φ : FiniteRank R n →* G} {q : E →* G}
     (hq_range : φ.range ≤ q.range) (hq_ker : q.ker ≤ Subgroup.center E) :
     ∃! ψ : FiniteRank R n →* E, q.comp ψ = φ := by
@@ -517,10 +542,11 @@ theorem existsUnique_comp_eq_of_five_le (hn : 5 ≤ n) {φ : FiniteRank R n →*
     simpa using DFunLike.congr_fun h (e z)
 
 variable (R) in
-/-- **Central extensions of `Stₙ(R)` split for `n ≥ 5`.** The identity of `Stₙ(R)` is a universal
-central extension (in any universe `v`): every central extension `q : Y →* Stₙ(R)` has a unique
-homomorphic section `σ` with `q ∘ σ = id`. This does not assert that the kernel of
-`Stₙ(R) →* Eₙ(R)` is central. -/
+/-- *Central extensions of $`\operatorname{St}_n(R)` split for $`n \ge 5`.* The identity of
+$`\operatorname{St}_n(R)` is a universal central extension (in any universe $`v`): every central
+extension $`q` from $`Y` to $`\operatorname{St}_n(R)` has a unique homomorphic section $`\sigma`
+with $`q \circ \sigma = id`. This does not assert that the kernel of the homomorphism from
+$`\operatorname{St}_n(R)` to $`E_n(R)` is central. -/
 theorem isUniversalCentralExtension_id_of_five_le (hn : 5 ≤ n) :
     (MonoidHom.id (FiniteRank R n)).IsUniversalCentralExtension.{v} where
   isCentralExtension := ⟨Function.surjective_id, by simp⟩

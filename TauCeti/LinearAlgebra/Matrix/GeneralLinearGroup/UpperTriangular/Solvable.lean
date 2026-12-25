@@ -11,6 +11,9 @@ public import Mathlib.GroupTheory.Solvable
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 -- Nilpotence of the upper-unitriangular subgroup supplies the solvable kernel below.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Nilpotent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Solvability of upper-triangular general linear groups
@@ -20,17 +23,17 @@ nilpotent upper-unitriangular group. Hence every upper-triangular general linear
 commutative ring is solvable.
 
 This supplies the abstract solvability input for the upper-triangular subgroup scheme in
-`TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular`.
+{module -checked}`TauCeti.Algebra.AlgebraicGroup.Solvable.UpperTriangular`.
 
 ## Main declaration
 
-* `TauCeti.UpperTriangularGroup.instIsSolvable`: upper-triangular general linear groups are
+* {forward}`TauCeti.UpperTriangularGroup.instIsSolvable`: upper-triangular general linear groups are
   solvable.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -43,7 +46,8 @@ universe u
 
 variable (m : Type*) [Fintype m] [LinearOrder m] (R : Type u) [CommRing R]
 
-/-- The upper-triangular subgroup of `GL_m(R)` is solvable over every commutative ring. -/
+/-- The upper-triangular subgroup of $`\operatorname{GL}_m(R)` is solvable over every commutative
+ring. -/
 instance instIsSolvable : Group.IsSolvable (upperTriangularGroup m R) := by
   apply Group.isSolvable_of_ker_le_range
     (Subgroup.inclusion (upperUnitriangularGroup_le_upperTriangularGroup (m := m) (R := R)))

@@ -8,30 +8,40 @@ module
 public import Mathlib.FieldTheory.IntermediateField.Adjoin.Defs
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Descent of coefficients of homomorphisms into `GL_n`
+# Descent of coefficients of homomorphisms into $`\operatorname{GL}_n`
 
-Let `ρ : Γ →* GL_n(K)` be a homomorphism from a group to the general linear group over a
-commutative ring `K`, and let `f : R →+* K` be an injective ring map whose range contains every
-matrix entry of every value of `ρ`. Since the entries of `ρ g⁻¹` are entries of `ρ`, the inverse
-of each matrix lifts as well, and `ρ` factors uniquely through `GL_n(R) → GL_n(K)`.
+Let $`\rho : \Gamma \to \operatorname{GL}_n(K)` be a homomorphism from a group to the general linear
+group over a commutative ring $`K`, and let $`f`, a ring homomorphism from $`R` to $`K`, be an
+injective ring map whose range contains every matrix entry of every value of $`\rho`. Since the
+entries of $`\rho g^{-1}` are entries of $`\rho`, the inverse of each matrix lifts as well, and
+$`\rho` factors uniquely through $`\operatorname{GL}_n(R) \to \operatorname{GL}_n(K)`.
 
 ## Main definitions
 
-* `TauCeti.CoefficientDescent.entries ρ`: the set of matrix entries of the values of `ρ`.
-* `TauCeti.CoefficientDescent.descend hf h`: for an injective ring map `f : R →+* K` whose range
-  contains the entries of `ρ`, the homomorphism `Γ →* GL_n(R)` through which `ρ` factors.
-* `TauCeti.CoefficientDescent.entryField F ρ`: for a field `K`, the subfield of `K` generated
-  over `F` by the entries.
+* {forward}`TauCeti.CoefficientDescent.entries` ρ: the set of matrix entries of the values of
+  $`\rho`.
+* {forward}`TauCeti.CoefficientDescent.descend` hf h: for an injective ring map $`f`, a ring
+  homomorphism from $`R` to $`K`, whose range contains the entries of $`\rho`, the homomorphism
+  $`\Gamma \to \operatorname{GL}_n(R)` through which $`\rho` factors.
+* {forward}`TauCeti.CoefficientDescent.entryField` F ρ: for a field $`K`, the subfield of $`K`
+  generated over $`F` by the entries.
 
 ## Main results
 
-* `TauCeti.CoefficientDescent.map_descend`: `ρ` is the composite of `descend` with
-  `GL_n(R) → GL_n(K)`.
-* `TauCeti.CoefficientDescent.eq_descend_iff`: `descend` is the unique such factorization.
-* `TauCeti.CoefficientDescent.entries_subset_range_of_le`: the entries lie in every intermediate
-  field containing `entryField F ρ`, so `ρ` descends to each of them.
+* {forward}`TauCeti.CoefficientDescent.map_descend`: $`\rho` is the composite of
+  {forward (full := TauCeti.CoefficientDescent.descend)}`descend` with
+  $`\operatorname{GL}_n(R) \to \operatorname{GL}_n(K)`.
+* {forward}`TauCeti.CoefficientDescent.eq_descend_iff`:
+  {forward (full := TauCeti.CoefficientDescent.descend)}`descend` is the unique such factorization.
+* {forward}`TauCeti.CoefficientDescent.entries_subset_range_of_le`: the entries lie in every
+  intermediate field containing
+  {forward (full := TauCeti.CoefficientDescent.entryField)}`entryField` F ρ, so $`\rho` descends to
+  each of them.
 -/
 
 public section
@@ -46,7 +56,7 @@ section CommRing
 
 variable {K : Type*} [CommRing K]
 
-/-- The matrix entries of the values of `ρ : Γ →* GL_n(K)`. -/
+/-- The matrix entries of the values of $`\rho : \Gamma \to \operatorname{GL}_n(K)`. -/
 def entries (ρ : Γ →* GL n K) : Set K := {x | ∃ g i j, (ρ g : Matrix n n K) i j = x}
 
 @[simp]
@@ -61,7 +71,8 @@ section Descend
 
 variable {R : Type*} [CommRing R] (ρ : Γ →* GL n K) (f : R →+* K)
 
-/-- The matrix over `R` whose entries are preimages under `f` of the entries of `ρ g`. -/
+/-- The matrix over {lean}`R` whose entries are preimages under {lean}`f` of the entries of
+{lean}`ρ g`. -/
 private noncomputable def descendMatrix (g : Γ) : Matrix n n R :=
   Matrix.of fun i j ↦ Function.invFun f ((ρ g : Matrix n n K) i j)
 
@@ -86,8 +97,9 @@ private theorem descendMatrix_mul (hf : Function.Injective f) (h : entries ρ �
     rw [Matrix.map_mul, map_descendMatrix h, map_descendMatrix h, map_descendMatrix h, map_mul,
       Units.val_mul]
 
-/-- **Descent of coefficients.** If `f : R →+* K` is injective and its range contains the matrix
-entries of `ρ`, then `ρ` factors through `GL_n(R) → GL_n(K)`. -/
+/-- *Descent of coefficients.* If {lean}`f : R →+* K` is injective and its range contains the matrix
+entries of {lean}`ρ`, then {lean}`ρ` factors through
+$`\operatorname{GL}_n(R) \to \operatorname{GL}_n(K)`. -/
 noncomputable def descend (hf : Function.Injective f) (h : entries ρ ⊆ Set.range f) :
     Γ →* GL n R where
   toFun g :=
@@ -108,7 +120,8 @@ theorem map_descend_apply (hf : Function.Injective f) (h : entries ρ ⊆ Set.ra
     (i j : n) : f ((descend hf h g : Matrix n n R) i j) = (ρ g : Matrix n n K) i j :=
   congrFun (congrFun (map_coe_descend hf h g) i) j
 
-/-- `ρ` is the composite of `descend` with `GL_n(R) → GL_n(K)`. -/
+/-- {lean}`ρ` is the composite of {name}`descend` with
+$`\operatorname{GL}_n(R) \to \operatorname{GL}_n(K)`. -/
 @[simp]
 theorem map_descend (hf : Function.Injective f) (h : entries ρ ⊆ Set.range f) (g : Γ) :
     Matrix.GeneralLinearGroup.map f (descend hf h g) = ρ g :=
@@ -118,8 +131,9 @@ theorem map_comp_descend (hf : Function.Injective f) (h : entries ρ ⊆ Set.ran
     (Matrix.GeneralLinearGroup.map f).comp (descend hf h) = ρ :=
   MonoidHom.ext (map_descend hf h)
 
-/-- **Uniqueness of the descent.** `descend` is the only homomorphism `Γ →* GL_n(R)` whose
-composite with `GL_n(R) → GL_n(K)` is `ρ`. -/
+/-- *Uniqueness of the descent.* {name}`descend` is the only homomorphism
+$`\Gamma \to \operatorname{GL}_n(R)` whose composite with
+$`\operatorname{GL}_n(R) \to \operatorname{GL}_n(K)` is {lean}`ρ`. -/
 theorem eq_descend_iff (hf : Function.Injective f) (h : entries ρ ⊆ Set.range f)
     {ψ : Γ →* GL n R} :
     ψ = descend hf h ↔ ∀ g, Matrix.GeneralLinearGroup.map f (ψ g) = ρ g := by
@@ -134,7 +148,7 @@ section EntryField
 
 variable {K : Type*} [Field K] (F : Type*) [Field F] [Algebra F K]
 
-/-- The subfield of `K` generated over `F` by the matrix entries of `ρ`. -/
+/-- The subfield of {lean}`K` generated over {lean}`F` by the matrix entries of {lean}`ρ`. -/
 def entryField (ρ : Γ →* GL n K) : IntermediateField F K :=
   IntermediateField.adjoin F (entries ρ)
 
@@ -149,8 +163,8 @@ theorem entryField_le_iff {ρ : Γ →* GL n K} {L : IntermediateField F K} :
 theorem entries_subset_entryField (ρ : Γ →* GL n K) : entries ρ ⊆ entryField F ρ :=
   IntermediateField.subset_adjoin F (entries ρ)
 
-/-- The entries of `ρ` lie in the image of every intermediate field containing `entryField F ρ`,
-so `ρ` descends to any such field via `descend`. -/
+/-- The entries of {lean}`ρ` lie in the image of every intermediate field containing
+{lean}`entryField F ρ`, so {lean}`ρ` descends to any such field via {name}`descend`. -/
 theorem entries_subset_range_of_le {ρ : Γ →* GL n K} {L : IntermediateField F K}
     (hL : entryField F ρ ≤ L) : entries ρ ⊆ Set.range (algebraMap L K) :=
   fun x hx ↦ ⟨⟨x, hL (entries_subset_entryField F ρ hx)⟩, rfl⟩

@@ -9,27 +9,29 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Transve
 public import Mathlib.LinearAlgebra.Projectivization.Action
 import TauCeti.LinearAlgebra.Matrix.Nondegenerate
 
+set_option doc.verso true
+
 /-!
 # Transitivity of the symplectic group
 
 Over any field, any two nonzero vectors in the standard symplectic space are connected by a
 product of two symplectic transvections. If their pairing is nonzero, one transvection suffices:
-use the direction `y - x` and the inverse of the pairing of `y` with `x`. In general, a vector
+use the direction $`y - x` and the inverse of the pairing of $`y` with $`x`. In general, a vector
 outside the two orthogonal hyperplanes provides an intermediate point. This argument works
 also over the field with two elements and in rank one.
 
-Consequently `Sp₂ₘ` acts transitively on projective points. This supplies transitivity for the
-projective action whose point stabilizers and transvection subgroups enter the simplicity
-criterion; primitivity is a separate assertion. The vector theorem retains the explicit bound
-of two transvections, rather than only asserting existence of a symplectic matrix.
+Consequently $`\operatorname{Sp}_{2m}` acts transitively on projective points. This supplies
+transitivity for the projective action whose point stabilizers and transvection subgroups enter the
+simplicity criterion; primitivity is a separate assertion. The vector theorem retains the explicit
+bound of two transvections, rather than only asserting existence of a symplectic matrix.
 
 ## References
 
-* E. Artin, *Geometric Algebra* (1957), Chapter III, §§4--5.
-* D. E. Taylor, *The Geometry of the Classical Groups* (1992), Chapter 8.
+* E. Artin, _Geometric Algebra_ (1957), Chapter III, §§4--5.
+* D. E. Taylor, _The Geometry of the Classical Groups_ (1992), Chapter 8.
 
 The transvections and their vector-action formula are those of
-`TauCeti.GLSymplecticFin.symplecticTransvection`.
+{name}`TauCeti.GLSymplecticFin.symplecticTransvection`.
 -/
 
 public section
@@ -45,8 +47,8 @@ variable {m : ℕ}
 
 variable {K : Type u} [Field K]
 
-/-- When `ω(y,x) ≠ 0`, the transvection along `y - x` with parameter `ω(y,x)⁻¹` sends
-`x` to `y`. -/
+/-- When $`\omega(y,x) \ne 0`, the transvection along $`y - x` with parameter $`\omega(y,x)^{-1}`
+sends {lean}`x` to {lean}`y`. -/
 theorem coe_symplecticTransvection_sub_mulVec {x y : Fin (m + m) → K}
     (hxy : y ⬝ᵥ (JFin m K *ᵥ x) ≠ 0) :
     (((symplecticTransvection (y - x) (y ⬝ᵥ (JFin m K *ᵥ x))⁻¹ :
@@ -81,7 +83,8 @@ theorem exists_mulVec_eq {x y : Fin (m + m) → K} (hx : x ≠ 0) (hy : y ≠ 0)
   obtain ⟨v, w, a, b, h⟩ := exists_symplecticTransvection_mul_mulVec_eq hx hy
   exact ⟨symplecticTransvection v a * symplecticTransvection w b, h⟩
 
-/-- A symplectic matrix sending `x` to `y` sends the projective point of `x` to that of `y`. -/
+/-- A symplectic matrix sending {lean}`x` to {lean}`y` sends the projective point of {lean}`x` to
+that of {lean}`y`. -/
 theorem smul_mk_eq_mk_of_mulVec_eq {g : GLSymplecticFin m K} {x y : Fin (m + m) → K}
     (hx : x ≠ 0) (hy : y ≠ 0)
     (h : ((g : GL (Fin (m + m)) K) : Matrix (Fin (m + m)) (Fin (m + m)) K) *ᵥ x = y) :

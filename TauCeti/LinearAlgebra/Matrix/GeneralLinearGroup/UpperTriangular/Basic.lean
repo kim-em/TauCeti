@@ -9,52 +9,59 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
 -- The upper-unitriangular subgroup is the kernel of the diagonal projection.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperUnitriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper-triangular general linear groups
 
-For a commutative ring `R` and a ranking `b : m → α` of the indices by a linear order, the
-invertible matrices that are block upper triangular for `b` (`Matrix.BlockTriangular`) form a
-subgroup of `GL m R`. The upper-triangular general linear group is the case `b = id`: it consists
-of the invertible upper-triangular matrices over `R`. Reading off the diagonal defines a group
-homomorphism
+For a commutative ring $`R` and a ranking $`b : m \to \alpha` of the indices by a linear order, the
+invertible matrices that are block upper triangular for $`b` ({name}`Matrix.BlockTriangular`) form a
+subgroup of $`\operatorname{GL}(m, R)`. The upper-triangular general linear group is the case
+$`b = \operatorname{id}`: it consists of the invertible upper-triangular matrices over $`R`. Reading
+off the diagonal defines a group homomorphism
 
-```text
+```
 B_m(R) → (m → Rˣ).
 ```
 
-Its kernel is exactly the upper-unitriangular subgroup. The specialization to `m = Fin 2` is
-`TauCeti.GL2Borel`; its pair-valued diagonal coordinates and its representation-theoretic API are
-defined in `TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Borel`.
+Its kernel is exactly the upper-unitriangular subgroup. The specialization to
+{forward_lean}`m = Fin 2` is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Borel")}`TauCeti.GL2Borel`; its
+pair-valued diagonal coordinates and its representation-theoretic API are defined in
+{module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Borel`.
 
 ## Main declarations
 
-* `TauCeti.blockTriangularGroup`: the subgroup of block upper triangular elements of `GL m R`
-  for a ranking `b : m → α`.
-* `TauCeti.upperTriangularGroup`: the subgroup of upper-triangular elements of `GL m R`, the
-  block triangular group of the identity ranking.
-* `TauCeti.val_inv_apply_self_of_mem_blockTriangularGroup`: for an injective ranking, the
+* {forward}`TauCeti.blockTriangularGroup`: the subgroup of block upper triangular elements of
+  $`\operatorname{GL}(m, R)` for a ranking $`b : m \to \alpha`.
+* {forward}`TauCeti.upperTriangularGroup`: the subgroup of upper-triangular elements of
+  $`\operatorname{GL}(m, R)`, the block triangular group of the identity ranking.
+* {forward}`TauCeti.val_inv_apply_self_of_mem_blockTriangularGroup`: for an injective ranking, the
   diagonal of the inverse is the inverse of the diagonal.
-* `TauCeti.upperTriangularGroup_le_blockTriangularGroup`: for a monotone ranking, upper-triangular
-  matrices are block upper triangular.
-* `TauCeti.UpperTriangularGroup.mem_comap_toGL_iff`: its preimage in `SL m R` consists of the
-  upper-triangular determinant-one matrices.
-* `TauCeti.UpperTriangularGroup.diag`: the diagonal homomorphism to `m → Rˣ`.
-* `TauCeti.diagGL_mem_upperTriangularGroup`: invertible diagonal matrices are upper triangular.
-* `TauCeti.UpperTriangularGroup.diagonalHom`: the section of `diag` by diagonal matrices.
-* `TauCeti.UpperTriangularGroup.exists_det_eq_one_map_inv_mul_mul_map_mem`:
+* {forward}`TauCeti.upperTriangularGroup_le_blockTriangularGroup`: for a monotone ranking,
+  upper-triangular matrices are block upper triangular.
+* {forward}`TauCeti.UpperTriangularGroup.mem_comap_toGL_iff`: its preimage in
+  $`\operatorname{SL}(m, R)` consists of the upper-triangular determinant-one matrices.
+* {forward}`TauCeti.UpperTriangularGroup.diag`: the diagonal homomorphism to $`m \to R^x`.
+* {forward}`TauCeti.diagGL_mem_upperTriangularGroup`: invertible diagonal matrices are upper
+  triangular.
+* {forward}`TauCeti.UpperTriangularGroup.diagonalHom`: the section of
+  {forward (full := TauCeti.UpperTriangularGroup.diag)}`diag` by diagonal matrices.
+* {forward}`TauCeti.UpperTriangularGroup.exists_det_eq_one_map_inv_mul_mul_map_mem`:
   a triangularizing basis can be rescaled to have determinant one.
-* `TauCeti.UpperTriangularGroup.ker_diag`: identification of the diagonal kernel.
-* `TauCeti.UpperTriangularGroup.le_normalizer_upperUnitriangularGroup`: the upper-triangular
-  group normalizes the upper-unitriangular group.
-* `Module.Basis.eq_one_of_toMatrix_mem_upperUnitriangularGroup_of_reindex_toDual`:
+* {forward}`TauCeti.UpperTriangularGroup.ker_diag`: identification of the diagonal kernel.
+* {forward}`TauCeti.UpperTriangularGroup.le_normalizer_upperUnitriangularGroup`: the
+  upper-triangular group normalizes the upper-unitriangular group.
+* {forward}`Module.Basis.eq_one_of_toMatrix_mem_upperUnitriangularGroup_of_reindex_toDual`:
   an automorphism that is upper unitriangular in an ordered basis and upper triangular in the
   reversed order is the identity.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, I.2.
-* T. A. Springer, *Linear Algebraic Groups*, §2.4.
+* J. C. Jantzen, _Representations of Algebraic Groups_, I.2.
+* T. A. Springer, _Linear Algebraic Groups_, §2.4.
 -/
 
 public section
@@ -69,8 +76,8 @@ section BlockTriangular
 
 variable {m α : Type*} [Fintype m] [DecidableEq m] [LinearOrder α] (R : Type*) [CommRing R]
 
-/-- The subgroup of `GL m R` of matrices that are block upper triangular for the ranking
-`b : m → α`: the `(i, j)` entry vanishes whenever `b j < b i`. -/
+/-- The subgroup of {lean}`GL m R` of matrices that are block upper triangular for the ranking
+$`b : m \to \alpha`: the $`(i, j)` entry vanishes whenever $`b(j) < b(i)`. -/
 def blockTriangularGroup (b : m → α) : Subgroup (GL m R) where
   carrier := {g | (g : Matrix m m R).BlockTriangular b}
   one_mem' := Matrix.blockTriangular_one
@@ -86,11 +93,13 @@ theorem mem_blockTriangularGroup_iff {b : m → α} {g : GL m R} :
     g ∈ blockTriangularGroup R b ↔ (g : Matrix m m R).BlockTriangular b :=
   Iff.rfl
 
-/-- A block triangular group element for an injective ranking has nonzero diagonal
-entries: its determinant is the product of its diagonal entries
-(`Matrix.BlockTriangular.det_eq_prod_diag`), and the determinant of a group element is
-a unit. This is the bridge from `TauCeti.blockTriangularGroup` membership to the
-nonvanishing hypothesis `hd` of `Matrix.BlockTriangular.principalMinorProd_eq_diagChar`. -/
+/-- A block triangular group element for an injective ranking has nonzero diagonal entries: its
+determinant is the product of its diagonal entries
+({name}`Matrix.BlockTriangular.det_eq_prod_diag`), and the determinant of a group element is a unit.
+This is the bridge from {name}`TauCeti.blockTriangularGroup` membership to the nonvanishing
+hypothesis on the diagonal entries of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.PrincipalMinorProd")}`Matrix.BlockTriangular.principalMinorProd_eq_diagChar`.
+-/
 theorem apply_self_ne_zero_of_mem_blockTriangularGroup [Nontrivial R] {b : m → α} {g : GL m R}
     (hg : g ∈ blockTriangularGroup R b) (ho : Function.Injective b) (a : m) :
     (g : Matrix m m R) a a ≠ 0 := by
@@ -122,14 +131,14 @@ end BlockTriangular
 
 variable (m : Type*) [Fintype m] [LinearOrder m] (R : Type u) [CommRing R]
 
-/-- The upper-triangular subgroup of `GL_m(R)` for a finite linearly ordered index type `m`: the
-block triangular group of the identity ranking. -/
+/-- The upper-triangular subgroup of $`\operatorname{GL}_m(R)` for a finite linearly ordered index
+type {lean}`m`: the block triangular group of the identity ranking. -/
 def upperTriangularGroup : Subgroup (GL m R) :=
   blockTriangularGroup R (id : m → m)
 
 variable {m R} in
-/-- For monotone `b : m → α`, every upper-triangular matrix in `GL m R` is block upper triangular
-for `b`. -/
+/-- For monotone $`b : m \to \alpha`, every upper-triangular matrix in {lean}`GL m R` is block upper
+triangular for {lean}`b`. -/
 theorem upperTriangularGroup_le_blockTriangularGroup {α : Type*} [LinearOrder α] {b : m → α}
     (hb : Monotone b) :
     upperTriangularGroup m R ≤ blockTriangularGroup R b :=
@@ -214,9 +223,9 @@ theorem map_comp {S T : Type*} [CommRing S] [CommRing T]
 
 /-- The diagonal projection from the upper-triangular group to the coordinatewise unit group.
 
-Reading off the diagonal is multiplicative on upper-triangular matrices, so it is a homomorphism
-to `m → R`; `MonoidHom.toHomUnits` lifts it to the units of that product ring because the source
-is a group, and `MulEquiv.piUnits` distributes those units over the product. -/
+Reading off the diagonal is multiplicative on upper-triangular matrices, so it is a homomorphism to
+$`m \to R`; {name}`MonoidHom.toHomUnits` lifts it to the units of that product ring because the
+source is a group, and {name}`MulEquiv.piUnits` distributes those units over the product. -/
 def diag : upperTriangularGroup m R →* (m → Rˣ) :=
   MulEquiv.piUnits.toMonoidHom.comp <| MonoidHom.toHomUnits
     { toFun := fun g i ↦ ((g : GL m R) : Matrix m m R) i i
@@ -227,7 +236,8 @@ def diag : upperTriangularGroup m R →* (m → Rˣ) :=
         congrFun (Matrix.IsUpperTriangular.diag_mul (isUpperTriangular g) (isUpperTriangular h))
           i }
 
-/-- The value in `R` of the `i`-th coordinate of `diag g` is the `i`-th diagonal entry of `g`. -/
+/-- The value in {lean}`R` of the {lean}`i`-th coordinate of {lean}`diag g` is the {lean}`i`-th
+diagonal entry of {lean}`g`. -/
 @[simp]
 theorem diag_apply_val (g : upperTriangularGroup m R) (i : m) :
     ((diag g i : Rˣ) : R) = ((g : GL m R) : Matrix m m R) i i := by
@@ -244,7 +254,8 @@ def diagonalHom : (m → Rˣ) →* upperTriangularGroup m R :=
   (GeneralLinearGroup.diagonal (R := R) (n := m)).codRestrict (upperTriangularGroup m R)
       diagGL_mem_upperTriangularGroup
 
-/-- The element of `GL` underlying `diagonalHom t` is `GeneralLinearGroup.diagonal t`. -/
+/-- The element of $`\operatorname{GL}` underlying {lean}`diagonalHom t` is
+{lean}`GeneralLinearGroup.diagonal t`. -/
 @[simp]
 theorem coe_diagonalHom (t : m → Rˣ) :
     ((diagonalHom t : upperTriangularGroup m R) : GL m R) = GeneralLinearGroup.diagonal t := by

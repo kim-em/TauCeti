@@ -10,18 +10,21 @@ import Mathlib.LinearAlgebra.FreeModule.PID
 import TauCeti.GroupTheory.GroupAction.Stabilizer.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 import TauCeti.RepresentationTheory.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral conjugates of finite matrix groups
 
-`Subgroup.exists_map_conj_le_range_of_isFractionRing` conjugates a finite matrix group over the
-fraction field of a principal ideal domain into the image of the integral general linear group.
-It uses `TauCeti.exists_isFullLattice_subrepresentation` to find an invariant full lattice,
-`TauCeti.mem_stabilizer_set_iff_mapsTo` to identify its stabilizing automorphisms, and
-`Module.Basis.mem_stabilizer_iff_exists_map_eq_toMatrix` to read their action in a lattice basis.
-`Module.Basis.toGL_map` identifies the resulting change of basis with conjugation.
+{forward}`Subgroup.exists_map_conj_le_range_of_isFractionRing` conjugates a finite matrix group over
+the fraction field of a principal ideal domain into the image of the integral general linear group.
+It uses {name}`TauCeti.exists_isFullLattice_subrepresentation` to find an invariant full lattice,
+{name}`TauCeti.mem_stabilizer_set_iff_mapsTo` to identify its stabilizing automorphisms, and
+{name}`Module.Basis.mem_stabilizer_iff_exists_map_eq_toMatrix` to read their action in a lattice
+basis. {name}`Module.Basis.toGL_map` identifies the resulting change of basis with conjugation.
 
-For the rational case, see J.-P. Serre, *Bounds for the orders of the finite subgroups of G(k)*,
+For the rational case, see J.-P. Serre, _Bounds for the orders of the finite subgroups of G(k)_,
 arXiv:1011.0346, §1.3.1.
 -/
 
@@ -30,9 +33,9 @@ public section
 open scoped MatrixGroups Pointwise
 open Module
 
-/-- Over the fraction field `K` of a principal ideal domain `R`, every finite subgroup of
-`GL ι K` has a conjugate contained in the image of `GL ι R`. In particular, every finite
-subgroup of `GL ι ℚ` is conjugate to a group of invertible integer matrices. -/
+/-- Over the fraction field {lean}`K` of a principal ideal domain {lean}`R`, every finite subgroup
+of {lean}`GL ι K` has a conjugate contained in the image of {lean}`GL ι R`. In particular, every
+finite subgroup of {lean}`GL ι ℚ` is conjugate to a group of invertible integer matrices. -/
 theorem Subgroup.exists_map_conj_le_range_of_isFractionRing
     {ι K : Type*} [Fintype ι] [DecidableEq ι] [Field K]
     (H : Subgroup (GL ι K)) [Finite H]

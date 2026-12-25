@@ -9,6 +9,8 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 
+set_option doc.verso true
+
 /-!
 # Logarithmic order bounds for products of general linear groups
 

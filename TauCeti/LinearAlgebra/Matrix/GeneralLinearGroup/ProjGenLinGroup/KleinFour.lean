@@ -12,53 +12,58 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Pr
 import TauCeti.GroupTheory.SpecificGroups.KleinFour
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroTrace
 import TauCeti.LinearAlgebra.Matrix.Trace.FinTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Involutions of `PGL(2, K)` and Klein four projective images
+# Involutions of $`\operatorname{PGL}(2, K)` and Klein four projective images
 
-An invertible `2 × 2` matrix `g` over a field `K` maps to an involution of `PGL(2, K)` exactly
-when it is traceless, provided `2 ≠ 0` in `K`: by Cayley–Hamilton `g ^ 2 = trace g • g - det g • 1`,
-so `g ^ 2` is scalar for traceless `g`, while if `g ^ 2` is scalar and `trace g ≠ 0` then `g` itself
-is scalar. Lifts `a`, `b` of two distinct nontrivial commuting involutions of `PGL(2, K)` therefore
-have `a`, `b` and `a * b` traceless, and the polarized Cayley–Hamilton identity makes them
-anticommute: `a * b = -(b * a)`.
+An invertible $`2 \times 2` matrix $`g` over a field $`K` maps to an involution of
+$`\operatorname{PGL}(2, K)` exactly when it is traceless, provided $`2 \ne 0` in $`K`: by
+Cayley–Hamilton $`g^2 = \operatorname{trace}(g) \cdot g - \det g \cdot 1`, so $`g^2` is scalar for
+traceless $`g`, while if $`g^2` is scalar and {tactic}`trace g ≠ 0` then $`g` itself is scalar.
+Lifts $`a`, $`b` of two distinct nontrivial commuting involutions of $`\operatorname{PGL}(2, K)`
+therefore have $`a`, $`b` and $`a \cdot b` traceless, and the polarized Cayley–Hamilton identity
+makes them anticommute: $`a \cdot b = -(b \cdot a)`.
 
 Consequently a two-dimensional representation whose projective image is a Klein four group has no
-invariant line when `2 ≠ 0`. This is the exceptional branch of the reducibility criterion for
-determinant kernels of residual representations (Caraiani–Newton, Lemma 5.6.5): under that
-lemma's trace hypothesis `(tr ρ g)² = (1 + det ρ g)²` whenever `det ρ g ≠ 1`, when the projective
-image is `A₄` and the determinant has order three, the determinant kernel has projective image
-`(ℤ/2)²`. This file handles that Klein four case, showing that such a determinant kernel fixes no
-line. In characteristic `2` the statement fails: the
-upper unitriangular matrices over `𝔽₄` have Klein four projective image and fix a line.
+invariant line when $`2 \ne 0`. This is the exceptional branch of the reducibility criterion for
+determinant kernels of residual representations (Caraiani–Newton, Lemma 5.6.5): under that lemma's
+trace hypothesis $`(tr \rho g)^2 = (1 + \det \rho g)^2` whenever $`\det \rho g \ne 1`, when the
+projective image is $`A_4` and the determinant has order three, the determinant kernel has
+projective image $`(\mathbb{Z}/2)^2`. This file handles that Klein four case, showing that such a
+determinant kernel fixes no line. In characteristic $`2` the statement fails: the upper
+unitriangular matrices over $`\mathbb{F}_4` have Klein four projective image and fix a line.
 
-Conversely, over an algebraically closed field with `2 ≠ 0`, a representation without invariant
-line whose classes in `PGL(2, K)` all have order at most two has Klein four projective image: two
-distinct nontrivial classes `a`, `b` exist, and a lift of any class outside `{1, a, b, a * b}`
-would anticommute with lifts of `a`, `b` and `a * b`, which is impossible. This identifies the
-projective image of the determinant kernel in that same exceptional branch.
+Conversely, over an algebraically closed field with $`2 \ne 0`, a representation without invariant
+line whose classes in $`\operatorname{PGL}(2, K)` all have order at most two has Klein four
+projective image: two distinct nontrivial classes $`a`, $`b` exist, and a lift of any class outside
+$`\{1, a, b, a \cdot b\}` would anticommute with lifts of $`a`, $`b` and $`a \cdot b`, which is
+impossible. This identifies the projective image of the determinant kernel in that same exceptional
+branch.
 
 ## Main results
 
-* `Matrix.ProjGenLinGroup.trace_eq_zero_of_mk_sq_eq_one`: a lift of a nontrivial involution of
-  `PGL(2, K)` is traceless.
-* `Matrix.ProjGenLinGroup.mk_sq_eq_one_of_trace_eq_zero`,
-  `Matrix.ProjGenLinGroup.mk_ne_one_of_trace_eq_zero`,
-  `Matrix.ProjGenLinGroup.orderOf_mk_eq_two_iff_trace_eq_zero`: conversely a traceless matrix maps
-  to an involution, nontrivial when `2 ≠ 0`.
-* `Matrix.ProjGenLinGroup.mul_eq_neg_mul_of_mk_sq_eq_one`: lifts of the nontrivial elements of a
-  Klein four subgroup of `PGL(2, K)` anticommute.
-* `MonoidHom.not_hasInvariantLine_of_mk_sq_eq_one`,
-  `MonoidHom.not_hasInvariantLine_of_isKleinFour`,
-  `MonoidHom.not_hasInvariantLine_of_mulEquiv`: a representation whose projective image
-  contains, or is, a Klein four group has no invariant line when `2 ≠ 0`.
-* `MonoidHom.isKleinFour_projectiveImage_of_forall_mk_sq_eq_one`: over an algebraically closed
-  field with `2 ≠ 0`, a representation without invariant line whose projective image has exponent
-  dividing two has Klein four projective image.
+* {forward}`Matrix.ProjGenLinGroup.trace_eq_zero_of_mk_sq_eq_one`: a lift of a nontrivial involution
+  of $`\operatorname{PGL}(2, K)` is traceless.
+* {forward}`Matrix.ProjGenLinGroup.mk_sq_eq_one_of_trace_eq_zero`,
+  {forward}`Matrix.ProjGenLinGroup.mk_ne_one_of_trace_eq_zero`,
+  {forward}`Matrix.ProjGenLinGroup.orderOf_mk_eq_two_iff_trace_eq_zero`: conversely a traceless
+  matrix maps to an involution, nontrivial when $`2 \ne 0`.
+* {forward}`Matrix.ProjGenLinGroup.mul_eq_neg_mul_of_mk_sq_eq_one`: lifts of the nontrivial elements
+  of a Klein four subgroup of $`\operatorname{PGL}(2, K)` anticommute.
+* {forward}`MonoidHom.not_hasInvariantLine_of_mk_sq_eq_one`,
+  {forward}`MonoidHom.not_hasInvariantLine_of_isKleinFour`,
+  {forward}`MonoidHom.not_hasInvariantLine_of_mulEquiv`: a representation whose projective image
+  contains, or is, a Klein four group has no invariant line when $`2 \ne 0`.
+* {forward}`MonoidHom.isKleinFour_projectiveImage_of_forall_mk_sq_eq_one`: over an algebraically
+  closed field with $`2 \ne 0`, a representation without invariant line whose projective image has
+  exponent dividing two has Klein four projective image.
 
 ## References
 
-* A. Caraiani, J. Newton, *On the modularity of elliptic curves over imaginary quadratic fields*,
+* A. Caraiani, J. Newton, _On the modularity of elliptic curves over imaginary quadratic fields_,
   Lemma 5.6.5, pp. 85–86.
 -/
 
@@ -74,15 +79,15 @@ section CommRing
 
 variable {R : Type*} [CommRing R] {g : GL (Fin 2) R}
 
-/-- A traceless invertible `2 × 2` matrix squares to the scalar `-det g`, so its class in
-`PGL(2, R)` squares to the identity. -/
+/-- A traceless invertible $`2 \times 2` matrix squares to the scalar $`-\det g`, so its class in
+$`\operatorname{PGL}(2, R)` squares to the identity. -/
 theorem mk_sq_eq_one_of_trace_eq_zero (h : (g : Matrix (Fin 2) (Fin 2) R).trace = 0) :
     mk g ^ 2 = 1 := by
   rw [← map_pow, sq, mk_eq_one]
   exact GeneralLinearGroup.mul_self_mem_center_of_trace_eq_zero h
 
-/-- A traceless invertible `2 × 2` matrix is not scalar when `2 ≠ 0`, since a scalar `u` has
-trace `2 u`. -/
+/-- A traceless invertible $`2 \times 2` matrix is not scalar when $`2 \ne 0`, since a scalar $`u`
+has trace $`2 u`. -/
 theorem mk_ne_one_of_trace_eq_zero (h2 : (2 : R) ≠ 0)
     (h : (g : Matrix (Fin 2) (Fin 2) R).trace = 0) : mk g ≠ 1 := by
   rw [Ne, mk_eq_one, GeneralLinearGroup.center_eq_range_scalar]
@@ -94,8 +99,9 @@ end CommRing
 
 variable {K : Type*} [Field K] {g : GL (Fin 2) K}
 
-/-- **A lift of a nontrivial involution of `PGL(2, K)` is traceless.** If `g ^ 2 = c • 1` and
-`trace g ≠ 0`, Cayley–Hamilton exhibits `g` as the scalar `(c + det g) / trace g`. -/
+/-- *A lift of a nontrivial involution of $`\operatorname{PGL}(2, K)` is traceless.* If
+$`g^2 = c \cdot 1` and {tactic}`trace g ≠ 0`, Cayley–Hamilton exhibits {lean}`g` as the scalar
+$`(c + \det g) / \operatorname{trace}(g)`. -/
 theorem trace_eq_zero_of_mk_sq_eq_one (hsq : mk g ^ 2 = 1) (hne : mk g ≠ 1) :
     (g : Matrix (Fin 2) (Fin 2) K).trace = 0 := by
   rw [← map_pow, mk_eq_one, GeneralLinearGroup.mem_center_iff_val_mem_range_scalar,
@@ -104,17 +110,17 @@ theorem trace_eq_zero_of_mk_sq_eq_one (hsq : mk g ^ 2 = 1) (hne : mk g ≠ 1) :
   exact hne (mk_eq_one.2 (GeneralLinearGroup.mem_center_iff_val_mem_range_scalar.2
     (mem_range_scalar_of_sq_mem_range_scalar_of_trace_ne_zero_fin_two htr hsq)))
 
-/-- When `2 ≠ 0`, the class of an invertible `2 × 2` matrix in `PGL(2, K)` has order two exactly
-when the matrix is traceless. -/
+/-- When $`2 \ne 0`, the class of an invertible $`2 \times 2` matrix in $`\operatorname{PGL}(2, K)`
+has order two exactly when the matrix is traceless. -/
 theorem orderOf_mk_eq_two_iff_trace_eq_zero (h2 : (2 : K) ≠ 0) :
     orderOf (mk g) = 2 ↔ (g : Matrix (Fin 2) (Fin 2) K).trace = 0 := by
   rw [orderOf_eq_prime_iff]
   exact ⟨fun h ↦ trace_eq_zero_of_mk_sq_eq_one h.1 h.2,
     fun h ↦ ⟨mk_sq_eq_one_of_trace_eq_zero h, mk_ne_one_of_trace_eq_zero h2 h⟩⟩
 
-/-- **Lifts of a Klein four subgroup of `PGL(2, K)` anticommute.** If the classes of `a`, `b` and
-`a * b` are nontrivial involutions, then `a`, `b` and `a * b` are traceless, hence
-`a * b = -(b * a)`. -/
+/-- *Lifts of a Klein four subgroup of $`\operatorname{PGL}(2, K)` anticommute.* If the classes of
+{lean}`a`, {lean}`b` and $`a \cdot b` are nontrivial involutions, then {lean}`a`, {lean}`b` and
+$`a \cdot b` are traceless, hence $`a \cdot b = -(b \cdot a)`. -/
 theorem mul_eq_neg_mul_of_mk_sq_eq_one {a b : GL (Fin 2) K} (ha : mk a ^ 2 = 1) (hb : mk b ^ 2 = 1)
     (hab : mk (a * b) ^ 2 = 1) (ha₁ : mk a ≠ 1) (hb₁ : mk b ≠ 1) (hab₁ : mk (a * b) ≠ 1) :
     (a : Matrix (Fin 2) (Fin 2) K) * b = -((b : Matrix (Fin 2) (Fin 2) K) * a) := by
@@ -131,9 +137,9 @@ section Monoid
 
 variable {G : Type*} [Monoid G] {K : Type*} [Field K] {ρ : G →* GL (Fin 2) K}
 
-/-- If the classes of `ρ g`, `ρ h` and `ρ (g * h)` are nontrivial involutions of `PGL(2, K)`, that
-is, the projective image of `ρ` contains a Klein four group, then `ρ` has no invariant line when
-`2 ≠ 0`. -/
+/-- If the classes of {lean}`ρ g`, {lean}`ρ h` and {lean}`ρ (g * h)` are nontrivial involutions of
+$`\operatorname{PGL}(2, K)`, that is, the projective image of {lean}`ρ` contains a Klein four group,
+then {lean}`ρ` has no invariant line when $`2 \ne 0`. -/
 theorem not_hasInvariantLine_of_mk_sq_eq_one (h2 : (2 : K) ≠ 0) {g h : G}
     (hg : ProjGenLinGroup.mk (ρ g) ^ 2 = 1) (hh : ProjGenLinGroup.mk (ρ h) ^ 2 = 1)
     (hgh : ProjGenLinGroup.mk (ρ (g * h)) ^ 2 = 1) (hg₁ : ProjGenLinGroup.mk (ρ g) ≠ 1)
@@ -147,7 +153,7 @@ end Monoid
 
 variable {G : Type*} [Group G] {K : Type*} [Field K] {ρ : G →* GL (Fin 2) K}
 
-/-- **A representation with Klein four projective image has no invariant line** when `2 ≠ 0`. -/
+/-- *A representation with Klein four projective image has no invariant line* when $`2 \ne 0`. -/
 theorem not_hasInvariantLine_of_isKleinFour (h2 : (2 : K) ≠ 0) [IsKleinFour ρ.projectiveImage] :
     ¬ ρ.HasInvariantLine := by
   obtain ⟨e⟩ := IsKleinFour.nonempty_mulEquiv (G₁ := ρ.projectiveImage)
@@ -175,18 +181,20 @@ theorem not_hasInvariantLine_of_isKleinFour (h2 : (2 : K) ≠ 0) [IsKleinFour ρ
   · rw [hgh]
     exact hne (by simp only [x, y, map_mul, MulEquiv.apply_symm_apply]; decide)
 
-/-- A representation whose projective image is isomorphic to `(ℤ/2)²` has no invariant line when
-`2 ≠ 0`. This is the form of `not_hasInvariantLine_of_isKleinFour` for a projective image given
-with an explicit isomorphism, as in the exceptional branch of Caraiani–Newton, Lemma 5.6.5. -/
+/-- A representation whose projective image is isomorphic to $`(\mathbb{Z}/2)^2` has no invariant
+line when $`2 \ne 0`. This is the form of {name}`not_hasInvariantLine_of_isKleinFour` for a
+projective image given with an explicit isomorphism, as in the exceptional branch of
+Caraiani–Newton, Lemma 5.6.5. -/
 theorem not_hasInvariantLine_of_mulEquiv (h2 : (2 : K) ≠ 0)
     (e : ρ.projectiveImage ≃* Multiplicative (ZMod 2 × ZMod 2)) : ¬ ρ.HasInvariantLine :=
   have := e.isKleinFour_congr.mpr inferInstance
   not_hasInvariantLine_of_isKleinFour h2
 
-/-- If every class of `ρ` in `PGL(2, K)` squares to the identity and `2 ≠ 0`, the classes `a`, `b`
-of `ρ g₁`, `ρ g₂` are distinct and nontrivial, then every class is `1`, `a`, `b` or `a * b`: a lift
-of any other class would anticommute with lifts of `a`, `b` and `a * b`, but anticommuting with the
-first two makes it commute with their product. -/
+/-- If every class of {lean}`ρ` in $`\operatorname{PGL}(2, K)` squares to the identity and
+$`2 \ne 0`, the classes $`a`, $`b` of {lean}`ρ g₁`, {lean}`ρ g₂` are distinct and nontrivial, then
+every class is $`1`, $`a`, $`b` or $`a \cdot b`: a lift of any other class would anticommute with
+lifts of $`a`, $`b` and $`a \cdot b`, but anticommuting with the first two makes it commute with
+their product. -/
 private theorem mk_mem_of_forall_mk_sq_eq_one (h2 : (2 : K) ≠ 0)
     (hsq : ∀ g, ProjGenLinGroup.mk (ρ g) ^ 2 = 1) {g₁ g₂ : G}
     (hg₁ : ProjGenLinGroup.mk (ρ g₁) ≠ 1) (hg₂ : ProjGenLinGroup.mk (ρ g₂) ≠ 1)
@@ -230,10 +238,10 @@ private theorem mk_mem_of_forall_mk_sq_eq_one (h2 : (2 : K) ≠ 0)
     exact (smul_eq_zero.1 h2M).resolve_left h2
   exact (ρ (g * g₁ * g₂)).ne_zero hM0
 
-/-- **Projective images of exponent two.** Let `K` be algebraically closed with `2 ≠ 0`. If the
-class of every `ρ g` in `PGL(2, K)` squares to the identity and `ρ` has no invariant line, then
-the projective image of `ρ` is a Klein four group: it has two distinct nontrivial classes `a`, `b`
-and consists of `1`, `a`, `b` and `a * b`. -/
+/-- *Projective images of exponent two.* Let {lean}`K` be algebraically closed with $`2 \ne 0`. If
+the class of every $`\rho g` in $`\operatorname{PGL}(2, K)` squares to the identity and {lean}`ρ`
+has no invariant line, then the projective image of {lean}`ρ` is a Klein four group: it has two
+distinct nontrivial classes $`a`, $`b` and consists of $`1`, $`a`, $`b` and $`a \cdot b`. -/
 theorem isKleinFour_projectiveImage_of_forall_mk_sq_eq_one [IsAlgClosed K] (h2 : (2 : K) ≠ 0)
     (hsq : ∀ g, ProjGenLinGroup.mk (ρ g) ^ 2 = 1) (hρ : ¬ ρ.HasInvariantLine) :
     IsKleinFour ρ.projectiveImage := by

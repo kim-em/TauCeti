@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.Weyl
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Transvection
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.ProjectiveImage
 
+set_option doc.verso true
+
 /-! # Conjugation of opposite projective root subgroups
 
 Weyl conjugation transports a projective root subgroup to the opposite subgroup and negates
@@ -72,7 +74,7 @@ theorem transvection_projectiveImage_conj_swap (hij : i ≠ j) :
 
 
 /-- The native special-linear unit-parameter Weyl word exchanges projective transvections and
-rescales the root parameter by `-t⁻²`. -/
+rescales the root parameter by $`-t^{-2}`. -/
 @[simp]
 theorem projective_transvection_conj_weylUnit (hij : i ≠ j) (t : Rˣ) (a : R) :
     ProjGenLinGroup.mk (SpecialLinearGroup.toGL (SpecialLinearGroup.transvectionWeylUnit hij t)) *
@@ -87,7 +89,7 @@ theorem projective_transvection_conj_weylUnit (hij : i ≠ j) (t : Rˣ) (a : R) 
       (SpecialLinearGroup.transvectionWeylUnit_mul_transvection_mul_inv hij t a)
 
 /-- The native special-linear unit-parameter Weyl word exchanges opposite projective
-transvections and rescales their parameter by `-t²`. -/
+transvections and rescales their parameter by $`-t^2`. -/
 @[simp]
 theorem projective_transvection_conj_weylUnit_symm (hij : i ≠ j) (t : Rˣ) (a : R) :
     ProjGenLinGroup.mk (SpecialLinearGroup.toGL (SpecialLinearGroup.transvectionWeylUnit hij t)) *

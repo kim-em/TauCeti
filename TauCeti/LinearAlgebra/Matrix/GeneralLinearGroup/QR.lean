@@ -10,30 +10,36 @@ public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Basic
 
 import TauCeti.Analysis.InnerProductSpace.GramSchmidt.BlockTriangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The weighted block-triangular `QR` factorization of an invertible matrix
+# The weighted block-triangular $`QR` factorization of an invertible matrix
 
-Every invertible matrix `g : GL ι 𝕜` over `ℝ` or `ℂ` factors as `g = U b` with `U` unitary and `b`
-in the block upper-triangular subgroup `TauCeti.blockTriangularGroup 𝕜 wt` for any weight
-`wt : ι → α` into a linear order `α`. Taking `wt = id` recovers the classical upper-triangular `QR`
-factorization `g = U b` with `b ∈ upperTriangularGroup ι 𝕜`.
+Every invertible matrix $`g : \operatorname{GL} \iota \mathbb{k}` over $`\mathbb{R}` or
+$`\mathbb{C}` factors as $`g = U b` with $`U` unitary and $`b` in the block upper-triangular
+subgroup {name}`TauCeti.blockTriangularGroup` of 𝕜 and $`wt` for any weight $`wt : \iota \to \alpha`
+into a linear order $`\alpha`. Taking $`wt = \operatorname{id}` recovers the classical
+upper-triangular $`QR` factorization $`g = U b` with
+$`b \in \operatorname{upperTriangularGroup}(\iota, \mathbb{k})`.
 
 The proof applies weighted block-triangular Gram–Schmidt orthonormalization
-(`Matrix.exists_blockTriangular_conjTranspose_mul_self_eq_one_of_injective`) to `g` to obtain
-`P : GL ι 𝕜` block upper triangular for `wt` with `(g * P)ᴴ * (g * P) = 1`; then `U = g * P` is
-unitary and `b = U⁻¹ * g = P⁻¹` lies in `blockTriangularGroup 𝕜 wt`.
+({name}`Matrix.exists_blockTriangular_conjTranspose_mul_self_eq_one_of_injective`) to $`g` to obtain
+$`P : \operatorname{GL} \iota \mathbb{k}` block upper triangular for $`wt` with
+$`(g \cdot P)^{H} \cdot (g \cdot P) = 1`; then $`U = g \cdot P` is unitary and
+$`b = U^{-1} \cdot g = P^{-1}` lies in $`\operatorname{blockTriangularGroup}(\mathbb{k}, wt)`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.exists_mem_blockTriangularGroup_toUnits_mul_eq`: every invertible
-  matrix over `ℝ` or `ℂ` is a unitary matrix times an element of
-  `TauCeti.blockTriangularGroup 𝕜 wt`.
+* {forward}`Matrix.GeneralLinearGroup.exists_mem_blockTriangularGroup_toUnits_mul_eq`: every
+  invertible matrix over $`\mathbb{R}` or $`\mathbb{C}` is a unitary matrix times an element of
+  $`\operatorname{blockTriangularGroup}(\mathbb{k}, wt)`.
 
 ## References
 
-* R. A. Horn and C. R. Johnson, *Matrix Analysis*, second edition, Cambridge University Press,
-  2013, Section 2.1 (the `QR` factorization).
+* R. A. Horn and C. R. Johnson, _Matrix Analysis_, second edition, Cambridge University Press,
+  2013, Section 2.1 (the $`QR` factorization).
 -/
 
 public section
@@ -44,9 +50,12 @@ namespace Matrix.GeneralLinearGroup
 
 variable {ι α 𝕜 : Type*} [Fintype ι] [DecidableEq ι] [LinearOrder α] [RCLike 𝕜]
 
-/-- **Weighted block-triangular `QR` factorization:** every invertible matrix `g : GL ι 𝕜` over `ℝ`
-or `ℂ` factors as `Unitary.toUnits U * b = g` with `U : unitaryGroup ι 𝕜` and
-`b ∈ TauCeti.blockTriangularGroup 𝕜 wt`. -/
+/-- *Weighted block-triangular $`QR` factorization:* every invertible matrix {lean}`g : GL ι 𝕜` over
+$`\mathbb{R}` or $`\mathbb{C}` factors as
+{lean}`∃ (U : unitaryGroup ι 𝕜) (b : GL ι 𝕜), Unitary.toUnits U * b = g` with
+$`U : \operatorname{unitaryGroup}(\iota, \mathbb{k})` and $`b` in
+{lean}`TauCeti.blockTriangularGroup 𝕜 wt`.
+-/
 theorem exists_mem_blockTriangularGroup_toUnits_mul_eq (g : GL ι 𝕜) (wt : ι → α) :
     ∃ U : unitaryGroup ι 𝕜, ∃ b ∈ blockTriangularGroup 𝕜 wt, Unitary.toUnits U * b = g := by
   obtain ⟨P, hP_tri, hP_orth⟩ :=

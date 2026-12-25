@@ -7,25 +7,31 @@ module
 
 public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Orthogonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The unitary orthogonal matrices are real
 
-Over `𝕜 = ℝ` or `ℂ`, a matrix that is both orthogonal (`Aᵀ A = 1`) and unitary (`Aᴴ A = 1`) has
-real entries, since `Aᵀ = A⁻¹ = Aᴴ`. This file identifies the unitary elements of
-`TauCeti.GLOrthogonal n 𝕜` and `TauCeti.GLSpecialOrthogonal n 𝕜` with the images of the real
-orthogonal and special orthogonal groups under the change of scalars
-`Matrix.GeneralLinearGroup.map (algebraMap ℝ 𝕜)`. Over `ℂ` these are `O(n, ℂ) ∩ U(n) = O(n)` and
-`SO(n, ℂ) ∩ U(n) = SO(n)`.
+Over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, a matrix that is both orthogonal ($`A^T A = 1`)
+and unitary ($`A^H A = 1`) has real entries, since $`A^T = A^{-1} = A^H`. This file identifies the
+unitary elements of
+{lean}`fun (n 𝕜 : Type) [Fintype n] [DecidableEq n] [RCLike 𝕜] => TauCeti.GLOrthogonal n 𝕜` and
+{lean}`fun (n 𝕜 : Type) [Fintype n] [DecidableEq n] [RCLike 𝕜] => TauCeti.GLSpecialOrthogonal n 𝕜`
+with the images of the real orthogonal and special orthogonal groups under the change of scalars
+{lean}`fun (n 𝕜 : Type) [Fintype n] [DecidableEq n] [RCLike 𝕜] => Matrix.GeneralLinearGroup.map (n := n) (algebraMap ℝ 𝕜)`.
+Over $`\mathbb{C}` these are $`O(n, \mathbb{C}) \cap U(n) = O(n)` and
+$`\operatorname{SO}(n, \mathbb{C}) \cap U(n) = \operatorname{SO}(n)`.
 
 ## Main results
 
-* `TauCeti.GLOrthogonal.inf_unitarySubgroup_eq_map_real`: the unitary elements of `O(n, 𝕜)` are
-  the real orthogonal matrices.
-* `TauCeti.GLSpecialOrthogonal.inf_unitarySubgroup_eq_map_real`: the unitary elements of
-  `SO(n, 𝕜)` are the real special orthogonal matrices.
-* `Matrix.exists_mem_orthogonalGroup_map_eq_of_mul_transpose_eq_one`: a unitary matrix `O` with
-  `O Oᵀ = 1` is a real orthogonal matrix.
+* {forward}`TauCeti.GLOrthogonal.inf_unitarySubgroup_eq_map_real`: the unitary elements of
+  $`O(n, \mathbb{k})` are the real orthogonal matrices.
+* {forward}`TauCeti.GLSpecialOrthogonal.inf_unitarySubgroup_eq_map_real`: the unitary elements of
+  $`\operatorname{SO}(n, \mathbb{k})` are the real special orthogonal matrices.
+* {forward}`Matrix.exists_mem_orthogonalGroup_map_eq_of_mul_transpose_eq_one`: a unitary matrix $`O`
+  with $`O O^T = 1` is a real orthogonal matrix.
 -/
 
 public section
@@ -40,8 +46,9 @@ namespace GLOrthogonal
 
 variable (n) (𝕜 : Type*) [RCLike 𝕜]
 
-/-- **`O(n, 𝕜) ∩ U(n) = O(n)`.** The unitary elements of the orthogonal group over `𝕜 = ℝ` or `ℂ`
-are exactly the images of the real orthogonal matrices. -/
+/-- *$`O(n, \mathbb{k}) \cap U(n) = O(n)`.* The unitary elements of the orthogonal group over
+$`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` are exactly the images of the real orthogonal matrices.
+-/
 theorem inf_unitarySubgroup_eq_map_real :
     GLOrthogonal n 𝕜 ⊓ unitarySubgroup (GL n 𝕜) =
       (GLOrthogonal n ℝ).map (Matrix.GeneralLinearGroup.map (algebraMap ℝ 𝕜)) := by
@@ -79,8 +86,9 @@ namespace GLSpecialOrthogonal
 
 variable (n) (𝕜 : Type*) [RCLike 𝕜]
 
-/-- **`SO(n, 𝕜) ∩ U(n) = SO(n)`.** The unitary elements of the special orthogonal group over
-`𝕜 = ℝ` or `ℂ` are exactly the images of the real special orthogonal matrices. -/
+/-- *$`\operatorname{SO}(n, \mathbb{k}) \cap U(n) = \operatorname{SO}(n)`.* The unitary elements of
+the special orthogonal group over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` are exactly the images
+of the real special orthogonal matrices. -/
 theorem inf_unitarySubgroup_eq_map_real :
     GLSpecialOrthogonal n 𝕜 ⊓ unitarySubgroup (GL n 𝕜) =
       (GLSpecialOrthogonal n ℝ).map (Matrix.GeneralLinearGroup.map (algebraMap ℝ 𝕜)) := by
@@ -111,8 +119,9 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n] {𝕜 : Type*} [RCLike 𝕜]
 
-/-- A unitary matrix `O` over `𝕜 = ℝ` or `ℂ` with `O Oᵀ = 1` is the image of a real orthogonal
-matrix: the matrix form of `TauCeti.GLOrthogonal.inf_unitarySubgroup_eq_map_real`. -/
+/-- A unitary matrix {lean}`O` over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` with $`O O^T = 1` is
+the image of a real orthogonal matrix: the matrix form of
+{name}`TauCeti.GLOrthogonal.inf_unitarySubgroup_eq_map_real`. -/
 theorem exists_mem_orthogonalGroup_map_eq_of_mul_transpose_eq_one (O : unitaryGroup n 𝕜)
     (hO : (O : Matrix n n 𝕜) * (O : Matrix n n 𝕜)ᵀ = 1) :
     ∃ N ∈ orthogonalGroup n ℝ, N.map (algebraMap ℝ 𝕜) = O := by

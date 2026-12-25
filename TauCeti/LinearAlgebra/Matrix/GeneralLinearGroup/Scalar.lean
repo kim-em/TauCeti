@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplying by a scalar element of the general linear group
 
-Multiplying an element of `GL n R` by the scalar matrix `Matrix.GeneralLinearGroup.scalar n u` of
-a unit `u` scales its underlying matrix by `u`: on the left over any semiring, and on the right
-over a commutative semiring. Consequently it rescales the congruate `g M gᵀ` of a matrix `M` by `u²`
-(`Matrix.GeneralLinearGroup.coe_scalar_mul_mul_mul_transpose`). The scalar matrix of a unit
+Multiplying an element of $`\operatorname{GL}(n, R)` by the scalar matrix
+{name}`Matrix.GeneralLinearGroup.scalar` (applied to $`n` and $`u`) of a unit $`u` scales its
+underlying matrix by $`u`: on the left over any semiring, and on the right over a commutative
+semiring. Consequently it rescales the congruate $`g M g^T` of a matrix $`M` by $`u^2`
+({forward}`Matrix.GeneralLinearGroup.coe_scalar_mul_mul_mul_transpose`). The scalar matrix of a unit
 squaring to one is an involution.
 -/
 
@@ -23,12 +27,12 @@ namespace Matrix.GeneralLinearGroup
 
 variable {n R : Type*} [Fintype n] [DecidableEq n]
 
-/-- Left multiplication by the scalar matrix of `u` is scalar multiplication by `u`. -/
+/-- Left multiplication by the scalar matrix of {lean}`u` is scalar multiplication by {lean}`u`. -/
 theorem coe_scalar_mul [Semiring R] (u : Rˣ) (g : GL n R) :
     ((scalar n u * g : GL n R) : Matrix n n R) = (u : R) • (g : Matrix n n R) := by
   rw [Units.val_mul, coe_scalar, scalar_apply, smul_eq_diagonal_mul]
 
-/-- Right multiplication by the scalar matrix of `u` is scalar multiplication by `u`. -/
+/-- Right multiplication by the scalar matrix of {lean}`u` is scalar multiplication by {lean}`u`. -/
 theorem coe_mul_scalar [CommSemiring R] (g : GL n R) (u : Rˣ) :
     ((g * scalar n u : GL n R) : Matrix n n R) = (u : R) • (g : Matrix n n R) := by
   rw [Units.val_mul, coe_scalar, scalar_apply, smul_eq_mul_diagonal]
@@ -44,8 +48,8 @@ theorem scalar_mul_cancel_left_of_sq_eq_one [Semiring R] {u : Rˣ} (hu : u ^ 2 =
     (g : GL n R) : scalar n u * (scalar n u * g) = g := by
   rw [← mul_assoc, scalar_mul_scalar_eq_one_of_sq_eq_one hu, one_mul]
 
-/-- Left multiplication of `g` by the scalar matrix of `u` rescales the congruate `g M gᵀ` by
-`u²`. -/
+/-- Left multiplication of {lean}`g` by the scalar matrix of {lean}`u` rescales the congruate
+$`g M g^T` by $`u^2`. -/
 theorem coe_scalar_mul_mul_mul_transpose [CommSemiring R] (u : Rˣ) (g : GL n R)
     (M : Matrix n n R) :
     ((scalar n u * g : GL n R) : Matrix n n R) * M * ((scalar n u * g : GL n R) : Matrix n n R)ᵀ =

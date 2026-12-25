@@ -10,50 +10,55 @@ public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Basic
 import TauCeti.Algebra.Module.StablyFree.Semilocal
 import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity on unimodular frames over semilocal rings
 
-A unimodular `k`-frame of `Rⁿ` is an `n × k` matrix `A` with a left inverse `B * A = 1`: its
-columns form a basis of a free direct summand of `Rⁿ`. The general linear group `GL n R` acts on
-the `n × k` matrices by left multiplication, and this action preserves frames, `B * g⁻¹` being a
-left inverse of `g • A`; it acts on the set `TauCeti.unimodularFrames R n k` of frames.
-The standard frame `(1 : Matrix n n R).submatrix id f` of an injective
-`f : k → n` is the frame of the standard basis vectors `e_(f a)`; its stabiliser is computed in
-`TauCeti.stabilizer_submatrix_one` and, for the first `r` standard basis vectors of `Rⁿ`, it is the
-affine group `A_{n-r,r}(R)` of `TauCeti.stabilizerCastLEEquivAffineGroup`.
+A unimodular $`k`-frame of $`R^n` is an $`n \times k` matrix $`A` with a left inverse
+$`B \cdot A = 1`: its columns form a basis of a free direct summand of $`R^n`. The general linear
+group $`\operatorname{GL}(n, R)` acts on the $`n \times k` matrices by left multiplication, and this
+action preserves frames, $`B \cdot g^{-1}` being a left inverse of $`g \cdot A`; it acts on the set
+{name}`TauCeti.unimodularFrames` for $`R`, $`n` and $`k` of frames. The standard frame
+$`\operatorname{submatrix}(1, \operatorname{id}, f)` of an injective $`f : k \to n` is the frame of
+the standard basis vectors $`e_{f a}`; its stabiliser is computed in
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.VanDerKallen")}`TauCeti.stabilizer_submatrix_one`
+and, for the first $`r` standard basis vectors of $`R^n`, it is the affine group $`A_{n-r,r}(R)` of
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Affine")}`TauCeti.stabilizerCastLEEquivAffineGroup`.
 
-Over a commutative semilocal ring, one with finitely many maximal ideals, `GL n R` acts
-transitively on the `k`-frames of `Rⁿ` for every `k`: every frame is the first `k` columns of an
-invertible matrix, that is, it completes to a basis of `Rⁿ`. If `B * A = 1`, then `Rⁿ` is the direct
-sum of the image of `A`, free of rank `k`, and the kernel of `B`; this kernel is therefore finitely
-generated and stably free, hence free of rank `n - k` over a semilocal ring
-(`Module.free_of_isStablyFree_of_finite_maximalSpectrum`). Two frames `A` and `A'` have isomorphic
-complements, and the isomorphism of `Rⁿ` sending `A` to `A'` and one complement onto the other is
-the required matrix.
+Over a commutative semilocal ring, one with finitely many maximal ideals, $`\operatorname{GL}(n, R)`
+acts transitively on the $`k`-frames of $`R^n` for every $`k`: every frame is the first $`k` columns
+of an invertible matrix, that is, it completes to a basis of $`R^n`. If $`B \cdot A = 1`, then
+$`R^n` is the direct sum of the image of $`A`, free of rank $`k`, and the kernel of $`B`; this
+kernel is therefore finitely generated and stably free, hence free of rank $`n - k` over a semilocal
+ring ({name}`Module.free_of_isStablyFree_of_finite_maximalSpectrum`). Two frames $`A` and $`A'` have
+isomorphic complements, and the isomorphism of $`R^n` sending $`A` to $`A'` and one complement onto
+the other is the required matrix.
 
-Without the semilocal hypothesis transitivity fails: over `ℝ[x, y, z] ⧸ (x² + y² + z² - 1)` the
-unimodular vector `(x, y, z)` is the frame of no basis of `R³`, the tangent bundle of the sphere
-being stably free and not free.
+Without the semilocal hypothesis transitivity fails: over
+$`\mathbb{R}[x, y, z] / (x^2 + y^2 + z^2 - 1)` the unimodular vector $`(x, y, z)` is the frame of no
+basis of $`R^3`, the tangent bundle of the sphere being stably free and not free.
 
 ## Main results
 
-* `TauCeti.exists_smul_eq_of_mul_eq_one`: over a semilocal ring, any two `k`-frames of `Rⁿ` lie in
-  the same orbit of `GL n R`.
-* `TauCeti.orbit_eq_unimodularFrames`: over a semilocal ring, the orbit of any `k`-frame of `Rⁿ`
-  is the set `TauCeti.unimodularFrames R n k` of all `k`-frames.
-* `TauCeti.orbit_submatrix_one`: over a semilocal ring, the orbit of the standard frame of an
-  injective `f : k → n` consists of exactly the `n × k` matrices with a left inverse.
-* `Matrix.exists_toCols₁_eq_iff`: a matrix over a semilocal ring is the first columns of an
+* {forward}`TauCeti.exists_smul_eq_of_mul_eq_one`: over a semilocal ring, any two $`k`-frames of
+  $`R^n` lie in the same orbit of $`\operatorname{GL}(n, R)`.
+* {forward}`TauCeti.orbit_eq_unimodularFrames`: over a semilocal ring, the orbit of any $`k`-frame
+  of $`R^n` is the set {name}`TauCeti.unimodularFrames` for $`R`, $`n` and $`k` of all $`k`-frames.
+* {forward}`TauCeti.orbit_submatrix_one`: over a semilocal ring, the orbit of the standard frame of
+  an injective $`f : k \to n` consists of exactly the $`n \times k` matrices with a left inverse.
+* {forward}`Matrix.exists_toCols₁_eq_iff`: a matrix over a semilocal ring is the first columns of an
   invertible matrix if and only if it has a left inverse.
-* `Matrix.exists_toRows₂_inv_eq_of_transpose_mem_unimodularFrames`: a matrix over a semilocal
-  ring whose transpose is a frame is the last rows of the inverse of an invertible matrix.
-* `Matrix.exists_toRows₂_inv_eq_iff`: a matrix over a semilocal ring is the last rows of the
-  inverse of an invertible matrix if and only if it has a right inverse.
+* {forward}`Matrix.exists_toRows₂_inv_eq_of_transpose_mem_unimodularFrames`: a matrix over a
+  semilocal ring whose transpose is a frame is the last rows of the inverse of an invertible matrix.
+* {forward}`Matrix.exists_toRows₂_inv_eq_iff`: a matrix over a semilocal ring is the last rows of
+  the inverse of an invertible matrix if and only if it has a right inverse.
 
 ## References
 
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   2.4 (unimodular sequences).
 * Yu. P. Nesterenko, A. A. Suslin, *Homology of the full linear group over a local ring, and
   Milnor's K-theory*, Izv. Akad. Nauk SSSR Ser. Mat. 53 (1989), §1.
@@ -73,8 +78,8 @@ section Complement
 
 variable [Fintype k]
 
-/-- A frame `A` with left inverse `B` splits `Rⁿ` as `Rᵏ × ker B`, by `(x, m) ↦ A x + m`, with
-inverse `v ↦ (B v, v - A B v)`. -/
+/-- A frame {lean}`A` with left inverse {lean}`B` splits $`R^n` as $`R^k \times \ker B`, by
+$`(x, m) \mapsto A x + m`, with inverse $`v \mapsto (B v, v - A B v)`. -/
 private def frameComplEquiv {A : Matrix n k R} {B : Matrix k n R} (h : B * A = 1) :
     ((k → R) × LinearMap.ker B.mulVecLin) ≃ₗ[R] (n → R) :=
   LinearEquiv.ofLinearMap (A.mulVecLin.coprod (LinearMap.ker B.mulVecLin).subtype)
@@ -94,8 +99,8 @@ private theorem frameComplEquiv_symm_mulVec {A : Matrix n k R} {B : Matrix k n R
   rw [LinearEquiv.symm_apply_eq, frameComplEquiv_apply, Submodule.coe_zero, add_zero]
 
 omit [DecidableEq n] in
-/-- Over a semilocal ring, the kernel of a left inverse `B` of a frame `A` is free, of rank
-`card n - card k`. -/
+/-- Over a semilocal ring, the kernel of a left inverse {lean}`B` of a frame {lean}`A` is free, of
+rank $`\operatorname{card} n - \operatorname{card} k`. -/
 private theorem nonempty_basis_ker [Finite (MaximalSpectrum R)] [Nontrivial R]
     {A : Matrix n k R} {B : Matrix k n R} (h : B * A = 1) :
     Nonempty (Module.Basis (Fin (Fintype.card n - Fintype.card k)) R
@@ -117,9 +122,9 @@ end Complement
 
 variable [Finite k]
 
-/-- Over a commutative semilocal ring `R`, `GL n R` acts transitively on the unimodular `k`-frames
-of `Rⁿ`: if the `n × k` matrices `A` and `A'` have left inverses, then `g • A = A'` for some
-invertible `g`. -/
+/-- Over a commutative semilocal ring {lean}`R`, {lean}`GL n R` acts transitively on the unimodular
+{lean}`k`-frames of $`R^n`: if the $`n \times k` matrices {lean}`A` and {lean}`A'` have left
+inverses, then $`g \cdot A = A'` for some invertible $`g`. -/
 theorem exists_smul_eq_of_mul_eq_one [Finite (MaximalSpectrum R)] {A A' : Matrix n k R}
     {B B' : Matrix k n R} (h : B * A = 1) (h' : B' * A' = 1) : ∃ g : GL n R, g • A = A' := by
   cases subsingleton_or_nontrivial R
@@ -140,8 +145,9 @@ theorem exists_smul_eq_of_mul_eq_one [Finite (MaximalSpectrum R)] {A A' : Matrix
     mulVecLin_apply, ← mulVec_mulVec, hg]
   simp [L, e, e', frameComplEquiv_symm_mulVec, frameComplEquiv_apply]
 
-/-- Over a commutative semilocal ring, the orbit under `GL n R` of a unimodular `k`-frame of `Rⁿ`
-is the set of all unimodular `k`-frames, the `n × k` matrices with a left inverse. -/
+/-- Over a commutative semilocal ring, the orbit under {lean}`GL n R` of a unimodular
+{lean}`k`-frame of $`R^n` is the set of all unimodular {lean}`k`-frames, the $`n \times k` matrices
+with a left inverse. -/
 theorem orbit_eq_unimodularFrames [Finite (MaximalSpectrum R)] {A : Matrix n k R}
     (hA : A ∈ unimodularFrames R n k) :
     MulAction.orbit (GL n R) A = unimodularFrames R n k := by
@@ -152,9 +158,10 @@ theorem orbit_eq_unimodularFrames [Finite (MaximalSpectrum R)] {A : Matrix n k R
     obtain ⟨_, h'⟩ := mem_unimodularFrames_iff.1 hA'
     exact exists_smul_eq_of_mul_eq_one h h'
 
-/-- Over a commutative semilocal ring, the orbit under `GL n R` of the standard frame
-`(e_(f a))_a` of an injective `f : k → n` is the set of all unimodular `k`-frames of `Rⁿ`, the
-`n × k` matrices with a left inverse: every unimodular frame completes to a basis of `Rⁿ`. -/
+/-- Over a commutative semilocal ring, the orbit under {lean}`GL n R` of the standard frame
+$`(e_{f a})_a` of an injective $`f : k \to n` is the set of all unimodular {lean}`k`-frames of
+$`R^n`, the $`n \times k` matrices with a left inverse: every unimodular frame completes to a basis
+of $`R^n`. -/
 theorem orbit_submatrix_one [Finite (MaximalSpectrum R)] {f : k → n}
     (hf : Function.Injective f) :
     MulAction.orbit (GL n R) ((1 : Matrix n n R).submatrix id f) = unimodularFrames R n k :=
@@ -170,10 +177,15 @@ variable {R b a : Type*} [CommRing R] [Fintype b] [Fintype a]
 /-- Over a commutative semilocal ring, a matrix is the first columns of an invertible
 matrix if and only if it has a left inverse.
 
-This is the integral-ring counterpart of [ShortProof], `lsernau/grh-lean` at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`,
+This is the integral-ring counterpart of \[ShortProof\],
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1],
 [grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean)
-(`New.IsValuationPair.exists_firstCols_iff`). The proof here is independent. -/
+([New.IsValuationPair.exists_firstCols_iff][PartnerAlgebra-227]). The proof here is independent.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PartnerAlgebra-227]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/General/LinearAlgebra/PartnerAlgebra.lean#L227
+-/
 theorem exists_toCols₁_eq_iff [Finite (MaximalSpectrum R)] (y : Matrix (b ⊕ a) b R) :
     (∃ k : GL (b ⊕ a) R, (k : Matrix (b ⊕ a) (b ⊕ a) R).toCols₁ = y) ↔
       ∃ t : Matrix b (b ⊕ a) R, t * y = 1 := by

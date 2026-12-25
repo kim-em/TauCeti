@@ -8,6 +8,8 @@ module
 public import TauCeti.GroupTheory.NormalSubgroup.Perfect.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Simple
 
+set_option doc.verso true
+
 /-!
 # Normal subgroups of products of symplectic matrix groups
 

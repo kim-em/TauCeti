@@ -16,77 +16,86 @@ public import TauCeti.Topology.Algebra.UnitaryGroup
 
 import Mathlib.Analysis.CStarAlgebra.ContinuousFunctionalCalculus.Basic
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The maximal compact subgroups of the real and complex general linear groups
 
-For `𝕜 = ℝ` or `ℂ` and a finite index type `ι`, the unitary subgroup `U = unitarySubgroup (GL ι 𝕜)`
-(the orthogonal group `O(n)` over `ℝ`, the unitary group `U(n)` over `ℂ`) is a compact subgroup of
-`GL ι 𝕜` (`Matrix.GeneralLinearGroup.isCompact_unitarySubgroup`), and it is the largest compact
+For $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` and a finite index type $`\iota`, the unitary
+subgroup $`U = \operatorname{unitarySubgroup}(\operatorname{GL}(\iota, \mathbb{k}))` (the orthogonal
+group $`O(n)` over $`\mathbb{R}`, the unitary group $`U(n)` over $`\mathbb{C}`) is a compact
+subgroup of $`\operatorname{GL} \iota \mathbb{k}`
+({name}`Matrix.GeneralLinearGroup.isCompact_unitarySubgroup`), and it is the largest compact
 subgroup up to conjugacy:
 
-* **maximality**: a compact subgroup of `GL ι 𝕜` containing `U` is `U`;
-* **conjugacy**: every compact subgroup of `GL ι 𝕜` is conjugate into `U`.
+* *maximality*: a compact subgroup of $`\operatorname{GL} \iota \mathbb{k}` containing $`U` is $`U`;
+* *conjugacy*: every compact subgroup of $`\operatorname{GL} \iota \mathbb{k}` is conjugate into
+  $`U`.
 
-Together these say that the maximal compact subgroups of `GL ι 𝕜` are exactly the conjugates of `U`.
-This is the matrix-group instance of two structural facts about a reductive group and its maximal
-compact subgroup: `U(n)` is a maximal compact subgroup of its complexification `GLₙ(ℂ)`, and
-`O(n)` is the maximal compact subgroup `K` of `GLₙ(ℝ)` occurring in the Cartan, Iwasawa and `KAK`
+Together these say that the maximal compact subgroups of $`\operatorname{GL} \iota \mathbb{k}` are
+exactly the conjugates of $`U`. This is the matrix-group instance of two structural facts about a
+reductive group and its maximal compact subgroup: $`U(n)` is a maximal compact subgroup of its
+complexification $`\operatorname{GL}_n(\mathbb{C})`, and $`O(n)` is the maximal compact subgroup
+$`K` of $`\operatorname{GL}_n(\mathbb{R})` occurring in the Cartan, Iwasawa and $`KAK`
 decompositions.
 
 The two proofs are the classical ones.
 
-For maximality, take `g` in a compact subgroup `K ⊇ U` and use its polar decomposition
-`g = P V`. The unitary factor `V` belongs to `K`, so the positive factor `P = g V⁻¹` belongs to
-`K` too. The real trace is bounded on `K`, whereas powers of any eigenvalue greater than one
-would force the traces of powers of `P` to be unbounded. Applying this to `P` and `P⁻¹` forces
-`P = 1`, hence `g` is unitary. The trace-growth argument is
-`Matrix.PosSemidef.eq_one_of_mem_isCompact_subgroup`. The argument only uses that `V` lies in `K`,
-so it is stated in that form (`mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem`), which also
-serves subgroups of `GL ι 𝕜` stable under taking unitary polar factors, such as the special linear
-and the real symplectic groups.
+For maximality, take $`g` in a compact subgroup $`K \supseteq U` and use its polar decomposition
+$`g = P V`. The unitary factor $`V` belongs to $`K`, so the positive factor $`P = g V^{-1}` belongs
+to $`K` too. The real trace is bounded on $`K`, whereas powers of any eigenvalue greater than one
+would force the traces of powers of $`P` to be unbounded. Applying this to $`P` and $`P^{-1}` forces
+$`P = 1`, hence $`g` is unitary. The trace-growth argument is
+{name}`Matrix.PosSemidef.eq_one_of_mem_isCompact_subgroup`. The argument only uses that $`V` lies in
+$`K`, so it is stated in that form
+({forward (full := Matrix.GeneralLinearGroup.mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem)}`mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem`),
+which also serves subgroups of $`\operatorname{GL} \iota \mathbb{k}` stable under taking unitary
+polar factors, such as the special linear and the real symplectic groups.
 
-For conjugacy, Weyl's unitarian trick (`ContRepresentation.exists_isUnitary_congr`) applies to the
-tautological representation of the compact group `K` on `EuclideanSpace 𝕜 ι`: averaging the inner
-product over Haar measure of `K` and changing coordinates by the automorphism standardizing the
-averaged form makes every element of `K` an isometry. The matrix of that automorphism conjugates
-`K` into `U`, by `Matrix.mem_unitaryGroup_iff_inner_toEuclideanCLM`.
+For conjugacy, Weyl's unitarian trick ({name}`ContRepresentation.exists_isUnitary_congr`) applies to
+the tautological representation of the compact group $`K` on {forward_lean}`EuclideanSpace 𝕜 ι`:
+averaging the inner product over Haar measure of $`K` and changing coordinates by the automorphism
+standardizing the averaged form makes every element of $`K` an isometry. The matrix of that
+automorphism conjugates $`K` into $`U`, by {name}`Matrix.mem_unitaryGroup_iff_inner_toEuclideanCLM`.
 
 An arbitrary compact complex matrix subgroup meets the upper triangular matrices with nonnegative
 real diagonal only at the identity. More generally, its only element with nonnegative real
-spectrum is the identity. In particular a compact subgroup `K` meets the positive upper-triangular
-group `A N` trivially. The triangular intersection is the uniqueness condition in the Iwasawa
-decomposition `K A N`.
+spectrum is the identity. In particular a compact subgroup $`K` meets the positive upper-triangular
+group $`A N` trivially. The triangular intersection is the uniqueness condition in the Iwasawa
+decomposition $`K A N`.
 
 ## Main results
 
-* `Matrix.GeneralLinearGroup.mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem`: an element of
-  a compact subgroup that also contains its unitary polar factor is unitary.
-* `Matrix.GeneralLinearGroup.eq_unitarySubgroup_of_isCompact_of_le`: a compact subgroup containing
-  the unitary subgroup is the unitary subgroup.
-* `Matrix.GeneralLinearGroup.exists_conj_smul_le_unitarySubgroup`: every compact subgroup is
-  conjugate into the unitary subgroup.
-* `Matrix.GeneralLinearGroup.eq_one_of_mem_isCompact_subgroup_of_spectrum_nonneg`: an element
-  of a compact matrix subgroup whose complex spectrum is nonnegative real is the identity.
-* `Matrix.IsUpperTriangular.eq_one_of_mem_isCompact_subgroup_of_diag_nonneg`: a compact matrix
-  subgroup meets the upper triangular matrices with nonnegative real diagonal only in the identity.
-* `Matrix.GeneralLinearGroup.inf_posUpperTriangularGroup_eq_bot_of_isCompact`: a compact subgroup
-  `K` of `GL n ℂ` satisfies `K ⊓ A N = ⊥`.
-* `Matrix.GeneralLinearGroup.maximal_isCompact_unitarySubgroup`: the unitary subgroup is a
+* {forward}`Matrix.GeneralLinearGroup.mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem`: an
+  element of a compact subgroup that also contains its unitary polar factor is unitary.
+* {forward}`Matrix.GeneralLinearGroup.eq_unitarySubgroup_of_isCompact_of_le`: a compact subgroup
+  containing the unitary subgroup is the unitary subgroup.
+* {forward}`Matrix.GeneralLinearGroup.exists_conj_smul_le_unitarySubgroup`: every compact subgroup
+  is conjugate into the unitary subgroup.
+* {forward}`Matrix.GeneralLinearGroup.eq_one_of_mem_isCompact_subgroup_of_spectrum_nonneg`: an
+  element of a compact matrix subgroup whose complex spectrum is nonnegative real is the identity.
+* {forward}`Matrix.IsUpperTriangular.eq_one_of_mem_isCompact_subgroup_of_diag_nonneg`: a compact
+  matrix subgroup meets the upper triangular matrices with nonnegative real diagonal only in the
+  identity.
+* {forward}`Matrix.GeneralLinearGroup.inf_posUpperTriangularGroup_eq_bot_of_isCompact`: a compact
+  subgroup $`K` of $`\operatorname{GL} n \mathbb{C}` satisfies $`K \sqcap A N = \bot`.
+* {forward}`Matrix.GeneralLinearGroup.maximal_isCompact_unitarySubgroup`: the unitary subgroup is a
   maximal compact subgroup.
-* `Matrix.GeneralLinearGroup.maximal_isCompact_iff`: the maximal compact subgroups are exactly the
-  conjugates of the unitary subgroup.
-* `Matrix.GeneralLinearGroup.eq_inf_unitarySubgroup_of_isCompact_of_le_of_polarUnitary_mem` and
-  `Matrix.GeneralLinearGroup.maximal_isCompact_unitarySubgroup_subgroupOf`: the same maximality
-  inside any closed subgroup `G` containing the unitary polar factors of its elements: the unitary
-  elements of `G` form a maximal compact subgroup of `G`.
+* {forward}`Matrix.GeneralLinearGroup.maximal_isCompact_iff`: the maximal compact subgroups are
+  exactly the conjugates of the unitary subgroup.
+* {forward}`Matrix.GeneralLinearGroup.eq_inf_unitarySubgroup_of_isCompact_of_le_of_polarUnitary_mem`
+  and {forward}`Matrix.GeneralLinearGroup.maximal_isCompact_unitarySubgroup_subgroupOf`: the same
+  maximality inside any closed subgroup $`G` containing the unitary polar factors of its elements:
+  the unitary elements of $`G` form a maximal compact subgroup of $`G`.
 
 ## References
 
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, second edition, Chapter VI.
-* A. W. Knapp, *Lie Groups Beyond an Introduction*, first edition, Birkhäuser (1996),
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, second edition, Chapter VI.
+* A. W. Knapp, _Lie Groups Beyond an Introduction_, first edition, Birkhäuser (1996),
   Chapter VI, §4, Theorem 6.46 (the compact/triangular intersection in the Iwasawa decomposition).
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition, Section 2.5.
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition, Section 2.5.
 -/
 
 public section
@@ -99,9 +108,9 @@ variable {𝕜 : Type*} [RCLike 𝕜] {ι : Type*} [Fintype ι] [DecidableEq ι]
 namespace Matrix.GeneralLinearGroup
 
 open scoped MatrixOrder in
-/-- **An element of a compact subgroup that also contains its unitary polar factor is unitary.**
-If `g` lies in a compact subgroup `K` of `GL ι 𝕜` together with the unitary factor `V` of its polar
-decomposition `g = P V`, then `g` is unitary. -/
+/-- *An element of a compact subgroup that also contains its unitary polar factor is unitary.* If
+{lean}`g` lies in a compact subgroup {lean}`K` of {lean}`GL ι 𝕜` together with the unitary factor
+$`V` of its polar decomposition $`g = P V`, then {lean}`g` is unitary. -/
 theorem mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem {K : Subgroup (GL ι 𝕜)}
     (hK : IsCompact (K : Set (GL ι 𝕜))) {g : GL ι 𝕜} (hg : g ∈ K)
     (hV : Unitary.toUnits (Units.polarUnitary g) ∈ K) : g ∈ unitarySubgroup (GL ι 𝕜) := by
@@ -112,22 +121,23 @@ theorem mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem {K : Subgroup (GL �
   rw [mul_inv_eq_one.mp hPone]
   simp
 
-/-- **The unitary subgroup is a maximal compact subgroup of `GL ι 𝕜`**, in the elementwise form:
+/-- *The unitary subgroup is a maximal compact subgroup of {lean}`GL ι 𝕜`*, in the elementwise form:
 an element of a compact subgroup containing every unitary matrix is unitary. -/
 theorem mem_unitarySubgroup_of_isCompact_of_le {K : Subgroup (GL ι 𝕜)}
     (hK : IsCompact (K : Set (GL ι 𝕜))) (hUK : unitarySubgroup (GL ι 𝕜) ≤ K) {g : GL ι 𝕜}
     (hg : g ∈ K) : g ∈ unitarySubgroup (GL ι 𝕜) :=
   mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem hK hg (hUK (by simp))
 
-/-- **The unitary subgroup is a maximal compact subgroup of `GL ι 𝕜`.** A compact subgroup that
-contains every unitary matrix is the unitary subgroup. Over `ℝ` this is the orthogonal group
-`O(n)`, and over `ℂ` the unitary group `U(n)`. -/
+/-- *The unitary subgroup is a maximal compact subgroup of {lean}`GL ι 𝕜`.* A compact subgroup that
+contains every unitary matrix is the unitary subgroup. Over $`\mathbb{R}` this is the orthogonal
+group $`O(n)`, and over $`\mathbb{C}` the unitary group $`U(n)`. -/
 theorem eq_unitarySubgroup_of_isCompact_of_le {K : Subgroup (GL ι 𝕜)}
     (hK : IsCompact (K : Set (GL ι 𝕜))) (hUK : unitarySubgroup (GL ι 𝕜) ≤ K) :
     K = unitarySubgroup (GL ι 𝕜) :=
   le_antisymm (fun _ hg ↦ mem_unitarySubgroup_of_isCompact_of_le hK hUK hg) hUK
 
-/-- The tautological representation of a subgroup of `GL ι 𝕜` on `EuclideanSpace 𝕜 ι`. -/
+/-- The tautological representation of a subgroup of {lean}`GL ι 𝕜` on {lean}`EuclideanSpace 𝕜 ι`.
+-/
 private noncomputable def tautologicalRep (K : Subgroup (GL ι 𝕜)) :
     ContRepresentation 𝕜 K (EuclideanSpace 𝕜 ι) :=
   .ofMonoidHom <| (toEuclideanCLM (n := ι) (𝕜 := 𝕜)).toAlgEquiv.toMonoidHom.comp
@@ -141,10 +151,10 @@ private theorem continuous_tautologicalRep (K : Subgroup (GL ι 𝕜)) :
     Continuous (tautologicalRep K) :=
   continuous_toEuclideanCLM.comp (Units.continuous_val.comp continuous_subtypeVal)
 
-/-- **Every compact subgroup of `GL ι 𝕜` is conjugate into the unitary subgroup.** This is Weyl's
-unitarian trick: the Haar average of the standard inner product over a compact subgroup `K` is a
-`K`-invariant inner product, and an invertible matrix carrying it to the standard one conjugates `K`
-into the unitary matrices. -/
+/-- *Every compact subgroup of {lean}`GL ι 𝕜` is conjugate into the unitary subgroup.* This is
+Weyl's unitarian trick: the Haar average of the standard inner product over a compact subgroup
+{lean}`K` is a {lean}`K`-invariant inner product, and an invertible matrix carrying it to the
+standard one conjugates {lean}`K` into the unitary matrices. -/
 theorem exists_conj_smul_le_unitarySubgroup {K : Subgroup (GL ι 𝕜)}
     (hK : IsCompact (K : Set (GL ι 𝕜))) :
     ∃ g : GL ι 𝕜, MulAut.conj g • K ≤ unitarySubgroup (GL ι 𝕜) := by
@@ -210,8 +220,8 @@ theorem _root_.Matrix.IsUpperTriangular.eq_one_of_mem_isCompact_subgroup_of_diag
   rw [sub_eq_zero.mp hi]
   exact hdiag i
 
-/-- **A compact subgroup of `GL n ℂ` meets the positive upper-triangular group `A N` only in the
-identity.** Here `A N` is the group of upper-triangular matrices with positive real diagonal
+/-- *A compact subgroup of {lean}`GL n ℂ` meets the positive upper-triangular group $`A N` only in
+the identity.* Here $`A N` is the group of upper-triangular matrices with positive real diagonal
 entries. -/
 theorem inf_posUpperTriangularGroup_eq_bot_of_isCompact {n : Type*} [Fintype n] [LinearOrder n]
     {K : Subgroup (GL n ℂ)} (hK : IsCompact (K : Set (GL n ℂ))) :
@@ -221,16 +231,16 @@ theorem inf_posUpperTriangularGroup_eq_bot_of_isCompact {n : Type*} [Fintype n] 
   exact htri.eq_one_of_mem_isCompact_subgroup_of_diag_nonneg hK hg.1 fun i ↦ (hpos i).le
 
 
-/-- **The unitary subgroup is a maximal compact subgroup of `GL ι 𝕜`**, in the form of Mathlib's
-`Maximal`. -/
+/-- *The unitary subgroup is a maximal compact subgroup of {lean}`GL ι 𝕜`*, in the form of Mathlib's
+{name}`Maximal`. -/
 theorem maximal_isCompact_unitarySubgroup :
     Maximal (fun H : Subgroup (GL ι 𝕜) ↦ IsCompact (H : Set (GL ι 𝕜)))
       (unitarySubgroup (GL ι 𝕜)) :=
   ⟨isCompact_unitarySubgroup, fun _ hL hle ↦ (eq_unitarySubgroup_of_isCompact_of_le hL hle).le⟩
 
-/-- **The maximal compact subgroups of `GL ι 𝕜` are the conjugates of the unitary subgroup.** Over
-`ℝ` these are the conjugates of the orthogonal group `O(n)`, and over `ℂ` of the unitary group
-`U(n)`. -/
+/-- *The maximal compact subgroups of {lean}`GL ι 𝕜` are the conjugates of the unitary subgroup.*
+Over $`\mathbb{R}` these are the conjugates of the orthogonal group $`O(n)`, and over $`\mathbb{C}`
+of the unitary group $`U(n)`. -/
 theorem maximal_isCompact_iff {K : Subgroup (GL ι 𝕜)} :
     Maximal (fun H : Subgroup (GL ι 𝕜) ↦ IsCompact (H : Set (GL ι 𝕜))) K ↔
       ∃ g : GL ι 𝕜, K = MulAut.conj g • unitarySubgroup (GL ι 𝕜) :=
@@ -243,9 +253,9 @@ section PolarStable
 
 open scoped MatrixOrder
 
-/-- **Maximal compactness in a polar-stable subgroup.** Let `G` be a subgroup of `GL ι 𝕜` that
-contains the unitary polar factor of each of its elements. Then a compact subgroup of `G`
-containing the unitary elements of `G` consists of unitary elements. -/
+/-- *Maximal compactness in a polar-stable subgroup.* Let {lean}`G` be a subgroup of {lean}`GL ι 𝕜`
+that contains the unitary polar factor of each of its elements. Then a compact subgroup of {lean}`G`
+containing the unitary elements of {lean}`G` consists of unitary elements. -/
 theorem eq_inf_unitarySubgroup_of_isCompact_of_le_of_polarUnitary_mem {G K : Subgroup (GL ι 𝕜)}
     (hG : ∀ g ∈ G, Unitary.toUnits (Units.polarUnitary g) ∈ G)
     (hK : IsCompact (K : Set (GL ι 𝕜))) (hKG : K ≤ G)
@@ -254,10 +264,10 @@ theorem eq_inf_unitarySubgroup_of_isCompact_of_le_of_polarUnitary_mem {G K : Sub
   le_antisymm (fun g hg ↦ ⟨hKG hg, mem_unitarySubgroup_of_isCompact_of_polarUnitary_mem hK hg
     (hUK ⟨hG g (hKG hg), by simp⟩)⟩) hUK
 
-/-- **The unitary elements form a maximal compact subgroup of a closed polar-stable subgroup.**
-Let `G` be a closed subgroup of `GL ι 𝕜` that contains the unitary polar factor of each of its
-elements. Then its unitary elements form a maximal compact subgroup of `G`, with the inherited
-topology. -/
+/-- *The unitary elements form a maximal compact subgroup of a closed polar-stable subgroup.* Let
+{lean}`G` be a closed subgroup of {lean}`GL ι 𝕜` that contains the unitary polar factor of each of
+its elements. Then its unitary elements form a maximal compact subgroup of {lean}`G`, with the
+inherited topology. -/
 theorem maximal_isCompact_unitarySubgroup_subgroupOf {G : Subgroup (GL ι 𝕜)}
     (hG : ∀ g ∈ G, Unitary.toUnits (Units.polarUnitary g) ∈ G)
     (hGc : IsClosed (G : Set (GL ι 𝕜))) :

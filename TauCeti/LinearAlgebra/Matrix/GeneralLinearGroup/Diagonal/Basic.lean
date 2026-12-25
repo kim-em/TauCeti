@@ -19,89 +19,99 @@ public import Mathlib.SetTheory.Cardinal.Finite
 -- `Nat.card_units`, the number of units of a `GroupWithZero`.
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
 import TauCeti.LinearAlgebra.Matrix.Diagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal elements of the general linear group, and the diagonal torus
 
-A family of units indexed by a finite type `ι` is the diagonal of an invertible diagonal matrix,
-and Mathlib's `Matrix.GeneralLinearGroup.diagonal : (ι → kˣ) →* GL ι k` is this injective group
-homomorphism. Its conjugation action, trace, determinant and behaviour under ring maps are recorded
-here, together with the fact that the diagonal entries of an invertible diagonal matrix are units.
+A family of units indexed by a finite type $`\iota` is the diagonal of an invertible diagonal
+matrix, and Mathlib's {name}`Matrix.GeneralLinearGroup.diagonal`, a monoid homomorphism
+$`(\iota \to k^\times) \to^{*} \operatorname{GL}(\iota, k)`, is this injective group homomorphism.
+Its conjugation action, trace, determinant and behaviour under ring maps are recorded here,
+together with the fact that the diagonal entries of an invertible diagonal matrix are units.
 
-The image of `Matrix.GeneralLinearGroup.diagonal` is the **diagonal torus**
+The image of {name}`Matrix.GeneralLinearGroup.diagonal` is the *diagonal torus*
 
-`TauCeti.diagonalTorus k n =
-  (Matrix.GeneralLinearGroup.diagonal : (Fin n → kˣ) →* GL (Fin n) k).range`
+$`\operatorname{diagonalTorus}(k, n) = \operatorname{range}(\operatorname{diagonal} : (\operatorname{Fin}(n) \to k^\times) \to \operatorname{GL}(\operatorname{Fin}(n), k))`
 
-of `GL n k`, for which three descriptions are given. As the range of an injective homomorphism
-it is isomorphic to the coordinatewise units `Fin n → kˣ` (`TauCeti.diagonalTorusEquiv`), whence
-its order `(q - 1)ⁿ` over a division semiring with `q` elements
-(`TauCeti.natCard_diagonalTorus`). An invertible matrix lies in it exactly when it is diagonal
-(`TauCeti.mem_diagonalTorus_iff`). Over a commutative semiring with cancellation by nonzero
-scalars, a diagonal element with pairwise distinct entries has this torus as its centralizer
-(`TauCeti.centralizer_diagGL_of_injective`). And when there are at least two units, the torus is
-its own centralizer (`TauCeti.centralizer_diagonalTorus`), hence a maximal abelian subgroup of
-`GL n k`.
+of $`\operatorname{GL}(n, k)`, for which three descriptions are given. As the range of an injective
+homomorphism it is isomorphic to the coordinatewise units $`\operatorname{Fin}(n) \to k^\times`
+({forward}`TauCeti.diagonalTorusEquiv`), whence its order $`(q - 1)^n` over a division semiring with
+$`q` elements ({forward}`TauCeti.natCard_diagonalTorus`). An invertible matrix lies in it exactly
+when it is diagonal ({forward}`TauCeti.mem_diagonalTorus_iff`). Over a commutative semiring with
+cancellation by nonzero scalars, a diagonal element with pairwise distinct entries has this torus as
+its centralizer ({forward}`TauCeti.centralizer_diagGL_of_injective`). And when there are at least
+two units, the torus is its own centralizer ({forward}`TauCeti.centralizer_diagonalTorus`), hence a
+maximal abelian subgroup of $`\operatorname{GL}(n, k)`.
 
-The hypothesis that `kˣ` is nontrivial cannot be dropped: over a semiring with a single unit,
-such as `𝔽₂`, the torus is trivial (`TauCeti.diagonalTorus_eq_bot`) while its centralizer is the
-whole of `GL n k` (`TauCeti.centralizer_diagonalTorus_eq_top`).
+The hypothesis that $`k^x` is nontrivial cannot be dropped: over a semiring with a single unit, such
+as $`\mathbb{F}_2`, the torus is trivial ({forward}`TauCeti.diagonalTorus_eq_bot`) while its
+centralizer is the whole of $`\operatorname{GL}(n, k)`
+({forward}`TauCeti.centralizer_diagonalTorus_eq_top`).
 
-A scalar matrix is central in `GL ι k` over any commutative semiring
-(`TauCeti.scalar_mem_center`), and `Matrix.GeneralLinearGroup.diagonal` sends a constant family to
-the corresponding scalar
-element (`TauCeti.diagGL_const`).
+A scalar matrix is central in $`\operatorname{GL} \iota k` over any commutative semiring
+({forward}`TauCeti.scalar_mem_center`), and {name}`Matrix.GeneralLinearGroup.diagonal` sends a
+constant family to the corresponding scalar element ({forward}`TauCeti.diagGL_const`).
 
 ## Main definitions
 
-* `TauCeti.diagonalTorus`: the subgroup of invertible diagonal matrices in `GL n k`.
-* `TauCeti.diagonalTorusEquiv`: the identification `(Fin n → kˣ) ≃* diagonalTorus k n`.
-* `TauCeti.detOneRescale`: the explicit rescaling of the first column of an invertible matrix
-  that makes its determinant one.
+* {forward}`TauCeti.diagonalTorus`: the subgroup of invertible diagonal matrices in
+  $`\operatorname{GL}(n, k)`.
+* {forward}`TauCeti.diagonalTorusEquiv`: the multiplicative identification
+  $`(\operatorname{Fin} n \to k^\times) \simeq^{*} \operatorname{diagonalTorus}(k, n)`.
+* {forward}`TauCeti.detOneRescale`: the explicit rescaling of the first column of an invertible
+  matrix that makes its determinant one.
 
 ## Main statements
 
-* `TauCeti.diagGL_coe_fin_two`: the matrix underlying `GeneralLinearGroup.diagonal ![a, b]` is
-  `diagonal ![a, b]`.
-* `TauCeti.diagGL_mul_mul_inv_apply`: conjugation by `GeneralLinearGroup.diagonal t` acts on the
-  `(i, j)` entry by
-  `x ↦ tᵢ x tⱼ⁻¹`, and `TauCeti.diagGL_inv_mul_mul_apply` conjugation by its inverse;
-  `TauCeti.coe_diagGL_mul_mul_inv_apply` and `TauCeti.coe_diagGL_inv_mul_mul_apply` are the same
-  formulas for an arbitrary square matrix.
-* `TauCeti.isUnit_apply_of_isDiag`: the diagonal entries of an invertible diagonal matrix are
-  units.
-* `TauCeti.coe_inv_of_coe_eq_diagonal`: over a division ring, the inverse of an invertible
+* {forward}`TauCeti.diagGL_coe_fin_two`: the matrix underlying
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` of the vector
+  $`(a, b)` is {name (full := Matrix.diagonal)}`diagonal` of the vector $`(a, b)`.
+* {forward}`TauCeti.diagGL_mul_mul_inv_apply`: conjugation by
+  {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` acts on the
+  $`(i, j)` entry by $`x \mapsto t_i x t_j^{-1}`, and {forward}`TauCeti.diagGL_inv_mul_mul_apply`
+  conjugation by its inverse; {forward}`TauCeti.coe_diagGL_mul_mul_inv_apply` and
+  {forward}`TauCeti.coe_diagGL_inv_mul_mul_apply` are the same formulas for an arbitrary square
+  matrix.
+* {forward}`TauCeti.isUnit_apply_of_isDiag`: the diagonal entries of an invertible diagonal matrix
+  are units.
+* {forward}`TauCeti.coe_inv_of_coe_eq_diagonal`: over a division ring, the inverse of an invertible
   diagonal matrix is the diagonal matrix of the inverse entries.
-* `TauCeti.exists_det_eq_one_mul_map_eq_map_mul_diagGL`: a matrix intertwining another matrix with
-  a diagonal matrix can be normalized to have determinant one while preserving the equation.
-* `TauCeti.mem_diagonalTorus_iff`: membership in the torus is diagonality of the matrix.
-* `TauCeti.mul_diagGL_of_coe_eq_permMatrix`: a permutation matrix moves past a diagonal by
+* {forward}`TauCeti.exists_det_eq_one_mul_map_eq_map_mul_diagGL`: a matrix intertwining another
+  matrix with a diagonal matrix can be normalized to have determinant one while preserving the
+  equation.
+* {forward}`TauCeti.mem_diagonalTorus_iff`: membership in the torus is diagonality of the matrix.
+* {forward}`TauCeti.mul_diagGL_of_coe_eq_permMatrix`: a permutation matrix moves past a diagonal by
   relabelling its entries.
-* `TauCeti.natCard_diagonalTorus`: the torus has `(q - 1)ⁿ` elements over a division semiring
-  with `q` elements.
-* `TauCeti.neg_one_mem_diagonalTorus` and `TauCeti.map_det_diagonalTorus`: the torus contains `-1`,
-  and the determinant maps it onto `kˣ` when `n ≥ 1`.
-* `TauCeti.centralizer_diagGL_of_injective`: a diagonal element with pairwise distinct entries
-  has the diagonal torus as its centralizer.
-* `TauCeti.centralizer_diagonalTorus`: the diagonal torus is its own centralizer.
-* `TauCeti.mem_centralizer_range_iff_apply_eq_zero_of_coe_eq_diagGL` and
-  `TauCeti.mem_centralizer_range_iff_isDiag_of_coe_eq_diagGL`: inside any subgroup, an element
-  centralizes a family of diagonal elements exactly when its entries vanish between the
+* {forward}`TauCeti.natCard_diagonalTorus`: the torus has $`(q - 1)^n` elements over a division
+  semiring with $`q` elements.
+* {forward}`TauCeti.neg_one_mem_diagonalTorus` and {forward}`TauCeti.map_det_diagonalTorus`: the
+  torus contains $`-1`, and the determinant maps it onto $`k^x` when $`n \ge 1`.
+* {forward}`TauCeti.centralizer_diagGL_of_injective`: a diagonal element with pairwise distinct
+  entries has the diagonal torus as its centralizer.
+* {forward}`TauCeti.centralizer_diagonalTorus`: the diagonal torus is its own centralizer.
+* {forward}`TauCeti.mem_centralizer_range_iff_apply_eq_zero_of_coe_eq_diagGL` and
+  {forward}`TauCeti.mem_centralizer_range_iff_isDiag_of_coe_eq_diagGL`: inside any subgroup, an
+  element centralizes a family of diagonal elements exactly when its entries vanish between the
   coordinates the family separates; for a family separating all coordinates, exactly when it is
   diagonal.
-* `TauCeti.centralizer_diagonalTorus_eq_top`: over a semiring with a single unit the centralizer
-  is instead the whole group.
-* `TauCeti.scalar_mem_center` and `TauCeti.centralizer_scalar`: a scalar matrix is central, so its
-  centralizer is the whole group.
-* `TauCeti.diagGL_const` and `TauCeti.notMem_range_scalar_diagGL`: the diagonal embedding sends a
-  constant family to the corresponding scalar element, and it is scalar *only* there.
-* `TauCeti.diagGL_const_mul`: scaling all diagonal entries by `a` multiplies by the scalar `a`.
-* `Matrix.GeneralLinearGroup.conj_diagonal_mul_diagGL`: scaling the columns of `V` by
-  coordinatewise units leaves `V * Matrix.diagonal a * V⁻¹` unchanged.
+* {forward}`TauCeti.centralizer_diagonalTorus_eq_top`: over a semiring with a single unit the
+  centralizer is instead the whole group.
+* {forward}`TauCeti.scalar_mem_center` and {forward}`TauCeti.centralizer_scalar`: a scalar matrix is
+  central, so its centralizer is the whole group.
+* {forward}`TauCeti.diagGL_const` and {forward}`TauCeti.notMem_range_scalar_diagGL`: the diagonal
+  embedding sends a constant family to the corresponding scalar element, and it is scalar _only_
+  there.
+* {forward}`TauCeti.diagGL_const_mul`: scaling all diagonal entries by $`a` multiplies by the scalar
+  $`a`.
+* {forward}`Matrix.GeneralLinearGroup.conj_diagonal_mul_diagGL`: scaling the columns of $`V` by
+  coordinatewise units leaves $`V \cdot \operatorname{diagonal}(a) \cdot V^{-1}` unchanged.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -118,8 +128,8 @@ section Semiring
 
 variable [Semiring k]
 
-/-- The matrix underlying `GeneralLinearGroup.diagonal ![a, b]` is the diagonal matrix with entries
-`a` and `b`. -/
+/-- The matrix underlying {lean}`GeneralLinearGroup.diagonal ![a, b]` is the diagonal matrix with
+entries {lean}`a` and {lean}`b`. -/
 theorem diagGL_coe_fin_two (a b : kˣ) :
     (GeneralLinearGroup.diagonal ![a, b] : Matrix (Fin 2) (Fin 2) k) =
         Matrix.diagonal ![(a : k), b] := by
@@ -128,8 +138,8 @@ theorem diagGL_coe_fin_two (a b : kˣ) :
   ext i
   fin_cases i <;> simp
 
-/-- Conjugating an arbitrary square matrix by a diagonal matrix `t` acts on its `(i, j)` entry
-by `x ↦ tᵢ x tⱼ⁻¹`. -/
+/-- Conjugating an arbitrary square matrix by a diagonal matrix {lean}`t` acts on its $`(i, j)`
+entry by $`x \mapsto t_i x t_j^{-1}`. -/
 theorem coe_diagGL_mul_mul_inv_apply (t : ι → kˣ) (x : Matrix ι ι k) (i j : ι) :
     ((GeneralLinearGroup.diagonal t : Matrix ι ι k) * x *
         (((GeneralLinearGroup.diagonal t)⁻¹ : GL ι k) : Matrix ι ι k)) i j =
@@ -137,16 +147,16 @@ theorem coe_diagGL_mul_mul_inv_apply (t : ι → kˣ) (x : Matrix ι ι k) (i j 
   rw [← map_inv, GeneralLinearGroup.coe_diagonal_apply, GeneralLinearGroup.coe_diagonal_apply,
       Matrix.mul_diagonal, Matrix.diagonal_mul, Pi.inv_apply]
 
-/-- Conjugation by a diagonal matrix `t` acts on the `(i, j)` entry of a matrix by
-`x ↦ tᵢ x tⱼ⁻¹`. -/
+/-- Conjugation by a diagonal matrix {lean}`t` acts on the $`(i, j)` entry of a matrix by
+$`x \mapsto t_i x t_j^{-1}`. -/
 theorem diagGL_mul_mul_inv_apply (t : ι → kˣ) (g : GL ι k) (i j : ι) :
     ((GeneralLinearGroup.diagonal t * g * (GeneralLinearGroup.diagonal t)⁻¹ : GL ι k) : Matrix ι
         ι k) i j =
       ((t i : kˣ) : k) * ((g : GL ι k) : Matrix ι ι k) i j * (((t j)⁻¹ : kˣ) : k) := by
   rw [Units.val_mul, Units.val_mul, coe_diagGL_mul_mul_inv_apply]
 
-/-- Conjugating an arbitrary square matrix by the inverse of a diagonal matrix `t` acts on its
-`(i, j)` entry by `x ↦ tᵢ⁻¹ x tⱼ`. -/
+/-- Conjugating an arbitrary square matrix by the inverse of a diagonal matrix {lean}`t` acts on its
+$`(i, j)` entry by $`x \mapsto t_i^{-1} x t_j`. -/
 theorem coe_diagGL_inv_mul_mul_apply (t : ι → kˣ) (x : Matrix ι ι k) (i j : ι) :
     ((((GeneralLinearGroup.diagonal t)⁻¹ : GL ι k) : Matrix ι ι k) * x *
         GeneralLinearGroup.diagonal t) i j =
@@ -154,8 +164,8 @@ theorem coe_diagGL_inv_mul_mul_apply (t : ι → kˣ) (x : Matrix ι ι k) (i j 
   rw [← map_inv, GeneralLinearGroup.coe_diagonal_apply, GeneralLinearGroup.coe_diagonal_apply,
       Matrix.mul_diagonal, Matrix.diagonal_mul, Pi.inv_apply]
 
-/-- Conjugation by the inverse of a diagonal matrix `t` acts on the `(i, j)` entry of a matrix by
-`x ↦ tᵢ⁻¹ x tⱼ`. -/
+/-- Conjugation by the inverse of a diagonal matrix {lean}`t` acts on the $`(i, j)` entry of a
+matrix by $`x \mapsto t_i^{-1} x t_j`. -/
 theorem diagGL_inv_mul_mul_apply (t : ι → kˣ) (g : GL ι k) (i j : ι) :
     (((GeneralLinearGroup.diagonal t)⁻¹ * g * GeneralLinearGroup.diagonal t : GL ι k) : Matrix ι
         ι k) i j =
@@ -168,9 +178,9 @@ theorem trace_diagGL (t : ι → kˣ) :
     (GeneralLinearGroup.diagonal t : Matrix ι ι k).trace = ∑ i, (t i : k) := by
   rw [GeneralLinearGroup.coe_diagonal_apply, Matrix.trace_diagonal]
 
-/-- Applying a ring homomorphism entrywise to `GeneralLinearGroup.diagonal t` gives the diagonal
-matrix of the mapped
-units. Unlike `TauCeti.map_diagGL`, this assumes no commutativity. -/
+/-- Applying a ring homomorphism entrywise to {lean}`GeneralLinearGroup.diagonal t` gives the
+diagonal matrix of the mapped units. Unlike {forward}`TauCeti.map_diagGL`, this assumes no
+commutativity. -/
 @[simp]
 theorem _root_.RingHom.unitsMap_mapMatrix_diagGL {S : Type*} [Semiring S] (f : k →+* S)
     (t : ι → kˣ) :
@@ -180,17 +190,17 @@ theorem _root_.RingHom.unitsMap_mapMatrix_diagGL {S : Type*} [Semiring S] (f : k
   ext i j
   simp [Matrix.diagonal_apply, apply_ite f]
 
-/-- **A constant family of units embeds as the corresponding scalar element** of the general linear
-group. Together with `TauCeti.notMem_range_scalar_diagGL` this says that the diagonal embedding is
-scalar exactly on the constant families. -/
+/-- *A constant family of units embeds as the corresponding scalar element* of the general linear
+group. Together with {forward}`TauCeti.notMem_range_scalar_diagGL` this says that the diagonal
+embedding is scalar exactly on the constant families. -/
 @[simp]
 theorem diagGL_const (a : kˣ) :
     GeneralLinearGroup.diagonal (fun _ : ι => a) = Matrix.GeneralLinearGroup.scalar ι a :=
   Units.ext <| by rw [GeneralLinearGroup.coe_diagonal_apply, Matrix.GeneralLinearGroup.coe_scalar,
       Matrix.scalar_apply]
 
-/-- Multiplying every diagonal entry by the same unit `a` multiplies the diagonal element by the
-scalar element `a`. -/
+/-- Multiplying every diagonal entry by the same unit {lean}`a` multiplies the diagonal element by
+the scalar element {lean}`a`. -/
 theorem diagGL_const_mul (a : kˣ) (t : ι → kˣ) :
     GeneralLinearGroup.diagonal (fun i => a * t i) = Matrix.GeneralLinearGroup.scalar ι a *
         GeneralLinearGroup.diagonal t := by
@@ -205,8 +215,8 @@ theorem notMem_range_scalar_diagGL {t : ι → kˣ} {i j : ι} (ht : t i ≠ t j
   have hj : c = (t j : k) := by simpa using congrFun (congrFun hc j) j
   rw [← hi, ← hj]
 
-/-- A general-linear element whose underlying matrix is the permutation matrix of `π` moves
-past a diagonal matrix by relabelling its diagonal entries along `π`. -/
+/-- A general-linear element whose underlying matrix is the permutation matrix of {lean}`π` moves
+past a diagonal matrix by relabelling its diagonal entries along {lean}`π`. -/
 theorem mul_diagGL_of_coe_eq_permMatrix
     (g : GL ι k) (π : Equiv.Perm ι) (hg : (g : Matrix ι ι k) = π.permMatrix k)
     (d : ι → kˣ) :
@@ -217,20 +227,21 @@ theorem mul_diagGL_of_coe_eq_permMatrix
   grind
 
 /-- The diagonal entries of an invertible diagonal matrix are units. Unlike Mathlib's
-`Matrix.isUnit_diagonal`, this assumes no commutativity of `k`. -/
+{name}`Matrix.isUnit_diagonal`, this assumes no commutativity of {lean}`k`. -/
 theorem isUnit_apply_of_isDiag {g : GL ι k} (hg : (g : Matrix ι ι k).IsDiag) (i : ι) :
     IsUnit ((g : Matrix ι ι k) i i) := by
   have := g.isUnit
   rw [← hg.diagonal_diag] at this
   exact Pi.isUnit_iff.mp (isUnit_diagonal_iff.mp this) i
 
-/-- The **diagonal torus** of `GL n k`: the image of the coordinatewise units under
-`Matrix.GeneralLinearGroup.diagonal`. -/
+/-- The *diagonal torus* of $`\operatorname{GL}(n, k)`: the image of the coordinatewise units under
+{name}`Matrix.GeneralLinearGroup.diagonal`. -/
 def diagonalTorus (k : Type u) [Semiring k] (n : ℕ) : Subgroup (GL (Fin n) k) :=
   MonoidHom.range (GeneralLinearGroup.diagonal (R := k) (n := Fin n))
 
 /-- Membership in the diagonal torus, read off its definition as a range: an element lies in it
-exactly when it is `GeneralLinearGroup.diagonal t` for a family of units `t`. -/
+exactly when it is {name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal`
+$`t` for a family of units $`t`. -/
 theorem mem_diagonalTorus_iff_exists_diagGL {g : GL (Fin n) k} :
     g ∈ diagonalTorus k n ↔ ∃ t : Fin n → kˣ, GeneralLinearGroup.diagonal t = g :=
   MonoidHom.mem_range
@@ -252,14 +263,14 @@ noncomputable def diagonalTorusEquiv (k : Type u) [Semiring k] (n : ℕ) :
     (Fin n → kˣ) ≃* diagonalTorus k n :=
   MonoidHom.ofInjective GeneralLinearGroup.diagonal_injective
 
-/-- The torus element attached to a family of units is `GeneralLinearGroup.diagonal t`. -/
+/-- The torus element attached to a family of units is {lean}`GeneralLinearGroup.diagonal t`. -/
 @[simp]
 theorem coe_diagonalTorusEquiv_apply (t : Fin n → kˣ) :
     ((diagonalTorusEquiv k n t : diagonalTorus k n) : GL (Fin n) k) =
         GeneralLinearGroup.diagonal t :=
   MonoidHom.ofInjective_apply GeneralLinearGroup.diagonal_injective
 
-/-- The `i`-th coordinate character of a torus element is its `(i, i)` matrix entry. -/
+/-- The {lean}`i`-th coordinate character of a torus element is its $`(i, i)` matrix entry. -/
 @[simp]
 theorem coe_diagonalTorusEquiv_symm_apply (g : diagonalTorus k n) (i : Fin n) :
     (((diagonalTorusEquiv k n).symm g i : kˣ) : k) =
@@ -269,9 +280,9 @@ theorem coe_diagonalTorusEquiv_symm_apply (g : diagonalTorus k n) (i : Fin n) :
   conv_rhs => rw [← h, GeneralLinearGroup.coe_diagonal_apply]
   rw [Matrix.diagonal_apply_eq]
 
-/-- **The order of the diagonal torus**: over a division semiring with `q` elements it has
-`(q - 1)ⁿ` elements, one invertible scalar per diagonal entry. Over an infinite division semiring
-both sides vanish when `n > 0`. -/
+/-- *The order of the diagonal torus*: over a division semiring with $`q` elements it has
+$`(q - 1)^n` elements, one invertible scalar per diagonal entry. Over an infinite division semiring
+both sides vanish when $`n > 0`. -/
 theorem natCard_diagonalTorus (k : Type u) [DivisionSemiring k] (n : ℕ) :
     Nat.card (diagonalTorus k n) = (Nat.card k - 1) ^ n := by
   rw [← Nat.card_congr (diagonalTorusEquiv k n).toEquiv, Nat.card_fun, Nat.card_units,
@@ -290,16 +301,17 @@ section Subsingleton
 
 variable [Subsingleton kˣ]
 
-/-- Over a semiring with only one unit, such as `𝔽₂`, the diagonal torus is trivial. -/
+/-- Over a semiring with only one unit, such as $`\mathbb{F}_2`, the diagonal torus is trivial. -/
 theorem diagonalTorus_eq_bot : diagonalTorus k n = ⊥ := by
   refine eq_bot_iff.mpr ?_
   rintro - ⟨t, rfl⟩
   rw [Subgroup.mem_bot, Subsingleton.elim t 1, map_one]
 
 /-- Over a semiring with only one unit the centralizer of the diagonal torus is the whole group,
-while the torus itself is trivial by `TauCeti.diagonalTorus_eq_bot`. So the hypothesis
-`Nontrivial kˣ` of `TauCeti.centralizer_diagonalTorus` cannot simply be dropped: the two
-subgroups differ as soon as `GL n k` is nontrivial, as it is over `𝔽₂` for `n ≥ 2`. -/
+while the torus itself is trivial by {name}`TauCeti.diagonalTorus_eq_bot`. So the hypothesis
+{lean}`Nontrivial kˣ` of {forward}`TauCeti.centralizer_diagonalTorus` cannot simply be dropped: the
+two subgroups differ as soon as $`\operatorname{GL}(n, k)` is nontrivial, as it is over
+$`\mathbb{F}_2` for $`n \ge 2`. -/
 theorem centralizer_diagonalTorus_eq_top :
     Subgroup.centralizer (diagonalTorus k n : Set (GL (Fin n) k)) = ⊤ := by
   simp [diagonalTorus_eq_bot, Subgroup.centralizer_eq_top_iff_subset]
@@ -336,8 +348,8 @@ instance instIsMulCommutativeDiagonalTorus : IsMulCommutative (diagonalTorus k n
 
 section Scalar
 
-/-- **A scalar matrix is central in `GL ι k`**. Mathlib's
-`Matrix.GeneralLinearGroup.scalar_commute` asks for a commutative ring. -/
+/-- *A scalar matrix is central in {lean}`GL ι k`*. Mathlib's
+{name}`Matrix.GeneralLinearGroup.scalar_commute` asks for a commutative ring. -/
 theorem scalar_mem_center (u : kˣ) :
     Matrix.GeneralLinearGroup.scalar ι u ∈ Subgroup.center (GL ι k) :=
   Subgroup.mem_center_iff.mpr fun g => Units.ext
@@ -350,9 +362,10 @@ theorem _root_.Subgroup.scalar_mem_center {H : Subgroup (GL ι k)} {g : H} {u : 
   exact Subgroup.comap_center_le_center (f := H.subtype) H.subtype_injective
     (Subgroup.mem_comap.mpr hc)
 
-/-- **The centralizer of a scalar matrix is everything**, scalar matrices being central. The size of
-its conjugacy class is `TauCeti.ncard_carrier_mk_scalar`, in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Centralizer`. -/
+/-- *The centralizer of a scalar matrix is everything*, scalar matrices being central. The size of
+its conjugacy class is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Centralizer")}`TauCeti.ncard_carrier_mk_scalar`,
+in {Lean.Doc.module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Centralizer`. -/
 @[simp]
 theorem centralizer_scalar (u : kˣ) :
     Subgroup.centralizer {Matrix.GeneralLinearGroup.scalar ι u} = ⊤ :=
@@ -365,8 +378,8 @@ section CentralizerDiagGL
 variable [IsLeftCancelMulZero k]
 
 /-- Over a commutative semiring with left cancellation by nonzero scalars, the centralizer of
-`GeneralLinearGroup.diagonal t` with pairwise distinct diagonal entries is the
-`diagonalTorus k n`. -/
+{lean}`GeneralLinearGroup.diagonal t` with pairwise distinct diagonal entries is the
+{lean}`diagonalTorus k n`. -/
 theorem centralizer_diagGL_of_injective {n : ℕ} {t : Fin n → kˣ}
     (ht : Function.Injective t) : Subgroup.centralizer {GeneralLinearGroup.diagonal t} =
         diagonalTorus k n := by
@@ -388,7 +401,8 @@ section IsLeftCancelMulZero
 
 variable [IsLeftCancelMulZero k] [Nontrivial kˣ]
 
-/-- **The diagonal torus is its own centralizer**, hence a maximal abelian subgroup of `GL n k`. -/
+/-- *The diagonal torus is its own centralizer*, hence a maximal abelian subgroup of
+$`\operatorname{GL}(n, k)`. -/
 theorem centralizer_diagonalTorus :
     Subgroup.centralizer (diagonalTorus k n : Set (GL (Fin n) k)) = diagonalTorus k n := by
   refine le_antisymm (fun g hg => mem_diagonalTorus_iff.mpr fun i j hij => ?_)
@@ -399,8 +413,8 @@ theorem centralizer_diagonalTorus :
   rw [ite_eq_left rfl, ite_eq_right (Ne.symm hij)]
   exact fun h => huv (Units.ext h)
 
-/-- A commutative subgroup of `GL n k` containing the diagonal torus equals it: this is the
-maximality of the torus among abelian subgroups. -/
+/-- A commutative subgroup of $`\operatorname{GL}(n, k)` containing the diagonal torus equals it:
+this is the maximality of the torus among abelian subgroups. -/
 theorem eq_diagonalTorus_of_le_of_isMulCommutative (H : Subgroup (GL (Fin n) k))
     [IsMulCommutative H] (hle : diagonalTorus k n ≤ H) :
     H = diagonalTorus k n :=
@@ -413,10 +427,10 @@ section FamilyCentralizer
 variable [IsLeftCancelMulZero k] {X : Type*} {P : Subgroup (GL ι k)} {T : X → P}
   {f : X → ι → kˣ}
 
-/-- **The centralizer of a family of diagonal elements.** Suppose `T` sends each `x` to an element
-of a subgroup `P` of `GL ι k` whose matrix is diagonal with entries `f x`. An element of `P`
-commutes with every `T x` exactly when its `(i, j)` entry vanishes whenever some `f x` takes
-different values at `i` and `j`. -/
+/-- *The centralizer of a family of diagonal elements.* Suppose {lean}`T` sends each $`x` to an
+element of a subgroup {lean}`P` of {lean}`GL ι k` whose matrix is diagonal with entries $`f(x)`. An
+element of {lean}`P` commutes with every $`T(x)` exactly when its $`(i, j)` entry vanishes whenever
+some $`f(x)` takes different values at $`i` and $`j`. -/
 theorem mem_centralizer_range_iff_apply_eq_zero_of_coe_eq_diagGL
     (hT : ∀ x, (T x : GL ι k) = GeneralLinearGroup.diagonal (f x)) (g : P) :
     g ∈ Subgroup.centralizer (Set.range T) ↔
@@ -438,9 +452,9 @@ theorem mem_centralizer_range_iff_apply_eq_zero_of_coe_eq_diagGL
     · rw [hij, mul_comm]
     · rw [hg i j ⟨x, hij⟩, mul_zero, zero_mul]
 
-/-- **An element centralizing a separating family of diagonal elements is diagonal.** If every
-pair of distinct coordinates is separated by some `f x`, an element of `P` commutes with every
-`T x` exactly when its matrix is diagonal. -/
+/-- *An element centralizing a separating family of diagonal elements is diagonal.* If every pair of
+distinct coordinates is separated by some $`f(x)`, an element of {lean}`P` commutes with every
+$`T(x)` exactly when its matrix is diagonal. -/
 theorem mem_centralizer_range_iff_isDiag_of_coe_eq_diagGL
     (hT : ∀ x, (T x : GL ι k) = GeneralLinearGroup.diagonal (f x))
     (hf : Pairwise fun i j ↦ ∃ x, f x i ≠ f x j) (g : P) :
@@ -476,7 +490,7 @@ section Ring
 
 variable [Ring k]
 
-/-- `-1` lies in the diagonal torus. -/
+/-- $`-1` lies in the diagonal torus. -/
 theorem neg_one_mem_diagonalTorus : (-1 : GL (Fin n) k) ∈ diagonalTorus k n :=
   mem_diagonalTorus_iff_exists_diagGL.2 ⟨fun _ ↦ -1, by
     ext i j
@@ -493,18 +507,18 @@ theorem det_diagGL (t : ι → kˣ) :
   apply Units.ext
   simp [Matrix.GeneralLinearGroup.val_det_apply, Matrix.det_diagonal]
 
-/-- The determinant of the diagonal matrix with `t` in position `i` and `1` elsewhere is `t`.
-Simp proves it from `det_diagGL`, so it carries no `@[simp]`. -/
+/-- The determinant of the diagonal matrix with {lean}`t` in position {lean}`i` and $`1` elsewhere
+is {lean}`t`. Simp proves it from {name}`det_diagGL`, so it carries no {attr}`@[simp]`. -/
 theorem det_diagGL_mulSingle (i : ι) (t : kˣ) :
     Matrix.GeneralLinearGroup.det (GeneralLinearGroup.diagonal (Pi.mulSingle i t)) = t := by
   rw [det_diagGL, Fintype.prod_pi_mulSingle']
 
-/-- The determinant of `diag(1, d)` is `d`. -/
+/-- The determinant of $`\operatorname{diag}(1, d)` is {lean}`d`. -/
 theorem det_diagGL_one_left (d : kˣ) : Matrix.GeneralLinearGroup.det
     (GeneralLinearGroup.diagonal ![1, d]) = d := by
   simp [Fin.prod_univ_two]
 
-/-- Mapping the entries of `GeneralLinearGroup.diagonal t` along a ring homomorphism gives the
+/-- Mapping the entries of {lean}`GeneralLinearGroup.diagonal t` along a ring homomorphism gives the
 diagonal matrix of the
 mapped units. -/
 @[simp]
@@ -522,19 +536,19 @@ theorem exists_det_mul_diagGL_eq_one (P : GL ι k) :
   refine ⟨Pi.mulSingle i (Matrix.GeneralLinearGroup.det P)⁻¹, ?_⟩
   rw [map_mul, det_diagGL_mulSingle, mul_inv_cancel]
 
-/-- Rescale the first column of an invertible matrix by the inverse of its determinant. The
-result has determinant one (`TauCeti.det_detOneRescale`), and the operation is the identity on
-determinant-one matrices (`TauCeti.detOneRescale_of_det_eq_one`).
+/-- Rescale the first column of an invertible matrix by the inverse of its determinant. The result
+has determinant one ({forward}`TauCeti.det_detOneRescale`), and the operation is the identity on
+determinant-one matrices ({forward}`TauCeti.detOneRescale_of_det_eq_one`).
 
-Unlike `TauCeti.exists_det_mul_diagGL_eq_one`, the rescaling is an explicit formula, so it
-commutes with entrywise ring homomorphisms (`TauCeti.map_detOneRescale`): it is a morphism of
-schemes `GLₙ → SLₙ`. In rank zero it is the identity. -/
+Unlike {name}`TauCeti.exists_det_mul_diagGL_eq_one`, the rescaling is an explicit formula, so it
+commutes with entrywise ring homomorphisms ({forward}`TauCeti.map_detOneRescale`): it is a morphism
+of schemes $`\operatorname{GL}_n \to \operatorname{SL}_n`. In rank zero it is the identity. -/
 def detOneRescale (g : GL (Fin n) k) : GL (Fin n) k :=
   g * GeneralLinearGroup.diagonal fun i : Fin n ↦ if (i : ℕ) =
       0 then (Matrix.GeneralLinearGroup.det g)⁻¹ else 1
 
 /-- The determinant-one rescaling multiplies on the right by the diagonal matrix
-`diag((det g)⁻¹, 1, …, 1)`. -/
+$`\operatorname{diag}((\det g)^{-1}, 1, \ldots, 1)`. -/
 theorem detOneRescale_def (g : GL (Fin n) k) :
     detOneRescale g =
       g * GeneralLinearGroup.diagonal fun i : Fin n ↦ if (i : ℕ) =
@@ -570,8 +584,8 @@ theorem map_detOneRescale {S : Type*} [CommRing S] (f : k →+* S) (g : GL (Fin 
   funext i
   split_ifs <;> simp
 
-/-- If `P` intertwines `M` with a diagonal matrix, there is an intertwining matrix of determinant
-one, obtained in the nonempty case by rescaling one of the columns of `P`. -/
+/-- If {lean}`P` intertwines {lean}`M` with a diagonal matrix, there is an intertwining matrix of
+determinant one, obtained in the nonempty case by rescaling one of the columns of {lean}`P`. -/
 theorem exists_det_eq_one_mul_map_eq_map_mul_diagGL {Q : Type*} [CommRing Q]
     (f : k →+* Q) (M : GL ι Q) (P : GL ι k) (t : ι → Qˣ)
     (h : M * Matrix.GeneralLinearGroup.map f P =
@@ -593,7 +607,8 @@ theorem det_of_mem_diagonalTorus {g : GL (Fin n) k} (hg : g ∈ diagonalTorus k 
   obtain ⟨t, rfl⟩ := hg
   simp
 
-/-- **The determinant is surjective on the diagonal torus** of `GLₙ` for `n ≥ 1`. -/
+/-- *The determinant is surjective on the diagonal torus* of $`\operatorname{GL}_n` for $`n \ge 1`.
+-/
 theorem map_det_diagonalTorus [NeZero n] :
     (diagonalTorus k n).map Matrix.GeneralLinearGroup.det = ⊤ := by
   refine eq_top_iff.2 fun u _ ↦ ⟨GeneralLinearGroup.diagonal (Function.update 1 0 u), ?_, ?_⟩
@@ -604,8 +619,8 @@ end TauCeti
 
 namespace Matrix.GeneralLinearGroup
 
-/-- Scaling the columns of `V` by coordinatewise units leaves `V * Matrix.diagonal a * V⁻¹`
-unchanged. -/
+/-- Scaling the columns of {lean}`V` by coordinatewise units leaves
+{lean}`V * Matrix.diagonal a * V⁻¹` unchanged. -/
 theorem conj_diagonal_mul_diagGL {R ι : Type*} [CommSemiring R] [Fintype ι] [DecidableEq ι]
     (V : GL ι R) (a : ι → R) (c : ι → Rˣ) :
     (V * GeneralLinearGroup.diagonal c).val * Matrix.diagonal a *

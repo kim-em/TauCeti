@@ -8,22 +8,24 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.InverseTranspose
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Basic
 
+set_option doc.verso true
+
 /-!
 # The inverse-transpose involution of the symplectic group
 
-On the symplectic group, inverse transpose is conjugation by the standard alternating
-matrix `J`. It therefore preserves the group over every commutative ring. Over the reals,
-its fixed subgroup is the orthogonal symplectic subgroup, identified with the realified
-unitary group by `TauCeti.GLSymplectic.inf_unitarySubgroup`.
+On the symplectic group, inverse transpose is conjugation by the standard alternating matrix $`J`.
+It therefore preserves the group over every commutative ring. Over the reals, its fixed subgroup is
+the orthogonal symplectic subgroup, identified with the realified unitary group by
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Unitary")}`TauCeti.GLSymplectic.inf_unitarySubgroup`.
 
-The construction reuses `Matrix.GeneralLinearGroup.inverseTranspose` and `MulAut.conj`.
+The construction reuses {name}`Matrix.GeneralLinearGroup.inverseTranspose` and {name}`MulAut.conj`.
 Its infinitesimal counterpart is negative transpose on the symplectic Lie algebra.
 
 ## References
 
-* D. McDuff and D. Salamon, *Introduction to Symplectic Topology*, third edition,
+* D. McDuff and D. Salamon, _Introduction to Symplectic Topology_, third edition,
   Section 2.2 (the symplectic linear group).
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, second edition.
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, second edition.
 -/
 
 public section
@@ -34,7 +36,8 @@ open Matrix Matrix.GeneralLinearGroup
 
 variable {l : Type*} [Fintype l] [DecidableEq l] {R : Type*} [CommRing R]
 
-/-- The inverse-transpose involution on the symplectic group, realized as conjugation by `J`. -/
+/-- The inverse-transpose involution on the symplectic group, realized as conjugation by {name}`J`.
+-/
 def cartanInvolution : GLSymplectic l R ≃* GLSymplectic l R :=
   MulAut.conj (symJ l R)
 
@@ -54,13 +57,13 @@ theorem coe_cartanInvolution (g : GLSymplectic l R) :
   rw [SymplecticGroup.inv_eq_symplectic_inv _ (mem_iff_mem_symplecticGroup.mp g.property)]
   simp [transpose_mul, J_transpose, J_inv, mul_assoc]
 
-/-- The matrix of the inverse of `θ g = (gᵀ)⁻¹` is `gᵀ`. -/
+/-- The matrix of the inverse of $`\theta g = (g^T)^{-1}` is $`g^T`. -/
 theorem coe_cartanInvolution_inv (g : GLSymplectic l R) :
     (((cartanInvolution g : GL (l ⊕ l) R)⁻¹ : GL (l ⊕ l) R) :
       Matrix (l ⊕ l) (l ⊕ l) R) = ((g : GL (l ⊕ l) R) : Matrix (l ⊕ l) (l ⊕ l) R)ᵀ := by
   rw [coe_cartanInvolution, ← map_inv, coe_inverseTranspose, inv_inv]
 
-/-- The matrix of `(θ g)⁻¹ g` is `gᵀ g`. -/
+/-- The matrix of $`(\theta g)^{-1} g` is $`g^T g`. -/
 theorem coe_cartanInvolution_inv_mul (g : GLSymplectic l R) :
     ((((cartanInvolution g)⁻¹ * g : GLSymplectic l R) : GL (l ⊕ l) R) :
       Matrix (l ⊕ l) (l ⊕ l) R) =

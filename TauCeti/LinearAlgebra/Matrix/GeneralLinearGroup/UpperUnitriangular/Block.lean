@@ -16,44 +16,50 @@ public import TauCeti.LinearAlgebra.Matrix.Block
 public import TauCeti.LinearAlgebra.Matrix.LDU
 import Mathlib.Order.Interval.Finset.Basic
 import Mathlib.Order.SuccPred.Nat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block upper-unitriangular groups and their adjacent-trace characters
 
-Let `ι` be a finite linearly ordered type of blocks and `n` a finite type of positions inside a
-block. A matrix indexed by `n × ι` (block index second, as for `Matrix.blockDiagonal`) is *block
-upper-unitriangular* (`Matrix.BlockUnitriangular` for the ranking `Prod.snd`) when its blocks
-below the block diagonal vanish and its diagonal blocks are the identity. For `ι = Fin k` and
-`n = Fin c` these matrices form the unipotent radical `U_(c^k)` of the standard parabolic subgroup
-of `GL_(kc)` whose Levi factor is `GL_c × ⋯ × GL_c` (`k` factors).
+Let $`\iota` be a finite linearly ordered type of blocks and $`n` a finite type of positions inside
+a block. A matrix indexed by $`n \times \iota` (block index second, as for
+{name}`Matrix.blockDiagonal`) is *block upper-unitriangular* ({name}`Matrix.BlockUnitriangular` for
+the ranking {name}`Prod.snd`) when its blocks below the block diagonal vanish and its diagonal
+blocks are the identity. For {forward_lean}`ι = Fin k` and {forward_lean}`n = Fin c` these matrices
+form the unipotent radical $`U_{c^k}` of the standard parabolic subgroup of
+$`\operatorname{GL}_{kc}` whose Levi factor is
+$`\operatorname{GL}_c \times \cdots \times \operatorname{GL}_c` ($`k` factors).
 
-The sum `Matrix.adjacentBlockTrace` of the traces of the blocks just above the block diagonal is
-additive on this group: one block above the diagonal, a product of two block upper-unitriangular
-matrices only sees the identity diagonal blocks of its factors, so its adjacent blocks are the sums
-of theirs. Composing with an additive character `ψ` of the coefficient ring gives the character
+The sum {forward}`Matrix.adjacentBlockTrace` of the traces of the blocks just above the block
+diagonal is additive on this group: one block above the diagonal, a product of two block
+upper-unitriangular matrices only sees the identity diagonal blocks of its factors, so its adjacent
+blocks are the sums of theirs. Composing with an additive character $`\psi` of the coefficient ring
+gives the character
 
 `ψ_(k,c)(u) = ψ (∑ᵢ tr u_(i,i+1))`
 
-of `U_(c^k)`, whose functionals define the `(k,c)` models (generalized Whittaker models attached
-to the rectangular nilpotent orbit `(k^c)`) of representations of `GL_(kc)`, which are the inputs
-of the generalized doubling method. For `c = 1` it is the usual nondegenerate Whittaker character
-of the upper-unitriangular group, and for `k = 1` it is trivial.
+of $`U_{c^k}`, whose functionals define the $`(k,c)` models (generalized Whittaker models attached
+to the rectangular nilpotent orbit $`(k^c)`) of representations of $`\operatorname{GL}_{kc}`, which
+are the inputs of the generalized doubling method. For $`c = 1` it is the usual nondegenerate
+Whittaker character of the upper-unitriangular group, and for $`k = 1` it is trivial.
 
-The block-diagonal Levi subgroup normalizes the group; a tuple `(gᵢ)` conjugates the block
-`u_(i,j)` to `gᵢ u_(i,j) gⱼ⁻¹`. When `ψ` is primitive, for instance any nontrivial additive
-character of a field, a tuple fixes `ψ_(k,c)` exactly when all its blocks agree: the stabilizer of
-the character in the Levi subgroup is the diagonal copy of `GL_c`.
+The block-diagonal Levi subgroup normalizes the group; a tuple $`(g_i)` conjugates the block
+$`u_{i,j}` to $`g_i u_{i,j} g_j^{-1}`. When $`\psi` is primitive, for instance any nontrivial
+additive character of a field, a tuple fixes $`\psi_{k,c}` exactly when all its blocks agree: the
+stabilizer of the character in the Levi subgroup is the diagonal copy of $`\operatorname{GL}_c`.
 
 ## Main declarations
 
-* `Matrix.adjacentBlockTrace`: the sum of the traces of the blocks just above the diagonal.
-* `TauCeti.BlockUpperUnitriangularGroup.submatrix_coe_mul_of_covBy`: adjacent blocks of a product
-  are the sums of the adjacent blocks of the factors.
-* `TauCeti.BlockUpperUnitriangularGroup.adjacentTraceChar`: the character `ψ_(k,c)`.
-* `TauCeti.BlockUpperUnitriangularGroup.blockDiagonalConj`: the conjugation action of the Levi
-  subgroup on `U_(c^k)`.
-* `TauCeti.BlockUpperUnitriangularGroup.adjacentTraceChar_comp_blockDiagonalConj_eq_iff`: a Levi
-  tuple fixes `ψ_(k,c)` exactly when all its blocks agree.
+* {forward}`Matrix.adjacentBlockTrace`: the sum of the traces of the blocks just above the diagonal.
+* {forward}`TauCeti.BlockUpperUnitriangularGroup.submatrix_coe_mul_of_covBy`: adjacent blocks of a
+  product are the sums of the adjacent blocks of the factors.
+* {forward}`TauCeti.BlockUpperUnitriangularGroup.adjacentTraceChar`: the character $`\psi_{k,c}`.
+* {forward}`TauCeti.BlockUpperUnitriangularGroup.blockDiagonalConj`: the conjugation action of the
+  Levi subgroup on $`U_{c^k}`.
+* {forward}`TauCeti.BlockUpperUnitriangularGroup.adjacentTraceChar_comp_blockDiagonalConj_eq_iff`: a
+  Levi tuple fixes $`\psi_{k,c}` exactly when all its blocks agree.
 
 ## References
 
@@ -76,8 +82,9 @@ section AddCommMonoid
 
 variable [AddCommMonoid R]
 
-/-- The sum of the traces of the square blocks just above the block diagonal of a matrix indexed
-by `n × ι`: the block in block row `i` and block column `j` contributes when `j` covers `i`. -/
+/-- The sum of the traces of the square blocks just above the block diagonal of a matrix indexed by
+$`n \times \iota`: the block in block row $`i` and block column $`j` contributes when $`j` covers
+$`i`. -/
 def adjacentBlockTrace (X : Matrix (n × ι) (n × ι) R) : R :=
   ∑ i, ∑ j, if i ⋖ j then (X.submatrix (·, i) (·, j)).trace else 0
 
@@ -115,7 +122,7 @@ theorem adjacentBlockTrace_of_unique [Unique n] (X : Matrix (n × ι) (n × ι) 
     adjacentBlockTrace X = ∑ i, ∑ j, if i ⋖ j then X (default, i) (default, j) else 0 := by
   simp [adjacentBlockTrace_def, trace]
 
-/-- For the blocks `Fin (k + 1)`, the adjacent block trace is `∑ᵢ tr X_(i,i+1)`. -/
+/-- For the blocks {lean}`Fin (k + 1)`, the adjacent block trace is `∑ᵢ tr X_(i,i+1)`. -/
 theorem adjacentBlockTrace_fin {k : ℕ} (X : Matrix (n × Fin (k + 1)) (n × Fin (k + 1)) R) :
     adjacentBlockTrace X = ∑ i : Fin k, (X.submatrix (·, i.castSucc) (·, i.succ)).trace := by
   rw [adjacentBlockTrace_def, Fin.sum_univ_castSucc]
@@ -205,9 +212,10 @@ theorem adjacentTraceHom_apply (u : unitriangularSubgroup (Prod.snd : n × ι �
 
 variable {M : Type*} [Monoid M]
 
-/-- The character `u ↦ ψ (∑ᵢ tr u_(i,i+1))` of the block upper-unitriangular group attached to
-an additive character `ψ`. For `ι = Fin k`, `n = Fin c` and a nontrivial `ψ` this is the character
-`ψ_(k,c)` of `U_(c^k)` defining `(k,c)` functionals. -/
+/-- The character `u ↦ ψ (∑ᵢ tr u_(i,i+1))` of the block upper-unitriangular group attached to an
+additive character {lean}`ψ`. For {forward_lean}`ι = Fin k`, {forward_lean}`n = Fin c` and a
+nontrivial {lean}`ψ` this is the character $`\psi_{k,c}` of $`U_{c^k}` defining $`(k,c)`
+functionals. -/
 def adjacentTraceChar (ψ : AddChar R M) :
     unitriangularSubgroup (Prod.snd : n × ι → ι) R →* M :=
   ψ.toMonoidHom.comp adjacentTraceHom
@@ -262,8 +270,8 @@ theorem coe_blockDiagonalConj_apply (g : ι → GL n R)
       blockDiagonalGL n ι R g * u * (blockDiagonalGL n ι R g)⁻¹ := by
   simp [blockDiagonalConj]
 
-/-- The adjacent block trace of a Levi conjugate: the block `u_(i,j)` is replaced by
-`gᵢ u_(i,j) gⱼ⁻¹`, which has the trace of `gⱼ⁻¹ gᵢ u_(i,j)`. -/
+/-- The adjacent block trace of a Levi conjugate: the block $`u_{i,j}` is replaced by
+$`g_i u_{i,j} g_j^{-1}`, which has the trace of $`g_j^{-1} g_i u_{i,j}`. -/
 theorem adjacentBlockTrace_blockDiagonalConj (g : ι → GL n R)
     (u : unitriangularSubgroup (Prod.snd : n × ι → ι) R) :
     adjacentBlockTrace
@@ -279,8 +287,8 @@ theorem adjacentBlockTrace_blockDiagonalConj (g : ι → GL n R)
 
 variable {M : Type*}
 
-/-- A constant Levi tuple, that is an element of the diagonal `GL n R`, fixes the adjacent-trace
-character. -/
+/-- A constant Levi tuple, that is an element of the diagonal {lean}`GL n R`, fixes the
+adjacent-trace character. -/
 theorem adjacentTraceChar_comp_blockDiagonalConj_const [Monoid M] (ψ : AddChar R M)
     (g : GL n R) :
     (adjacentTraceChar ψ).comp (blockDiagonalConj (ι := ι) fun _ => g).toMonoidHom =
@@ -294,7 +302,8 @@ theorem adjacentTraceChar_comp_blockDiagonalConj_const [Monoid M] (ψ : AddChar 
 variable [CommMonoid M]
 
 /-- Against coefficient matrices `B i' j'`, the blocks one step above the diagonal of the
-transvection with entry `t` at `((b, i), (a, j))`, where `i ⋖ j`, only contribute at `(i, j)`. -/
+transvection with entry {lean}`t` at $`((b, i), (a, j))`, where {lean}`i ⋖ j`, only contribute at
+$`(i, j)`. -/
 private theorem sum_trace_mul_submatrix_transvection {i j : ι} (hij : i ⋖ j) (a b : n) (t : R)
     (B : ι → ι → Matrix n n R) :
     (∑ i', ∑ j', if i' ⋖ j' then (B i' j' *
@@ -327,9 +336,9 @@ private theorem sum_trace_mul_submatrix_transvection {i j : ι} (hij : i ⋖ j) 
     · rfl
   · simp
 
-/-- The blocks one step above the diagonal of the transvection with entry `t` at
-`((b, i), (a, j))`, where `i ⋖ j`, have total trace `tr (single b a t)`: the case of
-`sum_trace_mul_submatrix_transvection` with all coefficient matrices equal to `1`. -/
+/-- The blocks one step above the diagonal of the transvection with entry {lean}`t` at
+$`((b, i), (a, j))`, where {lean}`i ⋖ j`, have total trace `tr (single b a t)`: the case of
+{name}`sum_trace_mul_submatrix_transvection` with all coefficient matrices equal to $`1`. -/
 private theorem sum_trace_submatrix_transvection {i j : ι} (hij : i ⋖ j) (a b : n) (t : R) :
     (∑ i', ∑ j', if i' ⋖ j' then
         ((transvection (b, i) (a, j) t : Matrix (n × ι) (n × ι) R).submatrix (·, i') (·, j')).trace
@@ -338,7 +347,7 @@ private theorem sum_trace_submatrix_transvection {i j : ι} (hij : i ⋖ j) (a b
   simpa using sum_trace_mul_submatrix_transvection hij a b t fun _ _ => 1
 
 /-- If a Levi tuple fixes the character attached to a primitive additive character, its blocks
-agree along every cover `i ⋖ j`. -/
+agree along every cover {lean}`i ⋖ j`. -/
 private theorem eq_of_covBy_of_adjacentTraceChar_comp_eq {ψ : AddChar R M} (hψ : ψ.IsPrimitive)
     {g : ι → GL n R}
     (h : (adjacentTraceChar ψ).comp (blockDiagonalConj g).toMonoidHom = adjacentTraceChar ψ)
@@ -362,10 +371,11 @@ private theorem eq_of_covBy_of_adjacentTraceChar_comp_eq {ψ : AddChar R M} (hψ
     simp
   · simp [trace_single_eq_of_ne (h := hab), Matrix.one_apply_ne (Ne.symm hab)]
 
-/-- **Stabilizer of the adjacent-trace character.** For a primitive additive character `ψ`,
-such as any nontrivial additive character of a field, a block-diagonal Levi tuple fixes the
-character `u ↦ ψ (∑ᵢ tr u_(i,i+1))` under conjugation exactly when all its blocks agree. So the
-stabilizer of `ψ_(k,c)` in `GL_c × ⋯ × GL_c` is the diagonal `GL_c`. -/
+/-- *Stabilizer of the adjacent-trace character.* For a primitive additive character {lean}`ψ`, such
+as any nontrivial additive character of a field, a block-diagonal Levi tuple fixes the character
+`u ↦ ψ (∑ᵢ tr u_(i,i+1))` under conjugation exactly when all its blocks agree. So the stabilizer of
+$`\psi_{k,c}` in $`\operatorname{GL}_c \times \cdots \times \operatorname{GL}_c` is the diagonal
+$`\operatorname{GL}_c`. -/
 theorem adjacentTraceChar_comp_blockDiagonalConj_eq_iff {ψ : AddChar R M} (hψ : ψ.IsPrimitive)
     (g : ι → GL n R) :
     (adjacentTraceChar ψ).comp (blockDiagonalConj g).toMonoidHom = adjacentTraceChar ψ ↔

@@ -9,6 +9,8 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.FrameSection
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Coset
 
+set_option doc.verso true
+
 /-!
 # Weighted coset sums supported on integral frames
 
@@ -24,10 +26,10 @@ namespace Matrix
 
 open TauCeti (unimodularFrames exists_mem_unimodularFrames_mul_eq_map_iff_mk_eq_mk)
 
-/-- For an injective ring map `f : R →+* S`, suppose `X * u` is the image of a unimodular
-frame over `R`. If every nonzero weighted summand is evaluated at such an image, the sum
-reduces to the term for the coset of `u`. The frame at the chosen representative of that
-coset is also the image of a unimodular frame over `R`. -/
+/-- For an injective ring map {lean}`f : R →+* S`, suppose $`X \cdot u` is the image of a unimodular
+frame over {lean}`R`. If every nonzero weighted summand is evaluated at such an image, the sum
+reduces to the term for the coset of {lean}`u`. The frame at the chosen representative of that
+coset is also the image of a unimodular frame over {lean}`R`. -/
 theorem exists_mem_unimodularFrames_and_frameSection_eq
     {R S m n C : Type*} [CommRing R] [CommRing S] [Fintype m] [Fintype n] [DecidableEq n]
     [AddCommMonoid C] [Mul C]

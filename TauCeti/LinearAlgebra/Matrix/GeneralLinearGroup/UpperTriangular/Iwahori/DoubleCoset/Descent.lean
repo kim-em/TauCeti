@@ -15,22 +15,27 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.TwistedNorm
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Iwahori.BaseChange
 import TauCeti.Topology.Algebra.Matrix.GeneralLinearGroup.Iwahori
 import TauCeti.RingTheory.Valuation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Pro-`p` Iwahori double-coset descent under twisted norms
+# Pro-$`p` Iwahori double-coset descent under twisted norms
 
-Valuation-theoretic descent lemmas for pro-`p` Iwahori subgroups `I₁ ⊆ GL_m(K)` and
-`I₁' ⊆ GL_m(K')` and their double cosets along a valuation-preserving endomorphism `σ : K →+* K`
-and a valuation-compatible homomorphism `ι : K' →+* K`:
+Valuation-theoretic descent lemmas for pro-$`p` Iwahori subgroups
+$`I_1 \subseteq \operatorname{GL}_m(K)` and $`I_1' \subseteq \operatorname{GL}_m(K')` and their
+double cosets along a valuation-preserving endomorphism $`\sigma` (a ring homomorphism from $`K` to
+itself) and a valuation-compatible homomorphism $`\iota \colon K' \to_{+*} K`:
 
-* `TauCeti.mem_doubleCoset_iwahoriOne_of_conj_map_eq_twistedNorm`: descent of a conjugated twisted
-  norm into `I₁' · diag(s) · I₁'`.
-* `TauCeti.inv_mul_mem_map_iwahoriOne_of_twisted_conj`: coset membership `a⁻¹ * δ ∈ I₁`.
+* {forward}`TauCeti.mem_doubleCoset_iwahoriOne_of_conj_map_eq_twistedNorm`: descent of a conjugated
+  twisted norm into $`I_1' \cdot \operatorname{diag}(s) \cdot I_1'`.
+* {forward}`TauCeti.inv_mul_mem_map_iwahoriOne_of_twisted_conj`: coset membership
+  $`a^{-1} \cdot \delta \in I_1`.
 
-Adapted from `New.mem_iwahoriDoubleCoset_of_conj_map_eq_twistedNorm` and
-`New.inv_mul_mem_proIwahori_of_twisted_conj` in `Lib/GaloisRep/BaseChange/IwahoriEigenforms.lean`
-of [grh-lean](https://github.com/lsernau/grh-lean) (commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC),
+Adapted from the source's lemma New.mem\_iwahoriDoubleCoset\_of\_conj\_map\_eq\_twistedNorm and the
+source's lemma New.inv\_mul\_mem\_proIwahori\_of\_twisted\_conj in the source file
+Lib/GaloisRep/BaseChange/IwahoriEigenforms.lean of [grh-lean](https://github.com/lsernau/grh-lean)
+(commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC),
 generalized to arbitrary finite linearly ordered index types and valued fields.
 -/
 
@@ -40,11 +45,15 @@ namespace TauCeti
 
 open Matrix Finset DoubleCoset
 
-/-- Let `I₁ ⊆ GL_m(K)` and `I₁' ⊆ GL_m(K')` denote the pro-`p` Iwahori subgroups. Suppose
-`σ : K →+* K` preserves the valuation, `ι : K' →+* K` is valuation-compatible and every `σ`-fixed
-element of `K` lies in `ι.range`, and `ι(diag(s)) = N_σ(diag(t))`. If `k, diag(d) ∈ I₁`,
-`k⁻¹ * a * σ(k) = diag(t * d)`, `a = k * diag(t * d₀) * k⁻¹`, and `x : GL m K'` satisfies
-`k⁻¹ * ι(x) * k = N_σ(diag(t * d))`, then `x ∈ I₁' · diag(s) · I₁'`. -/
+/-- Let $`I_1 \subseteq \operatorname{GL}_m(K)` and $`I_1' \subseteq \operatorname{GL}_m(K')` denote
+the pro-{lean}`p` Iwahori subgroups. Suppose {lean}`σ : K →+* K` preserves the valuation,
+{lean}`ι : K' →+* K` is valuation-compatible and every {lean}`σ`-fixed element of {lean}`K` lies in
+{lean}`ι.range`, and $`\iota(\operatorname{diag}(s)) = N_{\sigma}(\operatorname{diag}(t))`. If
+$`k, \operatorname{diag}(d) \in I_1`,
+$`k^{-1} \cdot a \cdot \sigma(k) = \operatorname{diag}(t \cdot d)`,
+$`a = k \cdot \operatorname{diag}(t \cdot d_0) \cdot k^{-1}`, and {lean}`x : GL m K'` satisfies
+$`k^{-1} \cdot \iota(x) \cdot k = N_{\sigma}(\operatorname{diag}(t \cdot d))`, then
+$`x \in I_1' \cdot \operatorname{diag}(s) \cdot I_1'`. -/
 theorem mem_doubleCoset_iwahoriOne_of_conj_map_eq_twistedNorm
     {K K' Γ₀ Γ₀' m : Type*} [Field K] [Field K']
     [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
@@ -116,8 +125,11 @@ theorem mem_doubleCoset_iwahoriOne_of_conj_map_eq_twistedNorm
         (fun _ ↦ map_mem_map_iwahoriOne_of_forall_valuation_eq hv) hd p)) (inv_mem hk)),
     (mul_inv_cancel_left _ x).symm⟩
 
-/-- For `σ : K →+* K` preserving the valuation, if `k, diag(d₀), diag(d) ∈ I₁` with
-`k⁻¹ * δ * σ(k) = diag(t * d)` and `a = k * diag(t * d₀) * k⁻¹`, then `a⁻¹ * δ ∈ I₁`. -/
+/-- For {lean}`σ : K →+* K` preserving the valuation, if
+$`k, \operatorname{diag}(d_0), \operatorname{diag}(d) \in I_1` with
+$`k^{-1} \cdot \delta \cdot \sigma(k) = \operatorname{diag}(t \cdot d)` and
+$`a = k \cdot \operatorname{diag}(t \cdot d_0) \cdot k^{-1}`, then $`a^{-1} \cdot \delta \in I_1`.
+-/
 theorem inv_mul_mem_map_iwahoriOne_of_twisted_conj
     {K Γ₀ m : Type*} [Field K] [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
     [Fintype m] [LinearOrder m] {σ : K →+* K} (hv : ∀ x : K, Valued.v (σ x) = Valued.v x)
@@ -139,8 +151,9 @@ theorem inv_mul_mem_map_iwahoriOne_of_twisted_conj
   exact hq ▸ mul_mem (mul_mem hk (mul_mem (inv_mem hd₀) hd))
     (inv_mem (map_mem_map_iwahoriOne_of_forall_valuation_eq hv hk))
 
-/-- If `ι(diag(s)) = N_σ(diag(t))` where `σ` preserves `Valued.v`, `p > 0`, `ι` is
-valuation-compatible, and `t` has strictly increasing valuations, then so does `s`. -/
+/-- If $`\iota(\operatorname{diag}(s)) = N_{\sigma}(\operatorname{diag}(t))` where {lean}`σ`
+preserves {name}`Valued.v`, $`p > 0`, {lean}`ι` is valuation-compatible, and {lean}`t` has strictly
+increasing valuations, then so does {lean}`s`. -/
 theorem strictMono_valuation_of_map_diagGL_eq_twistedNorm {K K' Γ₀ Γ₀' m : Type*} [Field K]
     [Field K'] [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀]
     [LinearOrderedCommGroupWithZero Γ₀'] [Valued K' Γ₀'] [Fintype m] [LinearOrder m]

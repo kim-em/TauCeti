@@ -8,50 +8,59 @@ module
 public import TauCeti.FieldTheory.RealClosure.Root
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjGenLinGroup.Determinant
 import TauCeti.Algebra.Order.Ring.Ordering.Semireal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# In even positive dimension, `PSL(n, R)` has index two in `PGL(n, R)` over a real closed field
+# In even positive dimension, $`\operatorname{PSL}(n, R)` has index two in
+$`\operatorname{PGL}(n, R)` over a real closed field
 
-Let `R` be a real closed field, such as `ℝ`. For matrices of positive size `n`, every positive
-element of `R` has an `n`-th root `r`, so a matrix `g` of positive determinant is `r` times a
-matrix of determinant one and its class in `PGL(n, R)` comes from `PSL(n, R)`; the empty matrix
-already has determinant one. In odd dimension every nonzero element of `R` has an `n`-th root, so
-`PSL(n, R) → PGL(n, R)` is onto.
+Let $`R` be a real closed field, such as $`\mathbb{R}`. For matrices of positive size $`n`, every
+positive element of $`R` has an $`n`-th root $`r`, so a matrix $`g` of positive determinant is $`r`
+times a matrix of determinant one and its class in $`\operatorname{PGL}(n, R)` comes from
+$`\operatorname{PSL}(n, R)`; the empty matrix already has determinant one. In odd dimension every
+nonzero element of $`R` has an $`n`-th root, so
+$`\operatorname{PSL}(n, R) \to \operatorname{PGL}(n, R)` is onto.
 
-In even dimension the sign of the determinant is well defined on `PGL(n, R)`, since scaling a
-matrix by `λ` multiplies its determinant by the positive element `λⁿ`. This is Mathlib's
-`Matrix.ProjGenLinGroup.signDet`. Its kernel is the image of `PSL(n, R)`, because the determinant
-of a scalar multiple of a determinant-one matrix is an even power. For nonempty matrices the sign is
-onto `{±1}`, so the image of `PSL(n, R)` is a normal subgroup of index two. In every dimension this
-image has finite index. For `R = ℝ` and `n = 2` this places the orientation-preserving isometries
-`PSL(2, ℝ)` of the hyperbolic plane inside `PGL(2, ℝ)`, whose other coset consists of the
-orientation-reversing ones.
+In even dimension the sign of the determinant is well defined on $`\operatorname{PGL}(n, R)`, since
+scaling a matrix by $`\lambda` multiplies its determinant by the positive element $`\lambda^n`. This
+is Mathlib's {name}`Matrix.ProjGenLinGroup.signDet`. Its kernel is the image of
+$`\operatorname{PSL}(n, R)`, because the determinant of a scalar multiple of a determinant-one
+matrix is an even power. For nonempty matrices the sign is onto $`\{\pm 1\}`, so the image of
+$`\operatorname{PSL}(n, R)` is a normal subgroup of index two. In every dimension this image has
+finite index. For $`R = \mathbb{R}` and $`n = 2` this places the orientation-preserving isometries
+$`\operatorname{PSL}(2, \mathbb{R})` of the hyperbolic plane inside
+$`\operatorname{PGL}(2, \mathbb{R})`, whose other coset consists of the orientation-reversing ones.
 
 ## Main results
 
-* `Matrix.ProjGenLinGroup.mk_mem_range_toPGL_of_det_pos`: the class of a matrix of positive
-  determinant lies in the image of `PSL(n, R)`.
-* `Matrix.ProjectiveSpecialLinearGroup.toPGL_surj_of_odd`: in odd dimension the map
-  `PSL(n, R) → PGL(n, R)` is onto.
-* `Matrix.ProjGenLinGroup.exists_toPGL_eq_mk_iff_det_pos`: in even dimension, the class of a matrix
-  lies in the image of `PSL(n, R)` exactly when its determinant is positive.
-* `Matrix.ProjGenLinGroup.ker_signDet`: in even dimension, the kernel of the sign of the
-  determinant on `PGL(n, R)` is the image of `PSL(n, R)`.
-* `Matrix.ProjGenLinGroup.signDet_surjective`: for nonempty matrices of even size over a linearly
-  ordered commutative ring, the sign is onto.
-* `Matrix.ProjectiveSpecialLinearGroup.signDet_toPGL`: in even size over a linearly ordered
-  commutative ring, the sign is `1` on the image of `PSL(n, R)`.
-* `Matrix.ProjectiveSpecialLinearGroup.index_range_toPGL_eq_two`: for nonempty matrices of even
-  size, the image of `PSL(n, R)` has index two in `PGL(n, R)`.
-* `Matrix.ProjectiveSpecialLinearGroup.finiteIndex_range_toPGL`: in every dimension, the image of
-  `PSL(n, R)` has finite index in `PGL(n, R)`, hence also finite index relative to any subgroup
-  (`Matrix.ProjectiveSpecialLinearGroup.isFiniteRelIndex_range_toPGL`).
-* `Subgroup.inf_range_toPGL_relIndex_le_two`: the intersection with the image of `PSL(n, R)` has
-  relative index at most two in any subgroup of `PGL(n, R)`.
+* {forward}`Matrix.ProjGenLinGroup.mk_mem_range_toPGL_of_det_pos`: the class of a matrix of positive
+  determinant lies in the image of $`\operatorname{PSL}(n, R)`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.toPGL_surj_of_odd`: in odd dimension the map
+  $`\operatorname{PSL}(n, R) \to \operatorname{PGL}(n, R)` is onto.
+* {forward}`Matrix.ProjGenLinGroup.exists_toPGL_eq_mk_iff_det_pos`: in even dimension, the class of
+  a matrix lies in the image of $`\operatorname{PSL}(n, R)` exactly when its determinant is
+  positive.
+* {forward}`Matrix.ProjGenLinGroup.ker_signDet`: in even dimension, the kernel of the sign of the
+  determinant on $`\operatorname{PGL}(n, R)` is the image of $`\operatorname{PSL}(n, R)`.
+* {forward}`Matrix.ProjGenLinGroup.signDet_surjective`: for nonempty matrices of even size over a
+  linearly ordered commutative ring, the sign is onto.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.signDet_toPGL`: in even size over a linearly ordered
+  commutative ring, the sign is $`1` on the image of $`\operatorname{PSL}(n, R)`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.index_range_toPGL_eq_two`: for nonempty matrices of
+  even size, the image of $`\operatorname{PSL}(n, R)` has index two in $`\operatorname{PGL}(n, R)`.
+* {forward}`Matrix.ProjectiveSpecialLinearGroup.finiteIndex_range_toPGL`: in every dimension, the
+  image of $`\operatorname{PSL}(n, R)` has finite index in $`\operatorname{PGL}(n, R)`, hence also
+  finite index relative to any subgroup
+  ({forward}`Matrix.ProjectiveSpecialLinearGroup.isFiniteRelIndex_range_toPGL`).
+* {forward}`Subgroup.inf_range_toPGL_relIndex_le_two`: the intersection with the image of
+  $`\operatorname{PSL}(n, R)` has relative index at most two in any subgroup of
+  $`\operatorname{PGL}(n, R)`.
 
 ## References
 
-* S. Katok, *Fuchsian Groups*, University of Chicago Press, 1992, Chapter 1.
+* S. Katok, _Fuchsian Groups_, University of Chicago Press, 1992, Chapter 1.
 -/
 
 public section
@@ -64,8 +73,8 @@ namespace Matrix.ProjectiveSpecialLinearGroup
 
 open ProjGenLinGroup
 
-/-- In odd dimension, over a real closed field, every class in `PGL(n, R)` comes from `PSL(n, R)`:
-every nonzero element of `R` has an `n`-th root. -/
+/-- In odd dimension, over a real closed field, every class in $`\operatorname{PGL}(n, R)` comes
+from $`\operatorname{PSL}(n, R)`: every nonzero element of {lean}`R` has an {lean}`n`-th root. -/
 theorem toPGL_surj_of_odd (h : Odd (Fintype.card n)) :
     Function.Surjective (toPGL (n := n) (R := R)) :=
   toPGL_surj_of_roots fun r ↦ by
@@ -79,9 +88,9 @@ namespace Matrix.ProjGenLinGroup
 
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Over an ordered real closed field, the class in `PGL(n, R)` of a matrix of positive determinant
-comes from `PSL(n, R)`: in positive dimension `n` the determinant has an `n`-th root, and the empty
-matrix already has determinant one. -/
+/-- Over an ordered real closed field, the class in $`\operatorname{PGL}(n, R)` of a matrix of
+positive determinant comes from $`\operatorname{PSL}(n, R)`: in positive dimension {lean}`n` the
+determinant has an {lean}`n`-th root, and the empty matrix already has determinant one. -/
 theorem mk_mem_range_toPGL_of_det_pos {g : GL n R} (hg : 0 < (g.det : R)) :
     mk g ∈ (ProjectiveSpecialLinearGroup.toPGL (n := n) (R := R)).range := by
   rw [ProjectiveSpecialLinearGroup.range_toPGL, mk_mem_range_toPGL_iff]
@@ -94,8 +103,8 @@ section Even
 
 variable [Fact (Even (Fintype.card n))]
 
-/-- In even dimension, over an ordered real closed field, a projective matrix `mk g` is the image
-of an element of `PSL(n, R)` exactly when `det g` is positive. -/
+/-- In even dimension, over an ordered real closed field, a projective matrix {lean}`mk g` is the
+image of an element of $`\operatorname{PSL}(n, R)` exactly when $`\det g` is positive. -/
 @[simp]
 theorem exists_toPGL_eq_mk_iff_det_pos {g : GL n R} :
     (∃ s, ProjectiveSpecialLinearGroup.toPGL s = mk g) ↔ 0 < (g.det : R) := by
@@ -107,7 +116,9 @@ theorem exists_toPGL_eq_mk_iff_det_pos {g : GL n R} :
   exact (Fact.out : Even (Fintype.card n)).pow_pos u.ne_zero
 
 /-- In even dimension, over an ordered real closed field, the kernel of the sign of the determinant
-`signDet : PGL(n, R) →* SignTypeˣ` is the image of `PSL(n, R)` under `toPGL`. -/
+{lean}`signDet : PGL(n, R) →* SignTypeˣ` is the image of $`\operatorname{PSL}(n, R)` under
+{name}`ProjectiveSpecialLinearGroup.toPGL`.
+-/
 theorem ker_signDet :
     (signDet (n := n) (R := R)).ker =
       (ProjectiveSpecialLinearGroup.toPGL (n := n) (R := R)).range := by
@@ -124,7 +135,7 @@ end Matrix.ProjGenLinGroup
 namespace Matrix.ProjGenLinGroup
 
 /-- Over a linearly ordered commutative ring, for nonempty matrices of even size, the sign of the
-determinant is onto `{±1}`. -/
+determinant is onto $`\{\pm 1\}`. -/
 theorem signDet_surjective {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     [Fact (Even (Fintype.card n))] [Nonempty n] :
     Function.Surjective (signDet (n := n) (R := R)) := by
@@ -139,8 +150,8 @@ end Matrix.ProjGenLinGroup
 
 namespace Matrix.ProjectiveSpecialLinearGroup
 
-/-- Over a linearly ordered commutative ring, in even dimension, the sign of the determinant is `1`
-on the image of `PSL(n, R)`. -/
+/-- Over a linearly ordered commutative ring, in even dimension, the sign of the determinant is $`1`
+on the image of $`\operatorname{PSL}(n, R)`. -/
 @[simp]
 theorem signDet_toPGL {R : Type*} [CommRing R] [LinearOrder R] [IsStrictOrderedRing R]
     [Fact (Even (Fintype.card n))] (q : ProjectiveSpecialLinearGroup n R) :
@@ -156,17 +167,17 @@ open ProjGenLinGroup
 
 variable [LinearOrder R] [IsStrictOrderedRing R]
 
-/-- Over an ordered real closed field, for nonempty matrices of even size, the image of `PSL(n, R)`
-has index two in `PGL(n, R)`. -/
+/-- Over an ordered real closed field, for nonempty matrices of even size, the image of
+$`\operatorname{PSL}(n, R)` has index two in $`\operatorname{PGL}(n, R)`. -/
 theorem index_range_toPGL_eq_two [Fact (Even (Fintype.card n))] [Nonempty n] :
     (toPGL (n := n) (R := R)).range.index = 2 := by
   rw [← ker_signDet, Subgroup.index_ker, MonoidHom.range_eq_top.mpr signDet_surjective,
     Subgroup.card_top, Nat.card_eq_fintype_card]
   decide
 
-/-- Over an ordered real closed field, the image of `PSL(n, R)` has finite index in `PGL(n, R)`: in
-even dimension it is the kernel of the sign of the determinant, and in odd dimension it is
-everything. -/
+/-- Over an ordered real closed field, the image of $`\operatorname{PSL}(n, R)` has finite index in
+$`\operatorname{PGL}(n, R)`: in even dimension it is the kernel of the sign of the determinant, and
+in odd dimension it is everything. -/
 instance finiteIndex_range_toPGL : (toPGL (n := n) (R := R)).range.FiniteIndex := by
   rcases Nat.even_or_odd (Fintype.card n) with h | h
   · have : Fact (Even (Fintype.card n)) := ⟨h⟩
@@ -175,8 +186,9 @@ instance finiteIndex_range_toPGL : (toPGL (n := n) (R := R)).range.FiniteIndex :
   · rw [MonoidHom.range_eq_top.mpr (toPGL_surj_of_odd h)]
     infer_instance
 
-/-- Over an ordered real closed field, the image of `PSL(n, R)` has finite index relative to every
-subgroup `K` of `PGL(n, R)`, since it has finite index in `PGL(n, R)`. -/
+/-- Over an ordered real closed field, the image of $`\operatorname{PSL}(n, R)` has finite index
+relative to every subgroup {lean}`K` of $`\operatorname{PGL}(n, R)`, since it has finite index in
+$`\operatorname{PGL}(n, R)`. -/
 instance isFiniteRelIndex_range_toPGL (K : Subgroup PGL(n, R)) :
     (toPGL (n := n) (R := R)).range.IsFiniteRelIndex K :=
   Subgroup.isFiniteRelIndex_of_finiteIndex
@@ -187,8 +199,8 @@ namespace Subgroup
 
 open Matrix.ProjectiveSpecialLinearGroup Matrix.ProjGenLinGroup
 
-/-- Over a real closed field, the intersection of any subgroup of `PGL(n, R)` with
-the image of `PSL(n, R)` has relative index at most two. -/
+/-- Over a real closed field, the intersection of any subgroup of $`\operatorname{PGL}(n, R)` with
+the image of $`\operatorname{PSL}(n, R)` has relative index at most two. -/
 theorem inf_range_toPGL_relIndex_le_two (K : Subgroup PGL(n, R)) :
     (K ⊓ (toPGL (n := n) (R := R)).range).relIndex K ≤ 2 := by
   obtain ⟨o, ho⟩ := IsSemireal.exists_linearOrder (K := R)

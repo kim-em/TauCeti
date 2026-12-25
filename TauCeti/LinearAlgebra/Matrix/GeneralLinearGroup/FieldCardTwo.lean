@@ -16,54 +16,62 @@ public import Mathlib.Algebra.Group.End
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 -- Non-public: `Nat.card_perm` counts the permutations of a finite type, in one proof only.
 import Mathlib.Data.Finite.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `GL₂` over a field with two elements is the symmetric group on three letters
+# $`\operatorname{GL}_2` over a field with two elements is the symmetric group on three letters
 
-A plane over a field `F` with two elements has exactly three nonzero vectors, and `GL (Fin 2) F`
-permutes them faithfully, by `TauCeti.faithfulSMulNonZeroSubMul`. The permutation representation
-is therefore an embedding into a group of order `3! = 6`, and it is an isomorphism because
-`TauCeti.natCard_GL_fin_two` gives `|GL₂(F)| = (2 - 1)² · 2 · 3 = 6` as well. Numbering the three
-vectors turns this into `GL₂(F) ≃* Equiv.Perm (Fin 3)`, that is `GL₂(𝔽₂) ≅ S₃`.
+A plane over a field $`F` with two elements has exactly three nonzero vectors, and
+$`\operatorname{GL}_2(F)` permutes them faithfully, by {name}`TauCeti.faithfulSMulNonZeroSubMul`.
+The permutation representation is therefore an embedding into a group of order $`3! = 6`, and it is
+an isomorphism because {name}`TauCeti.natCard_GL_fin_two` gives
+$`|\operatorname{GL}_2(F)| = (2 - 1)^2 \cdot 2 \cdot 3 = 6` as well. Numbering the three vectors
+turns this into an isomorphism of groups from $`\operatorname{GL}_2(F)` to the permutation group of
+$`\operatorname{Fin}(3)`, that is $`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3`.
 
-Declared here are the bijectivity of the permutation representation, the isomorphism it gives,
-the resulting isomorphism onto `Equiv.Perm (Fin 3)`, and the elements whose cube is `1`, read off
-through it. The count and numbering of the three nonzero
-vectors are in `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/NonzeroVectors.lean` and hold over
-any semiring with two elements. Three further facts about this degenerate case are stated
-with the general results they specialize rather than here: the order `6` is
-`TauCeti.natCard_GL_fin_two_of_card_eq_two` in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Card.lean`, the three conjugacy classes — the
+Declared here are the bijectivity of the permutation representation, the isomorphism it gives, the
+resulting isomorphism onto {lean}`Equiv.Perm (Fin 3)`, and the elements whose cube is $`1`, read off
+through it. The count and numbering of the three nonzero vectors are in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NonzeroVectors` and hold over any semiring
+with two elements. Three further facts about this degenerate case are stated with the general
+results they specialize rather than here: the order $`6` is
+{name}`TauCeti.natCard_GL_fin_two_of_card_eq_two` in
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card`, the three conjugacy classes — the
 central class, the unipotent class of the transvections and the elliptic class of the elements of
-order `3` — are counted by `TauCeti.natCard_conjClasses_GL_fin_two_of_card_eq_two` in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Conjugacy/Classes.lean`, and the triviality of
-`Fˣ` is `TauCeti.subsingleton_units_of_natCard_eq_two` in
-`TauCeti/Algebra/GroupWithZero/Units/Basic.lean`. The last is what makes this case of `GL₂` over a
-finite field small: with `Fˣ` a single point there is no pair of distinct eigenvalues, so the
-regular split semisimple classes and the irreducible principal series, both indexed by such pairs,
-are empty.
+order $`3` — are counted by
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes")}`TauCeti.natCard_conjClasses_GL_fin_two_of_card_eq_two`
+in {module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes`, and the
+triviality of $`F^x` is
+{name (scope := "TauCeti.Algebra.GroupWithZero.Units.Basic")}`TauCeti.subsingleton_units_of_natCard_eq_two`
+in {module -checked}`TauCeti.Algebra.GroupWithZero.Units.Basic`. The last is what makes this case of
+$`\operatorname{GL}_2` over a finite field small: with $`F^x` a single point there is no pair of
+distinct eigenvalues, so the regular split semisimple classes and the irreducible principal series,
+both indexed by such pairs, are empty.
 
-The character degrees `1, 1, 2` of the resulting character table are a statement about complex
+The character degrees $`1, 1, 2` of the resulting character table are a statement about complex
 representations and are not proved here; what is proved is the group isomorphism they are read
 off, together with the order and the class count cited above.
 
 ## Main definitions
 
-* `TauCeti.gl2MulEquivPermNonZeroSubMul`: over a field with two elements, `GL (Fin 2) F` is the
-  symmetric group on the three nonzero vectors of the plane.
-* `TauCeti.gl2MulEquivPermFinThree`: the resulting isomorphism `GL₂(𝔽₂) ≅ S₃`.
+* {forward}`TauCeti.gl2MulEquivPermNonZeroSubMul`: over a field with two elements,
+  $`\operatorname{GL}_2(F)` is the symmetric group on the three nonzero vectors of the plane.
+* {forward}`TauCeti.gl2MulEquivPermFinThree`: the resulting isomorphism
+  $`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3`.
 
 ## Main results
 
-* `TauCeti.toPermHom_nonZeroSubMul_bijective_of_card_eq_two`: the permutation representation on
-  them is bijective.
-* `Matrix.GeneralLinearGroup.eq_one_or_eq_or_eq_inv_of_pow_three_eq_one_of_card_eq_two`: the
-  elements whose cube is `1` form a cyclic group of order three, generated by each of its
+* {forward}`TauCeti.toPermHom_nonZeroSubMul_bijective_of_card_eq_two`: the permutation
+  representation on them is bijective.
+* {forward}`Matrix.GeneralLinearGroup.eq_one_or_eq_or_eq_inv_of_pow_three_eq_one_of_card_eq_two`:
+  the elements whose cube is $`1` form a cyclic group of order three, generated by each of its
   nontrivial elements.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §5.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §5.
 -/
 
 public section
@@ -74,10 +82,11 @@ namespace TauCeti
 
 variable {F : Type*} [Field F]
 
-/-- **Over a field with two elements, `MulAction.toPermHom` is a bijection of `GL₂` onto the whole
-permutation group of the three nonzero vectors of the plane.** Every one of the six permutations of
-those vectors is the action of exactly one matrix: the homomorphism is injective because the action
-is faithful, and surjective because the two groups both have order `6`. -/
+/-- *Over a field with two elements, {name}`MulAction.toPermHom` is a bijection of
+$`\operatorname{GL}_2` onto the whole permutation group of the three nonzero vectors of the plane.*
+Every one of the six permutations of those vectors is the action of exactly one matrix: the
+homomorphism is injective because the action is faithful, and surjective because the two groups both
+have order $`6`. -/
 theorem toPermHom_nonZeroSubMul_bijective_of_card_eq_two (hF : Nat.card F = 2) :
     Function.Bijective (MulAction.toPermHom (GL (Fin 2) F)
       (Units.nonZeroSubMul (Matrix (Fin 2) (Fin 2) F) (Fin 2 → F))) := by
@@ -88,13 +97,15 @@ theorem toPermHom_nonZeroSubMul_bijective_of_card_eq_two (hF : Nat.card F = 2) :
     natCard_nonZeroSubMul_fin_two_of_card_eq_two hF]
   decide
 
-/-- **`GL₂(𝔽₂)` is the symmetric group on the three nonzero vectors of `𝔽₂²`.** -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_2)` is the symmetric group on the three nonzero vectors of
+$`\mathbb{F}_2^2`.* -/
 noncomputable def gl2MulEquivPermNonZeroSubMul (hF : Nat.card F = 2) :
     GL (Fin 2) F ≃* Equiv.Perm (Units.nonZeroSubMul (Matrix (Fin 2) (Fin 2) F) (Fin 2 → F)) :=
   MulEquiv.ofBijective _ (toPermHom_nonZeroSubMul_bijective_of_card_eq_two hF)
 
-/-- **The action identified by `TauCeti.gl2MulEquivPermNonZeroSubMul`**: the permutation attached
-to `g` carries a nonzero vector `v` to `g *ᵥ v`. -/
+/-- *The action identified by {name}`TauCeti.gl2MulEquivPermNonZeroSubMul`*: the permutation
+attached to {lean}`g` carries a nonzero vector {lean}`v` to
+{lean}`(g : Matrix (Fin 2) (Fin 2) F) *ᵥ (v : Fin 2 → F)`. -/
 @[simp]
 theorem val_gl2MulEquivPermNonZeroSubMul_apply (hF : Nat.card F = 2) (g : GL (Fin 2) F)
     (v : Units.nonZeroSubMul (Matrix (Fin 2) (Fin 2) F) (Fin 2 → F)) :
@@ -102,17 +113,18 @@ theorem val_gl2MulEquivPermNonZeroSubMul_apply (hF : Nat.card F = 2) (g : GL (Fi
       (g : Matrix (Fin 2) (Fin 2) F) *ᵥ (v : Fin 2 → F) := by
   simp [gl2MulEquivPermNonZeroSubMul, Units.smul_def, Matrix.smul_eq_mulVec]
 
-/-- **`GL₂(𝔽₂) ≅ S₃`.** Over a field with two elements the general linear group in size two is
-the symmetric group on three letters, obtained from `TauCeti.gl2MulEquivPermNonZeroSubMul` by
-numbering the three nonzero vectors along `TauCeti.nonZeroSubMulEquivFinThree`. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3`.* Over a field with two elements the general
+linear group in size two is the symmetric group on three letters, obtained from
+{name}`TauCeti.gl2MulEquivPermNonZeroSubMul` by numbering the three nonzero vectors along
+{name}`TauCeti.nonZeroSubMulEquivFinThree`. -/
 noncomputable def gl2MulEquivPermFinThree (hF : Nat.card F = 2) :
     GL (Fin 2) F ≃* Equiv.Perm (Fin 3) :=
   (gl2MulEquivPermNonZeroSubMul hF).trans
     (Equiv.permCongrHom (nonZeroSubMulEquivFinThree hF))
 
-/-- **The action identified by `TauCeti.gl2MulEquivPermFinThree`**: on `Fin 3` it is the
-permutation of the nonzero vectors attached to `g`, conjugated along the numbering
-`TauCeti.nonZeroSubMulEquivFinThree`. -/
+/-- *The action identified by {name}`TauCeti.gl2MulEquivPermFinThree`*: on {lean}`Fin 3` it is the
+permutation of the nonzero vectors attached to {lean}`g`, conjugated along the numbering
+{name}`TauCeti.nonZeroSubMulEquivFinThree`. -/
 @[simp]
 theorem gl2MulEquivPermFinThree_apply (hF : Nat.card F = 2) (g : GL (Fin 2) F) (i : Fin 3) :
     gl2MulEquivPermFinThree hF g i =
@@ -120,9 +132,9 @@ theorem gl2MulEquivPermFinThree_apply (hF : Nat.card F = 2) (g : GL (Fin 2) F) (
         (gl2MulEquivPermNonZeroSubMul hF g ((nonZeroSubMulEquivFinThree hF).symm i)) := by
   simp [gl2MulEquivPermFinThree, Equiv.permCongr_apply]
 
-/-- Over a field with two elements, the elements of `GL₂(F) ≅ S₃` whose cube is `1` form a cyclic
-group of order three, generated by each of its nontrivial elements: if `y ^ 3 = 1` and `y ≠ 1`,
-every `x` with `x ^ 3 = 1` is `1`, `y` or `y⁻¹`. -/
+/-- Over a field with two elements, the elements of $`\operatorname{GL}_2(F) \cong S_3` whose cube
+is $`1` form a cyclic group of order three, generated by each of its nontrivial elements: if
+$`y^3 = 1` and $`y \ne 1`, every {lean}`x` with $`x^3 = 1` is $`1`, {lean}`y` or $`y^{-1}`. -/
 theorem _root_.Matrix.GeneralLinearGroup.eq_one_or_eq_or_eq_inv_of_pow_three_eq_one_of_card_eq_two
     (hF : Nat.card F = 2) {x y : GL (Fin 2) F} (hx : x ^ 3 = 1)
     (hy : y ^ 3 = 1) (hy₁ : y ≠ 1) : x = 1 ∨ x = y ∨ x = y⁻¹ := by

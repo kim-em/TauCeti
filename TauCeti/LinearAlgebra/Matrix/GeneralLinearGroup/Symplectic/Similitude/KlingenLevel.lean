@@ -17,80 +17,98 @@ import TauCeti.NumberTheory.Padics.RingHoms
 -- Non-public, used only in the proofs: the Levi embedding of the diagonal matrices used to lift
 -- a unit of `K` to an element of the Klingen level.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Levi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Klingen level subgroups `Π(f) ⊇ Π⁺(f)` of the symplectic similitude group
+# The Klingen level subgroups $`\Pi(f) \supseteq \Pi^+(f)` of the symplectic similitude group
 
-Let `K` be a field and `e_{inl i}` one of the first `g` standard basis vectors of `K^(l ⊕ l)`.
-Every line is isotropic for the standard alternating form, and the **Klingen parabolic subgroup**
-`TauCeti.GSp.klingenParabolic l K i` of `GSp(l ⊕ l, K)` is the stabiliser of the line
-`K ∙ e_{inl i}`, the intersection of `GSp(l ⊕ l, K)` with `TauCeti.lineStabilizer K (inl i)`: the
-similitudes whose `inl i`-th column vanishes off the diagonal. Its **Klingen character**
-`TauCeti.GSp.klingenCharacter` is the eigenvalue `γ ↦ γ_{inl i, inl i}` of `γ` on that line, the
-restriction of `TauCeti.lineStabilizerChar`.
+Let $`K` be a field and $`e_{\operatorname{inl} i}` one of the first $`g` standard basis vectors of
+$`K^{l \oplus l}`. Every line is isotropic for the standard alternating form, and the *Klingen
+parabolic subgroup* {forward}`TauCeti.GSp.klingenParabolic` $`l` $`K` $`i` of
+$`\operatorname{GSp}(l \oplus l, K)` is the stabiliser of the line
+$`K \cdot e_{\operatorname{inl} i}`, the intersection of $`\operatorname{GSp}(l \oplus l, K)` with
+{name}`TauCeti.lineStabilizer` applied to $`K` and $`\operatorname{inl} i`: the similitudes whose
+$`\operatorname{inl} i`-th column vanishes off the diagonal. Its *Klingen character*
+{forward}`TauCeti.GSp.klingenCharacter` is the eigenvalue
+$`\gamma \mapsto \gamma_{\operatorname{inl} i, \operatorname{inl} i}` of $`\gamma` on that line, the
+restriction of {name}`TauCeti.lineStabilizerChar`.
 
 A parahoric subgroup is the preimage of a parabolic subgroup under reduction to the residue
-field. Accordingly, for a ring morphism `f : R →+* K` to a field, the **Klingen level subgroups**
+field. Accordingly, for a ring morphism $`f : R \to K` to a field, the *Klingen level subgroups*
 are
 
-* `Π(f) = {γ : f(γ) stabilises the line K ∙ e_{inl i}}` (`TauCeti.GSp.klingenLevel`), the
-  preimage of the Klingen parabolic under reduction;
-* `Π⁺(f) = {γ ∈ Π(f) : f(γ_{inl i, inl i}) = 1}` (`TauCeti.GSp.klingenLevelPlus`), the kernel of
-  the Klingen character of the reduction (`TauCeti.GSp.klingenLevel.character`).
+* $`\Pi(f) = \{\gamma : f(\gamma) \text{ stabilises the line } K \cdot e_{\operatorname{inl} i}\}`
+  ({forward}`TauCeti.GSp.klingenLevel`), the preimage of the Klingen parabolic under reduction;
+* $`\Pi^+(f) = \{\gamma \in \Pi(f) : f(\gamma_{\operatorname{inl} i, \operatorname{inl} i}) = 1\}`
+  ({forward}`TauCeti.GSp.klingenLevelPlus`), the kernel of the Klingen character of the reduction
+  ({forward}`TauCeti.GSp.klingenLevel.character`).
 
-For `R = ℤ_x`, `f` the reduction modulo the prime `x` and `l = Fin 2`, the group `Π(f)` is the
-Klingen parahoric subgroup `Π(x)` of `GSp₄(ℤ_x)`, the elements whose reduction modulo `x`
-stabilises the line `𝔽_x e₁`, and `Π⁺(f)` is its subgroup `Π(x)⁺` fixing `e₁` modulo `x`. In
-terms of level structures on abelian surfaces, `Π(x)` corresponds to a subgroup of order `x` of
-the `x`-torsion and `Π(x)⁺` to a generator of it. When `f` is surjective and reflects units,
-every unit of `K` is the Klingen character of some `γ ∈ Π(f)`, given by a diagonal Levi element,
-so
+For $`R = \mathbb{Z}_x`, $`f` the reduction modulo the prime $`x` and {forward_lean}`l = Fin 2`, the
+group $`\Pi(f)` is the Klingen parahoric subgroup $`\Pi(x)` of
+$`\operatorname{GSp}_4(\mathbb{Z}_x)`, the elements whose reduction modulo $`x` stabilises the line
+$`\mathbb{F}_x e_1`, and $`\Pi^+(f)` is its subgroup $`\Pi(x)^+` fixing $`e_1` modulo $`x`. In terms
+of level structures on abelian surfaces, $`\Pi(x)` corresponds to a subgroup of order $`x` of the
+$`x`-torsion and $`\Pi(x)^+` to a generator of it. When $`f` is surjective and reflects units, every
+unit of $`K` is the Klingen character of some $`\gamma \in \Pi(f)`, given by a diagonal Levi
+element, so
 
-```text
+```
 Π(f) / Π⁺(f) ≃* Kˣ        (TauCeti.GSp.klingenLevel.quotientKlingenLevelPlusEquivUnits).
 ```
 
-For the reduction modulo `x` this is `Π(x) / Π(x)⁺ ≃* (ℤ/xℤ)ˣ`, of order `x - 1`
-(`TauCeti.GSp.relIndex_klingenLevelPlus_toZMod`): the deck group of the cover of Siegel
-threefolds from level `Π(x)⁺` to level `Π(x)`, through which the auxiliary diamond operators of
-Taylor–Wiles patching at Klingen level act. Both groups contain the principal congruence
-subgroup `Γ(f)`, and `Π⁺(f)` contains the Siegel-type `Γ₁(f)`.
+For the reduction modulo $`x` this is
+$`\Pi(x) / \Pi(x)^+ \simeq_{*} (\mathbb{Z}/x\mathbb{Z})^\times`, of order $`x - 1`
+({forward}`TauCeti.GSp.relIndex_klingenLevelPlus_toZMod`): the deck group of the cover of Siegel
+threefolds from level $`\Pi(x)^+` to level $`\Pi(x)`, through which the auxiliary diamond operators
+of Taylor–Wiles patching at Klingen level act. Both groups contain the principal congruence subgroup
+$`\Gamma(f)`, and $`\Pi^+(f)` contains the Siegel-type $`\Gamma_1(f)`.
 
 ## Main definitions
 
-* `TauCeti.GSp.klingenParabolic`: the stabiliser of the line `K ∙ e_{inl i}` in `GSp(l ⊕ l, K)`.
-* `TauCeti.GSp.klingenCharacter`: its character `γ ↦ γ_{inl i, inl i}`.
-* `TauCeti.GSp.klingenLevel`, `TauCeti.GSp.klingenLevelPlus`: the level subgroups `Π(f)` and
-  `Π⁺(f)`.
-* `TauCeti.GSp.klingenLevel.character`: the Klingen character of the reduction, `Π(f) →* Kˣ`.
-* `TauCeti.GSp.klingenLevel.quotientKlingenLevelPlusEquivUnits`: `Π(f) / Π⁺(f) ≃* Kˣ`.
+* {forward}`TauCeti.GSp.klingenParabolic`: the stabiliser of the line
+  $`K \cdot e_{\operatorname{inl} i}` in $`\operatorname{GSp}(l \oplus l, K)`.
+* {forward}`TauCeti.GSp.klingenCharacter`: its character
+  $`\gamma \mapsto \gamma_{\operatorname{inl} i, \operatorname{inl} i}`.
+* {forward}`TauCeti.GSp.klingenLevel`, {forward}`TauCeti.GSp.klingenLevelPlus`: the level subgroups
+  $`\Pi(f)` and $`\Pi^+(f)`.
+* {forward}`TauCeti.GSp.klingenLevel.character`: the Klingen character of the reduction,
+  a monoid homomorphism from $`\Pi(f)` to $`K^\times`.
+* {forward}`TauCeti.GSp.klingenLevel.quotientKlingenLevelPlusEquivUnits`:
+  $`\Pi(f) / \Pi^+(f) \simeq_{*} K^\times`.
 
 ## Main results
 
-* `TauCeti.GSp.apply_inr_eq_zero_of_mem_klingenParabolic`: the Klingen parabolic also stabilises
-  the orthogonal hyperplane `e_{inl i}^⊥`, so the `inr i`-th row of its elements vanishes off the
-  diagonal.
-* `TauCeti.GSp.mem_klingenLevel_iff`, `TauCeti.GSp.mem_klingenLevelPlus_iff`: the congruence
-  conditions; `TauCeti.GSp.mem_klingenLevel_iff_map_mem` restates the first through the reduction.
-* `TauCeti.GSp.klingenLevel_eq_comap_lineCongruenceSubgroup`,
-  `TauCeti.GSp.klingenLevel.character_eq_lineChar`: `Π(f)` and its Klingen character are the
-  traces on `GSp` of the line congruence subgroup of `GL(l ⊕ l, R)` modulo `ker f` and of its line
-  character.
-* `TauCeti.GSp.klingenLevel.ker_character`: the kernel of the Klingen character on `Π(f)` is
-  `Π⁺(f)`, which is therefore normal in `Π(f)`.
-* `TauCeti.GSp.klingenLevel.character_surjective`: the Klingen character is surjective when `f`
-  is surjective and reflects units.
-* `TauCeti.GSp.relIndex_klingenLevelPlus`: `[Π(f) : Π⁺(f)] = |Kˣ|`; for the reduction of `ℤ_p`
-  modulo `p`, `TauCeti.GSp.relIndex_klingenLevelPlus_toZMod` computes it as `p - 1`.
-* `TauCeti.GSp.Gamma_le_klingenLevelPlus`, `TauCeti.GSp.Gamma1_le_klingenLevelPlus` and
-  `TauCeti.GSp.klingenLevelPlus_le_klingenLevel`: `Γ(f) ⊆ Γ₁(f) ⊆ Π⁺(f) ⊆ Π(f)`.
+* {forward}`TauCeti.GSp.apply_inr_eq_zero_of_mem_klingenParabolic`: the Klingen parabolic also
+  stabilises the orthogonal hyperplane $`e_{\operatorname{inl} i}^\perp`, so the
+  $`\operatorname{inr} i`-th row of its elements vanishes off the diagonal.
+* {forward}`TauCeti.GSp.mem_klingenLevel_iff`, {forward}`TauCeti.GSp.mem_klingenLevelPlus_iff`: the
+  congruence conditions; {forward}`TauCeti.GSp.mem_klingenLevel_iff_map_mem` restates the first
+  through the reduction.
+* {forward}`TauCeti.GSp.klingenLevel_eq_comap_lineCongruenceSubgroup`,
+  {forward}`TauCeti.GSp.klingenLevel.character_eq_lineChar`: $`\Pi(f)` and its Klingen character are
+  the traces on {forward_lean (ns := TauCeti.GSp.klingenLevel)}`GSp` of the line congruence subgroup
+  of $`\operatorname{GL}(l \oplus l, R)` modulo $`\ker f` and of its line character.
+* {forward}`TauCeti.GSp.klingenLevel.ker_character`: the kernel of the Klingen character on
+  $`\Pi(f)` is $`\Pi^+(f)`, which is therefore normal in $`\Pi(f)`.
+* {forward}`TauCeti.GSp.klingenLevel.character_surjective`: the Klingen character is surjective when
+  $`f` is surjective and reflects units.
+* {forward}`TauCeti.GSp.relIndex_klingenLevelPlus`: $`[\Pi(f) : \Pi^+(f)] = |K^x|`; for the
+  reduction of $`\mathbb{Z}_p` modulo $`p`, {forward}`TauCeti.GSp.relIndex_klingenLevelPlus_toZMod`
+  computes it as $`p - 1`.
+* {forward}`TauCeti.GSp.Gamma_le_klingenLevelPlus`,
+  {forward}`TauCeti.GSp.Gamma1_le_klingenLevelPlus` and
+  {forward}`TauCeti.GSp.klingenLevelPlus_le_klingenLevel`:
+  $`\Gamma(f) \subseteq \Gamma_1(f) \subseteq \Pi^+(f) \subseteq \Pi(f)`.
 
 ## References
 
 * F. Calegari and D. Geraghty, *Minimal modularity lifting for nonregular symplectic
-  representations*, Duke Math. J. 169 (2020); arXiv:1907.08691, §§5.1–5.2 and §7.2: the
-  Klingen levels `Π(x)`, `Π(x)⁺` at auxiliary primes and the diamond group `(ℤ/xℤ)ˣ`.
-* V. Pilloni, *Higher coherent cohomology and p-adic modular forms of singular weight*, Duke
+  representations*, Duke Math. J. 169 (2020); arXiv:1907.08691, §§5.1–5.2 and §7.2: the Klingen
+  levels $`\Pi(x)`, $`\Pi(x)^+` at auxiliary primes and the diamond group
+  $`(\mathbb{Z}/x\mathbb{Z})^\times`.
+* V. Pilloni, _Higher coherent cohomology and p-adic modular forms of singular weight_, Duke
   Math. J. 169 (2020), §5.1.2: the Klingen parahoric as the stabiliser of a residual line.
 -/
 
@@ -112,14 +130,16 @@ section Parabolic
 
 variable (l) (K : Type v) [Field K]
 
-/-- The **Klingen parabolic subgroup** of `GSp(l ⊕ l, K)`: the stabiliser of the line
-`K ∙ e_{inl i}`, that is, the similitudes whose `inl i`-th column vanishes off the diagonal. -/
+/-- The *Klingen parabolic subgroup* of $`\operatorname{GSp}(l \oplus l, K)`: the stabiliser of the
+line $`K \cdot e_{\operatorname{inl} i}`, that is, the similitudes whose $`\operatorname{inl} i`-th
+column vanishes off the diagonal. -/
 def klingenParabolic (i : l) : Subgroup (GSp l K) :=
   (lineStabilizer K (Sum.inl i)).comap (GSp l K).subtype
 
 variable {l K}
 
-/-- Membership in the Klingen parabolic: the `inl i`-th column vanishes off the diagonal. -/
+/-- Membership in the Klingen parabolic: the $`\operatorname{inl} i`-th column vanishes off the
+diagonal. -/
 @[simp]
 theorem mem_klingenParabolic_iff {i : l} {M : GSp l K} :
     M ∈ klingenParabolic l K i ↔
@@ -127,25 +147,28 @@ theorem mem_klingenParabolic_iff {i : l} {M : GSp l K} :
   rw [klingenParabolic, Subgroup.mem_comap, Subgroup.coe_subtype, mem_lineStabilizer_iff]
 
 variable (l K) in
-/-- The **Klingen character** of the Klingen parabolic: the eigenvalue `γ_{inl i, inl i}` of `γ`
-on the stable line `K ∙ e_{inl i}`, the restriction of `TauCeti.lineStabilizerChar`. -/
+/-- The *Klingen character* of the Klingen parabolic: the eigenvalue
+$`\gamma_{\operatorname{inl} i, \operatorname{inl} i}` of $`\gamma` on the stable line
+$`K \cdot e_{\operatorname{inl} i}`, the restriction of {name}`TauCeti.lineStabilizerChar`. -/
 noncomputable def klingenCharacter (i : l) : klingenParabolic l K i →* Kˣ :=
   (lineStabilizerChar K (Sum.inl i)).comp
     (((GSp l K).subtype.comp (klingenParabolic l K i).subtype).codRestrict
       (lineStabilizer K (Sum.inl i)) fun M ↦
         mem_lineStabilizer_iff.2 (mem_klingenParabolic_iff.1 M.property))
 
-/-- The Klingen character is the diagonal entry `γ_{inl i, inl i}`. -/
+/-- The Klingen character is the diagonal entry
+$`\gamma_{\operatorname{inl} i, \operatorname{inl} i}`. -/
 @[simp]
 theorem coe_klingenCharacter (i : l) (M : klingenParabolic l K i) :
     (klingenCharacter l K i M : K) =
       (((M : GSp l K) : GL (l ⊕ l) K) : Matrix (l ⊕ l) (l ⊕ l) K) (Sum.inl i) (Sum.inl i) := by
   simp [klingenCharacter, MonoidHom.codRestrict_apply]
 
-/-- **The Klingen parabolic stabilises the hyperplane `e_{inl i}^⊥`**: the `inr i`-th row of an
-element of the Klingen parabolic vanishes off the diagonal. The orthogonal complement of
-`K ∙ e_{inl i}` for the standard alternating form is spanned by the `e_k` with `k ≠ inr i`, and a
-similitude stabilising a line stabilises its orthogonal complement. -/
+/-- *The Klingen parabolic stabilises the hyperplane $`e_{\operatorname{inl} i}^\perp`*: the
+$`\operatorname{inr} i`-th row of an element of the Klingen parabolic vanishes off the diagonal. The
+orthogonal complement of $`K \cdot e_{\operatorname{inl} i}` for the standard alternating form is
+spanned by the $`e_k` with $`k \ne \operatorname{inr} i`, and a similitude stabilising a line
+stabilises its orthogonal complement. -/
 theorem apply_inr_eq_zero_of_mem_klingenParabolic {i : l} {M : GSp l K}
     (hM : M ∈ klingenParabolic l K i) {b : l ⊕ l} (hb : b ≠ Sum.inr i) :
     ((M : GL (l ⊕ l) K) : Matrix (l ⊕ l) (l ⊕ l) K) (Sum.inr i) b = 0 := by
@@ -178,20 +201,23 @@ section Level
 
 variable (l) {R : Type u} [CommRing R] {K : Type v} [Field K]
 
-/-- The **Klingen level subgroup** `Π(f)`: the similitudes whose reduction along `f` lies in the
-Klingen parabolic, that is, stabilises the line `K ∙ e_{inl i}`. For the reduction `ℤ_x → ℤ/xℤ`
-and `l = Fin 2` this is the Klingen parahoric subgroup `Π(x)` of `GSp₄(ℤ_x)`. -/
+/-- The *Klingen level subgroup* $`\Pi(f)`: the similitudes whose reduction along {lean}`f` lies in
+the Klingen parabolic, that is, stabilises the line $`K \cdot e_{\operatorname{inl} i}`. For the
+reduction $`\mathbb{Z}_x \to \mathbb{Z}/x\mathbb{Z}` and {forward_lean}`l = Fin 2` this is the
+Klingen parahoric subgroup $`\Pi(x)` of $`\operatorname{GSp}_4(\mathbb{Z}_x)`. -/
 def klingenLevel (f : R →+* K) (i : l) : Subgroup (GSp l R) :=
   (klingenParabolic l K i).comap (map l f)
 
 variable {l}
 
-/-- `γ ∈ Π(f)` exactly when its reduction along `f` lies in the Klingen parabolic. -/
+/-- $`\gamma \in \Pi(f)` exactly when its reduction along {lean}`f` lies in the Klingen parabolic.
+-/
 theorem mem_klingenLevel_iff_map_mem {f : R →+* K} {i : l} {M : GSp l R} :
     M ∈ klingenLevel l f i ↔ map l f M ∈ klingenParabolic l K i := by
   rw [klingenLevel, Subgroup.mem_comap]
 
-/-- **Membership in `Π(f)`**: the reduction of the `inl i`-th column vanishes off the diagonal. -/
+/-- *Membership in $`\Pi(f)`*: the reduction of the $`\operatorname{inl} i`-th column vanishes off
+the diagonal. -/
 @[simp]
 theorem mem_klingenLevel_iff {f : R →+* K} {i : l} {M : GSp l R} :
     M ∈ klingenLevel l f i ↔
@@ -200,8 +226,9 @@ theorem mem_klingenLevel_iff {f : R →+* K} {i : l} {M : GSp l R} :
   rw [mem_klingenLevel_iff_map_mem, mem_klingenParabolic_iff]
   simp
 
-/-- `Π(f)` is the trace on `GSp(l ⊕ l, R)` of the line congruence subgroup
-`TauCeti.lineCongruenceSubgroup (inl i) (ker f)` of `GL(l ⊕ l, R)`. -/
+/-- $`\Pi(f)` is the trace on $`\operatorname{GSp}(l \oplus l, R)` of the line congruence subgroup
+{name}`TauCeti.lineCongruenceSubgroup` applied to $`\operatorname{inl} i` and $`\ker f` of
+$`\operatorname{GL}(l \oplus l, R)`. -/
 theorem klingenLevel_eq_comap_lineCongruenceSubgroup (f : R →+* K) (i : l) :
     klingenLevel l f i =
       (lineCongruenceSubgroup (Sum.inl i) (RingHom.ker f)).comap (GSp l R).subtype := by
@@ -213,15 +240,17 @@ theorem klingenLevel_eq_comap_lineCongruenceSubgroup (f : R →+* K) (i : l) :
 namespace klingenLevel
 
 variable (l) in
-/-- The **Klingen character of the reduction** on `Π(f)`: `γ ↦ f(γ_{inl i, inl i})`, the
-eigenvalue of the reduction of `γ` on the line `K ∙ e_{inl i}`. Its kernel is `Π⁺(f)`
-(`TauCeti.GSp.klingenLevel.ker_character`). -/
+/-- The *Klingen character of the reduction* on $`\Pi(f)`:
+$`\gamma \mapsto f(\gamma_{\operatorname{inl} i, \operatorname{inl} i})`, the eigenvalue of the
+reduction of $`\gamma` on the line $`K \cdot e_{\operatorname{inl} i}`. Its kernel is $`\Pi^+(f)`
+({forward}`TauCeti.GSp.klingenLevel.ker_character`). -/
 noncomputable def character (f : R →+* K) (i : l) : klingenLevel l f i →* Kˣ :=
   (klingenCharacter l K i).comp
     (((map l f).comp (klingenLevel l f i).subtype).codRestrict (klingenParabolic l K i)
       fun M ↦ mem_klingenLevel_iff_map_mem.1 M.property)
 
-/-- The Klingen character of the reduction of `γ` is `f(γ_{inl i, inl i})`. -/
+/-- The Klingen character of the reduction of $`\gamma` is
+$`f(\gamma_{\operatorname{inl} i, \operatorname{inl} i})`. -/
 @[simp]
 theorem coe_character (f : R →+* K) (i : l) (M : klingenLevel l f i) :
     (character l f i M : K) =
@@ -230,8 +259,8 @@ theorem coe_character (f : R →+* K) (i : l) (M : klingenLevel l f i) :
   simp
 
 /-- The Klingen character of the reduction is the line character
-`TauCeti.LineCongruenceSubgroup.lineChar` of the line congruence subgroup modulo `ker f`, pushed
-to `Kˣ` along `R ⧸ ker f → K`. -/
+{name}`TauCeti.LineCongruenceSubgroup.lineChar` of the line congruence subgroup modulo $`\ker f`,
+pushed to $`K^x` along $`R / \ker f \to K`. -/
 theorem character_eq_lineChar (f : R →+* K) (i : l) (M : klingenLevel l f i) :
     character l f i M =
       Units.map (RingHom.kerLift f : R ⧸ RingHom.ker f →* K)
@@ -244,20 +273,22 @@ theorem character_eq_lineChar (f : R →+* K) (i : l) (M : klingenLevel l f i) :
 end klingenLevel
 
 variable (l) in
-/-- The **Klingen level subgroup** `Π⁺(f)`: the elements of `Π(f)` whose reduction fixes
-`e_{inl i}`, defined as the kernel of the Klingen character of the reduction
-(`TauCeti.GSp.mem_klingenLevelPlus_iff`). For the reduction `ℤ_x → ℤ/xℤ` and `l = Fin 2` this is
-the subgroup `Π(x)⁺` of the Klingen parahoric `Π(x)` of `GSp₄(ℤ_x)`. -/
+/-- The *Klingen level subgroup* $`\Pi^+(f)`: the elements of $`\Pi(f)` whose reduction fixes
+$`e_{\operatorname{inl} i}`, defined as the kernel of the Klingen character of the reduction
+({forward}`TauCeti.GSp.mem_klingenLevelPlus_iff`). For the reduction
+$`\mathbb{Z}_x \to \mathbb{Z}/x\mathbb{Z}` and {forward_lean}`l = Fin 2` this is the subgroup
+$`\Pi(x)^+` of the Klingen parahoric $`\Pi(x)` of $`\operatorname{GSp}_4(\mathbb{Z}_x)`. -/
 noncomputable def klingenLevelPlus (f : R →+* K) (i : l) : Subgroup (GSp l R) :=
   (klingenLevel.character l f i).ker.map (klingenLevel l f i).subtype
 
-/-- `Π⁺(f) ⊆ Π(f)`. -/
+/-- $`\Pi^+(f) \subseteq \Pi(f)`. -/
 theorem klingenLevelPlus_le_klingenLevel (f : R →+* K) (i : l) :
     klingenLevelPlus l f i ≤ klingenLevel l f i := by
   rintro _ ⟨M, -, rfl⟩
   exact M.property
 
-/-- **Membership in `Π⁺(f)`**: the reduction of the `inl i`-th column is `e_{inl i}`. -/
+/-- *Membership in $`\Pi^+(f)`*: the reduction of the $`\operatorname{inl} i`-th column is
+$`e_{\operatorname{inl} i}`. -/
 @[simp]
 theorem mem_klingenLevelPlus_iff {f : R →+* K} {i : l} {M : GSp l R} :
     M ∈ klingenLevelPlus l f i ↔
@@ -275,20 +306,21 @@ theorem mem_klingenLevelPlus_iff {f : R →+* K} {i : l} {M : GSp l R} :
 
 namespace klingenLevel
 
-/-- **The kernel of the Klingen character on `Π(f)` is `Π⁺(f)`.** -/
+/-- *The kernel of the Klingen character on $`\Pi(f)` is $`\Pi^+(f)`.* -/
 theorem ker_character (f : R →+* K) (i : l) :
     (character l f i).ker = (klingenLevelPlus l f i).subgroupOf (klingenLevel l f i) :=
   (Subgroup.comap_map_eq_self_of_injective (klingenLevel l f i).subtype_injective _).symm
 
-/-- **`Π⁺(f)` is normal in `Π(f)`.** -/
+/-- *$`\Pi^+(f)` is normal in $`\Pi(f)`.* -/
 instance normal_klingenLevelPlus (f : R →+* K) (i : l) :
     ((klingenLevelPlus l f i).subgroupOf (klingenLevel l f i)).Normal := by
   rw [← ker_character]
   exact MonoidHom.normal_ker _
 
-/-- When `f` is surjective and reflects units, the Klingen character of the reduction is
-surjective on `Π(f)`: a unit `u` of `K` is the character of the diagonal Levi element
-`diag(v, 1, …, 1, v⁻¹, 1, …, 1)`, for any unit `v` of `R` lifting `u`. -/
+/-- When {lean}`f` is surjective and reflects units, the Klingen character of the reduction is
+surjective on $`\Pi(f)`: a unit $`u` of {lean}`K` is the character of the diagonal Levi element
+$`\operatorname{diag}(v, 1, \ldots, 1, v^{-1}, 1, \ldots, 1)`, for any unit $`v` of {lean}`R`
+lifting $`u`. -/
 theorem character_surjective {f : R →+* K} [IsLocalHom f] (hf : Function.Surjective f)
     (i : l) : Function.Surjective (character l f i) := by
   intro u
@@ -309,17 +341,17 @@ theorem character_surjective {f : R →+* K} [IsLocalHom f] (hf : Function.Surje
   simp [hL]
 
 variable (l) in
-/-- **`Π(f) / Π⁺(f) ≃* Kˣ`** through the Klingen character of the reduction, when `f` is
-surjective and reflects units. For the reduction modulo a prime `x` this is
-`Π(x) / Π(x)⁺ ≃* (ℤ/xℤ)ˣ`. -/
+/-- *$`\Pi(f) / \Pi^+(f) \simeq_{*} K^\times`* through the Klingen character of the reduction, when
+{lean}`f` is surjective and reflects units. For the reduction modulo a prime $`x` this is
+$`\Pi(x) / \Pi(x)^+ \simeq_{*} (\mathbb{Z}/x\mathbb{Z})^\times`. -/
 noncomputable def quotientKlingenLevelPlusEquivUnits {f : R →+* K} [IsLocalHom f]
     (hf : Function.Surjective f) (i : l) :
     klingenLevel l f i ⧸ (klingenLevelPlus l f i).subgroupOf (klingenLevel l f i) ≃* Kˣ :=
   (QuotientGroup.quotientMulEquivOfEq (ker_character f i).symm).trans
     (QuotientGroup.quotientKerEquivOfSurjective _ (character_surjective hf i))
 
-/-- The isomorphism `Π(f) / Π⁺(f) ≃* Kˣ` sends the class of `γ` to its Klingen character
-`f(γ_{inl i, inl i})`. -/
+/-- The isomorphism $`\Pi(f) / \Pi^+(f) \simeq_{*} K^\times` sends the class of $`\gamma` to its
+Klingen character $`f(\gamma_{\operatorname{inl} i, \operatorname{inl} i})`. -/
 @[simp]
 theorem quotientKlingenLevelPlusEquivUnits_mk {f : R →+* K} [IsLocalHom f]
     (hf : Function.Surjective f) (i : l) (M : klingenLevel l f i) :
@@ -330,14 +362,16 @@ theorem quotientKlingenLevelPlusEquivUnits_mk {f : R →+* K} [IsLocalHom f]
 
 end klingenLevel
 
-/-- **The index of `Π⁺(f)` in `Π(f)`** is the number of units of `K`, when `f` is surjective and
-reflects units (both sides being `0` when infinite). -/
+/-- *The index of $`\Pi^+(f)` in $`\Pi(f)`* is the number of units of {lean}`K`, when {lean}`f` is
+surjective and reflects units (both sides being $`0` when infinite). -/
 theorem relIndex_klingenLevelPlus {f : R →+* K} [IsLocalHom f] (hf : Function.Surjective f)
     (i : l) : (klingenLevelPlus l f i).relIndex (klingenLevel l f i) = Nat.card Kˣ := by
   rw [Subgroup.relIndex, ← klingenLevel.ker_character, Subgroup.index_ker,
     MonoidHom.range_eq_top.2 (klingenLevel.character_surjective hf i), Subgroup.card_top]
 
-/-- `Γ₁(f) ⊆ Π⁺(f)`: an element whose reduction is `(1 ∗; 0 1)` fixes `e_{inl i}` modulo `f`. -/
+/-- $`\Gamma_1(f) \subseteq \Pi^+(f)`: an element whose reduction is
+$`\begin{pmatrix} 1 & * \\ 0 & 1 \end{pmatrix}` fixes $`e_{\operatorname{inl} i}` modulo {lean}`f`.
+-/
 theorem Gamma1_le_klingenLevelPlus [Nonempty l] (f : R →+* K) (i : l) :
     Gamma1 l f ≤ klingenLevelPlus l f i := by
   intro M hM
@@ -349,26 +383,27 @@ theorem Gamma1_le_klingenLevelPlus [Nonempty l] (f : R →+* K) (i : l) :
     · simpa [toBlocks₂₁] using congrFun (congrFun h₂₁ k) i
   · simpa [toBlocks₁₁] using congrFun (congrFun h₁₁ i) i
 
-/-- `Γ(f) ⊆ Π⁺(f)`. -/
+/-- $`\Gamma(f) \subseteq \Pi^+(f)`. -/
 theorem Gamma_le_klingenLevelPlus (f : R →+* K) (i : l) :
     Gamma l f ≤ klingenLevelPlus l f i := by
   have : Nonempty l := ⟨i⟩
   exact (Gamma_le_Gamma1 f).trans (Gamma1_le_klingenLevelPlus f i)
 
-/-- `Γ(f) ⊆ Π(f)`. -/
+/-- $`\Gamma(f) \subseteq \Pi(f)`. -/
 theorem Gamma_le_klingenLevel (f : R →+* K) (i : l) : Gamma l f ≤ klingenLevel l f i :=
   (Gamma_le_klingenLevelPlus f i).trans (klingenLevelPlus_le_klingenLevel f i)
 
 end Level
 
-/-! ### The `p`-adic Klingen levels -/
+/-! ### The $`p`-adic Klingen levels -/
 
 section Padic
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- **`[Π(p) : Π⁺(p)] = p - 1`**: the quotient `Π(p) / Π(p)⁺` of the Klingen parahoric of
-`GSp(l ⊕ l, ℤ_p)` is the diamond group `(ℤ/pℤ)ˣ` of order `p - 1`. -/
+/-- *$`[\Pi(p) : \Pi^+(p)] = p - 1`*: the quotient $`\Pi(p) / \Pi(p)^+` of the Klingen parahoric of
+$`\operatorname{GSp}(l \oplus l, \mathbb{Z}_p)` is the diamond group
+$`(\mathbb{Z}/p\mathbb{Z})^\times` of order $`p - 1`. -/
 theorem relIndex_klingenLevelPlus_toZMod (i : l) :
     (klingenLevelPlus l (PadicInt.toZMod (p := p)) i).relIndex
         (klingenLevel l (PadicInt.toZMod (p := p)) i) =

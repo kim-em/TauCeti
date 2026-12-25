@@ -7,20 +7,23 @@ module
 
 -- The symplectic root subgroups and their underlying transvection formulas are used below.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Symplectic.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weyl elements in the standard symplectic group
 
-For distinct coordinate indices `i` and `j`, this file constructs the standard representative
+For distinct coordinate indices $`i` and $`j`, this file constructs the standard representative
 
-```text
+```
 n_{i,j} = x_{e_i-e_j}(1) x_{e_j-e_i}(-1) x_{e_i-e_j}(1)
 ```
 
-of the Weyl reflection exchanging `i` and `j`. It also constructs the long-root representative
-`n_{2e_i}`, which exchanges the two symplectic coordinates belonging to `i`. Conjugation by these
+of the Weyl reflection exchanging $`i` and $`j`. It also constructs the long-root representative
+$`n_{2e_i}`, which exchanges the two symplectic coordinates belonging to $`i`. Conjugation by these
 representatives transports the root subgroups and acts on the paired diagonal torus by the
-corresponding type-`C_m` reflections. These identities work over an arbitrary commutative ring, so
+corresponding type-$`C_m` reflections. These identities work over an arbitrary commutative ring, so
 no division or characteristic restriction is needed.
 
 The short-root representatives permute torus coordinates, while the long-root representatives
@@ -29,44 +32,51 @@ the signed permutation group, the Weyl group of the standard symplectic torus.
 
 ## Main definitions and results
 
-* `TauCeti.GLSymplecticFin.differenceShortRootWeylElement`: the standard representative of the
-  reflection in `e_i-e_j`.
-* `TauCeti.GLSymplecticFin.positiveLongRootWeylElement` and
-  `TauCeti.GLSymplecticFin.negativeLongRootWeylElement`: the two opposite representatives of the
-  reflection in `2e_i`.
-* `positiveLongRootWeylElement_mul_diagonal_mul_inv`: the long-root reflection inverts one
-  diagonal-torus coordinate.
-* `positiveLongRootWeylElement_inv_mul_diagonal_mul` and
-  `negativeLongRootWeylElement_inv_mul_diagonal_mul`: the same action, with the inverse on the left.
-* `positiveLongRootWeylElement_mem_normalizer_diagonalTorus` and
-  `negativeLongRootWeylElement_mem_normalizer_diagonalTorus`: both long-root representatives belong
-  to the normalizer of the paired diagonal torus.
-* `differenceShortRootWeylElement_mem`: a subgroup containing the two difference-root elements
-  forming a Weyl word contains the corresponding Weyl representative.
-* `coe_differenceShortRootWeylElement`: in sum coordinates it is a product of two type-`A` Weyl
-  representatives.
-* `differenceShortRootWeylElement_inv`: the representative for the opposite root is its inverse.
-* `differenceShortRootWeylElement_mul_differenceShortRootUnit_mul_inv`: its reflection action on
-  the short-root subgroup.
-* `differenceShortRootWeylElement_mul_positiveLongRootTransvectionUnit_mul_inv`: it
-  transports `x_{2e_j}(c)` to `x_{2e_i}(c)`.
-* `differenceShortRootWeylElement_mul_negativeLongRootTransvectionUnit_mul_inv`:
-  the corresponding transport of `x_{-2e_j}(c)`.
-* `differenceShortRootWeylElement_mul_diagonal_mul_inv`: the short-root reflection exchanges two
-  diagonal-torus coordinates.
-* `differenceShortRootWeylElement_mem_normalizer_diagonalTorus`: the short-root representative
-  belongs to the normalizer of the paired diagonal torus.
-* `isConj_diagonal_comp_perm` and `isConj_diagonal_of_forall_eq_or_eq_inv`: permuting the
-  parameters of a paired diagonal element, or inverting any of them, gives a conjugate element of
-  the symplectic group.
+* {forward}`TauCeti.GLSymplecticFin.differenceShortRootWeylElement`: the standard representative of
+  the reflection in $`e_i-e_j`.
+* {forward}`TauCeti.GLSymplecticFin.positiveLongRootWeylElement` and
+  {forward}`TauCeti.GLSymplecticFin.negativeLongRootWeylElement`: the two opposite representatives
+  of the reflection in $`2e_i`.
+* {forward (full := TauCeti.GLSymplecticFin.positiveLongRootWeylElement_mul_diagonal_mul_inv)}`positiveLongRootWeylElement_mul_diagonal_mul_inv`:
+  the long-root reflection inverts one diagonal-torus coordinate.
+* {forward (full := TauCeti.GLSymplecticFin.positiveLongRootWeylElement_inv_mul_diagonal_mul)}`positiveLongRootWeylElement_inv_mul_diagonal_mul`
+  and
+  {forward (full := TauCeti.GLSymplecticFin.negativeLongRootWeylElement_inv_mul_diagonal_mul)}`negativeLongRootWeylElement_inv_mul_diagonal_mul`:
+  the same action, with the inverse on the left.
+* {forward (full := TauCeti.GLSymplecticFin.positiveLongRootWeylElement_mem_normalizer_diagonalTorus)}`positiveLongRootWeylElement_mem_normalizer_diagonalTorus`
+  and
+  {forward (full := TauCeti.GLSymplecticFin.negativeLongRootWeylElement_mem_normalizer_diagonalTorus)}`negativeLongRootWeylElement_mem_normalizer_diagonalTorus`:
+  both long-root representatives belong to the normalizer of the paired diagonal torus.
+* {forward (full := TauCeti.GLSymplecticFin.differenceShortRootWeylElement_mem)}`differenceShortRootWeylElement_mem`:
+  a subgroup containing the two difference-root elements forming a Weyl word contains the
+  corresponding Weyl representative.
+* {forward (full := TauCeti.GLSymplecticFin.coe_differenceShortRootWeylElement)}`coe_differenceShortRootWeylElement`:
+  in sum coordinates it is a product of two type-$`A` Weyl representatives.
+* {forward (full := TauCeti.GLSymplecticFin.differenceShortRootWeylElement_inv)}`differenceShortRootWeylElement_inv`:
+  the representative for the opposite root is its inverse.
+* {forward (full := TauCeti.GLSymplecticFin.differenceShortRootWeylElement_mul_differenceShortRootUnit_mul_inv)}`differenceShortRootWeylElement_mul_differenceShortRootUnit_mul_inv`:
+  its reflection action on the short-root subgroup.
+* {forward (full := TauCeti.GLSymplecticFin.differenceShortRootWeylElement_mul_positiveLongRootTransvectionUnit_mul_inv)}`differenceShortRootWeylElement_mul_positiveLongRootTransvectionUnit_mul_inv`:
+  it transports $`x_{2e_j}(c)` to $`x_{2e_i}(c)`.
+* {forward (full := TauCeti.GLSymplecticFin.differenceShortRootWeylElement_mul_negativeLongRootTransvectionUnit_mul_inv)}`differenceShortRootWeylElement_mul_negativeLongRootTransvectionUnit_mul_inv`:
+  the corresponding transport of $`x_{-2e_j}(c)`.
+* {forward (full := TauCeti.GLSymplecticFin.differenceShortRootWeylElement_mul_diagonal_mul_inv)}`differenceShortRootWeylElement_mul_diagonal_mul_inv`:
+  the short-root reflection exchanges two diagonal-torus coordinates.
+* {forward (full := TauCeti.GLSymplecticFin.differenceShortRootWeylElement_mem_normalizer_diagonalTorus)}`differenceShortRootWeylElement_mem_normalizer_diagonalTorus`:
+  the short-root representative belongs to the normalizer of the paired diagonal torus.
+* {forward (full := TauCeti.GLSymplecticFin.isConj_diagonal_comp_perm)}`isConj_diagonal_comp_perm`
+  and
+  {forward (full := TauCeti.GLSymplecticFin.isConj_diagonal_of_forall_eq_or_eq_inv)}`isConj_diagonal_of_forall_eq_or_eq_inv`:
+  permuting the parameters of a paired diagonal element, or inverting any of them, gives a conjugate
+  element of the symplectic group.
 
 ## References
 
-* R. W. Carter, *Simple Groups of Lie Type* (1972), §5.2.
-* R. Steinberg, *Lectures on Chevalley Groups* (1968), §3.
+* R. W. Carter, _Simple Groups of Lie Type_ (1972), §5.2.
+* R. Steinberg, _Lectures on Chevalley Groups_ (1968), §3.
 
 Both the short-root and the long-root representatives follow the Chevalley Weyl-word
-construction `n_α = x_α(1) x_{-α}(-1) x_α(1)` of these references.
+construction $`n_{\alpha} = x_{\alpha}(1) x_{-\alpha}(-1) x_{\alpha}(1)` of these references.
 -/
 
 public section
@@ -79,8 +89,8 @@ universe u v
 
 variable {R : Type u} [CommRing R] {m : ℕ} {i j : Fin m}
 
-/-- The standard representative of the Weyl reflection in the short root `e_i-e_j`:
-`x_{e_i-e_j}(1) x_{e_j-e_i}(-1) x_{e_i-e_j}(1)`. -/
+/-- The standard representative of the Weyl reflection in the short root $`e_i-e_j`:
+$`x_{e_i-e_j}(1) x_{e_j-e_i}(-1) x_{e_i-e_j}(1)`. -/
 def differenceShortRootWeylElement (hij : i ≠ j) : GLSymplecticFin m R :=
   differenceShortRootUnit hij 1 * differenceShortRootUnit hij.symm (-1) *
     differenceShortRootUnit hij 1
@@ -94,7 +104,7 @@ theorem differenceShortRootWeylElement_mem (H : Subgroup (GLSymplecticFin m R))
   rw [differenceShortRootWeylElement]
   exact H.mul_mem (H.mul_mem hforward hbackward) hforward
 
-/-- In sum coordinates the short-root Weyl representative is the product of the type-`A` Weyl
+/-- In sum coordinates the short-root Weyl representative is the product of the type-$`A` Weyl
 representative on the first block and the inverse of the one on the second block. -/
 @[simp]
 theorem coe_differenceShortRootWeylElement (hij : i ≠ j) :
@@ -162,8 +172,8 @@ private theorem commute_differenceShortRootWeylElements (hij : i ≠ j) : Commut
   rw [TauCeti.transvectionWeylElement_def]
   exact (houter.mul_left hmiddle).mul_left houter
 
-/-- The inverse of the Weyl representative for `e_i-e_j` is the representative for the
-opposite root `e_j-e_i`. -/
+/-- The inverse of the Weyl representative for $`e_i-e_j` is the representative for the
+opposite root $`e_j-e_i`. -/
 @[simp]
 theorem differenceShortRootWeylElement_inv (hij : i ≠ j) :
     (differenceShortRootWeylElement (R := R) hij)⁻¹ =
@@ -179,7 +189,7 @@ theorem differenceShortRootWeylElement_inv (hij : i ≠ j) :
   rw [_root_.mul_inv_rev, inv_inv]
   exact (commute_differenceShortRootWeylElements (R := R) hij).inv_left.eq.symm
 
-/-- Conjugation by the Weyl representative for `e_i-e_j` sends its short-root subgroup to
+/-- Conjugation by the Weyl representative for $`e_i-e_j` sends its short-root subgroup to
 the opposite short-root subgroup and negates the parameter. -/
 @[simp]
 theorem differenceShortRootWeylElement_mul_differenceShortRootUnit_mul_inv
@@ -262,8 +272,9 @@ private theorem conjugate_crossBlockTransvectionByWeylPair
           (TauCeti.transvectionWeylElement hpij)⁻¹ := by group
     _ = TauCeti.transvectionUnit hpiqi c := by rw [hright, hleft]
 
-/-- **A short-root Weyl element transports positive long roots.** Conjugation by the reflection
-representative for `e_i-e_j` sends `x_{2e_j}(c)` to `x_{2e_i}(c)`, with no change of parameter. -/
+/-- *A short-root Weyl element transports positive long roots.* Conjugation by the reflection
+representative for $`e_i-e_j` sends $`x_{2e_j}(c)` to $`x_{2e_i}(c)`, with no change of parameter.
+-/
 @[simp]
 theorem differenceShortRootWeylElement_mul_positiveLongRootTransvectionUnit_mul_inv
     (hij : i ≠ j) (c : R) :
@@ -282,8 +293,9 @@ theorem differenceShortRootWeylElement_mul_positiveLongRootTransvectionUnit_mul_
     (Fin.finSumFinEquiv_inl_ne_inr j j) (Fin.finSumFinEquiv_inl_ne_inr j i)
     (Fin.finSumFinEquiv_inl_ne_inr i i) c
 
-/-- **A short-root Weyl element transports negative long roots.** Conjugation by the reflection
-representative for `e_i-e_j` sends `x_{-2e_j}(c)` to `x_{-2e_i}(c)`, with no change of parameter. -/
+/-- *A short-root Weyl element transports negative long roots.* Conjugation by the reflection
+representative for $`e_i-e_j` sends $`x_{-2e_j}(c)` to $`x_{-2e_i}(c)`, with no change of parameter.
+-/
 @[simp]
 theorem differenceShortRootWeylElement_mul_negativeLongRootTransvectionUnit_mul_inv
     (hij : i ≠ j) (c : R) :
@@ -358,9 +370,9 @@ private theorem diagonalCoordinates_comp_swaps (t : Fin m → Rˣ) :
         simp [finSumFinEquiv_apply_right, Fin.natAdd_eq_addNat,
           Equiv.swap_apply_of_ne_of_ne hai haj]
 
-/-- **A short-root Weyl element permutes torus coordinates.** Conjugation by the reflection
-representative for `e_i-e_j` exchanges the `i`-th and `j`-th coordinates of the paired diagonal
-torus. -/
+/-- *A short-root Weyl element permutes torus coordinates.* Conjugation by the reflection
+representative for $`e_i-e_j` exchanges the {lean}`i`-th and {lean}`j`-th coordinates of the paired
+diagonal torus. -/
 @[simp]
 theorem differenceShortRootWeylElement_mul_diagonal_mul_inv (hij : i ≠ j) (t : Fin m → Rˣ) :
     differenceShortRootWeylElement hij * diagonal t *
@@ -424,14 +436,14 @@ theorem differenceShortRootWeylElement_mem_normalizer_diagonalTorus (hij : i ≠
 
 /-! ## Long-root reflections -/
 
-/-- The standard representative of the reflection in the long root `2e_i`:
-`x_{2e_i}(1) x_{-2e_i}(-1) x_{2e_i}(1)`. -/
+/-- The standard representative of the reflection in the long root $`2e_i`:
+$`x_{2e_i}(1) x_{-2e_i}(-1) x_{2e_i}(1)`. -/
 def positiveLongRootWeylElement (i : Fin m) : GLSymplecticFin m R :=
   positiveLongRootTransvectionUnit i 1 * negativeLongRootTransvectionUnit i (-1) *
     positiveLongRootTransvectionUnit i 1
 
-/-- The standard representative of the reflection in the opposite long root `-2e_i`:
-`x_{-2e_i}(1) x_{2e_i}(-1) x_{-2e_i}(1)`. -/
+/-- The standard representative of the reflection in the opposite long root $`-2e_i`:
+$`x_{-2e_i}(1) x_{2e_i}(-1) x_{-2e_i}(1)`. -/
 def negativeLongRootWeylElement (i : Fin m) : GLSymplecticFin m R :=
   negativeLongRootTransvectionUnit i 1 * positiveLongRootTransvectionUnit i (-1) *
     negativeLongRootTransvectionUnit i 1
@@ -455,7 +467,7 @@ theorem negativeLongRootWeylElement_mem (H : Subgroup (GLSymplecticFin m R)) (i 
   exact H.mul_mem (H.mul_mem hnegative hpositive) hnegative
 
 /-- The matrix underlying the positive long-root Weyl representative is the elementary Weyl
-matrix exchanging the two symplectic coordinates belonging to `i`. -/
+matrix exchanging the two symplectic coordinates belonging to {lean}`i`. -/
 @[simp]
 theorem coe_positiveLongRootWeylElement (i : Fin m) :
     ((positiveLongRootWeylElement (R := R) i : GLSymplecticFin m R) :
@@ -647,9 +659,10 @@ theorem map_negativeLongRootWeylElement {S : Type v} [CommRing S]
 
 /-! ### Conjugacy of paired diagonal elements -/
 
-/-- **Permuting the parameters of a paired diagonal element is a conjugation in the symplectic
-group.** For a permutation `σ` of the coordinates, `diag(t, t⁻¹)` and `diag(t ∘ σ, (t ∘ σ)⁻¹)`
-are conjugate in `TauCeti.GLSymplecticFin m R`. -/
+/-- *Permuting the parameters of a paired diagonal element is a conjugation in the symplectic
+group.* For a permutation {lean}`σ` of the coordinates, $`\operatorname{diag}(t, t^{-1})` and
+$`\operatorname{diag}(t \circ \sigma, (t \circ \sigma)^{-1})` are conjugate in
+{lean}`TauCeti.GLSymplecticFin m R`. -/
 theorem isConj_diagonal_comp_perm (t : Fin m → Rˣ) (σ : Equiv.Perm (Fin m)) :
     IsConj (diagonal t) (diagonal (t ∘ σ)) := by
   induction σ using Equiv.Perm.swap_induction_on generalizing t with
@@ -666,9 +679,9 @@ theorem isConj_diagonal_update_inv (t : Fin m → Rˣ) (i : Fin m) :
   isConj_iff.2 ⟨positiveLongRootWeylElement i, by
     rw [positiveLongRootWeylElement_inv, positiveLongRootWeylElement_mul_diagonal_mul_inv]⟩
 
-/-- **Inverting any of the parameters of a paired diagonal element is a conjugation in the
-symplectic group.** If each `t' i` is `t i` or `(t i)⁻¹`, then `diag(t, t⁻¹)` and
-`diag(t', t'⁻¹)` are conjugate in `TauCeti.GLSymplecticFin m R`. -/
+/-- *Inverting any of the parameters of a paired diagonal element is a conjugation in the symplectic
+group.* If each $`t'(i)` is $`t(i)` or $`(t i)^{-1}`, then $`\operatorname{diag}(t, t^{-1})` and
+$`\operatorname{diag}(t', t'^{-1})` are conjugate in {lean}`TauCeti.GLSymplecticFin m R`. -/
 theorem isConj_diagonal_of_forall_eq_or_eq_inv {t t' : Fin m → Rˣ}
     (h : ∀ i, t' i = t i ∨ t' i = (t i)⁻¹) : IsConj (diagonal t) (diagonal t') := by
   classical

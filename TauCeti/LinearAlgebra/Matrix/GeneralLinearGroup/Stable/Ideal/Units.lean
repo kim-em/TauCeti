@@ -9,46 +9,54 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stable.Ideal
 public import TauCeti.RingTheory.Ideal.PrincipalUnitGroup
 import TauCeti.LinearAlgebra.Matrix.IdealEntries
 import TauCeti.RingTheory.Jacobson.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Units in relative `K₁`, and ideals in the Jacobson radical
+# Units in relative $`K_1`, and ideals in the Jacobson radical
 
-For a two-sided ideal `I` of a ring `R`, write `U(R, I)` for the group of units `u` with
-`u ≡ 1 mod I`, the principal unit group `Ideal.principalUnitGroup` of `I`; it is the kernel of the
-reduction `Rˣ → (R ⧸ I)ˣ` (`Ideal.principalUnitGroup_eq_ker_unitsMap`). The invertible `1 × 1`
-matrix `(u)` of `u ∈ U(R, I)` is congruent to the identity modulo `I`, which gives the
-homomorphism
+For a two-sided ideal $`I` of a ring $`R`, write $`U(R, I)` for the group of units $`u` with
+$`u \equiv 1 \bmod I`, the principal unit group {name}`Ideal.principalUnitGroup` of $`I`; it is the
+kernel of the reduction $`R^x \to (R / I)^x` ({name}`Ideal.principalUnitGroup_eq_ker_unitsMap`). The
+invertible $`1 \times 1` matrix $`(u)` of $`u \in U(R, I)` is congruent to the identity modulo $`I`,
+which gives the homomorphism
 
-  `U(R, I) →* K₁(R, I)`, `u ↦ [(u)]`,
+  $`U(R, I) \to K_1(R, I)`, a monoid homomorphism, $`u \mapsto [(u)]`,
 
-lifting `TauCeti.AlgebraicK1.ofUnits` along the forgetful map `K₁(R, I) → K₁(R)`.
+lifting {name}`TauCeti.AlgebraicK1.ofUnits` along the forgetful map $`K_1(R, I) \to K_1(R)`.
 
-When `I` lies in the Jacobson radical of `R`, this homomorphism is surjective. Indeed, an invertible
-matrix `g` congruent to the identity modulo `I` has a corner entry `a ≡ 1 mod I`, a unit since `I`
-lies in the Jacobson radical. The rest of the first row and column has entries in `I`, so it is
-cleared by relative elementary matrices of `E_∞(R, I)`, which leaves the block diagonal matrix of
-`(a)` and of the Schur complement of `a`, again congruent to the identity. Block sum is
-multiplication in `K₁(R, I)` (`TauCeti.idealAlgebraicK1.mk_blockSumGL`), so this block diagonal
-matrix has the class `[(a)]` times the class of the Schur complement, and induction on the size
-concludes.
-Over a commutative ring, the relative determinant then identifies `K₁(R, I)` with `U(R, I)`.
+When $`I` lies in the Jacobson radical of $`R`, this homomorphism is surjective. Indeed, an
+invertible matrix $`g` congruent to the identity modulo $`I` has a corner entry
+$`a \equiv 1 \bmod I`, a unit since $`I` lies in the Jacobson radical. The rest of the first row and
+column has entries in $`I`, so it is cleared by relative elementary matrices of $`E_{\infty}(R, I)`,
+which leaves the block diagonal matrix of $`(a)` and of the Schur complement of $`a`, again
+congruent to the identity. Block sum is multiplication in $`K_1(R, I)`
+({name}`TauCeti.idealAlgebraicK1.mk_blockSumGL`), so this block diagonal matrix has the class
+$`[(a)]` times the class of the Schur complement, and induction on the size concludes. Over a
+commutative ring, the relative determinant then identifies $`K_1(R, I)` with $`U(R, I)`.
 
 ## Main definitions
 
-* `TauCeti.idealAlgebraicK1.ofUnits`: the homomorphism `U(R, I) →* K₁(R, I)`, `u ↦ [(u)]`.
+* {forward}`TauCeti.idealAlgebraicK1.ofUnits`: the monoid homomorphism
+  $`U(R, I) \to K_1(R, I)`, $`u \mapsto [(u)]`.
 
 ## Main results
 
-* `TauCeti.StableGeneralLinearGroup.of_scalar_mem_congruenceSubgroup_iff`: the `1 × 1` matrix `(u)`
-  lies in `GL_∞(R, I)` exactly when `u ≡ 1 mod I`.
-* `TauCeti.idealAlgebraicK1.toAlgebraicK1_ofUnits`: `[(u)] ∈ K₁(R, I)` maps to `[(u)] ∈ K₁(R)`.
-* `TauCeti.idealAlgebraicK1.map_ofUnits`: `u ↦ [(u)]` is natural in morphisms of pairs.
-* `TauCeti.idealAlgebraicK1.ofUnits_surjective_of_le_jacobson`: if `I` lies in the Jacobson
-  radical, every class of `K₁(R, I)` is the class `[(u)]` of a unit `u ≡ 1 mod I`.
+* {forward}`TauCeti.StableGeneralLinearGroup.of_scalar_mem_congruenceSubgroup_iff`: the
+  $`1 \times 1` matrix $`(u)` lies in $`\operatorname{GL}_{\infty}(R, I)` exactly when
+  $`u \equiv 1 \bmod I`.
+* {forward}`TauCeti.idealAlgebraicK1.toAlgebraicK1_ofUnits`: $`[(u)] \in K_1(R, I)` maps to
+  $`[(u)] \in K_1(R)`.
+* {forward}`TauCeti.idealAlgebraicK1.map_ofUnits`: $`u \mapsto [(u)]` is natural in morphisms of
+  pairs.
+* {forward}`TauCeti.idealAlgebraicK1.ofUnits_surjective_of_le_jacobson`: if $`I` lies in the
+  Jacobson radical, every class of $`K_1(R, I)` is the class $`[(u)]` of a unit
+  $`u \equiv 1 \bmod I`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter III, Lemma 2.4.
 -/
 
@@ -66,7 +74,8 @@ namespace StableGeneralLinearGroup
 
 variable {I : TwoSidedIdeal R}
 
-/-- The `1 × 1` matrix `(u)` of a unit `u` lies in `GL_∞(R, I)` exactly when `u ≡ 1 mod I`. -/
+/-- The $`1 \times 1` matrix $`(u)` of a unit {lean}`u` lies in $`\operatorname{GL}_{\infty}(R, I)`
+exactly when $`u \equiv 1 \bmod I`. -/
 theorem of_scalar_mem_congruenceSubgroup_iff {u : Rˣ} :
     of R 1 (GeneralLinearGroup.scalar (Fin 1) u) ∈ congruenceSubgroup I ↔
       u ∈ I.asIdeal.principalUnitGroup := by
@@ -77,14 +86,14 @@ end StableGeneralLinearGroup
 
 open StableGeneralLinearGroup
 
-/-! ### The units of relative `K₁` -/
+/-! ### The units of relative $`K_1` -/
 
 namespace idealAlgebraicK1
 
 variable (I : TwoSidedIdeal R)
 
-/-- The class `[(u)] ∈ K₁(R, I)` of the invertible `1 × 1` matrix `(u)` of a unit `u ≡ 1 mod I`:
-the homomorphism `U(R, I) →* K₁(R, I)`. -/
+/-- The class $`[(u)] \in K_1(R, I)` of the invertible $`1 \times 1` matrix $`(u)` of a unit
+$`u \equiv 1 \bmod I`: the monoid homomorphism $`U(R, I) \to K_1(R, I)`. -/
 def ofUnits : I.asIdeal.principalUnitGroup →* idealAlgebraicK1 I :=
   (mk I).comp <| ((of R 1).comp ((GeneralLinearGroup.scalar (Fin 1)).comp
     I.asIdeal.principalUnitGroup.subtype)).codRestrict _ fun u ↦
@@ -92,20 +101,20 @@ def ofUnits : I.asIdeal.principalUnitGroup →* idealAlgebraicK1 I :=
 
 variable {I}
 
-/-- `ofUnits` sends `u ∈ U(R, I)` to the class of the `1 × 1` matrix `(u)`. -/
+/-- {name}`ofUnits` sends $`u \in U(R, I)` to the class of the $`1 \times 1` matrix $`(u)`. -/
 theorem ofUnits_apply (u : I.asIdeal.principalUnitGroup) :
     ofUnits I u = mk I ⟨of R 1 (GeneralLinearGroup.scalar (Fin 1) u),
       of_scalar_mem_congruenceSubgroup_iff.2 u.property⟩ :=
   (rfl)
 
-/-- Under the forgetful map `K₁(R, I) → K₁(R)`, the class `[(u)]` of `u ∈ U(R, I)` goes to the
-class `[(u)]` of the unit `u`. -/
+/-- Under the forgetful map $`K_1(R, I) \to K_1(R)`, the class $`[(u)]` of $`u \in U(R, I)` goes to
+the class $`[(u)]` of the unit {lean}`u`. -/
 @[simp]
 theorem toAlgebraicK1_ofUnits (u : I.asIdeal.principalUnitGroup) :
     toAlgebraicK1 I (ofUnits I u) = AlgebraicK1.ofUnits R u := by
   rw [ofUnits_apply, toAlgebraicK1_mk, AlgebraicK1.ofUnits_apply, AlgebraicK1.mk_apply]
 
-/-- The homomorphism `u ↦ [(u)]` is natural in morphisms of pairs `(R, I) → (S, J)`. -/
+/-- The homomorphism $`u \mapsto [(u)]` is natural in morphisms of pairs $`(R, I) \to (S, J)`. -/
 @[simp]
 theorem map_ofUnits {J : TwoSidedIdeal S} (f : R →+* S) (h : I ≤ J.comap f)
     (u : I.asIdeal.principalUnitGroup) :
@@ -120,9 +129,9 @@ theorem map_ofUnits {J : TwoSidedIdeal S} (f : R →+* S) (h : I ≤ J.comap f)
 
 /-! ### Row reduction modulo an ideal in the Jacobson radical -/
 
-/-- An invertible matrix indexed by `Fin 1 ⊕ Fin n` and congruent to the identity modulo an
-ideal in the Jacobson radical is the block matrix `fromBlocks (a) Y Z W` of a unit
-`a ≡ 1 mod I`. -/
+/-- An invertible matrix indexed by {lean}`Fin 1 ⊕ Fin n` and congruent to the identity modulo an
+ideal in the Jacobson radical is the block matrix {forward_lean}`fromBlocks (a) Y Z W` of a unit
+$`a \equiv 1 \bmod I`. -/
 private theorem exists_coe_eq_fromBlocks (hI : I.asIdeal ≤ Ring.jacobson R) {n : ℕ}
     {g : GL (Fin 1 ⊕ Fin n) R}
     (hg : ∀ i j, (g : Matrix (Fin 1 ⊕ Fin n) (Fin 1 ⊕ Fin n) R) i j -
@@ -143,10 +152,10 @@ private theorem exists_coe_eq_fromBlocks (hI : I.asIdeal ≤ Ring.jacobson R) {n
   ext i j
   simp [Subsingleton.elim i 0, Subsingleton.elim j 0, toBlocks₁₁]
 
-/-- **One step of row reduction.** An invertible matrix indexed by `Fin 1 ⊕ Fin n` and congruent
-to the identity modulo an ideal `I` in the Jacobson radical has the class in `K₁(R, I)` of the
-`1 × 1` matrix `(a)` of its corner entry `a ≡ 1 mod I` times the class of the Schur complement of
-`a`, an invertible matrix of size `n` congruent to the identity. -/
+/-- *One step of row reduction.* An invertible matrix indexed by {lean}`Fin 1 ⊕ Fin n` and congruent
+to the identity modulo an ideal {lean}`I` in the Jacobson radical has the class in $`K_1(R, I)` of
+the $`1 \times 1` matrix $`(a)` of its corner entry $`a \equiv 1 \bmod I` times the class of the
+Schur complement of $`a`, an invertible matrix of size {lean}`n` congruent to the identity. -/
 private theorem exists_mk_ofEquiv_eq_mul (hI : I.asIdeal ≤ Ring.jacobson R) {n : ℕ}
     {g : GL (Fin 1 ⊕ Fin n) R} (hg : ofEquiv R finSumFinEquiv g ∈ congruenceSubgroup I) :
     ∃ (a : I.asIdeal.principalUnitGroup) (v : GL (Fin n) R) (hv : of R n v ∈ congruenceSubgroup I),
@@ -185,9 +194,9 @@ private theorem exists_mk_ofEquiv_eq_mul (hI : I.asIdeal ≤ Ring.jacobson R) {n
     map_mul (ofEquiv R _), map_mul (ofEquiv R _), QuotientGroup.mk_mul, QuotientGroup.mk_mul, hL,
     hU, one_mul, mul_one, ofEquiv_apply, hblock]
 
-/-- **Row reduction modulo an ideal in the Jacobson radical.** Every invertible matrix congruent to
-the identity modulo an ideal `I` in the Jacobson radical has the class in `K₁(R, I)` of the
-`1 × 1` matrix `(a)` of a unit `a ≡ 1 mod I`. -/
+/-- *Row reduction modulo an ideal in the Jacobson radical.* Every invertible matrix congruent to
+the identity modulo an ideal {lean}`I` in the Jacobson radical has the class in $`K_1(R, I)` of the
+$`1 \times 1` matrix $`(a)` of a unit $`a \equiv 1 \bmod I`. -/
 private theorem exists_mk_eq_ofUnits (hI : I.asIdeal ≤ Ring.jacobson R) :
     ∀ (n : ℕ) (g : GL (Fin n) R) (hg : of R n g ∈ congruenceSubgroup I),
       ∃ a, mk I ⟨_, hg⟩ = ofUnits I a
@@ -207,9 +216,9 @@ private theorem exists_mk_eq_ofUnits (hI : I.asIdeal ≤ Ring.jacobson R) :
     simp only [hgg'] at hav
     rw [← mk_reindexGL (finCongr (add_comm n 1)) hg, hav, hvb, map_mul]
 
-/-- **Relative `K₁` of an ideal in the Jacobson radical comes from units.** If the two-sided
-ideal `I` lies in the Jacobson radical of `R`, every class of `K₁(R, I)` is the class `[(u)]` of
-the `1 × 1` matrix of a unit `u ≡ 1 mod I`. -/
+/-- *Relative $`K_1` of an ideal in the Jacobson radical comes from units.* If the two-sided ideal
+{lean}`I` lies in the Jacobson radical of {lean}`R`, every class of $`K_1(R, I)` is the class
+$`[(u)]` of the $`1 \times 1` matrix of a unit $`u \equiv 1 \bmod I`. -/
 theorem ofUnits_surjective_of_le_jacobson (hI : I.asIdeal ≤ Ring.jacobson R) :
     Function.Surjective (ofUnits I) := by
   intro x

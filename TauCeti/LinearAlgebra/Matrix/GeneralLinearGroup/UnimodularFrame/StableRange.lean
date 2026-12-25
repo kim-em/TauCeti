@@ -8,53 +8,57 @@ module
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Stability.Surjective
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UnimodularFrame.Basic
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.VanDerKallen
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitivity on unimodular frames in the stable range
 
-A unimodular `k`-frame of `Rⁿ` is an `n × k` matrix `A` with a left inverse `B * A = 1`: its
-columns form a basis of a free direct summand of `Rⁿ`. Over a commutative ring of Bass stable range
-at most `s` (`TauCeti.HasStableRangeLE R s`, van der Kallen's condition `SR_(s+1)`), the elementary
-subgroup `E_n(R)` acts transitively on the `k`-frames of `Rⁿ` as soon as `|k| + s ≤ |n|`: every
-such frame is carried to the standard frame `(e_(f a))_a` of any injective `f : k → n` by an
-elementary matrix. For `|k| = 1` this is the transitivity of `E_n(R)` on unimodular columns for
-`s + 1 ≤ |n|` (`TauCeti.HasStableRangeLE.exists_elementarySubgroup_inv_mulVec_eq_single`). Since the
-stabiliser of the standard frame is the group `G^(range f, ∅)` fixing its columns
-(`TauCeti.stabilizer_submatrix_one`), the frames of each length `|k| ≤ |n| - s` form a single orbit
-with known stabiliser: this is the input from which the spectral sequence of the action of `GL n R`
-on its complex of frames is computed through Shapiro's lemma.
+A unimodular $`k`-frame of $`R^n` is an $`n \times k` matrix $`A` with a left inverse
+$`B \cdot A = 1`: its columns form a basis of a free direct summand of $`R^n`. Over a commutative
+ring of Bass stable range at most $`s` ({name}`TauCeti.HasStableRangeLE` of $`R` and $`s`, van der
+Kallen's condition $`\operatorname{SR}_{s+1}`), the elementary subgroup $`E_n(R)` acts transitively
+on the $`k`-frames of $`R^n` as soon as $`|k| + s \le |n|`: every such frame is carried to the
+standard frame $`(e_{f a})_a` of any injective $`f : k \to n` by an elementary matrix. For
+$`|k| = 1` this is the transitivity of $`E_n(R)` on unimodular columns for $`s + 1 \le |n|`
+({name}`TauCeti.HasStableRangeLE.exists_elementarySubgroup_inv_mulVec_eq_single`). Since the
+stabiliser of the standard frame is the group $`G^{(\operatorname{range} f, \emptyset)}` fixing its
+columns ({name}`TauCeti.stabilizer_submatrix_one`), the frames of each length $`|k| \le |n| - s`
+form a single orbit with known stabiliser: this is the input from which the spectral sequence of the
+action of $`\operatorname{GL}(n, R)` on its complex of frames is computed through Shapiro's lemma.
 
-Some bound is needed. Over `ℝ[x, y, z] ⧸ (x² + y² + z² - 1)`, noetherian of Krull dimension `2`
-and so of stable range at most `3`, the unimodular vector `(x, y, z)` of `R³` is the first column of
-no invertible matrix, the tangent bundle of the sphere being stably free and not free: it is not in
-the orbit of `e₁`, and here `|k| + s = 1 + 3 > 3`.
+Some bound is needed. Over $`\mathbb{R}[x, y, z] / (x^2 + y^2 + z^2 - 1)`, noetherian of Krull
+dimension $`2` and so of stable range at most $`3`, the unimodular vector $`(x, y, z)` of $`R^3` is
+the first column of no invertible matrix, the tangent bundle of the sphere being stably free and not
+free: it is not in the orbit of $`e_1`, and here $`|k| + s = 1 + 3 > 3`.
 
-The theorems are proved in a relative form: if `p : t → n` and `f : k → n` index disjoint sets of
-standard basis columns, `|t| + |k| + s ≤ |n|`, and `C` completes the standard frame `e_p` to a
-frame `(e_p, C)`, then an elementary matrix fixing the columns `e_p` carries `C` to `e_f`. The proof
-moves the columns of `C` to their standard positions one at a time. If the columns indexed by a
-set `T` are already standard, the next column `v` has a coordinate functional vanishing on `T`;
-a block unipotent matrix `(1 X; 0 1)` in the decomposition `T ⊕ Tᶜ` clears the coordinates of `v`
-in `T`, and an elementary matrix of the complement, which has at least `s + 1` coordinates, moves
-what remains to its standard position.
+The theorems are proved in a relative form: if $`p : t \to n` and $`f : k \to n` index disjoint sets
+of standard basis columns, $`|t| + |k| + s \le |n|`, and $`C` completes the standard frame $`e_p` to
+a frame $`(e_p, C)`, then an elementary matrix fixing the columns $`e_p` carries $`C` to $`e_f`. The
+proof moves the columns of $`C` to their standard positions one at a time. If the columns indexed by
+a set $`T` are already standard, the next column $`v` has a coordinate functional vanishing on $`T`;
+a block unipotent matrix $`\begin{pmatrix} 1 & X \\ 0 & 1 \end{pmatrix}` in the decomposition
+$`T \oplus T^c` clears the coordinates of $`v` in $`T`, and an elementary matrix of the complement,
+which has at least $`s + 1` coordinates, moves what remains to its standard position.
 
 ## Main results
 
-* `TauCeti.HasStableRangeLE.exists_mem_elementarySubgroup_smul_eq_submatrix_one`: in the stable
-  range, an elementary matrix carries a given `k`-frame of `Rⁿ` to a standard frame.
-* `TauCeti.HasStableRangeLE.exists_mem_elementarySubgroup_smul_eq`: in the stable range, `E_n(R)`
-  acts transitively on the `k`-frames of `Rⁿ`.
-* `TauCeti.HasStableRangeLE.orbit_eq_unimodularFrames`: in the stable range, the orbit under
-  `GL n R` of a `k`-frame of `Rⁿ` is the set of all `k`-frames.
-* `TauCeti.HasStableRangeLE.exists_mem_inf_vanDerKallenSubgroup_smul_eq_submatrix_one`: the
-  relative form, for frames completing a standard frame `e_p`, by elementary matrices in
-  `G^(range p, ∅)`.
+* {forward}`TauCeti.HasStableRangeLE.exists_mem_elementarySubgroup_smul_eq_submatrix_one`: in the
+  stable range, an elementary matrix carries a given $`k`-frame of $`R^n` to a standard frame.
+* {forward}`TauCeti.HasStableRangeLE.exists_mem_elementarySubgroup_smul_eq`: in the stable range,
+  $`E_n(R)` acts transitively on the $`k`-frames of $`R^n`.
+* {forward}`TauCeti.HasStableRangeLE.orbit_eq_unimodularFrames`: in the stable range, the orbit
+  under $`\operatorname{GL}(n, R)` of a $`k`-frame of $`R^n` is the set of all $`k`-frames.
+* {forward}`TauCeti.HasStableRangeLE.exists_mem_inf_vanDerKallenSubgroup_smul_eq_submatrix_one`: the
+  relative form, for frames completing a standard frame $`e_p`, by elementary matrices in
+  $`G^{(\operatorname{range} p, \emptyset)}`.
 
 ## References
 
-* H. Bass, *Algebraic K-Theory*, W. A. Benjamin (1968), Chapter V, §3 (stable range and the
+* H. Bass, _Algebraic K-Theory_, W. A. Benjamin (1968), Chapter V, §3 (stable range and the
   transitivity of elementary matrices on unimodular rows).
-* W. van der Kallen, *Homology stability for linear groups*, Invent. Math. 60 (1980), 269–295,
+* W. van der Kallen, _Homology stability for linear groups_, Invent. Math. 60 (1980), 269–295,
   2.4 (unimodular sequences) and 3.4 (transitivity of the actions on frames).
 -/
 
@@ -72,9 +76,9 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- The inductive step: if `b ⬝ᵥ v = 1` for some `b` vanishing on `T`, the elementary matrices
-fixing the columns `e_t`, `t ∈ T`, move `v` to `e_i₀` for any `i₀ ∉ T`, as soon as at least
-`s + 1` coordinates lie outside `T`. -/
+/-- The inductive step: if {lean}`b ⬝ᵥ v = 1` for some {lean}`b` vanishing on {lean}`T`, the
+elementary matrices fixing the columns $`e_t`, $`t \in T`, move {lean}`v` to $`e_{i_0}` for any
+$`i_0 \notin T`, as soon as at least $`s + 1` coordinates lie outside {lean}`T`. -/
 private theorem exists_mem_inf_mulVec_eq_single (hR : HasStableRangeLE R s) {T : Set n}
     [DecidablePred (· ∈ T)] (hT : s + 1 ≤ Fintype.card (Tᶜ : Set n)) {v b : n → R}
     (hbv : b ⬝ᵥ v = 1) (hb : ∀ t ∈ T, b t = 0) {i₀ : n} (hi₀ : i₀ ∉ T) :
@@ -125,8 +129,8 @@ private theorem exists_mem_inf_mulVec_eq_single (hR : HasStableRangeLE R s) {T :
     · simp [hi, hev, Pi.single_apply, Subtype.ext_iff]
 
 omit [DecidableEq n] [DecidableEq k] in
-/-- The count in the inductive step: once the columns indexed by `S ∌ j₀` are standard, at least
-`s + 1` coordinates lie outside `T ∪ f '' S`. -/
+/-- The count in the inductive step: once the columns indexed by $`S \not\ni j_0` are standard, at
+least $`s + 1` coordinates lie outside $`T \cup f '' S`. -/
 private theorem add_one_le_ncard_compl_union_image {T : Set n} {f : k → n} {S : Finset k}
     {j₀ : k} (hj₀ : j₀ ∉ S) (hk : T.ncard + Fintype.card k + s ≤ Fintype.card n) :
     s + 1 ≤ (T ∪ f '' S)ᶜ.ncard := by
@@ -137,10 +141,10 @@ private theorem add_one_le_ncard_compl_union_image {T : Set n} {f : k → n} {S 
   rw [Nat.card_eq_fintype_card] at hcard
   omega
 
-/-- The engine of the transitivity theorems: a frame `C` with a left inverse `B` vanishing on the
-columns indexed by `T` is moved to the standard frame of `f` by an elementary matrix fixing the
-columns `e_t`, `t ∈ T`. The proof moves the columns of `C` to their standard positions one at a
-time, by `exists_mem_inf_mulVec_eq_single`. -/
+/-- The engine of the transitivity theorems: a frame {lean}`C` with a left inverse {lean}`B`
+vanishing on the columns indexed by {lean}`T` is moved to the standard frame of {lean}`f` by an
+elementary matrix fixing the columns $`e_t`, $`t \in T`. The proof moves the columns of {lean}`C` to
+their standard positions one at a time, by {name}`exists_mem_inf_mulVec_eq_single`. -/
 private theorem exists_mem_inf_mul_eq_submatrix_one (hR : HasStableRangeLE R s) (T : Set n)
     {f : k → n} (hf : Function.Injective f) (hfT : ∀ j, f j ∉ T)
     (hk : T.ncard + Fintype.card k + s ≤ Fintype.card n) {C : Matrix n k R} {B : Matrix k n R}
@@ -197,11 +201,11 @@ end Ring
 
 variable {R : Type*} [CommRing R]
 
-/-- **Transitivity on frames completing a standard frame.** Over a commutative ring of Bass stable
-range at most `s`, let `p : t → n` and `f : k → n` index disjoint sets of standard basis columns,
-with `|t| + |k| + s ≤ |n|`. Every `n × k` matrix `C` completing the standard frame `e_p` to a
-frame `(e_p, C)` is moved to the standard frame `e_f` by an elementary matrix fixing the columns
-`e_p`, that is, lying in `G^(range p, ∅)`. -/
+/-- *Transitivity on frames completing a standard frame.* Over a commutative ring of Bass stable
+range at most {lean}`s`, let $`p : t \to n` and $`f : k \to n` index disjoint sets of standard basis
+columns, with $`|t| + |k| + s \le |n|`. Every $`n \times k` matrix {lean}`C` completing the standard
+frame $`e_p` to a frame $`(e_p, C)` is moved to the standard frame $`e_f` by an elementary matrix
+fixing the columns $`e_p`, that is, lying in $`G^{(\operatorname{range} p, \emptyset)}`. -/
 theorem HasStableRangeLE.exists_mem_inf_vanDerKallenSubgroup_smul_eq_submatrix_one
     (hR : HasStableRangeLE R s) {t : Type*} [Fintype t] [DecidableEq t] {p : t → n} {f : k → n}
     (hpf : Function.Injective (Sum.elim p f))
@@ -223,9 +227,9 @@ theorem HasStableRangeLE.exists_mem_inf_vanDerKallenSubgroup_smul_eq_submatrix_o
   · rintro j _ ⟨a, rfl⟩
     simpa [Matrix.mul_apply, Matrix.one_apply] using hBe (.inr j) (.inl a)
 
-/-- **Transitivity on frames in the stable range.** Over a commutative ring of Bass stable range at
-most `s`, every unimodular `k`-frame of `Rⁿ` with `|k| + s ≤ |n|` is moved to the standard frame
-`e_f` of an injective `f : k → n` by an elementary matrix. -/
+/-- *Transitivity on frames in the stable range.* Over a commutative ring of Bass stable range at
+most {lean}`s`, every unimodular {lean}`k`-frame of $`R^n` with $`|k| + s \le |n|` is moved to the
+standard frame $`e_f` of an injective $`f : k \to n` by an elementary matrix. -/
 theorem HasStableRangeLE.exists_mem_elementarySubgroup_smul_eq_submatrix_one
     (hR : HasStableRangeLE R s) {f : k → n} (hf : Function.Injective f)
     (hk : Fintype.card k + s ≤ Fintype.card n) {A : Matrix n k R}
@@ -236,8 +240,9 @@ theorem HasStableRangeLE.exists_mem_elementarySubgroup_smul_eq_submatrix_one
     (by simpa using hk) hB (fun _ _ ↦ False.elim)
   exact ⟨g, hg.1, hgA⟩
 
-/-- Over a commutative ring of Bass stable range at most `s`, the elementary subgroup of `GL n R`
-acts transitively on the unimodular `k`-frames of `Rⁿ` as soon as `|k| + s ≤ |n|`. -/
+/-- Over a commutative ring of Bass stable range at most {lean}`s`, the elementary subgroup of
+{lean}`GL n R` acts transitively on the unimodular {lean}`k`-frames of $`R^n` as soon as
+$`|k| + s \le |n|`. -/
 theorem HasStableRangeLE.exists_mem_elementarySubgroup_smul_eq (hR : HasStableRangeLE R s)
     (hk : Fintype.card k + s ≤ Fintype.card n) {A A' : Matrix n k R}
     (hA : A ∈ unimodularFrames R n k) (hA' : A' ∈ unimodularFrames R n k) :
@@ -249,8 +254,9 @@ theorem HasStableRangeLE.exists_mem_elementarySubgroup_smul_eq (hR : HasStableRa
     hR.exists_mem_elementarySubgroup_smul_eq_submatrix_one f.injective hk hA'
   exact ⟨g'⁻¹ * g, mul_mem (inv_mem hg') hg, by rw [mul_smul, hgA, ← hg'A', inv_smul_smul]⟩
 
-/-- Over a commutative ring of Bass stable range at most `s`, the orbit under `GL n R` of a
-unimodular `k`-frame of `Rⁿ` with `|k| + s ≤ |n|` is the set of all unimodular `k`-frames. -/
+/-- Over a commutative ring of Bass stable range at most {lean}`s`, the orbit under {lean}`GL n R`
+of a unimodular {lean}`k`-frame of $`R^n` with $`|k| + s \le |n|` is the set of all unimodular
+{lean}`k`-frames. -/
 theorem HasStableRangeLE.orbit_eq_unimodularFrames (hR : HasStableRangeLE R s)
     (hk : Fintype.card k + s ≤ Fintype.card n) {A : Matrix n k R}
     (hA : A ∈ unimodularFrames R n k) :

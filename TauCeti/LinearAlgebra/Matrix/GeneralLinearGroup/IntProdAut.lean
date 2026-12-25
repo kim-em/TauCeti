@@ -11,28 +11,36 @@ public import Mathlib.LinearAlgebra.Matrix.GeneralLinearGroup.Defs
 public import Mathlib.LinearAlgebra.Matrix.Notation
 import Mathlib.Tactic.FinCases
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The integral matrix of an endomorphism of `ℤ × ℤ`
+# The integral matrix of an endomorphism of $`\mathbb{Z} \times \mathbb{Z}`
 
-An endomorphism `f` of `ℤ × ℤ`, written multiplicatively as
-`Multiplicative ℤ × Multiplicative ℤ`, is determined by the images of the generators `(1, 0)` and
-`(0, 1)`: it is multiplication by the integral matrix `TauCeti.prodIntEndMatrix f` whose columns
-are these images (`TauCeti.apply_eq_prodIntEndMatrix_mul`), and `f ↦ prodIntEndMatrix f` is
-multiplicative. So an automorphism of `ℤ × ℤ` is multiplication by an invertible integral matrix
-(`TauCeti.prodIntAutGL`).
+An endomorphism $`f` of $`\mathbb{Z} \times \mathbb{Z}`, written multiplicatively as
+{lean}`Multiplicative ℤ × Multiplicative ℤ`, is determined by the images of the generators $`(1, 0)`
+and $`(0, 1)`: it is multiplication by the integral matrix
+{forward_lean}`TauCeti.prodIntEndMatrix f` whose columns are these images
+({forward}`TauCeti.apply_eq_prodIntEndMatrix_mul`), and
+{forward_lean (ns := TauCeti)}`fun f ↦ prodIntEndMatrix f` is multiplicative. So an automorphism of
+$`\mathbb{Z} \times \mathbb{Z}` is multiplication by an invertible integral matrix
+({forward}`TauCeti.prodIntAutGL`).
 
 ## Main definitions
 
-* `TauCeti.prodIntEndMatrix`: the integral matrix of an endomorphism of `ℤ × ℤ`.
-* `TauCeti.prodIntAutGL`: the invertible integral matrix of an automorphism of `ℤ × ℤ`, as a group
-  homomorphism `Aut(ℤ × ℤ) →* GL₂(ℤ)`.
+* {forward}`TauCeti.prodIntEndMatrix`: the integral matrix of an endomorphism of
+  $`\mathbb{Z} \times \mathbb{Z}`.
+* {forward}`TauCeti.prodIntAutGL`: the invertible integral matrix of an automorphism of
+  $`\mathbb{Z} \times \mathbb{Z}`, as a group homomorphism from
+  $`\operatorname{Aut}(\mathbb{Z} \times \mathbb{Z})` to $`\operatorname{GL}_2(\mathbb{Z})`.
 
 ## Main results
 
-* `TauCeti.apply_eq_prodIntEndMatrix_mul`: an endomorphism of `ℤ × ℤ` is multiplication by its
-  matrix.
-* `TauCeti.prodIntEndMatrix_comp`: the matrix of a composite is the product of the matrices.
+* {forward}`TauCeti.apply_eq_prodIntEndMatrix_mul`: an endomorphism of
+  $`\mathbb{Z} \times \mathbb{Z}` is multiplication by its matrix.
+* {forward}`TauCeti.prodIntEndMatrix_comp`: the matrix of a composite is the product of the
+  matrices.
 -/
 
 public section
@@ -41,8 +49,8 @@ open Multiplicative
 
 namespace TauCeti
 
-/-- The **matrix of an endomorphism** `f` of `ℤ × ℤ`, written multiplicatively: its columns are
-the images of the generators `(1, 0)` and `(0, 1)`. -/
+/-- The *matrix of an endomorphism* {lean}`f` of $`\mathbb{Z} \times \mathbb{Z}`, written
+multiplicatively: its columns are the images of the generators $`(1, 0)` and $`(0, 1)`. -/
 def prodIntEndMatrix
     (f : Multiplicative ℤ × Multiplicative ℤ →* Multiplicative ℤ × Multiplicative ℤ) :
     Matrix (Fin 2) (Fin 2) ℤ :=
@@ -71,7 +79,7 @@ theorem prodIntEndMatrix_one_one : prodIntEndMatrix f 1 1 = toAdd (f (1, ofAdd 1
 
 end Entries
 
-/-- **An endomorphism of `ℤ × ℤ` is multiplication by its matrix.** -/
+/-- *An endomorphism of $`\mathbb{Z} \times \mathbb{Z}` is multiplication by its matrix.* -/
 theorem apply_eq_prodIntEndMatrix_mul
     (f : Multiplicative ℤ × Multiplicative ℤ →* Multiplicative ℤ × Multiplicative ℤ)
     (x : Multiplicative ℤ × Multiplicative ℤ) :
@@ -82,7 +90,7 @@ theorem apply_eq_prodIntEndMatrix_mul
   conv_lhs => rw [hx, map_mul, map_zpow, map_zpow]
   ext <;> simp <;> ring
 
-/-- The matrix of the identity is `1`. -/
+/-- The matrix of the identity is $`1`. -/
 @[simp]
 theorem prodIntEndMatrix_id : prodIntEndMatrix (MonoidHom.id _) = 1 := by
   ext i j
@@ -98,8 +106,9 @@ theorem prodIntEndMatrix_comp
   fin_cases i <;> fin_cases j <;>
     simp [Matrix.mul_apply, Fin.sum_univ_two, h₁, h₂]
 
-/-- The invertible matrix of an automorphism of `ℤ × ℤ`, as a group homomorphism
-`Aut(ℤ × ℤ) →* GL₂(ℤ)`. -/
+/-- The invertible matrix of an automorphism of $`\mathbb{Z} \times \mathbb{Z}`, as a group
+homomorphism from $`\operatorname{Aut}(\mathbb{Z} \times \mathbb{Z})` to
+$`\operatorname{GL}_2(\mathbb{Z})`. -/
 def prodIntAutGL : MulAut (Multiplicative ℤ × Multiplicative ℤ) →* GL (Fin 2) ℤ where
   toFun ψ :=
     { val := prodIntEndMatrix ψ.toMonoidHom

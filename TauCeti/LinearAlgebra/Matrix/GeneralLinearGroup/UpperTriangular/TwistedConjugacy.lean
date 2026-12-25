@@ -26,54 +26,61 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Lift
 import Mathlib.Topology.Compactness.Compact
 -- `Continuous.generalLinearGroup_map`.
 import Mathlib.Topology.Algebra.Group.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisted conjugacy in pro-`p` Iwahori double cosets of `GL_m`
+# Twisted conjugacy in pro-$`p` Iwahori double cosets of $`\operatorname{GL}_m`
 
-Let `K` be a valued field with valuation `v : Valuation K Γ₀` whose value group is rank one
-(`[MulArchimedean Γ₀ˣ]`) and whose valuation subring `𝒪` is compact. Let `m` be a finite linearly
-ordered index type, and let `I₁ ⊆ GL_m(K)` be the image of the pro-`p` Iwahori subgroup
-`TauCeti.iwahoriOne m 𝒪` of `GL_m(𝒪)`: the integral invertible matrices that are upper
-unitriangular modulo the maximal ideal.
+Let $`K` be a valued field with valuation $`v : \operatorname{Valuation}(K, \Gamma_0)` whose value group is rank one
+(the instance {name}`MulArchimedean` on $`\Gamma_0^\times`) and whose valuation subring $`\mathcal{O}` is compact. Let $`m` be a finite
+linearly ordered index type, and let $`I_1 \subseteq \operatorname{GL}_m(K)` be the image of the
+pro-$`p` Iwahori subgroup {name}`TauCeti.iwahoriOne` for $`m` and 𝒪 of $`\operatorname{GL}_m(\mathcal{O})`: the
+integral invertible matrices that are upper unitriangular modulo the maximal ideal.
 
-Given a surjective ring endomorphism `σ : K →+* K` preserving the valuation (including
-`σ = RingHom.id K` and Frobenius automorphisms), and a diagonal element `t : m → Kˣ` whose diagonal
-entries have strictly increasing valuations `v (t i) < v (t j)` for `i < j`, every element `g` of
-the double coset `I₁ · diag(t) · I₁` is `σ`-conjugate by an element of `I₁` to `diag(t * d)` for
-some diagonal `d` with `diag(d) ∈ I₁`:
+Given a surjective ring endomorphism $`\sigma` of $`K` preserving the valuation (including
+$`\sigma = \operatorname{id}_K` and Frobenius automorphisms), and a diagonal element $`t : m \to K^x` whose
+diagonal entries have strictly increasing valuations $`v(t(i)) < v(t(j))` for $`i < j`, every element
+$`g` of the double coset $`I_1 \cdot \operatorname{diag}(t) \cdot I_1` is $`\sigma`-conjugate by an
+element of $`I_1` to $`\operatorname{diag}(t \cdot d)` for some diagonal $`d` with
+$`\operatorname{diag}(d) \in I_1`:
 
-`k⁻¹ * g * σ(k) = diag(t * d)`.
+$`k^{-1} \cdot g \cdot \sigma(k) = \operatorname{diag}(t \cdot d)`.
 
 ## Method of proof
 
-Writing `X k := diag(t)⁻¹ * (k⁻¹ * g * σ(k))` and `H j := diag(t)⁻ʲ I₁ diag(t)ʲ`, the proof
+Writing $`X k := \operatorname{diag}(t)^{-1} \cdot (k^{-1} \cdot g \cdot \sigma(k))` and $`H j := \operatorname{diag}(t)^{-j} I_1 \operatorname{diag}(t)^{j}`, the proof
 proceeds by successive approximation:
 
-* Starting from `g = k₀ * diag(t) * k₁` with `k₀, k₁ ∈ I₁`, we have `X k₀ ∈ H 0`.
-* Using the Iwahori factorization `I₁ = U₁ · L₁` from
-  `TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul_and_isLowerTriangular`, upper-triangular
-  elements of `I₁`
-  stay in `H j` for all `j ≥ 0` while lower-triangular elements of `I₁` are contracted into
-  `H (-1)` by `diag(t)⁻¹ (·) diag(t)`. This widens the range `[0, b]` to `[0, b + 1]`.
-* Multiplying `k` on the right by `diag(t) * X k * diag(t)⁻¹ ∈ I₁` shifts the range `[-a, b + 1]`
-  down to `[-(a + 1), b]`.
-* Thus for every `a, b : ℕ` there exists `k ∈ I₁` with `X k ∈ H j` for all `-a ≤ j ≤ b`.
-* Since `I₁` is open (hence closed) and compact in `GL_m(K)`, a cluster point `k ∈ I₁` satisfies
-  `X k ∈ H j` for every `j : ℤ`.
-* By `MulArchimedean Γ₀ˣ` and strict monotonicity of `i ↦ v (t i)`, the intersection `⋂ j : ℤ, H j`
-  consists solely of diagonal matrices in `I₁`.
+* Starting from $`g = k_0 \cdot \operatorname{diag}(t) \cdot k_1` with $`k_0, k_1 \in I_1`, we have
+  $`X k_0 \in H 0`.
+* Using the Iwahori factorization $`I_1 = U_1 \cdot L_1` from
+  {name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.IwasawaBruhat")}`TauCeti.exists_eq_mul_diagGL_mul_permutationGL_mul_and_isLowerTriangular`, upper-triangular
+  elements of $`I_1`
+  stay in $`H j` for all $`j \ge 0` while lower-triangular elements of $`I_1` are contracted into
+  $`H(-1)` by $`\operatorname{diag}(t)^{-1} (\cdot) \operatorname{diag}(t)`. This widens the range $`[0, b]` to $`[0, b + 1]`.
+* Multiplying $`k` on the right by $`\operatorname{diag}(t) \cdot X k \cdot \operatorname{diag}(t)^{-1} \in I_1` shifts the range $`[-a, b + 1]`
+  down to $`[-(a + 1), b]`.
+* Thus for every $`a, b : \mathbb{N}` there exists $`k \in I_1` with $`X k \in H j` for all
+  $`-a \le j \le b`.
+* Since $`I_1` is open (hence closed) and compact in $`\operatorname{GL}_m(K)`, a cluster point
+  $`k \in I_1` satisfies $`X k \in H j` for every $`j : \mathbb{Z}`.
+* By $`\Gamma_0^\times` being {name}`MulArchimedean` and strict monotonicity of $`i \mapsto v(t(i))`, the intersection
+  $`\bigcap j : \mathbb{Z}, H j` consists solely of diagonal matrices in $`I_1`.
 
 ## Main results
 
-* `TauCeti.exists_inv_mul_mul_map_eq_diagGL_mul`: `σ`-conjugacy in `I₁ · diag(t) · I₁` to
-  `diag(t * d)` with `diag(d) ∈ I₁`.
+* {forward}`TauCeti.exists_inv_mul_mul_map_eq_diagGL_mul`: $`\sigma`-conjugacy in
+  $`I_1 \cdot \operatorname{diag}(t) \cdot I_1` to $`\operatorname{diag}(t \cdot d)` with
+  $`\operatorname{diag}(d) \in I_1`.
 
 ## References
 
 * U. Görtz, T. J. Haines, R. E. Kottwitz, and D. C. Reuman, *Affine Deligne–Lusztig varieties in
   affine flag varieties*, Compositio Math. 146 (2010), Theorem 1.1.5.
 * The proof route follows [grh-lean](https://github.com/lsernau/grh-lean) (Apache 2.0),
-  `grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean`
+  [grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean](https://github.com/lsernau/grh-lean/blob/main/grh/src/Lib/LocalGL/Iwahori/ParahoricStructure.lean)
   (`New.exists_inv_mul_mul_map_eq_diagGL_mul`); the formalization here is independent and works for
   arbitrary finite linearly ordered index types and rank-one valued fields.
 -/
@@ -95,11 +102,11 @@ private abbrev I1 (K : Type*) [Field K] {Γ₀ : Type*} [LinearOrderedCommGroupW
     [Valued K Γ₀] (m : Type*) [Fintype m] [LinearOrder m] : Subgroup (GL m K) :=
   (iwahoriOne m (valSubring K)).map (GeneralLinearGroup.map (algebraMap (valSubring K) K))
 
-/-- The conjugated subgroup `diag(t)⁻ʲ I₁ diag(t)ʲ`. -/
+/-- The conjugated subgroup $`\operatorname{diag}(t)^{-j} I_1 \operatorname{diag}(t)^{j}`. -/
 private abbrev conjI1 (t : m → Kˣ) (j : ℤ) : Subgroup (GL m K) :=
   (I1 K m).comap (MulAut.conj (GeneralLinearGroup.diagonal t) ^ j).toMonoidHom
 
-/-- The shifted twisted conjugate `diag(t)⁻¹ * (k⁻¹ * g * σ(k))`. -/
+/-- The shifted twisted conjugate $`\operatorname{diag}(t)^{-1} \cdot (k^{-1} \cdot g \cdot \sigma(k))`. -/
 private abbrev twistedConj (t : m → Kˣ) (g : GL m K) (σ : K →+* K) (k : I1 K m) : GL m K :=
   (GeneralLinearGroup.diagonal t)⁻¹ * ((k : GL m K)⁻¹ * g * GeneralLinearGroup.map σ (k : GL m K))
 
@@ -241,11 +248,13 @@ private lemma isDiag_of_forall_mem_conjI1 [MulArchimedean Γ₀ˣ] {t : m → K�
   have hbound : ((r ^ n * u : Γ₀ˣ) : Γ₀) ≤ 1 := hval.symm ▸ h
   exact not_lt_of_ge hbound (by exact_mod_cast hn)
 
-/-- **Twisted conjugacy in `I₁ · diag(t) · I₁`.** Let `σ : K →+* K` be a surjective ring
-endomorphism preserving the valuation, and let `t : m → Kˣ` have strictly increasing valuations
-`v (t i) < v (t j)` for `i < j`. When the valuation subring of `K` is compact and the value group
-is rank one, every `g` in the double coset `I₁ · diag(t) · I₁` satisfies
-`k⁻¹ * g * σ(k) = diag(t * d)` for some `k ∈ I₁` and diagonal `d` with `diag(d) ∈ I₁`. -/
+/-- *Twisted conjugacy in $`I_1 \cdot \operatorname{diag}(t) \cdot I_1`.* Let {lean}`σ : K →+* K` be
+a surjective ring endomorphism preserving the valuation, and let $`t : m \to K^x` have strictly
+increasing valuations $`v(t(i)) < v(t(j))` for $`i < j`. When the valuation subring of {lean}`K` is
+compact and the value group is rank one, every {lean}`g` in the double coset
+$`I_1 \cdot \operatorname{diag}(t) \cdot I_1` satisfies
+$`k^{-1} \cdot g \cdot \sigma(k) = \operatorname{diag}(t \cdot d)` for some $`k \in I_1` and
+diagonal $`d` with $`\operatorname{diag}(d) \in I_1`. -/
 theorem exists_inv_mul_mul_map_eq_diagGL_mul [MulArchimedean Γ₀ˣ]
     [CompactSpace (Valued.v (R := K)).valuationSubring]
     {t : m → Kˣ} (ht : StrictMono fun i : m ↦ Valued.v (t i : K))
@@ -303,8 +312,9 @@ theorem exists_inv_mul_mul_map_eq_diagGL_mul [MulArchimedean Γ₀ˣ]
       (by simpa [d] using hX_diag i)
   · rw [map_mul, hX, twistedConj, mul_inv_cancel_left]
 
-/-- Every `δ ∈ I₁ · diag(t) · I₁` is `σ`-conjugate by `k ∈ I₁` to `diag(t * d)` with
-`diag(d) ∈ I₁`, and the same `k` conjugates `N_σ(δ)` to `N_σ(diag(t * d))`. -/
+/-- Every $`\delta \in I_1 \cdot \operatorname{diag}(t) \cdot I_1` is {lean}`σ`-conjugate by
+$`k \in I_1` to $`\operatorname{diag}(t \cdot d)` with $`\operatorname{diag}(d) \in I_1`, and the
+same $`k` conjugates $`N_{\sigma}(\delta)` to $`N_{\sigma}(\operatorname{diag}(t \cdot d))`. -/
 theorem exists_twisted_conj_diagGL_and_twistedNorm_conj {K Γ₀ m : Type*} [Field K]
     [LinearOrderedCommGroupWithZero Γ₀] [Valued K Γ₀] [MulArchimedean Γ₀ˣ]
     [CompactSpace (Valued.v (R := K)).valuationSubring] [Fintype m] [LinearOrder m]
